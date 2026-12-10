@@ -1,8 +1,13 @@
 // The state at tick 0, and the small helpers every module uses to add a thing to it.
+import { hypot } from '../../core/math';
 import { buildData, parseLevelId } from './data';
+import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
+import { stepSeconds } from './ticks';
+import type { SimEventBody } from './events';
+import { PART_STANDS } from './types';
+import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -58,26 +63,97 @@ export function capRowOf(name: CapRowName, data: SimData = buildData()): CapRow 
 /** Contract 3: the value of a first-tick field of the stats before the thing happened (Stats.firstSteerTick, as firstCardTick). */
 export const NO_TICK = -1;
 
-/** The zoom of the view outside a ring fight: 1.00x, the window itself (work/CAMERA.md). A unit, no number of the game. */
+/**
+ * The zoom that shows the window itself, 1.00x (work/CAMERA.md). A unit, no number of the game. Over it the
+ * view is wider than the window (a ring fight); under it the view is closer (the field zoom, below).
+ */
 export const ZOOM_NONE = 1;
 
-/** The view of a run's first tick: the window at 1.00x round the origin, its top HUD strip in `base` (absent is 0). */
-export function viewAtStart(view: ViewSize): State['view'] {
-  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver) };
+/**
+ * The field zoom's two settings (Brandon's word of Dec 5, 2026, 11:53 AM MT, "start more zoomed in and then
+ * slowly zoom out as you progress"; kit/addenda/031 and 032): the start value of a ride that carries none,
+ * and the rows a ride may carry in its place. Each is read plain by its name through the data's readers: a
+ * data set that lacks one is refused where the start is made, and no value stands in for it.
+ */
+const FIELD_ZOOM_START = 'field_zoom_start';
+const FIELD_ZOOM_CHOICES = 'field_zoom_start_choices';
+
+/** A zoom of the field: above nought and no wider than the window itself. Anything else is a fault and throws. */
+function fieldZoomOf(value: unknown, name: string): number {
+  if (typeof value !== 'number' || !(value > 0) || value > ZOOM_NONE) {
+    throw new Error(`The setting ${name} holds ${String(value)}, which is no zoom of the field: it is above 0 and at most ${ZOOM_NONE}`);
+  }
+  return value;
+}
+
+/** The rows a ride may carry as its field zoom's start value (the list `field_zoom_start_choices`), as the data holds them. */
+export function fieldZoomChoices(data: SimData): readonly number[] {
+  const rows: unknown = data.numbers(FIELD_ZOOM_CHOICES);
+  if (!Array.isArray(rows)) throw new Error(`The setting ${FIELD_ZOOM_CHOICES} is not a list of numbers`);
+  return rows.map((value) => fieldZoomOf(value, FIELD_ZOOM_CHOICES));
+}
+
+/**
+ * The zoom a ride's field starts at: the row the ride carried (RunStart.fieldZoomStart), else the setting
+ * `field_zoom_start`. The one reader: makeState makes the view of tick 0 by it, since the director's spawn
+ * of the first tick runs before the rider's step 5 and reads the rectangle shown; the rider's rule starts
+ * from it. A value carried that is no row of the list is a fault of the start and throws: it is compared
+ * as the data holds it, never rounded, clamped or taken for the nearest (addendum 032, rule 2).
+ */
+export function fieldZoomStart(start: RunStart, data: SimData): number {
+  const given = start.fieldZoomStart;
+  if (given !== undefined) {
+    if (!fieldZoomChoices(data).includes(given)) {
+      throw new Error(`The start gives a field zoom of ${String(given)}, which is no row of the setting ${FIELD_ZOOM_CHOICES}`);
+    }
+    return given;
+  }
+  return fieldZoomOf(data.number(FIELD_ZOOM_START), FIELD_ZOOM_START);
+}
+
+const FIELD_ZOOM_RATE = 'field_zoom_rate_per_s';
+
+/**
+ * T51, the field zoom's rate (kit/addenda/031, rule 1: in the field the value never falls; rule 5: it goes
+ * toward the wider "by no more than `field_zoom_rate_per_s` a second"): true when the view's zoom of one
+ * world tick, `now`, lies under the zoom of the tick before, `was`, or over `was` and one tick of the rate,
+ * summed as the rule sums it (src/sim/rider/field-zoom.ts: the value and the rate times the step), or when
+ * either is no number. It judges two zooms and knows nothing of a ring: an ease into a ring fight or back
+ * from one goes by the camera's own time and is not asked of it. The bed asks it of every world tick of a
+ * ride before the ride's first fight, where the view's zoom is the field's value itself.
+ */
+export function fieldZoomRateStrays(was: number, now: number, data: SimData): boolean {
+  if (!Number.isFinite(was) || !Number.isFinite(now)) return true;
+  if (now < was) return true;
+  return now > was + data.number(FIELD_ZOOM_RATE) * stepSeconds();
+}
+
+/**
+ * The view of a run's first tick: round the origin, the window at 1.00x in `base` with its top HUD strip
+ * (absent is 0), and the rectangle shown the base's sides times `zoom` (the field's start value; with none
+ * said, the window itself).
+ */
+export function viewAtStart(view: ViewSize, zoom: number = ZOOM_NONE): State['view'] {
+  return { x: 0, y: 0, w: view.w * zoom, h: view.h * zoom, zoom, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver, view.hudTray, view.hudRow) };
 }
 
 /** The view's base: the window at 1.00x, its top strip, and (R82) a copy of the HUD's parts over the field where one is given. */
-function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined): State['view']['base'] {
-  if (hudOver === undefined || hudOver.length === 0) return { w, h, hudTop };
-  return { w, h, hudTop, hudOver: hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h })) };
+function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined, hudTray: number | undefined, hudRow: number | undefined): State['view']['base'] {
+  const base: State['view']['base'] = { w, h, hudTop };
+  if (hudOver !== undefined && hudOver.length > 0) base.hudOver = hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h }));
+  // R96: a tray is one only where it hangs lower than the strip's foot; else the key is left off.
+  if (hudTray !== undefined && hudTray > hudTop) base.hudTray = hudTray;
+  // O592: a row is one of its own only where its foot is above the block's; else the key is left off.
+  if (hudRow !== undefined && hudRow > 0 && hudRow < hudTop) base.hudRow = hudRow;
+  return base;
 }
 
 /**
  * The loop's write of a window (the start, the input `view`): the base, and w and h as the base's times the
  * zoom that stands, so that nothing is stale before the rider's step writes them.
  */
-export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[]): void {
-  state.view.base = baseOf(w, h, hudTop, hudOver);
+export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[], hudTray?: number, hudRow?: number): void {
+  state.view.base = baseOf(w, h, hudTop, hudOver, hudTray, hudRow);
   state.view.w = w * state.view.zoom;
   state.view.h = h * state.view.zoom;
 }
@@ -100,6 +176,121 @@ export function hudOverGround(state: State): HudRect[] {
 }
 
 /**
+ * How far from 1 the length of a written direction may stand: the rounding of two divisions and a root,
+ * a few steps of the number line at 1. A closeness of the float, not a number of the game.
+ */
+const DIR_HAIR = 8 * Number.EPSILON;
+
+/**
+ * T50, Rider.dir (game-plan/GAME-PLAN-systems.md l.92): true when the state's last direction ridden is not
+ * of length 1 (no length, another length, no number, no pair). The bed asks it of every state of every ride.
+ */
+export function riderDirStrays(state: State): boolean {
+  const d = state.rider.dir as Vec | undefined;
+  if (d === undefined) return true;
+  const len = hypot(d.x, d.y);
+  return !(len >= 1 - DIR_HAIR && len <= 1 + DIR_HAIR);
+}
+
+/**
+ * T51 (kit/addenda/036, rules 2 and 5; game-plan/GAME-PLAN-systems.md l.92 and l.93): THE WAY FORWARD, the
+ * direction the forward weapons take and the scene's quiet mark points; the plan's "facing" of a weapon.
+ * It is `rider.dir`, the last direction ridden, in any direction. Under the option of l.93 (the mouse or
+ * the right stick "sets the facing for forward weapons only"; `rider.faceTold`): "While a side is told, the
+ * way forward is that side, level: (1, 0) or (-1, 0)"; `rider.dir` is not moved by it, and "when the told
+ * side is taken away, the way forward is `rider.dir` again, at once".
+ * The one function for every reader (the addendum's row of T51): the forward weapons, the scene's quiet
+ * mark and the Lance's beam, a rule that reads the plan's facing of the knight (rule 6), a bot. No reader
+ * keeps a copy of this rule. A pair of its own on every asking, so a reader that turns it moves nothing
+ * of the state.
+ */
+export function wayForward(state: State): Vec {
+  const told = state.rider.faceTold;
+  if (told === undefined) return { x: state.rider.dir.x, y: state.rider.dir.y };
+  // Row 2 of T51 (Rider.faceToldDir): the told direction where the telling carried a bearing.
+  const bearing = state.rider.faceToldDir;
+  return bearing === undefined ? { x: told, y: 0 } : { x: bearing.x, y: bearing.y };
+}
+
+/**
+ * A part of a bearing brought onto the grid of STEER_GRID, as the rider's `steer` brings the stick: the
+ * nearest whole number, held within the grid. No number, or none given, is nought.
+ */
+function onSteerGrid(v: number | undefined): number {
+  if (v === undefined || !Number.isFinite(v)) return 0;
+  return Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+}
+
+/**
+ * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
+ * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
+ * T51 (Rider.faceToldDir): a bearing given beside the side (both parts numbers, not both nought once on
+ * the grid) stands over its length in state.rider.faceToldDir; with no side, or with no such bearing, that
+ * key is taken away.
+ */
+export function setFaceTold(state: State, side?: 1 | -1, x?: number, y?: number): void {
+  if (side === undefined) {
+    delete state.rider.faceTold;
+    delete state.rider.faceToldDir;
+    return;
+  }
+  state.rider.faceTold = side;
+  const given = x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y);
+  const bx = given ? onSteerGrid(x) : 0;
+  const by = given ? onSteerGrid(y) : 0;
+  const len = hypot(bx, by);
+  if (len > 0) state.rider.faceToldDir = { x: bx / len, y: by / len };
+  else delete state.rider.faceToldDir;
+}
+
+/**
+ * T51, Rider.faceToldDir: true when a state holds a told direction with no told side beside it, or one
+ * that is not of length 1. False where the key is absent. The bed asks it of every state of every ride.
+ */
+export function faceToldStrays(state: State): boolean {
+  const d = state.rider.faceToldDir;
+  if (d === undefined) return false;
+  if (state.rider.faceTold === undefined) return true;
+  const len = hypot(d.x, d.y);
+  return !(len >= 1 - DIR_HAIR && len <= 1 + DIR_HAIR);
+}
+
+/**
+ * R110 (types.ts, BossFight.regenHeld): true while the knight's health does not mend by time: a fight
+ * stands and carries the key. The one question of rider.regen; false with no fight and with a fight that
+ * carries none. It reads only.
+ */
+export function isRegenHeld(state: State): boolean {
+  return state.boss !== null && state.boss.regenHeld === true;
+}
+
+/**
+ * R96 (types.ts, ViewSize.hudTray): the foot of what hangs from the window's top over the field, in L at
+ * 1.00x, measured from the window's top: the tray's foot where the window has a tray that hangs lower than
+ * its top strip, else the strip's foot (base.hudTop; 0 with no strip). It reads state.view.base alone (the
+ * rider and field agent's ask of Dec 4, 2026, 9:14 AM MT): no zoom and no place of the view is in it, so a
+ * reader lays it under the view's top times the zoom that stands, as it does the strip.
+ */
+export function hudFoot(state: State): number {
+  const base = state.view.base;
+  return base.hudTray ?? base.hudTop;
+}
+
+/**
+ * O592 (types.ts, ViewSize.hudRow; game-plan/BALANCE-feel.md l.405, "the bottom of the top HUD strip"): the
+ * foot of the top strip as it stands in the field, with no boss's block under its row, in L at 1.00x,
+ * measured from the window's top: the row's foot where the window says one, else the block's foot
+ * (base.hudTop; 0 with no strip: the PICK said at ViewSize.hudRow). It reads state.view.base alone, as
+ * hudFoot does: no zoom and no place of the view is in it, so a reader lays it under the view's top times
+ * the zoom that stands. It never reads the tray, and hudFoot never reads the row. Whether the boss's block
+ * shows now is not said here: a reader that draws under a fight's bar reads base.hudTop.
+ */
+export function hudRowFoot(state: State): number {
+  const base = state.view.base;
+  return base.hudRow ?? base.hudTop;
+}
+
+/**
  * The state at tick 0. Whole and valid without any module: the modules' `init` then lay their own start over
  * it (the rider's ranks, the starter weapon, the director's clocks).
  */
@@ -116,10 +307,10 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     clock: { tick: 0, wave: 0, held: 'none', minute: 0, sinceCheckpoint: 0 },
     due: { bossWarning: null, elites: [], quarters: [], minuteChanged: false },
     run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null, extraTryUsed: false },
-    view: viewAtStart(start.view),
+    view: viewAtStart(start.view, fieldZoomStart(start, data)),
     options: optionsGiven(start.options),
     rider: {
-      pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
+      pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, dir: { x: 1, y: 0 }, steer: { x: 0, y: 0 },
       hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0, reviveSafetyUntil: 0,
       reviveLeft: start.purchases.revive ? data.number('revive_charges') : 0,
       own: {},
@@ -183,6 +374,28 @@ export function newSaveStart(level: LevelId, loadout: RunStart['loadout'], view:
 /** Take the next id of a kind. Ids rise and are never used twice in a run. */
 export function takeId(state: State, kind: keyof NextIds): number {
   return state.nextId[kind]++;
+}
+
+/**
+ * The crowd about a place (the lead's order of Dec 5, 2026, 1:06 PM MT, (3); rule 3 of its addendum 031):
+ * how many bodies of state.enemies are not gone and have their middle in the window at 1.00x (view.base,
+ * its top strip not taken off) about (x, y). EVERY body counts, of any form and either owner. It reads the
+ * base and never the rectangle shown, so the count does not feed on the zoom it drives. A body that is
+ * gone stands in the list until the clean-up of step 15 and is not counted. The door of the rider's field
+ * zoom, so that the rider, the bed and the bots count alike; pure.
+ * PICK (the lead's mail of that minute, "whose middle lies in view.base about (x, y)", says nothing of a
+ * middle ON the rectangle's side; addendum 031 is not on this tree at this cut): the rectangle is closed,
+ * a middle on its side counts. To undo: the four comparisons here.
+ */
+export function crowdInBase(state: State, x: number, y: number): number {
+  const halfW = state.view.base.w / 2;
+  const halfH = state.view.base.h / 2;
+  let count = 0;
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    if (e.pos.x >= x - halfW && e.pos.x <= x + halfW && e.pos.y >= y - halfH && e.pos.y <= y + halfH) count += 1;
+  }
+  return count;
 }
 
 /** Put a body in state.enemies with the next id. The list stays in id order. */
@@ -270,6 +483,107 @@ export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapo
   return record;
 }
 
+/**
+ * T48, Departure.blast: true when a leaving carries a blast whose ticks are out of their order (the
+ * leaving's tick, then the strike's end, then the recovery's; each may equal the one before). False for a
+ * leaving with no blast. The bed asks it of every record of every ride.
+ */
+export function blastStrays(record: Departure): boolean {
+  const blast = record.blast;
+  return blast !== undefined && !(record.tick <= blast.strikeUntil && blast.strikeUntil <= blast.recoverUntil);
+}
+
+/**
+ * Contract 3 (S1), the sign of an id (the lead's ruling of Dec 7, 2026, 1:43 PM MT; types.ts, Barrier): true
+ * for the id of a barrier, which is under zero; a solid of the level has an id of zero or more. The field
+ * and the contract's stub field give ids of this one sign (tests/sim/integration/barrier-id-sign.test.ts
+ * holds the two together). A module that keeps a barrier's id and may hold none keeps NO NUMBER for none
+ * (undefined or null): every whole number under zero can be a barrier's id, -1 the first of them.
+ */
+export function isBarrierId(id: number): boolean {
+  return id < 0;
+}
+
+/**
+ * T49, Barrier.from: true when a barrier says a tick of its raise that is past the tick asked of, or past
+ * its own end. False for a barrier with no tick of its raise. The bed asks it of every barrier of every ride.
+ */
+export function barrierStrays(barrier: Barrier, tick: Tick): boolean {
+  return barrier.from !== undefined && !(barrier.from <= tick && barrier.from <= barrier.until);
+}
+
+/**
+ * T49, the end's own word: the event of a barrier the field takes off (events.ts, barrierEnded), made from
+ * the barrier as it stood: its id, how it went, the middle of its shape as a place of its own, and its
+ * word where it has one. The field sends it (ctx.emit) in the tick it takes the barrier off.
+ */
+export function barrierEnd(barrier: Barrier, how: BarrierEndHow): Extract<SimEventBody, { type: 'barrierEnded' }> {
+  const event: Extract<SimEventBody, { type: 'barrierEnded' }> = { type: 'barrierEnded', id: barrier.id, how, pos: { x: barrier.shape.x, y: barrier.shape.y } };
+  if (barrier.what !== undefined) event.what = barrier.what;
+  return event;
+}
+
+/**
+ * T49, Hazard.flown: true when a shot says a way flown that is under nought or no number. False for a
+ * hazard that says none. The bed asks it of every hazard of every ride.
+ */
+export function shotStrays(hazard: Hazard): boolean {
+  return hazard.flown !== undefined && !(hazard.flown >= 0 && Number.isFinite(hazard.flown));
+}
+
+/** T49: the entry marks of a call the fight tells now (BossFight.entryMarks), or null: no fight, or no call told. */
+export function entryMarksOf(fight: BossFight | null): EntryMarks | null {
+  return fight?.entryMarks ?? null;
+}
+
+/**
+ * T49, BossFight.entryMarks: true when a fight's entry marks hold no point, or their ticks run backwards
+ * (the tell's start, then its end, then the marks' end; each may equal the one before). False for a fight
+ * that tells no call. The bed asks it of every fight of every ride.
+ * T50: asked with the world's tick (state.clock.tick, which between two steps is the tick last stepped:
+ * the loop moves the clock first), true also when the marks' end is that tick or behind it: the key is
+ * taken off in the step of the tick `endAt` (the sentence at BossFight.entryMarks), so the state of the
+ * tick `endAt` is the first without it. With no tick the form alone is judged.
+ */
+export function entryMarksStray(fight: BossFight | null, tick?: Tick): boolean {
+  const told = entryMarksOf(fight);
+  if (told === null) return false;
+  if (!(told.marks.length > 0 && told.from <= told.liveAt && told.liveAt <= told.endAt)) return true;
+  return tick !== undefined && told.endAt <= tick;
+}
+
+const PART_FORM: EnemyForm = 'part';
+
+/** A tick of a state: a whole number, nought or more. */
+function isTick(v: unknown): v is Tick {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+
+/**
+ * T51, Enemy.stand: true when a body of the state says how it stands and is no part, says a word that is
+ * none of PART_STANDS, says a `since` that is no tick or lies ahead of the state's tick, says a `fall`
+ * while it does not lie or a `fall` that is neither 1 nor -1 (the side a lying part fell to: the sentence
+ * at PartStand.fall), says an `until` while it does not lie, or lies with an `until` that is no tick or is
+ * the state's tick or behind it (the state of the tick `until` is the first that holds the part planted:
+ * the sentence at Enemy.stand). False
+ * where no body says the word. The bed asks it of every state of every ride.
+ */
+export function partStandStrays(state: State): boolean {
+  const now = state.clock.tick;
+  for (const body of state.enemies) {
+    const stand = body.stand;
+    if (stand === undefined) continue;
+    if (body.form !== PART_FORM) return true;
+    if (!(PART_STANDS as readonly string[]).includes(stand.how)) return true;
+    if (!isTick(stand.since) || stand.since > now) return true;
+    if (stand.fall !== undefined && (stand.how !== 'lie' || !(stand.fall === 1 || stand.fall === -1))) return true;
+    if (stand.until === undefined) continue;
+    if (stand.how !== 'lie') return true;
+    if (!isTick(stand.until) || stand.until <= now) return true;
+  }
+  return false;
+}
+
 const HELPER_FORM: EnemyForm = 'helper';
 
 /**
@@ -279,11 +593,11 @@ const HELPER_FORM: EnemyForm = 'helper';
  * PICK (the manager's ruling of Dec 2, 2026, 7:08 PM MT, "add `helper: boolean` beside credit"): the event's
  * `helper` is optional in revision 1 and the form is read when it is absent, so no merged module breaks
  * and the kind is right before an owner fills the field; the two never disagree, as both come from the form.
- * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned child (form 'child') pays no
- * experience, gold or chest, and its credited kill is a 'kill' here.
+ * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): a summoned body pays no experience, gold or
+ * chest, and its credited kill is a 'kill' here. No module writes the form 'child': it is born 'regular'.
  * PICK (work/CONTRACT-3-ASKS.md, E2 and section 4; ENEMIES-behaviours.md l.369): a child's kill counts in
- * the tallies as any kill; what it does not do is pay, and that is read from the form by who pays. To undo:
- * a fourth kind.
+ * the tallies as any kill; what it does not do is pay, and that is the enemies' own rule, read from no
+ * form. To undo: a fourth kind.
  */
 export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolean }): KillKind {
   if (!of.credit) return 'removal';

@@ -1,0 +1,474 @@
+{
+ "made_by": "make.py, on the keys of keys/ at their cut size",
+ "tool": "research/round6/tools/tougher_check.py",
+ "plan": "game-plan/ENEMIES-rosters.md",
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+ "regular": "assets-src/body-la1-warhorn-herald",
+ "lines": {
+  "pairGreyPct": 34.6,
+  "floorSepPct": 10.0,
+  "heightWithin": 0.05
+ },
+ "keys": {
+  "arrival-1": {
+   "pairGreyPct": 43.8,
+   "floorSepPct": 72.2,
+   "outlineDiffPct": 12.9,
+   "floorL": 55.2,
+   "regularL": 26.7,
+   "tougherL": 29.0,
+   "regularPx": [
+    369,
+    425
+   ],
+   "tougherPx": [
+    348,
+    426
+   ],
+   "taller": 0.0024,
+   "regularSha256": "4187779208fcb9ce0aaba8bc6a86b9bb3a041be00296918e70cf4918acd09923",
+   "sha256": "1df504b6d49770d142063909cb38cb51b104e73d5cf22bd8cf6c079f8d96ba93",
+   "passes": true
+  },
+  "arrival-2": {
+   "pairGreyPct": 39.4,
+   "floorSepPct": 72.8,
+   "outlineDiffPct": 8.5,
+   "floorL": 55.2,
+   "regularL": 26.4,
+   "tougherL": 28.6,
+   "regularPx": [
+    271,
+    422
+   ],
+   "tougherPx": [
+    271,
+    421
+   ],
+   "taller": -0.0024,
+   "regularSha256": "a46bb0066c98af91ae56aa34858cd3c288c378eb5e7a53cd47831adb8d95dd30",
+   "sha256": "f9277e483e229a926b7f1b4c032995b00d68373bdf05b0f5b2a7d02305a09c76",
+   "passes": true
+  },
+  "arrival-3": {
+   "pairGreyPct": 40.3,
+   "floorSepPct": 72.6,
+   "outlineDiffPct": 8.3,
+   "floorL": 55.2,
+   "regularL": 27.0,
+   "tougherL": 29.2,
+   "regularPx": [
+    271,
+    438
+   ],
+   "tougherPx": [
+    273,
+    438
+   ],
+   "taller": 0.0,
+   "regularSha256": "c979d38ba9993b36a7c19dffb5234e76a6cce5ac3128a523d481f74e3131f350",
+   "sha256": "9964556fffbb812e961795a0f5f1cfc79d6e073cb2ef2b4fc2b43798cef0f6ec",
+   "passes": true
+  },
+  "death-1": {
+   "pairGreyPct": 43.6,
+   "floorSepPct": 76.3,
+   "outlineDiffPct": 13.9,
+   "floorL": 55.2,
+   "regularL": 28.1,
+   "tougherL": 27.8,
+   "regularPx": [
+    388,
+    453
+   ],
+   "tougherPx": [
+    383,
+    452
+   ],
+   "taller": -0.0022,
+   "regularSha256": "5a29b13b6ee305ab68986f12846348393fca5b6cba70e0cb7a1f364defec335c",
+   "sha256": "208090ee2be58e9134052b0b991742003859dad67cb23ebf874ac7bc29fb4b31",
+   "passes": true
+  },
+  "death-2": {
+   "pairGreyPct": 40.2,
+   "floorSepPct": 74.6,
+   "outlineDiffPct": 9.6,
+   "floorL": 55.2,
+   "regularL": 27.1,
+   "tougherL": 27.7,
+   "regularPx": [
+    337,
+    348
+   ],
+   "tougherPx": [
+    333,
+    337
+   ],
+   "taller": -0.0316,
+   "regularSha256": "b457dfabddc0d1b1a2c8e86a2669e99f47a9d0e2b8704540c6160c229b9e3896",
+   "sha256": "d78a9e2e8fbed46e6601a89bac6049169ce1f64b0482d722cc01a2717c6e028a",
+   "passes": true
+  },
+  "death-3": {
+   "pairGreyPct": 40.9,
+   "floorSepPct": 74.1,
+   "outlineDiffPct": 7.0,
+   "floorL": 55.2,
+   "regularL": 28.2,
+   "tougherL": 28.0,
+   "regularPx": [
+    353,
+    172
+   ],
+   "tougherPx": [
+    352,
+    174
+   ],
+   "taller": 0.0116,
+   "regularSha256": "09abe783583006654d04974fbad1cb45592b58b5da057278290dd95b824598da",
+   "sha256": "cc27fadf485d9056c54aa195700e4dbf4b15701aafd98fcaf628c1f3bf6d8442",
+   "passes": true
+  },
+  "hit-1": {
+   "pairGreyPct": 40.5,
+   "floorSepPct": 74.2,
+   "outlineDiffPct": 11.3,
+   "floorL": 55.2,
+   "regularL": 27.1,
+   "tougherL": 27.7,
+   "regularPx": [
+    323,
+    426
+   ],
+   "tougherPx": [
+    317,
+    424
+   ],
+   "taller": -0.0047,
+   "regularSha256": "53c8bdbf676f702cbb9be963fa68ca93ec9e510ab15976c30956839c3da8d3f4",
+   "sha256": "3b9f9e82ef1eba82d4def84f70468a43ffa7e09df769e9e2936cb023cdb2e09d",
+   "passes": true
+  },
+  "hit-2": {
+   "pairGreyPct": 49.4,
+   "floorSepPct": 74.1,
+   "outlineDiffPct": 15.4,
+   "floorL": 55.2,
+   "regularL": 26.6,
+   "tougherL": 27.9,
+   "regularPx": [
+    298,
+    429
+   ],
+   "tougherPx": [
+    260,
+    429
+   ],
+   "taller": 0.0,
+   "regularSha256": "4d6e0c16b2af0daf3567ecff120b73162f0d6b45da5c48c40834cad5471e463a",
+   "sha256": "620d5c3e31555b8cde7ecbb33101fecb260cc9b28ce19cf0fbf15a28673d60c7",
+   "passes": true
+  },
+  "idle-1": {
+   "pairGreyPct": 47.6,
+   "floorSepPct": 74.3,
+   "outlineDiffPct": 13.9,
+   "floorL": 55.2,
+   "regularL": 26.7,
+   "tougherL": 27.6,
+   "regularPx": [
+    253,
+    441
+   ],
+   "tougherPx": [
+    253,
+    435
+   ],
+   "taller": -0.0136,
+   "regularSha256": "45112ec2319d6ded4e1e0c3be8fc2fbe5bd366b6cc7806ef607a60cc733ddc4c",
+   "sha256": "8034e22f928d6d8cfb6b731f3e316ad6407cb746430ee7752ce3f2c0d4766ff4",
+   "passes": true
+  },
+  "idle-2": {
+   "pairGreyPct": 44.1,
+   "floorSepPct": 73.1,
+   "outlineDiffPct": 13.1,
+   "floorL": 55.2,
+   "regularL": 27.1,
+   "tougherL": 28.0,
+   "regularPx": [
+    276,
+    443
+   ],
+   "tougherPx": [
+    265,
+    439
+   ],
+   "taller": -0.009,
+   "regularSha256": "82cbe9e82b3d9363cde86d69f814e6a8adc69c6fc1c1a95c5a39e4b25ef8b31d",
+   "sha256": "4495211dd9a69e2cebf9a00c3bf4266a96e656dff0d6fc914ef1112daeef21a0",
+   "passes": true
+  },
+  "move-1": {
+   "pairGreyPct": 48.7,
+   "floorSepPct": 76.1,
+   "outlineDiffPct": 15.5,
+   "floorL": 55.2,
+   "regularL": 27.3,
+   "tougherL": 25.8,
+   "regularPx": [
+    365,
+    428
+   ],
+   "tougherPx": [
+    343,
+    426
+   ],
+   "taller": -0.0047,
+   "regularSha256": "0447ddf9627fa0bbd2c7899d9e652a5e40c4022dc5962208dc360a0e0b8a0e31",
+   "sha256": "c98d85f0ea23882838722a6aa9aed4a5a3205304b7864ba3c87fafa175d6a952",
+   "passes": true
+  },
+  "move-2": {
+   "pairGreyPct": 45.6,
+   "floorSepPct": 73.0,
+   "outlineDiffPct": 7.9,
+   "floorL": 55.2,
+   "regularL": 27.4,
+   "tougherL": 27.2,
+   "regularPx": [
+    289,
+    436
+   ],
+   "tougherPx": [
+    283,
+    429
+   ],
+   "taller": -0.0161,
+   "regularSha256": "37cc6a2782e284394e4db7fd74e6ecee8e1f447206a3c0f839c9c5ac1fdc8802",
+   "sha256": "a01956d85338055bebab280bd12b711f454c3da70916f645abf9345966b99d42",
+   "passes": true
+  },
+  "move-3": {
+   "pairGreyPct": 51.9,
+   "floorSepPct": 76.3,
+   "outlineDiffPct": 17.1,
+   "floorL": 55.2,
+   "regularL": 27.4,
+   "tougherL": 25.7,
+   "regularPx": [
+    305,
+    428
+   ],
+   "tougherPx": [
+    317,
+    425
+   ],
+   "taller": -0.007,
+   "regularSha256": "dd8ef0d789a8f13424ca7aaa70d4903a23f5e3c5320a1f89d019135196eca3e5",
+   "sha256": "ad636ac50220be2368ef02805a489d08b2866e83a930bd508c3766833fc511be",
+   "passes": true
+  },
+  "move-4": {
+   "pairGreyPct": 48.2,
+   "floorSepPct": 73.1,
+   "outlineDiffPct": 13.4,
+   "floorL": 55.2,
+   "regularL": 27.2,
+   "tougherL": 27.3,
+   "regularPx": [
+    318,
+    435
+   ],
+   "tougherPx": [
+    301,
+    432
+   ],
+   "taller": -0.0069,
+   "regularSha256": "bf6aae10470dc01e918bfd9bc4b8ed40fcea7ffad7115f0dbe051f8cd72d3785",
+   "sha256": "92f642f552b49e5c9ce9e7cee01b82439a97919ab8389f43474884bf48fbf349",
+   "passes": true
+  },
+  "recovery-1": {
+   "pairGreyPct": 43.2,
+   "floorSepPct": 73.8,
+   "outlineDiffPct": 10.3,
+   "floorL": 55.2,
+   "regularL": 26.6,
+   "tougherL": 27.5,
+   "regularPx": [
+    305,
+    428
+   ],
+   "tougherPx": [
+    299,
+    427
+   ],
+   "taller": -0.0023,
+   "regularSha256": "7644106d057cf7c3a6d66d5cec0e41a395d2a6cf85a72a6fef466bb16e8f4784",
+   "sha256": "f35c77f9e5a1265b0f823081e72878297e9f662047497c88b8ccd7870e8f72ad",
+   "passes": true
+  },
+  "recovery-2": {
+   "pairGreyPct": 38.0,
+   "floorSepPct": 73.5,
+   "outlineDiffPct": 14.5,
+   "floorL": 55.2,
+   "regularL": 26.5,
+   "tougherL": 27.8,
+   "regularPx": [
+    292,
+    444
+   ],
+   "tougherPx": [
+    287,
+    442
+   ],
+   "taller": -0.0045,
+   "regularSha256": "767c627f1852176028b2f943f30ee106940976dfc18e13ac750d7efea899999e",
+   "sha256": "ab16f97f25e57af3c5204d6c8ab2d0c48859f545a5c3d04e3d1f6ac8be5534d4",
+   "passes": true
+  },
+  "recovery-3": {
+   "pairGreyPct": 46.8,
+   "floorSepPct": 71.9,
+   "outlineDiffPct": 10.4,
+   "floorL": 55.2,
+   "regularL": 26.7,
+   "tougherL": 28.5,
+   "regularPx": [
+    252,
+    448
+   ],
+   "tougherPx": [
+    232,
+    445
+   ],
+   "taller": -0.0067,
+   "regularSha256": "6bbb108fe92fb891329db1140271ff88be108c8de99577885ceb0ed259991e95",
+   "sha256": "7f447b3b544a78a206365bf884973504c8456028fbe3e49f7f2263e4cf62524d",
+   "passes": true
+  },
+  "strike-1": {
+   "pairGreyPct": 40.8,
+   "floorSepPct": 76.1,
+   "outlineDiffPct": 14.9,
+   "floorL": 55.2,
+   "regularL": 28.0,
+   "tougherL": 25.5,
+   "regularPx": [
+    342,
+    490
+   ],
+   "tougherPx": [
+    363,
+    490
+   ],
+   "taller": 0.0,
+   "regularSha256": "04f228b14ce42c8dfc8d5778db569ae54509d8bd539f9f042ac914f5b09dab8d",
+   "sha256": "e40b1dbad656f0b1891c3f3cd0643482de142ced0c1a8bf80971651326f67eb8",
+   "passes": true
+  },
+  "strike-2": {
+   "pairGreyPct": 41.1,
+   "floorSepPct": 79.9,
+   "outlineDiffPct": 9.1,
+   "floorL": 55.2,
+   "regularL": 28.9,
+   "tougherL": 24.7,
+   "regularPx": [
+    405,
+    491
+   ],
+   "tougherPx": [
+    419,
+    490
+   ],
+   "taller": -0.002,
+   "regularSha256": "3b1e54329e850287be74c21f5bb4ee2c128b089ca4da3bda556b6a20a95b239b",
+   "sha256": "b04c129010cfc8c6c39e158cb31b17aa445fd1e853c2f695189c3c72c088139a",
+   "passes": true
+  },
+  "strike-3": {
+   "pairGreyPct": 44.5,
+   "floorSepPct": 76.1,
+   "outlineDiffPct": 13.5,
+   "floorL": 55.2,
+   "regularL": 27.3,
+   "tougherL": 25.9,
+   "regularPx": [
+    312,
+    436
+   ],
+   "tougherPx": [
+    286,
+    435
+   ],
+   "taller": -0.0023,
+   "regularSha256": "aa1a9d45f78937488e25d8f9249b53a1c2e4caed34fa1c16a0ceda6897909308",
+   "sha256": "74a834fb21bf97090179caf14c8a2734bf528bace97014d84600283466851c39",
+   "passes": true
+  },
+  "windup-1": {
+   "pairGreyPct": 53.9,
+   "floorSepPct": 74.5,
+   "outlineDiffPct": 16.9,
+   "floorL": 55.2,
+   "regularL": 26.9,
+   "tougherL": 27.0,
+   "regularPx": [
+    337,
+    450
+   ],
+   "tougherPx": [
+    347,
+    447
+   ],
+   "taller": -0.0067,
+   "regularSha256": "448a3aea911cf07367609171a39a1a5688bf3c586280ef67004471425c4a4f17",
+   "sha256": "de1966a1dbdcd4a4bade82a6de3fe1d4e5f907276c86c9d9e0f5d6307b776be7",
+   "passes": true
+  },
+  "windup-2": {
+   "pairGreyPct": 43.5,
+   "floorSepPct": 75.5,
+   "outlineDiffPct": 13.2,
+   "floorL": 55.2,
+   "regularL": 27.1,
+   "tougherL": 26.7,
+   "regularPx": [
+    365,
+    477
+   ],
+   "tougherPx": [
+    378,
+    481
+   ],
+   "taller": 0.0084,
+   "regularSha256": "87cf20ce2f8c490bc4388e45e92999fe6c1149aee37b96427609973e08f91dac",
+   "sha256": "f93d756e34d34ee6f32a70d63bf1995afc86453b9fdd18d14a20360f550b3ca8",
+   "passes": true
+  },
+  "windup-3": {
+   "pairGreyPct": 39.5,
+   "floorSepPct": 72.9,
+   "outlineDiffPct": 16.8,
+   "floorL": 55.2,
+   "regularL": 27.1,
+   "tougherL": 27.7,
+   "regularPx": [
+    349,
+    516
+   ],
+   "tougherPx": [
+    327,
+    516
+   ],
+   "taller": 0.0,
+   "regularSha256": "4d5aad4ef16727f597a8e8e1b1d3d0d36fdff83f45388b86ad17a505ff9cae4a",
+   "sha256": "23da53d958506a716eb845b80c226143c373ace1d0875c02995819eda73a9a10",
+   "passes": true
+  }
+ }
+}

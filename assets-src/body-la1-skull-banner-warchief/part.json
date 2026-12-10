@@ -1,0 +1,520 @@
+{
+  "part": "body-la1-skull-banner-warchief",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 512 px is the height this part gives the Skull-Banner Warchief's BODY as he stands on the approved sheet EN5 (EN5-2, the mantle's top to the boots: the standard he holds there rises above it and is a part of its own, assets-src/body-la1-warchief-standard/), to which cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    900,
+    1150
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-4",
+      "file": "keys/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "call-tell-1",
+      "file": "keys/call-tell-1.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "call-tell-2",
+      "file": "keys/call-tell-2.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "call-tell-3",
+      "file": "keys/call-tell-3.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "call-strike-1",
+      "file": "keys/call-strike-1.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "call-rec-1",
+      "file": "keys/call-rec-1.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "call-rec-2",
+      "file": "keys/call-rec-2.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "call-rec-3",
+      "file": "keys/call-rec-3.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "lunge-1",
+      "file": "keys/lunge-1.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "roar-tell-1",
+      "file": "keys/roar-tell-1.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "roar-tell-2",
+      "file": "keys/roar-tell-2.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "roar-tell-3",
+      "file": "keys/roar-tell-3.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "roar-strike-1",
+      "file": "keys/roar-strike-1.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "roar-rec-1",
+      "file": "keys/roar-rec-1.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "roar-rec-2",
+      "file": "keys/roar-rec-2.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "roar-rec-3",
+      "file": "keys/roar-rec-3.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "heave-1",
+      "file": "keys/heave-1.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "reave-tell-1",
+      "file": "keys/reave-tell-1.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "reave-tell-2",
+      "file": "keys/reave-tell-2.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "reave-tell-3",
+      "file": "keys/reave-tell-3.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "reave-strike-1",
+      "file": "keys/reave-strike-1.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "reave-rec-1",
+      "file": "keys/reave-rec-1.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "reave-rec-2",
+      "file": "keys/reave-rec-2.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "reave-rec-3",
+      "file": "keys/reave-rec-3.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "heave-2",
+      "file": "keys/heave-2.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-4",
+      "file": "edge/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-call-tell-1",
+      "file": "edge/call-tell-1.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "edge-call-tell-2",
+      "file": "edge/call-tell-2.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "edge-call-tell-3",
+      "file": "edge/call-tell-3.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "edge-call-strike-1",
+      "file": "edge/call-strike-1.png",
+      "from": "original/t1_calltell.png"
+    },
+    {
+      "name": "edge-call-rec-1",
+      "file": "edge/call-rec-1.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "edge-call-rec-2",
+      "file": "edge/call-rec-2.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "edge-call-rec-3",
+      "file": "edge/call-rec-3.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "edge-lunge-1",
+      "file": "edge/lunge-1.png",
+      "from": "original/t1_callrec.png"
+    },
+    {
+      "name": "edge-roar-tell-1",
+      "file": "edge/roar-tell-1.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "edge-roar-tell-2",
+      "file": "edge/roar-tell-2.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "edge-roar-tell-3",
+      "file": "edge/roar-tell-3.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "edge-roar-strike-1",
+      "file": "edge/roar-strike-1.png",
+      "from": "original/t1_roartell.png"
+    },
+    {
+      "name": "edge-roar-rec-1",
+      "file": "edge/roar-rec-1.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "edge-roar-rec-2",
+      "file": "edge/roar-rec-2.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "edge-roar-rec-3",
+      "file": "edge/roar-rec-3.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "edge-heave-1",
+      "file": "edge/heave-1.png",
+      "from": "original/t1_roarrec.png"
+    },
+    {
+      "name": "edge-reave-tell-1",
+      "file": "edge/reave-tell-1.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "edge-reave-tell-2",
+      "file": "edge/reave-tell-2.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "edge-reave-tell-3",
+      "file": "edge/reave-tell-3.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "edge-reave-strike-1",
+      "file": "edge/reave-strike-1.png",
+      "from": "original/t1_reavetell.png"
+    },
+    {
+      "name": "edge-reave-rec-1",
+      "file": "edge/reave-rec-1.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "edge-reave-rec-2",
+      "file": "edge/reave-rec-2.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "edge-reave-rec-3",
+      "file": "edge/reave-rec-3.png",
+      "from": "original/t1_reaverec.png"
+    },
+    {
+      "name": "edge-heave-2",
+      "file": "edge/heave-2.png",
+      "from": "original/t1_reaverec.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_skull_banner_warchief",
+      "form": "boss",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "open": [
+          "open-1"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3",
+          "entry-4"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ],
+        "call-tell": [
+          "call-tell-1",
+          "call-tell-2",
+          "call-tell-3"
+        ],
+        "call-strike": [
+          "call-strike-1"
+        ],
+        "call-rec": [
+          "call-rec-1",
+          "call-rec-2",
+          "call-rec-3"
+        ],
+        "lunge": [
+          "lunge-1"
+        ],
+        "roar-tell": [
+          "roar-tell-1",
+          "roar-tell-2",
+          "roar-tell-3"
+        ],
+        "roar-strike": [
+          "roar-strike-1"
+        ],
+        "roar-rec": [
+          "roar-rec-1",
+          "roar-rec-2",
+          "roar-rec-3"
+        ],
+        "heave": [
+          "heave-1",
+          "heave-2"
+        ],
+        "reave-tell": [
+          "reave-tell-1",
+          "reave-tell-2",
+          "reave-tell-3"
+        ],
+        "reave-strike": [
+          "reave-strike-1"
+        ],
+        "reave-rec": [
+          "reave-rec-1",
+          "reave-rec-2",
+          "reave-rec-3"
+        ]
+      }
+    }
+  ]
+}

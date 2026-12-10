@@ -2,16 +2,29 @@
 // settings do what the plan says of them.
 import { SMITE } from '../../../src/world/effects/smite';
 import { describe, expect, it, vi } from 'vitest';
+import { FALCON_HELD_FORM, FALCON_LOOK } from '../../../src/world/effects/falcons';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
 import { settingWord } from '../../../src/data/settings';
 import { KEEP } from '../../../src/world/floors/look';
 import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { KEG_KIND, KEG_LOOKS } from '../../../src/world/effects/kegs';
+import { DEAD_FUSE_KIND, DEAD_FUSE_LOOKS } from '../../../src/world/effects/deadfuse';
+import { GREAT_KIND, GREAT_LOOKS } from '../../../src/world/effects/great';
+import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK } from '../../../src/world/effects/muster';
+import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
+import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
-import { STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
+import { SHUFFLE_DUST_LOOK } from '../../../src/world/effects/ogre';
+import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
+import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
 import { SWING_KIND } from '../../../src/world/effects/swing';
+import { RALLY_LOOK } from '../../../src/world/effects/banner';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { deathBurstTicks } from '../../../src/scenes/level/kinds';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { eliteClipTable, regularClipTable } from '../../../src/world/bodies/plan';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
 import part from '../../../assets-src/fx-steel/part.json';
 
@@ -97,6 +110,54 @@ describe('the death of a body by Steel', () => {
     }
   });
 
+  it('where the scene shows the burst LONGER than the death (the plan\'s Steel fade, `steel_blood_fade_s`, game-plan/ENEMIES-behaviours.md l.63: src/scenes/level/kinds.ts, deathBurstTicks): the dust, the splinters, the flash and the embers are over by the death\'s end, tick for tick as when the burst lived the death alone; the spray flies and parts by the death and fades over the WHOLE life, to nothing at its end (no pool)', () => {
+    const shortest = Math.min(ticksOf(regularClipTable().deathS), ticksOf(eliteClipTable().deathS));
+    const life = deathBurstTicks();
+    expect(life).toBe(ticksOf(settingNumber('steel_blood_fade_s')));
+    expect(life).toBeGreaterThan(shortest);
+    const share = deathFacts().clipShare;
+    expect(share).toBeCloseTo(shortest / life, 12);
+    const SPRAY = ['blood-1', 'blood-2', 'grit'];
+    /** The pieces whose strength the longer life changes: the spray's fading piece, with blood and without. */
+    const FADES = ['blood-2', 'grit'];
+    const SEEN = 1e-9;
+    const pieceOf = (x: Laid): string => x.frame.slice(PART.length + 1);
+    let cases = 0;
+    for (const s of [on, off]) for (const form of ['regular', 'elite', 'giant']) for (const id of [LIT, DARK]) {
+      const turned = steelDeath(every, s, paintedForL(), deathFacts()), was = steelDeath(every, s, paintedForL(), { ...deathFacts(), clipShare: 1 });
+      const fading: number[] = [];
+      for (let n = 0; n <= life; n++) {
+        const got = sink(); turned(item({ id, form, t: n / life }), got.sink);
+        const shown = got.laid.filter((x) => x.alpha > SEEN);
+        const strength = Math.max(0, ...shown.filter((x) => FADES.includes(pieceOf(x))).map((x) => x.alpha));
+        fading.push(strength);
+        if (n >= shortest) { expect(shown.filter((x) => !SPRAY.includes(pieceOf(x))).map(pieceOf), `${form} ${id} tick ${n}`).toEqual([]); continue; }
+        const want = sink(); was(item({ id, form, t: n / shortest }), want.sink);
+        const before = want.laid.filter((x) => x.alpha > SEEN || FADES.includes(pieceOf(x)));
+        const now = got.laid.filter((x) => x.alpha > SEEN || FADES.includes(pieceOf(x)));
+        expect(now.map(pieceOf), `${form} ${id} tick ${n}`).toEqual(before.map(pieceOf));
+        now.forEach((x, k) => {
+          const w = before[k]!;
+          for (const key of ['x', 'y', 'sx', 'sy', 'rot'] as const) expect(x[key], `${form} ${id} tick ${n} ${pieceOf(x)} ${key}`).toBeCloseTo(w[key], 9);
+          expect(x.add).toBe(w.add);
+          if (FADES.includes(pieceOf(x))) expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeGreaterThanOrEqual(w.alpha - SEEN);
+          else expect(x.alpha, `${form} ${id} tick ${n} ${pieceOf(x)}`).toBeCloseTo(w.alpha, 9);
+        });
+        cases++;
+      }
+      const end = sink(); turned(item({ id, form, t: 1 }), end.sink);
+      expect(end.laid).toEqual([]);
+      // a giant's, a lord's and a part's death lays no spray here (theirs comes at the end of their own death)
+      if (form === 'giant') { expect(Math.max(...fading)).toBe(0); continue; }
+      // the spray is still seen at the death's end and on the last tick before the life's end, and from the death's end on it only thins
+      expect(fading[shortest]!, `${form} ${id}`).toBeGreaterThan(0);
+      expect(fading[life - 1]!, `${form} ${id}`).toBeGreaterThan(0);
+      for (let n = shortest + 1; n <= life; n++) expect(fading[n]!, `${form} ${id} tick ${n}`).toBeLessThan(fading[n - 1]!);
+      expect(fading[life]).toBe(0);
+    }
+    expect(cases).toBeGreaterThan(0);
+  });
+
   it('the flash ends early and the spray fades from the share the look names', () => {
     const late = sink();
     death(on)(item({ t: LOOK.flashEnds + 0.01 }), late.sink);
@@ -168,7 +229,9 @@ describe('the sparks', () => {
 });
 
 describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
-  const death = steelDeath(every, on, paintedForL(), deathFacts());
+  // the shares of this block are shares of the DEATH (clipShare 1: the burst lives the death alone); what the longer life the scene
+  // shows since Dec 7, 2026 does to them is held in the block above, tick for tick
+  const death = steelDeath(every, on, paintedForL(), { ...deathFacts(), clipShare: 1 });
   const TURN = Math.PI * 2;
   /** The spray thrown the blow's way: the last piece of blood laid (whole at first, flown apart after). */
   const main = (l: Laid[]): Laid => l.filter((x) => /blood-[12]$/.test(x.frame)).at(-1)!;
@@ -408,20 +471,44 @@ describe('installEffects', () => {
     expect(lines.slice(0, DEATH_AND_HIT_LINES)).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`, `${PACK}|spark|${SMITE}|${ANY}`]);
     // then the weapons' lines on the kind `shape` (weapons.test.ts)
     expect(n).toBe(lines.length);
-    const rings = RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`);
-    // the marks of a body, then the one line of a regular's swing, last (status.test.ts, swing.test.ts)
+    // RESTATED Dec 6, 2026 for the Rune Stones' bounce (stone-bounce.test.ts): one line more on the kind `ring` after the field's small lights
+    // RESTATED Dec 7, 2026 for the Ogre's shuffle dust (shuffle-dust.test.ts): one line more on the kind `ring` after the bounce's
+    const rings = [...RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`), `${PACK}|ring|${STONE_BOUNCE_LOOK}|${ANY}`, `${PACK}|ring|${SHUFFLE_DUST_LOOK}|${ANY}`];
+    // the marks of a body, then the one line of a regular's swing (status.test.ts, swing.test.ts)
     const marks = STATUS_LOOKS.map((look) => `${PACK}|${STATUS_KIND}|${look}|${ANY}`);
     const swing = `${PACK}|${SWING_KIND}|${ANY}|${ANY}`;
-    const tail = rings.length + marks.length + 1;
+    // and after the swing the one line of the War Banner's outline (banner.test.ts), the last of all
+    const outline = `${PACK}|warning|${RALLY_LOOK}|${ANY}`;
+    // and after it the one line of the pennant of a body the Rally stands on (pennant.test.ts), the last of all
+    const pennant = `${PACK}|${STATUS_KIND}|${RALLIED_LOOK}|${ANY}`;
+    // and after it the one line of an enemy's shot in flight (shots.test.ts), the last of all
+    const shot = `${PACK}|shot|${ANY}|${ANY}`;
+    // and between the lights and the marks the Powder-Badger's four kegs on the kind `burst`, a line a look (kegs.test.ts)
+    // then the two stray looks on the same kind (strays.test.ts); they are counted with the kegs here: one run of lines on `burst`
+    // and between the kegs and the strays the Dead Fuse's two looks on the same kind (deadfuse.test.ts)
+    // RESTATED Dec 7, 2026 for the Badger's hoof-dust (hoof-dust.test.ts; the lead's order of 11:53 AM MT): one line on the kind `ring` after his kegs' four, counted with this run
+    const kegs = [...KEG_LOOKS.map((look) => `${PACK}|${KEG_KIND}|${look}|${ANY}`), `${PACK}|ring|${HOOF_DUST_LOOK}|${ANY}`, ...DEAD_FUSE_LOOKS.map((look) => `${PACK}|${DEAD_FUSE_KIND}|${look}|${ANY}`), ...STRAY_LOOKS.map((look) => `${PACK}|${STRAY_KIND}|${look}|${ANY}`), ...GREAT_LOOKS.map((look) => `${PACK}|${GREAT_KIND}|${look}|${ANY}`),
+      // RESTATED Dec 6, 2026 for the Muster Line's pale band (muster.test.ts; the lead's ruling of 4:51 PM MT): one line more at the end of the run on `burst`, in the form `live` alone
+      `${PACK}|${MUSTER_BAND_KIND}|${MUSTER_BAND_LOOK}|${MUSTER_BAND_FORM}`];
+    const tail = rings.length + kegs.length + marks.length + 1 + 1 + 1 + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
-    expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
+    // every weapon's line in every form; and, RESTATED Dec 9, 2026 for the Storm Falcons (the lead's ruling of 9:05 AM MT, row O2275: they have left the list of looks that wait),
+    // one line more for a form that has a painter of its own, laid straight after its look's: the Eagles' (falcons.test.ts)
+    expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`))).toBe(true);
+    const own = weapons.filter((l) => !l.endsWith(`|${ANY}`));
+    expect(own).toEqual([`${PACK}|shape|${FALCON_LOOK}|${FALCON_HELD_FORM}`]);
+    expect(weapons[weapons.indexOf(own[0]!) - 1]).toBe(`${PACK}|shape|${FALCON_LOOK}|${ANY}`);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
-    // then the field's small lights, the marks of a body, and last the swing
-    expect(lines.slice(-tail, -marks.length - 1)).toEqual(rings);
-    expect(lines.slice(-marks.length - 1, -1)).toEqual(marks);
-    expect(lines.at(-1)).toBe(swing);
+    // then the field's small lights, the marks of a body, the swing, the Banner's outline, its pennant, and last the shot
+    expect(lines.slice(-tail, -kegs.length - marks.length - 4)).toEqual(rings);
+    expect(lines.slice(-kegs.length - marks.length - 4, -marks.length - 4)).toEqual(kegs);
+    expect(lines.slice(-marks.length - 4, -4)).toEqual(marks);
+    expect(lines.at(-4)).toBe(swing);
+    expect(lines.at(-3)).toBe(outline);
+    expect(lines.at(-2)).toBe(pennant);
+    expect(lines.at(-1)).toBe(shot);
     expect(installEffects()).toBe(n);
     expect(installEffects()).toBe(n);
     // under Node no pack is entered: the scene keeps its stand-ins

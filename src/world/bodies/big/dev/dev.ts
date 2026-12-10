@@ -4,35 +4,68 @@
 // is what the built site does not do yet on this branch: it names the painted bodies (`installBodies()`, which
 // names the big ones after the regulars, and `installBig()`, the pack's own door) and enters the packs made of
 // assets-src/ under out/work/. The page reads no clock. On `window.bigDev`:
-//   load(base)    the painters named, the packs entered;
+//   load(base, more, standing)  the painters named, the packs entered: the bodies' own and the further ones named
+//                 (`more`); told which packs stand in `base` (`standing`, dev/standing.mjs), a body's pack that does
+//                 not stand is named (`absent`) and not entered, and `pick` refuses a body of such a pack by name;
 //   says(mode)    who tells the giant its moment: 'item' (the scene's item alone, as the built site has it
 //                 today: entry, walk, rest, opening, flinch, death), 'rules' (the page hands the painter the
 //                 fight's own state of the rules, state.boss.own: its phase, the tick it ends, its attack and
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
-//                 (the line is taken out: the scene's stand-in shows);
+//                 (the line is taken out: the scene's stand-in shows). Under 'rules' a boss's PART (the
+//                 Warchief's standard) is handed the words asked for it too (kit/REQUESTS.md, the row the lead
+//                 took on Dec 5, 2026, 10:55 PM MT; `partFromRules`): how it stands, from the role's bag, and,
+//                 once its boss is dead, the tick he died, drawn by the page at the part's last place, since the
+//                 scene lists a dead boss's part no more. NO RULES AND NO SCENE SAY THOSE WORDS YET: a picture
+//                 made so shows the painter, and is no claim of what the game shows at play;
+//   where()       the rules' tick, the view, and the words the page last handed a boss's part: answered after a
+//                 fight has ended too, when fight() says null;
+//   wall(on)      under 'rules', a LYING part is handed two words more, that no rules and no scene write on this
+//                 tree (`walled`): `fall`, the side away from the rider, and `room`, how far the ring's wall
+//                 stands on that side. A picture made so shows the painter at the wall (../standard.ts,
+//                 standardRestTurn), and is no claim of what the game shows at play;
 //   fight()       what the rules say of the fight now;
-//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
+//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
+//                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
-//   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
-//                 word of `flashing` the sink carried;
+//   wind(card, stronger)  the moments of the Crank Wind's window for a strip: one a tick the window has run, from
+//                 the first tick of the named card's recovery on into the rest, each with the count the rules would
+//                 say on that tick (`spin`) and, where asked, the stronger form's picture. A strip of them shows the
+//                 PAINTER and what the body lays over its own item (the glint), with no rules and no scene: no claim
+//                 of what the game shows at play;
+//   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick), the
+//                 word of `flashing` the sink carried, and under `rules` the key its code named for it (`key`,
+//                 and `over`, the rider's key of a body of two layers) with the word and the speed it was told
+//                 (`word`, `speed`: the moment's own, as the body's code read them);
 //   flashing(w)   the player's `flashing` set as the settings screen sets it;
+//   calm()        whether Reduce Motion is on in the game as it stands, and the word of `flashing` the last sink carried;
 //   statuses()    what the rules say of the shown body's statuses now (stunned, the statuses it shows, its health).
 //   beside(list)  further big bodies drawn beside the shown one, each by its own painter through the scene's own
 //                 sink, at the place of the shown body's item moved by `dx`, `dy` (L), in the state named: a
 //                 picture of bodies the rules do not place there (a land's giants seen together). No rule reads it.
+//                 A look no code of the big bodies names (a FIRST LOOK, packed as a part of one frame into a
+//                 further pack) is drawn by the painter the game's own door stands for it (`lookFor`), state `look`.
+//   besideEnter() the bodies beside brought into the picture memory: the door loads of a pack only the groups the
+//                 level's bodies lie in, so a body beside that the level played never shows was drawn as nothing.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Sprite } from 'pixi.js';
+import { Application, ColorMatrixFilter, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
 import type { AppGame } from '../../../../app/game';
 import { installGameInterface } from '../../../../capture/game-interface';
 import type { GameCalls } from '../../../../capture/game-interface';
-import type { WorldItem, WorldSink } from '../../../../contracts/world';
-import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/world';
+import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, installBig, ogreBody } from '../index';
-import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
+import { levelLooks } from '../../../../scenes/level/level-looks';
+import { packsToEnter } from './packs';
+import { LINES as BODIES, elitePoseAt, BADGER_PART, badgerBody, FOX_PART, foxBody, CAPTAIN_PART, GIANT_ACOLYTE_PART, GIANT_BOAR_PART, GIANT_DRAUGR_PART, GIANT_DROWNED_PART, GIANT_GLOAM_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_KNIGHT_PART, GIANT_LANCER_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_REDCAP_PART, GIANT_SKITTERER_PART, GIANT_STALKER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WHEEL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, QUARRELMASTER_PART, WARCHIEF_PART, attackOf, bigMomentOf, bigPoseAt, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, layeredPainter, ogreBody, quarrelmasterBody, warchiefBody, warchiefPainter, standardBody, STANDARD_PART } from '../index';
+import type { BigBody, BigMoment, EliteBody, EliteMoment, LayeredBody } from '../index';
 import { partKeys } from '../plan';
+import { proseNumber } from '../../../../data/views';
+import { RING_WALL } from '../../../floors/look';
+import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
+import { crankWindTicks } from '../../../effects/crank';
+import { STRONGER_PICTURE } from '../big';
 import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -40,11 +73,30 @@ const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
-const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART)];
+const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
+  giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
+  giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
+  giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART),
+  giantBody(GIANT_DRAUGR_PART), flankerGiantBody(GIANT_STALKER_PART), chargerGiantBody(GIANT_RAM_PART),
+  quarrelmasterBody(QUARRELMASTER_PART), badgerBody(BADGER_PART), warchiefBody(WARCHIEF_PART), foxBody(FOX_PART),
+  giantBody(GIANT_REDCAP_PART), flankerGiantBody(GIANT_GLOAM_PART), heavyGiantBody(GIANT_KNIGHT_PART),
+  giantBody(GIANT_ACOLYTE_PART), flankerGiantBody(GIANT_WHEEL_PART), chargerGiantBody(GIANT_LANCER_PART)];
+/** A body in layers (../layered.ts): its painter is the layers' own, and its item needs the aim. */
+const layered = (b: BigBody): b is LayeredBody => 'layers' in b;
+/** A body in layers less what it lays over its own item (LayeredBody.over). */
+function bareOf(b: LayeredBody): LayeredBody {
+  const c: { over?: unknown } = { ...b };
+  delete c.over;
+  return c as LayeredBody;
+}
+/** The painter of a big body: the layers' own where the body stands in layers. */
+const painterOf = (b: BigBody, moment: (item: WorldItem) => BigMoment): WorldPainter => (layered(b) ? layeredPainter(b, frameInfo, moment) : b.part === WARCHIEF_PART ? warchiefPainter(b, standardBody(STANDARD_PART), frameInfo, moment) : bigPainter(b, frameInfo, moment));
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
+/** The bodies' packs that do not stand in the folder the page was given (`load`): none until it is told. */
+let ABSENT: string[] = [];
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
-const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART)];
+const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART), houndmasterBody(HOUNDMASTER_PART)];
 let ELITE: EliteBody | null = null;
 
 /** What the page says of the body it shows. */
@@ -70,6 +122,8 @@ function info(): Record<string, unknown> {
 function pick(look: string): Record<string, unknown> {
   const body = ALL.find((b) => b.id === look), elite = ELITES.find((b) => b.id === look);
   if (!body && !elite) throw new Error(`The page holds no big body "${look}"`);
+  const line = BODIES.find((b) => b.look === look);
+  if (line && ABSENT.includes(line.pack)) throw new Error(`The pack "${line.pack}" of "${look}" does not stand in the folder the page was given: it has no painted look here`);
   says('item');
   if (body) GIANT = body;
   ELITE = elite ?? null;
@@ -77,29 +131,88 @@ function pick(look: string): Record<string, unknown> {
   return info();
 }
 
-async function load(base: string): Promise<{ named: number; big: number; entered: string[] }> {
+async function load(base: string, more: readonly string[] = [], standing?: readonly string[]): Promise<{ named: number; big: number; entered: string[]; absent: string[] }> {
   await game.ready;
   const named = installBodies();
   const big = installBig();
-  const packs = ['common', ...new Set(BODIES.map((b) => b.pack))];
-  for (const name of packs) await enter(name, base);
-  return { named, big, entered: packs.filter((n) => entered(n)) };
+  // told which packs stand in `base`, the bodies' packs that do not are named and not entered (dev/packs.ts)
+  const packs = packsToEnter(BODIES, more, standing);
+  ABSENT = [...packs.absent];
+  for (const name of packs.enter) await enter(name, base);
+  return { named, big, entered: packs.enter.filter((n) => entered(n)), absent: [...packs.absent] };
 }
 
+/** The frame's phase while a role fights (the probe of Dec 5, 2026 on LA1.4: `fight role` from the entry's end on). */
+const ROLE_PHASE = 'role';
 /** The fight's own state of the rules, as plain data. */
 function own(): { enemyId: number; stage: string; phase: string; until: number; attack: string; loop: number; step: number; rose: boolean } | null {
   const fight = calls.gameState()?.boss ?? null;
   if (fight === null) return null;
   const o = fight.own as { phase?: string; until?: number; attack?: string; loop?: number; step?: number; rose?: boolean };
+  // A fight of a role (src/sim/boss/role.ts: the frame's phase is then this one word and the role's bag lies under
+  // its own key): said in the words the scene's item carries, the fight's pose (B11) and the body's own act (E15).
+  if (o.phase === ROLE_PHASE) {
+    const act = calls.gameState()?.enemies.find((x) => x.id === fight.enemyId)?.act;
+    return { enemyId: fight.enemyId, stage: fight.stage, phase: fight.pose ?? '', until: act?.until ?? 0, attack: act?.card ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: false };
+  }
   return { enemyId: fight.enemyId, stage: fight.stage, phase: o.phase ?? '', until: o.until ?? 0, attack: o.attack ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: o.rose === true };
 }
 
-/** The moment of the fight's body as the rules say it: what the scene's item is asked to carry. */
-function fromRules(item: WorldItem): BigMoment {
-  const at = bigMomentOf(item, FLAG.open), f = own();
-  if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
-  return { ...at, state: f.phase, until: f.until, card: f.attack === '' ? undefined : f.attack, first: f.loop === 0 && !f.rose };
+/**
+ * Whether the page hands the painter the hold's word (the item's bit of a stun). `hold(false)`: a held body is
+ * drawn as before the ruling of Dec 6, 2026, 7:48 AM MT ("A HELD GIANT HOLDS HIS KEY"), for a sheet of before
+ * beside after. The game's own painter always reads the bit.
+ */
+let HOLD = true;
+function hold(on: boolean): boolean {
+  HOLD = on;
+  return HOLD;
 }
+
+/**
+ * The moment of the fight's body as the rules say it. The scene's item carries its state, the tick it ends, its
+ * card and the tick it began: where the item says a word, that word is handed on as the game's own painter reads
+ * it; the fight's own bag says a word only where the item says none. MEASURED before this (Dec 6, 2026, the
+ * Ogre's keys record against dev/flinch-count.mjs): the page handed the bag's `earned` where the scene's item
+ * says `wrongFoot`, and 108 steps of that state showed another key on the page than in the game. `first` (the
+ * first loop's longer tell) is said only where the item says no first tick of its state: the scene says none,
+ * "the painter's to reckon" (src/contracts/world.ts).
+ */
+function fromRules(item: WorldItem): BigMoment {
+  const said = bigMomentOf(item, FLAG.open, FLAG.stunned), at = HOLD ? said : { ...said, held: false }, f = own();
+  // a layered body reads the scene's own item (state, since, until, card): the page adds the aim alone (aimFromRules)
+  if (layered(GIANT)) return at;
+  if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
+  return { ...at, state: at.state ?? f.phase, until: at.until ?? f.until, card: at.card ?? (f.attack === '' ? undefined : f.attack), first: at.stateSince === undefined && f.loop === 0 && !f.rose };
+}
+
+/**
+ * The aim of the fight's body as the rules say it, in the words the scene's item is to carry (the scene's builder,
+ * Dec 5, 2026, 4:19 AM MT, agent/scene-t47: `angle` of an enemy = atan2(act.dir.y, act.dir.x), 0 to the right,
+ * clockwise with y down, not mirrored by `facing`; 0 where there is no aim). The tree's scene writes none yet.
+ */
+function aimFromRules(item: WorldItem): WorldItem {
+  const e = calls.gameState()?.enemies.find((x) => x.id === item.id);
+  const d = e?.act?.dir;
+  return d && (d.x !== 0 || d.y !== 0) ? { ...item, angle: Math.atan2(d.y, d.x) } : item;
+}
+
+/**
+ * The count of the Quarrelmaster's Crank Wind as the rules say it, in the word the scene's item is to carry (the
+ * lead's ruling of Dec 7, 2026, 6:56 AM MT; the contract builder's name of 7:00 AM MT, `spin`): the ticks the
+ * rules still count, `crankWindOwn(fight).left`, on every tick `crankSpins(fight)` is true, absent otherwise
+ * (src/sim/boss/marksman-la1.ts, read and never written). THE TREE'S SCENE TELLS NONE YET: a picture made so
+ * shows the painter with the rules' count, and is no claim of what the game shows at play. Where the item
+ * already says a count the scene's own word stands.
+ */
+function spinFromRules(item: WorldItem): WorldItem {
+  const fight = calls.gameState()?.boss ?? null;
+  if ((item as { spin?: unknown }).spin !== undefined || fight === null || fight.enemyId !== item.id || fight.own[CRANK_WIND_KEY] === undefined || !crankSpins(fight)) return item;
+  SPUN = crankWindOwn(fight).left;
+  return { ...item, spin: SPUN } as WorldItem;
+}
+/** The count the page last handed (`spinFromRules`), for painted(); null on an item it handed none. */
+let SPUN: number | null = null;
 
 /**
  * The rules' own word of an elite's attack (src/sim/enemies/elites/play.ts, the hand's bag `ai.elite`): its
@@ -116,7 +229,8 @@ function aiOf(id: number): { st: string; until: number; card: number } | null {
 
 /** The moment of an elite as the rules say it: what the scene's item is asked to carry (R19). */
 function eliteFromRules(item: WorldItem): EliteMoment {
-  const at = eliteMomentOf(item), ai = aiOf(item.id);
+  // (`hold(false)`: no word of a hold, an elite as he was drawn before he stood held, for a sheet of before beside after)
+  const said = eliteMomentOf(item), at = HOLD ? said : { ...said, held: false }, ai = aiOf(item.id);
   if (ai === null || item.deadAt !== undefined) return at;
   return { ...at, state: ai.st, until: ai.until, card: ai.card < 0 ? undefined : ai.card };
 }
@@ -148,35 +262,182 @@ function elite(): Record<string, unknown> | null {
  * own painter through the sink the scene hands the shown body's painter, so at the game's size and on the game's
  * floor; the rules place none of them, and they face as the shown body faces.
  */
-interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string }
-let BESIDE: readonly { body: BigBody; dx: number; dy: number; state: string }[] = [];
+// A named elite beside (the Houndmaster, whom the rules place in no level a committed replay rides): `state` is
+// `rest` (he stands), `move` (he runs) or a state of a card (`tell`, `strike`, `recover`) with the card's place
+// among his cards and how far through the clip he is held (a share from 0 to 1): the moment is handed to his
+// own painter in the words the scene's item carries (R19), held at that share while the level plays on.
+/** The form a first look is packed under: the giants' own (`form` of their lines). */
+const PLAIN_FORM = 'giant';
+interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string; readonly card?: number; readonly share?: number }
+let BESIDE: readonly { body?: BigBody; elite?: EliteBody; plain?: WorldPainter; id: string; dx: number; dy: number; state: string; card: number; share: number }[] = [];
 function beside(list: readonly Beside[]): string[] {
   BESIDE = list.map((b) => {
-    const body = ALL.find((x) => x.id === b.look);
-    if (!body) throw new Error(`The page holds no big body "${b.look}"`);
-    return { body, dx: b.dx, dy: b.dy, state: b.state };
+    const body = ALL.find((x) => x.id === b.look), elite = ELITES.find((x) => x.id === b.look);
+    // a look no code names: the painter the door stands for a packed look of a pack entered (a first look, one frame)
+    const plain = !body && !elite ? lookFor('enemy', b.look, PLAIN_FORM) : null;
+    if (!body && !elite && !plain) throw new Error(`The page holds no big body "${b.look}" and no pack entered holds that look`);
+    return { ...(body ? { body } : {}), ...(elite && !body ? { elite } : {}), ...(plain ? { plain } : {}), id: b.look, dx: b.dx, dy: b.dy, state: b.state, card: b.card ?? 0, share: b.share ?? 0 };
   });
-  return BESIDE.map((b) => b.body.id);
+  return BESIDE.map((b) => `${b.id} ${b.plain ? 'the pack\'s plain look' : b.state}${b.elite ? ` card ${b.card} at ${b.share}` : ''}`);
+}
+
+/**
+ * The bodies drawn beside, brought into the picture memory. The door loads of a pack only the groups a level's
+ * bodies lie in (src/world/sheets/levels.ts, groupsOf; src/world/index.ts, `bring`), so a body the level played
+ * never shows was drawn as nothing beside the shown one (SEEN Dec 6, 2026: the Siege-Breaker Ogre and the
+ * Powder-Badger beside the Warchief on LA1.6, with a pack that holds both). The page asks the door for the level
+ * again with the scene's own list (src/scenes/level/level-looks.ts) and the bodies beside after it: by the door's
+ * rule the list takes nothing away, so nothing the level shows departs. Answers what it asked for. The page's own:
+ * no rule and no scene reads it; a body of a pack that is not entered is passed by (`pick` names such a pack).
+ */
+async function besideEnter(): Promise<string[]> {
+  const level = calls.gameState()?.meta.start.level;
+  if (!level) throw new Error('No run stands: a replay is loaded before the bodies beside are brought');
+  const lines = BESIDE.flatMap((b) => BODIES.filter((l) => l.look === b.id && entered(l.pack)));
+  const shown = [...levelLooks(level), ...lines.map((l) => ({ look: l.look, form: l.form }))];
+  for (const pack of new Set(lines.map((l) => l.pack))) await enter(pack, undefined, false, level, shown);
+  return lines.map((l) => `${l.look} (${l.form}) of ${l.pack}`);
+}
+
+/** The moment of an elite drawn beside: its state held at a share of its clip, counted from the sink's own tick. */
+function besideMoment(elite: EliteBody, b: { state: string; card: number; share: number }, id: number, now: number): EliteMoment {
+  const a = elite.clips.attacks[b.card];
+  const clip = !a ? undefined : b.state === 'tell' ? a.tell : b.state === 'strike' ? a.strike : b.state === 'recover' ? a.recovery : undefined;
+  if (clip) return { id, state: b.state, until: now + clip.ticks * (1 - b.share), card: b.card };
+  return b.state === 'move' ? { id } : { id, speed: 0 };
+}
+
+/** The bag of the role that keeps a standard (src/sim/boss/warlord.ts, WarlordOwn), and the words of an item whose standard lies or is held up. */
+const STANDARD_BAG = 'warlord';
+const LIES = 'lie' as const;
+const HELD = 'held' as const;
+/** The word the page last handed a part's item. */
+type Stand = NonNullable<WorldItem['stand']>;
+const standOf = (item: WorldItem): Stand | undefined => item.stand;
+/** The page's own memory of a boss's part under `rules`: the tick it first saw the standard lie, and the last item it handed the part's painter. */
+let LAY: number | null = null;
+let PART: { item: WorldItem; painter: WorldPainter } | null = null;
+
+/**
+ * The words of a boss's part as the rules say them, in the word its item is to carry (the contract's `stand`:
+ * src/contracts/world.ts, WorldItem.stand): `how` 'lie' from the tick the standard topples (the bag's `toppled`) with `since`, and
+ * `until`, the tick it stands again, once the raising has begun (the bag's phase `raise` and the tick it ends);
+ * `how` 'held' while he holds it up (the bag's `planted` false); else no word. The tick it fell is the page's
+ * memory: the first tick the page drew it lying; of the tick he took it up the page keeps none and says this one.
+ */
+function partFromRules(item: WorldItem): WorldItem {
+  // The game's own word first: since T51 the rules write how a part stands and the scene's item carries it
+  // (src/sim/boss/warlord.ts, sayStand; src/scenes/level/bodies.ts), so the item is handed as it stands and
+  // the page's own reading of the bag, below, is for an item that carries none (a ride of an older tree).
+  if (item.stand !== undefined) return item;
+  const state = calls.gameState();
+  const bag = (state?.boss?.own as Record<string, unknown> | undefined)?.[STANDARD_BAG] as { toppled?: boolean; planted?: boolean; phase?: string; until?: number } | undefined;
+  if (!state || !bag) return item;
+  const worded = (stand: Stand): WorldItem => ({ ...item, stand });
+  if (bag.toppled !== true) { LAY = null; return bag.planted === false ? worded({ how: HELD, since: state.clock.tick }) : item; }
+  LAY ??= state.clock.tick;
+  return worded({ how: LIES, since: LAY, ...(bag.phase === 'raise' && typeof bag.until === 'number' ? { until: bag.until } : {}) });
+}
+
+/**
+ * THE WALL'S WORDS, handed by the page where `wall(true)` asked them: on a part that lies, `fall` and `room` of
+ * its `stand` (../standard.ts, standardFallSide and standardRoom), where the item carries neither.
+ *  - `fall`: the side AWAY FROM THE RIDER as he stood on the first tick the page drew the part lying since that
+ *    `since` (the card, game-plan/boss-cards/LA1-borderland-keep.md l.151). THE PAGE'S OWN RULE, not the
+ *    rules': on this tree no rules write the word; the rules that do (the floor reader's line of Dec 6, 2026,
+ *    5:38 PM MT) name that side only where the other would lay the pole over him.
+ *  - `room`: from the item's place to the foot line of the wall's stakes on that side, on the item's own line
+ *    across the screen, by the rules' ring: its radius and the share of the band the stakes' feet stand at
+ *    (src/world/floors/ring-wall.ts, `foot`; the lead's ruling of Dec 6, 2026, 6:36 PM MT: "measured by the
+ *    scene at the foot line of the stakes").
+ */
+let WALL = false;
+let FELL: { since: number; fall: 1 | -1 } | null = null;
+function wall(on: boolean): boolean {
+  WALL = on;
+  FELL = null;
+  return WALL;
+}
+type WallWords = Stand & { fall?: 1 | -1; room?: number };
+function walled(item: WorldItem): WorldItem {
+  const stand = item.stand as WallWords | undefined;
+  if (stand?.how !== LIES) { FELL = null; return item; }
+  if (!WALL || stand.fall !== undefined || stand.room !== undefined) return item;
+  const state = calls.gameState(), ring = state?.boss?.ring;
+  if (!state || !ring) return item;
+  if (FELL === null || FELL.since !== stand.since) FELL = { since: stand.since, fall: state.rider.pos.x > item.x ? -1 : 1 };
+  const foot = ring.r + proseNumber('boss_arena_band_L') * RING_WALL.footInBand;
+  const dy = item.y - ring.y, half = Math.sqrt(Math.max(0, foot * foot - dy * dy));
+  const room = Math.max(0, FELL.fall * (ring.x + FELL.fall * half - item.x));
+  return { ...item, stand: { ...stand, fall: FELL.fall, room } as Stand };
+}
+
+/** The rules' tick, the view, and the words the page last handed a boss's part (null where it handed none): answered after a fight has ended too. */
+function where(): { tick: number; view: { x: number; y: number; w: number; h: number }; part: { state: string | null; stateSince: number | null; until: number | null; deadAt: number | null; fall: number | null; room: number | null } | null } | null {
+  const state = calls.gameState();
+  if (!state) return null;
+  const v = state.view;
+  return {
+    tick: state.clock.tick, view: { x: v.x, y: v.y, w: v.w, h: v.h },
+    part: PART ? { state: standOf(PART.item)?.how ?? null, stateSince: standOf(PART.item)?.since ?? null, until: standOf(PART.item)?.until ?? null, deadAt: PART.item.deadAt ?? null, fall: (standOf(PART.item) as WallWords | undefined)?.fall ?? null, room: (standOf(PART.item) as WallWords | undefined)?.room ?? null } : null,
+  };
 }
 
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
+  // The shown body's PARTS (a line of its look under another form: the Warchief's standard): each by its own
+  // painter whenever the body has one, and off with it. A part's line waits for its pack as its body's does
+  // (../index.ts, WAITING), so the game's own installBig does not name it here.
+  LAY = null;
+  PART = null;
+  for (const part of BODIES.filter((l) => l.look === LINE.look && l.form !== LINE.form)) {
+    if (mode === 'off') { unregister('enemy', part.look, part.form); continue; }
+    const own = part.painter(frameInfo);
+    // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
+    paint(part.pack, 'enemy', part.look, part.form, mode !== 'rules' ? own : (item, sink) => {
+      // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
+      PART = { item: { ...walled(partFromRules(item)) }, painter: own };
+      own(PART.item, sink);
+    });
+  }
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
-  const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : bigPainter(GIANT, frameInfo, fromRules);
+  const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : painterOf(GIANT, fromRules);
+  /** Under `rules` a layered body's item carries the rules' aim; under `item` it is the scene's own, as it stands. */
+  const aimed = mode === 'rules' && !ELITE && layered(GIANT);
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
     asked += 1;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
-    painter(item, sink);
+    SPUN = null;
+    const handed = aimed ? spinFromRules(aimFromRules(item)) : item;
+    // the key the body's own code names for the item its painter is handed now (BigBody.poseAt, or bigPoseAt where it has none: the call the painter itself makes)
+    const told = mode !== 'rules' || ELITE ? null : fromRules(handed);
+    const named: { frame: string; over?: { frame: string } | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
+    // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
+    const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN };
+    painter(handed, sink);
+    // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
+    if (mode === 'rules' && item.deadAt !== undefined && PART) {
+      PART = { ...PART, item: { ...PART.item, deadAt: item.deadAt } };
+      PART.painter(PART.item, sink);
+    }
     BESIDE.forEach((b, k) => {
-      const form = BODIES.find((l) => l.look === b.body.id)?.form ?? item.form;
-      bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.body.id, form, size: b.body.radiusL, flags: 0, hitAt: undefined, deadAt: undefined }, sink);
+      const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
+      const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
+      if (b.body) painterOf(b.body, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
+      else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
+      else if (b.plain) b.plain({ ...own, form: PLAIN_FORM }, sink);
     });
   });
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null } | null = null;
 const painted = (): typeof last => last;
+
+/** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
+function calm(): { reduceMotion: boolean; flashing: string | null } {
+  return { reduceMotion: game.reduceMotion(), flashing: last?.flashing ?? null };
+}
 
 /** The player's `flashing` set as the settings screen sets it (src/app/game.ts, setFlashing); answers the words there are. No rule reads it. */
 function flashing(word: string): string[] {
@@ -225,8 +486,40 @@ export interface StripMoment {
   at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string;
   /** The item carries the bit of a veteran (the contract's FLAG.veteran, R46): a named elite then wears the veteran ring. */
   veteran?: boolean;
+  /** The item's `angle` (a layered body's aim, in the scene's words: 0 to the right, clockwise, not mirrored); none: 0. */
+  angle?: number;
   /** The sink says a window this many device px wide and the length of one device pixel of the strip (R11, R47), as the scene's sink does; none: the sink says neither, as before. */
   widthPx?: number;
+  /** A body in layers is drawn WITHOUT what it lays over its own item (LayeredBody.over: the Quarrelmaster's crank glint): the same picture less that, for a measure. */
+  bare?: boolean;
+}
+
+/**
+ * The Crank Wind's window as a strip's moments (the Quarrelmaster; game-plan/boss-cards/LA1-borderland-keep.md l.65:
+ * "after every Fan Volley the crank handle spins by itself ... for `quarrel.crank_wind_s`"): one moment a tick the
+ * window has run, from the first tick of the named card's recovery (the rules begin the window there,
+ * src/sim/boss/marksman-la1.ts) through that recovery and on into the rest, as the window runs on. Each says the
+ * count the rules would say on that tick (`spin`: the window's ticks, read of the data by the effects' own reader,
+ * less the ticks run) and, where the stronger form is asked, the contract's picture of it (../big.ts, STRONGER_PICTURE). The window's length, the
+ * recovery's and the rest's are the body's and the data's; nothing here is typed.
+ */
+function wind(card: string, stronger = false): StripMoment[] {
+  const a = GIANT.clips.attacks.find((x) => x.names.includes(card));
+  if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
+  /** A tick far from 0, the page's own (as `moments`). */
+  const base = 100000, whole = crankWindTicks(), out: StripMoment[] = [];
+  for (let s = 0; s < whole; s++) {
+    const inRecovery = s < a.recovery.ticks;
+    out.push({
+      at: {
+        ...(inRecovery ? { state: 'recovery', until: base + a.recovery.ticks, card: a.names[0], stateSince: base } : { state: 'rest', until: base + Math.max(whole, a.recovery.ticks + 1), stateSince: base + a.recovery.ticks }),
+        spin: whole - s,
+        ...(stronger ? { picture: STRONGER_PICTURE } : {}),
+      },
+      now: base + s, label: `wind ${s}`,
+    });
+  }
+  return out;
 }
 
 /** Every key of a named elite at the middle of its time, clip by clip. */
@@ -280,7 +573,7 @@ function moments(): StripMoment[] {
  * Draw the moments in rows of `perRow` at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's
  * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
  */
-async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number }> {
+async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number; cells: string[][]; places: number[][][] }> {
   // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
@@ -303,13 +596,17 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   app.renderer.background.color = ground;
   row.removeChildren().forEach((c) => c.destroy());
   const frames: string[] = [];
+  /** Every picture laid for each moment, in the order laid: the body's frames, its edges, and what it lays over its item. */
+  const cells: string[][] = list.map(() => []);
+  /** Where each of those pictures was laid, in the strip's own pixels before any zoom: the point its anchor stands on. */
+  const places: number[][][] = list.map(() => []);
   list.forEach((m, i) => {
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
       ...(m.widthPx === undefined ? {} : { pixelL: 1 / px, widthPx: m.widthPx }),
       add: () => { /* a painted body lays no shape */ },
-      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
+      picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
         const t = frame(name);
         if (!t) return;
         const s = new Sprite(t);
@@ -319,16 +616,50 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         s.rotation = rot;
         s.tint = tint;
         s.alpha = alpha;
+        // a picture laid as light (the contract's `add`: the crank's glint under Flashing on) is added to what lies under it
+        if (add) s.blendMode = 'add';
         row.addChild(s);
+        cells[i]!.push(name);
+        places[i]!.push([x * px, y * px]);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
+      },
+      // A key's shape in one colour (the contract's `shapeOf`; ../shape.ts): the packs hold no flash frame of the big
+      // bodies since Dec 5, 2026, so a strip whose sink had `picture` alone would show no hit, no reduced tint and
+      // no veteran ring, and say nothing. The page's own way, a filter on the one picture (the scene's own is a line
+      // of its batch program, src/scenes/level/flat-picture.ts; the page has no batch of the scene's): every pixel of
+      // the frame takes the asked colour, its alpha times the asked strength. The share of 0xff is the engine's.
+      shapeOf: (name, x, y, sx, sy, rot, colour, alpha, ax = 0.5, ay = 0.5) => {
+        const t = frame(name);
+        if (!t) return;
+        const s = new Sprite(t);
+        s.anchor.set(ax, ay);
+        s.position.set(x * px, y * px);
+        s.scale.set((sx * px) / t.width, (sy * px) / t.height);
+        s.rotation = rot;
+        const one = new ColorMatrixFilter();
+        one.matrix = [
+          0, 0, 0, 0, ((colour >> 16) & 0xff) / 0xff,
+          0, 0, 0, 0, ((colour >> 8) & 0xff) / 0xff,
+          0, 0, 0, 0, (colour & 0xff) / 0xff,
+          0, 0, 0, alpha, 0,
+        ];
+        s.filters = [one];
+        row.addChild(s);
       },
     };
     const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
     if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
-    else bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
+    else {
+      // A moment that says a count of the crank's spin: the item says the moment's own words too, as the scene's item
+      // would, so that what the body lays over its own item (LayeredBody.over) reads the same moment as its painter.
+      const aimed = m.angle === undefined ? item : { ...item, angle: m.angle };
+      const said = m.at.spin === undefined ? aimed : ({ ...aimed, ...m.at, id: 0 } as WorldItem);
+      const moment = (): BigMoment => ({ id: 0, open: false, ...m.at });
+      (m.bare && layered(GIANT) ? layeredPainter(bareOf(GIANT), frameInfo, moment) : painterOf(GIANT, moment))(said, sink);
+    }
   });
   app.renderer.render(app.stage);
-  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom };
+  const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom, cells, places };
   if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, ...cell };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
@@ -339,7 +670,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, strip, moments, pick, info, painted, flashing, statuses, beside,
+  load, says, fight, elite, where, strip, moments, wind, pick, info, painted, flashing, calm, statuses, beside, besideEnter, hold, wall,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

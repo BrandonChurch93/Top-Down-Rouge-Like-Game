@@ -7,10 +7,10 @@ import { rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, switches } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
+import { atWindowItself, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const names = [...new Set(all.map((c) => c.elite))];
 /** The elites whose "Class words" name a band. */
@@ -180,7 +180,7 @@ describe('the band between cards', () => {
   it.each(BANDED)('%s in the real module: set down on a rider who stands, he backs off and lays a card', (name) => {
     const b = band(name);
     const cards = all.filter((c) => c.elite === name);
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + half(b.retreat), y: rider.y });
     const laid = new Set<string>();
@@ -276,7 +276,7 @@ describe('no band: the least range of a card that is ready (the switch)', () => 
   it.each(CLEAR)('on, %s in the real module: set down inside that range of a rider who stands, he lays a card', (name) => {
     switches.backOffToLeastRange = true;
     const cards = all.filter((c) => c.elite === name);
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + half(least(name)!), y: rider.y });
     const laid = new Set<string>();

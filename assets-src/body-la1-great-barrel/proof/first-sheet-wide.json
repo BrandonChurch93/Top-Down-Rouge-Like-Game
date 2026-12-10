@@ -1,0 +1,51 @@
+{
+ "window": "wide",
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedAskedPx": 135.9,
+ "approvedPx": 136,
+ "cellPx": [
+  132,
+  174
+ ],
+ "still": {
+  "file": "out/work/giants/pb/lob/fight0-wide-rules.png",
+  "sha256": "52897bf346ffc3e0549aacde5c1f1cc45d877a2808ad4ca369217b1ef2259d62",
+  "said": "the wide window as the game drew it pulled back in the Powder-Badger's fight of level LA1.5, the game of main 5c6048991dc6201c6fff1fdd63265e876e0c529c with my branch over it, my ride out/work/giants/pb/la1-5-none-seed-0-wide.json at tick 12940"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    880,
+    736
+   ],
+   "luminance": 0.29257551471044135
+  },
+  "darkest": {
+   "atPx": [
+    1012,
+    560
+   ],
+   "luminance": 0.2612346725322584
+  }
+ },
+ "cutsSearched": 213,
+ "keysPx": {
+  "fuse-3": [
+   53,
+   91
+  ],
+  "fuse-2": [
+   53,
+   88
+  ],
+  "fuse-1": [
+   52,
+   84
+  ]
+ },
+ "tree": "TREE: ad61b4934cc961b5fb088d94521887f65a3b9822, with 10 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Great Barrel of the stronger Powder-Badger, three fuse states, wide window, at the game size on the painted floor of land 1 beside EN9-3, 100 percent and 300 - 1634x1836.jpg",
+ "bytes": 954979
+}

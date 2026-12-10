@@ -1,0 +1,64 @@
+{
+ "name": "Warhorn Herald",
+ "id": "enemy_la1_warhorn_herald",
+ "label": "EN2-1",
+ "approved": "passed-in/EN2-1-cut.png",
+ "take": "original/t2_move.png",
+ "figures": [
+  "cal",
+  "move-1 near step",
+  "move-2 rise",
+  "move-3 far step",
+  "move-4 drop"
+ ],
+ "className": "Medium",
+ "planLine": 237,
+ "soldierBand": [
+  0.36,
+  0.52
+ ],
+ "danger": "none",
+ "neighbour": {
+  "name": "Boar Raider",
+  "rev": "067b3dac1851e296e473389541e1adfe6750e69b",
+  "part": "assets-src/body-la1-boar-raider",
+  "key": "keys/move-1.png",
+  "className": "Fodder"
+ },
+ "title": "THE WARHORN HERALD, FIRST SHEET OF TAKE 2: the walk with the horn low across his chest, at the game's size on land 1's floor beside the approved EN2-1 and the Boar Raider",
+ "what": "The Warhorn Herald, first sheet of take 2, the walk with the horn low at the game's size on land 1's floor beside the approved figure and the Boar Raider",
+ "says": "TAKE 2 of the walk, asked by the lead's ruling of 9:56 AM on take 1 (the tripwire's count: 2 takes made, none cut; take 1 stays under original/ as the model for his wind-up and strike). Model gpt_image_2_6_flare, named in the call; the file's own caBX block says gpt-image-2.6-flare. Transparent ground, Dec 4, 2026, 9:59 AM MT. Passed in: (1) EN2-1 cut off its approved sheet, on white; (2) the approved sheet EN2 whole. The colour sentence is LR255's second, word for word. ASKED BY NAME: the horn carried LOW across his chest on the four walk keys (ENEMIES-rosters.md l.86), the horn and the banner at the approved size, the banner's black device as approved, the cloth moving with the step. THE SIZE is the soldier's, helm to boots; the pale blue tick over each helm above is where the script measured its top. No key is cut before the lead's word on this sheet.",
+ "faults": "(1) AS ASKED: on the four keys the horn lies low across the chest, mouth forward, in both arms; the lips are free, so the Rally's W1 (the horn reaches the lips) has its way to go. The first figure blows, as EN2-1. (2) THE BANNER, measured at the cut's size: its top stands 428 to 436 px over the feet for the approved figure's 430, the cloth is 265 to 270 px tall for 256 and 108 to 175 px wide for 130: at the approved size, and the cloth MOVES: it streams out on move-1 and move-4 (175, 159 px) and hangs on move-2 and move-3 (110, 108 px), one swing a loop. The device is the approved black leaf-star on all five. (3) DOES NOT MATCH THE APPROVED PICTURE, in small: figure 1, asked as an unchanged copy, is drawn again more upright with a smaller horn (the box 333 px wide for 384, its top 72 px over the helm for 96); it is no key. On the keys he stands upright with his face in profile; EN2-1 leans back into the blast. The kettle helm, beard, red neck cloth, mustard surcoat with its black devices, mail, belt and boots hold on all five. (4) MOTION THAT STUTTERS OR FLOATS: see the loop's sheet beside this one: the soldier is 364, 367, 364, 368 px (the passing keys the taller, under 1 px at the game's size). The two step keys are near twins and so are the two passing keys (which leg leads cannot be told at 62 px), as on the Boar Raider and the Crossbowman. (5) AT THE GAME'S SIZE he reads at once on both places: steel helm, mustard coat, orange cloth, and the horn's gold mouth as a bright ring at his belly, which a fresh eye may take for a round shield or a drum before the pale horn behind it is seen. The feather tuft on the pole is a dark tick. Beside the Boar Raider he stands 62 px to its 44, 74 to 75 px with the banner. (6) THE CUT: figure 1 and move-1 share columns without touching; parted by pieces of paint that hang together. Blurry, smeared, a seam, flat or plastic: none seen at full size. Looked at whole at full size: no letter, no number, no brand; the face is a painted soldier's, no person's.",
+ "measures": "look-sheet-take-2.json",
+ "mate": {
+  "name": "Boar Raider",
+  "rev": "067b3dac1851e296e473389541e1adfe6750e69b",
+  "part": "assets-src/body-la1-boar-raider",
+  "className": "Fodder"
+ },
+ "anchor": "weight",
+ "loopTitle": "THE WARHORN HERALD: the walk of take 2 as a loop at the clip's own rate, tick by tick at the game's size on land 1's floor beside the Boar Raider's walk",
+ "loopSays": "By script, no take; the film of three seconds is not committed (out/work/bodies-q4/, by this script). (1) IT READS AS A MARCH, my word, laid on the paint's weight: step, pass, step, pass at six keys a second, slower than the Boar Raider beside him, the horn steady across the chest and the helm in its place (1.6 px from key to key). (2) THE CLOTH MOVES: out on the near step, hanging on the two keys after it, out again on the drop: one swing a loop of two steps, so the banner swings at half the rate of the legs; it is no board. A fresh eye may fault that the cloth snaps from hanging to streaming in one key (a cut, six a second); the code's own sway of a moving part comes after the keys. (3) A JOLT OF THE CUT: set on the middle of the stance, as the bodies' cut-keys.py sets a key, his head would jolt 4.9 px (on the drop he stands on the rear boot); MY PICK as for the Crossbowman: the middle of the paint's weight. (4) TWIN STEPS, as named on the first sheet. (5) The feet slide: he stands in place here; whether Slow's speed meets this stride is seen in the game, after the keys.",
+ "soldierBands": {
+  "cal": [
+   0.4,
+   0.55
+  ],
+  "move-1 near step": [
+   0.5,
+   0.66
+  ],
+  "move-2 rise": [
+   0.4,
+   0.6
+  ],
+  "move-3 far step": [
+   0.38,
+   0.58
+  ],
+  "move-4 drop": [
+   0.52,
+   0.68
+  ]
+ }
+}

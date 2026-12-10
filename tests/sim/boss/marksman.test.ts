@@ -10,15 +10,15 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
-import { spend, tellSeconds } from '../../../src/sim/boss/role';
+import { dist, spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, events, fightOf, hazardById, inside, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
+import { at, events, fightOf, hazardById, inside, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, tickSaid, ticks, timesSaid, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -1952,6 +1952,55 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }
   });
 
+  it('died in an unseen leap (BUILD-57 point 3 (d), \"A BOSS\'S DEATH IS SEEN WHOLE\": a tick of a status kills her in the arches): the role sets her where she is next seen, at her leap\'s landing, a target again, before the frame lays the pile; a leap that is seen, and the tell of an unseen one, leave her where she is', () => {
+    for (const mode of ['unseen', 'plain', 'tell'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      seams.leaps = () => (mode === 'plain' ? null : { unseen: true });
+      // What the signature is told of the death: after the body is set.
+      const heard: { at: Vec; targetable: boolean }[] = [];
+      seams.ended = (_s, _c, _f, body, why) => {
+        if (why === 'died') heard.push({ at: { ...body.pos }, targetable: body.targetable });
+      };
+      lastTickOf(f, 'recovery', 'fan');
+      const body = middle(f);
+      stage(f, body, at(body, 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+      if (mode === 'tell') {
+        // Killed in the tell of an unseen leap: she is seen there, and dies where she stands.
+        tick(f);
+        expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+        expect('unseen' in own(f)).toBe(true);
+        const there = { ...f.body.pos };
+        f.role.died!(f.state, f.ctx, f.fight, f.body);
+        expect(f.body.pos, 'the tell of an unseen leap: she dies where she is').toEqual(there);
+        expect(heard).toEqual([{ at: there, targetable: true }]);
+        continue;
+      }
+      until(f, () => own(f).phase === 'strike', 'the leap');
+      // One tick into the leap: she is between its two ends.
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'strike', attack: 'fallback' });
+      const landing = { x: own(f).leap.x1, y: own(f).leap.y1 };
+      const stood = { ...f.body.pos };
+      expect(dist(stood, landing)).toBeGreaterThan(0);
+      expect(dist(stood, { x: own(f).leap.x0, y: own(f).leap.y0 })).toBeGreaterThan(0);
+      expect(f.body.targetable).toBe(mode === 'plain');
+      f.role.died!(f.state, f.ctx, f.fight, f.body);
+      if (mode === 'plain') {
+        expect(f.body.pos, 'a leap that is seen: she dies where she is').toEqual(stood);
+        expect(heard).toEqual([{ at: stood, targetable: true }]);
+        continue;
+      }
+      expect(f.body.pos, 'an unseen leap: at her leap\'s landing').toEqual(landing);
+      expect(f.body.targetable).toBe(true);
+      expect('unseen' in own(f)).toBe(false);
+      expect(heard).toEqual([{ at: landing, targetable: true }]);
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
   it('ended (DOOR A7): the signature is told of a Rise again and of the fight\'s end, each once and apart, with the role\'s own body, after the role has cleared what is its own; nothing is told while the fight goes on', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
@@ -1998,5 +2047,44 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }, 'the beat\'s end');
     expect(played).toBe(true);
     expect(f.calls.helpers).toHaveLength(Math.min(2, bossHelperCap('Marksman')));
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Marksman's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender
+// for every line of the data's sound triggers that stands at a tick of this role). The moment is named by
+// the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Marksman\'s moments (game-plan/sound/cues.tsv; card M3, l.338)', () => {
+  /** The plan's words of the family's cue of the caltrops ("Marksman Fall Back, Runner Caltrop Spill"). */
+  const CALTROPS = /the patch is thrown and lands/;
+  /** The lands whose levels hold a fight of the plain Marksman. */
+  const lands = levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Marksman' && x.strongerForm === false))).map((l) => l.number);
+  /** The kit alone, no signature, in a land: the body is the land's own. */
+  const inLand = (land: number): F => roleFixture((frame) => marksman(frame, []), 'Marksman', false, land);
+
+  it('the data keys the caltrops\' cue to the Marksman of one land at least', () => {
+    expect(lands.filter((land) => momentsNamed(inLand(land).body.body, CALTROPS).length > 0).length).toBeGreaterThan(0);
+  });
+
+  it.each(lands)('land %i, "the caltrops land in the four rings" (l.338): a Fall Back says the body\'s cue of the caltrops once, on the tick its tell ends and they lie, and on no tick of the tell or after', (land) => {
+    const f = inLand(land);
+    const words = momentsNamed(f.body.body, CALTROPS);
+    lastTickOf(f, 'recovery', 'fan');
+    stage(f, middle(f), at(middle(f), 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
+    const from = f.ctx.events.length;
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+    const liveAt = hazardById(f, own(f).patches[0]!.id).liveAt;
+    until(f, () => f.state.clock.tick === liveAt - 1, 'the last tick of the tell');
+    for (const w of words) expect(timesSaid(momentsSince(f, from), w)).toBe(0);
+    const said = tickSaid(f);
+    expect(own(f)).toMatchObject({ phase: 'strike', attack: 'fallback' });
+    for (const w of words) expect(timesSaid(said, w)).toBe(1);
+    // A body the data keys no such cue to says none; and none says more while they lie.
+    const after = f.ctx.events.length;
+    untilPhase(f, 'recovery', 'fallback');
+    lastTickOf(f, 'recovery', 'fallback');
+    for (const w of words) expect(timesSaid(momentsSince(f, after), w)).toBe(0);
+    expect(momentsSince(f, from).filter((m) => words.includes(m))).toHaveLength(words.length);
   });
 });

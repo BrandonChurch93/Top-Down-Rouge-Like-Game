@@ -6,12 +6,13 @@
 // depth is read from `deep_L` and not from `wide_L`" (l.133, "a 0.52 L deep hurtbox").
 // Every number of the game is the data's by its name; the wall's lengths are the test's own geometry.
 import { describe, expect, it } from 'vitest';
+import { atan2 } from '../../../src/core/math';
 import { enemyCardNumber, settingNumber } from '../../../src/data/index';
 import { solidCapsule, solidGap } from '../../../src/sim/contract/index';
-import type { Enemy, Solid } from '../../../src/sim/contract/index';
+import type { Enemy, Solid, Vec } from '../../../src/sim/contract/index';
 import { depthOf } from '../../../src/sim/enemies/bodies';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
-import { cardOf, hazardsOf, makeBed, nearOf } from './driver';
+import { besideLine, cardOf, halfOfLine, hazardsOf, makeBed, nearOf, wayOf } from './driver';
 import type { Bed } from './driver';
 
 const LAND = 'LA1';
@@ -22,34 +23,48 @@ const PAIR = 'Crossing Pair, elite Pack Flanker' as const;
 /** Long enough for a body that stands where its card's "When" holds to begin: its arrival grace and the far delay. */
 const waitOf = (bed: Bed): number => bed.ctx.ticks(settingNumber('arrival_grace_s')) + bed.ctx.ticks(settingNumber('despawn_far_delay_s'));
 
-/** +1 or -1: the half of the rider's line the body stands on (the bed's rider stands still: his line is his facing); 0 on the line. */
-const halfOf = (bed: Bed, e: Enemy): number => Math.sign((e.pos.y - bed.state.rider.pos.y) * bed.state.rider.facing);
+/**
+ * +1 or -1: the half of the rider's line the body stands on; 0 on the line. The bed's rider stands still: his
+ * line is the way forward, the contract's one function of it (addendum 036, rule 6; driver.ts, wayOf).
+ */
+const halfOf = (bed: Bed, e: Enemy): number => halfOfLine(bed.state, e.pos);
+
+/**
+ * The ways forward the wall is laid along: the bed's own (the run's first, level), and one made by the test,
+ * straight up the screen (the bed's rider is a stub that rides nowhere, so the test writes the contract's word
+ * as his step would have; the rule on the real loop is flank-way-forward.test.ts). The side his picture
+ * shows is left as it stands: no half is counted from it.
+ */
+const WAYS: readonly { name: string; way: Vec | null }[] = [{ name: 'the bed\'s own', way: null }, { name: 'up the screen', way: { x: 0, y: -1 } }];
 
 /**
  * A Pack Flanker on the half that is not its own, straight across the rider's line from him at the middle of
  * the Cut-in's range, free to walk; and a wall along the line between it and the rider, four views long: its
  * own half is shut to it for as long as the watch lasts.
  */
-function walledOff(bed: Bed, form: 'regular' | 'elite'): { e: Enemy; wall: Solid; side: number } {
+function walledOff(bed: Bed, form: 'regular' | 'elite', way: Vec | null): { e: Enemy; wall: Solid; side: number } {
   const rider = bed.state.rider;
+  if (way !== null) rider.dir = { ...way };
+  const line = wayOf(bed.state);
   const e = bed.put(bodyId(bed.data, LAND, HOUND), form, { x: rider.pos.x + nearOf(cardOf('Cut-in')), y: rider.pos.y });
   const side = e.ai['side'] as number;
-  e.pos = { x: rider.pos.x, y: rider.pos.y - side * rider.facing * nearOf(cardOf('Cut-in')) };
+  e.pos = besideLine(bed.state, -side, nearOf(cardOf('Cut-in')));
   e.prev = { ...e.pos };
   // The wall lies in the middle of the floor between the rider's body and the Flanker's, half as deep as that floor.
   const near = settingNumber('rider_body_radius_L');
   const far = nearOf(cardOf('Cut-in')) - e.radius;
   expect(far).toBeGreaterThan(near);
   const views = 4;
-  const wall: Solid = { id: 1, class: 'wall', shape: solidCapsule(rider.pos.x, rider.pos.y - side * rider.facing * (near + far) / 2, bed.state.view.w * views, (far - near) / 2, 0) };
+  const mid = besideLine(bed.state, -side, (near + far) / 2);
+  const wall: Solid = { id: 1, class: 'wall', shape: solidCapsule(mid.x, mid.y, bed.state.view.w * views, (far - near) / 2, atan2(line.y, line.x)) };
   expect(solidGap(wall.shape, e.pos.x, e.pos.y, e.radius), 'the wall does not touch the body where it stands').toBeGreaterThan(0);
   return { e, wall, side };
 }
 
 describe('the Cut-in\'s When: a wall blocks the assigned half (l.129)', () => {
-  it.each(['regular', 'elite'] as const)('%s: it keeps chasing with no tell and no mark while the wall shuts its half; the wall gone, it comes to its half and begins', (form) => {
+  it.each(WAYS.flatMap((w) => (['regular', 'elite'] as const).map((form) => ({ form, ...w }))))('$form, the way forward $name: it keeps chasing with no tell and no mark while the wall shuts its half; the wall gone, it comes to its half and begins', ({ form, way }) => {
     const bed = makeBed();
-    const { e, wall, side } = walledOff(bed, form);
+    const { e, wall, side } = walledOff(bed, form, way);
     bed.state.field.solids = [wall];
     expect(halfOf(bed, e)).toBe(-side);
     const wait = waitOf(bed);
@@ -76,9 +91,9 @@ describe('the Cut-in\'s When: a wall blocks the assigned half (l.129)', () => {
     expect(halfOf(bed, e)).toBe(side);
   });
 
-  it('the control: the same body with no wall comes to its half and begins inside the watch the wall held it through', () => {
+  it.each(WAYS)('the control, the way forward $name: the same body with no wall comes to its half and begins inside the watch the wall held it through', ({ way }) => {
     const bed = makeBed();
-    const { e, side } = walledOff(bed, 'regular');
+    const { e, side } = walledOff(bed, 'regular', way);
     let began = false;
     for (let i = 0; i < waitOf(bed) && !began; i++) {
       bed.step();

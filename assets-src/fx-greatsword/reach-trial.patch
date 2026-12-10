@@ -1,0 +1,311 @@
+diff --git a/src/world/effects/dev/dev.ts b/src/world/effects/dev/dev.ts
+index 79d2ca2a9..225183a60 100644
+--- a/src/world/effects/dev/dev.ts
++++ b/src/world/effects/dev/dev.ts
+@@ -77,6 +77,8 @@ import { greatBurst, greatBurstLife } from './great';
+ import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
+ import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
+ import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
++import { REACH_TRIAL, greatswordReach } from '../reach';
++import { lightLeft } from '../weapons';
+ import { STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone } from '../stones';
+ import { pyreRing } from '../pyre';
+ import { FIREBALL_PART_SETTING } from '../open';
+@@ -530,8 +532,31 @@ function shownState(): State {
+   return { ...st, enemies, hazards: [...st.hazards, ...q.hazards] } as unknown as State;
+ }
+ 
++/**
++ * TRIAL (../reach.ts; the sheet of where his weapons strike): THE WEDGE'S FILL UNDER THE BODIES. The scene lists the Greatsword's sector over the bodies, the knight
++ * and the shots, so a fill its own painter lays lies over them. For the sheet the page lists A TWIN of each sector in a copy of the list, as a ring of the Pyre Nova's
++ * look, which the scene lists on the ground under the danger marks (kinds.ts, SHAPES_UNDER_THE_MARKS), with the sector's own ticks; a painter of the page lays the
++ * fill for it by the sector's own way and half angle, kept here by the twin's id. NOT OF THE GAME: the game needs the scene's row for it. No ride of the sheet
++ * carries a Pyre Nova.
++ */
++const reachTwins = new Map<number, { dir: number; half: number }>();
++const REACH_TWIN_BASE = Number.MAX_SAFE_INTEGER - 5000;
++const reachFill = greatswordReach(lightLeft);
++function withReachTwins(st: State): State {
++  if (!REACH_TRIAL.great || !REACH_TRIAL.twin) return st;
++  const twins: unknown[] = [];
++  for (const sh of st.shapes ?? []) {
++    if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector') continue;
++    const sec = sh.shape as unknown as { x: number; y: number; rOuter: number; dir: number; halfAngle: number };
++    const id = REACH_TWIN_BASE - (sh.id % 1000);
++    reachTwins.set(id, { dir: sec.dir, half: sec.halfAngle });
++    twins.push({ ...sh, id, weapon: PYRE_LOOK, shape: { kind: 'ring', x: sec.x, y: sec.y, rInner: 0, rOuter: sec.rOuter } });
++  }
++  return twins.length ? ({ ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State) : st;
++}
++
+ function shownState0(): State {
+-  const real = need().state;
++  const real = withReachTwins(need().state);
+   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
+   const st1 = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
+   // the Banner's stand-in is laid FIRST of the two, as the rules would have laid an outline whose tell began before the mark's
+@@ -949,7 +974,7 @@ const effectsDev = {
+       const shown = spreads.length
+         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+         : sim.state;
+-      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
++      scene.tick(withReachTwins(shown), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+     }
+     const v = sim.state.view;
+     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+@@ -2391,6 +2416,22 @@ const effectsDev = {
+       }),
+     };
+   },
++  /**
++   * TRIAL (../reach.ts): the switches of the sheet of where his weapons strike. `today` the build; `trial` the wedge's fill under the bodies (by the page's twin),
++   * the Lance's after-light held, the hatchet on the far end and its tongue alone; `thin` as `trial` with the hatchets' sparks kept, weaker and shorter lived;
++   * `over` as `trial` with the fill laid by the cut's own item, over the bodies, as the game would lay it with no row of the scene; `strong` as `trial` with the
++   * fill at its second strength.
++   */
++  reach(mode: 'today' | 'trial' | 'thin' | 'over' | 'strong'): typeof REACH_TRIAL {
++    const on = mode !== 'today';
++    REACH_TRIAL.great = on;
++    REACH_TRIAL.twin = mode === 'trial' || mode === 'thin' || mode === 'strong';
++    REACH_TRIAL.strong = mode === 'strong';
++    REACH_TRIAL.lance = on;
++    REACH_TRIAL.hatchets = mode === 'thin' ? 'thin' : on ? 'inside' : 'today';
++    if (REACH_TRIAL.twin) register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = reachTwins.get(item.id); if (w) reachFill({ ...item, shape: 'sector', angle: w.dir, arc: w.half } as WorldItem, sink); });
++    return { ...REACH_TRIAL };
++  },
+   /** For a sheet's bare twin: a painter that lays NOTHING is named for the shapes of that look (the scene's stand-in is not drawn either). The page is loaded anew to have the game's again. */
+   blowHidden(look: string): void { register('shape', look, ANY, () => { /* nothing */ }); },
+   /** The picture without the missiles in flight (true) or with them again (false): see `shotsHidden`. */
+diff --git a/src/world/effects/hatchets.ts b/src/world/effects/hatchets.ts
+index c9fec963c..ca999d6d5 100644
+--- a/src/world/effects/hatchets.ts
++++ b/src/world/effects/hatchets.ts
+@@ -24,6 +24,7 @@ import { settingNumber } from '../../data/index';
+ import { edgeAndShadow } from '../bodies/plan';
+ import RIG from '../rider/rig.json';
+ import { ringLeft } from './pyre';
++import { REACH, REACH_TRIAL } from './reach';
+ import type { FrameBook } from './steel';
+ import { planShadow } from './stones';
+ import type { StoneShadow } from './stones';
+@@ -125,7 +126,9 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
+     // a hatchet the rules have let go stands where it ended; a live one goes from the capsule's first end to its
+     // second by the share between two ticks, so it is never outside the capsule the rules hit with
+     const gone = item.endAt !== undefined;
+-    const share = gone ? 1 : now - Math.floor(now);
++    // TRIAL (reach.ts): the hatchet on the far end of the capsule the rules hit with on this tick, whatever the share between two ticks
++    const trial = REACH_TRIAL.hatchets;
++    const share = gone || trial !== 'today' ? 1 : now - Math.floor(now);
+     const gx = item.x + dx * share, gy = item.y + dy * share;
+     const age = Math.max(0, (gone ? item.endAt! : now) - (item.stateSince ?? now));
+     const step = Math.max(long, stepL);
+@@ -152,8 +155,10 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
+     const ball = book(HATCHET_TONGUE);
+     if (ball && ball.wL > 0) {
+       const ts = (HATCHETS.tongue * r) / ball.wL;
+-      const life = HATCHETS.sparks * HATCHETS.sparkEvery;
+-      for (let n = HATCHETS.sparks - 1; n >= 0; n--) {
++      // TRIAL (reach.ts): `inside` no spark is shed (a shed spark stays where the hit has left); `thin` a spark is weaker and lives a shorter time
++      const life = HATCHETS.sparks * HATCHETS.sparkEvery * (trial === 'thin' ? REACH.thinLife : 1);
++      const strong = trial === 'thin' ? REACH.thinAlpha : 1;
++      for (let n = trial === 'inside' ? -1 : HATCHETS.sparks - 1; n >= 0; n--) {
+         const born = (Math.floor(age / HATCHETS.sparkEvery) - n) * HATCHETS.sparkEvery;
+         const old = age - born;
+         if (born < 1 || old >= life) continue;
+@@ -162,7 +167,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
+         const bornTurns = turns - old / ticksASecond * HATCHETS.turnsASecond;
+         const [hx, hy] = heelAt(rotAt((((bornTurns + stand) % 1) + 1) % 1));
+         const fall = (old / life) * (old / life) * lift;
+-        sink.picture(HATCHET_TONGUE, then.x + hx, then.y + hy + fall, ball.wL * ts * HATCHETS.sparkShare, ball.hL * ts * HATCHETS.sparkShare, way, WHITE, (1 - old / life) * left, ball.ax, ball.ay, false);
++        sink.picture(HATCHET_TONGUE, then.x + hx, then.y + hy + fall, ball.wL * ts * HATCHETS.sparkShare, ball.hL * ts * HATCHETS.sparkShare, way, WHITE, (1 - old / life) * left * strong, ball.ax, ball.ay, false);
+       }
+       const [hx, hy] = heelAt(rot);
+       sink.picture(HATCHET_TONGUE, at.x + hx, at.y + hy, ball.wL * ts, ball.hL * ts, way, WHITE, left, ball.ax, ball.ay, false);
+diff --git a/src/world/effects/index.ts b/src/world/effects/index.ts
+index 6f9621bef..fa0d5f7d1 100644
+--- a/src/world/effects/index.ts
++++ b/src/world/effects/index.ts
+@@ -274,6 +274,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
+   return shapeLines({
+     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
+     lance: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)),
++    lanceHeld: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING), true),
+     sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
+     flail: (s) => flailBall(book, s, settingNumber(FLAIL_PART_SETTING)),
+     arrow: () => arrowFlight(book, settingNumber(ARROW_PART_SETTING)),
+diff --git a/src/world/effects/reach.ts b/src/world/effects/reach.ts
+new file mode 100644
+index 000000000..96c2dcc62
+--- /dev/null
++++ b/src/world/effects/reach.ts
+@@ -0,0 +1,72 @@
++// A TRIAL FOR ONE SHEET, NOTHING OF IT RULED AND NOTHING OF IT IN A HANDED SHA (the lead's order of Dec 6, 2026,
++// 9:28 AM MT: "WHERE THE KNIGHT'S OWN WEAPONS STRIKE ... ONE SHEET before any build, with today beside each:
++// (1) Greatsword, the rules' own wedge as a faint fill under the cut while it is live ... (2) Lance, the lane's
++// after-light held as long as the thrust was live ... nothing drawn before the blow; (3) Hatchets, the picture
++// laid on the hit's far end, and the trail kept inside the hit or thinned"). Laid into the working tree and taken
++// out again by assets-src/fx-greatsword/reach_code.py; the build is the tree without it.
++//
++// Every number here is a share (of an alpha, of a radius, of a kept time) or a colour: no length, angle or time
++// of the game. The wedge's radius, its middle and its half angle are the item's own (the rules' sector).
++import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
++
++/** The switches of the trial; the dev page sets them for a still (dev.ts, `reach`). As they stand here: the whole trial. */
++export const REACH_TRIAL: { great: boolean; twin: boolean; strong: boolean; lance: boolean; hatchets: 'today' | 'inside' | 'thin' } = {
++  /** The Greatsword's wedge is filled. */
++  great: true,
++  /** The fill is laid by a twin of the sector that a page lists on the ground (dev.ts), not by the cut's own item, which the scene lists over the bodies. */
++  twin: false,
++  /** The fill at the stronger of its two picks (`alphaStrong`), the sheet's second strength. */
++  strong: false,
++  /** The Lance's after-light holds for the time the scene keeps its lane. */
++  lance: true,
++  /** The hatchet lies on the far end of its capsule; its trail: `inside` the tongue alone, `thin` the sparks weaker and shorter lived. `today`: the build. */
++  hatchets: 'inside',
++};
++
++/** THE PICKS of the trial, each one line. */
++export const REACH = {
++  /** The fill's colour: the cut's own pale steel, no red in it (the order: "no red, no rim of an enemy's mark"). */
++  colour: 0xe4ecf6,
++  /** The fill's opacity where its layers lie over each other: faint. */
++  alpha: 0.16,
++  /** The sheet's second strength: twice the faint one. */
++  alphaStrong: 0.32,
++  /** The fill is laid this many times, each a little smaller, so that it has no rim: its edge comes up over `softR` of the radius a layer and `softRad` radians a layer, INSIDE the rules' wedge. */
++  layers: 3,
++  softR: 0.04,
++  softRad: 0.035,
++  /** The Lance's after-light is whole up to this share of the kept time, then goes out to its end. */
++  heldTo: 0.67,
++  /** `thin`: a shed spark's strength and its life, as shares of the build's. */
++  thinAlpha: 0.5,
++  thinLife: 0.5,
++} as const;
++
++/**
++ * The rules' own wedge of a Greatsword's cut as a faint fill: the item's sector (x, y, size, angle, arc), whole
++ * from its first live tick, going out with the cut's light (`left`: weapons.ts, lightLeft).
++ */
++export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => number): WorldPainter {
++  return (item: WorldItem, sink: WorldSink): void => {
++    if (!(item.size > 0) || !(item.arc > 0)) return;
++    const a = (REACH_TRIAL.strong ? REACH.alphaStrong : REACH.alpha) * left(item, sink);
++    if (!(a > 0)) return;
++    const each = 1 - Math.pow(1 - (a > 1 ? 1 : a), 1 / REACH.layers);
++    const round = item.arc >= Math.PI;
++    for (let i = 0; i < REACH.layers; i++) {
++      const r = item.size * (1 - REACH.softR * i);
++      const half = round ? Math.PI : Math.max(0, item.arc - REACH.softRad * i);
++      sink.add('sector', item.x, item.y, r, r, item.angle, REACH.colour, each, half, 0);
++    }
++  };
++}
++
++/** How much of a kept Lance's after-light stands: whole to `heldTo` of the time the scene keeps the lane (`keptUntil` less `endAt`), then out. 1 while it is listed by the rules. */
++export function heldLeft(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
++  if (item.endAt === undefined) return 1;
++  const kept = (item.keptUntil ?? item.endAt) - item.endAt;
++  if (!(kept > 0)) return 0;
++  const spent = ((sink.now ?? item.endAt) - item.endAt) / kept;
++  if (spent <= REACH.heldTo) return 1;
++  return spent >= 1 ? 0 : (1 - spent) / (1 - REACH.heldTo);
++}
+diff --git a/src/world/effects/starters.ts b/src/world/effects/starters.ts
+index bef1fcd8a..628ef411f 100644
+--- a/src/world/effects/starters.ts
++++ b/src/world/effects/starters.ts
+@@ -9,6 +9,8 @@
+ // on the dev page (src/world/effects/dev/) and named for no row of the seam.
+ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+ import type { FrameBook, SettingsOf } from './steel';
++import { heldLeft } from './reach';
++import { lightLeft } from './weapons';
+ 
+ /** The parts of assets-src/ and of the pack (each part.json). */
+ export const LANCE_PART = 'fx-lance';
+@@ -60,7 +62,7 @@ export const LANCE = {
+  * as the hit and no longer. The burst at the point is as wide as the lane (part.json's PICK, take 2); the
+  * streak behind it is thinner: a lance is thin.
+  */
+-export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number): WorldPainter {
++export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number, held = false): WorldPainter {
+   return (item: WorldItem, sink: WorldSink): void => {
+     const dx = item.x2 - item.x, dy = item.y2 - item.y;
+     const lane = Math.hypot(dx, dy);
+@@ -76,7 +78,10 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
+     // how far the point has gone, and how much of the thrust's light is left
+     const out = length * (LANCE.from + (1 - LANCE.from) * thrown(t / LANCE.outBy));
+     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
+-    const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
++    // TRIAL (reach.ts): `held`, a lane the rules have let go: the thrust goes out as every light does, the after-light holds
++    const gone = held && item.endAt !== undefined;
++    const light = (1 - late * (1 - LANCE.fadeTo)) * brightness * (gone ? lightLeft(item, sink) : 1);
++    const stays = gone ? heldLeft(item, sink) : 1;
+     const tipL = Math.min(tip.wL * k, out);
+     const px = item.x + ux * out, py = item.y + uy * out;
+     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
+@@ -86,7 +91,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
+       sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
+     };
+     // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
+-    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
++    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness * stays);
+     // the streak from the knight to where the point begins, stretched along the lane; then the point
+     lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
+     lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
+diff --git a/src/world/effects/weapons.ts b/src/world/effects/weapons.ts
+index 366126b33..2a5093890 100644
+--- a/src/world/effects/weapons.ts
++++ b/src/world/effects/weapons.ts
+@@ -10,6 +10,7 @@
+ // `left` below is set and read within one call).
+ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+ import type { EffectSettings, SettingsOf } from './steel';
++import { REACH_TRIAL, greatswordReach } from './reach';
+ 
+ // PICKS of the fit, every one a share: no length or time of the game stands here.
+ export const AFTER = {
+@@ -46,6 +47,8 @@ export interface ShapeFacts {
+ export interface ShapePainters {
+   greatsword(settings: SettingsOf): WorldPainter;
+   lance(settings: SettingsOf): WorldPainter;
++  /** TRIAL (reach.ts): the same thrust, holding its own after-light when the rules have let the lane go. */
++  lanceHeld?(settings: SettingsOf): WorldPainter;
+   sunder(settings: SettingsOf): WorldPainter;
+   flail(settings: SettingsOf): WorldPainter;
+   arrow(): WorldPainter;
+@@ -100,6 +103,20 @@ function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPaint
+   };
+ }
+ 
++/** TRIAL (reach.ts): the rules' wedge as a faint fill, laid before the cut so that it lies under it; not where a page lists a twin of the sector on the ground for it. */
++const reachFill = greatswordReach(lightLeft);
++function withReach(cut: WorldPainter): WorldPainter {
++  return (item, sink): void => {
++    if (REACH_TRIAL.great && !REACH_TRIAL.twin) reachFill(item, sink);
++    cut(item, sink);
++  };
++}
++
++/** TRIAL (reach.ts): the Lance's thrust by the painter that holds its own after-light, where one is handed and the trial is on; else the build's. */
++function heldOr(today: WorldPainter, held: WorldPainter | undefined): WorldPainter {
++  return (item, sink): void => { (held && REACH_TRIAL.lance ? held : today)(item, sink); };
++}
++
+ /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
+ function only(shape: string, painter: WorldPainter): WorldPainter {
+   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
+@@ -247,10 +264,10 @@ export function listed(painter: WorldPainter): WorldPainter {
+ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
+   const lines: ShapeLine[] = [
+     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
+-    { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
++    { look: 'greatsword', painter: only('sector', withReach(fading(settings, of.greatsword))) },
+     // a capsule a thrust; a circle the burst the evolved line ends in
+     // (the shape of its wind-up is not drawn: notTell)
+-    { look: 'knight_lance', painter: notTell(lanceOf(fading(settings, of.lance), of.sunder(settings), facts)) },
++    { look: 'knight_lance', painter: notTell(lanceOf(heldOr(fading(settings, of.lance), of.lanceHeld?.(settings)), of.sunder(settings), facts)) },
+     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
+     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
+     // the arrow in flight, a capsule from where it was to where it is

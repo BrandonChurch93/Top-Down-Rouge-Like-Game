@@ -16,7 +16,7 @@ import type { Signal, TriggerName } from './triggers';
 type MoveOf<Name> = Name extends `app.${infer Move}` ? Move : never;
 export type AppMove = MoveOf<TriggerName>;
 
-const NO_MOVES: Moves = { end: [], cut: [], fire: [] };
+const NO_MOVES: Moves = { end: [], cut: [], fire: [], low: [] };
 
 export class SoundSession {
   private memory: SoundMemory | null = null;
@@ -63,6 +63,7 @@ export class SoundSession {
     const end: string[] = [];
     const cut: string[] = [];
     const fire: string[] = [];
+    const low: string[] = [];
     for (const { trigger, key } of signals) {
       const name = TRIGGER_NAMES.find((of) => of === trigger);
       if (name === undefined || sourceOf(name) !== 'scene') throw new Error(`The scene sent "${trigger}", which is no trigger of the scene in src/sound/triggers.ts`);
@@ -70,8 +71,9 @@ export class SoundSession {
       end.push(...moves.end);
       cut.push(...moves.cut);
       fire.push(...moves.fire);
+      low.push(...moves.low);
     }
-    return { end, cut, fire };
+    return { end, cut, fire, low };
   }
 
   /** The loops that sound now, in the data's order. */

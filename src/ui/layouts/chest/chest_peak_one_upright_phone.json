@@ -1,0 +1,925 @@
+{
+ "screen": "Chest opening, chest_peak_one",
+ "screen_id": "chest",
+ "shape": "upright_phone",
+ "ref": "out/chest/ref/Round 5 UI23-3_m1.webp",
+ "proposals": [
+  "P2-2, upright phone: the head at its painted place (the seal's top at y 103) lies over the boss's block at its deepest, so the block is not drawn while the chest is open (P2-1's rule, as ruled). It lies over kills and both slot rows too: they are left out with it, as the Level up leaves them out. Why: a readout half under a plate reads as a fault.",
+  "The name's ribbon is as wide as the card and laps its frame, as on UI22-3 m6 (the other three shapes paint it inside the frame). Why: it gives the name 24 pt more, which keeps every name on one line on the three wide shapes.",
+  "P2C-69 (a), (b) and P2C-89 (b), as the lead's word of 9:31 PM MT, Dec 1, 2026, amends them (the chest is never half hidden): the opened chest stands whole at 100% of its painted width; the cards stand clear of it; the picture's field stands whole."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile 0 -2",
+     "box": [
+      -0.5,
+      -240.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      -0.5,
+      25.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      -0.5,
+      292.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      -0.5,
+      558.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 0 2",
+     "box": [
+      -0.5,
+      825.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      77.0,
+      350.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      73.5,
+      315.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      112.0,
+      305.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      108.5,
+      270.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      289.0,
+      323.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      285.0,
+      289.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      267.0,
+      481.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      263.5,
+      447.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      61.0,
+      472.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      57.5,
+      437.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      221.5,
+      272.5,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      218.0,
+      238.0,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      138.5,
+      530.0,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      135.0,
+      495.5,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      321.5,
+      401.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      318.0,
+      366.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      175.0,
+      434.5,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      168.5,
+      399.0,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      179.5,
+      445.5,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      180.5,
+      446.5,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      217.0,
+      220.0,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      220.0,
+      220.0,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      321.0,
+      348.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      324.0,
+      348.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    329.0,
+    60.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "state": "dimmed",
+   "pin": "top_right"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    16.0,
+    60.0,
+    309.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    91.0,
+    82.0,
+    91.0,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8243636363636363
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    116.5,
+    82.0,
+    57.5,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    30.5,
+    82.0,
+    78.0,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    16.0,
+    78.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    47.0,
+    82.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.5,
+    85.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    190.0,
+    79.0,
+    52.5,
+    27.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 21,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    250.5,
+    82.0,
+    74.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    256.5,
+    85.0,
+    14.5,
+    14.5
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    274.0,
+    82.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "chest, open",
+   "box": [
+    109.0,
+    587.5,
+    174.5,
+    136.5
+   ],
+   "picture": "art/cache/standin_chest_front_open.webp",
+   "fit": "contain",
+   "note": "STAND-IN: standin_chest_front_open, a cut of the Round 5 painting (P2-58), until the kit has a front-view chest"
+  },
+  {
+   "name": "title banner plate",
+   "box": [
+    56.0,
+    123.5,
+    281.0,
+    80.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "title banner word",
+   "box": [
+    78.0,
+    156.0,
+    237.0,
+    40.0
+   ],
+   "style": "title",
+   "size": 40.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "run.chest.title"
+  },
+  {
+   "name": "title banner crest",
+   "box": [
+    100.0,
+    103.0,
+    193.5,
+    51.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "title banner crest sprig left",
+     "box": [
+      0.0,
+      28.5,
+      80.0,
+      22.0
+     ],
+     "part": "panel.crest",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest sprig right",
+     "box": [
+      113.5,
+      28.5,
+      80.0,
+      22.0
+     ],
+     "part": "panel.crest",
+     "flip": "h",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest seal",
+     "box": [
+      71.0,
+      0.0,
+      51.0,
+      51.0
+     ],
+     "part": "seal",
+     "bleed": true,
+     "children": [
+      {
+       "name": "title banner crest seal star",
+       "box": [
+        13.0,
+        13.0,
+        24.5,
+        25.5
+       ],
+       "part": "seal.star.wax",
+       "bleed": true
+      }
+     ]
+    }
+   ],
+   "note": "bleed: the library's mark on the head's crest, which rises over the plate's top edge. It lies inside the design box and goes with its block, the chest (P2C-170 (b) (2)); the chest is one block over the HUD, and the HUD's pieces keep the HUD's own pins (P2C-151 (c))"
+  },
+  {
+   "name": "Greatsword card",
+   "box": [
+    51.0,
+    245.5,
+    291.0,
+    203.0
+   ],
+   "part": "card.frame.dark",
+   "role": "read",
+   "children": [
+    {
+     "name": "Greatsword picture tile",
+     "box": [
+      8.0,
+      8.0,
+      275.0,
+      85.0
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "note": "STAND-IN: well.art. The picture's field is drawn by code in the colours of the redrawn well.art, as the library's wide tile is, until well.art is painted as a nine-slice (redraw order 1.13 landed as one fixed shape; K)",
+     "children": [
+      {
+       "name": "Greatsword art",
+       "box": [
+        5.5,
+        5.5,
+        264.0,
+        74.0
+       ],
+       "picture": "art/cache/greatsword.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "Greatsword foot",
+     "box": [
+      8.0,
+      126.5,
+      275.0,
+      68.5
+     ],
+     "part": "floor.parchment"
+    },
+    {
+     "name": "Greatsword rule",
+     "box": [
+      8.0,
+      126.5,
+      275.0,
+      18.0
+     ],
+     "part": "divider",
+     "note": "STAND-IN: divider. The card's rule is the kit's first divider, whose status in the kit is `fault`, until the redrawn divider lands (redraw order 2.11)"
+    },
+    {
+     "name": "Greatsword line 1",
+     "box": [
+      12.0,
+      144.5,
+      267.0,
+      15.5
+     ],
+     "style": "ink_text",
+     "size": 14,
+     "scales": true,
+     "valign": "top",
+     "line_height": 1.1,
+     "text_key": "run.chest.rank_change",
+     "vars": {
+      "from": 3,
+      "to": 4
+     }
+    },
+    {
+     "name": "Greatsword line 2",
+     "box": [
+      12.0,
+      160.0,
+      267.0,
+      15.5
+     ],
+     "style": "ink_text",
+     "size": 14,
+     "scales": true,
+     "valign": "top",
+     "line_height": 1.1,
+     "text_key": "card.stat.damage",
+     "vars": {
+      "pct": "14"
+     }
+    },
+    {
+     "name": "Greatsword line 3",
+     "box": [
+      12.0,
+      175.5,
+      267.0,
+      15.5
+     ],
+     "style": "ink_text",
+     "size": 14,
+     "scales": true,
+     "valign": "top",
+     "line_height": 1.1,
+     "text_key": "card.stat.attack_speed_up",
+     "vars": {
+      "pct": "17"
+     }
+    },
+    {
+     "name": "Greatsword ribbon",
+     "box": [
+      0.0,
+      93.0,
+      291.0,
+      33.5
+     ],
+     "part": "section.strip",
+     "state": "iron"
+    },
+    {
+     "name": "Greatsword name",
+     "box": [
+      21.0,
+      97.0,
+      249.5,
+      25.5
+     ],
+     "style": "heading",
+     "size": 21,
+     "scales": true,
+     "name_id": "greatsword"
+    },
+    {
+     "name": "Greatsword seal",
+     "box": [
+      131.0,
+      -16.5,
+      29.5,
+      29.5
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "Greatsword seal star",
+       "box": [
+        8.0,
+        7.0,
+        14.0,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "chest gold",
+   "box": [
+    180.5,
+    752.0,
+    196.5,
+    48.0
+   ],
+   "children": [
+    {
+     "name": "chest gold plate",
+     "box": [
+      0.0,
+      0.0,
+      196.5,
+      48.0
+     ],
+     "role": "read",
+     "part": "pill.dark.riveted",
+     "children": [
+      {
+       "name": "chest gold coin",
+       "box": [
+        29.0,
+        12.0,
+        33.5,
+        24.0
+       ],
+       "icon": "icon.coin",
+       "icon_h": 24.0
+      },
+      {
+       "name": "chest gold line",
+       "box": [
+        70.5,
+        12.0,
+        1.0,
+        24.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "chest gold amount",
+       "box": [
+        79.5,
+        0.0,
+        88.0,
+        48.0
+       ],
+       "style": "number_gold",
+       "size": 28,
+       "scales": false,
+       "text_key": "run.chest.gold",
+       "vars": {
+        "amount": "60"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skip",
+   "box": [
+    16.0,
+    750.0,
+    125.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.small",
+   "state": "iron",
+   "style": "button_on_iron",
+   "size": 22.0,
+   "scales": false,
+   "icon": "icon.skip",
+   "icon_h": 26.0,
+   "kind": "tool",
+   "text_key": "run.chest.skip"
+  }
+ ]
+}

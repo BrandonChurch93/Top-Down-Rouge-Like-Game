@@ -1,0 +1,104 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-warchief-standard/keys/dreadlie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/edge/dreadlie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/flash/dreadlie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/keys/dreadstand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/edge/dreadstand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/flash/dreadstand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/keys/dreadstand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/edge/dreadstand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/flash/dreadstand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/keys/dreadstand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/edge/dreadstand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/flash/dreadstand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_dreadstandard.png",
+   "sha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+  },
+  "assets-src/body-la1-warchief-standard/keys/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_standard.png",
+   "sha256": "1700a64f4b9f32068553aff2fd3d1e55c00027f14670c6b9bb70038e74aab555"
+  },
+  "assets-src/body-la1-warchief-standard/edge/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_standard.png",
+   "sha256": "1700a64f4b9f32068553aff2fd3d1e55c00027f14670c6b9bb70038e74aab555"
+  },
+  "assets-src/body-la1-warchief-standard/flash/lie-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t2_standard.png",
+   "sha256": "1700a64f4b9f32068553aff2fd3d1e55c00027f14670c6b9bb70038e74aab555"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-1.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-2.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/keys/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/edge/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  },
+  "assets-src/body-la1-warchief-standard/flash/stand-3.png": {
+   "original": "assets-src/body-la1-warchief-standard/original/t1_standard.png",
+   "sha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5"
+  }
+ }
+}

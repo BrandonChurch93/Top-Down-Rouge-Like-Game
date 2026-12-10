@@ -1,0 +1,35 @@
+{
+ "sheet": "original/t1_knife_leaf.png",
+ "sha256": "5aea710d63fa374113b52608679f248d19821be95f89c124343dcf65d05d675b",
+ "sheetSize": [
+  2048,
+  768
+ ],
+ "box": [
+  77,
+  185,
+  1972,
+  569
+ ],
+ "pieceSize": [
+  1895,
+  384
+ ],
+ "lengthPx": 1878,
+ "breadthPx": {
+  "pommel": 237,
+  "grip": 207,
+  "blade": 363
+ },
+ "breadthOfLength": {
+  "pommel": 0.1262,
+  "grip": 0.1102,
+  "blade": 0.1933
+ },
+ "paintPx": 448569,
+ "hazeClearedPx": 11245,
+ "paintMiddleOffPiecesMiddlePx": [
+  -0.5,
+  0.0
+ ]
+}

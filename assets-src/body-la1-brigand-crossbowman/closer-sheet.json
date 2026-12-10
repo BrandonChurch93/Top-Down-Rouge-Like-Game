@@ -1,0 +1,62 @@
+{
+ "head": "0f08284c",
+ "window": "ipad",
+ "closer": "out/work/bodies-q4/closer",
+ "how": "DRAWN BY THE GAME'S OWN PAGE twice from one ride of the rules (landed-ride.mjs, made twice and equal): once from the built page as it stands, once from the same built page with the body's sheet packed by the packer's own code with the body's row of pipeline/art/held.json left out (closer-pack.mjs, a scratch: nothing of the game's pack or of that file is written). The iPad, 2048 x 1536. Nothing generated.",
+ "sheets": [
+  {
+   "part": "body-la1-warhorn-herald",
+   "ride": "out/work/bodies-q4/landed/herald-ipad.json",
+   "title": "THE WARHORN HERALD AT THE CLOSER CUT, TODAY BESIDE THE CLOSER CUT, the game's own stills at true size on the iPad: walking, a hit, frozen",
+   "what": "Warhorn Herald, today beside the closer cut, the game's own stills at true size on the iPad at 100 and 300 percent",
+   "faults": "TODAY (blurry where it should be sharp): at the level's first view on the iPad his sheet is drawn at 1.31 of its size: the face under the helm, the device on the tabard and on the banner, the horn's rim and the boots' edge are soft, and the dark outline is softer. AT THE CLOSER CUT the same figure, the same size at the same place: the device, the helm's rim and the horn's mouth read, the outline is a thin dark line. At true size (the left pair) the gain is seen at a look, not at a glance. NOT CURED BY IT, in both (visible seam or edge): at a hit the white shape's rim has small notches, finer at the closer cut; seen at 300 percent, not at true size. NEW WITH IT (does not match): a body of another kind that still stands at the pack's cut (the red plume at the right edge of the frozen row) is softer than he beside him, as a body at the pack's cut is beside the knight today. Frozen he holds inside the ice in both. NOT SHOWN: the fade, a solid behind him (the outline judge names him there today), the computer and the two phones.",
+   "rows": [
+    {
+     "label": "Walking, nothing near",
+     "kind": "quiet",
+     "step": 3776,
+     "id": 234
+    },
+    {
+     "label": "The step of a hit, Flashing on",
+     "kind": "hit",
+     "step": 3936,
+     "id": 234
+    },
+    {
+     "label": "Frozen",
+     "kind": "frozen",
+     "step": 4407,
+     "id": 258
+    }
+   ]
+  },
+  {
+   "part": "body-la1-brigand-crossbowman",
+   "ride": "out/work/bodies-q4/landed/crossbowman-ipad.json",
+   "title": "THE BRIGAND CROSSBOWMAN AT THE CLOSER CUT, TODAY BESIDE THE CLOSER CUT, the game's own stills at true size on the iPad: walking, a hit, over the Ring's mark",
+   "what": "Brigand Crossbowman, today beside the closer cut, the game's own stills at true size on the iPad at 100 and 300 percent",
+   "faults": "TODAY (blurry where it should be sharp): where he is first met in LA1.2 the view has drawn back to 113.9 px a L and his sheet is drawn at 1.16 of its size: the mask, the belts, the quiver and the crossbow's string are soft. AT THE CLOSER CUT the same figure, the same size at the same place, drawn at 0.87 of its sheet: the mask's eyes, the belt's buckle, the string and the quarrel's head read, the outline is a thin dark line; the gain is smaller than the Herald's, because he is never met at the level's first view in this ride. Over the Ring's mark he holds as one dark-edged figure in both. NOT CURED BY IT, in both (visible seam or edge): the white shape of a hit has a toothed rim at 300 percent, not seen at true size. NEW WITH IT (does not match): beside a body still at the pack's cut he is the sharper one. NOT SHOWN: frozen (not met in this ride), the fade, a solid behind him, the computer and the two phones.",
+   "rows": [
+    {
+     "label": "Walking, nothing near",
+     "kind": "quiet",
+     "step": 11147,
+     "id": 939
+    },
+    {
+     "label": "The step of a hit, Flashing on",
+     "kind": "hit",
+     "step": 11207,
+     "id": 939
+    },
+    {
+     "label": "Over a danger mark (the Ring)",
+     "kind": "mark",
+     "step": 14808,
+     "id": 1350
+    }
+   ]
+  }
+ ]
+}

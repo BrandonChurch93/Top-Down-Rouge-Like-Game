@@ -7,10 +7,10 @@
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
-import { SOLID_SHADOW, WALL_LOOK } from './look';
+import { PILLAR_SHADOW, SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
-import { MAP_WALL_CLASS, groundOf, mapWall } from './walls';
+import { MAP_GATE_CLASS, MAP_WALL_CLASS, MAP_WALL_FOOT, groundOf, mapGate, mapWall, mapWallFoot } from './walls';
 
 /** One row of solids.json (assets-src/floor-la1/solids.py). */
 export interface SolidRow {
@@ -75,24 +75,82 @@ export function leftOf(item: WorldItem): number {
   return item.t <= 0 ? 1 : item.t >= 1 ? 0 : 1 - item.t;
 }
 
-function painterOf(rows: readonly SolidRow[]): WorldPainter {
+/** The class of a Walled Courtyard's pillar (src/sim/contract/types.ts, SolidClass): its shadow has a width of its own (look.ts, PILLAR_SHADOW) and is laid with the ground (pillarShadows). */
+const PILLAR_CLASS = 'pillar';
+
+/**
+ * THE PILLARS' SHADOWS, FOR THE GROUND'S PAINTER (index.ts, paintGround; the lead's ruling of Dec 7, 2026,
+ * 10:39 AM MT: the width of look.ts, PILLAR_SHADOW, on the condition that a danger mark across the shadow
+ * "must not be dimmed by it"). A standing solid is listed among the bodies (src/scenes/level/kinds.ts,
+ * STANDING_SOLIDS), over every mark, and all its painter lays goes with it; so the pillar's painter lays no
+ * shadow, and the ground lays one at each of the Courtyard's feet (layout.ts, feetOf: the plan's pinned
+ * places in the rules' order, a pillar's id its number there; the rules never take a pillar from the field,
+ * src/sim/field/solids.ts, courtyardSolids), under every mark and every body. A foot wears the body of the
+ * row its pillar wears (painterOf: the row of its id). A foot whose shadow lies wholly outside the ground's
+ * item (its middle and its two sides) is not laid.
+ */
+export function pillarShadows(sink: WorldSink, feet: readonly { readonly x: number; readonly y: number }[], x: number, y: number, w: number, h: number): void {
+  const rows = SOLIDS.filter((r) => r.class === PILLAR_CLASS);
+  if (rows.length === 0) return;
+  for (let id = 0; id < feet.length; id++) {
+    const f = feet[id]!;
+    const bodyL = rows[id % rows.length]!.bodyL;
+    const reach = 0.5 * bodyL * PILLAR_SHADOW.wide;
+    if (Math.abs(f.x - x) > w / 2 + reach || Math.abs(f.y - y) > h / 2 + reach) continue;
+    shadowOf(sink, f.x, f.y, bodyL, PILLAR_SHADOW.wide);
+  }
+}
+
+/**
+ * THE FOOT OF A STANDING STONE (the lead's ruling of Dec 7, 2026, 3:00 PM MT, (5): "the same cure for the
+ * standing stones and the fallen block: the grounds painter lays those shadows flat with the ground and the
+ * solids painters lay none; red first; no width changes and no new picture"; his order of 4:05 PM MT). A
+ * standing solid is listed among the bodies (src/scenes/level/kinds.ts, STANDING_SOLIDS), over every danger
+ * mark, and all its painter lays goes with it: a shadow laid in the stone's own call lies over a mark across
+ * it. The scene lists a solid of these classes once more with this form, after the ground and before the
+ * danger marks, where a painter of its own answers for it (src/scenes/level/wall-foot.ts, STONE_FOOT_FORM and
+ * STONE_FOOT_CLASSES: the same word and the same classes, held by tests/world/floors/solids.test.ts), and a
+ * cleared stone's foot for as long as the stone's own item, with the same `clearedAt` and `t`. So the stone's
+ * painter lays the stone ALONE and its foot's painter lays the shadow: the same oval on the same place, as
+ * wide as before (look.ts, SOLID_SHADOW), along a wall's spine, by the share of a leaving stone that is left.
+ * The pillar is not among them: its shadow is the ground's to lay (pillarShadows).
+ */
+export const STONE_FOOT = MAP_WALL_FOOT;
+export const STONE_FOOT_CLASSES: readonly string[] = ['small', 'medium', 'long'];
+
+/** The row a solid wears, and how: mirrored, turned from its painting by `rot`, its spine running `spin`. One reading for the stone and for its foot. */
+function wornOf(rows: readonly SolidRow[]): (item: WorldItem) => { row: SolidRow; mirror: boolean; rot: number; spin: number } {
   const ways = waysOf(rows);
   const walls = rows.some((r) => r.angleDeg !== undefined);
+  return (item: WorldItem) => {
+    if (!walls) return { row: rows[item.id % rows.length]!, mirror: false, rot: 0, spin: 0 };
+    const spin = Math.atan2(item.y2, item.x2);
+    const laid = wayFor(ways, spin);
+    return { row: laid.way.row, mirror: laid.way.mirror, rot: laid.turn, spin };
+  };
+}
+
+/** The painter of a class's foot (STONE_FOOT): the stone's contact shadow and nothing else; nothing where the pack holds no picture of the stone. */
+function footOf(rows: readonly SolidRow[]): WorldPainter {
+  const worn = wornOf(rows);
   return (item: WorldItem, sink: WorldSink): void => {
     const left = leftOf(item);
     if (left <= 0) return;
-    let row = rows[item.id % rows.length]!;
-    let mirror = false;
-    let rot = 0;
-    let spin = 0;
-    if (walls) {
-      spin = Math.atan2(item.y2, item.x2);
-      const laid = wayFor(ways, spin);
-      row = laid.way.row; mirror = laid.way.mirror; rot = laid.turn;
-    }
+    const { row, spin } = worn(item);
+    if (!frameInfo(row.frame)) return;
+    shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+  };
+}
+
+function painterOf(rows: readonly SolidRow[]): WorldPainter {
+  const worn = wornOf(rows);
+  return (item: WorldItem, sink: WorldSink): void => {
+    const left = leftOf(item);
+    if (left <= 0) return;
+    const { row, mirror, rot } = worn(item);
     const f = frameInfo(row.frame);
     if (!f) return;
-    shadowOf(sink, item.x, item.y, row.bodyL, SOLID_SHADOW.wide, spin, left);
+    // No shadow in the stone's own call: a pillar's is the ground's to lay (pillarShadows), every other solid's its foot's (footOf).
     // The size in L and the anchor are the pack's; a cleared solid is drawn lower by the share that is left.
     sink.picture(row.frame, item.x, item.y, mirror ? -f.wL : f.wL, f.hL * left, rot, WHITE, left, f.ax, f.ay);
   };
@@ -123,7 +181,15 @@ export function plainWall(item: WorldItem, sink: WorldSink): void {
  * walled map's edge, as the scene lists it) is handed to the map wall's painter (walls.ts); every other solid
  * of the class, and every other class, is laid from its rows as before. The walls' class has a painter even
  * where no row of the land is of it: the map's edge is no row.
+ * A gate of the map's edge (the scene lists each gate of the rules as its own item) has the gates' painter.
  */
+/** The painter of the foot of each class of STONE_FOOT_CLASSES that this part paints. */
+function feet(): ReadonlyMap<string, WorldPainter> {
+  const out = new Map<string, WorldPainter>();
+  for (const [cls, rows] of byClass()) if (STONE_FOOT_CLASSES.includes(cls)) out.set(cls, footOf(rows));
+  return out;
+}
+
 function painters(): ReadonlyMap<string, WorldPainter> {
   const out = new Map<string, WorldPainter>();
   for (const [cls, rows] of byClass()) out.set(cls, painterOf(rows));
@@ -133,20 +199,38 @@ function painters(): ReadonlyMap<string, WorldPainter> {
     else if (field) field(item, sink);
     else plainWall(item, sink);
   });
+  // A gate of the rules in a walled map's edge: the wall's run holds its painted gate, and where none does a
+  // dark opening with bars is laid (walls.ts, gatePainter). Without it the scene's stand-in lies over the
+  // painted gate.
+  out.set(MAP_GATE_CLASS, mapGate);
   return out;
 }
+
+/**
+ * The foot of a map's wall (walls.ts, MAP_WALL_FOOT): the wall's item of that form, which the scene lists under
+ * the marks (kit/REQUESTS.md R116). A wall of the field carries no legal ground and has no such foot.
+ */
+const wallFoot: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  if (groundOf(item) !== null) mapWallFoot(item, sink);
+};
 
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
   for (const [cls, painter] of painters()) paint(SOLIDS_PACK, 'solid', cls, ANY, painter);
+  paint(SOLIDS_PACK, 'solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
+  for (const [cls, foot] of feet()) paint(SOLIDS_PACK, 'solid', cls, STONE_FOOT, foot);
 }
 
 /** Name them outright, with no pack (a test). */
 export function registerSolids(): void {
   for (const [cls, painter] of painters()) register('solid', cls, ANY, painter);
+  register('solid', MAP_WALL_CLASS, MAP_WALL_FOOT, wallFoot);
+  for (const [cls, foot] of feet()) register('solid', cls, STONE_FOOT, foot);
 }
 
 /** Take them back (a test). */
 export function unregisterSolids(): void {
   for (const cls of painters().keys()) unregister('solid', cls, ANY);
+  unregister('solid', MAP_WALL_CLASS, MAP_WALL_FOOT);
+  for (const cls of feet().keys()) unregister('solid', cls, STONE_FOOT);
 }

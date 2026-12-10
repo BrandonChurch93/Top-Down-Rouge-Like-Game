@@ -1,0 +1,189 @@
+{
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "keys": {
+  "stand-1": {
+   "sheet": "original/t1_standard.png",
+   "sheetSha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5",
+   "sheetBox": [
+    537,
+    160,
+    727,
+    781
+   ],
+   "factor": 1.161,
+   "calBodyPx": 441,
+   "calPx": 629,
+   "box": [
+    584,
+    179,
+    221,
+    721
+   ],
+   "stance": 116.5
+  },
+  "stand-2": {
+   "sheet": "original/t1_standard.png",
+   "sheetSha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5",
+   "sheetBox": [
+    760,
+    160,
+    954,
+    781
+   ],
+   "factor": 1.161,
+   "calBodyPx": 441,
+   "calPx": 629,
+   "box": [
+    578,
+    179,
+    225,
+    721
+   ],
+   "stance": 122.5
+  },
+  "stand-3": {
+   "sheet": "original/t1_standard.png",
+   "sheetSha256": "5ea0025bd5e3ebf112c64b908d66beea0349e9c291c02a426089a28c81c43da5",
+   "sheetBox": [
+    979,
+    160,
+    1210,
+    781
+   ],
+   "factor": 1.161,
+   "calBodyPx": 441,
+   "calPx": 629,
+   "box": [
+    534,
+    179,
+    268,
+    721
+   ],
+   "stance": 166.5
+  },
+  "dreadstand-1": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    473,
+    133,
+    676,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    555,
+    28,
+    271,
+    872
+   ],
+   "stance": 145.0
+  },
+  "dreadstand-2": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    717,
+    133,
+    916,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    557,
+    28,
+    265,
+    872
+   ],
+   "stance": 143.0
+  },
+  "dreadstand-3": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    950,
+    133,
+    1173,
+    787
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    537,
+    28,
+    297,
+    872
+   ],
+   "stance": 163.0
+  },
+  "dreadlie-1": {
+   "sheet": "original/t2_dreadstandard.png",
+   "sheetSha256": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1",
+   "sheetBox": [
+    1176,
+    667,
+    1646,
+    800
+   ],
+   "factor": 1.33333,
+   "calBodyPx": 384,
+   "calPx": 657,
+   "box": [
+    991,
+    723,
+    627,
+    177
+   ],
+   "stance": -290.7,
+   "canvas": {
+    "width": 1700,
+    "height": 1000,
+    "footX": 700,
+    "footY": 900
+   }
+  },
+  "lie-1": {
+   "sheet": "original/t2_standard.png",
+   "sheetSha256": "1700a64f4b9f32068553aff2fd3d1e55c00027f14670c6b9bb70038e74aab555",
+   "sheetBox": [
+    529,
+    659,
+    1553,
+    915
+   ],
+   "factor": 0.71245,
+   "calBodyPx": 902,
+   "calPx": 902,
+   "box": [
+    691,
+    718,
+    730,
+    182
+   ],
+   "stance": 8.5,
+   "reach": {
+    "as": "stand-1",
+    "sheetFactor": 0.79933,
+    "tallPx": 902,
+    "reachPx": 1012.0,
+    "scaleBy": "stand-1"
+   },
+   "canvas": {
+    "width": 1700,
+    "height": 1000,
+    "footX": 700,
+    "footY": 900
+   }
+  }
+ }
+}

@@ -4,7 +4,7 @@
 // In the loop of the rules with the real director and the real enemies' module. Every number is the data's:
 // the card's own count and gap (read by src/sim/director/file.ts), the bodies' radii, the spawn margin, the
 // budget of the level.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { stubModules } from '../../../src/sim/contract/index';
 import type { Enemy, FieldModule, LevelId, SpawnRequest, State, Vec } from '../../../src/sim/contract/index';
@@ -14,6 +14,16 @@ import { makeBed, mine } from './driver';
 import type { Bed } from './driver';
 
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop, at least
+ * 60,000 for one that reads a pack ...; none stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names for a ride: the corner test rides the director's bed until a file is set from the ring. A limit of the clock only: no rule of the game reads it and no expect
+ * is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
 const ROUND = 1e-9;
 const MARGIN = settingNumber('spawn_ring_margin_L');
 const IDS = levels.flatMap((land) => land.levels.map((l) => `LA${land.number}.${l.level}` as LevelId));
@@ -295,8 +305,9 @@ describe('a file of the waves', () => {
     // its first place lies on the last line that crosses the screen whole.
     let seen = 0;
     let fromCorner = 0;
+    let onRing = 0;
     let left = bed.sim.ctx.ticks(data.level(WITH).lengthS);
-    while (fromCorner === 0 && left-- > 0) {
+    while (onRing === 0 && left-- > 0) {
       bed.steps(1);
       const files = filesOf(bed);
       for (const file of files.slice(seen)) {
@@ -312,16 +323,32 @@ describe('a file of the waves', () => {
         });
         const across = Math.abs((view.x - head.x) * word.y - (view.y - head.y) * word.x);
         if (Math.abs(across + r - (word.x !== 0 ? view.h : view.w) / 2) < ROUND) {
+          // Out by whole radii along the bearing's own line, to the first free place: the first place is
+          // free (asked above), and the place a radius nearer the screen on its line is no free place on
+          // the ring or past it: the field blocks it, or it lies nearer the screen than the ring (the first
+          // place is then the arrival's own, which went out past the band on its own bearing before the
+          // file was set, spawnPlace, and never moved). Which file comes first is the draw's, and the
+          // draw's places are the view's: nothing here is reckoned for one view (the lead's rule of Dec 5,
+          // 2026, 7:55 PM MT, (i)).
           fromCorner += 1;
-          // Out by whole radii along the bearing's own line, to the first free place: one radius here.
-          expect(past(bed.state, head)).toBeCloseTo(MARGIN + r + r);
+          const inward = { x: head.x + word.x * r, y: head.y + word.y * r };
+          const nearer = past(bed.state, inward);
+          expect(blocked(bed.state, inward) || nearer < MARGIN + r).toBe(true);
+          // A first place set from the ring itself went out one radius.
+          if (Math.abs(nearer - MARGIN - r) < ROUND) {
+            onRing += 1;
+            expect(blocked(bed.state, inward)).toBe(true);
+            expect(past(bed.state, head)).toBeCloseTo(MARGIN + r + r);
+          }
           expect(fileBearing(view, head)).toEqual({ x: word.x, y: word.y });
           expect(file.length).toBe(MOST);
         }
       }
       seen = files.length;
     }
+    // The ride goes on, to the level's end at the most, until one went out from the ring itself.
     expect(fromCorner).toBeGreaterThan(0);
+    expect(onRing).toBeGreaterThan(0);
   });
 
   it('a level whose waves send no such body sends no file: each arrival alone, no word in any bag', () => {

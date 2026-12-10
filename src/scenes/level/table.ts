@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { BARRIER, FLAG, FLASHING, ITEM_KINDS, ashColour, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, RING_HOOF_DUST, RING_SHUFFLE_DUST, RING_STONE_BOUNCE, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -12,12 +12,21 @@ import { lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
-import { gateWidthL } from './kinds';
+import { figurePale } from './row-figures';
+import type { LandBody } from './kinds';
+import { levelBodyLooks, levelEliteLooks } from './level-looks';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
+import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
+import type { GivePart, GiveWay } from './give-way';
+import { isBarrierFoot, isStoneFoot, isWallFoot } from './wall-foot';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+  // The fading box (shapes.ts): a box whose strength falls evenly from the whole at its near end (x = -1/2)
+  // to nothing at its far end (x = +1/2). For a painter's faded end, ONE part; no stand-in of the scene lays it.
+  'fade',
 ] as const;
 /**
  * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
@@ -58,6 +67,27 @@ export interface PartSink {
    * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
    */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
+  /**
+   * The box on the ground about every picture laid so far in this picture for one body (src/contracts/world.ts,
+   * WorldSink.laidBox; kit/REQUESTS.md R123; laid-box.ts): the stand-in of a mark's line asks it for the
+   * mark's maker. Absent: the one who lays cannot say.
+   */
+  laidBox?: WorldSink['laidBox'];
+  /**
+   * The box on the ground about every picture laid so far in this picture for the knight's own item
+   * (src/contracts/world.ts, WorldSink.riderBox): the marks' painter asks it for a mark's `edges`, which are
+   * never laid over the rider, and lays nothing of them where the word is absent. The view's sink carries it
+   * (view.ts); a sink made over it reads it through. Absent: the one who lays cannot say.
+   */
+  riderBox?: WorldSink['riderBox'];
+  /**
+   * The box about the pictures laid so far in this picture for the i-th item of the kind `enemy` or `health`
+   * (src/contracts/world.ts, WorldSink.coverBox): the marks' painter walks it for a mark's `edges`, which are
+   * left out of every body's box and every health mark's, and lays nothing of them where the word is absent.
+   * The view's sink carries it (view.ts); a sink made over it reads it through. Absent: the one who lays
+   * cannot say.
+   */
+  coverBox?: WorldSink['coverBox'];
 }
 
 /**
@@ -75,6 +105,37 @@ export interface PictureSink extends PartSink {
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
   inMark?: WorldSink['inMark'];
+  /**
+   * Whether a box of the ground, in L, touches an enemy danger mark of this picture AS PAINTED (in-mark.ts,
+   * markOver; the lead's ask of Dec 4, 2026, 3:33 PM MT, for the ice of a held body). Not a drawn missile,
+   * not a warning. The contract's word (src/contracts/world.ts, WorldSink.markOver); a painter reads it as
+   * absent where the one who lays cannot say.
+   */
+  markOver?: WorldSink['markOver'];
+  /**
+   * A piece of a picture: what of the frame, laid as `picture` lays it, lies inside the box from (x0, y0) to
+   * (x1, y1), in L; a bound may be without end (Infinity). The box is of the picture's own frame: the ground
+   * turned by `rot` about the picture's place (x, y), so the box's sides run along the picture's (with no
+   * turn, a box of the ground). The scene's own, for a standing solid that gives way (layItem; give-way.ts):
+   * no word of src/contracts/world.ts, and no painter is handed it. Absent: a sink that cannot cut a
+   * picture; the whole picture is then laid at the least strength of its pieces.
+   * `cutFoot`: the picture's own twelfth number (src/contracts/world.ts, WorldSink.picture), handed on with each
+   * of its pieces: of the box only what lies over the cut is laid. Absent or 0: the box whole.
+   */
+  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, cutFoot?: number): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the lead's order of Dec 4, 2026, 1:21 PM MT, the flash of
+   * a struck body made at the draw; flat-picture.ts): the frame's own alpha in the colour `rgb` at the
+   * strength `alpha`, laid where and as `picture` lays the frame (the same place, size, turn and anchor;
+   * `add` as there). No picture is made and none is kept; it ends no batch.
+   * PICK (the word's name and its place: no word of src/contracts/world.ts yet; the contract's builder names
+   * it, the lead's ruling of Dec 4, 2026, 3:53 PM MT, "The contract's builder names both words", said of the
+   * solids' two and taken here the same way): the scene's own, optional, until the contract's stands; then
+   * this line is `WorldSink['...']`. To undo: rename it here, in view.ts and in the test.
+   * Absent: a sink that cannot make it (a measuring sink; the sink that cuts a solid's picture, cutBy); the
+   * painter then lays its stored frame by `picture`, as today.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, rgb: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -295,6 +356,8 @@ function enemy(it: DrawItem, s: PartSink): void {
   const gentle = hit && s.flashing === FLASHING.reduced;
   const flash = hit && !gentle && s.flashing !== FLASHING.off;
   const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
+  // The pulse's colour is the data's (kit/addenda/047, rule 2: read, not typed).
+  const pulse = hitFlashColour();
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -310,7 +373,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
     const turn = Math.atan2(it.windY, it.windX);
     s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
+    s.add('tri', px, py, long, wide, turn, flash ? pulse : COLOUR.tell.Hit, a);
     return;
   }
   shadow(it, s, r);
@@ -332,7 +395,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     it.y = y + it.windY * by;
     it.size = r * (1 + RATIO.windSwell * Math.abs(w));
   }
-  SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  SILHOUETTE[look.silhouette](it, s, look, flash ? pulse : look.colour, flash ? pulse : look.accent, a);
   if (w !== 0) {
     it.x = x;
     it.y = y;
@@ -407,9 +470,9 @@ function rider(it: DrawItem, s: PartSink): void {
   const f = it.facing;
   const a = it.flags & FLAG.down ? ALPHA.down : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
-  const horse = flash ? COLOUR.flash : COLOUR.horse;
-  const dark = flash ? COLOUR.flash : COLOUR.horseDark;
-  const steel = flash ? COLOUR.flash : COLOUR.knight;
+  const horse = flash ? COLOUR.riderFlash : COLOUR.horse;
+  const dark = flash ? COLOUR.riderFlash : COLOUR.horseDark;
+  const steel = flash ? COLOUR.riderFlash : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
@@ -465,7 +528,7 @@ function rider(it: DrawItem, s: PartSink): void {
   const seatX = it.x - f * half * 0.3;
   rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
   rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
-  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.riderFlash : COLOUR.cape, a);
   s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
   s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
   s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
@@ -542,13 +605,65 @@ function holeEdge(it: DrawItem, s: PartSink): void {
 }
 
 /**
+ * THE LINE of a danger mark as the stand-in reads it (kinds.ts, DrawItem.line; kit/REQUESTS.md R123;
+ * kit/addenda/029-the-pale-line-of-a-danger-mark.md, rules 2 to 4 and 7): the mark's pale edge and nothing
+ * else of the mark, over the bodies; a holed mark's on the hole's edge too (holeEdge, laid after it). Pale, the notice's colour (holeEdge), and
+ * never the danger's; no wash, no fill.
+ *  - "No line is drawn where an item has a maker and the sink lacks the word, and never across the maker's
+ *    own body" (R123). PICK (the stand-in has no part for an edge in pieces, and where the maker's pictures
+ *    were laid a painter of src/world/ lays the bodies): where the sink answers a box for the maker the
+ *    stand-in lays NO line at all; where it answers null (the maker is a stand-in's disk, or gone) the line
+ *    is laid whole. Less line and never one across a painted body. To undo: cut the edge at the box.
+ *  - The shapes the stand-in has an edge for: a round mark and a ring (their rim, one thin ring), a lane
+ *    with square ends (its rectangle's four sides). PICK (no part of the stand-in is the edge of a sector,
+ *    of a lane with round ends or of a mark cut at the walls): those lay no line. To undo: a part for each.
+ */
+/**
+ * Whether the stand-in lays a mark's line at all (addendum 029, rule 4, and the PICK of hazardLine): a mark
+ * with no maker, always; one with a maker, where the sink can be asked and answers no box for him.
+ */
+function lineStands(it: DrawItem, s: PartSink): boolean {
+  return it.maker === undefined || (s.laidBox !== undefined && s.laidBox(it.maker) === null);
+}
+
+function hazardLine(it: DrawItem, s: PartSink): void {
+  const row = HAZARD_ROWS.get(it.look);
+  if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
+  if (!lineStands(it, s)) return;
+  if (it.cut) return;
+  // THE EDGES over the weapons' shapes (kinds.ts, DrawItem.edges): the two edge lines and nothing else, the
+  // dark outer one on the mark's own edge and the pale inner one right inside it, each as wide as the
+  // stand-in's line. PICK (the stand-in has no dark line of a mark: the painted marks have, src/world/marks):
+  // the stand-in's rim colour, at the pale line's strength. The shapes are the line's (hazardLine, above):
+  // a sector and a lane with round ends lay none. The knight's box is not asked: a stand-in's sink has no
+  // word for it (the NEED of DrawItem.edges).
+  const edges = it.edges === true;
+  if (row.shape === 'circle' || row.shape === 'ring') {
+    if (edges) markLine(s, 'edgeThin', it.x, it.y, it.size, COLOUR.rim, ALPHA.warningEdge);
+    markLine(s, 'edgeThin', it.x, it.y, edges ? it.size * (1 - LINE_SHARE.edgeThin) : it.size, COLOUR.warning, ALPHA.warningEdge);
+  } else if (row.shape === 'capsule' && it.size2 > 0) {
+    const line = Math.max(it.size * RATIO.warningEdge, lineFloorL(s));
+    const x = (it.x + it.x2) / 2;
+    const y = (it.y + it.y2) / 2;
+    if (edges) rectEdge(s, x, y, it.size2, it.size, it.angle, line, COLOUR.rim, ALPHA.warningEdge, false);
+    const inset = edges ? line : 0;
+    rectEdge(s, x, y, it.size2 - inset, it.size - inset, it.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
+  }
+}
+
+/**
  * A hazard by its shape, in two readings. The tell: its edge at full size and a fill that grows to meet it
- * as the tell runs. The strike: the whole shape, bright.
+ * as the tell runs. The strike: the whole shape, bright. Its second item (kinds.ts, DrawItem.line) is its
+ * line alone (hazardLine).
  */
 function hazard(it: DrawItem, s: PartSink): void {
   const row = HAZARD_ROWS.get(it.look);
   if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
   if (it.form !== 'tell' && it.form !== 'live') throw new Error(`The scene has no row for the hazard phase "${it.form}" (hazard ${it.id})`);
+  if (it.line === true) {
+    hazardLine(it, s);
+    return;
+  }
   const tell = it.form === 'tell';
   const colour = tell ? row.tell : row.strike;
   const whole = tell ? ALPHA.tellFill : ALPHA.strike;
@@ -721,9 +836,25 @@ function arena(it: DrawItem, s: PartSink): void {
   if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena * t);
 }
 
+/** A shot's height and its shadow, read once (kinds.ts, shotLiftL and shotShadow). */
+let shotLift = -1;
+let shotShade: ReturnType<typeof shotShadow> | undefined;
+
+/**
+ * A shot in flight: its shadow on the ground point (the item's place: where it can hit), then the missile
+ * and its tail the flight height up the screen (game-plan/BALANCE-feel.md l.198 and l.200;
+ * game-plan/ENEMIES-behaviours.md l.246, "Shoot at height visually but use a small ground shadow").
+ * PICK (game-plan/BALANCE-feel.md l.205, "the shadow is drawn with the other contact shadows, over floor and
+ * ground marks", the missile "above every body"): a stand-in's shadow is laid with its missile, in the shot's
+ * own place of the order, and so over a body it passes; a shadow under the bodies is a second item of the
+ * list, the painted shot's.
+ */
 function shot(it: DrawItem, s: PartSink): void {
-  capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
-  s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+  if (shotShade === undefined) { shotLift = shotLiftL(); shotShade = shotShadow(); }
+  s.add('disc', it.x, it.y, it.size * shotShade.wShare, it.size * shotShade.hShare, 0, shotShade.colour, shotShade.alpha);
+  const y = it.y - shotLift;
+  capsule(s, it.x2, it.y2 - shotLift, it.x, y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
+  s.add('disc', it.x, y, it.size, it.size, 0, COLOUR.shot, 1);
 }
 
 /**
@@ -832,11 +963,18 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
  * mark's line. A stand-in's look: no rule and no order moved. It ends with the weapons' painted shapes.
  */
 function weaponShape(it: DrawItem, s: PartSink): void {
+  // A shape's second listing as its reach on the ground (kinds.ts, SHAPES_REACH_UNDER_THE_MARKS).
+  // PICK (the ask of the row is a painted look of the effects' painter; no ruling names a stand-in of it):
+  // the stand-in lays nothing for it, its line over the bodies being the place the weapon hits already. To
+  // undo: drop this line.
+  if (it.state === SHAPE_REACH) return;
   const n = COLOUR.weapon.length;
   const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
   const strength = it.state === 'live' && it.endAt === undefined ? 1 : 0.5;
   const r = it.size;
-  if (isGroundShape(it.look)) {
+  // The Cathedral's smoke with them, by its look and its circle (kinds.ts, SHAPES_ON_THE_GROUND; row O2110,
+  // term (d): "its stand-in is the other ground looks stand-in, nothing new drawn for it").
+  if (isGroundShape(it.look, it.shape)) {
     const alpha = ALPHA.tellFill * strength;
     switch (it.shape) {
       case 'circle':
@@ -1016,6 +1154,17 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
 const EDGE_SOLIDS: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
 /**
+ * The classes of a solid the stand-in draws by the shape alone: a walled map's edge (EDGE_SOLIDS) and a
+ * raised solid (kinds.ts, BARRIER; the lead's order of Dec 5, 2026, 3:56 AM MT: "a plain working look that
+ * reads as a solid is enough for the first round").
+ * PICK (game-plan/ENEMIES-bosses.md l.444, ENEMIES-lords.md l.87 and ENEMIES-behaviours.md l.510 name a
+ * drum, a wall and a ridge and no picture of any; a Barrier holds a shape, an owner and no card): every
+ * barrier is drawn as a Long solid where it has a spine and as a Small one where it is round, whoever laid
+ * it. To undo: a painter named for ('solid', BARRIER), or a row of its own here.
+ */
+const SHAPED_SOLIDS: readonly SolidClass[] = [...EDGE_SOLIDS, BARRIER];
+
+/**
  * What tells a gate from the wall it stands in (the lead's order of Dec 4, 2026, 6:17 AM MT: "a GATE's
  * stand-in is told from the wall it stands in, so that the eye sees where a Plunderer leaves ... the plainest
  * form that reads at 100 percent in the four windows"; the manager's BUILD-49 35, 1): over the wall's own
@@ -1048,7 +1197,7 @@ function gateOpening(it: DrawItem, s: PartSink): void {
 }
 
 function solid(it: DrawItem, s: PartSink): void {
-  const row = EDGE_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  const row = SHAPED_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
   if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
   const r = it.size;
   if (it.clearedAt !== undefined) {
@@ -1119,6 +1268,16 @@ function burst(it: DrawItem, s: PartSink): void {
 
 function ring(it: DrawItem, s: PartSink): void {
   if (it.look === RING_GOING || it.look === RING_COMING) return goingCue(it, s);
+  // A Rune Stone's bounce (kinds.ts, RING_STONE_BOUNCE): a harmless ring of dashes in a spark's own white.
+  // PICK (the effects' painter's ask names the item and no stand-in): no new colour and no new length.
+  // The Ogre's shuffle dust (kinds.ts, RING_SHUFFLE_DUST, PICK (e)): the same stand-in.
+  // The Badger's hoof dust (kinds.ts, RING_HOOF_DUST). PICK (the row names the item and no stand-in): the
+  // same again, no new colour and no new length. To undo: give it a row of its own.
+  if (it.look === RING_STONE_BOUNCE || it.look === RING_SHUFFLE_DUST || it.look === RING_HOOF_DUST) {
+    const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
+    s.add('dash', it.x, it.y, r, r, 0, COLOUR.spark, 1 - it.t);
+    return;
+  }
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
   // PICK (the lead's order of Dec 3, 2026, 1:52 PM MT, splits a revive in two items, its paint on the floor
@@ -1175,8 +1334,11 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
+  // The ring's wall as a kind of its own (kinds.ts, ARENA_WALL; the floors' painter's ask): no stand-in. With
+  // no painter nothing is laid: the stand-in's wall is the line of the row `arena`, as before the kind was.
+  arenaWall: { standIns: [], parts: nothing },
   warning: { standIns: ['level.warning'], parts: (it, s) => { warning(it, s); holeEdge(it, s); } },
-  hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); holeEdge(it, s); } },
+  hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); if (it.line !== true || (it.hole !== undefined && lineStands(it, s))) holeEdge(it, s); } },
   gem: { standIns: ['level.gem'], parts: gem },
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },
@@ -1230,6 +1392,246 @@ export function painterOf(it: DrawItem): WorldPainter | null {
   return lookFor(it.kind, it.look, it.form);
 }
 
+/** A sink that lays a standing solid's pictures cut by what the solid gives way to: one for each sink it lays into, made once. */
+interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart; seen: number }
+const cutters = new WeakMap<PictureSink, Cutter>();
+
+/** The strength a column's part over the foot has in the item in hand. */
+function strengthOf(g: GiveWay, part: GivePart, c: number): number {
+  return part === 'over' ? g.over[c]! : g.under[c]!;
+}
+
+/**
+ * Lays one picture of a standing solid that gives way (give-way.ts; the lead's ruling of Dec 4, 2026, 2:18 PM
+ * MT, points 1 and 2), cut in pieces by the sink's `part`:
+ *  - across, in the solid's columns; neighbours of one strength and one foot's top are laid as one piece,
+ *    and neighbours that are whole as one piece whatever their foot's top;
+ *  - down, at the top of the foot: the foot whole (in the solid's own place alone: the part laid after the
+ *    knight has no foot), over it the ramp's steps (FOOT_RAMP_STEPS, each FOOT_RAMP_STEP_OF_RADIUS of the
+ *    solid's radius high), and over those the rest at the column's strength.
+ * The columns and the foot's top are of the frame of `g` (the ground turned as the solid's picture is,
+ * GiveWay.rot), so a picture turned as `g` says is cut along its own sides. A piece of no strength is not
+ * laid. A sink that cannot cut, or a picture turned otherwise than `g` says (none of a solid's is), takes
+ * the whole picture at the least strength of the columns (in the solid's own place) or the greatest (the
+ * part laid after the knight): never more of a solid over what lies behind it than its columns say.
+ */
+function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean | undefined, cutFoot: number | undefined): void {
+  const over = part === 'over';
+  if (!s.part || rot !== g.rot) {
+    let k = strengthOf(g, part, 0);
+    for (let c = 1; c < g.n; c++) k = over ? Math.max(k, strengthOf(g, part, c)) : Math.min(k, strengthOf(g, part, c));
+    if (k > 0) s.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add, cutFoot);
+    return;
+  }
+  // From the frame of `g` (turned about the solid's place) to the picture's own (turned about its place):
+  // the same turn, so a move alone; none where the picture is laid on the solid's place, as a solid's is.
+  let dx = 0;
+  let dy = 0;
+  if (rot !== 0 && (x !== g.px || y !== g.py)) {
+    const ox = x - g.px;
+    const oy = y - g.py;
+    dx = ox - (ox * g.cos + oy * g.sin);
+    dy = oy - (-ox * g.sin + oy * g.cos);
+  }
+  const step = g.r * FOOT_RAMP_STEP_OF_RADIUS;
+  const lay = add === true;
+  for (let c = 0; c < g.n;) {
+    const k = strengthOf(g, part, c);
+    const whole = !over && k === 1;
+    const line = g.line[c]! + dy;
+    let to = c + 1;
+    while (to < g.n && strengthOf(g, part, to) === k && (whole || g.line[to] === g.line[c])) to++;
+    const x0 = c === 0 ? -Infinity : g.left + c * g.width + dx;
+    const x1 = to === g.n ? Infinity : g.left + to * g.width + dx;
+    c = to;
+    if (whole) {
+      // Whole from top to bottom: one piece.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity, cutFoot);
+      continue;
+    }
+    // The foot, whole, in the solid's own place.
+    if (!over) s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, line, x1, Infinity, cutFoot);
+    // The ramp over it, from the foot up.
+    for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
+      const strength = over ? rampOver(k, i) : rampUnder(k, i);
+      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step, cutFoot);
+    }
+    // The rest, at the column's strength.
+    if (k > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step, cutFoot);
+  }
+}
+
+/**
+ * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
+ * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
+ * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
+ * a painter lays and the pictures before the last (a solid's shadow, coded or painted, lies on the ground
+ * whatever stands on it), stays as it is in the solid's own place, and is not laid a second time with the
+ * part that goes after the knight.
+ */
+function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
+  let t = cutters.get(s);
+  if (!t) {
+    const made: Cutter = { sink: s, give: g, part, seen: 0 };
+    const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture']; shapeOf: PictureSink['shapeOf'] };
+    // A shape is not cut here: the sink says it cannot make one, and the painter lays its stored frame by
+    // `picture`, which is cut (PictureSink.shapeOf, absent). No solid's painter lays a shape today.
+    sink.shapeOf = undefined;
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { if (made.part !== 'over') s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
+    // The twelfth number, `cutFoot` (src/contracts/world.ts, WorldSink.picture), is handed on with the picture
+    // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      made.seen++;
+      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+    };
+    made.sink = sink as PictureSink;
+    cutters.set(s, made);
+    t = made;
+  }
+  t.give = g;
+  t.part = part;
+  t.seen = 0;
+  return t.sink;
+}
+
+/** A sink that lays every part at a share of its strength, and the sink it lays into. */
+interface Thinner { sink: PictureSink; into: PictureSink; left: number }
+const thinners = new WeakMap<PictureSink, Thinner>();
+
+/**
+ * The sink `s` with every part laid at `left` of its own strength (kinds.ts, DrawItem.thins; O1082): the
+ * shapes, a mark's wash, the pictures, their pieces and their shapes alike. Everything else of the sink is
+ * the sink's own. One is kept for each sink and used again.
+ */
+function thinBy(s: PictureSink, left: number): PictureSink {
+  let t = thinners.get(s);
+  if (!t) {
+    const made: Thinner = { sink: s, into: s, left };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, colour, alpha * made.left, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, cutFoot);
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.left, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, rgb, alpha * made.left, ax, ay, add);
+    made.sink = sink as PictureSink;
+    thinners.set(s, made);
+    t = made;
+  }
+  t.left = left;
+  return t.sink;
+}
+
+/** A sink that crumples, thins and greys every part, and the sink it lays into. */
+interface Asher { sink: PictureSink; into: PictureSink; share: number; foot: number; grey: number }
+const ashers = new WeakMap<PictureSink, Asher>();
+
+/** A colour `share` of the way to another, channel by channel. */
+function toward(colour: number, to: number, share: number): number {
+  const ch = (shift: number): number => {
+    const from = (colour >> shift) & BYTE;
+    return Math.round(from + (((to >> shift) & BYTE) - from) * share) << shift;
+  };
+  return ch(RED_SHIFT) | ch(GREEN_SHIFT) | ch(0);
+}
+/** A colour's channels as a number holds them: eight bits each, red highest. The scene's own, no measure of the game. */
+const BYTE = 0xff;
+const GREEN_SHIFT = 8;
+const RED_SHIFT = 16;
+
+/**
+ * The sink `s` for a body turning to ash (kinds.ts, DrawItem.ash; game-plan/ENEMIES-bosses.md l.67: "each
+ * crumples and fades to grey ash in 0.4 s"), `share` of the ash's time run, `foot` the body's place on the
+ * ground (its y). With `left` = 1 - share:
+ *  - CRUMPLES: every part is drawn down to the foot: its place `left` of its way over the foot, its height
+ *    `left` of its own;
+ *  - FADES: every part is laid at `left` of its strength;
+ *  - TO GREY: a shape's colour goes `share` of the way to the ash's grey (kinds.ts, ashColour); a picture is
+ *    laid again as its own shape in that grey (shapeOf), the two so strong that what is seen of both is
+ *    `left` and the grey's part of it is `share`: the grey at left * share, the picture under it at
+ *    left * left / (1 - left * share). A sink that cannot lay a frame's shape lays the picture at `left`.
+ * A picture that adds its light (a glow) is thinned and crumpled and gets no grey over it. A piece of a
+ * picture (a solid's; no body lays one) is thinned alone.
+ * PICKS (l.67 says "crumples" and "fades to grey ash" and no curve, no height and no order of the two):
+ * the three run together and evenly over the whole time, each by the one share, so that no number is the
+ * scene's own; the body is drawn down to nothing at its foot. To undo: the three lines of `left` below.
+ * The crumple is along the ground's y: a part laid turned keeps its turn and is drawn down as it lies.
+ * One is kept for each sink and used again.
+ */
+function ashBy(s: PictureSink, share: number, foot: number): PictureSink {
+  let t = ashers.get(s);
+  if (!t) {
+    const made: Asher = { sink: s, into: s, share, foot, grey: ashColour() };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    const left = (): number => 1 - made.share;
+    const down = (y: number): number => made.foot + (y - made.foot) * left();
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, down(y), sx, sy * left(), rot, toward(colour, made.grey, made.share), alpha * left(), p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, down(y), sx, sy * left(), rot, toward(colour, made.grey, made.share), alpha * left(), p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const l = left();
+      const over = l * made.share;
+      if (add === true || !made.into.shapeOf || over >= 1) {
+        made.into.picture(frame, x, down(y), sx, sy * l, rot, tint, alpha * l, ax, ay, add, cutFoot);
+        return;
+      }
+      made.into.picture(frame, x, down(y), sx, sy * l, rot, tint, alpha * l * l / (1 - over), ax, ay, add, cutFoot);
+      made.into.shapeOf(frame, x, down(y), sx, sy * l, rot, made.grey, alpha * over, ax, ay, false);
+    };
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * left(), ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, down(y), sx, sy * left(), rot, toward(rgb, made.grey, made.share), alpha * left(), ax, ay, add);
+    made.sink = sink as PictureSink;
+    ashers.set(s, made);
+    t = made;
+  }
+  t.share = share;
+  t.foot = foot;
+  return t.sink;
+}
+
+interface Paler { sink: PictureSink; into: PictureSink; strength: number; pale: number }
+const palers = new WeakMap<PictureSink, Paler>();
+
+/**
+ * The sink `s` for a figure of a row (kinds.ts, DrawItem.pale; row-figures.ts; game-plan/ENEMIES-bosses.md
+ * l.524, "pale and see-through, no rim"; l.526, "with a pale wash"), laid at `strength`:
+ *  - SEE-THROUGH: every part is laid at `strength` of its own;
+ *  - PALE: a shape's colour goes the rest of the way (1 - strength) to the pale; a picture is laid again as
+ *    its own shape in the pale (shapeOf), the two so strong that what is seen of both is `strength` and the
+ *    pale's part of it is the rest: the pale at strength * (1 - strength), the picture under it at
+ *    strength * strength / (1 - strength * (1 - strength)). A sink that cannot lay a frame's shape lays the
+ *    picture at `strength`.
+ * A picture that adds its light is thinned and gets no pale over it; a piece of a picture is thinned alone.
+ * One is kept for each sink and used again.
+ */
+function paleBy(s: PictureSink, strength: number): PictureSink {
+  let t = palers.get(s);
+  if (!t) {
+    const made: Paler = { sink: s, into: s, strength, pale: figurePale() };
+    const sink = Object.create(s) as { add: PictureSink['add']; wash: PictureSink['wash']; picture: PictureSink['picture']; part: PictureSink['part']; shapeOf: PictureSink['shapeOf'] };
+    const rest = (): number => 1 - made.strength;
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.add(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    if (s.wash) sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => made.into.wash!(shape, x, y, sx, sy, rot, toward(colour, made.pale, rest()), alpha * made.strength, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const k = made.strength;
+      const over = k * rest();
+      if (add === true || !made.into.shapeOf || over >= 1) {
+        made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add, cutFoot);
+        return;
+      }
+      made.into.picture(frame, x, y, sx, sy, rot, tint, alpha * k * k / (1 - over), ax, ay, add, cutFoot);
+      made.into.shapeOf(frame, x, y, sx, sy, rot, made.pale, alpha * over, ax, ay, false);
+    };
+    if (s.part) sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => made.into.part!(frame, x, y, sx, sy, rot, tint, alpha * made.strength, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    if (s.shapeOf) sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => made.into.shapeOf!(frame, x, y, sx, sy, rot, toward(rgb, made.pale, rest()), alpha * made.strength, ax, ay, add);
+    made.sink = sink as PictureSink;
+    palers.set(s, made);
+    t = made;
+  }
+  t.strength = strength;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1241,10 +1643,26 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
+  if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
+  // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
+  if (it.ash !== undefined) s = ashBy(s, it.ash, it.y);
+  // A figure of a row (kinds.ts, DrawItem.pale): all that is laid for it is thinned and washed pale.
+  if (it.pale !== undefined) s = paleBy(s, it.pale);
+  // The foot of a map's wall (wall-foot.ts, R116) is laid by the painter named for the foot and by nothing
+  // else: a stand-in is laid once, by the wall's own item, and the wall's painter of every form (a pack whose
+  // code names no foot) is not handed the wall a second time, under the marks.
+  // The foot of a raised barrier (wall-foot.ts, BARRIER_FOOT_FORM) and the foot of a standing stone
+  // (STONE_FOOT_FORM) by the same rule.
+  if ((isWallFoot(it) || isBarrierFoot(it) || isStoneFoot(it)) && (!painter || painter === lookFor(it.kind, it.look, ''))) return false;
   if (!painter) {
+    // A stand-in is its foot alone: it never gives way, and is not laid a second time after the knight.
+    if (it.givePart === 'over') return false;
     row.parts(it, s);
     return false;
   }
+  // A solid that gives way (kinds.ts, DrawItem.gives): its pictures are cut by what it keeps for that.
+  if (it.gives !== undefined) s = cutBy(s, it.gives, it.givePart ?? 'under');
   if (painting) painting(true);
   try {
     painter(asWorldItem(it), asWorldSink(s));
@@ -1256,6 +1674,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
 
 const PHASES = ['tell', 'live'] as const;
 const ARENA_STAGES = ['warning', 'fight', 'dead'] as const;
+/** The stage with no wall (model.ts: the wall is listed only while the ring is locked or the fight is dead). */
+const ARENA_WARNING: (typeof ARENA_STAGES)[number] = 'warning';
 
 function pairs(looks: readonly string[], forms: readonly string[]): [string, string][] {
   const out: [string, string][] = [];
@@ -1263,23 +1683,62 @@ function pairs(looks: readonly string[], forms: readonly string[]): [string, str
   return out;
 }
 
-/** Each body of a land in each form it can show (kinds.ts, landBodies), kept where `keep` says so. */
-function bodyCases(land: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
+/** The code of the land a word of the list names: a land's code as it is, a level's name ("LA1.3") less its number. */
+function landOfWord(at: string): string {
+  const dot = at.indexOf('.');
+  return dot < 0 ? at : at.slice(0, dot);
+}
+
+/**
+ * The bodies a word of the list asks, each with the forms it can show (kinds.ts, landBodies): with none,
+ * those of every land; with a level's name, the bodies the loader loads for that level (level-looks.ts,
+ * levelBodyLooks: the one source), of whatever land; with a land's code alone, the land whole, as the
+ * door loads it whole.
+ */
+function bodiesAt(at: string | undefined): readonly LandBody[] {
+  if (at === undefined) return landBodies();
+  const looks = levelBodyLooks(at);
+  return looks === null ? landBodies(landOfWord(at)) : landBodies().filter((body) => looks.has(body.id));
+}
+
+/** The form a level's own slot alone gives a body (level-looks.ts, levelEliteLooks). */
+const SLOT_FORM: EnemyForm = 'elite';
+
+/**
+ * Each body the word asks in each form it can show (bodiesAt), kept where `keep` says so.
+ * With a level's name, a body is asked as an elite only where that level's own slot names it (the lead's
+ * ruling of Dec 9, 2026, 5:07 AM MT: the residue of (1) "rides with (2)"; level-looks.ts, levelEliteLooks).
+ * PICK (the ruling of (1) reads the list "by the body"; the forms neither list names, a boss's helper
+ * among them, stay by the body): the one form narrowed by the level is the one the rules send from the
+ * level's slot alone. To undo: `slotted` out of the line below.
+ */
+function bodyCases(at: string | undefined, keep: (form: EnemyForm) => boolean): [string, string][] {
   const out: [string, string][] = [];
-  for (const body of landBodies(land)) for (const form of body.forms) if (keep(form)) out.push([body.id, form]);
+  const slotted = at === undefined ? null : levelEliteLooks(at);
+  for (const body of bodiesAt(at)) {
+    for (const form of body.forms) {
+      if (form === SLOT_FORM && slotted !== null && !slotted.has(body.id)) continue;
+      if (keep(form)) out.push([body.id, form]);
+    }
+  }
   return out;
 }
 
 const everyForm = (): boolean => true;
 
 /**
- * Every look and form a kind's row can be asked to draw, as the model writes them: with a land's code, those
- * the land in hand can show (the lead's ruling of Dec 3, 2026, 9:02 AM MT: "an id leaves when every look of
- * its kind that the land in hand can show has a painter"); with none, those of every land. Each case is one
- * a painter can be named for, look by look: no kind is left to a painter of every look alone.
+ * Every look and form a kind's row can be asked to draw, as the model writes them: with a level's name
+ * ("LA1.3"), those the level in hand can show (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (1), which
+ * changes his words of Dec 3, 2026, 9:02 AM MT: "an id leaves when every look of its kind that the LEVEL in
+ * hand can show has a painter"); with a land's code alone, those of the land whole; with none, those of
+ * every land. Each case is one a painter can be named for, look by look: no kind is left to a painter of
+ * every look alone.
  *
- * What a land narrows: the ground (its own floor), the bodies (its bestiary, each in the forms it can show)
- * and with them the health marks and the deaths, and the solids.
+ * What a level narrows: the bodies (those the loader loads for it, bodiesAt, each in the forms its kind can
+ * show) and with them the health marks, the wind-ups and the deaths. Held from the other side by
+ * tests/scenes/level/forms-held.test.ts: a pair a ride fields that the list of its level lacks is red.
+ * To undo: `landOfWord(at)` handed to landBodies in bodiesAt, and the land in hand in view.ts, standIns.
+ * What a land narrows, a level's as its own: the ground (its own floor) and the solids.
  * PICK (src/sim/field/solids.ts l.168, "the pillar's class is 'small'"; src/sim/contract/types.ts l.874): the
  * class `pillar` is drawn by this table and listed by no rule of today, so no land in hand can show it and
  * it is asked for only with no land. To undo: drop the filter of the row `solid` below.
@@ -1290,29 +1749,31 @@ const everyForm = (): boolean => true;
  * PICK (src/scenes/level/model.ts, hazard: a shot's form is its hazard's phase): a shot is asked for in both
  * phases, though one in flight is `live`; a painter named for every form of a look answers both.
  */
-export function casesOf(kind: ItemKind, land?: string): [string, string][] {
+export function casesOf(kind: ItemKind, at?: string): [string, string][] {
+  const land = at === undefined ? undefined : landOfWord(at);
   switch (kind) {
     case 'ground': return pairs(land === undefined ? GROUND_LOOKS : GROUND_LOOKS.filter((look) => look === land), ['']);
     case 'rider': return [['', RIDER_FORM.own]];
     case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
+    case 'arenaWall': return pairs([''], ARENA_STAGES.filter((stage) => stage !== ARENA_WARNING));
     case 'warning': return pairs(WARNING_LOOKS, PHASES);
     case 'hazard': return pairs([...HAZARD_ROWS.keys()], PHASES);
     case 'gem': return pairs(Array.from({ length: gemTiers() }, (_, tier) => gemLook(tier)), ['']);
     case 'coin': return pairs(COIN_LOOKS, ['']);
     case 'pickup': return pairs(PICKUP_LOOKS, ['']);
     case 'chest': return pairs([''], CHEST_SOURCES);
-    case 'enemy': return bodyCases(land, everyForm);
+    case 'enemy': return bodyCases(at, everyForm);
     case 'status': return pairs(STATUS_LOOKS, ['']);
-    case 'swing': return bodyCases(land, (form) => SWING_FORMS.includes(form));
-    case 'health': return bodyCases(land, (form) => FORMS_WITH_HEALTH.includes(form));
+    case 'swing': return bodyCases(at, (form) => SWING_FORMS.includes(form));
+    case 'health': return bodyCases(at, (form) => FORMS_WITH_HEALTH.includes(form));
     case 'shot': return pairs(DAMAGE_CLASSES.map((cls) => hazardLook(SHOT_SHAPE, cls)), PHASES);
     case 'shape': return shapeCases();
     case 'trace': return pairs(traceLooks(), ['']);
     case 'spark': return pairs(SPARK_LOOKS, ['']);
-    case 'burst': return bodyCases(land, everyForm);
-    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
+    case 'burst': return bodyCases(at, everyForm);
+    case 'ring': return [...pairs(RING_LOOKS, ['']), ...pairs([RING_STONE_BOUNCE, RING_SHUFFLE_DUST, RING_HOOF_DUST], ['']), ...pairs([RING_GOING, RING_COMING], ELITE_FORMS)];
     case 'number': return [['', '']];
   }
 }
@@ -1323,8 +1784,8 @@ const UNLISTED_SOLID: (typeof SOLID_CLASSES)[number] = 'pillar';
 const SHOT_SHAPE: HazardShape = 'capsule';
 
 /** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
-export function wholeKindPainted(kind: ItemKind, land?: string): boolean {
-  for (const [look, form] of casesOf(kind, land)) if (!lookFor(kind, look, form)) return false;
+export function wholeKindPainted(kind: ItemKind, at?: string): boolean {
+  for (const [look, form] of casesOf(kind, at)) if (!lookFor(kind, look, form)) return false;
   return true;
 }
 
@@ -1356,15 +1817,16 @@ const FORM_STAND_IN = 'level.enemy.form';
 const GOING_STAND_IN = 'level.elite.going';
 
 /**
- * Every stand-in of the scene with the cases it can be laid for: with a land's code, in the land in hand;
- * with none, in any land. A stand-in no case of the land asks for has an empty list (another land's floor).
+ * Every stand-in of the scene with the cases it can be laid for: with a level's name, in the level in hand;
+ * with a land's code, in that land whole; with none, in any land (casesOf). A stand-in no case asks for has
+ * an empty list (another land's floor).
  */
-export function standInCases(land?: string): Map<string, StandInCase[]> {
+export function standInCases(at?: string): Map<string, StandInCase[]> {
   const out = new Map<string, StandInCase[]>();
   for (const kind of ITEM_KINDS) {
     const row = DRAW_TABLE[kind];
     for (const id of row.standIns) if (!out.has(id)) out.set(id, []);
-    for (const [look, form] of casesOf(kind, land)) {
+    for (const [look, form] of casesOf(kind, at)) {
       for (const id of standInsOf(kind, look, form) ?? row.standIns) out.get(id)!.push([kind, look, form]);
     }
   }
@@ -1372,12 +1834,12 @@ export function standInCases(land?: string): Map<string, StandInCase[]> {
 }
 
 /**
- * Why each stand-in is still on the list, an id a line: its cases of the land with no painter. An id that
- * has left is not in it.
+ * Why each stand-in is still on the list, an id a line: its cases of the level (or the land) with no
+ * painter. An id that has left is not in it.
  */
-export function standInsWhy(land?: string): Map<string, string[]> {
+export function standInsWhy(at?: string): Map<string, string[]> {
   const why = new Map<string, string[]>();
-  for (const [id, cases] of standInCases(land)) {
+  for (const [id, cases] of standInCases(at)) {
     const open = cases.filter(([kind, look, form]) => !lookFor(kind, look, form)).map(([kind, look, form]) => `${kind} ${look}/${form}`);
     if (open.length > 0) why.set(id, open);
   }
@@ -1385,10 +1847,11 @@ export function standInsWhy(land?: string): Map<string, string[]> {
 }
 
 /**
- * The ids of the stand-ins the scene can still lay, true to what is drawn in the land in hand (with no land:
- * in any land): an id leaves when every case it can be laid for has a painter (standInCases). An id with one
+ * The ids of the stand-ins the scene can still lay, true to what is drawn in the level in hand (with a
+ * land's code: in that land; with none: in any land): an id leaves when every case it can be laid for has a
+ * painter (standInCases). An id with one
  * case unpainted stays: nothing is taken off the list by a name alone.
  */
-export function standInIdsLeft(land?: string): Set<string> {
-  return new Set(standInsWhy(land).keys());
+export function standInIdsLeft(at?: string): Set<string> {
+  return new Set(standInsWhy(at).keys());
 }

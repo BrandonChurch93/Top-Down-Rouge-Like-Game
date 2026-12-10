@@ -1,0 +1,298 @@
+{
+ "note": "MEASURED by regular-measure.py: the regular's keys against its approved cut, by tone.py's measure. `power` and `gain`: the two figures that WOULD bring the pooled means of its keys to the approved cut's (L* to that power, chroma times that gain). Nothing of the regular is changed.",
+ "approved": {
+  "name": "EN1-4",
+  "file": "assets-src/body-la1-brigand-crossbowman/passed-in/EN1-4-cut.png",
+  "pixels": 34065,
+  "rgb": [
+   109.0,
+   88.6,
+   67.0
+  ],
+  "luminance": 92.3,
+  "L": 39.2,
+  "chroma": 23.2
+ },
+ "keys": {
+  "pixels": 719946,
+  "luminance": 85.5,
+  "L": 36.5,
+  "chroma": 22.0,
+  "rgb": [
+   100.2,
+   82.8,
+   60.9
+  ]
+ },
+ "power": 0.9214,
+ "gain": 1.0551,
+ "range": {
+  "luminance": [
+   83.4,
+   88.5
+  ],
+  "L": [
+   35.4,
+   37.7
+  ],
+  "chroma": [
+   18.6,
+   23.8
+  ]
+ },
+ "each": {
+  "arrival-1": {
+   "pixels": 31376,
+   "rgb": [
+    100.3,
+    81.9,
+    59.0
+   ],
+   "luminance": 84.8,
+   "L": 36.3,
+   "chroma": 23.6
+  },
+  "arrival-2": {
+   "pixels": 29379,
+   "rgb": [
+    99.9,
+    82.6,
+    60.7
+   ],
+   "luminance": 85.3,
+   "L": 36.5,
+   "chroma": 23.1
+  },
+  "arrival-3": {
+   "pixels": 33732,
+   "rgb": [
+    101.1,
+    82.5,
+    60.3
+   ],
+   "luminance": 85.5,
+   "L": 36.6,
+   "chroma": 23.3
+  },
+  "death-1": {
+   "pixels": 34890,
+   "rgb": [
+    104.7,
+    80.4,
+    58.2
+   ],
+   "luminance": 85.1,
+   "L": 36.0,
+   "chroma": 22.2
+  },
+  "death-2": {
+   "pixels": 28990,
+   "rgb": [
+    95.5,
+    85.2,
+    67.2
+   ],
+   "luminance": 86.2,
+   "L": 36.7,
+   "chroma": 18.6
+  },
+  "death-3": {
+   "pixels": 23241,
+   "rgb": [
+    96.0,
+    85.3,
+    64.9
+   ],
+   "luminance": 86.2,
+   "L": 36.8,
+   "chroma": 20.1
+  },
+  "hit-1": {
+   "pixels": 34702,
+   "rgb": [
+    97.5,
+    80.7,
+    60.4
+   ],
+   "luminance": 83.4,
+   "L": 35.4,
+   "chroma": 20.4
+  },
+  "hit-2": {
+   "pixels": 32738,
+   "rgb": [
+    99.9,
+    82.2,
+    60.8
+   ],
+   "luminance": 85.1,
+   "L": 36.2,
+   "chroma": 21.3
+  },
+  "idle-1": {
+   "pixels": 32666,
+   "rgb": [
+    101.2,
+    83.3,
+    60.7
+   ],
+   "luminance": 86.1,
+   "L": 36.6,
+   "chroma": 22.1
+  },
+  "idle-2": {
+   "pixels": 33055,
+   "rgb": [
+    99.9,
+    82.1,
+    60.4
+   ],
+   "luminance": 84.9,
+   "L": 36.1,
+   "chroma": 21.2
+  },
+  "move-1": {
+   "pixels": 37236,
+   "rgb": [
+    101.0,
+    83.7,
+    62.3
+   ],
+   "luminance": 86.4,
+   "L": 36.8,
+   "chroma": 21.8
+  },
+  "move-2": {
+   "pixels": 33630,
+   "rgb": [
+    102.5,
+    86.1,
+    64.4
+   ],
+   "luminance": 88.5,
+   "L": 37.7,
+   "chroma": 22.1
+  },
+  "move-3": {
+   "pixels": 36586,
+   "rgb": [
+    101.0,
+    83.8,
+    62.2
+   ],
+   "luminance": 86.5,
+   "L": 36.8,
+   "chroma": 21.7
+  },
+  "move-4": {
+   "pixels": 32264,
+   "rgb": [
+    101.4,
+    84.9,
+    63.3
+   ],
+   "luminance": 87.4,
+   "L": 37.3,
+   "chroma": 22.1
+  },
+  "recovery-1": {
+   "pixels": 28511,
+   "rgb": [
+    99.5,
+    84.5,
+    62.1
+   ],
+   "luminance": 86.5,
+   "L": 36.8,
+   "chroma": 21.3
+  },
+  "recovery-2": {
+   "pixels": 30563,
+   "rgb": [
+    100.8,
+    81.7,
+    58.5
+   ],
+   "luminance": 84.8,
+   "L": 36.1,
+   "chroma": 22.3
+  },
+  "recovery-3": {
+   "pixels": 33608,
+   "rgb": [
+    100.7,
+    81.5,
+    59.3
+   ],
+   "luminance": 84.7,
+   "L": 36.1,
+   "chroma": 22.4
+  },
+  "strike-1": {
+   "pixels": 28754,
+   "rgb": [
+    100.4,
+    84.1,
+    60.1
+   ],
+   "luminance": 86.3,
+   "L": 37.0,
+   "chroma": 23.8
+  },
+  "strike-2": {
+   "pixels": 29119,
+   "rgb": [
+    99.8,
+    80.8,
+    57.8
+   ],
+   "luminance": 83.9,
+   "L": 35.8,
+   "chroma": 22.6
+  },
+  "strike-3": {
+   "pixels": 27378,
+   "rgb": [
+    97.5,
+    82.9,
+    59.9
+   ],
+   "luminance": 84.6,
+   "L": 36.3,
+   "chroma": 22.8
+  },
+  "windup-1": {
+   "pixels": 32319,
+   "rgb": [
+    98.7,
+    81.7,
+    59.2
+   ],
+   "luminance": 84.2,
+   "L": 35.9,
+   "chroma": 21.8
+  },
+  "windup-2": {
+   "pixels": 29719,
+   "rgb": [
+    101.2,
+    81.9,
+    59.3
+   ],
+   "luminance": 85.1,
+   "L": 36.3,
+   "chroma": 22.5
+  },
+  "windup-3": {
+   "pixels": 25490,
+   "rgb": [
+    101.1,
+    82.5,
+    60.0
+   ],
+   "luminance": 85.5,
+   "L": 36.5,
+   "chroma": 22.4
+  }
+ }
+}

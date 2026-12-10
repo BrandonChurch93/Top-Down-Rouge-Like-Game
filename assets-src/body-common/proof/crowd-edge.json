@@ -1,0 +1,101 @@
+{
+ "tree": "46f9412a86ebdf711d861f8489fa269e2a1faf09, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "kept": [
+  "out/work/bodies/thin-src",
+  "out/work/bodies/pack",
+  "out/work/bodies/pack-thin"
+ ],
+ "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+ "window": "phoneUpright",
+ "width": 1179,
+ "height": 2556,
+ "pxPerL": 106.7419,
+ "steps": 17984,
+ "found": {
+  "from": 0,
+  "to": 17984,
+  "step": 11923,
+  "inView": 73
+ },
+ "edge": {
+  "darkL": 0.0207,
+  "insideL": 0.0104,
+  "darkRgb": "#141516",
+  "darkPx": 2.21,
+  "insidePx": 1.11
+ },
+ "thin": {
+  "parts": 41,
+  "files": 1369,
+  "coverageKept": 0.5005,
+  "script": "assets-src/body-common/edge-thin-trial.py",
+  "sha256": "41a977fdfd3011160d22ae6287835bdebfe04de7017e76fccbc46c536f632190"
+ },
+ "rulesHash": {
+  "built": "ad5ecfef2bb0f27b",
+  "thin": "ad5ecfef2bb0f27b"
+ },
+ "stills": {
+  "built": "0bbcc1c7f40d051fe71503377fafabcac41557e4fddaf25674b8b140c9c087bf",
+  "built-again": "0bbcc1c7f40d051fe71503377fafabcac41557e4fddaf25674b8b140c9c087bf",
+  "thin": "599ddb896748a971043380cdabc0478404e8f4b892abc3c1dba708ef00339b44"
+ },
+ "inView": 73,
+ "band": {
+  "y": 538,
+  "height": 1278,
+  "bodies": 73
+ },
+ "square": {
+  "x": 481,
+  "y": 1365,
+  "side": 374,
+  "bodies": 49
+ },
+ "near": 24,
+ "figures": {
+  "window": {
+   "px": 3013524,
+   "differPx": 140399,
+   "seenPx": 33601,
+   "built": {
+    "edgeDarkPx": 230583,
+    "luminance": 0.2009
+   },
+   "thin": {
+    "edgeDarkPx": 214941,
+    "luminance": 0.202
+   }
+  },
+  "band": {
+   "px": 1506762,
+   "differPx": 140321,
+   "seenPx": 33565,
+   "built": {
+    "edgeDarkPx": 111134,
+    "luminance": 0.2263
+   },
+   "thin": {
+    "edgeDarkPx": 95518,
+    "luminance": 0.2284
+   }
+  },
+  "square": {
+   "px": 139876,
+   "differPx": 86026,
+   "seenPx": 19290,
+   "built": {
+    "edgeDarkPx": 25398,
+    "luminance": 0.1462
+   },
+   "thin": {
+    "edgeDarkPx": 15544,
+    "luminance": 0.1591
+   }
+  }
+ },
+ "sheet": "Dusk Knight - The crowd as built beside the dark edge one step thinner, the real level at its fullest view, upright phone, main 7e5612b0 - 2400x3016.jpg"
+}

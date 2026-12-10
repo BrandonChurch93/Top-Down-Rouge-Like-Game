@@ -1,0 +1,49 @@
+READER 6, TABLE 19b: the FIRST HEAD of T53 on the 12 screens, computer and iPad
+Sha 1d69962390fcda9e4e4d4a4ccc46800800ee3726 (trial/t53), tree 6a9e82bf1178665a216b400b76bf7c0f443b0833 (read back from my clone). f957cb44, 7e5612b0, fe7c362f and 9a564e74 are its ancestors; 239bda98 is NOT.
+Fetched by the full sha 2:42 PM MT; build exit 0; walk PASS, 125 stills (63 computer + 62 iPad), 12 screens, 0 failed, finished about 2:43 PM. Clone clean (status 0 lines), nothing changed, committed or pushed.
+Text 100 only. NOT RUN: the tests. NOT WALKED on this head: the two phones (your order of 2:41 PM named the computer and the iPad). UNKNOWN: anything in a ride.
+Every figure is MEASURED on my own stills in the window's own pixels unless marked STATED or UNKNOWN. "exact" = no pixel differs; "within N" = no pixel differs by more than N summed over its three colours.
+Capitals are named by their first and last row (y top..base); T / B = clear rows over and under them on the lit face; the face = the rows whose light is within 4 of the face's own (D1).
+
+SHORT FORM
+- This head is the helper's f957cb44 with the escape track painted again, and nothing else that the eye meets: computer 60 of 63 stills exact as f957cb44, iPad 52 of 62.
+  The stills that differ: the three runner bars in each window (bar_runner_escaping, bar_runner_paused, bar_runner_running: the track's picture only; the letters did not move), and seven Title stills on the iPad within 3 (229 to 235 pixels, each channel 1 level: not visible).
+- So table 18 (f957cb44) and your rulings of 12:29 PM stand for every other still of this head, row for row. What is open on this head is listed under OPEN.
+- THE WORD ON THE LARGER TRACK, iPad: one fault, by 1 pixel over the list's edge (E1 below).
+
+E1  "ESCAPING" ON THE iPad (boss_bar--bar_runner_escaping), the three figures you asked
+    The plate: x704..1423, y324..427 (720 x 104), as on f957cb44. The letters: the same pixels as f957cb44 (capitals y358..393, tail to y406, word and arrows x884..1242).
+    The lit face of the new painting: y346..411 (66 rows; on f957cb44 y346..409, 64 rows). Read twice: in my still's clear columns (x790..850) and on the pack's picture itself over its whole run of 1,367 columns: the same rows.
+    Over the face: the dark edge y340..345 (6 rows), the gold y328..339. Under it: the gold line begins y412; the new painting has no dark edge and no shade under the face.
+    (1) THE CAPITALS: T12 B18 = 3.0 HIGH of the middle of the lit face (f957cb44: T12 B16, +2.0, which you closed and listed at 12:29 PM).
+    (2) THE TAIL: 5 clear rows under it to the face's last row (y407..411), where 2 are asked (f957cb44: 3).
+    (3) THE CUT SIZE: up and down YES: 104 rows drawn of 104 painted. The two end caps (142 columns each) are the pack's picture pixel for pixel (11,770 and 11,757 opaque pixels, all exact). Between them the run of 1,367 painted columns is drawn in 436 (squeezed sideways 3.1 times; the rows are still 1 to 1). So the picture is 1651 wide and is drawn 720 wide. The face has only grain, so nothing shows; whether 1651 is the right cut width is the kit builder's to say.
+    BY YOUR RULE OF 2:20 PM: capitals in the middle (T15 B15, y361..396) would leave the tail (y409) exactly 2 clear rows, so the middle is owed: THE WORD STANDS 3 PIXELS TOO HIGH. 3.0 is a fault by your word of 12:06 PM. FAULT, the third helper's row (the word), caused by the kit's painting giving the face 2 more rows at the bottom.
+    HOW FIRM: the face's last row y411 is 3.4 lighter than the face (inside D1's 4 by 0.6). Were y411 struck, the face is y346..410: T12 B17, 2.5 high, listed and left. Your eye: crop attached.
+    Other measures, for your knowledge: between the gold lines (y334..411) T24 B18, 3.0 low, as on f957cb44. By the kit's own well in the register (top 15, bottom 16: y339..411, STATED from register.json) T19 B18, 0.5 low: that is where the word stands, in the middle of a room that counts the 6 dark rows over the face.
+    LOOKED, at true size and at 4 times: nothing lies on anything; the eye does not catch the 3 pixels at once, the word with its tails reads as seated.
+    Left to right: word and arrows x884..1242 in the plate x704..1423: L180 R181 (-0.5). The face's two slanted ends are not alike row by row in the painting (they differ -8 to +12 columns), so I hold the plate's box for this figure.
+
+E2  "ESCAPING" ON THE COMPUTER (the same picture, drawn 578 x 64 at x694..1271, y213..276: 0.615 of its cut)
+    Letters the same pixels as f957cb44: capitals y234..255, tail to y263. The lit face: y227..266 (40 rows; f957cb44 y227..265).
+    T7 B11 = 2.0 HIGH; the tail 3 clear rows (f957cb44: +1.5 and 2). By the rule the line would be T8 B10 (the middle would leave the tail 1): it stands 1 pixel over that. 2.0 high: LISTED, no fault.
+    Left to right L178 R177 (+0.5).
+
+E3  THE TRACK WITH NO WORD (bar_runner_paused, bar_runner_running, both windows): the picture only. LOOKED at 6 times on the iPad: at the left end of the fill a piece of the rim 1 row high and about 16 columns long stands one row lower than the rim beside it (new with this painting). 1 row: under the mark, not seen at true size. No fault; named for the kit builder.
+
+OPEN ON THIS HEAD (computer and iPad; all STATED from my table 18 and your rulings, the stills being exact as f957cb44; not measured again)
+- N1 the boss name on two lines by the screen (computer y126..149 in boss_bar, y131..154 in hud; iPad y210..241 and y215..246): OPEN here; its cure is in 239bda98 (MEASURED there, table 19) and rides the second head.
+- N2 the key-cap words 3 px under their labels' baseline (computer Pause foot): OPEN here; cured in 239bda98, the second head.
+- C21 the pale pill "Holy" on the computer, the tail on the dark edge: OPEN, the kit builder's row (v).
+- C24 the Skip of two lines: as landed; goes with the Skip that G2 removes.
+- P29 "+550" on the iPad, 2.5 low: OPEN, the helper names when.
+- The wax seal over the dimmed strip on Settings / Credits from Pause: not in my walk's twelve screens on this head; UNKNOWN here.
+CLOSED ON THIS HEAD, as table 18 measured on f957cb44: the tool row, the mouse plates, the tags under the boss's bar (computer +1.0, iPad 0.0 by the face), the counter, the lesson words, chest_peak_one, the names on the chest summaries (your ruling (1) of 12:29 PM).
+
+UNKNOWN / NOT DONE
+- Text 125 and 150. The two phones on this head. Any moment in a ride; a tailed boss name on a ride's bar.
+- The tests on this head (the trial's are STATED in your mail).
+
+DISK: 4,027 MB free before the fetch; 3,290 MB after the checkout, the build and the walk (MEASURED 2:48 PM). The checkout cost about 510 MB, the walk about 230.
+
+FILES (look/send19b): this table; reader6_T19b_escaping_ipad_f957_t53head_4x.png (the face's rows, the capitals and the tail marked on both paintings); reader6_T19b_escaping_ipad_land_f957_t53head_2x.png (the whole plate: landed, f957cb44, this head); reader6_T19b_track_left_end_paused_ipad_f957_t53head_6x.png (E3).

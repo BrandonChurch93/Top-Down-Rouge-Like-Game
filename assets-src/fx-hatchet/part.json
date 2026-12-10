@@ -1,0 +1,22 @@
+{
+  "part": "fx-hatchet",
+  "pack": "common",
+  "size": {
+    "px": 214.39,
+    "setting": "w_hatchets_radius_L",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "flight",
+      "anchor": [
+        181.0,
+        187.0
+      ],
+      "file": "pieces/flight.png",
+      "from": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+    }
+  ]
+}

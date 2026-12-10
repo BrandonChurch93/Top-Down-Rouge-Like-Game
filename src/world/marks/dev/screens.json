@@ -1,5 +1,5 @@
 {
-  "note": "The pairs of the plan's contrast screen, a land a row (R37 of kit/REQUESTS.md; read by tools/mark-floor.mjs --check). The stills lie under tests/world/marks/screens/ so that the check reads them on a fresh clone; `made` says how each pair is made again when the paint changes. A land with no row has no painted floor in the game yet; lands 2 and 8 have none either and are held on their approved floor pictures. A row with `floor` is no still of the game: its pair is the painter's parts on that picture (the path, and the picture's blob in git as it was when the pair was made). tests/world/marks/screens.test.ts goes red when that picture is another one now, or when the floors' painter answers for that land (src/world/floors/index.ts, LANDS): the pair is then made again, from the new picture or from a still of the game.",
+  "note": "The pairs of the plan's contrast screen, a land a row (R37 of kit/REQUESTS.md; read by tools/mark-floor.mjs --check). The stills lie under tests/world/marks/screens/ so that the check reads them on a fresh clone; `made` says how each pair is made again when the paint changes. A land with no row has no painted floor in the game yet; lands 2 and 8 have none either and are held on their approved floor pictures. A row with `floor` is no still of the game: its pair is the painter's parts on that picture (the path, and the picture's blob in git as it was when the pair was made). tests/world/marks/screens.test.ts goes red when that picture is another one now, or when the floors' painter answers for that land (src/world/floors/index.ts, LANDS): the pair is then made again, from the new picture or from a still of the game. A row with `over` (kit/REQUESTS.md R200) also names stills of the same tick and window with a thing over the mark: the judge's second count (dev/read-through.mjs: the share of the edge's pairs read through, and the longest unread run) reads each. The lead's ruling of Dec 6, 2026, 3:38 PM MT: \"an over row runs THE READ-THROUGH alone (at least 75.0, the longest run at most 25.0), not the first judge of the paired edges: that judge is of a mark on a floor, and a haze over the edge softens the pair by design\": the first judge reads the row's `marked` against its `bare`, never an `over` still. A row with `lay` is no still of the game either: its stills are copies of another seat's, each named with its source and its blob (tests/world/marks/screens.test.ts holds the copies to them).",
   "screens": [
     {
       "land": "LA1",
@@ -27,6 +27,54 @@
         "picture": "references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png",
         "blob": "d75f62e565af6e4603d04093205f7a06f02a01ba",
         "cut": "the middle of the picture, at its own pixels"
+      }
+    },
+    {
+      "land": "LA1 under the Dead Fuse's heap, computer",
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap marked computer tick 6390 of main 7e5612b0 - 430x294.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap bare computer tick 6390 of main 7e5612b0 - 430x294.png",
+      "over": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap over the Dead Fuse of a817a5af, the three cures built computer tick 6390 of main 7e5612b0 - 430x294.png",
+      "made": "cp of the effects' painter's three cuts named in `lay.of` (his assets-src/fx-keg/proof/for-marks/for-marks-a817a5af.json says how they were made: assets-src/fx-keg/cut_for_marks.py cuts, at their own pixels, the stills of ONE tick of one ride of his dev page, node src/world/effects/dev/still.mjs --heap with a stand-in mark laid on the heap's middle: the mark with no heap, neither, and the mark under the heap of 19 pops going on, wide tick 6390; the heap is the Dead Fuse of src/world/effects/deadfuse.ts a817a5af, the three cures built, with the packs of trial/t53 1d699623). When the marks' paint or the heap changes he makes the cuts again and they are copied again; then: npm run mark-floor -- --check.",
+      "lay": {
+        "by": "the effects' painter's dev page (src/world/effects/dev), a level of the real rules ridden by the page's own rider (his tool's words), seed 20261202, on main 7e5612b0 (agent/world-effects 01657ca7), on the painted floor of LA1 as the cuts show it; NOT A STILL OF THE GAME: the mark is a STAND-IN, a copy of the ride's Lit Fuse at half its tell laid by the page on the middle of the heap, and the pops are told to the scene by the page. The floor and the painters are the game's.",
+        "of": {
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap marked computer tick 6390 of main 7e5612b0 - 430x294.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, the three cures built, off, wide tick 6390, cut at its own pixels - main 7e5612b0 - 430x294.png",
+            "blob": "140930fcf84627d198f972d4f8f22afd5dfb488e"
+          },
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap bare computer tick 6390 of main 7e5612b0 - 430x294.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, the three cures built, offBare, wide tick 6390, cut at its own pixels - main 7e5612b0 - 430x294.png",
+            "blob": "ac4d106d4505fc524472dd4277fd114e50c6db37"
+          },
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap over the Dead Fuse of a817a5af, the three cures built computer tick 6390 of main 7e5612b0 - 430x294.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, the three cures built, on, wide tick 6390, cut at its own pixels - main 7e5612b0 - 430x294.png",
+            "blob": "abd1e37c2fa45ffacfcb4cc23578b91301047e1b"
+          }
+        }
+      }
+    },
+    {
+      "land": "LA1 under the Dead Fuse's heap, upright phone",
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap marked upright phone tick 7088 of main 7e5612b0 - 302x526.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap bare upright phone tick 7088 of main 7e5612b0 - 302x526.png",
+      "over": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap over the Dead Fuse of a817a5af, the three cures built upright phone tick 7088 of main 7e5612b0 - 302x526.png",
+      "made": "cp of the effects' painter's three cuts named in `lay.of` (his assets-src/fx-keg/proof/for-marks/for-marks-a817a5af.json says how they were made: assets-src/fx-keg/cut_for_marks.py cuts, at their own pixels, the stills of ONE tick of one ride of his dev page, node src/world/effects/dev/still.mjs --heap with a stand-in mark laid on the heap's middle: the mark with no heap, neither, and the mark under the heap of 22 pops going on, phoneUpright tick 7088; the heap is the Dead Fuse of src/world/effects/deadfuse.ts a817a5af, the three cures built, with the packs of trial/t53 1d699623). When the marks' paint or the heap changes he makes the cuts again and they are copied again; then: npm run mark-floor -- --check.",
+      "lay": {
+        "by": "the effects' painter's dev page (src/world/effects/dev), a level of the real rules ridden by the page's own rider (his tool's words), seed 20261202, on main 7e5612b0 (agent/world-effects 01657ca7), on the painted floor of LA1 as the cuts show it; NOT A STILL OF THE GAME: the mark is a STAND-IN, a copy of the ride's Lit Fuse at half its tell laid by the page on the middle of the heap, and the pops are told to the scene by the page. The floor and the painters are the game's.",
+        "of": {
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap marked upright phone tick 7088 of main 7e5612b0 - 302x526.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, the three cures built, off, phoneUpright tick 7088, cut at its own pixels - main 7e5612b0 - 302x526.png",
+            "blob": "ceb4842505bdc7fddf79f4e72353a4c55e01b4fd"
+          },
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap bare upright phone tick 7088 of main 7e5612b0 - 302x526.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, the three cures built, offBare, phoneUpright tick 7088, cut at its own pixels - main 7e5612b0 - 302x526.png",
+            "blob": "cedc12b25677a3ee553e93f4af220f064baf4ff9"
+          },
+          "tests/world/marks/screens/Dusk Knight - Marks screen LA1 under the heap over the Dead Fuse of a817a5af, the three cures built upright phone tick 7088 of main 7e5612b0 - 302x526.png": {
+            "path": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, the three cures built, on, phoneUpright tick 7088, cut at its own pixels - main 7e5612b0 - 302x526.png",
+            "blob": "7e12f40355f7dfd446c26a4d3b3ce96214a69f6f"
+          }
+        }
       }
     }
   ]

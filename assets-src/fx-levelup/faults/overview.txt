@@ -1,0 +1,5 @@
+1. SCALED: no look is judged here; it shows where the paint lies. The cards and the tools are plain dark stand-ins, so this is no picture of the screen.
+2. EMPTY OR UNFINISHED AREA. On the computer the heading, its plate and its rays are a small thing at the top of a wide window; from 0.80 s on, the moment's whole light is the fan under the words and three pips.
+3. The ring at its end (0.30 of the window's shorter side) stands where the cards rise; by the settings it is over (level_up_ring_s) before the first card begins (level_up_cards_from_s), so the two never show together.
+4. On the upright phone the ring's last radius nears the window's sides; a larger reach would be cut by them.
+MY PICK: as shown.

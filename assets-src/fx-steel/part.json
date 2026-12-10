@@ -20,6 +20,7 @@
     { "name": "shards", "file": "pieces/shards.png", "from": "original/t1_matter.png" },
     { "name": "blood-1", "file": "pieces/blood-1.png", "from": "original/t1_matter.png" },
     { "name": "blood-2", "file": "pieces/blood-2.png", "from": "original/t1_matter.png" },
-    { "name": "grit", "file": "pieces/grit.png", "from": "original/t1_matter.png" }
+    { "name": "grit", "file": "pieces/grit.png", "from": "original/t1_matter.png" },
+    { "name": "glint", "file": "pieces/glint.png", "from": "original/t1_glow.png" }
   ]
 }

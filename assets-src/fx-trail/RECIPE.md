@@ -2,7 +2,7 @@
 
 Kept by effects_painter (Q7, FX 14: what the knight's mutations leave on the ground and in the air, `kit/03-METHOD.md` l.103; the lead's yes of Dec 3, 2026, 8:22 AM MT: ONE new take for the fire's trail under the ground cap). Newest take last. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
@@ -75,6 +75,10 @@ No picture was generated: the frame is cut again by script from the kept origina
 - The sheet (made before the rev, of the same two picks and the same frame bytes): `proof/Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev - 2400x4911.jpg` (`weak_proof.py`).
 - What a fresh eye would fault, for Brandon's eye: under the cap the trail is a warm stain and not the bright band of the approved picture (MU5-6, "Mutation on the horse Fire step 3"); on paving it reads as stones stained orange; nothing says how long a patch has left; the band's edge is harder and a little wider to the eye; the oldest stamps stay as patches with an edge and a gap.
 - UNKNOWN: stage 3 (no ride reaches it); the other three windows; brightness under 1; every floor that is not LA1.1's grass or paving.
+
+## The second cut, `pieces/front.png` (Dec 6, 2026; NO TAKE)
+
+`python3 assets-src/fx-trail/cut_front.py` reads `pieces/trail.png` as `cut.py` wrote it and multiplies its ALPHA by a ramp down the rows: whole from the top to 6 rows under the seam's row, then a half cosine to nothing over 12 rows more (both PICKS of the script, of the picture and none a number of the game). No colour is touched, nothing is scaled, nothing is painted in. What is left is the white-hot seam and ONE side of its flame: the piece of a fire that travels, the Pyre Nova's ring (`src/world/effects/pyre.ts`; the lead's cure (d) of Dec 6, 2026, 1:53 AM MT, "the approved picture's flame leans OUTWARD, the way the ring travels, with its bright seam toward the inner side ... Try it by laying the piece off its middle or by a second piece"). The frame `front` of `part.json` has the same anchor as `trail`, the seam. MEASURED by the script (`pieces/front.json`): paint on rows 28 to 188 of 340, 0.4176 of the frame's height over the seam and 0.0529 under it; the flame's body (the rows on which at least half of the columns hold paint of over a quarter of full alpha) 0.3294 over the seam. FIRST CUT, SET ASIDE on the first stills of the ring: 10 rows and a fade of 24; the roots of the other side's tongues stood under the seam as a red patch on every chord. Held by `tests/world/effects/pyre.test.ts` (the piece's file against the frame the pack makes of it) and by `tests/world/effects/mutations.test.ts` (the part's frames).
 
 ## The prompt, whole
 

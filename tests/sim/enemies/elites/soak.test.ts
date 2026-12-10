@@ -10,9 +10,9 @@ import { hashState } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { idByName, rulesOf, walkerOf } from './bed';
+import { atWindowItself, idByName, rulesOf, walkerOf } from './bed';
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const names = [...new Set(all.map((c) => c.elite))];
 const whole = (x: number): boolean => Number.isFinite(x);
@@ -23,7 +23,7 @@ interface Ride { hashes: string[]; laid: Set<string>; longest: number; end: Enem
 function ride(name: string, freeze: boolean): Ride {
   const cards = all.filter((c) => c.elite === name);
   const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   const hz = bed.data.stepHz;
   const centre = { ...bed.state.rider.pos };
   const e = bed.put(idByName(name).id, 'namedElite', { x: centre.x + far, y: centre.y });

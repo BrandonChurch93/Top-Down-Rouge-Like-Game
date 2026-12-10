@@ -99,7 +99,9 @@ describe('the HUD\'s parts over the field (ViewSize.hudOver)', () => {
       });
       for (const kind of KINDS) {
         const whole = windowView(win, lay, data, BASE, kind);
-        expect(whole).toEqual({ ...viewOf(win.width / win.height, data, hudTopShare(lay, BASE, kind)), hudOver: inL });
+        // Beside them the tray's foot (R96; tests/ui/hud-tray.test.ts holds what it is).
+        const { hudTray: _tray, ...rest } = whole;
+        expect(rest).toEqual({ ...viewOf(win.width / win.height, data, hudTopShare(lay, BASE, kind)), hudOver: inL });
       }
       // With no kind named: the plain bar's, as hudTopShare has it.
       expect(windowView(win, lay, data, BASE)).toEqual(windowView(win, lay, data, BASE, 'bar'));

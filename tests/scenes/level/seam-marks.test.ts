@@ -16,7 +16,7 @@ import { COLOUR, healthBarLift, healthBarTop } from '../../../src/scenes/level/s
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { bodyTopL } from '../../../src/world/bodies/top';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder, rideLevel } from './run';
 import type { Part } from './run';
 
 let painted = false;
@@ -352,7 +352,7 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     const body = state.enemies[0]!;
     for (const [facing, guarded] of [[1, false], [-1, false], [-1, true]] as const) {
       const alone = new SceneModel();
-      state.rider.facing = facing;
+      rideLevel(state, facing);
       alone.tick(state, [{ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: 1, crit: false, pos: { ...state.rider.pos }, ...(guarded ? { guarded: true } : {}) }]);
       const spark = copy(alone.list(state, 0)).find((item) => item.kind === 'spark')!;
       expect(spark.look).toBe(guarded ? SPARK_GUARD : '');

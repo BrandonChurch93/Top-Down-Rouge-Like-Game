@@ -1,0 +1,571 @@
+{
+ "made_from": {
+  "main": "7e5612b0",
+  "tree": "006c65a4",
+  "REACH.alpha": 0.5,
+  "seed": 20261202
+ },
+ "the_lance_s_band": {
+  "page": {
+   "file": "Dusk Knight - Lance band before 0.32 beside after 0.5, the palest paving and the darkest floor, the last live step and four steps on, computer - main 7e5612b0 - 1464x1622.png",
+   "bytes": 1229577
+  },
+  "measures": {
+   "pale": {
+    "13": {
+     "tick": 1004,
+     "px_per_L": 106.63,
+     "the_lane_long_px": 234.6,
+     "the_lane_half_wide_px": 32.0,
+     "the_item": {
+      "state": "live"
+     },
+     "before": {
+      "band_seen_px": 16127,
+      "band_seen_outside_the_rules_lane_px": 378,
+      "middle_read_px": 1497,
+      "strength_read": 0.257,
+      "rise_rgb": [
+       13.0,
+       25.0,
+       40.0
+      ],
+      "rise_of_brightness": 23.89,
+      "floor_without_band_brightness": 148.03,
+      "half_width_seen_px": 32.2
+     },
+     "after": {
+      "band_seen_px": 15409,
+      "band_seen_outside_the_rules_lane_px": 0,
+      "middle_read_px": 1497,
+      "strength_read": 0.391,
+      "rise_rgb": [
+       22.0,
+       39.0,
+       61.0
+      ],
+      "rise_of_brightness": 36.91,
+      "floor_without_band_brightness": 148.03,
+      "half_width_seen_px": 32.2
+     },
+     "px_that_differ": {
+      "after_from_before": 16232,
+      "after_from_no_band": 15591,
+      "before_from_no_band": 16329
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "px_per_L": 106.62,
+     "the_lane_long_px": 234.6,
+     "the_lane_half_wide_px": 32.0,
+     "the_item": {
+      "state": "live",
+      "endAt": 1004,
+      "keptUntil": 1010
+     },
+     "before": {
+      "band_seen_px": 16419,
+      "band_seen_outside_the_rules_lane_px": 366,
+      "middle_read_px": 1499,
+      "strength_read": 0.122,
+      "rise_rgb": [
+       7.0,
+       13.0,
+       19.0
+      ],
+      "rise_of_brightness": 12.15,
+      "floor_without_band_brightness": 146.69,
+      "half_width_seen_px": 32.1
+     },
+     "after": {
+      "band_seen_px": 15756,
+      "band_seen_outside_the_rules_lane_px": 0,
+      "middle_read_px": 1499,
+      "strength_read": 0.186,
+      "rise_rgb": [
+       11.0,
+       18.0,
+       27.0
+      ],
+      "rise_of_brightness": 16.95,
+      "floor_without_band_brightness": 146.69,
+      "half_width_seen_px": 32.1
+     },
+     "px_that_differ": {
+      "after_from_before": 15536,
+      "after_from_no_band": 15861,
+      "before_from_no_band": 16636
+     }
+    }
+   },
+   "dark": {
+    "13": {
+     "tick": 1004,
+     "px_per_L": 106.67,
+     "the_lane_long_px": 234.7,
+     "the_lane_half_wide_px": 32,
+     "the_item": {
+      "state": "live"
+     },
+     "before": {
+      "band_seen_px": 16011,
+      "band_seen_outside_the_rules_lane_px": 335,
+      "middle_read_px": 1501,
+      "strength_read": 0.277,
+      "rise_rgb": [
+       24.0,
+       32.0,
+       53.0
+      ],
+      "rise_of_brightness": 31.6,
+      "floor_without_band_brightness": 124.36,
+      "half_width_seen_px": 32.1
+     },
+     "after": {
+      "band_seen_px": 15288,
+      "band_seen_outside_the_rules_lane_px": 0,
+      "middle_read_px": 1501,
+      "strength_read": 0.424,
+      "rise_rgb": [
+       36.0,
+       50.0,
+       82.0
+      ],
+      "rise_of_brightness": 48.54,
+      "floor_without_band_brightness": 124.36,
+      "half_width_seen_px": 32.1
+     },
+     "px_that_differ": {
+      "after_from_before": 16129,
+      "after_from_no_band": 15466,
+      "before_from_no_band": 16216
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "px_per_L": 106.67,
+     "the_lane_long_px": 234.7,
+     "the_lane_half_wide_px": 32,
+     "the_item": {
+      "state": "live",
+      "endAt": 1004,
+      "keptUntil": 1010
+     },
+     "before": {
+      "band_seen_px": 16361,
+      "band_seen_outside_the_rules_lane_px": 332,
+      "middle_read_px": 1506,
+      "strength_read": 0.126,
+      "rise_rgb": [
+       10.0,
+       14.0,
+       24.0
+      ],
+      "rise_of_brightness": 14.0,
+      "floor_without_band_brightness": 123.71,
+      "half_width_seen_px": 32.1
+     },
+     "after": {
+      "band_seen_px": 15656,
+      "band_seen_outside_the_rules_lane_px": 0,
+      "middle_read_px": 1506,
+      "strength_read": 0.191,
+      "rise_rgb": [
+       15.0,
+       22.0,
+       36.0
+      ],
+      "rise_of_brightness": 21.34,
+      "floor_without_band_brightness": 123.71,
+      "half_width_seen_px": 32.1
+     },
+     "px_that_differ": {
+      "after_from_before": 15459,
+      "after_from_no_band": 15895,
+      "before_from_no_band": 16634
+     }
+    }
+   }
+  },
+  "stills": {
+   "pale": {
+    "bare": {
+     "13": {
+      "file": "out/work/lb_w_pale_bare/reach-wide-knight_lance-today-a13.png",
+      "sha256": "6e1b3ebd3bd75512628a9d1968dc6954342e1f4dc5b82360a73631013acebc68"
+     },
+     "17": {
+      "file": "out/work/lb_w_pale_bare/reach-wide-knight_lance-today-a17.png",
+      "sha256": "7c07bc98162dd0df0f4a491ae540fc0ea372a356c7f12f9210d300a2048f091c"
+     }
+    },
+    "before": {
+     "13": {
+      "file": "out/work/lb_w_pale_before/reach-wide-knight_lance-ground-a13.png",
+      "sha256": "c4692ec0f46cb9f9871f4668d4db1e31e625514f3b39f3ed2d0324bf0ebb55e2"
+     },
+     "17": {
+      "file": "out/work/lb_w_pale_before/reach-wide-knight_lance-ground-a17.png",
+      "sha256": "24eccdb35e4bb28e59249edbc25c1c51c7732f96ad125bb1181246526e45e137"
+     }
+    },
+    "after": {
+     "13": {
+      "file": "out/work/lb_w_pale_after/reach-wide-knight_lance-ground-a13.png",
+      "sha256": "19c18b3291a8b89c9e0d5d30b0551d0a2a691efd5735172ab95e8f892fc9f022"
+     },
+     "17": {
+      "file": "out/work/lb_w_pale_after/reach-wide-knight_lance-ground-a17.png",
+      "sha256": "a4a9ea26300222504f82b28430a55ba7da77c43293b1c51653bbb9a85d071602"
+     }
+    }
+   },
+   "dark": {
+    "bare": {
+     "13": {
+      "file": "out/work/lb_w_dark_bare/reach-wide-knight_lance-today-a13.png",
+      "sha256": "e1d7831b28d42176ec82b98f31410353dd8d4f0bc902d077dbfacac2ba0693e1"
+     },
+     "17": {
+      "file": "out/work/lb_w_dark_bare/reach-wide-knight_lance-today-a17.png",
+      "sha256": "8f94819582eeef587be75660ffc8fc9290b8f1eac79cdeaaf34c319655fdc47d"
+     }
+    },
+    "before": {
+     "13": {
+      "file": "out/work/lb_w_dark_before/reach-wide-knight_lance-ground-a13.png",
+      "sha256": "9dce0309ce69e169bf2ec658fd24cd9f9d72179eb40b40b84bd790cb4b77dc37"
+     },
+     "17": {
+      "file": "out/work/lb_w_dark_before/reach-wide-knight_lance-ground-a17.png",
+      "sha256": "280b6c38cda84713356166d1a6933dbfac742c895dbda3c73490b0abf474de20"
+     }
+    },
+    "after": {
+     "13": {
+      "file": "out/work/lb_w_dark_after/reach-wide-knight_lance-ground-a13.png",
+      "sha256": "0d99859247cf359cbfb9d9ce56dc47dacdac175c342e7e42b9ca7265bcef6736"
+     },
+     "17": {
+      "file": "out/work/lb_w_dark_after/reach-wide-knight_lance-ground-a17.png",
+      "sha256": "17fad869cb6b7bd5b97b15a21f67083f2bbac0da8bcb1f41e07b65b5956c507d"
+     }
+    }
+   }
+  }
+ },
+ "the_greatsword_near_him": {
+  "page": {
+   "file": "Dusk Knight - Greatsword fill at 0.5, the two sides near him at 300 percent, before, a trial, the first build, as built, steps 1 and 5, computer - main 7e5612b0 - 2220x2008.png",
+   "bytes": 1284034
+  },
+  "measures": {
+   "1": {
+    "tick": 934,
+    "px_per_L": 106.66,
+    "the_rules_radius_px": 213.3,
+    "the_rules_half_angle_rad": 0.9599,
+    "ways": {
+     "before": {
+      "fill_seen_px": 25431,
+      "fill_seen_outside_the_rules_wedge_px": 85,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.51,
+      "strength_read_in_the_middle": 0.473,
+      "middle_read_px": 4865,
+      "radius_read_px": 213.4,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": 0.001,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 18.74,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 13,
+        "largest_step_of_strength_px_to_px": 0.043
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "trial": {
+      "fill_seen_px": 25144,
+      "fill_seen_outside_the_rules_wedge_px": 78,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.32,
+      "strength_read_in_the_middle": 0.485,
+      "middle_read_px": 4868,
+      "radius_read_px": 213.4,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": 0.001,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 17.94,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 38,
+        "largest_step_of_strength_px_to_px": 0.062
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "first": {
+      "fill_seen_px": 25248,
+      "fill_seen_outside_the_rules_wedge_px": 83,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.51,
+      "strength_read_in_the_middle": 0.485,
+      "middle_read_px": 4868,
+      "radius_read_px": 213.4,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": 0.001,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 17.91,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 16,
+        "largest_step_of_strength_px_to_px": 0.082
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "built": {
+      "fill_seen_px": 25096,
+      "fill_seen_outside_the_rules_wedge_px": 76,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.34,
+      "strength_read_in_the_middle": 0.485,
+      "middle_read_px": 4868,
+      "radius_read_px": 213.4,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": 0.001,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 17.85,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 26,
+        "largest_step_of_strength_px_to_px": 0.063
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     }
+    },
+    "px_of_the_wedge_under_a_body_or_a_light": 21015
+   },
+   "5": {
+    "tick": 938,
+    "px_per_L": 106.66,
+    "the_rules_radius_px": 213.3,
+    "the_rules_half_angle_rad": 0.9599,
+    "ways": {
+     "before": {
+      "fill_seen_px": 20342,
+      "fill_seen_outside_the_rules_wedge_px": 44,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.25,
+      "strength_read_in_the_middle": 0.514,
+      "middle_read_px": 2765,
+      "radius_read_px": 213.3,
+      "half_angle_read_rad": 0.9604,
+      "radius_offset_L": -0.0,
+      "half_angle_offset_rad": 0.0005,
+      "step_of_brightness_at_the_far_arc": 15.77,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 17,
+        "largest_step_of_strength_px_to_px": 0.041
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "trial": {
+      "fill_seen_px": 19828,
+      "fill_seen_outside_the_rules_wedge_px": 48,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.38,
+      "strength_read_in_the_middle": 0.525,
+      "middle_read_px": 2767,
+      "radius_read_px": 213.3,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": -0.0,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 13.95,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "first": {
+      "fill_seen_px": 19920,
+      "fill_seen_outside_the_rules_wedge_px": 43,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.25,
+      "strength_read_in_the_middle": 0.525,
+      "middle_read_px": 2767,
+      "radius_read_px": 213.3,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": -0.0,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 14.84,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 24,
+        "largest_step_of_strength_px_to_px": 0.067
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     },
+     "built": {
+      "fill_seen_px": 19773,
+      "fill_seen_outside_the_rules_wedge_px": 50,
+      "fill_seen_farthest_outside_the_rules_rim_px": 0.35,
+      "strength_read_in_the_middle": 0.525,
+      "middle_read_px": 2767,
+      "radius_read_px": 213.4,
+      "half_angle_read_rad": 0.9605,
+      "radius_offset_L": 0.001,
+      "half_angle_offset_rad": 0.0006,
+      "step_of_brightness_at_the_far_arc": 14.67,
+      "sides": {
+       "the_side_behind_him_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_behind_him_150px_from_his_point": {
+        "px_from_a_tenth_to_nine_tenths": 45,
+        "largest_step_of_strength_px_to_px": 0.031
+       },
+       "the_side_before_the_horse_s_head_30px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_60px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_100px_from_his_point": "not read: a body or a light lies over it",
+       "the_side_before_the_horse_s_head_150px_from_his_point": "not read: a body or a light lies over it"
+      }
+     }
+    },
+    "px_of_the_wedge_under_a_body_or_a_light": 27209
+   }
+  },
+  "stills": {
+   "before": {
+    "1": {
+     "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.5-a1.png",
+     "sha256": "b8060c723d3c2859ee266917a63b3e78109c5bbef0c7daea918023880c764c7e"
+    },
+    "5": {
+     "file": "out/work/gs_pale_w/reach-wide-greatsword-ground-stronger-0.5-a5.png",
+     "sha256": "9d78353e98e91864b3e21da85715295947df7abc26f197dbe4297ed06301084b"
+    }
+   },
+   "trial": {
+    "1": {
+     "file": "out/work/gs_soft_0.3/reach-wide-greatsword-ground-stronger-0.5-a1.png",
+     "sha256": "f149149e5bd5a66772043d8d173accee2fc1c60ad0fd5ae27947a15863f68da5"
+    },
+    "5": {
+     "file": "out/work/gs_soft_0.3/reach-wide-greatsword-ground-stronger-0.5-a5.png",
+     "sha256": "b8d6efd2806e0305acaf76647acfddd4b99f00cd500b9f44464a5661c637d9a9"
+    }
+   },
+   "first": {
+    "1": {
+     "file": "out/work/gs_built_w/reach-wide-greatsword-ground-a1.png",
+     "sha256": "89ef6016bf05be24f227f56495c203cee738880991413c693ebe805eb5f9ea5c"
+    },
+    "5": {
+     "file": "out/work/gs_built_w/reach-wide-greatsword-ground-a5.png",
+     "sha256": "252187f05edbcadd19faf68a8f2fbd1ec90343a36235b97231374145872e98fa"
+    }
+   },
+   "built": {
+    "1": {
+     "file": "out/work/gs_built2_w/reach-wide-greatsword-ground-a1.png",
+     "sha256": "359f577d2f53455e69a62ffd03b483cb40bc70259139ccd293e574242e6c80ef"
+    },
+    "5": {
+     "file": "out/work/gs_built2_w/reach-wide-greatsword-ground-a5.png",
+     "sha256": "6fafb73ecd342b351ca4448fa2d34a14590108c683a9b94e21ae587de80bed6c"
+    }
+   },
+   "today": {
+    "1": {
+     "file": "out/work/gs_pale_w/reach-wide-greatsword-today-a1.png",
+     "sha256": "bba9f4466f39e85aa4f7e5581e17dadc7532b72e02e7f27c71a37e6da73c82d5"
+    },
+    "5": {
+     "file": "out/work/gs_pale_w/reach-wide-greatsword-today-a5.png",
+     "sha256": "d29d2397b678cd14c5b3cf62f67dd0d4ccc0b6c545fcebde7075ad99b1454952"
+    }
+   }
+  },
+  "the_page_s_words": {
+   "before": {
+    "alpha": 0.5,
+    "line": false,
+    "lineOf": {
+     "colour": 3029064,
+     "alpha": 0.5,
+     "wideL": 0.035
+    }
+   },
+   "trial": {
+    "alpha": 0.5,
+    "line": false,
+    "lineOf": {
+     "colour": 3029064,
+     "alpha": 0.5,
+     "wideL": 0.035
+    }
+   },
+   "first": {
+    "alpha": 0.5,
+    "line": false,
+    "lineOf": {
+     "colour": 3029064,
+     "alpha": 0.5,
+     "wideL": 0.035
+    }
+   },
+   "built": {
+    "alpha": 0.5,
+    "line": false,
+    "lineOf": {
+     "colour": 3029064,
+     "alpha": 0.5,
+     "wideL": 0.035
+    }
+   }
+  }
+ }
+}

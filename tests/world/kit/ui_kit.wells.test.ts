@@ -3,12 +3,17 @@
 //
 // The masks are made by assets-src/ui-kit/wells/make.py with the record's own measure; this file holds what the
 // register and the shipped files say of them, read from the files themselves. No number of a well is typed here.
+//
+// SINCE THE PAINTER'S SWAP TO THE RIMS (row O1446; ui_kit.mjs, MASK_BESIDE_RIM) a track with a rim ships its shape no
+// more: the painter draws it by `rim` and `well_under`. The shapes are still made, each rim's grown shape being made
+// of one, and this file holds them AS MADE: the kit built as it shipped until the swap, the shape laid beside the
+// rim (`maskBeside`). What ships now is held by tests/world/kit/ui_kit.rims.test.ts, and by the last test here.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { BUILT, BUILT_AS, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+import { BUILT, BUILT_AS, BUILT_LIST, MASK_BESIDE_RIM, NARROW, REDRAWN, ROOT, SRC, WELLS, WELL_FILE, asksOf, build, rimmed } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -21,13 +26,28 @@ type Part = { file: string; size: [number, number]; kind: string; caps?: [number
 type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number; cut_px: number };
 
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
-const made = build(ROOT);
+const made = build(ROOT, { maskBeside: true });
 const register = made.register as { parts: Record<string, Part>; by_code: Record<string, Record<string, unknown>>; lacking: { name: string }[] };
 const parts = register.parts;
 const byCode = register.by_code;
 const files = made.files as Map<string, Uint8Array>;
+/** The kit before any trim (KIT 32): the file a row that says `trimmed` is made of, and the numbers it had
+ * (tests/world/kit/ui_kit.trim.test.ts holds the made file and its row to them). */
+const untrimmed = build(ROOT, { trim: {}, redrawn: {} }).files as Map<string, Uint8Array>;
+type Trimmed = { trimmed?: { before: { caps?: [number, number] } } };
+/** A TRACK PAINTED AGAIN LARGER (KIT 34): its row says `redrawn`, with the record's picture (`of`) and what the
+ * record's row held (`before`); the index of the pictures painted again (assets-src/ui-kit/redrawn/redrawn.json,
+ * by the file a picture ships as) holds its take and the mask read on the made picture by the same measure
+ * (tests/world/kit/ui_kit.redrawn.test.ts holds the picture itself). */
+type Redrawn = { redrawn?: { of: string; of_sha256: string; before: { well?: number[] } } };
+type Again = { take: string; take_sha256: string; mask?: { file: string; sha256: string; size: [number, number]; well: number[]; measure: unknown } };
+const again = (JSON.parse(readFileSync(join(ROOT, SRC, REDRAWN), 'utf8')) as { rows: Record<string, Again> }).rows;
+const asCut = (row: Part): Uint8Array => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? files : untrimmed).get(row.file)!;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const index = JSON.parse(readFileSync(join(ROOT, SRC, WELLS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; method: string; lift: number }; rows: Record<string, Well> };
+/** The mask of a track baked narrower (KIT 27), cut with it: the row of the narrowed pictures' index; none where the track is not narrowed. */
+const narrowRows = JSON.parse(readFileSync(join(ROOT, SRC, NARROW), 'utf8')).rows as Record<string, { masks?: Record<string, { file: string; sha256: string; of: string; of_sha256: string }> }>;
+const cutMask = (name: string) => narrowRows[(kit[name] as { original?: string }).original ?? '']?.masks?.[name];
 const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string }[]; frames: Record<string, { sheet: number; w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
 
 /** The tracks: the rows of the record that have two ends, a run and a well, and a picture. Read from kit.json, not from the index. */
@@ -120,8 +140,28 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       expect(row.well_mask, name).toBe(`kit/${name}.well.png`);
       const bytes = files.get(row.well_mask!)!;
       expect(bytes, name).toBeDefined();
-      expect(sha(bytes), name).toBe(w.sha256);
-      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, w.file))), name).toBe(true);
+      // A track painted again larger (KIT 34) lays the mask read on the made picture, by the record's measure as
+      // every other: the file of the index of the pictures painted again. Its row is traced to the take, and
+      // names the record's picture, the one the record's mask was read on.
+      const larger = again[row.file];
+      expect(larger !== undefined, `${name}: its row says redrawn where the index holds it, and nowhere else`).toBe((row as Redrawn).redrawn !== undefined);
+      if (larger) {
+        expect(larger.mask, name).toBeDefined();
+        expect(sha(bytes), name).toBe(larger.mask!.sha256);
+        expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, larger.mask!.file))), name).toBe(true);
+        expect(larger.mask!.measure, `${name}: read by the one measure`).toEqual(index.measure);
+        expect(row.from, name).toBe(`${SRC}/${larger.take}`);
+        expect((row as Redrawn).redrawn!.of, name).toBe(`${SRC}/${w.of}`);
+        expect((row as Redrawn).redrawn!.of_sha256, name).toBe(w.of_sha256);
+        expect(w.of_sha256, name).toBe(kit[name]!.sha256);
+        continue;
+      }
+      // A track baked narrower (KIT 27) lays its mask cut by the same px: the file of the narrowed pictures' index,
+      // made of this one (tests/world/kit/ui_kit.side.test.ts holds the cut).
+      const cut = cutMask(name);
+      expect(sha(bytes), name).toBe(cut ? cut.sha256 : w.sha256);
+      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, cut ? cut.file : w.file))), name).toBe(true);
+      if (cut) { expect(cut.of, name).toBe(w.file); expect(cut.of_sha256, name).toBe(w.sha256); }
       // Read on the picture the row ships: the same file, by its sha256.
       expect(`${SRC}/${w.of}`, name).toBe(row.from);
       expect(w.of_sha256, name).toBe(kit[name]!.sha256);
@@ -155,6 +195,16 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       const row = parts[name]!;
       const m = maskOf(name);
       expect(m.inset, name).toEqual(onFile(row.well!, row.turned === true));
+      // A track painted again larger (KIT 34): its well is its own mask's, in the made picture's px; the record's
+      // stands on its row as what it was, and the record's mask stays in the index as it was read.
+      const larger = again[row.file];
+      if (larger) {
+        expect(row.well, name).toEqual(larger.mask!.well);
+        expect((row as Redrawn).redrawn!.before.well, name).toEqual(kit[name]!.well);
+        expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
+        expect(row.well_record, name).toBeUndefined();
+        continue;
+      }
       expect(row.well, name).toEqual(index.rows[name]!.well);
       expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
       if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); expect(index.rows[name]!.cut_px, name).toBe(0); continue; }
@@ -302,10 +352,14 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       const frame = pack.frames[`${name}.well/whole`]!;
       expect(frame, name).toBeDefined();
       expect(pack.sheets[frame.sheet]!.file, name).toBe(WELL_FILE(name));
-      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(index.rows[name]!.sha256);
+      // (A track painted again larger, KIT 34: its mask is the one read on the made picture, traced to its take.)
+      const larger = again[parts[name]!.file];
+      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(larger?.mask?.sha256 ?? cutMask(name)?.sha256 ?? index.rows[name]!.sha256);
       expect([frame.w, frame.h], name).toEqual(parts[name]!.size);
-      expect(frame.from, name).toEqual([parts[name]!.from]);
-      expect(pack.originals[parts[name]!.from], name).toBe(kit[name]!.sha256);
+      // (Its colours were set to the record's by a rule read on the record's picture: the frame names both.)
+      expect(frame.from, name).toEqual(larger ? [parts[name]!.from, (parts[name] as Redrawn).redrawn!.of] : [parts[name]!.from]);
+      expect(pack.originals[parts[name]!.from], name).toBe(larger?.take_sha256 ?? kit[name]!.sha256);
+      if (larger) expect(pack.originals[(parts[name] as Redrawn).redrawn!.of], name).toBe(kit[name]!.sha256);
     }
   });
 
@@ -321,6 +375,23 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
     expect(maker).not.toMatch(/^\s*(WELL_)?LIFT\s*=\s*\d/m);
     expect(maker).toContain("exec('class Tool:\\n' + text, scope)");
   });
+
+  it('ships the shape of a track only where the track has no rim: a track with a rim says none on its row and its file is not in the pack', () => {
+    const shipped = build(ROOT) as { register: { parts: Record<string, Part & { rim?: string; well_under?: string; under?: number }> }; files: Map<string, Uint8Array>; faults: string[] };
+    expect(shipped.faults).toEqual([]);
+    let withRim = 0, without = 0;
+    for (const name of tracks) {
+      const row = shipped.register.parts[name]!;
+      const has = rimmed(row) as boolean;
+      if (has) withRim += 1; else without += 1;
+      expect(row.well_mask, name).toBe(has && !MASK_BESIDE_RIM ? undefined : WELL_FILE(name));
+      expect(shipped.files.has(WELL_FILE(name)), name).toBe(!(has && !MASK_BESIDE_RIM));
+      // The well's bounds stay on the row either way: the composer lays the fill's box by them.
+      expect(row.well, name).toEqual(parts[name]!.well);
+    }
+    expect(withRim).toBeGreaterThan(0);
+    expect(without).toBeGreaterThan(0);
+  });
 });
 
 describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS }, () => {
@@ -331,7 +402,8 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS },
     // KIT 12: the stepper's plate and its two arrows; the list writes an icon by its words (BUILT_AS).
     for (const name of ['stepper.plate', 'icon.step_left', 'icon.step_right']) expect(BUILT, name).toContain(name);
     expect(parts['stepper.plate']!.kind).toBe('plate');
-    expect(parts['stepper.plate']!.caps).toEqual(kit['stepper.plate']!.caps);
+    // (Its caps as cut: the plate is trimmed, and its row says what they were.)
+    expect((parts['stepper.plate'] as Trimmed).trimmed?.before.caps ?? parts['stepper.plate']!.caps).toEqual(kit['stepper.plate']!.caps);
     expect(parts['stepper.plate']!.built_into).toEqual(['Stepper']);
     expect(parts['icon.step_left']!.built_into).toContain('Stepper');
     expect(parts['icon.step_right']!.built_into).toContain('Stepper');
@@ -345,7 +417,9 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS },
       expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
       expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
       // A byte copy of the kit's own file; a piece made from it (the mirrored arrow, `take`) is held by its own test.
-      if ((row as { take?: string }).take === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      // (Nor a picture baked narrower, KIT 27: tests/world/kit/ui_kit.side.test.ts holds it to its original.)
+      // (Nor a picture made smaller, KIT 32: the file it is made of is the byte copy.)
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(Buffer.from(asCut(row)).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
     // No other row says it is built into a thing.

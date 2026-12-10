@@ -1,0 +1,66 @@
+{
+ "window": "phoneUpright",
+ "pxPerL": 96.44169222903547,
+ "drawnL": 1.85,
+ "planPx": 178.4,
+ "approvedPx": 178,
+ "cellPx": [
+  196,
+  232
+ ],
+ "still": {
+  "file": "out/work/giants/pb-phone/stills/la1-5-none-seed-0-phone-upright-s10336-phoneUpright.png",
+  "sha256": "390c93291acdd08bb178becc01103cc7f00d16c227c2b71e9f7df7229749133f",
+  "said": "the upright phone as the game drew it on level LA1.5, my ride out/work/giants/pb-phone/la1-5-none-seed-0-phone-upright.json at tick 10156"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    58,
+    1502
+   ],
+   "luminance": 0.293938024991015
+  },
+  "darkest": {
+   "atPx": [
+    464,
+    2256
+   ],
+   "luminance": 0.2623662770590019
+  }
+ },
+ "cutsSearched": 251,
+ "keysPx": {
+  "rest-1": [
+   123,
+   179
+  ],
+  "rest-2": [
+   121,
+   179
+  ],
+  "rest-3": [
+   123,
+   179
+  ],
+  "move-1": [
+   135,
+   179
+  ],
+  "move-2": [
+   130,
+   180
+  ],
+  "move-3": [
+   132,
+   179
+  ],
+  "move-4": [
+   128,
+   180
+  ]
+ },
+ "tree": "TREE: 7a2e12406a81d257f6e93e30946fc4f46b8df4a7, with 2 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Powder-Badger rest and walk, first sheet, upright phone, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 2402x2350.jpg",
+ "bytes": 1932384
+}

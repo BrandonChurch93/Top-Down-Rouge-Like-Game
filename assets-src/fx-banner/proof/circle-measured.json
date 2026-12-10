@@ -1,0 +1,645 @@
+{
+ "painter": {
+  "unfold": 0.5,
+  "from": 0.15,
+  "arcs": 6.0,
+  "arcOf": 0.62,
+  "sides": 8.0,
+  "sideOf": 0.7,
+  "raised": 2.6,
+  "shade": 0.45,
+  "first": 0.25,
+  "strength": 0.7,
+  "step": 0.3333333333333333
+ },
+ "wide real": "WIDE 1920x1080. A REAL BANNER: land 1's level 4, seed 20261202, cap row computer, the page's own rider kept alive by the contract's test switch `keptAlive` (NOT a stored ride; no stored ride of level 4 exists). The bearer is the ride's own enemy_la1_warhorn_herald (drawn as the scene's magenta stand-in disc: that body has no picture in the pack yet), its Rally told from tick 3811 to 3853 (42 ticks, `tell_s` 0.7 s), reach `range_L` 2.4 L = 192.0 px. The hazard is the rules' own (own.hand `banner.outline`); the page hands the scene's item of it to the game's painter with the look `rally`, as R129's seam will. EVERY TICK OF THE UNFOLDING and then the whole, each still at the END of its tick, AT THE GAME'S SIZE. MEASURED on the drawn stills, each against the same tick without the outline: the 27 stills differ each from each (the least pair 2071117 px); the flat line's outer edge at every tick within 0.19 px of the painter's share of the reach (from 0.229 at the end of tick 1 to 0.999; whole from the end of tick 21 on), never running back; AN END STANDS LIFTED (paint more than 2.5 px past the flat line's edge) on 11 of the 20 ticks it unfolds over, the ends of ticks 2 to 12, sinking (363 px of such paint at the most, 14 px at the last of them; at the end of tick 1 the outline is too small for an end that would leave a third of its gap bare; the last ticks before it is whole the lift is under the line's own edge and no end is laid), and on NONE of the 7 stills it stands whole (0 px); WHOLE (the end of tick 42): THE MIDDLE of its drawn outer edge 0.05 px from the bearer's drawn place (0 wanted), its radius 191.50 px against the reach's 192.00 px (-0.50 px), read off 198 degrees of it; on this floor (median light under it 0.204) the bone 2.13:1 and the floor against the graphite 2.17:1; at the 1 tick(s) after the tell, where the rules hold no outline, the painter changed 0 px.",
+ "wide real ticks": [
+  {
+   "tick": 3811,
+   "share": 0.023809523809523808,
+   "drawn": 0.2287,
+   "named": 0.229,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3812,
+   "share": 0.047619047619047616,
+   "drawn": 0.3039,
+   "named": 0.3042,
+   "liftedPx": 16
+  },
+  {
+   "tick": 3813,
+   "share": 0.07142857142857142,
+   "drawn": 0.3753,
+   "named": 0.3755,
+   "liftedPx": 53
+  },
+  {
+   "tick": 3814,
+   "share": 0.09523809523809523,
+   "drawn": 0.442,
+   "named": 0.443,
+   "liftedPx": 104
+  },
+  {
+   "tick": 3815,
+   "share": 0.11904761904761904,
+   "drawn": 0.506,
+   "named": 0.5066,
+   "liftedPx": 177
+  },
+  {
+   "tick": 3816,
+   "share": 0.14285714285714285,
+   "drawn": 0.566,
+   "named": 0.5663,
+   "liftedPx": 257
+  },
+  {
+   "tick": 3817,
+   "share": 0.16666666666666666,
+   "drawn": 0.6219,
+   "named": 0.6222,
+   "liftedPx": 363
+  },
+  {
+   "tick": 3818,
+   "share": 0.19047619047619047,
+   "drawn": 0.6737,
+   "named": 0.6743,
+   "liftedPx": 315
+  },
+  {
+   "tick": 3819,
+   "share": 0.21428571428571427,
+   "drawn": 0.7222,
+   "named": 0.7224,
+   "liftedPx": 173
+  },
+  {
+   "tick": 3820,
+   "share": 0.23809523809523808,
+   "drawn": 0.7667,
+   "named": 0.7668,
+   "liftedPx": 88
+  },
+  {
+   "tick": 3821,
+   "share": 0.2619047619047619,
+   "drawn": 0.8068,
+   "named": 0.8073,
+   "liftedPx": 41
+  },
+  {
+   "tick": 3822,
+   "share": 0.2857142857142857,
+   "drawn": 0.8437,
+   "named": 0.8439,
+   "liftedPx": 14
+  },
+  {
+   "tick": 3823,
+   "share": 0.30952380952380953,
+   "drawn": 0.8762,
+   "named": 0.8766,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3824,
+   "share": 0.3333333333333333,
+   "drawn": 0.9049,
+   "named": 0.9056,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3825,
+   "share": 0.35714285714285715,
+   "drawn": 0.9298,
+   "named": 0.9306,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3826,
+   "share": 0.38095238095238093,
+   "drawn": 0.9514,
+   "named": 0.9518,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3827,
+   "share": 0.40476190476190477,
+   "drawn": 0.9689,
+   "named": 0.9692,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3828,
+   "share": 0.42857142857142855,
+   "drawn": 0.9822,
+   "named": 0.9827,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3829,
+   "share": 0.4523809523809524,
+   "drawn": 0.9921,
+   "named": 0.9923,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3830,
+   "share": 0.47619047619047616,
+   "drawn": 0.9977,
+   "named": 0.9981,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3831,
+   "share": 0.5,
+   "drawn": 0.9999,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3832,
+   "share": 0.5238095238095238,
+   "drawn": 0.9997,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3833,
+   "share": 0.5476190476190477,
+   "drawn": 0.9993,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3836,
+   "share": 0.6190476190476191,
+   "drawn": 0.9995,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3840,
+   "share": 0.7142857142857143,
+   "drawn": 0.9998,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3846,
+   "share": 0.8571428571428571,
+   "drawn": 0.9996,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3852,
+   "share": 1.0,
+   "drawn": 0.9994,
+   "named": 1.0,
+   "liftedPx": 0
+  }
+ ],
+ "phoneUpright real": "UPRIGHT PHONE 1179x2556. A REAL BANNER: land 1's level 4, seed 20261202, cap row computer, the page's own rider kept alive by the contract's test switch `keptAlive` (NOT a stored ride; no stored ride of level 4 exists). The bearer is the ride's own enemy_la1_warhorn_herald (drawn as the scene's magenta stand-in disc: that body has no picture in the pack yet), its Rally told from tick 3687 to 3729 (42 ticks, `tell_s` 0.7 s), reach `range_L` 2.4 L = 231.5 px. The hazard is the rules' own (own.hand `banner.outline`); the page hands the scene's item of it to the game's painter with the look `rally`, as R129's seam will. EVERY TICK OF THE UNFOLDING and then the whole, each still at the END of its tick, AT THE GAME'S SIZE. MEASURED on the drawn stills, each against the same tick without the outline: the 27 stills differ each from each (the least pair 3007403 px); the flat line's outer edge at every tick within 0.15 px of the painter's share of the reach (from 0.229 at the end of tick 1 to 1.000; whole from the end of tick 21 on), never running back; AN END STANDS LIFTED (paint more than 2.5 px past the flat line's edge) on 11 of the 20 ticks it unfolds over, the ends of ticks 2 to 12, sinking (509 px of such paint at the most, 29 px at the last of them; at the end of tick 1 the outline is too small for an end that would leave a third of its gap bare; the last ticks before it is whole the lift is under the line's own edge and no end is laid), and on NONE of the 7 stills it stands whole (0 px); WHOLE (the end of tick 42): THE MIDDLE of its drawn outer edge 0.01 px from the bearer's drawn place (0 wanted), its radius 230.97 px against the reach's 231.46 px (-0.49 px), read off 206 degrees of it; on this floor (median light under it 0.205) the bone 2.15:1 and the floor against the graphite 2.19:1; at the 1 tick(s) after the tell, where the rules hold no outline, the painter changed 0 px.",
+ "phoneUpright real ticks": [
+  {
+   "tick": 3687,
+   "share": 0.023809523809523808,
+   "drawn": 0.2288,
+   "named": 0.229,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3688,
+   "share": 0.047619047619047616,
+   "drawn": 0.3038,
+   "named": 0.3042,
+   "liftedPx": 34
+  },
+  {
+   "tick": 3689,
+   "share": 0.07142857142857142,
+   "drawn": 0.3752,
+   "named": 0.3755,
+   "liftedPx": 99
+  },
+  {
+   "tick": 3690,
+   "share": 0.09523809523809523,
+   "drawn": 0.4426,
+   "named": 0.443,
+   "liftedPx": 180
+  },
+  {
+   "tick": 3691,
+   "share": 0.11904761904761904,
+   "drawn": 0.5064,
+   "named": 0.5066,
+   "liftedPx": 288
+  },
+  {
+   "tick": 3692,
+   "share": 0.14285714285714285,
+   "drawn": 0.5663,
+   "named": 0.5663,
+   "liftedPx": 363
+  },
+  {
+   "tick": 3693,
+   "share": 0.16666666666666666,
+   "drawn": 0.6219,
+   "named": 0.6222,
+   "liftedPx": 509
+  },
+  {
+   "tick": 3694,
+   "share": 0.19047619047619047,
+   "drawn": 0.6743,
+   "named": 0.6743,
+   "liftedPx": 450
+  },
+  {
+   "tick": 3695,
+   "share": 0.21428571428571427,
+   "drawn": 0.7221,
+   "named": 0.7224,
+   "liftedPx": 253
+  },
+  {
+   "tick": 3696,
+   "share": 0.23809523809523808,
+   "drawn": 0.7661,
+   "named": 0.7668,
+   "liftedPx": 141
+  },
+  {
+   "tick": 3697,
+   "share": 0.2619047619047619,
+   "drawn": 0.8071,
+   "named": 0.8073,
+   "liftedPx": 72
+  },
+  {
+   "tick": 3698,
+   "share": 0.2857142857142857,
+   "drawn": 0.8437,
+   "named": 0.8439,
+   "liftedPx": 29
+  },
+  {
+   "tick": 3699,
+   "share": 0.30952380952380953,
+   "drawn": 0.8766,
+   "named": 0.8766,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3700,
+   "share": 0.3333333333333333,
+   "drawn": 0.9049,
+   "named": 0.9056,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3701,
+   "share": 0.35714285714285715,
+   "drawn": 0.9306,
+   "named": 0.9306,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3702,
+   "share": 0.38095238095238093,
+   "drawn": 0.9514,
+   "named": 0.9518,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3703,
+   "share": 0.40476190476190477,
+   "drawn": 0.9689,
+   "named": 0.9692,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3704,
+   "share": 0.42857142857142855,
+   "drawn": 0.9825,
+   "named": 0.9827,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3705,
+   "share": 0.4523809523809524,
+   "drawn": 0.9922,
+   "named": 0.9923,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3706,
+   "share": 0.47619047619047616,
+   "drawn": 0.9976,
+   "named": 0.9981,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3707,
+   "share": 0.5,
+   "drawn": 0.9998,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3708,
+   "share": 0.5238095238095238,
+   "drawn": 0.9996,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3709,
+   "share": 0.5476190476190477,
+   "drawn": 0.9996,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3712,
+   "share": 0.6190476190476191,
+   "drawn": 0.9998,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3716,
+   "share": 0.7142857142857143,
+   "drawn": 0.9999,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3722,
+   "share": 0.8571428571428571,
+   "drawn": 0.9997,
+   "named": 1.0,
+   "liftedPx": 0
+  },
+  {
+   "tick": 3728,
+   "share": 1.0,
+   "drawn": 0.9997,
+   "named": 1.0,
+   "liftedPx": 0
+  }
+ ],
+ "wide tick 12600 rally": "WIDE 1920x1080, THE DARKEST FLOOR of the stored ride of LA1.1 (tick 12600, the window's median light 0.210), RALLY, WAR BANNER, the CIRCLE: A STAND-IN outline at a living enemy's feet (reach `range_L` 2.4 L = 192.0 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 5312 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn outer edge 0.06 px from the stand-in bearer's drawn place (0 wanted), radius 191.48 px against the reach's 192.00 px (-0.52 px); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 2.06:1 against the floor under it (median light 0.211; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.12:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 1380 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 259 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 17.5 px from the mark's drawn edge (at the five moments the farthest 19.7, 11.0, 18.6, 17.5, 17.5 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "wide tick 12600 rally numbers": {
+  "floorMedianLightUnderIt": 0.2113,
+  "bone": 2.056,
+  "graphite": 2.124,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 397,
+   "20": 406,
+   "33": 278,
+   "50": 259,
+   "80": 259
+  },
+  "cutFarthestPx": {
+   "10": 19.7,
+   "20": 11.0,
+   "33": 18.6,
+   "50": 17.5,
+   "80": 17.5
+  },
+  "middleOffPx": 0.065,
+  "nothingShowsAtShares": {}
+ },
+ "wide tick 12600 march": "WIDE 1920x1080, THE DARKEST FLOOR of the stored ride of LA1.1 (tick 12600, the window's median light 0.210), MARCHING RALLY, ELITE WAR BANNER, the OCTAGON: A STAND-IN outline at a living enemy's feet (reach `range_L` 3 L = 240.0 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 5616 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn box 0.23 px from the stand-in bearer's drawn place (0 wanted), its farthest paint 230.61 px against the reach's 240.00 px (-9.39 px: the corners stay open, so no paint reaches them); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 2.03:1 against the floor under it (median light 0.208; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.09:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2045 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 285 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 16.0 px from the mark's drawn edge (at the five moments the farthest 18.4, 17.0, 21.2, 16.0, 16.0 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "wide tick 12600 march numbers": {
+  "floorMedianLightUnderIt": 0.2081,
+  "bone": 2.031,
+  "graphite": 2.095,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 722,
+   "20": 455,
+   "33": 557,
+   "50": 285,
+   "80": 285
+  },
+  "cutFarthestPx": {
+   "10": 18.4,
+   "20": 17.0,
+   "33": 21.2,
+   "50": 16.0,
+   "80": 16.0
+  },
+  "middleOffPx": 0.226,
+  "nothingShowsAtShares": {}
+ },
+ "wide tick 17850 rally": "WIDE 1920x1080, THE PALEST FLOOR of the stored ride of LA1.1 (tick 17850, the window's median light 0.225), RALLY, WAR BANNER, the CIRCLE: A STAND-IN outline at a living enemy's feet (reach `range_L` 2.4 L = 192.0 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 1578 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn outer edge 0.03 px from the stand-in bearer's drawn place (0 wanted), radius 191.53 px against the reach's 192.00 px (-0.47 px); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 2.05:1 against the floor under it (median light 0.222; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.28:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2494 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 436 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 25.0 px from the mark's drawn edge (at the five moments the farthest 22.8, 27.5, 15.0, 25.0, 25.0 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "wide tick 17850 rally numbers": {
+  "floorMedianLightUnderIt": 0.222,
+  "bone": 2.053,
+  "graphite": 2.282,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 430,
+   "20": 693,
+   "33": 1163,
+   "50": 436,
+   "80": 436
+  },
+  "cutFarthestPx": {
+   "10": 22.8,
+   "20": 27.5,
+   "33": 15.0,
+   "50": 25.0,
+   "80": 25.0
+  },
+  "middleOffPx": 0.034,
+  "nothingShowsAtShares": {}
+ },
+ "wide tick 17850 march": "WIDE 1920x1080, THE PALEST FLOOR of the stored ride of LA1.1 (tick 17850, the window's median light 0.225), MARCHING RALLY, ELITE WAR BANNER, the OCTAGON: A STAND-IN outline at a living enemy's feet (reach `range_L` 3 L = 240.0 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 1823 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn box 0.15 px from the stand-in bearer's drawn place (0 wanted), its farthest paint 230.70 px against the reach's 240.00 px (-9.30 px: the corners stay open, so no paint reaches them); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 1.95:1 against the floor under it (median light 0.235; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.34:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2661 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 958 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 17.0 px from the mark's drawn edge (at the five moments the farthest 17.0, 16.5, 0.0, 17.0, 17.0 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "wide tick 17850 march numbers": {
+  "floorMedianLightUnderIt": 0.2352,
+  "bone": 1.95,
+  "graphite": 2.338,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 414,
+   "20": 213,
+   "33": 0,
+   "50": 958,
+   "80": 958
+  },
+  "cutFarthestPx": {
+   "10": 17.0,
+   "20": 16.5,
+   "33": 0.0,
+   "50": 17.0,
+   "80": 17.0
+  },
+  "middleOffPx": 0.15,
+  "nothingShowsAtShares": {}
+ },
+ "phoneUpright tick 7200 rally": "UPRIGHT PHONE 1179x2556, THE DARKEST FLOOR of the stored ride of LA1.1 (tick 7200, the window's median light 0.214), RALLY, WAR BANNER, the CIRCLE: A STAND-IN outline at a living enemy's feet (reach `range_L` 2.4 L = 231.5 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 9198 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn outer edge 0.06 px from the stand-in bearer's drawn place (0 wanted), radius 230.94 px against the reach's 231.46 px (-0.52 px); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 2.03:1 against the floor under it (median light 0.194; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 1.95:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2154 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 159 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 3.6 px from the mark's drawn edge (at the five moments the farthest 0.0, 25.5, 1.4, 3.6, 3.6 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "phoneUpright tick 7200 rally numbers": {
+  "floorMedianLightUnderIt": 0.1938,
+  "bone": 2.031,
+  "graphite": 1.954,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 0,
+   "20": 475,
+   "33": 32,
+   "50": 159,
+   "80": 159
+  },
+  "cutFarthestPx": {
+   "10": 0.0,
+   "20": 25.5,
+   "33": 1.4,
+   "50": 3.6,
+   "80": 3.6
+  },
+  "middleOffPx": 0.059,
+  "nothingShowsAtShares": {}
+ },
+ "phoneUpright tick 7200 march": "UPRIGHT PHONE 1179x2556, THE DARKEST FLOOR of the stored ride of LA1.1 (tick 7200, the window's median light 0.214), MARCHING RALLY, ELITE WAR BANNER, the OCTAGON: A STAND-IN outline at a living enemy's feet (reach `range_L` 3 L = 289.3 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 8924 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn box 0.39 px from the stand-in bearer's drawn place (0 wanted), its farthest paint 278.07 px against the reach's 289.33 px (-11.26 px: the corners stay open, so no paint reaches them); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 1.87:1 against the floor under it (median light 0.203; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 1.97:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2966 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 311 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 17.5 px from the mark's drawn edge (at the five moments the farthest 23.3, 27.8, 25.2, 17.5, 17.5 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "phoneUpright tick 7200 march numbers": {
+  "floorMedianLightUnderIt": 0.2026,
+  "bone": 1.866,
+  "graphite": 1.966,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 578,
+   "20": 304,
+   "33": 485,
+   "50": 311,
+   "80": 311
+  },
+  "cutFarthestPx": {
+   "10": 23.3,
+   "20": 27.8,
+   "33": 25.2,
+   "50": 17.5,
+   "80": 17.5
+  },
+  "middleOffPx": 0.393,
+  "nothingShowsAtShares": {}
+ },
+ "phoneUpright tick 13200 rally": "UPRIGHT PHONE 1179x2556, THE PALEST FLOOR of the stored ride of LA1.1 (tick 13200, the window's median light 0.219), RALLY, WAR BANNER, the CIRCLE: A STAND-IN outline at a living enemy's feet (reach `range_L` 2.4 L = 231.5 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 4538 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn outer edge 0.06 px from the stand-in bearer's drawn place (0 wanted), radius 230.88 px against the reach's 231.46 px (-0.58 px); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 1.97:1 against the floor under it (median light 0.234; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.34:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2859 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 1429 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 22.8 px from the mark's drawn edge (at the five moments the farthest 12.6, 34.0, 23.3, 22.8, 22.8 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece). AT 0.10 OF THE TELL NOTHING OF THE OUTLINE SHOWS: that still equals the still of the mark alone pixel for pixel (MEASURED; it is left out of the test that the row's stills differ). Of the outline drawn free at that moment 6559 px lie where the mark is drawn and 760 px beside it, the farthest 12.6 px from the mark's drawn edge: the cut takes those too.",
+ "phoneUpright tick 13200 rally numbers": {
+  "floorMedianLightUnderIt": 0.2337,
+  "bone": 1.975,
+  "graphite": 2.343,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 760,
+   "20": 1456,
+   "33": 839,
+   "50": 1429,
+   "80": 1429
+  },
+  "cutFarthestPx": {
+   "10": 12.6,
+   "20": 34.0,
+   "33": 23.3,
+   "50": 22.8,
+   "80": 22.8
+  },
+  "middleOffPx": 0.063,
+  "nothingShowsAtShares": {
+   "10": {
+    "inMarkPx": 6559,
+    "besideMarkPx": 760,
+    "farthestPx": 12.6
+   }
+  }
+ },
+ "phoneUpright tick 13200 march": "UPRIGHT PHONE 1179x2556, THE PALEST FLOOR of the stored ride of LA1.1 (tick 13200, the window's median light 0.219), MARCHING RALLY, ELITE WAR BANNER, the OCTAGON: A STAND-IN outline at a living enemy's feet (reach `range_L` 3 L = 289.3 px), by the game's painter. MEASURED on the drawn stills: the stills of each row differ each from each (the least pair 2360 px; whole, the stills at 0.50 and 0.80 of the tell differ in 0 px: the outline is flat and still once whole); THE MIDDLE of its drawn box 0.28 px from the stand-in bearer's drawn place (0 wanted), its farthest paint 278.09 px against the reach's 289.33 px (-11.24 px: the corners stay open, so no paint reaches them); ITS STRENGTH (the one opacity of every part, 0.7): THE BONE 1.92:1 against the floor under it (median light 0.244; the plan's band 1.5:1 to 2.5:1, LR290 (3)), the floor against its graphite 2.39:1; UNDER THE DANGER MARK (Heavy Cleave, a sector of the ride's own, laid again by the page): of the 2463 px of the whole outline that lie where the mark is drawn, 0 px show (0 wanted; at the five moments 0, 0, 0, 0, 0); beside the mark the cut takes 399 px of outline that lie on bare floor (in runs of more than 3 px), the farthest 22.6 px from the mark's drawn edge (at the five moments the farthest 24.4, 23.4, 22.8, 22.6, 22.6 px; the painter cuts in steps of a third of its line's width, the scene answers of a box about each step, and a lifted end goes with its piece).",
+ "phoneUpright tick 13200 march numbers": {
+  "floorMedianLightUnderIt": 0.2439,
+  "bone": 1.924,
+  "graphite": 2.393,
+  "strength": 0.7,
+  "showsInMarkPx": {
+   "10": 0,
+   "20": 0,
+   "33": 0,
+   "50": 0,
+   "80": 0
+  },
+  "cutBesideMarkPx": {
+   "10": 1246,
+   "20": 433,
+   "33": 944,
+   "50": 399,
+   "80": 399
+  },
+  "cutFarthestPx": {
+   "10": 24.4,
+   "20": 23.4,
+   "33": 22.8,
+   "50": 22.6,
+   "80": 22.6
+  },
+  "middleOffPx": 0.28,
+  "nothingShowsAtShares": {}
+ }
+}

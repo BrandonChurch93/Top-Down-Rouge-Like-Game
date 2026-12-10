@@ -1,0 +1,625 @@
+{
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "id": "enemy_la6_giant_iron_juggernaut",
+ "name": "Giant Iron Juggernaut",
+ "land": 6,
+ "landName": "Ashen Citadel",
+ "giantOf": "Telegraphed Charger",
+ "card": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "from": 197,
+  "to": 209,
+  "head": {
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 197,
+   "quote": "### Giant Iron Juggernaut"
+  }
+ },
+ "parent": {
+  "key": "EN21-1",
+  "name": "Iron Juggernaut",
+  "where": "top left",
+  "sheet": "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png",
+  "blob": "67704be9169762f510185a8d121584a6dd94a825",
+  "seed": [
+   287,
+   230
+  ],
+  "box": [
+   82,
+   31,
+   577,
+   458
+  ],
+  "paintPx": 145938,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN21-1-iron-juggernaut-cut.png",
+   "w": 495,
+   "h": 427,
+   "bytes": 401102,
+   "sha256": "d546d31e90bd960c53ac89fc01bd19f86d225d15d04a81660e4dc938be7f1694"
+  },
+  "crop": {
+   "file": "passed-in/EN21-1-iron-juggernaut-crop.png",
+   "w": 543,
+   "h": 475,
+   "bytes": 341007,
+   "sha256": "1eb6dbfb3139ba27f18a49faf341d09abdbbb236e435da668e433cf975e786c5"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-iron-juggernaut-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "159775d8b417310b2dc6a0d00c9a78c014c1b14b1c70fd0dac65e91fb38ba250",
+  "box": [
+   36,
+   43,
+   1219,
+   1184
+  ],
+  "w": 1231,
+  "h": 1189,
+  "bytes": 1903350,
+  "sha256": "fb5297d3eba6483a7ad63bb4be52a5d8bed7effe9bc1220150023a7f2a42ca3a",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 201,
+   "quote": "Medium, 1.4x, Walk between attacks"
+  },
+  "pick": "this card names no gait by its word (`game-plan/boss-cards/LA6-ashen-citadel.md` l.200 paints the stride, \"heavy, knuckle-grazing ape-like iron tread\", and names no pace); the gait is its kind's, the Telegraphed Charger's",
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+   "line": 204,
+   "quote": "Opening pose (held, and what breathes): Drops forward onto both massive spiked knuckles like a winded beast, wedge helm hung low between the oversized pauldrons and furnace glow dimmed to dull orange; hunched back heaves and dark soot puffs through the vertical helm bars"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 620,
+   "quote": "the ram dropped across its feet, hands on its knees, head hung"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "line": 201,
+  "quote": "Painted apart: Wedge-shaped barred furnace helm, hunched torso and waist chain, oversized riveted pauldrons, near arm and spiked gauntlet fist, far arm and spiked gauntlet fist, loincloth, heavy greaved legs"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+  "line": 199,
+  "quote": "Picture: To be drawn, 2.5x the knight's size, painted right-facing three-quarter and mirrored, based on MEASURED Round 3 `EN21-1` (Iron Juggernaut)"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "ram-tell",
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 207,
+    "quote": "Tell poses (3)"
+   }
+  },
+  {
+   "clip": "ram-strike",
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 207,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "ram-recovery",
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 207,
+    "quote": "Recovery poses (3, 0.90 s)"
+   }
+  },
+  {
+   "clip": "breaker-tell",
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2",
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 208,
+    "quote": "Tell poses (4)"
+   }
+  },
+  {
+   "clip": "breaker-strike",
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 208,
+    "quote": "Strike poses (2)"
+   }
+  },
+  {
+   "clip": "breaker-recovery",
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 208,
+    "quote": "Recovery poses (3, 1.2 s open)"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN21-1-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Iron Juggernaut's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the iron tread, its kind's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 200,
+     "quote": "heavy, knuckle-grazing ape-like iron tread that makes the basalt bridge shudder and the heavy iron waist chain clank on every hunched step"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the tread, played move-1, move-2, move-3, move-2. The giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 202,
+     "quote": "1. Stomps into the ring hunched low, oversized spiked gauntlets swinging close to the basalt tiles, orange furnace fire glowing behind the wedge-helm bars. 2. Slams both huge rock-knuckled fists together across his chest with a shower of sparks, brow spike dipping, furnace fire blazing bright. 3. Drops into a wide iron-greaved stance, shoulders rolled forward, orange visor glow locked on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 203,
+     "quote": "1. Wide hunched brute stance with both spiked iron gauntlets hanging heavy beside his knees, wedge helm angled forward, orange furnace glow burning steady behind the bars. 2. Slow heavy shoulder heave as the iron waist chain clinks and the furnace grate brightens slightly, visor fixed ahead"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the pulse of the furnace glow, the heat haze and the sway of the loincloth strips between them are small motion by code and the effects.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 204,
+     "quote": "Opening pose (held, and what breathes): Drops forward onto both massive spiked knuckles like a winded beast, wedge helm hung low between the oversized pauldrons and furnace glow dimmed to dull orange; hunched back heaves and dark soot puffs through the vertical helm bars"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"hunched back heaves\"); the soot is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 205,
+     "quote": "1. Hunched shoulders jerk back on the iron greaves, huge fists flaring wide for balance, furnace glow spiking bright orange behind the bars. 2. Stamps the lead greave hard onto the tiles and rolls both pauldrons forward again, visor glaring"
+    }
+   ],
+   "pick": "two keys, the card's two poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramtell",
+   "piece": "ram-tell",
+   "figures": 4,
+   "keys": [
+    "ram-tell-1",
+    "ram-tell-2",
+    "ram-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 207,
+     "quote": "Tell poses (3): 1. Drops his wedge-shaped furnace helm low between the oversized pauldrons, right iron greave scuffing sparks backward, orange visor glow locking down the lane. 2. Clenches both spiked gauntlets tight against his waist chain as furnace fire roars behind the vertical bars, knees bent deep, brow spike pointed straight ahead. 3. Held coiled battering-ram crouch at the back of the filled lane, pauldrons braced like shields, orange visor blazing"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sparks are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramstrike",
+   "piece": "ram-strike",
+   "figures": 3,
+   "keys": [
+    "ram-strike-1",
+    "ram-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 207,
+     "quote": "Strike poses (2): 1. Travel pose: thundering low-headed bull charge down the 4.80 L lane, wedge helm and spiked brow cutting forward, sparks flying from the greaves, furnace fire roaring. 2. Impact pose: violent twin-gauntlet uppercut and shoulder heave at the lane end, stone dust bursting up, visor bright"
+    }
+   ],
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.769 gives the giant's row 3/3/3; this card dresses the strike on a travel pose and an impact pose), as RULED on land 4's by the lead (Dec 4, 2026, 3:53 PM MT).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_ramrecovery",
+   "piece": "ram-recovery",
+   "figures": 4,
+   "keys": [
+    "ram-recovery-1",
+    "ram-recovery-2",
+    "ram-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Ram",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 207,
+     "quote": "Recovery poses (3, 0.90 s): 1. Thick iron greaves carve twin grooves across the tiles, huge fists dragging low to brake, furnace glow steady. 2. Rolls hunched shoulders upright and shakes loose basalt dust off the pauldrons, visor tracking. 3. Settles back into wide hunched rest stance, gauntlets hanging heavy, visor locked on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the grooves and the dust are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakertella",
+   "piece": "breaker-tell-a",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-1",
+    "breaker-tell-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its first two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 208,
+     "quote": "Tell poses (4): 1. Plants his rear iron greave deep and lowers the spiked wedge helm almost to knee height, furnace fire flaring through the vertical bars as he sights the full lane and end ring. 2. Draws both oversized spiked gauntlets far back beside his hips while the iron waist chain rattles taut, pauldrons hunched wide, visor burning bright orange. 3. Front iron boot stomps once sending sparks across the tiles, furnace fire roaring white-orange behind the grate, brow spike levelled. 4. Held taut launch crouch at the back of the filled lane, fists cocked and shoulders coiled, visor blazing"
+    }
+   ],
+   "pick": "the card's four poses on two sheets of two keys (a sheet holds at most four figures with the reference pose; the body is broad).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakertellb",
+   "piece": "breaker-tell-b",
+   "figures": 3,
+   "keys": [
+    "breaker-tell-3",
+    "breaker-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the wind-up of Wall Breaker, its last two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 208,
+     "quote": "Tell poses (4): 1. Plants his rear iron greave deep and lowers the spiked wedge helm almost to knee height, furnace fire flaring through the vertical bars as he sights the full lane and end ring. 2. Draws both oversized spiked gauntlets far back beside his hips while the iron waist chain rattles taut, pauldrons hunched wide, visor burning bright orange. 3. Front iron boot stomps once sending sparks across the tiles, furnace fire roaring white-orange behind the grate, brow spike levelled. 4. Held taut launch crouch at the back of the filled lane, fists cocked and shoulders coiled, visor blazing"
+    }
+   ],
+   "pick": "the white-orange of the furnace fire in the third key is painted, as the card names it; the sparks are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerstrike",
+   "piece": "breaker-strike",
+   "figures": 3,
+   "keys": [
+    "breaker-strike-1",
+    "breaker-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the strike of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 208,
+     "quote": "Strike poses (2): 1. Travel pose: full-speed head-down charge straight down the 4.80 L lane, pauldrons gleaming and sparks jetting off the greaves, furnace fire roaring. 2. Impact pose: leaps forward in the last half-pace and slams both massive spiked gauntlets flat into the 2.0 L Landing ring centre, cracking the basalt outward, visor glowing bright"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the ring and the cracked basalt are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_breakerrecovery",
+   "piece": "breaker-recovery",
+   "figures": 4,
+   "keys": [
+    "breaker-recovery-1",
+    "breaker-recovery-2",
+    "breaker-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the recovery of Wall Breaker",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 208,
+     "quote": "Recovery poses (3, 1.2 s open): 1. Both massive gauntlets stuck flat on the cracked stone, sinking straight into the open Opening pose with hunched back heaving and soot pulsing through the helm bars. 2. Heaves both heavy rock-knuckled fists off the tiles with a loud stone grind, shoulders straining. 3. Squares back into wide hunched rest stance, iron waist chain settling, visor tracking the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the soot is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+     "line": 206,
+     "quote": "1. Furnace fire inside the wedge helm flashes bright then gutters dark, massive gauntlets dropping limp to strike the basalt, waist chain rattling slack. 2. Topples heavily onto his side with a booming plate clang, brow spike wedging into the stone, visor going black. 3. Iron plate and stone hide crumble into a short fading spray of soot and dark iron flakes that clears cleanly, leaving no pool and no loose parts"
+    }
+   ],
+   "pick": "three keys, the card's three poses: the last is the low remains the code fades; the spray of soot and iron flakes and the fade are laid by code and by the effects, not painted into a key (\"leaving no pool and no loose parts\": the pieces lie together and fade with the body). The Cinder Fall the card names (l.206) is the rules' and the effects', no key of this body.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 4:17 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN21-1-iron-juggernaut-crop.png",
+    "references/approved/Dusk Knight - Approved - EN21 - Ashen Citadel regular enemies 6 to 10 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 2289844,
+   "sha256": "159775d8b417310b2dc6a0d00c9a78c014c1b14b1c70fd0dac65e91fb38ba250",
+   "kept": true,
+   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys: the regular's kind and colours grown massive, the wedge helm with its bars, its one brow spike and the orange fire behind the bars, the pauldrons, the red-brown loincloth with its pale strip, the iron rust-brown as the approved picture wears it; new, the spiked plate gauntlets over the rock fists and the chain round the waist. STATED, my eye: the wide hunched stance asked, both gauntlets hanging beside the knees, clear of the legs; no weapon; only the fire behind the bars glows. MEASURED: the tool gave 1254x1254, 1:1 as asked; 1 figure stands apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "breaker-recovery-1",
+  "breaker-recovery-2",
+  "breaker-recovery-3",
+  "breaker-strike-1",
+  "breaker-strike-2",
+  "breaker-tell-1",
+  "breaker-tell-2",
+  "breaker-tell-3",
+  "breaker-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "ram-recovery-1",
+  "ram-recovery-2",
+  "ram-recovery-3",
+  "ram-strike-1",
+  "ram-strike-2",
+  "ram-tell-1",
+  "ram-tell-2",
+  "ram-tell-3",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

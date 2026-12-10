@@ -11,7 +11,7 @@ import { settingNumber } from '../../../src/data/index';
 import { solidCapsule } from '../../../src/sim/contract/index';
 import type { Bounds, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { MAP_WALL } from '../../../src/scenes/level/kinds';
+import { MAP_GATE, MAP_WALL } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -40,7 +40,7 @@ function listAt(model: SceneModel, state: State, events: Parameters<SceneModel['
 const wallsOf = (list: DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'solid' && it.look === MAP_WALL);
 
 describe('the legal ground on a map\'s wall (R80)', () => {
-  it('every wall laid from the bounds carries the state\'s own bounds, edge for edge, an open way as null; no other item carries any, in every window of Phase 1', () => {
+  it('every wall laid from the bounds carries the state\'s own bounds, edge for edge, an open way as null; beside the ground and a gate (R106) no other item carries any, in every window of Phase 1', () => {
     for (const name of PHASE_1_WINDOWS) {
       for (const make of [courtyard, bridge]) {
         const dev = demoScene(aspectOf(name));
@@ -61,7 +61,8 @@ describe('the legal ground on a map\'s wall (R80)', () => {
             for (const edge of EDGES) expect(on![edge], `${name} ${edge}`).toBe(state.field.bounds![edge]);
             expect(on).toEqual(make());
           }
-          for (const it of list) if (!walls.includes(it)) expect(it.bounds, `${name} ${it.kind}`).toBeUndefined();
+          // Beside the walls the ground's item and a gate's carry them (R106; ground-bounds.test.ts); no other does.
+          for (const it of list) if (!walls.includes(it) && it.kind !== 'ground' && !(it.kind === 'solid' && it.look === MAP_GATE)) expect(it.bounds, `${name} ${it.kind}`).toBeUndefined();
         }
         expect(met).toBeGreaterThan(0);
         // The state's own bounds are read, not written.

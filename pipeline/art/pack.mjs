@@ -12,17 +12,79 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
-import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
+import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
+import { PICTURES, buildPictures, checkPictures, writePictures } from './pictures.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
-export const MAX_SIDE = 4096;
-/** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
-export const PAD = 4;
+/** A named number of src/data/settings.json (the made data; the packer types no number of the plan). */
+const named = (name) => {
+  const row = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8'))[name];
+  if (!row || row.kind !== 'number' || !Number.isFinite(row.value)) throw new Error(`pack: src/data/settings.json holds no number ${name}`);
+  return row.value;
+};
+/** The plan's ceiling for a sheet's side (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most), read by name. */
+export const PLAN_SIDE = named('sprite_sheet_side_max_px');
+/**
+ * The largest side of a sheet the packer lays: the data's `shipped_picture_side_max_px`, read by name
+ * (kit/addenda/028, the lead's ruling of Dec 4, 2026, 2:32 PM MT: 2048 px for every pack, the shared one and
+ * the lands' alike; until the value stood on main it was the packer's own marked constant, the lead's word of
+ * 3:05 PM MT). It is the largest picture WebGL 2 promises every device (the least MAX_TEXTURE_SIZE of OpenGL
+ * ES 3.0; the plan names WebGL 2 as the base, STORES.md l.174), so that no device that keeps the promise is
+ * turned away at the door (src/world/sheets/load.ts refuses a pack with a sheet over the device's own side).
+ * It stands under the plan's ceiling.
+ */
+export const MAX_SIDE = named('shipped_picture_side_max_px');
+/**
+ * The layers of a key: a frame `<part>/<layer><key>` is drawn with, over or under `<part>/<key>` in one body
+ * (the dark edge and the white shape of the baking scripts, a painted rim, the travelling head's pair of
+ * src/world/bodies/regular.ts). The lay keeps a key and its layers on one sheet (setOf, together).
+ */
+/** The start of the name of a frame that is the dark edge of its key, a frame of its own. */
+export const EDGE = 'edge-';
+/** The word of a part whose edge is painted into its keys (part.json `edge`, pack.json `parts{}.edge`). */
+export const BAKED = 'baked';
+export const LAYERS = [EDGE, 'flash-', 'rim-', 'head-', 'nohead-'];
+/**
+ * The set a frame is laid with: the name of the key it is a layer of, itself where it is no layer. A name is
+ * taken for a layer only where what is left of it is a frame of the same part (`names`: every frame of the
+ * pack), so that a key that merely begins with a layer's word stays a key.
+ */
+export function setOf(key, names) {
+  const cut = key.indexOf('/');
+  const part = key.slice(0, cut + 1);
+  let name = key.slice(cut + 1);
+  for (let again = true; again;) {
+    again = false;
+    for (const layer of LAYERS) if (name.startsWith(layer) && names.has(part + name.slice(layer.length))) { name = name.slice(layer.length); again = true; break; }
+  }
+  return part + name;
+}
+/**
+ * How far past a frame's edge a draw reads its sheet: one pixel. The game loads every sheet with linear
+ * filtering and no mipmaps (src/world/sheets/load.ts, `scaleMode: 'linear'`, `autoGenerateMipmaps` false but
+ * for the measure of PACK.md), and a linear read takes the pixels on either side of its point and no further,
+ * at every size a frame is drawn. tests/world/sheets/border.test.ts holds the load to this.
+ */
+export const FILTER_REACH = 1;
+/**
+ * Pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter
+ * (research/motion-test/tools/pack_atlas.py l.25, PAD, and l.76, extrude: the planning's atlas kept 4, and so
+ * did this packer until Dec 5, 2026).
+ * RULED (the lead, Dec 5, 2026, 1:50 PM MT; PACK.md, The border): twice what a draw reads, 2 px, in the place
+ * of the planning's 4, so that the Skull-Banner Warchief fit the ledger.
+ * RULED ANEW (the lead, Dec 8, 2026, 11:41 AM MT, on the sheets' builder's offer in
+ * work/reports/sheets_builder.md, "THE ONE OFFER": "THE OFFER: GO, the sheets laid tighter, both rules"): what
+ * a draw reads and no more, 1 px. A draw then reads the frame's own border at the furthest and never a
+ * neighbour; two frames lie twice the reach apart. No picture is smaller: only the empty pixels between two
+ * frames are fewer. To undo: `2 * FILTER_REACH` here and `npm run art`.
+ */
+export const PAD = FILTER_REACH;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
 export const PACKER = 1;
+/** The pack every level draws from (src/world/index.ts, SHARED): it is never cut into groups. */
+export const SHARED_PACK = 'common';
 const KINDS = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider', 'shot', 'trace', 'spark', 'burst', 'ring', 'number'];
 const NAME = /^[a-z0-9][a-z0-9_-]*$/;
 
@@ -33,8 +95,9 @@ const posix = (p) => p.split('\\').join('/');
 /**
  * The most pixels a length of 1 L takes in any of the four judged windows: the windows of
  * config/showcase.json through the equal visible area rule (src/core/window.ts, visibleArea; the same sum
- * here, and tests/world/sheets/pack.test.ts holds the two together). The camera only ever zooms out
- * (boss_camera_max_zoom_out), so no picture is shown larger than this.
+ * here, and tests/world/sheets/pack.test.ts holds the two together). This is the density at a view of 1.00:
+ * a ring only widens the view (boss_camera_max_zoom_out), the field's close view (field_zoom_start, kit/addenda/031)
+ * draws the pack larger than it is cut, and closeView() below says by how much.
  */
 export function sharpest(root = ROOT) {
   const windows = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).windows;
@@ -56,6 +119,32 @@ export function sharpest(root = ROOT) {
   return { ...best, windows: all };
 }
 
+/**
+ * What the field's closest view asks of the pack (kit/addenda/031, rule 15): a level starts at the zoom
+ * `field_zoom_start` (src/data/settings.json, read by name; `start` lets a table ask for another value), where a
+ * window shows its pixels for 1 L divided by that zoom. Gives for each judged window those pixels and `times`, how
+ * many times larger than cut the pack is drawn there (under 1: still scaled down), and the most of them. Nothing is
+ * cut by this sum: the pack's density is sharpest()'s.
+ * @param {string} [root]
+ * @param {number} [start]
+ * @returns {{ start: number, cut: number, windows: Record<string, { pxPerL: number, times: number }>, most: { name: string, times: number } }}
+ */
+export function closeView(root = ROOT, start) {
+  const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+  const zoom = start ?? settings.field_zoom_start.value;
+  if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
+  const cut = sharpest(root);
+  /** @type {Record<string, { pxPerL: number, times: number }>} */
+  const windows = {};
+  let most = { name: '', times: 0 };
+  for (const [name, px] of Object.entries(cut.windows)) {
+    const times = px / zoom / cut.pxPerL;
+    windows[name] = { pxPerL: px / zoom, times };
+    if (times > most.times) most = { name, times };
+  }
+  return { start: zoom, cut: cut.pxPerL, windows, most };
+}
+
 /** Read and judge one part's manifest. Gives `{ part, faults }`; a part with faults is not packed. */
 /**
  * The frames held back from the packs (pipeline/art/held.json; absent: none). A row is
@@ -70,6 +159,60 @@ export function heldOf(root = ROOT) {
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json must hold "held", a list of { part, frames, why }');
   for (const r of rows) if (typeof r.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
   return rows;
+}
+
+/**
+ * The parts passed by whole (pipeline/art/held.json, "passed"; absent: none). A row is `{ "part", "why" }`: the
+ * folder keeps its part.json as its painter wrote it (its own scripts and tests read it), and the pack takes
+ * nothing from it until the row leaves this file. The check names each in a note with the word that passes it by.
+ */
+export function passedOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).passed ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "passed" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
+/**
+ * The parts whose closer cut waits (pipeline/art/held.json, "closer_waits"; absent: none). A row is
+ * `{ "part", "why" }`: the part's manifest keeps its word `size.closer` as its painter wrote it, and the pack cuts
+ * the part at its own size as if the word were not there, and tells no `closer` of it, until the row leaves this
+ * file. Why: the room of the picture memory (the lead's line of Dec 6, 2026, 2:46 AM MT: nothing rides a landing
+ * that takes the ledger's peak over 297.0 MB on the built tree). A row that names a part with no word is a fault.
+ */
+export function closerWaitsOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).closer_waits ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "closer_waits" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
+/**
+ * The pixels for 1 L a part is cut at: the pack's (`target`), times the part's own `upTo`, times its `closer`
+ * (THE WORD OF THE CLOSER CUT, `size.closer` of part.json: 1 over the start of the view it names; 1 for a part
+ * that does not say it), and never more than its source holds.
+ */
+/**
+ * The start of the view a row of src/data/settings.json says for the word of the closer cut: a plain number
+ * above 0 and not over 1 is itself; a list of such numbers (no row of it otherwise, and at least one) is its
+ * least row. Null for every other row, and for none.
+ * @param {{ kind?: string, of?: string, unit?: string, value?: unknown } | undefined} row
+ * @returns {number | null}
+ */
+export function startOf(row) {
+  const start = (v) => typeof v === 'number' && v > 0 && v <= 1;
+  if (!row || row.unit !== undefined) return null;
+  if (row.kind === 'number') return start(row.value) ? row.value : null;
+  if (row.kind === 'list' && row.of === 'number' && Array.isArray(row.value) && row.value.length > 0 && row.value.every(start)) return Math.min(...row.value);
+  return null;
+}
+
+export function cutOf(part, target) {
+  return Math.min(part.px / part.sizeL, target * part.upTo * part.closer);
 }
 
 export function readPart(dir, root = ROOT) {
@@ -139,7 +282,13 @@ export function readPart(dir, root = ROOT) {
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
     if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false });
+    // What stands and what lies flat (FrameStand of src/contracts/world.ts; the floors' builder's asking of Dec 4, 2026):
+    // a frame's `lies` and `top` are its painter's, baked on the frame as the packer trims it, and are carried
+    // untouched into the pack's frame record. One picture a frame: a sheet of cells says neither.
+    if (f.lies !== undefined && f.lies !== 'flat' && f.lies !== 'stands') say(`the frame ${f.name}: "lies" is "flat" or "stands"`);
+    if (f.top !== undefined && !(f.lies === 'stands' && Array.isArray(f.top) && f.top.length > 0 && f.top.every((n) => typeof n === 'number' && n >= 0 && n <= 1))) say(`the frame ${f.name}: "top" is a list of shares from 0 to 1, on a frame that says "lies": "stands"`);
+    if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -152,8 +301,12 @@ export function readPart(dir, root = ROOT) {
       sets[set] = list.map((n) => `${name}/${n}`);
     }
     if (!Object.keys(sets).length) say(`the look ${l.look} names no set of frames`);
-    looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}) });
+    looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}), ...(Number.isInteger(l.picture) && l.picture > 1 ? { picture: l.picture } : {}) });
   }
+  // THE WORD OF THE BAKED EDGE (the lead's ruling of Dec 6, 2026, 12:49 AM MT; PACK.md, The manifest): the dark
+  // edge of the part's bodies is painted into the key, and no frame of the part is an edge of its own.
+  if (m.edge !== undefined && m.edge !== BAKED) say(`"edge" is "${BAKED}", or is not said (it reads ${JSON.stringify(m.edge)})`);
+  if (m.edge === BAKED) for (const n of seen) if (n.startsWith(EDGE)) say(`the frame ${n}: a part whose "edge" is "${BAKED}" lists no frame named ${EDGE}... (its edge is in the key)`);
   // a picture drawn larger than its stated size (an elite of the same look) keeps the pixels for it
   let upTo = 1;
   if (m.size?.upTo !== undefined) {
@@ -162,6 +315,33 @@ export function readPart(dir, root = ROOT) {
     if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
+  // THE WORD OF THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:56 AM MT, on the knight painter's proposal;
+  // PACK.md, The closer view): `"size": { ..., "closer": "field_zoom_start" }` names a start of the view, a plain
+  // number of src/data/settings.json above 0 and not over 1, read by name. The part is cut at the packer's size
+  // over that value, so the closest view draws it at its own pixels. A source that holds fewer pixels than
+  // that is refused by name: the packer never scales a picture up, and a part that asks must be able to give.
+  // THE LIST OF THE STARTS (the lead's ruling of Dec 8, 2026, 9:18 AM MT, way (A)): the word may also name a
+  // LIST of such starts (`field_zoom_start_choices`, the starts a ride may begin at), and the LEAST row of it is
+  // taken, read by name: such a part is cut for the closest view of any start, whatever start the tree stands
+  // at (the marks painter's five status marks, cut so and packed pixel for pixel). startOf() below.
+  let closer = 1;
+  if (s?.closer !== undefined) {
+    const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+    const row = typeof s.closer === 'string' ? settings[s.closer] : undefined;
+    const start = startOf(row);
+    if (start === null) say(`"size.closer" ${JSON.stringify(s.closer)} must name a start of the view: a plain number of src/data/settings.json above 0 and not over 1 (field_zoom_start), or a list of such numbers, whose least row is taken (field_zoom_start_choices)`);
+    else if (sizeL > 0 && s.px > 0) {
+      closer = 1 / start;
+      const asked = sharpest(root).pxPerL * upTo * closer, has = s.px / sizeL;
+      if (has < asked - 1e-9) say(`"size.closer" ${s.closer} (${row.raw ?? row.value}) asks a cut of ${round(asked)} px a L, and the source holds ${round(has)}: a picture is never scaled up; paint it larger or take the word out`);
+    }
+  }
+  // THE CLOSER CUT THAT WAITS (pipeline/art/held.json, "closer_waits"): the word is judged as above and then not
+  // taken; the part is cut at the pack's own size and the pack tells no `closer` of it.
+  let waits = false;
+  try { waits = closerWaitsOf(root).some((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  if (waits && s?.closer === undefined) faults.push(`pipeline/art/held.json: "closer_waits" names ${name}, whose part.json carries no "size.closer" to wait`);
+  if (waits) closer = 1;
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
@@ -180,7 +360,7 @@ export function readPart(dir, root = ROOT) {
     }
   }
   if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, held, manifest: file }, faults };
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, closer, closerBy: !waits && typeof s?.closer === 'string' ? s.closer : null, alpha: m.alpha ?? 'clean', ...(m.edge === BAKED ? { edge: BAKED } : {}), frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -197,7 +377,7 @@ export function buildPart(part, target, root = ROOT) {
   const sources = {};
   const warnings = [];
   const srcPxPerL = part.px / part.sizeL;
-  const want = Math.min(srcPxPerL, target * part.upTo);
+  const want = cutOf(part, target);
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
   const originals = {};
@@ -234,72 +414,119 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, lies: f.lies, top: f.top, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
   return { frames, sources, originals, warnings, pxPerL: want };
 }
 
-/** Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`. */
-export function buildAll({ src, format = 'webp', root = ROOT }) {
+/**
+ * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
+ * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
+ */
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
-  const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
+  // the parts passed by whole are left out by their folder's name (`passed`: a list given in the place of the file's, for a test)
+  let by = [];
+  try { by = (passed ?? passedOf(root)).map((r) => r.part); } catch (e) { faults.push(e.message); }
+  const dirs = existsSync(src) ? readdirSync(src).sort().filter((n) => !by.includes(n)).map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
   for (const d of dirs) {
     const r = readPart(d, root);
     faults.push(...r.faults);
     if (!r.faults.length) parts.push(r.part);
   }
   const packs = new Map();
+  // TOLD BY ITS SIZE: the played check (tests/doorways/picture-memory-check.mjs, land-held.mjs) tells a land's
+  // sheets on the card by the sizes that are theirs and no other picture's. So a sheet laid here never takes
+  // the size of a sheet of a pack made before it: it is made a clear row taller until its size is free. Two
+  // sheets of ONE pack may share a size. A sheet at the full side and a file that stands alone cannot be made
+  // taller: such a pair is named as a warning, and the check is then the one to be cured.
+  const sizesOfOthers = new Map();
+  const told = (pack, width, height, grows) => {
+    let h = height;
+    while (grows && sizesOfOthers.has(`${width}x${h}`) && h < MAX_SIDE) h += 1;
+    if (sizesOfOthers.has(`${width}x${h}`)) warnings.push(`${pack}: a sheet of ${width} by ${h} has the size of a sheet of ${sizesOfOthers.get(`${width}x${h}`)}; the played check cannot tell the two by size`);
+    return h;
+  };
   if (faults.length) return { packs, faults, warnings, parts, target };
   const encode = format === 'png' ? encodePng : encodeWebp;
   for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
     const json = { pack: name, packer: PACKER, format, pxPerL: round(target.pxPerL), sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {} };
     const files = new Map();
     const packed = [], alone = [];
+    /** The groups of this pack by name (groupOf): each one's parts, then its sheets and what they take loaded. */
+    const groups = {};
     for (const part of parts.filter((p) => p.pack === name)) {
       let built;
       try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
       warnings.push(...built.warnings);
-      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL), ...(part.closerBy ? { closer: part.closerBy } : {}), ...(part.edge ? { edge: part.edge } : {}) };
       json.looks.push(...part.looks);
       if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
       Object.assign(json.originals, built.originals);
-      for (const f of built.frames) (f.alone ? alone : packed).push(f);
+      const group = groupOf(part);
+      if (group !== null) (groups[group] ??= { parts: [], sheets: [], memoryBytes: 0 }).parts.push(part.name);
+      for (const f of built.frames) { f.group = group; (f.alone ? alone : packed).push(f); }
     }
-    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}) }; };
-    const addSheet = (img, lossy = 0, repeat = false) => {
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}), ...(f.lies !== undefined ? { lies: f.lies } : {}), ...(f.top !== undefined ? { top: f.top } : {}) }; };
+    const addSheet = (img, group, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
       files.set(file, bytes);
-      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat } : {}) });
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat } : {}), ...(group !== null ? { group } : {}) });
+      if (group !== null) { groups[group].sheets.push(json.sheets.length - 1); groups[group].memoryBytes += img.width * img.height * 4; }
       return json.sheets.length - 1;
     };
     try {
-      const laid = packed.length ? shelves(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height })), PAD, MAX_SIDE) : [];
-      const byKey = new Map(packed.map((f) => [f.key, f]));
-      for (const s of laid) {
-        const sheet = blank(s.width, s.height);
-        const index = json.sheets.length;
-        for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
-        addSheet(sheet);
-      }
-      for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
-        if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
-        info(f, addSheet(f.img, f.lossy, f.repeat), 0, 0);
+      // THE GROUPS (PACK.md, The groups): the base's frames are laid first, as before the groups, then each
+      // group's on sheets of its own, the groups by name. No frame of a group shares a sheet with a frame
+      // of the base or of another group, so a group's sheets can be loaded and let go alone.
+      for (const group of [null, ...Object.keys(groups).sort()]) {
+        const mine = packed.filter((f) => f.group === group);
+        const names = new Set(mine.map((f) => f.key));
+        const laid = mine.length ? together(mine.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), pad, MAX_SIDE) : [];
+        const byKey = new Map(mine.map((f) => [f.key, f]));
+        for (const s of laid) {
+          const sheet = blank(s.width, told(name, s.width, s.height, true));
+          const index = json.sheets.length;
+          for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, pad); info(byKey.get(key), index, x, y); }
+          addSheet(sheet, group);
+        }
+        for (const f of alone.filter((o) => o.group === group).sort((a, b) => (a.key < b.key ? -1 : 1))) {
+          if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
+          told(name, f.img.width, f.img.height, false);
+          info(f, addSheet(f.img, group, f.lossy, f.repeat), 0, 0);
+        }
       }
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
+    if (Object.keys(groups).length) json.groups = Object.fromEntries(Object.entries(groups).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.sources = Object.fromEntries(Object.entries(json.sources).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.originals = Object.fromEntries(Object.entries(json.originals).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
     json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
+    for (const sh of json.sheets) sizesOfOthers.set(`${sh.width}x${sh.height}`, name);
     packs.set(name, { files, json });
   }
   return { packs, faults, warnings, parts, target };
+}
+
+/**
+ * The group of a part (PACK.md, The groups): a part all of whose looks are bodies of the field (the kind
+ * `enemy`) is a group of its own, by the part's name; every other part is of its pack's base. The shared
+ * pack has no group: it is loaded whole at the game's start, and what it holds every level draws.
+ * PICK (the lead's ruling of Dec 5, 2026, 3:51 AM MT: "a part's group on sheets of its own, ONE pack.json a
+ * land"; every body a group of its own, the measure (b) of the same night). To undo: answer null here.
+ */
+export function groupOf(part) {
+  if (part.pack === SHARED_PACK) return null;
+  // a look held back (pipeline/art/held.json) is still the part's: a body whose look waits is no part of the base
+  const looks = [...part.looks, ...part.held];
+  return looks.length > 0 && looks.every((l) => l.kind === 'enemy') ? part.name : null;
 }
 
 /** The list of the packs on disk, read by the game at build time (src/world/sheets/load.ts): it asks for no file that is not there. */
@@ -353,7 +580,7 @@ function dimensions(bytes, file) {
 }
 
 /**
- * --check. Every frame a manifest names exists; no sheet over 4096 a side; no file of the file limit of
+ * --check. Every frame a manifest names exists; no sheet over the packer's side (MAX_SIDE); no file of the file limit of
  * config/showcase.json (repo.maxFileMb) or more; every packed file is the one its JSON names (by sha256) and
  * every source's hash in the JSON is the source's hash now; nothing else lies in the folder.
  * With `list` (the game's own check): the list of the packs the game reads names the packs on disk.
@@ -362,9 +589,19 @@ function dimensions(bytes, file) {
 export function checkAll({ src, out, root = ROOT, list = null }) {
   const faults = [], notes = [];
   const maxBytes = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).repo.maxFileMb * 1024 * 1024;
+  let passed = [];
+  try { passed = passedOf(root); } catch (e) { faults.push(e.message); }
+  // a row that names no folder is stale (asked of the game's own folder alone: a scratch folder holds other parts)
+  if (posix(relative(root, src)) === 'assets-src') for (const r of passed) if (!existsSync(join(src, r.part))) faults.push(`pipeline/art/held.json passes by assets-src/${r.part}, which is no folder: the row is stale`);
   const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
   const parts = [];
   for (const d of dirs) {
+    const by = passed.find((r) => join(src, r.part) === d);
+    if (by) {
+      if (!existsSync(join(d, 'part.json'))) faults.push(`pipeline/art/held.json passes by ${posix(relative(root, d))}, which holds no part.json: the row is stale`);
+      else notes.push(`${posix(relative(root, d))}: passed by whole (pipeline/art/held.json), so the pack takes nothing from it: ${by.why}`);
+      continue;
+    }
     if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
     const r = readPart(d, root);
     faults.push(...r.faults);
@@ -382,6 +619,21 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   faults.push(...foreign(out, want.keys()));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
+  // What the check reads of assets-src/: each file ONCE, its hash kept by its path (an original stands behind
+  // every frame of its part, so before Dec 5, 2026 the frames of one part read the same originals over and
+  // over). `read` counts each reading and its bytes, so a test holds that no file is read twice.
+  const read = { files: 0, bytes: 0 };
+  const hashes = new Map();
+  const hashOf = (path) => {
+    let h = hashes.get(path);
+    if (h === undefined) {
+      const b = readFileSync(path);
+      read.files++; read.bytes += b.length;
+      h = sha256(b);
+      hashes.set(path, h);
+    }
+    return h;
+  };
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
     if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
@@ -390,8 +642,8 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
     for (const p of list) {
-      now[rel(p.manifest)] = sha256(readFileSync(p.manifest));
-      for (const f of p.frames) now[rel(join(p.dir, f.src))] = sha256(readFileSync(join(p.dir, f.src)));
+      now[rel(p.manifest)] = hashOf(p.manifest);
+      for (const f of p.frames) now[rel(join(p.dir, f.src))] = hashOf(join(p.dir, f.src));
     }
     for (const [file, hash] of Object.entries(now)) {
       if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run art`);
@@ -400,7 +652,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run art`);
     // the mark: every original a manifest names stands in the JSON with its hash of now, and no other
     const marks = {};
-    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = sha256(readFileSync(join(p.dir, o)));
+    for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = hashOf(join(p.dir, o));
     const kept = json.originals ?? {};
     for (const [file, hash] of Object.entries(marks)) {
       if (!kept[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
@@ -435,7 +687,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
       if (!s || f.x < 0 || f.y < 0 || f.x + f.w > s.width || f.y + f.h > s.height) faults.push(`${rel(dir)}: the frame ${key} lies outside its sheet`);
     }
   }
-  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes };
+  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
 }
 
 function main() {
@@ -456,7 +708,11 @@ function main() {
     const it = list !== null ? checkItems() : { faults: [], files: 0, bytes: 0 };
     for (const f of it.faults) console.error(`pack --check: ${f}`);
     if (list !== null) console.log(`pack --check: ${ITEMS.out}: ${it.files} single pictures, ${it.bytes} bytes: ${it.faults.length ? `${it.faults.length} faults` : 'whole'}`);
-    process.exit(r.faults.length || it.faults.length ? 1 : 0);
+    // the menus' pictures (pipeline/art/pictures.mjs): the game's own folder's too
+    const pic = list !== null ? checkPictures() : { faults: [], files: 0, bytes: 0 };
+    for (const f of pic.faults) console.error(`pack --check: ${f}`);
+    if (list !== null) console.log(`pack --check: ${PICTURES.out}: ${pic.files} pictures of the menus, ${pic.bytes} bytes: ${pic.faults.length ? `${pic.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length || it.faults.length || pic.faults.length ? 1 : 0);
   }
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
@@ -464,6 +720,8 @@ function main() {
   r.faults.push(...foreign(out, r.packs.keys()));
   const items = list !== null ? buildItems() : null;
   if (items) r.faults.push(...items.faults);
+  const pictures = list !== null ? buildPictures() : null;
+  if (pictures) r.faults.push(...pictures.faults);
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
   if (list !== null) writeFileSync(list, listText(r.packs.keys()));
@@ -476,6 +734,10 @@ function main() {
   if (items) {
     writeItems(join(out, ITEMS.folder), items);
     console.log(`pack: ${ITEMS.out}: ${items.facts.length} single pictures of at most ${items.json.maxPx} px, ${items.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${items.json.memoryBytes} bytes of picture memory if all are held at once (${items.json.status})`);
+  }
+  if (pictures) {
+    writePictures(join(out, PICTURES.folder), pictures);
+    console.log(`pack: ${PICTURES.out}: ${pictures.facts.length} pictures of the menus, ${pictures.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${pictures.json.memoryBytes} bytes of picture memory if all are held at once (${pictures.json.sheets[0]?.hold})`);
   }
 }
 

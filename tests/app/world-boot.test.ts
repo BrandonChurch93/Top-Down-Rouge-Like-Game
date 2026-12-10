@@ -101,6 +101,68 @@ describe('WORLD BOOT: the one install, the land entered and left', () => {
   });
 });
 
+// A LAND ASKED FOR AT A PRESS IS ENTERED ONCE (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2) of the
+// stand-in red; MEASURED 5:41 AM MT on the built page: the land answered before the layouts and the ride's
+// pictures asked beside it, the next picture painted let it go (src/app/game.ts `paint`: no ride stands, so
+// `world.end()`), and the ride's beginning entered it a second time: the world's level null 1.6 s after the
+// press, entered again at 2.9 s). The page hands the asking what it waits for beside the land; until that
+// has answered too, the land is the press's and no picture lets it go.
+describe('WORLD BOOT: a land asked for at a press is entered once', () => {
+  /** What the press asks beside the land; it answers when the test says. */
+  const besideOf = (): { coming: Promise<void>; come(): Promise<void>; fail(): Promise<void> } => {
+    let done: () => void = () => undefined;
+    let failed: (why: Error) => void = () => undefined;
+    const coming = new Promise<void>((yes, no) => { done = yes; failed = no; });
+    coming.catch(() => undefined);
+    const turns = async (): Promise<void> => { for (let i = 0; i < TURNS; i++) await Promise.resolve(); };
+    return { coming, come: async () => { done(); await turns(); }, fail: async () => { failed(new Error('made up')); await turns(); } };
+  };
+  /** Turns of the queue awaited after an answer: more than the app's door chains (a patience of the test, no number of the game). */
+  const TURNS = 8;
+
+  it('the land has answered and the rest has not: a picture painted meanwhile lets nothing go, and the ride\'s beginning enters nothing again', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const beside = besideOf();
+    let answered: boolean | null = null;
+    const asked = world.ask(FIRST, beside.coming).then((stands) => { answered = stands; return stands; });
+    await door.land();
+    for (let i = 0; i < TURNS; i++) await Promise.resolve();
+    // The asking has not answered: the press still waits, and the page paints (no ride stands: `world.end()`).
+    expect(answered).toBe(null);
+    world.end();
+    world.end();
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`]);
+    expect(world.at()).toBe(FIRST);
+    await beside.come();
+    expect(await asked).toBe(true);
+    void world.begin(FIRST);
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`]);
+  });
+
+  it('what was asked beside it fails: the asking answers all the same, and the land is let go by the next picture', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const beside = besideOf();
+    const asked = world.ask(FIRST, beside.coming);
+    await door.land();
+    await beside.fail();
+    expect(await asked).toBe(true);
+    world.end();
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`, `leave ${FIRST}`]);
+  });
+
+  it('an asking with nothing beside it answers at the land\'s answer, as before', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const asked = world.ask(FIRST);
+    await door.land();
+    expect(await asked).toBe(true);
+    world.end();
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`, `leave ${FIRST}`]);
+  });
+});
+
 describe('WORLD BOOT: a pack that fails to load', () => {
   it('answers false, the level begins on stand-ins, and each fault is a line of the page\'s stand-ins list', async () => {
     const faults: string[] = [];

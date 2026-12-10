@@ -5,8 +5,8 @@
 // it where and when the line says with the card's own size and times, it slows inside and not beside, its
 // cap, its site and its way round. Every place and time below is made of the cards' own numbers, by their keys.
 import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
-import type { AnyShape, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
+import { addHazard, isDangerMarkKind, isNeutralMarkKind, markFamilyOf, neutralMarkStrays } from '../../../../src/sim/contract/index';
+import type { AnyShape, DangerMarkKind, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Patch } from '../../../../src/sim/enemies/elites/cards';
 import { restSite, ruleInPlay } from '../../../../src/sim/enemies/landrule';
@@ -124,8 +124,15 @@ function reads(heading: string, word: string, size: string): Patch {
   return patch;
 }
 
-/** What every patch is, whichever card left it: a thing that never hurts, warned for its tell, slowing for its life. */
-function proveSlow(r: Ride, l: Laid, patch: Patch, heading: string): void {
+/** The word of a patch's footprint, and the word of the Witch's glyph in its family (the contract's T52, types.ts, DANGER_MARK_KINDS). */
+const PATCH: DangerMarkKind = 'patch';
+const CROSS: DangerMarkKind = 'patch.cross';
+
+/**
+ * What every patch is, whichever card left it: a thing that never hurts, warned for its tell, slowing for its
+ * life. `word`: the word its footprint prints.
+ */
+function proveSlow(r: Ride, l: Laid, patch: Patch, heading: string, word: DangerMarkKind): void {
   const share = r.bed.data.number(patch.share);
   expect(l.r).toBe(patch.r);
   expect(l.h.effect).toBe('slow');
@@ -143,6 +150,18 @@ function proveSlow(r: Ride, l: Laid, patch: Patch, heading: string): void {
   expect(l.inLive.length).toBe(patch.live);
   expect(l.inLive.every((s) => s === share)).toBe(true);
   expect(l.beside.every((s) => s === 1)).toBe(true);
+  // The word of its footprint, written by its maker (the contract's types.ts, DANGER_MARK_KINDS: "'patch':
+  // lingering ground, printed as a disc ... a patch that slows (an effect) carries 'patch' all the same"; the
+  // lead's ruling of Dec 5, 2026, 7:52 AM MT: the Briar Snags and the Hex-Cross Root Glyph are patches): a
+  // copy of its own circle, from the tick its tell began. One patch is its cast alone and names no group.
+  // T52 (the lead's yes of Dec 6, 2026, 7:41 AM MT; the contract's types.ts: "'patch.cross': a patch laid as a
+  // crossed X ... Its MAKER writes it in place of 'patch', on the Hex-Cross Root Glyph alone ...; the Briar
+  // Snags keep 'patch'"): the glyph's word is of the patch's family, so each card's patch says its own word.
+  expect(l.h.mark).toEqual({ kind: word, shape: l.h.shape, from: l.at });
+  expect(l.h.mark?.shape, 'a copy, not the shape that slows').not.toBe(l.h.shape);
+  expect([isDangerMarkKind(word), isNeutralMarkKind(word), neutralMarkStrays(l.h)]).toEqual([true, false, false]);
+  expect(markFamilyOf(word)).toBe(PATCH);
+  expect(l.h.group).toBeUndefined();
   // Its life outlasts its card: it lies on while the elite recovers and after.
   expect(l.h.endAt).toBeGreaterThan(r.seen.end);
   expect(l.h.own['stays']).toBe(true);
@@ -175,6 +194,7 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     const patch = reads(h, 'snag', 'snagDiameter_L');
     expect(patch.beat).toBe('snag');
     expect(patch.rule).toBe(true);
+    expect(patch.word).toBe(PATCH);
     expect(patch.at).toBe('stop');
   });
 
@@ -188,7 +208,7 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     expect(l.centre).toEqual(l.feet);
     // He stood where the last lunge stopped him, a card's reach from where it began, and recovers there.
     expect(l.feet).toEqual(r.seen.stood);
-    proveSlow(r, l, r.bed.cards.find((c) => c.heading === h)!.patch!, h);
+    proveSlow(r, l, r.bed.cards.find((c) => c.heading === h)!.patch!, h, PATCH);
     // The land's warning under the rule's name, with its hazard and the tick it goes live, and the Wolf's own moment: once each, on that tick.
     const rule = beatsOf(r.bed).filter((b) => b.hazard === l.h.id);
     expect(rule.map((b) => [b.attack, b.beat, b.class, b.liveAt])).toEqual([[r.bed.cards.find((c) => c.heading === h)!.patch!.of, 'tell', 'none', l.h.liveAt]]);
@@ -395,6 +415,8 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     const patch = reads(h, 'glyph', 'glyphAcross_L');
     expect(patch.beat).toBe('glyph');
     expect(patch.rule).toBe(false);
+    // The one patch the plan lays as a crossed X (l.143): the word of the patch's family for it.
+    expect(patch.word).toBe(CROSS);
     expect(patch.at).toBe('cross');
     // "Separately named" (l.143): not under the rule's name.
     expect(patch.of).not.toBe(makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch !== null)!.patch!.of);
@@ -409,7 +431,7 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     // The bolts were locked through the rider's ground centre: they cross there.
     expect(l.centre.x).toBeCloseTo(rider.x);
     expect(l.centre.y).toBeCloseTo(rider.y);
-    proveSlow(r, l, r.bed.cards.find((c) => c.heading === h)!.patch!, h);
+    proveSlow(r, l, r.bed.cards.find((c) => c.heading === h)!.patch!, h, CROSS);
     // No beat of an attack is sent for it; the Witch's own moment, once, on that tick.
     expect(beatsOf(r.bed).some((b) => b.hazard === l.h.id)).toBe(false);
     // An elite's own thing, under no rule of the land.

@@ -1,0 +1,312 @@
+{
+  "part": "body-la1-ogre-knight",
+  "pack": "la1",
+  "size": {
+    "px": 475,
+    "L": 1.05,
+    "closer": "field_zoom_start",
+    "pick": "game-plan/BALANCE-feel.md l.238: Heavy, drawn length 1.05 L, and no setting holds it; l.244 (LR200): a `Size: 1.4x` regular uses the Heavy row whatever its health class. 475 px is EN1-3's height on the approved sheet, to which cut-keys.py scales the first figure of every sheet. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    512,
+    600
+  ],
+  "edge": "baked",
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "baked/move-1.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-1.png",
+        "edge/move-1.png"
+      ]
+    },
+    {
+      "name": "move-2",
+      "file": "baked/move-2.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-2.png",
+        "edge/move-2.png"
+      ]
+    },
+    {
+      "name": "move-3",
+      "file": "baked/move-3.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-3.png",
+        "edge/move-3.png"
+      ]
+    },
+    {
+      "name": "move-4",
+      "file": "baked/move-4.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-4.png",
+        "edge/move-4.png"
+      ]
+    },
+    {
+      "name": "move-5",
+      "file": "baked/move-5.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-5.png",
+        "edge/move-5.png"
+      ]
+    },
+    {
+      "name": "move-6",
+      "file": "baked/move-6.png",
+      "from": "original/t3_move.png",
+      "of": [
+        "keys/move-6.png",
+        "edge/move-6.png"
+      ]
+    },
+    {
+      "name": "idle-1",
+      "file": "baked/idle-1.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/idle-1.png",
+        "edge/idle-1.png"
+      ]
+    },
+    {
+      "name": "idle-2",
+      "file": "baked/idle-2.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/idle-2.png",
+        "edge/idle-2.png"
+      ]
+    },
+    {
+      "name": "hit-1",
+      "file": "baked/hit-1.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/hit-1.png",
+        "edge/hit-1.png"
+      ]
+    },
+    {
+      "name": "hit-2",
+      "file": "baked/hit-2.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/hit-2.png",
+        "edge/hit-2.png"
+      ]
+    },
+    {
+      "name": "hit-3",
+      "file": "baked/hit-3.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/hit-3.png",
+        "edge/hit-3.png"
+      ]
+    },
+    {
+      "name": "arrival-1",
+      "file": "baked/arrival-1.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-1.png",
+        "edge/arrival-1.png"
+      ]
+    },
+    {
+      "name": "arrival-2",
+      "file": "baked/arrival-2.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-2.png",
+        "edge/arrival-2.png"
+      ]
+    },
+    {
+      "name": "arrival-3",
+      "file": "baked/arrival-3.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-3.png",
+        "edge/arrival-3.png"
+      ]
+    },
+    {
+      "name": "windup-1",
+      "file": "baked/windup-1.png",
+      "from": "original/t1_windup.png",
+      "of": [
+        "keys/windup-1.png",
+        "edge/windup-1.png"
+      ]
+    },
+    {
+      "name": "windup-2",
+      "file": "baked/windup-2.png",
+      "from": "original/t1_windup.png",
+      "of": [
+        "keys/windup-2.png",
+        "edge/windup-2.png"
+      ]
+    },
+    {
+      "name": "windup-3",
+      "file": "baked/windup-3.png",
+      "from": "original/t1_windup.png",
+      "of": [
+        "keys/windup-3.png",
+        "edge/windup-3.png"
+      ]
+    },
+    {
+      "name": "strike-1",
+      "file": "baked/strike-1.png",
+      "from": "original/t1_strike.png",
+      "of": [
+        "keys/strike-1.png",
+        "edge/strike-1.png"
+      ]
+    },
+    {
+      "name": "strike-2",
+      "file": "baked/strike-2.png",
+      "from": "original/t1_strike.png",
+      "of": [
+        "keys/strike-2.png",
+        "edge/strike-2.png"
+      ]
+    },
+    {
+      "name": "strike-3",
+      "file": "baked/strike-3.png",
+      "from": "original/t1_strike.png",
+      "of": [
+        "keys/strike-3.png",
+        "edge/strike-3.png"
+      ]
+    },
+    {
+      "name": "recovery-1",
+      "file": "baked/recovery-1.png",
+      "from": "original/t1_recovery.png",
+      "of": [
+        "keys/recovery-1.png",
+        "edge/recovery-1.png"
+      ]
+    },
+    {
+      "name": "recovery-2",
+      "file": "baked/recovery-2.png",
+      "from": "original/t1_recovery.png",
+      "of": [
+        "keys/recovery-2.png",
+        "edge/recovery-2.png"
+      ]
+    },
+    {
+      "name": "recovery-3",
+      "file": "baked/recovery-3.png",
+      "from": "original/t1_recovery.png",
+      "of": [
+        "keys/recovery-3.png",
+        "edge/recovery-3.png"
+      ]
+    },
+    {
+      "name": "death-1",
+      "file": "baked/death-1.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-1.png",
+        "edge/death-1.png"
+      ]
+    },
+    {
+      "name": "death-2",
+      "file": "baked/death-2.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-2.png",
+        "edge/death-2.png"
+      ]
+    },
+    {
+      "name": "death-3",
+      "file": "baked/death-3.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-3.png",
+        "edge/death-3.png"
+      ]
+    },
+    {
+      "name": "death-4",
+      "file": "baked/death-4.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-4.png",
+        "edge/death-4.png"
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_ogre_knight",
+      "form": "regular",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4",
+          "move-5",
+          "move-6"
+        ],
+        "idle": [
+          "idle-1",
+          "idle-2"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2",
+          "hit-3"
+        ],
+        "arrival": [
+          "arrival-1",
+          "arrival-2",
+          "arrival-3"
+        ],
+        "windup": [
+          "windup-1",
+          "windup-2",
+          "windup-3"
+        ],
+        "strike": [
+          "strike-1",
+          "strike-2",
+          "strike-3"
+        ],
+        "recovery": [
+          "recovery-1",
+          "recovery-2",
+          "recovery-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3",
+          "death-4"
+        ]
+      }
+    }
+  ]
+}

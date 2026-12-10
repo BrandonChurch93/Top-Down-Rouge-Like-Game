@@ -10,12 +10,12 @@
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape, lane, laneBox } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, lane, laneBox, unitOf } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -319,6 +319,26 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
   return h;
 }
 
+/** The contract's word of a hazard laid to be seen to the end of its strike (types.ts, HAZARD_SEENS: its first). */
+const [SEEN_HURTING] = HAZARD_SEENS;
+/** The key of a hazard's own bag that says the frame has counted its one hit (noteLanded). No word of the contract. */
+const HIT_NOTED = 'hitNoted';
+
+/**
+ * The hazard is to be SEEN TO THE END OF ITS STRIKE, whether its hit lands or not (the contract's Hazard.seen;
+ * the lead's order of Dec 6, 2026, 3:30 PM MT: "a hazard that is seen and hurts no more stays in the lists to
+ * the end of its strike"). The plan: "One damage event per card" (l.34) ends the hurt at the hit, and the
+ * strike goes on before the player's eyes: "The blade crosses a 115-degree fan" (V1, l.66), "sweeps the
+ * marked angle at steady pace; only the beam hurts" (F1, l.389), "Marks that outlast the wind-up remain as an
+ * active outline until the last damaging frame" (l.31). The maker writes 'hurting' as it lays the hazard; the
+ * rider's rule, and no other hand, writes 'spent' at the hit and leaves the phase; the frame then counts the
+ * hit (noteLanded) and the card goes on rewriting the shape to the strike's last tick. Of a hazard a hit
+ * spends alone (`once`; the contract's guard seenStrays).
+ */
+export function seenToItsEnd(h: Hazard): void {
+  h.seen = SEEN_HURTING;
+}
+
 /**
  * The class a hazard that hurts nobody carries: "`class` is still written (the type asks one) and says
  * nothing on such a hazard" (types.ts, Hazard.effect). The least word of the type, as the enemies' neutral
@@ -466,6 +486,14 @@ export function spend(c: CardCtx, h: Hazard): void {
 }
 
 /**
+ * T49 (src/sim/contract/types.ts, BARRIER_WHATS: "'pikes', a lord's solid prop (ENEMIES-lords.md l.87)"; the
+ * contract builder's words of Dec 5, 2026, 11:13 AM MT: "each maker its what"): the word a lord's solid prop
+ * says of itself in the ask of its raise. The field copies it onto the barrier and tells it at the barrier's
+ * end (the event barrierEnded: 'lowered' by sinkProps, which says no word of its own).
+ */
+const SOLID_PROP: BarrierWhat = 'pikes';
+
+/**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
  * barrier (contract 3, S1: `field.raise?`), which "blocks and never hurts": a round-ended row shape of a card
  * (geometry.ts `lane`) is the barrier's capsule point for point.
@@ -490,7 +518,7 @@ export function standProp(c: CardCtx, prop: LordProp): void {
     shape = { kind: 'capsule', x: row.x, y: row.y, hx: row.hx * part, hy: row.hy * part, r };
   }
   if (prop.solid && shape !== null) {
-    const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+    const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: SOLID_PROP });
     if (id !== undefined) prop.barrier = id;
   }
   c.own.props.push(prop);
@@ -754,6 +782,9 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     enemyId: body.id,
     stage: 'warning',
     warningUntil: own.until,
+    // The contract's key (BossFight.clearAt; ENEMIES-lords.md l.26, "At 1.0 s into the warning, apply the
+    // shared field clearing"): the tick the bag clears the field on, told here once and never moved.
+    clearAt: own.clearAt,
     ring,
     open: false,
     openUntil: 0,
@@ -810,8 +841,19 @@ function noteLanded(c: CardCtx): void {
     const h = state.hazards.find((x) => x.id === id);
     // Spent by the rider's step, or spent and already swept away by the clean-up: it landed. (A mark the
     // frame or a card ends itself leaves this list as it is ended.)
-    if (!h || h.phase === 'spent') landed.push(own.card);
-    else still.push(id);
+    if (!h || h.phase === 'spent') {
+      landed.push(own.card);
+      continue;
+    }
+    // Seen and hurting no more (the contract's Hazard.seen, read by its ONE reading, seenSpent): its hit
+    // landed as well, and the rider's rule left its phase so that it is seen to the strike's end. The hit is
+    // counted ONCE, on the tick after it (the hazard's own bag remembers it), and the hazard stays this
+    // card's: `laid` goes on giving it to the strike, which rewrites its shape, and the strike's end ends it.
+    if (seenSpent(h) && h.own[HIT_NOTED] !== true) {
+      h.own[HIT_NOTED] = true;
+      landed.push(own.card);
+    }
+    still.push(id);
   }
   own.hazards = still;
   // The marks kept past their card (hold): landed the same way, or drained at their tick.
@@ -826,13 +868,31 @@ function noteLanded(c: CardCtx): void {
   if (landed.length === 0) return;
   own.landedAt = tick;
   // "the same one-hit cap applies" (D6, l.356): the fellows of a mark that landed end, kept or not.
-  if (landed.includes(own.card)) endHazards(c);
+  if (landed.includes(own.card)) endFellows(c);
   own.held = own.held.filter((m) => {
     if (!landed.includes(m.card)) return true;
     const h = state.hazards.find((x) => x.id === m.id);
     if (h) h.phase = 'spent';
     return false;
   });
+}
+
+/**
+ * The marks of the card under way end at its one hit, but those laid to be seen to the end of their strike
+ * (seenToItsEnd): such a one stays the card's, to be rewritten by the strike and ended with it. Whether it
+ * hurts still is the rider's rule's to write, not the frame's ("written by the rider's rule, and by no other
+ * hand": the hazard that was hit says 'spent' already, and the group's rule of the rider spends its fellows).
+ * Today no card lays more than one hazard of this kind.
+ */
+function endFellows(c: CardCtx): void {
+  const stay: number[] = [];
+  for (const id of c.own.hazards) {
+    const h = c.state.hazards.find((x) => x.id === id);
+    if (!h) continue;
+    if (h.seen !== undefined) stay.push(id);
+    else h.phase = 'spent';
+  }
+  c.own.hazards = stay;
 }
 
 /** The grid of places the way-out check tries: a fineness of the check, no number of the game. */
@@ -1060,6 +1120,18 @@ export function answerable(c: CardCtx, card: LordCard): boolean {
 export function shield(c: CardCtx, on: boolean): void {
   c.own.shielded = on;
   if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
+}
+
+/**
+ * For a card: while it is on, the knight's health does not mend by time (the contract's R110,
+ * `BossFight.regenHeld`, a presence: `true` or absent; the rider reads it in rider.regen through
+ * isRegenHeld). The card that asks says on and off itself, tick by tick; the frame takes the key away
+ * with the card at a gate and at the death (cancel) and at a Rise again (restLord), so that it never
+ * outlives the wait that wrote it. Nothing of the knight is touched here.
+ */
+export function holdMend(c: CardCtx, on: boolean): void {
+  if (on) c.fight.regenHeld = true;
+  else delete c.fight.regenHeld;
 }
 
 /** "Take a harmless plain recovery" (l.30): the plain fallback's own recovery, with no tell and no strike before it. */
@@ -1311,7 +1383,33 @@ function frozen(c: CardCtx): boolean {
   own.until += 1;
   own.from += 1;
   if (fight.open) fight.openUntil += 1;
+  holdProps(c);
   return true;
+}
+
+/**
+ * A held tick holds his standing solids with him. A prop laid with the field stands to a tick fixed at its
+ * raise (standProp: the barrier's `until`), and the field takes a barrier off by itself at that tick, told
+ * 'spent'; a recovery that a Freeze lengthens would then stand without the rows it stands behind ("the pikes
+ * sink before the next tell", ENEMIES-lords.md l.89: they stand to the recovery's end; l.40: a Freeze "can
+ * hold locomotion, rest or recovery"). So on every held tick the end of each such prop, and of its barrier
+ * with the field, moves by the one tick his own clock moves (frozen, above), and the rows end as they end
+ * unheld: taken off by him ('lowered', sinkProps) on the tick his recovery ends.
+ *
+ * PICK (ENEMIES-lords.md l.40, l.89; the contract's Barrier, types.ts: "`until`: the field takes it off in
+ * step 15 of the first tick at or past this one", and the field has a door to raise and one to lower, none
+ * to lengthen): the frame writes the `until` of the barrier it laid itself (owner 'boss', this body, the id
+ * the raise gave), found in the state's list; it writes no other word of it and no barrier of another maker.
+ * To undo: a door of the field that lengthens a barrier, called here in the place of the write.
+ */
+function holdProps(c: CardCtx): void {
+  const { state, own, body } = c;
+  for (const prop of own.props) {
+    if (prop.barrier === undefined) continue;
+    prop.until += 1;
+    const standing = state.field.barriers?.find((b) => b.id === prop.barrier && b.owner === 'boss' && b.ownerId === body.id);
+    if (standing !== undefined) standing.until += 1;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1428,6 +1526,9 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   own.mem = {};
   own.card = '';
   own.fallback = false;
+  // A card's hold on the knight's mending goes with its card ("at every end of the fight", the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT; holdMend).
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
   body.vel.x = 0;
   body.vel.y = 0;
@@ -1445,6 +1546,15 @@ function gate(c: CardCtx): void {
   own.breakFrom = { x: body.pos.x, y: body.pos.y };
   // "During lord_phase_break_s = 2.0 s the lord is unhittable and harmless" (l.38).
   body.targetable = false;
+  // "cancel every ... old-phase damage over time on the lord" (l.38; BUILD-57, question 4, in Brandon's
+  // place: "Bleed and Burn end on the lord at each gate"). The two stand in the weapons' own status bag, so
+  // the weapons end them (the contract's R111, WeaponsModule.endDots; absent = nothing ends). Called here,
+  // inside the hit that reached the gate and after he is no target, so that what the weapons lay on a body
+  // that is no target (nothing, by their own rule) is not of the old phase either.
+  // PICK (l.38 names the gate; l.43's lines of the death and of a Rise again name no damage over time; said
+  // to the weapons' builder on Dec 4, 2026, 12:24 PM MT): called at a gate alone. To undo: the same line in
+  // `die` and in `restLord`.
+  ctx.modules.weapons.endDots?.(state, ctx, body.id);
   owe(state, ctx, own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
   moment(ctx, body, 'gateReached');
 }
@@ -1514,10 +1624,43 @@ function showsFight(state: State, ctx: Ctx): void {
   const fight = state.boss;
   if (!isLordFight(fight)) return;
   shows(ctx.data, fight);
+  const body = enemyById(state, fight.enemyId);
+  if (body && !body.gone) showsAct(lordOwn(fight), body);
   const lord = lordOf(ctx, lordOwn(fight).land);
   if (!lord.shown) return;
-  const body = enemyById(state, fight.enemyId);
   if (body) lord.shown(ctxOf(state, ctx, fight, body));
+}
+
+/** The state a step says in Enemy.act (contract 3, E15: 'move' is "no attack"). */
+const ACT_STATE: Record<LordStep, EnemyAct['state']> = {
+  warning: 'move',
+  approach: 'move',
+  tell: 'tell',
+  strike: 'strike',
+  recovery: 'recover',
+  rest: 'move',
+  wait: 'move',
+  break: 'move',
+  dying: 'move',
+};
+
+/**
+ * Contract 3 (E15; kit/REQUESTS.md R7; the bodies builder's ask, the lead's mails of Dec 5, 2026, 9:15 and
+ * 10:05 AM MT: "body.act = {state, since, until, card, dir} as the boss modules showFight has it"): what the
+ * lord's card does now, on his body, for the scene's item. `since` is the first tick of the step now running
+ * and `until` the tick it ends, the bag's own, which a Freeze that holds the step has already moved on
+ * (frozen); `dir` is the aim locked at his last tell.
+ * PICK (the contract's E15 has four states and a lord nine steps; src/sim/boss/index.ts, showFight, "'move' in
+ * every other", with that phase's own `since` and `until`): a card's tell, strike and recovery say 'tell',
+ * 'strike' and 'recover' with the card's code, the word his hazards carry (lay, Hazard.own.card); every other
+ * step says 'move' with no card, and its two ticks are that step's, so that an entrance, a rest, a break and
+ * the death can be drawn by their share played. To undo: this function and its one call.
+ */
+function showsAct(own: LordOwn, body: Enemy): void {
+  const state = ACT_STATE[own.step];
+  const dir = unitOf(own.aim);
+  // The sum with nought makes a plain zero of either zero (a minus zero is hashed as zero).
+  body.act = { state, since: own.from, until: own.until, card: state === 'move' ? '' : own.card, dir: { x: dir.x + 0, y: dir.y + 0 } };
 }
 
 /** The lord's marks as they stand now, for the beats (beats.ts): none where no lord fights. */
@@ -1659,7 +1802,16 @@ function moveLord(state: State, ctx: Ctx): void {
  * marks go with it (src/sim/contract/modules.ts, EnemyHit: "whoever lands the hit (enemies.damage,
  * boss.damage) copies it to the event enemyHit"): `smite` where Smite acted on the hit (contract 2) and
  * `shockSpent` where it spent a Shock that stood on the body (contract 3A2). Each key is absent when it is
- * not true, as the contract has it ("Absent when no Shock was spent: never false").
+ * not true, as the contract has it ("Absent when no Shock was spent: never false"). And `source` (contract 3,
+ * H13; EnemyHit.weapon: a hit no weapon of the rider dealt "says `source: 'enemy'` ... the event enemyHit then
+ * carries `source: 'enemy'` too"): copied where the request says it, absent otherwise. And `from` (R113; the
+ * contract's README, "The place a foe's blow came from": "on a hit that says `source: 'enemy'` alone ... a
+ * place of the event's own, never the request's object. Absent when the hit has no place of its own, and on
+ * every hit whose source is not an enemy, whatever its request holds"): a foe's blow that names its place has
+ * it copied into a place of the event's own; the knight's hit says none, so no event of his moves.
+ * And `kind` (T51; events.ts, enemyHit; game-plan/SOUND.md l.166 "no sound for a tick of damage"): the
+ * request's own word on the event only where it says 'status', absent on every blow, by the contract's one
+ * reading (hits.ts, hitKindTold).
  */
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
@@ -1667,6 +1819,9 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
     ...(hit.smite === true ? { smite: true } : {}),
     ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+    ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
+    ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
+    ...hitKindTold(hit),
   });
 }
 
@@ -1739,6 +1894,9 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.mem = {};
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
+  // And a card's hold on the knight's mending (holdMend): "taken away ... at a Rise again" (the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT), by this call and not a tick later.
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, tick);
   own.step = 'rest';
   own.from = tick;

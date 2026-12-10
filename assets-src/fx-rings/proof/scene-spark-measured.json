@@ -1,0 +1,65 @@
+{
+ "main": "1fe21cdc",
+ "stills": [
+  {
+   "window": "wide",
+   "tick": 21000,
+   "body": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "sceneSaid": {
+    "form": "giant",
+    "size2": 0.6
+   },
+   "radiusL": 0.6,
+   "sceneUnlikeAfterPx": 0,
+   "sceneUnlikeBeforePx": 1369,
+   "sceneUnlikeBarePx": 439,
+   "guarded": true
+  },
+  {
+   "window": "wide",
+   "tick": 22140,
+   "body": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "sceneSaid": {
+    "form": "giant",
+    "size2": 0.6
+   },
+   "radiusL": 0.6,
+   "sceneUnlikeAfterPx": 0,
+   "sceneUnlikeBeforePx": 1367,
+   "sceneUnlikeBarePx": 436,
+   "guarded": true
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 21000,
+   "body": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "sceneSaid": {
+    "form": "giant",
+    "size2": 0.6
+   },
+   "radiusL": 0.6004,
+   "sceneUnlikeAfterPx": 0,
+   "sceneUnlikeBeforePx": 1957,
+   "sceneUnlikeBarePx": 621,
+   "guarded": true
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 22140,
+   "body": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "sceneSaid": {
+    "form": "giant",
+    "size2": 0.6
+   },
+   "radiusL": 0.6004,
+   "sceneUnlikeAfterPx": 0,
+   "sceneUnlikeBeforePx": 1995,
+   "sceneUnlikeBarePx": 654,
+   "guarded": true
+  }
+ ]
+}

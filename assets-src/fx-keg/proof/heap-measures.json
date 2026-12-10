@@ -1,0 +1,838 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Dead Fuse the heap of a chain of nineteen, its brightest step measured and a danger mark under it, computer - main 06f459f6 - 2146x2788.jpg",
+   "bytes": 2412038
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the heap of a chain of twenty-two, its brightest step measured and a danger mark under it, upright phone - main 06f459f6 - 1678x3870.jpg",
+   "bytes": 2761225
+  }
+ ],
+ "main": "06f459f6",
+ "built": "fbb6f2e0",
+ "measures": {
+  "wide": {
+   "window": "wide",
+   "pxPerL": 90.80149788751523,
+   "heapOver": 24,
+   "brightest": {
+    "tick": 6390,
+    "popsGoingOn": 19,
+    "heapPx": 63883,
+    "shareOfWindow": 0.030807773919753086,
+    "box": [
+     803,
+     751,
+     1319,
+     1079
+    ],
+    "boxPx": [
+     517,
+     329
+    ],
+    "boxL": [
+     5.69,
+     3.62
+    ],
+    "cutByTheWindowAt": [
+     "bottom"
+    ],
+    "on": {
+     "file": "out/work/heap_w/heap-wide-brightest-t6390-on.png",
+     "sha256": "7511707a3bbe7f0f44017bd18c628e0e43aeab348050aae1dd3aca0d35cc48d1"
+    },
+    "off": {
+     "file": "out/work/heap_w/heap-wide-brightest-t6390-off.png",
+     "sha256": "374eee9c24981152fe2270de02a94ac877f4125ff7d824755ebce96f7d9cc4e8"
+    }
+   },
+   "steps": [
+    {
+     "tick": 6372,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.001326195987654321
+    },
+    {
+     "tick": 6373,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.002281057098765432
+    },
+    {
+     "tick": 6374,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.0026470871913580247
+    },
+    {
+     "tick": 6375,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.0020283564814814817
+    },
+    {
+     "tick": 6376,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.00234375
+    },
+    {
+     "tick": 6377,
+     "popsGoingOn": 1,
+     "shareOfWindow": 0.0026446759259259258
+    },
+    {
+     "tick": 6378,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.010504436728395062
+    },
+    {
+     "tick": 6379,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.015121527777777777
+    },
+    {
+     "tick": 6380,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.015850212191358026
+    },
+    {
+     "tick": 6381,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.015259452160493826
+    },
+    {
+     "tick": 6382,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.016548996913580246
+    },
+    {
+     "tick": 6383,
+     "popsGoingOn": 10,
+     "shareOfWindow": 0.017708815586419752
+    },
+    {
+     "tick": 6384,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.024680266203703703
+    },
+    {
+     "tick": 6385,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.027769579475308642
+    },
+    {
+     "tick": 6386,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.027684702932098765
+    },
+    {
+     "tick": 6387,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.026305459104938273
+    },
+    {
+     "tick": 6388,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.026734182098765432
+    },
+    {
+     "tick": 6389,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.027488425925925927
+    },
+    {
+     "tick": 6390,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.030807773919753086
+    },
+    {
+     "tick": 6391,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.030786554783950617
+    },
+    {
+     "tick": 6392,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.0305492862654321
+    },
+    {
+     "tick": 6393,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.030115258487654322
+    },
+    {
+     "tick": 6394,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.02942853009259259
+    },
+    {
+     "tick": 6395,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.028819926697530866
+    },
+    {
+     "tick": 6396,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.028151523919753087
+    },
+    {
+     "tick": 6397,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.027101176697530864
+    },
+    {
+     "tick": 6398,
+     "popsGoingOn": 19,
+     "shareOfWindow": 0.0257421875
+    },
+    {
+     "tick": 6399,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.02412326388888889
+    },
+    {
+     "tick": 6400,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.022104070216049383
+    },
+    {
+     "tick": 6401,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.019820601851851853
+    },
+    {
+     "tick": 6402,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.017841435185185186
+    },
+    {
+     "tick": 6403,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.015417148919753087
+    },
+    {
+     "tick": 6404,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.012534239969135802
+    },
+    {
+     "tick": 6405,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.009246238425925925
+    },
+    {
+     "tick": 6406,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.005872395833333334
+    },
+    {
+     "tick": 6407,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.0033232060185185183
+    },
+    {
+     "tick": 6408,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.0020100308641975307
+    },
+    {
+     "tick": 6409,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.0010513117283950618
+    },
+    {
+     "tick": 6410,
+     "popsGoingOn": 9,
+     "shareOfWindow": 0.00021508487654320989
+    }
+   ],
+   "palette": "default",
+   "marksUnder": {
+    "tick": 6373,
+    "popsGoingOn": 1,
+    "heapPx": 4730,
+    "marksPaintPx": 75952,
+    "marksPaintUnderTheHeapPx": 3473,
+    "darkEdge": {
+     "px": 3897,
+     "stillOfItsColourPx": 3851,
+     "underTheHeapPx": 38,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 2384,
+     "stillOfItsColourPx": 2380,
+     "underTheHeapPx": 4,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 3897,
+     "least": 3,
+     "readWithNoHeap": 3897,
+     "readWithTheHeap": 3896,
+     "shareWithTheHeap": 0.9997433923530922,
+     "pairsUnderTheHeap": 38,
+     "readUnderTheHeap": 37
+    },
+    "judgeWithTheHeap": "PASS  wide tick 6373, the ride's own marks, the heap over the marks: palette default, outer edge #240812; dark edge 3851 px, pale edge 2381 px; 10th percentile 3.65:1 in colour, 3.62:1 in grey (at least 3); 100.0% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "judgeWithNoHeap": "PASS  wide tick 6373, the ride's own marks, no heap: palette default, outer edge #240812; dark edge 3897 px, pale edge 2384 px; 10th percentile 3.67:1 in colour, 3.67:1 in grey (at least 3); 100.0% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "files": {
+     "on": {
+      "file": "out/work/heap_w/heap-wide-mark-t6373-on.png",
+      "sha256": "f81cc2e15f9fbd7ea836f32b78bd2abca29001118b58074683c92bcff200d496"
+     },
+     "onBare": {
+      "file": "out/work/heap_w/heap-wide-mark-t6373-onBare.png",
+      "sha256": "9506d00db71e6ea4c5d85d90e7704baa3dc83388f5291d4be2ad3ebe2eb87414"
+     },
+     "off": {
+      "file": "out/work/heap_w/heap-wide-mark-t6373-off.png",
+      "sha256": "18bea586f496a9000519367fcb9633c7cc8b0c7149d554c8668692a40d7ce2cd"
+     },
+     "offBare": {
+      "file": "out/work/heap_w/heap-wide-mark-t6373-offBare.png",
+      "sha256": "57be22577c51850e007297c1debb0075eb62693ea287b7805cce22bc98497a03"
+     }
+    }
+   },
+   "standInUnder": {
+    "tick": 6390,
+    "popsGoingOn": 19,
+    "heapPx": 62699,
+    "marksPaintPx": 55163,
+    "marksPaintUnderTheHeapPx": 37064,
+    "darkEdge": {
+     "px": 4688,
+     "stillOfItsColourPx": 2392,
+     "underTheHeapPx": 1921,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 2621,
+     "stillOfItsColourPx": 1326,
+     "underTheHeapPx": 1284,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 4660,
+     "least": 3,
+     "readWithNoHeap": 4660,
+     "readWithTheHeap": 3193,
+     "shareWithTheHeap": 0.6851931330472103,
+     "pairsUnderTheHeap": 1920,
+     "readUnderTheHeap": 611
+    },
+    "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2392 px, pale edge 1326 px; 10th percentile 3.65:1 in colour, 3.62:1 in grey (at least 3); 98.5% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "judgeWithNoHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, no heap: palette default, outer edge #240812; dark edge 4688 px, pale edge 2621 px; 10th percentile 3.68:1 in colour, 3.67:1 in grey (at least 3); 99.4% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "files": {
+     "on": {
+      "file": "out/work/heap_w/heap-wide-standin-t6390-on.png",
+      "sha256": "9132d9d6923fb194ee0fc125087c2e1ed406873031f0b9e6805aeaba006dfd6f"
+     },
+     "onBare": {
+      "file": "out/work/heap_w/heap-wide-standin-t6390-onBare.png",
+      "sha256": "7511707a3bbe7f0f44017bd18c628e0e43aeab348050aae1dd3aca0d35cc48d1"
+     },
+     "off": {
+      "file": "out/work/heap_w/heap-wide-standin-t6390-off.png",
+      "sha256": "d272b45aaf02fead9c7c36eaf25ca83ecbc29e183ca0693f5dea945aef65f3b0"
+     },
+     "offBare": {
+      "file": "out/work/heap_w/heap-wide-standin-t6390-offBare.png",
+      "sha256": "374eee9c24981152fe2270de02a94ac877f4125ff7d824755ebce96f7d9cc4e8"
+     }
+    },
+    "standIn": {
+     "copyOf": "Lit Fuse (Heavy), the ride's last danger mark of the shape circle, first seen at tick 6303",
+     "phase": "tell",
+     "tellSpent": 0.5079365079365079,
+     "laidAtPx": [
+      1046.47,
+      1000.94
+     ],
+     "hazardCircleL": 1.35,
+     "asDrawn": {
+      "middleOffPx": [
+       3.2,
+       -5.1
+      ],
+      "outerEdgeRadiusPx": 162.6,
+      "outerEdgeRadiusL": 1.79,
+      "pixelsFitted": 3028
+     },
+     "aPointOfTheFloorMovesInTheWindowByPxATick": [
+      -3,
+      5
+     ]
+    }
+   },
+   "standInAtALowerPeak": {
+    "puffPeak": 0.6,
+    "built": false,
+    "darkEdge": {
+     "px": 4688,
+     "stillOfItsColourPx": 2401,
+     "underTheHeapPx": 1712,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 2621,
+     "stillOfItsColourPx": 1327,
+     "underTheHeapPx": 1280,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 4660,
+     "least": 3,
+     "readWithNoHeap": 4660,
+     "readWithTheHeap": 3557,
+     "shareWithTheHeap": 0.7633047210300429,
+     "pairsUnderTheHeap": 1712,
+     "readUnderTheHeap": 791
+    },
+    "judgeWithTheHeap": "PASS  wide tick 6390, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 2401 px, pale edge 1327 px; 10th percentile 3.65:1 in colour, 3.62:1 in grey (at least 3); 98.3% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "file": {
+     "file": "out/work/heap_w_60/heap-wide-standin-t6390-on.png",
+     "sha256": "a6569572f8ce635d73e35582c05c7d02f07aac325c9e44d5658baf74ef82f689"
+    }
+   },
+   "whoseDashes": {
+    "tick": 6373,
+    "neutralCueOuter": "#30343C",
+    "pixelsOfThatColour": {
+     "on": 3010,
+     "off": 3454,
+     "offBare": 8264,
+     "offNone": 11
+    },
+    "files": {
+     "on": {
+      "file": "out/work/heap_w/heap-wide-none-t6373-on.png",
+      "sha256": "f81cc2e15f9fbd7ea836f32b78bd2abca29001118b58074683c92bcff200d496"
+     },
+     "off": {
+      "file": "out/work/heap_w/heap-wide-none-t6373-off.png",
+      "sha256": "18bea586f496a9000519367fcb9633c7cc8b0c7149d554c8668692a40d7ce2cd"
+     },
+     "offBare": {
+      "file": "out/work/heap_w/heap-wide-none-t6373-offBare.png",
+      "sha256": "57be22577c51850e007297c1debb0075eb62693ea287b7805cce22bc98497a03"
+     },
+     "offNone": {
+      "file": "out/work/heap_w/heap-wide-none-t6373-offNone.png",
+      "sha256": "8eed1db37c41437a20bb83614d2cfcbfda81975cbb002b1c1b6973730538cd41"
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "pxPerL": 111.04607610832743,
+   "heapOver": 24,
+   "brightest": {
+    "tick": 7093,
+    "popsGoingOn": 22,
+    "heapPx": 64766,
+    "shareOfWindow": 0.021491781714696814,
+    "box": [
+     0,
+     913,
+     447,
+     1415
+    ],
+    "boxPx": [
+     448,
+     503
+    ],
+    "boxL": [
+     4.03,
+     4.53
+    ],
+    "cutByTheWindowAt": [
+     "left"
+    ],
+    "on": {
+     "file": "out/work/heap_p/heap-phoneUpright-brightest-t7093-on.png",
+     "sha256": "215d49571a6381c910a4fba66649a70de542872f15e3753167ba98cae67249d6"
+    },
+    "off": {
+     "file": "out/work/heap_p/heap-phoneUpright-brightest-t7093-off.png",
+     "sha256": "8e19ed8476b0e17cda1a6f016589db6f1b0017104907b81979c971058a05bdb2"
+    }
+   },
+   "steps": [
+    {
+     "tick": 7075,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.004201061614242992
+    },
+    {
+     "tick": 7076,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.005965109287332704
+    },
+    {
+     "tick": 7077,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.006302256096185064
+    },
+    {
+     "tick": 7078,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.006129036968014856
+    },
+    {
+     "tick": 7079,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.0067074295741464144
+    },
+    {
+     "tick": 7080,
+     "popsGoingOn": 4,
+     "shareOfWindow": 0.007482269927168325
+    },
+    {
+     "tick": 7081,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.012025124074007706
+    },
+    {
+     "tick": 7082,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.014552065953348969
+    },
+    {
+     "tick": 7083,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.015086324183912257
+    },
+    {
+     "tick": 7084,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.014634029793690046
+    },
+    {
+     "tick": 7085,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.014728603455622056
+    },
+    {
+     "tick": 7086,
+     "popsGoingOn": 14,
+     "shareOfWindow": 0.01505181309324233
+    },
+    {
+     "tick": 7087,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.018907763800786057
+    },
+    {
+     "tick": 7088,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.021422095858536383
+    },
+    {
+     "tick": 7089,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.020968142281262734
+    },
+    {
+     "tick": 7090,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.019237942024022375
+    },
+    {
+     "tick": 7091,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.019524649546510994
+    },
+    {
+     "tick": 7092,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.01993679161008839
+    },
+    {
+     "tick": 7093,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.021491781714696814
+    },
+    {
+     "tick": 7094,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.021026213828063092
+    },
+    {
+     "tick": 7095,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.020540403859401816
+    },
+    {
+     "tick": 7096,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.019834253850309472
+    },
+    {
+     "tick": 7097,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.01922997792617547
+    },
+    {
+     "tick": 7098,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.018919709947556415
+    },
+    {
+     "tick": 7099,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.01855999819480449
+    },
+    {
+     "tick": 7100,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.017908269520999335
+    },
+    {
+     "tick": 7101,
+     "popsGoingOn": 22,
+     "shareOfWindow": 0.016947268380805992
+    },
+    {
+     "tick": 7102,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.015761945151258127
+    },
+    {
+     "tick": 7103,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.014633697956279758
+    },
+    {
+     "tick": 7104,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.013824014675177633
+    },
+    {
+     "tick": 7105,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.012928717342221266
+    },
+    {
+     "tick": 7106,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.011436112670746939
+    },
+    {
+     "tick": 7107,
+     "popsGoingOn": 18,
+     "shareOfWindow": 0.009385025637758318
+    },
+    {
+     "tick": 7108,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.006726344306532817
+    },
+    {
+     "tick": 7109,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.004054389478895804
+    },
+    {
+     "tick": 7110,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.0022286200474925704
+    },
+    {
+     "tick": 7111,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.0015261202499133905
+    },
+    {
+     "tick": 7112,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.0008777099502111149
+    },
+    {
+     "tick": 7113,
+     "popsGoingOn": 8,
+     "shareOfWindow": 0.00014269008642373514
+    }
+   ],
+   "palette": "default",
+   "marksUnder": {
+    "tick": 7076,
+    "popsGoingOn": 4,
+    "heapPx": 17976,
+    "marksPaintPx": 175165,
+    "marksPaintUnderTheHeapPx": 14508,
+    "darkEdge": {
+     "px": 9907,
+     "stillOfItsColourPx": 9752,
+     "underTheHeapPx": 143,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 5929,
+     "stillOfItsColourPx": 5618,
+     "underTheHeapPx": 309,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 9817,
+     "least": 3,
+     "readWithNoHeap": 9817,
+     "readWithTheHeap": 9619,
+     "shareWithTheHeap": 0.979830905571967,
+     "pairsUnderTheHeap": 143,
+     "readUnderTheHeap": 18
+    },
+    "judgeWithTheHeap": "PASS  phoneUpright tick 7076, the ride's own marks, the heap over the marks: palette default, outer edge #240812; dark edge 9752 px, pale edge 5632 px; 10th percentile 3.61:1 in colour, 3.62:1 in grey (at least 3); 99.1% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "judgeWithNoHeap": "PASS  phoneUpright tick 7076, the ride's own marks, no heap: palette default, outer edge #240812; dark edge 9907 px, pale edge 5929 px; 10th percentile 3.62:1 in colour, 3.62:1 in grey (at least 3); 99.1% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "files": {
+     "on": {
+      "file": "out/work/heap_p/heap-phoneUpright-mark-t7076-on.png",
+      "sha256": "73d68516739731f7d34fdf25494fd8035ab8c4a3625359b6b7295cb3e491d59b"
+     },
+     "onBare": {
+      "file": "out/work/heap_p/heap-phoneUpright-mark-t7076-onBare.png",
+      "sha256": "8114b97e99df352148199e7bbf22e0e8d39ad4b7c60b599237f2b37905c5c50a"
+     },
+     "off": {
+      "file": "out/work/heap_p/heap-phoneUpright-mark-t7076-off.png",
+      "sha256": "295db6a2a43c7607286e6f18ceff403b395b95556842bfe3a6133740e58ab16f"
+     },
+     "offBare": {
+      "file": "out/work/heap_p/heap-phoneUpright-mark-t7076-offBare.png",
+      "sha256": "5a79bbc157b3168a3ead73696bce6dbec67308c52aeffce65cf440fda6a9d2f1"
+     }
+    }
+   },
+   "standInUnder": {
+    "tick": 7088,
+    "popsGoingOn": 22,
+    "heapPx": 63951,
+    "marksPaintPx": 67982,
+    "marksPaintUnderTheHeapPx": 38602,
+    "darkEdge": {
+     "px": 6032,
+     "stillOfItsColourPx": 3269,
+     "underTheHeapPx": 2332,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 3189,
+     "stillOfItsColourPx": 1614,
+     "underTheHeapPx": 1569,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 6032,
+     "least": 3,
+     "readWithNoHeap": 6032,
+     "readWithTheHeap": 3580,
+     "shareWithTheHeap": 0.593501326259947,
+     "pairsUnderTheHeap": 2332,
+     "readUnderTheHeap": 466
+    },
+    "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 3269 px, pale edge 1614 px; 10th percentile 3.49:1 in colour, 3.46:1 in grey (at least 3); 96.7% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "judgeWithNoHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, no heap: palette default, outer edge #240812; dark edge 6032 px, pale edge 3189 px; 10th percentile 3.58:1 in colour, 3.57:1 in grey (at least 3); 100.0% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "files": {
+     "on": {
+      "file": "out/work/heap_p/heap-phoneUpright-standin-t7088-on.png",
+      "sha256": "42ba6cee5acaa142224ca4f19e49d05d07b607c116e481673c39570a1c28e69c"
+     },
+     "onBare": {
+      "file": "out/work/heap_p/heap-phoneUpright-standin-t7088-onBare.png",
+      "sha256": "a6cd6bb1b8524807b36b8106d477f30c16e089092241c68fc59cb42b3f4232d3"
+     },
+     "off": {
+      "file": "out/work/heap_p/heap-phoneUpright-standin-t7088-off.png",
+      "sha256": "907285f3f217423057c88dfd8a7652c2f88ced02be45cd74f30e90c3a48d80c2"
+     },
+     "offBare": {
+      "file": "out/work/heap_p/heap-phoneUpright-standin-t7088-offBare.png",
+      "sha256": "78014ba7852a02ae8382d81bd660583a70a9afe48cfd6bab8c997eb28f3cc543"
+     }
+    },
+    "standIn": {
+     "copyOf": "Lit Fuse (Heavy), the ride's last danger mark of the shape circle, first seen at tick 7069",
+     "phase": "tell",
+     "tellSpent": 0.5079365079365079,
+     "laidAtPx": [
+      39.18,
+      1194.91
+     ],
+     "hazardCircleL": 1.35,
+     "asDrawn": {
+      "middleOffPx": [
+       5.6,
+       4.4
+      ],
+      "outerEdgeRadiusPx": 198.7,
+      "outerEdgeRadiusL": 1.79,
+      "pixelsFitted": 4050
+     },
+     "aPointOfTheFloorMovesInTheWindowByPxATick": [
+      -5,
+      -6
+     ]
+    }
+   },
+   "standInAtALowerPeak": {
+    "puffPeak": 0.6,
+    "built": false,
+    "darkEdge": {
+     "px": 6032,
+     "stillOfItsColourPx": 3281,
+     "underTheHeapPx": 2059,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "paleEdge": {
+     "px": 3189,
+     "stillOfItsColourPx": 1615,
+     "underTheHeapPx": 1567,
+     "underTheHeapStillOfItsColourPx": 0
+    },
+    "readThrough": {
+     "pairs": 6032,
+     "least": 3,
+     "readWithNoHeap": 6032,
+     "readWithTheHeap": 4649,
+     "shareWithTheHeap": 0.7707228116710876,
+     "pairsUnderTheHeap": 2059,
+     "readUnderTheHeap": 891
+    },
+    "judgeWithTheHeap": "PASS  phoneUpright tick 7088, a STAND-IN mark laid on the heap's middle, the heap over the marks: palette default, outer edge #240812; dark edge 3281 px, pale edge 1615 px; 10th percentile 3.49:1 in colour, 3.46:1 in grey (at least 3); 96.7% of the dark edge has its pale edge within 12 px (at least 95%); overflow not measured here",
+    "file": {
+     "file": "out/work/heap_p_60/heap-phoneUpright-standin-t7088-on.png",
+     "sha256": "371d402863adcc6cde3744b2e6c63848bbbcef93b49f44e1d2b3c0e2ab0cc5e9"
+    }
+   },
+   "whoseDashes": {
+    "tick": 7080,
+    "neutralCueOuter": "#30343C",
+    "pixelsOfThatColour": {
+     "on": 8073,
+     "off": 11509,
+     "offBare": 15188,
+     "offNone": 17
+    },
+    "files": {
+     "on": {
+      "file": "out/work/heap_p/heap-phoneUpright-none-t7080-on.png",
+      "sha256": "7dec951b4900b4569c4514c9df6f0b20ac040cca2e238371a10dbe1dd0bee289"
+     },
+     "off": {
+      "file": "out/work/heap_p/heap-phoneUpright-none-t7080-off.png",
+      "sha256": "fe431ccebe67396af60d17a3d8e27b063c8f6398bb4e8450e0d3aa1c1594dd59"
+     },
+     "offBare": {
+      "file": "out/work/heap_p/heap-phoneUpright-none-t7080-offBare.png",
+      "sha256": "d05b2f828d6930fd86d6d1b97197f6823f9fa5b0da1659cde95ce3a397503010"
+     },
+     "offNone": {
+      "file": "out/work/heap_p/heap-phoneUpright-none-t7080-offNone.png",
+      "sha256": "320ae309dd3242071c42dd8a52468fc90f6dd10da3fc26205db7ee2f70e57e57"
+     }
+    }
+   }
+  }
+ }
+}

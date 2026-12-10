@@ -7,12 +7,15 @@ Run: python3 assets-src/rider/build-rig.py
 Reads   assets-src/rider/rig-marks.json (the painter's marks, in pixels of each sheet)
         assets-src/mount-destrier/original/*.png, assets-src/rider/original/*.png (never written)
         src/world/bodies/plan-lines.json (the outline pair's widths and colours, read from game-plan/)
+        src/data/settings.json, `edge_ivory_strength` (the standing pale line's strength, 0 to 1, by the data's name)
 Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 rearing keys), mane (3), tail (3)
         assets-src/rider/keys/           knight with lance (1), his fall (2), cape streaming (3), cape hanging (3)
-        <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323); the cape wears
+        <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323), the companion
+                                         at the data's `edge_ivory_strength` (0: none is laid); the cape wears
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
-        <part>/flash/<key>.png           the key's own shape in white, for the hit
+        <part>/flash/<key>.png           the key's own shape in white, for the hit: a file kept here and NO FRAME
+                                         of the part (the sink makes the shape at the draw from the key)
         <part>/rim/<key>.png             the gold a key carries after a rise, in white: a light with a side, from
                                          above and behind him, on what faces up and none on what faces down
                                          (work/manager/BUILD-48.md; the even band of BUILD-43 5 (a) is gone);
@@ -28,12 +31,17 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
         <part>/part.json                 the pack's manifest (size, anchors, `from`)
         <part>/marks.json                each made file with its original's path and sha256
         src/world/rider/rig.json         where the layers join, in L from the rider's place on the ground
+        assets-src/rider/proof/edge.json each edge frame's pale ink as laid and of the whole line, its sha256 and
+                                         the sha256 of the same frame laid with the whole line
+        assets-src/rider/proof/flash-shape.json  each white shape beside its key, read back from the files:
+                                         stored or not, one size, the most the alphas differ (the shapes the
+                                         sink makes at the draw from the key, src/contracts/world.ts `shapeOf`)
 
 The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanczos) to their part's pixels
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
 No number of the game is typed here.
 """
-import hashlib, json, math, os, shutil
+import hashlib, io, json, math, os, shutil
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
@@ -43,12 +51,25 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MOUNT = os.path.join(ROOT, 'assets-src', 'mount-destrier')
 RIDER = HERE
 MARKS = json.load(open(os.path.join(HERE, 'rig-marks.json')))
+import sys  # noqa: E402
+sys.path.insert(0, MOUNT)
+import frostcut  # noqa: E402  (assets-src/mount-destrier/frostcut.py: the frost's frames)
+import wingcut   # noqa: E402  (assets-src/mount-destrier/wingcut.py: the near wing's frames)
+import holycut   # noqa: E402  (assets-src/mount-destrier/holycut.py: the three pictures of Holy stage 3)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets are cut apart
 
 
 def value(name):
     return LINES[name]['value']
+
+
+def pale_strength():
+    """The standing pale line's strength, by the data's name (src/data/settings.json), held from 0 to 1 there."""
+    v = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['edge_ivory_strength']['value']
+    if not 0 <= v <= 1:
+        raise SystemExit(f'edge_ivory_strength is {v}: outside 0 to 1')
+    return v
 
 
 def rgb(name):
@@ -115,6 +136,15 @@ def scaled(im, factor):
 
 GAPS = {}   # by the edge's file: how many pixels of narrow gap were left open
 
+# A LOOK'S LEVER (assets-src/rider/edgelook.py; the lead's order of Dec 4, 2026, 4:19 PM MT: a sheet, nothing built).
+# Unset, the edge is the ruled one and this file bakes what it always baked. Set, it names a cure of the dark edge,
+# and this script refuses to run in the clone itself: a cure is baked in a thrown-away copy of the tree alone.
+LOOK = os.environ.get('RIDER_EDGE_LOOK', '')
+if LOOK:
+    if os.path.isdir(os.path.join(ROOT, '.git')):
+        raise SystemExit('RIDER_EDGE_LOOK is set in the clone itself: a look is baked in a thrown-away copy alone (assets-src/rider/legs-look.sh)')
+    import edgelook  # noqa: E402
+
 
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
@@ -142,6 +172,8 @@ def edge_of(im, px_per_l, hide=None):
     fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
     cd = cd * (1 - fine) + band(s, 0, inside) * fine
     ci = ci * (1 - fine) + band(s, -outside, 0) * fine
+    if LOOK:                                                              # a look's cure, in a thrown-away copy alone (edgelook.py)
+        cd, dark = edgelook.cure(LOOK, im, m, s, near, fine, band, inside, outside, dark)
     # a narrow gap stays open (game-plan/BALANCE-feel.md l.214: background bracketed by foreground within two
     # pixels of clearance at the reference scale is not filled). Two pixels there are the dark edge's own nominal
     # width by the same line, so the clearance is read from edge_dark_L and no number is typed. Bracketed = what
@@ -151,18 +183,29 @@ def edge_of(im, px_per_l, hide=None):
     gap = (ndimage.distance_transform_edt(grown) > clear / 2) & ~m
     cd, ci = np.where(gap, 0, cd), np.where(gap, 0, ci)
     edge_of.gap = int(gap.sum())
-    total = np.clip(cd + ci, 0, 1)
-    if (total[gap] > 0).any():
-        raise SystemExit('the edge fills a narrow gap')
-    if hide is not None:
-        total = total * (1 - np.clip(hide, 0, 1))
-    out = np.zeros_like(im)
-    w = np.maximum(cd + ci, 1e-9)[..., None]
-    out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
-    out[..., 3] = np.round(total * 255).astype(np.uint8)
-    out[out[..., 3] == 0] = 0
-    if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
-        raise SystemExit('an edge touches its canvas: the pad is too small')
+    shown = 1 if hide is None else 1 - np.clip(hide, 0, 1)
+
+    def inked(ci):
+        total = np.clip(cd + ci, 0, 1)
+        if (total[gap] > 0).any():
+            raise SystemExit('the edge fills a narrow gap')
+        total = total * shown
+        out = np.zeros_like(im)
+        w = np.maximum(cd + ci, 1e-9)[..., None]
+        out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
+        out[..., 3] = np.round(total * 255).astype(np.uint8)
+        out[out[..., 3] == 0] = 0
+        if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
+            raise SystemExit('an edge touches its canvas: the pad is too small')
+        return out
+
+    # THE STANDING PALE LINE'S STRENGTH (the lead's ruling of Dec 4, 2026, 2:47 PM MT; the data's name
+    # `edge_ivory_strength`, 0 to 1): the pale band's share of a pixel is multiplied by it and nothing else moves.
+    # At 1 the frame is the frame as it was; at 0 no pale ink is laid and the painting shows up to the dark edge.
+    strength = pale_strength()
+    out = inked(ci * strength)
+    edge_of.last = dict(out=out, one=out if strength == 1 else inked(ci),
+                        palePx=round(float((ci * strength * shown).sum()), 3), palePxAtOne=round(float((ci * shown).sum()), 3))
     return out
 
 
@@ -290,10 +333,26 @@ def aura_pieces(px_per_l):
     return out
 
 
+EDGES = {}   # each edge frame as laid: its ink, its pale ink, the pale ink of the whole line, its sha256 and the whole line's
+
+
+def png_bytes(im):
+    b = io.BytesIO()
+    Image.fromarray(im, 'RGBA').save(b, 'PNG', optimize=True)
+    return b.getvalue()
+
+
 def save(im, *path):
     p = os.path.join(*path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     Image.fromarray(im, 'RGBA').save(p, optimize=True)
+    if os.path.basename(os.path.dirname(p)) == 'edge':
+        last = edge_of.last
+        if last['out'] is not im:
+            raise SystemExit(f'{p}: saved as an edge, but it is not the edge last laid')
+        EDGES[os.path.relpath(p, ROOT).replace(os.sep, '/')] = dict(
+            inkedPx=int((im[..., 3] > 0).sum()), palePx=last['palePx'], palePxAtOne=last['palePxAtOne'],
+            sha256=sha(p), sha256AtOne=hashlib.sha256(png_bytes(last['one'])).hexdigest())
 
 
 def cover(im, box):
@@ -321,6 +380,40 @@ def axis_of(im):
     n = np.array([-d[1], d[0]])
     across = (pts - c) @ n
     return c + d * np.percentile(t, 1), c + d * np.percentile(t, 99), np.percentile(across, 95) - np.percentile(across, 5), d, n
+
+
+def lance_of(im, anchor, px_per_l):
+    """The lance's point on the knight's own key, in L from his seat (the key's anchor), x ahead of him, y down the
+    picture: the key's foremost column and, in its `lance.frontCols` foremost columns, the middle of the paint:
+    the tip of the blade (rig-marks.json, `lance`, where it is told). Measured on the key as cut;
+    assets-src/rider/lance-measure.py marks the point on a sheet for the eye and reads it back from the game's
+    own pictures."""
+    solid = im[..., 3] > SOLID
+    front = int(np.nonzero(solid.any(0))[0].max())
+    rows = np.nonzero(solid[:, front - MARKS['lance']['frontCols'] + 1:front + 1].any(1))[0]
+    return [round(float(front - anchor[0]) / px_per_l, 4), round(float((int(rows.min()) + int(rows.max())) / 2 - anchor[1]) / px_per_l, 4)]
+
+
+def muzzle_of(im, anchor, poll, px_per_l, rearing):
+    """The muzzle's point of a key of the horse, in L from the rider's place (the key's anchor), x toward the
+    muzzle, y down the picture: the foremost column of the head and, in its `muzzle.frontCols` foremost columns,
+    the middle of the paint: the front of the nose. The head: the paint within `muzzle.headL` of the key's poll,
+    and on a rearing key the paint ahead of the poll in the rows `muzzle.rearRowsL` about it (rig-marks.json,
+    `muzzle`, where each is told). Measured on the key as cut; assets-src/mount-destrier/muzzle-measure.py marks
+    every point on a sheet for the eye."""
+    mz = MARKS['muzzle']
+    solid = im[..., 3] > SOLID
+    cx, cy = anchor[0] + poll[0] * px_per_l, anchor[1] + poll[1] * px_per_l
+    yy, xx = np.mgrid[0:solid.shape[0], 0:solid.shape[1]]
+    if rearing:
+        head = solid & (xx >= cx) & (yy >= cy + mz['rearRowsL'][0] * px_per_l) & (yy <= cy + mz['rearRowsL'][1] * px_per_l)
+    else:
+        head = solid & ((xx - cx) ** 2 + (yy - cy) ** 2 <= (mz['headL'] * px_per_l) ** 2)
+    if not head.any():
+        raise SystemExit('no paint of the head where the muzzle is looked for')
+    front = int(np.nonzero(head.any(0))[0].max())
+    rows = np.nonzero(head[:, front - mz['frontCols'] + 1:front + 1].any(1))[0]
+    return [round(float(front - anchor[0]) / px_per_l, 4), round(float((int(rows.min()) + int(rows.max())) / 2 - anchor[1]) / px_per_l, 4)]
 
 
 def sample(mask, at_x, at_y):
@@ -471,6 +564,10 @@ def main():
         docks[name] = at('docks') - (x0, y0)
         horse_alpha[name] = (im[..., 3].astype(float) / 255, np.array(loc(pivot)))
 
+    # ---- the muzzle's point of every key of the horse, measured on the key as cut
+    for name, (im, _, _) in horse_cut.items():
+        rig_states[name]['muzzle'] = muzzle_of(im, horse_alpha[name][1], rig_states[name]['poll'], horse_px, name in rear_keys)
+
     # ---- the mane: scaled to the horse's pixels, laid from the poll back along the crest
     mm = MARKS['mane']
     mim = sheet(mm['sheet'])
@@ -538,12 +635,82 @@ def main():
 
     # ---- the horse's outline: hidden where the tail's root lies under the rump, so the rig keeps one outline
     reach = max(roots)
+    horses = {}
     for name in horse_cut:
         im, _, _ = horse_cut[name]
         yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(float)
         far = np.hypot(xx - docks[name][0], yy - docks[name][1])
-        save(edge_of(im, horse_px, np.clip(reach - far + 0.5, 0, 1)), MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
+        hide = np.clip(reach - far + 0.5, 0, 1)
+        edge = edge_of(im, horse_px, hide)
+        save(edge, MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
         save(flash_of(im), MOUNT, 'flash', f'horse-{name}.png')
+        horses[name] = (im, edge, dict((n, a) for n, a, _ in mount_frames)[f'horse-{name}'], hide)
+
+    # ---- THE FROST (MU6) on the horse's nose: one small frame a key and a rank, laid over the horse and its edge
+    # (assets-src/mount-destrier/frostcut.py; the lead's ruling of Dec 4, 2026, 1:01 PM MT). The union of horse and
+    # frost wears the same edge by the same call, so the rig keeps one outline
+    frost_marks = json.load(open(os.path.join(MOUNT, 'frost-marks.json')))
+    frost_more, frost_proof = [], dict(
+        note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels outside the frame at which the key under its own edge (all the painter lays there) differs from that picture by more than seamLevels of 255, reckoned as within the frame; outsideWorstLevels: the most it differs there.',
+        holeWithinPx=frost_marks['cut']['holeWithinPx'], seamLevels=frost_marks['cut']['seamLevels'], ranks={})
+    shutil.rmtree(os.path.join(MOUNT, 'frost'), ignore_errors=True)
+    frost_index = {}
+    for rank, about in sorted(frost_marks['cut']['ranks'].items()):
+        take = frost_marks['takes'][about['take']]['file']
+        cut_frames, measures, take_box, apart = frostcut.cut_rank(MOUNT, frost_marks, rank, horses, edge_of, horse_px)
+        take_rel = os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/')
+        for name, (frame, flash, anchor) in cut_frames.items():
+            save(frame, MOUNT, 'frost', f'{rank}-horse-{name}.png')
+            save(flash, MOUNT, 'frost', f'flash-{rank}-horse-{name}.png')
+            frost_more.append((f'frost-{rank}-horse-{name}', f'frost/{rank}-horse-{name}.png', anchor, take))
+            frost_more.append((f'flash-frost-{rank}-horse-{name}', f'frost/flash-{rank}-horse-{name}.png', anchor, take))
+            frost_index[f'frost-{rank}-horse-{name}'] = dict(sheet=take_rel, box=take_box, scale=round(1 / measures[name]['takePxAKeyPx'], 5), sheetSha256=sha(os.path.join(MOUNT, take)))
+        frost_proof['ranks'][rank] = dict(take=take, takeSha256=sha(os.path.join(MOUNT, take)), **(dict(apart=apart) if apart else {}), keys=measures)
+    with open(os.path.join(MOUNT, 'frost', 'index.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frost frame (and its white shape `flash-`): the tool\'s untouched take its frost is cut from, that take\'s sha256, the frost\'s box on the take and how much it was scaled.', keys=frost_index), f, indent=1)
+        f.write('\n')
+
+    # ---- THE NEAR WING of the Holy line's stage 2 (Wings of Light, MU6-5): one frame a state of the wing and a key of
+    # the horse, with its dark line and its shade cut into it, laid over the horse and its mane
+    # (assets-src/mount-destrier/wingcut.py; the lead's rulings of Dec 6, 2026, 11:45 PM MT and Dec 7, 12:28 AM MT)
+    wing_marks = json.load(open(os.path.join(MOUNT, 'wing-cut-marks.json')))
+    wing_rig = dict(states=rig_states, halt=[k for k in hm['keys'] if k.startswith('halt')], rear=rear_keys)
+    wing_frames, wing_measures, wing_taken = wingcut.cut(
+        MOUNT, wing_marks, {name: (h[0], h[2]) for name, h in horses.items()}, horse_px, wing_rig,
+        (rgb('edge_dark_rgb'), value('edge_dark_L'), value('edge_dark_inside_L')))
+    shutil.rmtree(os.path.join(MOUNT, 'wing'), ignore_errors=True)
+    wing_more, wing_index = [], {}
+    wing_take = wing_marks['take']
+    wing_take_rel = os.path.relpath(os.path.join(MOUNT, wing_take), ROOT).replace(os.sep, '/')
+    for state in wing_marks['pieces']:
+        for name, (frame, flash, anchor) in wing_frames[state].items():
+            save(frame, MOUNT, 'wing', f'{state}-horse-{name}.png')
+            save(flash, MOUNT, 'wing', f'flash-{state}-horse-{name}.png')
+            wing_more.append((f'wing-{state}-horse-{name}', f'wing/{state}-horse-{name}.png', anchor, wing_take))
+            wing_more.append((f'flash-wing-{state}-horse-{name}', f'wing/flash-{state}-horse-{name}.png', anchor, wing_take))
+            wing_index[f'wing-{state}-horse-{name}'] = dict(sheet=wing_take_rel, box=wing_taken[state]['box'], scale=round(1 / wing_measures[state][name]['takePxAKeyPx'], 5),
+                                                             sheetSha256=sha(os.path.join(MOUNT, wing_take)))
+    # ---- HOLY STAGE 3: the raised near wing, the far wing and the rayed ring, ONE PICTURE EACH, laid by the rig
+    # (assets-src/mount-destrier/holycut.py; the lead's rulings of Dec 7, 2026, 6:01 AM MT and 6:44 AM MT). Whole
+    # keys: their white shapes are made at the draw and no `flash-` frame of them is written.
+    holy_pics, holy_game, holy_measures = holycut.cut(MOUNT, (rgb('edge_dark_rgb'), value('edge_dark_L'), value('edge_dark_inside_L')), horse_px, wing_rig)
+    shutil.rmtree(os.path.join(MOUNT, 'holy'), ignore_errors=True)
+    holy_more = []
+    for name, (im, anchor, take) in holy_pics.items():
+        save(im, MOUNT, 'holy', f'{name}.png')
+        holy_more.append((name, f'holy/{name}.png', anchor, take))
+        holy_measures[name].update(file=f'holy/{name}.png', sha256=sha(os.path.join(MOUNT, 'holy', f'{name}.png')), takeSha256=sha(os.path.join(MOUNT, take)))
+    with open(os.path.join(MOUNT, 'holy', 'index.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each of the three pictures of Holy stage 3: the tool\'s untouched take it is cut from and that take\'s sha256.',
+                       keys={name: dict(sheet=os.path.relpath(os.path.join(MOUNT, take), ROOT).replace(os.sep, '/'), sheetSha256=sha(os.path.join(MOUNT, take))) for name, _file, _anchor, take in holy_more}), f, indent=1)
+        f.write('\n')
+    with open(os.path.join(MOUNT, 'proof', 'holy-cut.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/holycut.py). MEASURED on the three pictures of Holy stage 3 as written: `px`, the picture\'s size; `anchor`, the point the rig lays and turns it by; `paintL`, how wide and how high its paint stands, in L; `paintPx`, the pixels of its paint; the ring besides: the rays picked, the band\'s width and the ring\'s width and height with its rays, in L, as the look measured them. `game`: where the rig lays each on every key of the horse (rig.json, `wing.raised`).',
+                       pxPerL=horse_px, pictures=holy_measures, game=holy_game), f, indent=1)
+        f.write('\n')
+    with open(os.path.join(MOUNT, 'wing', 'index.json'), 'w') as f:
+        json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each frame of the near wing (and its white shape `flash-`): the tool\'s untouched take the wing is cut from, that take\'s sha256, the wing\'s box on the take and how much it was scaled.', keys=wing_index), f, indent=1)
+        f.write('\n')
 
     # ---- the knight with his lance: the tool's own pixels
     km = MARKS['knight']
@@ -571,6 +738,8 @@ def main():
     b = knight[1]
     rider_index = {'knight': dict(sheet=km['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=1)}
     collar_l = [round(float(v), 4) for v in (np.array(km['collar'], float) - np.array(km['seat'], float)) / knight_px]
+    # the lance's point on his key, from his seat: the anchor as part.json carries it
+    lance_l = lance_of(kimg, rider_frames[0][1], knight_px)
 
     # ---- the knight's fall in the death moment: a later sheet, scaled so that its lance is as long as his
     fm = MARKS['fall']
@@ -674,17 +843,69 @@ def main():
 
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
-    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px),
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px) + frost_more + wing_more + holy_more,
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
+    stood = sorted(os.path.join(MOUNT, d, f) for d in ('keys', 'edge', 'frost') for f in os.listdir(os.path.join(MOUNT, d)) if f.endswith('.png') and (d == 'frost' or f.startswith('horse-')))
+    frost_proof['madeFrom'] = dict(what='the horse keys, their edges and the frost frames, each path with its sha256, a line a file, sorted', files=len(stood),
+                                   sha256=hashlib.sha256('\n'.join(f"{os.path.relpath(p, ROOT).replace(os.sep, '/')} {sha(p)}" for p in stood).encode()).hexdigest())
+    # ---- the white shapes against their keys (the lead's order of Dec 4, 2026, 6:56 PM MT, the flash made at the
+    # draw): what the painter may hand to the sink's `shapeOf` under the key's own name is a `flash-` frame that is
+    # its key's size, alpha and anchor exactly. Read back from the files as written, not from what was meant.
+    shapes = []
+    for folder, part in ((RIDER, 'rider'), (MOUNT, 'mount-destrier')):
+        made = {fr['name']: fr for fr in json.load(open(os.path.join(folder, 'part.json')))['frames']}
+        # a whole key's white shape is a file of assets-src and no frame of the part; the frost's is a stored frame
+        rows = [(f'flash-{name}', f'flash/{name}.png', name, None) for name in made if made[name]['file'].startswith('keys/')]
+        rows += [(name, made[name]['file'], name[len('flash-'):], made[name].get('anchor')) for name in made if name.startswith('flash-')]
+        for name, file, key, anchor in sorted(rows):
+            ky = made[key]
+            a = np.array(Image.open(os.path.join(folder, file)).convert('RGBA'))
+            b = np.array(Image.open(os.path.join(folder, ky['file'])).convert('RGBA'))
+            same = a.shape == b.shape
+            stored = name in made
+            shapes.append(dict(part=part, name=name, file=file, sha256=sha(os.path.join(folder, file)),
+                               key=key, keyFile=ky['file'], keySha256=sha(os.path.join(folder, ky['file'])),
+                               stored=stored, sameSize=bool(same), sameAnchor=(anchor == ky.get('anchor')) if stored else None,
+                               alphaMostApart=int(np.abs(a[..., 3].astype(int) - b[..., 3].astype(int)).max()) if same else 255))
+    with open(os.path.join(RIDER, 'proof', 'flash-shape.json'), 'w') as f:
+        json.dump(dict(
+            note='MADE BY assets-src/rider/build-rig.py. Each white shape of the two parts beside the key it is named after, read back from the files as written: `stored`, whether it is a frame of the part (part.json) and so of the pack; whether the two have one size; `sameAnchor` of a stored frame (null where the shape is no frame and so has no anchor of its own: it is laid by its key\'s); and `alphaMostApart`, the most any pixel\'s alpha differs between them (0 to 255). A shape with one size and 0 is its key\'s own shape: the sink makes it at the draw from the key (src/contracts/world.ts, `WorldSink.shapeOf`) and it is out of the pack, its file kept (the lead\'s ruling of Dec 4, 2026, 11:03 PM MT); any other is the frost\'s, a stored frame. tests/world/rider/flash-shape.test.ts holds it.',
+            exact=sum(1 for r in shapes if r['sameSize'] and r['alphaMostApart'] == 0), stored=sum(1 for r in shapes if r['stored']), frames=shapes), f, indent=1)
+        f.write('\n')
+    with open(os.path.join(RIDER, 'proof', 'edge.json'), 'w') as f:
+        json.dump(dict(
+            note='MADE BY assets-src/rider/build-rig.py. The standing pale line of each edge frame as laid (the lead\'s ruling of Dec 4, 2026, 2:47 PM MT): `palePx` is the sum of the pale band\'s share over the frame\'s pixels at the strength that stands, `palePxAtOne` the same of the whole line; `sha256AtOne` is the frame\'s file as the same run lays it with the whole line (strength 1). tests/world/rider/outline.test.ts holds it to the frames that stand.',
+            strength=dict(name='edge_ivory_strength', value=pale_strength(), read='src/data/settings.json'),
+            frames={k: EDGES[k] for k in sorted(EDGES)}), f, indent=1)
+        f.write('\n')
+    os.makedirs(os.path.join(MOUNT, 'proof'), exist_ok=True)
+    with open(os.path.join(MOUNT, 'proof', 'frost-cut.json'), 'w') as f:
+        json.dump(frost_proof, f, indent=1)
+        f.write('\n')
+    winged = sorted([os.path.join(MOUNT, 'keys', f) for f in os.listdir(os.path.join(MOUNT, 'keys')) if f.startswith('horse-') and f.endswith('.png')]
+                    + [os.path.join(MOUNT, 'wing', f) for f in os.listdir(os.path.join(MOUNT, 'wing')) if f.endswith('.png')])
+    with open(os.path.join(MOUNT, 'proof', 'wing-cut.json'), 'w') as f:
+        json.dump(dict(
+            note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/wingcut.py). MEASURED on the cut frames, in the horse key\'s pixels: per state of the wing and key of the horse, where the wing\'s root stands (in L from his place and in px of the key), its turn, the frame\'s size, the pixels of the wing\'s paint and of the wing with its dark line, how many of those lie on the horse\'s paint and off it, the pixels of the shade beside the wing and how many of them lie off the horse\'s paint, the pixels of the wing with its line that lie on the horse\'s head (the horse\'s own paint within `head.halfWideL` of the line from its poll to its muzzle; that width is told by eye, STATED) and the least room between the two in L, and the pixels of the stored white shape.',
+            take=wing_take, takeSha256=sha(os.path.join(MOUNT, wing_take)), pxPerL=horse_px, headHalfWideL=wing_marks['head']['halfWideL'],
+            line=dict(rgb=value('edge_dark_rgb'), wideL=value('edge_dark_L'), insideL=value('edge_dark_inside_L')), taken=wing_taken, states=wing_measures,
+            madeFrom=dict(what='the horse keys and the wing frames, each path with its sha256, a line a file, sorted', files=len(winged),
+                          sha256=hashlib.sha256('\n'.join(f"{os.path.relpath(p, ROOT).replace(os.sep, '/')} {sha(p)}" for p in winged).encode()).hexdigest())), f, indent=1)
+        f.write('\n')
     rig = dict(
         note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
         gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
-        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l,
+        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l, lance=lance_l,
         haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing'], cape=round(cape_fall, 4)),
         rear=rear_keys, fall=list(fm['keys']), fallPlay={k: v for k, v in fm['play'].items() if k != 'note'},
         look={k: v for k, v in MARKS['look'].items() if k != 'note'},
+        # the beat's length is the cue's own (game-plan/SOUND.md, row X023), read by its name out of the data and never typed
+        wing=dict(states=wing_marks['pieces'], **wing_marks['game'],
+                  cueS=json.load(open(os.path.join(ROOT, 'src/data/sound.json')))['cues'][wing_marks['game']['cue']]['length_s'],
+                  # the stage after the wing's: three pictures laid by the rig (holycut.py)
+                  raised=holy_game),
     )
     with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
         json.dump(rig, f, indent=1)
@@ -706,12 +927,19 @@ def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
         for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-'), ('rim', 'rim-')):
             if sub == 'edge' and name not in with_edge:
                 continue
-            out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
+            # THE WHITE SHAPE OF A WHOLE KEY IS NO FRAME OF THE PACK (the lead's ruling of Dec 4, 2026, 11:03 PM MT:
+            # `Out of the PACK, the files kept in assets-src`): the sink makes it at the draw from the key itself
+            # (src/world/rider/index.ts, `shape`). Its file stays written and stays in marks.json.
+            if sub != 'flash':
+                out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
             marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
-    for name, file, anchor in more:
-        out.append(dict(name=name, file=file, anchor=anchor, **{'from': AURA_SHEET}))
-        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{AURA_SHEET}', sha256=sha(os.path.join(folder, AURA_SHEET)))
-    manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
+    for name, file, anchor, *own in more:
+        src = own[0] if own else AURA_SHEET                 # a piece of the aura comes from the rings' sheet; a frost frame names its take
+        out.append(dict(name=name, file=file, anchor=anchor, **{'from': src}))
+        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{src}', sha256=sha(os.path.join(folder, src)))
+    # THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:53 AM MT; the packer's word, pipeline/art/PACK.md): both parts
+    # are cut at the pack's size over the start of the level's view, named and never typed.
+    manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, closer='field_zoom_start', pick=pick), frames=out)
     json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Every made picture with the tool\'s untouched file it comes from.', files=marks), open(os.path.join(folder, 'marks.json'), 'w'), indent=1)

@@ -1,0 +1,48 @@
+{
+ "note": "Which figure stands where on the take of the single crow (left to right) and how each is set. 'cal' is the pose asked as a copy of the lead crow of EN2-4; it sets THE ONE LENGTH, beak to tail, and is no key. EVERY figure is scaled by its own factor to that one length (the lead's order of Dec 5, 2026, 1:52 PM MT, A: one crow a body; a wing folded or flung does not make the crow longer or shorter), and set with its length's middle and its head's own middle on the canvas' middle, about which the painter turns it to its heading (cut-keys.py). The canvas is the keys' own layout. Since the takes 3 to 5: `oneLength` names the sheet and the figure whose length is THE one length for every sheet; `scaleAs` gives a turned or bent key the factor of a straight key of its own sheet (it is then set by the weight of its whole paint); `grey` names the keys whose open beak's dull red inside is set to grey (cut-keys.py).",
+ "canvas": {
+  "width": 720,
+  "height": 720
+ },
+ "sheets": {
+  "t2_one.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t3_windup.png": [
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4",
+   "windup-5"
+  ],
+  "t4_recover_hit.png": [
+   "recovery-1",
+   "recovery-2",
+   "recovery-3",
+   "hit-1",
+   "hit-2"
+  ],
+  "t5_death.png": [
+   "death-1",
+   "death-2",
+   "death-3"
+  ]
+ },
+ "oneLength": {
+  "sheet": "t2_one.png",
+  "figure": "cal"
+ },
+ "scaleAs": {
+  "recovery-2": "recovery-1",
+  "recovery-3": "recovery-1",
+  "hit-1": "hit-2",
+  "death-1": "death-3",
+  "death-2": "death-3"
+ },
+ "grey": [
+  "death-1"
+ ]
+}

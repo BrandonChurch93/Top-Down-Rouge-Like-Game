@@ -7,6 +7,7 @@
 // view takes a row, the file's line for that cue says what the view says and is ahead of nothing: nothing that
 // calls cuesOf() changes, no test goes red on the day the view moves, and the next making of the file drops it.
 import { musicList, soundTriggers } from '../data/index';
+import { eliteCuesFitting } from './elite';
 import aheadJson from './pairing-ahead.json';
 import { readerOf } from './match';
 import { ANY, KEY_JOIN, sourceOf } from './triggers';
@@ -103,8 +104,21 @@ export function cuesOf(signal: Signal): string[] {
   return found.filter((cue) => !had.includes(cue));
 }
 
+/**
+ * The cues a signal asks for: those whose lines of the pairing it fits and, beside them, those it starts at the
+ * rate of an elite form's move (src/sound/elite.ts: the data's lines, a regular's move under the elite card's
+ * attack), each once, in the data's order.
+ */
+function cuesAsked(signal: Signal): string[] {
+  const plain = cuesFitting(signal);
+  const low = eliteCuesFitting(signal);
+  if (low.length === 0) return plain;
+  for (const cue of low) if (pairing[cue] === undefined) throw new Error(`The lines of the elite forms start ${cue}, a cue the pairing does not hold`);
+  return CUE_IDS.filter((cue) => plain.includes(cue) || low.includes(cue));
+}
+
 function cuesAt(signal: Signal): string[] {
-  const found = cuesFitting(signal);
+  const found = cuesAsked(signal);
   if (found.length < 2) return found;
   const at = NAMED_TRACKS.get(`${signal.trigger} ${signal.key}`);
   return at === undefined ? found : found.filter((cue) => cue !== at.gives);

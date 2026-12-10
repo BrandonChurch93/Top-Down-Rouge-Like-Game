@@ -24,6 +24,7 @@ import { HAZARD_EFFECTS } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Leap, MarksmanKit } from '../../../src/sim/boss/marksman';
 import { FOLLOW_KEY, HOOF_STEP, archesOf, followHerThrough, followOwn } from '../../../src/sim/boss/marksman-la7';
+import { lureLines } from '../../../src/sim/boss/marksman-la7-lure';
 import { NEAR, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { bareTells, cueAsks, saidAt } from './signs-b-helpers';
@@ -1169,5 +1170,12 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     expect(laid.length).toBeGreaterThan([].length);
     expect(laid.filter((h) => h.card === undefined || !codes.includes(h.card))).toEqual([]);
     expect(laid.filter((h) => h.attack === NAME)).toEqual([]);
+  });
+
+  // The land table's row M2 (l.76, "Three curved Bolt lines ... `marksman.burst.line_shape` = arc"): the role's
+  // table hands ONE signature a land, so the Lure Bolts' answer to the role's `lines` rides in her signature's
+  // seams (the lead's word of Dec 6, 2026, 11:42 AM MT; the maker is the roles' builder's, marksman-la7-lure.ts).
+  it('the land\'s row M2 (l.76): her signature\'s seams answer the role\'s `lines` by the Lure Bolts\' maker itself', () => {
+    expect(followHerThrough().seams.lines).toBe(lureLines);
   });
 });

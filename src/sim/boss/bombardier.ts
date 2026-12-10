@@ -35,10 +35,11 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Hazard, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
-import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { sayBeat, sayKeyedBeat, sayMoment } from './beats';
+import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -107,8 +108,12 @@ export interface BombardierSeams extends BeatSeams {
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
    * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
    * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
+   * With `plain` the plain attack takes the attack's place (ENEMIES-bosses.md l.144, l.145: the Keg Lob,
+   * `plainInstead`): it begins at once from where the Bombardier stands, the attack is not asked for
+   * again, and what follows the attack in the loop follows the Keg Lob. For a signature whose own way to
+   * an attack has failed (a walk that did not arrive), as the kit's own walk before a Powder Ring ends.
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | { plain: true } | null;
   /**
    * Asked when rings would lock, before their way-out check: each ring of a Keg Lob (`nth` its number, from
    * 0), the end ring of a Fuse Roll, the four of a Powder Ring, the one of a Great Barrel. The answer's rings
@@ -218,11 +223,11 @@ export interface BombardierKit extends RoleKit {
   /** Its Walk and its Run, in L a second. */
   walkLs: number;
   runLs: number;
-  /** How it keeps from the rider (l.362); null while the data names none (WAITS). */
+  /** How it keeps from the rider (l.362; `bombardier.keep_from_L`, `.keep_to_L`, `.flee_within_L`, named since DV17); null on a data set that names none. */
   keepFromL: number | null;
   keepToL: number | null;
   fleeL: number | null;
-  /** A blast of its own: the share of its health, and the seconds of the stun (null while the data names none, WAITS). */
+  /** A blast of its own: the share of its health, and the seconds of the stun (`bombardier.self_blast_stun_s`, named since DV17; null on a data set that names none). */
   selfShare: number;
   stunS: number | null;
   helperCap: number;
@@ -231,7 +236,8 @@ export interface BombardierKit extends RoleKit {
   lob: Card & { class: DamageClass; count: number; radiusL: number; gapS: number; windupS: number; strikeS: number };
   roll: Card & { class: DamageClass; endClass: DamageClass; wideL: number; longL: number; radiusL: number; leadingL: number };
   ring: Card & { class: DamageClass; count: number; radiusL: number; awayL: number; strikeS: number };
-  barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number };
+  /** `marks` and `markS`: the fuse marks on the barrel's rim and the time each burns down (card Bo4, Tell, l.409). */
+  barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number; marks: number; markS: number };
 }
 
 
@@ -315,6 +321,9 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       tellS: data.number('bombardier.barrel.tell_s'),
       windupS: kitCardDurationS('Bo4', 'Wind-up'),
       strikeS: kitCardDurationS('Bo4', 'Strike'),
+      // "three fuse marks on its rim burn down one after another, 0.8 s each, so the rider can count" (l.409).
+      marks: kitNumber('Bo4', 'Tell', 'count'),
+      markS: kitCardNumber('Bo4', 'Tell', 'time_s'),
       // "Recovery: none for the barrel" (l.412).
       recoveryS: 0,
     },
@@ -327,6 +336,8 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
 export type Fuse = Blast & {
   /** Its hazard. */
   id: number;
+  /** The tick it locked: of a Keg Lob's ring, the tick its keg was thrown. */
+  from: Tick;
   liveAt: Tick;
   endAt: Tick;
   /** True once it has burst. */
@@ -353,8 +364,20 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   told?: ToldMark[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
-  /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
-  roll: { id: number; x0: number; y0: number; x1: number; y1: number; length: number; liveAt: Tick; endAt: Tick };
+  /**
+   * The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of
+   * the body to the lane's end, the tick it starts to roll and the tick it comes to the end.
+   * For the scene alone, no rule reads them (the lead's ruling of Dec 5, 2026, 8:49 AM MT): `heading`, the
+   * way the lane runs, an angle, written once at the lock (a rolling keg never turns; it is the lane's own
+   * and not `aim`, the body's facing, where a signature throws from another place); and `fx`, `fy`, the point
+   * of the keg's front on this tick: the lane's start while it waits, then the front rim of the band that
+   * hurts, written on each live tick (`clocks`), the lane's end on the last. When the keg is spent or cleared
+   * (`id` -1) the three stand as they were last written.
+   * PICK (ENEMIES-bosses.md l.155 "only its leading part" hurts names the keg's front and no middle of a
+   * drawn keg): the point is the keg's FRONT edge; the painter sets his picture's middle back by his own
+   * drawn radius.
+   */
+  roll: { id: number; x0: number; y0: number; x1: number; y1: number; length: number; liveAt: Tick; endAt: Tick; heading: number; fx: number; fy: number };
   /** A Great Barrel: where it is set, and where the rider stood when it was. */
   spot: { x: number; y: number };
   fled: { x: number; y: number };
@@ -362,6 +385,11 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   way: number | null;
   /** How many blasts of its own it has taken in this fight. */
   blasted: number;
+  /**
+   * The kegs of its back frame (LR106, l.370): `out`, how many are off it; `of`, how many were off it when
+   * the rest or the opening it is in began (0 outside one): they come back in it one at a time.
+   */
+  kegs: { out: number; of: number };
   /**
    * The second body (`twin`): its enemy's id, how many times it was laid (once; more only where something
    * took it off the field round the frame's hand, and it was laid anew), the tick its stand under a blast
@@ -375,6 +403,12 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   wall: boolean;
   /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
   round: Round;
+  /**
+   * The walk in before a Powder Ring (`walksIn`, `ringNow`): the ticks of walking it has left, and whether
+   * the ring's joint was asked before the walk began (the walk of `ringNow`). Left out while it walks in
+   * for none: the bag of a fight in which it never stood too far out is as it was.
+   */
+  inward?: { left: number; asked: boolean };
 };
 
 export function bombardierOwn(fight: BossFight): BombardierOwn {
@@ -400,6 +434,16 @@ function orderOf(own: BombardierOwn): BombardierAttack[] {
 const SHARED_WORD = 'shared';
 const OPEN_WORD = 'open';
 
+// The moments of the Bombardier that no attack's beat carries (beats.ts, sayMoment), each named here once.
+/** A keg comes back onto its frame (the data keys it to every body). */
+const RESUPPLY = 'B010';
+/** The Smoke-Chain Bearer's cast coal falls toward its mark (LA8). */
+const CAST = 'B669';
+/** A jar is armed (LA3, the Marsh-Gas Ferryman's jar tick). */
+const JAR = 'B132';
+/** The stronger form's added attack begins (LA3, the Ferryman's cage rattle). */
+const CAGE = 'B136';
+
 const circle = (k: Keg): Shape => ({ kind: 'circle', x: k.x, y: k.y, r: k.r });
 const blastOf = (f: Fuse): Blast => ({ attack: f.attack, nth: f.nth, x: f.x, y: f.y, r: f.r });
 
@@ -418,6 +462,84 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     own.phase = name;
     own.from = state.clock.tick;
     own.until = state.clock.tick + ctx.ticks(seconds);
+    // A phase that begins is no walk in (`ringNow` writes its walk after the phase it begins).
+    if (own.inward !== undefined) delete own.inward;
+    // The kegs off the frame come back in a rest or an opening (LR106, l.370; `kegsBack`).
+    own.kegs.of = name === 'rest' || name === 'opening' ? own.kegs.out : 0;
+  }
+
+  /**
+   * "the whistle of each falling keg" (l.375): of each keg of a Keg Lob in the air ("each keg lands at the
+   * end of its fill and bursts", l.377), the family's cue of a thrown thing that falls toward its mark
+   * (role.ts, sayFall) and the Smoke-Chain Bearer's own of its cast coal, each on the tick its fall's cue
+   * begins (role.ts, fallBegins). A keg whose ring is gone before it lands (a Rise again) says nothing more.
+   */
+  function kegsFall(state: State, ctx: Ctx, own: BombardierOwn, body: Enemy): void {
+    const tick = state.clock.tick;
+    for (const b of own.blasts) {
+      if (b.attack !== 'lob' || b.lit || tick >= b.liveAt) continue;
+      sayFall(ctx, body, tick, b.from, b.liveAt);
+      if (fallBegins(ctx, CAST, tick, b.from, b.liveAt)) sayMoment(ctx, body, CAST);
+    }
+  }
+
+  /**
+   * A jar is armed (game-plan/sound/cues.tsv, the Marsh-Gas Ferryman's jar tick: "one tick for each jar that
+   * is armed: each of the three jars of Bo1, the four jars set down in Bo3, and the three counted ticks of
+   * Bo4 (0.8 s apart)"). Named here once; a body the data keys no such cue to says nothing.
+   */
+  function jar(ctx: Ctx, body: Enemy): void {
+    sayMoment(ctx, body, JAR);
+  }
+
+  /**
+   * The jars of a Powder Ring and the counted ticks of a Great Barrel, each on its tick of the tell.
+   * PICK (card Bo3, l.397 "four fuses lit, one after another" and l.398 "Wind-up, 0.8 s inside the tell: it
+   * drops the ground keg and the three kegs" name no tick of a jar, and the data names the wind-up's time in
+   * no number): the card's count of jars, the first on the tick the tell begins and each as long after the
+   * one before it as the tell's length shared among them.
+   * PICK (card Bo4, l.409 "three fuse marks on its rim burn down one after another, 0.8 s each, so the rider
+   * can count" names no tick of a mark in a tell a first loop plays longer, l.146): each mark's tick is the
+   * one it begins to burn on, counted back from the burst, so that the last burns down as the barrel bursts;
+   * in a longer tell the first begins that much later.
+   */
+  function jarsOfTell(state: State, ctx: Ctx, own: BombardierOwn, body: Enemy): void {
+    if (own.phase !== 'tell') return;
+    const kit = kitFor(state, ctx);
+    const tick = state.clock.tick;
+    if (own.attack === 'ring') {
+      const n = kit.ring.count;
+      for (let k = 0; k < n; k++) if (tick === own.from + Math.floor((k * (own.until - own.from)) / n)) jar(ctx, body);
+    }
+    if (own.attack === 'barrel') {
+      const each = ctx.ticks(kit.barrel.markS);
+      for (let k = 0; k < kit.barrel.marks; k++) if (tick === own.until - (kit.barrel.marks - k) * each) jar(ctx, body);
+    }
+  }
+
+  /**
+   * The re-supply (LR106, l.370): "What left comes back before the next attack's tell starts, never during a
+   * tell: in the rest or the opening that follows, each missing keg rises into its slot ... one at a time,
+   * each with the keg clink" (game-plan/sound/cues.tsv, "Bombardier re-supply"). A keg off the frame is one
+   * a Keg Lob threw (l.370 "Keg Lob shows 3, 2, 1, 0 on the frame") or the frame's whole after a Powder Ring
+   * ("drops the ground keg and the three from the frame"); a Fuse Roll "leaves the frame full", and the
+   * stronger form carries no small kegs in view: none comes back and nothing is said.
+   * PICK (the cue's row, "the kegs come back onto the frame in the recovery", against l.370 "in the rest or
+   * the opening that follows"): l.370, the ruling that names the frame; the Keg Lob's own recovery "pats the
+   * empty slot on its frame" (l.378).
+   * PICK (l.370 "one at a time" names no time between two kegs): they are spread evenly over the rest or
+   * the opening, each as far from the next as the first is from the phase's start and the last from its end,
+   * one a tick at most; on a tick a Freeze holds none rises. Kegs still off the frame when an attack begins
+   * are back unheard ("never during a tell").
+   */
+  function kegsBack(state: State, ctx: Ctx, own: BombardierOwn, body: Enemy): void {
+    const n = own.kegs.of;
+    if (n <= 0 || own.kegs.out <= 0 || (own.phase !== 'rest' && own.phase !== 'opening')) return;
+    // The next to rise, counted from one.
+    const k = n - own.kegs.out + 1;
+    if (state.clock.tick - own.from < Math.floor((k * (own.until - own.from)) / (n + 1))) return;
+    sayMoment(ctx, body, RESUPPLY);
+    own.kegs.out -= 1;
   }
 
   /** A tell begins. */
@@ -492,14 +614,26 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     // "Rings and cones hurt on the impact moment only, unless the card gives a live time" (l.157).
     const strike = Math.max(1, ctx.ticks(card.strikeS));
     const raw = frame.raw(state, ctx, card.class);
+    /**
+     * The printed word of a Great Barrel's Landing ring (card Bo4, l.409 "three fuse marks on its rim burn
+     * down one after another ... so the rider can count"; the contract's 'fuse', types.ts DANGER_MARK_KINDS,
+     * "a word the MAKER of a hazard writes"): the ring's own circle, shown from the tick of the tell, with
+     * the tick its tell began (H6), from which the scene counts the share of the tell that is spent. The
+     * three fuses on the rim are the painter's; nothing of the rules reads the word.
+     * PICK (l.409 names the card's one ring; the contract says "the Great Barrel's Landing ring"; neither
+     * names the rings a land's signature lays in its place, BombardierSeams.rings): every ring this lock
+     * lays for the attack `barrel` carries the word, the card's own and a signature's alike.
+     */
+    const fuse = (r: Keg): Pick<Hazard, 'mark' | 'tellAt'> | Record<string, never> =>
+      attack === 'barrel' ? { mark: { kind: 'fuse', shape: circle(r), from: state.clock.tick }, tellAt: state.clock.tick } : {};
     rings.forEach((r, k) => {
       const from = liveAt + ctx.ticks(changed?.delayS?.[k] ?? 0);
       // A blast is spent by its first landed hit: it hits the knight once.
       const hazard = addHazard(state, {
         ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: circle(r),
-        liveAt: from, endAt: from + strike, once: true, raw, own: {},
+        liveAt: from, endAt: from + strike, once: true, raw, own: {}, ...fuse(r),
       });
-      own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
+      own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, from: state.clock.tick, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
     });
     for (const m of also) {
       // What the signature tells with the attack, kept while it stands (Ground.told).
@@ -535,10 +669,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * PICK (no line names a Bombardier that dies of its own blast, and the death is the frame's, which asks
    * the weapon of a hit, boss.damage): a blast of its own never takes its last health: where the share is
    * all it has left or more, it takes none.
+   * HELD, whatever the data says of the share (the lead's order of Dec 4, 2026, 2:02 PM MT: a share under
+   * nothing added health past the full): a blast of its own never adds health; a share that is no loss
+   * (nothing, less than nothing, no number) takes none.
    */
   function share(fight: BossFight, body: Enemy, kit: BombardierKit): void {
     const loss = kit.selfShare * body.maxHp;
-    if (loss < body.hp) body.hp -= loss;
+    if (loss > 0 && loss < body.hp) body.hp -= loss;
     bombardierOwn(fight).blasted += 1;
   }
 
@@ -691,6 +828,35 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     }
   }
 
+  /**
+   * True while something stands of a Fuse Roll whose keg has travelled: the keg on its lane, from the tick
+   * the lane is live, and, its travel over, a ring of the roll that has not burst out (the burst at the
+   * lane's end, l.388). A roll in its tell is none: nothing of it travels yet.
+   */
+  function rollStands(own: BombardierOwn, tick: Tick): boolean {
+    return own.roll.id >= 0 ? tick >= own.roll.liveAt : own.blasts.some((b) => b.attack === 'roll');
+  }
+
+  /**
+   * The Fuse Roll's 'end' (the contract, src/sim/contract/events.ts l.13 and l.14: "'end' when the attack's
+   * travelling or standing thing is over", "sent only by a card whose cue needs them"): said where the keg
+   * was last, through the frame's sender, which sends it for a body the data keys a line to under this
+   * card and this beat and for no other (beats.ts, sayKeyedBeat). The data ends the loop of the keg's
+   * travel by it (game-plan/sound/cues.tsv, "travel of Bo2 Fuse Roll"); no body is named here.
+   * PICK (events.ts l.13 "'end' when the attack's travelling or standing thing is over" names no one thing
+   * of a card that has two, the keg that travels and the burst that stands at the lane's end, l.388): it is
+   * said once a roll, on the tick the LAST of them is over: after the burst where the roll bursts, at the
+   * travel's end where a stagger cleared the burst (l.161), and at once where the roll is cut while the keg
+   * travels (a Rise again, l.196; the body's death). A roll cut in its tell says none: nothing travelled.
+   * The burst's ring strikes under the card's own name on the tick the travel ends, and the frame says that
+   * 'strike' after this role's move; the data starts the loop at the card's 'strike', so an 'end' said at
+   * the travel's end would be followed by a start on the same tick and the loop would sound on. To undo:
+   * say it where `roll.id` is unset in `clocks`.
+   */
+  function rollEnds(ctx: Ctx, kit: BombardierKit, own: BombardierOwn, body: Enemy): void {
+    sayKeyedBeat(ctx, body, kit.roll.name, kit.roll.class, 'end', { x: own.roll.fx, y: own.roll.fy });
+  }
+
   /** The clocks of the rings, of the rolling keg and of a signature's marks: live when the tell ends, spent when the strike does. */
   function clocks(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -698,6 +864,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const tick = state.clock.tick;
     const seams = seamsFor(state);
     const roll = own.roll;
+    const rolled = rollStands(own, tick);
     if (roll.id >= 0) {
       const hazard = state.hazards.find((h) => h.id === roll.id);
       if (tick >= roll.endAt) {
@@ -709,6 +876,11 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         hazard.phase = 'live';
         const front = roll.length * Math.min(1, (tick - roll.liveAt + 1) / Math.max(1, roll.endAt - roll.liveAt));
         if (roll.length > 0) hazard.shape = leadingBand(roll, kit.roll.wideL, Math.min(kit.roll.leadingL, roll.length), front);
+        // The keg's front, for the scene: the same sum, the point on the lane.
+        if (roll.length > 0) {
+          roll.fx = roll.x0 + ((roll.x1 - roll.x0) * front) / roll.length + 0;
+          roll.fy = roll.y0 + ((roll.y1 - roll.y0) * front) / roll.length + 0;
+        }
       }
     }
     for (const b of [...own.blasts]) {
@@ -738,6 +910,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       else if (tick >= p.liveAt && hazard.phase === 'tell') hazard.phase = 'live';
     }
     if (own.also.some((p) => tick >= p.endAt)) own.also = own.also.filter((p) => tick < p.endAt);
+    // The last thing of a roll that travelled is over on this tick (`rollEnds`).
+    if (rolled && !rollStands(own, tick)) rollEnds(ctx, kit, own, body);
   }
 
   /**
@@ -804,6 +978,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     // It faces its throw.
     own.aim = angleTo(body.pos, rider, own.aim) + 0;
     own.lob.thrown += 1;
+    // "each of the three jars of Bo1" (the Ferryman's jar tick): a jar is armed on the tick it is thrown.
+    jar(ctx, body);
+    // A keg is off the frame (LR106); the stronger form carries none in view.
+    if (!own.strong) own.kegs.out += 1;
     own.lob.ends = lastEnd(own, 'lob');
     return true;
   }
@@ -878,7 +1056,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       // The card's rectangle for the paint ("Charge lane 1.0 L wide and 7 L long", l.386; BUILD-36 1 (e)).
       mark: { kind: 'lane', shape: laneBox(lane, c.wideL), from: state.clock.tick },
     });
-    own.roll = { id: hazard.id, ...lane, liveAt, endAt: liveAt + travel };
+    own.roll = { id: hazard.id, ...lane, liveAt, endAt: liveAt + travel, heading: aim + 0, fx: lane.x0, fy: lane.y0 };
   }
 
   /**
@@ -899,6 +1077,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     if (!lock(state, ctx, fight, body, c, 'ring', 0, rings, tellS, 0, [])) return plainInstead(state, ctx, fight);
     own.aim = aim + 0;
+    // "Powder Ring drops the ground keg and the three from the frame" (LR106, l.370): the frame's whole, as
+    // many as a Keg Lob throws ("Keg Lob shows 3, 2, 1, 0 on the frame"); the stronger form carries none.
+    if (!own.strong) own.kegs.out = kit.lob.count;
     tell(state, ctx, fight, own, 'ring', tellS);
   }
 
@@ -922,6 +1103,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     own.head = angleTo(rider, body.pos, own.aim + TAU / 2) + 0;
     own.wall = false;
     tell(state, ctx, fight, own, 'barrel', tellS);
+    // PICK (game-plan/sound/cues.tsv, the Ferryman's cage rattle, "Dread (stronger) form only: added attack
+    // Bo4", names no tick of the attack; LA3-blighted-mire.md l.82, its first tell pose "cage pulls hood
+    // back"): the tick the tell begins.
+    sayMoment(ctx, body, CAGE);
   }
 
   /**
@@ -953,6 +1138,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       switch (next) {
         case 'rest':
+          // What broke into a walk in whose ring was asked for already is over: the walk goes on (`ringNow`).
+          if (own.inward?.asked === true) return ringNow(state, ctx, fight, body, own.step + 1);
           if (!instead) return restNow(state, ctx, fight, body);
           return beginStep(state, ctx, fight, body, own.step + 1);
         case 'opening':
@@ -1043,14 +1230,96 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
+      if ('plain' in first) {
+        // What was off the frame is back before the tell (LR106, l.370), as before any attack of the loop.
+        own.kegs = { out: 0, of: 0 };
+        return plainInstead(state, ctx, fight);
+      }
       return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
+    // What was off the frame is back before the tell (LR106, l.370).
+    own.kegs = { out: 0, of: 0 };
     switch (attack) {
       case 'lob': return startLob(state, ctx, fight);
       case 'roll': return startRoll(state, ctx, fight, body);
-      case 'ring': return startRing(state, ctx, fight, body);
+      case 'ring': return ringNow(state, ctx, fight, body, step);
       case 'barrel': return startBarrel(state, ctx, fight, body);
     }
+  }
+
+  /**
+   * How far outside the place a Powder Ring may be told from it stands, in L: nought or less where it may
+   * tell. The place: no farther from the middle of a locked ring than the ring's radius less the card's
+   * length to its kegs, so that the middle of every keg of the plus lies inside the wall.
+   */
+  function tooFarOut(fight: BossFight, body: Enemy, kit: BombardierKit): number {
+    const ring = fight.ring!;
+    if (!ring.locked) return 0;
+    return dist(body.pos, ring) - Math.max(0, ring.r - kit.ring.awayL);
+  }
+
+  /** The ticks a walk in may last: those of a walk across the whole ring at its Walk (`walksIn`, the last PICK). */
+  function walkInTicks(ctx: Ctx, fight: BossFight, kit: BombardierKit): number {
+    return kit.walkLs > 0 ? ctx.ticks((2 * fight.ring!.r) / kit.walkLs) : 0;
+  }
+
+  /**
+   * The rest before a Powder Ring is over: true while it walks in and the rest goes on.
+   * PICK (ENEMIES-bosses.md l.397 "four Landing rings ... centred 2.5 L from the Bombardier straight ahead,
+   * behind, left and right of it (a plus shape, one ring on each side)" names no place the plus is laid
+   * from by a ring's wall, and l.127 has it "No attack lands from outside the ring"; the lead's ruling of
+   * Dec 6, 2026, 4:52 PM MT, the boss builder's pick): "the plus stays whole and its middle is drawn in:
+   * with the ring locked, before the tell he walks toward the rings middle until he stands no farther from
+   * it than r less the cards away ..., then tells; the loops order stands (l.395)". Both lengths are read:
+   * the ring's own radius and the card's `away_L` (`tooFarOut`).
+   * PICK (the ruling names no phase of the walk; l.135 "The boss stands or walks at Walk and does not
+   * attack" is the rest): the rest before the Powder Ring goes on past its own time for as long as the
+   * walk lasts, its place in the loop the one before the ring's, so every reader sees a boss that rests and
+   * walks, and a Freeze holds the walk as it holds a rest (LR67). Through the rest's own time it rides as
+   * in any rest (the band, the flight); on the walk it keeps no band and flees nobody: it walks at Walk
+   * toward the ring's middle, round the props. What the land's signature has to say at the ring's joint
+   * (a beat, a stand `before`) is asked after the walk, as it was asked after the rest.
+   * PICK (the ruling names no last stride): whole strides; it stops on the first tick it stands no farther
+   * out than the ruling's length, so less than a stride nearer than it had to come.
+   * PICK (the ruling names no end of a walk that does not arrive; l.144 and l.145, the plain attack in the
+   * place of an attack that cannot be made fairly): when it has walked for as many ticks as a walk across
+   * the whole ring takes at its Walk and still stands too far out, the Keg Lob takes the Powder Ring's
+   * place (`ringNow`, `plainInstead`). No keg is laid outside the wall and the loop does not stop.
+   */
+  function walksIn(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean {
+    const kit = kitFor(state, ctx);
+    const own = bombardierOwn(fight);
+    if (orderOf(own)[own.step + 1] !== 'ring') return false;
+    if (tooFarOut(fight, body, kit) <= 0) return false;
+    own.inward ??= { left: walkInTicks(ctx, fight, kit), asked: false };
+    return own.inward.left > 0;
+  }
+
+  /**
+   * The Powder Ring's turn has come, its joint asked: it tells from where it stands, or, where it stands
+   * too far out for the plus (`walksIn`), it walks in first. That is so where no rest stood before the
+   * ring (a stand took the rest's place) and where what was asked at the joint moved it out again (a stand
+   * `before` at a place by the wall): the loop's place is set back to the one before the ring's, a rest of
+   * no time of its own begins, and when the walk is over the ring is told with no second asking of its
+   * joint. A walk that has used its ticks (`walksIn`, the last PICK) ends in the plain attack.
+   */
+  function ringNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy, step: number): void {
+    const kit = kitFor(state, ctx);
+    const own = bombardierOwn(fight);
+    const walked = own.inward;
+    own.step = step;
+    if (tooFarOut(fight, body, kit) <= 0) {
+      delete own.inward;
+      return startRing(state, ctx, fight, body);
+    }
+    if (walked !== undefined && walked.left <= 0) {
+      delete own.inward;
+      return plainInstead(state, ctx, fight);
+    }
+    own.step = step - 1;
+    own.attack = '';
+    phase(state, ctx, own, 'rest', 0);
+    own.inward = { left: walked?.left ?? walkInTicks(ctx, fight, kit), asked: true };
   }
 
   /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.366). */
@@ -1069,7 +1338,19 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
-    if (ctx.ticks(seconds) <= 0) return after(state, ctx, fight, body);
+    if (ctx.ticks(seconds) <= 0) {
+      // The Powder Ring HAS a recovery, of no time of its own (l.400; game-plan/sound/cues.tsv, badger_cough:
+      // "recovery of Bo3 Powder Ring, first key (the cough, before the soot is shaken off and it sits)"), and
+      // this bag shows no 'recovery' phase of it for the frame's look to say (beats.ts, sayAct): the beat is
+      // said here, once, on the tick the strike ends, with the card's own class; it lays no hazard. Agreed
+      // with the boss builder, Dec 4, 2026, 11:59 PM MT. The Great Barrel has none (l.412) and says none.
+      // A recovery phase given to card Bo3 takes this call out (the look says it then).
+      if (attack === 'ring') {
+        const ring = kitFor(state, ctx).ring;
+        sayBeat(ctx, body, ring.name, ring.class, 'recovery', body.pos);
+      }
+      return after(state, ctx, fight, body);
+    }
     phase(state, ctx, own, 'recovery', seconds);
   }
 
@@ -1124,6 +1405,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       case 'rest':
         // After a Rise again the loop starts again from its first attack (LR34), its helpers called.
         if (own.step < 0) return loopStart(state, ctx, fight, body);
+        // Before a Powder Ring it walks in where it stands too far out for the plus: the rest goes on.
+        if (walksIn(state, ctx, fight, body)) return;
+        // The walk of a ring whose joint was asked before it (`ringNow`): the ring, asked for no second time.
+        if (own.inward?.asked === true) return ringNow(state, ctx, fight, body, own.step + 1);
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
@@ -1190,7 +1475,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * PICK (the same line names no rule of the band): nearer than the band's near end it backs off at Walk, no
    * farther than that end; farther than its far end it walks in, no nearer than that end; inside the band it
    * stands. Within the nearer length it flees at Run by the fleeing stride every role shares (role.ts,
-   * fleeStep). All of it is off while the data names no length (WAITS).
+   * fleeStep). All of it is off on a data set that names no length.
    * The run of the Great Barrel (l.410 "then it runs away at Run"; the manager's ruling BUILD-28, 3a): straight
    * from the spot, at Run, by `barrelWay`, as far as the ring's wall, a map's wall or a solid prop lets its
    * body go; there it stands. It rounds nothing and turns for nothing: the way is straight.
@@ -1231,7 +1516,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const band = seamsFor(state)?.keeps?.(state, ctx, fight, body) ?? null;
       const keepFromL = band ? band.fromL : kit.keepFromL;
       const keepToL = band ? band.toL : kit.keepToL;
-      if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
+      if (own.inward !== undefined) {
+        // The walk in before a Powder Ring (`walksIn`): toward the ring's middle at Walk, a whole stride.
+        if (own.inward.left > 0 && tooFarOut(fight, body, kit) > 0) {
+          rideToward(footing, ring, body, { x: ring.x, y: ring.y }, Math.min(walk, dist(body.pos, ring)), own.round);
+          own.inward.left -= 1;
+        }
+      } else if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
       else if (keepFromL !== null && away < keepFromL) flee(rider, Math.min(walk, keepFromL - away));
       else if (keepToL !== null && away > keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - keepToL), own.round);
     }
@@ -1264,11 +1555,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         also: [],
         neutral: [],
         lob: { began: 0, thrown: 0, cancelled: false, ends: 0 },
-        roll: { id: -1, x0: 0, y0: 0, x1: 0, y1: 0, length: 0, liveAt: 0, endAt: 0 },
+        roll: { id: -1, x0: 0, y0: 0, x1: 0, y1: 0, length: 0, liveAt: 0, endAt: 0, heading: 0, fx: 0, fy: 0 },
         spot: { x: body.pos.x + 0, y: body.pos.y + 0 },
         fled: { x: body.pos.x + 0, y: body.pos.y + 0 },
         way: null,
         blasted: 0,
+        kegs: { out: 0, of: 0 },
         head: 0,
         turn: 1,
         wall: false,
@@ -1315,6 +1607,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (tick >= own.until) next(state, ctx, fight, body);
         lobOn(state, ctx, fight, body);
+        kegsFall(state, ctx, own, body);
+        kegsBack(state, ctx, own, body);
+        jarsOfTell(state, ctx, own, body);
         act(state, ctx, fight, body);
       });
     },
@@ -1327,6 +1622,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
+      // A roll cut while its keg travels or its burst stands is over here (`rollEnds`).
+      if (rollStands(own, tick)) rollEnds(ctx, kitFor(state, ctx), own, body);
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.blasts = [];
       own.also = [];
@@ -1354,14 +1651,22 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
 
     /** The Bombardier dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
     died(state, ctx, fight, body) {
+      const own = bombardierOwn(fight);
+      // A roll whose keg travels or whose burst stands goes with the body: it is over here (`rollEnds`).
+      if (rollStands(own, state.clock.tick)) rollEnds(ctx, kitFor(state, ctx), own, body);
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /** A hit on the Bombardier's own body goes to its signature's `hit` (beat.ts). */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = bombardierOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { lob: 'Bo1', roll: 'Bo2', ring: 'Bo3', barrel: 'Bo4' });
 }

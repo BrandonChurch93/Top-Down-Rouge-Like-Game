@@ -1,0 +1,23 @@
+{
+ "note": "MADE BY src/world/bodies/big/saddles.mjs from assets-src/<part>/layers.json and part.json. Never edit by hand. `down`: how far the rider layer is laid from the mount key's feet, in L of the picture's own space, above 0 down the screen.",
+ "parts": {
+  "body-la1-fox-plunder-rider": {
+   "rider": "rider",
+   "mount": "move",
+   "ride": [
+    "rider-ride-1",
+    "rider-ride-2"
+   ],
+   "down": {
+    "move-1": 0.0010652591170827758,
+    "move-2": 0.007811900191938741,
+    "move-3": 0.014558541266794707,
+    "move-4": 0.007811900191938741,
+    "move-5": 0.0010652591170827758,
+    "move-6": -0.011362763915546782,
+    "move-7": -0.012072936660268633,
+    "move-8": -0.00958733205374256
+   }
+  }
+ }
+}

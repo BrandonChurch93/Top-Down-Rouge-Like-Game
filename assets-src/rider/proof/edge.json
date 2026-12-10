@@ -1,0 +1,185 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py. The standing pale line of each edge frame as laid (the lead's ruling of Dec 4, 2026, 2:47 PM MT): `palePx` is the sum of the pale band's share over the frame's pixels at the strength that stands, `palePxAtOne` the same of the whole line; `sha256AtOne` is the frame's file as the same run lays it with the whole line (strength 1). tests/world/rider/outline.test.ts holds it to the frames that stand.",
+ "strength": {
+  "name": "edge_ivory_strength",
+  "value": 0,
+  "read": "src/data/settings.json"
+ },
+ "frames": {
+  "assets-src/mount-destrier/edge/horse-gallop-1.png": {
+   "inkedPx": 12791,
+   "palePx": 0.0,
+   "palePxAtOne": 5434.593,
+   "sha256": "7fb436bdbe2bd8a4df389bdc3d9995cc4e9404473ef6ccd39b5d5b8fa5959405",
+   "sha256AtOne": "193c6c3135c705535d47e1b616c737daf03493c91576d8bb947c13cefdbffa21"
+  },
+  "assets-src/mount-destrier/edge/horse-gallop-2.png": {
+   "inkedPx": 13444,
+   "palePx": 0.0,
+   "palePxAtOne": 5665.023,
+   "sha256": "efcdcddc5d1ee937a52291a064a1053820d75c5e3ca8debf304af1ef59de5a22",
+   "sha256AtOne": "4bcb6aac2e80828fc94282c34a74cd3dbfb4f249c6319238487f3915eb826cf5"
+  },
+  "assets-src/mount-destrier/edge/horse-gallop-3.png": {
+   "inkedPx": 13847,
+   "palePx": 0.0,
+   "palePxAtOne": 5665.508,
+   "sha256": "36452b5b060e86d6a9d179a4b3f510a3775ae70663f574365691695a2fccc868",
+   "sha256AtOne": "cc7ec5ba2e8198637425d1e2ae47459afdf08ee27fd80f033034f86f8e1c3e7a"
+  },
+  "assets-src/mount-destrier/edge/horse-gallop-4.png": {
+   "inkedPx": 12047,
+   "palePx": 0.0,
+   "palePxAtOne": 4923.008,
+   "sha256": "e9e08548aac1ddc00de90acd4e797f95badbe3e040b4542e0f8615ec263dd0ea",
+   "sha256AtOne": "a8c57b014e5a38bf2ff740e9b702f36b71e52f8d87f9252f9fa6b5618f20178c"
+  },
+  "assets-src/mount-destrier/edge/horse-gallop-5.png": {
+   "inkedPx": 13021,
+   "palePx": 0.0,
+   "palePxAtOne": 5462.744,
+   "sha256": "9a57194281e390979e0da96d98085d7569a9f0c5fc01d44126e18bce26ca62b9",
+   "sha256AtOne": "3e046879f713c7e47c9b38bbcf89862ef58b83e669fe1f66a1344cdcc2356b46"
+  },
+  "assets-src/mount-destrier/edge/horse-gallop-6.png": {
+   "inkedPx": 12759,
+   "palePx": 0.0,
+   "palePxAtOne": 5473.728,
+   "sha256": "af6cd11806a57e7ac40624834522a626f4d8611fc29c89a6bc37b11fdb6c439b",
+   "sha256AtOne": "dd228b8905868f9c9a1a79d9793c41d4c275ba48544746d7795c64274813c119"
+  },
+  "assets-src/mount-destrier/edge/horse-halt-1.png": {
+   "inkedPx": 16320,
+   "palePx": 0.0,
+   "palePxAtOne": 6775.784,
+   "sha256": "7cc09f34f043f2d9d5ab7d48b2941eafc171280533550e78500a27e1003dff54",
+   "sha256AtOne": "9f9bf9c4aaf000f28eee5da21272e19a4cd6335b2afb1488f71c7eb105127b8d"
+  },
+  "assets-src/mount-destrier/edge/horse-halt-2.png": {
+   "inkedPx": 16097,
+   "palePx": 0.0,
+   "palePxAtOne": 6662.227,
+   "sha256": "efbcde9fa27bc91d1d5c4665f8788399d35de3cb049205fe43a77bd468804305",
+   "sha256AtOne": "5f426eaafa0f81ef9fd9cf83fef0be6afcf69389a1559e6b39e8796365cce9b9"
+  },
+  "assets-src/mount-destrier/edge/horse-rear-1.png": {
+   "inkedPx": 16202,
+   "palePx": 0.0,
+   "palePxAtOne": 6685.734,
+   "sha256": "87ba2c40a6d701c57d532026813576ab23cd6adf6f7467689449ae7bdc90ca92",
+   "sha256AtOne": "1843cf5880635d932e475f62d0bc8724f9fa83e6cd36c24b33170b3cad329405"
+  },
+  "assets-src/mount-destrier/edge/horse-rear-2.png": {
+   "inkedPx": 16400,
+   "palePx": 0.0,
+   "palePxAtOne": 7011.789,
+   "sha256": "286554e80a49e30a6836eeab0f98bf033c582f9c355c35d88ddec287ab177864",
+   "sha256AtOne": "a9dc4a3347b1263630848ad71681f88888754aabdcce4d92b5eebc4c222138cc"
+  },
+  "assets-src/mount-destrier/edge/mane-1.png": {
+   "inkedPx": 3844,
+   "palePx": 0.0,
+   "palePxAtOne": 752.033,
+   "sha256": "1deb38ef002a81fde630f59a287c2c0c3671888eeafe610a2f365989c3e369cf",
+   "sha256AtOne": "49178f7276c95a8931107f2f8e55a857434a4fad5041bd89a72bf94c28f237ee"
+  },
+  "assets-src/mount-destrier/edge/mane-2.png": {
+   "inkedPx": 4444,
+   "palePx": 0.0,
+   "palePxAtOne": 835.248,
+   "sha256": "be57803e0d43eea50b2c8482707de5f1854d9b92f1a1df7578f6b9e06c0dc5b5",
+   "sha256AtOne": "0f093d1a05e2e758f2644267989b7490bdc8d9e62d223e395e4575842548d460"
+  },
+  "assets-src/mount-destrier/edge/mane-3.png": {
+   "inkedPx": 3664,
+   "palePx": 0.0,
+   "palePxAtOne": 745.449,
+   "sha256": "8fac96e31abfbe329de13e36a940c30d6da5f0ea96a2ec201c428a36d88b574c",
+   "sha256AtOne": "e8c008af17c3c6f49e715350e6a94d84c3127538bd571f5a3c0bfbb3ace9a9c9"
+  },
+  "assets-src/mount-destrier/edge/tail-1.png": {
+   "inkedPx": 3778,
+   "palePx": 0.0,
+   "palePxAtOne": 1359.866,
+   "sha256": "346aebe10bfc6644525702ffc1a269b7b3bfac6fbc8556cc9f79f7897af5e75d",
+   "sha256AtOne": "f511a754fe3655f55957412f57c63f307d3ffe8cc7dcd35b36b20a57b28846fe"
+  },
+  "assets-src/mount-destrier/edge/tail-2.png": {
+   "inkedPx": 3868,
+   "palePx": 0.0,
+   "palePxAtOne": 1277.213,
+   "sha256": "f0f573eda2d78cd934d792aa67389d7fecad36e2b964e5b73ecdd3bd75a55bf9",
+   "sha256AtOne": "723df0e3b19e73055b67cb27e3252f12ba261845522de95a0354cb7c99a929c3"
+  },
+  "assets-src/mount-destrier/edge/tail-3.png": {
+   "inkedPx": 4111,
+   "palePx": 0.0,
+   "palePxAtOne": 1542.228,
+   "sha256": "30411230296ed7b6020d173fef90ed680960539393648289e3b5d65ec8a1ccae",
+   "sha256AtOne": "d44086382d3c7f6557af3cab352ed79c67f0dc147e85fa3bdfda48b3eae0b2d7"
+  },
+  "assets-src/rider/edge/cape-1.png": {
+   "inkedPx": 52337,
+   "palePx": 0.0,
+   "palePxAtOne": 24406.104,
+   "sha256": "2fa0afcf7c3ca0e8997f63d529c22ef796b21b16ea4ee68ded5bac1dc6a6c48b",
+   "sha256AtOne": "513c2337e1a2d8cff46ad6826c7e1237cf121653ef5d4b189154d10a9c7fee44"
+  },
+  "assets-src/rider/edge/cape-2.png": {
+   "inkedPx": 50782,
+   "palePx": 0.0,
+   "palePxAtOne": 23992.3,
+   "sha256": "92c8ffbd0bfa6de56e924b64a5388d06b8f09e9d9d6f221bc562f7fd391e521e",
+   "sha256AtOne": "510763b21229ca96a127eea94039bad26d69dd73e558702b401620ecb9da9e68"
+  },
+  "assets-src/rider/edge/cape-3.png": {
+   "inkedPx": 46707,
+   "palePx": 0.0,
+   "palePxAtOne": 21868.363,
+   "sha256": "2dceb1ae56d9fdb678ef30a05154b49612a6f52d94536a4162531ffdc1dedd66",
+   "sha256AtOne": "2ac56b57e8e7d81a1c124e726223bfad6c5acbb64f707a9cc508568e66219178"
+  },
+  "assets-src/rider/edge/cape-hang-1.png": {
+   "inkedPx": 47379,
+   "palePx": 0.0,
+   "palePxAtOne": 13487.367,
+   "sha256": "e1620c58247cedfeb9bfc06d0c3e1cd50ee10d1758c337d6402cb6a65f4dbc9f",
+   "sha256AtOne": "224a5c4dbd7ad961c078abd3b77e6d67d2fb98d95f8e21a1725b29ecca64e229"
+  },
+  "assets-src/rider/edge/cape-hang-2.png": {
+   "inkedPx": 49154,
+   "palePx": 0.0,
+   "palePxAtOne": 14571.728,
+   "sha256": "070584f3e4a206dcefc98576ed906f5108450515bcfd14e74f4d8c29c8ae7f60",
+   "sha256AtOne": "1f058d6ae66085c9e30517b3e6b66c49408694925896ab4ca6d4af91ca52c169"
+  },
+  "assets-src/rider/edge/cape-hang-3.png": {
+   "inkedPx": 40438,
+   "palePx": 0.0,
+   "palePxAtOne": 9632.41,
+   "sha256": "0e06aba316e427084b53ffca5d2363bb1ea27af6e4745f2967d553f30caffc9b",
+   "sha256AtOne": "4088f5a5be7f82c300ed67ae6561814c6949c006d7456735709203d27075aef4"
+  },
+  "assets-src/rider/edge/fall-1.png": {
+   "inkedPx": 176638,
+   "palePx": 0.0,
+   "palePxAtOne": 79837.865,
+   "sha256": "2a73f01bd169bd91e2b68321f03710fae2f832e7adb0ccf1d5ab7b5eacbca40a",
+   "sha256AtOne": "78f7da85bfb4e55faeecfdafe829668993eb0957d7364ed2260c9345c15482dd"
+  },
+  "assets-src/rider/edge/fall-2.png": {
+   "inkedPx": 81446,
+   "palePx": 0.0,
+   "palePxAtOne": 43841.975,
+   "sha256": "4b7e4d98de2b553111a01c6969559b4f7dd0f2c44002bc48930e91d670d22924",
+   "sha256AtOne": "887d66f807c24fa9b9ac1306bf16dee8528fa63ccf0bbec5e60155f5f6af7d6f"
+  },
+  "assets-src/rider/edge/knight.png": {
+   "inkedPx": 94377,
+   "palePx": 0.0,
+   "palePxAtOne": 36775.98,
+   "sha256": "a90b41318f223034ee82d6d279a06fed6e8930cb4611565ea392dd08359bf7ff",
+   "sha256AtOne": "b407792e5aaa50c6b06caa1334fe574d952b1aaaa56260c88ea67487a077adf6"
+  }
+ }
+}

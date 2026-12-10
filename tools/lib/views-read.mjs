@@ -17,6 +17,12 @@ export const CLIP = 'clip';
 export const kindOf = (name) => (name === CLIP ? 'clip' : 'still');
 
 /**
+ * The words a still of a ride may ask of its list (`scroll`): turned to its end as a player's wheel turns it
+ * (tools/lib/game-page.mjs, turnToEnd; the lead's row for T53, Dec 6, 2026, 8:51 AM MT).
+ */
+export const SCROLLS = ['end'];
+
+/**
  * How near a replay's own view (RunStart.view, the camera's rectangle) must lie to a window's shape to be
  * that window's, as a share of the window's width over its height.
  * PICK (kit/07-QUALITY-BAR.md l.97 names a view's window and replay and not how the two are held together;
@@ -45,12 +51,36 @@ export function viewsOf(views, where) {
 const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 
 /**
+ * The routes a clip may ride through the menus into a level: names of the play proof's routes
+ * (tools/playproof.mjs, SEAM.routes; held to them by tests/capture/clip-route.test.ts).
+ * PICK (kit/07-QUALITY-BAR.md's table asks of the menus "from Main through the World map and the Land view
+ * into a level", and names no way to make it): the returning route, the one that passes those screens.
+ */
+export const CLIP_ROUTES = ['returning'];
+
+/**
+ * The second of its level that a clip of a route first shows: the level's first, since the route enters the
+ * level at its first step (tools/views.mjs, routeSource).
+ * PICK (kit/07-QUALITY-BAR.md l.97: "The Builder sets the seed, the level, the second and the window of every
+ * view"; its table gives the menus' clip no level and no second, and the gate's reader, tools/lib/gate2.mjs
+ * viewStands, holds a view with a seed and no level or second as set in part, a fault at every gate): a clip
+ * of a route names the level its route enters and this second of it. To undo: take `level` and `second` out
+ * of the route's branch of viewLacks and out of the set (tools/judged.mjs, viewsSet).
+ */
+export const ROUTE_LEVEL_SECOND = 0;
+
+/**
  * What a view lacks before a file can be written of it: a list of words, empty when it is whole.
  * A view of a run needs its window, seed, level and second; a clip its length and its replay as well.
  * PICK (kit/07-QUALITY-BAR.md l.97 gives a view a seed, a level, a second and a window; its table, l.99 on,
  * holds views that are no moment of a run: "wide screen: Main", "iPad: the Stable with a mount shown"): a
  * view may name a `screen` (a folder of src/ui/layouts/) and a `moment` of it in the place of seed, level
- * and second; it is then opened as the walk opens it. A clip is always of a run.
+ * and second; it is then opened as the walk opens it. A clip is of a run, or of a `route` (CLIP_ROUTES): the
+ * built page pressed on through the menus into a level, which needs its window, its route, its seed (of the
+ * run the route begins), its length, the level its route enters and the second of that level it first shows
+ * (ROUTE_LEVEL_SECOND), and names no replay of its own.
+ * A clip of a route may name a `ride`: the path of a replay by whose tape its level is ridden (tools/views.mjs,
+ * routeSource); with none, nothing is steered in the level.
  * @param {{ name: string, kind: string, view: object | null }} entry
  * @param {string[]} windows the names of the config's windows
  */
@@ -60,10 +90,36 @@ export function viewLacks(entry, windows) {
   const lacks = [];
   if (typeof view.window !== 'string') lacks.push('window');
   else if (!windows.includes(view.window)) lacks.push(`a window of the config (it names "${view.window}"; the windows are ${windows.join(', ')})`);
+  // A list turned (`scroll`) and a place some calls of the loop after the ride's end (`afterEnd`) are of a still
+  // of a ride, and never both: a view that asks either otherwise is not whole.
+  const ofARide = kind === 'still' && typeof view.screen !== 'string';
+  const notOfARide = kind === 'clip' ? 'a clip is the ride as it runs' : 'a screen opened at a fixed moment is laid as its file stands';
+  if (view.scroll !== undefined) {
+    if (!ofARide) lacks.push(`no scroll (a list turned is of a still of a ride: ${notOfARide})`);
+    else if (!SCROLLS.includes(view.scroll)) lacks.push(`a word of scroll (it names "${String(view.scroll)}"; the words are ${SCROLLS.join(', ')})`);
+  }
+  if (view.afterEnd !== undefined) {
+    if (!ofARide) lacks.push(`no afterEnd (calls after the end are of a still of a ride: ${notOfARide})`);
+    else if (!Number.isInteger(view.afterEnd) || view.afterEnd < 0) lacks.push('afterEnd as a whole number of calls, none or more');
+    else if (view.scroll !== undefined) lacks.push('afterEnd or scroll, not both (in the death moment no list stands to be turned)');
+  }
   if (kind === 'still' && typeof view.screen === 'string') {
     if (view.moment !== undefined && typeof view.moment !== 'string') lacks.push('moment as a word');
     return lacks;
   }
+  if (view.route !== undefined) {
+    if (kind !== 'clip') { lacks.push('no route (a route through the menus is of a clip)'); return lacks; }
+    if (!CLIP_ROUTES.includes(view.route)) lacks.push(`a route of the list (it names "${String(view.route)}"; the routes are ${CLIP_ROUTES.join(', ')})`);
+    if (!Number.isInteger(view.seed)) lacks.push('seed');
+    if (typeof view.level !== 'string') lacks.push('level');
+    if (!isNumber(view.second)) lacks.push('second');
+    else if (view.second !== ROUTE_LEVEL_SECOND) lacks.push(`second ${ROUTE_LEVEL_SECOND} (a clip of a route shows the level it enters from that level's first step; it names ${view.second})`);
+    if (!isNumber(view.lengthSeconds) || !(view.lengthSeconds > 0)) lacks.push('lengthSeconds');
+    if (view.replay !== undefined && view.replay !== null) lacks.push('no replay (a clip of a route begins at the route\'s first screen and enters the level the app opens)');
+    if (view.ride !== undefined && view.ride !== null && typeof view.ride !== 'string') lacks.push('ride as the path of a replay (the ride its level is ridden by), or none');
+    return lacks;
+  }
+  if (view.ride !== undefined && view.ride !== null) lacks.push('no ride (a ride steers the level of a clip of a route; a view of a replay is its replay as it runs)');
   if (!Number.isInteger(view.seed)) lacks.push('seed');
   if (typeof view.level !== 'string') lacks.push('level');
   if (!isNumber(view.second) || view.second < 0) lacks.push('second');

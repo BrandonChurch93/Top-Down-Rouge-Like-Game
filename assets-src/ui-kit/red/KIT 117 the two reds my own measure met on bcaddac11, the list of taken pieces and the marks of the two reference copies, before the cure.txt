@@ -1,0 +1,49 @@
+KIT 117, written 4:59 AM MT by the clock, Dec 8, 2026: the measure ALONE on bcaddac11c80d7799a9e786795d3dc6d064b3654, 4:31 to 4:58 AM MT. Two reds, both mine, neither run before the cure was committed.
+
+(1) npx vitest run tests/world/kit: 1 failed, 44 passed (45 files); 1 failed, 326 passed, 16 expected fail (343 tests); 660 s.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came
+AssertionError: expected [ 'art.defeat.knight', …(53) ] to deeply equal [ 'art.defeat.knight', …(48) ]
+
+- Expected
++ Received
+
+@@ -21,10 +21,15 @@
+    "icon.guide_arrow",
+    "icon.guide_arrow.elite",
+    "icon.quit",
+    "icon.restart",
+    "icon.resume",
++   "icon.status.bleed",
++   "icon.status.burn",
++   "icon.status.chill",
++   "icon.status.rot",
++   "icon.status.shock",
+    "icon.step_right",
+    "light.ray.not_approved",
+    "picture.mount_aurochs",
+    "picture.mount_destrier",
+    "picture.mount_giant_boar",
+
+ ❯ tests/world/kit/ui_kit.test.ts:578:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 44 passed (45)
+      Tests  1 failed | 326 passed | 16 expected fail (343)
+   Start at  11:46:49
+   Duration  659.96s (tests 77%, import 23%)
+
+exit 1
+
+(2) npm run -s marks: exit 1.
+marks: FAULT assets-src/fx-status/original/st1_marks_bare.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.785) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/fx-status/original/st2_marks_badge.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.786) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/ui-kit/original/picked/st1_marks_bare.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.785) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAULT assets-src/ui-kit/original/picked/st2_marks_badge.png: the file says gpt-image-2.6-flare, its row (ASSETS.md l.786) names no model: write `gpt-image-2.6-flare` in its cell Tool and model
+marks: FAIL  1161 pictures read of this tree (1136 named by a row of ASSETS.md, 25 with no row); 1 typeface named by a row; 1 licence text beside a font held by sha256; 979 with a block, 182 with none, 0 not read; the refused model: `seedream_5` (ByteDance (BytePlus Pte. Ltd.)); 390 files under public/assets/, 0 pictures that ship from elsewhere, 390 traced to marked originals or to code; 4 faults; record: out/work/marks/marks.json
+
+THE CAUSES. (1) tests/world/kit/ui_kit.test.ts holds the list of every piece made from a kept take, and the five were not on it. (2) My two rows of ASSETS.md named the effects painter's files in code marks in their first cell, so the judge took my rows for the rows of his files as well; and no word in code marks of their cell Tool and model was the model as the file says it.

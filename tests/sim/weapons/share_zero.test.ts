@@ -9,14 +9,14 @@ import { settingNumber } from '../../../src/data/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { addChill, freeze } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { still, weaponFixture } from './helper';
+import { forward, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 const NONE = 0;
 const whole = (e: Enemy) => Object.values(e.status).every((v) => typeof v !== 'number' || Number.isFinite(v)) && Number.isFinite(e.slowMult) && Number.isFinite(e.stunUntil);
 /** A weapon that reaches nothing in these tests: the bodies stand behind the knight. */
 const quiet = () => weaponFixture('frost_horn', 1);
-const behind = (fx: WeaponFixture, form: Enemy['form'] = 'regular') => still(fx, -fx.state.rider.facing * Math.min(fx.state.view.w, fx.state.view.h) / 2, 0, form);
+const behind = (fx: WeaponFixture, form: Enemy['form'] = 'regular') => still(fx, -forward(fx).x * Math.min(fx.state.view.w, fx.state.view.h) / 2, 0, form);
 /** One tick of the weapons' step 7, as the loop runs it; the statuses the tick told laid on the body. */
 function tick(fx: WeaponFixture, e: Enemy): string[] {
   weapons.fire(fx.state, fx.ctx);

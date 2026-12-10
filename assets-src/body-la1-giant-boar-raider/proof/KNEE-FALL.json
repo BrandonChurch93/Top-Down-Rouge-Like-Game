@@ -1,0 +1,52 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider killed in its opening, the fall key by key from death-1 and from death-2, laid by script at the size of the upright phone, main 17fae168 - 2802x1056.jpg",
+ "bytes": 674208,
+ "sha256": "4c1b2b29a84b4ab2ce153fb03845c86ae3b9748daf8d581aca837b0b03fe266c",
+ "madeFrom": "main 17fae168",
+ "window": "upright phone",
+ "pxAL": 96.4417,
+ "pxALReadFrom": "AT-PLAY-pjam-pdeath.json",
+ "laidBy": "src/world/bodies/big/dev/knee-fall-sheet.py: by script from keys/ and edge/, not by the game's painter",
+ "opening": "open-1",
+ "named": "death-2",
+ "paintHeightPx": {
+  "open-1": 441,
+  "death-1": 499,
+  "death-2": 463,
+  "death-3": 277
+ },
+ "shareOfTheOpening": {
+  "open-1": 1.0,
+  "death-1": 1.13,
+  "death-2": 1.05,
+  "death-3": 0.63
+ },
+ "rows": [
+  {
+   "row": "NO KEY NAMED: the fall from its first key",
+   "cells": [
+    "open-1",
+    "open-1",
+    "death-1",
+    "death-2",
+    "death-3"
+   ]
+  },
+  {
+   "row": "THE KEY death-2 NAMED: it stands through the shares before it and its own",
+   "cells": [
+    "open-1",
+    "open-1",
+    "death-2",
+    "death-2",
+    "death-3"
+   ]
+  }
+ ],
+ "keysSha256": {
+  "open-1": "841ab1ac71e80a0a81eaac09a4853bb3c01c31eddbc5d0e45e5b46b4f9be2905",
+  "death-1": "66b0a479ed9f7e4b5d775dcf20d79ad059bd6b1190203c07020c99301d93da7a",
+  "death-2": "1c4db845ce710a5c923ed81c8bdf0ed000de18dbe727a0161eb3f55fd848bcc7",
+  "death-3": "511ab0578ded191c68ac6ce3017577e9c3580a0a51af386095909015169970bc"
+ }
+}

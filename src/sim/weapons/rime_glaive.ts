@@ -9,8 +9,8 @@ import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
-  addChill, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
-  ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps,
+  addChill, aimable, animScale, beat, byNearThenOld, cycle, wayForward, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
+  ownNumber, periodS, row, rowFlag, shotStop, show, strikeProps, wallStop,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -28,6 +28,13 @@ interface Glaive {
   share: number; extra: boolean; shot: number;
   /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
   born: number; n: number;
+  /**
+   * The place its way last turned: the knight's place at the throw until it turns back, then the place of the
+   * turn. The near end of the word its shape says (src/sim/contract/types.ts, WeaponShape.sinceTurn: "the
+   * length of the straight way from the place it last turned (the place it was released, where it has never
+   * turned) to its place on this tick").
+   */
+  tx: number; ty: number;
 }
 
 /** Throw the glaives of one attack. */
@@ -40,8 +47,9 @@ function loose(f: Fire, glaives: Glaive[]): void {
   const way = (t: { pos: Vec }): Vec => {
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
     const len = hypot(aim.x, aim.y);
-    // A foe on the knight himself: the glaive leaves on the facing.
-    return len === 0 ? { x: f.state.rider.facing, y: 0 } : { x: aim.x / len, y: aim.y / len };
+    // A foe on the knight himself: the glaive leaves on the facing, the direction last ridden (frame.ts,
+    // wayForward; game-plan/GAME-PLAN-systems.md l.92).
+    return len === 0 ? { ...wayForward(f.state) } : { x: aim.x / len, y: aim.y / len };
   };
   const first = way(targets[0]!);
   for (let i = 0; i < count; i++) {
@@ -57,6 +65,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
       radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
       born: f.now, n: nameOf(f),
+      tx: at.x, ty: at.y,
     });
   }
 }
@@ -119,6 +128,18 @@ function tick(f: Fire): void {
         stopped = true;
         home = false;
       }
+      // A MAP'S WALL TURNS THE GLAIVE BACK (frame.ts, wallStop: the lead's ruling of Dec 6, 2026, 9:58 AM MT,
+      // the plan silent, "the glaive turns back at it"): on its way out the glaive's middle comes to the
+      // wall's face and no farther; what is left of its throw is let go, and the turn below sends it home on
+      // this tick with the stretch it did not fly. What stood before the face is hit on each leg (l.527). The
+      // way back homes on the knight, who stands inside the walls, and so meets no face.
+      const wall = !stopped && !g.back && leg > 0 ? wallStop(f, from.x, from.y, g.x, g.y) : null;
+      if (wall) {
+        go += leg - hypot(wall.x - from.x, wall.y - from.y);
+        g.x = wall.x;
+        g.y = wall.y;
+        g.left = 0;
+      }
       const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, g.x, g.y, g.radius);
       // A prop in the glaive's path breaks (frame.ts, strikeProps).
       strikeProps(f, reaches);
@@ -139,6 +160,20 @@ function tick(f: Fire): void {
         // The turn: the back leg has its own list (l.527, "once per leg").
         g.back = true;
         g.taken = [];
+        // WHAT A TURN IS FOR A GLAIVE (the lead's pick of Dec 7, 2026, 8:42 AM MT; BALANCE-weapons.md l.527
+        // names the way out and back and no trace): "the turn is the far end alone, where the back leg begins,
+        // and a face where the glaive turns back if the file has one; the small bends of the back leg toward a
+        // riding knight are NOT turns", since a word set to nought at every bend would take the trace away on
+        // the whole way back. Here the glaive stands on its far end, or on the wall's face (above): the place
+        // of its turn. To undo: write the place in the back leg's bend above, at every tick its way moves.
+        // PICK (the lead's line has "nought on the tick of the release and of the turn"; the contract's own
+        // sentence has the length of the straight way from the place of the turn, nought where it STANDS on
+        // it): a glaive flies on within the tick of its throw and of its turn, so on those ticks its shape
+        // says the piece flown since (one step from the hand; under one step from the turn, nought where the
+        // throw ran out with the step), as a Rune Stone at an edge does (rune_stones.ts). To undo: say nought
+        // at `show` below on the tick `born` and on the tick this line runs.
+        g.tx = g.x;
+        g.ty = g.y;
       }
     }
     // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
@@ -146,7 +181,7 @@ function tick(f: Fire): void {
     if (home) beat(f, 'catch', at);
     else if (stopped) ended.push(g);
     else {
-      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true });
+      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true, sinceTurn: hypot(g.x - g.tx, g.y - g.ty) });
       live.push(g);
     }
   }
@@ -157,4 +192,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const rimeGlaive: WeaponDef = { id: 'rime_glaive', key: 'glaive', prefix: 'w', tick };
+export const rimeGlaive: WeaponDef = {
+  id: 'rime_glaive', key: 'glaive', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'more.quiverHitShare'],
+};

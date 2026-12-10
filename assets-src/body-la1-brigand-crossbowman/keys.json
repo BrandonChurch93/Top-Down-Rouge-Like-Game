@@ -1,0 +1,104 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-4; it sets the sheet's scale and is not a key. `anchor`: the column a key is set on: `weight`, the middle of its paint's weight (see cut-keys.py, point 4). `quarrel`: where the crimson quarrel lies on the bow (`on`), where the bow is empty (`off`), and the keys whose quarrel the take cut off at the sheet's edge and quarrel.py puts back from the approved figure (`putBack`).",
+  "reference": {
+    "key": "EN1-4",
+    "heightPx": 405
+  },
+  "canvas": {
+    "width": 768,
+    "height": 640,
+    "footX": 384,
+    "footY": 600
+  },
+  "anchor": "weight",
+  "sheets": {
+    "t1_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t1_idlehit.png": [
+      "cal",
+      "idle-1",
+      "idle-2",
+      "hit-1",
+      "hit-2"
+    ],
+    "t1_arrival.png": [
+      "cal",
+      "arrival-1",
+      "arrival-2",
+      "arrival-3"
+    ],
+    "t1_windup.png": [
+      "cal",
+      "windup-1",
+      "windup-2",
+      "windup-3"
+    ],
+    "t1_strike.png": [
+      "cal",
+      "strike-1",
+      "strike-2",
+      "strike-3"
+    ],
+    "t1_recovery.png": [
+      "cal",
+      "recovery-1",
+      "recovery-2",
+      "recovery-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  },
+  "quarrel": {
+    "on": [
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4",
+      "idle-1",
+      "idle-2",
+      "hit-1",
+      "hit-2",
+      "arrival-1",
+      "arrival-2",
+      "arrival-3",
+      "windup-1",
+      "windup-2",
+      "windup-3",
+      "recovery-3",
+      "death-1"
+    ],
+    "off": [
+      "strike-1",
+      "strike-2",
+      "strike-3",
+      "recovery-1",
+      "recovery-2",
+      "death-2",
+      "death-3"
+    ],
+    "putBack": [
+      "hit-2",
+      "arrival-3",
+      "recovery-3"
+    ]
+  },
+  "dangerCue": {
+    "note": "THE DANGER'S CUE OF THIS BODY, read by derive.py (the lead's ruling of Dec 4, 2026, 9:45 PM MT: the inner strip of the dark edge is not laid over the crimson of a danger's cue on a body; the outer strip always stands, so the silhouette stays closed; switched on by a named entry in that body's own data, this body alone). `innerStripOff`: true switches it on; with the entry gone or false the bake is as it was. `cue`: what the cue is. `boxes`: the file that holds the cue's box on each key, written by quarrel.py. `red`: the cue's crimson, inside its box, is the plan's own danger colour (research/round6/tools/danger_check.py, its window) and, beside it, the key's paint that is red by the count of the proof sheets (edge-sheet.py: its red `atLeast` this, and this much `overGreenAndBlue`); MEASURED Dec 4, 2026: the plan's window alone left 23 to 96 of a key's 182 to 261 red pixels under the inner strip (the quarrel's paler and pinker reds lie outside it).",
+    "innerStripOff": true,
+    "cue": "quarrel",
+    "boxes": "keys/quarrel.json",
+    "red": {
+      "atLeast": 160,
+      "overGreenAndBlue": 70
+    }
+  }
+}

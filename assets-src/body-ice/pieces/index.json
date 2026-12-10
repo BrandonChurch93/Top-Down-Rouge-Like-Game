@@ -1,0 +1,82 @@
+{
+ "cluster-1": {
+  "file": "pieces/cluster-1.png",
+  "box": [
+   36,
+   173,
+   270,
+   381
+  ],
+  "sha256": "5b4207a9088775dd17bccb6c5340a35fe0f16552edd14c5d3a2ba1eecc380fec"
+ },
+ "cluster-2": {
+  "file": "pieces/cluster-2.png",
+  "box": [
+   348,
+   240,
+   235,
+   314
+  ],
+  "sha256": "66670c0aee2f276ed3bb8b513c52172d91260e6448d3a2d2f3f5f645b83c739e"
+ },
+ "cluster-3": {
+  "file": "pieces/cluster-3.png",
+  "box": [
+   614,
+   343,
+   230,
+   211
+  ],
+  "sha256": "cf14846b24ac948a64a6b0ff5aa41cb843d1ff41efdc46a7820d40182ef2ad06"
+ },
+ "row": {
+  "file": "pieces/row.png",
+  "box": [
+   1200,
+   379,
+   227,
+   174
+  ],
+  "sha256": "bd6cd6ec449ef7dc6859c909d60db24d8dee326c1d7ca156b86fa02e2486d4b5"
+ },
+ "pane-1": {
+  "file": "pieces/pane-1.png",
+  "box": [
+   1465,
+   261,
+   116,
+   293
+  ],
+  "sha256": "f2cfc46ec6fe7b8aa227c362da84d087ac6f17dfec9090814fcdd1e3b58693e9"
+ },
+ "pane-2": {
+  "file": "pieces/pane-2.png",
+  "box": [
+   1608,
+   327,
+   91,
+   226
+  ],
+  "sha256": "4dd04bc443367024401155f423872c99ce664e56a364fa3e84581ea7044270b2"
+ },
+ "heap": {
+  "file": "pieces/heap.png",
+  "box": [
+   1733,
+   450,
+   229,
+   101
+  ],
+  "sha256": "4abd60c031a7b9b8850e2238f1de082d097ea9fbfc8d75d05902e27265ea78ad"
+ },
+ "chunk": {
+  "file": "pieces/chunk.png",
+  "box": [
+   2006,
+   456,
+   129,
+   95
+  ],
+  "sha256": "f42cdbf18938607e71c1f0b6a74884624550f90e82032ae2ff5f90ad72805ac8"
+ }
+}

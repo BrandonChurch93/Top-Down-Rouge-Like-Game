@@ -8,9 +8,9 @@
   "rows": {
     "button.disabled": {
       "file": "kit/button.disabled.png",
-      "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+      "sha256": "03a018d238b8abb62c8f05a26a9da74ffe4cd8f4454fdae6fef030c6611a7130",
       "size": [
-        2083,
+        2048,
         210
       ],
       "caps": [
@@ -18,26 +18,26 @@
         44
       ],
       "row": 105,
-      "pixels": 1995,
+      "pixels": 1960,
       "least": 7.769114569339095,
       "middle": 8.092470761967277,
       "most": 8.42297364288683
     },
     "button.disabled.run970": {
       "file": "kit/button.disabled.run970.webp",
-      "sha256": "4dc9156c69622ebbb3b0e86d80437d15b38d63206530d33565a09a6b3b8c76af",
+      "sha256": "7b342860c06f4ff454d6fa141b81b8f19bd3ec17038b1d24860519783a8a82c3",
       "size": [
-        2080,
-        214
+        1724,
+        180
       ],
       "caps": [
-        178,
-        178
+        150,
+        150
       ],
-      "row": 107,
-      "pixels": 1724,
+      "row": 90,
+      "pixels": 1424,
       "least": 7.233872690597963,
-      "middle": 7.826099577894142,
+      "middle": 7.8325504512738515,
       "most": 8.200574218668699
     }
   },

@@ -1,0 +1,489 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "grip.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-battlement-gargoyle/keys/call-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-recovery-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-recovery-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-recovery-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/call-tell-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/call-tell-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/call-tell-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t10_call.png",
+   "sha256": "f121488db388562167ee2af1b4e98b38dce6d38ff12264fd51305849e407f715"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/crash-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/crash-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/crash-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/crash-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/crash-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/crash-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/crash-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/crash-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/crash-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/crash-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/crash-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/crash-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t13_crash.png",
+   "sha256": "d3f24e24aa0d374059fb277e6d803d5deccd78b2962a597a626515a698b5c23b"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/death-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/death-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/death-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/death-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/death-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/death-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/death-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/death-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/death-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/death-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/death-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/death-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t8_death.png",
+   "sha256": "6d9e204550f949b0fb828d05d71afb5234f6f674483d6573c2884f477a8943d2"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/drop-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/drop-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/drop-recovery-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/drop-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/drop-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/drop-recovery-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/drop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/drop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/drop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/drop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/drop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/drop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/entry-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/entry-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/entry-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/entry-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/entry-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/entry-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/flinch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/flinch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/flinch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/flinch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/flinch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/flinch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/flinch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/flinch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/flinch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t7_open.png",
+   "sha256": "b66449a92b4012be5695e0ca4e2ea64f055062915ff659708ca10ac2bc1ea612"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/move-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/move-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/move-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/move-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/move-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/move-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/move-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/move-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/move-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/move-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/move-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/move-4.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png",
+   "sha256": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/open-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/open-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/open-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/open-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/open-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/open-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t12_drop.png",
+   "sha256": "7154beede418a1d34aa75880d7522fe55bcef645b2629af3d80493b4c48b14c4"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/perch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/perch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/perch-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/perch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/perch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/perch-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/perch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/perch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/perch-3.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t11_ground.png",
+   "sha256": "fdafafe36b37acf0e4a057ac1d172a7386226157d7fb72796ddd92d485e6c9e3"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/rest-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/rest-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/rest-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/rest-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/rest-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/rest-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t6_rest.png",
+   "sha256": "109b629b6934fdba0095f8cc7af5969a0aad931b7cda071d523103942a3e4aca"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/swoop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/swoop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/swoop-strike-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/swoop-strike-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/swoop-strike-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/swoop-strike-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/swoop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/swoop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/swoop-tell-1.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/keys/swoop-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/swoop-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/swoop-tell-2.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t9_swoop.png",
+   "sha256": "fb241c1067edfc1716ff4ebe93145c4ba3c528e21388e3ad82160754d344f560"
+  },
+  "assets-src/body-la1-battlement-gargoyle/block/laid.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t4_block.png",
+   "sha256": "d215eb9817b9f69ad7b1febda21253616aaf2e920a0ed5fb5f1bc6c5cb313629"
+  },
+  "assets-src/body-la1-battlement-gargoyle/edge/block.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t4_block.png",
+   "sha256": "d215eb9817b9f69ad7b1febda21253616aaf2e920a0ed5fb5f1bc6c5cb313629"
+  },
+  "assets-src/body-la1-battlement-gargoyle/flash/block.png": {
+   "original": "assets-src/body-la1-battlement-gargoyle/original/t4_block.png",
+   "sha256": "d215eb9817b9f69ad7b1febda21253616aaf2e920a0ed5fb5f1bc6c5cb313629"
+  }
+ }
+}

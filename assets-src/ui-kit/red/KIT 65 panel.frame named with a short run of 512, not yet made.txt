@@ -1,0 +1,11 @@
+RED, written 8:18:51 AM MT, Dec 6, 2026, before the cure, on d199edbc1d792e9c55695f7cfdbedddd9a33f545 with kit/panel.frame.webp: 512 added to SHORT of pipeline/art/ui_kit.trim.mjs and nothing made: npx vitest run tests/world/kit/ui_kit.short.test.ts
+     ✓ are named, each a picture of the base with two ends and a run, its run a whole number of px; the two the ruling leaves whole are not among them 5ms
+     × the plan and the index hold each with its ends as the trim lays them and the run between them at no more px than named, across and of a frame down 11ms
+     × each ships at its two ends and its short run: the row gives that size and its cuts in the made file's px, says how many px its run holds, and its ends are the px they were where no window draws them smaller 53ms
+     ✓ each loads fewer bytes than it did whole, and the sum of what they give back is said 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: kit/panel.frame.webp: the plan says its run: expected undefined to be 512 // Object.is equality
+AssertionError: panel.frame: its run across: expected 1144 to be less than or equal to 512
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Duration  5.46s (import 98%, tests 1%)

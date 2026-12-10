@@ -1,0 +1,394 @@
+// The campaign of the expected rider, `node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE]`
+// (game-plan/BALANCE.md l.39: "The expected rider is not guessed: the model plays the 80 levels in order and,
+// before every attempt, spends 75% of all gold earned so far on upgrades. Its ranks are whatever that gold
+// buys"). The levels of a land are ridden in order through the loop of the rules by the rider of
+// bots/policy.ts; before every attempt the gold banked so far buys his ranks in the model's buy order
+// (bots/riders.ts: campaign, expectedRanks, ownsRevive). The table says, a level a line: the gold he comes with,
+// the ranks it buys, how the first attempt went beside the model's rate and the plan's line, and what he held
+// when each fight began.
+//
+// It rides every level of the data, also one the model prints no cell for (levels 2 to 4 and 6 to 9 of a land:
+// bots/run.mjs refuses those, its table reads a cell): it reads the plan's target row of the clear rate and the
+// model's campaign row, which every level has. No lever is named here and no number of the plan moves by it.
+// No clock of the machine is read here; the command reads the wall time outside.
+import { levelId } from '../src/sim/contract/index';
+import type { LevelId, RunStart, SimData, State, ViewSize } from '../src/sim/contract/index';
+import { barViewOf } from './bar-view';
+import type { Teller } from './bar-view';
+import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
+import type { CommandIo, HudStrip, SimApi } from './command';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readCardScore, readModelCampaign, readModelSeeds, readRecipes } from './plan';
+import type { CampaignRule, CardScore, Cited, LevelFacts, ModelCampaign, TargetRow } from './plan';
+import { readTargetsMore } from './bands';
+import { playRun } from './play';
+import type { SimLike } from './play';
+import { RIDES_WITH, makeMind } from './policy';
+import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
+import type { Campaign, CampaignRide } from './riders';
+import { median, rateInterval, readLr93 } from './stats';
+import { harmNotes, show } from './table';
+
+/** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
+export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
+export const CAMPAIGN_RECORD = `${CAMPAIGN_FOLDER}/campaign.json`;
+export const CAMPAIGN_USAGE = 'Usage: node bots/campaign.mjs [--land N] [--to LA1.4] [--seeds N] [--jobs N] [--out FILE] [--keep YYYY-MM-DD]';
+/** The folder of the records that are kept in the repo (the lead's ruling of Dec 7, 2026, 1:23 AM MT): records, not fixtures; no test and no code reads one. */
+export const KEPT_FOLDER = 'bots/records';
+/** How many letters of a hash a name or a head prints (git's own short form of a commit in this repo's tables). */
+const SHORT = 8;
+/**
+ * The name of a campaign's record kept in the repo: the land, the first letters of the data set (as many as
+ * the tables' heads print of a commit) and the day, which is a word of the command and is never read from the
+ * machine.
+ */
+export function keptRecordOf(land: number, dataHash: string, day: string): string {
+  return `${KEPT_FOLDER}/campaign-la${land}-${dataHash.slice(0, SHORT)}-${day}.json`;
+}
+
+/** One attempt asked of a command that plays a share of its rides (the command starts such commands itself). */
+export interface AttemptAsk {
+  level: LevelId;
+  attempt: number;
+  banked: number;
+  rodeBefore: boolean;
+}
+
+export interface CampaignArgs {
+  /** The land ridden; null for the first land of the data. */
+  land: number | null;
+  /** The last level ridden; null for every level of the land. */
+  to: LevelId | null;
+  /** The rides of an attempt. */
+  seeds: number;
+  out: string | null;
+  jobs: number | null;
+  /** `--keep YYYY-MM-DD`: the record is written under bots/records/ as well, by the name of keptRecordOf with this day; null: under out/ alone. */
+  keep: string | null;
+  /** `--play LEVEL --attempt K --banked G [--rode-before] --part I/N`: one share of one attempt, to a file. */
+  play: AttemptAsk | null;
+  part: { index: number; of: number } | null;
+}
+
+export function parseCampaignArgs(argv: readonly string[]): CampaignArgs {
+  // PICK (the plan names no count of seeds for a ride of the riders; the model's campaign rides 40 an attempt,
+  // balance_model.py, `def campaign`): an attempt rides the gate's count (bots/command.ts, GATE_SEEDS) unless
+  // --seeds names another; the table's head says the count. To undo: the default here.
+  const args: CampaignArgs = { land: null, to: null, seeds: GATE_SEEDS, out: null, jobs: null, keep: null, play: null, part: null };
+  let attempt: number | null = null;
+  let banked: number | null = null;
+  let rodeBefore = false;
+  let level: LevelId | null = null;
+  for (let i = 0; i < argv.length; i++) {
+    const word = argv[i]!;
+    const value = () => {
+      const v = argv[++i];
+      if (v === undefined) throw new Error(`${word} needs a value. ${CAMPAIGN_USAGE}`);
+      return v;
+    };
+    const whole = (from: number) => {
+      const v = value();
+      if (!/^\d+$/.test(v) || Number(v) < from) throw new Error(`${word} takes a whole number from ${from}, not "${v}". ${CAMPAIGN_USAGE}`);
+      return Number(v);
+    };
+    const levelWord = () => {
+      const v = value();
+      if (!/^LA\d+\.\d+$/.test(v)) throw new Error(`${word} takes a level id such as LA1.4, not "${v}". ${CAMPAIGN_USAGE}`);
+      return v as LevelId;
+    };
+    if (word === '--land') args.land = whole(1);
+    else if (word === '--to') args.to = levelWord();
+    else if (word === '--seeds') args.seeds = whole(1);
+    else if (word === '--jobs') args.jobs = whole(1);
+    else if (word === '--out') args.out = value();
+    else if (word === '--keep') {
+      const v = value();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--keep takes a day such as 2026-12-07, not "${v}". ${CAMPAIGN_USAGE}`);
+      args.keep = v;
+    }
+    else if (word === '--play') level = levelWord();
+    else if (word === '--attempt') attempt = whole(0);
+    else if (word === '--banked') {
+      const v = value();
+      banked = Number(v);
+      if (!Number.isFinite(banked) || banked < 0) throw new Error(`--banked takes a sum of gold, not "${v}". ${CAMPAIGN_USAGE}`);
+    } else if (word === '--rode-before') rodeBefore = true;
+    else if (word === '--part') {
+      const m = /^(\d+)\/(\d+)$/.exec(value());
+      if (!m || Number(m[1]) >= Number(m[2])) throw new Error(`--part takes a share such as 0/4. ${CAMPAIGN_USAGE}`);
+      args.part = { index: Number(m[1]), of: Number(m[2]) };
+    } else throw new Error(`"${word}" is no word of this command. ${CAMPAIGN_USAGE}`);
+  }
+  if (level !== null) {
+    if (attempt === null || banked === null || args.part === null) throw new Error(`--play goes with --attempt, --banked and --part. ${CAMPAIGN_USAGE}`);
+    args.play = { level, attempt, banked, rodeBefore };
+  } else if (attempt !== null || banked !== null || rodeBefore || args.part !== null) throw new Error(`--attempt, --banked, --rode-before and --part go with --play. ${CAMPAIGN_USAGE}`);
+  return args;
+}
+
+/** What the campaign reads once: the data, the plan's files and the app's view. */
+export interface CampaignSetup {
+  args: CampaignArgs;
+  data: SimData;
+  land: number;
+  levels: LevelId[];
+  score: CardScore;
+  recipes: Record<string, string>;
+  order: Cited<string[]>;
+  rule: Cited<CampaignRule>;
+  /** The first seed of the model's cells: the first seed of the first attempt. */
+  seedsFrom: number;
+  sim: SimApi;
+  io: CommandIo;
+  strip: HudStrip;
+  buildCommit: string;
+}
+
+export function campaignSetup(args: CampaignArgs, sim: SimApi, io: CommandIo, buildCommit: string, strip: HudStrip): CampaignSetup {
+  if (!sim.createSim) throw new Error('src/sim/index.ts has no createSim: the loop is not in this tree');
+  const data = sim.buildData();
+  const lands = data.tables.levels;
+  const landRow = args.land === null ? lands[0] : lands.find((l) => l.number === args.land);
+  if (!landRow) throw new Error(`The data holds no land ${args.land}: it holds ${lands.map((l) => l.number).join(', ')}`);
+  let levels = landRow.levels.map((l) => levelId({ land: landRow.number, level: l.level }));
+  if (args.to !== null) {
+    const last = levels.indexOf(args.to);
+    if (last < 0) throw new Error(`--to ${args.to} is no level of land ${landRow.number}: ${levels.join(', ')}`);
+    levels = levels.slice(0, last + 1);
+  }
+  const modelText = io.read(MODEL_FILE);
+  return {
+    args,
+    data,
+    land: landRow.number,
+    levels,
+    score: readCardScore(modelText).value,
+    recipes: readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value,
+    order: readBuyOrder(modelText),
+    rule: readCampaignRule(modelText),
+    seedsFrom: readModelSeeds(modelText).value.from,
+    sim,
+    io,
+    strip,
+    buildCommit,
+  };
+}
+
+/**
+ * The seeds of an attempt.
+ * PICK (the model rides each attempt of its campaign on seeds of its own, balance_model.py `def campaign`,
+ * "seed0=7000 + land * 1000 + level * 50 + k"; the rides of the riders start at the first seed of the model's
+ * cells, bots/command.ts): attempt k of a level rides the k-th run of `seeds` seeds from that first seed, so
+ * that the first attempt rides the seeds the table of the level rides (bots/run.mjs) and no later attempt
+ * rides a seed again. To undo: the model's own seeds here.
+ */
+export function attemptSeeds(setup: Pick<CampaignSetup, 'args' | 'seedsFrom'>, attempt: number): number[] {
+  return Array.from({ length: setup.args.seeds }, (_, i) => setup.seedsFrom + attempt * setup.args.seeds + i);
+}
+
+/** What the rider held when a fight began: the moment its warning took the wave clock. */
+export interface FightSight {
+  level: number;
+  kills: number;
+  weapons: { item: string; rank: number }[];
+}
+
+/** One ride of an attempt. */
+export interface AttemptRide extends CampaignRide {
+  seed: number;
+  route: string;
+  steps: number;
+  waveS: number;
+  runLevel: number;
+  kills: number;
+  /** In fight order, for each fight that began. */
+  fights: FightSight[];
+}
+
+/**
+ * Says of each fight that began since he last said so what he holds now: that is what he came to it with. A
+ * fight is said once, and what he gains after it began is not written back into its sight. A ride that falls
+ * before the first fight says none (tests/bots/campaign.test.ts tests what a sight holds on a laid state, so
+ * that no test holds as a figure that one live ride comes to a fight).
+ */
+export function sightFights(fights: FightSight[], state: Pick<State, 'stats' | 'xp' | 'build'>): void {
+  while (fights.length < state.stats.bossStartTicks.length) fights.push({ level: state.xp.level, kills: state.stats.kills, weapons: state.build.weapons.map((w) => ({ item: w.item, rank: w.rank })) });
+}
+
+/** The start of the expected rider on a level with this much banked, under a view the caller took at the app's door. */
+function startUnder(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean, view: ViewSize): RunStart {
+  return riderStart('expected', { level, view, modelWay: false, data: setup.data, banked, buyOrder: setup.order.value, rodeBefore });
+}
+
+/** The start of the expected rider on a level with this much banked: the app's view of the wide window under the level's first bar. */
+export function attemptStart(setup: CampaignSetup, level: LevelId, banked: number, rodeBefore: boolean): { start: RunStart; teller(): Teller } {
+  const { viewOfKind } = startWindow(setup.sim, setup.io, setup.data, setup.strip);
+  const barView = barViewOf(setup.strip.bar, setup.data, level, viewOfKind);
+  return { start: startUnder(setup, level, banked, rodeBefore, barView.start), teller: () => barView.teller() };
+}
+
+/**
+ * The rides of one attempt, or of one share of them (the seeds whose place in the attempt falls to the share).
+ * The sim is made in the block that goes through the app's door (barViewOf): the view its start holds and the
+ * views it is told are the app's own, and a reader of this block alone sees so (the guard of the rides made
+ * outside the players' way, tests/sim/cards/outside-rides.test.ts, reads the block that makes the sim).
+ */
+export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index: number; of: number } | null = null): AttemptRide[] {
+  const { viewOfKind } = startWindow(setup.sim, setup.io, setup.data, setup.strip);
+  const barView = barViewOf(setup.strip.bar, setup.data, ask.level, viewOfKind);
+  const start = startUnder(setup, ask.level, ask.banked, ask.rodeBefore, barView.start);
+  const teller = () => barView.teller();
+  const lord = levelFactsOf(ask.level, setup.data).lord;
+  const rides: AttemptRide[] = [];
+  attemptSeeds(setup, ask.attempt).forEach((seed, i) => {
+    if (part !== null && i % part.of !== part.index) return;
+    try {
+      const run: SimLike = setup.sim.createSim!(structuredClone(start), seed, CAP_ROW, setup.sim.buildModules(), { data: setup.data, buildCommit: setup.buildCommit });
+      const mind = makeMind({ ...RIDES_WITH, data: setup.data, seed, score: setup.score, recipes: setup.recipes, modelWay: false, lord });
+      const tell = teller();
+      const fights: FightSight[] = [];
+      const record = playRun(run, mind, {
+        data: setup.data,
+        aliveAtS: [],
+        tell: (state) => {
+          // A fight began since the last step: what he holds now is what he came to it with.
+          sightFights(fights, state);
+          return tell(state);
+        },
+      });
+      rides.push({ seed, route: record.route, cleared: record.cleared, goldBanked: record.goldBanked, steps: record.steps, waveS: record.waveS, runLevel: record.runLevel, kills: record.kills, fights });
+    } catch (error) {
+      throw new Error(`${ask.level}, attempt ${ask.attempt + 1}, seed ${seed}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    setup.io.progress?.(rides.length, setup.args.seeds, null);
+  });
+  return rides;
+}
+
+/** The rides of every attempt of a campaign, in the order played. */
+export interface CampaignResult {
+  campaign: Campaign;
+  /** By level, then by attempt. */
+  rides: Record<string, AttemptRide[][]>;
+}
+
+/** The campaign ridden: `rideAttempt` plays an attempt's rides (here in this command, or side by side by the caller). */
+export async function rideCampaign(setup: CampaignSetup, rideAttempt: (ask: AttemptAsk) => AttemptRide[] | Promise<AttemptRide[]> = (ask) => playAttempt(setup, ask)): Promise<CampaignResult> {
+  const rides: Record<string, AttemptRide[][]> = {};
+  let rodeBefore = false;
+  const result = await campaign(setup.levels, setup.rule.value, async (level, attempt, banked) => {
+    const played = [...(await rideAttempt({ level, attempt, banked, rodeBefore }))].sort((a, b) => a.seed - b.seed);
+    if (played.length !== setup.args.seeds) throw new Error(`${level}, attempt ${attempt + 1}: ${played.length} rides came back of ${setup.args.seeds}`);
+    (rides[level] ??= [])[attempt] = played;
+    rodeBefore = true;
+    return played;
+  });
+  return { campaign: result, rides };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The table
+
+const bar = (cells: (string | number)[]): string => `| ${cells.join(' | ')} |`;
+const PERCENT = 100;
+
+/** A share of rides as the table words it: the share, the count, and the 95% interval of that count of rides. */
+export function shareWords(hits: number, n: number): string {
+  const interval = rateInterval(hits, n);
+  return `${show((hits / n) * PERCENT, '%')} (${hits} of ${n} rides${interval ? `, 95% ${show(interval.lo * PERCENT)} to ${show(interval.hi * PERCENT)}` : ''})`;
+}
+
+/** The plan's row of the clear rate that holds for a level and gives the expected rider a band with an edge. */
+export function clearRowOf(balanceText: string, level: LevelFacts): TargetRow | null {
+  return readTargetsMore(balanceText, level).find((r) => r.measure === 'clearRate' && r.holds && r.bands.expected.kind === 'range') ?? null;
+}
+
+/** True for a band the plan words of a mean of levels ("for the land mean of levels 5 to 9"): a single level is reported beside it. */
+export const ofLandMean = (row: TargetRow): boolean => /\bland mean\b/.test(row.bands.expected.text);
+
+const ranksWords = (ranks: Record<string, number>, order: readonly string[]): string => {
+  const held = order.filter((kind) => (ranks[kind] ?? 0) > 0);
+  return held.length === 0 ? 'none' : held.map((kind) => `${kind.replace(/^up_/, '')} ${ranks[kind]}`).join(', ');
+};
+
+/** The table of a campaign. */
+export function campaignText(setup: CampaignSetup, result: CampaignResult, rules: string): string {
+  const { data, io, order, rule } = setup;
+  const balanceText = io.read(BALANCE_FILE);
+  // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a cell that differs (ruling O15, as bots/table.ts).
+  const model: Cited<ModelCampaign> = readModelCampaign(io.read(CORRECTED_OUTPUT_FILE), CORRECTED_OUTPUT_FILE, setup.land);
+  const plan: Cited<ModelCampaign> = readModelCampaign(io.read(MODEL_OUTPUT_FILE), MODEL_OUTPUT_FILE, setup.land);
+  const share = data.number('upgrade_spend_share');
+  const out: string[] = [
+    `# Dusk Knight, the campaign of the expected rider: land ${setup.land}, ${setup.levels[0]} to ${setup.levels[setup.levels.length - 1]}`,
+    '',
+    `The levels ridden in order through the loop of the rules by the rider of bots/policy.ts in the wide window, ${setup.args.seeds} rides an attempt (attempt k rides the k-th run of ${setup.args.seeds} seeds from seed ${setup.seedsFrom}). Before every attempt ${show(share * PERCENT, '%')} of all gold banked so far buys ranks in the model's buy order (${order.file} l.${order.line}: ${order.value.map((k) => k.replace(/^up_/, '')).join(', ')}), the rest is kept, and the Revive is owned from the attempt at which the kept gold reaches its price (${BALANCE_FILE} l.39). A level is ridden again by the share of the riders still stuck on it while that share is over ${rule.value.stuckShare}, at most ${rule.value.maxAttempts} times (${rule.file} l.${rule.line}); an attempt adds its share times the mean gold its rides banked.`,
+    '',
+    `Data set ${data.hash}, build ${setup.buildCommit}. ${rules}`,
+    '',
+    ...harmNotes(setup.levels.map((id) => ({ id, fights: data.level(id).fights }))).flatMap((line) => [line, '']),
+    `The model's campaign row of the land, the corrected copy (${model.file} l.${model.line}, ${model.value.seeds} seeds an attempt): ${model.value.ranksOnArrival} ranks on arrival, ${show(model.value.goldByLandEnd)} gold banked by the land's end; the plan's file (${plan.file} l.${plan.line}): ${plan.value.ranksOnArrival} ranks, ${show(plan.value.goldByLandEnd)} gold. The word of a row is LR93's, by the share itself; the 95% interval beside a share says how much ${setup.args.seeds} rides can show. No lever is named here.`,
+    '',
+    bar(['Level', 'Gold banked on arrival', 'Ranks on arrival', 'Revive', 'First attempt: clears', "The model's first attempt, corrected copy", "The plan's line, expected rider", 'Word', 'Attempts ridden', 'Share still stuck', 'At each fight of the first attempt: level, weapons held, kills (medians of the rides that came to it)']),
+    bar(Array.from({ length: 11 }, () => '---')),
+  ];
+  const means = new Map<TargetRow['line'], { row: TargetRow; hits: number; n: number; levels: LevelId[] }>();
+  for (const l of result.campaign.levels) {
+    const facts = levelFactsOf(l.level, data);
+    const first = result.rides[l.level]![0]!;
+    const hits = first.filter((r) => r.cleared).length;
+    const bought = ranksBought(l.bankedOnArrival * share, order.value);
+    const row = clearRowOf(balanceText, facts);
+    let line = '-';
+    let word = 'no band of the plan';
+    if (row) {
+      line = `${row.bands.expected.text} (l.${row.line})`;
+      if (ofLandMean(row)) {
+        word = 'reported beside the land mean';
+        const mean = means.get(row.line) ?? { row, hits: 0, n: 0, levels: [] };
+        mean.hits += hits;
+        mean.n += first.length;
+        mean.levels.push(l.level);
+        means.set(row.line, mean);
+      } else {
+        const interval = rateInterval(hits, first.length);
+        word = readLr93((hits / first.length) * PERCENT, interval && { lo: interval.lo * PERCENT, hi: interval.hi * PERCENT }, row.bands.expected);
+      }
+    }
+    const modelPct = model.value.firstAttemptPct[modelLevelColumn(facts)];
+    const planPct = plan.value.firstAttemptPct[modelLevelColumn(facts)];
+    const fights = Array.from({ length: facts.fights }, (_, i) => {
+      const came = first.map((r) => r.fights[i]).filter((f): f is FightSight => f !== undefined);
+      if (came.length === 0) return `fight ${i + 1}: no ride came to it`;
+      return `fight ${i + 1} (${came.length} rides): level ${show(median(came.map((f) => f.level)))}, ${show(median(came.map((f) => f.weapons.length)))} weapons, ${show(median(came.map((f) => f.kills)))} kills`;
+    });
+    out.push(bar([
+      l.level,
+      show(l.bankedOnArrival),
+      `${bought.count} (${ranksWords(bought.ranks, order.value)}); ${show(bought.spent)} spent`,
+      ownsRevive(l.bankedOnArrival, data) ? 'owned' : 'no',
+      shareWords(hits, first.length),
+      modelPct === undefined ? '-' : `${show(modelPct, '%')}${planPct === modelPct ? '' : `; the plan's file: ${show(planPct ?? null, '%')}`}`,
+      line,
+      word,
+      l.attempts.map((a) => `${a.attempt + 1}: share ${show(a.share * PERCENT, '%')}, ${shareWords(Math.round(a.clearRate * a.rides), a.rides)}, mean banked ${show(a.meanBanked)}`).join('; '),
+      show(l.stuck * PERCENT, '%'),
+      fights.join('; '),
+    ]));
+  }
+  out.push('', `Gold banked after ${setup.levels[setup.levels.length - 1]}: ${show(result.campaign.banked)}.`);
+  for (const mean of means.values()) {
+    // PICK (game-plan/BALANCE.md l.47 words the band of a land mean and not how a mean of rides is judged): the
+    // rides of the first attempts of its levels are counted together (each level rides the same count, so the
+    // share of them all is the mean of the levels' shares), with the interval of that count of rides.
+    // To undo: judge each level alone, in the row above.
+    const interval = rateInterval(mean.hits, mean.n);
+    const word = readLr93((mean.hits / mean.n) * PERCENT, interval && { lo: interval.lo * PERCENT, hi: interval.hi * PERCENT }, mean.row.bands.expected);
+    out.push('', `${mean.row.name} (${BALANCE_FILE} l.${mean.row.line}), the levels ridden of them (${mean.levels.join(', ')}), first attempts together: ${shareWords(mean.hits, mean.n)}; the plan: ${mean.row.bands.expected.text}: ${word}.`);
+  }
+  return `${out.join('\n')}\n`;
+}
+
+/** The record of a campaign under out/: every ride of every attempt. */
+export function campaignRecordOf(setup: CampaignSetup, result: CampaignResult, facts: { commit: string; tree: string; table: string | null }): string {
+  return `${JSON.stringify({ commit: facts.commit, tree: facts.tree, dataHash: setup.data.hash, land: setup.land, seeds: setup.args.seeds, table: facts.table, campaign: result.campaign, rides: result.rides }, null, 1)}\n`;
+}

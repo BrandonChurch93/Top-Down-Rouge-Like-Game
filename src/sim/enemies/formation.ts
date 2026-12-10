@@ -13,16 +13,19 @@
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
 // independently at least `StartGap` apart"; l.612, "Never synchronize the two damage beats").
+// THE GIANTS OF LA8 (R89; ENEMIES-bosses.md l.612) carry the rule as the body of a fight (FORMATION_GIANTS):
+// the Giant Dawn Lancer's Giant Ram takes the grid's axis by this file's `aim`, asked by the boss through
+// the contract's seam (EnemiesModule.landRuleAim), which the module's door hands on to the list of rules.
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber } from '../../data/index';
+import { enemyCardNumber, proseNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { ruleCap } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
-import { onRuleLand } from './ruleland';
+import { giantCard, giantInCard, giantName, giantWay, isGiant, onRuleLand } from './ruleland';
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 /** The rule's name, as the plan's table has it (l.515). */
@@ -35,6 +38,23 @@ export const FORMATION_RULE = CARD.split(',')[0]!.trim();
 export const FORMATION_CARRIERS = { file: 'Marble Acolyte', bolt: 'Choir Cantor', ram: 'Dawn Lancer' } as const;
 /** The three names as one list: what the rule's land is asked by (ruleland.ts). */
 const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
+
+/**
+ * The giants that carry the rule (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant Marble
+ * Acolyte and Giant Dawn Lancer (Geometric Formation)"; ENEMIES-behaviours.md l.234, the Giant Ram: "Carry
+ * its regular's applicable land rule"), by the name the plan's catalogue shows for the body. Ordered by the
+ * lead on Dec 4, 2026, 10:49 PM MT (R89). A giant is the boss's body: the rule asks nothing of the enemies'
+ * own of it (ruleland.ts, isGiant), and keeps its note in the giant's bag under the rule's own name, the
+ * one key of that bag it reads or writes (the PICK of glamour.ts, GLAMOUR_GIANTS, THE NOTE).
+ * THE GIANT DAWN LANCER (`ram`): its Giant Ram goes down a floor axis as its regular's Ram does (gridAim).
+ * THE GIANT MARBLE ACOLYTE (`file`). PICK (l.605 gives the Acolyte a file, "the waves' rostered column
+ * budget", sent by the waves and taken at its bodies' arrival; l.608 lets each member go "to its usual
+ * chase", so that its Hook is the plain one; the seam of R89 asks a rule at an inherited attack and at no
+ * arrival): the rule has no say at the giant's Giant Hook, and a giant marches in no file. NOT BUILT: a
+ * file of one giant at its entrance; it would be the boss's own entrance and a call the seam does not hold.
+ * To undo: a part for it in `gridPart` and the call that asks it.
+ */
+export const FORMATION_GIANTS = { file: 'Giant Marble Acolyte', ram: 'Giant Dawn Lancer' } as const;
 /** The land first: on a level of another land no call of the rule asks anything of a body. */
 const onLand = (state: State, ctx: Ctx): boolean => onRuleLand(state, ctx, CARRIER_NAMES);
 
@@ -112,6 +132,8 @@ const parts = new WeakMap<Ctx['data'], Map<Enemy['body'], 'file' | 'bolt' | 'ram
 
 /** What a body does in the grid: an Acolyte's file, a Cantor's bolt, a Lancer's ram; null for a body that carries none. */
 export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
+  // A giant of a fight: the Lancer's part for the Giant Dawn Lancer, none for another (FORMATION_GIANTS).
+  if (isGiant(e)) return giantName(ctx, e) === FORMATION_GIANTS.ram ? 'ram' : null;
   if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return null;
   let of = parts.get(ctx.data);
   if (!of) parts.set(ctx.data, (of = new Map()));
@@ -129,6 +151,7 @@ export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
 /**
  * The rule's note in a body's bag. `at`: the tick the rule gave it an axis (-1: none); `x`, `y`: the axis.
  * `file`: where the body stands with its file (FILE_STAGES); `hp`: its health when the rule last looked.
+ * A giant's note holds one word more, written for no other body (LANE_KEY).
  */
 interface Note extends JsonObject { at: number; x: number; y: number; file: number; hp: number }
 
@@ -139,6 +162,51 @@ const KEY = 'formation';
 const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ at: -1, x: 0, y: 0, file: FILE_STAGES.indexOf('new'), hp: e.hp }));
 
 const stageAt = (word: (typeof FILE_STAGES)[number]): number => FILE_STAGES.indexOf(word);
+
+/**
+ * A giant's Ram and the rule (FORMATION_GIANTS), kept in the giant's note under LANE_KEY and in no other
+ * body's: no axis of the rule's stands; the rule gave an axis on the note's tick and has not yet looked for
+ * the boss's lane; the boss told its card on that tick and has not said its end.
+ * WHY (l.605, "each announced or travelling axis Bolt or Ram, each through the end of its pattern"; MEASURED
+ * in the real loop, formation.giant.loop.test.ts: the boss's one hazard of a Giant Ram leaves the list
+ * part of the way through the run, and the Ram travels on with none): the hazards alone (ruleland.ts,
+ * giantInCard) end the pattern early. The boss says the end of its inherited attack as its recovery begins
+ * (EnemiesModule.landRuleEnded, R89; LandRule.ended), and the pattern stands until that word.
+ * PICK (l.605 names the end of the pattern and not who says it; the seam says an end "never for a cancelled
+ * one"): a Ram cut short says no end, and its pattern stands until the giant is gone or is asked its next
+ * aim with no hazard of its own standing (giantAim). To undo: the `laid` stage, and `ended` below.
+ */
+const LANE_STAGES = ['none', 'asked', 'laid'] as const;
+const LANE_KEY = 'lane';
+const laneAt = (word: (typeof LANE_STAGES)[number]): number => LANE_STAGES.indexOf(word);
+/** Where a giant's Ram stands with the rule, by its note; `none` for a note that holds no word of it. */
+const laneOf = (note: Note): number => (typeof note[LANE_KEY] === 'number' ? note[LANE_KEY] : laneAt('none'));
+
+/**
+ * True while a card of the giant's stands that runs down the axis of its note (the map's row O1509).
+ * WHY: the boss checks the aim the rule gives for its run and its way out, and where the turned aim fails
+ * it tells the PLAIN Ram on the same tick (src/sim/boss/index.ts, ruledAim; l.609, "a denied formation may
+ * fall back to the fully warned plain parent move"). The rule had noted its axis as given, and a card told
+ * on that tick read as the Ram of that axis: one place of the cap and one lane too many, through that
+ * Ram's end. The rule is told nothing of which aim was taken (R89 gives no such word), so it reads the lane
+ * the boss printed: the hazard's mark, a box from the feet to the run's end (Hazard.mark, H7; the boss's
+ * layLunge). The hazard's own shape is not read: for a short run it lies across the lane.
+ * PICK (l.605, "each announced or travelling axis Bolt or Ram": the axis is the rule's, and the boss takes
+ * the bearing through an angle, so the lane it prints stands off the axis by the rounding of that turn,
+ * MEASURED in the real loop at one part in ten to the sixteenth): a lane within the rounding of the
+ * machine's arithmetic of the axis is on it, the bound the root of the machine's own grain; a lane against
+ * the axis is not. PICK (no line): a hazard that prints no lane as a box is read as before this row, as
+ * the card of the axis. To undo: `downAxis`, and giantInCard where giantRam is read.
+ */
+function downAxis(h: Hazard, note: Note): boolean {
+  const lane = h.mark?.kind === 'lane' ? h.mark.shape : undefined;
+  if (lane === undefined || lane.kind !== 'box') return true;
+  // The sine of the angle between the lane and the axis, squared, against the machine's grain: no root is
+  // taken, so the reading is the same on every engine (tests/engine-math.test.ts).
+  const cross = lane.hx * note.y - lane.hy * note.x;
+  return cross * cross <= Number.EPSILON * (lane.hx * lane.hx + lane.hy * lane.hy) && lane.hx * note.x + lane.hy * note.y >= 0;
+}
+const giantRam = (state: State, e: Enemy, note: Note): boolean => state.hazards.some((h) => giantCard(h, e, note.at) && downAxis(h, note));
 
 /**
  * The key of a file's word in a body's bag: `{ id, x, y }`, written at the body's birth by the side that
@@ -192,6 +260,11 @@ const flies = (state: State, e: Enemy): boolean => state.hazards.some((h) => h.o
 export function inPattern(state: State, e: Enemy): boolean {
   const note = e.ai[KEY] as Note | undefined;
   if (!note || note.at < 0 || e.gone) return false;
+  // A giant's (FORMATION_GIANTS): a hazard of the boss's that hurts stands for its body, told no earlier
+  // than the rule gave the axis (the boss lays the card it took the aim for from its tell on) and laid
+  // down that axis (giantRam), or the rule saw that card told and the boss has not said its end
+  // (LANE_STAGES: the Ram travels on).
+  if (isGiant(e)) return laneOf(note) === laneAt('laid') || giantRam(state, e, note);
   const k = keysOf(e);
   if ((k.st === 'tell' || k.st === 'strike') && k.dx === note.x && k.dy === note.y) return true;
   return flies(state, e);
@@ -205,7 +278,7 @@ export function inPattern(state: State, e: Enemy): boolean {
  */
 export function formationInPlay(state: State, but = -1): number {
   let n = filesInPlay(state).size;
-  for (const o of state.enemies) if (o.id !== but && o.owner === 'enemies' && inPattern(state, o)) n += 1;
+  for (const o of state.enemies) if (o.id !== but && (o.owner === 'enemies' || isGiant(o)) && inPattern(state, o)) n += 1;
   return n;
 }
 
@@ -213,7 +286,7 @@ export function formationInPlay(state: State, but = -1): number {
 function lanesInPlay(state: State, ctx: Ctx, but: number): Vec[] {
   const out: Vec[] = [];
   for (const o of state.enemies) {
-    if (o.id === but || o.owner !== 'enemies' || !inPattern(state, o) || gridPart(ctx, o) !== 'ram') continue;
+    if (o.id === but || (o.owner !== 'enemies' && !isGiant(o)) || !inPattern(state, o) || gridPart(ctx, o) !== 'ram') continue;
     const note = o.ai[KEY] as Note;
     out.push({ x: note.x, y: note.y });
   }
@@ -295,6 +368,7 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
   if (!onLand(state, ctx)) return plain;
   const part = gridPart(ctx, e);
   if (part === null || part === 'file') return plain;
+  if (isGiant(e)) return giantAim(state, ctx, e, plain);
   // A body whose own pattern or shot is still in play starts nothing: the hand's own rule; nothing is noted.
   if (inPattern(state, e) || flies(state, e)) return plain;
   const note = noteOf(e);
@@ -322,6 +396,83 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
   note.x = axis.x;
   note.y = axis.y;
   return { x: axis.x, y: axis.y };
+}
+
+/**
+ * The Giant Dawn Lancer's axis (FORMATION_GIANTS; l.605, the Lancer's law, for the Giant Ram of l.227: "from
+ * 1.65 to 4.50 L with a passable straight path and safe route"): an axis is legal when the rider stands
+ * along it within the Giant Ram's own range and within the rule's bound to its side, the way to him along
+ * it is passable (the contract's clip of a ground body: ruleland.ts, giantWay), and it runs along the lanes
+ * already announced; the cap and the count of parallel lanes are the rule's own, shared with the regulars.
+ * PICK (l.605 names the regular's range, "from 1.10 to 3.00 L", which is its Ram's own When, l.205; l.612
+ * of the bosses' file: "Its size, caps and timing are as the behaviours file's shared giant cards set them"):
+ * the range asked of an axis is the giant card's, by the data's names of it (giant_ram_from_L,
+ * giant_ram_to_L); the sideways bound is the rule's. To undo: `formationMeasures().ramFrom` and `ramTo`.
+ * PICK (l.609, "a denied formation may fall back to the fully warned plain parent move if independently
+ * legal"; l.227, "Boss loop sets rest, not a regular cooldown"; ENEMIES-bosses.md l.614, the giant's loop,
+ * names no wait for a grid): with no legal axis, and with the cap or the lanes full, the answer is the
+ * plain Ram at once and never null: a giant holds no card to walk into an axis, and no lesson's beat is
+ * read for it. To undo: the regular's `closing` test here.
+ */
+function giantAim(state: State, ctx: Ctx, e: Enemy, plain: Vec): Vec {
+  // A giant whose own card still stands on the field starts nothing; nothing is noted. A lane left open
+  // with no hazard standing is a Ram that was cut short (LANE_STAGES): this asking closes it.
+  const old = e.ai[KEY] as Note | undefined;
+  if (old && old.at >= 0 && !e.gone && giantInCard(state, e, old.at)) return plain;
+  const note = noteOf(e);
+  note.at = -1;
+  if (note[LANE_KEY] !== undefined) note[LANE_KEY] = laneAt('none');
+  if (formationInPlay(state, e.id) >= ruleCap(state, ctx, 'LandRule.GeometricFormationCap')) return plain;
+  const lanes = lanesInPlay(state, ctx, e.id);
+  if (lanes.length >= parallelLancers()) return plain;
+  const runsAlong = (a: Vec): boolean => lanes.every((l) => a.x * l.y - a.y * l.x === 0);
+  const side = formationMeasures().ramSide;
+  const from = proseNumber('giant_ram_from_L');
+  const to = proseNumber('giant_ram_to_L');
+  const axis = pickAxis(e, state.rider.pos, plain, (a, along, off) => along > 0 && along >= from && along <= to && off <= side && runsAlong(a) && giantWay(state, e, a.x * along, a.y * along) >= 1);
+  if (axis === null) return plain;
+  note.at = state.clock.tick;
+  note.x = axis.x;
+  note.y = axis.y;
+  note[LANE_KEY] = laneAt('asked');
+  return { x: axis.x, y: axis.y };
+}
+
+/**
+ * Once a tick, before any body thinks: the giants' lanes (LANE_STAGES). An axis the rule gave on an earlier
+ * tick is looked at once: where a card of the boss's stands for the body, told no earlier than the axis was
+ * given and laid down that axis (giantRam), the lane is laid and stands until its end is said; where none
+ * does, the start was refused or the plain Ram runs in the turned one's place (the boss tells its card on
+ * the tick it asks the aim: src/sim/boss/index.ts, ruledAim and startTell) and no lane is left.
+ * THE AXIS IS CLOSED WITH ITS LANE (the map's row O1509; MEASURED in the real loop, formation.giant.loop.
+ * test.ts, before this: after an end said, the giant's next card of its own, told later, stood in the
+ * count while its hazards stood, 113 ticks of one ride): a note with no lane and no card of its axis
+ * standing gives its axis up (`at`), so no later card of the giant's reads as the Ram of an old axis.
+ * PICK (l.605, "each through the end of its pattern"): the end of the lane is the end of the axis given.
+ * To undo: the lines that write `at` here and in `ended`.
+ */
+function giantLanes(state: State): void {
+  for (const e of state.enemies) {
+    if (!isGiant(e) || e.gone) continue;
+    const note = e.ai[KEY] as Note | undefined;
+    if (!note || note.at < 0 || state.clock.tick <= note.at) continue;
+    if (laneOf(note) === laneAt('asked')) note[LANE_KEY] = giantRam(state, e, note) ? laneAt('laid') : laneAt('none');
+    if (note[LANE_KEY] !== undefined && laneOf(note) === laneAt('none') && !giantRam(state, e, note)) note.at = -1;
+  }
+}
+
+/**
+ * A giant's inherited attack ended (LandRule.ended; EnemiesModule.landRuleEnded, said by the boss as the
+ * strike ends and the recovery begins): its lane is closed. A body the rule holds no lane of is not
+ * written: a regular's pattern is read from its own keys and its shot (inPattern).
+ */
+function ended(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
+  if (!onLand(state, ctx) || !isGiant(e)) return;
+  const note = e.ai[KEY] as Note | undefined;
+  if (!note || note[LANE_KEY] === undefined) return;
+  note[LANE_KEY] = laneAt('none');
+  // The axis goes with its lane (giantLanes), but for a card of it that still stands: what its hazard shows.
+  if (note.at >= 0 && !giantRam(state, e, note)) note.at = -1;
 }
 
 /**
@@ -414,6 +565,7 @@ function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): voi
  */
 function tick(state: State, ctx: Ctx, host: Host): void {
   if (!onLand(state, ctx)) return;
+  giantLanes(state);
   const files = new Map<number, Enemy[]>();
   for (const e of state.enemies) {
     if (e.gone) continue;
@@ -544,14 +696,15 @@ function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
 /**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
- * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file. Each call is the frame's, placed
- * by its owner.
+ * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file; `tick` and
+ * `ended`: a giant's lane (LANE_STAGES). Each call is the frame's, placed by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
   rule: FORMATION_RULE,
   aim: (state, ctx, host, e, _heading, plain) => gridAim(state, ctx, host, e, plain),
   tick,
   march,
+  ended,
   died,
   spent,
 };

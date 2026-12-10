@@ -1,0 +1,485 @@
+{
+  "made": "node src/world/sheets/dev/border.mjs",
+  "browser": "156.0.8078.48",
+  "drawing": "software (SwiftShader)",
+  "seed": 20261202,
+  "second": 30,
+  "filterReach": 1,
+  "border": {
+    "laid": 1,
+    "twice": 2,
+    "far": 4,
+    "none": 0
+  },
+  "closest": 0.67,
+  "widest": 1.25,
+  "packs": [
+    {
+      "border": 1,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "124x216"
+      ]
+    },
+    {
+      "border": 2,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "132x224"
+      ]
+    },
+    {
+      "border": 4,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "156x220"
+      ]
+    },
+    {
+      "border": 0,
+      "frames": 12,
+      "sheets": [
+        "197x197",
+        "120x204"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 29,
+      "pictures": 80,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 16,
+        "most": 1,
+        "at": [
+          770,
+          0
+        ],
+        "box": [
+          563,
+          0,
+          982,
+          224
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 14,
+        "most": 1,
+        "at": [
+          770,
+          0
+        ],
+        "box": [
+          603,
+          0,
+          932,
+          152
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 770,
+        "most": 37,
+        "at": [
+          538,
+          24
+        ],
+        "box": [
+          453,
+          0,
+          987,
+          250
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 29,
+      "pictures": 189,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 6,
+        "most": 1,
+        "at": [
+          874,
+          113
+        ],
+        "box": [
+          815,
+          113,
+          960,
+          367
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 2,
+        "most": 1,
+        "at": [
+          928,
+          265
+        ],
+        "box": [
+          803,
+          265,
+          928,
+          327
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 289,
+        "most": 38,
+        "at": [
+          838,
+          286
+        ],
+        "box": [
+          454,
+          107,
+          953,
+          384
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 29,
+      "pictures": 76,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 19,
+        "most": 1,
+        "at": [
+          640,
+          65
+        ],
+        "box": [
+          541,
+          65,
+          868,
+          381
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 26,
+        "most": 1,
+        "at": [
+          640,
+          65
+        ],
+        "box": [
+          541,
+          65,
+          878,
+          381
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 1265,
+        "most": 41,
+        "at": [
+          702,
+          336
+        ],
+        "box": [
+          491,
+          59,
+          1034,
+          405
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 29,
+      "pictures": 195,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 13,
+        "most": 1,
+        "at": [
+          933,
+          247
+        ],
+        "box": [
+          798,
+          247,
+          936,
+          557
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 6,
+        "most": 1,
+        "at": [
+          878,
+          451
+        ],
+        "box": [
+          798,
+          451,
+          878,
+          557
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 499,
+        "most": 39,
+        "at": [
+          868,
+          476
+        ],
+        "box": [
+          738,
+          18,
+          1306,
+          574
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 23,
+      "pictures": 72,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 12,
+        "most": 1,
+        "at": [
+          454,
+          55
+        ],
+        "box": [
+          189,
+          55,
+          784,
+          699
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 13,
+        "most": 1,
+        "at": [
+          480,
+          95
+        ],
+        "box": [
+          12,
+          95,
+          784,
+          706
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 1121,
+        "most": 38,
+        "at": [
+          274,
+          539
+        ],
+        "box": [
+          4,
+          41,
+          817,
+          726
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 23,
+      "pictures": 176,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 81,
+        "most": 1,
+        "at": [
+          513,
+          620
+        ],
+        "box": [
+          358,
+          620,
+          690,
+          948
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 92,
+        "most": 1,
+        "at": [
+          534,
+          620
+        ],
+        "box": [
+          279,
+          620,
+          690,
+          974
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 456,
+        "most": 39,
+        "at": [
+          442,
+          911
+        ],
+        "box": [
+          279,
+          312,
+          711,
+          982
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "view": "closest",
+      "zoom": 0.67,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 73,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 12,
+        "most": 1,
+        "at": [
+          811,
+          7
+        ],
+        "box": [
+          267,
+          7,
+          1009,
+          300
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 8,
+        "most": 1,
+        "at": [
+          889,
+          12
+        ],
+        "box": [
+          267,
+          12,
+          1318,
+          1177
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 611,
+        "most": 88,
+        "at": [
+          987,
+          106
+        ],
+        "box": [
+          260,
+          0,
+          1340,
+          1175
+        ]
+      },
+      "ok": true
+    },
+    {
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "view": "widest",
+      "zoom": 1.25,
+      "tick": 1800,
+      "bodies": 27,
+      "pictures": 163,
+      "standIns": 22,
+      "floorTwiceAgainstFar": {
+        "differ": 71,
+        "most": 1,
+        "at": [
+          1293,
+          6
+        ],
+        "box": [
+          748,
+          6,
+          1293,
+          442
+        ]
+      },
+      "laidAgainstTwice": {
+        "differ": 79,
+        "most": 1,
+        "at": [
+          1293,
+          6
+        ],
+        "box": [
+          1037,
+          6,
+          1319,
+          921
+        ]
+      },
+      "noneAgainstLaid": {
+        "differ": 431,
+        "most": 58,
+        "at": [
+          1052,
+          243
+        ],
+        "box": [
+          732,
+          6,
+          1319,
+          921
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "whole": true
+}

@@ -59,6 +59,13 @@ export interface RideFacts {
   end: string;
   /** The seconds of the level's wave clock when the ride ended before the fight (else -1). */
   endedAtS: number;
+  /**
+   * For a ride that came to no fight of the Warchief's: what held it on its last step, in words. An earlier
+   * fight of the level that still stands is named by its place in the level, its card, its stage, the tick
+   * the frame first named it and the share of its health its body has left (a ride can be held for ever in
+   * a fight its rider does not fight: the lead's word of Dec 6, 2026, 1:04 PM MT). Empty when it came to it.
+   */
+  held: string;
   /** The tick the fight began (the ring locked), and the ticks the fight lasted. */
   fightFrom: number;
   fightTicks: number;
@@ -130,7 +137,7 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
   const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
   const state = sim.state;
   const facts: RideFacts = {
-    form, rider: name, seed, level: where.level, fight: who, end: 'no fight', endedAtS: -1, fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0,
+    form, rider: name, seed, level: where.level, fight: who, end: 'no fight', endedAtS: -1, held: '', fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0,
     bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0, lost: 0, caught: 0,
   };
   if (options.from === 'fight' || options.skip === true) state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
@@ -153,6 +160,9 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
   const capTicks = ticksOf(options.capS);
   let steps = 0;
   let died = false;
+  // The fight the frame names, and the tick it first named it (for `held`).
+  let named = -1;
+  let namedAt = -1;
   while (state.run.end === null && !died && steps < capSteps && facts.fightTicks < capTicks) {
     if (options.kept === true && (state.boss === null || state.boss.fight !== who)) state.rider.hp = state.rider.maxHp;
     let inputs: InputBody[];
@@ -166,6 +176,11 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
     const tick = state.clock.tick;
     const events = sim.step(inputs).events;
     steps += 1;
+    if (state.boss === null) named = -1;
+    else if (state.boss.fight !== named) {
+      named = state.boss.fight;
+      namedAt = state.clock.tick;
+    }
     for (const e of events) {
       if (e.type === 'bossKilled' && e.fight === who) died = true;
       if (e.type === 'enemyKilled' && before !== null && before.part !== undefined && e.id === before.part.id) facts.lost += 1;
@@ -217,7 +232,17 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
     else if (facts.fightFrom >= 0) facts.end = 'the cap of the ride';
     else facts.end = `no fight in ${steps} steps`;
   }
-  if (facts.fightFrom < 0) facts.endedAtS = state.clock.wave / ticksOf(1);
+  if (facts.fightFrom < 0) {
+    facts.endedAtS = state.clock.wave / ticksOf(1);
+    const holds = state.boss;
+    if (holds === null) facts.held = 'in no fight';
+    else {
+      const body = state.enemies.find((e) => e.id === holds.enemyId && !e.gone);
+      const left = body === undefined ? 'its body gone' : `its body at ${((body.hp / body.maxHp) * 100).toFixed(1)}%`;
+      facts.held = `held in fight ${holds.fight + 1} of the level (${holds.card}), stage ${holds.stage}, named at tick ${namedAt}, `
+        + `${((state.clock.tick - namedAt) / ticksOf(1)).toFixed(2)} s before the ride's last tick ${state.clock.tick}, ${left}`;
+    }
+  }
   const last = fightNow();
   if (died) facts.chiefLeft = 0;
   else if (last) facts.chiefLeft = last.body.hp / last.body.maxHp;

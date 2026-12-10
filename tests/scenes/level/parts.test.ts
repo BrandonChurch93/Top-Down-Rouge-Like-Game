@@ -36,8 +36,9 @@ describe('the part ids of the scene', () => {
   it('give every id the draw table names a part', () => {
     const ids = everyStandIn();
     for (const [kind, row] of Object.entries(DRAW_TABLE)) {
-      // The swing has no stand-in (swing.test.ts): every other row names one.
-      expect(row.standIns.length > 0, kind).toBe(kind !== 'swing');
+      // The swing has no stand-in (swing.test.ts), nor the ring's wall as a kind of its own (arena-wall.test.ts:
+      // the stand-in's wall is the row arena's line): every other row names one.
+      expect(row.standIns.length > 0, kind).toBe(kind !== 'swing' && kind !== 'arenaWall');
       for (const id of row.standIns) {
         expect(ids, `${kind}: ${id}`).toContain(id);
         expect(partsOf(id).length, id).toBeGreaterThan(0);

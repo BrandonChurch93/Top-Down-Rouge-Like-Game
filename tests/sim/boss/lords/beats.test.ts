@@ -5,7 +5,7 @@
 // that tick, and holds the events sent against it. Nothing of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { cos, sin } from '../../../../src/core/math';
-import { shapeBox } from '../../../../src/sim/contract/index';
+import { seenSpent, shapeBox } from '../../../../src/sim/contract/index';
 import type { DamageClass, Hazard, Shape, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import { hasLord, lordOf, lordRest } from '../../../../src/sim/boss/lords/frame';
 import { marksOf, placeOf, sayMarks } from '../../../../src/sim/boss/lords/beats';
@@ -35,6 +35,8 @@ interface Seen {
   shape: Shape;
   /** True while its mark is a preview (types.ts, HazardMark.preview). */
   preview: boolean;
+  /** True where it is seen and hurts no more (the contract's Hazard.seen, read by seenSpent): its hit landed. */
+  landed: boolean;
 }
 
 /**
@@ -48,7 +50,7 @@ function standing(f: LordFixture): Map<number, Seen> {
   const id = f.state.boss!.enemyId;
   for (const h of f.state.hazards) {
     if (h.owner !== 'boss' || h.ownerId !== id || h.phase === 'spent' || h.effect !== undefined) continue;
-    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true });
+    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true, landed: seenSpent(h) });
   }
   return out;
 }
@@ -113,7 +115,9 @@ function fight(land: number, rider: boolean): Fought {
     const now = standing(f);
     const t = f.state.clock.tick;
     const o = own(f);
-    for (const [id, h] of atStart) if (!now.has(id)) expectEnded.push(`${h.attack}|miss`);
+    // One the lord's step ended: a miss, but for a mark laid to be seen to its strike's end whose hit had
+    // landed (the rider's rule left it standing by the word): its one end is said here, and as a hit.
+    for (const [id, h] of atStart) if (!now.has(id)) expectEnded.push(`${h.attack}|${h.landed ? 'hit' : 'miss'}`);
     const expectBeats: string[] = [];
     for (const [id, h] of now) {
       const old = atStart.get(id);

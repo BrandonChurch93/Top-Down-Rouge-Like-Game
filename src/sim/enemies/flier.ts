@@ -1,8 +1,9 @@
 // The Flier (game-plan/ENEMIES-behaviours.md l.434 to l.458): a body aloft that gives its landing away. Its
 // cards: Dive (the regular) and Echo Dive (the elite, two warned landings).
-// NOT BUILT: "cannot leave the playable world or cross an arena wall" of the orbit beyond what the module's
-// step stops (l.436: the locked ring's wall; the rules hold no world edge for a body aloft); "visibility or
-// route" of the second dive (l.451: the way out rule, l.39, is not built).
+// "Cannot leave the playable world or cross an arena wall" (l.436) is the module's step: a body aloft is
+// stopped by the solids that stop a flier (index.ts, fliersSolids: a map's walls) and by a locked ring's
+// wall. The "route" of the second dive (l.451) asks Keep a way out (l.39; Host.room, hasRoom below).
+// NOT BUILT: the second dive's "visibility" (l.451) beyond its landing's own test (landing).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
@@ -34,11 +35,11 @@ export function landed(state: State, e: Enemy): boolean {
   return k.st === 'recover' || (k.st === 'strike' && state.clock.tick >= playOf(e).downAt);
 }
 
-/** The radius of a dive's ring: the tougher tier's for a regular (l.447), the second dive's for an elite's second (l.454). */
-export function ringRadius(state: State, ctx: Ctx, e: Enemy, nth: number): number {
+/** The radius of a dive's ring: the tougher tier's for a tougher regular (l.447), the second dive's for an elite's second (l.454). */
+export function ringRadius(_state: State, _ctx: Ctx, e: Enemy, nth: number): number {
   const heading = headingOf(e);
   if (tierOf(e) === 'elite') return num(heading, nth === 0 ? 'ringRadius_L' : 'secondRingRadius_L');
-  return tierNum(state, ctx, heading, 'ringRadius_L');
+  return tierNum(e, heading, 'ringRadius_L');
 }
 
 /**
@@ -132,6 +133,11 @@ function orbit(state: State, ctx: Ctx, e: Enemy, host: Host): 'busy' {
 }
 
 export const flier: Hand = {
+  // O297 (Hand.walks): the orbit (l.436) is the body's walk between two dives; its boss's pause and sending
+  // take it, and the body stays aloft (think takes its touch off on every tick it is asked). The drift of the
+  // tell and the descent are the Dive's own travel, and no walk.
+  walks: true,
+
   // No push moves the dive (O347; "Ignore external push during authored strike travel", ENEMIES-behaviours.md
   // l.28). The tell keeps the class's push (the shadow drifts in it, l.441) and so does the Recovery (l.444,
   // "Full push").

@@ -12,7 +12,7 @@
 // The cards this file reads are those of the behaviours the module's own code plays (OWN_ROLES: a cone that
 // stands, a lane the body travels). Every other body's cards are its hand's (./hands.ts): the nine other
 // behaviours', the event's and the sixteen named elites'. Such a body is read here for all but its cards.
-import { attackCard, attackCardForm, attackCardLaysMark, enemyAttack, enemyCardMeasures, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
+import { attackCard, attackCardForm, attackCardLaysMark, enemyAttack, enemyCardMeasures, enemyAttackHas, enemyAttackNumber, enemyCards, planTable, views } from '../../data/index';
 import type { AttackCard, EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
 import { planNumber } from './plan';
@@ -86,11 +86,63 @@ export interface CardDef {
    */
   mark: boolean;
   /**
+   * True for a lane whose tell is the plan's way A, travelling chevrons (laneWay): the mark its tell lays
+   * carries the contract's word 'chevrons' in place of 'lane' (types.ts, DANGER_MARK_KINDS). False for a
+   * lane of way B and for a card that is no lane. It says the way alone: whether a mark is laid at all is
+   * `mark` (a regular's Cut-in lays none).
+   */
+  chevrons: boolean;
+  /**
    * The share of a push the card's own Recovery names ("0.25x guarded push", "elite recovery push (0.50x"):
    * BALANCE-build.md l.112, "an enemy card may only lower it for a pose". The data's measure
    * recoveryPushShare of the view enemyAttacks; null when the data names none for the card.
    */
   recoveryPush: number | null;
+}
+
+/** The header of the plan's table of the two FX6 ways, and the words of way A in it (ENEMIES-behaviours.md l.46, l.48). */
+const WAY_HEADER = 'FX6 way';
+const WAY_A = 'travelling chevrons';
+/** The field of a card that holds the mark an elite's use lays, where a regular's use lays none (l.131). */
+const ELITE_MARK = 'Mark when';
+let wayA: readonly string[] | null = null;
+
+/**
+ * The FX codes the plan gives way A of a lane (ENEMIES-behaviours.md l.48: "Quick Cut-in when an elite, a
+ * giant, a boss or a lord uses it ..., and Crow Sweep: Charge or Stampede lane | A: travelling chevrons,
+ * FX6-2/4"): the codes of the row whose way names the travelling chevrons, "FX6-2/4" read as FX6-2 and FX6-4.
+ */
+function wayACodes(): readonly string[] {
+  if (wayA) return wayA;
+  const table = planTable('ENEMIES-behaviours').tables.find((t) => t.header.includes(WAY_HEADER));
+  const col = table ? table.header.indexOf(WAY_HEADER) : -1;
+  const cell = table?.rows.find((r) => r[col]?.includes(WAY_A))?.[col];
+  const found = cell === undefined ? null : /(FX\d+)-(\d+(?:\/\d+)*)/.exec(cell);
+  if (!found) throw new Error(`The plan's table of the FX6 ways names no code for "${WAY_A}"`);
+  return (wayA = found[2]!.split('/').map((n) => `${found[1]}-${n}`));
+}
+
+/**
+ * The way of a lane card's tell, as the word its mark carries (the contract's T50, types.ts,
+ * DANGER_MARK_KINDS: "'chevrons': a lane whose tell is the plan's way A ... Its maker writes it in place of
+ * 'lane', on the lanes the plan gives way A alone"; the lead's row of Dec 5, 2026, 8:05 PM MT).
+ * PICK (ENEMIES-behaviours.md l.48 names way A by an attack, "Quick Cut-in", and by its codes, "FX6-2/4"; the
+ * cards say their code: l.131, the Cut-in, "Charge lane FX6-2"; l.142, the Crossing Pair, "FX6-2 chevrons";
+ * l.153, the Giant Cut-in, "FX6-2 chevrons"; l.206, the Ram, "Charge lane FX6-3"): a lane card is of way A
+ * when the words of its mark name a code of the way A row, so no card's name is typed here. The words of
+ * its mark: the field of the mark an elite's use lays where the card holds one, else its Tell. To undo:
+ * return 'lane'.
+ */
+export function laneWay(card: EnemyCard): 'chevrons' | 'lane' {
+  const own = Object.keys(card.fields).find((k) => k.startsWith(ELITE_MARK));
+  const named = (card.fields[own ?? 'Tell']?.raw ?? '').split(/[^A-Za-z0-9-]+/);
+  return wayACodes().some((code) => named.includes(code)) ? 'chevrons' : 'lane';
+}
+
+/** True for a lane card of way A, by its heading (a card the data's views name measure by measure). */
+function chevronsOf(heading: string): boolean {
+  const card = enemyCards.find((c) => c.heading === heading);
+  return card !== undefined && laneWay(card) === 'chevrons';
 }
 
 /**
@@ -157,6 +209,7 @@ function namedCardDef(heading: EnemyAttackCard, regular: boolean): CardDef {
     pair,
     turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
     mark: attackCardLaysMark(SET, heading, regular),
+    chevrons: kind === 'lane' && chevronsOf(heading),
     recoveryPush: has('recoveryPushShare') ? n('recoveryPushShare') : null,
   };
 }
@@ -194,6 +247,7 @@ function placedCardDef(card: EnemyCard, role: string, regular: boolean): CardDef
     pair,
     turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
     mark: attackCardLaysMark(SET, card.heading, regular),
+    chevrons: kind === 'lane' && laneWay(card) === 'chevrons',
     // The data names a Recovery's push share for the cards of the view enemyAttacks alone (recoveryPushShare).
     // PICK (BALANCE-build.md l.112, "an enemy card may only lower it for a pose"; ENEMIES-elites.md l.244 and
     // l.511 split a later card's share by side, which the data gives as prose and no card reads yet): a card

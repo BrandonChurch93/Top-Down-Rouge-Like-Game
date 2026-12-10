@@ -1,0 +1,218 @@
+{
+ "sheet": "Dusk Knight - Cinder Hatchets BUILT the short haft and the fan born at the saddle, by the game's painter, computer and upright phone at the closer view - main 06f459f6 - 2466x1562.png",
+ "bytes": 694866,
+ "main": "06f459f6",
+ "seenFrom": 9,
+ "allowPx": 1.5,
+ "frame": {
+  "sheet": 0,
+  "x": 337,
+  "y": 1059,
+  "w": 43,
+  "h": 37,
+  "wL": 0.431457,
+  "hL": 0.377816,
+  "ax": 0.489189,
+  "ay": 0.57716,
+  "from": [
+   "assets-src/fx-hatchet/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+  ]
+ },
+ "packPxPerL": 98.534446,
+ "measures": {
+  "wide": {
+   "pxPerL": 106.414,
+   "drawnTimesItsFile": 1.08,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75",
+   "keys": {
+    "hatchets1t12R": [
+     {
+      "ground": [
+       1169.25,
+       532.89
+      ],
+      "hitRadiusPx": 26.6,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.34,
+      "shadowMiddleOffX": 0.25,
+      "shadowFoot": null,
+      "shadowFootWanted": 547.25,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 26.2
+     },
+     {
+      "ground": [
+       1176.51,
+       587.97
+      ],
+      "hitRadiusPx": 26.6,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.34,
+      "shadowMiddleOffX": -0.01,
+      "shadowFoot": null,
+      "shadowFootWanted": 602.34,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 26.54
+     },
+     {
+      "ground": [
+       1169.25,
+       643.06
+      ],
+      "hitRadiusPx": 26.6,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.34,
+      "shadowMiddleOffX": 0.25,
+      "shadowFoot": 657,
+      "shadowFootWanted": 657.42,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 25.58
+     }
+    ],
+    "hatchets1t12L": [
+     {
+      "ground": [
+       755.75,
+       644.22
+      ],
+      "hitRadiusPx": 26.58,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.29,
+      "shadowMiddleOffX": -0.25,
+      "shadowFoot": 659,
+      "shadowFootWanted": 658.57,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 23.89
+     },
+     {
+      "ground": [
+       748.5,
+       589.18
+      ],
+      "hitRadiusPx": 26.58,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.29,
+      "shadowMiddleOffX": -0.0,
+      "shadowFoot": null,
+      "shadowFootWanted": 603.54,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 26.34
+     },
+     {
+      "ground": [
+       755.75,
+       534.14
+      ],
+      "hitRadiusPx": 26.58,
+      "shadowWide": 55,
+      "shadowWideWanted": 55.29,
+      "shadowMiddleOffX": -0.25,
+      "shadowFoot": null,
+      "shadowFootWanted": 548.5,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 26.25
+     }
+    ]
+   },
+   "worstShadowOffPx": 0.43,
+   "farthestBodyOverHitRadius": 0.998
+  },
+  "phoneUpright": {
+   "pxPerL": 128.325,
+   "drawnTimesItsFile": 1.302,
+   "rideAs": "NOT a stored ride: the page's own rider on level 5.3, seed 20261202, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun), the field's zoom at the start 0.75",
+   "keys": {
+    "hatchets1t12R": [
+     {
+      "ground": [
+       841.82,
+       1140.66
+      ],
+      "hitRadiusPx": 32.08,
+      "shadowWide": 66,
+      "shadowWideWanted": 66.73,
+      "shadowMiddleOffX": 0.18,
+      "shadowFoot": null,
+      "shadowFootWanted": 1157.98,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 31.13
+     },
+     {
+      "ground": [
+       850.57,
+       1207.08
+      ],
+      "hitRadiusPx": 32.08,
+      "shadowWide": 67,
+      "shadowWideWanted": 66.73,
+      "shadowMiddleOffX": -0.07,
+      "shadowFoot": null,
+      "shadowFootWanted": 1224.41,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 31.43
+     },
+     {
+      "ground": [
+       841.82,
+       1273.51
+      ],
+      "hitRadiusPx": 32.08,
+      "shadowWide": 66,
+      "shadowWideWanted": 66.73,
+      "shadowMiddleOffX": 0.18,
+      "shadowFoot": 1291,
+      "shadowFootWanted": 1290.83,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 31.64
+     }
+    ],
+    "hatchets1t12L": [
+     {
+      "ground": [
+       343.18,
+       1274.9
+      ],
+      "hitRadiusPx": 32.05,
+      "shadowWide": 66,
+      "shadowWideWanted": 66.67,
+      "shadowMiddleOffX": -0.18,
+      "shadowFoot": 1292,
+      "shadowFootWanted": 1292.21,
+      "footUnderANeighbour": false,
+      "bodyFarthest": 29.55
+     },
+     {
+      "ground": [
+       334.45,
+       1208.53
+      ],
+      "hitRadiusPx": 32.05,
+      "shadowWide": 67,
+      "shadowWideWanted": 66.67,
+      "shadowMiddleOffX": 0.05,
+      "shadowFoot": null,
+      "shadowFootWanted": 1225.84,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 31.39
+     },
+     {
+      "ground": [
+       343.18,
+       1142.16
+      ],
+      "hitRadiusPx": 32.05,
+      "shadowWide": 66,
+      "shadowWideWanted": 66.67,
+      "shadowMiddleOffX": -0.18,
+      "shadowFoot": null,
+      "shadowFootWanted": 1159.46,
+      "footUnderANeighbour": true,
+      "bodyFarthest": 30.98
+     }
+    ]
+   },
+   "worstShadowOffPx": 0.73,
+   "farthestBodyOverHitRadius": 0.986
+  }
+ }
+}

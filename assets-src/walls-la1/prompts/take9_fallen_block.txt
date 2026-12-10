@@ -1,0 +1,11 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds pictures of ONE and the same BLOCK OF MASONRY: the chunk of a castle's battlement that the stone gargoyle of the first image carries in its claws (grey, faintly lilac squared stones in courses, dark joints, yellow-green moss, a broken crenellated top). Here the gargoyle has DROPPED it: the block has fallen from the sky and lies on the ground where it landed. No gargoyle, no claws.
+
+UPPER ROW, across the whole width: THREE separate pictures of the fallen block, each well apart from its neighbours with clear transparent space between them. Each is seen as the game sees every standing thing: from the front and a little from above, so that its front face and its top are both seen. The block is squat and heavy, about as wide as it is tall: four or five courses of squared stones, its top a broken piece of battlement with one whole merlon and one snapped off, its sides broken off roughly where it was torn out of the wall, stones jutting. It has landed hard and sits a little crooked, tilted a few degrees, its lowest course half sunk; at its foot a few stone chips and crumbs lie close against it. Moss on its top and in its joints. The three differ: the first leans a little to the left, the second sits nearly level with a long crack down its front face (a dark crack, not glowing), the third leans to the right and has lost a corner. All three the same size, their feet on one level line.
+
+LOWER ROW, across the whole width: THREE separate heaps of the SAME block SHATTERED, each on its own with clear space between them: one heap of five or six large broken chunks, each of two or three stones still mortared together; one lower, wider scatter of single stones and halves; one small handful of chips and grit. Each heap lies flat on the ground, no taller than a third of the block.
+
+NOTHING else: no ground, no grass, no cast shadow, no dust cloud, no glow. Everything that is not stone or moss is fully transparent.
+
+Style: the game's approved land painting (second image) and the stone of its castle wall as painted for the game (third image): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

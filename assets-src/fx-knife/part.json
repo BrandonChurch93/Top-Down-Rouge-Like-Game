@@ -1,0 +1,17 @@
+{
+  "part": "fx-knife",
+  "pack": "common",
+  "size": {
+    "px": 1878,
+    "setting": "shot_body_max_len_L"
+  },
+  "anchor": "centre",
+  "alpha": "clean",
+  "frames": [
+    {
+      "name": "knife",
+      "file": "pieces/knife.png",
+      "from": "original/t1_knife_leaf.png"
+    }
+  ]
+}

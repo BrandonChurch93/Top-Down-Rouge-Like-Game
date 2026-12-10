@@ -29,8 +29,8 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS: nothing of the contract. The burst (runner.ts, WAITS for `runner.burst_s`) rides the same trail
-// faster when it is named.
+// WAITS: nothing of the contract. The burst (runner.ts; `runner.burst_s`, named by the data since DV15) rides
+// the same trail faster.
 import type { BossFight, Json, Vec } from '../contract/index';
 import { dist, footingOf, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';

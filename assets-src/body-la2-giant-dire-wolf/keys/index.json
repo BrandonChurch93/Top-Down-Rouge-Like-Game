@@ -1,0 +1,773 @@
+{
+ "canvas": {
+  "width": 1024,
+  "height": 800,
+  "footX": 512,
+  "footY": 740
+ },
+ "reference": {
+  "file": "passed-in/look-giant-dire-wolf-crop.png",
+  "measure": "width",
+  "px": 535,
+  "pxFrom": "original/t1_move.png"
+ },
+ "anchor": "mass",
+ "keys": {
+  "move-1": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "625e26025e76f917a64f7c1e2bf3201c73d3ea1b4cff1611ee5e71e2edd688fa",
+   "sheetBox": [
+    572,
+    224,
+    1055,
+    513
+   ],
+   "factor": 1.0,
+   "box": [
+    252,
+    451,
+    483,
+    289
+   ],
+   "stance": 260.4
+  },
+  "move-2": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "625e26025e76f917a64f7c1e2bf3201c73d3ea1b4cff1611ee5e71e2edd688fa",
+   "sheetBox": [
+    1092,
+    226,
+    1606,
+    511
+   ],
+   "factor": 1.0,
+   "box": [
+    239,
+    455,
+    514,
+    285
+   ],
+   "stance": 272.6
+  },
+  "move-3": {
+   "sheet": "original/t1_move.png",
+   "sheetSha256": "625e26025e76f917a64f7c1e2bf3201c73d3ea1b4cff1611ee5e71e2edd688fa",
+   "sheetBox": [
+    1651,
+    232,
+    2157,
+    525
+   ],
+   "factor": 1.0,
+   "box": [
+    227,
+    447,
+    506,
+    293
+   ],
+   "stance": 285.4
+  },
+  "pace-1": {
+   "sheet": "original/t1_pace.png",
+   "sheetSha256": "f2ab038a82ccd5e94a8210d3d38f7399257dacd6aa628f2f4e93e8b783102db2",
+   "sheetBox": [
+    575,
+    234,
+    1083,
+    519
+   ],
+   "factor": 1.01711,
+   "box": [
+    230,
+    450,
+    517,
+    290
+   ],
+   "stance": 281.9
+  },
+  "pace-2": {
+   "sheet": "original/t1_pace.png",
+   "sheetSha256": "f2ab038a82ccd5e94a8210d3d38f7399257dacd6aa628f2f4e93e8b783102db2",
+   "sheetBox": [
+    1109,
+    225,
+    1597,
+    523
+   ],
+   "factor": 1.01711,
+   "box": [
+    248,
+    437,
+    496,
+    303
+   ],
+   "stance": 264.3
+  },
+  "pace-3": {
+   "sheet": "original/t1_pace.png",
+   "sheetSha256": "f2ab038a82ccd5e94a8210d3d38f7399257dacd6aa628f2f4e93e8b783102db2",
+   "sheetBox": [
+    1639,
+    228,
+    2157,
+    525
+   ],
+   "factor": 1.01711,
+   "box": [
+    228,
+    438,
+    527,
+    302
+   ],
+   "stance": 283.9
+  },
+  "entry-1": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "161636f1c6a1bfc896f6b79ebb8d60bc4788407de49e9f5a6d5a5ecc2d0268f0",
+   "sheetBox": [
+    554,
+    294,
+    1096,
+    522
+   ],
+   "factor": 1.03282,
+   "box": [
+    218,
+    505,
+    560,
+    235
+   ],
+   "stance": 294.2
+  },
+  "entry-2": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "161636f1c6a1bfc896f6b79ebb8d60bc4788407de49e9f5a6d5a5ecc2d0268f0",
+   "sheetBox": [
+    1094,
+    217,
+    1614,
+    518
+   ],
+   "factor": 1.03282,
+   "box": [
+    233,
+    429,
+    537,
+    311
+   ],
+   "stance": 278.5
+  },
+  "entry-3": {
+   "sheet": "original/t1_entry.png",
+   "sheetSha256": "161636f1c6a1bfc896f6b79ebb8d60bc4788407de49e9f5a6d5a5ecc2d0268f0",
+   "sheetBox": [
+    1638,
+    200,
+    2150,
+    534
+   ],
+   "factor": 1.03282,
+   "box": [
+    217,
+    395,
+    529,
+    345
+   ],
+   "stance": 294.7
+  },
+  "rest-1": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "43d034e401ea2089f416c97f21c9f84d9a565e1e2eafbdcd16ec8c33c4a301bb",
+   "sheetBox": [
+    562,
+    195,
+    1076,
+    562
+   ],
+   "factor": 1.04086,
+   "box": [
+    228,
+    358,
+    535,
+    382
+   ],
+   "stance": 284.2
+  },
+  "rest-2": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "43d034e401ea2089f416c97f21c9f84d9a565e1e2eafbdcd16ec8c33c4a301bb",
+   "sheetBox": [
+    1104,
+    197,
+    1614,
+    562
+   ],
+   "factor": 1.04086,
+   "box": [
+    231,
+    360,
+    531,
+    380
+   ],
+   "stance": 281.5
+  },
+  "rest-3": {
+   "sheet": "original/t1_rest.png",
+   "sheetSha256": "43d034e401ea2089f416c97f21c9f84d9a565e1e2eafbdcd16ec8c33c4a301bb",
+   "sheetBox": [
+    1648,
+    195,
+    2157,
+    563
+   ],
+   "factor": 1.04086,
+   "box": [
+    232,
+    357,
+    530,
+    383
+   ],
+   "stance": 279.7
+  },
+  "open-1": {
+   "sheet": "original/t1_opening.png",
+   "sheetSha256": "abab802de61dbbd7e5391e48132a650f7895fe93329639b97ab3a779a3070605",
+   "sheetBox": [
+    768,
+    174,
+    1394,
+    622
+   ],
+   "factor": 0.70861,
+   "box": [
+    268,
+    423,
+    444,
+    317
+   ],
+   "stance": 243.5
+  },
+  "open-2": {
+   "sheet": "original/t1_opening.png",
+   "sheetSha256": "abab802de61dbbd7e5391e48132a650f7895fe93329639b97ab3a779a3070605",
+   "sheetBox": [
+    1433,
+    235,
+    2039,
+    621
+   ],
+   "factor": 0.70861,
+   "box": [
+    277,
+    466,
+    429,
+    274
+   ],
+   "stance": 235.1
+  },
+  "flinch-1": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "a96a39539f19c10ffc1819ae882ffab3688c0f3f987bfec7e2af94ee1e89a117",
+   "sheetBox": [
+    545,
+    240,
+    1069,
+    552
+   ],
+   "factor": 1.01326,
+   "box": [
+    229,
+    424,
+    531,
+    316
+   ],
+   "stance": 282.8
+  },
+  "flinch-2": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "a96a39539f19c10ffc1819ae882ffab3688c0f3f987bfec7e2af94ee1e89a117",
+   "sheetBox": [
+    1043,
+    228,
+    1517,
+    540
+   ],
+   "factor": 1.01326,
+   "box": [
+    246,
+    424,
+    480,
+    316
+   ],
+   "stance": 266.1
+  },
+  "flinch-3": {
+   "sheet": "original/t1_flinch.png",
+   "sheetSha256": "a96a39539f19c10ffc1819ae882ffab3688c0f3f987bfec7e2af94ee1e89a117",
+   "sheetBox": [
+    1548,
+    242,
+    2054,
+    548
+   ],
+   "factor": 1.01326,
+   "box": [
+    231,
+    430,
+    513,
+    310
+   ],
+   "stance": 281.5
+  },
+  "cutin-tell-1": {
+   "sheet": "original/t1_cutintella.png",
+   "sheetSha256": "d77860ae980ae44da720ad8b1897d754565b15f421548e79c280e4142704d7c7",
+   "sheetBox": [
+    725,
+    204,
+    1443,
+    585
+   ],
+   "factor": 0.77312,
+   "box": [
+    224,
+    445,
+    555,
+    295
+   ],
+   "stance": 288.0
+  },
+  "cutin-tell-2": {
+   "sheet": "original/t1_cutintella.png",
+   "sheetSha256": "d77860ae980ae44da720ad8b1897d754565b15f421548e79c280e4142704d7c7",
+   "sheetBox": [
+    1510,
+    233,
+    2109,
+    585
+   ],
+   "factor": 0.77312,
+   "box": [
+    279,
+    468,
+    463,
+    272
+   ],
+   "stance": 232.9
+  },
+  "cutin-tell-3": {
+   "sheet": "original/t1_cutintellb.png",
+   "sheetSha256": "8d792436a26be945b71e7a896e7617e8d24b53d5801b87bc6dae02e484560f1e",
+   "sheetBox": [
+    746,
+    199,
+    1415,
+    550
+   ],
+   "factor": 0.75246,
+   "box": [
+    237,
+    476,
+    503,
+    264
+   ],
+   "stance": 275.4
+  },
+  "cutin-tell-4": {
+   "sheet": "original/t1_cutintellb.png",
+   "sheetSha256": "8d792436a26be945b71e7a896e7617e8d24b53d5801b87bc6dae02e484560f1e",
+   "sheetBox": [
+    1449,
+    241,
+    2162,
+    550
+   ],
+   "factor": 0.75246,
+   "box": [
+    230,
+    507,
+    537,
+    233
+   ],
+   "stance": 282.3
+  },
+  "cutin-strike-1": {
+   "sheet": "original/t1_cutinstrike.png",
+   "sheetSha256": "9fe043fb94d9185f3e74fe191108d4351586bf39aa49e16b21724ba229c60f1b",
+   "sheetBox": [
+    540,
+    233,
+    1024,
+    514
+   ],
+   "factor": 1.08081,
+   "box": [
+    229,
+    436,
+    523,
+    304
+   ],
+   "stance": 283.4
+  },
+  "cutin-strike-2": {
+   "sheet": "original/t1_cutinstrike.png",
+   "sheetSha256": "9fe043fb94d9185f3e74fe191108d4351586bf39aa49e16b21724ba229c60f1b",
+   "sheetBox": [
+    1072,
+    271,
+    1636,
+    518
+   ],
+   "factor": 1.08081,
+   "box": [
+    199,
+    473,
+    610,
+    267
+   ],
+   "stance": 313.3
+  },
+  "cutin-strike-3": {
+   "sheet": "original/t1_cutinstrike.png",
+   "sheetSha256": "9fe043fb94d9185f3e74fe191108d4351586bf39aa49e16b21724ba229c60f1b",
+   "sheetBox": [
+    1629,
+    247,
+    2156,
+    539
+   ],
+   "factor": 1.08081,
+   "box": [
+    197,
+    424,
+    570,
+    316
+   ],
+   "stance": 315.3
+  },
+  "cutin-recovery-1": {
+   "sheet": "original/t1_cutinrecovery.png",
+   "sheetSha256": "f5255c647fd71b40e43b5fc425f2d21a0e6eb61f530a29ad5ea50c240d41daf3",
+   "sheetBox": [
+    583,
+    255,
+    1098,
+    535
+   ],
+   "factor": 0.98346,
+   "box": [
+    252,
+    465,
+    506,
+    275
+   ],
+   "stance": 259.7
+  },
+  "cutin-recovery-2": {
+   "sheet": "original/t1_cutinrecovery.png",
+   "sheetSha256": "f5255c647fd71b40e43b5fc425f2d21a0e6eb61f530a29ad5ea50c240d41daf3",
+   "sheetBox": [
+    1090,
+    242,
+    1528,
+    544
+   ],
+   "factor": 0.98346,
+   "box": [
+    273,
+    443,
+    431,
+    297
+   ],
+   "stance": 238.6
+  },
+  "cutin-recovery-3": {
+   "sheet": "original/t1_cutinrecovery.png",
+   "sheetSha256": "f5255c647fd71b40e43b5fc425f2d21a0e6eb61f530a29ad5ea50c240d41daf3",
+   "sheetBox": [
+    1576,
+    228,
+    2067,
+    549
+   ],
+   "factor": 0.98346,
+   "box": [
+    261,
+    424,
+    483,
+    316
+   ],
+   "stance": 251.3
+  },
+  "pounce-tell-1": {
+   "sheet": "original/t1_pouncetella.png",
+   "sheetSha256": "1a20a33614c581aa70d47c3641e61b2092f61183335b12557250a4ea816e4704",
+   "sheetBox": [
+    718,
+    129,
+    1432,
+    626
+   ],
+   "factor": 0.74409,
+   "box": [
+    222,
+    370,
+    531,
+    370
+   ],
+   "stance": 290.3
+  },
+  "pounce-tell-2": {
+   "sheet": "original/t1_pouncetella.png",
+   "sheetSha256": "1a20a33614c581aa70d47c3641e61b2092f61183335b12557250a4ea816e4704",
+   "sheetBox": [
+    1432,
+    233,
+    2108,
+    635
+   ],
+   "factor": 0.74409,
+   "box": [
+    228,
+    441,
+    503,
+    299
+   ],
+   "stance": 283.7
+  },
+  "pounce-tell-3": {
+   "sheet": "original/t1_pouncetellb.png",
+   "sheetSha256": "f43530dee70672fbce3f51625d5fc5cad27ad17c168d5a29e7f2b8db95ba14ba",
+   "sheetBox": [
+    698,
+    235,
+    1306,
+    588
+   ],
+   "factor": 0.79377,
+   "box": [
+    245,
+    460,
+    483,
+    280
+   ],
+   "stance": 267.2
+  },
+  "pounce-tell-4": {
+   "sheet": "original/t1_pouncetellb.png",
+   "sheetSha256": "f43530dee70672fbce3f51625d5fc5cad27ad17c168d5a29e7f2b8db95ba14ba",
+   "sheetBox": [
+    1363,
+    260,
+    2038,
+    587
+   ],
+   "factor": 0.79377,
+   "box": [
+    230,
+    480,
+    536,
+    260
+   ],
+   "stance": 282.4
+  },
+  "pounce-strike-1": {
+   "sheet": "original/t1_pouncestrike.png",
+   "sheetSha256": "a9a7ced5c95ceea3fdbaea0576c154086fe073d75b049684e38a467e7259f60b",
+   "sheetBox": [
+    568,
+    231,
+    1061,
+    523
+   ],
+   "factor": 1.00375,
+   "box": [
+    251,
+    447,
+    495,
+    293
+   ],
+   "stance": 260.9
+  },
+  "pounce-strike-2": {
+   "sheet": "original/t1_pouncestrike.png",
+   "sheetSha256": "a9a7ced5c95ceea3fdbaea0576c154086fe073d75b049684e38a467e7259f60b",
+   "sheetBox": [
+    1081,
+    230,
+    1593,
+    532
+   ],
+   "factor": 1.00375,
+   "box": [
+    238,
+    437,
+    514,
+    303
+   ],
+   "stance": 273.6
+  },
+  "pounce-strike-3": {
+   "sheet": "original/t1_pouncestrike.png",
+   "sheetSha256": "a9a7ced5c95ceea3fdbaea0576c154086fe073d75b049684e38a467e7259f60b",
+   "sheetBox": [
+    1608,
+    260,
+    2121,
+    540
+   ],
+   "factor": 1.00375,
+   "box": [
+    236,
+    459,
+    515,
+    281
+   ],
+   "stance": 276.1
+  },
+  "pounce-travel-1": {
+   "sheet": "original/t1_pouncetravel.png",
+   "sheetSha256": "5b9cec346e1c95d54754a56d850fe98fbe4a91fd349fdb2fe98fe228aeace9d9",
+   "sheetBox": [
+    665,
+    225,
+    1426,
+    524
+   ],
+   "factor": 0.8843,
+   "box": [
+    146,
+    476,
+    673,
+    264
+   ],
+   "stance": 366.0
+  },
+  "pounce-crouch-1": {
+   "sheet": "original/t1_pouncetravel.png",
+   "sheetSha256": "5b9cec346e1c95d54754a56d850fe98fbe4a91fd349fdb2fe98fe228aeace9d9",
+   "sheetBox": [
+    1469,
+    261,
+    2065,
+    565
+   ],
+   "factor": 0.8843,
+   "box": [
+    228,
+    471,
+    527,
+    269
+   ],
+   "stance": 283.6
+  },
+  "pounce-recovery-1": {
+   "sheet": "original/t1_pouncerecovery.png",
+   "sheetSha256": "70907313371d41104cc79cf7561cc564c462d59b342be80dfbe3264cb47c57ef",
+   "sheetBox": [
+    579,
+    262,
+    1117,
+    537
+   ],
+   "factor": 1.00375,
+   "box": [
+    234,
+    464,
+    540,
+    276
+   ],
+   "stance": 277.6
+  },
+  "pounce-recovery-2": {
+   "sheet": "original/t1_pouncerecovery.png",
+   "sheetSha256": "70907313371d41104cc79cf7561cc564c462d59b342be80dfbe3264cb47c57ef",
+   "sheetBox": [
+    1128,
+    220,
+    1601,
+    529
+   ],
+   "factor": 1.00375,
+   "box": [
+    253,
+    430,
+    475,
+    310
+   ],
+   "stance": 258.9
+  },
+  "pounce-recovery-3": {
+   "sheet": "original/t1_pouncerecovery.png",
+   "sheetSha256": "70907313371d41104cc79cf7561cc564c462d59b342be80dfbe3264cb47c57ef",
+   "sheetBox": [
+    1649,
+    185,
+    2128,
+    536
+   ],
+   "factor": 1.00375,
+   "box": [
+    245,
+    388,
+    481,
+    352
+   ],
+   "stance": 266.5
+  },
+  "death-1": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "301258504baf98eb929740261eaeabbd0ed333ee4040f3fcf70a1c4e7aea4a3f",
+   "sheetBox": [
+    574,
+    264,
+    1082,
+    530
+   ],
+   "factor": 0.97985,
+   "box": [
+    238,
+    479,
+    498,
+    261
+   ],
+   "stance": 273.6
+  },
+  "death-2": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "301258504baf98eb929740261eaeabbd0ed333ee4040f3fcf70a1c4e7aea4a3f",
+   "sheetBox": [
+    1097,
+    314,
+    1612,
+    512
+   ],
+   "factor": 0.97985,
+   "box": [
+    258,
+    546,
+    505,
+    194
+   ],
+   "stance": 254.3
+  },
+  "death-3": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "301258504baf98eb929740261eaeabbd0ed333ee4040f3fcf70a1c4e7aea4a3f",
+   "sheetBox": [
+    1633,
+    333,
+    2158,
+    513
+   ],
+   "factor": 0.97985,
+   "box": [
+    254,
+    564,
+    514,
+    176
+   ],
+   "stance": 258.5
+  }
+ }
+}

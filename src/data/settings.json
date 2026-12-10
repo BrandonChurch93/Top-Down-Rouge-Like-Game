@@ -31,6 +31,12 @@
     "unitInValue": "L",
     "value": 2.1
   },
+  "HitFlash_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#FFF4DE",
+    "value": "#FFF4DE"
+  },
   "LandRule.BriarSnagsCap": {
     "kind": "number",
     "parsed": true,
@@ -271,6 +277,18 @@
     "raw": "0.6 s",
     "unitInValue": "s",
     "value": 0.6
+  },
+  "bar_lift_ease_steps": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
+  "bar_lift_pose_steps": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
   },
   "behemoth.armour_break_open_s": {
     "kind": "number",
@@ -997,6 +1015,12 @@
     "raw": "owned weapon rank 3, new weapon 2 (first two hands 3), recipe relic 2, other relic 1",
     "value": null
   },
+  "censer_smoke_alpha_max_outside_mark": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.45",
+    "value": 0.45
+  },
   "chainbearer.haul_tell_s": {
     "kind": "number",
     "parsed": true,
@@ -1062,6 +1086,12 @@
     "raw": "0",
     "value": 0
   },
+  "chest_flashes_most_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
   "chest_gold": {
     "kind": "list",
     "of": "number",
@@ -1097,6 +1127,19 @@
     "raw": "1",
     "value": 1
   },
+  "chest_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
+  "chest_show_ground_black": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
+  },
   "clear_bonus": {
     "cell": "150, 200",
     "kind": "number",
@@ -1131,6 +1174,13 @@
     "raw": "2.2 s",
     "unitInValue": "s",
     "value": 2.2
+  },
+  "column_release_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.00 L",
+    "unitInValue": "L",
+    "value": 2
   },
   "cone_arc_surround_L": {
     "kind": "number",
@@ -1303,6 +1353,30 @@
     "raw": "1.50 x",
     "unitInValue": "x",
     "value": 1.5
+  },
+  "crow_sweep_pose_rate_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "11",
+    "value": 11
+  },
+  "crow_sweep_recovery_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "crow_sweep_strike_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "crow_sweep_tell_keys": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5",
+    "value": 5
   },
   "crowd_eff": {
     "cell": "0.70, 0.80, 0.55",
@@ -1559,6 +1633,13 @@
     "raw": "#E7E6E1",
     "value": "#E7E6E1"
   },
+  "edge_ivory_strength": {
+    "kind": "number",
+    "overridden": true,
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
   "effect_in_mark_alpha": {
     "kind": "number",
     "parsed": true,
@@ -1761,6 +1842,12 @@
     "unit": "L",
     "value": 0.5
   },
+  "enemy_facing_tilt_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8",
+    "value": 8
+  },
   "enemy_fodder_body_radius_L": {
     "kind": "number",
     "parsed": true,
@@ -1845,6 +1932,19 @@
     "unit": "L",
     "value": 0.3
   },
+  "enemy_mirror_deadzone_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10",
+    "value": 0.1
+  },
+  "enemy_mirror_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12 s",
+    "unitInValue": "s",
+    "value": 0.12
+  },
   "enemy_sep_factor": {
     "kind": "number",
     "parsed": true,
@@ -1858,6 +1958,13 @@
     "raw": "3.0",
     "unit": "L/s",
     "value": 3
+  },
+  "enemy_squash_height_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "8%",
+    "unitInValue": "%",
+    "value": 8
   },
   "escape_gate_width_L": {
     "kind": "number",
@@ -2470,6 +2577,80 @@
     "unit": "deg/s",
     "value": 360
   },
+  "facing_blade_clear_gap_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.06 L",
+    "unitInValue": "L",
+    "value": 0.06
+  },
+  "facing_blade_clear_half_h_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.84 L",
+    "unitInValue": "L",
+    "value": 0.84
+  },
+  "facing_blade_clear_half_w_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.78 L",
+    "unitInValue": "L",
+    "value": 0.78
+  },
+  "facing_blade_clear_up_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60 L",
+    "unitInValue": "L",
+    "value": 0.6
+  },
+  "facing_blade_hair_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.022 L",
+    "unitInValue": "L",
+    "value": 0.022
+  },
+  "facing_blade_hair_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#C6CED8",
+    "value": "#C6CED8"
+  },
+  "facing_blade_hair_strength": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70",
+    "value": 0.7
+  },
+  "facing_blade_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.48 L",
+    "unitInValue": "L",
+    "value": 0.48
+  },
+  "facing_blade_near_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.52 L",
+    "unitInValue": "L",
+    "value": 0.52
+  },
+  "facing_blade_strength": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.78",
+    "value": 0.78
+  },
+  "facing_blade_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.13 L",
+    "unitInValue": "L",
+    "value": 0.13
+  },
   "facing_flip_deadzone": {
     "kind": "number",
     "parsed": true,
@@ -2525,6 +2706,69 @@
     "raw": "1.0 s",
     "unitInValue": "s",
     "value": 1
+  },
+  "field_zoom_crowd_hi": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "field_zoom_crowd_lo": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20",
+    "value": 20
+  },
+  "field_zoom_crowd_smooth_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 s",
+    "unitInValue": "s",
+    "value": 3
+  },
+  "field_zoom_full_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.60",
+    "value": 0.6
+  },
+  "field_zoom_hold_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "20 s",
+    "unitInValue": "s",
+    "value": 20
+  },
+  "field_zoom_rate_per_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.004",
+    "value": 0.004
+  },
+  "field_zoom_review_start": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
+  "field_zoom_start": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75",
+    "value": 0.75
+  },
+  "field_zoom_start_choices": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.67, 0.75, 0.83, 1.00",
+    "shape": "commas",
+    "value": [
+      0.67,
+      0.75,
+      0.83,
+      1
+    ]
   },
   "first_chest_rank_count": {
     "kind": "number",
@@ -3092,6 +3336,19 @@
     "unitInValue": "s",
     "value": 2
   },
+  "hidden_hazard_marker_reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5 L",
+    "unitInValue": "L",
+    "value": 3.5
+  },
+  "hidden_hazard_marker_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.33",
+    "value": 0.33
+  },
   "hierarch.align_every_s": {
     "kind": "number",
     "parsed": true,
@@ -3545,6 +3802,233 @@
     "raw": "600",
     "value": 600
   },
+  "level_up_card_gap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08 s",
+    "unitInValue": "s",
+    "value": 0.08
+  },
+  "level_up_card_rise_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.26 s",
+    "unitInValue": "s",
+    "value": 0.26
+  },
+  "level_up_cards_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.38 s",
+    "unitInValue": "s",
+    "value": 0.38
+  },
+  "level_up_chain_input_opens_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "level_up_chain_swap_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "level_up_choice_fall_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "level_up_choice_fly_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12 s",
+    "unitInValue": "s",
+    "value": 0.12
+  },
+  "level_up_choice_fly_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "level_up_choice_lift_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
+  "level_up_choice_lift_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.20 s",
+    "unitInValue": "s",
+    "value": 0.2
+  },
+  "level_up_choice_pulse_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.18 s",
+    "unitInValue": "s",
+    "value": 0.18
+  },
+  "level_up_choice_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40 s",
+    "unitInValue": "s",
+    "value": 0.4
+  },
+  "level_up_dim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "level_up_field_light": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40",
+    "value": 0.4
+  },
+  "level_up_heading_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.08 s",
+    "unitInValue": "s",
+    "value": 0.08
+  },
+  "level_up_heading_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40 s",
+    "unitInValue": "s",
+    "value": 0.4
+  },
+  "level_up_heading_scales": {
+    "kind": "list",
+    "of": "number",
+    "parsed": true,
+    "raw": "0.6, 1.08, 1.0",
+    "shape": "commas",
+    "value": [
+      0.6,
+      1.08,
+      1
+    ]
+  },
+  "level_up_input_opens_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.80 s",
+    "unitInValue": "s",
+    "value": 0.8
+  },
+  "level_up_long_press_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40 s",
+    "unitInValue": "s",
+    "value": 0.4
+  },
+  "level_up_number_roll_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "level_up_number_roll_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "level_up_pip_breath_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.2 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
+  "level_up_rays_turn_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "48 s",
+    "unitInValue": "s",
+    "value": 48
+  },
+  "level_up_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "level_up_reduce_motion_input_opens_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.40 s",
+    "unitInValue": "s",
+    "value": 0.4
+  },
+  "level_up_ring_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35 s",
+    "unitInValue": "s",
+    "value": 0.35
+  },
+  "level_up_sparks_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.28 s",
+    "unitInValue": "s",
+    "value": 0.28
+  },
+  "level_up_sparks_most": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "40",
+    "value": 40
+  },
+  "level_up_sparks_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
+  "level_up_tools_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "level_up_tools_from_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70 s",
+    "unitInValue": "s",
+    "value": 0.7
+  },
+  "level_up_xp_pulse_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.12 s",
+    "unitInValue": "s",
+    "value": 0.12
+  },
   "lingering_ground_every_s": {
     "kind": "number",
     "parsed": true,
@@ -3630,6 +4114,12 @@
       "Land 8": 1
     }
   },
+  "lord_death_key_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50",
+    "value": 0.5
+  },
   "lord_death_s": {
     "kind": "number",
     "parsed": true,
@@ -3670,6 +4160,12 @@
     "parsed": true,
     "raw": "210",
     "value": 210
+  },
+  "lord_gate_key_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.85",
+    "value": 0.85
   },
   "lord_helper_clearance_L": {
     "kind": "number",
@@ -3796,6 +4292,18 @@
     "raw": "7",
     "value": 7
   },
+  "lord_open_guard_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
+  },
+  "lord_open_key_2_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "55",
+    "value": 55
+  },
   "lord_payout_levels": {
     "cell": "1.5, 1.0, 1.0",
     "kind": "number",
@@ -3815,6 +4323,18 @@
     "parsed": true,
     "raw": "3",
     "value": 3
+  },
+  "lord_recovery_key_2_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "50",
+    "value": 50
+  },
+  "lord_recovery_key_3_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "90",
+    "value": 90
   },
   "lord_wave_dmg_land_mult": {
     "kind": "columns",
@@ -4674,6 +5194,20 @@
     "unitInValue": "MB",
     "value": 300
   },
+  "plunderer_burst_rest_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.80 s",
+    "unitInValue": "s",
+    "value": 2.8
+  },
+  "plunderer_burst_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.70 s",
+    "unitInValue": "s",
+    "value": 0.7
+  },
   "post_boss_dip": {
     "cell": "30, 0.6",
     "kind": "number",
@@ -5281,6 +5815,27 @@
       "Rank 5": 40
     }
   },
+  "results_dim_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
+  "results_panel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.30 s",
+    "unitInValue": "s",
+    "value": 0.3
+  },
+  "results_reduce_motion_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
   "revive_aura_across_L": {
     "kind": "number",
     "parsed": true,
@@ -5709,6 +6264,13 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "shipped_picture_side_max_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2048 px",
+    "unitInValue": "px",
+    "value": 2048
   },
   "shot_body_max_len_L": {
     "kind": "number",
@@ -6208,6 +6770,13 @@
     "unit": "pt",
     "value": 14
   },
+  "status_icon_plain_min_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "24 px",
+    "unitInValue": "px",
+    "value": 24
+  },
   "status_rot_damage_taken": {
     "kind": "number",
     "parsed": true,
@@ -6239,6 +6808,13 @@
     "parsed": true,
     "raw": "0.12",
     "value": 0.12
+  },
+  "steel_blood_fade_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
   },
   "steer_analog_curve": {
     "kind": "number",
@@ -6436,6 +7012,13 @@
     "raw": "1.5",
     "value": 1.5
   },
+  "tier_first_beat_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "18 s",
+    "unitInValue": "s",
+    "value": 18
+  },
   "titan.drum_across_L": {
     "kind": "number",
     "parsed": true,
@@ -6551,6 +7134,12 @@
     "raw": "floating",
     "unit": "enum",
     "value": "floating"
+  },
+  "touch_stick_rest_strength": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.5",
+    "value": 0.5
   },
   "touch_stick_sensitivity": {
     "kind": "number",

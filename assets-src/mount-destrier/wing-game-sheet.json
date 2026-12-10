@@ -1,0 +1,103 @@
+{
+ "title": "The true wing CUT ALL THREE (feather tips apart, paler, its shade held at the horse's own tone), drawn by the game: the four windows at true size and at {times} percent",
+ "intro": [
+  "WORKING PICTURES of a thing CUT AND WIRED on the branch, not approved, bound in no row. The lead, Dec 7, 2026, 4:25 AM MT, on the look c99875a6: `RULED: (1) CUT ALL THREE, your pick`; `the shade under the wing: no darker than the darkest tone the horse already wears on his flank under the cloth`. NO NEW TAKE IN THE CUT (original/t1_wing.png, mirrored about its root; the FOLDED wing is now the take's half-open piece drawn smaller): {frames} frames and as many white shapes, {states} states of the wing on {keys} keys of the horse. The painter is unchanged. IN THE GAME THE WING RESTS FOLDED, since the sweep's tick is not wired; opening and spread are shown by the proof page's hand.",
+  "EVERY CELL OF THE {windows} WINDOWS is the game's own picture of one tick of my own ride (the inputs of land 1's replay, steps {steps}, {foes} foes, the stick let go), cut round him at the window's own pixels: the upper row TRUE SIZE on the palest floor, the lower row the darkest floor at {times} PERCENT (each pixel made larger, nothing smoothed)."
+ ],
+ "window": "{window}, {w}x{h}, {px} px a L",
+ "row": [
+  [
+   "THE BEAT: gallop, folded",
+   "gallop-1-folded"
+  ],
+  [
+   "gallop, half open",
+   "gallop-1-opening"
+  ],
+  [
+   "gallop, spread",
+   "gallop-1-spread"
+  ],
+  [
+   "A HIT, spread: white",
+   "flash-spread"
+  ],
+  [
+   "halt key 1, folded",
+   "halt-1-folded"
+  ],
+  [
+   "halt key 1, spread",
+   "halt-1-spread"
+  ],
+  [
+   "LEFT, gallop, spread",
+   "left-gallop-spread"
+  ],
+  [
+   "LEFT, halt, folded",
+   "left-halt-folded"
+  ],
+  [
+   "the fall, rear key 1",
+   "fall-rear-1-folded"
+  ],
+  [
+   "the fall, rear key 2",
+   "fall-rear-2-folded"
+  ]
+ ],
+ "big": [
+  [
+   "gallop key 1, spread",
+   "gallop-1-spread"
+  ],
+  [
+   "LEFT, gallop, folded",
+   "left-gallop-folded"
+  ]
+ ],
+ "far": "A LOOK, NOT THE GAME: BACK beside the far wing of stage 3, which is cut and wired nowhere: FORWARD as the second look laid it, and BACK too, a pick of this look ({window}, {px} px a L, the palest floor; laid by wing-far-look.py)",
+ "farKeys": {
+  "halt-1": "halt",
+  "gallop-1": "gallop"
+ },
+ "farWays": {
+  "none": "near wing alone (the cut)",
+  "forward": "far wing FORWARD",
+  "back": "far wing BACK too"
+ },
+ "foot": [
+  [
+   "MEASURED on the cut's frames (proof/wing-cut.json; held by tests/world/rider/wing.test.ts)",
+   [
+    "LIES BACK: the middle of its paint stands behind its root on all {keys} keys in all {states} states, by {backLeast} L at the least. FORELEGS FREE AT THE GALLOP: {onLegs} pixels of the wing or its line on them below the elbow (the legs marked by eye, STATED). {onHead} pixels on the horse's head (room {gapLeast} to {gapMost} L); {shadeOff} pixels of its shade off the horse. THE SHADE: {shadeUnder} pixels of the horse taken under his darkest tone under the cloth ({floorTone} of 255; the dark line's own {darkTone}). PALER THAN THE CLOTH'S GOLD: its lower feathers {paleLeast} to {paleMost} of 255, the gold of the cloth {goldLeast} to {goldMost}. THE STAR OF THE CLOTH ({starLeast} to {starMost} pixels of gold a key at the part's size): folded, the wing covers {starFolded} pixels of it at most ({starFoldedShare} percent, at the gallop), half open {starOpening}, spread {starSpread}; at the halt and through the fall {starHalt} at most in any state. The beat is unchanged: {cue}, {cueTicks} ticks, spread from tick {t1}, opening again from {t2}, folded from {t3}."
+   ]
+  ],
+  [
+   "PROVEN by the sheet's script on the stills of all {windows} windows, both floors (proof/wing-game.json)",
+   [
+    "Every still with the wing differs from the one without it, and the three states from each other, on every key; so looking left, in the hurt's outline, through the fall and, spread, in a hit. FOLDED in a hit it lies inside his own white shape ({inside} pixels differ at most; none is asked for). The beat's last quarter is its first, pixel for pixel, and the tick after the cue is folded again. The wing changes {least} to {most} pixels of a still, none further than {far} L from his place; its box steps {haltStep} L at most between the halt's two keys ({haltStepPx} px on the computer)."
+   ]
+  ],
+  [
+   "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (my own list; no picture is given a number)",
+   [
+    "PARTS PASS THROUGH EACH OTHER: the root goes under the knight's leg and the saddle with no joint to be seen (named for the look sample of Phase 3, not cut now). At the halt half of the folded wing stands behind his leg and under the hanging cape (stays, by the ruling). Spread, the tip lies over the hind thigh and the hind leg strides under it.",
+    "DOES NOT MATCH THE APPROVED PICTURE: the wing is PALER than the take and than the cut the lead took before (a known difference, for Brandon at the review). The far wing and the ring are not cut; the far wing of the second look points FORWARD over the neck while the cut wing lies BACK.",
+    "FLICKER OR POP: the beat is three pictures with nothing between, so it snaps open and shut; folded and half open are now one piece at two sizes, so the first step is a growth and not an unfolding. At the halt it steps with the horse's second key.",
+    "BLURRY WHERE IT SHOULD BE SHARP: on the computer the feather tips are a few pixels each (it is the size); they stand apart best on the upright phone and at {times} percent.",
+    "ONE THING READS AS ANOTHER: on the rearing keys of the fall the folded wing hangs down the flank like a cloth. With its shade held at the horse's tone the wing lifts off the flank by its own dark line alone.",
+    "VISIBLE SEAM OR EDGE: on the darkest floor the tip's dark line ({edgePx} px on the computer) and the dark of the hind legs run together.",
+    "PICTURE AND SOUND OUT OF STEP: until the scene says the sweep's tick the wing rests folded while the sweep's arcs and cue play."
+   ]
+  ],
+  [
+   "NOT DONE, AND ONE QUESTION WITH MY PICK",
+   [
+    "NOT DONE: the two pictures between half open and spread (taken: original/t3_wing.png; cut as proofs and filmed in the next sha, wired by the lead's word alone); the far wing; the ring; the sweep's tick (the lead's row of kit/REQUESTS.md).",
+    "QUESTION: PALE and the shade's cap are cut into all three states and not the folded one alone, so that the beat is one wing. MY PICK: as built."
+   ]
+  ]
+ ]
+}

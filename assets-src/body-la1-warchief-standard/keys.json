@@ -1,0 +1,64 @@
+{
+ "note": "Which key stands where on the sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Skull-Banner Warchief of EN5 (EN5-2), standard in hand; the height of its BODY (the mantle's top to the boots, cut-keys.py `body_top`) sets the sheet's scale, as in assets-src/body-la1-skull-banner-warchief/, and it is not a key. The keys are the STANDARD ALONE: planted (three states of the banner and the jaw) and toppled. A planted key stands on the foot of its pole; 'stance' names the columns of the pole's foot on the sheet for the toppled key, whose foot is its left end: the foot stays where it was planted. 'reach' names, for a toppled key the tool painted smaller than the planted one, the planted key of its own sheet it is cut to reach as far as (cut-keys.py): the toppled key reaches as far from its foot as that key stands tall. 'scaleBy' names, for a sheet that holds no Warchief, the key of an earlier sheet its own planted figure ('planted', no key) is made as tall as: the sheet t2_standard.png (Dec 6, 2026) holds the standard planted, for the size, and toppled, painted at the length it stands; `lie-1` is cut from it, and the toppled figure of t1_standard.png is 'unused'. The stance of `lie-1` is the round end of the pole's foot on that sheet, from its left edge to its rim.",
+ "reference": {
+  "key": "EN5-2 Skull-Banner Warchief, the body (the mantle's top to the boots)",
+  "heightPx": 512
+ },
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "steady": [],
+ "sheets": {
+  "t1_standard.png": [
+   "cal",
+   "stand-1",
+   "stand-2",
+   "stand-3",
+   "unused"
+  ],
+  "t2_dreadstandard.png": [
+   "cal",
+   "dreadstand-1",
+   "dreadstand-2",
+   "dreadstand-3",
+   "dreadlie-1"
+  ],
+  "t2_standard.png": [
+   "planted",
+   "lie-1"
+  ]
+ },
+ "stance": {
+  "lie-1": [
+   529,
+   553
+  ],
+  "dreadlie-1": [
+   950,
+   966
+  ]
+ },
+ "canvases": {
+  "lie": {
+   "width": 1700,
+   "height": 1000,
+   "footX": 700,
+   "footY": 900
+  },
+  "dreadlie": {
+   "width": 1700,
+   "height": 1000,
+   "footX": 700,
+   "footY": 900
+  }
+ },
+ "reach": {
+  "lie-1": "stand-1"
+ },
+ "scaleBy": {
+  "t2_standard.png": "stand-1"
+ }
+}

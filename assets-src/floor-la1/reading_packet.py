@@ -3,8 +3,8 @@
 LR330 (1), Proof 1; the lead's orders of Dec 3, 2026, 4:12 PM MT and 8:14 PM MT).
 
   FLOORS_WRITE=1 npx vitest run tests/world/floors/reading.test.ts     the layouts, from the painter's own code
-  python3 assets-src/floor-la1/reading_packet.py [--packet 1|2] [--out <dir>]   the eight pictures and the key
-                                                                       (no --packet: the newest, 2)
+  python3 assets-src/floor-la1/reading_packet.py [--packet 1|2|3] [--out <dir>] the eight pictures and the key
+                                                                       (no --packet: the newest, 3)
 
 Eight pictures, PNG, at 100% (the window's own pixels), the decals on as the game draws them, with no label,
 no tick, no frame and nothing written in them (no text block in the file either):
@@ -28,6 +28,16 @@ tile, about, each way), cut in straight at the part's four sides with no pixel m
 lie whole over it, as they would over a seam of the base in the game. The part's four sides are the dummy's
 seams: two down, two across, every one at least a quarter of the window from the window's edges. Names
 reading-2-01.png to reading-2-08.png; key proof/reading-2-key.json and .md.
+PACKET 3 (the lead's order of Dec 6, 2026, 8:30 AM MT: "a blind reading of the denser lay on the iPad and the
+sideways phone"): THE FLOOR AS THE GAME LAYS IT TODAY: the base laid denser (the layouts' tileL is the game's
+own side), the paving as lots of its groups' pieces, every decal at the sides it was painted. In each of the two
+windows: two places in the whole view, one in the view a level starts in (the layouts' pxPerL: the data's
+field_zoom_start), and one dummy, made as packet 2's. No mirrored lay. The packets 1 and 2 stay the records of
+what was read then (tests/world/floors/reading.test.ts holds them by their sha); their pictures are of an older
+lay and THIS SCRIPT NO LONGER MAKES THEIR BYTES AGAIN from today's frames. Names reading-3-01.png to
+reading-3-08.png; key proof/reading-3-key.json and .md. THE PICTURES ARE DRAWN BY floor_pixels.py FROM THE
+PART'S FILES, each frame the box the pack keeps of it, by the layouts of the game's own code: they are not
+stills of the running game.
 
 The pictures go to <dir> (out/work/floors/reading/ for packet 1, out/work/floors/reading-2/ for packet 2, if
 none is named: they are not committed, eight PNG of some megabytes each; the key holds each one's sha256, and
@@ -52,16 +62,23 @@ BUILD_SEED = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['see
 PACKETS = {
     1: {'layouts': LAYOUTS_1, 'key': 'reading-key', 'names': 'reading-', 'out': 'reading', 'seed': BUILD_SEED, 'repeat': False},
     2: {'layouts': os.path.join(ROOT, 'tests', 'world', 'floors', 'reading_layouts_2.json'), 'key': 'reading-2-key', 'names': 'reading-2-', 'out': 'reading-2', 'seed': BUILD_SEED + 1, 'repeat': True},
+    3: {'layouts': os.path.join(ROOT, 'tests', 'world', 'floors', 'reading_layouts_3.json'), 'key': 'reading-3-key', 'names': 'reading-3-', 'out': 'reading-3', 'seed': BUILD_SEED + 2, 'repeat': True},
 }
+# What a packet shows, for its key's heading.
+SHOWS = {2: 'THE MENDED FLOOR', 3: 'THE FLOOR AS THE GAME LAYS IT TODAY (the base laid denser, the paving as lots of its groups\' pieces, every decal at the sides it was painted), ON THE IPAD AND THE SIDEWAYS PHONE'}
+VIEWS = {None: 'the whole view', 'start': 'the view a level starts in (the data\'s field_zoom_start)'}
 WINDOWS = {'wide': 'the wide window', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the phone held sideways'}
 LAYS = {1: {'plain': 'laid plainly: the floor as the game lays it', 'mirrored': 'laid mirrored: every other tile is its mirror image, each way',
             'dummy': 'THE DUMMY with a hard seam: the tool\'s take 9 laid plainly without its join. Not the floor'},
         2: {'plain': 'laid plainly: THE MENDED FLOOR as the game lays it, the base one repeating picture', 'mirrored': 'laid mirrored: every other tile is its mirror image, each way',
-            'dummy': 'THE DUMMY with a hard seam: the mended floor with a square part of its base shifted, cut in straight. Not the floor'}}
+            'dummy': 'THE DUMMY with a hard seam: the mended floor with a square part of its base shifted, cut in straight. Not the floor'},
+        3: {'plain': 'laid plainly: THE FLOOR AS THE GAME LAYS IT TODAY, the base denser, the paving as lots, the decals as painted',
+            'dummy': 'THE DUMMY with a hard seam: that floor with a square part of its base shifted, cut in straight. Not the floor'}}
 LINES = {1: {'plain': 'tile lines (the tile joins itself there: no seam is painted)', 'mirrored': 'folds (the mirror lines: the ground is its own mirror image about each)',
              'dummy': 'seams (the take\'s two edges meet unjoined)'},
          2: {'plain': 'tile lines (the tile joins itself there: no seam is painted)', 'mirrored': 'folds (the mirror lines: the ground is its own mirror image about each)',
              'dummy': 'PLANTED SEAMS: the four sides of the shifted part (the lines down run from the first line across to the second, the lines across from the first line down to the second)'}}
+LINES[3] = {k: LINES[2][k] for k in ('plain', 'dummy')}
 
 def shuffled(n, seed):
     """The numbers 0 to n - 1 in an order that the seed alone gives: Fisher and Yates' shuffle on the steps of a
@@ -101,7 +118,7 @@ def main():
     packet = PACKETS[number]
     out_dir = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(ROOT, 'out', 'work', 'floors', packet['out'])
     os.makedirs(out_dir, exist_ok=True)
-    if packet['repeat'] and not fp.BASE_REPEAT: sys.exit('reading_packet.py: packet 2 shows the mended floor, and the base of part.json does not say "repeat"')
+    if packet['repeat'] and not fp.BASE_REPEAT: sys.exit(f'reading_packet.py: packet {number} shows the mended floor, and the base of part.json does not say "repeat"')
     pictures = json.load(open(packet['layouts']))['pictures']
     t9 = np.asarray(Image.open(fp.ORIGINAL_BASE).convert('RGB')).astype(np.float32)
     kept = fp.frame('base').shape[1]
@@ -135,7 +152,7 @@ def main():
         name = f'{packet["names"]}{count:02d}.png'
         path = os.path.join(out_dir, name)
         Image.fromarray(as_seen(img), 'RGB').save(path, 'PNG', optimize=False, compress_level=9)
-        rows.append({'name': name, 'lay': kind, 'what': LAYS[number][kind], 'window': lay['window'], 'width': lay['width'], 'height': lay['height'], 'cx': lay['cx'], 'cy': lay['cy'],
+        rows.append({'name': name, 'lay': kind, 'what': LAYS[number][kind], 'window': lay['window'], **({'view': lay['view']} if 'view' in lay else {}), 'width': lay['width'], 'height': lay['height'], 'cx': lay['cx'], 'cy': lay['cy'],
                      'px_per_L': lay['pxPerL'], 'tile_px': int(round(tile_l * lay['pxPerL'])), 'lines_are': LINES[number][kind], 'lines_x_px': xs, 'lines_y_px': ys,
                      'steps_x': steps_x, 'steps_y': steps_y, 'ranks_x': ranks_x, 'ranks_y': ranks_y, 'ranks_of': [of_x, of_y], **more,
                      'bytes': os.path.getsize(path), 'sha256': fp.sha(path)})
@@ -151,33 +168,34 @@ def main():
     proof = os.path.join(HERE, 'proof'); os.makedirs(proof, exist_ok=True)
     open(os.path.join(proof, packet['key'] + '.json'), 'w').write(json.dumps(key, indent=1) + '\n')
     md = [('# The key of the blind reading of floor LA1 (LR330 (1), Proof 1). No reader is given this file' if number == 1 else
-           f'# The key of packet {number} of the blind reading of floor LA1, THE MENDED FLOOR (LR330 (1), Proof 1). No reader is given this file'), '',
+           f'# The key of packet {number} of the blind reading of floor LA1, {SHOWS[number]} (LR330 (1), Proof 1). No reader is given this file'), '',
           f'Made by `{key["made_by"]}` from `{os.path.relpath(packet["layouts"], ROOT)}` (sha256 {key["layouts_sha256"]}). The order is shuffled by the seed {packet["seed"]} ({key["shuffle"]}). '
           'A line\'s number is the first pixel after it, counted from the picture\'s left (lines down) or top (lines across); the first pixel is 0. '
           'The pictures are not committed (PNG, at 100%, nothing written in them); the script makes the same bytes again, held by the sha256 below.', '',
           '| Name | Lay | Window | The camera, L | Lines down, at x (px) | Lines across, at y (px) | What the lines are | The step across each line (x; y), the median step of the picture = 1 | Its rank (x of how many; y of how many), 1 = the greatest | sha256 |', '|---|---|---|---|---|---|---|---|---|---|']
     for r in rows:
-        md.append(f'| {r["name"]} | {r["what"]} | {WINDOWS[r["window"]]} {r["width"]} x {r["height"]} | {r["cx"]}, {r["cy"]} | {", ".join(map(str, r["lines_x_px"])) or "none"} | {", ".join(map(str, r["lines_y_px"])) or "none"} | {r["lines_are"]}; one tile is {r["tile_px"]} px | {", ".join(map(str, r["steps_x"])) or "none"}; {", ".join(map(str, r["steps_y"])) or "none"} | {", ".join(map(str, r["ranks_x"])) or "none"} of {r["ranks_of"][0]}; {", ".join(map(str, r["ranks_y"])) or "none"} of {r["ranks_of"][1]} | {r["sha256"]} |')
+        md.append(f'| {r["name"]} | {r["what"]} | {WINDOWS[r["window"]]} {r["width"]} x {r["height"]}{(", " + VIEWS[r.get("view")]) if number >= 3 else ""} | {r["cx"]}, {r["cy"]} | {", ".join(map(str, r["lines_x_px"])) or "none"} | {", ".join(map(str, r["lines_y_px"])) or "none"} | {r["lines_are"]}; one tile is {r["tile_px"]} px | {", ".join(map(str, r["steps_x"])) or "none"}; {", ".join(map(str, r["steps_y"])) or "none"} | {", ".join(map(str, r["ranks_x"])) or "none"} of {r["ranks_of"][0]}; {", ".join(map(str, r["ranks_y"])) or "none"} of {r["ranks_of"][1]} | {r["sha256"]} |')
     of = lambda kind: [v for r in rows if r['lay'] == kind for v in r['steps_x'] + r['steps_y']]
     md += ['', 'MEASURED on the eight pictures by this script (the step across a line, the median step of its picture = 1): '
-           + '; '.join(f'{kind} {min(of(kind)):.2f} to {max(of(kind)):.2f} ({len(of(kind))} lines)' for kind in ('plain', 'mirrored', 'dummy'))
+           + '; '.join(f'{kind} {min(of(kind)):.2f} to {max(of(kind)):.2f} ({len(of(kind))} lines)' for kind in ('plain', 'mirrored', 'dummy') if of(kind))
            + '. A hard seam steps more than a line like any other; a fold steps less, for its two sides are alike.']
     if number == 1:
         md += ['', 'The dummy\'s line across is fainter than its line down: no meter of `tests/world/floors/floor_pixels.py` finds it (there the take is found by its line down); the step above does. '
                'The mirrored floor\'s fold shows best where a line down crosses a line across.', '']
     else:
         plain = of('plain')
+        own = "the mended floor's" if number == 2 else "the floor's"
         md += ['', 'THE DUMMY\'S PLANTED SEAMS. In each dummy a square part of the base (half a tile a side) is the base as it lies some whole pixels away, cut in straight with no pixel mixed; the floor\'s own decals lie whole over it. '
                'Its four sides are the seams: the two lines down run from the first line across to the second, the two lines across from the first line down to the second. '
-               f'The step planted is {min(of("dummy")):.2f} to {max(of("dummy")):.2f} times a neighbour\'s (the median line of the same stretch = 1; the mended floor\'s own tile lines read {min(plain):.2f} to {max(plain):.2f}), '
+               f'The step planted is {min(of("dummy")):.2f} to {max(of("dummy")):.2f} times a neighbour\'s (the median line of the same stretch = 1; {own} own tile lines read {min(plain):.2f} to {max(plain):.2f}), '
                'and each is the greatest step of its stretch where the rank says 1.', '',
-               '| Name | Window | The part: x from, to; y from, to (px) | The base in it lies away by (px) | Each seam\'s distance from the window\'s nearest edge, as a share of the window that way (x; y) | The share of each seam that shows the bare base, no decal over it (x; y) | The mended floor\'s own tile lines in the picture, x; y (px), and their steps |', '|---|---|---|---|---|---|---|']
+               f'| Name | Window | The part: x from, to; y from, to (px) | The base in it lies away by (px) | Each seam\'s distance from the window\'s nearest edge, as a share of the window that way (x; y) | The share of each seam that shows the bare base, no decal over it (x; y) | {own.capitalize()} own tile lines in the picture, x; y (px), and their steps |', '|---|---|---|---|---|---|---|']
         for r in rows:
             if r['lay'] != 'dummy': continue
             p = r['planted']; near = lambda v, n: round(min(v, n - v) / n, 3)
             md.append(f'| {r["name"]} | {WINDOWS[r["window"]]} | {p["x0"]}, {p["x1"]}; {p["y0"]}, {p["y1"]} | {p["shift_px"][0]}, {p["shift_px"][1]} | {", ".join(str(near(v, r["width"])) for v in r["lines_x_px"])}; {", ".join(str(near(v, r["height"])) for v in r["lines_y_px"])} | '
                       f'{", ".join(map(str, r["bare_x"]))}; {", ".join(map(str, r["bare_y"]))} | {", ".join(map(str, r["floor_lines_x_px"])) or "none"}; {", ".join(map(str, r["floor_lines_y_px"])) or "none"} (steps {", ".join(map(str, r["floor_steps_x"])) or "none"}; {", ".join(map(str, r["floor_steps_y"])) or "none"}) |')
-        md += ['', 'A mark on a tile line of the mended floor inside a dummy picture (the last column) is a mark on the floor, not on the dummy\'s seam: no planted seam lies within 80 px of one (tests/world/floors/reading.test.ts).', '']
+        md += ['', f'A mark on a tile line of {own[:-2]} inside a dummy picture (the last column) is a mark on the floor, not on the dummy\'s seam: no planted seam lies within 80 px of one (tests/world/floors/reading.test.ts).', '']
     open(os.path.join(proof, packet['key'] + '.md'), 'w').write('\n'.join(md))
 
 if __name__ == '__main__':

@@ -1,0 +1,233 @@
+{
+ "rule": "game-plan/BALANCE-feel.md, shot_fit_tolerance_L",
+ "shafts": {
+  "0.7": {
+   "stills": "qbb_07",
+   "pxPerL": 80,
+   "allowedPx": 3.2,
+   "worstPx": 5.0,
+   "over": 6,
+   "of": 13,
+   "rows": [
+    {
+     "tick": 13896,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 3.16,
+     "missilePx": 892
+    },
+    {
+     "tick": 13901,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 3.61,
+     "missilePx": 864
+    },
+    {
+     "tick": 13904,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 3.61,
+     "missilePx": 927
+    },
+    {
+     "tick": 13907,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 3.16,
+     "missilePx": 932
+    },
+    {
+     "tick": 13910,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 3.16,
+     "missilePx": 930
+    },
+    {
+     "tick": 13931,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 5.0,
+     "missilePx": 816
+    },
+    {
+     "tick": 13934,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 3.16,
+     "missilePx": 923
+    },
+    {
+     "tick": 13937,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 3.61,
+     "missilePx": 920
+    },
+    {
+     "tick": 13940,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 3.61,
+     "missilePx": 919
+    },
+    {
+     "tick": 13961,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 0.0,
+     "missilePx": 2621
+    },
+    {
+     "tick": 13964,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 3.16,
+     "missilePx": 923
+    },
+    {
+     "tick": 13967,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 3.61,
+     "missilePx": 929
+    },
+    {
+     "tick": 13970,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 3.16,
+     "missilePx": 927
+    }
+   ]
+  },
+  "built": {
+   "stills": "qbb_built",
+   "pxPerL": 80,
+   "allowedPx": 3.2,
+   "worstPx": 4.24,
+   "over": 1,
+   "of": 13,
+   "rows": [
+    {
+     "tick": 13896,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 2.83,
+     "missilePx": 915
+    },
+    {
+     "tick": 13901,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 2.83,
+     "missilePx": 891
+    },
+    {
+     "tick": 13904,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 2.83,
+     "missilePx": 950
+    },
+    {
+     "tick": 13907,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 2.83,
+     "missilePx": 956
+    },
+    {
+     "tick": 13910,
+     "id": 230,
+     "radiusL": 0.125,
+     "wayDeg": 119.9,
+     "fitPx": 2.83,
+     "missilePx": 951
+    },
+    {
+     "tick": 13931,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 4.24,
+     "missilePx": 843
+    },
+    {
+     "tick": 13934,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 2.83,
+     "missilePx": 944
+    },
+    {
+     "tick": 13937,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 2.83,
+     "missilePx": 941
+    },
+    {
+     "tick": 13940,
+     "id": 231,
+     "radiusL": 0.125,
+     "wayDeg": 132.8,
+     "fitPx": 2.83,
+     "missilePx": 944
+    },
+    {
+     "tick": 13961,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 0.0,
+     "missilePx": 2630
+    },
+    {
+     "tick": 13964,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 2.83,
+     "missilePx": 946
+    },
+    {
+     "tick": 13967,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 2.83,
+     "missilePx": 954
+    },
+    {
+     "tick": 13970,
+     "id": 232,
+     "radiusL": 0.125,
+     "wayDeg": 147.0,
+     "fitPx": 2.83,
+     "missilePx": 947
+    }
+   ]
+  }
+ }
+}

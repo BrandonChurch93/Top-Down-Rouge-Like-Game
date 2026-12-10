@@ -1,0 +1,191 @@
+{
+ "made": "assets-src/fx-keg/cut_for_marks.py; no take",
+ "main": "fe55e8f662cc799016622cd89effe24964f967b4",
+ "puff": "the build at peak 0.6 (790eaac6)",
+ "windows": [
+  {
+   "window": "wide",
+   "still": [
+    1920,
+    1080
+   ],
+   "tick": 6390,
+   "pops": 19,
+   "seed": 20261202,
+   "pxPerL": 90.80149788751523,
+   "box": [
+    831,
+    786,
+    1261,
+    1080
+   ],
+   "markInTheStill": [
+    1046.47,
+    1000.94
+   ],
+   "markInTheCut": [
+    215.47000000000003,
+    214.94000000000005
+   ],
+   "markRadiusPx": 122.58,
+   "mark": {
+    "kind": "circle",
+    "attack": "Lit Fuse",
+    "class": "Heavy",
+    "copiedFromTick": 6303,
+    "tellTicks": 63,
+    "liveTicks": 8,
+    "phase": "tell",
+    "tellAt": 6358,
+    "liveAt": 6421,
+    "endAt": 6429,
+    "shape": {
+     "kind": "circle",
+     "x": -4.078644035131509,
+     "y": 7.35521549281874,
+     "r": 1.35
+    },
+    "px": [
+     1046.47,
+     1000.94
+    ],
+    "rPx": 122.58
+   },
+   "readThrough": {
+    "pairs": 4660,
+    "least": 3,
+    "readWithNoHeap": 4660,
+    "readWithTheHeap": 3557,
+    "shareWithTheHeap": 0.7633047210300429,
+    "pairsUnderTheHeap": 1712,
+    "readUnderTheHeap": 791
+   },
+   "files": {
+    "on": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, on, wide tick 6390, cut at its own pixels - main fe55e8f6 - 430x294.png",
+     "bytes": 259104,
+     "sha256": "514bee03bf189fa5f51817b49c9bb4d33c1feb57a03db24624a0059c98cf9d67",
+     "cutOfSha256": "7485d565823f398555ee3a05c9417824ba2b0635eda77ad96ca43667feba5f5f"
+    },
+    "off": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, off, wide tick 6390, cut at its own pixels - main fe55e8f6 - 430x294.png",
+     "bytes": 232298,
+     "sha256": "7fd0578cd96f7dbea00dbb5083d6d5681a9bcf8eceb8ca62bbdd93acb11bc6c9",
+     "cutOfSha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+    },
+    "onBare": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, onBare, wide tick 6390, cut at its own pixels - main fe55e8f6 - 430x294.png",
+     "bytes": 264705,
+     "sha256": "e5905dd6ff6bdb5f9802267a181ebc8910fb7898775e0f2511c45018ec4bdbd1",
+     "cutOfSha256": "d359aa650c599cb2c9e818753714b4a34e66c67d36694748ff2cd5641d69bfce"
+    },
+    "offBare": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 19 pops, offBare, wide tick 6390, cut at its own pixels - main fe55e8f6 - 430x294.png",
+     "bytes": 245732,
+     "sha256": "aa9d58c29ec0ae4efb4afd9543a9f376ba731c8e02f511ae41a2bf4b755458bb",
+     "cutOfSha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+    }
+   },
+   "differPx": {
+    "on / off": 64965,
+    "on / onBare": 54696,
+    "on / offBare": 80509,
+    "off / onBare": 80504,
+    "off / offBare": 55163,
+    "onBare / offBare": 65844
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "still": [
+    1179,
+    2556
+   ],
+   "tick": 7088,
+   "pops": 22,
+   "seed": 20261202,
+   "pxPerL": 111.04607610832743,
+   "box": [
+    0,
+    932,
+    302,
+    1458
+   ],
+   "markInTheStill": [
+    39.18,
+    1194.91
+   ],
+   "markInTheCut": [
+    39.18,
+    262.9100000000001
+   ],
+   "markRadiusPx": 149.91,
+   "mark": {
+    "kind": "circle",
+    "attack": "Lit Fuse",
+    "class": "Heavy",
+    "copiedFromTick": 7069,
+    "tellTicks": 63,
+    "liveTicks": 8,
+    "phase": "tell",
+    "tellAt": 7056,
+    "liveAt": 7119,
+    "endAt": 7127,
+    "shape": {
+     "kind": "circle",
+     "x": -0.9569076071622367,
+     "y": 1.635213160385481,
+     "r": 1.35
+    },
+    "px": [
+     39.18,
+     1194.91
+    ],
+    "rPx": 149.91
+   },
+   "readThrough": {
+    "pairs": 6032,
+    "least": 3,
+    "readWithNoHeap": 6032,
+    "readWithTheHeap": 4649,
+    "shareWithTheHeap": 0.7707228116710876,
+    "pairsUnderTheHeap": 2059,
+    "readUnderTheHeap": 891
+   },
+   "files": {
+    "on": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, on, phoneUpright tick 7088, cut at its own pixels - main fe55e8f6 - 302x526.png",
+     "bytes": 297278,
+     "sha256": "d70d8bd4dc836538aaefb886f1669edb71c32be4e86d1b8519bf7018121d4068",
+     "cutOfSha256": "f5f0015e45200d5b15478b1e865144a5e119a39c61a7db2ea04b8c972fbef437"
+    },
+    "off": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, off, phoneUpright tick 7088, cut at its own pixels - main fe55e8f6 - 302x526.png",
+     "bytes": 256613,
+     "sha256": "ac2135c6566bff504b8eea9b4fb581b378c1940892a158c7ab7fab51b7c7a33f",
+     "cutOfSha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+    },
+    "onBare": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, onBare, phoneUpright tick 7088, cut at its own pixels - main fe55e8f6 - 302x526.png",
+     "bytes": 305076,
+     "sha256": "5a5e64a0f137e0cd07d648147ec9cf81daff678f418e705030e3fadb5924e89d",
+     "cutOfSha256": "8049955474e6d7d8d83ac851fbae205a0b1aba91db510ca7d4277255a4ecf648"
+    },
+    "offBare": {
+     "file": "assets-src/fx-keg/proof/for-marks/Dusk Knight - Dead Fuse heap of 22 pops, offBare, phoneUpright tick 7088, cut at its own pixels - main fe55e8f6 - 302x526.png",
+     "bytes": 269954,
+     "sha256": "90578350e8d8fbf343298e26864115e2370e94cd4da6f96f95365553e62a0861",
+     "cutOfSha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+    }
+   },
+   "differPx": {
+    "on / off": 60709,
+    "on / onBare": 67538,
+    "on / offBare": 86263,
+    "off / onBare": 86282,
+    "off / offBare": 67982,
+    "onBare / offBare": 61501
+   }
+  }
+ ]
+}

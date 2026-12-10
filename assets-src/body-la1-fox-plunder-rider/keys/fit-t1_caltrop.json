@@ -1,0 +1,78 @@
+{
+ "asked": {
+  "files": {
+   "t1_rider.png": "6d92d238ddc03d6f2f00956d0edfc9a6d9c701bf29012be05ca69c9435b54c9d",
+   "t1_caltrop.png": "c3bba143c2ee99dc9a2a35fa7102afd73b665798afdd26eac45a83abed430472"
+  },
+  "search": {
+   "reach": 120,
+   "reachNear": 40,
+   "step": 4,
+   "riderFactor": [
+    0.76,
+    0.94,
+    0.03
+   ],
+   "riderShare": 0.4,
+   "boarFactor": [
+    1.18,
+    1.36,
+    0.03
+   ],
+   "headRegion": [
+    0.6,
+    0.5,
+    1.0,
+    0.85
+   ],
+   "trunkShare": 0.5,
+   "chestRegion": [
+    0.05,
+    0.05,
+    0.45,
+    0.6
+   ]
+  },
+  "factorOfRider": [
+   0.86,
+   1.06,
+   0.02
+  ],
+  "riderFactor": 0.85
+ },
+ "factor": 0.782,
+ "eachFactor": [
+  0.833,
+  0.782,
+  0.799,
+  0.748,
+  0.782
+ ],
+ "chest": {
+  "0": [
+   4,
+   7,
+   53.142
+  ],
+  "1": [
+   1,
+   8,
+   55.03
+  ],
+  "2": [
+   -1,
+   8,
+   53.848
+  ],
+  "3": [
+   0,
+   8,
+   50.064
+  ],
+  "4": [
+   7,
+   9,
+   57.678
+  ]
+ }
+}

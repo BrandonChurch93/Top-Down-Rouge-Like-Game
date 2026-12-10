@@ -1,0 +1,927 @@
+{
+ "head": "d76bc4f5",
+ "sideL": 1.35,
+ "upL": 1.7,
+ "downL": 0.7,
+ "big": 2,
+ "quality": 92,
+ "sheets": [
+  {
+   "file": "Dusk Knight - The Brigand Crossbowman, the baked dark edge as landed, the game's own stills at 100 and 200 percent, computer and upright phone on main d76bc4f5 - 4582x2057.jpg",
+   "bytes": 2100752,
+   "sha256": "44a517bb1e2bbfb41ffb69518a0ca7981d65d0ec425acb04d27aa3acead03c84",
+   "rows": [
+    {
+     "ride": "crossbowman-wide",
+     "window": "wide",
+     "level": "LA1.2",
+     "keptAlive": true,
+     "chase": true,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "e6a16ec9264201d22204e750604afa6f2022ab8bb4ffb2bc6e34cd328a787028",
+     "met": {
+      "quiet": 40,
+      "hit": 165,
+      "frozen": 0,
+      "died": 130,
+      "mark": 8
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-wide-s11156-wide.png",
+       "stillSha256": "4b049c607e09941fce843944ab5c413d05eeb505c5b1027f391ce77b63959137",
+       "stillStep": 11156,
+       "flashing": "on",
+       "pxPerL": 92.485,
+       "box": [
+        1163,
+        847,
+        1413,
+        1069
+       ],
+       "momentStep": 11156,
+       "worldTick": 10856,
+       "bodyId": 944,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-wide-s11213-wide.png",
+       "stillSha256": "e76fae896e614dcb41629e73915326a25458f1c321b312b5c8d77bd906508b86",
+       "stillStep": 11213,
+       "flashing": "on",
+       "pxPerL": 92.412,
+       "box": [
+        953,
+        630,
+        1202,
+        852
+       ],
+       "momentStep": 11213,
+       "worldTick": 10893,
+       "bodyId": 944,
+       "state": "tell",
+       "healthFrom": 26.378,
+       "healthTo": 1.1780000000000008
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/crossbowman-wide-s11213-wide-flashing-reduced.png",
+       "stillSha256": "df88bd5e03e901a03d796d4591723924df7cc87a42f202de8fad3af986f8c601",
+       "stillStep": 11213,
+       "flashing": "reduced",
+       "pxPerL": 92.412,
+       "box": [
+        953,
+        630,
+        1202,
+        852
+       ],
+       "momentStep": 11213,
+       "worldTick": 10893,
+       "bodyId": 944,
+       "state": "tell",
+       "healthFrom": 26.378,
+       "healthTo": 1.1780000000000008
+      },
+      "frozen": "not met in this ride",
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-wide-s11237-wide.png",
+       "stillSha256": "0064f784d5a81e83a1cc816af2513533936e2779934a78cdafeed5fec3f109c4",
+       "stillStep": 11237,
+       "flashing": "on",
+       "pxPerL": 92.369,
+       "box": [
+        854,
+        514,
+        1104,
+        736
+       ],
+       "momentStep": 11235,
+       "worldTick": 10915,
+       "bodyId": 944,
+       "state": "strike"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-wide-s11241-wide.png",
+       "stillSha256": "3fc6599227c29069a597dfa90653865d1a110fde5c1e17d919b42360d0e43a5d",
+       "stillStep": 11241,
+       "flashing": "on",
+       "pxPerL": 92.369,
+       "box": [
+        854,
+        514,
+        1104,
+        736
+       ],
+       "momentStep": 11235,
+       "worldTick": 10915,
+       "bodyId": 944,
+       "state": "strike"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-wide-s14748-wide.png",
+       "stillSha256": "e07c481bc87ef3bf8c4db9b6954db80e1fb5a329db2d2921ba3e1d3167537bf6",
+       "stillStep": 14748,
+       "flashing": "on",
+       "pxPerL": 86.143,
+       "box": [
+        1038,
+        684,
+        1271,
+        890
+       ],
+       "momentStep": 14748,
+       "worldTick": 14408,
+       "bodyId": 1232,
+       "state": "move",
+       "hazards": [
+        {
+         "id": 120,
+         "attack": "Ring",
+         "phase": "tell",
+         "kind": "ring"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 1957,
+     "fadesDifferPx": 55474
+    },
+    {
+     "ride": "crossbowman-phoneUpright",
+     "window": "phoneUpright",
+     "level": "LA1.2",
+     "keptAlive": true,
+     "chase": true,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "ae542118dee6d936833ff62075da4422939bd76eab08123fe4dcd6e07f1a6f01",
+     "met": {
+      "quiet": 40,
+      "hit": 314,
+      "frozen": 1252,
+      "died": 297,
+      "mark": 206
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s11214-phoneUpright.png",
+       "stillSha256": "9932dbeea0206b0ded33e2357adb26258825e16b027d755a8ada702990674f1f",
+       "stillStep": 11214,
+       "flashing": "on",
+       "pxPerL": 111.402,
+       "box": [
+        846,
+        1321,
+        1147,
+        1588
+       ],
+       "momentStep": 11214,
+       "worldTick": 10894,
+       "bodyId": 1030,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s11326-phoneUpright.png",
+       "stillSha256": "8dd95bc94a0cbbbebcd484e83ee83489db75a3ff2fc183fde2b0adca23b84724",
+       "stillStep": 11326,
+       "flashing": "on",
+       "pxPerL": 111.282,
+       "box": [
+        586,
+        1091,
+        886,
+        1358
+       ],
+       "momentStep": 11326,
+       "worldTick": 10945,
+       "bodyId": 1033,
+       "state": "tell",
+       "healthFrom": 26.378,
+       "healthTo": 1.1780000000000008
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/crossbowman-phoneUpright-s11326-phoneUpright-flashing-reduced.png",
+       "stillSha256": "5229ebaa329e8efea5ebb7689d217cc861d3de51f4ca75cdbe6c0714df10c0b8",
+       "stillStep": 11326,
+       "flashing": "reduced",
+       "pxPerL": 111.282,
+       "box": [
+        586,
+        1091,
+        886,
+        1358
+       ],
+       "momentStep": 11326,
+       "worldTick": 10945,
+       "bodyId": 1033,
+       "state": "tell",
+       "healthFrom": 26.378,
+       "healthTo": 1.1780000000000008
+      },
+      "frozen": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s14628-phoneUpright.png",
+       "stillSha256": "648cf8ac52225dca2d640011d2a696433d43aab1a9df5af3680f8075e9665739",
+       "stillStep": 14628,
+       "flashing": "on",
+       "pxPerL": 104.345,
+       "box": [
+        310,
+        1418,
+        592,
+        1669
+       ],
+       "momentStep": 14628,
+       "worldTick": 14146,
+       "bodyId": 1470,
+       "state": "move"
+      },
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s11329-phoneUpright.png",
+       "stillSha256": "2a9b7deddd57a60a2baaf0e3ae84d6506ad920c5ae5a25b48b4cda23f2455e08",
+       "stillStep": 11329,
+       "flashing": "on",
+       "pxPerL": 111.28,
+       "box": [
+        506,
+        1204,
+        806,
+        1471
+       ],
+       "momentStep": 11327,
+       "worldTick": 10946,
+       "bodyId": 1030,
+       "state": "move"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s11333-phoneUpright.png",
+       "stillSha256": "e6f4156f51e77fa0fdebee04b6a3b51182992da523461df38615d71f0e1465b7",
+       "stillStep": 11333,
+       "flashing": "on",
+       "pxPerL": 111.28,
+       "box": [
+        506,
+        1204,
+        806,
+        1471
+       ],
+       "momentStep": 11327,
+       "worldTick": 10946,
+       "bodyId": 1030,
+       "state": "move"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneUpright-s13045-phoneUpright.png",
+       "stillSha256": "6e2808127ec3999774698f567df4bac05160502a5450fc9be875195e337d7a14",
+       "stillStep": 13045,
+       "flashing": "on",
+       "pxPerL": 107.514,
+       "box": [
+        163,
+        1434,
+        453,
+        1692
+       ],
+       "momentStep": 13045,
+       "worldTick": 12603,
+       "bodyId": 1240,
+       "state": "move",
+       "hazards": [
+        {
+         "id": 111,
+         "attack": "Stampede lane",
+         "phase": "tell",
+         "kind": "capsule"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 17070,
+     "fadesDifferPx": 79793
+    }
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Warhorn Herald, the baked dark edge as landed, the game's own stills at 100 and 200 percent, computer and upright phone on main d76bc4f5 - 5156x2284.jpg",
+   "bytes": 2593983,
+   "sha256": "fa5dc7bfe8ab52e44ea7a17c82b224eefe06bdfe0548c97c61a07be1bcd03a2b",
+   "rows": [
+    {
+     "ride": "herald-wide",
+     "window": "wide",
+     "level": "LA1.4",
+     "keptAlive": false,
+     "chase": false,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "792f1bae20a1eef66cd3a9857e71f1ddd62f61b7e641e94dbbd4de155eab3e93",
+     "met": {
+      "quiet": 40,
+      "hit": 730,
+      "frozen": 327,
+      "died": 99,
+      "mark": 19217
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s3800-wide.png",
+       "stillSha256": "4376d309b0c9ba7645d44ffb406d3cd26418798733eb370df4a76c5fb480f1fc",
+       "stillStep": 3800,
+       "flashing": "on",
+       "pxPerL": 105.194,
+       "box": [
+        1528,
+        699,
+        1812,
+        951
+       ],
+       "momentStep": 3800,
+       "worldTick": 3720,
+       "bodyId": 231,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s3918-wide.png",
+       "stillSha256": "dd1dbf404292d31bd2854d7e582e1c112ec2b5eb606ec11bbe704b2eb3b9d334",
+       "stillStep": 3918,
+       "flashing": "on",
+       "pxPerL": 105.084,
+       "box": [
+        997,
+        608,
+        1281,
+        860
+       ],
+       "momentStep": 3918,
+       "worldTick": 3818,
+       "bodyId": 235,
+       "state": "move",
+       "healthFrom": 61.217175,
+       "healthTo": 44.417175
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/herald-wide-s3918-wide-flashing-reduced.png",
+       "stillSha256": "3d4044e37d800cd498fb12abecd413fb2ea42ddddd51fdd8ac026cb06d668009",
+       "stillStep": 3918,
+       "flashing": "reduced",
+       "pxPerL": 105.084,
+       "box": [
+        997,
+        608,
+        1281,
+        860
+       ],
+       "momentStep": 3918,
+       "worldTick": 3818,
+       "bodyId": 235,
+       "state": "move",
+       "healthFrom": 61.217175,
+       "healthTo": 44.417175
+      },
+      "frozen": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s4190-wide.png",
+       "stillSha256": "99f94a18c3bb5488c0dcad7f197939f8968cffa6bbbb00d2ea03d0e05e0e5425",
+       "stillStep": 4190,
+       "flashing": "on",
+       "pxPerL": 104.763,
+       "box": [
+        712,
+        329,
+        995,
+        580
+       ],
+       "momentStep": 4190,
+       "worldTick": 4090,
+       "bodyId": 238,
+       "state": "move"
+      },
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s3993-wide.png",
+       "stillSha256": "4906671b15738dafb43303f95fc1094951fb0088ee8e9f4f18ac5ed76c020595",
+       "stillStep": 3993,
+       "flashing": "on",
+       "pxPerL": 105.0,
+       "box": [
+        1009,
+        460,
+        1292,
+        712
+       ],
+       "momentStep": 3991,
+       "worldTick": 3891,
+       "bodyId": 235,
+       "state": "move"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s3997-wide.png",
+       "stillSha256": "51515b620ebb03c536a8490fe79314aebd0fb3d429f19a5ba1eef6092b1ea626",
+       "stillStep": 3997,
+       "flashing": "on",
+       "pxPerL": 105.0,
+       "box": [
+        1009,
+        460,
+        1292,
+        712
+       ],
+       "momentStep": 3991,
+       "worldTick": 3891,
+       "bodyId": 235,
+       "state": "move"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/herald-wide-s7421-wide.png",
+       "stillSha256": "fe03fbfe421d6d7044116d94e186db3116b00258a9ebceed8f648b40167afa0f",
+       "stillStep": 7421,
+       "flashing": "on",
+       "pxPerL": 99.731,
+       "box": [
+        1254,
+        761,
+        1523,
+        1001
+       ],
+       "momentStep": 7421,
+       "worldTick": 7200,
+       "bodyId": 406,
+       "state": "move",
+       "hazards": [
+        {
+         "id": 53,
+         "attack": "Stampede lane",
+         "phase": "tell",
+         "kind": "capsule"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 4388,
+     "fadesDifferPx": 49997
+    },
+    {
+     "ride": "herald-phoneUpright",
+     "window": "phoneUpright",
+     "level": "LA1.4",
+     "keptAlive": false,
+     "chase": false,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "3353b2623b4bef85d1edbf59deb0ce9b7d8afe96aa20957798e0e175385eb53e",
+     "met": {
+      "quiet": 40,
+      "hit": 919,
+      "frozen": 90,
+      "died": 126,
+      "mark": 12674
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s3863-phoneUpright.png",
+       "stillSha256": "90dc4e341f05db229f5ffe06c86751a188a47475a2a331c28d65ce167829b263",
+       "stillStep": 3863,
+       "flashing": "on",
+       "pxPerL": 126.756,
+       "box": [
+        653,
+        1306,
+        995,
+        1610
+       ],
+       "momentStep": 3863,
+       "worldTick": 3763,
+       "bodyId": 251,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s3914-phoneUpright.png",
+       "stillSha256": "4b2ade1c7d40e9e46f72f71548f7cfc6ecf8ac1c4b5c48615326bb685a211069",
+       "stillStep": 3914,
+       "flashing": "on",
+       "pxPerL": 126.687,
+       "box": [
+        119,
+        1150,
+        461,
+        1454
+       ],
+       "momentStep": 3914,
+       "worldTick": 3814,
+       "bodyId": 258,
+       "state": "move",
+       "healthFrom": 44.417175,
+       "healthTo": 27.617175000000003
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/herald-phoneUpright-s3914-phoneUpright-flashing-reduced.png",
+       "stillSha256": "f04966824d1bb0dea11d597973a0fac77da8f2ecb473f30693d4540859987dea",
+       "stillStep": 3914,
+       "flashing": "reduced",
+       "pxPerL": 126.687,
+       "box": [
+        119,
+        1150,
+        461,
+        1454
+       ],
+       "momentStep": 3914,
+       "worldTick": 3814,
+       "bodyId": 258,
+       "state": "move",
+       "healthFrom": 44.417175,
+       "healthTo": 27.617175000000003
+      },
+      "frozen": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s3963-phoneUpright.png",
+       "stillSha256": "b649a1c288f346fc82a1b506be2c67aa8ca547659fbdd3c0221c29c4ce5548e3",
+       "stillStep": 3963,
+       "flashing": "on",
+       "pxPerL": 126.619,
+       "box": [
+        223,
+        1093,
+        565,
+        1397
+       ],
+       "momentStep": 3963,
+       "worldTick": 3863,
+       "bodyId": 258,
+       "state": "move"
+      },
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s4045-phoneUpright.png",
+       "stillSha256": "70cb980688e3bcf37a5838ec8c2f2203765228be511271176c4b057d2ed6b280",
+       "stillStep": 4045,
+       "flashing": "on",
+       "pxPerL": 126.507,
+       "box": [
+        265,
+        1025,
+        607,
+        1328
+       ],
+       "momentStep": 4043,
+       "worldTick": 3943,
+       "bodyId": 258,
+       "state": "move"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s4049-phoneUpright.png",
+       "stillSha256": "50ac2cc62afaa71910c8ea192397042fe8bc2e8f2ef57f9a2df9d084b3ac5616",
+       "stillStep": 4049,
+       "flashing": "on",
+       "pxPerL": 126.507,
+       "box": [
+        265,
+        1025,
+        607,
+        1328
+       ],
+       "momentStep": 4043,
+       "worldTick": 3943,
+       "bodyId": 258,
+       "state": "move"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneUpright-s7421-phoneUpright.png",
+       "stillSha256": "67056bb882b8f53fe6ae99d067995237d05e786e5430b369cc65bf6d4d51c847",
+       "stillStep": 7421,
+       "flashing": "on",
+       "pxPerL": 120.228,
+       "box": [
+        270,
+        890,
+        595,
+        1179
+       ],
+       "momentStep": 7421,
+       "worldTick": 7200,
+       "bodyId": 480,
+       "state": "move",
+       "hazards": [
+        {
+         "id": 50,
+         "attack": "Stampede lane",
+         "phase": "tell",
+         "kind": "capsule"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 6511,
+     "fadesDifferPx": 58613
+    }
+   ]
+  },
+  {
+   "file": "Dusk Knight - The Brigand Crossbowman and the Warhorn Herald, the baked dark edge as landed, the game's own stills at 100 and 200 percent, the sideways phone on main d76bc4f5 - 5156x2332.jpg",
+   "bytes": 2714433,
+   "sha256": "f6e7a48ee39655801bde6c679dc784728226053adf25a379fdde3c87d0ae8ac5",
+   "rows": [
+    {
+     "ride": "crossbowman-phoneSideways",
+     "window": "phoneSideways",
+     "level": "LA1.2",
+     "keptAlive": true,
+     "chase": true,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "25374426d049b5e91bdfa45542beee2f743135a5991785d9b620b87302a9f6fe",
+     "met": {
+      "quiet": 40,
+      "hit": 99,
+      "frozen": 81,
+      "died": 117,
+      "mark": 11
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s11156-phoneSideways.png",
+       "stillSha256": "0fd111150bb7386e75d2a7dd5c196715d0cdce366e62ffa5391bc6ed058bb94b",
+       "stillStep": 11156,
+       "flashing": "on",
+       "pxPerL": 111.492,
+       "box": [
+        1478,
+        898,
+        1779,
+        1166
+       ],
+       "momentStep": 11156,
+       "worldTick": 10856,
+       "bodyId": 947,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s11385-phoneSideways.png",
+       "stillSha256": "0a1dbeb152aca78ad396f58bd4e7e277be30bed0c5f66ea1e9ac12e345730496",
+       "stillStep": 11385,
+       "flashing": "on",
+       "pxPerL": 111.096,
+       "box": [
+        1063,
+        729,
+        1363,
+        996
+       ],
+       "momentStep": 11385,
+       "worldTick": 11024,
+       "bodyId": 970,
+       "state": "tell",
+       "healthFrom": 26.454300000000003,
+       "healthTo": 1.2543000000000042
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/crossbowman-phoneSideways-s11385-phoneSideways-flashing-reduced.png",
+       "stillSha256": "a16c69a89adf96a749cecf27113ef88a28e6ed1e80a25027e6bf9e2e6a48ebf3",
+       "stillStep": 11385,
+       "flashing": "reduced",
+       "pxPerL": 111.096,
+       "box": [
+        1063,
+        729,
+        1363,
+        996
+       ],
+       "momentStep": 11385,
+       "worldTick": 11024,
+       "bodyId": 970,
+       "state": "tell",
+       "healthFrom": 26.454300000000003,
+       "healthTo": 1.2543000000000042
+      },
+      "frozen": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s11162-phoneSideways.png",
+       "stillSha256": "4dbb6b2289c009a59bbcf1f684774489ce11d0c85ec02b826215cd5520a35858",
+       "stillStep": 11162,
+       "flashing": "on",
+       "pxPerL": 111.478,
+       "box": [
+        1439,
+        856,
+        1740,
+        1123
+       ],
+       "momentStep": 11162,
+       "worldTick": 10862,
+       "bodyId": 947,
+       "state": "tell"
+      },
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s11256-phoneSideways.png",
+       "stillSha256": "f6b8c88c20bb439986a9f7ad06b698386e7e2884c1df8a14f2165c716a16fe1a",
+       "stillStep": 11256,
+       "flashing": "on",
+       "pxPerL": 111.405,
+       "box": [
+        1241,
+        658,
+        1542,
+        925
+       ],
+       "momentStep": 11254,
+       "worldTick": 10893,
+       "bodyId": 947,
+       "state": "tell"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s11260-phoneSideways.png",
+       "stillSha256": "f1abd49e67ccc1820c231f307076ebf8a3d1ebbd37164aeb9661b64d1cb98cfd",
+       "stillStep": 11260,
+       "flashing": "on",
+       "pxPerL": 111.405,
+       "box": [
+        1241,
+        658,
+        1542,
+        925
+       ],
+       "momentStep": 11254,
+       "worldTick": 10893,
+       "bodyId": 947,
+       "state": "tell"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/crossbowman-phoneSideways-s14802-phoneSideways.png",
+       "stillSha256": "06167f3061555c0e78ccb0b347a990b51166f114451d065c6db7ae395110594e",
+       "stillStep": 14802,
+       "flashing": "on",
+       "pxPerL": 103.823,
+       "box": [
+        1158,
+        757,
+        1438,
+        1007
+       ],
+       "momentStep": 14802,
+       "worldTick": 14421,
+       "bodyId": 1228,
+       "state": "move",
+       "hazards": [
+        {
+         "id": 120,
+         "attack": "Ring",
+         "phase": "tell",
+         "kind": "ring"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 5962,
+     "fadesDifferPx": 80362
+    },
+    {
+     "ride": "herald-phoneSideways",
+     "window": "phoneSideways",
+     "level": "LA1.4",
+     "keptAlive": false,
+     "chase": false,
+     "from": "replays/la1-1-all-seed-0.json",
+     "seed": 0,
+     "replaySha256": "b7454a685d43160e3fbd43d44a3798dd5639ad08ae14fb5a5ef6483ad452fbba",
+     "met": {
+      "quiet": 40,
+      "hit": 625,
+      "frozen": 140,
+      "died": 82,
+      "mark": 2796
+     },
+     "cells": {
+      "quiet": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s3856-phoneSideways.png",
+       "stillSha256": "989973dbdbaa1ce3e46c20b472089e2ad4a0de56169996a84ef7737a26d8364a",
+       "stillStep": 3856,
+       "flashing": "on",
+       "pxPerL": 126.738,
+       "box": [
+        1696,
+        862,
+        2038,
+        1166
+       ],
+       "momentStep": 3856,
+       "worldTick": 3776,
+       "bodyId": 234,
+       "state": "move"
+      },
+      "hit": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s4006-phoneSideways.png",
+       "stillSha256": "08ca5a8c02d364198c4566b9dceed99019a0d07355fe963fbfa656caaeb391e7",
+       "stillStep": 4006,
+       "flashing": "on",
+       "pxPerL": 126.531,
+       "box": [
+        1424,
+        572,
+        1766,
+        876
+       ],
+       "momentStep": 4006,
+       "worldTick": 3926,
+       "bodyId": 234,
+       "state": "move",
+       "healthFrom": 61.1505,
+       "healthTo": 41.5505
+      },
+      "hit-reduced": {
+       "still": "out/work/bodies-q4/landed/stills-reduced/herald-phoneSideways-s4006-phoneSideways-flashing-reduced.png",
+       "stillSha256": "5c8c7622b38784a07260c41bec6668a66f0ba9ab558fd99d2547eb6519cb9e39",
+       "stillStep": 4006,
+       "flashing": "reduced",
+       "pxPerL": 126.531,
+       "box": [
+        1424,
+        572,
+        1766,
+        876
+       ],
+       "momentStep": 4006,
+       "worldTick": 3926,
+       "bodyId": 234,
+       "state": "move",
+       "healthFrom": 61.1505,
+       "healthTo": 41.5505
+      },
+      "frozen": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s6610-phoneSideways.png",
+       "stillSha256": "c63d16c4421f72aa708f3378eb4b1122a55dcb2dafd716030820818d89665cd1",
+       "stillStep": 6610,
+       "flashing": "on",
+       "pxPerL": 122.034,
+       "box": [
+        1461,
+        598,
+        1790,
+        891
+       ],
+       "momentStep": 6610,
+       "worldTick": 6388,
+       "bodyId": 392,
+       "state": "move"
+      },
+      "fade1": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s4305-phoneSideways.png",
+       "stillSha256": "df8567ed672e2f8583ac868b00f23d1c531e30556f3927e5e33b2a25a38ec03e",
+       "stillStep": 4305,
+       "flashing": "on",
+       "pxPerL": 126.124,
+       "box": [
+        1259,
+        478,
+        1600,
+        781
+       ],
+       "momentStep": 4303,
+       "worldTick": 4203,
+       "bodyId": 252,
+       "state": "move"
+      },
+      "fade2": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s4309-phoneSideways.png",
+       "stillSha256": "1f28b5d0d312d605e4bc48b3b98e02a22fba3055129d80b6457d4336fb3b80c0",
+       "stillStep": 4309,
+       "flashing": "on",
+       "pxPerL": 126.124,
+       "box": [
+        1259,
+        478,
+        1600,
+        781
+       ],
+       "momentStep": 4303,
+       "worldTick": 4203,
+       "bodyId": 252,
+       "state": "move"
+      },
+      "mark": {
+       "still": "out/work/bodies-q4/landed/stills/herald-phoneSideways-s7494-phoneSideways.png",
+       "stillSha256": "58d825facd6780db5455e9d1082436c458f6356276b5c59f6016ab75f90c3384",
+       "stillStep": 7494,
+       "flashing": "on",
+       "pxPerL": 120.109,
+       "box": [
+        1479,
+        723,
+        1803,
+        1011
+       ],
+       "momentStep": 7494,
+       "worldTick": 7252,
+       "bodyId": 460,
+       "state": "tell",
+       "hazards": [
+        {
+         "id": 49,
+         "attack": "Stampede lane",
+         "phase": "tell",
+         "kind": "capsule"
+        }
+       ]
+      }
+     },
+     "hitOnAndReducedDifferPx": 8696,
+     "fadesDifferPx": 79231
+    }
+   ]
+  }
+ ]
+}

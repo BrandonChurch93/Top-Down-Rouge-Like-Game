@@ -197,7 +197,9 @@ describe('the camera at the edge of a Walled Courtyard', () => {
     const widest = [...WINDOWS].sort((a, b) => b.aspect - a.aspect)[0]!;
     // The widest of the plan's windows, made wider by its own shape until it is wider than the map.
     let aspect = widest.aspect;
-    while (viewOf(aspect, undefined, widest.share).w <= (COURT_HALF + OVER) * TWO) aspect += widest.aspect;
+    // The rectangle a run shows at its start is the window's times the start's zoom (the window itself, or closer).
+    const start = on(WALLED_COURTYARD, widest, aspect).state.view.zoom;
+    while (viewOf(aspect, undefined, widest.share).w * start <= (COURT_HALF + OVER) * TWO) aspect += widest.aspect;
     const f = on(WALLED_COURTYARD, widest, aspect);
     expect(f.state.view.w).toBeGreaterThan((COURT_HALF + OVER) * TWO);
     expect(f.state.view.x).toBe(0);

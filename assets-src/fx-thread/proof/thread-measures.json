@@ -1,0 +1,246 @@
+{
+ "sheet": "Dusk Knight - Chime Caller thread two drafts by script from her planted staff to her, computer and upright phone at 100 and 300 percent, pale and dark ground - main 06f459f6 - 3400x3172.png",
+ "bytes": 567792,
+ "main": "06f459f6",
+ "tellTicks": 84,
+ "bone": "#ead3a9",
+ "edge": "#30343c",
+ "measures": [
+  {
+   "window": "wide",
+   "tick": 6000,
+   "pxPerL": 80,
+   "staffPx": [
+    747,
+    647
+   ],
+   "callerPx": [
+    842,
+    755
+   ],
+   "apartPx": 143.8,
+   "apartL": 1.8,
+   "staffRadiusPx": 19.2,
+   "callerRadiusPx": 34.4,
+   "corePx": 2.0,
+   "groundUnderRgb": [
+    188,
+    99,
+    127
+   ],
+   "strandBrightestRgb": [
+    234,
+    211,
+    169
+   ],
+   "groundLum": 119.9,
+   "strandLum": 212.9,
+   "pictures": [
+    {
+     "fromPx": 16.3,
+     "toPx": 110.6,
+     "acrossPx": [
+      -2.4,
+      2.5
+     ],
+     "breadthAtMiddlePx": 4.7,
+     "moved": 443,
+     "what": "A, TAUT: one straight ",
+     "askedFromPx": 19.2,
+     "askedToPx": 109.4,
+     "askedBreadthPx": 4.0,
+     "askedReachPx": 2.0
+    },
+    {
+     "fromPx": 16.4,
+     "toPx": 110.6,
+     "acrossPx": [
+      -3.9,
+      3.9
+     ],
+     "breadthAtMiddlePx": 6.3,
+     "moved": 522,
+     "what": "B, HARMONIC, a third i",
+     "askedFromPx": 19.2,
+     "askedToPx": 109.4,
+     "askedBreadthPx": 4.0,
+     "askedReachPx": 3.6
+    },
+    {
+     "fromPx": 16.5,
+     "toPx": 110.8,
+     "acrossPx": [
+      -7.0,
+      7.1
+     ],
+     "breadthAtMiddlePx": 6.7,
+     "moved": 590,
+     "what": "B, HARMONIC, the tell'",
+     "askedFromPx": 19.2,
+     "askedToPx": 109.4,
+     "askedBreadthPx": 4.0,
+     "askedReachPx": 6.8
+    },
+    {
+     "fromPx": 16.7,
+     "toPx": 111.0,
+     "acrossPx": [
+      -7.3,
+      7.0
+     ],
+     "breadthAtMiddlePx": 6.7,
+     "moved": 613,
+     "what": "B, the same 6 ticks la",
+     "askedFromPx": 19.2,
+     "askedToPx": 109.4,
+     "askedBreadthPx": 4.0,
+     "askedReachPx": 6.8
+    },
+    {
+     "fromPx": 16.3,
+     "toPx": 110.6,
+     "acrossPx": [
+      -5.5,
+      5.8
+     ],
+     "breadthAtMiddlePx": 8.4,
+     "moved": 672,
+     "what": "B, 3 ticks after that:",
+     "askedFromPx": 19.2,
+     "askedToPx": 109.4,
+     "askedBreadthPx": 4.0,
+     "askedReachPx": 6.8
+    }
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 5900,
+   "pxPerL": 96.44169222903548,
+   "staffPx": [
+    745,
+    1410
+   ],
+   "callerPx": [
+    891,
+    1504
+   ],
+   "apartPx": 173.6,
+   "apartL": 1.8,
+   "staffRadiusPx": 23.1,
+   "callerRadiusPx": 41.5,
+   "corePx": 2.41,
+   "groundUnderRgb": [
+    175,
+    124,
+    150
+   ],
+   "strandBrightestRgb": [
+    234,
+    211,
+    169
+   ],
+   "groundLum": 136.7,
+   "strandLum": 212.9,
+   "pictures": [
+    {
+     "fromPx": 20.2,
+     "toPx": 134.0,
+     "acrossPx": [
+      -2.7,
+      2.6
+     ],
+     "breadthAtMiddlePx": 5.1,
+     "moved": 575,
+     "what": "A, TAUT: one straight ",
+     "askedFromPx": 23.1,
+     "askedToPx": 132.1,
+     "askedBreadthPx": 4.4,
+     "askedReachPx": 2.2
+    },
+    {
+     "fromPx": 19.9,
+     "toPx": 134.2,
+     "acrossPx": [
+      -4.4,
+      4.4
+     ],
+     "breadthAtMiddlePx": 7.0,
+     "moved": 707,
+     "what": "B, HARMONIC, a third i",
+     "askedFromPx": 23.1,
+     "askedToPx": 132.1,
+     "askedBreadthPx": 4.4,
+     "askedReachPx": 4.1
+    },
+    {
+     "fromPx": 19.9,
+     "toPx": 133.6,
+     "acrossPx": [
+      -8.4,
+      8.2
+     ],
+     "breadthAtMiddlePx": 7.3,
+     "moved": 820,
+     "what": "B, HARMONIC, the tell'",
+     "askedFromPx": 23.1,
+     "askedToPx": 132.1,
+     "askedBreadthPx": 4.4,
+     "askedReachPx": 8.0
+    },
+    {
+     "fromPx": 20.1,
+     "toPx": 134.0,
+     "acrossPx": [
+      -8.4,
+      8.3
+     ],
+     "breadthAtMiddlePx": 7.1,
+     "moved": 818,
+     "what": "B, the same 6 ticks la",
+     "askedFromPx": 23.1,
+     "askedToPx": 132.1,
+     "askedBreadthPx": 4.4,
+     "askedReachPx": 8.0
+    },
+    {
+     "fromPx": 20.2,
+     "toPx": 134.0,
+     "acrossPx": [
+      -7.3,
+      7.2
+     ],
+     "breadthAtMiddlePx": 9.3,
+     "moved": 935,
+     "what": "B, 3 ticks after that:",
+     "askedFromPx": 23.1,
+     "askedToPx": 132.1,
+     "askedBreadthPx": 4.4,
+     "askedReachPx": 8.0
+    }
+   ]
+  },
+  {
+   "ground": "PALE",
+   "groundRgb": [
+    155,
+    164,
+    179
+   ],
+   "groundLum": 163.2,
+   "strandLum": 212.9,
+   "edgeLum": 51.7
+  },
+  {
+   "ground": "DARK",
+   "groundRgb": [
+    72,
+    74,
+    73
+   ],
+   "groundLum": 73.5,
+   "strandLum": 212.9,
+   "edgeLum": 51.7
+  }
+ ]
+}

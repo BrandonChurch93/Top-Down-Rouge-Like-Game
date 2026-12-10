@@ -1,11 +1,19 @@
 // The parts of tools/rates.mjs with no browser in them: the page's address, the picture clock put in the
 // page, and what the pictures of one rate say against the headless play. The proof itself runs in the
 // machine's Chromium (`node tools/rates.mjs <replay>`), not here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { REPLAY_NAME, address, pictureClock, readRate } from '../../tools/rates.mjs';
 import { GAME_QUERY, parseAddress, parseGameAsk } from '../../src/app/mode';
 import { windowNames } from '../../tools/lib/game-page.mjs';
 import showcase from '../../config/showcase.json';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: none of this folder's files stands on the runner's own limit, which a loaded machine has run a test
+ * of seven times over (the lead's rule of Dec 4, 2026, 1:22 AM MT; tests/capture/time-limits.test.ts).
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 const [firstWindow] = windowNames() as [string];
 

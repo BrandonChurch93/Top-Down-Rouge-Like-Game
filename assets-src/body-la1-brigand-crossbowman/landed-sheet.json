@@ -1,0 +1,229 @@
+{
+ "main": "d76bc4f5",
+ "how": "DRAWN BY THE GAME'S OWN PAGE (npm run view) on main d76bc4f5 from rides of the rules made for this sheet (landed-ride.mjs, each made twice and equal; the stick held toward the nearest such body, for the Crossbowman, who keeps his range from a knight who stands; the Herald's knight stands). A cell is the game's still of the named step, cut 1:1 about the body's ground point, and under it the same cut at 200 percent. The fade's two cells are cut where he stood on the step he died, by the view of that step; the camera has moved 2 and 6 steps on, so the place sits a little off the cell's middle.",
+ "columns": {
+  "quiet": "walking, nothing near",
+  "hit": "the step of a hit, Flashing on",
+  "hit-reduced": "the same step, Flashing reduced",
+  "frozen": "frozen",
+  "fade1": "the fade, 2 steps after he died",
+  "fade2": "the fade, 6 steps after he died",
+  "mark": "over a danger mark"
+ },
+ "sheets": [
+  {
+   "title": "THE BRIGAND CROSSBOWMAN, THE DARK EDGE BAKED INTO THE KEY, AS LANDED: the game's own stills on main d76bc4f5 at true size, the computer and the upright phone: walking, a hit with Flashing on and reduced, frozen, the fade, over a danger mark",
+   "what": "The Brigand Crossbowman, the baked dark edge as landed, the game's own stills at 100 and 200 percent, computer and upright phone",
+   "faults": "Walking, frozen and over a mark he reads as one dark-edged figure at true size in both windows: the dark line holds on the grass, on the path, in the ice, on the Ring's pale rim and beside the Stampede lane's line. AT A HIT, FLASHING ON (one thing reads as another; visible seam or edge): he is one white shape with no dark line, and where the knight's white sweep passes him the two whites run into one (computer, step 11213); under the flail's sparks on the phone his shape is lost for that step (step 11326). This is the fault the lead ruled as it is for the baked regulars; with the edge baked it cannot be otherwise. FLASHING REDUCED: on the same step he is drawn grey with his line kept and reads as the body. THE FADE: 2 steps after he died he is still white (computer) or under the hit's sparks (phone); 6 steps after he is drawn paler where he stood, shards flying off him; I see no pop between the two, but two stills do not judge a motion (flicker or pop: UNKNOWN). In the quiet phone cell others of his kind stand near and still read apart. NOT SHOWN: a frozen Crossbowman on the computer (not met in this ride); the iPad; the closer cut; Flashing off; a mark that is live. NOT OF THE BAKE: gems lie over his boots on the lane (phone, step 13045).",
+   "rows": [
+    {
+     "ride": "crossbowman-wide",
+     "window": "wide",
+     "label": "Computer, 1920 x 1080",
+     "cells": {
+      "quiet": {
+       "step": 11156,
+       "id": 944
+      },
+      "hit": {
+       "step": 11213,
+       "id": 944
+      },
+      "frozen": null,
+      "mark": {
+       "step": 14748,
+       "id": 1232
+      },
+      "died": {
+       "step": 11235,
+       "id": 944,
+       "after": [
+        2,
+        6
+       ]
+      }
+     },
+     "notMet": {
+      "frozen": "NOT MET: no body of this kind was frozen inside the window in this ride."
+     }
+    },
+    {
+     "ride": "crossbowman-phoneUpright",
+     "window": "phoneUpright",
+     "label": "Upright phone, 1179 x 2556",
+     "cells": {
+      "quiet": {
+       "step": 11214,
+       "id": 1030
+      },
+      "hit": {
+       "step": 11326,
+       "id": 1033
+      },
+      "frozen": {
+       "step": 14628,
+       "id": 1470
+      },
+      "mark": {
+       "step": 13045,
+       "id": 1240
+      },
+      "died": {
+       "step": 11327,
+       "id": 1030,
+       "after": [
+        2,
+        6
+       ]
+      }
+     },
+     "notMet": {}
+    }
+   ]
+  },
+  {
+   "title": "THE WARHORN HERALD, THE DARK EDGE BAKED INTO THE KEY, AS LANDED: the game's own stills on main d76bc4f5 at true size, the computer and the upright phone: walking, a hit with Flashing on and reduced, frozen, the fade, over a danger mark",
+   "what": "The Warhorn Herald, the baked dark edge as landed, the game's own stills at 100 and 200 percent, computer and upright phone",
+   "faults": "Walking, frozen and over a mark he reads as one dark-edged figure at true size in both windows; the horn and the banner on his back read apart from the body. AT A HIT, FLASHING ON (one thing reads as another; visible seam or edge): one white shape with no dark line; among the gems (computer, step 3918) the white shape and the gems' pale faces crowd into one patch. Ruled as it is by the lead for the baked regulars. FLASHING REDUCED: grey with his line kept, reads as the body; the pale ring at his feet on the phone is the game's, not his. FROZEN: the body goes dark and green-grey inside the ice and the horn's mouth is hard to find on the computer (one thing reads as another, mild); the ice's pale shards and his dark line keep him apart from the floor. THE FADE: 2 steps after he died the body is under the hit's burst; 6 steps after he is a pale shape with shards flying; no pop seen between the two, but two stills do not judge a motion (flicker or pop: UNKNOWN). OVER A MARK (the Stampede lane's tell): on the computer he stands on the lane's dark line and the banner's dark edge runs into it for a few pixels (visible seam or edge, mild); on the phone he stands on the lane's fill under the sweep's pale mist and is paler than on grass, his line still whole. NOT SHOWN: the iPad; the closer cut; Flashing off; a mark that is live. The outline judge still names the regular Herald against a solid in all four windows (the bodies builder's figures, STATED); this sheet does not answer that.",
+   "rows": [
+    {
+     "ride": "herald-wide",
+     "window": "wide",
+     "label": "Computer, 1920 x 1080",
+     "cells": {
+      "quiet": {
+       "step": 3800,
+       "id": 231
+      },
+      "hit": {
+       "step": 3918,
+       "id": 235
+      },
+      "frozen": {
+       "step": 4190,
+       "id": 238
+      },
+      "mark": {
+       "step": 7421,
+       "id": 406
+      },
+      "died": {
+       "step": 3991,
+       "id": 235,
+       "after": [
+        2,
+        6
+       ]
+      }
+     },
+     "notMet": {
+      "frozen": "NOT MET: no body of this kind was frozen inside the window in this ride."
+     }
+    },
+    {
+     "ride": "herald-phoneUpright",
+     "window": "phoneUpright",
+     "label": "Upright phone, 1179 x 2556",
+     "cells": {
+      "quiet": {
+       "step": 3863,
+       "id": 251
+      },
+      "hit": {
+       "step": 3914,
+       "id": 258
+      },
+      "frozen": {
+       "step": 3963,
+       "id": 258
+      },
+      "mark": {
+       "step": 7421,
+       "id": 480
+      },
+      "died": {
+       "step": 4043,
+       "id": 258,
+       "after": [
+        2,
+        6
+       ]
+      }
+     },
+     "notMet": {}
+    }
+   ]
+  },
+  {
+   "title": "THE BRIGAND CROSSBOWMAN AND THE WARHORN HERALD, THE DARK EDGE BAKED INTO THE KEY, AS LANDED, ON THE SIDEWAYS PHONE: the game's own stills on main d76bc4f5 at true size: walking, a hit with Flashing on and reduced, frozen, the fade, over a danger mark",
+   "what": "The Brigand Crossbowman and the Warhorn Herald, the baked dark edge as landed, the game's own stills at 100 and 200 percent, the sideways phone",
+   "faults": "Walking, frozen and over a mark both read as one dark-edged figure at true size on the sideways phone: the Crossbowman on the Ring's fill between its two pale lines, the Herald on the Stampede lane's fill beside its dark line; on the fill both are less set off than on grass (their browns are near the fill's), the dark line alone holds them. AT A HIT, FLASHING ON (one thing reads as another; visible seam or edge): one white shape with no dark line; in the knight's white sweep the Herald's white shape is hard to find (step 4006). Ruled as it is by the lead for the baked regulars. FLASHING REDUCED: grey with the line kept, reads as the body. THE FADE: 2 steps after he died the Crossbowman is a white shape breaking into shards, 6 steps after a paler body with shards; the Herald is under the hit's burst, then a paler body; no pop seen between the two, but two stills do not judge a motion (flicker or pop: UNKNOWN). NOT OF THE BAKE, SEEN WHILE PICKING (UNKNOWN whether meant): on step 11250 of the Crossbowman's ride a Crossbowman standing in ice lost most of his health and the stills with Flashing on and with Flashing reduced are equal pixel for pixel over the whole window: no white shape on that step; and on step 6589 of the Herald's ride a frozen Herald is drawn white inside the ice. NOT SHOWN: the iPad; the closer cut; Flashing off; a mark that is live.",
+   "rows": [
+    {
+     "ride": "crossbowman-phoneSideways",
+     "window": "phoneSideways",
+     "label": "The Crossbowman, sideways phone, 2556 x 1179",
+     "cells": {
+      "quiet": {
+       "step": 11156,
+       "id": 947
+      },
+      "hit": {
+       "step": 11385,
+       "id": 970
+      },
+      "frozen": {
+       "step": 11162,
+       "id": 947
+      },
+      "died": {
+       "step": 11254,
+       "id": 947,
+       "after": [
+        2,
+        6
+       ]
+      },
+      "mark": {
+       "step": 14802,
+       "id": 1228
+      }
+     },
+     "notMet": {}
+    },
+    {
+     "ride": "herald-phoneSideways",
+     "window": "phoneSideways",
+     "label": "The Herald, sideways phone, 2556 x 1179",
+     "cells": {
+      "quiet": {
+       "step": 3856,
+       "id": 234
+      },
+      "hit": {
+       "step": 4006,
+       "id": 234
+      },
+      "frozen": {
+       "step": 6610,
+       "id": 392
+      },
+      "died": {
+       "step": 4303,
+       "id": 252,
+       "after": [
+        2,
+        6
+       ]
+      },
+      "mark": {
+       "step": 7494,
+       "id": 460
+      }
+     },
+     "notMet": {}
+    }
+   ]
+  }
+ ]
+}

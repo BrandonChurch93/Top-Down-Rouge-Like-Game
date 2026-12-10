@@ -136,16 +136,21 @@ describe('the settings the saves and the host check read by name', () => {
     const fromWords = (Object.keys(settings) as SettingName[]).filter((n) => settingsProv[n]!.source === 'prose');
     expect(fromWords.length).toBeGreaterThan(0);
     for (const name of fromWords) {
-      const s = settings[name], raw = s.raw as string, number = raw.split(' ')[0] as string;
-      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean; wordInCodeMarks?: boolean };
+      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean; wordInCodeMarks?: boolean; overridden?: { plan_value: string; new_value: string } };
+      // a value a line of pipeline/OVERRIDES.tsv lays over the plan's words: the words hold the plan's value of the
+      // line's record, as the plan writes it, and the data holds the line's new value
+      const s = settings[name], raw = (prov.overridden ? prov.overridden.plan_value : s.raw) as string, number = raw.split(' ')[0] as string;
       expect(prov.words, name).toContain(number);
+      if (prov.overridden) { expect(s.raw, name).toBe(prov.overridden.new_value); expect(settingNumber(name), name).toBe(Number(prov.overridden.new_value)); continue; }
       // a colour is held as the plan writes it; a number the plan writes as a word keeps the word as its raw text
       if ((s.kind as string) === 'colour') { expect(s.value, name).toBe(raw); expect(raw, name).toMatch(/^#[0-9A-Fa-f]{6}$/); continue; }
       if ((s.kind as string) === 'word' && prov.wordInCodeMarks) { expect(s.value, name).toBe(raw); expect(prov.words, name).toBe('`' + name + ' = ' + raw + '`'); continue; }
       if ((s.kind as string) === 'word') { expect(s.value, name).toBe(raw); expect(Object.hasOwn(settings, raw.toLowerCase()), name).toBe(true); continue; }
       if (prov.numberInAWord) { expect(raw, name).toMatch(/^[A-Za-z]+$/); expect(Number.isInteger(settingNumber(name)), name).toBe(true); continue; }
-      expect(settingNumber(name), name).toBe(Number(number.replace(/,/g, '')));
-      if (s.unitInValue) expect(settingsProv[name]!.words).toContain(`${number} ${s.unitInValue}`);
+      // a share the plan writes in hundredths bears its sign on the number ("8%"); every other unit stands after a space
+      const signed = s.unitInValue === '%' && number.endsWith('%');
+      expect(settingNumber(name), name).toBe(Number((signed ? number.slice(0, -1) : number).replace(/,/g, '')));
+      if (s.unitInValue && !signed) expect(settingsProv[name]!.words).toContain(`${number} ${s.unitInValue}`);
     }
     expect(fromWords).toContain('wallet_gold_max');
     // the wallet's bound is as long as the plan says in words: the count of its digits stands beside it

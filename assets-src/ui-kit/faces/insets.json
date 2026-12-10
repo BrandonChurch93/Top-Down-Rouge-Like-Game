@@ -1,0 +1,475 @@
+{
+  "note": "THE FLAT FACE OF A PLATE, UP AND DOWN (KIT 65; the lead's order of Dec 6, 2026, 7:54 AM MT, his yes to the word at 8:06 AM MT, his bound of 8:08 AM MT). `asked` is written by hand: the eight plates of the order, the two states of the chip, the taller cut of the plain dark pill, and the plates the third screens helper looks up beside them (his list of 8:18 AM MT). `rows` is written by python3 assets-src/ui-kit/faces/inset.py and by nothing else: `inset` is [top, bottom], px IN from the shipped picture's top and bottom to the first and the last row of the flat face. pipeline/art/ui_kit.mjs lays it on the register's row as `face_inset`.",
+  "asked": [
+    "chip",
+    "chip.selected",
+    "chip.unselected",
+    "pill.dark",
+    "section.pill",
+    "stepper.plate",
+    "plate.boss_name",
+    "plate.boss_name.tall",
+    "pill.dark.plain",
+    "pill.dark.plain.h160",
+    "bar.escape.track",
+    "pill.pale",
+    "section.strip",
+    "section.strip.iron",
+    "section.strip.iron.tall",
+    "section.strip.iron.tall.bare",
+    "key.wide",
+    "tab",
+    "tab.selected",
+    "tab.unselected",
+    "button.small",
+    "button.small.iron",
+    "button.gold",
+    "button.iron",
+    "badge",
+    "badge.iron",
+    "badge.gold",
+    "banner.save",
+    "plate.note",
+    "strip.parchment",
+    "plate.level",
+    "plate.stat",
+    "pill.dark.riveted",
+    "plate.wallet",
+    "header.plate",
+    "tag.new"
+  ],
+  "rows": {
+    "chip": {
+      "file": "kit/chip.unselected.png",
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+      "size": [
+        652,
+        156
+      ],
+      "inset": [
+        28,
+        29
+      ]
+    },
+    "chip.selected": {
+      "file": "kit/chip.selected.png",
+      "sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+      "size": [
+        655,
+        156
+      ],
+      "inset": [
+        30,
+        29
+      ]
+    },
+    "chip.unselected": {
+      "file": "kit/chip.unselected.png",
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+      "size": [
+        652,
+        156
+      ],
+      "inset": [
+        28,
+        29
+      ]
+    },
+    "pill.dark": {
+      "file": "kit/pill.dark.png",
+      "sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+      "size": [
+        302,
+        90
+      ],
+      "inset": [
+        13,
+        13
+      ]
+    },
+    "section.pill": {
+      "file": "kit/section.pill.png",
+      "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "size": [
+        800,
+        120
+      ],
+      "inset": [
+        18,
+        18
+      ]
+    },
+    "stepper.plate": {
+      "file": "kit/stepper.plate.webp",
+      "sha256": "94f18f595d48895e750cddc2a6e071c3729bba31c3928c91e18b1d5aa0b0c4aa",
+      "size": [
+        1146,
+        132
+      ],
+      "inset": [
+        23,
+        19
+      ]
+    },
+    "plate.boss_name": {
+      "file": "kit/plate.boss_name.png",
+      "sha256": "ba9b18a675079cd3b97111ab134ef6cfbc453b5c745bc4e1ad6346be12a689c1",
+      "size": [
+        1021,
+        147
+      ],
+      "inset": [
+        17,
+        18
+      ]
+    },
+    "plate.boss_name.tall": {
+      "file": "kit/plate.boss_name.tall.png",
+      "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca",
+      "size": [
+        1809,
+        195
+      ],
+      "inset": [
+        42,
+        41
+      ]
+    },
+    "pill.dark.plain": {
+      "file": "kit/pill.dark.plain.png",
+      "sha256": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+      "size": [
+        381,
+        72
+      ],
+      "inset": [
+        10,
+        10
+      ]
+    },
+    "pill.dark.plain.h160": {
+      "file": "kit/pill.dark.plain.h160.png",
+      "sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+      "size": [
+        847,
+        160
+      ],
+      "inset": [
+        22,
+        21
+      ]
+    },
+    "bar.escape.track": {
+      "file": "kit/bar.escape.track.png",
+      "sha256": "54f9423e33971283831c948f478a0bf2f98095aad09ffeeaae9bb4eb82012390",
+      "size": [
+        1651,
+        104
+      ],
+      "inset": [
+        26,
+        17
+      ]
+    },
+    "pill.pale": {
+      "file": "kit/pill.pale.png",
+      "sha256": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+      "size": [
+        206,
+        54
+      ],
+      "inset": [
+        9,
+        8
+      ]
+    },
+    "section.strip": {
+      "file": "kit/section.strip.iron.webp",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
+      "size": [
+        1896,
+        198
+      ],
+      "inset": [
+        38,
+        39
+      ]
+    },
+    "section.strip.iron": {
+      "file": "kit/section.strip.iron.webp",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
+      "size": [
+        1896,
+        198
+      ],
+      "inset": [
+        38,
+        39
+      ]
+    },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "size": [
+        1896,
+        230
+      ],
+      "inset": [
+        38,
+        37
+      ]
+    },
+    "section.strip.iron.tall.bare": {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "size": [
+        1896,
+        230
+      ],
+      "inset": [
+        38,
+        37
+      ]
+    },
+    "key.wide": {
+      "file": "kit/key.wide.webp",
+      "sha256": "21402309a85f2ca6670e533d5eb154fb5d9bffc63c80734eb970559242e8caf9",
+      "size": [
+        447,
+        102
+      ],
+      "inset": [
+        22,
+        21
+      ]
+    },
+    "tab": {
+      "file": "kit/tab.unselected.png",
+      "sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "size": [
+        603,
+        172
+      ],
+      "inset": [
+        29,
+        30
+      ]
+    },
+    "tab.selected": {
+      "file": "kit/tab.selected.png",
+      "sha256": "9f9202583b73c33217c10e1e6762ac91a1d186406a351511426054ef39d707c0",
+      "size": [
+        608,
+        172
+      ],
+      "inset": [
+        29,
+        30
+      ]
+    },
+    "tab.unselected": {
+      "file": "kit/tab.unselected.png",
+      "sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "size": [
+        603,
+        172
+      ],
+      "inset": [
+        29,
+        30
+      ]
+    },
+    "button.small": {
+      "file": "kit/button.small.iron.png",
+      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "size": [
+        1115,
+        192
+      ],
+      "inset": [
+        19,
+        19
+      ]
+    },
+    "button.small.iron": {
+      "file": "kit/button.small.iron.png",
+      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "size": [
+        1115,
+        192
+      ],
+      "inset": [
+        19,
+        19
+      ]
+    },
+    "button.gold": {
+      "file": "kit/button.gold.png",
+      "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "size": [
+        842,
+        300
+      ],
+      "inset": [
+        39,
+        37
+      ]
+    },
+    "button.iron": {
+      "file": "kit/button.iron.png",
+      "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
+      "size": [
+        1500,
+        156
+      ],
+      "inset": [
+        29,
+        30
+      ]
+    },
+    "badge": {
+      "file": "kit/badge.iron.png",
+      "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344",
+      "size": [
+        79,
+        72
+      ],
+      "inset": [
+        5,
+        5
+      ]
+    },
+    "badge.iron": {
+      "file": "kit/badge.iron.png",
+      "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344",
+      "size": [
+        79,
+        72
+      ],
+      "inset": [
+        5,
+        5
+      ]
+    },
+    "badge.gold": {
+      "file": "kit/badge.gold.png",
+      "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+      "size": [
+        652,
+        72
+      ],
+      "inset": [
+        9,
+        11
+      ]
+    },
+    "banner.save": {
+      "file": "kit/banner.save.png",
+      "sha256": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+      "size": [
+        1337,
+        285
+      ],
+      "inset": [
+        14,
+        14
+      ]
+    },
+    "plate.note": {
+      "file": "kit/plate.note.png",
+      "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+      "size": [
+        1066,
+        150
+      ],
+      "inset": [
+        6,
+        9
+      ]
+    },
+    "strip.parchment": {
+      "file": "kit/strip.parchment.png",
+      "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+      "size": [
+        771,
+        93
+      ],
+      "inset": [
+        8,
+        8
+      ]
+    },
+    "plate.level": {
+      "file": "kit/plate.level.png",
+      "sha256": "43ecdb51652abc5629db90c1444e92a049b3f37f02d8a9c5d41bdb6b85160cb7",
+      "size": [
+        732,
+        104
+      ],
+      "inset": [
+        21,
+        18
+      ]
+    },
+    "plate.stat": {
+      "file": "kit/box.block.webp",
+      "sha256": "c9e55b47945d63b17d0c907219e51781e8ecaf53922e29c4d893ba6dda3b0c8c",
+      "size": [
+        2048,
+        229
+      ],
+      "inset": [
+        37,
+        38
+      ]
+    },
+    "pill.dark.riveted": {
+      "file": "kit/pill.dark.riveted.png",
+      "sha256": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
+      "size": [
+        821,
+        156
+      ],
+      "inset": [
+        22,
+        21
+      ]
+    },
+    "plate.wallet": {
+      "file": "kit/plate.wallet.png",
+      "sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
+      "size": [
+        585,
+        156
+      ],
+      "inset": [
+        18,
+        16
+      ]
+    },
+    "header.plate": {
+      "file": "kit/header.plate.png",
+      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "size": [
+        1390,
+        240
+      ],
+      "inset": [
+        34,
+        35
+      ]
+    },
+    "tag.new": {
+      "file": "kit/tag.new.png",
+      "sha256": "093a16cf7146c172d6f855e572072fc0f6f520bc682b435cf92aa5e97af3627d",
+      "size": [
+        240,
+        87
+      ],
+      "inset": [
+        11,
+        11
+      ]
+    }
+  }
+}

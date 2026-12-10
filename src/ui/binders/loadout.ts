@@ -3,7 +3,7 @@
 // data. See src/ui/bind.ts for a binder's shape.
 import { buildData, firstRideStart } from '../../sim/contract/index';
 import type { RunStart } from '../../sim/contract/index';
-import { catalogue, levels } from '../../data/index';
+import { catalogue, levels, unlockOf } from '../../data/index';
 import { NO_VALUE, count, each, kids, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -15,6 +15,7 @@ import { DEED, OPENS } from './g2/deeds';
 import { firstRide, rideStep } from './g2/ride';
 import { turnView } from './g2/turn';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 import { MOUNTS, mountOf, openWell } from './stable';
 
 export const screens = ['loadout'] as const;
@@ -138,9 +139,8 @@ export interface LoadoutView {
   turn?: number;
 }
 
-/** The starters of the Loadout: the weapons of the Store that are starters (the catalogue's "Opened by" says so), in the catalogue's order. */
-export const STARTERS: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? [])
-  .filter((id) => /\bstarter\b/.test(catalogue['Store and Outfitter / Weapons']?.items[id]?.['Opened by']?.raw ?? ''));
+/** The starters of the Loadout: the weapons of the Store the data tells are starters (`unlockOf(id).starter`), in the catalogue's order. */
+export const STARTERS: readonly string[] = (catalogue['Store and Outfitter / Weapons']?.order ?? []).filter((id) => unlockOf(id).starter);
 /** The control of a tile: the id its name gives it (src/ui/compose.ts, controlId). */
 export const tileControl = (kind: 'mount' | 'starter', id: string): string => `tile ${kind} ${nameOf(id)}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 export const RIDE_OUT = 'menu.loadout.ride_out';
@@ -197,7 +197,7 @@ export function show(elements: LayoutElement[], view: LoadoutView): void {
   }
 }
 
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const view = viewIn<LoadoutView>(ctx);
   if (view !== undefined) { show(elements, view); return; }
   // No view of the road: the first ride's start, with no wallet kept (the layouts' mark of no value).
@@ -209,6 +209,8 @@ export const bind: Binder = (elements, ctx) => {
   showMount(elements, start.loadout.mount);
   showStarter(elements, start.loadout.starter);
 };
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 /**
  * The view of an account. The opener names the level (`with: { level }`: the Land view's START); a view

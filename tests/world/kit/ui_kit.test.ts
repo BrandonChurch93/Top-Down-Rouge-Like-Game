@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -21,6 +21,31 @@ const WORK = join(ROOT, 'out/work/kit-vitest');
 const MIRRORED = ['icon.step_right'];
 /** The pieces that are a box of the picture Brandon picked for Defeat (pieces/make.py, `cut`), by the name they are bound to. */
 const CUT = ['art.defeat.knight', 'art.defeat.knight.sword'];
+/** KIT 70. The soft matte of the Defeat cuts: the share of a cut's shorter side over which it fades to nothing at
+ * each of its four sides (the lead's rule of Dec 6, 2026, 8:51 AM MT: "no straight edge of its own ground shows: the
+ * cut fades to nothing at its four sides (a soft matte of the same picture, nothing painted, no take), by at least
+ * an eighth of its shorter side"; his YES of 9:58 AM MT: "THE MATTE AS ORDERED: YES"). */
+const MATTE_SHARE = 1 / 8;
+/** KIT 78. The cut of the Defeat art that is CUT FREE of its own ground, by the name it is bound to (the lead's ruling
+ * of Dec 6, 2026, 12:56 PM MT, (1): "YES, CUT FREE WITH HIS OWN SHADOW ... red first where a test can hold it (the file
+ * carries clear pixels at its border on all four sides; the box of the layout holds the hand and the shadow whole)";
+ * and of 1:15 PM MT: "the upright phone KEEPS THE PICTURE OF TODAY (its own file, the patch with its ground) ...; the
+ * wiring you build now is for the computer, the iPad and the phone held sideways alone").
+ * KIT 88. The upright phone's cut too (his ruling of 2:58 PM MT, a change of that of 1:15 PM: "with the field at 0.60
+ * the upright phone takes the knight cut free at 91.0 as the working look too, so the four windows wear one look"; of
+ * 3:25 PM MT: "THE PIECE cut free on the upright phone: yours, red first, as KIT 78 made the other"). Each with the
+ * outlines of the hand-set file it holds: the one the knight and his sword, the other the knight alone (the sword
+ * lies under its box's foot and is no part of it). No cut keeps the matte now; its test stays for one that takes it. */
+const FREE: Record<string, string[]> = { 'art.defeat.knight.sword': ['knight', 'sword'], 'art.defeat.knight': ['knight'] };
+/** The hand-set outline the free cut is made by, a file of the kit's folder (assets-src/ui-kit/free/cut.py reads it). */
+const OUTLINE = 'free/outline.json';
+/** The share of whole a px one in from a free cut's border may hold at most, so that no straight edge of its shadow
+ * shows where the box ends (MINE: a thirty-second; the border itself holds nothing). */
+const SOFT_SHARE = 1 / 32;
+/** The alpha of a px that is whole, its place among a px's bytes, and the bytes of a px (RGBA). */
+const WHOLE_ALPHA = 255;
+const ALPHA_AT = 3;
+const PX_BYTES = 4;
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 /**
  * The two icons of the lesson of the ride with a mouse, by the name the record's layouts give them, each with
@@ -54,6 +79,27 @@ const BOSS_SCREEN = 'boss_bar';
 const made = build(ROOT);
 const register = made.register as Register;
 const files = made.files as Map<string, Uint8Array>;
+/**
+ * THE KIT BEFORE ANY TRIM (KIT 32). A picture cut wider than any window draws it ships smaller, and its row says
+ * `trimmed` (pipeline/art/ui_kit.trim.mjs; held by tests/world/kit/ui_kit.trim.test.ts: its size, its cuts, the
+ * file it is made of). The tests here that hold a picture to its original, to its take or to another picture
+ * hold the file the kit shipped before the trim: `asCut` is that file, and the shipped one where no trim is.
+ */
+const untrimmed = build(ROOT, { trim: {}, redrawn: {} }).files as Map<string, Uint8Array>;
+type Trimmed = { trimmed?: { from: [number, number] } };
+/** A PICTURE PAINTED AGAIN LARGER (KIT 34) says `redrawn` on its row, with the record's picture (`of`), the size
+ * that was cut at (`from`) and what the record's row held (`before`): as cut, it is the record's file too
+ * (tests/world/kit/ui_kit.redrawn.test.ts holds the made picture and its row). */
+type Redrawn = { redrawn?: { from: [number, number]; of: string; before: Record<string, unknown> } };
+/** A PICTURE LET GO AT A LAND'S LOAD SHIPS AS THE LOSSLESS WEBP OF ITS PNG (KIT 108; pipeline/art/ui_kit.mjs LOSSLESS;
+ * tests/world/kit/ui_kit.lossless.test.ts holds it px for px): as cut it is that PNG (`cutOf`), under the PNG's name (`made.was`). */
+const cutOf = (file: string): Uint8Array | undefined => (kitCutOf as (made: unknown, file: string) => Uint8Array | undefined)(made, file);
+const wasOf = (file: string): string => (made as unknown as { was?: Map<string, string> }).was?.get(file) ?? file;
+const asCut = (row: { file: string }): Uint8Array | undefined => ((row as Trimmed).trimmed === undefined && (row as Redrawn).redrawn === undefined ? cutOf(row.file) : untrimmed.get(wasOf(row.file)));
+/** The size a row's picture was cut at: its own, or what its row says it was before the trim or before it was painted again. */
+const sizeCut = (row: { size: [number, number] }): [number, number] => (row as Trimmed).trimmed?.from ?? (row as Redrawn).redrawn?.from ?? row.size;
+/** The height a piece cut again from its take is made at (assets-src/ui-kit/trim/asked.json, `recut`: its widest draw). */
+const recutHigh = (name: string): number => (JSON.parse(readFileSync(join(ROOT, SRC, 'trim/asked.json'), 'utf8')) as { recut: Record<string, { high: number }> }).recut[name]!.high;
 const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
 /** Every screen whose layouts are carried (a folder of src/ui/layouts/). */
 const carried = readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
@@ -173,12 +219,12 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(row.kind, name).toBe('piece');
       expect(row.from, name).toBe(`${SRC}/original/${file}`);
       expect(row.status, name).toBe(taken!.status);
-      const shipped = files.get(row.file);
-      expect(shipped, `${name}: ${row.file} does not ship`).toBeDefined();
-      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      expect(files.get(row.file), `${name}: ${row.file} does not ship`).toBeDefined();
+      const shipped = asCut(row);
+      expect(Buffer.from(shipped!).equals(original), `${name}: the file as cut is not its original byte for byte`).toBe(true);
       const png = decodePng(Buffer.from(shipped!), row.file) as { width: number; height: number };
       expect([png.width, png.height], name).toEqual(taken!.size);
-      expect(row.size, name).toEqual(taken!.size);
+      expect(sizeCut(row), name).toEqual(taken!.size);
       // The lesson stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
       expect(row.hold, name).toBe(HOLDS[0]);
       // Named by a carried layout of its screen, the row says so as every other; until then it says who waits for it.
@@ -214,7 +260,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // (A row by code names no asker: it says who waits for it, and nothing once a carried layout names it.)
       if (named) { if (file !== null) expect(row!.asked_by ?? [], name).toContain(BOSS_SCREEN); expect(row!.awaited_by, name).toBeUndefined(); }
       else { if (file !== null) expect(row!.asked_by ?? [], name).toEqual([]); expect(row!.awaited_by, name).toEqual([BOSS_SCREEN]); }
-      expect(row!.status, name).toBe(taken!.status);
+      // (A picture painted again larger, KIT 34, is a working picture Brandon has not seen: its row says so, and
+      // holds the record's word beside it as what it was.)
+      const larger = (row as Redrawn).redrawn;
+      expect(larger?.before.status ?? row!.status, name).toBe(taken!.status);
+      if (larger) expect(row!.status, `${name}: painted again, a working picture`).toBe(REDRAWN_STATUS);
       if (file === null) {
         // The ramp by code: no picture; the record's own words that call it a proposal ride on the row.
         expect(taken!.by_code, name).toBe(true);
@@ -237,11 +287,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       // A file of the record outside the kit's parts says so by the record's own path.
       expect(row!.not_a_part, name).toBe(file.startsWith('drafts/') ? taken!.source : undefined);
       // A studded run keeps the record's unit and stud, as they stand.
-      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect((row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
-      expect(row!.from, name).toBe(`${SRC}/original/${file}`);
-      const shipped = files.get(row!.file);
-      expect(shipped, `${name}: ${row!.file} does not ship`).toBeDefined();
-      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      // (A trimmed row gives them in its made file's px and says what they were: `trimmed.before`.)
+      // (So does a row painted again larger: `redrawn.before`; its `from` is its take, and `redrawn.of` the record's file.)
+      const was = ((row as { trimmed?: { before?: Record<string, unknown> } }).trimmed?.before ?? larger?.before ?? {});
+      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect(was[k] ?? (row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
+      expect(larger?.of ?? row!.from, name).toBe(`${SRC}/original/${file}`);
+      expect(files.get(row!.file), `${name}: ${row!.file} does not ship`).toBeDefined();
+      const shipped = asCut(row!);
+      expect(Buffer.from(shipped!).equals(original), `${name}: the file as cut is not its original byte for byte`).toBe(true);
       const png = decodePng(Buffer.from(shipped!), row!.file) as { width: number; height: number };
       expect([png.width, png.height], name).toEqual(taken!.size);
       // The boss's bar stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
@@ -356,7 +409,10 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       const bytes = files.get(row.file);
       expect(bytes, `${name}: ${row.file}`).toBeDefined();
       // A piece made from a kept take is no byte copy of it: its own test below holds it to the take.
-      if ((row as { take?: string }).take === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
+      // Nor is a picture baked narrower (KIT 27, `narrowed`): tests/world/kit/ui_kit.side.test.ts holds it to its original.
+      // Nor is a picture made smaller (KIT 32, `trimmed`): the file it is made of is the byte copy, and
+      // tests/world/kit/ui_kit.trim.test.ts holds the made file to it.
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(asCut(row)!));
       expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
@@ -499,17 +555,43 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
     // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
     // KIT 24: the two chests seen from the front and the divider's arm and star are four more, each from a kept take (ui_kit.offered.test.ts).
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    // KIT 31: the Title's four paintings, each from a kept take, and its rider, a cut of the approved picture's byte copy (ui_kit.title.test.ts).
+    // KIT 36: the square tick badge is one more, in the place of the record's row of `badge`'s state `iron` (ui_kit.badge.test.ts).
+    // KIT 36: the round seat of a button's icon is one more, offered ahead of the layouts (ui_kit.offered.test.ts).
+    // KIT 39: the mounts' bodies for the Stable and the ten head portraits, each a cut of a picked picture's byte copy (PLACED; ui_kit.portraits.test.ts).
+    // KIT 42: the attack-entry chevrons are one more, drawn anew from the kit's own picture in a style's colour (ui_kit.chevrons.test.ts).
+    const RESTYLED = ['icon.chevrons.danger'];
+    // KIT 46: the elite's edge marker is one more, the guide arrow's kept take in the rim's two colours (ui_kit.elite_arrow.test.ts).
+    // KIT 47: the two-line warning plate is one more, the kept warning plate made taller of its own rows; its `take` is the kit's own picture (ui_kit.tall.test.ts).
+    // KIT 53: the two-line name plate of a boss is one more, the kept name plate made taller of its own px with its studs at the middle (ui_kit.tall.test.ts).
+    // KIT 71: the tall chest ribbon is one more, the kept ribbon as shipped made higher of its own px, pieces moved and cut, none mirrored (ui_kit.face_inset.test.ts).
+    const TALLER = ['banner.danger.tall', 'plate.boss_name.tall', 'section.strip.iron.tall'];
+    // KIT 105: the name plate of the boss's bar with a larger lit face is one more, the record's own picture cut anew higher of its own px under the record's name; its `take` is the kit's own picture (ui_kit.lit.test.ts).
+    const LIT = ['plate.boss_name'];
+    // KIT 101: the treasure show's four working pieces, each from a kept take: the coin's two views, the ray of light, the chest half open (ui_kit.treasure.test.ts).
+    const TREASURE = ['chest.front.half.not_approved', 'coin.edge.not_approved', 'coin.face.not_approved', 'light.ray.not_approved'];
+    // KIT 110: the cut of a chosen tile for the chest's locks is one more, the kit's own picture of a chosen tile under a name of its own; its `take` is that picture (ui_kit.lock.test.ts).
+    const LOCK = ['well.art.chosen.lock'];
+    // KIT 117: the five status marks for the row under a boss's bar are five more, the marks painter's files byte for byte; the `take` of each is the reference it was cut from, a picked picture's byte copy (ui_kit.status.test.ts).
+    const STATUS = ['icon.status.bleed', 'icon.status.burn', 'icon.status.chill', 'icon.status.rot', 'icon.status.shock'];
+    // KIT 118: the six land badges of the found weapons are six more, the kit's own coin of the flame badge with the dark shape of the weapon's own shipped icon; the `take` of each is the kit's own picture of the flame badge (ui_kit.land_badges.test.ts).
+    const BADGES = ['icon.land_badge.falcon', 'icon.land_badge.glaive', 'icon.land_badge.hatchet', 'icon.land_badge.mire', 'icon.land_badge.ray', 'icon.land_badge.snare'];
+    // KIT 120: the chest's ribbon with no rivets is one more, the tall chest ribbon with the field of another stretch of itself over each stud; its `take` is the tall ribbon's, the kit's own picture (ui_kit.bare.test.ts).
+    const BARE = ['section.strip.iron.tall.bare'];
+    const PORTRAITS = Object.keys(PLACED as Record<string, unknown>);
+    const TITLE = ['art.title.computer', 'art.title.ipad', 'art.title.rider', 'art.title.sideways_phone', 'art.title.upright_phone'];
+    const PICKED = [...CUT, 'art.title.rider', ...PORTRAITS, ...STATUS];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit.
-      expect(b.take, name).toMatch(CUT.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit, and so are a restyled one's, a taller one's, the bare ribbon's, the lock's cut's and a land badge's.
+      expect(b.take, name).toMatch(PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || BARE.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
-      expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
+      expect(Buffer.from(asCut(row)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
       expect(row.from, name).toBe(take);
       expect(register.originals[take], name).toBe(kit[name]!.take_sha256);
       expect(pack.frames[`${name}/whole`].from, name).toEqual([take]);
@@ -519,24 +601,30 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     }
   });
 
-  it('holds the Defeat art as two cuts of the picture Brandon picked, pixel for pixel, registered not approved, asked by the placeholder\'s name', () => {
+  it('holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder\'s name', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece: string; take: string; take_from?: string; status: string }>;
     const asks = asksOf(ROOT);
-    // Every name STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
-    expect([...new Set(Object.values(STOOD_FOR))].sort()).toEqual(CUT);
+    // Every name of the Defeat art STOOD_FOR gives is one of the two, and each is asked by Defeat alone: by the placeholder's name or by the part itself.
+    // (The Title's rows are a list of their own, TITLE_STOOD_FOR: tests/world/kit/ui_kit.title.test.ts.)
+    expect([...new Set(Object.values(STOOD_FOR))].filter((n) => n.startsWith('art.defeat.')).sort()).toEqual(CUT);
     const asking = (name: string) => readdirSync(join(ROOT, LAYOUTS, 'defeat')).filter((f) => {
       const hit = (e: { name?: string; part?: string; children?: unknown[] }): boolean => e.part === name || (e.part === undefined && typeof e.name === 'string' && (STOOD_FOR as Record<string, string>)[e.name] === name) || (e.children ?? []).some((c) => hit(c as never));
       return (JSON.parse(readFileSync(join(ROOT, LAYOUTS, 'defeat', f), 'utf8')).elements as never[]).some((e) => hit(e));
     });
     let picked: { width: number; height: number; data: Uint8Array } | null = null;
+    /** Where each cut lies on the picked picture: its left and its top, in the picture's px. */
+    const placed = new Map<string, [number, number]>();
     for (const name of CUT) {
       const b = binds[name]!, row = register.parts[name]! as Row & { status?: string; asked_by?: string[] };
+      const free = Object.hasOwn(FREE, name);
       expect(asking(name).length, name).toBeGreaterThan(0);
       expect(asks.get(name)?.screens, name).toEqual(['defeat']);
       expect(row.asked_by, name).toEqual(['defeat']);
       expect(row.kind, name).toBe('piece');
-      // Defeat stands over a run: the picture is held as the part will be when the layout names it, not as a menu's.
-      expect((row as { hold?: string }).hold, name).toBe('run');
+      // Defeat stands over a land when its ride is over (KIT 26, the lead's order of Dec 4, 2026, 12:57 PM MT): the picture is
+      // let go at a land's load and awaited back before Defeat shows, held as the part will be when the layout names it, not as a menu's.
+      expect((row as { hold?: string }).hold, name).toBe(HOLDS[1]);
+      expect(HOLDS[1], name).toBe('over');
       // A working picture: neither the bind nor the register calls it anything but not approved.
       expect(b.status, name).toBe('not approved');
       expect(row.status, name).toBe('not approved');
@@ -545,29 +633,123 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(b.take, name).toBe(binds[CUT[0]!]!.take);
       picked ??= decodePng(readFileSync(join(ROOT, SRC, b.take)), b.take) as { width: number; height: number; data: Uint8Array };
       // Pixel for pixel a box of it: the piece's every px is the picture's px at one place, the same for all of them.
-      const cut = decodePng(Buffer.from(files.get(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
       expect([cut.width, cut.height], name).toEqual(row.size);
       const places: string[] = [];
       for (let y0 = 0; y0 + cut.height <= picked.height && places.length < 2; y0++) for (let x0 = 0; x0 + cut.width <= picked.width && places.length < 2; x0++) {
         let same = true;
         for (let k = 0; same && k < cut.width * cut.height; k += 97) {
           const i = k * 4, j = ((y0 + Math.floor(k / cut.width)) * picked.width + x0 + (k % cut.width)) * 4;
+          // (A cut made free carries the picture's colour where it is whole; its other px are clear or its shadow's.)
+          if (free && cut.data[i + ALPHA_AT] !== WHOLE_ALPHA) continue;
           same = cut.data[i] === picked.data[j] && cut.data[i + 1] === picked.data[j + 1] && cut.data[i + 2] === picked.data[j + 2];
         }
         if (!same) continue;
         let unlike = 0;
         for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
           const i = (y * cut.width + x) * 4, j = ((y0 + y) * picked.width + x0 + x) * 4;
-          if (cut.data[i] !== picked.data[j] || cut.data[i + 1] !== picked.data[j + 1] || cut.data[i + 2] !== picked.data[j + 2] || cut.data[i + 3] !== 255) unlike += 1;
+          if (free && cut.data[i + ALPHA_AT] !== WHOLE_ALPHA) continue;
+          if (cut.data[i] !== picked.data[j] || cut.data[i + 1] !== picked.data[j + 1] || cut.data[i + 2] !== picked.data[j + 2]) unlike += 1;
         }
         if (unlike === 0) places.push(`${x0},${y0}`);
       }
       expect(places.length, `${name}: the places of the picked picture it is a box of`).toBe(1);
+      placed.set(name, places[0]!.split(',').map(Number) as [number, number]);
+      // The cut made free is held by the test below; the matte is the other's.
+      if (free) continue;
+      // The matte: the alpha alone. Nothing at the outermost px of the four sides; whole nowhere nearer a side than
+      // the share of the shorter side, and whole everywhere farther in; and it never falls on the way in.
+      const alpha = (x: number, y: number): number => cut.data[(y * cut.width + x) * PX_BYTES + ALPHA_AT]!;
+      const band = Math.ceil(Math.min(cut.width, cut.height) * MATTE_SHARE);
+      const faults = { edge: 0, soon: 0, late: 0, falls: 0 };
+      for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
+        const side = Math.min(x, y, cut.width - 1 - x, cut.height - 1 - y);
+        if (side === 0 && alpha(x, y) !== 0) faults.edge += 1;
+        if (side < band && alpha(x, y) === WHOLE_ALPHA) faults.soon += 1;
+        if (side >= band && alpha(x, y) !== WHOLE_ALPHA) faults.late += 1;
+        // One px farther in from the nearer side of the two it stands between, along its row and along its column.
+        const inX = x < cut.width / 2 ? x + 1 : x - 1, inY = y < cut.height / 2 ? y + 1 : y - 1;
+        if (alpha(inX, y) < alpha(x, y) || alpha(x, inY) < alpha(x, y)) faults.falls += 1;
+      }
+      expect(faults, `${name}: px with ink at an edge, whole nearer a side than ${band} px, not whole farther in, falling on the way in`).toEqual({ edge: 0, soon: 0, late: 0, falls: 0 });
     }
-    // The two are one knight: the same left edge, top and width; the one without the sword is the shorter.
+    // The two are one knight: the same left edge and width; the one without the sword is the shorter.
     const [knight, sword] = [register.parts['art.defeat.knight']!, register.parts['art.defeat.knight.sword']!];
     expect(knight.size[0]).toBe(sword.size[0]);
     expect(knight.size[1]).toBeLessThan(sword.size[1]);
+    expect(Object.keys(FREE).every((n) => CUT.includes(n))).toBe(true);
+    expect(placed.get('art.defeat.knight')![0]).toBe(placed.get('art.defeat.knight.sword')![0]);
+
+    // KIT 78. THE CUT MADE FREE OF ITS OWN GROUND. Its alpha is the hand-set outline's (assets-src/ui-kit/free/outline.json:
+    // points typed on the picked picture, in its own px; no net, no model), over a shadow of one ink.
+    const outline = JSON.parse(readFileSync(join(ROOT, SRC, OUTLINE), 'utf8')) as { picture: string; ground: { rim: number }; outlines: Record<string, [number, number][]> };
+    expect(Object.keys(outline.outlines).length).toBeGreaterThan(0);
+    /** Whether a place of the picture lies inside one of the outlines (even-odd, a ray to the right). */
+    const inside = (rings: [number, number][][], px: number, py: number): boolean => rings.some((ring) => {
+      let odd = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i]!, [xj, yj] = ring[j]!;
+        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) odd = !odd;
+      }
+      return odd;
+    });
+    /** How far a place of the picture lies from the nearest line of an outline, in the picture's px. */
+    const off = (rings: [number, number][][], px: number, py: number): number => {
+      let least = Infinity;
+      for (const ring of rings) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [ax, ay] = ring[j]!, [bx, by] = ring[i]!;
+        const len = (bx - ax) ** 2 + (by - ay) ** 2;
+        const t = len === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / len));
+        least = Math.min(least, Math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay)));
+      }
+      return least;
+    };
+    // The grass that still stands in the outline's innermost px is cleared by colour, `rim` px each way: a square of
+    // that many px reaches its diagonal, and the line's own px is one more. Deeper than that every px is the knight's.
+    const deep = outline.ground.rim * Math.SQRT2 + 1;
+    const HALF = 0.5;     // a px's middle
+    for (const [name, holds] of Object.entries(FREE)) {
+      const b = binds[name]!, row = register.parts[name]!;
+      // The outlines this cut holds, each one of the hand-set file.
+      const rings = holds.map((held) => outline.outlines[held]!);
+      expect(rings.every((ring) => Array.isArray(ring) && ring.length > 0), `${name}: its outlines ${holds.join(', ')}`).toBe(true);
+      expect(outline.picture, name).toBe(b.take);
+      const cut = decodePng(Buffer.from(cutOf(row.file)!), row.file) as { width: number; height: number; data: Uint8Array };
+      const [x0, y0] = placed.get(name)!;
+      // THE BOX HOLDS HIM WHOLE: every point of the outlines lies in the box, deeper than the cleared rim from each side.
+      const points = rings.flat();
+      expect(points.filter(([x, y]) => x - x0 <= deep || y - y0 <= deep || x0 + cut.width - x <= deep || y0 + cut.height - y <= deep).length, `${name}: points of the outline at or over a side of the box`).toBe(0);
+      const faults = { edge: 0, hard: 0, holed: 0, colour: 0, ground: 0 };
+      const inks = new Set<string>();
+      let whole = 0, clear = 0;
+      for (let y = 0; y < cut.height; y++) for (let x = 0; x < cut.width; x++) {
+        const i = (y * cut.width + x) * PX_BYTES, j = ((y0 + y) * picked!.width + x0 + x) * PX_BYTES;
+        const a = cut.data[i + ALPHA_AT]!;
+        if (a === WHOLE_ALPHA) whole += 1;
+        if (a === 0) clear += 1;
+        // Clear at its border on all four sides; and one px in next to nothing, so no straight edge of the shadow shows.
+        const side = Math.min(x, y, cut.width - 1 - x, cut.height - 1 - y);
+        if (side === 0 && a !== 0) faults.edge += 1;
+        if (side === 1 && a > WHOLE_ALPHA * SOFT_SHARE) faults.hard += 1;
+        const [px, py] = [x0 + x + HALF, y0 + y + HALF];
+        const within = inside(rings, px, py), far = off(rings, px, py);
+        if (within && far > deep) {
+          // Deep inside the outline: the knight, whole, in the picked picture's own colour.
+          if (a !== WHOLE_ALPHA) faults.holed += 1;
+          else if (cut.data[i] !== picked!.data[j] || cut.data[i + 1] !== picked!.data[j + 1] || cut.data[i + 2] !== picked!.data[j + 2]) faults.colour += 1;
+        }
+        if (!within && far > 1) {
+          // Outside it by more than a px: nothing of the picture's ground; clear, or his shadow, which is one ink.
+          if (a === WHOLE_ALPHA) faults.ground += 1;
+          if (a !== 0) inks.add(`${cut.data[i]},${cut.data[i + 1]},${cut.data[i + 2]}`);
+        }
+      }
+      expect(faults, `${name}: px with ink at an edge; over ${SOFT_SHARE} of whole one px in; not whole deep inside the outline; not the picture's colour there; whole outside the outline`).toEqual({ edge: 0, hard: 0, holed: 0, colour: 0, ground: 0 });
+      expect(inks.size, `${name}: the colours of the px that are not clear outside the outline (one ink of shadow, or none)`).toBeLessThanOrEqual(1);
+      expect(whole, name).toBeGreaterThan(0);
+      // The ground is gone: more px are clear than the border alone holds.
+      expect(clear, name).toBeGreaterThan(2 * (cut.width + cut.height));
+    }
   });
 
   it('lays the stepper\'s right arrow as a piece of its own: the left arrow\'s picture mirrored left to right, pixel for pixel (KIT 12)', () => {
@@ -580,10 +762,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(left.copy_of).toBeUndefined();
     // Both are traced to the kit's one arrow; the left one is that file, byte for byte.
     expect(right.from).toBe(left.from);
-    expect(Buffer.from(files.get(left.file)!).equals(readFileSync(join(ROOT, left.from)))).toBe(true);
+    // (Each as cut: where a row says `trimmed`, the file the kit shipped before the trim.)
+    expect(Buffer.from(asCut(left)!).equals(readFileSync(join(ROOT, left.from)))).toBe(true);
     expect((right as { status?: string }).status).toBe((left as { status?: string }).status);
-    const a = decodePng(Buffer.from(files.get(left.file)!), left.file) as { width: number; height: number; data: Uint8Array };
-    const b = decodePng(Buffer.from(files.get(right.file)!), right.file) as { width: number; height: number; data: Uint8Array };
+    const a = decodePng(Buffer.from(asCut(left)!), left.file) as { width: number; height: number; data: Uint8Array };
+    const b = decodePng(Buffer.from(asCut(right)!), right.file) as { width: number; height: number; data: Uint8Array };
     expect([b.width, b.height]).toEqual([a.width, a.height]);
     expect(right.size).toEqual(left.size);
     /** How many px of `q` are not the px of `p` at the mirrored place (`mirror`) or at the same place. */
@@ -604,7 +787,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(weight(b)).toBeLessThan(0);
   });
 
-  it('holds the guide arrow\'s piece to its shape: a square of the kit\'s icon size, pointing up, whole inside, the take\'s share of its box', () => {
+  it('holds the guide arrow\'s piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take\'s share of its box', () => {
     const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
     const piece = px('pieces/icon.guide_arrow.png');
     const take = px('original/takes/icon_guide_arrow_t1.png');
@@ -614,7 +797,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) if (alpha(img, x, y) > 127) { drawn++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1, drawn };
     };
-    const pauseWide = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows['icon.pause'].size as [number, number])[0];
+    // Cut again from its take at the height of its widest draw (KIT 32: trim/asked.json, `recut`), no longer at the kit's icon size.
+    const pauseWide = recutHigh('icon.guide_arrow');
     expect([piece.width, piece.height]).toEqual([pauseWide, pauseWide]);
     const p = box(piece), t = box(take);
     // It fills the square across and lies in its middle.
@@ -636,13 +820,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(alpha(piece, mid, faceY)).toBe(255);
   });
 
-  it('holds the close icon\'s piece to its shape: a square of the kit\'s icon size, the X in its middle with a clear margin, its line the banish\'s', () => {
+  it('holds the close icon\'s piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish\'s', () => {
     const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
     const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; original: string }>;
     const piece = px('pieces/icon.close.png');
     const banish = px(rows['icon.banish']!.original);
     const drawn = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3]! > 127;
-    const side = rows['icon.pause']!.size[0];
+    // Cut again from its take at the height of its widest draw (KIT 32: trim/asked.json, `recut`), no longer at the kit's icon size.
+    const side = recutHigh('icon.close');
     expect([piece.width, piece.height]).toEqual([side, side]);
     let x0 = side, y0 = side, x1 = -1, y1 = -1;
     for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) if (drawn(piece, x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }

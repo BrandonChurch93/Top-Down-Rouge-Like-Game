@@ -25,6 +25,12 @@ const REST = /once in a rest/;
 const SHOVE = /landing or hit of Shield Shove/;
 const HOOK = /landing or hit of Hook/;
 const LUNGE = /each lunge leaves/;
+/**
+ * The plan's words of the family chain_body, the loose chain worn on a body (game-plan/sound/cues.tsv, B429;
+ * SOUND.md l.1947 names its four bodies: the Ogre's chain rattle, the Gargoyle Hound's chain clatter, the
+ * Ember Wyrm's collar chains, the Iron Juggernaut's waist chain).
+ */
+const CHAIN = /the body coils, steps or flies/;
 
 /** Two loops of every Breaker and giant of the data in one test: its time limit, in ms; no number of the game. */
 const EVERY_FIGHT_MS = 120_000;
@@ -297,5 +303,50 @@ describe('the giants\' own strikes that the data keys as moments, two loops of e
       for (const b of bodiesWith(k.words)) expect(bodies.has(b), b).toBe(true);
       expect(heard[i], String(k.words)).toBeGreaterThanOrEqual(2 * k.attacks.length * bodiesWith(k.words).length);
     });
+  }, EVERY_FIGHT_MS);
+});
+
+describe('the loose chain worn on a body (the family chain_body), two loops of every Breaker and giant with a knight that stands still', () => {
+  /**
+   * The strikes in which the frame's body runs: a Breaker's Charge and each run of its Twin Charge, a giant's
+   * Cut-in, each lunge of its Pounce Chain, its Ram and its Wall Breaker (index.ts, the lunges and the
+   * charges). "flies": the run begins on the tick such a strike goes live.
+   */
+  const RUNS = ['charge', 'twin', 'cutin', 'pounce', 'ram', 'wallbreaker'];
+
+  it('the chain is said on the tick each run of the body begins, once a run, for the bodies of the frame the data keys it to and no other', () => {
+    const bodies = new Set<string>();
+    const heard = new Map<string, number>();
+    const chain = allOf(CHAIN);
+    expect(chain.length).toBeGreaterThan(0);
+    for (const where of fights()) {
+      const f = bossFixture({ level: where.level });
+      const body = enter(f, where.fight);
+      bodies.add(body.body);
+      const who = `${where.who} of land ${where.land}`;
+      // A run is known by the tick it began on: a Pounce Chain's lunges and a Twin Charge's runs are runs of their own.
+      const watch: Watch = {};
+      for (const attack of RUNS) watch[attack] = () => own(f).phase === 'strike' && own(f).attack === attack && own(f).from;
+      const seen = begins(f, () => own(f).loop >= 2, watch);
+      const names = momentsOf(body.body, CHAIN);
+      const ticks = RUNS.flatMap((a) => seen[a]!).sort((a, b) => a - b);
+      expect(saidOf(f, names), who).toEqual(due(names, ticks));
+      // No body says a chain the data does not key to it.
+      expect(saidOf(f, chain.filter((m) => !names.includes(m))), who).toEqual([]);
+      if (names.length === 0) continue;
+      // A body with a chain runs in every loop.
+      expect(ticks.length, who).toBeGreaterThanOrEqual(2);
+      heard.set(body.body, (heard.get(body.body) ?? 0) + saidOf(f, names).length);
+    }
+    // The bodies the data keys the chain to: those of this frame (a Breaker, a giant) were each heard in both
+    // loops, in a Breaker's land and in a giant's; the rest are bodies of a role's fight, whose own file says it.
+    const ofFrame = bodiesWith(CHAIN).filter((b) => bodies.has(b));
+    expect(ofFrame.length).toBeGreaterThan(0);
+    for (const b of ofFrame) expect(heard.get(b) ?? 0, b).toBeGreaterThanOrEqual(2);
+    const kinds = new Set(fights().filter((x) => {
+      const f = bossFixture({ level: x.level });
+      return ofFrame.includes(enter(f, x.fight).body);
+    }).map((x) => x.breaker));
+    expect([...kinds].sort()).toEqual([false, true]);
   }, EVERY_FIGHT_MS);
 });

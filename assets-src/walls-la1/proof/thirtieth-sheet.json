@@ -1,0 +1,1124 @@
+{
+  "made": "python3 assets-src/walls-la1/proof28.py",
+  "tree": "134521e299af4819f357337fb3ff71e3bf2a646f",
+  "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+  "the_newer_main_this_tree_holds_and_the_stills_do_not": "5c6048991dc6201c6fff1fdd63265e876e0c529c",
+  "stills_trees": [
+    "8d97ff5041679f9ae5c7d410716e59653f443193"
+  ],
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": [
+    "node tests/world/floors/dev/ring-still.mjs --built --packed --only boss --floors dark --windows wide,ipad,phoneSideways,phoneUpright --tag boss",
+    "node tests/world/floors/dev/ring-still.mjs --built --packed --only runner --floors pale --windows wide,ipad,phoneSideways,phoneUpright --tag runner"
+  ],
+  "alpha": 1,
+  "seed": 20261202,
+  "shares": {
+    "rise": [
+      0.15,
+      0.35,
+      0.55,
+      0.75
+    ],
+    "fall": [
+      0.15,
+      0.35,
+      0.6,
+      0.85
+    ]
+  },
+  "in_the_part": {
+    "pictures": 22,
+    "bytes_of_the_png_files": 255865,
+    "bytes_of_picture_memory": 455648,
+    "stakes": 12,
+    "banners": 4,
+    "gate": 3,
+    "broken": 3
+  },
+  "the_look_as_look_ts_holds_it": {
+    "sinkL": "sinkL: 0.11",
+    "rise": "rise: { each: 0.4, banner: 0.25 }",
+    "fall": "fall: { by: 0.4, fadeFrom: 0.5 }"
+  },
+  "differ_over": 10,
+  "edge_px": 1.5,
+  "windows": {
+    "ipad": {
+      "boss": {
+        "px_per_L": 90.774,
+        "level": "LA1.3",
+        "card": "Siege-Breaker Ogre",
+        "tick": 12870,
+        "clock_s": 214.5,
+        "ring": {
+          "x": 1.512734822010179,
+          "y": 4.843845695666285,
+          "r": 6
+        },
+        "floor": "dark",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "standing": {
+          "px_that_differ_from_no_wall": 176576,
+          "wall_px": 170338,
+          "wall_px_over_the_middle": 97456,
+          "wall_px_under_the_middle": 72882,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 37941,
+          "wall_px": 35280,
+          "wall_px_over_the_middle": 35280,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 98
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 92797,
+          "wall_px": 88916,
+          "wall_px_over_the_middle": 87619,
+          "wall_px_under_the_middle": 1297,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 168
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 118681,
+          "wall_px": 113881,
+          "wall_px_over_the_middle": 97144,
+          "wall_px_under_the_middle": 16737,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 250
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 154219,
+          "wall_px": 149508,
+          "wall_px_over_the_middle": 97456,
+          "wall_px_under_the_middle": 52052,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 314
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 158799,
+          "wall_px": 151053,
+          "wall_px_over_the_middle": 86727,
+          "wall_px_under_the_middle": 64326,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 118362,
+          "wall_px": 101518,
+          "wall_px_over_the_middle": 59591,
+          "wall_px_under_the_middle": 41927,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 81219,
+          "wall_px": 73177,
+          "wall_px_over_the_middle": 39040,
+          "wall_px_under_the_middle": 34137,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 78720,
+          "wall_px": 53557,
+          "wall_px_over_the_middle": 27875,
+          "wall_px_under_the_middle": 25682,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "px_that_differ_standing_from_rise-0.15": 176558,
+        "px_that_differ_rise-0.15_from_rise-0.35": 92770,
+        "px_that_differ_rise-0.35_from_rise-0.55": 116686,
+        "px_that_differ_rise-0.55_from_rise-0.75": 69341,
+        "px_that_differ_rise-0.75_from_fall-0.15": 121118,
+        "px_that_differ_fall-0.15_from_fall-0.35": 127353,
+        "px_that_differ_fall-0.35_from_fall-0.6": 117766,
+        "px_that_differ_fall-0.6_from_fall-0.85": 81181,
+        "the_rise_wall_px": {
+          "rise-0.15": 35280,
+          "rise-0.35": 88916,
+          "rise-0.55": 113881,
+          "rise-0.75": 149508,
+          "standing": 170338
+        },
+        "the_break_wall_px": {
+          "standing": 170338,
+          "fall-0.15": 151053,
+          "fall-0.35": 101518,
+          "fall-0.6": 73177,
+          "fall-0.85": 53557
+        },
+        "tips": {
+          "columns_read": 288,
+          "spread_px": 5.53,
+          "spread_L": 0.0609,
+          "from_the_nearest_to_the_farthest_px": 48.6
+        }
+      },
+      "runner": {
+        "px_per_L": 78.828,
+        "level": "LA1.6",
+        "card": "Fox Plunder-Rider",
+        "tick": 12869,
+        "clock_s": 214.48333333333332,
+        "ring": {
+          "x": 1.535839776127088,
+          "y": -3.3079965620276246,
+          "r": 9
+        },
+        "floor": "pale",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "barred": {
+          "px_that_differ_from_no_wall": 128642,
+          "wall_px": 123561,
+          "wall_px_over_the_middle": 104398,
+          "wall_px_under_the_middle": 19163,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 41824,
+          "wall_px": 37893,
+          "wall_px_over_the_middle": 37893,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 119
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 101210,
+          "wall_px": 95892,
+          "wall_px_over_the_middle": 94230,
+          "wall_px_under_the_middle": 1662,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 221
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 122732,
+          "wall_px": 117877,
+          "wall_px_over_the_middle": 104096,
+          "wall_px_under_the_middle": 13781,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 339
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 128060,
+          "wall_px": 122996,
+          "wall_px_over_the_middle": 104398,
+          "wall_px_under_the_middle": 18598,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 402
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 117596,
+          "wall_px": 111223,
+          "wall_px_over_the_middle": 91013,
+          "wall_px_under_the_middle": 20210,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 95852,
+          "wall_px": 84581,
+          "wall_px_over_the_middle": 66123,
+          "wall_px_under_the_middle": 18458,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 78115,
+          "wall_px": 70767,
+          "wall_px_over_the_middle": 53016,
+          "wall_px_under_the_middle": 17751,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 75351,
+          "wall_px": 52357,
+          "wall_px_over_the_middle": 39017,
+          "wall_px_under_the_middle": 13340,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "open-top": {
+          "px_that_differ_from_the_gate_barred": 39879,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "top"
+        },
+        "open-bottom": {
+          "px_that_differ_from_the_gate_barred": 0,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "bottom"
+        },
+        "px_that_differ_barred_from_rise-0.15": 130153,
+        "px_that_differ_rise-0.15_from_rise-0.35": 102700,
+        "px_that_differ_rise-0.35_from_rise-0.55": 121742,
+        "px_that_differ_rise-0.55_from_rise-0.75": 35567,
+        "px_that_differ_rise-0.75_from_fall-0.15": 72005,
+        "px_that_differ_fall-0.15_from_fall-0.35": 79157,
+        "px_that_differ_fall-0.35_from_fall-0.6": 95379,
+        "px_that_differ_fall-0.6_from_fall-0.85": 78085,
+        "px_that_differ_open-top_from_open-bottom": 39879,
+        "the_rise_wall_px": {
+          "rise-0.15": 37893,
+          "rise-0.35": 95892,
+          "rise-0.55": 117877,
+          "rise-0.75": 122996,
+          "barred": 123561
+        },
+        "the_break_wall_px": {
+          "barred": 123561,
+          "fall-0.15": 111223,
+          "fall-0.35": 84581,
+          "fall-0.6": 70767,
+          "fall-0.85": 52357
+        },
+        "tips": {
+          "columns_read": 92,
+          "spread_px": 5.38,
+          "spread_L": 0.0683,
+          "from_the_nearest_to_the_farthest_px": 38.6
+        }
+      }
+    },
+    "phoneSideways": {
+      "boss": {
+        "px_per_L": 77.153,
+        "level": "LA1.3",
+        "card": "Siege-Breaker Ogre",
+        "tick": 12870,
+        "clock_s": 214.5,
+        "ring": {
+          "x": 1.512734822010179,
+          "y": 4.843845695666285,
+          "r": 6
+        },
+        "floor": "dark",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "standing": {
+          "px_that_differ_from_no_wall": 106527,
+          "wall_px": 102937,
+          "wall_px_over_the_middle": 70228,
+          "wall_px_under_the_middle": 32709,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 27379,
+          "wall_px": 25424,
+          "wall_px_over_the_middle": 25424,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 98
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 67014,
+          "wall_px": 64179,
+          "wall_px_over_the_middle": 63127,
+          "wall_px_under_the_middle": 1052,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 168
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 85605,
+          "wall_px": 82132,
+          "wall_px_over_the_middle": 69992,
+          "wall_px_under_the_middle": 12140,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 250
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 99817,
+          "wall_px": 96744,
+          "wall_px_over_the_middle": 70228,
+          "wall_px_under_the_middle": 26516,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 314
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 97623,
+          "wall_px": 92840,
+          "wall_px_over_the_middle": 62329,
+          "wall_px_under_the_middle": 30511,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 74633,
+          "wall_px": 64789,
+          "wall_px_over_the_middle": 42759,
+          "wall_px_under_the_middle": 22030,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 52034,
+          "wall_px": 47018,
+          "wall_px_over_the_middle": 27970,
+          "wall_px_under_the_middle": 19048,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 50452,
+          "wall_px": 34232,
+          "wall_px_over_the_middle": 19842,
+          "wall_px_under_the_middle": 14390,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "px_that_differ_standing_from_rise-0.15": 106519,
+        "px_that_differ_rise-0.15_from_rise-0.35": 67004,
+        "px_that_differ_rise-0.35_from_rise-0.55": 84229,
+        "px_that_differ_rise-0.55_from_rise-0.75": 38310,
+        "px_that_differ_rise-0.75_from_fall-0.15": 69138,
+        "px_that_differ_fall-0.15_from_fall-0.35": 76532,
+        "px_that_differ_fall-0.35_from_fall-0.6": 74348,
+        "px_that_differ_fall-0.6_from_fall-0.85": 52000,
+        "the_rise_wall_px": {
+          "rise-0.15": 25424,
+          "rise-0.35": 64179,
+          "rise-0.55": 82132,
+          "rise-0.75": 96744,
+          "standing": 102937
+        },
+        "the_break_wall_px": {
+          "standing": 102937,
+          "fall-0.15": 92840,
+          "fall-0.35": 64789,
+          "fall-0.6": 47018,
+          "fall-0.85": 34232
+        },
+        "tips": {
+          "columns_read": 244,
+          "spread_px": 4.99,
+          "spread_L": 0.0647,
+          "from_the_nearest_to_the_farthest_px": 40.2
+        }
+      },
+      "runner": {
+        "px_per_L": 77.153,
+        "level": "LA1.6",
+        "card": "Fox Plunder-Rider",
+        "tick": 12869,
+        "clock_s": 214.48333333333332,
+        "ring": {
+          "x": 1.535839776127088,
+          "y": -3.3079965620276246,
+          "r": 9
+        },
+        "floor": "pale",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "barred": {
+          "px_that_differ_from_no_wall": 112895,
+          "wall_px": 108421,
+          "wall_px_over_the_middle": 100030,
+          "wall_px_under_the_middle": 8391,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 40061,
+          "wall_px": 36369,
+          "wall_px_over_the_middle": 36369,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 119
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 97042,
+          "wall_px": 92042,
+          "wall_px_over_the_middle": 90439,
+          "wall_px_under_the_middle": 1603,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 221
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 111343,
+          "wall_px": 106950,
+          "wall_px_over_the_middle": 99754,
+          "wall_px_under_the_middle": 7196,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 339
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 112850,
+          "wall_px": 108382,
+          "wall_px_over_the_middle": 100030,
+          "wall_px_under_the_middle": 8352,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 402
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 102557,
+          "wall_px": 96988,
+          "wall_px_over_the_middle": 87304,
+          "wall_px_under_the_middle": 9684,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 83471,
+          "wall_px": 73463,
+          "wall_px_over_the_middle": 63389,
+          "wall_px_under_the_middle": 10074,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 67310,
+          "wall_px": 60980,
+          "wall_px_over_the_middle": 50866,
+          "wall_px_under_the_middle": 10114,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 65172,
+          "wall_px": 44976,
+          "wall_px_over_the_middle": 37709,
+          "wall_px_under_the_middle": 7267,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "open-top": {
+          "px_that_differ_from_the_gate_barred": 38350,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "top"
+        },
+        "open-bottom": {
+          "px_that_differ_from_the_gate_barred": 0,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "bottom"
+        },
+        "px_that_differ_barred_from_rise-0.15": 114324,
+        "px_that_differ_rise-0.15_from_rise-0.35": 98335,
+        "px_that_differ_rise-0.35_from_rise-0.55": 110453,
+        "px_that_differ_rise-0.55_from_rise-0.75": 24298,
+        "px_that_differ_rise-0.75_from_fall-0.15": 58231,
+        "px_that_differ_fall-0.15_from_fall-0.35": 66864,
+        "px_that_differ_fall-0.35_from_fall-0.6": 83361,
+        "px_that_differ_fall-0.6_from_fall-0.85": 67272,
+        "px_that_differ_open-top_from_open-bottom": 38350,
+        "the_rise_wall_px": {
+          "rise-0.15": 36369,
+          "rise-0.35": 92042,
+          "rise-0.55": 106950,
+          "rise-0.75": 108382,
+          "barred": 108421
+        },
+        "the_break_wall_px": {
+          "barred": 108421,
+          "fall-0.15": 96988,
+          "fall-0.35": 73463,
+          "fall-0.6": 60980,
+          "fall-0.85": 44976
+        },
+        "tips": {
+          "columns_read": 88,
+          "spread_px": 5.36,
+          "spread_L": 0.0694,
+          "from_the_nearest_to_the_farthest_px": 38.1
+        }
+      }
+    },
+    "phoneUpright": {
+      "boss": {
+        "px_per_L": 96.442,
+        "level": "LA1.3",
+        "card": "Siege-Breaker Ogre",
+        "tick": 12870,
+        "clock_s": 214.5,
+        "ring": {
+          "x": 1.512734822010179,
+          "y": 4.843845695666285,
+          "r": 6
+        },
+        "floor": "dark",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "standing": {
+          "px_that_differ_from_no_wall": 200427,
+          "wall_px": 193749,
+          "wall_px_over_the_middle": 100155,
+          "wall_px_under_the_middle": 93594,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 42540,
+          "wall_px": 39435,
+          "wall_px_over_the_middle": 39435,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 98
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 95976,
+          "wall_px": 92513,
+          "wall_px_over_the_middle": 91646,
+          "wall_px_under_the_middle": 867,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 168
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 115911,
+          "wall_px": 110835,
+          "wall_px_over_the_middle": 99947,
+          "wall_px_under_the_middle": 10888,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 250
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 173636,
+          "wall_px": 168478,
+          "wall_px_over_the_middle": 100155,
+          "wall_px_under_the_middle": 68323,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 314
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 178463,
+          "wall_px": 169954,
+          "wall_px_over_the_middle": 88762,
+          "wall_px_under_the_middle": 81192,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 127812,
+          "wall_px": 109083,
+          "wall_px_over_the_middle": 60247,
+          "wall_px_under_the_middle": 48836,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 87297,
+          "wall_px": 78913,
+          "wall_px_over_the_middle": 38192,
+          "wall_px_under_the_middle": 40721,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 84588,
+          "wall_px": 58439,
+          "wall_px_over_the_middle": 27055,
+          "wall_px_under_the_middle": 31384,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "px_that_differ_standing_from_rise-0.15": 200375,
+        "px_that_differ_rise-0.15_from_rise-0.35": 95920,
+        "px_that_differ_rise-0.35_from_rise-0.55": 113606,
+        "px_that_differ_rise-0.55_from_rise-0.75": 79271,
+        "px_that_differ_rise-0.75_from_fall-0.15": 142802,
+        "px_that_differ_fall-0.15_from_fall-0.35": 145251,
+        "px_that_differ_fall-0.35_from_fall-0.6": 126755,
+        "px_that_differ_fall-0.6_from_fall-0.85": 87249,
+        "the_rise_wall_px": {
+          "rise-0.15": 39435,
+          "rise-0.35": 92513,
+          "rise-0.55": 110835,
+          "rise-0.75": 168478,
+          "standing": 193749
+        },
+        "the_break_wall_px": {
+          "standing": 193749,
+          "fall-0.15": 169954,
+          "fall-0.35": 109083,
+          "fall-0.6": 78913,
+          "fall-0.85": 58439
+        },
+        "tips": {
+          "columns_read": 306,
+          "spread_px": 6.22,
+          "spread_L": 0.0645,
+          "from_the_nearest_to_the_farthest_px": 51.5
+        },
+        "px_that_differ_C_from_the_build": 210925,
+        "px_that_differ_between_the_two_stills_without_a_wall": 0,
+        "tips_against_the_twenty_eighth_sheet": {
+          "the_build": {
+            "columns_read": 306,
+            "spread_px": 6.22,
+            "spread_L": 0.0645,
+            "from_the_nearest_to_the_farthest_px": 51.5
+          },
+          "its_neat_picket": {
+            "columns_read": 306,
+            "spread_px": 5.76,
+            "spread_L": 0.0597,
+            "from_the_nearest_to_the_farthest_px": 51.3
+          },
+          "its_uneven_picket_with_a_lean": {
+            "columns_read": 306,
+            "spread_px": 10.57,
+            "spread_L": 0.1096,
+            "from_the_nearest_to_the_farthest_px": 70.2
+          }
+        }
+      },
+      "runner": {
+        "px_per_L": 96.442,
+        "level": "LA1.6",
+        "card": "Fox Plunder-Rider",
+        "tick": 12869,
+        "clock_s": 214.48333333333332,
+        "ring": {
+          "x": 1.535839776127088,
+          "y": -3.3079965620276246,
+          "r": 9
+        },
+        "floor": "pale",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "barred": {
+          "px_that_differ_from_no_wall": 115028,
+          "wall_px": 109691,
+          "wall_px_over_the_middle": 92818,
+          "wall_px_under_the_middle": 16873,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 52772,
+          "wall_px": 50048,
+          "wall_px_over_the_middle": 50048,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 119
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 94234,
+          "wall_px": 90093,
+          "wall_px_over_the_middle": 90093,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 221
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 98446,
+          "wall_px": 93300,
+          "wall_px_over_the_middle": 92818,
+          "wall_px_under_the_middle": 482,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 339
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 108928,
+          "wall_px": 104070,
+          "wall_px_over_the_middle": 92818,
+          "wall_px_under_the_middle": 11252,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 402
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 98880,
+          "wall_px": 92659,
+          "wall_px_over_the_middle": 78822,
+          "wall_px_under_the_middle": 13837,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 74485,
+          "wall_px": 65090,
+          "wall_px_over_the_middle": 58993,
+          "wall_px_under_the_middle": 6097,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 58093,
+          "wall_px": 52186,
+          "wall_px_over_the_middle": 47523,
+          "wall_px_under_the_middle": 4663,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 55726,
+          "wall_px": 39960,
+          "wall_px_over_the_middle": 36285,
+          "wall_px_under_the_middle": 3675,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "open-top": {
+          "px_that_differ_from_the_gate_barred": 59778,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "top"
+        },
+        "open-bottom": {
+          "px_that_differ_from_the_gate_barred": 0,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "bottom"
+        },
+        "px_that_differ_barred_from_rise-0.15": 116990,
+        "px_that_differ_rise-0.15_from_rise-0.35": 96198,
+        "px_that_differ_rise-0.35_from_rise-0.55": 96750,
+        "px_that_differ_rise-0.55_from_rise-0.75": 11711,
+        "px_that_differ_rise-0.75_from_fall-0.15": 56889,
+        "px_that_differ_fall-0.15_from_fall-0.35": 53564,
+        "px_that_differ_fall-0.35_from_fall-0.6": 73639,
+        "px_that_differ_fall-0.6_from_fall-0.85": 58065,
+        "px_that_differ_open-top_from_open-bottom": 59778,
+        "the_rise_wall_px": {
+          "rise-0.15": 50048,
+          "rise-0.35": 90093,
+          "rise-0.55": 93300,
+          "rise-0.75": 104070,
+          "barred": 109691
+        },
+        "the_break_wall_px": {
+          "barred": 109691,
+          "fall-0.15": 92659,
+          "fall-0.35": 65090,
+          "fall-0.6": 52186,
+          "fall-0.85": 39960
+        },
+        "tips": {
+          "columns_read": 112,
+          "spread_px": 5.34,
+          "spread_L": 0.0554,
+          "from_the_nearest_to_the_farthest_px": 34.3
+        }
+      }
+    },
+    "wide": {
+      "boss": {
+        "px_per_L": 64.918,
+        "level": "LA1.3",
+        "card": "Siege-Breaker Ogre",
+        "tick": 12870,
+        "clock_s": 214.5,
+        "ring": {
+          "x": 1.512734822010179,
+          "y": 4.843845695666285,
+          "r": 6
+        },
+        "floor": "dark",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "standing": {
+          "px_that_differ_from_no_wall": 89843,
+          "wall_px": 86613,
+          "wall_px_over_the_middle": 49647,
+          "wall_px_under_the_middle": 36966,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 19359,
+          "wall_px": 18005,
+          "wall_px_over_the_middle": 18005,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 98
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 47426,
+          "wall_px": 45429,
+          "wall_px_over_the_middle": 44672,
+          "wall_px_under_the_middle": 757,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 168
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 60553,
+          "wall_px": 58037,
+          "wall_px_over_the_middle": 49490,
+          "wall_px_under_the_middle": 8547,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 250
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 78599,
+          "wall_px": 76125,
+          "wall_px_over_the_middle": 49647,
+          "wall_px_under_the_middle": 26478,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 314
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 80733,
+          "wall_px": 76748,
+          "wall_px_over_the_middle": 44146,
+          "wall_px_under_the_middle": 32602,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 60443,
+          "wall_px": 51835,
+          "wall_px_over_the_middle": 30431,
+          "wall_px_under_the_middle": 21404,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 316
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 41500,
+          "wall_px": 37349,
+          "wall_px_over_the_middle": 19879,
+          "wall_px_under_the_middle": 17470,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 40170,
+          "wall_px": 27349,
+          "wall_px_over_the_middle": 14173,
+          "wall_px_under_the_middle": 13176,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 308
+        },
+        "px_that_differ_standing_from_rise-0.15": 89840,
+        "px_that_differ_rise-0.15_from_rise-0.35": 47426,
+        "px_that_differ_rise-0.35_from_rise-0.55": 59596,
+        "px_that_differ_rise-0.55_from_rise-0.75": 35130,
+        "px_that_differ_rise-0.75_from_fall-0.15": 61463,
+        "px_that_differ_fall-0.15_from_fall-0.35": 64846,
+        "px_that_differ_fall-0.35_from_fall-0.6": 60098,
+        "px_that_differ_fall-0.6_from_fall-0.85": 41466,
+        "the_rise_wall_px": {
+          "rise-0.15": 18005,
+          "rise-0.35": 45429,
+          "rise-0.55": 58037,
+          "rise-0.75": 76125,
+          "standing": 86613
+        },
+        "the_break_wall_px": {
+          "standing": 86613,
+          "fall-0.15": 76748,
+          "fall-0.35": 51835,
+          "fall-0.6": 37349,
+          "fall-0.85": 27349
+        },
+        "tips": {
+          "columns_read": 206,
+          "spread_px": 4.16,
+          "spread_L": 0.0641,
+          "from_the_nearest_to_the_farthest_px": 33.3
+        },
+        "px_that_differ_C_from_the_build": 94963,
+        "px_that_differ_between_the_two_stills_without_a_wall": 0,
+        "tips_against_the_twenty_eighth_sheet": {
+          "the_build": {
+            "columns_read": 206,
+            "spread_px": 4.16,
+            "spread_L": 0.0641,
+            "from_the_nearest_to_the_farthest_px": 33.3
+          },
+          "its_neat_picket": {
+            "columns_read": 206,
+            "spread_px": 3.7,
+            "spread_L": 0.057,
+            "from_the_nearest_to_the_farthest_px": 32.3
+          },
+          "its_uneven_picket_with_a_lean": {
+            "columns_read": 206,
+            "spread_px": 6.71,
+            "spread_L": 0.1034,
+            "from_the_nearest_to_the_farthest_px": 43.2
+          }
+        }
+      },
+      "runner": {
+        "px_per_L": 64.0,
+        "level": "LA1.6",
+        "card": "Fox Plunder-Rider",
+        "tick": 12869,
+        "clock_s": 214.48333333333332,
+        "ring": {
+          "x": 1.535839776127088,
+          "y": -3.3079965620276246,
+          "r": 9
+        },
+        "floor": "pale",
+        "stills_tree": "8d97ff5041679f9ae5c7d410716e59653f443193",
+        "barred": {
+          "px_that_differ_from_no_wall": 80071,
+          "wall_px": 76956,
+          "wall_px_over_the_middle": 68630,
+          "wall_px_under_the_middle": 8326,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "rise-0.15": {
+          "px_that_differ_from_no_wall": 27655,
+          "wall_px": 25141,
+          "wall_px_over_the_middle": 25141,
+          "wall_px_under_the_middle": 0,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 119
+        },
+        "rise-0.35": {
+          "px_that_differ_from_no_wall": 66737,
+          "wall_px": 63301,
+          "wall_px_over_the_middle": 62209,
+          "wall_px_under_the_middle": 1092,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 221
+        },
+        "rise-0.55": {
+          "px_that_differ_from_no_wall": 78186,
+          "wall_px": 75155,
+          "wall_px_over_the_middle": 68441,
+          "wall_px_under_the_middle": 6714,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 339
+        },
+        "rise-0.75": {
+          "px_that_differ_from_no_wall": 79945,
+          "wall_px": 76834,
+          "wall_px_over_the_middle": 68630,
+          "wall_px_under_the_middle": 8204,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 402
+        },
+        "fall-0.15": {
+          "px_that_differ_from_no_wall": 72802,
+          "wall_px": 69054,
+          "wall_px_over_the_middle": 59956,
+          "wall_px_under_the_middle": 9098,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.35": {
+          "px_that_differ_from_no_wall": 59484,
+          "wall_px": 52569,
+          "wall_px_over_the_middle": 43568,
+          "wall_px_under_the_middle": 9001,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 404
+        },
+        "fall-0.6": {
+          "px_that_differ_from_no_wall": 48121,
+          "wall_px": 43766,
+          "wall_px_over_the_middle": 34803,
+          "wall_px_under_the_middle": 8963,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "fall-0.85": {
+          "px_that_differ_from_no_wall": 46502,
+          "wall_px": 32376,
+          "wall_px_over_the_middle": 25746,
+          "wall_px_under_the_middle": 6630,
+          "wall_px_inside_the_solid_edge": 0,
+          "wall_pictures_laid": 396
+        },
+        "open-top": {
+          "px_that_differ_from_the_gate_barred": 26323,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "top"
+        },
+        "open-bottom": {
+          "px_that_differ_from_the_gate_barred": 0,
+          "wall_pictures_laid": 405,
+          "gates_the_page_handed_on": "bottom"
+        },
+        "px_that_differ_barred_from_rise-0.15": 81025,
+        "px_that_differ_rise-0.15_from_rise-0.35": 67653,
+        "px_that_differ_rise-0.35_from_rise-0.55": 77829,
+        "px_that_differ_rise-0.55_from_rise-0.75": 19185,
+        "px_that_differ_rise-0.75_from_fall-0.15": 42374,
+        "px_that_differ_fall-0.15_from_fall-0.35": 47752,
+        "px_that_differ_fall-0.35_from_fall-0.6": 59253,
+        "px_that_differ_fall-0.6_from_fall-0.85": 48107,
+        "px_that_differ_open-top_from_open-bottom": 26323,
+        "the_rise_wall_px": {
+          "rise-0.15": 25141,
+          "rise-0.35": 63301,
+          "rise-0.55": 75155,
+          "rise-0.75": 76834,
+          "barred": 76956
+        },
+        "the_break_wall_px": {
+          "barred": 76956,
+          "fall-0.15": 69054,
+          "fall-0.35": 52569,
+          "fall-0.6": 43766,
+          "fall-0.85": 32376
+        },
+        "tips": {
+          "columns_read": 74,
+          "spread_px": 4.6,
+          "spread_L": 0.0718,
+          "from_the_nearest_to_the_farthest_px": 32.1
+        }
+      }
+    }
+  },
+  "pages": [
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 1 of 7 - 1200x5359.jpg",
+      "bytes": 2465892,
+      "quality": 92,
+      "size": [
+        1200,
+        5359
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 2 of 7 - 1016x3146.jpg",
+      "bytes": 1029743,
+      "quality": 92,
+      "size": [
+        1016,
+        3146
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 3 of 7 - 1016x3196.jpg",
+      "bytes": 1045490,
+      "quality": 92,
+      "size": [
+        1016,
+        3196
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 4 of 7 - 976x2680.jpg",
+      "bytes": 780116,
+      "quality": 92,
+      "size": [
+        976,
+        2680
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 5 of 7 - 1652x4520.jpg",
+      "bytes": 1770887,
+      "quality": 92,
+      "size": [
+        1652,
+        4520
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 6 of 7 - 1412x4288.jpg",
+      "bytes": 1529626,
+      "quality": 92,
+      "size": [
+        1412,
+        4288
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The ring's wall of land 1 as built behind the seam, its rise and its break, the stills' tree holds main 739c642a - thirtieth sheet, page 7 of 7 - 1235x5647.jpg",
+      "bytes": 2050792,
+      "quality": 92,
+      "size": [
+        1235,
+        5647
+      ]
+    }
+  ],
+  "seen": "The wall stands in the game's own scene, laid by the build's painter: a ring of sharpened stakes, every one upright and at its picture's own size, their tips uneven by a few px, four torn blue banners to each side of the ring's highest and lowest point (the ring, the chevron, the diamond, the tower), dark against the palest floor and the darkest. Beside C of the twenty-eighth sheet at 200 percent the build's stakes are crisp where C's leaning ones were soft, and the picket is quieter: the heights vary less and nothing leans. THE RISE reads top first: at the first share shown the far side stands and the near side is bare, then the wall closes round to the lowest point; the banners come last. THE BREAK: the stakes give way one by one to lying and splintered pieces at their feet, the banners go first, and the pieces fade. A Runner's upper gate reads barred (bars across, between two posts) and unbarred (the posts alone, the way open) as the list of gates says. No px of it lies inside the ring in any still.",
+  "fault": "STRETCHED OR SMEARED SURFACE: while it rises each stake is its picture squashed from the foot, so for a few pictures the lashings and the grain are pressed flat; a wall that grows out of the ground would not squash. FLICKER OR POP: at the break a stake is replaced in one picture by a broken piece, with no fall between; the rise and the break are shown as stills, their motion is not judged here. VISIBLE SEAM OR EDGE: the feet are as uneven as the tips (the sink moves the whole stake), so the picket's lower line is ragged against the band where a wall dug into the ground would be level; at the ring's sides the stakes overlap into a dense fence without gaps. FLAT OR PLASTIC MATERIAL: the banners' pale devices are crisp and clean on a torn, stained cloth, as on the twenty-eighth sheet, and the four are one blue and one size at the same eight places of every ring. ONE THING READS AS ANOTHER: with every stake upright and nearly even the wall may again read as a tidy garden picket, less than C did; the gate's posts are taller and paler than the stakes beside them. EMPTY OR UNFINISHED AREA: the break shows no gems (the rules' and the bodies' painters') and in these stills the band does not fade with it (the page's stand-in); the Runner is a stand-in; the lower gate is not shown; nothing of this is in the game until the scene lists the wall's item."
+}

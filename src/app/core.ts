@@ -7,26 +7,38 @@ import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
-import { redrawDim } from '../ui/binders/chest';
+import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import { redrawDim, spareGold } from '../ui/binders/chest';
+import { showData } from './chest-show/data';
+import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
+import type { Opening as ShowOpening, Player as ShowPlayer, Settings as ShowSettings } from './chest-show/player';
+import { chestShow as showSchedule } from './chest-show/index';
+import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
-import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
+import { FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
-import { gotAwayOf } from '../ui/run-moments';
+import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
+import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
+import { barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
-import { changeAsksPause, layoutWindow } from '../ui/window-rule';
+import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
+import type { Family } from '../ui/window-rule';
+import { pctOf } from '../ui/chest-extras';
+import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
+import { createSlotsUnder } from './slots-under';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
@@ -41,6 +53,13 @@ import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
+import type { ReviewDoor } from './review-door';
+import { momentData, partsData, restData, stageData } from './hand-moment/data';
+import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
+import type { Player as HandPlayer } from './hand-moment/index';
+import { partsOf } from './hand-moment/parts';
+import { seenOf } from './hand-moment/seen';
+import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
@@ -53,6 +72,8 @@ import { settlementOf } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
+import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
+import { LAND_REFUSED, PLATE_MOMENT, TRY_AGAIN } from '../ui/land-refused';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -82,10 +103,45 @@ export interface CoreOptions {
    * absent in a build with `packs` off.
    */
   packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
+  /**
+   * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
+   * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
+   */
+  review?: ReviewDoor | null;
+  /**
+   * How the layouts a ride can show stand for a family at the Text size (src/app/forms.ts; row O1392, the lead's
+   * order of Dec 5, 2026, 2:05 AM MT, point 2: "a change of family inside a ride (a phone turned) never kills
+   * it: the other family's layouts are loaded when the turn comes and the ride waits on them drawn, and if they
+   * do not come the ride keeps the family it has"). `now`: asked at the turn itself, and they are asked for.
+   * Absent (Node, a tool): every family's layouts are held.
+   */
+  forms?: ((family: Family, textPct: number, now: boolean) => FormsState) | null;
+  /**
+   * Whether this core counts the Level Up moment (kit/addenda/037, rule 9: "The app counts the moment in the
+   * steps of the page's loop"; src/app/hand-moment): a call of `step` may then be a step of the moment that
+   * calls no step of the rules, and `RunFacts.handMoment` says the frame.
+   * PICK (rule 9: "In capture mode a still is taken at a moment's end, so no stored still depends on a time";
+   * no line says which makers of a core count it): the page that runs by its own loop gives the word
+   * (src/app/game.ts); absent, none is counted: a hand stands at rest and a call of `step` is a step of the
+   * rules, as before the moment (a still's page, a tool, a test that counts the rules' steps).
+   */
+  handMoment?: boolean;
+  /**
+   * Whether this core counts the rise of a results screen (kit/addenda/043: "All three are counted from the
+   * first picture on which Defeat or Victory stands"): `RunFacts.resultsRise` then says the shares of the
+   * ground and of the panel on every step until both are whole.
+   * PICK (043 names no maker of a core; its rule 4: "At rest nothing has moved"): as the Level Up moment, the
+   * page that runs by its own loop gives the word (src/app/game.ts); absent, no rise is counted and a results
+   * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
+   */
+  resultsRise?: boolean;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
 export type Taken = 'input' | 'screen' | 'none';
+
+/** Core.fading: how much of the calm frame's fade has gone (over 0, to 1), and the decision it fades into. */
+export interface Fading { share: number; screen: ScreenNow; state: State; ui: RunUiFacts }
 
 export interface Core {
   readonly data: SimData;
@@ -173,6 +229,11 @@ export interface Core {
   focusLost(): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
+  /**
+   * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
+   * it changes. Which side is the page's (src/app/inputs/face.ts).
+   */
+  face(side?: 1 | -1): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
   /**
    * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
@@ -194,6 +255,48 @@ export interface Core {
   saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
+  /**
+   * A FINGER LANDED ON A CONTROL OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+   * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
+   * the finger closes the sheet"). True where the control is a card or a tool of a hand that takes presses: the
+   * press is HELD BACK, nothing is chosen at the landing, and the rest is counted in the steps of the page's
+   * loop; from the step it is whole `RunFacts.handDetail` says what the finger rests on. False for every other
+   * control and while the hand's gate is shut: the press acts as it always did. A finger that leaves its landing
+   * is told by `handLift` too, and what it says is then dropped.
+   */
+  handRest(control: { id: string; name: string }): boolean;
+  /**
+   * THE REST BY THE CLOCK OF THE PAGE (the lead's order of Dec 7, 2026, 3:22 AM MT, on floor reader 6's table
+   * 28: "the hold is counted by the clock of the page"; his YES of 3:33 AM: "counted in the seconds of the
+   * pictures"): the seconds the finger of `handRest` has rested, told by the page at each picture. From the
+   * telling at which they reach `level_up_long_press_s` the fact `RunFacts.handDetail` stands, however few
+   * steps the page took meanwhile (a picture longer than `sim_max_frame_dt_s` steps less than its own time).
+   * Nothing where no finger rests or the hand takes no press. A page that tells no clock (a test, the driven
+   * drive) is counted in steps, as before.
+   */
+  handRested(seconds: number): void;
+  /**
+   * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
+   * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
+   * The detail is gone in every case.
+   * `seconds`: the time the finger rested by the page's clock, where the page knows it: a finger lifted at or
+   * after `level_up_long_press_s` says `read`, whether or not a picture came to show the sheet ("A long press
+   * never chooses").
+   */
+  handLift(seconds?: number): 'tap' | 'read' | 'none';
+  /**
+   * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
+   * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
+   * over, or its keys' or its controller's focus is on; null for none. `RunFacts.handFocus` says it where the
+   * control is a card or a tool of a hand that takes presses, and nothing else. It presses nothing.
+   */
+  handFocus(control: { id: string; name: string } | null): void;
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
+   * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
+   * dropped with it, whatever is told. It presses nothing.
+   */
+  promptCaps(caps: RunUiFacts['promptCaps']): void;
   /**
    * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
    * the device last used ... it changes at once when the player changes device"). The page tells it; until it
@@ -218,11 +321,21 @@ export interface Core {
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
   ui(): RunUiFacts;
+  /**
+   * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98, Reduce Motion's row of the Chest reveal: "a calm
+   * open-chest frame and a 0.20 s opacity fade straight into the chest summary"; kit/addenda/030, rule 10): while
+   * the calm frame of a chest's show stands past its first step, the share of the fade that has gone and the
+   * decision it fades into, as the screen, the state and the app's word that decision is composed from. Null on
+   * every other step. The one who draws lays the two screens as one picture (src/ui/cross-fade.ts).
+   */
+  fading(): Fading | null;
   state(): State | null;
   /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
   packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
+  /** How strongly each row of slots is drawn, by its part's name, while a big body stands under it (src/app/slots-under.ts); every row whole from a run's begin. */
+  slotsUnder(): Readonly<Record<string, number>>;
   stateHash(): string | null;
   replay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -232,6 +345,66 @@ export interface Core {
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
+  /**
+   * Called at the press that starts a level, with the level and the control pressed, where the page asks the door for its land before
+   * the ride (R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT: "every pack that level draws from ... must
+   * stand"). The page answers by `landAnswer`. Null: no page asks, and the press rides at once (Node, a tool).
+   */
+  onLandAsk: ((level: string, control: string | null) => void) | null;
+  /** True from that press until the page has answered: the screen before (or the plate) stays and takes no press. */
+  asking(): boolean;
+  /**
+   * THE STEPS SINCE THE RUN'S END, for the scene (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the app tells
+   * the scene the steps since the end (its own count beside deathMomentLeft, counting on under Defeat) by one
+   * door of the scene's view; no rule, hash or replay changes"; the scene builder's meaning, his mail of
+   * 7:40 AM MT): 0 from the step that ended the run, one more for each call of the loop's step after it, which
+   * takes no step of the rules; it counts on under the results, with no cap, on every route of an end alike.
+   * Null while the run lives, where no run stands, and for a run whose ending step this loop did not take
+   * (the scene then reads the gate, as before). Nothing of the state is read into it or written by it.
+   */
+  sinceEnd(): number | null;
+  /** The level whose land did not load while the plate of it stands (src/ui/land-refused.ts); null else. */
+  refused(): string | null;
+  /** The screen the press came from, where the view's BACK leads: `screen()` as it is with no view of a land that did not load. */
+  under(): ScreenNow;
+  /** The page's answer to `onLandAsk`: the land stands and the ride pressed begins, or it does not and the plate stands. */
+  landAnswer(stands: boolean): void;
+  /**
+   * The start of the ride a press waits to begin, as the ride would have it now; null where no press waits
+   * (none asked, the ride begun, the way back taken). The page asks for the ride's own pictures by it at the
+   * press, beside the land (the lead's ruling of Dec 5, 2026, 9:10 PM MT: "the icons are asked at the press
+   * beside the land"; src/app/ride-list.ts `startPictures`). Nothing is begun, counted or kept by reading it.
+   */
+  wantedStart(): RunStart | null;
+  /**
+   * The page's loop has thrown in a ride (src/app/ride-fault.ts; the manager's BUILD-55, point 2, l.14 to l.17 of
+   * work/manager/BUILD-55.md; the lead's order of Dec 4, 2026, 9:11 PM MT). From this call on, for good:
+   * nothing steps (a frame, a step, the page out of sight, a lost context, a focus lost, a Take over asked);
+   * the save is told (`saves.halt()`: every door of it that writes answers that it did not), so "from the throw
+   * on the page writes no record of the ride and none of the account"; the screen is the plate
+   * (src/ui/fault-plate.ts) and takes one action alone, by its control and by the way back: `onRelaunch`.
+   * The ride's state stays to be read (the picture under the plate is the ride's, stilled). With no ride on
+   * hand, or the ride ended, nothing is halted: the throw was not in a ride.
+   */
+  halt(): void;
+  /** True from `halt` on. */
+  halted(): boolean;
+  /**
+   * THE STILLED RIDE AS THE WINDOW STANDS, for the picture under the plate (row O2202; the lead's order of Dec 9,
+   * 2026, 2:35 AM MT: "a door of the core that gives a copy of the stilled state with the view of the window as
+   * it stands"). Under the plate no step is taken, so a window laid under it is never told to the rules
+   * (`setWindow`); this is the state as it stood with the view the input `view` would have laid, in the same
+   * thousandths (src/sim/loop/sim.ts, `view`; src/sim/contract/state.ts `setViewBase`). A copy: the ride's own
+   * state, its hash and its replay are not touched, and no step is taken. Null where no plate stands.
+   */
+  stilled(): State | null;
+  /** The review door the core was made with (src/app/review-door.ts); null in the plain build. */
+  readonly review: ReviewDoor | null;
+  /**
+   * Called where the plate's one action is taken. The page launches anew there (src/app/game.ts): "that Title is
+   * a fresh launch's: nothing of the thrown page's state is carried into it". The core opens no screen itself.
+   */
+  onRelaunch: (() => void) | null;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
 }
@@ -252,6 +425,9 @@ const ELSEWHERE = 'elsewhere';
 const SETTINGS_EXPORT = 'menu.settings.export';
 /** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
 const BACKGROUND = 'background';
+/** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
+const HAND_CARD = /^card:(\d+)$/;
+const HAND_TOOL = 'run.card.tool_';
 /** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
 const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
@@ -270,6 +446,10 @@ const GROUP = 'group_', FROM_PAUSE = '_from_pause';
 /** The screen of the lessons (src/ui/binders/teach_captions.ts) and the setting of the marks' palette (game-plan/GAME-PLAN-settings.md; SCREENS-run.md l.900). */
 const LESSONS = lessonScreens[0];
 const MARK_PALETTE = 'danger_mark_palette';
+/** The calm frame of a chest's show (src/app/chest-show/index.ts, its moment `calm`), the chest's screen, and a fade gone whole. */
+const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
+/** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
+const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -280,10 +460,14 @@ const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const saves = options.saves ?? null;
+  const review = options.review ?? null;
+  /** The road the screens are walked by: the road's own rows, and over them the review door's where one is given. */
+  const roads: Readonly<Record<string, RoadScreen>> = review === null ? ROADS : { ...ROADS, ...review.roads };
   const savedSettings = saves !== null ? savedStore(saves) : null;
   const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
   const cues = createEliteCues();
+  const rowsUnder = createSlotsUnder();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
@@ -323,6 +507,14 @@ export function createCore(options: CoreOptions): Core {
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
+  // THE LEVEL UP MOMENT (kit/addenda/037, rule 9; src/app/hand-moment): what the app holds through a hand, where
+  // this core counts the moment. A card is the rules' own, kept by reference and never read by the player.
+  const moments = options.handMoment === true;
+  let handPlayer: HandPlayer<HandCard> = handStart();
+  // A RESULTS SCREEN RISES (kit/addenda/043; `CoreOptions.resultsRise`): the page steps since the first on which
+  // Defeat or Victory stood; null while none stands or this core counts none.
+  const rises = options.resultsRise === true;
+  let riseSteps: number | null = null;
   /** The device the page told last (setRideDevice); null until it has told one. */
   let deviceTold: RideDevice | null = null;
   /**
@@ -345,15 +537,48 @@ export function createCore(options: CoreOptions): Core {
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
+  /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
+  let facing: 1 | -1 | undefined;
+  let faceSent: 1 | -1 | undefined;
   let carry = 0;
+  /** The calls of `step` since the step that ended the run (`Core.sinceEnd`); null while no run of this loop has ended. */
+  let sinceEnd: number | null = null;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
+  /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
+  const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  /**
+   * The chest's show (kit/addenda/030, rule 1: "The show is the app's ... The app counts the show in the steps of
+   * the page's loop ... It is in no save"): the part that plays, on the show's own player (./chest-show/player.ts),
+   * held from the step of the rules' event until the chest is gone. `reveal`: it stands over the rules' stage
+   * `reveal`. `owed`: the cues of the decision an end by the rules' skip comes to, sent on the step the rules
+   * take it. `arm`: the steps the summary drawn by the app's own end still takes no press (rule 7).
+   */
+  let chestShow: { chestId: number; reveal: boolean; player: ShowPlayer; owed: readonly ShowCue[]; arm: number } | null = null;
+  const showOf = showData();
+  /**
+   * The calm frame's fade (rule 10: "The chest stands as the calm open-chest frame, which fades for
+   * `chest_reduce_motion_fade_s` into the next decision"): the share of the frame's steps that has gone, by the
+   * player's own count of the moment, and the decision the schedule says the part comes to. Null while no calm
+   * frame stands.
+   * PICK (rule 10: "The rules' guard is longer than the fade ...: no press acts before the guard is over, and
+   * how the two meet is the app's builder's to lay and to say at the hand-in"; the lead's order of Dec 6, 2026,
+   * 10:49 PM MT: "the summary comes whole on step 21 where the schedule says 12, and no fade is drawn, a pop"):
+   * the fade is drawn on the schedule's own steps, from the frame's first, so the decision stands whole on the
+   * step the frame ends; from there to the step the rules take the skip it stands drawn and takes no press
+   * (the rules still stand on their `reveal`, whose one press is Skip, and the calm frame has none). Nothing of
+   * the rules and no step of a ride moves by it: the app sends the skip it sent before, on the step it sent it.
+   * Easiest to undo: `fading` answering null draws the frame whole to the rules' step, as before.
+   */
+  let calmFade: { share: number; to: 'choice' | 'summary' } | null = null;
   /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
+  /** The page's loop threw in a ride (`halt`): for good, until the page launches anew. */
+  let halted = false;
   /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
   let gone = false;
   let waits = false;
@@ -370,8 +595,8 @@ export function createCore(options: CoreOptions): Core {
   /**
    * The device the ride's lesson draws. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
    * used", before any device has steered on this page): the touch in a window of touch, the keys in a window
-   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons wait for the
-   * mouse's steering (`mouse_control_mode`, off by the data and not built: src/app/game.ts).
+   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons are told by the
+   * page while the mouse steers (`mouse_control_mode`, off by the data: src/app/game.ts, steerFromMouse).
    */
   const deviceNow = (): RideDevice => deviceTold ?? (win.touch ? 'touch' : 'keys');
   /**
@@ -415,6 +640,56 @@ export function createCore(options: CoreOptions): Core {
       ui.lessonsSeen = lessonsSeen();
     }
     lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
+  }
+
+  /** Whether the first chest's lesson stood on the step before (`chestLessonStep`). */
+  let chestLessonStood = false;
+  /**
+   * After a step: the first chest's lesson (kit/addenda/030, rule 13: "`run.teach.first_chest` stands through
+   * the moving moments of the first chest, where Skip is"). The binder lays its plate wherever
+   * `firstChestLesson` answers (src/ui/binders/chest.ts; the second screens helper's), on a file that carries
+   * one (`holdsFirstChestLesson`, LR497: a lesson with no plate is not marked as shown); the app marks it: on
+   * the step it stands no longer after having stood it was shown out, and is the account's (keepLessons), as
+   * a lesson of the ride is (lessonStep). Under Pause the show's count stands and the lesson with it.
+   * PICK (as lessonStep's: l.907 names no ride that ends under a lesson): a show cut short by the ride's end
+   * is not marked, and the lesson stands again on the next ride's first chest.
+   */
+  function chestLessonStep(state: State): void {
+    if (ui.lesson === undefined) return;
+    const scale = textScales().find((s) => pctOf(s) === store.textSizePct());
+    const stands = scale !== undefined && holdsFirstChestLesson({ shape: lay.family, text_scale: scale }) && firstChestLesson(state, ui) !== null;
+    if (chestLessonStood && !stands && state.run.end === null) {
+      keepLessons([FIRST_CHEST]);
+      ui.lessonsSeen = lessonsSeen();
+    }
+    chestLessonStood = stands;
+  }
+
+  /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
+  let ruleStood = false;
+  /**
+   * After a step: the land's rule, told once (game-plan/SCREENS-run.md, Screen 19, l.1026: "Shown once on the
+   * player's first meeting with that land's rule"). The meeting is the contract's event `landRuleMet`, gone after
+   * its step: its tick is kept for the notice (RunFacts.landRuleMetAt). A notice that stood and whose stay has
+   * run out was shown out, and its key goes where the lessons shown out go (keepLessons).
+   * PICK (l.1026 says once and names no place in the save, and nothing of a notice the run ended under or that
+   * another screen covered for its whole stay): the key is kept with the lessons' keys (the account's flags of
+   * the First Ride; src/ui/binders/land_rules.ts reads it there, ruleKey), and a notice never drawn, or cut
+   * short by the ride's end, is not marked and is told at the next ride's meeting, as a lesson is (lessonStep).
+   * A ride played back keeps no tick: its notice was told when it was ridden (setPlayback). To undo: this
+   * function and its one call.
+   */
+  function ruleStep(state: State, events: readonly SimEvent[]): void {
+    if (playback) return;
+    const met = ruleMetAt(events, state.meta.level.land, ui.landRuleMetAt ?? null);
+    ui.landRuleMetAt = met;
+    if (met === null) return;
+    if (runScreen(state, ui).id === RULE_NOTICE) ruleStood = true;
+    else if (ruleStood && state.run.end === null && ruleStayOver(state.clock.tick, met)) {
+      ruleStood = false;
+      keepLessons([ruleKey(state.meta.level.land)]);
+      ui.lessonsSeen = lessonsSeen();
+    }
   }
 
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
@@ -465,7 +740,7 @@ export function createCore(options: CoreOptions): Core {
   function titleMoment(): string {
     const plain = returning() ? 'returning_main' : 'first_ride';
     if (troubleNow() === undefined) return plain;
-    const road = ROADS.title!, here = where('title');
+    const road = roads.title!, here = where('title');
     const under = road.moment(seen('title', road, undefined), here);
     return under !== null && here.moments.includes(under) ? under : plain;
   }
@@ -476,7 +751,7 @@ export function createCore(options: CoreOptions): Core {
   function sync(): void {
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     if (carried(menuView) === troubleNow()) return;
-    const road = ROADS[menu.id]!;
+    const road = roads[menu.id]!;
     const view = seen(menu.id, road, menuView);
     if (!stand(menu.id, road, view, menu.moment)) menuView = view;
   }
@@ -491,30 +766,99 @@ export function createCore(options: CoreOptions): Core {
   }
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
     endPacksRun();
+    // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
+    wanted = null; landAsked = false; plate = false;
+    sinceEnd = null;
+    riseSteps = null;
+    chestLessonStood = false;
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
+    handPlayer = handStart();
+    resting = null;
+    ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
     aside = false;
     held = [];
     queued = [];
     steerSent = { x: 0, y: 0 };
+    faceSent = undefined;
     carry = 0;
     relay = null;
     skipOwed = false;
+    chestShow = null;
     bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
+    rowsUnder.reset();
     store.countRun();
     sounds.runBegins(start);
     core.onRun?.();
+  }
+
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.
+  // "(a) At the press that starts a level, every pack that level draws from (the common pack and the land's)
+  // must stand ... If it still does not stand the level does not start and nothing of a ride is written. (b)
+  // Then your plate of the kit's own parts stands over the screen before ... TRY AGAIN asks the door again, as
+  // often as pressed." The page asks the door (`onLandAsk`, src/app/world.ts `ask`) and answers (`landAnswer`).
+  // The second ruling (6:16 PM MT): the plate is a view of its own, a screen (src/ui/land-refused.ts), and its
+  // BACK leads to the screen the press came from, which stands as it stood.
+  // PICKS (the ruling says "the press that starts a level"):
+  // 1. A tool's door is no press: `rideAt`, `startRun` and a ride played back begin at once, as before (a
+  //    proof, a check and a record are made by them, and they name their own start).
+  // 2. Pause's Restart is not asked: the same level begins again, and its land stood for the ride it leaves.
+  /** The ride a press began and the land it waits for; null where none waits and no plate stands. */
+  let wanted: { level: string; go: () => void; start: () => RunStart } | null = null;
+  let landAsked = false;
+  /** The plate stands: the door answered no, and until the land stands or the player goes back. */
+  let plate = false;
+  /** The control whose press is being taken (`act`); null outside a press. The page marks the press by it (src/ui/press-taken.ts). */
+  let acting: string | null = null;
+  function atPress(level: string, go: () => void, start: () => RunStart): void {
+    const ask = core.onLandAsk;
+    if (ask === null) { go(); return; }
+    wanted = { level, go, start };
+    landAsked = true;
+    ask(level, acting);
+  }
+  /**
+   * The view's two actions: the door asked again, and the way back. No control of another screen is one of its own.
+   * BACK (the second ruling of Dec 4, 2026, 6:16 PM MT: "BACK leads ... to the screen the press came from ...
+   * after BACK the screen stands as it stood"): the view goes, and nothing of the screen the press came from
+   * was touched while it stood: its place, its view, its way back, a ride that ended under it.
+   */
+  function actOnPlate(control: string): Taken {
+    if (wanted === null) return 'none';
+    if (control === TRY_AGAIN) {
+      const ask = core.onLandAsk;
+      if (ask === null) { const go = wanted.go; wanted = null; plate = false; go(); return 'screen'; }
+      landAsked = true;
+      ask(wanted.level, control);
+      return 'screen';
+    }
+    if (control !== BACK) return 'none';
+    wanted = null;
+    plate = false;
+    return 'screen';
   }
 
   /** A run started from a screen: the seed is the page's, moved on by the count of runs (src/core/rng.ts), or the one given once. */
   function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
+    begin(startOf(first, asked, keptAlive), seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
+    keepRide();
+  }
+  /**
+   * The start of a run a screen begins, as it stands now: read from the screen's deed, the account, the options
+   * and the window, and nothing is begun, counted or written by it (`ride` begins with it; `wantedStart` reads
+   * it at the press, before the land stands).
+   */
+  function startOf(first: boolean, asked?: Deed, keptAlive = false): RunStart {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
@@ -537,13 +881,12 @@ export function createCore(options: CoreOptions): Core {
     start.options = optionsNow();
     // The rules' test switch, by `rideAt` alone: absent in every run a screen starts (RunStart.keptAlive).
     if (keptAlive) start.keptAlive = true;
+    // The review door's one choice, the field's view at a level's start (kit/addenda/032, rule 4: "every level
+    // started in that copy carries it: a first start, a retry and the next level alike"); with no door, nothing.
+    review?.atStart(start);
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
-    begin(start, seed, capRowOfWindow());
-    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
-    // yet (RunStart has no place for a pack's thing: the contract's).
-    if (packs !== null) packThings = packs.runStarts();
-    keepRide();
+    return start;
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
   function clearedBefore(level: string): boolean {
@@ -597,7 +940,7 @@ export function createCore(options: CoreOptions): Core {
   /** Go to Main with the Title as its way back (game-plan/SCREENS-menus.md l.576). */
   function toMain(): void {
     trail = [stop('title', titleMoment())];
-    const road = ROADS.main_menu!;
+    const road = roads.main_menu!;
     stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
@@ -624,7 +967,7 @@ export function createCore(options: CoreOptions): Core {
    * Refused, with nothing changed, where the screen is not on the road or this family holds no layout of its moment.
    */
   function openTo(id: string, given: unknown, push: boolean, left: unknown): Taken {
-    const road = ROADS[id];
+    const road = roads[id];
     if (road === undefined) return 'none';
     const from: Stop = { at: { ...menu }, view: left };
     if (!stand(id, road, seen(id, road, given), null)) return 'none';
@@ -644,7 +987,7 @@ export function createCore(options: CoreOptions): Core {
    * holds no Loadout.
    */
   function toLoadout(land: string, level: number): boolean {
-    const road = ROADS.loadout;
+    const road = roads.loadout;
     if (road === undefined) return false;
     const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
     if (moment === null || !here.moments.includes(moment)) return false;
@@ -680,7 +1023,7 @@ export function createCore(options: CoreOptions): Core {
    * screen showing is. False, with nothing changed, where this family holds no moment of that mount.
    */
   function reveal(runId: string, mount: string, over: boolean): boolean {
-    const road = ROADS.mount_won;
+    const road = roads.mount_won;
     if (road === undefined) return false;
     const from = { menu, menuView, trail };
     if (over) trail = []; else trail = [...trail, { at: { ...menu }, view: menuView }];
@@ -710,7 +1053,7 @@ export function createCore(options: CoreOptions): Core {
       aside = false;
       return 'screen';
     }
-    const road = ROADS[to.at.id];
+    const road = roads[to.at.id];
     menu = to.at;
     menuView = undefined;
     if (road !== undefined) {
@@ -798,7 +1141,12 @@ export function createCore(options: CoreOptions): Core {
       case 'deed': {
         // Ruling O2: on the first launch the Title's Ride goes straight into the level.
         // A page that reads only starts no ride (exact-rules l.129, H6).
-        if (step.deed.type === DEED.ride) { if (readsOnly()) return 'none'; ride(id === 'title', step.deed); return 'screen'; }
+        if (step.deed.type === DEED.ride) {
+          if (readsOnly()) return 'none';
+          const deed = step.deed, first = id === 'title';
+          atPress(String(deed.level), () => ride(first, deed), () => startOf(first, deed));
+          return 'screen';
+        }
         if (!done(step.deed)) return 'none';
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
@@ -878,7 +1226,7 @@ export function createCore(options: CoreOptions): Core {
       // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
       if (control === 'run.result.retry') {
         if (readsOnly()) return 'none';
-        if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
+        if (land === null || !toLoadout(land, level)) atPress(firstRideStart(data).level, () => { store.setHasSave(true); ride(false); }, () => startOf(false));
         return 'screen';
       }
       // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
@@ -898,7 +1246,7 @@ export function createCore(options: CoreOptions): Core {
       // Upgrades over the results: Back "returns to the exact opener with new wallet shown" (l.174), so the
       // ended run stays under it, as the paused run under its Settings.
       if (control === 'run.result.upgrades') {
-        const road = ROADS.upgrades;
+        const road = roads.upgrades;
         if (road === undefined) return 'none';
         const from = { menu, menuView, trail };
         trail = [];
@@ -911,7 +1259,9 @@ export function createCore(options: CoreOptions): Core {
       return 'none';
     }
     if (ui.controllerLost) {
-      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; return 'screen'; }
+      // I5: "Consume that action, flush steering": the press clears the prompt and nothing else, and what was
+      // steered or faced before it is not carried into the ride.
+      if (control === 'run.ctrl.lost_resume') { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -952,23 +1302,39 @@ export function createCore(options: CoreOptions): Core {
       if (control === 'run.pause.leave_cancel') return send({ type: 'prompt', prompt: 'restart', answer: 'cancel' });
       return 'none';
     }
+    // The choice of a hand (kit/addenda/037, rule 12: "no other press is taken meanwhile"): Pause neither.
+    if (handShut('choice')) return 'none';
     if (control === 'pause') { sounds.app('pause'); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
     if (run.gateTick < overlay.inputFrom) {
       // But the Skip of a chest's reveal is kept for the tick the guard is over (the ruling under the chest's branch below).
-      if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { skipOwed = true; return 'input'; }
+      if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { showSkip(); return 'input'; }
       return 'none';
     }
     // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
     if (overlay.kind === 'revive') { const body = reviveInput(control); return body === null ? 'none' : send(body); }
     if (overlay.kind === 'hand') {
+      // THE APP'S GATE (kit/addenda/037, rule 10): no press of a hand is taken before its moment is at rest.
+      if (handShut()) return 'none';
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
-        if (control === 'run.card.cancel' || control === 'run.card.tool_banish') { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
+        // BACK ON THE CONFIRM IS ITS CANCEL (the lead's ruling of Dec 7, 2026, 3:33 AM MT: "the confirm is the last
+        // part of the Banish pick step, so Back on it does what its CANCEL does: the panel closes, no charge is
+        // spent, the same hand stands; it never closes the hand").
+        if (control === 'run.card.cancel' || control === 'run.card.tool_banish' || control === BACK) { ui.handMode = 'pick'; return send({ type: 'cancel' }); }
         return 'none';
       }
-      const card = /^card:(\d+)$/.exec(control);
+      // BACK INSIDE THE PICK STEP (game-plan/LEAD-RULINGS.md LR349 (4): "Inside the step, Back (`Esc`, controller
+      // `B`, Android Back) does what the step's `Cancel` does and nothing else; it never closes the hand (exact
+      // rules C6)"): the step's Cancel is the tool that was pressed, pressed again (the cases below). On the
+      // hand that waits for nothing Back does nothing, as it did.
+      if (control === BACK) {
+        if (ui.handMode === 'pick') return 'none';
+        ui.handMode = 'pick';
+        return 'screen';
+      }
+      const card = HAND_CARD.exec(control);
       if (card) {
         const position = Number(card[1]);
         if (position >= overlay.cards.length) return 'none';
@@ -998,11 +1364,13 @@ export function createCore(options: CoreOptions): Core {
       // so the press is kept and sent by step() at the first tick the guard is over.
       if (overlay.stage === 'reveal') {
         if (control !== 'run.chest.skip') return 'none';
-        skipOwed = true;
+        // Addendum 030, rule 8: the Skip is told to the show, which ends on the next step counted and owes the
+        // rules their skip then; with no show counted the skip is owed at once, as before.
+        showSkip();
         return 'input';
       }
       if (overlay.stage === 'choice') {
-        const card = /^card:(\d+)$/.exec(control);
+        const card = HAND_CARD.exec(control);
         if (card) {
           const choice = overlay.choices[Number(card[1])];
           return choice === undefined ? 'none' : send({ type: 'prompt', prompt: 'chestChoice', choice });
@@ -1013,6 +1381,20 @@ export function createCore(options: CoreOptions): Core {
       // The reveal of the change the chest made (kit/addenda/012 rule 9; SCREENS-run.md l.633, l.677): Skip lands
       // on the card at rest and CONTINUE there leaves it. Neither is an input of the rules (exact-rules D7:
       // "Continue from the reveal is visual only"), and nothing else is taken while it stands: it never collects.
+      // The part of the show after Not now stands over the rules' summary (addendum 030, rules 6 to 8: "no press
+      // on the show reaches the rules ... On the part after Not now the Skip is the app's own, as on a change's
+      // reveal: it ends the show and sends the rules nothing"), and the summary its own end draws arms only
+      // after card_input_delay_s counted by the app (rule 7).
+      // PICK (rule 8 names no guard for this Skip): as on a change's reveal, a press inside the rules' guard
+      // after the choice is dropped by the line above the overlays, and one after it is taken at once.
+      if (chestShow !== null && chestShow.chestId === overlay.chestId) {
+        if (!chestShow.player.over) {
+          if (control !== 'run.chest.skip') return 'none';
+          chestShow.player = showSkipped(chestShow.player);
+          return 'screen';
+        }
+        if (chestShow.arm > 0) return 'none';
+      }
       const reveal = revealNow(state);
       if (reveal !== null) {
         const next = pressReveal(reveal, control);
@@ -1063,11 +1445,137 @@ export function createCore(options: CoreOptions): Core {
     ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
   }
 
+  /** The three settings the chest's show reads, as they stand: the two the rules hold as logged, and Flashing, true for its row's first word alone. */
+  function showSettings(state: State): ShowSettings {
+    const row = settingRow(FLASHING);
+    return {
+      quickChests: optionOn(state, data, 'quickChests'),
+      reduceMotion: optionOn(state, data, 'reduceMotion'),
+      flashing: row !== null && row.kind === 'choice' && choiceAt(row, flashingWord()) === 0,
+    };
+  }
+
+  /** A Skip pressed on a chest's reveal: told to the show that counts; with none, owed to the rules at once. */
+  function showSkip(): void {
+    if (chestShow !== null && !chestShow.player.over) chestShow.player = showSkipped(chestShow.player);
+    else skipOwed = true;
+  }
+
+  /**
+   * One asking of the show's player (kit/addenda/030; ./chest-show/player.ts, "asked once each counted step"):
+   * its cues are sent, the screen is given the part that stands (src/ui/flow.ts, RunUi.chestShow: the binder's
+   * ShowAt and the part its `showMoment` takes), and on the step the part ends what follows is done. An end by
+   * the rules' skip (rule 7: "the app sends the `skip` it sends today for a player's Skip (`skipOwed`), so the
+   * rules go to their next stage and their own guard arms it") owes it, and the cues of the decision it comes
+   * to wait for the step the rules take it. The app's own end (after Not now) draws the summary at once and
+   * arms it by the app's count. An end that sends nothing (Quick Chests, a change picked) sends its cues.
+   * PICK (rule 10: "The rules' guard is longer than the fade ...: no press acts before the guard is over, and
+   * how the two meet is the app's builder's to lay"; and a ride played back, where the app sends no skip): a
+   * part that ended while the rules still stand on their `reveal` keeps its last word, so the last frame stands
+   * (the calm frame at the fade's end, a peak) until the rules go on.
+   */
+  function showAsk(state: State): void {
+    const show = chestShow;
+    if (show === null || show.player.over) return;
+    // The part begins on the settings as they stood at its event; one moved holds from the next step (rule 11).
+    const { player, now } = showAsked(show.player.step === 0 ? show.player : showMoved(show.player, showSettings(state)), showOf);
+    show.player = player;
+    for (const cue of now.cues) sounds.signal(cue);
+    // The calm frame's fade: the share of its steps gone on this step, and whole on the step it ends.
+    const to = showSchedule(player.ask, showOf).then.shows;
+    if (now.moment !== null) calmFade = now.moment.name === CALM && to !== 'reveal' ? { share: now.moment.step / now.moment.steps, to } : null;
+    else if (now.end !== null && now.end.by === 'skip' && calmFade !== null) calmFade = { ...calmFade, share: FADED };
+    if (now.moment !== null) {
+      const { name, place, step, steps } = now.moment;
+      const gold = now.gold.word === 'none' ? null : now.gold.word === 'stops' || player.gold <= 0 ? 1 : (now.gold.figure ?? 0) / player.gold;
+      // What the look's drawer reads beside them (src/ui/chest-show-look.ts, ChestShowShares; the lead's order of
+      // Dec 6, 2026, 10:49 PM MT: "ui.chestShow gains the step inside the moment"): the moment's own step and
+      // length, the place that locks, the chest's count, the steps since the schedule's newest flash (its own
+      // list, Show.flashes: none at or before this step, null), the schedule's word of the rays, and whether
+      // nothing moves (Reduce Motion as the part holds it). No rule is worked out here: each is the player's word.
+      const lit = showSchedule(player.ask, showOf).flashes.filter((at) => at <= now.step);
+      ui.chestShow = {
+        part: name, locked: name === 'lock' && place !== null ? place + 1 : name === 'peak' ? player.ask.places : 0, gold,
+        step, steps, place: name === 'lock' ? place : null, count: player.ask.places,
+        sinceFlash: lit.length === 0 ? null : now.step - Math.max(...lit), rays: now.rays, steady: player.ask.reduceMotion,
+      };
+    }
+    const end = now.end;
+    if (end === null) return;
+    if (end.by === 'skip') { skipOwed = true; show.owed = end.cues; return; }
+    for (const cue of end.cues) sounds.signal(cue);
+    ui.chestShow = null;
+    show.arm = end.arm ?? 0;
+  }
+
+  /**
+   * The show's count before the rules' step (rule 1: "While Pause or a lost controller stands over it, its count
+   * stands too"; step() takes no step under a lost controller). A part's step 0 is asked on the step of its
+   * event (chestShowStep); every later step is asked here, before the rules', so that the skip of an end goes
+   * with the very step the part ends on and the next decision is drawn on it.
+   */
+  function showCount(state: State): void {
+    const show = chestShow;
+    if (show === null || state.run.pause !== null) return;
+    if (show.arm > 0) show.arm -= 1;
+    showAsk(state);
+  }
+
+  /**
+   * The chest's show after the rules' step (kit/addenda/030, rules 1 and 6): a part begins at the event
+   * `chestOpened`, and at a `chestChoice` (Not now: the rest of a plain chest, over the rules' summary; a change:
+   * nothing, its reveal plays as built, `revealStep`); it is gone with its chest.
+   * PICK (rule 1: "a ride restored into a chest whose stage is `reveal` begins the show at moment 1"): any chest
+   * that stands on `reveal` with no show held begins one, so a state restored or laid plays it from moment 1.
+   * PICK (exact-rules D7: a tap, Space, Enter, a click and controller A skip; a ride played back holds its own
+   * presses): where the rules leave `reveal` and the show had not ended, the press that did it is a Skip of the
+   * show (rule 8): it is told and asked on that step, so R004 sounds and what was sounding ends.
+   */
+  function chestShowStep(state: State, events: readonly SimEvent[]): void {
+    const open = state.run.overlay;
+    const chest = open !== null && open.kind === 'chest' ? open : null;
+    if (chest === null || (chestShow !== null && chestShow.chestId !== chest.chestId)) { chestShow = null; ui.chestShow = null; }
+    if (chest === null) return;
+    let begun: ShowOpening['chosen'] | null = null;
+    for (const event of events) {
+      if (event.type === 'chestOpened' && event.id === chest.chestId) begun = 'none';
+      if (event.type === 'chestChoice' && event.id === chest.chestId) begun = event.choice === null ? 'notNow' : 'change';
+    }
+    if (begun === null && chestShow === null && chest.stage === 'reveal') begun = 'none';
+    if (begun !== null) {
+      const settings = showSettings(state);
+      const ground = state.field.chests.find((c) => c.id === chest.chestId);
+      const opening: ShowOpening = {
+        places: chest.count,
+        ready: chest.choices.length > 0 || begun !== 'none',
+        chosen: begun,
+        // Rule 3: "the chest's whole gold (its base, and what its places pay where no rank is legal)".
+        gold: (ground?.baseGold ?? 0) + spareGold(chest),
+        ...settings,
+        // Quick Chests is the rules' word at the touch (src/sim/chests/index.ts): the stage the chest opened on says it.
+        quickChests: begun === 'none' ? chest.stage !== 'reveal' : settings.quickChests,
+      };
+      chestShow = { chestId: chest.chestId, reveal: chest.stage === 'reveal', player: showBegin(opening, showOf), owed: [], arm: 0 };
+      ui.chestShow = null;
+      calmFade = null;
+      showAsk(state);
+      return;
+    }
+    const show = chestShow;
+    if (show === null || !show.reveal || chest.stage === 'reveal') return;
+    // The rules left their `reveal`: the decision it came to is drawn on this step.
+    if (!show.player.over) { show.player = showSkipped(show.player); showAsk(state); }
+    for (const cue of show.owed) sounds.signal(cue);
+    show.owed = [];
+    show.reveal = false;
+    ui.chestShow = null;
+  }
+
   /** The ends of a slider's groove, as shares of it: none and all. */
   const GROOVE_ENDS = [0, 1] as const;
   /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
   function shut(control: string): boolean {
-    if (fixed !== null || (sim !== null && !aside)) return false;
+    if (fixed !== null || wanted !== null || (sim !== null && !aside)) return false;
     if (menu.id === SETTINGS) {
       if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
       if (!readsOnly()) return false;
@@ -1077,7 +1585,7 @@ export function createCore(options: CoreOptions): Core {
       return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
     }
     if (!readsOnly()) return false;
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return false;
     const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
     if (step === null || step.kind !== 'deed') return false;
@@ -1117,7 +1625,7 @@ export function createCore(options: CoreOptions): Core {
       shown(runId, 'mount');
       return toMap(owedOf(runId));
     }
-    const road = ROADS[menu.id];
+    const road = roads[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
     const view = menuView ?? seen(menu.id, road, undefined);
@@ -1130,28 +1638,85 @@ export function createCore(options: CoreOptions): Core {
     return control === BACK ? back() : 'none';
   }
 
-  function applyWindow(spec: WindowSpec): void {
+  /** The window laid. `keep`: laid as that family, the one the ride has, where the window's own family's layouts did not come (O1392, point 2). */
+  function applyWindow(spec: WindowSpec, keep?: Family): void {
     const before = lay;
     win = spec;
-    lay = layoutWindow(win);
+    lay = keep === undefined ? layoutWindow(win) : layoutWindowAs(win, keep);
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
     if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
 
+  /**
+   * A RESULTS SCREEN RISES (kit/addenda/043, `RunFacts.resultsRise`), counted on every step of an ended run:
+   * rule 1, "counted from the first picture on which the screen stands: for Defeat when the death moment ends,
+   * for Victory where the plan opens it"; rules 2 and 3, the ground over `results_dim_s`, the panel over
+   * `results_panel_s`; rule 6, under Reduce motion both over `results_reduce_motion_fade_s` and no place moved.
+   * The shares are of time gone, none on the first picture, the whole at the length; the easing and the way
+   * are the binder's (src/ui/binders/results.ts `rise`). Both whole: no fact, the screen at rest (rule 4).
+   * PICK (rule 1 names the screen, not what stands over it): counted by the run's own screen (`runScreen`), so
+   * a screen opened from the results and closed again (Upgrades, l.174) comes back to results at rest.
+   */
+  function riseStep(state: State): void {
+    if (!rises) return;
+    const id = runScreen(state, ui).id;
+    if (id !== 'defeat' && id !== 'victory') { riseSteps = null; ui.resultsRise = null; return; }
+    riseSteps = riseSteps === null ? 0 : riseSteps + 1;
+    const calm = optionsNow().reduceMotion;
+    const steps = riseSteps;
+    const gone = (length: Parameters<typeof data.number>[0]): number => Math.min(1, steps / ticksOf(data.number(length)));
+    const [dim, panel] = calm ? [gone('results_reduce_motion_fade_s'), gone('results_reduce_motion_fade_s')] : [gone('results_dim_s'), gone('results_panel_s')];
+    ui.resultsRise = dim >= 1 && panel >= 1 ? null : { dim, panel, moves: !calm };
+  }
+
+  /** True in the one step of a page going out of sight or giving its profile away: it passes a lost controller's freeze. */
+  let passes = false;
+  function stepThrough(): void {
+    const was = passes;
+    passes = true;
+    try { step(); } finally { passes = was; }
+  }
+
   function step(): boolean {
+    const took = stepRules();
+    // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
+    // after the moment's own count, so it ends on the very step the hand stops taking presses.
+    restStep();
+    return took;
+  }
+  function stepRules(): boolean {
+    // The loop threw in a ride: the rules take no more steps on this page.
+    if (halted) return false;
     if (sim === null) return false;
     const state = sim.state;
     // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
     // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
     if (state.run.end !== null) {
       if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      // The scene's count (`Core.sinceEnd`): one a call, as the moment's, and on under the results.
+      if (sinceEnd !== null) sinceEnd += 1;
+      riseStep(state);
       return false;
     }
     if (relay !== null) {
-      if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
+      if (relay.stepsLeft > 0) relay.stepsLeft -= 1;
+      else {
+        // O1392, point 2: the rest is over. A window of another family is laid when that family's layouts are
+        // held; while they are on their way the ride waits, frozen and drawn as it stands; where they did not
+        // come the window is laid as the family the ride has.
+        const family = layoutWindow(relay.spec).family;
+        const forms = family === lay.family ? 'held' : formsOf(family, false);
+        if (forms !== 'coming') { const spec = relay.spec; relay = null; applyWindow(spec, forms === 'held' ? undefined : lay.family); }
+      }
     }
+    // CONTROLLER LOST (game-plan/GAME-PLAN-exact-rules.md l.193, I5: "A controller disconnect during a live ride
+    // or an in-run overlay freezes play and shows Controller lost. Reconnect alone does not resume."): while the
+    // prompt stands the rules take no step, by whoever asks; what was gathered waits for the first step after it.
+    // The one step that passes is the page's own that pauses the ride as it goes out of sight or gives its
+    // profile away (l.195, I6: "save and pause live play every time"; l.129, H6).
+    if (ui.controllerLost && !passes) return false;
     const tick = state.run.gateTick;
     const bodies: InputBody[] = [];
     const later: InputEvent[] = [];
@@ -1163,10 +1728,15 @@ export function createCore(options: CoreOptions): Core {
     }
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
-    if (playback) { held = []; steering = { ...steerSent }; }
+    if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
+    }
+    // R101: the told facing side, logged when it changes as the steer is; with no side it is taken away.
+    if (facing !== faceSent && state.run.end === null) {
+      bodies.push(facing === undefined ? { type: 'face' } : { type: 'face', side: facing });
+      faceSent = facing;
     }
     // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
     // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
@@ -1182,6 +1752,8 @@ export function createCore(options: CoreOptions): Core {
       for (const name of OPTION_NAMES) if (optionOn(state, data, name) !== now[name]) changed[name] = now[name];
       if (Object.keys(changed).length > 0) bodies.push({ type: 'options', ...changed });
     }
+    // The chest's show counts this step (kit/addenda/030): its own end owes the rules the same skip, with no R004.
+    showCount(state);
     // A Skip pressed on a chest's reveal: sent when the rules' guard is over, and dropped when the reveal is gone.
     if (skipOwed) {
       const open = state.run.overlay;
@@ -1189,7 +1761,9 @@ export function createCore(options: CoreOptions): Core {
       else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
     }
     const hadOverlay = state.run.overlay;
-    const report = sim.step(bodies);
+    const sent = handAsks(state, bodies);
+    if (sent === null) return true;
+    const report = sim.step(sent);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
     if (leaving !== null) {
@@ -1204,22 +1778,182 @@ export function createCore(options: CoreOptions): Core {
     for (const event of report.events) {
       sounds.event(event);
       if (event.type === 'runEnded') {
+        // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
+        sinceEnd = 0;
         settle(state);
-        afterEnd(event.route);
+        afterEnd(event.route, event.bankedGold);
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
         // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
         if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
       }
     }
+    // The step that ended the run lays Victory's first picture (and Defeat's, where no death moment stands before it).
+    if (sim !== null && state.run.end !== null) riseStep(state);
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    if (sim !== null) chestShowStep(state, report.events);
     // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
+    // What End the run or a Restart would bank now (RunFacts.endKeeps; the lead's order of Dec 9, 2026, 12:53 AM MT,
+    // O2199): the share of the data, rounded down as the field rounds it; the prompts say it, and no binder works it out.
+    if (sim !== null) ui.endKeeps = Math.floor(state.gold.collected * data.number('gold_kept_on_death'));
+    // The game's own Pause has ended, or the ride has: its cause is no longer the screen's (RunFacts.selfPause).
+    if ((ui.selfPause ?? null) !== null && (state.run.pause === null || state.run.end !== null)) ui.selfPause = null;
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
+    if (sim !== null) chestLessonStep(state);
+    if (sim !== null) ruleStep(state, report.events);
+    if (sim !== null) handShows(state);
     cues.note(state, report.events);
+    rowsUnder.note(state, optionsNow().reduceMotion);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  /** The moment's lengths, read once a core from their one reader (src/app/hand-moment/data.ts), where a moment is counted. */
+  let handLengths: { moment: ReturnType<typeof momentData>; parts: ReturnType<typeof partsData>; stage: ReturnType<typeof stageData> } | null = null;
+  const handData = (): NonNullable<typeof handLengths> => (handLengths ??= { moment: momentData(), parts: partsData(), stage: stageData() });
+  const sameCard = (card: HandCard): HandCard => card;
+
+  /**
+   * THE LEVEL UP MOMENT, ASKED BEFORE THE RULES' STEP (kit/addenda/037, rules 9, 10 and 12; the player's door,
+   * src/app/hand-moment/index.ts): told the bodies gathered for this step, each once, it answers the bodies to
+   * send, or null where this page step is the moment's own and the rules take none (the ONE MAIL of rule 10:
+   * "the app holds the rules"). A held step counts the moment, lays its frame and does no more: no event, no
+   * sound, no step of the scene (rule 11: "the field stops at once"). A ride played back is told as stored:
+   * nothing of it is dropped, so its inputs reach the rules on the ticks they were made on and its hash stands.
+   * Reduce Motion is the page's as it stands (the player's PICK P6), on a ride played back the viewer's own.
+   * A core that counts no moment sends what was gathered, as before.
+   */
+  function handAsks(state: State, bodies: InputBody[]): InputBody[] | null {
+    if (!moments) return bodies;
+    const answer = handAsked(handPlayer, { seen: seenOf(state, sameCard, ui.controllerLost), bodies, reduceMotion: optionsNow().reduceMotion, stored: playback }, handData().moment);
+    handPlayer = answer.player;
+    if (!answer.hold) return answer.send;
+    handShows(state);
+    return null;
+  }
+
+  /**
+   * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
+   * and the page steps it has rested since. Null: no finger rests.
+   */
+  let resting: { on: { card: number } | { tool: string }; steps: number } | null = null;
+  /**
+   * Whether a finger may rest on the hand for its detail: a hand stands open and takes presses.
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, says "wherever a finger rests on a card" and
+   * names no part of the moment): only while the hand takes a press, so not in the entrance, where the cards
+   * are still rising, nor in the choice (rule 12: "no other press is taken meanwhile"), nor under Pause, the
+   * lost controller's prompt or the Banish's asking, where the hand's own screen does not stand.
+   */
+  function restable(state: State | null): state is State {
+    if (state === null || state.run.end !== null || state.run.pause !== null || ui.controllerLost || playback) return false;
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
+    return !handShut() && state.run.gateTick >= overlay.inputFrom;
+  }
+  /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
+  function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
+    const card = HAND_CARD.exec(control.id);
+    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+  }
+  /**
+   * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
+   * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
+   * press (`restable`), so the strip comes with the gate and goes with the choice.
+   */
+  function handFocus(control: { id: string; name: string } | null): void {
+    const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
+    if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
+  }
+  /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
+  function promptCaps(caps: RunUiFacts['promptCaps']): void {
+    const overlay = sim === null ? null : sim.state.run.overlay;
+    const up = overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+    const next = up ? caps ?? null : null;
+    const was = ui.promptCaps ?? null;
+    if (next === null ? was !== null : was === null || was.by !== next.by || was.on !== next.on) ui.promptCaps = next;
+  }
+  /**
+   * The rest, counted once a page step; from the step it is whole (`level_up_long_press_s`, read by the
+   * moment's one reader, src/app/hand-moment/data.ts `restData`) the fact says what the finger rests on.
+   */
+  function restStep(): void {
+    const open = restable(sim === null ? null : sim.state);
+    // The focus's fact goes with the hand, untold.
+    if (!open && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    if (resting === null) return;
+    if (!open) { resting = null; ui.handDetail = null; return; }
+    resting.steps += 1;
+    if (resting.steps >= ticksOf(restData().longPressS)) ui.handDetail = resting.on;
+  }
+  /**
+   * PICK (rule 4 names the card; l.131, rule 5: a tool's "reason on demand", and the planning's point 20,
+   * "Phone: a long press shows the caption"): a finger on a TOOL is held back as one on a card is, so a tool
+   * too acts at the lift of a tap and never by a long press.
+   */
+  function handRest(control: { id: string; name: string }): boolean {
+    // A finger that lands anew ends the rest of the one before it.
+    if (resting !== null) { resting = null; ui.handDetail = null; }
+    if (!restable(sim === null ? null : sim.state)) return false;
+    const on = handOn(control);
+    if (on === null) return false;
+    resting = { on, steps: 0 };
+    return true;
+  }
+  /**
+   * The rest by the page's clock (`Core.handRested`): whole at the setting's seconds, whatever the steps say.
+   * The count in steps (`restStep`) stays beside it for a page that tells no clock; it never runs ahead of the
+   * clock by more than the picture the finger landed in, since a picture steps at most its own time.
+   */
+  function handRested(seconds: number): void {
+    if (resting === null || !restable(sim === null ? null : sim.state)) return;
+    if (seconds >= restData().longPressS) ui.handDetail = resting.on;
+  }
+  function handLift(seconds?: number): 'tap' | 'read' | 'none' {
+    if (resting === null) return 'none';
+    if (seconds !== undefined) handRested(seconds);
+    const read = (ui.handDetail ?? null) !== null;
+    resting = null;
+    ui.handDetail = null;
+    return read ? 'read' : 'tap';
+  }
+
+  /**
+   * The frame of the moment after a page step (`RunFacts.handMoment`, src/ui/hand-moment.ts): the part that
+   * stands, and every part's share by the one schedule (src/app/hand-moment/parts.ts, stage.ts). The app reads
+   * no setting of the moment here and works out no share. Null where no hand is open; untouched (absent) on a
+   * core that counts no moment.
+   */
+  function handShows(state: State): void {
+    if (!moments) return;
+    const calm = optionsNow().reduceMotion;
+    const lengths = handData();
+    const seen = seenOf(state, sameCard, ui.controllerLost);
+    const moment = handShownOf(handPlayer, seen, calm, lengths.moment);
+    if (moment === null) { ui.handMoment = null; return; }
+    const moved = moment.name === 'swap' || moment.name === 'choice' ? moment : null;
+    ui.handMoment = {
+      name: moment.name,
+      step: moment.name === 'rest' ? null : moment.step,
+      steps: moment.name === 'rest' ? null : moment.steps,
+      before: moved === null ? null : moved.cards,
+      by: moved === null ? null : moved.by,
+      chosen: moved === null ? null : moved.chosen,
+      parts: partsOf(moment, seen.hand === null ? 0 : seen.hand.cards.length, calm, lengths.parts),
+      stage: stageOf(moment, calm, lengths.stage),
+    };
+  }
+
+  /**
+   * Whether the app's gate of the open hand is shut (rule 10): its moment is not at rest. With a part named,
+   * whether that part stands. Never on a core that counts no moment, where the rules' guard is the one gate.
+   */
+  function handShut(part?: 'choice'): boolean {
+    if (!moments) return false;
+    const now = ui.handMoment ?? null;
+    if (now === null) return false;
+    return part === undefined ? now.name !== 'rest' : now.name === part;
   }
 
   /**
@@ -1251,14 +1985,17 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function away(): { state: State; why: string } | null {
+    // A halted page pauses nothing and has nothing to keep: the thrown state is never given to the save (BUILD-55, 2 (a)).
+    if (halted) return null;
     if (sim === null || sim.state.run.end !== null || playback) return null;
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
     steering = { x: 0, y: 0 };
+    facing = undefined;
     held.push({ type: BACKGROUND });
     const kept: { why: string | null } = { why: null };
     leaving = kept;
-    try { step(); } finally { leaving = null; }
+    try { stepThrough(); } finally { leaving = null; }
     // The step ended the ride (its last tick): it is settled by its own road, and there is no ride to keep.
     if (sim === null || sim.state.run.end !== null || saves === null || !ours) return null;
     wentAway = { state: sim.saved(), why: kept.why ?? BACKGROUND };
@@ -1271,10 +2008,24 @@ export function createCore(options: CoreOptions): Core {
    * here; the loop reads the data's start value alone (the contract's c453fd49: "do not press `focusLost` when
    * his switch is off"). Undone by handing the loop the player's value as an option.
    */
-  function focusLost(): void {
-    if (sim === null || sim.state.run.end !== null || playback) return;
-    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
+  function focusLost(): boolean {
+    if (halted) return false;
+    if (sim === null || sim.state.run.end !== null || playback) return false;
+    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return false;
     held.push({ type: 'focusLost' });
+    return true;
+  }
+
+  /**
+   * True while a hand, a chest or a prompt stands over the run, a Pause stands, or the ride is over: no field
+   * runs that a stalled frame could cost. THE PAUSE (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (4): "no
+   * field runs under a Pause, so a stalled frame under a Pause that stands presses nothing"): a focus lost told
+   * in the frame that takes Resume laid the Pause again in the same step (src/sim/loop/sim.ts takes it as the
+   * input `pause`), and the button did nothing.
+   */
+  function standsUnder(state: State): boolean {
+    const run = state.run;
+    return run.overlay !== null || run.pause !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -1289,14 +2040,36 @@ export function createCore(options: CoreOptions): Core {
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
-  function afterEnd(route: string): void {
+  function afterEnd(route: string, banked: number): void {
     store.setHasSave(true);
     if (route === 'restart' && readsOnly()) leaveRun(); // a page that reads only starts no ride (exact-rules l.129, H6)
     else if (route === 'restart' && last !== null) {
       // Restart: the same level and loadout, a new seed, at once (work/PHASE-1-MAP.md 6.1, Pause).
-      const again = last;
+      // RULED (the lead, Dec 9, 2026, 12:32 AM MT): "a Restart ends a run and begins a later one. Its start is
+      // the start of the ride before but for three things: firstRun is false; the view is the view of the
+      // window as it stands at the confirm, what a fresh ride of that window would hold; the cap row is the
+      // row of the window as it stands. All else as today." (game-plan/GAME-PLAN-exact-rules.md l.49, D2: "If
+      // no chest was touched in that run, the teaching count is not transferred to a later run"; l.227, J21:
+      // "no later run gets the first-run count override". RunStart.view, src/sim/contract/types.ts: "the start
+      // must hold it; a later change of the window arrives as the input `view`", and none arrives after a
+      // Restart: a window turned or a Text size changed in the ride before would else stand stale in the new one.)
       const seed = mix32(options.seed + begun());
-      begin(again.start, seed, again.capRow);
+      const start = structuredClone(last.start);
+      start.firstRun = false;
+      // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
+      start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
+      // PICK (kit/addenda/032, rule 4, src/app/review-door.ts pick 5 (c)): a Restart is a start, and in the review
+      // copy it carries what the door says now.
+      review?.atStart(start);
+      begin(start, seed, capRowOfWindow());
+      // The line of what the Restart kept stands as the new ride opens, before the level's Found banner
+      // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100). Where nothing
+      // was kept there is no notice and the Found banner counts from the level's start (the lead's ruling of
+      // Dec 9, 2026, 8:56 AM MT: `keptWorthSaying`).
+      if (keptWorthSaying(banked)) {
+        ui.restartKept = banked;
+        ui.foundFrom = keptEndsAt();
+      }
       keepRide();
     } else if (route === 'leave') leaveRun();
   }
@@ -1309,25 +2082,87 @@ export function createCore(options: CoreOptions): Core {
    * save keeps their last checkpoint.
    */
   saves?.onClaim(async (event) => {
+    // A halted page steps nothing and gives no checkpoint; the save lets the profile go by itself (saves.halt).
+    if (halted) return;
     if (sim === null || !ours || sim.state.run.end !== null) return;
-    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
+    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); stepThrough(); }
     if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
   });
+
+  /** Core.fading. */
+  function fading(): Fading | null {
+    if (calmFade === null || calmFade.share <= 0 || chestShow === null || sim === null) return null;
+    const state = sim.state;
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'chest' || open.stage !== 'reveal' || open.chestId !== chestShow.chestId || ui.chestShow?.part !== CALM) return null;
+    // Only over the calm frame itself: Pause, a lost controller or a plate over it is its own screen.
+    const stands = core.screen();
+    if (stands.id !== CHEST_SCREEN || stands.moment !== runScreen(state, ui).moment) return null;
+    // The decision as the rules will hold it on the step they take the skip: their stage, and no show over it.
+    const next: State = { ...state, run: { ...state.run, overlay: { ...open, stage: calmFade.to } } };
+    const word: RunUiFacts = { ...ui, chestShow: null };
+    return { share: calmFade.share, screen: runScreen(next, word), state: next, ui: word };
+  }
+
+  /** The screen that stands, the plate of a land that did not load aside. */
+  function beneath(): ScreenNow {
+    if (fixed !== null) return { ...fixed };
+    if (sim !== null && !aside) return runScreen(sim.state, ui);
+    sync();
+    return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+  }
 
   const core: Core = {
     data,
     store,
     onStep: null,
     onRun: null,
-    onExport: null,
-    screen() {
-      if (fixed !== null) return { ...fixed };
-      if (sim !== null && !aside) return runScreen(sim.state, ui);
-      sync();
-      return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
+    onLandAsk: null,
+    asking: () => landAsked,
+    sinceEnd: () => (sim !== null && sim.state.run.end !== null ? sinceEnd : null),
+    refused: () => (wanted !== null && plate ? wanted.level : null),
+    under: () => beneath(),
+    wantedStart: () => (wanted === null ? null : wanted.start()),
+    landAnswer(stands) {
+      if (!landAsked || wanted === null) return;
+      landAsked = false;
+      if (!stands) { plate = true; return; }
+      const go = wanted.go;
+      wanted = null;
+      plate = false;
+      go();
     },
+    onExport: null,
+    halt() {
+      if (sim === null || sim.state.run.end !== null || halted) return;
+      halted = true;
+      saves?.halt();
+      // What was held for the next step goes: no step is taken to hand it to.
+      held = [];
+      queued.length = 0;
+      relay = null;
+      steering = { x: 0, y: 0 };
+      facing = undefined;
+    },
+    halted: () => halted,
+    stilled() {
+      if (!halted || sim === null) return null;
+      const copy: State = { ...sim.state, view: { ...sim.state.view } };
+      // PICK (the order names the door and no way): the copy's view is laid by the rules' own `setViewBase` from
+      // the same whole thousandths the input `view` carries, as src/sim/loop/sim.ts lays it (`layView` of
+      // src/ui/hud-top.ts: the input's unit is named there alone); the window of the solids (the field's
+      // `solidsWindow`, a part of a step) is not moved: nothing of it is drawn.
+      layView(copy, viewInputOf(viewNow()));
+      return copy;
+    },
+    review,
+    onRelaunch: null,
+    // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
+    // The plate of a loop that threw in a ride stands in the place of every screen, until the page launches anew.
+    screen: () => (halted ? at(RIDE_STOPPED, FAULT_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
@@ -1345,6 +2180,7 @@ export function createCore(options: CoreOptions): Core {
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
+      wanted = null; landAsked = false; plate = false;
       if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
@@ -1357,15 +2193,20 @@ export function createCore(options: CoreOptions): Core {
     layout: () => lay,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
+      // Under the plate of a loop that threw no step comes to end a rest: the window is laid at once, and the rules are told nothing.
+      if (halted) { win = spec; lay = layoutWindow(win); return; }
       if (sim === null || sim.state.run.end !== null) { applyWindow(spec); return; }
       // LR515 (h): the run freezes at once; after the rest the window is laid again. A change during the rest starts the rest again.
       if (relay === null) held.push({ type: 'freeze' });
       relay = { spec, stepsLeft: Math.round(windowRestS() * data.stepHz) };
+      // O1392, point 2: "the other family's layouts are loaded when the turn comes": asked for now, through the rest.
+      const family = layoutWindow(spec).family;
+      if (family !== lay.family) formsOf(family, true);
     },
     setTextSize(pct) {
       store.setTextSizePct(pct);
       // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
-      if (sim !== null && sim.state.run.end === null) held.push(viewInput());
+      if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
@@ -1381,7 +2222,7 @@ export function createCore(options: CoreOptions): Core {
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
       if (on) { delete ui.lesson; lessonBefore = null; }
     },
-    press(body) { if (sim !== null) held.push(body); },
+    press(body) { if (sim !== null && !halted) held.push(body); },
     away,
     contextLost() {
       gone = true;
@@ -1397,12 +2238,39 @@ export function createCore(options: CoreOptions): Core {
     holding: () => waits,
     focusLost,
     steer(x, y) { steering = { x, y }; },
+    face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
+      // The plate of a loop that threw: its one action, by its own control and by the way back, and nothing under it.
+      if (halted) {
+        if (control !== FAULT_BACK && control !== BACK) return 'none';
+        core.onRelaunch?.();
+        return 'screen';
+      }
       if (fixed !== null) return 'none';
+      // The land is asked for: nothing takes a press but the way back. The plate stands: its two actions, and nothing under it.
+      // THE WAIT HAS A WAY BACK (the lead's ruling of Dec 6, 2026, 7:23 AM MT, on the floor reader's finding that
+      // in the wait "NO press does anything (the cog, RIDE again, Escape, Enter)": "the wait carries a word and a
+      // way back ... Escape or the back control returning to the Title with the load going on behind"): the way
+      // back lets the press go. The screen the press came from stands as it stood and takes presses again;
+      // nothing of a ride was begun, counted or written; the answer that comes afterwards begins nothing and
+      // raises no plate (`landAnswer`); the same press asks again. What the page had asked for goes on coming.
+      // PICK (the ruling names the wait after RIDE; the plate's own asking, Try again, waits the same way and is
+      // not named): the way back out of that asking is the plate's own BACK, to the screen the press came from.
+      // To undo: `&& !plate` here, and the plate takes no press while it asks, as before.
+      if (landAsked) {
+        if (control !== BACK) return 'none';
+        wanted = null;
+        landAsked = false;
+        plate = false;
+        return 'screen';
+      }
+      if (wanted !== null) return actOnPlate(control);
       if (playback && sim !== null) return 'none';
-      return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+      // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
+      acting = control;
+      try { return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along); } finally { acting = null; }
     },
     setAttached(now) { attached = { ...attached, ...now }; },
     exported(made) {
@@ -1413,30 +2281,50 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
+    handRest,
+    handRested,
+    handLift,
+    handFocus,
+    promptCaps,
     setControllerLost(lost) {
-      if (sim === null || sim.state.run.end !== null || playback) return;
+      if (sim === null || sim.state.run.end !== null || playback || halted) return;
       ui.controllerLost = lost;
     },
     step,
     frame(frameS) {
-      if (sim === null) return 0;
+      if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; return 0; }
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
       // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
-      if (f.stalled) focusLost();
+      // NOT UNDER A HAND (the lead's row of Dec 5, 2026, 9:05 PM MT, after Brandon's play: "a single frame stall
+      // over 0.50 s while the run already stands under a hand, a chest, a prompt or a results screen raises no
+      // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
+      // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
+      // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
+      // a freeze is no such screen; a Pause that stands is one since Dec 9, 2026 (`standsUnder`). Undone by this one condition.
+      // THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
+      // figure to the screen"): where no Pause stood, the rules were told and the Pause stands after the step,
+      // the frame's own length and the tick it stalled at are kept for the screen (RunFacts.selfPause); `step`
+      // lets them go when that Pause ends. The app's alone: the rules are told `focusLost` as before, no more.
+      const noPause = sim.state.run.pause === null;
+      const stalledAt = sim.state.clock.tick;
+      const told = f.stalled && !standsUnder(sim.state) && !ui.controllerLost && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
+      if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;
     },
     ui: () => ui,
+    fading,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
+    slotsUnder: () => rowsUnder.strengths(),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.counts(),

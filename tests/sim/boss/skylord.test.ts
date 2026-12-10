@@ -9,10 +9,11 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
-import { NEAR, at, boxOfLane, cardLane, events, hazardById, inside, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameCapsule, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
+import { NEAR, at, boxOfLane, cardLane, cuesNamed, events, hazardById, inside, momentNamed, momentsNamed, momentsSince, phaseLog, rawOfClass, rideTo, reachAlong, roleFixture, sameCapsule, standing, tick, tickSaid, ticks, timesSaid, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -178,6 +179,37 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
     const inside_ = lengthOf('S1', 'Recovery');
     expect(f.body.pos.x).toBeCloseTo(s.x0 + ((s.x1 - s.x0) / length) * inside_, 9);
     expect(f.body.pos.y).toBeCloseTo(s.y0 + ((s.y1 - s.y0) / length) * inside_, 9);
+  });
+
+  it('died out of the view (BUILD-57 point 3 (d), \"A BOSS\'S DEATH IS SEEN WHOLE\": a tick of a status kills it in the wind-up): the role sets it where it is next seen, in the air over its shadow\'s place inside the ring, a target again, before the frame lays the pile; in the view it dies where it is', () => {
+    const f = fixture();
+    swoop(f);
+    // Some ticks into the wind-up: the shadow is on its way to the lane's start.
+    ticks(f, 3);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'swoop', air: 'out' });
+    expect(f.body.targetable).toBe(false);
+    const shadow = { ...f.body.pos };
+    const ring = f.fight.ring!;
+    expect(Math.hypot(shadow.x - ring.x, shadow.y - ring.y)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    // Its shadow's place: no step. Seen there, in the air, a target again.
+    expect(f.body.pos).toEqual(shadow);
+    expect(own(f).air).toBe('air');
+    expect(f.body.targetable).toBe(true);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+
+    // In the view (the dive): nothing of where or how it is seen moves.
+    const g = fixture();
+    swoop(g);
+    untilPhase(g, 'strike', 'swoop');
+    tick(g);
+    const there = { ...g.body.pos };
+    const air = own(g).air;
+    expect(g.body.targetable).toBe(true);
+    g.role.died!(g.state, g.ctx, g.fight, g.body);
+    expect(g.body.pos).toEqual(there);
+    expect(own(g).air).toBe(air);
+    expect(g.body.targetable).toBe(true);
   });
 
   it('dives the lane at skylord.swoop.pace_L_per_s: the lane\'s leading part hurts, Heavy, and nothing behind or beside it', () => {
@@ -565,6 +597,62 @@ describe('the Skylord\'s loop (l.425, l.427)', () => {
     }
   });
 
+  it('says where its body is (contract 3, E3, Enemy.pose; the lead\'s order of Dec 4, 2026, 2:01 PM MT): \'air\' on every tick it is in the air and on no other, \'out\' while it is out of the view, nothing on the ground; through a whole loop of both forms, at a death out of the view and at a Rise again', () => {
+    /** What the body is to say for the bag's word of where it is: nothing reads as the ground (E3). */
+    const said = (f: F) => (own(f).air === 'ground' ? undefined : own(f).air);
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      // From the fight's first moment: it comes in flying (l.417).
+      expect(own(f).air).toBe('air');
+      expect(f.body.pose).toBe('air');
+      const seen = new Set<string>();
+      while (own(f).loop < 1) {
+        tick(f);
+        seen.add(own(f).air);
+        expect(f.body.pose, `tick ${f.state.clock.tick}, ${own(f).phase} ${own(f).attack}`).toBe(said(f));
+      }
+      // The loop held all three: in the air, out of the view (a dive's wind-up), on the ground (the perch, the call, the opening).
+      expect([...seen].sort()).toEqual(['air', 'ground', 'out']);
+      // The body can be saved with its word.
+      expect(JSON.parse(JSON.stringify(f.body)).pose).toBe(f.body.pose);
+    }
+
+    // A land's beat that sets it down and lifts it again (the Pass's breath, Beat.ground): the same.
+    const sign = interruptibleFrostBreath();
+    const m: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', false, sign.land);
+    m.answer = () => true;
+    let down = 0;
+    while (own(m).loop < 1) {
+      tick(m);
+      if (own(m).phase === 'beat' && own(m).air === 'ground') down += 1;
+      expect(m.body.pose, `tick ${m.state.clock.tick}, ${own(m).phase} ${own(m).attack}`).toBe(said(m));
+    }
+    expect(down).toBeGreaterThan(0);
+
+    // Died out of the view: it is set in the air over its shadow, and says so.
+    const d = fixture();
+    untilPhase(d, 'tell', 'swoop');
+    ticks(d, 3);
+    expect(own(d).air).toBe('out');
+    expect(d.body.pose).toBe('out');
+    d.role.died!(d.state, d.ctx, d.fight, d.body);
+    expect(own(d).air).toBe('air');
+    expect(d.body.pose).toBe('air');
+
+    // A Rise again on the ground (the perch): it takes off, and says so on every tick after.
+    const r = fixture();
+    untilPhase(r, 'perch');
+    expect(own(r).air).toBe('ground');
+    expect(r.body.pose).toBeUndefined();
+    r.role.rest(r.state, r.ctx, r.fight, r.body, n(r, 'revive_boss_rest_s'));
+    expect(own(r).air).toBe('air');
+    expect(r.body.pose).toBe('air');
+    until(r, () => {
+      expect(r.body.pose).toBe(said(r));
+      return own(r).phase === 'tell';
+    }, 'the tell after the rest');
+  });
+
   it('at a Rise again spends its marks, closes its opening, rests the seconds given and starts the loop again with plain tells', () => {
     const f = fixture();
     untilPhase(f, 'perch');
@@ -594,5 +682,100 @@ describe('the Skylord\'s loop (l.425, l.427)', () => {
     f.body.stunUntil = f.state.clock.tick + 1 + hold;
     const log = phaseLog(f, () => own(f).phase !== 'perch');
     expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardNumber('S1', 'Recovery', 'time_s')) + hold);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Skylord's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender for
+// every line of the data's sound triggers that stands at a tick of this role). Each moment is named by the
+// plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Skylord\'s moments (game-plan/sound/cues.tsv; l.425, l.442)', () => {
+  /** The plan's words of the moments: a thing that falls, the rest after the Block Drop, the stronger form's flight. */
+  const FALLS = /between the throw or drop and the landing/;
+  const NEW_BLOCK = /the rest after S2/;
+  const WINGS = /Dread form, the whole fight|while the Dread form flies and rests/;
+  /** The lands whose levels hold a fight of the Skylord, in a form. */
+  const landsOf = (strong: boolean) => levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Skylord' && x.strongerForm === strong))).map((l) => l.number);
+  /** The kit alone, no signature, in a land: the body is the land's own. */
+  const inLand = (land: number, strong = false): F => roleFixture((frame) => skylord(frame, []), 'Skylord', strong, land);
+  /** The first loop is played, the rider where he stands: every moment said, with its tick and the phase it was said in. */
+  function loop(f: F): { tick: number; phase: string; attack: string; moment: string }[] {
+    const out: { tick: number; phase: string; attack: string; moment: string }[] = [];
+    // Long enough for many loops: a limit of the test, no number of the game.
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && own(f).loop < 1; i++) {
+      for (const moment of tickSaid(f)) out.push({ tick: f.state.clock.tick, phase: own(f).phase, attack: own(f).attack, moment });
+    }
+    expect(own(f).loop, 'the first loop was played').toBe(1);
+    return out;
+  }
+
+  it('the data keys a falling thing\'s cue, and the cue of the rest after the Block Drop, to the Skylord of two lands each, the first land\'s among them; the stronger form\'s flight to two', () => {
+    const lands = landsOf(false);
+    expect(lands.filter((land) => momentsNamed(inLand(land).body.body, FALLS).length > 0).length).toBeGreaterThan(1);
+    expect(lands.filter((land) => momentsNamed(inLand(land).body.body, NEW_BLOCK).length > 0).length).toBeGreaterThan(1);
+    expect(momentsNamed(fixture().body.body, FALLS)).toHaveLength(1);
+    expect(momentsNamed(fixture().body.body, NEW_BLOCK)).toHaveLength(1);
+    expect(landsOf(true).filter((land) => momentsNamed(inLand(land, true).body.body, WINGS).length > 0).length).toBeGreaterThan(1);
+  });
+
+  it.each(landsOf(false))('land %i, "then a falling whoosh" (l.442): the Block Drop says the body\'s cue of a falling thing once, on the tick the cue has its own length left before the block lands (it ends as the block lands), and no other attack of the loop says it', (land) => {
+    const f = inLand(land);
+    const cues = cuesNamed(f.body.body, FALLS);
+    untilPhase(f, 'tell', 'drop');
+    const locked = f.state.clock.tick;
+    const h = hazardById(f, own(f).hazard);
+    // What the lock's own tick said is in the events since the tick before it.
+    const g = inLand(land);
+    const said = loop(g);
+    for (const c of cues) {
+      const length = f.ctx.ticks(Number(c.row['length_s']));
+      expect(length).toBeGreaterThan(0);
+      const mine = said.filter((m) => m.moment === c.moment);
+      expect(mine.map((m) => m.tick)).toEqual([Math.max(locked, h.endAt - length)]);
+      expect(mine[0]!.attack).toBe('drop');
+      // The fall is longer than the cue in the plan's numbers: it begins in the tell, after the lock.
+      expect(h.endAt - length).toBeGreaterThan(locked);
+    }
+  });
+
+  it('a Block Drop a Rise again took says nothing more (LR34)', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, FALLS);
+    untilPhase(f, 'tell', 'drop');
+    const h = hazardById(f, own(f).hazard);
+    const from = f.ctx.events.length;
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'revive_boss_rest_s'));
+    until(f, () => f.state.clock.tick >= h.endAt, 'the tick the block would have landed');
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+  });
+
+  it.each(landsOf(false))('land %i, the rest after the Block Drop (l.425 "it flies to the ring wall and tears a new block from it"): the body\'s cue of it is said once a loop, on the tick that rest begins', (land) => {
+    const f = inLand(land);
+    const words = momentsNamed(f.body.body, NEW_BLOCK);
+    const said = loop(f);
+    for (const w of words) {
+      const mine = said.filter((m) => m.moment === w);
+      expect(mine).toHaveLength(1);
+      expect(mine[0]!.phase).toBe('flight');
+    }
+    // On the rest's first tick: a second play of the same fight, to that tick.
+    const g = inLand(land);
+    untilPhase(g, 'flight');
+    for (const w of words) expect(said.filter((m) => m.moment === w).map((m) => m.tick)).toEqual([g.state.clock.tick]);
+  });
+
+  it.each(landsOf(true))('land %i, the stronger form\'s flight (a loop of the sound\'s, "the whole fight ... in place of" the plain form\'s): its cue is said once, as the fight begins, and never again; the plain form says none', (land) => {
+    const f = inLand(land, true);
+    const words = momentsNamed(f.body.body, WINGS);
+    // The begin's own events stand before the first tick.
+    for (const w of words) expect(timesSaid(momentsSince(f, 0), w)).toBe(1);
+    const said = loop(f);
+    for (const w of words) expect(said.filter((m) => m.moment === w)).toEqual([]);
+    const plain = landsOf(false).includes(land) ? inLand(land) : null;
+    if (plain) {
+      loop(plain);
+      for (const w of words) expect(timesSaid(momentsSince(plain, 0), w)).toBe(0);
+    }
   });
 });

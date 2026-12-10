@@ -5,7 +5,8 @@
 //
 // Pure functions; no rule reads the machine; the only maths is src/core/math.ts.
 import { hypot } from '../../core/math';
-import type { AnyShape, BoxShape, HazardShape, HoledShape } from './types';
+import type { Ctx } from './modules';
+import type { AnyShape, BoxShape, HazardShape, HoledShape, State, WeaponShape } from './types';
 
 /** A shape with a hole: the whole shape and the box cut out of it (shapeBox of state.ts makes the box). */
 export function shapeHoled(of: AnyShape, hole: BoxShape): HoledShape {
@@ -68,3 +69,70 @@ export function touchesHoled(shape: HoledShape, x: number, y: number, r: number,
 export function wholeOf(shape: HazardShape): AnyShape {
   return shape.kind === 'holed' ? shape.of : shape;
 }
+
+/**
+ * THE READER OF A WEAPON'S SHAPE (the mapper's row O580; the lead's ruling of Dec 5, 2026, 4:39 AM MT;
+ * modules.ts, WeaponsModule.shapeHits): is this shape of state.shapes a box of a rider's weapon that hits,
+ * as it stands in the list? The one way to the weapons' answer for a rule that is not the weapons', so that
+ * no rule keeps guesses of its own about which shape is a picture, and no module imports another.
+ * PICK (game-plan/ENEMIES-behaviours.md l.597, "a swept rider weapon hitbox", names the box and no way to
+ * know one where the weapons say nothing): with no door filled (the stubs, a test's weapons) the answer is
+ * the word of WeaponShape.phase, "'live' while it hits": a live shape hits, one in its tell or armed does
+ * not. The weapons' builder's pick was true for every shape; this one never lets a shape in its tell pop a
+ * copy. To undo: the right side of the `??`, one line.
+ * It reads the shape and asks the door; it writes nothing.
+ */
+export function shapeHits(state: State, ctx: Ctx, shape: WeaponShape): boolean {
+  return ctx.modules.weapons.shapeHits?.(state, shape) ?? shape.phase === 'live';
+}
+
+/**
+ * WeaponShape.sinceTurn: what a list's shapes break of the word, a line a fault, each naming its shape;
+ * none where no shape is in flight and none says the key. A fault: a word that is no length (a number
+ * that is not finite, or no number) or a length under nought; the word on a shape that does not say
+ * `flight`; and WHO OWES IT (the lead's ruling of Dec 7, 2026, 10:37 AM MT, and his yes of 11:53 AM MT to
+ * the guard taking both halves): a CIRCLE in flight that says none, and a CAPSULE in flight that says one
+ * (its two ends tell its way on the tick).
+ * PICK (game-plan/BALANCE-weapons.md l.703 names the turn and no kind of shape; the ruling names circles
+ * and capsules alone): a sector in flight owes nothing and may say the word; it is asked for the form
+ * alone. To undo: one line of this guard.
+ * Not asked: that the length is the true one (the turn is its weapon's own). The bed asks it of every
+ * state of every ride. It reads the list and writes nothing.
+ */
+export function sinceTurnStrays(shapes: readonly WeaponShape[]): string[] {
+  const faults: string[] = [];
+  for (const shape of shapes) {
+    const said: unknown = shape.sinceTurn;
+    const name = `shape ${shape.id} (${shape.weapon})`;
+    if (said === undefined) {
+      if (shape.flight === true && shape.shape.kind === 'circle') faults.push(`${name}: it is a circle in flight and says no way since its turn: a circle in flight owes the word on every tick it is listed`);
+      continue;
+    }
+    if (typeof said !== 'number' || !Number.isFinite(said) || said < 0) faults.push(`${name}: its way since its turn is ${typeof said === 'number' ? String(said) : JSON.stringify(said)}: the word is a length in L, nought or more`);
+    else if (shape.flight !== true) faults.push(`${name}: it says a way since its turn (${said}) and says no flight: the word is a shape's in flight alone`);
+    else if (shape.shape.kind === 'capsule') faults.push(`${name}: it is a capsule in flight and says a way since its turn (${said}): a capsule in flight says none, its two ends tell its way on the tick`);
+  }
+  return faults;
+}
+
+/**
+ * T51, WeaponShape.show: true when a shape of `now` holds the key `show` with anything but true, says it
+ * is a show and a shot in flight at once, is a show listed again with a later `until` than `was` held for
+ * its id, or says the word where `was` did not for its id, or no longer says it where `was` did (the word
+ * is the shape's on every tick it is listed). False where no shape of either list holds the key: as
+ * before the word. `was` is the list of the tick before, empty where there was none; a show gone from the
+ * list does not stray. The bed asks it of every state of every ride. It reads the two lists and writes
+ * nothing.
+ */
+export function shapeShowStrays(was: readonly WeaponShape[], now: readonly WeaponShape[]): boolean {
+  for (const shape of now) {
+    const told = 'show' in shape;
+    if (told && (shape.show !== true || shape.flight === true)) return true;
+    const before = was.find((w) => w.id === shape.id);
+    if (before === undefined) continue;
+    if (told !== (before.show === true)) return true;
+    if (told && shape.until > before.until) return true;
+  }
+  return false;
+}
+

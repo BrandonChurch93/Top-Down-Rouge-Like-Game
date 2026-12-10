@@ -1,0 +1,403 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/move-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/move-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/move-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png",
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/entry-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/entry-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/entry-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png",
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/rest-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/rest-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/rest-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png",
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/flinch-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/flinch-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/flinch-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png",
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png",
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-strike-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-strike-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png",
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/shove-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png",
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-tell-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-tell-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-tell-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png",
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png",
+   "sha256": "483a396c81950dcdffd5ad5c74c8258d7be257d76440ae714091ff2803645956"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png",
+   "sha256": "483a396c81950dcdffd5ad5c74c8258d7be257d76440ae714091ff2803645956"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-strike-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png",
+   "sha256": "483a396c81950dcdffd5ad5c74c8258d7be257d76440ae714091ff2803645956"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-recovery-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-recovery-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/slam-recovery-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png",
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/death-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/death-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/death-3.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png",
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/open-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/open-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/open-1.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/keys/open-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/edge/open-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  },
+  "assets-src/body-la7-giant-blackthorn-knight/flash/open-2.png": {
+   "original": "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png",
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163"
+  }
+ }
+}

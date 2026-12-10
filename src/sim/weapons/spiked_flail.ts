@@ -62,4 +62,7 @@ function tick(f: Fire): void {
   });
 }
 
-export const spikedFlail: WeaponDef = { id: 'spiked_flail', key: 'flail', prefix: 'w', tick };
+export const spikedFlail: WeaponDef = {
+  id: 'spiked_flail', key: 'flail', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

@@ -10,10 +10,13 @@ import { describe, expect, it, vi } from 'vitest';
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { kitCardNumber } from '../../../src/data/index';
+import { harmlessAt, pausedAt, sentStrays, sentTo } from '../../../src/sim/contract/index';
 import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';
 import { PART_FORM, isPart, ownOf, partName } from '../../../src/sim/boss/role';
 import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
+import { bombardier } from '../../../src/sim/boss/bombardier';
+import { marksman } from '../../../src/sim/boss/marksman';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerSeams } from '../../../src/sim/boss/runner';
 import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
@@ -324,16 +327,39 @@ describe.each(CASES)('a beat that leaves out what was about to begin (Beat.skip)
   });
 });
 
+describe('every role of the kit answers whether its body is shut (Role.shut)', () => {
+  const ALL: { name: RoleName; make: (frame: Frame) => Role }[] = [
+    { name: 'Skylord', make: (frame) => skylord(frame) },
+    { name: 'Warlord', make: (frame) => warlord(frame) },
+    { name: 'Runner', make: (frame) => runner(frame) },
+    { name: 'Marksman', make: (frame) => marksman(frame) },
+    { name: 'Bombardier', make: (frame) => bombardier(frame) },
+  ];
+  it.each(ALL)('the $name with no signature: false before its loop and through its first ticks, whatever its body says of a target', (c) => {
+    const f = roleFixture(c.make, c.name);
+    f.answer = () => true;
+    expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+    for (let k = 0; k < f.ctx.ticks(T.open); k++) {
+      tick(f);
+      expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+    }
+    // A body that is no target for another cause is not shut by that.
+    f.body.targetable = false;
+    expect(f.role.shut?.(f.state, f.ctx, f.fight, f.body)).toBe(false);
+  });
+});
+
 describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
   /** A beat at the first attack's joint, once, that takes the body under and brings it up at a place. */
   function gone(toward: (f: F) => Vec) {
-    const was = { targetable: false, contact: false };
+    const was: { targetable: boolean; contact: boolean; pose: Enemy['pose'] } = { targetable: false, contact: false, pose: undefined };
     const seams: BeatSeams = {};
     const f = fixture(c, seams);
     seams.beat = (_state, _ctx, _fight, body, joint) => {
       if (joint.next !== c.first || joint.last === 'B') return null;
       was.targetable = body.targetable;
       was.contact = body.contact;
+      was.pose = body.pose;
       // The test gives its touch a danger, so that the going under is seen to take it.
       body.contact = true;
       return beatOf(body, { marks: [], under: { toward: toward(f) } });
@@ -347,7 +373,8 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     const { f, was } = gone(middle);
     expect(was.targetable).toBe(true);
     const o = bag(f);
-    expect(o.inter!.under).toEqual({ ...middle(f), contact: true });
+    // What its body said of where it was is kept with it (the Skylord: 'air'; the others said nothing).
+    expect(o.inter!.under).toEqual({ ...middle(f), contact: true, ...(was.pose === undefined ? {} : { pose: was.pose }) });
     expect(JSON.parse(JSON.stringify(o.inter))).toEqual(o.inter);
     const stood = { ...f.body.pos };
     const tell = f.ctx.ticks(T.tell + extra(f));
@@ -366,6 +393,73 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     expect(f.body.pos).toEqual(middle(f));
     // It came up there: it is not drawn riding the way between.
     expect(f.body.vel).toEqual({ x: 0, y: 0 });
+  });
+
+  it('the body says it is under the ground (contract 3, E3, Enemy.pose; the lead\'s order of Dec 4, 2026, 2:01 PM MT) on every tick it is under and on no other: at the tell\'s end, at a beat ended in its tell and at a Rise again it says what it said before', () => {
+    const { f, was } = gone(middle);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(bag(f).inter!.under).not.toBeNull();
+      expect(f.body.pose).toBe('under');
+      tick(f);
+    }
+    expect(f.body.pose).toBe('under');
+    expect(JSON.parse(JSON.stringify(bag(f).inter))).toEqual(bag(f).inter);
+    tick(f);
+    expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
+    expect(f.body.pose).toBe(was.pose);
+    if (c.name === 'Skylord') expect(f.body.pose).toBe(skylordOwn(f.fight).air);
+
+    const ended = gone(middle);
+    expect(ended.f.body.pose).toBe('under');
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    // The Skylord stands open on the ground (the stand sets it down), and says nothing there.
+    expect(ended.f.body.pose).toBe(c.name === 'Skylord' ? undefined : ended.was.pose);
+    if (c.name === 'Skylord') expect(skylordOwn(ended.f.fight).air).toBe('ground');
+
+    const again = gone(middle);
+    expect(again.f.body.pose).toBe('under');
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(bag(again.f).inter).toBeNull();
+    expect(again.f.body.pose).toBe(again.was.pose);
+    if (c.name === 'Skylord') expect(again.f.body.pose).toBe(skylordOwn(again.f.fight).air);
+  });
+
+  it('the role says its body is shut (Role.shut; LA4-scorched-wastes.md l.187 "invulnerable while submerged") on every tick the beat holds it under and on no other: before the beat, at the tell\'s end, at a beat ended in its tell and at a Rise again it says false; the asking writes nothing', () => {
+    const shut = (g: F) => g.role.shut?.(g.state, g.ctx, g.fight, g.body);
+    const fresh = fixture(c, {});
+    expect(shut(fresh)).toBe(false);
+    run(c, fresh, () => bag(fresh).phase !== 'start', 'the loop');
+    expect(shut(fresh)).toBe(false);
+
+    const { f } = gone(middle);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(bag(f).inter!.under).not.toBeNull();
+      expect(f.body.targetable).toBe(false);
+      expect(shut(f)).toBe(true);
+      tick(f);
+    }
+    const before = JSON.stringify(f.state);
+    expect(shut(f)).toBe(true);
+    expect(JSON.stringify(f.state)).toBe(before);
+    tick(f);
+    expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
+    expect(shut(f)).toBe(false);
+
+    const ended = gone(middle);
+    expect(shut(ended.f)).toBe(true);
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    expect(shut(ended.f)).toBe(false);
+
+    const again = gone(middle);
+    expect(shut(again.f)).toBe(true);
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(shut(again.f)).toBe(false);
   });
 
   it('a place beyond the ring wall: it comes up inside the wall', () => {
@@ -1318,12 +1412,25 @@ describe('the Warlord\'s own seams', () => {
     expect(named!.takenMult).toBeUndefined();
     expect(other!.takenMult).toBe(share);
     expect(named!.holdAttackUntil).toBe(at + f.ctx.ticks(T.short));
-    expect(other!.holdAttackUntil).toBeUndefined();
+    // A guard the stagger does not name carries no hold of the pause. Since the turns of the guards
+    // (ENEMIES-bosses.md l.485 "Only one guard attack is allowed at a time"; `turnOf` of warlord.ts) what
+    // it may carry is the turn's alone, the tick after its next step and no further: of the guards not
+    // named one is free, and the paused guard takes no turn.
+    const rest = () => o.guards.filter((g) => g.id !== named!.id).map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(other!.holdAttackUntil === undefined || other!.holdAttackUntil === at + 2).toBe(true);
+    expect(rest().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(rest().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== at + 2)).toEqual([]);
     ticks(f, f.ctx.ticks(T.short) - 1);
     expect(o.paused).toHaveLength(1);
     tick(f);
     expect(o.paused).toEqual([]);
-    expect(named!.holdAttackUntil).toBeUndefined();
+    // The pause's hold is off the named guard: it carries none, or the turn's while it waits its turn, and
+    // of all the guards one is free.
+    const ended = f.state.clock.tick;
+    const all = () => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    expect(named!.holdAttackUntil === undefined || named!.holdAttackUntil === ended + 2).toBe(true);
+    expect(all().filter((e) => e.holdAttackUntil === undefined)).toHaveLength(1);
+    expect(all().filter((e) => e.holdAttackUntil !== undefined && e.holdAttackUntil !== ended + 2)).toEqual([]);
     expect(o.noGlow).toEqual(ids);
     until(f, () => o.phase !== 'beat', 'the stand\'s end');
     expect(o.noGlow).toEqual([]);
@@ -1371,7 +1478,67 @@ describe('the Warlord\'s own seams', () => {
     expect(o.hasted.length).toBeGreaterThan(0);
   });
 
-  it.todo('staggers, what it takes from the guards: a paused guard stands still (LA4-scorched-wastes.md l.158): no word of the contract by which a boss stands a helper still (asked for CONTRACT 4)');
+  // OWED O297 (the contract's Enemy.pausedUntil, src/sim/contract/types.ts: "WRITTEN by its boss alone, in
+  // boss.move, once, with the tick the pause ends ... and taken off (deleted) or left to pass"). What was a
+  // todo here ("a paused guard stands still", LA4-scorched-wastes.md l.158) is held in two halves: the word
+  // the role writes, here; that the body the word is written on stands still in the real loop, in
+  // tests/sim/boss/warlord-sent-ride.test.ts.
+  it('staggers, what it takes from the guards: a paused guard carries the tick its pause ends (Enemy.pausedUntil) from the stagger\'s tick to that tick, no other guard and no helper of another\'s carries it, and it is taken off, never nulled, on the tick the pause ends (LA4-scorched-wastes.md l.158; OWED O297)', () => {
+    let armed = false;
+    let ids: number[] = [];
+    const f = make({ staggers: () => (armed ? { openS: T.open, hold: { ids, s: T.short } } : null) });
+    until(f, () => own(f).guards.length > 1, 'the first guards');
+    untilPhase(f, 'rest');
+    const o = own(f);
+    const [named, other] = o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    // A helper that is none of the Warlord's guards, with a pause another hand wrote: the role leaves it be.
+    const stranger = f.ctx.modules.enemies.spawn(f.state, f.ctx, { body: named!.body, form: 'helper', pos: { ...named!.pos }, hpMult: 1, hp: null, slot: -1 })!;
+    const theirs = f.state.clock.tick + f.ctx.ticks(T.open + T.open);
+    stranger.pausedUntil = theirs;
+    for (const e of [named!, other!]) expect('pausedUntil' in e).toBe(false);
+    ids = [named!.id];
+    armed = true;
+    tick(f);
+    armed = false;
+    const at = f.state.clock.tick;
+    const ends = at + f.ctx.ticks(T.short);
+    expect(o.paused).toEqual([{ id: named!.id, until: ends }]);
+    for (let t = at; t < ends; t++) {
+      expect(f.state.clock.tick).toBe(t);
+      expect(named!.pausedUntil).toBe(ends);
+      expect(pausedAt(named!, t)).toBe(true);
+      expect('pausedUntil' in other!).toBe(false);
+      expect(stranger.pausedUntil).toBe(theirs);
+      expect(sentStrays(f.state.enemies)).toEqual([]);
+      tick(f);
+    }
+    // The tick the pause ends: the bag forgets it and the key is gone from the body, not null on it.
+    expect(f.state.clock.tick).toBe(ends);
+    expect(o.paused).toEqual([]);
+    expect('pausedUntil' in named!).toBe(false);
+    expect(stranger.pausedUntil).toBe(theirs);
+    // Neither word of a sending was written for a pause.
+    for (const e of [named!, other!]) expect(['goTo' in e, 'harmlessUntil' in e]).toEqual([false, false]);
+  });
+
+  it('staggers, what it takes from the guards: a Rise again and the Warlord\'s death each take the pause off its guard at once (Enemy.pausedUntil; OWED O297)', () => {
+    for (const how of ['a Rise again', 'the death'] as const) {
+      let armed = false;
+      let ids: number[] = [];
+      const f = make({ staggers: () => (armed ? { openS: T.open, hold: { ids, s: T.open } } : null) });
+      until(f, () => own(f).guards.length > 1, 'the first guards');
+      untilPhase(f, 'rest');
+      const named = f.state.enemies.find((e) => e.id === own(f).guards[0]!.id)!;
+      ids = [named.id];
+      armed = true;
+      tick(f);
+      armed = false;
+      expect(pausedAt(named, f.state.clock.tick), how).toBe(true);
+      if (how === 'the death') f.role.died!(f.state, f.ctx, f.fight, f.body);
+      else f.role.rest(f.state, f.ctx, f.fight, f.body, T.open);
+      expect('pausedUntil' in named, how).toBe(false);
+    }
+  });
 
   it('a beat\'s guardsTo: from the beat\'s first tick the place stands in the bag and the guards\' hold runs tick for tick, through a beat that follows at the same joint, and both end the tick it leaves its beats', () => {
     const to = { x: 1, y: 2 };
@@ -1389,14 +1556,17 @@ describe('the Warlord\'s own seams', () => {
     until(f, () => {
       if (own(f).phase !== 'beat') return true;
       expect(own(f).guardsTo).toEqual(to);
-      expect(own(f).guardsHeldUntil).toBe(f.state.clock.tick + 1);
+      // Held at the guards' next step, which is the enemies' of the tick after: `tick < holdAttackUntil` is
+      // asked there (src/sim/loop/sim.ts: enemies.move runs before boss.move). Before O297 the hold named the
+      // tick after and no further, and held nothing at that step.
+      expect(own(f).guardsHeldUntil).toBeGreaterThan(f.state.clock.tick + 1);
       return false;
     }, 'the beats\' end');
     expect(own(f).played['B2']).toBe(1);
     expect(own(f).phase).toBe('rest');
     expect(own(f).guardsTo).toBeNull();
-    // The hold ended with the last tick of the beats.
-    expect(own(f).guardsHeldUntil).toBe(f.state.clock.tick);
+    // The hold ended with the last tick of the beats: the guards' next step is free.
+    expect(own(f).guardsHeldUntil).toBeLessThanOrEqual(f.state.clock.tick + 1);
     expect(JSON.parse(JSON.stringify(own(f)))).toEqual(own(f));
   });
 
@@ -1410,7 +1580,99 @@ describe('the Warlord\'s own seams', () => {
     expect(own(f).guardsTo).toBeNull();
   });
 
-  it.todo('a beat\'s guardsTo: the living guards walk to the place, their touch deals nothing and they begin no attack (LA3-blighted-mire.md l.141): the hold waits for Enemy.holdAttackUntil (CONTRACT 3), the walk and the touch for a word of the contract by which a boss sends its helpers (asked for CONTRACT 4)');
+  // OWED O297 (the contract's Enemy.goTo and Enemy.harmlessUntil, src/sim/contract/types.ts: goTo "WRITTEN by
+  // its boss alone ..., on every tick the sending stands, and taken off (deleted, never null) on the tick it
+  // ends"; harmlessUntil "a tick ahead for as long as the body is to be harmless"). What was a todo here ("the
+  // living guards walk to the place, their touch deals nothing and they begin no attack", LA3-blighted-mire.md
+  // l.141) is held in two halves: the words the role writes, here; that the bodies they are written on walk
+  // to the place and begin no attack in the real loop, in tests/sim/boss/warlord-sent-ride.test.ts.
+  it('a beat\'s guardsTo: on every tick the sending stands each living guard carries the place, a pair of its own (Enemy.goTo), and a touch that deals nothing on that tick (Enemy.harmlessUntil, a tick ahead), and is held from a new attack at its next step; the tick the Warlord leaves its beats both words are taken off, never nulled, and its next step is free (LA3-blighted-mire.md l.141; OWED O297)', () => {
+    const to = { x: 1, y: 2 };
+    const f = make({
+      beat(_state, _ctx, _fight, body, joint) {
+        if (joint.next !== 'rest' || joint.loop > 0 || joint.last === 'B2') return null;
+        if (joint.last === 'B') return beatOf(body, { name: 'B2', marks: [], instead: false });
+        return beatOf(body, { marks: [], instead: false, guardsTo: to });
+      },
+    });
+    const guards = () => own(f).guards.map((g) => f.state.enemies.find((e) => e.id === g.id && !e.gone)!);
+    const said = (e: Enemy) => [ 'goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e ];
+    // Before the beat no guard carries a word of a sending.
+    until(f, () => {
+      if (own(f).phase === 'beat' && own(f).attack === 'B') return true;
+      for (const e of guards()) expect(said(e)).toEqual([false, false, false]);
+      return false;
+    }, 'the beat');
+    expect(guards().length).toBeGreaterThan(1);
+    let stood = 0;
+    until(f, () => {
+      if (own(f).phase !== 'beat') return true;
+      const now = f.state.clock.tick;
+      for (const e of guards()) {
+        expect(sentTo(e)).toEqual(to);
+        expect(e.harmlessUntil).toBe(now + 1);
+        expect(harmlessAt(e, now)).toBe(true);
+        // Its next step is the enemies' of the tick after: `tick < holdAttackUntil` is asked there.
+        expect(e.holdAttackUntil).toBeGreaterThan(now + 1);
+        expect('pausedUntil' in e).toBe(false);
+      }
+      // A pair of its own: no guard is handed the bag's pair or another guard's.
+      const pairs = guards().map((e) => e.goTo);
+      expect(new Set([...pairs, own(f).guardsTo]).size).toBe(pairs.length + 1);
+      expect(sentStrays(f.state.enemies)).toEqual([]);
+      stood += 1;
+      return false;
+    }, 'the beats\' end');
+    expect(stood).toBeGreaterThan(1);
+    expect(own(f).played['B2']).toBe(1);
+    const left = f.state.clock.tick;
+    for (const e of guards()) expect(said(e)).toEqual([false, false, false]);
+    // The hold of the walk is off: at the guards' next step one guard is free, and each other is held by
+    // the turn alone, to the tick after that step and no further (ENEMIES-bosses.md l.485 "Only one guard
+    // attack is allowed at a time"; `turnOf` of warlord.ts).
+    expect(guards().filter((e) => e.holdAttackUntil === undefined || !(left + 1 < e.holdAttackUntil))).toHaveLength(1);
+    expect(guards().filter((e) => e.holdAttackUntil !== undefined && left + 1 < e.holdAttackUntil && e.holdAttackUntil !== left + 2)).toEqual([]);
+  });
+
+  it('a beat\'s guardsTo: a Rise again in the beat and the Warlord\'s death in it each take the place and the harmless touch off its guards at once (Enemy.goTo, Enemy.harmlessUntil; OWED O297)', () => {
+    for (const how of ['a Rise again', 'the death'] as const) {
+      const f = make({
+        beat: (_s, _c, _f, body, joint) => (joint.next === 'rest' && joint.last !== 'B' ? beatOf(body, { marks: [], instead: false, guardsTo: { x: 1, y: 2 } }) : null),
+      });
+      untilPhase(f, 'beat', 'B');
+      const guards = own(f).guards.map((g) => f.state.enemies.find((e) => e.id === g.id && !e.gone)!);
+      expect(guards.length, how).toBeGreaterThan(0);
+      for (const e of guards) expect([sentTo(e), harmlessAt(e, f.state.clock.tick)], how).toEqual([{ x: 1, y: 2 }, true]);
+      if (how === 'the death') f.role.died!(f.state, f.ctx, f.fight, f.body);
+      else f.role.rest(f.state, f.ctx, f.fight, f.body, T.open);
+      for (const e of guards) expect(['goTo' in e, 'harmlessUntil' in e], how).toEqual([false, false]);
+    }
+  });
+
+  // Reworded with the guards' keep of the Warlord's own tells (ENEMIES-bosses.md l.485; the lead's rulings
+  // of Dec 7, 2026, 3:08 AM and 3:11 AM MT): what stood here ("writes none of the three words ... through two
+  // whole loops") holds on every tick outside a tell of its own as it did, and in a tell no body but a guard
+  // of its own carries a word. No check is taken away: the tells' own words are held in
+  // tests/sim/boss/warlord.test.ts and tests/sim/boss/warlord-guards-keep.test.ts.
+  it('a Warlord that sends no guard in a beat and pauses none writes no word outside its own tells: through two whole loops no body of the ring carries Enemy.goTo or Enemy.harmlessUntil on a tick that is no tell of its own, none carries Enemy.pausedUntil ever, and in its tells its own living guards alone carry the two words of the keep (OWED O297; ENEMIES-bosses.md l.485)', () => {
+    const f = make({});
+    let guarded = 0;
+    let keeps = 0;
+    until(f, () => {
+      if (own(f).loop > 1) return true;
+      const tell = own(f).phase === 'tell';
+      const mine = new Set(own(f).guards.map((g) => g.id));
+      for (const e of f.state.enemies) {
+        const kept = tell && mine.has(e.id) && !e.gone;
+        expect(['goTo' in e, 'harmlessUntil' in e, 'pausedUntil' in e]).toEqual([kept, kept, false]);
+        if (kept) keeps += 1;
+      }
+      if (own(f).guards.length > 0) guarded += 1;
+      return false;
+    }, 'the third loop');
+    expect(guarded).toBeGreaterThan(0);
+    expect(keeps).toBeGreaterThan(0);
+  });
 });
 
 // ---------------------------------------------------------------------------------------------------

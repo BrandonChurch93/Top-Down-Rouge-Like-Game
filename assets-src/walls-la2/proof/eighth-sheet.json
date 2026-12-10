@@ -1,0 +1,280 @@
+{
+ "made": "python3 assets-src/walls-la2/proof_eighth.py",
+ "tree": "1d82fa6792490b840902b4fb8aec105a34cb5006",
+ "main_in_it": "7e5612b0fc7f53c9d56addfdd78797b7e3e184ee",
+ "model": "gpt_image_2_6_sunburst",
+ "the_takes": {
+  "7": {
+   "file": "assets-src/walls-la2/original/rim_leaves_side_t1.png",
+   "sha256": "bfbeabec9eba65bad4aba012de0b212dceea817e3ac3b5b74b0f576d401d8920",
+   "px": [
+    724,
+    2171
+   ],
+   "mode": "RGBA",
+   "bytes": 1950913,
+   "model": "gpt_image_2_6_sunburst",
+   "prompt": "assets-src/walls-la2/prompts/take7_leaves_side.txt",
+   "prompt_sha256": "6a1898eee55a90567bd62b9da1382a23fdd90e36999b9b37d5510e3e37ca0995",
+   "passed_in_in_this_order": [
+    "prompts/take5_input_left_side_crop.png",
+    "LA2"
+   ],
+   "as_laid": {
+    "file": "assets-src/walls-la2/original/rim_leaves_side_t1.png",
+    "strips": [
+     {
+      "first_column_solid_from_end_to_end": 14,
+      "the_line": 64,
+      "the_foots_last_column": 326,
+      "rows": [
+       2,
+       2169
+      ]
+     },
+     {
+      "first_column_solid_from_end_to_end": 398,
+      "the_line": 434,
+      "the_foots_last_column": 700,
+      "rows": [
+       2,
+       2169
+      ]
+     }
+    ],
+    "px_of_the_cut_to_one_of_its_own": 0.45,
+    "the_foots_depth_px_as_laid": 120,
+    "the_foots_depth_L": 1.218,
+    "one_figure_on_every_px": 1.1521,
+    "mean_lightness_of_its_solid_px_as_laid": 58.58,
+    "asked": 58.81,
+    "the_reach_steps_at_the_joins_of_two_strips_px": {
+     "a": [
+      5,
+      8
+     ],
+     "b": [
+      8,
+      5
+     ]
+    }
+   }
+  },
+  "8": {
+   "file": "assets-src/walls-la2/original/rim_leaves_side_t2.png",
+   "sha256": "72ea303a6ca72eda7773e493a2fb6b42e1a8cb6e4cfb0ea784f741d3c63178cf",
+   "px": [
+    724,
+    2172
+   ],
+   "mode": "RGBA",
+   "bytes": 2229411,
+   "model": "gpt_image_2_6_sunburst",
+   "prompt": "assets-src/walls-la2/prompts/take7_leaves_side.txt",
+   "prompt_sha256": "6a1898eee55a90567bd62b9da1382a23fdd90e36999b9b37d5510e3e37ca0995",
+   "passed_in_in_this_order": [
+    "prompts/take5_input_left_side_crop.png",
+    "LA2"
+   ],
+   "as_laid": {
+    "file": "assets-src/walls-la2/original/rim_leaves_side_t2.png",
+    "strips": [
+     {
+      "first_column_solid_from_end_to_end": 45,
+      "the_line": 92,
+      "the_foots_last_column": 308,
+      "rows": [
+       2,
+       2170
+      ]
+     },
+     {
+      "first_column_solid_from_end_to_end": 415,
+      "the_line": 446,
+      "the_foots_last_column": 678,
+      "rows": [
+       2,
+       2170
+      ]
+     }
+    ],
+    "px_of_the_cut_to_one_of_its_own": 0.45,
+    "the_foots_depth_px_as_laid": 105,
+    "the_foots_depth_L": 1.066,
+    "one_figure_on_every_px": 1.1663,
+    "mean_lightness_of_its_solid_px_as_laid": 58.71,
+    "asked": 58.81,
+    "the_reach_steps_at_the_joins_of_two_strips_px": {
+     "a": [
+      3,
+      7
+     ],
+     "b": [
+      7,
+      3
+     ]
+    }
+   }
+  },
+  "9": {
+   "file": "assets-src/walls-la2/original/rim_leaves_top_t1.png",
+   "sha256": "28e7426489b9b2383803fe193ba02bf421239f1d8d390ebbe43288aaf0ef1f50",
+   "px": [
+    2172,
+    724
+   ],
+   "mode": "RGBA",
+   "bytes": 1708795,
+   "model": "gpt_image_2_6_sunburst",
+   "prompt": "assets-src/walls-la2/prompts/take9_leaves_top.txt",
+   "prompt_sha256": "51ad1aa07d337f3b601a011890578c395437a7f92184963243ff0204c6e7e877",
+   "passed_in_in_this_order": [
+    "prompts/take3_input_run_top_crop.png",
+    "LA2"
+   ],
+   "laid": false
+  }
+ },
+ "the_second_figure": {
+  "the_power": 1.0637,
+  "the_lightness_held_beside_the_dark_of_255": 59.37,
+  "the_dark_of_255": 17.7,
+  "the_lit_part": "the share of a run's depth that does not go into the dark, nearest the line",
+  "spread_of_the_lit_parts_lightness": {
+   "the_left_sides": 32.36,
+   "the_right_sides_as_cut_now": 30.87,
+   "with_the_second_figure": 32.37
+  },
+  "mean_lightness_of_the_runs_whole": {
+   "the_left_sides": 34.25,
+   "the_right_sides_as_cut_now": 34.24,
+   "with_the_second_figure": 34.23
+  },
+  "spread_of_the_runs_whole": {
+   "the_left_sides": 26.59,
+   "the_right_sides_as_cut_now": 25.71,
+   "with_the_second_figure": 26.68
+  }
+ },
+ "the_walls_on_the_phone": {
+  "left": {
+   "7": {
+    "px_that_differ_from_the_wall_with_todays_foot": 146578,
+    "all_of_them_on_the_grounds_side_of_the_line": true,
+    "reach_inside_the_line_L": {
+     "least": 0.016,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.101,
+     "half_of_them": 0.42,
+     "all_but_a_twentieth": 1.05,
+     "most": 1.221
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.55,
+    "the_foots_reach_read_L": 1.221
+   },
+   "8": {
+    "px_that_differ_from_the_wall_with_todays_foot": 148374,
+    "all_of_them_on_the_grounds_side_of_the_line": true,
+    "reach_inside_the_line_L": {
+     "least": -0.039,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.124,
+     "half_of_them": 0.397,
+     "all_but_a_twentieth": 0.995,
+     "most": 1.065
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.52,
+    "the_foots_reach_read_L": 1.065
+   },
+   "now": {
+    "reach_inside_the_line_L": {
+     "least": 0.016,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.093,
+     "half_of_them": 0.187,
+     "all_but_a_twentieth": 0.358,
+     "most": 0.389
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.76,
+    "the_foots_reach_read_L": 0.389,
+    "the_side_as_drawn_past_the_line": {
+     "mean_lightness": 38.95,
+     "mean_red_less_blue": -6.9,
+     "spread_of_its_lightness": 28.46
+    }
+   }
+  },
+  "right": {
+   "spread": {
+    "px_that_differ_from_the_wall_as_cut_now": 346890,
+    "reach_inside_the_line_L": {
+     "least": 0.0,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.132,
+     "half_of_them": 0.412,
+     "all_but_a_twentieth": 0.638,
+     "most": 0.692
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.76,
+    "the_side_as_drawn_past_the_line": {
+     "mean_lightness": 37.41,
+     "mean_red_less_blue": -8.16,
+     "spread_of_its_lightness": 28.07
+    }
+   },
+   "both": {
+    "px_that_differ_from_the_wall_with_the_second_figure_alone": 173633,
+    "all_of_them_on_the_grounds_side_of_the_line": true,
+    "reach_inside_the_line_L": {
+     "least": 0.008,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.101,
+     "half_of_them": 0.42,
+     "all_but_a_twentieth": 1.05,
+     "most": 1.221
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.55,
+    "the_side_as_drawn_past_the_line": {
+     "mean_lightness": 37.41,
+     "mean_red_less_blue": -8.16,
+     "spread_of_its_lightness": 28.07
+    }
+   },
+   "now": {
+    "reach_inside_the_line_L": {
+     "least": 0.0,
+     "a_twentieth_of_the_rows_reach_no_further_than": 0.132,
+     "half_of_them": 0.412,
+     "all_but_a_twentieth": 0.638,
+     "most": 0.692
+    },
+    "longest_straight_stretch_of_the_foots_outline_as_drawn_L": 0.76,
+    "the_side_as_drawn_past_the_line": {
+     "mean_lightness": 37.43,
+     "mean_red_less_blue": -8.23,
+     "spread_of_its_lightness": 27.02
+    }
+   }
+  }
+ },
+ "the_feet_of_the_left_side_as_cut_now_mean_lightness": 58.81,
+ "the_datas_start_of_the_view": 0.75,
+ "camera_wall_overscan_L": 1.5,
+ "px_to_one_L_of_the_still": 128.589,
+ "picks": {
+  "LEAF_SCALE": 0.45,
+  "LEAF_GAP": 20,
+  "SPREAD_NEAR": 0.25,
+  "SPREAD_STEPS": 24,
+  "K_MOST": 3.0,
+  "SHOWN_TAKE": 2,
+  "and_make_pys": "SOLID_FROM, FULL, END_IN, LIGHT_NEAR; the picks of its make.json",
+  "and_the_sixth_sheets": "proof_sixth.py: STILLS_L, STILLS_R, WALL_BOX, WALL_UP_L"
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, eighth sheet, three takes of leaves alone for the feet and a second figure for the right wall, the bodies as on main 7e5612b0 - 1338x6083.jpg",
+   "bytes": 2511109,
+   "quality": 92,
+   "size": [
+    1338,
+    6083
+   ]
+  }
+ ]
+}

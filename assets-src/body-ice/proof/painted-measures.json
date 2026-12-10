@@ -1,0 +1,118 @@
+{
+ "tree": "TREE: f67ba567eec42b14794d82273c391f9d10a327ad, no uncommitted file of src/ or assets-src/",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "approvedScale": 0.18604651162790697,
+   "approvedFigurePx": 56.0,
+   "floors": {
+    "palest": {
+     "placePx": [
+      1458,
+      108
+     ],
+     "luminance": 0.26378395418455125,
+     "sidePx": 432
+    },
+    "darkest": {
+     "placePx": [
+      1188,
+      648
+     ],
+     "luminance": 0.19026222694780193,
+     "sidePx": 432
+    }
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "approvedScale": 0.22914987428301423,
+   "approvedFigurePx": 68.97411215918729,
+   "floors": {
+    "palest": {
+     "placePx": [
+      330,
+      660
+     ],
+     "luminance": 0.26159376729249034,
+     "sidePx": 532
+    },
+    "darkest": {
+     "placePx": [
+      1386,
+      660
+     ],
+     "luminance": 0.1917971739823297,
+     "sidePx": 532
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "approvedScale": 0.2242830051838034,
+   "approvedFigurePx": 67.50918456032483,
+   "floors": {
+    "palest": {
+     "placePx": [
+      260,
+      65
+     ],
+     "luminance": 0.2639785800913521,
+     "sidePx": 521
+    },
+    "darkest": {
+     "placePx": [
+      455,
+      1495
+     ],
+     "luminance": 0.19155925621748082,
+     "sidePx": 521
+    }
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "approvedScale": 0.2242830051838034,
+   "approvedFigurePx": 67.50918456032483,
+   "floors": {
+    "palest": {
+     "placePx": [
+      1885,
+      65
+     ],
+     "luminance": 0.26353076302324463,
+     "sidePx": 521
+    },
+    "darkest": {
+     "placePx": [
+      1625,
+      520
+     ],
+     "luminance": 0.19536096600281058,
+     "sidePx": 521
+    }
+   }
+  }
+ },
+ "pairs": 72,
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - FX4-7_m2 - Frost death moment 2 of 3 - 1671x941.png",
+  "blob": "a0485e0f7289785f6518cd08c873038687be22cd",
+  "figureRows": [
+   157,
+   458
+  ],
+  "cut": [
+   300,
+   40,
+   900,
+   560
+  ],
+  "class": "Light",
+  "drawnL": 0.7
+ }
+}

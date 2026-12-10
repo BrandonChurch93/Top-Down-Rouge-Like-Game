@@ -7,7 +7,11 @@
 //  - the knight's body is in no solid of the level (l.330; a timed solid has its own rule of passing,
 //    tests/sim/rider/barriers.test.ts and ridge-ride.test.ts);
 //  - every gem, coin and pickup on the ground lies in none of the level's solids the state holds (the free
-//    place of a drop: src/sim/field/solids.ts, freePlace).
+//    place of a drop: src/sim/field/solids.ts, freePlace). A gem or a coin the knight's reach has pulled lies
+//    no more: it flies to him in a straight line (BALANCE-feel.md l.192: "magnet radius at which XP gems and
+//    gold coins start flying toward the mount"; l.194), over a rock where one stands between, and is not
+//    asked. (MEASURED, Dec 5, 2026, with the field's zoom tried at a closer start: on land 5 the knight came
+//    to the far side of the rock the hand had laid its gems beside, and they flew over it at tick 3149.)
 // And over the ride: solids were seen, of more than one class, and more of them than at the start (the
 // window is his own); drops were seen. The stubbed twins are tests/sim/field/lands.test.ts (the rules of
 // where the solids stand) and pickups.test.ts ("on the first level of every land a gem dropped on a solid
@@ -89,7 +93,13 @@ describe('a ride of the first level of every land on the real modules', () => {
         }
         steps += 1;
         const solids = solidsOf(state);
-        const things: readonly { pos: Vec }[] = [...state.field.gems, ...state.field.coins, ...state.field.pickups];
+        // What flies is listed by its id in the field's own part (src/sim/field/index.ts, FieldOwn).
+        const own = state.field.own as unknown as { flyGems: readonly number[]; flyCoins: readonly number[] };
+        const things: readonly { pos: Vec }[] = [
+          ...state.field.gems.filter((g) => !own.flyGems.includes(g.id)),
+          ...state.field.coins.filter((c) => !own.flyCoins.includes(c.id)),
+          ...state.field.pickups,
+        ];
         const here = state.rider.pos;
         for (const s of solids) {
           if (!CLASSES.includes(s.class)) fault(`tick ${state.clock.tick}: solid ${s.id} is of the class ${s.class}`);

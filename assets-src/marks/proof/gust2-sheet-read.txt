@@ -1,0 +1,487 @@
+THE RALLYING ROAR'S GUST, THE SECOND SHEET: what dev/gust2-sheet.py printed as it made the two sheets (Dec 5, 2026; a tool's figures off the stills, STATED; the differ lines MEASURED). The stills: dev/gust-still.mjs of this rev (out/work/marks/gust2) beside the first sheet's (aed8da79, out/work/marks/gust).
+
+THE CLIP (dev/gust-still.mjs --clip; not committed):
+gust clip: out/work/marks/gust2/clip-LA1-wide.mp4 1920x1080, 121 pictures at 60 a second (30 of the tell, 61 of the strike, 30 after), 89 unlike
+gust clip: out/work/marks/gust2/clip-LA1-phoneUpright.mp4 1179x2556, 121 pictures at 60 a second (30 of the tell, 61 of the strike, 30 after), 89 unlike
+
+gust second sheet: LA1 wide: one lay: the stills with nothing handed of the two sets are one, pixel for pixel
+gust second sheet: LA1 wide: strike 15: 1180 px of litter, 0.56 to 0.87 L from the banner's foot, 11 things (11 of 12 px or more: the longest way over the broadest, the middle one 2.70; 11 lie within 30 degrees of the gust's way), mean (198, 160, 96) on (150, 128, 51), short 0.51, contrast 1.59
+gust second sheet: LA1 wide: strike 35: 3819 px of litter, 1.75 to 2.08 L from the banner's foot, 46 things (41 of 12 px or more: the longest way over the broadest, the middle one 2.81; 39 lie within 30 degrees of the gust's way), mean (190, 157, 91) on (141, 125, 47), short 0.52, contrast 1.61
+gust second sheet: LA1 wide: strike 55: 5791 px of litter, 2.94 to 3.28 L from the banner's foot, 66 things (65 of 12 px or more: the longest way over the broadest, the middle one 2.91; 60 lie within 30 degrees of the gust's way), mean (188, 156, 89) on (141, 126, 47), short 0.53, contrast 1.57
+gust second sheet: LA1 wide: strike 75: 9258 px of litter, 4.14 to 4.48 L from the banner's foot, 96 things (96 of 12 px or more: the longest way over the broadest, the middle one 2.98; 83 lie within 30 degrees of the gust's way), mean (189, 158, 91) on (139, 127, 46), short 0.52, contrast 1.58
+gust second sheet: LA1 wide: strike 95: 6340 px of litter, 5.33 to 5.67 L from the banner's foot, 63 things (63 of 12 px or more: the longest way over the broadest, the middle one 3.00; 59 lie within 30 degrees of the gust's way), mean (192, 159, 92) on (143, 128, 48), short 0.52, contrast 1.57
+gust second sheet: LA1 wide: strike 100: 5826 px of litter, 5.64 to 5.97 L from the banner's foot, 61 things (60 of 12 px or more: the longest way over the broadest, the middle one 2.91; 55 lie within 30 degrees of the gust's way), mean (188, 156, 89) on (143, 127, 48), short 0.53, contrast 1.53
+gust second sheet: LA1 wide: the first sheet's strike 55: 6890 px, 37 things (37 sized: the middle one 6.18; 10 along), mean (181, 160, 114), short 0.37, contrast 1.52
+gust second sheet: LA1 wide: differ: now live-15 and now live-35: 5087 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now live-55: 7088 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now live-75: 10461 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now live-95: 7693 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now live-100: 7084 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now today-55: 1194 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and first live-55: 8084 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now tell-50: 11710 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and first tell-50: 11711 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now tell-today: 11329 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 6: 1731 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 12: 2945 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 18: 4190 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 24: 5514 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 30: 7301 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 36: 8337 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 42: 9347 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 48: 8335 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-15 and clip tick 54: 7403 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now live-55: 9787 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now live-75: 13160 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now live-95: 10392 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now live-100: 9783 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now today-55: 3893 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and first live-55: 10783 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now tell-50: 14255 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and first tell-50: 14254 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now tell-today: 13790 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and now near-75: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and first near-75: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 6: 4440 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 12: 5657 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 18: 6857 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 24: 8197 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 30: 10000 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 36: 11036 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 42: 12046 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 48: 11034 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-35 and clip tick 54: 10102 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now live-75: 15161 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now live-95: 12393 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now live-100: 11784 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now today-55: 5894 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and first live-55: 11614 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now tell-50: 16402 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and first tell-50: 16401 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now tell-today: 15937 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 6: 6441 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 12: 7658 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 18: 8890 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 24: 10214 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 30: 11972 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 36: 13015 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 42: 14047 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 48: 13035 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-55 and clip tick 54: 12103 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now live-95: 15766 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now live-100: 15157 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now today-55: 9267 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and first live-55: 16157 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now tell-50: 19867 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and first tell-50: 19866 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now tell-today: 19402 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 6: 9814 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 12: 11031 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 18: 12263 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 24: 13587 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 30: 15374 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 36: 16410 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 42: 17375 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 48: 16356 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-75 and clip tick 54: 15476 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and now live-100: 12340 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and now today-55: 6499 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and first live-55: 13389 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and now tell-50: 17099 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and first tell-50: 17098 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and now tell-today: 16634 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 6: 7046 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 12: 8263 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 18: 9495 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 24: 10819 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 30: 12606 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 36: 13642 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 42: 14652 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 48: 13640 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-95 and clip tick 54: 12694 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and now today-55: 5890 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and first live-55: 12780 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and now tell-50: 16490 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and first tell-50: 16489 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and now tell-today: 16025 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 6: 6437 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 12: 7654 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 18: 8886 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 24: 10210 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 30: 11997 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 36: 13033 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 42: 14043 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 48: 13031 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now live-100 and clip tick 54: 12099 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and first live-55: 6890 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and now tell-50: 10600 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and first tell-50: 10599 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and now tell-today: 10135 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 6: 547 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 12: 1764 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 18: 2996 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 24: 4320 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 30: 6107 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 36: 7143 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 42: 8153 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 48: 7141 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now today-55 and clip tick 54: 6209 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and now tell-50: 17426 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and first tell-50: 17425 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and now tell-today: 16961 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and now near-75: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and first near-75: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 6: 7437 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 12: 8654 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 18: 9886 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 24: 11210 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 30: 12975 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 36: 14026 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 42: 15043 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 48: 14031 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first live-55 and clip tick 54: 13099 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and first tell-50: 326 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and now tell-today: 465 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 6: 11147 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 12: 12318 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 18: 13487 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 24: 14821 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 30: 16598 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 36: 17733 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 42: 18716 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 48: 17741 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-50 and clip tick 54: 16809 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and now tell-today: 464 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 6: 11146 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 12: 12317 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 18: 13486 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 24: 14820 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 30: 16597 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 36: 17732 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 42: 18715 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 48: 17740 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first tell-50 and clip tick 54: 16808 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and now near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and first near-75: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 6: 10682 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 12: 11863 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 18: 13022 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 24: 14356 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 30: 16133 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 36: 17268 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 42: 18251 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 48: 17276 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now tell-today and clip tick 54: 16344 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and first near-75: 13444 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 6: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 12: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 18: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 24: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 30: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 36: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 42: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 48: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: now near-75 and clip tick 54: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 6: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 12: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 18: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 24: 2072113 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 30: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 36: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 42: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 48: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: first near-75 and clip tick 54: 2072112 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 12: 2311 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 18: 3543 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 24: 4867 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 30: 6654 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 36: 7690 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 42: 8700 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 48: 7688 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 6 and clip tick 54: 6756 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 18: 4760 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 24: 6084 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 30: 7871 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 36: 8907 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 42: 9917 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 48: 8905 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 12 and clip tick 54: 7973 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 24: 7316 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 30: 9103 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 36: 10139 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 42: 11149 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 48: 10137 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 18 and clip tick 54: 9205 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 24 and clip tick 30: 10427 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 24 and clip tick 36: 11463 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 24 and clip tick 42: 12473 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 24 and clip tick 48: 11461 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 24 and clip tick 54: 10529 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 30 and clip tick 36: 13250 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 30 and clip tick 42: 14260 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 30 and clip tick 48: 13248 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 30 and clip tick 54: 12316 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 36 and clip tick 42: 15296 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 36 and clip tick 48: 14284 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 36 and clip tick 54: 13352 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 42 and clip tick 48: 15294 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 42 and clip tick 54: 14362 of 2073600 px differ
+gust second sheet: LA1 wide: differ: clip tick 48 and clip tick 54: 13350 of 2073600 px differ
+gust second sheet: LA1 wide: wrote /tmp/sheets/gust2-wide.png, 2812 x 2370, 2040559 B
+
+gust second sheet: LA1 phoneUpright: one lay: the stills with nothing handed of the two sets are one, pixel for pixel
+gust second sheet: LA1 phoneUpright: strike 15: 1716 px of litter, 0.56 to 0.87 L from the banner's foot, 11 things (11 of 12 px or more: the longest way over the broadest, the middle one 2.72; 11 lie within 30 degrees of the gust's way), mean (198, 160, 96) on (150, 128, 51), short 0.51, contrast 1.58
+gust second sheet: LA1 phoneUpright: strike 35: 5557 px of litter, 1.75 to 2.08 L from the banner's foot, 45 things (42 of 12 px or more: the longest way over the broadest, the middle one 2.80; 39 lie within 30 degrees of the gust's way), mean (190, 157, 91) on (140, 125, 47), short 0.52, contrast 1.60
+gust second sheet: LA1 phoneUpright: strike 55: 8422 px of litter, 2.94 to 3.28 L from the banner's foot, 66 things (65 of 12 px or more: the longest way over the broadest, the middle one 2.88; 60 lie within 30 degrees of the gust's way), mean (188, 156, 89) on (141, 126, 47), short 0.53, contrast 1.57
+gust second sheet: LA1 phoneUpright: strike 75: 13427 px of litter, 4.14 to 4.48 L from the banner's foot, 96 things (96 of 12 px or more: the longest way over the broadest, the middle one 3.02; 83 lie within 30 degrees of the gust's way), mean (189, 158, 91) on (139, 127, 46), short 0.52, contrast 1.59
+gust second sheet: LA1 phoneUpright: strike 95: 9193 px of litter, 5.34 to 5.67 L from the banner's foot, 65 things (63 of 12 px or more: the longest way over the broadest, the middle one 2.98; 59 lie within 30 degrees of the gust's way), mean (192, 159, 93) on (143, 128, 48), short 0.52, contrast 1.57
+gust second sheet: LA1 phoneUpright: strike 100: 8497 px of litter, 5.64 to 5.97 L from the banner's foot, 63 things (60 of 12 px or more: the longest way over the broadest, the middle one 2.89; 55 lie within 30 degrees of the gust's way), mean (188, 156, 89) on (142, 127, 48), short 0.53, contrast 1.54
+gust second sheet: LA1 phoneUpright: the first sheet's strike 55: 10023 px, 37 things (37 sized: the middle one 5.91; 15 along), mean (181, 160, 114), short 0.37, contrast 1.53
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now live-35: 7385 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now live-55: 10298 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now live-75: 15173 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now live-95: 11149 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now live-100: 10322 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now today-55: 1733 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and first live-55: 11758 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now tell-50: 17010 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and first tell-50: 17011 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now tell-today: 16464 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 6: 2517 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 12: 4286 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 18: 6092 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 24: 8044 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 30: 10582 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 36: 12133 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 42: 13567 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 48: 12080 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-15 and clip tick 54: 10765 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now live-55: 14217 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now live-75: 19092 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now live-95: 15068 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now live-100: 14241 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now today-55: 5652 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and first live-55: 15677 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now tell-50: 20705 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and first tell-50: 20705 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now tell-today: 20046 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and now near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and first near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 6: 6452 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 12: 8222 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 18: 9973 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 24: 11942 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 30: 14501 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 36: 16052 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 42: 17486 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 48: 15999 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-35 and clip tick 54: 14684 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now live-75: 22005 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now live-95: 17981 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now live-100: 17154 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now today-55: 8565 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and first live-55: 16879 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now tell-50: 23826 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and first tell-50: 23826 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now tell-today: 23167 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 6: 9365 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 12: 11135 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 18: 12924 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 24: 14876 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 30: 17373 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 36: 18935 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 42: 20399 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 48: 18912 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-55 and clip tick 54: 17597 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now live-95: 22856 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now live-100: 22029 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now today-55: 13440 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and first live-55: 23465 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now tell-50: 28830 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and first tell-50: 28830 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now tell-today: 28171 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 6: 14240 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 12: 16010 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 18: 17799 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 24: 19751 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 30: 22289 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 36: 23840 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 42: 25209 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 48: 23720 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-75 and clip tick 54: 22472 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and now live-100: 17933 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and now today-55: 9416 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and first live-55: 19441 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and now tell-50: 24806 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and first tell-50: 24806 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and now tell-today: 24147 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and now near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and first near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 6: 10216 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 12: 11986 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 18: 13775 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 24: 15727 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 30: 18265 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 36: 19816 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 42: 21250 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 48: 19763 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-95 and clip tick 54: 18423 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and now today-55: 8589 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and first live-55: 18614 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and now tell-50: 23979 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and first tell-50: 23979 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and now tell-today: 23320 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 6: 9389 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 12: 11159 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 18: 12948 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 24: 14900 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 30: 17438 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 36: 18989 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 42: 20423 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 48: 18936 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now live-100 and clip tick 54: 17621 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and first live-55: 10025 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and now tell-50: 15390 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and first tell-50: 15390 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and now tell-today: 14731 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 6: 800 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 12: 2570 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 18: 4359 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 24: 6311 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 30: 8849 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 36: 10400 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 42: 11834 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 48: 10347 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now today-55 and clip tick 54: 9032 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and now tell-50: 25319 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and first tell-50: 25319 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and now tell-today: 24660 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and now near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and first near-75: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 6: 10825 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 12: 12595 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 18: 14384 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 24: 16336 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 30: 18840 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 36: 20420 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 42: 21859 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 48: 20372 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first live-55 and clip tick 54: 19057 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and first tell-50: 463 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and now tell-today: 659 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and now near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and first near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 6: 16190 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 12: 17888 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 18: 19588 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 24: 21546 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 30: 24073 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 36: 25774 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 42: 27173 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 48: 25737 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-50 and clip tick 54: 24422 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and now tell-today: 659 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and now near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and first near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 6: 16190 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 12: 17888 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 18: 19588 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 24: 21546 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 30: 24073 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 36: 25774 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 42: 27173 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 48: 25737 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first tell-50 and clip tick 54: 24422 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and now near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and first near-75: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 6: 15531 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 12: 17244 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 18: 18929 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 24: 20887 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 30: 23414 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 36: 25115 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 42: 26514 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 48: 25078 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now tell-today and clip tick 54: 23763 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and first near-75: 16478 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 6: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 12: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 18: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 24: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 30: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 36: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 42: 3011344 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 48: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: now near-75 and clip tick 54: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 6: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 12: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 18: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 24: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 30: 3011343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 36: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 42: 3011344 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 48: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: first near-75 and clip tick 54: 3011342 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 12: 3370 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 18: 5159 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 24: 7111 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 30: 9649 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 36: 11200 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 42: 12634 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 48: 11147 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 6 and clip tick 54: 9832 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 18: 6929 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 24: 8881 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 30: 11419 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 36: 12970 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 42: 14404 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 48: 12917 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 12 and clip tick 54: 11602 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 24: 10670 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 30: 13208 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 36: 14759 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 42: 16193 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 48: 14706 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 18 and clip tick 54: 13391 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 24 and clip tick 30: 15160 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 24 and clip tick 36: 16711 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 24 and clip tick 42: 18145 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 24 and clip tick 48: 16658 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 24 and clip tick 54: 15343 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 30 and clip tick 36: 19249 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 30 and clip tick 42: 20683 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 30 and clip tick 48: 19196 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 30 and clip tick 54: 17881 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 36 and clip tick 42: 22234 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 36 and clip tick 48: 20747 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 36 and clip tick 54: 19432 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 42 and clip tick 48: 22181 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 42 and clip tick 54: 20866 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: differ: clip tick 48 and clip tick 54: 19379 of 3013524 px differ
+gust second sheet: LA1 phoneUpright: wrote /tmp/sheets/gust2-phone.png, 3094 x 3159, 2653807 B

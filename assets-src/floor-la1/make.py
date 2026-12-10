@@ -23,9 +23,29 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
-from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
-from ground import quilt, wear, cast, stone  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
+from solids import WAITING, build_solids, repeat  # noqa: E402 (the three solid props: solids.py beside this file; the pillars' repeat)
+from ground import quilt, wear, cast, stone, quiet  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
+from stand import stands, STAND  # noqa: E402 (the top of what stands, by column: stand.py beside this file)
+import pieces as lots_of_pieces  # noqa: E402 (the paving's groups cut into pieces and gathered into lots: pieces.py beside this file)
 
+# THE DECK'S QUIET TWINS (the lead's ruling of Dec 4, 2026, 4:00 PM MT, on the sixteenth sheet: "MEND 2 ALONE,
+# at the share shown (each px of the six paving pieces half the way to its piece's own middle colour, alpha
+# untouched, the same laying). ... The share goes into the floor's make.py"). Each paving piece gets a twin
+# `<piece>_quiet` made from the made piece by ground.py's quiet: the Bridge's deck is laid from the twins
+# (src/world/floors/look.ts, DECK), the field from the pieces as they are (PICK, mailed Dec 4, 2026, 4:06 PM
+# MT: the field's own paving stays px for px). QUIET is the ruled share; QUIET_BODY, of 255, the alpha at and
+# over which a px is of the piece's body, from which its middle colour is read (PICK, as the sheet's trial).
+# THE FINE STEP KEPT (the lead's ruling of Dec 5, 2026, 12:16 AM MT: "MY RULING OF 4:00 PM WENT TOO FAR, AND I
+# CHANGE IT NOW", and its pick of 12:51 AM MT on the twenty-fourth sheet: "PICKED: (c), yours ... The departure
+# from my order's words (toward the piece's own middle colour, not the ground's) is TAKEN"): the piece is parted
+# by a soft blur into the large and the fine; the large goes QUIET of the way, the fine is laid back whole
+# (ground.py, quiet). QUIET_FINE_PX is that blur, in px of the piece's file (PICK, mine, as the sheet showed it:
+# by eye on the six pieces at three times their size; at one px the joints go pale with the faces, at two and
+# over the faces keep nearly all their light).
+QUIET = 0.5
+QUIET_BODY = 200
+QUIET_FINE_PX = 1.5
+QUIET_SUFFIX = '_quiet'
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
 # (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
 SLAB_L = 0.27
@@ -167,6 +187,26 @@ def cut(im, box, factor, pad=6):
     w, h = max(1, round(c.width * factor)), max(1, round(c.height * factor))
     return c.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
 
+# THE PACK TRIMS (pipeline/art/pack.mjs, buildPart; pipeline/art/lib/image.mjs, cleanAlpha and alphaBox): a frame
+# that is neither "alone" nor "opaque" has its alpha cleaned (at or under PACK_CLEAN_LO it is clear) and is cut
+# to the box of what is left. The figure is the packer's own default (image.mjs l.15, `lo = 12`), read there and
+# held by tests/world/floors/floor.test.ts against the pack on disk, frame by frame.
+PACK_CLEAN_LO = 12
+
+# The take of more tufts (six cut-outs in reading order) and the two of it that are cut: the name each takes, its
+# place among the six and the kin whose scale it is cut at (a pick of names; the lead's ruling names the two).
+TUFTS_TAKE = 'floor_tufts_t2.png'
+TUFTS_CUT_OUTS = 6
+TUFTS_MORE = {'flowers_violet_b': (4, 'flowers'), 'stones_e': (6, 'stones')}
+
+def kept_box(png, whole):
+    """The part of a file the pack keeps, [x0, y0, x1, y1) in the file's px: the whole file where the pack does
+    not trim, else the box of every pixel whose alpha is above the packer's clean floor."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[..., 3]
+    if whole: return [0, 0, int(a.shape[1]), int(a.shape[0])]
+    ys, xs = np.nonzero(a > PACK_CLEAN_LO)
+    return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
+
 def png_bytes(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=False); return b.getvalue()
 
@@ -212,11 +252,24 @@ def build():
     for name, box in zip(['stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes[4:]):
         out = cut(im, box, px_per_l / slab2_px_per_l); came[name] = 'original/floor_decals_t2.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    # TWO PICTURES OF TUFTS MORE (the lead's ruling of Dec 7, 2026, 5:44 AM MT on the sheet of more pictures of
+    # tufts: "the two violet tufts (4) and the six cobbles (6) are cut in, the yellow crescent stays out"): the
+    # fourth and the sixth cut-out of the take of tufts (TUFTS_MORE), each cut as its kin above and AT ITS KIN'S
+    # SCALE: the violet at the px a L of the flowers of take 1, the cobbles at that of the stones of take 2 (the
+    # take was painted with those two as its references). The take's other four are not cut.
+    im, boxes = parts_of(orig(TUFTS_TAKE), grow=81)
+    assert len(boxes) == TUFTS_CUT_OUTS, boxes
+    for name, (n, kin) in TUFTS_MORE.items():
+        out = cut(im, boxes[n - 1], px_per_l / {'flowers': flowers_px_per_l, 'stones': slab2_px_per_l}[kin]); came[name] = 'original/' + TUFTS_TAKE
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     # The paving: the six groups of the sixth sheet (flat tan slabs in loose grids, seven to sixteen to a
     # group and one of five lying apart), at the size that makes its middle slab LA1's 0.27 L, its stone and
     # its grass moved toward LA1's and the base's and each slab given a side face (ground.py, stone); the cut
     # leaves room under the group for its lowest slabs' faces.
     im, groups = groups_of(orig('floor_decals_t6.png'), 6, 3)
+    quiets = {}
+    parted = []
+    window_px = {n: w for n, w in json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows'].items() if n in windows}
     slab6_px_per_l = SLAB_PX_SHEET_6 / SLAB_L
     SLAB_FACE_PX = int(math.ceil(SLAB_LOOK.get('face_l', 0.0) * slab6_px_per_l))
     grass_mean = np.asarray(base).reshape(-1, 3).mean(0)
@@ -224,6 +277,21 @@ def build():
         own = Image.fromarray(stone(np.asarray(own), SLAB_LOOK, grass_mean, slab6_px_per_l), 'RGBA')
         out = cut(own, box, px_per_l / slab6_px_per_l, pad=6 + SLAB_FACE_PX); came[name] = 'original/floor_decals_t6.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+        # its quiet twin, for the Bridge's deck (QUIET, over the head of this file)
+        twin, read = quiet(out, QUIET, QUIET_BODY, QUIET_FINE_PX)
+        quiets[name + QUIET_SUFFIX] = {'of': name, **read}; came[name + QUIET_SUFFIX] = came[name]
+        files[name + QUIET_SUFFIX + '.png'] = png_bytes(Image.fromarray(twin, 'RGBA')); sizes[name + QUIET_SUFFIX] = [out.width, out.height]
+        # its pieces, for the lots the field lays in the groups' place (pieces.py)
+        # (the group as the lay draws it: the box the pack keeps, at its own px; so a piece is drawn at its own px too)
+        gb = kept_box(files[name + '.png'], False)
+        parted.append(lots_of_pieces.cut(name, np.asarray(out), (gb[2] - gb[0]) / px_per_l, (gb[3] - gb[1]) / px_per_l, px_per_l))
+        for row in parted[-1]['pieces']:
+            piece = Image.fromarray(row.pop('px'), 'RGBA'); came[row['frame']] = came[name]
+            files[row['frame'] + '.png'] = png_bytes(piece); sizes[row['frame']] = [piece.width, piece.height]
+    # The lots and their order (pieces.py): the windows' sizes in L with the whole field in view, from the same data as the sharpest window's.
+    lot_row, lot_step, lot_weight = lots_of_pieces.order(lots_of_pieces.lots(parted), [[w['width'] / windows[n], w['height'] / windows[n]] for n, w in window_px.items()])
+    # Which lots are of one outline to the eye, at the four windows' px a L with the whole field in view (pieces.py, outlines).
+    lot_like, lot_outline = lots_of_pieces.outlines(lot_row, parted, sorted({windows[n] for n in window_px}))
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
     # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
@@ -236,22 +304,38 @@ def build():
     # `from`: the pack's word for the tool's untouched file a frame was made from (it hashes the file itself).
     for f in frames: f['from'] = came[f['name']]
     # The three solid props (solids.py): their frames carry their own ground pivot and `from`.
-    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes)
+    solid_blooms = []
+    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes, solid_blooms)
     files.update(solid_files); frames.extend(solid_frames); originals.update(solid_originals)
     for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
+    # THE TOP OF WHAT STANDS, BY COLUMN (stand.py): every solid's picture stands; nothing is said of the ground's.
+    for f in solid_frames: f.update(stands(np.asarray(Image.open(io.BytesIO(files[f['file']])).convert('RGBA'))[..., 3], clean=True))
+    whole = {f['name'] for f in frames if f.get('alone') or f.get('opaque')}
+    boxes_kept = {n: kept_box(files[n + '.png'], n in whole) for n in sorted(sizes)}
+    for n in sorted(sizes): assert [boxes_kept[n][2] <= sizes[n][0], boxes_kept[n][3] <= sizes[n][1]] == [True, True], n
     part = {
         'part': 'floor-la1', 'pack': 'la1',
         'size': {'px': base.width, 'L': round(tile_l, 6),
                  'pick': 'the base tile is laid at the sharpest window\'s pixels a L (the windows of config/showcase.json through view_area_L2, view_min_aspect and view_max_aspect of src/data/settings.json; the sum of pipeline/art/pack.mjs, sharpest), so it is never drawn larger than painted (LR330 point 1); made by assets-src/floor-la1/make.py'},
         'anchor': 'centre',
+        'stand': STAND,
         'frames': frames,
     }
     meta = {
         'made_by': 'assets-src/floor-la1/make.py; do not edit by hand',
         'part': 'floor-la1', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'tileL': round(tile_l, 6), 'under': under,
-        'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
+        # px: the file's sides. box: the part of the file THE PACK KEEPS (kept_box, over build). wL and hL: the box's
+        # sides, so the lay draws each frame at the size it was painted (never the file's sides: the pack trims).
+        'frames': {n: {'px': sizes[n], 'box': boxes_kept[n], 'wL': round((boxes_kept[n][2] - boxes_kept[n][0]) / px_per_l, 6), 'hL': round((boxes_kept[n][3] - boxes_kept[n][1]) / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
+        # the deck's quiet twins: the share of the large, the blur that parts the fine from it, the alpha of a piece's body, and what was read of each
+        'quiet': {'share': QUIET, 'fine_px': QUIET_FINE_PX, 'suffix': QUIET_SUFFIX, 'body_alpha': QUIET_BODY, 'pieces': quiets},
+        # the paving's lots (pieces.py): the picks, each group's pieces (their slabs, which touch), the lots in their row and the row's two steps a cell
+        'lots': {'pick': lots_of_pieces.PICK, 'cellL': lots_of_pieces.PICK['cell_l'], 'step': lot_step, 'again_weight': round(lot_weight, 6), 'outline': lot_outline,
+                 'groups': {g['group']: {'slabs': g['slabs'], 'touch': g['touch'], 'pieces': [{'frame': p['frame'], 'slabs': p['slabs'], 'paint_px': p['paint_px']} for p in g['pieces']]} for g in parted},
+                 'row': [{'group': l['group'], 'pieces': l['pieces'], 'slabs': l['slabs'], 'paintL2': round(l['paint_l2'], 6), 'wL': round(l['wL'], 6), 'hL': round(l['hL'], 6),
+                          'like': lot_like[i], 'parts': [{'frame': q['frame'], 'wL': round(q['wL'], 6), 'hL': round(q['hL'], 6), 'xL': round(q['xL'], 6), 'yL': round(q['yL'], 6)} for q in l['parts']]} for i, l in enumerate(lot_row)]},
         'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 6': round(slab6_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
         # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},
@@ -259,7 +343,9 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
-    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING]}, indent=2) + '\n').encode()
+    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING],
+                                   # THE PILLARS' REPEAT (solids.py, offer_pillars.py): each bloom of each picture of the pillar, kept or toned; how a bloom's colour is read
+                                   'blooms': solid_blooms, 'blooms_read': repeat.READ}, indent=2) + '\n').encode()
     return out, meta
 
 def main():

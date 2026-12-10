@@ -3,7 +3,7 @@
 // tables and kept outputs, so that no expected number is typed in a test.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
+import { dataTable, settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { makeFixture, SimCtx, stubModules } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
@@ -85,6 +85,21 @@ export function fullBuild(state: State, pool: readonly DataId[]): void {
   for (const item of pool.filter((id) => WEAPON_IDS.includes(id)).slice(0, weapons)) carry(state, item, cap());
   for (const item of RELIC_IDS.slice(0, relics)) carry(state, item, cap());
 }
+
+/**
+ * A stage of the mount's line as the table `mutations` names it (game-plan/GAME-PLAN-systems.md, section 7,
+ * "The six lines"; the id is the one its card's text keys hold): the row whose first cell begins with the
+ * element's word, and its stage of that number. The tests' own reading of the table, not the door's.
+ */
+export function stageNamed(element: string, stage: number): string {
+  const table = dataTable('mutations');
+  const line = table.order.find((id) => table.rows[id].name.split(/[^A-Za-z]/)[0] === element);
+  const row = line === undefined ? undefined : (table.rows[line].stages ?? []).find((s) => s.stage === stage);
+  if (row === undefined) throw new Error(`The table mutations holds no stage ${stage} of a line of ${element}`);
+  return row.id;
+}
+/** A stage as a door tells it: the rules' event of it (mutationStage) and the table's name of it. */
+export const stageTold = (element: string, stage: number) => ({ element, stage, id: stageNamed(element, stage) });
 
 export const slotOfItem = (state: State, item: DataId) => [...state.build.weapons, ...state.build.relics].find((s) => s.item === item)!;
 

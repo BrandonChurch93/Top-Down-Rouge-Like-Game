@@ -10,9 +10,10 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
 import { sin } from '../../../core/math';
+import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, printLane, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, seenToItsEnd, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
@@ -55,7 +56,33 @@ function borealSweep(code: string, heading: string): LordCard {
       const back = wide / 2 / sin(half);
       const mid = c.own.aim + (right - left) / 2;
       const from = along(at, mid, -back);
-      lay(c, this, { kind: 'sector', x: from.x, y: from.y, rInner: 0, rOuter: reach + back, dir: mid, halfAngle: half }, strikeAt, of);
+      const fan: Shape = { kind: 'sector', x: from.x, y: from.y, rInner: 0, rOuter: reach + back, dir: mid, halfAngle: half };
+      const h = lay(c, this, fan, strikeAt, of);
+      // The fan is PRINTED, whole, from this tick, and the strike leaves the print where it is (l.392 "Leave
+      // the marked fan"; l.28 "Marks never track after lock"): the strike rewrites the hazard's own shape
+      // into the beam, a capsule spent by its first hit, and such a hazard with no printed footprint is read
+      // by the picture as a missile with nothing on the ground (the lead's ruling of Dec 3, 2026, 7:59 AM MT,
+      // point 2; the marks painter's finding of Dec 6, 2026, 7:25 AM MT; the lead's rulings of 8:41 and 8:56
+      // AM MT). What hurts on a live tick stays Hazard.shape, the beam alone (l.389 "only the beam hurts").
+      // THE WORD (the lead's yes to R-SWEEP-3 of Dec 6, 2026, 10:16 AM MT; the contract's DANGER_MARK_KINDS,
+      // src/sim/contract/types.ts): a fan a beam turns across. The contract asks of that word (frontStrays)
+      // that the mark carry the beam's whole breadth from the lock (HazardMark.wide), that the fan begin at
+      // its point (rInner nought), and that the live beam be the rules' lane from the fan's point, drawn in
+      // at both ends (WAY A, the lead's ruling of 11:54 AM MT): geometry.ts, lane, as the strike lays it.
+      // THE PRINTED FAN (the lead's ruling of 11:59 AM MT: "mark.shape is the plan's cone as its card states
+      // it; the print is that cone widened by half of mark.wide a side, the painter's row, held by a test
+      // against inBeamPrint"; l.387 "80-degree Cone to 6.5 L", l.389 "sweeps the marked angle"): the plan's
+      // own cone from his front foot to the beam's reach. Half the beam's breadth hurts past its two sides
+      // and about its point; `wide` says how far, and the painter widens the print by it.
+      // PICK (the contract does not rule Hazard.shape in the tell): the hazard's own shape in the tell stays
+      // the wider cone above, so what the rules call told still holds every place the beam can hurt.
+      // To undo or to change the word: these lines.
+      const printed: Shape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir: mid, halfAngle: half };
+      h.mark = { kind: 'sweep.beam', shape: printed, from: c.state.clock.tick, wide };
+      // "sweeps the marked angle at steady pace; only the beam hurts" (l.389): the beam turns to the far edge
+      // before the player's eyes, hit or not (frame.ts, seenToItsEnd; the lead's order of Dec 6, 2026, 3:30
+      // PM MT).
+      seenToItsEnd(h);
       return of;
     },
     strike(c, t, of) {
@@ -374,7 +401,16 @@ function avalancheGate(code: string, heading: string): LordCard {
       const of = c.ctx.ticks(strikeS);
       const placements = [turn, -turn, 0].map((g) =>
         banks(mid, mid + g).map(([dir, halfAngle]): Shape => ({ kind: 'sector', x: ring.x, y: ring.y, rInner: inner, rOuter: outer, dir, halfAngle })));
-      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      // Each bank is PRINTED, whole, from this tick to the front's last live tick (l.28 "Marks never track
+      // after lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the strike rewrites the hazard's own shape
+      // into the front, and a hazard with no printed footprint is drawn from the shape that hurts, so the told
+      // banks left the ground the tick the front began (LORD 59, MEASURED). The word is the contract's of a
+      // fan whose front travels inside it (T53, DANGER_MARK_KINDS).
+      for (const s of placements[firstLegal(c, strikeAt, placements)]!) {
+        const h = lay(c, this, s, strikeAt, of);
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
+      }
       return of;
     },
     strike(c, t, of) {
@@ -458,6 +494,19 @@ function crownOfRime(code: string, heading: string): LordCard {
  */
 export const F3_WAIT_SHIELDS: boolean = true;
 
+/**
+ * F3's wait and the knight's health. THE RULING (the manager's mail BUILD-57, Dec 4, 2026, 12:10 PM MT, in
+ * Brandon's place; the lead's mails of 12:17 and 12:24 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND
+ * BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes." "One
+ * switch, on." The lords say it by the contract's word (R110, BossFight.regenHeld; frame.ts, holdMend) and the
+ * rider reads it in rider.regen. It follows the wait and not the shield: with F3_WAIT_SHIELDS off he still
+ * waits, and the health still does not mend. Off: the key is never written.
+ * PICK (the lead's mail of 12:30 PM MT, taken there): what else grows by time in the wait goes on, a spent
+ * shield charge of the Iron Bulwark, the Unbroken Charge's block clock and the armed snares; the ruling
+ * names health alone. To undo: the same key read in the weapons' block clocks.
+ */
+export const F3_WAIT_HOLDS_MEND: boolean = true;
+
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
@@ -496,6 +545,10 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       // drops it at a Rise again and at the next tell; here it falls on the tick the rider stands inside.
       const waits = F3_WAIT_SHIELDS && past && ring.r > rim;
       if (waits !== own.shielded) shield(c, waits);
+      // The knight's health does not mend by time for as long as the wait stands (the ruling above
+      // F3_WAIT_HOLDS_MEND): written from the end of F3's strike while he is outside, taken away on the tick
+      // he stands inside. The frame takes it away at a gate, at the death and at a Rise again.
+      holdMend(c, F3_WAIT_HOLDS_MEND && past && ring.r > rim);
       if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
       // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
       if (c.own.phase === rimPhase && (c.own.step === 'break' || under)) return;

@@ -1,0 +1,80 @@
+{
+ "main": "739c642a",
+ "tree": "The tree: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "windows": {
+  "wide": {
+   "step": 4257,
+   "tick": 4177,
+   "pxPerL": 80.0,
+   "zoom": 1,
+   "heraldPx": [
+    1440,
+    491
+   ],
+   "differ": {
+    "kept v pole": {
+     "px": 4380,
+     "byTheHerald": 321
+    },
+    "kept v short": {
+     "px": 29416,
+     "byTheHerald": 2752
+    },
+    "pole v short": {
+     "px": 28374,
+     "byTheHerald": 2746
+    }
+   },
+   "names": {
+    "Herald": [
+     250,
+     196
+    ],
+    "Boar Raider": [
+     192,
+     145
+    ]
+   }
+  },
+  "phoneUpright": {
+   "step": 4455,
+   "tick": 4355,
+   "pxPerL": 96.44,
+   "zoom": 1,
+   "heraldPx": [
+    875,
+    1500
+   ],
+   "differ": {
+    "kept v pole": {
+     "px": 3827,
+     "byTheHerald": 410
+    },
+    "kept v short": {
+     "px": 24247,
+     "byTheHerald": 2905
+    },
+    "pole v short": {
+     "px": 23307,
+     "byTheHerald": 2881
+    }
+   },
+   "names": {
+    "Herald": [
+     250,
+     203
+    ],
+    "Boar Raider": [
+     341,
+     165
+    ]
+   }
+  }
+ },
+ "seed": 0,
+ "sheet": {
+  "file": "Dusk Knight - The Warhorn Herald's banner, the picture Brandon approved, the Herald as the game draws him and two offers, wide screen and upright phone at 100 and 300 percent on main 739c642a - 1592x2440.jpg",
+  "bytes": 1069286,
+  "quality": 92
+ }
+}

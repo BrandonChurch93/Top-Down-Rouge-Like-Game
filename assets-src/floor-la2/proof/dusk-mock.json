@@ -1,0 +1,71 @@
+{
+ "made": "python3 assets-src/floor-la2/dusk_mock.py",
+ "tree": "a0bbfc23e092a6a65244ec18dc54ba2d7c46c73d",
+ "main_in_it": "054cb0eab64119687111e5304adfd9751b198574",
+ "takes_made_for_this_page": 0,
+ "model_of_the_takes_under_the_ground": "gpt_image_2_6_sunburst",
+ "window": "wide",
+ "the_view_drawn": 0.75,
+ "the_datas_start_of_the_view": 1,
+ "px_to_one_L": 106.667,
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+  "px": [
+   1672,
+   941
+  ]
+ },
+ "proved": {
+  "the_mock_differs_from_the_still_without_the_layers_px_for_px": true,
+  "share_of_px_that_differ_by_more_than_6": 0.668,
+  "each_layer_alone_changes_the_still_share_of_px_by_more_than_6": {
+   "under": 0.663,
+   "rim": 0.526,
+   "mist": 0.054,
+   "shafts": 0.036,
+   "dark": 0.413
+  },
+  "within_this_L_of_every_bodys_px_the_mock_is_the_plain_still_px_for_px": 0.2,
+  "px_held_equal": 58898,
+  "px_of_the_bodies": 23550
+ },
+ "the_outline": {
+  "its_luminance_median": 0.0074,
+  "the_bed_contrast_at_its_median": 3.21,
+  "the_bed_contrast_at_its_darkest_twentieth": 2.16,
+  "the_ground_within_a_fifth_of_a_L_of_the_bodies_on_this_still": {
+   "contrast_at_the_median": 3.2,
+   "contrast_at_the_darkest_twentieth": 2.12
+  }
+ },
+ "median_luminance_of_the_whole_picture": {
+  "the_approved_picture": 0.0573,
+  "the_mock": 0.0739,
+  "the_still_without_the_layers": 0.1317,
+  "the_washes_alone": 0.1111
+ },
+ "the_mocks_picks": {
+  "OPEN_points": 46,
+  "RIM_SOFT_L": 0.094,
+  "UNDER_SOFT_L": 0.656,
+  "UNDER_DARK": 0.5,
+  "MIST": 8,
+  "SHAFTS": 3,
+  "DARK_MOST": 0.42,
+  "CLEAR_L": [
+   3.8,
+   2.5
+  ]
+ },
+ "the_two_pictures_shown_at_this_share_of_the_window": 1.0,
+ "page": {
+  "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the working ground with the dusk as a mock by script beside the approved picture, the wide window at the closer start, the bodies as on main 054cb0ea - 3912x1894.jpg",
+  "bytes": 2799406,
+  "quality": 92,
+  "size": [
+   3912,
+   1894
+  ]
+ }
+}

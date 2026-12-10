@@ -1,0 +1,298 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Rune Stones the plan's words and the draft laid by script, computer at the closer view - main 054cb0ea - 3126x3108.png",
+   "bytes": 1137196
+  },
+  {
+   "sheet": "Dusk Knight - Rune Stones the plan's words and the draft laid by script, upright phone at the closer view - main 054cb0ea - 2806x2369.png",
+   "bytes": 755448
+  }
+ ],
+ "main": "054cb0ea",
+ "cut": {
+  "original": "original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+  "sha256": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+  "item": "rune_stones",
+  "box": [
+   1317,
+   288,
+   315,
+   351
+  ],
+  "join": 6,
+  "pieces": 1,
+  "clearedPx": 0,
+  "frame": [
+   315,
+   351
+  ],
+  "solidAreaPx": 69435,
+  "roundRadiusPx": 148.67,
+  "middle": [
+   0.5,
+   0.5028
+  ],
+  "paintJustOutsideTheBoxPx": 0
+ },
+ "measures": [
+  {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "askedPx": [
+    56.5,
+    63.0
+   ],
+   "drawnPx": [
+    57,
+    63
+   ],
+   "offPx": [
+    -0.08,
+    -0.18
+   ],
+   "movedPx": 2495,
+   "largestPx": [
+    104.4,
+    116.3
+   ]
+  },
+  {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.37926125559483,
+   "askedPx": [
+    69.6,
+    77.5
+   ],
+   "drawnPx": [
+    70,
+    78
+   ],
+   "offPx": [
+    -0.42,
+    -0.33
+   ],
+   "movedPx": 3743,
+   "largestPx": [
+    128.5,
+    143.2
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "askedPx": [
+    68.1,
+    75.9
+   ],
+   "drawnPx": [
+    68,
+    76
+   ],
+   "offPx": [
+    0.18,
+    -0.17
+   ],
+   "movedPx": 3541,
+   "largestPx": [
+    125.8,
+    140.2
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.58892297204727,
+   "askedPx": [
+    68.1,
+    75.9
+   ],
+   "drawnPx": [
+    68,
+    76
+   ],
+   "offPx": [
+    -0.32,
+    -0.3
+   ],
+   "movedPx": 3541,
+   "largestPx": [
+    125.8,
+    140.2
+   ]
+  },
+  {
+   "window": "wide",
+   "corners": 6,
+   "cornersInTheWindow": 6,
+   "ticksOutOfTheWindow": [
+    0,
+    0
+   ],
+   "lifeTicks": 180,
+   "cornersAt": [
+    [
+     43,
+     419,
+     531,
+     "edge"
+    ],
+    [
+     43,
+     419,
+     645,
+     "edge"
+    ],
+    [
+     116,
+     1322,
+     740,
+     "foe"
+    ],
+    [
+     124,
+     1403,
+     682,
+     "foe"
+    ],
+    [
+     131,
+     1508,
+     416,
+     "edge"
+    ],
+    [
+     134,
+     1499,
+     602,
+     "edge"
+    ]
+   ]
+  },
+  {
+   "window": "wide",
+   "tick": 6,
+   "what": "just thrown, the two stones in their fan",
+   "movedPx": 5158
+  },
+  {
+   "window": "wide",
+   "tick": 24,
+   "what": "in flight, the traces whole",
+   "movedPx": 8460
+  },
+  {
+   "window": "wide",
+   "tick": 44,
+   "what": "the tick after the first corner inside the window (the box's edge): the flash whole, the tick along the new way",
+   "movedPx": 9568
+  },
+  {
+   "window": "wide",
+   "tick": 47,
+   "what": "three ticks on: the flash drawing in, a new trace begun",
+   "movedPx": 10718
+  },
+  {
+   "window": "wide",
+   "liftDrawnPx": 21,
+   "liftAskedPx": 20.3
+  },
+  {
+   "window": "phoneUpright",
+   "corners": 8,
+   "cornersInTheWindow": 4,
+   "ticksOutOfTheWindow": [
+    18,
+    40
+   ],
+   "lifeTicks": 180,
+   "cornersAt": [
+    [
+     43,
+     -63,
+     1883,
+     "edge"
+    ],
+    [
+     43,
+     -63,
+     2021,
+     "edge"
+    ],
+    [
+     119,
+     1071,
+     2140,
+     "foe"
+    ],
+    [
+     124,
+     1126,
+     2089,
+     "foe"
+    ],
+    [
+     125,
+     1127,
+     2074,
+     "foe"
+    ],
+    [
+     131,
+     1250,
+     1745,
+     "edge"
+    ],
+    [
+     153,
+     1240,
+     1670,
+     "edge"
+    ],
+    [
+     178,
+     1139,
+     1309,
+     "edge"
+    ]
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 6,
+   "what": "just thrown, the two stones in their fan",
+   "movedPx": 7413
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 24,
+   "what": "in flight, the traces whole",
+   "movedPx": 11985
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 120,
+   "what": "the tick after the first corner inside the window (a foe): the flash whole, the tick along the new way",
+   "movedPx": 12936
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 123,
+   "what": "three ticks on: the flash drawing in, a new trace begun",
+   "movedPx": 13326
+  },
+  {
+   "window": "phoneUpright",
+   "liftDrawnPx": 24,
+   "liftAskedPx": 24.4
+  }
+ ]
+}

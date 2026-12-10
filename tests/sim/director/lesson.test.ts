@@ -9,6 +9,7 @@ import type { Enemy, State } from '../../../src/sim/contract/index';
 import { minutePlan, profilesByMinute, taughtBodies } from '../../../src/sim/director/index';
 import { SWEEP_ROLE, sweepBody } from '../../../src/sim/director/sweep';
 import { warningBudget } from '../../../src/sim/enemies/index';
+import { besideLine } from '../enemies/driver';
 import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
@@ -145,9 +146,10 @@ describe('the note of the first tell', () => {
     bed.steps(beat - 1, (now) => {
       // The field is kept clear of the waves' bodies: only the elite shows a tell, of the place that is not kept.
       for (const e of mine(now)) if (e.id !== big.id) enemies.remove(now, ctx, e.id, 'silent');
-      // It is held on its half of the rider's line, in the Cut-in's range: its first cut locks from there.
+      // It is held on its half of the rider's line, in the Cut-in's range: its first cut locks from there. The
+      // line of a rider who stands is the way forward, rider.dir (addendum 036, rule 6; the enemies' driver).
       if (big.act === undefined) {
-        big.pos = { x: now.rider.pos.x, y: now.rider.pos.y + (big.ai['side'] as number) * now.rider.facing * d };
+        big.pos = besideLine(now, big.ai['side'] as number, d);
         big.prev = { x: big.pos.x, y: big.pos.y };
       }
       if (!big.gone && big.act?.state === 'tell') tells += 1;

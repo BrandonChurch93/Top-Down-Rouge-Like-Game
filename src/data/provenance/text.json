@@ -5021,6 +5021,39 @@
     ],
     "status": "PROPOSAL (SCREENS-menus, Ending)"
   },
+  "menu.fault.back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the plate shown when the loop throws in a ride (the view of `menu.fault.head`); it leads to the title screen; one line. A key of its own beside `menu.land.refused_back_title`, so that the words of the one can change without the other",
+    "line": 8,
+    "pick": "PICK: the words of the way back on the plate shown when the loop throws in a ride, where it leads to the title screen (the same words as menu.land.refused_back_title, under a key of its own so that Brandon's word can turn the one apart from the other). No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.fault.head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Head of the plate shown when the loop throws in a ride (the view of `menu.fault.notice`); one line",
+    "line": 6,
+    "pick": "PICK: the head of the plate shown when the loop throws in a ride. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.fault.notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Notice under `menu.fault.head` on the same plate; one sentence",
+    "line": 7,
+    "pick": "PICK: the notice of the plate shown when the loop throws in a ride. No line of the plan gives these words. They are the screens' builder's, by the lead's order to it of Dec 4, 2026, 9:11 PM MT (the plate when the loop throws in a ride, BUILD-55 point 2 (c)), as the screens' builder's mail of Dec 4, 2026, 10:39 PM MT carries it: \"They enter the data as marked picks by the pipeline builder, as BACK TO TITLE did in DV46\". Working words until Brandon's word; the key's name is the screens' builder's pick",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "menu.glyph.arrows": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Arrow keys glyph",
@@ -5361,6 +5394,33 @@
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",
     "line": 429,
+    "overridden": {
+      "date": "2026-12-06",
+      "fit": {
+        "at": "the Room as the text file writes it: the upright phone, the Text size not grown",
+        "blanks": {
+          "level": "10"
+        },
+        "charsPerLine": 35,
+        "lines": 1,
+        "longest": "Win Level 10 first",
+        "longestLine": 18,
+        "model": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "kCapitals": 0.66,
+          "kMixed": 0.52,
+          "line": 30,
+          "widthShare": 0.95
+        },
+        "roomLines": 2
+      },
+      "new_words": "Win Level {level} first",
+      "overridesFile": "pipeline/WORDS-OVERRIDES.tsv",
+      "overridesLine": 2,
+      "plan_words": "Win the level before",
+      "reason": "the lock line of a locked level in the Level Panel (land_view, the moment level_locked) read as a sentence cut short (the sixth reader's finding B10); the line now names the level to win, the level before the locked one in the same land. A wording: it changes no rule of the game, and the line stands where it stood, in START's place (LR417). A no-break space (U+00A0) stands after Level, so the word and its figure stay on one line, as the text file's own rows of a word and its figure have it (game-plan/GAME-PLAN-text.md l.418, l.147): copy this row, do not retype it. PICK of the data's builder: the no-break space; to undo it, write a plain space in the cell new_words",
+      "who_asked": "the lead, mails of Dec 6, 2026, 2:12 AM MT (RULED: the line names the level) and 2:16 AM MT (RULED: the blank is {level}, the text file's own name for a level's number in its land, l.42, judged at its longest value)"
+    },
     "room": {
       "lines": 2,
       "sizePt": 16,
@@ -5388,6 +5448,50 @@
       "11a. World map and land view (UI12-1, UI12-2)"
     ],
     "status": "PROPOSAL (LR14; drawn `BEST TIME 8:21` is MEASURED, retired)"
+  },
+  "menu.land.refused_back_loadout": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the loadout (`menu.loadout.title`); one line",
+    "line": 5,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the loadout. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_back_title": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The button of the way back on the full view of a land that did not load (the view of `menu.land.refused_head`), when the press that asked for the land came from the title screen; one line",
+    "line": 4,
+    "pick": "PICK: the words of the way back on the full view of a land that did not load, where it leads to the title screen. No line of the plan gives these words (the plan's own word of the way back, menu.common.back, is BACK, and names no place). They are the screens' builder's, ruled by the lead: its yes of Dec 4, 2026, 7:40 PM MT to the screens' builder (\"BACK on the view of a land not loaded says where it leads\", as the screens' builder's mail of 7:42 PM MT carries it) and its mail of 8:03 PM MT to the data's builder (\"My yes of 7:40 PM to the screens app builder is the ruling: they are working words until Brandons word\"); the key's name is the screens' builder's pick. To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_head": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Head of the full view of a land that did not load, the recovery panel's own (the form `save_notices`, the moment `unreadable`); one line, as the row of `menu.save.incompatible_title`",
+    "line": 2,
+    "pick": "PICK: the head of the full view of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling of Dec 4, 2026, 6:16 PM MT (R119's second ruling: \"the plate becomes the recovery panel's own full view\"): \"menu.land.refused_head: LAND NOT LOADED. It follows the plan's own head of the same panel, menu.save.incompatible_title, SAVE NOT LOADED (game-plan/GAME-PLAN-text.md l.395); one line, as that row.\" \"Both stay marked picks: working words until Brandon's word.\" First laid by the lead's rulings of Dec 4, 2026, 2:58 PM MT (R119) and 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"); the key's name is the screens' builder's pick (its mail of 5:12 PM MT). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "menu.land.refused_notice": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "Notice under `menu.land.refused_head` on the same view. Each sentence starts a line: a PICK of the data's builder on the ask of the screens' builder (its mail of Dec 4, 2026, 6:29 PM MT, which carries point 3 of the lead's ruling of 6:16 PM MT so: \"Two sentences, each on its own line where the width holds it\"; MEASURED by the screens' builder: without the mark the breaker of the record sets both sentences on one line in 5 of the form's 12 files)",
+    "line": 3,
+    "pick": "PICK: the notice of the full view of a land that did not load. No line of the plan gives these words. They are the lead's, in its ruling of Dec 4, 2026, 6:16 PM MT (R119's second ruling: \"the plate becomes the recovery panel's own full view\"): \"menu.land.refused_notice: This land could not be loaded. Nothing is lost.\" \"Both stay marked picks: working words until Brandon's word.\" First laid by the lead's rulings of Dec 4, 2026, 2:58 PM MT (R119) and 5:51 PM MT (\"Lay them as marked picks citing my word of 2:58 PM\"); the key's name is the screens' builder's pick (its mail of 5:12 PM MT). To undo: take this row out. When the plan comes to give the key, the build stops and names this row.",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
   },
   "menu.land.start": {
     "file": "game-plan/GAME-PLAN-text.md",
@@ -6865,6 +6969,17 @@
       "10. Title, Main menu, Resume and save prompts"
     ],
     "status": "PROPOSAL (SCREENS-menus)"
+  },
+  "menu.review.open_levels": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of the review door of the play copy, on the Title (the screen of `menu.title.logo`) and the Main menu (the screen of `menu.main.new`) while the build word of the review is given: it says that every level of the loaded lands is open on this copy; one sentence, one line",
+    "line": 10,
+    "pick": "PICK: the line of the review door of the play copy. No line of the plan gives these words: it is a review tool's line, in no plan file. They are the lead's, exactly, in its order to the data's builder of Dec 5, 2026, 12:06 AM MT, by its ruling of Dec 5, 2026, 12:03 AM MT (a Decision made by the Builder): \"a review door for the play copy alone\"; \"one build word opens every level of the loaded lands on a fresh account in memory; the line stands on the Title and the Main menu while the word is given\". The key's name is the lead's. One sentence, so it bears no mark of the sentence lines. It is no word of the game a player of the sold game meets: it stands only while the review's build word is given",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
   },
   "menu.save.cannot_save": {
     "file": "game-plan/GAME-PLAN-text.md",
@@ -10052,6 +10167,25 @@
     ],
     "status": "PROPOSAL"
   },
+  "menu.wait.land": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 54,
+        "longest": "100",
+        "name": "pct"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The line of words under the bar of the wait, which stands under the pressed RIDE while a level's files come; one line. `{pct}`: the share of the level's files that have come, a whole percent from 0 to 100",
+    "line": 11,
+    "pick": "PICK: the line of words under the bar of the wait for a level's files. No line of the plan gives these words. They are the lead's working wording, in its ruling of Dec 6, 2026, 7:23 AM MT to the apps builder, as the apps builder's order of Dec 6, 2026, 7:35 AM MT carries it: \"the wait carries a word ... a line of words under the bar (the data builder gives the word on your order; working wording 'Loading the land' with the share as a figure)\". The key's name and the blank are the apps builder's pick in that order (\"with the placeholder `{pct}` as the card lines have it (a whole number, 0 to 100)\"). The blank is the plan's own, a row of the text file's table of blanks (a whole percent); the first pick whose words hold a blank. Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.boss.bar_name": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Boss bar name, centred above the bar",
@@ -10576,6 +10710,27 @@
       "5. Level-up cards and the short hand (Screens 4 and 20)"
     ],
     "status": "PROPOSAL (exact rules C6)"
+  },
+  "run.card.hint_read_all": {
+    "file": "kit/addenda/038-level-up-keeps-one-margin.md",
+    "fills": "The hint over the cards of a level-up hand, on a hand where a finger was the last input. No full stop. It never stands with the first hand's teaching caption: the lesson, when one is due, stands in its place (addendum 037, rule 15). One line at Text size 100% and 125%; a second line is allowed at 150%",
+    "heading": "## The words",
+    "line": 21,
+    "room": {
+      "lines": 2,
+      "sizePt": 11,
+      "widthPt": 355
+    },
+    "section": [
+      "Addendum 038: Level Up keeps one margin, the hint's word, the stick at rest",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the planning chat's plan of Dec 5, 2026, point 12; addendum 037, rule 15)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 2
+    }
   },
   "run.card.mutation_line": {
     "file": "game-plan/GAME-PLAN-text.md",
@@ -11957,6 +12112,17 @@
     ],
     "status": "MEASURED UI11-1"
   },
+  "run.pause.stalled": {
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The why-line of a Pause the game itself laid when a picture stalled, on the Pause screen (the screen of `run.pause.title`), shown only when the game paused itself and not at the player's press; one sentence, one element: it breaks only where the words do not fit",
+    "line": 9,
+    "pick": "PICK: the why-line of a Pause the game laid by itself at a stalled picture. No line of the plan gives these words. They are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT (on its ruling of 7:39 AM MT: \"when a picture takes over half a second the ride pauses, and the Pause screen says nothing of why\"): \"one plain line for the Pause screen, shown only when the game paused itself and not at the player's press. Working words: \"The game stalled and paused itself.\" No blank.\" They take the place of the screens' builder's working words, which this row held from Dec 4, 2026, 11:29 PM MT by the lead's order to it (\"The picture stalled, so the ride was paused.\"; put to Brandon at 11:27 PM that day), under the same key: one line, one key, and no code read the key before. The key's name is the screens' builder's pick. Working words until Brandon's word. One sentence, so it bears no mark of the sentence lines: that mark is of words of two sentences or more",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
   "run.pause.stat_area": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Multiplier for eligible lengths, before viewport clipping",
@@ -12406,6 +12572,67 @@
       "9. Victory and Defeat (Screens 13 and 14)"
     ],
     "status": "PROPOSAL (D55)"
+  },
+  "run.result.damage_mount": {
+    "blanks": [
+      {
+        "file": "game-plan/GAME-PLAN-text.md",
+        "line": 78,
+        "longest": "Storm",
+        "name": "element"
+      }
+    ],
+    "file": "pipeline/words.picks.tsv",
+    "fills": "The name of the mount's row in the results' list `run.result.damage_heading` on Victory and Defeat: the damage of the mount's own line, counted apart from the weapons; one line. `{element}`: the element word of the mount's line (Fire, Storm, Steel, Blight, Frost or Holy)",
+    "line": 12,
+    "pick": "PICK: the name of the mount's row in the results' list of damage. No line of the plan names that row: the plan lists \"each weapon carried with icon, final rank, total damage, and DPS\" (game-plan/SCREENS-run.md, the right column of Victory and Defeat) and says nothing of the mount's damage. Until now the row showed the bare element word, a pick of the words' reader (src/ui/words.ts). The words are the lead's working words, in its order to the data's builder of Dec 6, 2026, 7:48 AM MT: \"my working words: \"Mount: {line}\" if the plan's table of blanks has such a blank\". The plan's blank of a line's name is `{element}` (the text file's table of blanks: \"Element word\"), and the word before it is the plan's own word for the mount, `menu.loadout.mount`, in mixed case. The key's name is the data builder's pick. The second screens helper lays it with the element's mark as its picture (the lead's ruling of 7:25 AM MT). Working words until Brandon's word",
+    "section": [
+      "pipeline/words.picks.tsv"
+    ],
+    "source": "pick",
+    "status": "PICK"
+  },
+  "run.result.damage_total_k": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 10,000 up to 999,999, in thousands. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 2 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 13,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 2)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
+  },
+  "run.result.damage_total_m": {
+    "file": "kit/addenda/040-a-weapons-total-written-short.md",
+    "fills": "A weapon's total in the results' list Damage by weapon, from 1,000,000 up, in millions. Longest: `{n}` `99.9`. The blank holds three figures and at most one full stop, written by rules 3 to 5 of addendum 040; no space stands between the figures and the letter. No full stop at the end",
+    "heading": "## The words",
+    "line": 14,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 51
+    },
+    "section": [
+      "Addendum 040: a weapon's total is written short from ten thousand up",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (the lead's ruling of Dec 6, 2026, 5:45 AM MT; addendum 040, rule 3)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 3
+    }
   },
   "run.result.first_clear_bonus": {
     "file": "game-plan/GAME-PLAN-text.md",

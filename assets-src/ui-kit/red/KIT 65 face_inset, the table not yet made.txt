@@ -1,0 +1,14 @@
+RED, written 8:08:38 AM MT, Dec 6, 2026, before the cure, on 3795421a206f049d45520e66ac4f9a8b3bc5fda0 (agent/world-kit over main fe55e8f6): npx vitest run tests/world/kit/ui_kit.face_inset.test.ts
+     × the kit names the table, and it asks the eight plates of the order, each a plate of the register 5ms
+     × measured each on the very bytes the kit ships, and the register's row says what the table says 1ms
+     × the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says 0ms
+     × a table whose inset stands elsewhere than the picture's face fails the same reading 0ms
+     ✓ lays no inset in a build given other pictures than the kit ships 2031ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: pipeline/art/ui_kit.mjs exports INSETS: expected undefined to be defined
+AssertionError: assets-src/ui-kit/undefined: expected undefined to be defined
+AssertionError: assets-src/ui-kit/undefined: expected undefined to be defined
+AssertionError: assets-src/ui-kit/undefined: expected undefined to be defined
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Duration  4.75s (import 54%, tests 45%, transform 1%)

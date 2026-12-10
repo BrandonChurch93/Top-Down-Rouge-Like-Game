@@ -13,11 +13,12 @@ import { fusions, weapons as weaponRows } from '../../data/index';
 import { clipWalls, cutFrom, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
-  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
+  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, flash, wayForward, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
-  nums, ownList, ownNumber, push, show,
+  noteSmite, nums, ownList, ownNumber, push, pushEnd, show, smites,
 } from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
+import { ARC, GLORY, JUMP, PUFF, PUSHED, SPREAD } from './shape_hits';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
@@ -94,6 +95,8 @@ interface M {
   hurt: boolean;
   /** The walls that stand, taken once a tick by the first effect that asks (`wallsOf`). */
   walls?: readonly Solid[];
+  /** The Steel line's pulse of this tick, if one went off: where it went off and the bodies it pushed (`showPulsed`). */
+  pulse?: { f: Fire; at: Vec; bodies: Enemy[] };
 }
 
 /**
@@ -195,11 +198,15 @@ function record(m: Ledgers, own: JsonObject, dealt: number): void {
  */
 function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
-  const smote = smite && isBig(e);
+  const smote = smite && smites(m.state, e);
   if (smote) amount *= 1 + num('status_smite_bonus');
   if (amount <= 0) return;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
-  if (smote) sent.smite = true;
+  if (smote) {
+    sent.smite = true;
+    // The body shows the Smite of this hit on its tick, as under a weapon's hit (frame.ts, hit, showStatuses).
+    noteSmite(e);
+  }
   deal(m.state, m.ctx, e, sent);
 }
 
@@ -313,10 +320,49 @@ function steel(m: M, stage: number, own: JsonObject): void {
       own['pulseAt'] = m.now + m.ctx.ticks(cooldown!);
       const at = m.state.rider.pos;
       beat(f, 'fire', at);
-      show(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
-      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e)) push(f, e, at, pushOf(m, e, pushL!));
+      flash(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G });
+      const bodies: Enemy[] = [];
+      for (const e of foes(m.state)) {
+        if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e) && push(f, e, at, pushOf(m, e, pushL!))) bodies.push(e);
+      }
+      m.pulse = { f, at: { x: at.x, y: at.y }, bodies };
     }
   }
+}
+
+/**
+ * R114 (the lead's order of Dec 4, 2026, 4:00 PM MT): "on a pulse's tick (the Steel line's pulse) the rules
+ * list one capsule a pushed body, weapon mutation_steel: x0,y0 the knight's place; x1,y1 the body's place
+ * after its push; r the body's radius; from = until = that tick. A body the rule does not push gets none."
+ * It is said when every line is through, so that the push read is the one that stands on the body.
+ * PICK (the order's "the body's place after its push"; BALANCE-build.md l.112, "Simultaneous requests use the
+ * longest", "then clip displacement along the line away from the source against terrain or arena edges";
+ * SharedStatus.push, the owner applies it "in its next move"): the place is the body's place on this tick
+ * plus what the clip leaves of the push that stands on it when the lines are through (frame.ts, pushEnd):
+ * where its owner puts it by that push in its next move. MEASURED on the real loop
+ * (tests/sim/weapons/steel_pulse_loop.test.ts): before the clip was read here, 7 capsules of 68 on one ride
+ * ended past a body a solid stopped. What the body's own step of that move adds is not in it. To undo: one
+ * line here.
+ * PICK (the order's "A body the rule does not push gets none" names the rule, not the clip): a body the
+ * pulse pushed and the clip leaves nothing of (it stands against a solid on its way) keeps its capsule, to
+ * its own place: the rule pushed it, and its place after its push is where it stands. To undo: no capsule
+ * where the end is the body's place.
+ * PICK (the order's "the body's radius"; the contract gives a body two, types.ts l.637): `radius`, the body's
+ * size on the ground ("for crowding and contact"), not `hurtRadius`. To undo: one word here.
+ */
+function showPulsed(m: M): void {
+  if (!m.pulse) return;
+  const { f, at, bodies } = m.pulse;
+  for (const e of bodies) {
+    const end = pushEnd(f, e);
+    if (!end) continue;
+    flash(f, pulsedName(m.now, e.id), { kind: 'capsule', x0: at.x, y0: at.y, x1: end.x, y1: end.y, r: e.radius });
+  }
+}
+
+/** The name, within the Steel line, of the capsule of the body `id` the pulse of the tick `tick` pushed (frame.ts, show). */
+export function pulsedName(tick: number, id: number): string {
+  return `${PUSHED}@${tick}#${id}`;
 }
 
 interface Piece { [key: string]: Json; x0: number; y0: number; x1: number; y1: number; half: number; until: number; hp: number; burn: number }
@@ -376,7 +422,7 @@ const NO_WIDTH = 0;
  * width of the data in `r`.
  */
 function bolt(f: Fire, name: string, from: Vec, to: Vec): void {
-  show(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+  flash(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
 }
 
 function storm(m: M, stage: number, own: JsonObject): void {
@@ -385,7 +431,9 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const at = m.state.rider.pos;
   // The gallop: forward travel at the threshold or over, unbroken for gallopS.
   const r = m.state.rider;
-  const forward = ((r.pos.x - r.prev.x) * r.facing) / stepSeconds();
+  // The facing (frame.ts, wayForward): forward is along the direction last ridden, not along one of two sides.
+  const way = wayForward(m.state);
+  const forward = ((r.pos.x - r.prev.x) * way.x + (r.pos.y - r.prev.y) * way.y) / stepSeconds();
   if (forward < minSpeed!) delete own['gallopFrom'];
   else own['gallopFrom'] = ownNumber(own, 'gallopFrom', m.now);
   const galloping = typeof own['gallopFrom'] === 'number' && m.now - own['gallopFrom'] >= m.ctx.ticks(gallopS!);
@@ -400,7 +448,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
       addShock(f, e, m.pw.f);
     }
     // For the scene (contract 3, W1): the circle of a scan that sparked, on its one tick.
-    if (told) show(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G }, { from: m.now, until: m.now });
+    if (told) flash(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G });
   }
   if (stage < 2) return;
   const [period, radius, hp] = tuple('storm', 2);
@@ -413,7 +461,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
   // each jump from the foe it leaves.
   strike(m, 'storm', first, hp!, { from: at });
-  bolt(f, `arc@${m.now}`, at, first.pos);
+  bolt(f, `${ARC}@${m.now}`, at, first.pos);
   if (stage < 3) return;
   const [jumps, jumpRadius, jumpHp] = tuple('storm', 3);
   const visited = [first.id];
@@ -423,7 +471,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     if (!next) break;
     visited.push(next.id);
     strike(m, 'storm', next, jumpHp!, { from: last.pos });
-    bolt(f, `jump${i}@${m.now}`, last.pos, next.pos);
+    bolt(f, `${JUMP}${i}@${m.now}`, last.pos, next.pos);
     last = next;
   }
 }
@@ -436,7 +484,7 @@ function frost(m: M, stage: number, own: JsonObject): void {
   const facing = facingAngle(m.state);
   const half = (angle! * DEG) / 2;
   beat(f, 'fire', at);
-  show(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half }, { from: m.now, until: m.now });
+  flash(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half });
   for (const e of foes(m.state)) {
     if (!inSector(e, at.x, at.y, length! * m.pw.G, facing - half, facing + half) || cut(m, at.x, at.y, e)) continue;
     // Stage 3: a direct Freeze on a small foe; an immune one, and every other body, takes the Chill stacks.
@@ -493,14 +541,23 @@ function holy(m: M, stage: number, own: JsonObject): void {
     if (every(m, own, 'wingsAt', period!)) {
       const body = num('rider_body_radius_L');
       beat(f, 'fire', r.pos);
+      // A flank is the knight's side as he rides (frame.ts, wayForward: the way forward), and front to back is
+      // along his way (BLD l.159, "each lateral box's reach and front-to-back width"): `across` is a quarter
+      // turn from the way forward. On a way along the field's width the sums are the ones they were.
+      const way = wayForward(m.state);
+      const across = { x: -way.y, y: way.x };
+      const long = body + reach! * m.pw.G;
       for (const side of [1, -1]) {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
-        const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
+        const along = (e: { pos: Vec }): number => (e.pos.x - r.pos.x) * way.x + (e.pos.y - r.pos.y) * way.y;
+        const out = (e: { pos: Vec }): number => ((e.pos.x - r.pos.x) * across.x + (e.pos.y - r.pos.y) * across.y) * side;
+        const inBox = foes(m.state).filter((e) => small(e) && Math.abs(along(e)) <= (width! * m.pw.G) / 2 && out(e) > 0 && out(e) <= long);
         // PICK (BLD l.142; the contract's clipCentre names no point for a box): a wing is cut from the
         // knight's place, where its box begins (the shape below). To undo: drop `open`.
-        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
+        // Outward is straight away from his way: the push comes from the body's own foot on the line of his way.
+        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x - across.x * side * out(e), y: e.pos.y - across.y * side * out(e) }, pushOf(m, e, pushL!));
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
-        show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x, r.pos.y + side * (body + reach! * m.pw.G), (width! * m.pw.G) / 2), { from: m.now, until: m.now });
+        flash(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x + across.x * side * long, r.pos.y + across.y * side * long, (width! * m.pw.G) / 2));
       }
     }
   }
@@ -508,7 +565,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
     const [period, most, hp] = tuple('holy', 3);
     if (every(m, own, 'gloryAt', period!)) {
       // The strongest visible bodies (aim_strongest_rule): the big ones first, then the most health left.
-      const order = aimable(m.state).sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || a.id - b.id);
+      const order = aimable(m.state).sort((a, b) => Number(isBig(b, m.state)) - Number(isBig(a, m.state)) || b.hp - a.hp || a.id - b.id);
       if (order.length > 0) beat(f, 'fire', r.pos);
       // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
       // direct hit that passes.
@@ -519,7 +576,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
         // PICK (game-plan/BALANCE-build.md l.160 gives the flash a count of bodies and no size): the flash is
         // shown as the body it falls on, a circle at the body's place as wide as the body is to a hit
         // (`hurtRadius`). To undo: a size of the data in `r`.
-        show(f, `glory${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m.now, until: m.now });
+        flash(f, `${GLORY}${i}@${m.now}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius });
       });
     }
   }
@@ -546,7 +603,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', at);
       for (const e of open(m, nearestFirst(foes(m.state), at, radius! * m.pw.G), at).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the puff's circle on its one tick.
-      show(f, `puff@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
+      flash(f, `${PUFF}@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G });
     }
   }
   if (stage >= 3) {
@@ -560,7 +617,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       beat(f, 'fire', k);
       for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
-      show(f, `spread${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
+      flash(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G });
     }
   }
 }
@@ -588,4 +645,5 @@ export function tickMutations(state: State, ctx: Ctx): void {
     const stage = stageOf(state, line);
     if (stage > 0) EFFECTS[line]!(m, stage, keeper(state, `mutation_${line}`));
   }
+  showPulsed(m);
 }

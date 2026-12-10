@@ -2,7 +2,7 @@
 
 Kept by effects_painter (Q7; `work/SAMPLE-MAP.md`, section 1.7; the scene's stand-in `level.ring`, which the sheets' painter named as mine at 2:50 AM MT and the marks' painter split with me at 3:06 AM MT: the ring of a hit on the rider is his). Newest take last. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 No approved picture shows one of these lights and the plan has no words for their look (searched `game-plan/` for the heal's, the level's and the pickup's light: none): Brandon's eye is their only pass.
 

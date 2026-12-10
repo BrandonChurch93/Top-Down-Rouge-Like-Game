@@ -10,7 +10,7 @@ import type { DataId, Enemy, FieldModule } from '../../../src/sim/contract/index
 import { ALWAYS_OPEN } from '../../../src/sim/cards/pool';
 import { bossSteps, killEffects, stepped } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { run, still, weaponFixture } from './helper';
+import { forward, run, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 const freezeS = settingNumber('phial_freeze_s');
@@ -19,7 +19,7 @@ const hardSlowS = settingNumber('phial_hard_body_slow_s');
 const phial = (fx: WeaponFixture, e: Enemy) => weapons.freeze?.(fx.state, fx.ctx, e.id, freezeS, hardSlow, hardSlowS, 'phial');
 /** A weapon that reaches nothing in these tests: the bodies stand behind the knight's reach or are never aimed at. */
 const quiet = () => weaponFixture('frost_horn', 1);
-const behind = (fx: WeaponFixture, form: Enemy['form'] = 'regular') => still(fx, -fx.state.rider.facing * Math.min(fx.state.view.w, fx.state.view.h) / 2, 0, form);
+const behind = (fx: WeaponFixture, form: Enemy['form'] = 'regular') => still(fx, -forward(fx).x * Math.min(fx.state.view.w, fx.state.view.h) / 2, 0, form);
 
 describe('weapons.freeze: the Stillwater Phial (the contract\'s revision 1)', () => {
   it('a regular stops for phial_freeze_s, and the ordinary immunity starts at the thaw', () => {
@@ -105,12 +105,12 @@ describe('field.hitProp: a hit\'s shape that reaches a breakable prop (the contr
       // Foes in a line ahead of the knight, out to the view's short side, each with a prop at its place.
       const twin = new Map<number, number>();
       for (let i = 1; i < places; i++) {
-        const e = still(fx, (fx.state.rider.facing * short * i) / places, 0);
+        const e = still(fx, (forward(fx).x * short * i) / places, 0);
         twin.set(e.id, propAt(fx, e));
       }
       // The Flail's ball rides a circle of its chain's length: one more foe stands on it.
       if (id === 'spiked_flail') {
-        const e = still(fx, fx.state.rider.facing * settingNumbers('w_flail_chain_L')[0]!, 0);
+        const e = still(fx, forward(fx).x * settingNumbers('w_flail_chain_L')[0]!, 0);
         twin.set(e.id, propAt(fx, e));
       }
       // Ridden until the first hit lands, then a second more.
@@ -131,8 +131,8 @@ describe('field.hitProp: a hit\'s shape that reaches a breakable prop (the contr
     const broken: Broken[] = [];
     const fx = weaponFixture('frost_horn', 1, 'base', { modules: { field: fieldOf(broken) } });
     const near = fx.state.build.derived.pickupRadius;
-    const ahead = propAt(fx, still(fx, fx.state.rider.facing * near, 0));
-    const back = propAt(fx, still(fx, -fx.state.rider.facing * near, 0));
+    const ahead = propAt(fx, still(fx, forward(fx).x * near, 0));
+    const back = propAt(fx, still(fx, -forward(fx).x * near, 0));
     for (let t = 0; fx.hits.length === 0; t++) run(fx, 1);
     expect(broken.some((b) => b.id === ahead)).toBe(true);
     expect(broken.some((b) => b.id === back)).toBe(false);

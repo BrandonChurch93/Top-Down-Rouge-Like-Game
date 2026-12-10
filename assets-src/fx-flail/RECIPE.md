@@ -2,7 +2,7 @@
 
 Kept by effects_painter (Q7, P11 of `work/SAMPLE-MAP.md`, section 3.2: the other three starters). Newest take last. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
-The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026 (the hold on whether they may ship ended with it; the rest of Decision 132 stands). Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 

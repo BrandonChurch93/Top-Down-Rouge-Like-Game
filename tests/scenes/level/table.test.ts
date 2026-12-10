@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PLAIN_FORMS, PROP_LOOKS, RING_LOOKS, RING_REVIVE, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { SHAPE_REACH, CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PLAIN_FORMS, PROP_LOOKS, RING_LOOKS, RING_REVIVE, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -64,8 +64,9 @@ describe('the draw table of a level\'s scene', () => {
     const ids = new Set(STAND_INS.map((s) => s.id));
     const used = new Set<string>();
     for (const kind of ITEM_KINDS) {
-      // The swing has no stand-in (swing.test.ts): every other row names one.
-      expect(rowOf(kind).standIns.length > 0, kind).toBe(kind !== 'swing');
+      // The swing has no stand-in (swing.test.ts), nor the ring's wall as a kind of its own (arena-wall.test.ts:
+      // the stand-in's wall is the row arena's line): every other row names one.
+      expect(rowOf(kind).standIns.length > 0, kind).toBe(kind !== 'swing' && kind !== 'arenaWall');
       for (const id of rowOf(kind).standIns) {
         expect(ids.has(id), `the row ${kind} names the stand-in ${id}`).toBe(true);
         used.add(id);
@@ -83,9 +84,26 @@ describe('the draw table of a level\'s scene', () => {
         for (const it of copy(model.list(dev.state, alpha))) {
           // A mark at the very end of its life has faded to nothing; all else draws.
           if (it.t >= 1 && ['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) continue;
-          // The swing and a revive's item over the knight have no stand-in (swing.test.ts, revive-floor.test.ts).
-          if (it.kind === 'swing' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
+          // The swing, the ring's wall as a kind of its own and a revive's item over the knight have no stand-in
+          // (swing.test.ts, arena-wall.test.ts, revive-floor.test.ts).
+          if (it.kind === 'swing' || it.kind === 'arenaWall' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
             expect(partsOf(it), `${it.kind} ${it.look}`).toEqual([]);
+            continue;
+          }
+          // A weapon's shape listed once more as its reach on the ground has no stand-in (table.ts, weaponShape,
+          // its PICK; sword-reach-ground.test.ts holds the listing).
+          if (it.kind === 'shape' && it.state === SHAPE_REACH) {
+            expect(partsOf(it), `${it.kind} ${it.look} reach`).toEqual([]);
+            continue;
+          }
+          // A mark's second item, its pale line, lays nothing where its maker's box cannot be asked (R123:
+          // src/contracts/world.ts, laidBox "Absent") nor where the stand-in has no part for that edge
+          // (table.ts, hazardLine, its PICK); mark-line.test.ts holds what it lays and where. Here: what it
+          // lays is sound.
+          if (it.line === true) {
+            const line = partsOf(it);
+            if (it.maker !== undefined) expect(line, `${it.kind} ${it.id} line`).toEqual([]);
+            else if (line.length > 0) sound(line, `${it.kind} ${it.id} (${it.look}) line in ${name}`);
             continue;
           }
           sound(partsOf(it), `${it.kind} ${it.id} (${it.look}) in ${name}`);

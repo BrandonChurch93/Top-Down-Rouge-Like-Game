@@ -1,0 +1,2275 @@
+{
+ "greatsword wide dark": {
+  "least_differing_px": 20280,
+  "equal_pairs": [],
+  "measures": {
+   "dark": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 18732,
+      "outside_the_wedge_px": 40,
+      "share_of_the_wedge": 0.4278,
+      "radius_px": 213.57,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.14,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       7.14,
+       10.05,
+       18.94
+      ],
+      "mean_rise_light": 10.07
+     },
+     "strong": {
+      "changed_px": 19510,
+      "outside_the_wedge_px": 40,
+      "share_of_the_wedge": 0.4456,
+      "radius_px": 213.57,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.14,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       13.93,
+       19.55,
+       36.87
+      ],
+      "mean_rise_light": 19.61
+     },
+     "over": {
+      "changed_px": 28548,
+      "outside_the_wedge_px": 99,
+      "share_of_the_wedge": 0.6511,
+      "radius_px": 213.57,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.26,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.88,
+       11.85,
+       18.67
+      ],
+      "mean_rise_light": 11.71
+     },
+     "floor_light_under_the_wedge": 140.73,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "4": {
+     "tick": 936,
+     "step": 937,
+     "stood": 1,
+     "listed": 1,
+     "trial": {
+      "changed_px": 18269,
+      "outside_the_wedge_px": 48,
+      "share_of_the_wedge": 0.4171,
+      "radius_px": 213.54,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.17,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.19,
+       8.44,
+       17.48
+      ],
+      "mean_rise_light": 8.41
+     },
+     "strong": {
+      "changed_px": 19225,
+      "outside_the_wedge_px": 48,
+      "share_of_the_wedge": 0.439,
+      "radius_px": 213.54,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.17,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       9.99,
+       16.29,
+       33.67
+      ],
+      "mean_rise_light": 16.21
+     },
+     "over": {
+      "changed_px": 34926,
+      "outside_the_wedge_px": 99,
+      "share_of_the_wedge": 0.7972,
+      "radius_px": 213.54,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.3,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       6.73,
+       10.53,
+       16.5
+      ],
+      "mean_rise_light": 10.15
+     },
+     "floor_light_under_the_wedge": 131.6,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "8": {
+     "tick": 936,
+     "step": 941,
+     "stood": 5,
+     "listed": 1,
+     "trial": {
+      "changed_px": 18445,
+      "outside_the_wedge_px": 55,
+      "share_of_the_wedge": 0.4209,
+      "radius_px": 213.8,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.17,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       6.01,
+       9.75,
+       19.84
+      ],
+      "mean_rise_light": 9.68
+     },
+     "strong": {
+      "changed_px": 19779,
+      "outside_the_wedge_px": 56,
+      "share_of_the_wedge": 0.4514,
+      "radius_px": 213.8,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.17,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       11.42,
+       18.49,
+       37.74
+      ],
+      "mean_rise_light": 18.38
+     },
+     "over": {
+      "changed_px": 37312,
+      "outside_the_wedge_px": 100,
+      "share_of_the_wedge": 0.8517,
+      "radius_px": 213.8,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.31,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.09,
+       11.32,
+       17.18
+      ],
+      "mean_rise_light": 11.05
+     },
+     "floor_light_under_the_wedge": 117.72,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "10": {
+     "tick": 936,
+     "step": 943,
+     "stood": 7,
+     "listed": 1,
+     "trial": {
+      "changed_px": 16121,
+      "outside_the_wedge_px": 51,
+      "share_of_the_wedge": 0.3678,
+      "radius_px": 213.71,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.14,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       2.24,
+       3.62,
+       7.01
+      ],
+      "mean_rise_light": 3.57
+     },
+     "strong": {
+      "changed_px": 18796,
+      "outside_the_wedge_px": 55,
+      "share_of_the_wedge": 0.429,
+      "radius_px": 213.71,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.16,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.25,
+       6.85,
+       13.71
+      ],
+      "mean_rise_light": 6.79
+     },
+     "over": {
+      "changed_px": 29803,
+      "outside_the_wedge_px": 84,
+      "share_of_the_wedge": 0.6803,
+      "radius_px": 213.71,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.3,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       3.14,
+       4.3,
+       6.41
+      ],
+      "mean_rise_light": 4.21
+     },
+     "floor_light_under_the_wedge": 115.98,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    }
+   }
+  },
+  "tile": [
+   363,
+   334
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Greatsword, today beside the trial, the darkest floor, computer - main fe55e8f6 - 1263x2572.png",
+  "bytes": 1737694
+ },
+ "greatsword wide pale": {
+  "least_differing_px": 21836,
+  "equal_pairs": [],
+  "measures": {
+   "pale": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 24817,
+      "outside_the_wedge_px": 81,
+      "share_of_the_wedge": 0.5665,
+      "radius_px": 213.65,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.2,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.4,
+       11.5,
+       19.99
+      ],
+      "mean_rise_light": 10.82
+     },
+     "strong": {
+      "changed_px": 25183,
+      "outside_the_wedge_px": 81,
+      "share_of_the_wedge": 0.5749,
+      "radius_px": 213.65,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.2,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       10.83,
+       22.88,
+       39.73
+      ],
+      "mean_rise_light": 21.53
+     },
+     "over": {
+      "changed_px": 34201,
+      "outside_the_wedge_px": 119,
+      "share_of_the_wedge": 0.7805,
+      "radius_px": 213.65,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.22,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.33,
+       13.99,
+       21.12
+      ],
+      "mean_rise_light": 13.3
+     },
+     "floor_light_under_the_wedge": 146.58,
+     "bodies_middles_px": 1148,
+     "bodies_changed_under": 43,
+     "bodies_changed_over": 180
+    },
+    "4": {
+     "tick": 937,
+     "step": 937,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 20758,
+      "outside_the_wedge_px": 53,
+      "share_of_the_wedge": 0.4739,
+      "radius_px": 213.79,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.13,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.39,
+       9.6,
+       16.65
+      ],
+      "mean_rise_light": 9.0
+     },
+     "strong": {
+      "changed_px": 21188,
+      "outside_the_wedge_px": 53,
+      "share_of_the_wedge": 0.4838,
+      "radius_px": 213.79,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.13,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.75,
+       18.97,
+       32.8
+      ],
+      "mean_rise_light": 17.8
+     },
+     "over": {
+      "changed_px": 36530,
+      "outside_the_wedge_px": 60,
+      "share_of_the_wedge": 0.8348,
+      "radius_px": 213.79,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.13,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.33,
+       10.3,
+       15.73
+      ],
+      "mean_rise_light": 9.64
+     },
+     "floor_light_under_the_wedge": 150.84,
+     "bodies_middles_px": 1148,
+     "bodies_changed_under": 10,
+     "bodies_changed_over": 990
+    },
+    "8": {
+     "tick": 941,
+     "step": 941,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 21737,
+      "outside_the_wedge_px": 56,
+      "share_of_the_wedge": 0.4963,
+      "radius_px": 213.77,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.07,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.84,
+       10.51,
+       18.12
+      ],
+      "mean_rise_light": 9.85
+     },
+     "strong": {
+      "changed_px": 22379,
+      "outside_the_wedge_px": 56,
+      "share_of_the_wedge": 0.511,
+      "radius_px": 213.77,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.07,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       9.58,
+       20.67,
+       35.65
+      ],
+      "mean_rise_light": 19.39
+     },
+     "over": {
+      "changed_px": 40470,
+      "outside_the_wedge_px": 89,
+      "share_of_the_wedge": 0.9245,
+      "radius_px": 213.77,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.16,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       9.63,
+       14.86,
+       20.34
+      ],
+      "mean_rise_light": 14.15
+     },
+     "floor_light_under_the_wedge": 124.16,
+     "bodies_middles_px": 1148,
+     "bodies_changed_under": 58,
+     "bodies_changed_over": 1040
+    },
+    "10": {
+     "tick": 943,
+     "step": 943,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 19901,
+      "outside_the_wedge_px": 37,
+      "share_of_the_wedge": 0.4547,
+      "radius_px": 213.59,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.06,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       2.74,
+       5.79,
+       10.12
+      ],
+      "mean_rise_light": 5.45
+     },
+     "strong": {
+      "changed_px": 21020,
+      "outside_the_wedge_px": 38,
+      "share_of_the_wedge": 0.4803,
+      "radius_px": 213.59,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.002,
+      "half_angle_deg": 55.06,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.81,
+       12.41,
+       21.21
+      ],
+      "mean_rise_light": 11.64
+     },
+     "over": {
+      "changed_px": 39034,
+      "outside_the_wedge_px": 91,
+      "share_of_the_wedge": 0.8915,
+      "radius_px": 213.78,
+      "radius_wanted_px": 213.33,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.27,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.5,
+       8.15,
+       11.09
+      ],
+      "mean_rise_light": 7.8
+     },
+     "floor_light_under_the_wedge": 116.42,
+     "bodies_middles_px": 1148,
+     "bodies_changed_under": 27,
+     "bodies_changed_over": 1023
+    }
+   }
+  },
+  "tile": [
+   363,
+   326
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Greatsword, today beside the trial, the palest floor, computer - main fe55e8f6 - 1263x2560.png",
+  "bytes": 1706334
+ },
+ "greatsword phoneUpright dark": {
+  "least_differing_px": 32039,
+  "equal_pairs": [],
+  "measures": {
+   "dark": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 29027,
+      "outside_the_wedge_px": 105,
+      "share_of_the_wedge": 0.4555,
+      "radius_px": 257.21,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.0,
+      "half_angle_deg": 55.28,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.34,
+       10.33,
+       19.12
+      ],
+      "mean_rise_light": 10.54
+     },
+     "strong": {
+      "changed_px": 29884,
+      "outside_the_wedge_px": 106,
+      "share_of_the_wedge": 0.469,
+      "radius_px": 257.21,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.0,
+      "half_angle_deg": 55.28,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       16.41,
+       20.42,
+       37.81
+      ],
+      "mean_rise_light": 20.82
+     },
+     "over": {
+      "changed_px": 36873,
+      "outside_the_wedge_px": 151,
+      "share_of_the_wedge": 0.5784,
+      "radius_px": 257.21,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.0,
+      "half_angle_deg": 55.4,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.68,
+       10.76,
+       18.22
+      ],
+      "mean_rise_light": 10.86
+     },
+     "floor_light_under_the_wedge": 142.93,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "4": {
+     "tick": 936,
+     "step": 937,
+     "stood": 1,
+     "listed": 1,
+     "trial": {
+      "changed_px": 28808,
+      "outside_the_wedge_px": 109,
+      "share_of_the_wedge": 0.452,
+      "radius_px": 257.06,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.001,
+      "half_angle_deg": 55.25,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.61,
+       7.4,
+       14.21
+      ],
+      "mean_rise_light": 7.51
+     },
+     "strong": {
+      "changed_px": 30476,
+      "outside_the_wedge_px": 119,
+      "share_of_the_wedge": 0.4781,
+      "radius_px": 257.06,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.001,
+      "half_angle_deg": 55.26,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       10.76,
+       14.24,
+       27.38
+      ],
+      "mean_rise_light": 14.45
+     },
+     "over": {
+      "changed_px": 50459,
+      "outside_the_wedge_px": 185,
+      "share_of_the_wedge": 0.7918,
+      "radius_px": 257.06,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.001,
+      "half_angle_deg": 55.35,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.74,
+       8.84,
+       13.81
+      ],
+      "mean_rise_light": 8.54
+     },
+     "floor_light_under_the_wedge": 133.82,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "8": {
+     "tick": 936,
+     "step": 941,
+     "stood": 5,
+     "listed": 1,
+     "trial": {
+      "changed_px": 30908,
+      "outside_the_wedge_px": 99,
+      "share_of_the_wedge": 0.4852,
+      "radius_px": 256.97,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.002,
+      "half_angle_deg": 55.27,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       6.11,
+       7.98,
+       15.28
+      ],
+      "mean_rise_light": 8.11
+     },
+     "strong": {
+      "changed_px": 33058,
+      "outside_the_wedge_px": 104,
+      "share_of_the_wedge": 0.519,
+      "radius_px": 256.97,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.002,
+      "half_angle_deg": 55.35,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       11.63,
+       15.26,
+       29.28
+      ],
+      "mean_rise_light": 15.5
+     },
+     "over": {
+      "changed_px": 55105,
+      "outside_the_wedge_px": 163,
+      "share_of_the_wedge": 0.8654,
+      "radius_px": 256.97,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.002,
+      "half_angle_deg": 55.38,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       7.05,
+       9.09,
+       13.75
+      ],
+      "mean_rise_light": 8.99
+     },
+     "floor_light_under_the_wedge": 122.6,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    },
+    "10": {
+     "tick": 936,
+     "step": 943,
+     "stood": 7,
+     "listed": 1,
+     "trial": {
+      "changed_px": 24036,
+      "outside_the_wedge_px": 70,
+      "share_of_the_wedge": 0.3774,
+      "radius_px": 257.1,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.001,
+      "half_angle_deg": 55.26,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       2.46,
+       3.27,
+       5.69
+      ],
+      "mean_rise_light": 3.27
+     },
+     "strong": {
+      "changed_px": 30910,
+      "outside_the_wedge_px": 89,
+      "share_of_the_wedge": 0.4854,
+      "radius_px": 257.13,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.0,
+      "half_angle_deg": 55.26,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.61,
+       5.8,
+       10.92
+      ],
+      "mean_rise_light": 5.92
+     },
+     "over": {
+      "changed_px": 40589,
+      "outside_the_wedge_px": 108,
+      "share_of_the_wedge": 0.6375,
+      "radius_px": 257.1,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": -0.001,
+      "half_angle_deg": 55.29,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       2.92,
+       3.64,
+       5.24
+      ],
+      "mean_rise_light": 3.6
+     },
+     "floor_light_under_the_wedge": 118.83,
+     "bodies_middles_px": 0,
+     "bodies_changed_under": 0,
+     "bodies_changed_over": 0
+    }
+   }
+  },
+  "tile": [
+   438,
+   499
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Greatsword, today beside the trial, the darkest floor, upright phone - main fe55e8f6 - 1488x3172.png",
+  "bytes": 2633345
+ },
+ "greatsword phoneUpright pale": {
+  "least_differing_px": 29614,
+  "equal_pairs": [],
+  "measures": {
+   "pale": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 33266,
+      "outside_the_wedge_px": 67,
+      "share_of_the_wedge": 0.5229,
+      "radius_px": 257.74,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.1,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.17,
+       11.19,
+       19.41
+      ],
+      "mean_rise_light": 10.5
+     },
+     "strong": {
+      "changed_px": 33634,
+      "outside_the_wedge_px": 67,
+      "share_of_the_wedge": 0.5287,
+      "radius_px": 257.74,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.1,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       10.42,
+       22.34,
+       38.74
+      ],
+      "mean_rise_light": 20.99
+     },
+     "over": {
+      "changed_px": 49226,
+      "outside_the_wedge_px": 118,
+      "share_of_the_wedge": 0.7734,
+      "radius_px": 257.74,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.17,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.3,
+       13.53,
+       20.16
+      ],
+      "mean_rise_light": 12.9
+     },
+     "floor_light_under_the_wedge": 149.19,
+     "bodies_middles_px": 2105,
+     "bodies_changed_under": 105,
+     "bodies_changed_over": 168
+    },
+    "4": {
+     "tick": 937,
+     "step": 937,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 28326,
+      "outside_the_wedge_px": 67,
+      "share_of_the_wedge": 0.4452,
+      "radius_px": 257.53,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.12,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.25,
+       9.37,
+       16.12
+      ],
+      "mean_rise_light": 8.77
+     },
+     "strong": {
+      "changed_px": 28779,
+      "outside_the_wedge_px": 67,
+      "share_of_the_wedge": 0.4523,
+      "radius_px": 257.53,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.12,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.51,
+       18.62,
+       31.92
+      ],
+      "mean_rise_light": 17.43
+     },
+     "over": {
+      "changed_px": 50860,
+      "outside_the_wedge_px": 127,
+      "share_of_the_wedge": 0.7992,
+      "radius_px": 257.53,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.003,
+      "half_angle_deg": 55.18,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       8.9,
+       14.46,
+       19.84
+      ],
+      "mean_rise_light": 13.67
+     },
+     "floor_light_under_the_wedge": 130.94,
+     "bodies_middles_px": 1684,
+     "bodies_changed_under": 102,
+     "bodies_changed_over": 1144
+    },
+    "8": {
+     "tick": 941,
+     "step": 941,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 34850,
+      "outside_the_wedge_px": 61,
+      "share_of_the_wedge": 0.5479,
+      "radius_px": 257.66,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.13,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       4.83,
+       10.33,
+       17.56
+      ],
+      "mean_rise_light": 9.68
+     },
+     "strong": {
+      "changed_px": 35541,
+      "outside_the_wedge_px": 62,
+      "share_of_the_wedge": 0.5588,
+      "radius_px": 257.66,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.13,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       9.65,
+       20.52,
+       34.92
+      ],
+      "mean_rise_light": 19.25
+     },
+     "over": {
+      "changed_px": 57747,
+      "outside_the_wedge_px": 123,
+      "share_of_the_wedge": 0.9076,
+      "radius_px": 257.66,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.2,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       10.24,
+       15.54,
+       21.16
+      ],
+      "mean_rise_light": 14.82
+     },
+     "floor_light_under_the_wedge": 123.29,
+     "bodies_middles_px": 2947,
+     "bodies_changed_under": 327,
+     "bodies_changed_over": 2672
+    },
+    "10": {
+     "tick": 943,
+     "step": 943,
+     "stood": 0,
+     "listed": 1,
+     "trial": {
+      "changed_px": 32694,
+      "outside_the_wedge_px": 62,
+      "share_of_the_wedge": 0.514,
+      "radius_px": 257.65,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.16,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       2.77,
+       5.66,
+       9.79
+      ],
+      "mean_rise_light": 5.35
+     },
+     "strong": {
+      "changed_px": 33898,
+      "outside_the_wedge_px": 64,
+      "share_of_the_wedge": 0.533,
+      "radius_px": 257.65,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.16,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.99,
+       12.37,
+       20.88
+      ],
+      "mean_rise_light": 11.63
+     },
+     "over": {
+      "changed_px": 57307,
+      "outside_the_wedge_px": 118,
+      "share_of_the_wedge": 0.9009,
+      "radius_px": 257.65,
+      "radius_wanted_px": 257.18,
+      "radius_offset_L": 0.004,
+      "half_angle_deg": 55.25,
+      "half_angle_wanted_deg": 55.0,
+      "mean_rise_rgb": [
+       5.72,
+       8.46,
+       11.51
+      ],
+      "mean_rise_light": 8.1
+     },
+     "floor_light_under_the_wedge": 114.91,
+     "bodies_middles_px": 2526,
+     "bodies_changed_under": 104,
+     "bodies_changed_over": 2231
+    }
+   }
+  },
+  "tile": [
+   438,
+   393
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Greatsword, today beside the trial, the palest floor, upright phone - main fe55e8f6 - 1488x2768.png",
+  "bytes": 2201170
+ },
+ "knight_lance wide dark pale": {
+  "least_differing_px": 4368,
+  "equal_pairs": [
+   [
+    "dark",
+    3,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    3,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "dark",
+    8,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    8,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "dark",
+    13,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    13,
+    1,
+    "today",
+    "trial"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 0
+     }
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 9931,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 7841,
+      "along_the_lane_L": [
+       0.19,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 7834
+     },
+     "trial": {
+      "paint_px": 7841,
+      "along_the_lane_L": [
+       0.19,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 7834
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 9828,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 5716,
+      "along_the_lane_L": [
+       0.27,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 5715
+     },
+     "trial": {
+      "paint_px": 5716,
+      "along_the_lane_L": [
+       0.27,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 5715
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 9366,
+     "trial_differs_from_today_px": 4962,
+     "today": {
+      "paint_px": 4341,
+      "along_the_lane_L": [
+       0.31,
+       2.47
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 4341
+     },
+     "trial": {
+      "paint_px": 4655,
+      "along_the_lane_L": [
+       0.25,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 4655
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 5128,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1926,
+      "along_the_lane_L": [
+       0.21,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1926
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 4393,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1125,
+      "along_the_lane_L": [
+       0.44,
+       2.47
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1125
+     }
+    }
+   },
+   "pale": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 0
+     }
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 10055,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 7986,
+      "along_the_lane_L": [
+       0.08,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 7963
+     },
+     "trial": {
+      "paint_px": 7986,
+      "along_the_lane_L": [
+       0.08,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 7963
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 9913,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 5645,
+      "along_the_lane_L": [
+       0.2,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 5645
+     },
+     "trial": {
+      "paint_px": 5645,
+      "along_the_lane_L": [
+       0.2,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 5645
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 9430,
+     "trial_differs_from_today_px": 4955,
+     "today": {
+      "paint_px": 4182,
+      "along_the_lane_L": [
+       0.24,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 4182
+     },
+     "trial": {
+      "paint_px": 4567,
+      "along_the_lane_L": [
+       0.16,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 4567
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 5029,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1933,
+      "along_the_lane_L": [
+       0.19,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1933
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 4368,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1035,
+      "along_the_lane_L": [
+       0.45,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1035
+     }
+    }
+   }
+  },
+  "tile": [
+   606,
+   253
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Lance, today beside the trial, the darkest floor and the palest floor, computer - main fe55e8f6 - 2604x2390.jpg",
+  "bytes": 2622498
+ },
+ "knight_lance phoneUpright dark pale": {
+  "least_differing_px": 6499,
+  "equal_pairs": [
+   [
+    "dark",
+    3,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    3,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "dark",
+    8,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    8,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "dark",
+    13,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "pale",
+    13,
+    1,
+    "today",
+    "trial"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 0
+     }
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 14312,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 11361,
+      "along_the_lane_L": [
+       0.14,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 11326
+     },
+     "trial": {
+      "paint_px": 11361,
+      "along_the_lane_L": [
+       0.14,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 11326
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 14103,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 8287,
+      "along_the_lane_L": [
+       0.32,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 8287
+     },
+     "trial": {
+      "paint_px": 8287,
+      "along_the_lane_L": [
+       0.32,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 8287
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 13496,
+     "trial_differs_from_today_px": 7158,
+     "today": {
+      "paint_px": 6203,
+      "along_the_lane_L": [
+       0.26,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 6203
+     },
+     "trial": {
+      "paint_px": 6646,
+      "along_the_lane_L": [
+       0.26,
+       2.49
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 6646
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 7345,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 2732,
+      "along_the_lane_L": [
+       0.23,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 2732
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 6499,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1620,
+      "along_the_lane_L": [
+       0.26,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1620
+     }
+    }
+   },
+   "pale": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 0
+     }
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 14595,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 11612,
+      "along_the_lane_L": [
+       0.07,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 11583
+     },
+     "trial": {
+      "paint_px": 11612,
+      "along_the_lane_L": [
+       0.07,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 11583
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "today_differs_from_none_px": 14423,
+     "trial_differs_from_today_px": 0,
+     "today": {
+      "paint_px": 8698,
+      "along_the_lane_L": [
+       0.08,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 8698
+     },
+     "trial": {
+      "paint_px": 8698,
+      "along_the_lane_L": [
+       0.08,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 8698
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 13733,
+     "trial_differs_from_today_px": 7349,
+     "today": {
+      "paint_px": 6535,
+      "along_the_lane_L": [
+       0.2,
+       2.47
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 6535
+     },
+     "trial": {
+      "paint_px": 7036,
+      "along_the_lane_L": [
+       0.08,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 7036
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 7403,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 2907,
+      "along_the_lane_L": [
+       0.06,
+       2.48
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 2907
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "today_differs_from_none_px": 0,
+     "trial_differs_from_today_px": 6520,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 1656,
+      "along_the_lane_L": [
+       0.28,
+       2.47
+      ],
+      "the_hit_along_L": [
+       -0.3,
+       2.5
+      ],
+      "paint_in_the_lane_px": 1656
+     }
+    }
+   }
+  },
+  "tile": [
+   639,
+   455
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Lance, today beside the trial, the darkest floor and the palest floor, upright phone - main fe55e8f6 - 2736x3783.jpg",
+  "bytes": 2612434
+ },
+ "cinder_hatchets wide dark pale": {
+  "least_differing_px": 5,
+  "equal_pairs": [],
+  "measures": {
+   "dark": {
+    "4": {
+     "tick": 911,
+     "listed": 3,
+     "today": {
+      "paint_px": 4094,
+      "fronts_against_the_hits_front_L": [
+       -0.168,
+       -0.17,
+       -0.176
+      ],
+      "paint_outside_the_hit_px": 1117,
+      "paint_outside_the_hit_sq_L": 0.098,
+      "paint_inside_the_hit_px": 2977
+     },
+     "trial": {
+      "paint_px": 4462,
+      "fronts_against_the_hits_front_L": [
+       -0.001,
+       -0.005,
+       -0.01
+      ],
+      "paint_outside_the_hit_px": 943,
+      "paint_outside_the_hit_sq_L": 0.083,
+      "paint_inside_the_hit_px": 3519
+     },
+     "thin": {
+      "paint_px": 4462,
+      "fronts_against_the_hits_front_L": [
+       -0.001,
+       -0.005,
+       -0.01
+      ],
+      "paint_outside_the_hit_px": 943,
+      "paint_outside_the_hit_sq_L": 0.083,
+      "paint_inside_the_hit_px": 3519
+     }
+    },
+    "12": {
+     "tick": 919,
+     "listed": 3,
+     "today": {
+      "paint_px": 5753,
+      "fronts_against_the_hits_front_L": [
+       -0.148,
+       -0.168,
+       -0.178
+      ],
+      "paint_outside_the_hit_px": 607,
+      "paint_outside_the_hit_sq_L": 0.053,
+      "paint_inside_the_hit_px": 5146
+     },
+     "trial": {
+      "paint_px": 5813,
+      "fronts_against_the_hits_front_L": [
+       0.014,
+       -0.0,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 644,
+      "paint_outside_the_hit_sq_L": 0.057,
+      "paint_inside_the_hit_px": 5169
+     },
+     "thin": {
+      "paint_px": 5840,
+      "fronts_against_the_hits_front_L": [
+       0.014,
+       -0.0,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 671,
+      "paint_outside_the_hit_sq_L": 0.059,
+      "paint_inside_the_hit_px": 5169
+     }
+    },
+    "24": {
+     "tick": 931,
+     "listed": 1,
+     "today": {
+      "paint_px": 191,
+      "fronts_against_the_hits_front_L": [
+       -0.054
+      ],
+      "paint_outside_the_hit_px": 59,
+      "paint_outside_the_hit_sq_L": 0.005,
+      "paint_inside_the_hit_px": 132
+     },
+     "trial": {
+      "paint_px": 188,
+      "fronts_against_the_hits_front_L": [
+       -0.054
+      ],
+      "paint_outside_the_hit_px": 56,
+      "paint_outside_the_hit_sq_L": 0.005,
+      "paint_inside_the_hit_px": 132
+     },
+     "thin": {
+      "paint_px": 188,
+      "fronts_against_the_hits_front_L": [
+       -0.054
+      ],
+      "paint_outside_the_hit_px": 56,
+      "paint_outside_the_hit_sq_L": 0.005,
+      "paint_inside_the_hit_px": 132
+     }
+    }
+   },
+   "pale": {
+    "4": {
+     "tick": 911,
+     "listed": 3,
+     "today": {
+      "paint_px": 4140,
+      "fronts_against_the_hits_front_L": [
+       -0.167,
+       -0.173,
+       -0.18
+      ],
+      "paint_outside_the_hit_px": 1154,
+      "paint_outside_the_hit_sq_L": 0.101,
+      "paint_inside_the_hit_px": 2986
+     },
+     "trial": {
+      "paint_px": 4486,
+      "fronts_against_the_hits_front_L": [
+       0.001,
+       -0.003,
+       -0.015
+      ],
+      "paint_outside_the_hit_px": 913,
+      "paint_outside_the_hit_sq_L": 0.08,
+      "paint_inside_the_hit_px": 3573
+     },
+     "thin": {
+      "paint_px": 4486,
+      "fronts_against_the_hits_front_L": [
+       0.001,
+       -0.003,
+       -0.015
+      ],
+      "paint_outside_the_hit_px": 913,
+      "paint_outside_the_hit_sq_L": 0.08,
+      "paint_inside_the_hit_px": 3573
+     }
+    },
+    "12": {
+     "tick": 919,
+     "listed": 3,
+     "today": {
+      "paint_px": 5884,
+      "fronts_against_the_hits_front_L": [
+       -0.16,
+       -0.167,
+       -0.18
+      ],
+      "paint_outside_the_hit_px": 641,
+      "paint_outside_the_hit_sq_L": 0.056,
+      "paint_inside_the_hit_px": 5243
+     },
+     "trial": {
+      "paint_px": 5911,
+      "fronts_against_the_hits_front_L": [
+       0.01,
+       0.001,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 629,
+      "paint_outside_the_hit_sq_L": 0.055,
+      "paint_inside_the_hit_px": 5282
+     },
+     "thin": {
+      "paint_px": 5938,
+      "fronts_against_the_hits_front_L": [
+       0.01,
+       0.001,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 656,
+      "paint_outside_the_hit_sq_L": 0.058,
+      "paint_inside_the_hit_px": 5282
+     }
+    },
+    "24": {
+     "tick": 931,
+     "listed": 2,
+     "today": {
+      "paint_px": 3147,
+      "fronts_against_the_hits_front_L": [
+       -0.179,
+       -0.023
+      ],
+      "paint_outside_the_hit_px": 893,
+      "paint_outside_the_hit_sq_L": 0.078,
+      "paint_inside_the_hit_px": 2254
+     },
+     "trial": {
+      "paint_px": 3108,
+      "fronts_against_the_hits_front_L": [
+       -0.013,
+       -0.023
+      ],
+      "paint_outside_the_hit_px": 632,
+      "paint_outside_the_hit_sq_L": 0.056,
+      "paint_inside_the_hit_px": 2476
+     },
+     "thin": {
+      "paint_px": 3118,
+      "fronts_against_the_hits_front_L": [
+       -0.013,
+       -0.023
+      ],
+      "paint_outside_the_hit_px": 642,
+      "paint_outside_the_hit_sq_L": 0.056,
+      "paint_inside_the_hit_px": 2476
+     }
+    }
+   }
+  },
+  "tile": [
+   411,
+   366
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Hatchets, today beside the trial, the darkest floor and the palest floor, computer - main fe55e8f6 - 2658x2027.png",
+  "bytes": 2212000
+ },
+ "cinder_hatchets phoneUpright dark pale": {
+  "least_differing_px": 9,
+  "equal_pairs": [
+   [
+    "dark",
+    24,
+    1,
+    "today",
+    "trial"
+   ],
+   [
+    "dark",
+    24,
+    1,
+    "today",
+    "thin"
+   ],
+   [
+    "dark",
+    24,
+    1,
+    "trial",
+    "thin"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "4": {
+     "tick": 911,
+     "listed": 3,
+     "today": {
+      "paint_px": 5996,
+      "fronts_against_the_hits_front_L": [
+       -0.164,
+       -0.174,
+       -0.178
+      ],
+      "paint_outside_the_hit_px": 1674,
+      "paint_outside_the_hit_sq_L": 0.101,
+      "paint_inside_the_hit_px": 4322
+     },
+     "trial": {
+      "paint_px": 6511,
+      "fronts_against_the_hits_front_L": [
+       0.002,
+       -0.001,
+       -0.011
+      ],
+      "paint_outside_the_hit_px": 1338,
+      "paint_outside_the_hit_sq_L": 0.081,
+      "paint_inside_the_hit_px": 5173
+     },
+     "thin": {
+      "paint_px": 6511,
+      "fronts_against_the_hits_front_L": [
+       0.002,
+       -0.001,
+       -0.011
+      ],
+      "paint_outside_the_hit_px": 1338,
+      "paint_outside_the_hit_sq_L": 0.081,
+      "paint_inside_the_hit_px": 5173
+     }
+    },
+    "12": {
+     "tick": 919,
+     "listed": 3,
+     "today": {
+      "paint_px": 8452,
+      "fronts_against_the_hits_front_L": [
+       -0.159,
+       -0.167,
+       -0.18
+      ],
+      "paint_outside_the_hit_px": 923,
+      "paint_outside_the_hit_sq_L": 0.056,
+      "paint_inside_the_hit_px": 7529
+     },
+     "trial": {
+      "paint_px": 8114,
+      "fronts_against_the_hits_front_L": [
+       0.006,
+       -0.004,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 798,
+      "paint_outside_the_hit_sq_L": 0.048,
+      "paint_inside_the_hit_px": 7316
+     },
+     "thin": {
+      "paint_px": 8152,
+      "fronts_against_the_hits_front_L": [
+       0.006,
+       -0.004,
+       -0.012
+      ],
+      "paint_outside_the_hit_px": 836,
+      "paint_outside_the_hit_sq_L": 0.051,
+      "paint_inside_the_hit_px": 7316
+     }
+    },
+    "24": {
+     "tick": 931,
+     "listed": 0,
+     "today": {
+      "paint_px": 0
+     },
+     "trial": {
+      "paint_px": 0
+     },
+     "thin": {
+      "paint_px": 0
+     }
+    }
+   },
+   "pale": {
+    "4": {
+     "tick": 911,
+     "listed": 3,
+     "today": {
+      "paint_px": 5893,
+      "fronts_against_the_hits_front_L": [
+       -0.151,
+       -0.164,
+       -0.172
+      ],
+      "paint_outside_the_hit_px": 1496,
+      "paint_outside_the_hit_sq_L": 0.09,
+      "paint_inside_the_hit_px": 4397
+     },
+     "trial": {
+      "paint_px": 6465,
+      "fronts_against_the_hits_front_L": [
+       0.007,
+       -0.008,
+       -0.004
+      ],
+      "paint_outside_the_hit_px": 1399,
+      "paint_outside_the_hit_sq_L": 0.085,
+      "paint_inside_the_hit_px": 5066
+     },
+     "thin": {
+      "paint_px": 6465,
+      "fronts_against_the_hits_front_L": [
+       0.007,
+       -0.008,
+       -0.004
+      ],
+      "paint_outside_the_hit_px": 1399,
+      "paint_outside_the_hit_sq_L": 0.085,
+      "paint_inside_the_hit_px": 5066
+     }
+    },
+    "12": {
+     "tick": 919,
+     "listed": 3,
+     "today": {
+      "paint_px": 8541,
+      "fronts_against_the_hits_front_L": [
+       -0.135,
+       -0.164,
+       -0.172
+      ],
+      "paint_outside_the_hit_px": 809,
+      "paint_outside_the_hit_sq_L": 0.049,
+      "paint_inside_the_hit_px": 7732
+     },
+     "trial": {
+      "paint_px": 8572,
+      "fronts_against_the_hits_front_L": [
+       0.033,
+       -0.001,
+       -0.005
+      ],
+      "paint_outside_the_hit_px": 999,
+      "paint_outside_the_hit_sq_L": 0.06,
+      "paint_inside_the_hit_px": 7573
+     },
+     "thin": {
+      "paint_px": 8612,
+      "fronts_against_the_hits_front_L": [
+       0.033,
+       -0.001,
+       -0.005
+      ],
+      "paint_outside_the_hit_px": 1039,
+      "paint_outside_the_hit_sq_L": 0.063,
+      "paint_inside_the_hit_px": 7573
+     }
+    },
+    "24": {
+     "tick": 931,
+     "listed": 1,
+     "today": {
+      "paint_px": 2963,
+      "fronts_against_the_hits_front_L": [
+       -0.169
+      ],
+      "paint_outside_the_hit_px": 718,
+      "paint_outside_the_hit_sq_L": 0.043,
+      "paint_inside_the_hit_px": 2245
+     },
+     "trial": {
+      "paint_px": 2954,
+      "fronts_against_the_hits_front_L": [
+       -0.001
+      ],
+      "paint_outside_the_hit_px": 678,
+      "paint_outside_the_hit_sq_L": 0.041,
+      "paint_inside_the_hit_px": 2276
+     },
+     "thin": {
+      "paint_px": 2967,
+      "fronts_against_the_hits_front_L": [
+       -0.001
+      ],
+      "paint_outside_the_hit_px": 691,
+      "paint_outside_the_hit_sq_L": 0.042,
+      "paint_inside_the_hit_px": 2276
+     }
+    }
+   }
+  },
+  "tile": [
+   519,
+   357
+  ],
+  "file": "Dusk Knight - Where his weapons strike, Hatchets, today beside the trial, the darkest floor and the palest floor, upright phone - main fe55e8f6 - 3306x2010.png",
+  "bytes": 2588134
+ }
+}

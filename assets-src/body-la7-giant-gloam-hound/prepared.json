@@ -1,0 +1,1087 @@
+{
+ "state": "BUILT: 16 takes made, 38 keys cut of 38 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la7_giant_gloam_hound",
+ "name": "Giant Gloam Hound",
+ "land": 7,
+ "landName": "Gloaming Glade",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "from": 217,
+  "to": 229,
+  "head": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 217,
+   "quote": "## Giant Gloam Hound (giant of the Pack Flanker)"
+  }
+ },
+ "parent": {
+  "key": "EN32-4",
+  "name": "Giant Gloam Hound",
+  "where": "only",
+  "sheet": "references/drafts/round-5/clean/Rouge lite Game - Round 5 EN32-4 - Clean - 1536x1024.webp",
+  "blob": "56537eab65d43195632a6b73c8440353597f68e1",
+  "seed": [
+   848,
+   484
+  ],
+  "box": [
+   27,
+   15,
+   1476,
+   1018
+  ],
+  "paintPx": 525163,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN32-4-gloam-hound-cut.png",
+   "w": 1449,
+   "h": 1003,
+   "bytes": 1331807,
+   "sha256": "3696403d852811dc278c2debf2326b5c0021d58c3f534782bc1d980de0be1481"
+  },
+  "crop": {
+   "file": "passed-in/EN32-4-gloam-hound-crop.png",
+   "w": 1497,
+   "h": 1051,
+   "bytes": 1161332,
+   "sha256": "a07428525fae34ce6c7a7e1c133fb50481098de6d584618893c72473776d984b"
+  },
+  "working": {
+   "style": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+   "styleBlob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+   "styleIs": "the elites and giants of its first land",
+   "round": "Round 5",
+   "rule": {
+    "file": "kit/06-ASSETS.md",
+    "line": 309,
+    "quote": "Working: every picture of Rounds 5, 6 and 7"
+   },
+   "use": {
+    "file": "kit/06-ASSETS.md",
+    "line": 313,
+    "quote": "A working picture is what a part is built from"
+   }
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-gloam-hound-crop.png",
+  "of": "original/t3_look.png",
+  "ofSha256": "65e19cd13228f727592b387ebd44befc75acc707fe060aa5afdc29a7206f4bd7",
+  "box": [
+   147,
+   181,
+   1234,
+   1144
+  ],
+  "w": 1135,
+  "h": 1011,
+  "bytes": 1015829,
+  "sha256": "7d4c9c1cb674e35bbeda991d6158d6da2908e062225cdd2dc61346a9709ede27",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 220,
+   "quote": "runs in a low springing lope like a hare"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 223,
+   "quote": "Opening pose: lying flat on its belly, legs splayed, ears drooped over its back, panting. Held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "line": 220,
+  "quote": "Painted apart: the ears (stream back and ease up); the tail; the head"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "line": 219,
+  "quote": "Picture: to be drawn"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 226,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 226,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 226,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 228,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 228,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Gloam Hound's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the lope, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 220,
+     "quote": "four long legs; runs in a low springing lope like a hare"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three keys of the lope (gathered, the spring, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). The ears streaming back and easing up between them are small motion by code: the parts the card names as painted apart are not prepared as layers.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the walk it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 220,
+     "quote": "four long legs; runs in a low springing lope like a hare"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a walk of three keys beside the run, since the card's gait is a run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no walk, so these keys stand on the rule and not on a line of the card.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 221,
+     "quote": "Entry: 1, it bounds over the toadstool ring; 2, lands, ears flattening; 3, it sits up tall, ears straight, amber eyes on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 222,
+     "quote": "Rest: 1, crouched; 2, ears turning like a hare's; 3, a sniff"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the ear swivels and the breath between them are small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 223,
+     "quote": "Opening pose: lying flat on its belly, legs splayed, ears drooped over its back, panting. Held and breathing"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"Held and breathing\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 224,
+     "quote": "Flinch: 1, ears clapped flat; 2, a hop sideways; 3, it crouches again"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 226,
+     "quote": "Tell 3: it drops low with ears flat; hind legs bunch under it; eyes on the lane's end (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 4,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Cut-in, and each bound of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 226,
+     "quote": "Strike 3 (the behaviours file's 3/3/3 set): the drive off the hind legs; travel, a long hare-like bound, airborne and stretched; the landing crouch at the lane's end as it skids in"
+    },
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 228,
+     "quote": "Strike 3 per bound, the Cut-in set: drive; travel; landing crouch"
+    }
+   ],
+   "pick": "three keys, the card's three poses (\"the behaviours file's 3/3/3 set\"); the same three are each bound of Pounce Chain, as the card says (l.228: \"the Cut-in set\"), and the third is the crouch held between two bounds. The lane is the mark's.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 226,
+     "quote": "Recovery 3: skids round; ears up; turns to the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_step",
+   "piece": "step",
+   "figures": 4,
+   "keys": [
+    "step-1",
+    "step-2",
+    "step-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the step of the land rule, Fae Glamour",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 227,
+     "quote": "Step keys (to be drawn): 1, the giant folds into its streaks; 2, it stretches along the taut step ribbon; 3, it lands in the copy's place, feet set"
+    }
+   ],
+   "pick": "three keys, the card's three step keys, the hound's solid body alone: \"its streaks\" and \"the taut step ribbon\" are the effects' and the copy is the code's (a teal-white copy is not painted here: the keys carry no teal).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 228,
+     "quote": "Tell 3 for the first lane: drops low; hind legs bunched; ears laid flat along the back (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses, asked apart from the Cut-in's wind-up by the head carried up and the rump raised.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 228,
+     "quote": "Recovery 3: it lands sprawled; flanks heaving; ears drooping, open (`open_bonus_giant`)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 225,
+     "quote": "Death: 1, it stumbles mid-bound; 2, rolls on its side; 3, lies still, ears last to fall; 4, dissolves into ivory motes and moss-dust, fading"
+    }
+   ],
+   "pick": "three keys of the card's four poses: the fourth is \"dissolves into ivory motes and moss-dust, fading\", the effects' motes and the code's fade over the third key. \"Ears last to fall\" is read as: the ears stand in the second key and lie in the third.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears to the claws of all four paws, stands inside the picture with a clear empty margin on every side, and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if that is what it takes."
+  },
+  {
+   "file": "t3_look",
+   "piece": "look",
+   "take": 3,
+   "adds": "Mind this above all, since the last try got it wrong: the last try's nose touched the right edge of the picture. The whole hound, from the tip of its nose to its tail and from the tips of both ears to the claws of all four paws, stands inside the picture with a clear empty margin on every side, and the widest margin is on the right, in front of the nose. Draw the hound a little smaller if that is what it takes."
+  }
+ ],
+ "built": {
+  "keys": 38,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-strike-3",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "step-1",
+   "step-2",
+   "step-3"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png",
+   "original/t1_step.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "cutin-tell": 3,
+   "cutin-strike": 3,
+   "cutin-recovery": 3,
+   "step": 3,
+   "pounce-tell": 3,
+   "pounce-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-gloam-hound-crop.png",
+   "measure": "width",
+   "px": 541,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 4:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1272,
+   "h": 1237,
+   "bytes": 1591813,
+   "sha256": "06c47038548607840b559b714c0bff0e7ed0d44cb0b7c5bf349bf5e5c12f3062",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 4:54 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-4): the tip of its nose touches the right edge of the canvas (MEASURED: 29 px of paint on the right column), so the muzzle may be cut short there. The lead, Dec 6, 2026, 4:50 PM MT: \"a second take of the Hound (the nose off the edge)\". MEASURED: the tool gave 1272x1237 where 1:1 was asked; 1 island of paint above alpha 24."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 4:52 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 57418,
+   "sha256": "cb76330e8da176b26d9f123958c4e700f1eed37cdc87ddd6a63509788f541645",
+   "kept": false,
+   "why": "NOT KEPT: THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 bytes, and every pixel's alpha is 0: no paint at all. The file is kept as it came, as every take is. The same words were asked once more as take 3."
+  },
+  {
+   "file": "t3_look",
+   "piece": "look",
+   "take": 3,
+   "at": "Dec 6, 2026, 4:53 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-4-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t3_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1240181,
+   "sha256": "65e19cd13228f727592b387ebd44befc75acc707fe060aa5afdc29a7206f4bd7",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, asked in the words of take 2: the same lean hare-eared hound in ivory-bone fur with slate flanks and belly, amber eyes and the spiked birch-root collar with green leaves on it. STATED, my eye: it stands in the low stalk on all four paws, the ribs faint on the flank, both ears longer than the head and leaning back, the tail low and close behind the hind legs; the whole hound stands inside the picture with a clear margin on every side, the nose well off the right edge. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1194857,
+   "sha256": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the same hound in all four, the collar and the long ears in each; three keys of a gallop: gathered with the legs under the body, stretched out with all four off the ground, landing on the fore paws with the hind legs drawn up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1354346,
+   "sha256": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: three keys of a slow walk that differ only by the legs: one fore paw lifted, the legs passing, the opposite step. The difference between them is small. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2073,
+   "h": 758,
+   "bytes": 1159895,
+   "sha256": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: a long leap with the ears laid back; landed low on spread paws; sat upright on its haunches with the ears up and the head high. MEASURED: the tool gave 2073x758 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1353781,
+   "sha256": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: crouched low with the ears up; the same with one ear turned back; the head lifted with the nose up and the ears laid back. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1931,
+   "h": 814,
+   "bytes": 1172536,
+   "sha256": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: two keys of one held pose, lying on its belly with the fore paws stretched out: the head up and the tongue out, then the head sunk onto the paws, the tongue still out. Three figures were asked and three stand. MEASURED: the tool gave 1931x814 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1533006,
+   "sha256": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the head ducked with the ears laid flat; a skip back with the fore paws off the ground and the back arched; landed low with the ears up again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1132157,
+   "sha256": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: dropped onto its fore legs with the haunches up; the back arched and the head low; flat to the ground with the ears laid back, held. MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1089556,
+   "sha256": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the spring off the hind legs; stretched out in the air with all four legs off the ground; landed low on the fore paws with the jaws open. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1572529,
+   "sha256": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: braced on spread legs with the head turned back over the shoulder; upright with the ears straight up and the head high; then the look's stance again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_step",
+   "piece": "step",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_step",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1115517,
+   "sha256": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: curled tight with the legs under the body and the ears back; a long flat leap; landed upright in the look's stance, the ears up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1378849,
+   "sha256": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: crouched low on bent legs; the back arched high with the head low; the same with the ears laid flat along the back, held. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1315832,
+   "sha256": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: sprawled flat on its belly with the head on the ground; pushed up on the fore legs with the tongue out; standing with the head down. A FAULT of the last figure: the head hangs with both ears fallen forward over the muzzle, so the face is hidden behind two long ears; it reads as a shake of the head only beside the other two. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:20 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-gloam-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1147732,
+   "sha256": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: a stagger with the tail up and the legs crossing; rolled on its back with the paws in the air; lying flat on its side, the ears along the ground. The card's dust is the effects' and not painted. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-strike-3",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "rest-1",
+  "rest-2",
+  "rest-3",
+  "step-1",
+  "step-2",
+  "step-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

@@ -1,0 +1,182 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:12 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 6, 2026, 5:23 PM MT (it was kept as the first look and stands so on the sheet of 5:15 PM MT, beside the plan's painting EN38-5): its lance has a round shaft and a leaf-shaped spearhead, not the card's squared lance, two suns stand on the tabard, and the helm's wings stand up and do not sweep back past the shoulders. Take 2 is the look. As it was booked: KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-5 of Round 5: the same lancer in black plate trimmed with bronze and gold, the winged helm and the navy tabard. STATED, my eye: the lance is braced across the chest in both hands at a slant, as the card says, where EN38-5 holds a spear upright; its head rises up and forward to the right past the helm and its butt ends out to the left at the height of the thigh, clear of both legs and boots; it stands on both boots, turned to the right. NOT as asked: the shaft is round and its head a leaf-shaped spearhead, not the squared lance with a four-sided spike; the tabard carries TWO gold suns, one on the chest and one on the skirt, not one; the helm's wings stand up and back and do not sweep past the shoulders. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 6, 2026, 5:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, the second take the lead ruled on Dec 6, 2026, 5:21 PM MT (\"a squared bronze lance whose head is a squared spike, ONE gold sun on the tabard, the helms wings swept back past the shoulders, the lance braced across the chest\"): the same lancer in black obsidian plate trimmed with bronze and gold, the closed helm, the navy tabard. STATED, my eye: the lance is a thick four-sided bronze beam with a four-sided spike for a head, braced across the chest in both hands at a slant, the spike up and to the right past the helm, the butt out to the left at the height of the hip, clear of the legs; the helm's wings sweep back past the near shoulder. A FAULT THAT REMAINS: TWO gold suns on the tabard, one on the chest and one below the belt, where ONE was asked twice. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1947x808 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramtell",
+  "piece": "ram-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2153x730 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_walltella",
+  "piece": "wall-tell-a",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1916x821 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_walltellb",
+  "piece": "wall-tell-b",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_wallstrike",
+  "piece": "wall-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_wallrecovery",
+  "piece": "wall-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 1920x819 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size; every key carries one sun, on the chest MEASURED: the tool gave 2086x754 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "all three keys carry a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "the lance's point of figure 4 stands on the right edge of the canvas: 8 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 10 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_ramstrike",
+  "piece": "ram-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "the last key, the brake, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 6:23 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "the last key, the stand, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2020x778 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_rest",
+  "piece": "rest",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2126x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_ramstrike",
+  "piece": "ram-strike",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_flinch",
+  "piece": "flinch",
+  "take": 2,
+  "at": "Dec 6, 2026, 6:26 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "no solid pixel on an edge now, but the last key, the lance steadied, carries a second sun low on the tabard MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t3_flinch",
+  "piece": "flinch",
+  "take": 3,
+  "at": "Dec 6, 2026, 6:28 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "every key carries one sun, on the chest; the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

@@ -1,7 +1,8 @@
 {
   "counts": {
-    "byHand": 14,
+    "byHand": 16,
     "byTrigger": {
+      "app.chestShow": 1,
       "app.goldCount": 1,
       "app.screen": 9,
       "attackBeat": 6,
@@ -23,7 +24,7 @@
       "weaponFired.last": 1,
       "weaponLaidDown": 3
     },
-    "lines": 242,
+    "lines": 244,
     "loops": 83
   },
   "ends": {
@@ -687,6 +688,14 @@
       {
         "key": "end",
         "trigger": "app.goldCount"
+      },
+      {
+        "key": "skip",
+        "trigger": "app.chestShow"
+      },
+      {
+        "key": "cut",
+        "trigger": "app.chestShow"
       }
     ],
     "S001": [

@@ -25,6 +25,12 @@ export interface LayoutElement {
   /** 0 to 1: black laid over the picture (SCHEMA.md l.97). */
   darken?: number;
   dim?: boolean | string;
+  /**
+   * On a dim layer alone: the share of its light what lies under the layer keeps on this picture, 1 whole and 0
+   * black. No file carries it: a binder says it where a moment moves the dim (the Level Up hand, kit/addenda/037
+   * rule 11, src/ui/binders/level_up.ts). Absent, the layer is as strong as its style says (styles.json).
+   */
+  light?: number;
   bleed?: boolean;
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
@@ -96,6 +102,20 @@ export interface LayoutElement {
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;
+  /**
+   * Set by a screen's binder, never by a file: A DEPTH OF THE PICTURE, by a name. The composer tells where in
+   * the order of what it lays this element begins and ends and its box in the window (compose.ts `Depth`),
+   * so that a thing which is not the layout's (the paint of the Level Up moment, kit/addenda/037 rule 11) can
+   * be drawn there by the painter. An element with a depth and nothing to draw is a mark: it lays nothing.
+   */
+  depth?: string;
+  /**
+   * Set by a screen's binder, never by a file: this element and its children are laid AT the depth of this
+   * name, straight after where that depth begins, and not where the file has them; where no depth of the
+   * name follows in the file, last of all. What was drawn about its holder (a turn, a window's cut) is not
+   * drawn about it.
+   */
+  at_depth?: string;
   /** On a child: its words are part of its parent's label, drawn as the label is under a dead state (SCHEMA.md l.59). */
   as_label?: boolean;
   /** Set by a screen's binder: the control takes no press. */
@@ -128,6 +148,58 @@ export const hasLayout = (id: string, moment: string, family: Family, textPct: n
 export function layoutMoments(family: Family = 'computer'): string[] {
   const tail = `_${family}.json`;
   return Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+}
+
+/**
+ * The layouts a family holds at a Text size of the screens named, each as [id, moment]: every file of those
+ * screens' folders that is of the family and the size.
+ */
+export function layoutsOf(ids: readonly string[], family: Family, textPct: number): [string, string][] {
+  const base = textScales()[0]! * PCT;
+  const tail = `_${family}${textPct === base ? '' : `_t${textPct}`}.json`;
+  const out: [string, string][] = [];
+  for (const id of ids) {
+    const head = `./layouts/${id}/`;
+    for (const path of Object.keys(files)) {
+      if (!path.startsWith(head) || !path.endsWith(tail)) continue;
+      const moment = path.slice(head.length, -tail.length);
+      // A file of another family or size whose name ends alike is not this one: the path made of the moment is the file's own.
+      if (layoutPath(id, moment, family, textPct) === path) out.push([id, moment]);
+    }
+  }
+  return out.sort((a, b) => (a[0] === b[0] ? (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) : a[0] < b[0] ? -1 : 1));
+}
+
+/** The lists `layoutPathsOf` has made, by screen and head: a list is made once (the names of the carried files do not change while the page stands). */
+const pathLists = new Map<string, readonly string[]>();
+
+/**
+ * The carried files of a screen whose moment begins with `head`, of every family and Text size: their paths,
+ * sorted. Made once for a screen and a head and the same list after, which no one can change: it is asked on
+ * a ride's every picture (src/ui/hud-top.ts `twinCard`), and going through every carried file's name each time
+ * was a fault (tests/ui/bar-paths-once.test.ts).
+ */
+export function layoutPathsOf(id: string, head: string): readonly string[] {
+  const from = `./layouts/${id}/${head}`;
+  const made = pathLists.get(from);
+  if (made) return made;
+  const list = Object.freeze(Object.keys(files).filter((path) => path.startsWith(from)).sort());
+  pathLists.set(from, list);
+  return list;
+}
+
+/** The file of a path where it is held (`loadLayoutPath`), or null. */
+export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?? null;
+
+/** The file of a path (`layoutPath`, `layoutPathsOf`), asked of the site once and held. */
+export async function loadLayoutPath(path: string): Promise<LayoutFile> {
+  const held = cache.get(path);
+  if (held) return held;
+  const load = files[path];
+  if (!load) throw new Error(`There is no layout at "${path}".`);
+  const file = await load();
+  cache.set(path, file);
+  return file;
 }
 
 export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {

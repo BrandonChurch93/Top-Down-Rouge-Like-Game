@@ -1,0 +1,72 @@
+{
+ "tree": "TREE: a5bbfdf61ddaf514562211ad363d707886054157, with 6 uncommitted file(s) of src/ or assets-src/",
+ "replay": "out/work/bots/LA1.1/none/seed-0.json",
+ "step": 18700,
+ "tick": 18440,
+ "pxPerL": 64.91815476190476,
+ "with": {
+  "file": "out/work/giants/land4/fight0-wide-rules.png",
+  "sha256": "9bf35245a2323a71aa68560f317bb2157852f2ae7d5c00b54f4d666e13dc08be"
+ },
+ "without": {
+  "file": "out/work/giants/land2-none/fight0-wide-rules.png",
+  "sha256": "de7437f91ca10080b2c63d82fecbb3d0e2bc4b3feb45f5f824a40dbdbc02654e"
+ },
+ "beside": "enemy_la4_giant_sand_skitterer:-2.6:0:look,enemy_la4_giant_jackal_raider:2.9:0:look,enemy_la4_giant_sandstone_golem:-5.2:0:look",
+ "src": "out/work/giants/la4-looks/src",
+ "cells": [
+  {
+   "name": "Giant Sand Skitterer",
+   "look": "enemy_la4_giant_sand_skitterer",
+   "takeSha256": "e49d71000dbfa9b3c43ad4c9616ad658e52d37dc034cfe909cd53771ac421d69",
+   "model": "gpt_image_2_6_flare",
+   "box": [
+    685,
+    530,
+    853,
+    722
+   ],
+   "differPx": 3352,
+   "size": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 1522 px is the longer side of the look's own outline (1522 x 833 px, across) in original/t1_look.png. A FIRST LOOK's size, the painter's pick, for a sheet alone."
+  },
+  {
+   "name": "Giant Jackal Raider",
+   "look": "enemy_la4_giant_jackal_raider",
+   "takeSha256": "4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e",
+   "model": "gpt_image_2_6_flare",
+   "box": [
+    1042,
+    530,
+    1210,
+    722
+   ],
+   "differPx": 4721,
+   "size": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 1496 px is the longer side of the look's own outline (1496 x 988 px, across) in original/t1_look.png. A FIRST LOOK's size, the painter's pick, for a sheet alone."
+  },
+  {
+   "name": "Giant Sandstone Golem",
+   "look": "enemy_la4_giant_sandstone_golem",
+   "takeSha256": "9f99cef400bb966766dbd6baa136b9cd9d725bdbc34724c7e9815cd4786640a0",
+   "model": "gpt_image_2_6_flare",
+   "box": [
+    516,
+    530,
+    684,
+    722
+   ],
+   "differPx": 9799,
+   "size": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 1226 px is the longer side of the look's own outline (1226 x 1185 px, across) in original/t1_look.png. A FIRST LOOK's size, the painter's pick, for a sheet alone."
+  }
+ ],
+ "differOutsidePx": 0,
+ "faults": [
+  "ALL THREE stand with no rim and no shadow (they are one frame laid plain, not played by the bodies' code), so they lie flatter on the floor than the Boar; a fault of how a first look is drawn, not of the paint.",
+  "GIANT JACKAL RAIDER: by his longer side (tail to blade tip) he stands about two thirds as tall as the Boar and reads as a raider, not as a giant; the two scimitars are thin and nearly lost on the grass; the card's cracked war paint on the snout is not painted on the take at all.",
+  "GIANT SAND SKITTERER: low and flat, its shell is under half of its drawn length and the rest is legs and antennae, dark and thin, which the grass's dark patches swallow; the gold bands read, the card's notched plates and scarred mandibles cannot be told at this size.",
+  "GIANT SANDSTONE GOLEM: reads best and largest; its teal eyes are two or three pixels and hardly seen, the grooves on the shield's straps are not seen at 100 percent, the head is small.",
+  "THE FLOOR IS GRASS: rose stone and cream fur stand out on it; on their own land's sand they will stand out less. Their read on their own ground is not shown.",
+  "The tool gave 1536x1024 for the Skitterer and the Jackal where 1:1 was asked (both whole inside, no solid pixel on an edge)."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 4 giants as first looks drawn by the game beside the Giant Boar Raider on land 1's floor, 100 percent and 200 - 1418x1222.jpg",
+ "bytes": 637480
+}

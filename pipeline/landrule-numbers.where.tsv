@@ -3,3 +3,9 @@ Briar Snags, LA2 Swarmer, Skirmisher and Splitter	tell_s	Tell/^([\d.]+) s broken
 Briar Snags, LA2 Swarmer, Skirmisher and Splitter	diameter_L	Tell/root circle, ([\d.]+) L diameter/
 Briar Snags, LA2 Swarmer, Skirmisher and Splitter	live_s	Strike/^For ([\d.]+) s the visible root disk/
 Briar Snags, LA2 Swarmer, Skirmisher and Splitter	recovery_s	Recovery/^([\d.]+) s harmless fade/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	offset_L	When/`GlamourOffset` ([\d.]+) L/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	clearance_L	When/`GlamourClearance` ([\d.]+) L/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	appear_s	Tell/`GlamourAppear` ([\d.]+) s/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	step_s	Tell/`GlamourStep` ([\d.]+) s/
+Fae Glamour, LA7 Flanker, Skirmisher and Splitter	dissolve_s	Recovery/`GlamourDissolve` ([\d.]+) s/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	release_L	Strike/release each member to its usual chase within ([\d.]+) L of rider/

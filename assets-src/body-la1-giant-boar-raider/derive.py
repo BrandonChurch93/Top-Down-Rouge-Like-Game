@@ -6,6 +6,8 @@ Run: python3 assets-src/body-la1-giant-boar-raider/derive.py
   edge/<key>.png   the dark edge and the ivory companion just inward of it (LR323; game-plan/BALANCE-feel.md,
                    Mounted rider edge and contact shadow, and Enemy body edge and contact shadow), as one clear
                    frame of the key's own canvas, so the code lays it over the key with the same anchor.
+                   The pale line is laid at the data's strength (src/data/settings.json, edge_ivory_strength,
+                   0 to 1): its share of a pixel is multiplied by it; the dark edge does not move.
   flash/<key>.png  the key's own shape in white (its alpha, nothing else), for the hit flash.
 
 No number is typed here: the widths, the colours and the contour's alpha are read from
@@ -36,6 +38,16 @@ def rgb(name):
     return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
 
 
+def strength():
+    """The standing pale line's strength, 0 to 1 (the lead's ruling of Dec 4, 2026, 2:47 PM MT): the data's setting
+    edge_ivory_strength, read by name. The pale band's share of a pixel is multiplied by it and nothing else moves:
+    at 1 a frame is the frame as it was, at 0 no pale pixel is laid and the painting shows up to the dark edge."""
+    held = json.load(open(os.path.join(ROOT, 'src/data/settings.json'))).get('edge_ivory_strength')
+    if held is None:
+        raise SystemExit('src/data/settings.json holds no edge_ivory_strength: the pale line cannot be laid')
+    return held['value']
+
+
 def band(s, lo, hi):
     """The share of a pixel inside the band lo..hi of the signed distance s (soft over one pixel)."""
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
@@ -47,6 +59,7 @@ def main():
     if outside > value('edge_dark_outside_max_L') * PX_PER_L + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * PX_PER_L
+    pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
@@ -58,7 +71,7 @@ def main():
         m = a >= level
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
-        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
         total = np.clip(cd + ci, 0, 1)
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
@@ -74,7 +87,7 @@ def main():
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
     trail(names)
-    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L)')
+    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share})')
 
 
 def trail(names):

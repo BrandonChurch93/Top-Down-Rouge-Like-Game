@@ -1,0 +1,190 @@
+{
+ "sheet": "Dusk Knight - Dead Fuse, a clean lone pop with the older puff at 100 and 300 percent on the darkest and the palest floor, the build beside 1.2 wide, computer - main fe55e8f6 - 1930x3600.png",
+ "bytes": 1524531,
+ "main": "fe55e8f6",
+ "look": {
+  "puffSize": 0.36,
+  "puffLeast": 0.7,
+  "puffMost": 1.1,
+  "puffPeak": 0.6,
+  "puffWide": 1.0
+ },
+ "measures": {
+  "window": "wide",
+  "over": 24,
+  "floors": {
+   "dark": {
+    "what": "THE DARKEST FLOOR",
+    "where": "land 1 level 1",
+    "fromTheKnightL": [
+     3.07,
+     2.18
+    ],
+    "tick": 40,
+    "pxPerL": 106.66666666666667,
+    "floorLightnessInThePopsDisc": 118.86,
+    "laidAtPx": [
+     1282.09,
+     813.79
+    ],
+    "radiusPx": 144,
+    "flashMiddleOffTheLaidPlacePx": [
+     0.59,
+     0.92
+    ],
+    "flashPx": 2011,
+    "built": {
+     "1": {
+      "paintPx": 8132,
+      "shareOfThePopsDisc": 0.12483101825070342,
+      "reachPx": 64.9,
+      "reachOfTheRadius": 0.451
+     },
+     "6": {
+      "paintPx": 8747,
+      "shareOfThePopsDisc": 0.1342716326412817,
+      "reachPx": 135.9,
+      "reachOfTheRadius": 0.943,
+      "puffsBreadthPx": [
+       39,
+       41,
+       42,
+       52,
+       54
+      ],
+      "puffsPaintPx": [
+       811,
+       1029,
+       1304,
+       1672,
+       2022
+      ]
+     },
+     "13": {
+      "paintPx": 9441,
+      "shareOfThePopsDisc": 0.1449249438397554,
+      "reachPx": 135.6,
+      "reachOfTheRadius": 0.942
+     },
+     "20": {
+      "paintPx": 2218,
+      "shareOfThePopsDisc": 0.03404761417610184,
+      "reachPx": 144.3,
+      "reachOfTheRadius": 1.002
+     }
+    },
+    "trial12": {
+     "6": {
+      "paintPx": 11964,
+      "shareOfThePopsDisc": 0.18365448872988388,
+      "puffsBreadthPx": [
+       50,
+       50,
+       61,
+       62,
+       64
+      ],
+      "breadthOverTheBuilds": 1.223,
+      "puffsPaintPx": [
+       1415,
+       1546,
+       1937,
+       2409,
+       2916
+      ]
+     }
+    },
+    "leastPxThatDifferBetweenTwoStills": {
+     "at100": 9578,
+     "at300": 102933
+    }
+   },
+   "pale": {
+    "what": "THE PALEST FLOOR",
+    "where": "land 1 level 5",
+    "fromTheKnightL": [
+     1.38,
+     -3.89
+    ],
+    "tick": 40,
+    "pxPerL": 106.66666666666667,
+    "floorLightnessInThePopsDisc": 143.97,
+    "laidAtPx": [
+     1101.83,
+     166.32
+    ],
+    "radiusPx": 144,
+    "flashMiddleOffTheLaidPlacePx": [
+     -1,
+     -0.85
+    ],
+    "flashPx": 1210,
+    "built": {
+     "1": {
+      "paintPx": 8172,
+      "shareOfThePopsDisc": 0.1254450419509036,
+      "reachPx": 64.9,
+      "reachOfTheRadius": 0.451
+     },
+     "6": {
+      "paintPx": 8943,
+      "shareOfThePopsDisc": 0.13728034877226275,
+      "reachPx": 135.2,
+      "reachOfTheRadius": 0.939,
+      "puffsBreadthPx": [
+       39,
+       41,
+       42,
+       51,
+       54
+      ],
+      "puffsPaintPx": [
+       827,
+       1074,
+       1359,
+       1685,
+       2034
+      ]
+     },
+     "13": {
+      "paintPx": 9744,
+      "shareOfThePopsDisc": 0.14957617336877202,
+      "reachPx": 134.7,
+      "reachOfTheRadius": 0.935
+     },
+     "20": {
+      "paintPx": 6779,
+      "shareOfThePopsDisc": 0.10406166659143119,
+      "reachPx": 136.2,
+      "reachOfTheRadius": 0.946
+     }
+    },
+    "trial12": {
+     "6": {
+      "paintPx": 12140,
+      "shareOfThePopsDisc": 0.1863561930107648,
+      "puffsBreadthPx": [
+       49,
+       51,
+       62,
+       64,
+       65
+      ],
+      "breadthOverTheBuilds": 1.214,
+      "puffsPaintPx": [
+       1442,
+       1542,
+       1960,
+       2420,
+       2925
+      ]
+     }
+    },
+    "leastPxThatDifferBetweenTwoStills": {
+     "at100": 9622,
+     "at300": 103392
+    }
+   }
+  }
+ }
+}

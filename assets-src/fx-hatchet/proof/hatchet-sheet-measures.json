@@ -1,0 +1,272 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, computer at the closer view - main 06f459f6 - 2632x4754.png",
+   "bytes": 1159456
+  },
+  {
+   "sheet": "Dusk Knight - Cinder Hatchets the plan's words and the draft laid by script, upright phone at the closer view - main 06f459f6 - 2006x4028.png",
+   "bytes": 834660
+  }
+ ],
+ "main": "06f459f6",
+ "cut": {
+  "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+  "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+  "item": "cinder_hatchets",
+  "box": [
+   66,
+   252,
+   460,
+   445
+  ],
+  "join": 6,
+  "pieces": 1,
+  "clearedPx": 0,
+  "frame": [
+   460,
+   445
+  ],
+  "solidAreaPx": 59484,
+  "middlePx": [
+   255.2,
+   200.7
+  ],
+  "middle": [
+   0.5548,
+   0.4511
+  ],
+  "sweepRadiusPx": 332.0,
+  "endsPx": [
+   [
+    18,
+    433
+   ],
+   [
+    433,
+    61
+   ]
+  ],
+  "lengthPx": 557.3,
+  "buttPx": [
+   18,
+   433
+  ],
+  "edgePaintPx": 3644,
+  "heelPx": [
+   314,
+   269
+  ],
+  "toePx": [
+   437,
+   76
+  ],
+  "paintJustOutsideTheBoxPx": 0
+ },
+ "measures": [
+  {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.52627784365437,
+   "askedPx": [
+    44.0,
+    42.5
+   ],
+   "drawnPx": [
+    44,
+    43
+   ],
+   "sweepDrawnPx": 27.4,
+   "hitRadiusPx": 26.6,
+   "offPx": [
+    -0.06,
+    -0.5
+   ],
+   "movedPx": 779,
+   "largestPx": [
+    81.2,
+    78.5
+   ]
+  },
+  {
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.17984893439666,
+   "askedPx": [
+    54.1,
+    52.4
+   ],
+   "drawnPx": [
+    54,
+    52
+   ],
+   "sweepDrawnPx": 33.1,
+   "hitRadiusPx": 32.8,
+   "offPx": [
+    -0.02,
+    0.16
+   ],
+   "movedPx": 1102,
+   "largestPx": [
+    100.0,
+    96.7
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.41328078006043,
+   "askedPx": [
+    53.0,
+    51.3
+   ],
+   "drawnPx": [
+    53,
+    51
+   ],
+   "sweepDrawnPx": 32.5,
+   "hitRadiusPx": 32.1,
+   "offPx": [
+    0.1,
+    -0.47
+   ],
+   "movedPx": 1062,
+   "largestPx": [
+    97.9,
+    94.7
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.4950842761802,
+   "askedPx": [
+    53.0,
+    51.3
+   ],
+   "drawnPx": [
+    53,
+    51
+   ],
+   "sweepDrawnPx": 32.9,
+   "hitRadiusPx": 32.1,
+   "offPx": [
+    -0.37,
+    0.5
+   ],
+   "movedPx": 1062,
+   "largestPx": [
+    97.9,
+    94.7
+   ]
+  },
+  {
+   "window": "wide",
+   "tick": 5,
+   "what": "just thrown: the three still close, each on its own lane",
+   "movedPx": 4361,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "wide",
+   "tick": 18,
+   "what": "at 3.0 L",
+   "movedPx": 5833,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "wide",
+   "tick": 33,
+   "what": "at 5.5 L of the 6 L it flies",
+   "movedPx": 5799,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "wide",
+   "liftDrawnPx": 20,
+   "liftAskedPx": 20.2,
+   "shadowDrawnWidePx": 56,
+   "shadowAskedWidePx": 53.3
+  },
+  {
+   "window": "wide",
+   "fan": "RANK 1",
+   "hatchets": 3,
+   "deg": 30,
+   "apartPx": 83.4,
+   "hitDiameterPx": 53.3
+  },
+  {
+   "window": "wide",
+   "fan": "RANK 5",
+   "hatchets": 5,
+   "deg": 32,
+   "apartPx": 44.6,
+   "hitDiameterPx": 53.3
+  },
+  {
+   "window": "wide",
+   "fan": "EVOLVED, Wildfire Volley (its burst at the last hit is NOT in this draft)",
+   "hatchets": 6,
+   "deg": 40,
+   "apartPx": 44.6,
+   "hitDiameterPx": 53.3
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 5,
+   "what": "just thrown: the three still close, each on its own lane",
+   "movedPx": 6174,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 14,
+   "what": "at 2.3 L",
+   "movedPx": 8435,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 25,
+   "what": "at 4.2 L of the 6 L it flies",
+   "movedPx": 8246,
+   "hatchetsInTheWindow": 3
+  },
+  {
+   "window": "phoneUpright",
+   "liftDrawnPx": 25,
+   "liftAskedPx": 24.4,
+   "shadowDrawnWidePx": 68,
+   "shadowAskedWidePx": 64.2
+  },
+  {
+   "window": "phoneUpright",
+   "fan": "RANK 1",
+   "hatchets": 3,
+   "deg": 30,
+   "apartPx": 100.6,
+   "hitDiameterPx": 64.2
+  },
+  {
+   "window": "phoneUpright",
+   "fan": "RANK 5",
+   "hatchets": 5,
+   "deg": 32,
+   "apartPx": 53.7,
+   "hitDiameterPx": 64.2
+  },
+  {
+   "window": "phoneUpright",
+   "fan": "EVOLVED, Wildfire Volley (its burst at the last hit is NOT in this draft)",
+   "hatchets": 6,
+   "deg": 40,
+   "apartPx": 53.7,
+   "hitDiameterPx": 64.2
+  }
+ ]
+}

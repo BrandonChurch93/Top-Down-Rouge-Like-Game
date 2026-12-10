@@ -21,17 +21,21 @@ import type { State } from '../sim/contract/index';
 // and are given on here, before the first painter's import (tests/world/sheets/door.test.ts holds it so).
 export { ANY, FLAG } from './sheets/words';
 import { ANY } from './sheets/words';
-import { ASSETS, PACKS, canLoad, loadPack, type LoadedPack } from './sheets/load';
+import { groupsOf, levelAfter, stagesOf } from './sheets/levels';
+import type { Shown, Stages } from './sheets/levels';
+import { ticksOf } from '../sim/contract/ticks';
+import { ASSETS, PACKS, cameAhead, canLoad, countBytes, fetchAhead, loadPack, warmPack, type LoadedPack, type Tally } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
 import { installField, installMarks } from './marks/index';
 import { installRider } from './rider/index';
-import { drop, heldBy, hold, lookPainter } from './sheets/pack';
+import { drop, dropGroup, framesOfGroup, groupOfLine, heldBy, hold, holdGroup, lookPainter } from './sheets/pack';
 
 export { frameInfo, lay, scaleFor } from './sheets/pack';
 export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
+import type { PackJson } from './sheets/pack';
 
 
 const painters = new Map<string, Map<string, Map<string, WorldPainter>>>();
@@ -52,43 +56,378 @@ export function unregister(kind: WorldKind, look: string, form: string): void {
   if (painters.get(kind)?.get(look)?.delete(form)) lines--;
 }
 
+/**
+ * THE LOOKS WATCHED (the stages of a level, below): while a staged level waits to let the bodies of its
+ * fights that are over go, every asking for one of their looks is counted here, painted or not. Null at every
+ * other time: one comparison an asking, and nothing more.
+ */
+let watched: ReadonlySet<string> | null = null;
+let watchedAsked = 0;
+
 /** The painter of a thing, the most exact line first: (look, form), (look, ANY), (ANY, form), (ANY, ANY). Null where none. */
 export const lookFor: LookFor = (kind, look, form) => {
-  if (lines === 0) return null;
-  const looks = painters.get(kind);
-  if (!looks) return null;
-  const own = looks.get(look);
-  const any = looks.get(ANY);
-  return own?.get(form) ?? own?.get(ANY) ?? any?.get(form) ?? any?.get(ANY) ?? null;
+  if (watched !== null && watched.has(look)) watchedAsked += 1;
+  let found: WorldPainter | null = null;
+  if (lines !== 0) {
+    const looks = painters.get(kind);
+    if (looks) {
+      const own = looks.get(look);
+      const any = looks.get(ANY);
+      found = own?.get(form) ?? own?.get(ANY) ?? any?.get(form) ?? any?.get(ANY) ?? null;
+    }
+  }
+  // a thing with no painter whose line waits for its group's sheets: this asking is its sight (`sight`)
+  if (found === null && owedLines !== 0) sight(kind, look, form);
+  return found;
 };
 
 interface Line { kind: WorldKind; look: string; form: string; painter: WorldPainter }
+/** A pack that stands: its loader's answer, the lines of its base in the register, and its groups' lines by group, standing or not. */
+interface Standing { loaded: LoadedPack; lines: Line[]; groups: Map<string, Line[]> }
 /** The painters named for a pack by code, whether the pack stands or not. */
 const waiting = new Map<string, Line[]>();
 /** The packs whose textures stand, and the lines each one put into the register. */
-const standing = new Map<string, { loaded: LoadedPack; lines: Line[] }>();
+const standing = new Map<string, Standing>();
 /** The packs on their way: `enter` twice is one load. */
 const coming = new Map<string, Promise<boolean>>();
+/** The count of each pack's load that is on its way: a later asking of the same pack reads from it what is still to come (the door's `coming`). */
+const loading = new Map<string, Tally>();
 const textures = new Map<string, Texture>();
 
+/**
+ * A group of a pack that stands whose own sheets do not (PACK.md, The groups): its lines are out of the
+ * register and the scene lays its stand-ins. `seen` counts the askings of `lookFor` that found one of its
+ * lines waiting since the group was last asked for; at `wait` of them it is asked for again.
+ */
+interface Owed { pack: string; group: string; seen: number; wait: number; coming: boolean }
+const owed = new Map<WorldKind, Map<string, Map<string, Owed>>>();
+let owedLines = 0;
+/**
+ * THE SLOWING CLOCK of a group that did not come (the lead's condition 3 of Dec 5, 2026, 2:05 AM MT: "a pack
+ * that does not come is the stand-in and asked again on a slowing clock, never every picture"). src/ holds
+ * no clock, so the clock is the sight of the body itself: the group is asked again after this many askings
+ * of `lookFor` that found its line waiting, and after twice as many each time it fails again.
+ * PICK (no line of the plan or the kit names it; it is no number of the game: nothing of the rules reads it).
+ * One body on the screen is asked for a few times a picture, so a lone body asks again after seconds and a
+ * crowd after a share of a second, then half as often each time. To undo: a tick of the rules given to the door.
+ */
+export const ASK_AGAIN_AFTER = 1024;
+/** The groups asked for at a first sight because their level's list did not name them, oldest first (`<pack>/<group>`): a count for the hand-in, and for a test. */
+const late: string[] = [];
+/** Where the door writes a load that failed (install's list). */
+let fault: (line: string) => void = () => undefined;
+
+/** The groups asked for at the first sight of a body the level's list did not name, oldest first. */
+export function askedLate(): readonly string[] {
+  return late;
+}
+
+function owe(o: Owed, l: Line): void {
+  let looks = owed.get(l.kind);
+  if (!looks) owed.set(l.kind, looks = new Map());
+  let forms = looks.get(l.look);
+  if (!forms) looks.set(l.look, forms = new Map());
+  if (!forms.has(l.form)) owedLines++;
+  forms.set(l.form, o);
+}
+function owesNot(l: Line): void {
+  if (owed.get(l.kind)?.get(l.look)?.delete(l.form)) owedLines--;
+}
+
+/** What a line is owed by, where it waits. */
+function owedOf(l: Line | undefined): Owed | undefined {
+  return l === undefined ? undefined : owed.get(l.kind)?.get(l.look)?.get(l.form);
+}
+
+/** The lines of a group whose sheets do not stand are owed; `wait`: 0 asks at the first sight. */
+function park(pack: string, group: string, lines: readonly Line[], wait: number): void {
+  const o: Owed = { pack, group, seen: 0, wait, coming: false };
+  for (const l of lines) owe(o, l);
+}
+
+/** A group's sheets came: its frames are held, its lines stand. */
+function arrive(here: Standing, group: string): void {
+  holdGroup(here.loaded.json, group);
+  for (const [name, t] of here.loaded.textures) if (!textures.has(name)) textures.set(name, t);
+  for (const l of here.groups.get(group) ?? []) { owesNot(l); register(l.kind, l.look, l.form, l.painter); }
+  // a staged group that stands newly: its sheets are owed to the card (`tend` gives them back)
+  const st = stagingOf(here);
+  if (st !== null && (st.plan.early.includes(group) || st.plan.late.includes(group)) && typeof here.loaded.of === 'function') for (const sheet of here.loaded.of(group)) st.fresh.add(sheet);
+}
+
+/** A group's sheets leave a pack that stays: its frames are let go, its lines wait for a first sight. */
+function depart(pack: string, here: Standing, group: string): void {
+  if (!here.loaded.has(group)) return;
+  const lines = here.groups.get(group) ?? [];
+  for (const l of lines) unregister(l.kind, l.look, l.form);
+  dropGroup(here.loaded.json, group);
+  for (const name of framesOfGroup(here.loaded.json, group)) textures.delete(name);
+  here.loaded.drop(group);
+  park(pack, group, lines, 0);
+}
+
+/** Ask for a group that waits; where it does not come, the wait doubles. */
+function ask(o: Owed): void {
+  const here = standing.get(o.pack);
+  if (!here || o.coming) return;
+  o.coming = true;
+  o.seen = 0;
+  here.loaded.add(o.group).then((stood) => {
+    o.coming = false;
+    if (stood && standing.get(o.pack) === here) arrive(here, o.group);
+  }, (e: unknown) => {
+    o.coming = false;
+    o.wait = o.wait === 0 ? ASK_AGAIN_AFTER : o.wait * 2;
+    fault(`${o.pack}/${o.group}: ${e instanceof Error ? e.message : String(e)}`);
+  });
+}
+
+/**
+ * A thing was asked for and has no painter. Where its line waits for a group of a pack that stands, the
+ * asking is counted, and at the group's wait the group is asked for: at once for a body its level's list did
+ * not name (the stand-in shows until the sheet is decoded, and the group is counted in `askedLate`), on the
+ * slowing clock for a group that failed. Costs two lookups where a line is owed and nothing where none is.
+ */
+function sight(kind: WorldKind, look: string, form: string): void {
+  const forms = owed.get(kind)?.get(look);
+  const o = forms?.get(form) ?? forms?.get(ANY);
+  if (!o || o.coming) return;
+  o.seen += 1;
+  if (o.seen <= o.wait) return;
+  if (o.wait === 0) late.push(`${o.pack}/${o.group}`);
+  // NO PICTURE EVER MISSING (the lead's row (e) of Dec 7, 2026, 11:33 PM MT): a body of a staged group that
+  // is asked for while its group is not there is asked for at once, and its sheets are sent as soon as they
+  // stand, whatever the field does
+  const here = standing.get(o.pack);
+  const st = here ? stagingOf(here) : null;
+  if (st !== null && (st.plan.early.includes(o.group) || st.plan.late.includes(o.group))) st.atOnce = true;
+  ask(o);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// THE STAGES OF A LEVEL (the lead's rulings of Dec 7, 2026: 9:35 PM MT, (b), "STAGED LOADING: YES as the
+// direction, in your narrow form, on LA1.10 alone"; 11:33 PM, the form and the test rows (a) to (f); 11:40 PM,
+// the contract and the last resort; 11:43 PM, the way back). A staged level (src/world/sheets/levels.ts,
+// `stagesOf`) never holds the bodies of its middle fights and the body of its last fight on the card
+// together: no two fights stand at once (game-plan/ENEMIES-bosses.md l.117; GAME-PLAN-exact-rules.md l.81).
+//   THE FIRST STAGE   from the level's start: every group of the level but the last fight's (`late`), whose
+//                     files are fetched with the level and kept packed (LoadedPack.keep), decoded by no one.
+//   THE TURN          once every fight before the last is over (the state's `fightsDone`), at the first
+//                     picture where the scene asked for no look of the middle fights for a whole picture
+//                     (their deaths are drawn out) AND the run stands under a screen that takes no step (a
+//                     hand, a chest, a prompt, the Pause): the middle fights' groups (`early`) leave the card
+//                     and the last fight's group is decoded from its kept bytes. NO CARD WORK ON A RUNNING FIELD.
+//   THE LAST STAGE    the last fight's sheets are given back to be sent, all in one picture, at the first
+//                     picture where such a screen STANDS AT REST (a hand whose input has opened, the
+//                     Treasure show past its reveal, a prompt at once: the page's word, the third thing of
+//                     `tend`; the lead's ruling of Dec 8, 2026, 2:35 AM MT, (2)): the long picture then
+//                     falls in no film of the screen. A screen that fell before it rested sent nothing.
+//                     PICK (the same ruling: "the sending waits until the screen stands at rest"): the
+//                     sheets go in the picture AFTER the first one at rest, a prompt's too, so that the
+//                     picture which stands on the glass through the long one is the screen at rest.
+//   THE LAST RESORT   where no such screen stood: one warning's length before the last fight's hour the
+//                     middle groups leave and the decode begins (the one piece of card work on a running
+//                     field); the sheets are given back ONE A PICTURE once they are decoded, inside the
+//                     warning's length (the lead's ruling of Dec 8, 2026, 2:35 AM MT, (3)); what is not
+//                     yet sent at the picture of the warning's first step is sent in that picture, before
+//                     the scene draws it (game-plan/ENEMIES-lords.md l.26: the lord stands at the gate
+//                     from the warning's first step). No work of it is done while the Pause stands (the
+//                     wave clock stands there too): it goes on at the Resume.
+//   THE NET           a look of a staged group that is asked for while its group is not there is asked for
+//                     at once (`sight`) and sent as soon as it stands: NO PICTURE EVER MISSING.
+//   THE WAY BACK      a ride of the level begun anew (Retry, Restart) after the turn: the last fight's sheets
+//                     leave and the middle groups are decoded from their kept bytes, at the door's `enter`
+//                     (awaited before the ride's first step) or, where the page did not enter again, at the
+//                     ride's first `tend`.
+// The stage is read from the state alone (`fightsDone`, `boss`, `clock.wave`, `run.overlay`, `run.pause`):
+// the door keeps no memory of events, so a ride taken up again lands in its stage. The door sends nothing
+// itself: `tend` gives the sheets back to the one who holds the renderer. A level entered with no ride (the
+// driven drive, a dev page, a test of before) is loaded whole and has no stages.
+
+/** The stages of the pack that stands for a staged level. */
+interface Staging {
+  readonly level: string;
+  readonly plan: Stages;
+  readonly here: Standing;
+  /** The turn has begun: the last fight's group is asked for, or is to be once the early ones have left. */
+  last: boolean;
+  /** The early groups that stand and are to leave once no look of theirs is asked for. */
+  readonly leaving: Set<string>;
+  /** The last fight's group was asked for since the turn began. */
+  lateAsked: boolean;
+  /** The early looks are watched since a `tend` (a whole picture lies between two). */
+  watching: boolean;
+  /** The sheets of staged groups that stand newly and were not yet given back to be sent. */
+  readonly fresh: Set<Texture>;
+  /** What is fresh is due at the next `tend` whatever the field does: an `enter` brought it, or a sight asked for it. */
+  atOnce: boolean;
+  /** The picture before this one stood under a screen the page called at rest: that picture was drawn and shown. */
+  rested: boolean;
+}
+const stagings = new Map<string, Staging>();
+const NO_SHEETS: readonly Texture[] = [];
+/**
+ * THE LEAVING ON A RUNNING FIELD (the last resort alone; the lead's order of Dec 7, 2026, 11:40 PM MT, (4):
+ * "measure it one sheet a picture against all in one, the longest picture of each, take the way with the
+ * shorter longest picture"): true, every early group leaves in one picture; false, one group a picture.
+ * Under a standing screen all leave in one picture: no step is taken there, so none is late.
+ */
+let leaveAllAtOnce = true;
+/** A dev page's and a test's: set the way of the last resort's leaving (`leaveAllAtOnce`). No part of the game calls it. */
+export function holdLeaving(allAtOnce: boolean): void {
+  leaveAllAtOnce = allAtOnce;
+}
+
+function stagingOf(here: Standing): Staging | null {
+  for (const st of stagings.values()) if (st.here === here) return st;
+  return null;
+}
+
+/** Whether a state stands in a staged level's last stage: every fight before the last is over. */
+function afterOf(plan: Stages, state: Pick<State, 'fightsDone'>): boolean {
+  for (let i = 0; i < plan.last; i += 1) if (!state.fightsDone.includes(i)) return false;
+  return true;
+}
+
+/** The looks of the early groups' lines are watched from now (`watched`), or no more. */
+function watch(st: Staging, on: boolean): void {
+  st.watching = on;
+  if (!on) { watched = null; return; }
+  const looks = new Set<string>();
+  for (const group of st.leaving) for (const l of st.here.groups.get(group) ?? []) looks.add(l.look);
+  watched = looks;
+  watchedAsked = 0;
+}
+
+/** Ask for a staged group that does not stand, by its lines' own asking where it has lines (the slowing clock and the fault are `ask`'s). */
+function fetchGroup(pack: string, here: Standing, group: string): void {
+  if (here.loaded.has(group)) return;
+  const o = owedOf(here.groups.get(group)?.[0]);
+  if (o) { ask(o); return; }
+  here.loaded.add(group).then((stood) => { if (stood && standing.get(pack) === here) arrive(here, group); }, (e: unknown) => {
+    fault(`${pack}/${group}: ${e instanceof Error ? e.message : String(e)}`);
+  });
+}
+
+/** The early groups that stand leave the card: all of them, or the first alone. */
+function leaveEarly(pack: string, st: Staging, all: boolean): void {
+  for (const group of [...st.leaving]) {
+    sendOff(pack, st, group);
+    st.leaving.delete(group);
+    if (!all) break;
+  }
+  if (st.leaving.size === 0) watch(st, false);
+}
+
+/** A staged group leaves the card, or its load on its way is called off (the loader lets go what comes for a group no one wants). */
+function sendOff(pack: string, st: Staging, group: string): void {
+  if (!st.here.loaded.has(group)) { st.here.loaded.drop(group); return; }
+  for (const sheet of st.here.loaded.of(group)) st.fresh.delete(sheet);
+  depart(pack, st.here, group);
+}
+
+/** THE WAY BACK: a pack that stands in or toward the last stage is brought to the first; what stands newly is due at once. */
+function toFirst(pack: string, st: Staging): void {
+  st.last = false;
+  st.lateAsked = false;
+  watch(st, false);
+  for (const group of st.plan.late) sendOff(pack, st, group);
+  st.leaving.clear();
+  for (const group of st.plan.early) { st.leaving.add(group); fetchGroup(pack, st.here, group); }
+  st.atOnce = true;
+}
+
+/**
+ * ONE PICTURE OF A STAGED LEVEL (the door's `tend`): the stage is read from the state, the work that is due
+ * is done where the rules of the stages allow it, and the sheets that are due on the card now are given back.
+ */
+function tendStage(pack: string, st: Staging, state: State, atRest: boolean): readonly Texture[] {
+  const after = afterOf(st.plan, state);
+  // a ride begun anew that the page did not enter the door for again
+  if (!after && st.last) toFirst(pack, st);
+  // A STANDING SCREEN is a hand, a chest or a prompt (`run.overlay`), the screens under which the page's stall
+  // rule tells nothing (src/app/core.ts, `standsUnder`). NOT THE PAUSE. PICK (the lead's order of Dec 7, 2026,
+  // 11:40 PM MT, (3): "does the 0.50 s stall rule raise the Pause over it or after it ... Nothing is bent before
+  // my word"; game-plan/BALANCE-feel.md l.412, the stall): the picture after a long one is a stalled frame, and
+  // under a Pause that stands the page tells the rules so all the same; a Resume pressed during the long picture
+  // is then taken back by it (STATED by tests/world/sheets/dev/staged-probe.mjs, case=pause). So no work of the
+  // stages is done under the Pause: a ride that meets no hand, chest or prompt goes by the last resort.
+  const stands = state.run.overlay !== null;
+  const lordHere = state.boss !== null && state.boss.fight === st.plan.last;
+  // THE LAST RESORT'S HOUR: the lord at the gate, or one warning's length before his hour. Under a Pause that
+  // stands (and no screen under it) no work of it is done: the wave clock stands there, so the warning's length
+  // is whole at the Resume; the lord at the gate waits for no one.
+  const resort = after && (lordHere || ((stands || state.run.pause === null) && state.clock.wave >= ticksOf(st.plan.atS) - ticksOf(st.plan.leadS)));
+  if (after) {
+    // an early group that came back at a sight of its body (a death that was out of the window when its
+    // group left: the net) is to leave again
+    for (const group of st.plan.early) if (!st.leaving.has(group) && st.here.loaded.has(group)) { st.leaving.add(group); if (st.watching) watch(st, false); }
+    // quiet: a whole picture lies behind in which no look of the early groups was asked for
+    let quiet = st.leaving.size === 0;
+    if (st.leaving.size > 0) {
+      if (!st.watching) watch(st, true);
+      else { quiet = watchedAsked === 0; watchedAsked = 0; }
+    }
+    if (!st.last && ((stands && quiet) || resort)) st.last = true;
+    if (st.last) {
+      if (st.leaving.size > 0 && quiet && (stands || resort)) leaveEarly(pack, st, stands || leaveAllAtOnce);
+      // the decode begins when the early groups have left; the lord at the gate waits for no one
+      if (!st.lateAsked && (st.leaving.size === 0 || lordHere)) { st.lateAsked = true; for (const group of st.plan.late) fetchGroup(pack, st.here, group); }
+    }
+  }
+  // THE PICTURE AFTER THE FIRST AT REST. What stands on the glass through a long picture is the picture before
+  // it. Sent in the first picture the page calls at rest, the sheets held the LAST FRAME OF THE SCREEN'S FILM
+  // there (STATED by the probe's strip: a hand's third card half faded in for 0.8 s). So the first picture at
+  // rest is drawn and shown, and the sheets go in the next one: the screen that stands still is the rested one.
+  const shown = st.rested;
+  st.rested = stands && atRest;
+  if (st.fresh.size === 0) return NO_SHEETS;
+  // ALL IN ONE PICTURE: under a screen that stands at rest and was shown so (no step is taken there and no film
+  // of it runs), for the lord at the gate, and for what an `enter` or a sight brought (the net: no picture missing)
+  if (st.atOnce || lordHere || (stands && atRest && shown)) {
+    const due = [...st.fresh];
+    st.fresh.clear();
+    st.atOnce = false;
+    return due;
+  }
+  // THE LAST RESORT ON A RUNNING FIELD: one sheet a picture, so that no one picture carries them all
+  if (resort && !stands) {
+    for (const sheet of st.fresh) { st.fresh.delete(sheet); return [sheet]; }
+  }
+  return NO_SHEETS;
+}
+
 function stand(pack: string, loaded: LoadedPack): void {
-  hold(loaded.json);
+  // a loader's answer of before the groups (a test's double) has every sheet: every group stands
+  const has = (group: string): boolean => (typeof loaded.has === 'function' ? loaded.has(group) : true);
+  const groups = Object.keys(loaded.json.groups ?? {});
+  hold(loaded.json, groups.filter(has));
   for (const [name, t] of loaded.textures) textures.set(name, t);
   // a look the pack holds back (pipeline/art/held.json) gets no painter: the scene's stand-in shows
-  const lines: Line[] = (waiting.get(pack) ?? []).filter((l) => !heldBy(loaded.json, l.kind, l.look, l.form));
-  const named = new Set(lines.map((l) => `${l.kind} ${l.look} ${l.form}`));
+  const all: Line[] = (waiting.get(pack) ?? []).filter((l) => !heldBy(loaded.json, l.kind, l.look, l.form));
+  const named = new Set(all.map((l) => `${l.kind} ${l.look} ${l.form}`));
   // a manifest's look with no painter named by code gets the plain one
   for (const look of loaded.json.looks) {
     if (named.has(`${look.kind} ${look.look} ${look.form}`)) continue;
-    lines.push({ kind: look.kind, look: look.look, form: look.form, painter: lookPainter(look, loaded.json.parts[look.part]) });
+    all.push({ kind: look.kind, look: look.look, form: look.form, painter: lookPainter(look, loaded.json.parts[look.part]) });
   }
-  for (const l of lines) register(l.kind, l.look, l.form, l.painter);
-  standing.set(pack, { loaded, lines });
+  const here: Standing = { loaded, lines: [], groups: new Map(groups.map((g) => [g, []])) };
+  for (const l of all) (here.groups.get(groupOfLine(loaded.json, l.kind, l.look, l.form) ?? '') ?? here.lines).push(l);
+  for (const l of here.lines) register(l.kind, l.look, l.form, l.painter);
+  const failed = new Set((loaded.failed ?? []).map((line) => line.slice(0, line.indexOf(':'))));
+  for (const [group, lines] of here.groups) {
+    if (has(group)) for (const l of lines) register(l.kind, l.look, l.form, l.painter);
+    // a group the level's list named that did not come waits on the slowing clock; one the list did not name, for a first sight
+    else park(pack, group, lines, failed.has(group) ? ASK_AGAIN_AFTER : 0);
+  }
+  for (const line of loaded.failed ?? []) fault(`${pack}/${line}`);
+  standing.set(pack, here);
 }
 
 /**
  * Name the painter of a kind, a look and a form whose frames lie in `pack`. The line enters the register when
- * the pack's textures stand and leaves it with them. Named again, the newer painter stands.
+ * the pack's textures stand (the sheets of its group, where its look lies in one) and leaves it with them.
+ * Named again, the newer painter stands.
  */
 export function paint(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void {
   const list = waiting.get(pack) ?? [];
@@ -98,9 +437,14 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
   waiting.set(pack, list);
   const here = standing.get(pack);
   if (here && !heldBy(here.loaded.json, kind, look, form)) {
-    const i = here.lines.findIndex((l) => l.kind === kind && l.look === look && l.form === form);
-    if (i >= 0) here.lines[i] = line; else here.lines.push(line);
-    register(kind, look, form, painter);
+    const group = groupOfLine(here.loaded.json, kind, look, form);
+    const lines = (group === null ? undefined : here.groups.get(group)) ?? here.lines;
+    const i = lines.findIndex((l) => l.kind === kind && l.look === look && l.form === form);
+    const before = i >= 0 ? lines[i] : undefined;
+    if (i >= 0) lines[i] = line; else lines.push(line);
+    if (lines === here.lines || typeof here.loaded.has !== 'function' || here.loaded.has(group!)) register(kind, look, form, painter);
+    // its group waits: the line is owed beside the group's others, on the group's own wait
+    else owe(owedOf(before) ?? owedOf(lines.find((l) => l !== line)) ?? { pack, group: group!, seen: 0, wait: 0, coming: false }, line);
   }
 }
 
@@ -108,31 +452,129 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * Load a pack (`<base><pack>/pack.json` and its sheets) and put its painters into the register. Answers true
  * once they stand; false under Node, where nothing is loaded, and where `leave` came before the load ended.
  * A pack that does not load throws: the stand-ins go on showing.
+ * `level` (PACK.md, The groups): the level the pack is entered for. Its base is loaded with the groups that
+ * level's bodies lie in (src/world/sheets/levels.ts) and no other; a pack that stands is brought to that
+ * level's groups (the groups of the level before that this one does not show are let go, the ones it adds
+ * are loaded), and where they are the same nothing is asked for. With no level every sheet of the pack is
+ * loaded, as before the groups.
+ * `shown`: the bodies the caller says the level can show (src/world/sheets/levels.ts, Shown); their groups
+ * are joined to the level's own. Absent or empty, the level's own alone.
+ * `tally` counts the files this asking asks of the net, each as it answers (src/world/sheets/load.ts, Tally).
+ * A load on its way for another asking is not counted in it: the door reads that load's own count (`loading`).
+ * `ride` (THE STAGES OF A LEVEL, above): absent, the level is loaded whole, as before the stages. `null`, a
+ * ride that has not begun: a staged level is loaded in its first stage. A state: in the stage that state
+ * stands in. A level that is not staged is loaded the same whatever is handed.
  */
-export function enter(pack: string, base: string = ASSETS, mipmaps = false): Promise<boolean> {
-  if (standing.has(pack)) return Promise.resolve(true);
+export function enter(pack: string, base: string = ASSETS, mipmaps = false, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> {
+  const here = standing.get(pack);
+  if (here) return level === null ? Promise.resolve(true) : bring(pack, here, level, shown, tally, ride);
   if (!canLoad()) return Promise.resolve(false);
   let run = coming.get(pack);
   if (!run) {
-    run = loadPack(pack, base, mipmaps).then((loaded) => {
+    const count: Tally = tally ?? countBytes();
+    const over = (): void => { if (loading.get(pack) === count) loading.delete(pack); };
+    // the stages of the level in this pack, where it has any and a ride is handed; `after`: the ride stands in the last
+    const planOf = (json: PackJson): Stages | null => (level === null || ride === undefined ? null : stagesOf(json, level, shown));
+    const after = (plan: Stages): boolean => ride !== undefined && ride !== null && afterOf(plan, ride);
+    let staged: Stages | null = null;
+    const pick = level === null ? null : (json: PackJson): readonly string[] | null => {
+      const all = groupsOf(json, level, shown);
+      const plan = staged = planOf(json);
+      if (all === null || plan === null) return all;
+      const out = after(plan) ? plan.early : plan.late;
+      return all.filter((g) => !out.includes(g));
+    };
+    // every staged group's files are kept packed for the level's stay: the turn and the way back ask the net for nothing
+    const keep = (json: PackJson): readonly string[] | null => { const plan = planOf(json); return plan === null ? null : [...plan.early, ...plan.late]; };
+    run = loadPack(pack, base, mipmaps, pick, count, keep).then((loaded) => {
+      over();
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
       stand(pack, loaded);
+      const now = standing.get(pack);
+      if (staged !== null && level !== null && now) stage(pack, level, staged, now, after(staged));
       return true;
-    }, (e: unknown) => { if (coming.get(pack) === run) coming.delete(pack); throw e; });
+    }, (e: unknown) => { over(); if (coming.get(pack) === run) coming.delete(pack); throw e; });
     coming.set(pack, run);
+    loading.set(pack, count);
+    return run;
   }
-  return run;
+  // a load on its way for another asking: when it stands, the pack is brought to this level's groups
+  return level === null ? run : run.then((stood) => { const now = standing.get(pack); return stood && now ? bring(pack, now, level, shown, tally, ride) : stood; });
+}
+
+/** The stages of a pack that stands for a staged level begin: in the last stage where the ride stands there, else in the first. */
+function stage(pack: string, level: string, plan: Stages, here: Standing, after: boolean): Staging {
+  const before = stagings.get(pack);
+  if (before) watch(before, false);
+  const st: Staging = { level, plan, here, last: after, leaving: new Set(after ? [] : plan.early), lateAsked: after, watching: false, fresh: new Set(), atOnce: false, rested: false };
+  stagings.set(pack, st);
+  return st;
+}
+
+/** Bring a pack that stands to a level's groups. True once the ones that could be loaded stand; a group that does not come is the stand-in (`sight`). */
+function bring(pack: string, here: Standing, level: string, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> {
+  if (typeof here.loaded.has !== 'function') return Promise.resolve(true);
+  const all = groupsOf(here.loaded.json, level, shown) ?? [...here.groups.keys()];
+  // THE STAGES: the level's stage for this ride (`enter`'s words); a level entered with no ride, or not staged, is whole
+  const plan = ride === undefined ? null : stagesOf(here.loaded.json, level, shown);
+  const after = plan !== null && ride !== undefined && ride !== null && afterOf(plan, ride);
+  let st = stagings.get(pack) ?? null;
+  if (plan === null) {
+    if (st !== null) { watch(st, false); stagings.delete(pack); st = null; }
+    // no stage, no kept bytes
+    if (typeof here.loaded.forget === 'function') for (const group of here.groups.keys()) here.loaded.forget(group);
+  } else if (st === null || st.here !== here || st.level !== level) {
+    st = stage(pack, level, plan, here, after);
+  } else {
+    // the same staged level again (a ride begun anew): brought to the stage its state stands in, here, before its first step
+    watch(st, false);
+    st.last = after;
+    st.lateAsked = after;
+  }
+  const out = plan === null ? [] : after ? plan.early : plan.late;
+  const want = all.filter((g) => !out.includes(g));
+  for (const group of here.groups.keys()) {
+    if (want.includes(group)) continue;
+    if (st !== null && out.includes(group)) sendOff(pack, st, group);
+    else depart(pack, here, group);
+  }
+  if (st !== null && plan !== null) {
+    st.leaving.clear();
+    if (!after) for (const group of plan.early) st.leaving.add(group);
+    // what this enter brings is due on the card at the next `tend`, before the ride's first step is drawn
+    st.atOnce = true;
+  }
+  const named = (group: string) => (e: unknown): void => { fault(`${pack}/${group}: ${e instanceof Error ? e.message : String(e)}`); };
+  // every staged group's files are kept packed (held already where the level stood: nothing is asked)
+  const keeps = plan === null || typeof here.loaded.keep !== 'function' ? [] : [...plan.early, ...plan.late].filter((g) => here.groups.has(g) && !here.loaded.keeps(g)).map((group) => here.loaded.keep(group, tally).then(() => undefined, named(group)));
+  const lacking = want.filter((g) => here.groups.has(g) && !here.loaded.has(g));
+  if (lacking.length === 0 && keeps.length === 0) return Promise.resolve(true);
+  return Promise.all([...keeps, ...lacking.map((group) => here.loaded.add(group, tally).then((stood) => {
+    if (stood && standing.get(pack) === here) arrive(here, group);
+  }, (e: unknown) => {
+    // named by the list and not come: the slowing clock asks again
+    const o = owedOf(here.groups.get(group)?.[0]);
+    if (o && o.wait === 0) o.wait = ASK_AGAIN_AFTER;
+    named(group)(e);
+  }))]).then(() => standing.get(pack) === here);
 }
 
 /** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */
 export function leave(pack: string): void {
   coming.delete(pack);
+  loading.delete(pack);
+  const st = stagings.get(pack);
+  if (st) { watch(st, false); stagings.delete(pack); }
   const here = standing.get(pack);
   if (!here) return;
   standing.delete(pack);
   for (const l of here.lines) unregister(l.kind, l.look, l.form);
-  for (const name of here.loaded.textures.keys()) textures.delete(name);
+  for (const [group, lines] of here.groups) {
+    const stood = typeof here.loaded.has !== 'function' || here.loaded.has(group);
+    for (const l of lines) { if (stood) unregister(l.kind, l.look, l.form); owesNot(l); }
+  }
+  for (const name of Object.keys(here.loaded.json.frames)) textures.delete(name);
   drop(here.loaded.json);
   here.loaded.release();
 }
@@ -190,23 +632,157 @@ export function packOf(level: string): string {
 
 /** What `install` gives the app. */
 export interface WorldDoor {
-  /** The shared pack's load: true once it stands, false where there is none (and under Node). Never rejects. */
+  /**
+   * The shared pack's first asking: true once it stands, false where there is none, where it did not come, and
+   * under Node. Never rejects. A READ OF IT ASKS for the shared pack where no one has (`install` asks nothing
+   * itself, see `common`): the one who awaits it after `install` waits as before the word. One promise.
+   */
   readonly ready: Promise<boolean>;
+  /**
+   * THE WORD FOR THE SHARED PACK (the lead's ruling of Dec 6, 2026, 12:49 AM MT; agreed with the apps builder
+   * by mail, 12:48 to 12:52 AM): ask for the shared pack now. `install` asks nothing of the net: the page's
+   * entry calls this when the Title stands, so the Title does not wait for pictures it does not draw
+   * (MEASURED: 3.8 MB of the first load). True once it stands; false where the door's list holds none, where
+   * it did not come (the fault is named once in `faults()`; the next call asks anew) and under Node. Never
+   * throws, never rejects. One asking however often it is called: a load on its way is joined, a pack that
+   * stands answers true at once. A level's `enter` asks for it where no one has, waits for it and counts its
+   * files in `coming`; `warm` and `ahead` leave it alone, as before.
+   */
+  common?(): Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
    * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
    * Node: the scene then draws its stand-ins. Never rejects. Twice is one load.
+   * A LEVEL LOADS ITS OWN GROUPS (PACK.md, The groups): the land's base and the groups of the bodies that
+   * level shows; the land's code alone loads the land whole. The same level again asks for nothing. A group
+   * that does not come is no failed land: the answer is true, its bodies are stand-ins, `faults` names it, and
+   * it is asked again on a slowing clock while its bodies are in sight.
+   * `shown` (the scene's builder's seam of Dec 5, 2026: the scene's `levelLooks(level)`): the bodies the level
+   * can show, each by the look, the form and the picture its item will say (absent: the first). Their groups
+   * are joined to the level's own, so that a body of an event, a helper or a body a rule births stands at the
+   * level's start. The list takes nothing away; without it the level's own groups are loaded, as before.
+   * `ride` (THE STAGES OF A LEVEL; the contract of the call, agreed with the lead Dec 7, 2026, 11:40 PM and
+   * 11:43 PM MT): handed by THE PLAYED GAME ALONE, at every beginning of a ride (a new level, and the same
+   * level again: Retry, Restart): the ride's own state, and `null` at the press, where no state stands yet;
+   * the answer is waited for before the ride's first step, AND THE PAGE'S CLOCK BEGINS ANEW AT THE ANSWER
+   * (the picture the answer's sheets are sent in is a first picture of src/app/frame-clock.ts: drawn with no
+   * step, the card waited for; STATED by tests/world/sheets/dev/staged-probe.mjs case=retry: where the answer
+   * came between two pictures and the clock ran on, the sending fell on a stepped picture and the stall rule
+   * raised the Pause). A staged level (LA1.10) is then loaded in the
+   * stage that state stands in, and the same level again is brought to it: nothing is asked where it stands
+   * already. THE DRIVEN DRIVE HANDS NOTHING: with no third thing every level is loaded whole, as before, and
+   * a recording is the same byte for byte. For a level that is not staged the third thing changes nothing.
    */
-  enter(level: string): Promise<boolean>;
+  enter(level: string, shown?: readonly Shown[], ride?: State | null): Promise<boolean>;
+  /**
+   * ONCE A PICTURE (THE STAGES OF A LEVEL; the contract of the call). Called by the one who holds the
+   * renderer, in the played game alone, for EVERY picture of a ride whose land has entered and whose card is
+   * there, also while a hand, a chest, a prompt or the Pause stands (those are the pictures the work is done
+   * in): AFTER the picture's steps and BEFORE the scene is drawn. Handed: the ride's level and the rules' own
+   * state, to read; the door reads `fightsDone`, `boss`, `clock.wave`, `run.overlay` and `run.pause` and
+   * decides the moment itself. `atRest` (the lead's ruling of Dec 8, 2026, 2:35 AM MT, (2)): THE PAGE'S WORD
+   * THAT THE SCREEN OF `run.overlay` STANDS AT REST in this picture: a Level Up hand whose input has opened
+   * (its entrance, its choice and its swap are over: the page counts that film, the state does not hold it), the
+   * Treasure show past its reveal, a prompt at once. Under a screen that does not rest the door sends nothing,
+   * so that the long picture of the sending falls in no film; it sends in the picture AFTER the first one at
+   * rest, which is thus drawn and shown before the long one; a page that hands nothing has not said so, and
+   * the sheets then go by the last resort. False and absent are the same; it means nothing where no screen
+   * stands. GIVEN BACK: the sheets that stand newly and are due on the card NOW, on almost
+   * every picture none: the caller sends each in that same picture, in this order, and tells `carded` for
+   * each one sent, as for `sheets(level)`; it keeps none for a later picture and leaves none out.
+   * The door never throws here, writes nothing into the state, reads no clock and no chance, sends nothing
+   * itself, and costs a few reads where nothing is due. A level without stages, a level entered with no ride,
+   * a level that is not the one entered, and Node: none, ever.
+   */
+  tend?(level: string, state: State, atRest?: boolean): readonly Texture[];
   /** Release the land of a level: its textures are freed, the stand-ins show again. Safe where nothing was entered. */
   leave(level: string): void;
   /** The loads that failed, one line each (`<pack>: <why>`), oldest first: empty where every pack asked for stands. */
   faults(): readonly string[];
+  /**
+   * The sheets of a level that stand, the shared pack's first: for the one who holds the renderer to send to
+   * the card after `enter(level)` and before the land's first step, so that no sheet goes there in mid play
+   * (pipeline/art/PACK.md, The lay). Empty under Node and before a pack stands. The door sends nothing itself.
+   */
+  sheets(level: string): readonly Texture[];
+  /**
+   * THE SHEET IS ON THE CARD (the lead's ruling of Dec 6, 2026, 9:00 PM MT: "each sheet closed once it is on
+   * the card and at part"): told by the one who holds the renderer, for a sheet `sheets(level)` named, AFTER
+   * it was sent. The door lets the sheet's unpacked picture go (src/world/sheets/load.ts `Unpacked`): the card
+   * holds the sheet, the page no second copy of it. A sheet that is not told stays as it was, whole: a page
+   * that never tells (the bodies' dev pages) loses nothing. THE DRIVEN DRIVE IS NEVER TOLD (the lead's ruling
+   * of Dec 6, 2026, 9:51 PM MT): its bitmaps stay, and a recording is the same, byte for byte and with no
+   * wait, whether or not its card was lost; the played game alone tells.
+   * FROM THE TELLING ON the sheet cannot be sent to a card again until `again()` has answered.
+   * Nothing for a sheet that does not stand; never throws.
+   */
+  carded(sheet: Texture): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK ("the forced-loss test must still pass with the pictures loaded again from
+   * their files"): every sheet that stands and was told `carded` is loaded again from its file. Answers true
+   * once each holds its picture again (at once where none was told); false where a file did not come, with a
+   * line in `faults()`: those sheets are empty on the card, and the call may be made again. THE ONE WHO HOLDS
+   * THE RENDERER calls it at the return, waits for it before the world is drawn for a player, then sends the
+   * sheets (`sheets(level)`) and tells `carded` anew. Until it answers a told sheet is drawn empty, and no
+   * fault is thrown. Never rejects.
+   */
+  again(): Promise<boolean>;
+  /** The packs of a level that are on the door's list and do not stand, the shared pack's first: empty where all its pictures stand. */
+  missing(level: string): readonly string[];
+  /**
+   * The level that follows `level` in its own land is made ready on the net and no further (the lead's
+   * condition 2 of Dec 5, 2026, 2:05 AM MT: "next level's packs fetched not decoded while the present level is
+   * played"). `level` is the level being played, after its `enter` answered: the door names what follows it
+   * (nothing after a land's last) and asks for the files of that level's groups that do not stand. No picture
+   * is decoded, no texture is made and nothing is for the card; the decode stays at that level's own `enter`.
+   * Answers nothing, never throws, writes no fault. Once a level is enough: a file asked for ahead is not asked for
+   * again by `ahead` or `warm`, unless it did not come.
+   */
+  ahead?(level: string): void;
+  /**
+   * How far the files of the present `enter(level)` have come (the apps builder's word of Dec 5, 2026, 9:08 PM
+   * MT; the lead's YES of 9:10 PM): `asked`, the files that enter asks of the net: each pack.json and each
+   * sheet of the base and of the groups it loads, the shared pack's too where it did not stand when the enter
+   * began; `come`, how many of them have answered (a file that failed has answered). Whole numbers; `come`
+   * is never above `asked`, and neither is ever smaller than it was within one enter. `asked` GROWS in the
+   * step a pack.json answers, for the sheets are not known before it: draw the share no smaller than it was drawn.
+   * An enter that joins a load on its way counts what of that load had not answered when it began.
+   * {0, 0} under Node, where the enter asked for nothing (the same level again, a land with no pack), for a
+   * level that is not the one entered last, and after `leave`. A file is one, whatever its size; no clock is read.
+   * THE BYTES (the lead's order of Dec 6, 2026, 7:54 AM MT; src/world/sheets/load.ts, Bytes): `askedBytes`, the
+   * bytes the packs' own lists name of the sheets the enter asks for; `comeBytes`, how many of them have come.
+   * A sheet's bytes come piece by piece, as the net brings them, where the level was warmed (`warm`, `ahead`:
+   * the door reads those answers itself); a sheet no one asked for ahead is told by the engine's loader only
+   * when it has answered, and its bytes come whole then. Whole numbers, `comeBytes` never above `askedBytes`,
+   * neither smaller than it was within one enter; `askedBytes` grows as `asked` does. BOTH NULL while a list
+   * of the enter has yet to answer (its sheets are not known) and where a list names no bytes of a sheet (a
+   * list of another hand): hold the bar by the files then. A list's own bytes are in neither.
+   * EVERY BYTE MAY HAVE COME WHILE A FILE HAS YET TO ANSWER (the pictures are decoded after their last byte,
+   * and a file asked for ahead long ago may have left the browser's store): the load is whole when `come` is
+   * `asked`, not before; a bar is full then alone.
+   * FROM THE WARMING ON: after `warm(level)` and before that level's `enter`, `asked` and `come` are 0 and the
+   * two sums say the bytes of the sheets the warming asked for and what has come of them (null until the
+   * warming's list answers); the enter then counts anew from what has come (null until its own list answers,
+   * and where a file's line fell ahead of the load, less than was said: draw no share smaller than was drawn).
+   * 0 of 0 where the enter asked for nothing; null and null for a level neither entered last nor warmed last.
+   */
+  coming?(level: string): { asked: number; come: number; askedBytes: number | null; comeBytes: number | null };
+  /**
+   * THE WARMING (the lead's YES of Dec 5, 2026, 9:10 PM MT): for the one who knows a level before it is
+   * entered (the Title, before RIDE is pressed). The land's pack.json and the sheets `enter(level, shown)`
+   * would load are asked of the net and left to the browser: no picture is decoded, no texture is made,
+   * nothing is for the card and nothing of the door's answers changes; the level's own `enter` asks for the
+   * same files and the browser's store answers. A pack that stands is asked for the level's groups that do not
+   * stand alone; a pack whose load is on its way, a land with no pack and the shared pack are left alone.
+   * No file is asked for twice by `warm` and `ahead` together, unless it did not come; the pack's list is
+   * kept until the land is entered, and no longer. Answers nothing, never throws, writes no fault. Nothing under Node.
+   */
+  warm?(level: string, shown?: readonly Shown[]): void;
 }
 
 /**
  * The one call of the app (R8), at boot, before the first level is shown: names the painters of the floor, of
- * the bodies and the giants, of the effects, of the rider and of the marks on the ground, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
+ * the bodies and the giants, of the effects, of the rider and of the marks on the ground. It asks nothing of the net: the shared pack is asked for by `common()`, by a read of `ready`, or by the first `enter`. Then `enter(level)` at a level's start, awaited before the scene is
  * shown, and `leave(level)` at its end. With no pack on disk nothing is registered and the game plays on its
  * stand-ins. Called twice it names the same lines again and loads nothing twice. `packs` is the list of the
  * packs that lie at `base` (the game's: what `npm run art` wrote); a pack that is not on it is never asked for.
@@ -219,21 +795,149 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installBig();
   installMarks();
   const failed: string[] = [];
-  const quiet = (pack: string): Promise<boolean> =>
-    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base).catch((e: unknown) => {
+  fault = (line) => { if (!failed.includes(line)) failed.push(line); };
+  const quiet = (pack: string, level: string | null = null, shown: readonly Shown[] | null = null, tally: Tally | null = null, ride?: State | null): Promise<boolean> =>
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base, false, level, shown, tally, ride).catch((e: unknown) => {
       // named once: the shared pack is asked for anew at each level's start while it does not stand
       const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
       if (!failed.includes(line)) failed.push(line);
       return false;
     });
-  const ready = quiet(SHARED);
-  // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
-  // and only where it holds the kit's digits; else the scene's stand-in digits show
-  void ready.then((stood) => { if (stood) installField(); });
+  /** The packs a level draws from: the shared one, then its land's (once where the level names the shared pack). */
+  const of = (level: string): readonly string[] => { const land = packOf(level); return land === SHARED ? [SHARED] : [SHARED, land]; };
+  /** A count of an enter, with the files of it that had answered and the bytes of it that had come when that enter began. */
+  interface Part { tally: Tally; from: number; fromBytes: number }
+  /** The counts of the level entered last: each with what of it had answered when that enter began (`coming`). */
+  let asking: { level: string; parts: Part[] } | null = null;
+  /** A count for this enter's asking of a pack; a load of the pack on its way from before is read from where it stands now. */
+  const countOf = (pack: string, parts: Part[]): Tally | null => {
+    if (!packs.includes(pack)) return null;
+    const on = coming.has(pack) ? loading.get(pack) : undefined;
+    if (on) parts.push({ tally: on, from: on.come, fromBytes: on.bytes?.come ?? 0 });
+    const mine: Tally = countBytes();
+    parts.push({ tally: mine, from: 0, fromBytes: 0 });
+    return mine;
+  };
+  /** The files asked of the net ahead of their load (`warm`, `ahead`), and the packs' lists `warm` asked for, by the pack's folder. */
+  const fetched = new Set<string>();
+  const lists = new Map<string, Promise<PackJson | null>>();
+  /** The level warmed last and not entered since: the sheets its warming asked for (null until its list answers), and the most bytes said of them. */
+  interface Warmed { level: string; files: { url: string; bytes: number | null }[] | null; said: number }
+  let warmed: Warmed | null = null;
+  /** The first asking of the shared pack (`ready`), and whether the field's numbers are named. */
+  let first: Promise<boolean> | null = null;
+  let field = false;
+  /**
+   * Ask for the shared pack: a load on its way is joined and a pack that stands answers true, so it is one
+   * asking however often it is called; one that did not come is asked for anew. `install` asks nothing itself.
+   */
+  const shared = (tally: Tally | null = null): Promise<boolean> => {
+    const asked = quiet(SHARED, null, null, tally).then((stood) => {
+      // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
+      // and only where it holds the kit's digits; else the scene's stand-in digits show
+      if (stood && !field) { field = true; installField(); }
+      return stood;
+    });
+    first ??= asked;
+    return asked;
+  };
   return {
-    ready,
-    enter: (level) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level))]).then(([, land]) => land),
-    leave: (level) => { const pack = packOf(level); if (pack !== SHARED) leave(pack); },
+    get ready() { return first ?? shared(); },
+    common: () => shared(),
+    enter: (level, shown, ride) => {
+      const land = packOf(level);
+      const parts: Part[] = [];
+      asking = { level, parts };
+      // the enter's own count says the bytes from here on
+      warmed = null;
+      // the land's own load asks for its list now: the warming's is let go
+      lists.delete(`${base}${land}/`);
+      const common = entered(SHARED) ? true : shared(countOf(SHARED, parts));
+      return Promise.all([common, quiet(land, land === SHARED ? null : level, shown ?? null, land === SHARED ? null : countOf(land, parts), ride)]).then(([, stood]) => stood);
+    },
+    leave: (level) => {
+      const pack = packOf(level);
+      if (asking !== null && packOf(asking.level) === pack) asking = null;
+      if (warmed !== null && packOf(warmed.level) === pack) warmed = null;
+      if (pack !== SHARED) leave(pack);
+    },
     faults: () => failed,
+    sheets: (level) => of(level).flatMap((pack) => standing.get(pack)?.loaded.sheets ?? []),
+    tend: (level, state, atRest) => {
+      const pack = packOf(level);
+      const st = stagings.get(pack);
+      return !st || st.level !== level || standing.get(pack) !== st.here ? NO_SHEETS : tendStage(pack, st, state, atRest === true);
+    },
+    carded: (sheet) => {
+      // a sheet that is on the card is owed to it no more (a sending of every sheet that stands: the land's lay, a card that came back)
+      for (const st of stagings.values()) st.fresh.delete(sheet);
+      for (const here of standing.values()) if (typeof here.loaded.carded === 'function') here.loaded.carded(sheet);
+    },
+    again: () => Promise.allSettled([...standing.values()].map((here) => (typeof here.loaded.again === 'function' ? here.loaded.again() : Promise.resolve()))).then((got) => {
+      for (const g of got) {
+        if (g.status !== 'rejected') continue;
+        const line = g.reason instanceof Error ? g.reason.message : String(g.reason);
+        if (!failed.includes(line)) failed.push(line);
+      }
+      return got.every((g) => g.status === 'fulfilled');
+    }),
+    missing: (level) => of(level).filter((pack) => packs.includes(pack) && !entered(pack)),
+    ahead: (level) => {
+      const pack = packOf(level);
+      const here = standing.get(pack);
+      const next = levelAfter(level);
+      if (!here || next === null || typeof here.loaded.has !== 'function') return;
+      const want = groupsOf(here.loaded.json, next);
+      if (want !== null) fetchAhead(pack, here.loaded.json, want.filter((g) => !here.loaded.has(g)), base, fetched);
+    },
+    coming: (level) => {
+      if (asking !== null && asking.level === level) {
+        let asked = 0;
+        let come = 0;
+        let askedBytes = 0;
+        let comeBytes = 0;
+        let blind = false;
+        for (const p of asking.parts) {
+          asked += p.tally.asked - p.from;
+          come += p.tally.come - p.from;
+          const b = p.tally.bytes;
+          if (!b || b.blind > 0) { blind = true; continue; }
+          askedBytes += b.asked - p.fromBytes;
+          comeBytes += b.come - p.fromBytes;
+        }
+        return blind ? { asked, come, askedBytes: null, comeBytes: null } : { asked, come, askedBytes, comeBytes };
+      }
+      // warmed and not yet entered: the bytes of the files the warming asked for, as they come
+      if (warmed !== null && warmed.level === level && warmed.files !== null && warmed.files.every((f) => f.bytes !== null)) {
+        let askedBytes = 0;
+        let now = 0;
+        for (const f of warmed.files) { askedBytes += f.bytes!; now += Math.min(cameAhead(f.url), f.bytes!); }
+        warmed.said = Math.max(warmed.said, now);
+        return { asked: 0, come: 0, askedBytes, comeBytes: warmed.said };
+      }
+      return { asked: 0, come: 0, askedBytes: null, comeBytes: null };
+    },
+    warm: (level, shown) => {
+      const pack = packOf(level);
+      if (pack === SHARED || !packs.includes(pack) || !canLoad() || coming.has(pack)) return;
+      const here = standing.get(pack);
+      const mine: Warmed = { level, files: null, said: 0 };
+      // the sheets this warming asks for, with the bytes their list names (null where it names none)
+      const note = (json: PackJson, of: (group: string | undefined) => boolean): void => {
+        mine.files = json.sheets.filter((s) => of(s.group)).map((s) => ({ url: `${base}${pack}/${s.file}`, bytes: typeof (s.bytes as unknown) === 'number' && Number.isInteger(s.bytes) && s.bytes > 0 ? s.bytes : null }));
+      };
+      if (!here) {
+        warmed = mine;
+        warmPack(pack, (json) => { const groups = groupsOf(json, level, shown ?? null); note(json, (g) => g === undefined || groups === null || groups.includes(g)); return groups; }, base, fetched, lists);
+        return;
+      }
+      if (typeof here.loaded.has !== 'function') return;
+      const want = groupsOf(here.loaded.json, level, shown ?? null);
+      if (want === null) return;
+      const lacking = want.filter((g) => !here.loaded.has(g));
+      warmed = mine;
+      note(here.loaded.json, (g) => g !== undefined && lacking.includes(g));
+      fetchAhead(pack, here.loaded.json, lacking, base, fetched);
+    },
   };
 }

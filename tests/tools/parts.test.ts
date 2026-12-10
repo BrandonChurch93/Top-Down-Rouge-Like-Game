@@ -2,7 +2,7 @@
 // through the register's own list; no row of the kit's table (kit/03-METHOD.md) is left without parts; nothing is
 // ever removed; making the register never moves a state; a kind is struck in one line.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -18,7 +18,7 @@ const FILE_LIMIT_MS = 60 * 1000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
+const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, STRUCK_DIR, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 const json = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'));
@@ -29,6 +29,13 @@ type Part = { id: string; kind: string; row: string; unit: string; state: string
 const parts: Part[] = register.parts;
 const held = parts.filter((p) => !p.gone);
 const byKind = (kind: string) => held.filter((p) => p.kind === kind);
+
+/** The lines the owners' tables of the screens' stand-ins say are gone, counted here plainly from the files (parts/struck/<owner>.tsv: id, tab, `built` or `gone`, tab, the test or the reason). */
+function struckGone(): number {
+  const dir = join(root, STRUCK_DIR ?? 'parts/struck');
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir).flatMap((name) => readFileSync(join(dir, name), 'utf8').split('\n')).filter((l) => !l.startsWith('#') && l.split('\t')[1] === 'gone').length;
+}
 
 /** The data's count of a kind, read here from src/data and from STAND-INS.md's own count, not from pipeline/parts.mjs. */
 function dataCounts(): Record<string, number> {
@@ -61,7 +68,8 @@ function dataCounts(): Record<string, number> {
     banner: group('Store and Outfitter / Banners'),
     card_frame: group('Store and Outfitter / Card Frames'),
     screen: json(`${data}ui/screens_run.json`).counts.screens + json(`${data}ui/screens_menus.json`).counts.screens,
-    screen_stand_in: stated.lines,
+    // less the lines an owner's table says are no stand-in in the game: each keeps its line, marked gone (tests/tools/parts-struck.test.ts)
+    screen_stand_in: stated.lines - struckGone(),
     // The kit's own counts: its summary, not its lists (the script reads the lists).
     kit_piece: kit.summary.parts,
     icon: kit.summary.small_icons + kit.summary.medals + kit.summary.icons_cut_from_passed_sheets + kit.summary.icons_standing_cut_outs + kit.summary.pickup_reference_drawings,
@@ -220,6 +228,24 @@ describe('parts/PARTS.json beside the data', () => {
     expect(counts.fusionsOfTheWeaponsFile).toBe(counts.fusion);
   }, FILE_LIMIT_MS);
 
+  it('reads the mutation stages from the data\'s own table `mutations`, a stage a part, and the cards\' names stand for the same stages', () => {
+    // The data's builder's line of Dec 6, 2:57 AM MT: src/data/tables.json holds the table (game-plan/GAME-PLAN-systems.md,
+    // "The six lines"), a line a row, each with its stages; the register read the cards' names of src/data/text.json
+    // and said the data held no table. Nothing of the game is typed here: the lines and the stages are the data's.
+    const table = json(`${data}tables.json`).tables.mutations;
+    const stages: string[] = table.order.flatMap((line: string) => table.rows[line].stages.map((s: { id: string }) => s.id));
+    expect(table.order.length).toBeGreaterThan(0);
+    for (const line of table.order) expect(table.rows[line].stages.length, line).toBeGreaterThan(0);
+    const kind = KINDS.find((k: { kind: string }) => k.kind === 'mutation_stage');
+    expect(kind.from).toContain(`${data}tables.json`);
+    expect(kind.from).toContain('`mutations`');
+    expect(kind.from).not.toMatch(/holds no table/);
+    expect(held.filter((p) => p.kind === 'mutation_stage').map((p) => p.id).sort()).toEqual([...stages].sort());
+    expect(new Set(stages).size).toBe(stages.length);
+    // The cards' names, read a second time: one name a stage, and no name of a stage the table does not hold.
+    const named = Object.keys(json(`${data}text.json`).strings).map((k) => /^card\.mutation\.(.+)\.name$/.exec(k)?.[1]).filter(Boolean);
+    expect([...named].sort()).toEqual([...stages].sort());
+  });
   it('is what the script gives now from the sources (the committed file is not stale), part by part', () => {
     const fresh = buildRegister(readSources(root), register);
     const record = compare(register, fresh);
@@ -300,16 +326,20 @@ describe('the rules of the register', () => {
     try {
       const out = join(dir, 'PARTS.json');
       copyFileSync(join(root, REGISTER_FILE), out);
-      const first = held[0]!;
+      // The first part the register still counts a stand-in: since the bodies a pack paints are built
+      // (tests/tools/parts-painted.test.ts), the register's first line is one no longer.
+      const at = parts.findIndex((p) => !p.gone && p.state === 'stand-in');
+      const first = parts[at]!;
+      const builtBefore = held.filter((p) => p.state === 'built').length;
       const run = (...moves: string[]) => spawnSync(process.execPath, [join(root, 'pipeline/parts.mjs'), '--out', out, '--state', ...moves], { encoding: 'utf8' });
       expect(run(`${first.kind}:${first.id}=built`).status).toBe(0);
       const moved = JSON.parse(readFileSync(out, 'utf8'));
-      expect(moved.parts[0].state).toBe('built');
-      expect(moved.counts.by_state.built).toBe(1);
+      expect(moved.parts[at].state).toBe('built');
+      expect(moved.counts.by_state.built).toBe(builtBefore + 1);
       expect(moved.parts.length).toBe(parts.length);
       expect(run(`${first.kind}:no_such_part=built`).status).toBe(1);
       expect(run(`${first.kind}:${first.id}=approved`).status).toBe(1);
-      expect(JSON.parse(readFileSync(out, 'utf8')).parts[0].state).toBe('built');
+      expect(JSON.parse(readFileSync(out, 'utf8')).parts[at].state).toBe('built');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

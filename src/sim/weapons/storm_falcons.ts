@@ -11,7 +11,7 @@ import { cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, foes, hit, inCircle, isBig, num, ownList,
+  addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, flash, foes, hit, inCircle, isBig, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, TURN,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -37,6 +37,13 @@ interface Dive extends JsonObject {
   share: number; extra: boolean; round: number;
   /** The tick the dive began: the shape's start for the scene. */
   born: Tick;
+  /**
+   * The perch it left: its place on its circle on the tick its flight began. The near end of the word its
+   * shape says in flight (src/sim/contract/types.ts, WeaponShape.sinceTurn: "the length of the straight way
+   * from the place it last turned (the place it was released, where it has never turned) to its place on
+   * this tick").
+   */
+  rx: number; ry: number;
 }
 
 /**
@@ -68,12 +75,12 @@ function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | unde
   const near = byNearThenOld(at);
   const inReach = aimable(f.state)
     .filter((e) => dist(e.pos, at) <= num('aim_reach_strongest_L'))
-    .sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || near(a, b));
+    .sort((a, b) => Number(isBig(b, f.state)) - Number(isBig(a, f.state)) || b.hp - a.hp || near(a, b));
   const taken = (e: Enemy) => aimed.filter((a) => a[0] === round && a[1] === e.id).length;
   // An ordinary foe takes at most w_falcons_max_per_target falcons a round, unless it is the only target (l.769).
   // PICK (BALANCE-weapons.md l.769 says nothing of a round in which every foe in reach has its two): the
   // dive goes at the strongest again, as it does at an only target.
-  return inReach.find((e) => isBig(e) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
+  return inReach.find((e) => isBig(e, f.state) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
 }
 
 /**
@@ -97,6 +104,9 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
       const p = perch(f, d);
       d.x = p.x;
       d.y = p.y;
+      // The release of the dive: the perch as it stands on this tick, the last of them the one it leaves.
+      d.rx = p.x;
+      d.ry = p.y;
       if (f.now < d.flyAt) return true;
     }
     // The flight: at its target's place of each tick.
@@ -153,7 +163,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     // of Dec 2, 2026, 10:47 PM MT). It is a hit of its own: it rolls its own crit.
     // For the scene (contract 3, W1; game-plan/SOUND.md l.320, "lands with a lightning bolt ... round the
     // target"): the lightning's circle, live on this one tick.
-    show(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius }, { from: f.now, until: f.now });
+    flash(f, `bolt${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.boltRadius });
     for (const e of foes(f.state).filter((b) => inCircle(b, d.x, d.y, d.boltRadius)).sort(byNearThenOld(d))) {
       hit(f, e, d.damage, { local: d.share * d.bolt, from: null });
       if (!struck.includes(e)) struck.push(e);
@@ -214,6 +224,7 @@ export function flock(f: Fire, spec: Flock): void {
       damage: spec.damage, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
       shock: spec.shock, bolt: bolts ? spec.bolt : 0, boltRadius: bolts ? spec.boltRadius : 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round, born: f.now,
+      rx: f.state.rider.pos.x, ry: f.state.rider.pos.y,
     });
     aimed.push([round, target.id]);
     // A dive is an attack of the weapon: counted and timed as the frame's cycle counts one.
@@ -229,9 +240,35 @@ export function flock(f: Fire, spec: Flock): void {
   const kept = dives.filter((d) => advance(f, d, quiver, spec.struck));
   // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
   for (const d of kept) {
+    // WHAT A TURN IS FOR A DIVE (the lead's working pick of Dec 7, 2026, 9:40 AM MT, his pick for the glaive
+    // of 8:42 AM MT read on the dive; BALANCE-weapons.md l.137, "flies to the target", names no trace): a dive
+    // has NO turn. It flies toward its foe's place of each tick, and the bends of its way toward a foe that
+    // moves are no turns, since a word set to nought at every bend would take the trace away on the whole
+    // dive. So while it is a shot in flight its shape says the straight length from the perch it left to its
+    // place on this tick: one step on the first tick of the flight (it has flown that step when it is listed
+    // in flight), as the glaive on the tick of its throw (rime_glaive.ts). Rising (a tell) and striking it is
+    // no shot in flight and says none (shapes.ts, sinceTurnStrays: the word is a shape's in flight alone).
+    // To undo: say no `sinceTurn` here, and take `rx`, `ry` off the dive.
+    const flies = d.until < 0 && f.now >= d.flyAt;
     show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
-      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: d.until < 0 && f.now >= d.flyAt,
+      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: flies,
+      ...(flies ? { sinceTurn: hypot(d.x - d.rx, d.y - d.ry) } : {}),
     });
+    // THE TELL AT THE FOE (the lead's row of Dec 6, 2026, 5:41 PM MT: "a show at the foe for the dives of the
+    // Falcons, Eagles and the Wild Hunt"; the shape as the weapons builder settled it, as the Lance has its
+    // tell, knight_lance.ts): a shape of its own beside the dive's (`tell...`, phase `tell` for its whole
+    // life), said on every tick from the one the dive begins to the one before its strike opens: a circle
+    // of the dive's own strike radius where the strike will open, at the foe as he stands on this tick. No
+    // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
+    // PICK (the row names no place for a foe that is gone; l.137 and the PICK of `advance`: the dive goes on
+    // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
+    // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
+    // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
+    if (d.until < 0) {
+      const t = f.state.enemies.find((e) => e.id === d.target);
+      const foe = standing(t) ? t.pos : { x: d.tx, y: d.ty };
+      show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
+    }
   }
   f.own['dives'] = kept as Json;
   f.own['quiver'] = quiver;
@@ -249,4 +286,7 @@ function tick(f: Fire): void {
   });
 }
 
-export const stormFalcons: WeaponDef = { id: 'storm_falcons', key: 'falcons', prefix: 'w', tick };
+export const stormFalcons: WeaponDef = {
+  id: 'storm_falcons', key: 'falcons', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'extraCount', 'more.quiverHitShare'],
+};

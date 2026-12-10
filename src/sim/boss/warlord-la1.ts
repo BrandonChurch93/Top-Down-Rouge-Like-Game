@@ -30,7 +30,9 @@
 // their names; a data set that holds neither name throws at the first look.
 // The guards' smaller damage near the banner is the kit's (warlord.ts, `Enemy.takenMult`). The glow is out
 // while the role's bag says `toppled`.
+import { pickNumber } from '../../data/index';
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -38,6 +40,25 @@ import type { WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const STRIKE_THE_STANDARD_KEY = 'warlord.la1';
+
+/** The moment the standard topples, by its cue of the plan's sound list (beats.ts, sayMoment). */
+const TOPPLE = 'B051';
+
+/**
+ * THE LYING POLE'S REACH (the lead's ruling of Dec 6, 2026, 3:56 PM MT, (3): "The reach is ONE DATUM of the
+ * data: the giants painter measures it on his picture and asks the data builder for the row; you read the
+ * row, you type no number"). The row is a pick of the data, read by `pickNumber` and not by the settings
+ * (the data builder's word of 4:09 PM MT): the length the toppled pole reaches from its foot, in L, at the
+ * size `warchief.standard_radius_L`. The giants painter's words of 3:48 and 3:50 PM MT, STATED by him of his
+ * picture: a larger standard is drawn larger by its size over that radius, and lying, the pole's foot stands
+ * on the rim of the body's circle on the side it fell to. So the far end of the lying pole is, from the
+ * standard's place, the body's radius and the reach at the body's size (`standard`, `lieL`).
+ * PICK (the painter's words are of the picture, the ruling's "the reach of the lying pole" is one row): the
+ * stronger form's reach is the row's at its larger size, `warchief.standard_radius_strong_L` over
+ * `warchief.standard_radius_L`, and the body's radius is counted before it. To undo: the row alone, from
+ * the standard's place, in both forms.
+ */
+const LIE_REACH = 'warchief.standard_lie_reach_L';
 
 export type StandardOwn = {
   /** The loop the standard last fell in; -1 before its first fall. */
@@ -70,20 +91,25 @@ export function strikeTheStandard(): Signature<WarlordSeams> {
        */
       standard(_state, ctx, fight, body) {
         const strong = warlordOwn(fight).strong;
+        // Addendum 012, rule 1: the taller standard of the stronger form is the larger target (l.153).
+        const radiusL = ctx.data.number(strong ? 'warchief.standard_radius_strong_L' : 'warchief.standard_radius_L');
         return {
-          // Addendum 012, rule 1: the taller standard of the stronger form is the larger target (l.153).
-          radiusL: ctx.data.number(strong ? 'warchief.standard_radius_strong_L' : 'warchief.standard_radius_L'),
+          radiusL,
           full: ctx.data.number('warchief.standard_topple_share') * body.maxHp,
           takes: standardOwn(fight).fell !== warlordOwn(fight).loop,
+          lieL: radiusL + (pickNumber(LIE_REACH) * radiusL) / ctx.data.number('warchief.standard_radius_L'),
         };
       },
 
       /** Happens (l.149): when the bar is empty the standard topples, once a loop. */
-      struck(_state, ctx, fight, _body, _dealt, left) {
+      struck(_state, ctx, fight, body, _dealt, left) {
         const own = standardOwn(fight);
         const loop = warlordOwn(fight).loop;
         if (left > 0 || own.fell === loop) return null;
         own.fell = loop;
+        // "it topples" (l.149; game-plan/sound/cues.tsv, standard_topple, "signature or counter moment:
+        // Strike the Standard"): on the tick its bar is empty.
+        sayMoment(ctx, body, TOPPLE);
         return { openS: ctx.data.number('warchief.raise_open_s') };
       },
     },

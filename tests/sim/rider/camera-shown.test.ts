@@ -7,6 +7,13 @@
 // pick of 1:30 AM MT): the offset moves a fixed length a tick at most, in the warning toward the would-be
 // spot's offset from the knight, from the lock on toward none.
 // The boss's own test of the law is tests/sim/boss/ringshown.test.ts; here it is only the camera's read.
+// TURNED BY THE LEAD'S RULING OF DEC 6, 2026, 10:05 PM MT (O902: in 22 of 26 warnings measured the would-be
+// spot jumped from one side of a prop to the other and the picture went after it; "through the warning the
+// camera aims at the knight held inside the maps walls and takes no props slide; from the lock it goes ONCE
+// to the locked centre at the glides own length"). The boss's part played here is what it was: the drawn
+// ring still glides. What the clauses below held of the rectangle ON THE DRAWN RING in a warning they hold
+// now of the rectangle ON HIM, and from the lock on of its one way to the locked centre. The rule's own
+// clauses (the saw, the walls, the way) are tests/sim/rider/camera-warning-aim.test.ts.
 // The windows are the plan's own (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no
 // number of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
@@ -116,10 +123,9 @@ function tick(f: Fixture, wouldBe: Vec, locks = false): void {
   rider.move(f.state, f.ctx);
   bossStep(f, wouldBe, locks);
 }
-/** From where the ring is drawn to the centre of the HUD-clear rectangle shown; nothing when the rectangle stands on it. */
-function offTheSpot(f: Fixture): number {
+/** From a spot to the centre of the HUD-clear rectangle shown; nothing when the rectangle stands on it. */
+function offTheSpot(f: Fixture, spot: Vec): number {
   const v = f.state.view;
-  const spot = shown(f);
   const dx = v.x - spot.x;
   // Top to bottom the spot lies under the middle of the HUD-clear rectangle by half the knight's room shown
   // (kit/addenda/018, rules 1 to 3; ./knight-room.ts): on it where the data makes no room. At a ring held
@@ -128,13 +134,20 @@ function offTheSpot(f: Fixture): number {
   return Math.sqrt(dx * dx + dy * dy);
 }
 const NONE: Vec = { x: 0, y: 0 };
+/** The camera's aim of this tick, where the rider's step keeps it (src/sim/rider/index.ts, CameraOwn: ax, ay). */
+function aimOf(f: Fixture): Vec {
+  const cam = (f.state.rider.own as unknown as { cam: { ax: number; ay: number } }).cam;
+  return { x: cam.ax, y: cam.ay };
+}
+/** His own place, a copy. */
+const placeOf = (f: Fixture): Vec => ({ x: f.state.rider.pos.x, y: f.state.rider.pos.y });
 /** A would-be spot beside him, up and to the right, as far off as the glide goes in its ticks. */
 const ASIDE: Vec = { x: GLIDE * GLIDES * Math.SQRT1_2, y: -GLIDE * GLIDES * Math.SQRT1_2 };
 function far(v: Vec): number {
   return Math.sqrt(v.x * v.x + v.y * v.y);
 }
 
-describe('the camera stands on the ring\'s shown spot', () => {
+describe('the camera and the ring\'s shown spot: on him through the warning, once to the locked centre after it', () => {
   for (const w of WINDOWS) {
     describe(w.name, () => {
       it('with no prop near, the shown spot is the knight and then the locked centre: the view is, to the bit, what it is where no spot is written', () => {
@@ -162,7 +175,7 @@ describe('the camera stands on the ring\'s shown spot', () => {
         expect(hashState({ ...withSpot.state, boss: null })).toBe(hashState({ ...without.state, boss: null }));
       });
 
-      it('in the warning, a spot that rides beside him: once the ease is over the rectangle stands on the drawn ring on every tick, as he rides', () => {
+      it('in the warning, a spot that rides beside him: once the ease is over the rectangle stands on HIM on every tick, as he rides, and the drawn ring beside him by its offset', () => {
         const f = fixture(w);
         steer(f, STEER_GRID, 0);
         warn(f);
@@ -170,47 +183,54 @@ describe('the camera stands on the ring\'s shown spot', () => {
         f.state.boss!.own.ringShownOff = { ...ASIDE };
         for (let i = 1; i <= EASE + WARNING; i++) {
           tick(f, ASIDE);
-          if (i > EASE) expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+          if (i > EASE) expect(offTheSpot(f, placeOf(f))).toBeLessThanOrEqual(SMALL);
         }
         expect(far({ x: shown(f).x - f.state.rider.pos.x, y: shown(f).y - f.state.rider.pos.y })).toBeCloseTo(far(ASIDE), 9);
       });
 
-      it('in the warning, a spot that jumps as he passes a prop: the rectangle stands on the drawn ring on every tick of the glide and after it, and moves by no more than his step and the glide\'s', () => {
+      it('in the warning, a spot that jumps as he passes a prop: the rectangle stands on HIM on every tick of the drawn ring\'s glide and after it, and moves by no more than his own step: nothing of the glide', () => {
         const f = fixture(w);
         steer(f, STEER_GRID, 0);
         warn(f);
         for (let i = 1; i <= EASE + 1; i++) tick(f, NONE);
-        expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+        expect(offTheSpot(f, placeOf(f))).toBeLessThanOrEqual(SMALL);
         for (let i = 1; i <= GLIDES + WARNING; i++) {
           const before = { x: f.state.view.x, y: f.state.view.y };
           tick(f, ASIDE);
-          expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+          expect(offTheSpot(f, placeOf(f))).toBeLessThanOrEqual(SMALL);
           const moved = far({ x: f.state.view.x - before.x, y: f.state.view.y - before.y });
-          expect(moved).toBeLessThanOrEqual(GLIDE + far(f.state.rider.vel) * stepSeconds() + SMALL);
+          expect(moved).toBeLessThanOrEqual(far(f.state.rider.vel) * stepSeconds() + SMALL);
         }
         expect(far({ x: shown(f).x - f.state.rider.pos.x - ASIDE.x, y: shown(f).y - f.state.rider.pos.y - ASIDE.y })).toBeLessThanOrEqual(SMALL);
       });
 
-      it('the lock in the middle of a glide: no slip is taken, the rectangle stands on the drawn ring on every tick, moves by the glide\'s step at most from the lock on, and ends on the locked centre', () => {
+      it('the lock in the middle of the drawn ring\'s glide: the rectangle stands on him to the lock, moves by the glide\'s step at most from the lock on, never away from the locked centre, and ends on it', () => {
         const f = fixture(w);
         steer(f, STEER_GRID, 0);
         warn(f);
         for (let i = 1; i <= EASE + 1; i++) tick(f, NONE);
-        // The spot jumps, and the warning ends on the next tick: the glide has only begun.
+        // The spot jumps, and the warning ends on the next tick: the drawn ring's glide has only begun.
         tick(f, ASIDE);
         tick(f, ASIDE, true);
-        expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+        expect(offTheSpot(f, placeOf(f))).toBeLessThanOrEqual(SMALL);
         const ring = f.state.boss!.ring!;
         expect(far({ x: shown(f).x - ring.x, y: shown(f).y - ring.y })).toBeGreaterThan(GLIDE);
+        let gap = far({ x: aimOf(f).x - ring.x, y: aimOf(f).y - ring.y });
+        expect(gap).toBeGreaterThan(GLIDE);
         for (let i = 1; i <= WARNING; i++) {
           const before = { x: f.state.view.x, y: f.state.view.y };
           tick(f, ASIDE);
-          expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
-          // No jump: the spot no longer rides with him, and the rectangle moves by its glide alone.
+          // The window stands on the aim, lifted as at any ring; the aim is on its one way to the centre.
+          expect(offTheSpot(f, aimOf(f))).toBeLessThanOrEqual(SMALL);
+          const left = far({ x: aimOf(f).x - ring.x, y: aimOf(f).y - ring.y });
+          expect(left).toBeLessThanOrEqual(Math.max(0, gap - GLIDE) + SMALL);
+          gap = left;
+          // No jump: the aim no longer rides with him, and the rectangle moves by the one way alone.
           const moved = far({ x: f.state.view.x - before.x, y: f.state.view.y - before.y });
           expect(moved).toBeLessThanOrEqual(GLIDE + SMALL);
         }
         expect(shown(f)).toEqual({ x: ring.x, y: ring.y });
+        expect(aimOf(f)).toEqual({ x: ring.x, y: ring.y });
         expect(f.state.view.x).toBeCloseTo(ring.x, 9);
       });
 
@@ -248,13 +268,8 @@ describe('the camera stands on the ring\'s shown spot', () => {
   }
 });
 
-describe('the camera\'s aim is the ring\'s shown spot, with the knight\'s room and without it (kit/addenda/007, rule 6: "the faint ring and the camera\'s aim are one spot"; kit/addenda/018)', () => {
-  /** The camera's aim of this tick, where the rider's step keeps it (src/sim/rider/index.ts, CameraOwn: ax, ay). */
-  const aimOf = (f: Fixture): Vec => {
-    const cam = (f.state.rider.own as unknown as { cam: { ax: number; ay: number } }).cam;
-    return { x: cam.ax, y: cam.ay };
-  };
-  it('on every tick of a warning and of the fight after it the aim is the spot the ring is drawn at, to the last bit: the room lifts the window over the spot and moves the spot nowhere', () => {
+describe('the camera\'s aim with the knight\'s room and without it (kit/addenda/018; the lead\'s ruling of Dec 6, 2026, 10:05 PM MT on kit/addenda/007, rule 6)', () => {
+  it('on every tick of a warning the aim is his own place, to the last bit, beside a drawn ring that stands off him; from the lock it closes on the locked centre and rests on it: the room lifts the window over the aim and moves the aim nowhere', () => {
     let lifted = 0;
     for (const data of [ROOMY, BARE]) {
       for (const w of WINDOWS) {
@@ -262,11 +277,22 @@ describe('the camera\'s aim is the ring\'s shown spot, with the knight\'s room a
         steer(f, STEER_GRID, 0);
         warn(f);
         f.state.boss!.own.ringShownOff = { ...ASIDE };
+        let gap = Infinity;
         for (let i = 1; i <= WARNING + EASE; i++) {
           tick(f, ASIDE, i === WARNING);
-          expect(aimOf(f), `${w.name}, tick ${i}`).toEqual({ ...shown(f) });
-          if (i > EASE) expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+          // The camera of the lock's own tick ran before the boss locked: it is the warning's last.
+          if (i <= WARNING) expect(aimOf(f), `${w.name}, tick ${i}`).toEqual(placeOf(f));
+          else {
+            const ring = f.state.boss!.ring!;
+            const left = far({ x: aimOf(f).x - ring.x, y: aimOf(f).y - ring.y });
+            expect(left, `${w.name}, tick ${i}`).toBeLessThanOrEqual(gap);
+            gap = left;
+          }
+          if (i > EASE) expect(offTheSpot(f, aimOf(f))).toBeLessThanOrEqual(SMALL);
         }
+        // The drawn ring stood off him at the lock, so the way was asked; and it is ended.
+        expect(far(ASIDE)).toBeGreaterThan(GLIDE);
+        expect(aimOf(f), w.name).toEqual({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y });
         if (liftOf(data, f.state.view, RING_R) > 0) lifted += 1;
         // Without the setting the window stands on the spot itself.
         if (data === BARE) expect(liftOf(data, f.state.view, RING_R)).toBe(0);

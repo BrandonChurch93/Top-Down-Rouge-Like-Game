@@ -1,0 +1,196 @@
+{
+  "part": "body-la1-carrion-crow-swarm",
+  "pack": "la1",
+  "size": {
+    "px": 480,
+    "L": 0.55,
+    "closer": "field_zoom_start",
+    "pick": "game-plan/BALANCE-feel.md l.235: Fodder, drawn length 0.55 L, and no setting holds it; the Carrion Crow-Swarm is of Fodder health (game-plan/ENEMIES-rosters.md l.107) and its card writes \"Fodder size per flock unit\" (game-plan/ENEMIES-behaviours.md l.112 to l.121). ONE CROW A BODY (the lead's ruling of Dec 5, 2026, 4:05 PM MT): the length is laid along the one crow's own length, beak tip to tail tip, the one length of every key (cut-keys.py; keys/index.json, `lengthPx`), whatever its wings do. tests/world/bodies/sweep.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    360,
+    360
+  ],
+  "edge": "baked",
+  "frames": [
+    {
+      "name": "windup-1",
+      "file": "baked/windup-1.png",
+      "from": "original/t3_windup.png",
+      "of": [
+        "keys/windup-1.png",
+        "edge/windup-1.png"
+      ]
+    },
+    {
+      "name": "windup-2",
+      "file": "baked/windup-2.png",
+      "from": "original/t3_windup.png",
+      "of": [
+        "keys/windup-2.png",
+        "edge/windup-2.png"
+      ]
+    },
+    {
+      "name": "windup-3",
+      "file": "baked/windup-3.png",
+      "from": "original/t3_windup.png",
+      "of": [
+        "keys/windup-3.png",
+        "edge/windup-3.png"
+      ]
+    },
+    {
+      "name": "windup-4",
+      "file": "baked/windup-4.png",
+      "from": "original/t3_windup.png",
+      "of": [
+        "keys/windup-4.png",
+        "edge/windup-4.png"
+      ]
+    },
+    {
+      "name": "windup-5",
+      "file": "baked/windup-5.png",
+      "from": "original/t3_windup.png",
+      "of": [
+        "keys/windup-5.png",
+        "edge/windup-5.png"
+      ]
+    },
+    {
+      "name": "strike-1",
+      "file": "baked/strike-1.png",
+      "from": "original/t2_one.png",
+      "of": [
+        "keys/strike-1.png",
+        "edge/strike-1.png"
+      ]
+    },
+    {
+      "name": "strike-2",
+      "file": "baked/strike-2.png",
+      "from": "original/t2_one.png",
+      "of": [
+        "keys/strike-2.png",
+        "edge/strike-2.png"
+      ]
+    },
+    {
+      "name": "strike-3",
+      "file": "baked/strike-3.png",
+      "from": "original/t2_one.png",
+      "of": [
+        "keys/strike-3.png",
+        "edge/strike-3.png"
+      ]
+    },
+    {
+      "name": "recovery-1",
+      "file": "baked/recovery-1.png",
+      "from": "original/t4_recover_hit.png",
+      "of": [
+        "keys/recovery-1.png",
+        "edge/recovery-1.png"
+      ]
+    },
+    {
+      "name": "recovery-2",
+      "file": "baked/recovery-2.png",
+      "from": "original/t4_recover_hit.png",
+      "of": [
+        "keys/recovery-2.png",
+        "edge/recovery-2.png"
+      ]
+    },
+    {
+      "name": "recovery-3",
+      "file": "baked/recovery-3.png",
+      "from": "original/t4_recover_hit.png",
+      "of": [
+        "keys/recovery-3.png",
+        "edge/recovery-3.png"
+      ]
+    },
+    {
+      "name": "hit-1",
+      "file": "baked/hit-1.png",
+      "from": "original/t4_recover_hit.png",
+      "of": [
+        "keys/hit-1.png",
+        "edge/hit-1.png"
+      ]
+    },
+    {
+      "name": "hit-2",
+      "file": "baked/hit-2.png",
+      "from": "original/t4_recover_hit.png",
+      "of": [
+        "keys/hit-2.png",
+        "edge/hit-2.png"
+      ]
+    },
+    {
+      "name": "death-1",
+      "file": "baked/death-1.png",
+      "from": "original/t5_death.png",
+      "of": [
+        "keys/death-1.png",
+        "edge/death-1.png"
+      ]
+    },
+    {
+      "name": "death-2",
+      "file": "baked/death-2.png",
+      "from": "original/t5_death.png",
+      "of": [
+        "keys/death-2.png",
+        "edge/death-2.png"
+      ]
+    },
+    {
+      "name": "death-3",
+      "file": "baked/death-3.png",
+      "from": "original/t5_death.png",
+      "of": [
+        "keys/death-3.png",
+        "edge/death-3.png"
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_carrion_crow_swarm",
+      "form": "regular",
+      "sets": {
+        "windup": [
+          "windup-1",
+          "windup-2",
+          "windup-3",
+          "windup-4",
+          "windup-5"
+        ],
+        "strike": [
+          "strike-1",
+          "strike-2",
+          "strike-3"
+        ],
+        "recovery": [
+          "recovery-1",
+          "recovery-2",
+          "recovery-3"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

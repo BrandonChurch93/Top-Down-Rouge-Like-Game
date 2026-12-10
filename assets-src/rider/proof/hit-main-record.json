@@ -1,0 +1,278 @@
+{
+ "note": "MADE BY assets-src/rider/hit-main.py. Read from the stills of the game's page (npm run view), the interface on. `flashShape` is the box of his white shape on the still of the hit, `box` the one cut of every still of the window: that shape and marginL round it. `nearWhitePx`: pixels of the box with every channel at or above nearWhite. `palePx`: pixels of the box within paleWithin a channel of edge_ivory_rgb, the line at its full colour. `bandRunPx`: the most frequent run of bright neutral pixels (every channel at or above bright, no two further apart than grey) along the rows and columns of the box, among runs of at most runMost: the width of the band where a band is there, the specks of the floor and of the steel where none is. `differsFromBeforePx`: pixels of the box that are not the still's before the hit.",
+ "main": "f66c178e",
+ "tree": "The stills were made on a detached tree of exactly main f66c178e after npm run art, nothing changed in it.",
+ "marginL": 0.5,
+ "safetyTicks": 30,
+ "flashTicks": 3,
+ "edgeIvoryRgb": "#E7E6E1",
+ "nearWhite": 240,
+ "paleWithin": 2,
+ "bright": 190,
+ "grey": 16,
+ "runMost": 12,
+ "windows": {
+  "wide": {
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80.0,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "hit": 4685,
+   "flashShape": [
+    911,
+    486,
+    1041,
+    592
+   ],
+   "flashShapeWide": 130,
+   "flashShapeHigh": 106,
+   "flashShapePx": 5150,
+   "box": [
+    871,
+    446,
+    1081,
+    632
+   ],
+   "flashStep": 4687,
+   "stills": [
+    {
+     "step": 4684,
+     "afterHit": -1,
+     "stillSha256": "01ecffe18c69e747f4f9505a738e3195d16efb777a5e907fa80246a59e21e30c",
+     "nearWhitePx": 104,
+     "palePx": 1,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 0
+    },
+    {
+     "step": 4685,
+     "afterHit": 0,
+     "stillSha256": "52e17300b4dbe8922c7c927cd0b73bf7269dff727c580589bb80c89642996554",
+     "nearWhitePx": 5162,
+     "palePx": 1206,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39053
+    },
+    {
+     "step": 4686,
+     "afterHit": 1,
+     "stillSha256": "338110c027d5559134419fd3f0610b741faa794524a4ab694c19e83cb8f295cd",
+     "nearWhitePx": 5208,
+     "palePx": 1159,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39058
+    },
+    {
+     "step": 4687,
+     "afterHit": 2,
+     "stillSha256": "5100bc2ca71190ae3965af4c19d4b9af68dfe11f1f40228bd78cb9c07ef2a1c5",
+     "nearWhitePx": 5215,
+     "palePx": 1080,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39052
+    },
+    {
+     "step": 4688,
+     "afterHit": 3,
+     "stillSha256": "83bcfda0d1bb0cf0471eec6e6e8dfb674b6c9db9fba89dcae7f31e6822be94b8",
+     "nearWhitePx": 20,
+     "palePx": 1117,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39048
+    },
+    {
+     "step": 4690,
+     "afterHit": 5,
+     "stillSha256": "1989db2c33c64da9e4f2c52ec4516c4d2c21d3bbfb56eb9517446bdafc872480",
+     "nearWhitePx": 19,
+     "palePx": 860,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39055
+    },
+    {
+     "step": 4693,
+     "afterHit": 8,
+     "stillSha256": "6ba699489cb6a6818d29fcba4e85da96d8f44d385fd0a578c6b4872e7e013a53",
+     "nearWhitePx": 2336,
+     "palePx": 590,
+     "bandRunPx": 2,
+     "differsFromBeforePx": 39060
+    },
+    {
+     "step": 4700,
+     "afterHit": 15,
+     "stillSha256": "db556aba95501221c52515751b4c8fbdc845f843f9852b016edccdd2a77afd46",
+     "nearWhitePx": 434,
+     "palePx": 203,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 39060
+    },
+    {
+     "step": 4708,
+     "afterHit": 23,
+     "stillSha256": "ab2929449b696cf9dd71e1b2b5c98262817a4fd186e38c813c0ac3e38b571a64",
+     "nearWhitePx": 562,
+     "palePx": 93,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 39059
+    },
+    {
+     "step": 4714,
+     "afterHit": 29,
+     "stillSha256": "9225914d3012174dde45a97c07eace0c3089742156eafc1f612acbe729bd008b",
+     "nearWhitePx": 100,
+     "palePx": 0,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 39060
+    },
+    {
+     "step": 4715,
+     "afterHit": 30,
+     "stillSha256": "283d03878eb8fb4cdba88ec3ca33e778a030eb77015c65a288e82f813f4c4592",
+     "nearWhitePx": 4950,
+     "palePx": 1279,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 39059
+    }
+   ],
+   "sheet": "assets-src/rider/proof/Dusk Knight - Knight at a hit and in the half second after it, wide window, the game's own stills on main f66c178e - 2616x1512.jpg",
+   "wholeStills": [
+    "assets-src/rider/proof/Dusk Knight - Knight at a hit, the flash, wide window, the game's own still of step 4687 on main f66c178e - 1920x1080.jpg",
+    "assets-src/rider/proof/Dusk Knight - Knight at a hit, the hurt outline 3 ticks after, wide window, the game's own still of step 4688 on main f66c178e - 1920x1080.jpg"
+   ]
+  },
+  "phoneUpright": {
+   "size": [
+    1179,
+    2556
+   ],
+   "pxPerL": 96.442,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "hit": 3893,
+   "flashShape": [
+    553,
+    1074,
+    722,
+    1209
+   ],
+   "flashShapeWide": 169,
+   "flashShapeHigh": 135,
+   "flashShapePx": 7715,
+   "box": [
+    505,
+    1026,
+    770,
+    1257
+   ],
+   "flashStep": 3894,
+   "stills": [
+    {
+     "step": 3892,
+     "afterHit": -1,
+     "stillSha256": "5516a2cf3093b6ed00c266ed7a098f4200aa829762a5d5a3ea2a8bd3f258e758",
+     "nearWhitePx": 20,
+     "palePx": 1,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 0
+    },
+    {
+     "step": 3893,
+     "afterHit": 0,
+     "stillSha256": "9b7e9f7073be39d85a518e404fce6bf83669af130e48f6de7055ad38b916b713",
+     "nearWhitePx": 7717,
+     "palePx": 1796,
+     "bandRunPx": 4,
+     "differsFromBeforePx": 61212
+    },
+    {
+     "step": 3894,
+     "afterHit": 1,
+     "stillSha256": "7a6701ac35619fc3fbc5e963a9745aa88976c277fead96ec72c987b945d52828",
+     "nearWhitePx": 7897,
+     "palePx": 1752,
+     "bandRunPx": 4,
+     "differsFromBeforePx": 61179
+    },
+    {
+     "step": 3895,
+     "afterHit": 2,
+     "stillSha256": "ddcff9c1733ece5955ca6e3fcd8e0c77de40073d69392eea74f1a8bdf9a6b5fc",
+     "nearWhitePx": 7842,
+     "palePx": 1713,
+     "bandRunPx": 4,
+     "differsFromBeforePx": 61213
+    },
+    {
+     "step": 3896,
+     "afterHit": 3,
+     "stillSha256": "593993cbbc845027f332a1af1a17a559ba0437478748c96b4c8afdb3db5f2ca5",
+     "nearWhitePx": 195,
+     "palePx": 1571,
+     "bandRunPx": 4,
+     "differsFromBeforePx": 61213
+    },
+    {
+     "step": 3898,
+     "afterHit": 5,
+     "stillSha256": "06ab5b87607d0b77df31c0e5bae6ad963282243c1b17ccf9d780e3aa0f4d0b6d",
+     "nearWhitePx": 82,
+     "palePx": 1162,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 61213
+    },
+    {
+     "step": 3901,
+     "afterHit": 8,
+     "stillSha256": "5a7af05f92a8f74d1995afd373697923f64230eb0b27a3de224cb0dedb24d0dd",
+     "nearWhitePx": 31,
+     "palePx": 905,
+     "bandRunPx": 3,
+     "differsFromBeforePx": 61213
+    },
+    {
+     "step": 3908,
+     "afterHit": 15,
+     "stillSha256": "6155b8c6b0073747a7828431981c2b05f4b861729287eaab41272a5dd0c8a117",
+     "nearWhitePx": 105,
+     "palePx": 349,
+     "bandRunPx": 2,
+     "differsFromBeforePx": 61214
+    },
+    {
+     "step": 3916,
+     "afterHit": 23,
+     "stillSha256": "a5d2e7173ff351ad044b54943375b1c5c0d1ad16e96793eb31f87f4ea792033f",
+     "nearWhitePx": 18,
+     "palePx": 189,
+     "bandRunPx": 2,
+     "differsFromBeforePx": 61214
+    },
+    {
+     "step": 3922,
+     "afterHit": 29,
+     "stillSha256": "e8e99b3550eb01fc58a586deec0d99d5200e4f2b949a5e36179f80a8384c89e8",
+     "nearWhitePx": 697,
+     "palePx": 0,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 61212
+    },
+    {
+     "step": 3923,
+     "afterHit": 30,
+     "stillSha256": "9e33ac5f0ca32a8fdef33ea5c3e3be9d95bbd7e5bcb0f1be95f83874cd7fec03",
+     "nearWhitePx": 519,
+     "palePx": 0,
+     "bandRunPx": 1,
+     "differsFromBeforePx": 61211
+    }
+   ],
+   "sheet": "assets-src/rider/proof/Dusk Knight - Knight at a hit and in the half second after it, upright phone, the game's own stills on main f66c178e - 3276x1642.jpg",
+   "wholeStills": [
+    "assets-src/rider/proof/Dusk Knight - Knight at a hit, the flash, upright phone, the game's own still of step 3894 on main f66c178e - 1179x2556.jpg",
+    "assets-src/rider/proof/Dusk Knight - Knight at a hit, the hurt outline 3 ticks after, upright phone, the game's own still of step 3896 on main f66c178e - 1179x2556.jpg"
+   ]
+  }
+ }
+}

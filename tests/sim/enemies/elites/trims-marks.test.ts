@@ -12,7 +12,7 @@ import { cardsOfElite, eliteClass, eliteNumber, elites } from '../../../../src/s
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { restSite } from '../../../../src/sim/enemies/landrule';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
-import { half, makeEliteBed, NEVER, polar, runOut, start } from './bed';
+import { half, loopBound, makeEliteBed, NEVER, polar, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
 
 type N = (key: string) => number;
@@ -827,7 +827,9 @@ describe('Ashen Finality: the veteran trim of X-Cleave Finish, Dread Champion (E
     bed.e.gone = true;
     const lit: number[] = [];
     let off = false;
+    const turn = loopBound(bed, 'the ring spent');
     while (bed.state.hazards.includes(ring) && ring.phase !== 'spent') {
+      turn();
       const hurt = bed.data.number('rider_hurt_radius_L');
       if (ring.phase === 'live' && shapeTouchesRider(ring.shape, inside, inside, hurt)) lit.push(bed.state.clock.tick);
       if (ring.phase === 'live' && shapeTouchesRider(ring.shape, beside, beside, hurt)) off = true;

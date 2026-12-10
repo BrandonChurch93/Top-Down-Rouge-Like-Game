@@ -5,6 +5,7 @@ import type { RunStart, SimEvent } from '../sim/contract/index';
 import { cutsOf, isCut } from './cuts';
 import { endsOf } from './ends';
 import { isLoop } from './loops';
+import { lowOf } from './low';
 import { CUES_OF_TODAY, CUE_IDS, cuesOf } from './pairing';
 import { newMemory, signalsOf, signalsOfStart } from './signals';
 import type { SoundMemory } from './signals';
@@ -30,6 +31,8 @@ export interface Moves {
   cut: string[];
   /** The cues that fire, each once: a loop among them is asked for, and held if it sounds already. */
   fire: string[];
+  /** Those of `fire` that play at the rate of an elite form's move (src/sound/elite.ts), each once. */
+  low: string[];
 }
 
 /**
@@ -46,7 +49,8 @@ export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string
   // and starts a new one (the cut is taken first: SoundEngine.hear).
   const cut: string[] = [];
   for (const signal of signals) for (const cue of cutsOf(signal)) if (!cut.includes(cue)) cut.push(cue);
-  return { end, cut, fire };
+  const low = lowOf(signals).filter((cue) => fire.includes(cue));
+  return { end, cut, fire, low };
 }
 
 /** Counts the cues of one run, event by event, and knows which loops sound. */
@@ -58,6 +62,7 @@ export class SoundCounter {
   /** For each cue a moment can cut short: how many of its firings no cut has answered yet. */
   private readonly open: Record<string, number> = {};
   private readonly shorts: Record<string, number> = {};
+  private readonly lows: Record<string, number> = {};
 
   /** `supplied`: the tracks of their own that have a file (src/sound/tracks.ts); none today. */
   constructor(private readonly start: RunStart, private readonly supplied: ReadonlySet<string> = TRACKS_SUPPLIED) {
@@ -84,6 +89,7 @@ export class SoundCounter {
       if (isLoop(cue)) this.held.add(cue);
       if (isCut(cue)) this.open[cue] = (this.open[cue] ?? 0) + 1;
     }
+    for (const cue of moves.low) this.lows[cue] = (this.lows[cue] ?? 0) + 1;
     return moves;
   }
 
@@ -135,6 +141,11 @@ export class SoundCounter {
   /** How often each cue fired, by cue id; a cue that never fired is absent. */
   counts(): Record<string, number> {
     return { ...this.tally };
+  }
+
+  /** How often each cue fired at the rate of an elite form's move, by cue id: a part of counts(), not beside it. */
+  lowered(): Record<string, number> {
+    return { ...this.lows };
   }
 }
 

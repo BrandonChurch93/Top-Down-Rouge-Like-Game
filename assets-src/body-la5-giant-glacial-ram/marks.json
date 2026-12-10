@@ -1,0 +1,391 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la5-giant-glacial-ram/keys/move-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/move-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/move-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/move-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/move-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/move-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/move-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/move-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/move-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_move.png",
+   "sha256": "e5079147edd86a42698b9f167dae62e777e2f936c68a8c717245818c6526d044"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/entry-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/entry-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/entry-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/entry-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/entry-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/entry-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/entry-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/entry-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/entry-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_entry.png",
+   "sha256": "5510b0ec747c0de20a3f9115c7ed275bd2d725b6d433dbe0984594e23c3047f1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/rest-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/rest-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/rest-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/rest-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/rest-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/rest-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_rest.png",
+   "sha256": "1bf16a254ed9eaf7974dcbac385cb5e71e9070050aaff8a3c9dbcb1d00d83e08"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/open-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/open-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/open-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/open-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/open-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/open-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_opening.png",
+   "sha256": "31d8cfaadd41db43627864bc0d3a105c0c849ace7199b31b64e88326dc46bcab"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/flinch-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/flinch-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_flinch.png",
+   "sha256": "be44f4064139828251a1f7ae1558794f2b42c60869162397c36094b1f538b220"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramtell.png",
+   "sha256": "10166e698ea16096dd9e5ca5e312e6461c32db5cd01b6bd58963e812690acb22"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_ramstrike.png",
+   "sha256": "6eb53fa656fdad376b20998722a3e123b5c75db59294f97b2ce9817241b5b8bd"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-tell-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-tell-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertella.png",
+   "sha256": "3ac5a6f323038ecb4bc5a7d11ce365c6a5f14b78e73cef2a9515164aa10d25b5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-tell-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-tell-4.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-tell-4.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-tell-4.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakertellb.png",
+   "sha256": "11b22cbd7ca4f25d21ef7a2d1501490d2bffc6590226f1fc8b9d9c4b9610dad5"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-strike-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-strike-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerstrike.png",
+   "sha256": "dde54a27cbb6e01e63cc157b8e4a1f1dbaf43aae8104a882576792b1f8c89f6d"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/breaker-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/breaker-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_breakerrecovery.png",
+   "sha256": "510510f8f4c453d80f33e0987a719c304c803c9531832b8dc6b38832ad3ce12f"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/death-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/death-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/death-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/death-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/death-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/death-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/death-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/death-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/death-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t1_death.png",
+   "sha256": "00717be14dfc5c5396933418597096358df7b6a9cf75f17945727b71d66054d8"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-recovery-1.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-recovery-2.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/keys/ram-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/edge/ram-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  },
+  "assets-src/body-la5-giant-glacial-ram/flash/ram-recovery-3.png": {
+   "original": "assets-src/body-la5-giant-glacial-ram/original/t2_ramrecovery.png",
+   "sha256": "354b46b710d7a2d2c1b822fece0ff8ff57fa7f527c16c25305c5379ea93bfac1"
+  }
+ }
+}

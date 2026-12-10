@@ -2,7 +2,7 @@
 // or, for the few that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
 // plan-lines.mjs). The fight's own times are the rules' own reading (src/sim/boss/kit.ts), so the picture and
 // the rules cannot part. Nothing is typed.
-import { catalogue, planTable, rosters, settingNumber, settings } from '../../../data/index';
+import { catalogue, planTable, rosters, settingNumber, settingWord, settings } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { kitOf } from '../../../sim/boss/kit';
@@ -32,6 +32,23 @@ export function dataOrLineNumber(name: LineName): number {
     return s.value;
   }
   return bigLineNumber(name);
+}
+
+let pulse: number | null = null;
+/**
+ * The colour of the pulse a big body shows at a hit, as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md,
+ * rule 1: "The pulse a foe's body shows at a hit is drawn in `HitFlash_rgb`"): the data's setting, read by its name
+ * and typed nowhere in this folder (tests/world/bodies/big/pulse.test.ts). One reader for every painter of the
+ * folder that lays the whole shape; the tint under Flashing reduced is the bodies' plan's (../plan.ts,
+ * reducedHitTint), which these painters lay as it is handed. Read once.
+ */
+export function hitPulseRgb(): number {
+  if (pulse === null) {
+    const word = settingWord('HitFlash_rgb');
+    if (!/^#[0-9a-f]{6}$/i.test(word)) throw new Error(`setting HitFlash_rgb is no colour in src/data/settings.json: ${word}`);
+    pulse = parseInt(word.slice(1), 16);
+  }
+  return pulse;
 }
 
 export type PartName = keyof typeof keysJson.parts;
@@ -204,6 +221,15 @@ export function bossMovePoseRate(): number {
  */
 export function bossChargePoseRate(): number {
   return regularClipTable().movePoseRate.Sprint;
+}
+
+/**
+ * Poses a second of a boss that rides at Run (the Runner: game-plan/boss-cards/LA1-borderland-keep.md l.158, "a
+ * boar at Run with Sprint bursts"). PICK (no line gives a boss's run a rate of its own): the regular's rate at
+ * the gait Run, as the walk's and the charge's above; in a burst the Sprint's (bossChargePoseRate).
+ */
+export function bossRunPoseRate(): number {
+  return regularClipTable().movePoseRate.Run;
 }
 
 /**

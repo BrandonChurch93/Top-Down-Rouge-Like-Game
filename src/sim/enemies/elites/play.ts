@@ -9,10 +9,10 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
-import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
+import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
 import { ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
@@ -53,7 +53,11 @@ export interface EliteBag {
   guard: GuardPose;
   /** What was left of each cooldown when the body left (ENEMIES-bosses.md l.71). */
   left: number[];
-  /** The bodies the last rally linked, the tick their links end, and the tick of its one refresh (-1: none waits). */
+  /**
+   * The bodies the last rally linked, the tick it first laid their links to, and the tick of its one refresh
+   * (-1: none waits). No rule reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
+   * it is the record of the end as it was first laid, kept so that the bag's shape stands.
+   */
   rallied: number[];
   rallyUntil: number;
   refreshAt: number;
@@ -74,8 +78,12 @@ export interface EliteBag {
 /** `of`: the hazard whose site it is, when the site's rest may end with that hazard (a ridge that crumbles). */
 interface Site { x: number; y: number; r: number; until: number; of?: number }
 
-/** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null }
+/**
+ * `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none.
+ * `card`: the card of the body that planted it, by its place among the body's cards. `hz`: the hazard that is
+ * the zone on the ground (`groundZone`), -1 while the ring of its tell still stands.
+ */
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null; card: number; hz: number }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -142,14 +150,18 @@ function lockOn(state: State, e: Enemy): Lock {
   const dx = r.pos.x - e.pos.x;
   const dy = r.pos.y - e.pos.y;
   const d = hypot(dx, dy);
-  // PICK (ENEMIES-elites.md l.218 "falls back to the rider's last facing bearing"): the rider's facing is left
-  // or right, so the fallback is the ground's x that way.
+  // "If rider speed is zero, falls back to the rider's last facing bearing" (ENEMIES-elites.md l.218): the
+  // plan's facing is "the last direction ridden; he keeps it while standing still" (GAME-PLAN-systems.md
+  // l.92), which the state tells as `rider.dir`, of length 1 (addendum 036, rules 1 and 6). `rider.facing` is
+  // the side his picture shows and is not read. The side the option tells (`rider.faceTold`) is not read
+  // either: it "sets the facing for forward weapons only" (l.93; the lead's yes of Dec 5, 2026, 11:20 PM MT:
+  // "rider.dir alone, the way he last rode, and not the told side").
   const speed = hypot(r.vel.x, r.vel.y);
   return {
     ox: e.pos.x, oy: e.pos.y,
     ux: d > 0 ? dx / d : k.fx, uy: d > 0 ? dy / d : k.fy,
     ax: r.pos.x, ay: r.pos.y,
-    vx: speed > 0 ? r.vel.x / speed : r.facing, vy: speed > 0 ? r.vel.y / speed : 0,
+    vx: speed > 0 ? r.vel.x / speed : r.dir.x, vy: speed > 0 ? r.vel.y / speed : r.dir.y,
   };
 }
 
@@ -229,6 +241,11 @@ function lookAt(state: State, host: Host, e: Enemy, bag: EliteBag, fresh: number
     // it (`eligibleNear` above: the Snarl's Briarling).
     regulars: (r, who) => eligibleNear(state, host, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,
+    // The frame's word of the births (../frame.ts, Host.births): the child by its shown name in the body's land.
+    bear: (child, sites) => {
+      const body = bodyOf(e.body);
+      return host.births && body ? host.births(e, idOf(child, body.land), sites) : [...sites];
+    },
     lock: () => lockOn(state, e),
   };
 }
@@ -376,16 +393,30 @@ function stoppedKey(cast: number, group: number): string {
  * its card's Tell gives the footprint:
  *  - a shot: 'boltLine' ("Bolt lines", l.141, l.284, l.339, l.405, l.484; the Jarl's "frost-ray lanes" of
  *    l.309 fly as shots and are ruled with the six, BUILD-28, 2d);
- *  - a rush: 'lane' ("Charge lane", l.109, l.175, l.241, l.373, l.440, l.508);
- *  - a lash: 'lane' ("Charge lane FX6-2 ... anchored at his boots", l.86; "a second 3.20 L by 0.55 L lane",
- *    l.92): the chain's head is the hurt shape that runs down a lane printed on the ground, as a rush's box;
+ *  - a rush: 'lane' ("Charge lane", l.175, l.241, l.373, l.508), or 'chevrons' where the line that gives the
+ *    card its lane gives it a code of the plan's way A (`Mark.chevrons` of ./cards.ts: l.109, the Alpha's
+ *    three lunges; l.115, his veteran's fourth; l.440, the Huntsman's long lane), by the lead's order of
+ *    Dec 6, 2026, 3:04 AM MT: "where the plan's line gives the card FX6-2 it prints 'chevrons' as the
+ *    Houndmaster's lash does". The shape, the tick and the hurt are the lane's as before;
+ *  - a lash: 'chevrons' ("Charge lane FX6-2 ... anchored at his boots; travelling chevrons race down the
+ *    narrow lane", l.86): the chain's head is the hurt shape that runs down a lane printed on the ground, as
+ *    a rush's box, and the lane says the way it is told, the plan's way A (ENEMIES-behaviours.md l.48), by
+ *    the contract's word of T50 (types.ts, DANGER_MARK_KINDS: "Its maker writes it in place of 'lane', on
+ *    the lanes the plan gives way A alone ... the elite's Charge lane of ENEMIES-elites.md l.86"; the lead's
+ *    row of Dec 5, 2026, 8:05 PM MT). The shape and the tick are a lane's as before; only the word differs.
+ *    PICK (l.92, the veteran's Cross-Snap: "he locks a second 3.20 L by 0.55 L lane angled 30 degrees toward
+ *    the rider's side on a fresh 0.78 s tell"; the line names the lane and not its way): the second lane is
+ *    the same chain down the same lane of the same card, so it prints the same word. To undo: ask here
+ *    whether the mark is the trim's and hand it 'lane';
  *  - a strip: 'fissure' ("Fissure strip", l.252; "four perpendicular crimson Fissure-style arms", l.519).
  * The shape printed is the mark as it was laid (a lane or a strip as far as its wall, a shot's line as far
  * as its disk flies); the tick is the one its tell began on.
  */
-function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+function printedOf(m: Pick<Mark, 'form' | 'chevrons'>, motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+  const form = m.form;
   if (form === 'shot') return motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null;
-  if (form === 'rush' || form === 'lash') return 'lane';
+  if (form === 'lash') return 'chevrons';
+  if (form === 'rush') return m.chevrons === true ? 'chevrons' : 'lane';
   if (form === 'strip') return 'fissure';
   return null;
 }
@@ -448,9 +479,9 @@ function clamped(state: State, ctx: Ctx, clear: Clear, lock: Lock): number[] | n
 }
 
 /**
- * True for a shape that is long: a lane, a strip or a shot's line. Today the STAND-IN's capsule (./cards.ts
- * `lane`) or a shot's flight; the contract's box the day a lane is laid as one (BUILD-36; the lead's order of
- * Dec 3, 2026, 5:27 PM MT, point 2: a line that knows a lane by its kind takes a box).
+ * True for a shape that is long: a lane, a lash or a strip, the contract's box (./cards.ts `lane`; BUILD-36;
+ * row O785), or a shot's flight, a capsule (the lead's order of Dec 3, 2026, 5:27 PM MT, point 2: a line that
+ * knows a lane by its kind takes a box).
  */
 function long(s: AnyShape): boolean {
   return s.kind === 'capsule' || s.kind === 'box';
@@ -467,7 +498,7 @@ function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   if (sweep.k === 'sweep' && sweep.clip === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, false), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
-    // The card's rectangle is printed as far as the lane is open, as the stand-in is told.
+    // The card's rectangle is printed as far as the lane is open, as it is told.
     if (laid.line) laid.line = { ...laid.line, len: sweep.open };
   }
   // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
@@ -506,24 +537,60 @@ function askedOf(state: State, act: Act, lock: Lock, tick: number, late = false)
   return out;
 }
 
+/** The mark is not laid on this tick whatever else holds: a mark of the group it waits on has landed (`lay` below says each line). */
+function spentBefore(bag: EliteBag, m: Mark, cast: number): boolean {
+  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return true;
+  return m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`);
+}
+
+/**
+ * THE TELLS THAT BEGIN LATER IN A CARD (the mapper's row O925, the second stage; ENEMIES-behaviours.md l.37: "A
+ * tell starts only when the full hurt shape is readable ... Attack attempts ... obscured by UI ... do not enter
+ * wind-up", and it names no first tell). A mark that is due now with a tell of its own begins a tell on this
+ * tick: the Sun-Priestess's split ("the orb pauses 0.76 s projecting its two locked perpendicular 2.20 L Bolt
+ * lines", ENEMIES-elites.md l.286), the Jarl's splinters ("0.78 s tell", l.309), a veteran's Cinder Burst ("a
+ * separately warned ... Landing ring (0.80 s tell", l.411), a veteran Countess's inward ring. The casts of the
+ * marks due whose tell the window does not show whole (`shown`), each shape as it would lie laid now.
+ * The card's first asking read these shapes too, where their place was known (`askedOf`), in the window as it
+ * stood on the card's first tick; the window goes with the rider, so the tell is asked again when it begins.
+ * PICK (l.37 says what does not begin and not what becomes of the rest; each card says what its tell does when
+ * its own check fails: "if Stage 2 re-probe fails, the orb fades harmlessly", l.286; "if route check fails, the
+ * shockwave finishes cleanly without splinters", l.309): a tell the window hides is as one its own check
+ * refused: none of its marks is laid, the card goes on to its end, and nothing of it waits for the window. The
+ * marks of one cast that are due on one tick are one tell ("its two locked ... lines", "locks 3 narrow ...
+ * lines"): all of them or none. To undo: the line of `hid` in `tend`.
+ */
+function hiddenLate(state: State, ctx: Ctx, bag: EliteBag, cards: Card[], due: readonly EliteBag['later'][number][]): number[] {
+  const hid: number[] = [];
+  for (const l of due) {
+    const m = cards[l.card]!.acts[l.act]!.marks[l.mark]!;
+    if (m.cls === null || m.tell <= 0 || hid.includes(l.cast) || spentBefore(bag, m, l.cast)) continue;
+    if (!paintedOf(state, m, l.lock).every((shape) => shown(state, ctx, shape))) hid.push(l.cast);
+  }
+  return hid;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
   // termination with NO Stage 2 split" (l.286).
-  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
   // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
   // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
-  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
+  if (spentBefore(bag, m, cast)) return;
   const tick = state.clock.tick;
   const laid = shaped(state, m, lock);
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
-  const printed = m.cls !== null && long(laid.shape) ? printedOf(m.form, sweep) : null;
+  const printed = m.cls !== null && long(laid.shape) ? printedOf(m, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
   // own hurts for the whole strike; a `once` hazard lands one hit in it.
-  const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt;
+  // The lead's ruling of Dec 5, 2026, 6:15 AM MT ("for a cast of the kind aura the rules hand the mark a live
+  // length of the cards Strike ..., so the locked ring stands through the strike"): a neutral mark whose card
+  // gives it a live time (./cards.ts: an aura's, its card's Strike) lies live for it and still never hurts
+  // (its effect is 'none'); one with none ends with its tell, as before.
+  const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt + m.live;
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
@@ -543,9 +610,14 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
     // BUILD-36, by the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: a lane, a lash and a strip print their
     // card's rectangle as the contract's box (./cards.ts `rect`), as far as the lane is open on this tick; the
-    // shape that is told, asked its way out and hurts is the STAND-IN inside it (./cards.ts `lane`). A shot
-    // has no lane: it prints the ground its disk sweeps, the shape of its tell.
+    // shape that is told, asked its way out and hurts is that same box (./cards.ts `lane`; row O785: the
+    // stand-in has ended). A shot has no lane: it prints the ground its disk sweeps, the shape of its tell.
     ...(printed ? { mark: { kind: printed, shape: laid.line ? rect(laid.line) : { ...laid.shape }, from: tick } } : {}),
+    // R71 (../../contract/types.ts, NEUTRAL_MARK_KINDS: "a neutral kind stands only on a hazard that has an
+    // effect"; "the maker of a hazard with an effect writes `mark` with one of these words and the shape that
+    // is drawn"): a mark that never hurts whose card names its look (./cards.ts `Mark.neutral`) prints that
+    // word with its own shape, from the tick its tell began. One with no word is laid as before, with no mark.
+    ...(m.cls === null && m.neutral ? { mark: { kind: m.neutral, shape: { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
@@ -570,14 +642,14 @@ function headAt(m: Extract<Motion, { k: 'sweep' }>, at: number, n: number): numb
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
+function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): AnyShape | null {
   if (m.k === 'body') {
     if (e === null || host === null) return null;
     // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
     // its back edge is at the body's centre and it reaches its depth ahead, swept from where it was on the tick
     // before. "Clipped inside lane" (l.111, l.442; for the four rushes that do not say it, the lead's pick of
-    // Dec 3, 2026, 6:22 AM MT): nothing past the lane's end and nothing behind its origin, the round ends set
-    // in as every lane of this folder (./cards.ts `lane`); and no further than the way is clear, so a solid
+    // Dec 3, 2026, 6:22 AM MT): nothing past the lane's end and nothing behind its origin, square at both as
+    // every lane of this folder (./cards.ts `lane`); and no further than the way is clear, so a solid
     // ahead ("halt that lunge without extra wall damage") shields what is past it.
     const was = (e.prev.x - m.ox) * m.ux + (e.prev.y - m.oy) * m.uy;
     const gone = (e.pos.x - m.ox) * m.ux + (e.pos.y - m.oy) * m.uy;
@@ -631,11 +703,15 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
     // "Re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly without splinters"
     // (l.309): the marks that ask for themselves are asked together, once, on the tick they would be laid.
     const asks = due.find((l) => cards[l.card]!.acts[l.act]!.marks[l.mark]!.asks === true);
-    const shut = asks !== undefined && !hasRoom(host, e, askedOf(state, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
+    // A tell that begins now, later in its card, begins whole in the window or not at all (`lateShown`): asked
+    // before the way out, so that a tell the window hides asks the frame nothing.
+    const hid = hiddenLate(state, ctx, bag, cards, due);
+    const shut = asks !== undefined && !hid.includes(asks.cast) && !hasRoom(host, e, askedOf(state, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
     for (const l of due) {
       const card = cards[l.card]!;
       const m = card.acts[l.act]!.marks[l.mark]!;
       if (shut && m.asks === true) continue;
+      if (m.tell > 0 && hid.includes(l.cast)) continue;
       lay(state, ctx, e, host, bag, card, m, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
@@ -699,9 +775,18 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   bag.spots = [];
   if (card.summon && at === 0) {
     const s = card.summon;
-    bag.spots = births(s, lookAt(state, host, e, bag, -1), lock);
+    // "The promise is of the birth: the count told is the count born (told places count as taken from the
+    // tell on)" (the manager's BUILD-53, point 10 b): the sites are promised by the frame on this tick
+    // (../frame.ts, Host.promise), and the circles are laid on its answer.
+    const sites = births(s, lookAt(state, host, e, bag, -1), lock);
+    const body = bodyOf(e.body);
+    bag.spots = host.promise && body ? host.promise(e, idOf(s.child, body.land), sites) : sites;
+    // Each circle is the contract's neutral 'spot' (R71, "a neutral broken circle where a body will stand";
+    // ENEMIES-behaviours.md l.378, "neutral broken circles"; ENEMIES-elites.md l.21, "marking only the exact
+    // count of circles that will actually spawn"; the lead's ruling of Dec 5, 2026, 5:55 AM MT, "The summons'
+    // circles carry the contract's 'spot'"): `lay` prints the word with the circle's own shape.
     for (const p of bag.spots) {
-      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
+      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, neutral: 'spot', make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
   }
   // An act that lays nothing on its first tick still tells.
@@ -749,6 +834,9 @@ function plant(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, prop: Prop, lock
   part.hp = part.maxHp;
   part.hurtRadius = prop.hurtR;
   part.radius = prop.bodyR;
+  // The module makes a part with its holder's class word (the holder's body); the staff's is its own
+  // ("`Light` health class", l.540), as its health and its circles are.
+  part.hpClass = prop.cls;
   bag.part = { id: part.id, hp: part.maxHp };
 }
 
@@ -798,7 +886,7 @@ function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   k.hz = -1;
   snap(state, ctx, e, bag);
   host.unlink(e);
-  forget(bag);
+  forget(state, bag);
   unplant(state, host, bag);
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'staffBroken' });
   bag.st = 'recover';
@@ -817,13 +905,32 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     let called = false;
     if (body) {
       const child = idOf(card.summon.child, body.land);
+      // "Summoned adds called by an elite follow `ENEMIES-behaviours.md` Raise rules (Fodder, Walk, 0.60 s
+      // `ChildGrace`, zero experience, zero gold, zero chest" (ENEMIES-elites.md l.21; the Houndmaster's card
+      // keeps both, l.77): the module holds a summon's grace and its no pay by the key the Summoner's own hand
+      // sets on the bodies it adds (`ai.summon`: who called it and the tick its grace ends; ../summoner.ts,
+      // `bear`), and reads that key at a kill (paysNothing), at a touch (mayTouch) and in a Freeze (holdSummon).
+      // PICK (l.21 names the rule and no line names who holds it; D's yes of Dec 6, 2026, 11:49 AM MT, "the key
+      // written exactly as summoner.ts `bear` writes it"): the hand sets that key on each child it bears, with
+      // the card's own grace, takes its touch for the birth's tick as `bear` does, and holds the child's own
+      // cards back to the grace's end ("use touch and Hook only after 0.60 s grace on appearance",
+      // ENEMIES-behaviours.md l.369). To undo: the lines of `born` below but the two that were there.
+      const graceUntil = tick + ctx.ticks(eliteNumber(card.heading, 'childGrace_s'));
       for (const p of bag.spots) {
-        const born = host.spawnChild(child, p, e);
+        // The class its card's Strike line names (./cards.ts, Summon.childClass; l.21 "Fodder", l.77 "Fodder
+        // Gargoyle Hounds"); with none named, the roster's (../frame.ts, Host.spawnChild: `hpClass`).
+        const born = host.spawnChild(child, p, e, undefined, card.summon.childClass ?? undefined);
         if (born) {
           bag.adds.push(born.id);
           called = true;
+          born.ai['summon'] = { by: e.id, graceUntil };
+          born.contact = false;
+          const cds = keysOf(born).cds;
+          if (Array.isArray(cds)) for (const [at, until] of cds.entries()) cds[at] = Math.max(until, graceUntil);
         }
       }
+      // The births are over: what is left of the promise is given back (Host.promise, "a new one replaces it").
+      host.promise?.(e, child, []);
     }
     bag.spots = [];
     // CONTRACT 3, V2: "elite summon: adds arrive on neutral circles" (SOUND.md l.504), once a call that bore a body.
@@ -843,8 +950,48 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     // on the strike's first tick, for the card's duration.
     // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
     const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand, names: card.rally.who.names ? [...card.rally.who.names] : null } : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand, names: card.rally.who.names ? [...card.rally.who.names] : null, card: bag.card, hz: -1 } : null;
   }
+}
+
+/**
+ * The planted zone on the ground (ENEMIES-elites.md l.275: "anchoring a fixed ground aura zone (radius 3.20 L)
+ * for `SolarStandardDuration` 5.00 s", "the bone-gold sun-ring settles on the floor under all danger marks";
+ * l.277 "bone-gold floor ring overlay"; l.278 "the 3.20 L gold circle"; the lead's ruling of Dec 5, 2026,
+ * 7:54 AM MT: "a neutral aura hazard for the zones time, hurting nobody"). The ring of the tell stands through
+ * the Strike (`lay`); on the tick it is off the ground the zone itself is laid as one hazard of its own: the
+ * zone's circle where the staff stands, live to the zone's last tick, effect 'none', the contract's neutral
+ * word 'aura' (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is drawn. So on
+ * no tick two rings of the card lie, and on every tick of the zone one does.
+ * It is no mark of a cast (`bag.hz` holds none of it): a freeze of the body does not hold it, as it does not
+ * hold the zone (`tendZone`). It ends with the zone, and so with its body (l.275: "immediately when
+ * Sun-Priestess dies"): it carries no `own.stays`, the module spends it with a body that leaves, and `unzone`
+ * spends it wherever this hand ends the zone. It gates nothing: `canHurt` reads marks that hurt, `siteFree`
+ * what stays, the ridge's own read skips what has the effect 'none' (`seedRidge`).
+ */
+function groundZone(state: State, ctx: Ctx, e: Enemy, z: Zone): void {
+  if (z.hz >= 0) return;
+  const card = cardsFor(state, ctx, e)[z.card];
+  if (!card) return;
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark?.kind === 'aura')) return;
+  const tick = state.clock.tick;
+  const h = addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'live', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r },
+    liveAt: tick, endAt: z.until, once: false, raw: 0, effect: 'none', tellAt: tick,
+    mark: { kind: 'aura', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
+    own: { elite: true, form: 'zone', harm: false, g: 0, flock: 0, m: { k: 'stand' }, body: e.body },
+  });
+  z.hz = h.id;
+}
+
+/** The zone is over: its hazard is off the ground with it. */
+function unzone(state: State, bag: EliteBag): void {
+  const z = bag.zone;
+  if (z && z.hz >= 0) {
+    const h = hazardOf(state, z.hz);
+    if (h) h.phase = 'spent';
+  }
+  bag.zone = null;
 }
 
 /**
@@ -858,9 +1005,10 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
   const z = bag.zone;
   if (!z) return;
   if (state.clock.tick >= z.until) {
-    bag.zone = null;
+    unzone(state, bag);
     return;
   }
+  groundZone(state, ctx, e, z);
   const held = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,
   // those alone (Host.unlink with targets, ../frame.ts); a body that comes back in is a body that comes in.
@@ -881,15 +1029,33 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
 /**
  * "At 1.50 s after S1, one harmless bone chime pulse refreshes the next-Graze boost on each living linked statue
  * that spent it (no new links, no stacking, per `Marching Rally`)" (l.554): the bodies this rally linked that
- * live and are linked still are linked again to the same tick, as the War Banner's hand refreshes its own.
+ * live and are linked still are linked again, each to the end its own link has, as the War Banner's hand
+ * refreshes its own.
  */
 function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): void {
   if (bag.refreshAt < 0 || state.clock.tick < bag.refreshAt) return;
   bag.refreshAt = -1;
-  if (state.clock.tick >= bag.rallyUntil) return;
-  const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
+  // Each link keeps its own end (LR80, LEAD-RULINGS.md l.106: "every clock of a body stands while THAT body is
+  // held"; the enemies' builder's finding of Dec 5, 2026, 6:28 AM MT): a link's end is a clock of the LINKED
+  // body, which the module moves when that body is held; the pulse is the caster's, which `hold` moves. So a
+  // pulse that comes after the end the caster first laid (`bag.rallyUntil`) is not dropped: it passes over
+  // whatever link lives still, and it lays "no new links" (l.554): each one again to the end it has. The end
+  // is the module's record of the link (`ai.rallyUntil`, what Host.link writes and `linked` of ../hand.ts
+  // reads); a body with none, or one that is over, is no living link of this rally. Links of one end go in
+  // one call, in the order of their ends.
+  const tick = state.clock.tick;
+  const endOf = (o: Enemy): number => {
+    const until = o.ai['rallyUntil'];
+    return typeof until === 'number' ? until : tick;
+  };
+  const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o) && tick < endOf(o));
   if (live.length === 0) return;
-  host.link(e, live, bag.rallyUntil, false);
+  for (const until of [...new Set(live.map(endOf))].sort((a, b) => a - b)) host.link(e, live.filter((o) => endOf(o) === until), until, false);
+  // The contract's Enemy.rallyRefreshedAt (R130; types.ts: "the tick on which a rally's refresh last passed over
+  // this linked body ... Written by the body's owner alone ..., on the tick of the refresh"; the lead's order of
+  // Dec 4, 2026, 11:03 PM MT; the enemies' builder's line of Dec 5, 1:25 AM MT): on EVERY living link of this
+  // rally, its boost used or not. Host.unlink takes it off beside rallyUntil (../index.ts): no line here.
+  for (const o of live) o.rallyRefreshedAt = state.clock.tick;
   // CONTRACT 3, V2: 'cadence', "once a cast, on the tick of its refresh pulse (l.554)" (events.ts, ENEMY_BEATS;
   // SOUND.md l.577: "every 1.50 s while the rally holds"): sent when the pulse finds a link to refresh.
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'cadence' });
@@ -913,10 +1079,10 @@ function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly En
 }
 
 /** The links this body laid are ended: none is left to refresh. */
-function forget(bag: EliteBag): void {
+function forget(state: State, bag: EliteBag): void {
   bag.rallied = [];
   bag.refreshAt = -1;
-  bag.zone = null;
+  unzone(state, bag);
 }
 
 /**
@@ -1005,16 +1171,60 @@ function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number
  * contract lacks it. To undo: the line of `top`.
  * PICK (l.37 and the ruling name no margin past the paint): the painted outline itself: a painted fan that
  * touches the edge from inside begins.
+ * THE HUD'S PARTS OVER THE FIELD (the mapper's row O925; the manager's BUILD-44, 2 and 3; R82): "obscured by
+ * UI" is also a part of the HUD that lies over the field under the strip (the rows of slots). The contract
+ * hands them on the ground now (`hudOverGround`: every member is taken and no name read, as the module's own
+ * guard of a body reads them, ../index.ts `underHud`), and no painted shape of the act lies under one.
+ * PICK (l.37 gives "obscured" no measure, and the parts are rectangles): the box round the painted shape
+ * against each rectangle, a box that only touches one being clear, as the module's guard reads a body's box.
+ * The box is never less than the shape: where a corner of the box lies under a part and the shape's own
+ * outline does not, the card waits though nothing of it is hidden. To undo: the loop over `parts`.
  */
 function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boolean {
   if (!card.whole) return true;
+  // The marks `askedOf` asks the rider's way out for on the act's first tick, each by what it puts on the ground.
+  for (const m of act.marks) {
+    if (m.cls === null || m.ends > 0 || m.asks === true) continue;
+    if (!paintedOf(state, m, lock).every((shape) => shown(state, ctx, shape))) return false;
+  }
+  return true;
+}
+
+/**
+ * What a mark puts on the ground to be read, were it laid on this tick: the shape it is told with, and with it
+ * the footprint it prints where it prints one of its own (`printedOf`; `lay` writes it as Hazard.mark.shape).
+ * A rush, a lash and a strip print "their card's rectangle as the contract's box" (BUILD-36; the lead's order
+ * of Dec 3, 2026, 5:27 PM MT, point 1), square at its ends, and the shape that is told and hurts is that
+ * same box (./cards.ts `lane`; row O785: the stand-in, round at its ends, has ended). The card's shape is the
+ * rectangle ("Charge lane", "Fissure strip": ENEMIES-elites.md l.86, l.109, l.252), so "the full hurt shape"
+ * of ENEMIES-behaviours.md l.37 is read by it: a lane whose corner alone lies under the strip is not whole to
+ * be read (the mapper's row O925: the second measure found one such start, a Glamour Spear-Vault). The two
+ * are handed on side by side all the same, so that a print that one day differs from its tell is read too.
+ * A shot prints the ground its disk sweeps, which is the shape it is told with: one shape.
+ */
+function paintedOf(state: State, m: Mark, lock: Lock): HazardShape[] {
+  const laid = shaped(state, m, lock);
+  return printedOf(m, laid.motion) !== null && laid.line ? [laid.shape, rect(laid.line)] : [laid.shape];
+}
+
+/**
+ * One shape that hurts, as it is painted, is whole in what the window shows on this tick: inside the rectangle
+ * shown, below the top strip, under no part of the HUD (`inFull` above says each line and its PICKS).
+ * It is asked of every tell this hand begins, the first of a card and each that begins later in it (the
+ * mapper's row O925, the second stage; BUILD-44, 3 "then the rest card by card"; ENEMIES-behaviours.md l.37
+ * names no first tell: "A tell starts only when the full hurt shape is readable"): `lateShown` for a mark laid
+ * with a tell of its own while its card is under way, `layPools` for a Troll's pool, the chain for the finish a
+ * rush links into, `died` for the ring of a felled veteran.
+ */
+function shown(state: State, ctx: Ctx, shape: HazardShape): boolean {
   const v = state.view;
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
-  for (const asked of askedOf(state, act, lock, state.clock.tick)) {
-    // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
-    const b = boxRound(wholeOf(asked.shape));
-    if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
+  // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
+  const b = boxRound(wholeOf(shape));
+  if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
+  for (const p of hudOverGround(state)) {
+    if (b.x1 + paint > p.x && b.x0 - paint < p.x + p.w && b.y1 + paint > p.y && b.y0 - paint < p.y + p.h) return false;
   }
   return true;
 }
@@ -1105,15 +1315,31 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   for (const p of order) {
     if (poolsInPlay(state, pool) >= cap || laid === most) return;
     if (!siteFree(state, ctx, bag, p, pool.r)) continue;
+    // A pool is a tell of its own ("each legal pool locks a fixed 1.00 L diameter crimson acid-crest Landing
+    // ring with a 0.74 s tell", l.177; a veteran's spill, "separately warned", l.192), so it begins whole in
+    // the window or not at all (ENEMIES-behaviours.md l.37; O925, the second stage; `shown`).
+    // PICK (l.177 names the spots "skipped by cap or site checks" and l.37 none of them): a spot whose
+    // painted ring the window does not show whole is a spot skipped, as one its site refuses, and the next
+    // spot of the order is asked. To undo: this line.
+    if (!shown(state, ctx, { kind: 'circle', x: p.x, y: p.y, r: pool.r })) continue;
     const liveAt = tick + pool.tell;
     const endAt = liveAt + pool.live;
     // "Obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 2.1 L" (l.177): a pool that would
     // leave the rider no way out is a spot skipped, as one its site or the cap refuses.
     if (!hasRoom(host, e, [{ shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r }, from: liveAt, to: endAt }])) continue;
     laid += 1;
+    // The word of its footprint is its maker's to write (the contract's types.ts, DANGER_MARK_KINDS, "'patch':
+    // lingering ground, printed as a disc"; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the Troll Bile Pools
+    // are patches). The disc is a copy of the pool's own circle, from the tick its tell begins.
+    // PICK (l.177, "each legal pool locks a ... Landing ring", "Graze once per rider overlap"; the contract's
+    // "the patches of one cast share Hazard.group"): the pools of one wake name NO group. Hazard.group is the
+    // word of one shared hit (H2) and the rider keeps a staying hazard's overlap by it, so under one number a
+    // rider who walks from one pool of a wake into the next is grazed once for the two. To undo: one number a
+    // wake, taken from its first pool's id.
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
       liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
+      mark: { kind: 'patch', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r }, from: tick },
       own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: pool.of, stays: true },
     });
     bag.sites.push({ x: p.x, y: p.y, r: pool.r, until: endAt + pool.rest });
@@ -1146,7 +1372,8 @@ function landBoundary(state: State): boolean {
  * The Sand Ridge a card attempts as its last strike ends (l.243, l.254; ENEMIES-behaviours.md l.562): across
  * the locked bearing, its near face `ahead` L forward of the stopped feet or of the strip's far tip. It is
  * warned by a neutral bracket for its tell, a hazard that never hurts and stays after its body; at the
- * tell's end `packRidges` raises the solid. Omitted cleanly when the cap or the placement fails.
+ * tell's end `packRidges` raises the solid. Omitted cleanly when the cap, the placement or the way out fails
+ * (`ridgeSiteOpen`, the last test, asked only of a site that passed the others).
  * The bracket is the contract's solid to be (../../contract/types.ts, Hazard.effect 'solid', 3B: "Its shape
  * is the very footprint of the barrier its maker raises through the field at `liveAt`, and `liveAt` and
  * `endAt` are the ticks that barrier stands from and until ... its maker keeps the hazard to `endAt` for the
@@ -1173,6 +1400,27 @@ function landBoundary(state: State): boolean {
  * cast of several alone), and the body's count of its cards is no hazard's number, so two ridges could
  * share it and be counted one.
  */
+/**
+ * The last test of the lay (ENEMIES-behaviours.md l.562: "Omit it cleanly if the cap, safe-site, route or rest
+ * test fails"; l.564, "at least one complete reachable route stays open through the full 2.00 s solid window";
+ * the lead's order of Dec 5, 2026, 5:45 AM MT: "A site that closes the knight's last way is no legal safe site,
+ * so at the lay it is not seeded: nothing laid, no place of the shared cap claimed, nothing told"): the rider's
+ * way out with the ridge on the ground as it would be warned, a solid to be from its `liveAt` to its `endAt`
+ * (contract 3B), and nothing more laid. The asking is of a hazard that is not laid: it is put on the list for
+ * the call alone, with no number of the state taken for it, and taken off again; the reader writes nothing
+ * and draws no random number (RiderModule.wayOut: "One pure function of the state"). Nothing is told: no
+ * start stands yet, and the ridge that is seeded tells its one end at its tell's end (`ridgeRouteOpen`).
+ * True where no rider's module answers (a bed).
+ */
+function ridgeSiteOpen(state: State, ctx: Ctx, init: Omit<Hazard, 'id'>): boolean {
+  const rider = ctx.modules.rider;
+  if (rider.wayOut === undefined) return true;
+  state.hazards.push({ ...init, id: -1 });
+  const open = rider.wayOut(state, ctx, []) !== null;
+  state.hazards.pop();
+  return open;
+}
+
 function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
   if (bag.halt !== 0) return;
   if (ruleInPlay(state, RIDGES) >= ruleCap(state, ctx, 'LandRule.SandRidgesCap')) return;
@@ -1189,7 +1437,11 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   const tips: Vec[] = [{ x: mid.x - hx, y: mid.y - hy }, { x: mid.x + hx, y: mid.y + hy }];
   spine.push(tips[1]!);
   bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
-  const marks = state.hazards.filter((h) => h.phase !== 'spent');
+  // "Clear of current marks and solids" (ENEMIES-behaviours.md l.562): a mark that hurts nobody, slows nobody
+  // and blocks nothing (effect 'none': a rally's ring, a zone's circle, a summon's spot) is no mark of that
+  // line and takes no site from a ridge (the lead's ruling of Dec 5, 2026, 7:54 AM MT, its condition (1)),
+  // as the regulars' ridge reads it (../ridges.ts). One that slows or will stand solid refuses it still.
+  const marks = state.hazards.filter((h) => h.phase !== 'spent' && h.effect !== 'none');
   for (const p of spine) {
     if (!siteFree(state, ctx, bag, p, r)) return;
     if (marks.some((h) => shapeTouches(h.shape, p, r))) return;
@@ -1203,12 +1455,19 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   if (!wayOut(tips[0]!, -1) && !wayOut(tips[1]!, 1)) return;
   const at = tick + ridge.tell;
   const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r };
-  const h = addHazard(state, {
+  const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
     liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
+    // "0.70 s neutral broken tan bracket bounds a 1.50 L ridge" (ENEMIES-behaviours.md l.562): the contract's
+    // neutral word for it (../../contract/types.ts, NEUTRAL_MARK_KINDS, 'bracket'), which the hazard's maker
+    // writes (the lead's ruling of Dec 5, 2026, 7:52 AM MT). The shape that is drawn is the ridge's own
+    // footprint, a copy; it stands on the one hazard from its tell's first tick to its crest's last.
+    mark: { kind: 'bracket', shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r }, from: tick },
     own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
-  });
+  };
+  if (!ridgeSiteOpen(state, ctx, init)) return;
+  const h = addHazard(state, init);
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
   // The site rests from the solid's end (l.523). The ridge is the land's rule (own.rule), so its site rests
   // with the module (../frame.ts, Host.rest: the hazard's own footprint as the module's mark, where the land's
@@ -1349,6 +1608,13 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r },
     liveAt, endAt, once: false, raw: 0, effect: 'slow', share: ctx.data.number(patch.share), tellAt: tick,
+    // The word of its footprint, its maker's to write: "a patch that slows (an effect) carries 'patch' all the
+    // same" (the contract's types.ts, DANGER_MARK_KINDS; the lead's ruling of Dec 5, 2026, 7:52 AM MT: the
+    // Briar Snags and the Hex-Cross Root Glyph are patches). One patch is its cast alone: no group.
+    // T52: the word is the card's own (./cards.ts `Patch.word`): 'patch' for the Briar Snag, 'patch.cross' for
+    // the Witch's glyph alone, a word of the patch's family (the contract's marks.ts, markFamilyOf) on the same
+    // disc, so a reader that knows the family alone reads the patch it read before.
+    mark: { kind: patch.word, shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r }, from: tick },
     own: { elite: true, form: 'patch', harm: false, g: 0, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : { cast: bag.cast }), ...(follow ? { place: true } : {}) },
   };
   const h = follow ? follow(e, init) : addHazard(state, init);
@@ -1395,10 +1661,38 @@ function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
 }
 
 /**
+ * "at least one complete reachable route stays open through the full 2.00 s solid window" (ENEMIES-behaviours.md
+ * l.564; the lead's order of Dec 5, 2026, 5:45 AM MT: an elite's ridge "owes the same recheck" as the regulars'):
+ * the rider's way out (contract 3A5, RiderModule.wayOut), asked once at the tell's end with nothing more laid,
+ * after the overlap's recheck, and told once: 'begun' where the crest is raised, 'cancelled' where the ridge
+ * crumbles for it (RiderModule.tellWayOut: "Each start tells exactly one end, once").
+ * The ridge is asked of as it was warned, in its tell, on the tick its solid would begin: a reader of the way
+ * out takes a hazard of effect 'solid' in its tell as a solid from `liveAt` to `endAt`, and one that is live as
+ * nothing, the field's barrier standing for it (contract 3B). The module made the mark live before this hand's
+ * step and no barrier is raised yet, so its phase is put back for the asking and no longer, as the regulars'
+ * ridge asks (../ridges.ts, routeOpen).
+ * Nothing is asked and nothing told where no rider's module answers (a bed: the ridge rises as before the call
+ * was there, the contract's word for a hand that gets `undefined`) and where the field raises nothing (no crest
+ * can begin, so no start is told).
+ */
+function ridgeRouteOpen(state: State, ctx: Ctx, h: Hazard): boolean {
+  const rider = ctx.modules.rider;
+  if (rider.wayOut === undefined || ctx.modules.field.raise === undefined) return true;
+  const phase = h.phase;
+  h.phase = 'tell';
+  const open = rider.wayOut(state, ctx, []) !== null;
+  h.phase = phase;
+  rider.tellWayOut?.(state, open ? 'begun' : 'cancelled');
+  return open;
+}
+
+/**
  * The ridges of this hand, once a tick, before any body thinks.
- * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps ... If
+ * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps and at least one
+ * complete reachable route stays open through the full 2.00 s solid window. If
  * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
- * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
+ * footprint is solid" (ENEMIES-behaviours.md l.564). The overlap is rechecked first, then the route
+ * (`ridgeRouteOpen`), which is asked only of a ridge no body lies on. The solid is the field's (CONTRACT 3, S1, `raise`): it
  * stops the shots at its near edge ("Straight floor-level projectiles from either side ... terminate at the
  * near edge") and is taken off by the field at its `until`, the mark's `endAt`: the mark lies live under the
  * crest to that tick and the module's clock spends it there. A field that holds no `raise` raises nothing.
@@ -1428,8 +1722,9 @@ function packRidges(state: State, ctx: Ctx): void {
     const rider = state.rider.pos;
     const crest = solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0
       || state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)
+      || !ridgeRouteOpen(state, ctx, h)
       ? undefined
-      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true, what: 'ridge' });
     if (crest === undefined) {
       // The harmless crumble: over on the tick it would have stood from, and its site's rest with it.
       h.phase = 'spent';
@@ -1448,7 +1743,7 @@ function recover(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, ca
   if (card.snaps) {
     snap(state, ctx, e, bag);
     host.unlink(e);
-    forget(bag);
+    forget(state, bag);
   }
   bag.st = 'recover';
   bare(ctx, e, card.name, 'recovery');
@@ -1644,8 +1939,15 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
 function takePlace(e: Enemy, host: Host, bag: EliteBag, laid: () => readonly Asked[]): boolean {
   // Keep a way out (l.39): the module asks it of the card's shapes before the place is taken, and holds
   // the start while there is none. A body that still holds its place (what its last card left is still
-  // warned) asks the way out alone.
-  if (bag.place) return hasRoom(host, e, laid());
+  // warned; a landing that kept the place) asks no place anew, so the two things `place` asks of a start are
+  // asked here: the HUD's guard (ENEMIES-behaviours.md l.37, "Attack attempts blocked by walls, obscured by
+  // UI, or denied by pacing do not enter wind-up"; ../frame.ts, Host.clear: "for a card's START by a body
+  // that still holds its place of the land, where `place` is not asked again"), then the way out. The guard
+  // is the module's and optional in the frame's type alone: a host with none (a bed of one hand) has no HUD.
+  if (bag.place) {
+    const shapes = laid();
+    return (host.clear ? host.clear(e, shapes) : true) && hasRoom(host, e, shapes);
+  }
   bag.place = host.place!(e, laid);
   return bag.place;
 }
@@ -1726,11 +2028,14 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + (next.rest ?? card.rest);
         k.st = 'recover';
         k.until = bag.until;
-      } else if (card.chain && look.d <= card.chain.within && hasRoom(host, e, askedOf(state, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
+      } else if (card.chain && look.d <= card.chain.within && inFull(state, ctx, cards[card.chain.to]!, cards[card.chain.to]!.acts[0]!, lockOn(state, e)) && hasRoom(host, e, askedOf(state, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
         // "0.25 s pivot beat if linking straight into X-Cleave Finish (only if rider is within 2.50 L and
         // safe route holds); otherwise 0.68 s standalone Recovery" (l.376). PICK (the finish locks when its
         // pivot is over, the choice of the pivot is made here): the way out is asked on this tick, of the
         // finish as it would lie were it locked now. To undo: ask it on the tick the chain begins.
+        // The finish's tell is a tell (ENEMIES-behaviours.md l.37; O925, the second stage): its whole shape
+        // in the window is asked here as the way out is, of the finish as it would lie were it locked now,
+        // and again on the tick it locks (the 'chain' below).
         bag.st = 'chain';
         bag.until = from + card.chain.rest;
         k.st = 'recover';
@@ -1755,8 +2060,17 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         recover(state, ctx, e, host, bag, card, tick);
       }
     } else if (bag.st === 'chain' && tick >= bag.until) {
-      bag.first = bag.card;
-      beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lockOn(state, e));
+      // The finish locks now, and its tell begins whole in the window or not at all (ENEMIES-behaviours.md
+      // l.37; O925, the second stage; `inFull`).
+      // PICK (l.376 gives the rush two ends, the pivot into the finish or "otherwise 0.68 s standalone
+      // Recovery", and no third for a finish refused when its pivot is over): the rush ends in its standalone
+      // Recovery, counted from the tick its strike ended, the pivot's beat a part of it. To undo: `from` here.
+      const lock = lockOn(state, e);
+      const to = cards[card.chain!.to]!;
+      if (inFull(state, ctx, to, to.acts[0]!, lock)) {
+        bag.first = bag.card;
+        beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lock);
+      } else recover(state, ctx, e, host, bag, card, bag.until - card.chain!.rest);
     } else if (bag.st === 'recover' && tick >= bag.until) {
       // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
       // later of its recovery's end and the effect's end.
@@ -2048,6 +2362,15 @@ export const elites: Hand = {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
     }
+    // The ring is a tell ("warns a 1.10 L radius double-rimmed crimson Landing ring (0.90 s tell", l.390), so
+    // it begins whole in the window or not at all (ENEMIES-behaviours.md l.37; O925, the second stage;
+    // `shown`): asked before the place and the way out, so that a ring the window hides asks the frame nothing.
+    // PICK (l.390: "skipped cleanly on arena clear, withdrawal or blocked exit, leaving ordinary death art
+    // harmless", and "a visible Level 6 Dread Champion"; l.37 names no card): a ring whose paint the window
+    // does not show whole is skipped as cleanly, and never waits. The ring is read whole, not as the walls
+    // cut it (`clip`): a ring a wall cuts short of the window's edge is skipped though its drawn part is
+    // shown. To undo: this line.
+    if (!shown(state, ctx, shape)) return;
     const follow = host.follow;
     const init: Omit<Hazard, 'id'> = {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape,
@@ -2075,6 +2398,30 @@ export const elites: Hand = {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
     }
+    // Boss withdrawal (LR4): "every living elite halts, cancels any in-progress attack tell, active ground
+    // hazard, rally link or pending summon, and withdraws" (l.19); the Obsidian Scarab-Guard "cancels charge,
+    // fissure and any active Sand Ridge" (l.235), the Bile-Belly Troll "stampede, belch and active trail
+    // puddles" (l.169), the Alpha Dire Wolf "halts any lunge chain, clears marks" (l.103). What a card left
+    // to the ground to outlive its body (`own.stays`: a ridge, a pool, a patch) goes with a living elite who
+    // leaves at a warning, pending or live, and a ridge's crest is lowered on that tick with its mark
+    // (`lowerCrest`), as on the land's boundary (`packRidges`). No end is told of it: it was cancelled.
+    // The frame's `leave` names no way of leaving (../frame.ts, Hand.leave), so the withdrawal is read off
+    // the state: a body with health (a kill has taken it, `die` above runs first) that leaves while a boss's
+    // warning runs. The director withdraws on the warning's first tick (../../director, withdrawElites),
+    // with the fight's stage already written.
+    // PICK (l.19, "active ground hazard", names no kind; l.103, l.135, l.201 and l.267 name no ground mark of
+    // their own): the patches that slow and hurt nobody (a snag, the Hex-Cross Root Glyph) go with their
+    // elite too, as the pools and the ridge do by their own lines. To undo: the test of `own['harm']` here.
+    // PICK (l.19 speaks of a living elite; ENEMIES-behaviours.md l.517, "not merely because their source gets
+    // hit"): what a dead elite left stands to its own end, the warning or no; the boss's clearing takes what
+    // of it harms (ENEMIES-bosses.md l.72), and a ridge is left to its own clock. To undo: `e.hp > 0` here.
+    if (e.hp > 0 && state.boss !== null && state.boss.stage === 'warning') {
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies' || h.ownerId !== e.id || h.own['elite'] !== true || h.own['stays'] !== true || h.phase === 'spent') continue;
+        h.phase = 'spent';
+        lowerCrest(state, ctx, h);
+      }
+    }
     // "Killing Houndmaster during Wind-up cancels all pending births" (l.77): the sites go with the attack.
     bag.left = bag.cds.map((c) => Math.max(0, c - tick));
     bag.hz = [];
@@ -2083,7 +2430,7 @@ export const elites: Hand = {
     bag.spots = [];
     // "Killing Chime Caller ... snaps all links immediately and cancels the 1.50 s refresh" (l.554); the zone
     // ends "immediately when Sun-Priestess dies" (l.275). The links themselves are the module's to end.
-    forget(bag);
+    forget(state, bag);
     bag.card = -1;
     bag.first = -1;
     bag.st = 'idle';

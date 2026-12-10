@@ -1,0 +1,397 @@
+{
+ "tree": "TREE: e57a6a1a2a2834cc6cb60a299aa72138c95a3bd5, no uncommitted file of src/ or assets-src/",
+ "take": {
+  "file": "assets-src/body-ice/original/t2_ice.png",
+  "sha256": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b"
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 2455,
+       "mean": 16.51376387369376,
+       "p95": 42.710579899153664
+      },
+      "held": {
+       "pixels": 11919,
+       "mean": 41.53198538996685,
+       "p95": 64.35120653633197
+      },
+      "glass": {
+       "pixels": 10898,
+       "mean": 35.22923457209103,
+       "p95": 52.55248669690656
+      },
+      "built": {
+       "pixels": 13138,
+       "mean": 43.57272619286736,
+       "p95": 72.21080358238612
+      },
+      "painted": {
+       "pixels": 8697,
+       "mean": 64.72992762927137,
+       "p95": 92.39260501784238
+      },
+      "rimPixelsChanged": {
+       "held": 1978,
+       "glass": 1897,
+       "built": 1842
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      1458,
+      108
+     ],
+     "luminance": 0.26378395418455125
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 2449,
+       "mean": 17.959741233052302,
+       "p95": 46.49231712190773
+      },
+      "held": {
+       "pixels": 11960,
+       "mean": 42.405104996182345,
+       "p95": 65.27457590122283
+      },
+      "glass": {
+       "pixels": 10941,
+       "mean": 35.601556862621464,
+       "p95": 52.73688443560963
+      },
+      "built": {
+       "pixels": 13145,
+       "mean": 44.4674973545562,
+       "p95": 73.65691093749892
+      },
+      "painted": {
+       "pixels": 8705,
+       "mean": 66.81735037094496,
+       "p95": 94.27631722218366
+      },
+      "rimPixelsChanged": {
+       "held": 1983,
+       "glass": 1909,
+       "built": 1843
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      1188,
+      648
+     ],
+     "luminance": 0.19026222694780193
+    }
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3384,
+       "mean": 14.50633091459328,
+       "p95": 39.58121704638425
+      },
+      "held": {
+       "pixels": 18212,
+       "mean": 41.44641506126736,
+       "p95": 64.0494569280752
+      },
+      "glass": {
+       "pixels": 16634,
+       "mean": 35.34980935699524,
+       "p95": 52.71996985047017
+      },
+      "built": {
+       "pixels": 19938,
+       "mean": 43.5790367130539,
+       "p95": 71.17332803935886
+      },
+      "painted": {
+       "pixels": 13391,
+       "mean": 65.90743090899915,
+       "p95": 92.18190774956116
+      },
+      "rimPixelsChanged": {
+       "held": 2786,
+       "glass": 2698,
+       "built": 2625
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      330,
+      660
+     ],
+     "luminance": 0.26159376729249034
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3375,
+       "mean": 15.501916113848944,
+       "p95": 40.000134034285466
+      },
+      "held": {
+       "pixels": 18275,
+       "mean": 42.45940090970769,
+       "p95": 64.9945802955056
+      },
+      "glass": {
+       "pixels": 16707,
+       "mean": 35.69214661881672,
+       "p95": 53.18482401220667
+      },
+      "built": {
+       "pixels": 19954,
+       "mean": 44.26155613599595,
+       "p95": 72.45458774578745
+      },
+      "painted": {
+       "pixels": 13405,
+       "mean": 67.28014638346892,
+       "p95": 93.41035193224046
+      },
+      "rimPixelsChanged": {
+       "held": 2793,
+       "glass": 2712,
+       "built": 2632
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      1386,
+      660
+     ],
+     "luminance": 0.1917971739823297
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3291,
+       "mean": 12.973228941051982,
+       "p95": 38.59217917211343
+      },
+      "held": {
+       "pixels": 17391,
+       "mean": 42.16589457076058,
+       "p95": 64.75683846366164
+      },
+      "glass": {
+       "pixels": 15910,
+       "mean": 35.68376594877039,
+       "p95": 52.459888275582706
+      },
+      "built": {
+       "pixels": 19082,
+       "mean": 44.56397819684804,
+       "p95": 72.71345138414684
+      },
+      "painted": {
+       "pixels": 12734,
+       "mean": 67.71223867428334,
+       "p95": 92.99784134894769
+      },
+      "rimPixelsChanged": {
+       "held": 2690,
+       "glass": 2601,
+       "built": 2532
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      260,
+      65
+     ],
+     "luminance": 0.2639785800913521
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3349,
+       "mean": 15.49334408508173,
+       "p95": 39.61081350782102
+      },
+      "held": {
+       "pixels": 17444,
+       "mean": 42.63851338585008,
+       "p95": 65.16089334531146
+      },
+      "glass": {
+       "pixels": 15943,
+       "mean": 35.78595920617101,
+       "p95": 52.80306323511998
+      },
+      "built": {
+       "pixels": 19087,
+       "mean": 44.243520046322715,
+       "p95": 71.98927555402435
+      },
+      "painted": {
+       "pixels": 12750,
+       "mean": 67.81665025111442,
+       "p95": 93.57690502944567
+      },
+      "rimPixelsChanged": {
+       "held": 2759,
+       "glass": 2670,
+       "built": 2595
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      455,
+      1495
+     ],
+     "luminance": 0.19155925621748082
+    }
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3332,
+       "mean": 14.810997207932392,
+       "p95": 38.68489658672085
+      },
+      "held": {
+       "pixels": 17305,
+       "mean": 41.78889701586687,
+       "p95": 64.4480892431729
+      },
+      "glass": {
+       "pixels": 15875,
+       "mean": 35.32789629856624,
+       "p95": 52.753943352735966
+      },
+      "built": {
+       "pixels": 19075,
+       "mean": 43.52194300023506,
+       "p95": 71.73443571369756
+      },
+      "painted": {
+       "pixels": 12742,
+       "mean": 65.52921821837592,
+       "p95": 92.27646768449982
+      },
+      "rimPixelsChanged": {
+       "held": 2713,
+       "glass": 2632,
+       "built": 2566
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      1885,
+      65
+     ],
+     "luminance": 0.26353076302324463
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3366,
+       "mean": 15.203872029113617,
+       "p95": 38.37456729957836
+      },
+      "held": {
+       "pixels": 17428,
+       "mean": 42.75870839508715,
+       "p95": 65.30690328757287
+      },
+      "glass": {
+       "pixels": 15941,
+       "mean": 35.810705314712614,
+       "p95": 52.816483162389524
+      },
+      "built": {
+       "pixels": 19085,
+       "mean": 44.60255770389324,
+       "p95": 73.45151036207652
+      },
+      "painted": {
+       "pixels": 12753,
+       "mean": 68.14673534357946,
+       "p95": 94.9377938959258
+      },
+      "rimPixelsChanged": {
+       "held": 2768,
+       "glass": 2676,
+       "built": 2610
+      },
+      "quieterThanRim": {
+       "held": false,
+       "glass": false,
+       "built": false,
+       "painted": false
+      }
+     },
+     "placePx": [
+      1625,
+      520
+     ],
+     "luminance": 0.19536096600281058
+    }
+   }
+  }
+ },
+ "pairs": 176,
+ "loudness": {
+  "what": "CIELAB distance (CIE76, D65) between the still with the thing and the same still without it, over the pixels the thing changes"
+ }
+}

@@ -4,14 +4,15 @@
 // behind Host.link; the hand rules who is linked, when and for how long.
 // Its way between two casts is the seeking of l.410 (`seek`, below): the middle of the group of regulars
 // round it, the rider's circle kept clear. The two measures of that line are read by name from the body's
-// own card (the data lays them on both); where the data names neither, the Banner is the module's to move.
-// NOT BUILT: the octagon of a formation skin and the refresh's pulse (l.415, l.428: pictures with no rule
-// in them).
+// own card (the data lays them on both); a name lost from the data throws, as every measure of a card does.
+// The refresh's pulse (l.428) is a picture with no rule in it: the hand writes its tick on each live link
+// (R130, Enemy.rallyRefreshedAt) and the scene shows it.
+// NOT BUILT: the octagon of a formation skin (l.415: a picture with no rule in it).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, HandSays, Host } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
-import { NEUTRAL_CLASS, has, num, tierNum } from './reads';
+import { NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'War Banner';
 const RALLY = 'Rally, War Banner';
@@ -67,9 +68,9 @@ function regular(o: Enemy): boolean {
 }
 
 /** The bodies a rally would link from where the Banner stands: the nearest first, ties by arrival, to its count. */
-export function rallyTargets(state: State, ctx: Ctx, e: Enemy): Enemy[] {
+export function rallyTargets(state: State, _ctx: Ctx, e: Enemy): Enemy[] {
   const heading = headingOf(e);
-  const count = tierOf(e) === 'elite' ? num(heading, 'targets') : tierNum(state, ctx, heading, 'targets');
+  const count = tierOf(e) === 'elite' ? num(heading, 'targets') : tierNum(e, heading, 'targets');
   return state.enemies
     .filter((o) => o.id !== e.id && eligible(state, o) && dist(o.pos, e.pos) <= num(heading, 'range_L'))
     .map((o) => ({ o, d: dist(o.pos, e.pos) }))
@@ -96,13 +97,24 @@ function linkedBy(state: State, e: Enemy): Enemy[] {
   return state.enemies.filter((o) => !o.gone && linkedTo(state, o) === e.id);
 }
 
-/** The refresh of a Marching Rally (l.428): the boost of each live link is one again; no new link. */
+/**
+ * The refresh of a Marching Rally (l.428): the boost of each live link is one again; no new link.
+ * R130 (the contract's Enemy.rallyRefreshedAt, "the tick on which a rally's refresh last passed over this
+ * linked body ... on each live body linked to that Banner", its PICK: "on EVERY live link of the Banner,
+ * used or not"): the tick of the pulse is written on each of them, for the scene's and the painter's pulse.
+ * No rule reads it; the module takes it off where it takes the link off (index.ts, unlink).
+ */
 function refresh(state: State, e: Enemy, host: Host): void {
   const play = playOf(e);
   if (play.refreshAt < 0 || state.clock.tick < play.refreshAt) return;
   play.refreshAt = -1;
   const live = linkedBy(state, e);
-  if (live.length > 0) host.link(e, live, play.linkUntil, false);
+  if (live.length === 0) return;
+  // Each link keeps its own end (l.428 restores the boost and lays "no new link"): the end is a clock of the
+  // linked body, and a freeze of that body or of the Banner has moved it apart from the Banner's own record.
+  const endOf = (o: Enemy): number => (o.ai['rally'] as Link).until;
+  for (const until of new Set(live.map(endOf))) host.link(e, live.filter((o) => endOf(o) === until), until, false);
+  for (const o of live) o.rallyRefreshedAt = state.clock.tick;
 }
 
 function snap(state: State, e: Enemy): void {
@@ -141,9 +153,7 @@ function allyAt(state: State, e: Enemy, to: { x: number; y: number }): boolean {
  * 'free' is "follows the rider": the module's pursuit at the body's own gait.
  */
 function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
-  // Where the data names neither measure of the line the Banner is the module's to move.
   const heading = headingOf(e);
-  if (!has(heading, SEEK) || !has(heading, CIRCLE)) return 'free';
   const k = keysOf(e);
   const rider = state.rider.pos;
   const circle = num(heading, CIRCLE);
@@ -151,7 +161,8 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   if (dist(e.pos, rider) < circle) {
     // "inside that circle move directly away in a free direction."
     // PICK (ENEMIES-behaviours.md l.410, "a free direction": the line names no other bearing and no rule
-    // for a blocked one): directly away first; where a solid or an ally's body stands in that step, sideways
+    // for a blocked one; it stands as a pick by the manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT, item
+    // 8): directly away first; where a solid or an ally's body stands in that step, sideways
     // by the body's own side, then by the other; with none of the three free it stands. A way is free when
     // the whole step is open (Host.way) and ends in no ally's body.
     const away = bearing(rider, e.pos, { x: -k.fx, y: -k.fy });
@@ -160,11 +171,12 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       && !allyAt(state, e, { x: e.pos.x + w.x * stride, y: e.pos.y + w.y * stride }));
     return dir ? go(state, ctx, e, host, dir, stride) : stand(state, e);
   }
-  // PICK (ENEMIES-behaviours.md l.410, "the nearest group of eligible regulars within 3.50 L": the line
-  // gives a group no count and no shape): the group is every regular of the kind a rally links within that
-  // length of the Banner, one or more; its middle is the mean of their places.
-  // PICK (ENEMIES-behaviours.md l.410 "eligible regulars" against l.414 "An eligible unbuffed ally": two
-  // words there): a regular a rally has linked is still of the group, so the Banner stays with its pack.
+  // "the nearest group of eligible regulars within 3.50 L" (l.410; the line gives a group no count and no
+  // shape): the group is every regular of the kind a rally links within that length of the Banner, one or
+  // more; its middle is the mean of their places. And "eligible regulars" (l.410) beside "An eligible
+  // unbuffed ally" (l.414), two words there: a regular a rally has linked is still of the group, so the
+  // Banner stays with its pack. Both readings stand as the card's own words by the manager's mail
+  // BUILD-43, Dec 4, 2026, 3:27 AM MT, item 8.
   const pack = state.enemies.filter((o) => o.id !== e.id && regular(o) && dist(o.pos, e.pos) <= num(heading, SEEK));
   if (pack.length === 0) {
     // "or follows the rider at Slow until a group forms. Stop outside the rider's 1.25 L circle".
@@ -182,14 +194,19 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   if (gap <= 0) return stand(state, e);
   const len = Math.min(stride, gap);
   const dir = bearing(e.pos, middle, { x: 0, y: 0 });
-  // PICK (ENEMIES-behaviours.md l.410, "Stop outside the rider's 1.25 L circle if allies block retreat":
-  // the line does not say what the Banner does there when no ally blocks): it takes no step that ends
-  // inside the circle, blocked or not, and stands where the next would.
+  // "Stop outside the rider's 1.25 L circle if allies block retreat" (l.410; the line does not say what
+  // the Banner does there when no ally blocks): it takes no step that ends inside the circle, blocked or
+  // not, and stands where the next would. So ruled: the manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT,
+  // item 8 (the card's own words).
   if (dist({ x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }, rider) < circle) return stand(state, e);
   return go(state, ctx, e, host, dir, len);
 }
 
 export const banner: Hand = {
+  // O297 (Hand.walks): the seeking of a group and the way out of the rider's circle (l.410) are the body's
+  // walk between two rallies; its boss's pause and sending take them.
+  walks: true,
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
 
@@ -252,8 +269,13 @@ export const banner: Hand = {
     host.unlink(e);
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz). A link runs by the clock of the field, held or not.
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). The Banner's own clocks stand with it (BALANCE-build.md
+    // l.94, LR80; the lead's ruling of Dec 5, 2026, 4:49 AM MT): the tick of its refresh and its record of
+    // its links' end. A link's end on a linked body is that body's clock (the module's standStill).
+    const play = playOf(e);
+    if (state.clock.tick < play.linkUntil) play.linkUntil += 1;
+    if (play.refreshAt >= 0) play.refreshAt += 1;
   },
 
   /** The Banner leaves: its outline and its links' marks go with it (the module ends the links of a body it removes). */

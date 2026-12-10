@@ -73,6 +73,7 @@ import { sayBeat, sayMoment } from './beats';
 import { inShape } from './lords/geometry';
 import { marksmanKit, marksmanOwn } from './marksman';
 import type { Leap, MarksmanSeams } from './marksman';
+import { lureLines } from './marksman-la7-lure';
 import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 
@@ -444,6 +445,15 @@ export function followHerThrough(): Signature<MarksmanSeams> {
       tick: watch,
 
       leaps: forming,
+
+      /**
+       * The land table's row of her Tracking Burst, the Lure Bolts (l.76: "Three curved Bolt lines ...
+       * `marksman.burst.line_shape` = arc"): the role's table hands one signature a land, so the answer to
+       * the role's `lines` is handed on here. The maker is the roles' builder's (marksman-la7-lure.ts): it
+       * answers for a burst of a body whose card names the arc and null for all else, and it keeps no state.
+       * Follow Her Through itself lays no line.
+       */
+      lines: lureLines,
 
       /**
        * "She is caught: she whirls, her mask slips, and she stands open for `courtier.caught_open_s`"

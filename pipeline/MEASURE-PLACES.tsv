@@ -1,0 +1,748 @@
+plan_file	card	field	measures
+game-plan/ENEMIES-behaviours.md	What the games show	Touch in Vampire Survivors	0.5 s, 0.24 s, 0.4 s
+game-plan/ENEMIES-behaviours.md	Ground, feet and screen	Push and hit	0.05 s
+game-plan/ENEMIES-behaviours.md	Ground, feet and screen	Units	1 x, 1.4 x, 1.8 x, 2.5 x, 3 x
+game-plan/ENEMIES-behaviours.md	Marks, sound and reserved attacks	Attack budget	0.25 s
+game-plan/ENEMIES-behaviours.md	Marks, sound and reserved attacks	How to read the cards	2 L, 0.35 s, 0.25 s
+game-plan/ENEMIES-behaviours.md	Marks, sound and reserved attacks	Keep a way out	0.15 L, 0.1 s, 2.1 L, 1.63 L, 1.16 L, 1.16 L, 1.16 L, 1.63 L, 1.16 L
+game-plan/ENEMIES-behaviours.md	Marks, sound and reserved attacks	Show the area first	1 L, 2 L, 2 L, 2 L
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	Changes	1.85 s
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	Mark when an elite, a giant, a boss or a lord uses this move	0.7 s
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	Recovery	0.32 s
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	Strike	0.1 s, 0.75 L, 55 degree
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	Tell	0.7 s
+game-plan/ENEMIES-behaviours.md	Hook, Swarmer	When	0.85 L, 2.1 s
+game-plan/ENEMIES-behaviours.md	Raking Pair, elite Swarmer	Recovery	0.32 s
+game-plan/ENEMIES-behaviours.md	Raking Pair, elite Swarmer	Strike	0.75 L, 55 degree, 0.1 s
+game-plan/ENEMIES-behaviours.md	Raking Pair, elite Swarmer	Tell	0.76 s, 35 degree
+game-plan/ENEMIES-behaviours.md	Raking Pair, elite Swarmer	When	0.85 L, 2.1 s, 0.85 L
+game-plan/ENEMIES-behaviours.md	Giant Hook, inherited giant Swarmer move	Frames to draw	2.5 x
+game-plan/ENEMIES-behaviours.md	Giant Hook, inherited giant Swarmer move	Recovery	0.5 s
+game-plan/ENEMIES-behaviours.md	Giant Hook, inherited giant Swarmer move	Strike	0.1 s, 1.9 L, 55 degree
+game-plan/ENEMIES-behaviours.md	Giant Hook, inherited giant Swarmer move	Tell	0.9 s
+game-plan/ENEMIES-behaviours.md	Giant Hook, inherited giant Swarmer move	When	2.13 L
+game-plan/ENEMIES-behaviours.md	Crow Sweep, Carrion Crow-Swarm event only	Recovery	0.4 s
+game-plan/ENEMIES-behaviours.md	Crow Sweep, Carrion Crow-Swarm event only	Strike	1.4 L, 8 L, 1.15 s, 0.45 L
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	Changes	0.52 s
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	Mark when an elite, a giant, a boss or a lord uses this move	0.72 s
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	Recovery	0.45 s
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	Strike	0.26 s, 1.5 L, 0.52 L, 0.52 L
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	Tell	0.72 s
+game-plan/ENEMIES-behaviours.md	Cut-in, Pack Flanker	When	1.6 L, 2.6 s
+game-plan/ENEMIES-behaviours.md	Crossing Pair, elite Pack Flanker	Recovery	0.45 s
+game-plan/ENEMIES-behaviours.md	Crossing Pair, elite Pack Flanker	Strike	1.5 L, 0.26 s, 0.52 L
+game-plan/ENEMIES-behaviours.md	Crossing Pair, elite Pack Flanker	Tell	0.85 s
+game-plan/ENEMIES-behaviours.md	Crossing Pair, elite Pack Flanker	When	1.6 L, 2.6 s
+game-plan/ENEMIES-behaviours.md	Giant Cut-in, inherited giant Pack Flanker move	Frames to draw	2.5 x
+game-plan/ENEMIES-behaviours.md	Giant Cut-in, inherited giant Pack Flanker move	Recovery	0.6 s
+game-plan/ENEMIES-behaviours.md	Giant Cut-in, inherited giant Pack Flanker move	Strike	2.25 L, 1.3 L, 0.3 s, 1.3 L
+game-plan/ENEMIES-behaviours.md	Giant Cut-in, inherited giant Pack Flanker move	Tell	0.9 s
+game-plan/ENEMIES-behaviours.md	Giant Cut-in, inherited giant Pack Flanker move	When	2.4 L
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	Changes	120 degree
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	Mark when an elite, a giant, a boss or a lord uses this move	0.85 s
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	Recovery	0.55 s
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	Strike	0.14 s, 0.9 L, 70 degree
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	Tell	0.85 s
+game-plan/ENEMIES-behaviours.md	Shield Shove, Heavy Shieldbearer	When	1 L, 3.1 s
+game-plan/ENEMIES-behaviours.md	Braced Shove, elite Heavy Shieldbearer	Recovery	0.72 s
+game-plan/ENEMIES-behaviours.md	Braced Shove, elite Heavy Shieldbearer	Strike	0.14 s, 1.25 L, 90 degree
+game-plan/ENEMIES-behaviours.md	Braced Shove, elite Heavy Shieldbearer	Tell	1 s, 90 degree
+game-plan/ENEMIES-behaviours.md	Braced Shove, elite Heavy Shieldbearer	When	1.3 L, 3.1 s
+game-plan/ENEMIES-behaviours.md	Giant Shield Shove, inherited giant Heavy Shieldbearer move	Frames to draw	2.5 x
+game-plan/ENEMIES-behaviours.md	Giant Shield Shove, inherited giant Heavy Shieldbearer move	Recovery	0.7 s
+game-plan/ENEMIES-behaviours.md	Giant Shield Shove, inherited giant Heavy Shieldbearer move	Strike	0.16 s, 2.25 L, 70 degree
+game-plan/ENEMIES-behaviours.md	Giant Shield Shove, inherited giant Heavy Shieldbearer move	Tell	0.9 s
+game-plan/ENEMIES-behaviours.md	Giant Shield Shove, inherited giant Heavy Shieldbearer move	When	2.5 L
+game-plan/ENEMIES-behaviours.md	Ram, Telegraphed Charger	Changes	3.55 L, 0.61 s
+game-plan/ENEMIES-behaviours.md	Ram, Telegraphed Charger	Recovery	0.72 s
+game-plan/ENEMIES-behaviours.md	Ram, Telegraphed Charger	Strike	0.55 s, 3.2 L, 0.75 L, 0.75 L
+game-plan/ENEMIES-behaviours.md	Ram, Telegraphed Charger	Tell	0.9 s
+game-plan/ENEMIES-behaviours.md	Ram, Telegraphed Charger	When	3 L, 3.8 s
+game-plan/ENEMIES-behaviours.md	Turnback Ram, elite Telegraphed Charger	Recovery	0.72 s
+game-plan/ENEMIES-behaviours.md	Turnback Ram, elite Telegraphed Charger	Strike	3.5 L, 0.6 s, 2.4 L, 0.42 s, 0.95 L, 0.95 L
+game-plan/ENEMIES-behaviours.md	Turnback Ram, elite Telegraphed Charger	Tell	1 s, 0.9 s
+game-plan/ENEMIES-behaviours.md	Turnback Ram, elite Telegraphed Charger	When	3 L, 3.8 s
+game-plan/ENEMIES-behaviours.md	Giant Ram, inherited giant Telegraphed Charger move	Frames to draw	2.5 x
+game-plan/ENEMIES-behaviours.md	Giant Ram, inherited giant Telegraphed Charger move	Recovery	0.9 s
+game-plan/ENEMIES-behaviours.md	Giant Ram, inherited giant Telegraphed Charger move	Strike	4.8 L, 0.7 s, 1.9 L, 1.9 L
+game-plan/ENEMIES-behaviours.md	Giant Ram, inherited giant Telegraphed Charger move	Tell	1 s
+game-plan/ENEMIES-behaviours.md	Giant Ram, inherited giant Telegraphed Charger move	When	4.5 L
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	Changes	2.75 s
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	Mark when an elite, a giant, a boss or a lord uses this move	0.75 s
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	Recovery	0.54 s
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	Strike	0.14 s, 5 L, 0.65 s, 0.22 L
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	Tell	0.75 s
+game-plan/ENEMIES-behaviours.md	Single Bolt, Skirmisher	When	3.1 s
+game-plan/ENEMIES-behaviours.md	Fan Shot, elite Skirmisher	Recovery	0.54 s
+game-plan/ENEMIES-behaviours.md	Fan Shot, elite Skirmisher	Strike	0.22 L, 5 L, 0.65 s, 0.14 s
+game-plan/ENEMIES-behaviours.md	Fan Shot, elite Skirmisher	Tell	0.92 s, 18 degree, 18 degree
+game-plan/ENEMIES-behaviours.md	Fan Shot, elite Skirmisher	When	4.8 L, 3.1 s
+game-plan/ENEMIES-behaviours.md	Acid Glob and Puddle, LA3 Venom Toad	Recovery	0.54 s, 0.14 s, 0.3 s
+game-plan/ENEMIES-behaviours.md	Acid Glob and Puddle, LA3 Venom Toad	Strike	0.22 L, 5 L, 0.65 s, 1 L, 2.5 s
+game-plan/ENEMIES-behaviours.md	Acid Glob and Puddle, LA3 Venom Toad	Tell	0.75 s, 0.75 s, 1 L, 0.6 s
+game-plan/ENEMIES-behaviours.md	Acid Glob and Puddle, LA3 Venom Toad	When	4.8 L
+game-plan/ENEMIES-behaviours.md	Lit Fuse, Sapper	Changes	1.5 L
+game-plan/ENEMIES-behaviours.md	Lit Fuse, Sapper	Recovery	0.35 s
+game-plan/ENEMIES-behaviours.md	Lit Fuse, Sapper	Strike	0.12 s, 1.35 L
+game-plan/ENEMIES-behaviours.md	Lit Fuse, Sapper	Tell	1.05 s
+game-plan/ENEMIES-behaviours.md	Lit Fuse, Sapper	When	1.35 L
+game-plan/ENEMIES-behaviours.md	Deep Fuse, elite Sapper	Changes	1.8 L
+game-plan/ENEMIES-behaviours.md	Deep Fuse, elite Sapper	Recovery	0.35 s
+game-plan/ENEMIES-behaviours.md	Deep Fuse, elite Sapper	Strike	0.12 s
+game-plan/ENEMIES-behaviours.md	Deep Fuse, elite Sapper	Tell	1.25 s, 1.8 L, 0.75 L
+game-plan/ENEMIES-behaviours.md	Deep Fuse, elite Sapper	When	1.35 L
+game-plan/ENEMIES-behaviours.md	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	Changes	1.5 L, 1.8 L
+game-plan/ENEMIES-behaviours.md	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	Recovery	0.35 s
+game-plan/ENEMIES-behaviours.md	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	Strike	0.1 s, 1.35 L
+game-plan/ENEMIES-behaviours.md	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	Tell	0.1 s
+game-plan/ENEMIES-behaviours.md	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	When	0.1 s
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	Changes	2.45 s
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	Mark when an elite, a giant, a boss or a lord uses this move	0.75 s
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	Recovery	0.45 s
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	Strike	0.12 s, 0.8 L, 0.62 L
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	Tell	0.75 s
+game-plan/ENEMIES-behaviours.md	Shell Snap, Splitter	When	0.75 L, 2.75 s
+game-plan/ENEMIES-behaviours.md	Elite Shell Snap, elite Splitter	Recovery	0.45 s
+game-plan/ENEMIES-behaviours.md	Elite Shell Snap, elite Splitter	Strike	0.12 s, 1 L, 0.8 L
+game-plan/ENEMIES-behaviours.md	Elite Shell Snap, elite Splitter	Tell	0.9 s
+game-plan/ENEMIES-behaviours.md	Elite Shell Snap, elite Splitter	When	0.95 L, 2.75 s
+game-plan/ENEMIES-behaviours.md	Split, Splitter on death	Recovery	0.26 s
+game-plan/ENEMIES-behaviours.md	Split, Splitter on death	Strike	0.2 s, 0.5 s, 1 x
+game-plan/ENEMIES-behaviours.md	Split, Splitter on death	Tell	0.6 s
+game-plan/ENEMIES-behaviours.md	Split, Splitter on death	When	0.85 L
+game-plan/ENEMIES-behaviours.md	Backlog Brood, elite Splitter on death	Recovery	0.26 s
+game-plan/ENEMIES-behaviours.md	Backlog Brood, elite Splitter on death	Strike	0.2 s, 0.5 s
+game-plan/ENEMIES-behaviours.md	Backlog Brood, elite Splitter on death	Tell	0.6 s, 0.75 s
+game-plan/ENEMIES-behaviours.md	Backlog Brood, elite Splitter on death	When	0.55 s, 0.85 L
+game-plan/ENEMIES-behaviours.md	Raise, Summoner	Changes	5.4 s
+game-plan/ENEMIES-behaviours.md	Raise, Summoner	Recovery	0.52 s
+game-plan/ENEMIES-behaviours.md	Raise, Summoner	Strike	0.18 s, 0.6 s
+game-plan/ENEMIES-behaviours.md	Raise, Summoner	Tell	0.35 L, 1 s
+game-plan/ENEMIES-behaviours.md	Raise, Summoner	When	6 s, 0.9 L, 0.45 L, 0.7 L, 1.5 L, 1.65 L
+game-plan/ENEMIES-behaviours.md	Rank Raise, elite Summoner	Recovery	0.52 s
+game-plan/ENEMIES-behaviours.md	Rank Raise, elite Summoner	Strike	0.18 s, 0.6 s
+game-plan/ENEMIES-behaviours.md	Rank Raise, elite Summoner	Tell	1.2 s, 0.35 L
+game-plan/ENEMIES-behaviours.md	Rank Raise, elite Summoner	When	5 L, 6 s, 0.7 L
+game-plan/ENEMIES-behaviours.md	Fairy-ring Raise, LA7 Ring-Weaver	Recovery	0.52 s
+game-plan/ENEMIES-behaviours.md	Fairy-ring Raise, LA7 Ring-Weaver	Strike	0.18 s, 1.2 L, 0.6 s
+game-plan/ENEMIES-behaviours.md	Fairy-ring Raise, LA7 Ring-Weaver	Tell	1.15 s
+game-plan/ENEMIES-behaviours.md	Fairy-ring Raise, LA7 Ring-Weaver	When	5 L, 6 s, 1.2 L, 0.65 L, 1.5 L
+game-plan/ENEMIES-behaviours.md	Fairy-ring Rank Raise, LA7 elite Summoner	Recovery	0.52 s
+game-plan/ENEMIES-behaviours.md	Fairy-ring Rank Raise, LA7 elite Summoner	Strike	0.18 s, 0.6 s
+game-plan/ENEMIES-behaviours.md	Fairy-ring Rank Raise, LA7 elite Summoner	Tell	1.2 s, 1.4 L
+game-plan/ENEMIES-behaviours.md	Fairy-ring Rank Raise, LA7 elite Summoner	When	6 s, 0.65 L, 1.5 L
+game-plan/ENEMIES-behaviours.md	Rally, War Banner	Recovery	0.55 s
+game-plan/ENEMIES-behaviours.md	Rally, War Banner	Strike	0.18 s, 2.4 L, 3 s
+game-plan/ENEMIES-behaviours.md	Rally, War Banner	Tell	0.7 s
+game-plan/ENEMIES-behaviours.md	Rally, War Banner	When	2.4 L, 5 s
+game-plan/ENEMIES-behaviours.md	Marching Rally, elite War Banner	Recovery	0.55 s
+game-plan/ENEMIES-behaviours.md	Marching Rally, elite War Banner	Strike	0.18 s, 3 L, 4 s, 1.5 s
+game-plan/ENEMIES-behaviours.md	Marching Rally, elite War Banner	Tell	0.92 s, 3 L
+game-plan/ENEMIES-behaviours.md	Marching Rally, elite War Banner	When	3 L, 5 s
+game-plan/ENEMIES-behaviours.md	Dive, Flier	Changes	1.05 L
+game-plan/ENEMIES-behaviours.md	Dive, Flier	Frames to draw	0.18 s, 0.1 s
+game-plan/ENEMIES-behaviours.md	Dive, Flier	Recovery	0.6 s
+game-plan/ENEMIES-behaviours.md	Dive, Flier	Strike	0.28 s, 0.18 s, 0.18 s, 0.1 s, 0.9 L
+game-plan/ENEMIES-behaviours.md	Dive, Flier	Tell	0.95 s
+game-plan/ENEMIES-behaviours.md	Dive, Flier	When	3.3 L, 3.35 s, 0.2 s, 0.6 L
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	Changes	0.18 s
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	Frames to draw	0.18 s
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	Recovery	0.6 s
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	Strike	0.28 s, 0.18 s, 0.1 s, 1.15 L, 0.9 L
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	Tell	1.12 s, 1 s
+game-plan/ENEMIES-behaviours.md	Echo Dive, elite Flier	When	3.3 L, 3.35 s
+game-plan/ENEMIES-behaviours.md	Erupt, Burrower	Changes	2.2 L, 0.72 L, 3.85 s
+game-plan/ENEMIES-behaviours.md	Erupt, Burrower	Recovery	0.68 s
+game-plan/ENEMIES-behaviours.md	Erupt, Burrower	Strike	0.18 s, 1.9 L, 0.65 L
+game-plan/ENEMIES-behaviours.md	Erupt, Burrower	Tell	0.95 s
+game-plan/ENEMIES-behaviours.md	Erupt, Burrower	When	3 L, 0.35 L
+game-plan/ENEMIES-behaviours.md	Double Break, elite Burrower	Changes	0.24 s
+game-plan/ENEMIES-behaviours.md	Double Break, elite Burrower	Recovery	0.68 s
+game-plan/ENEMIES-behaviours.md	Double Break, elite Burrower	Strike	0.18 s, 2.4 L, 0.8 L, 1.9 L, 0.65 L
+game-plan/ENEMIES-behaviours.md	Double Break, elite Burrower	Tell	1.1 s, 0.9 s, 90 degree
+game-plan/ENEMIES-behaviours.md	Double Break, elite Burrower	When	4 L, 3 L, 0.24 s, 0.65 L, 0.45 s, 4.3 s
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	Changes	2.4 s
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	Mark when an elite, a giant, a boss or a lord uses this move	0.7 s
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	Recovery	0.42 s
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	Strike	0.12 s, 0.75 L, 60 degree
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	Tell	0.7 s
+game-plan/ENEMIES-behaviours.md	Back Kick, Plunderer	When	0.7 L
+game-plan/ENEMIES-behaviours.md	Briar Snags, LA2 Swarmer, Skirmisher and Splitter	Recovery	0.3 s
+game-plan/ENEMIES-behaviours.md	Briar Snags, LA2 Swarmer, Skirmisher and Splitter	Strike	2 s
+game-plan/ENEMIES-behaviours.md	Briar Snags, LA2 Swarmer, Skirmisher and Splitter	Tell	0.6 s, 0.9 L
+game-plan/ENEMIES-behaviours.md	Lingering Bile, LA3 Flanker, Skirmisher and Sapper	Recovery	0.3 s
+game-plan/ENEMIES-behaviours.md	Lingering Bile, LA3 Flanker, Skirmisher and Sapper	Strike	2.5 s
+game-plan/ENEMIES-behaviours.md	Lingering Bile, LA3 Flanker, Skirmisher and Sapper	Tell	0.6 s, 1 L
+game-plan/ENEMIES-behaviours.md	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	Frames to draw	2 s
+game-plan/ENEMIES-behaviours.md	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	Recovery	0.3 s
+game-plan/ENEMIES-behaviours.md	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	Strike	2 s
+game-plan/ENEMIES-behaviours.md	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	Tell	0.7 s, 1.5 L, 0.45 L
+game-plan/ENEMIES-behaviours.md	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	When	0.05 L, 0.1 L, 1.63 L, 1.16 L
+game-plan/ENEMIES-behaviours.md	Shatter Shards, LA5 Flanker, Skirmisher and Sapper	Recovery	0.3 s
+game-plan/ENEMIES-behaviours.md	Shatter Shards, LA5 Flanker, Skirmisher and Sapper	Strike	0.18 L, 2.3 L, 0.5 s
+game-plan/ENEMIES-behaviours.md	Shatter Shards, LA5 Flanker, Skirmisher and Sapper	Tell	0.75 s, 35 degree
+game-plan/ENEMIES-behaviours.md	Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	Recovery	0.35 s
+game-plan/ENEMIES-behaviours.md	Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	Strike	0.12 s
+game-plan/ENEMIES-behaviours.md	Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	Tell	0.85 s, 0.7 L
+game-plan/ENEMIES-behaviours.md	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	Recovery	0.2 s
+game-plan/ENEMIES-behaviours.md	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	Tell	0.25 s, 0.22 s
+game-plan/ENEMIES-behaviours.md	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	When	0.75 L, 0.1 L
+game-plan/ENEMIES-behaviours.md	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	Wind-up	0.25 s, 0.11 s, 0.22 s
+game-plan/ENEMIES-behaviours.md	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	Recovery	0.54 s, 0.72 s
+game-plan/ENEMIES-behaviours.md	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	Strike	2 L, 0.22 L, 5 L, 0.65 s
+game-plan/ENEMIES-behaviours.md	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	Tell	0.75 s, 0.75 s, 0.9 s
+game-plan/ENEMIES-behaviours.md	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	When	0.8 L, 0.45 L, 3 L, 0.6 L, 2.1 L, 2.1 L, 1.63 L
+game-plan/ENEMIES-behaviours.md	The minute pattern inside a level	Lesson slots	18 s
+game-plan/ENEMIES-behaviours.md	First meetings in the ten levels of each land	Level 6	18 s
+game-plan/ENEMIES-elites.md	How Brotato and Halls of Torment do elites	Brotato	75 %
+game-plan/ENEMIES-elites.md	How Brotato and Halls of Torment do elites	Halls of Torment	130 %, 200 %, 150 %
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Animation and key poses (LR39)	1.4 s, 1.4 s, 0.25 s
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Arrival and far-behind recovery	0.4 s, 0.4 s
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Body, stats, push, root, Freeze and field obstacles (LR43, LR67, LR69, LR70, LR71, LR80, LR91)	1.8 x, 0.43 L, 0.25 x, 0.5 x, 0 x, 0.5 x, 0.5 x
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Boss withdrawal (LR4)	3 s, 0.5 s, 0.4 s, 0.5 s
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Cadence and overlap (LR4)	2.1 L, 2.1 L, 1.63 L, 1.16 L
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Chest, summons and `LiveAdds` clamp	0.6 s, 1.5 L
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Constant tells across all lands (LR50)	0.7 s, 0.8 s, 2.1 L
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Land rules vs elite-only effects (LR42, LR52, LR55)	1.5 s, 0.7 s, 0.6 s, 2.1 L
+game-plan/ENEMIES-elites.md	Shared rules for all 16 named elites	Level 6 veteran trim (PROPOSAL, E2, LR54)	0.7 s, 0.8 s, 2.1 L, 1.35 L
+game-plan/ENEMIES-elites.md	1. Ironclad Captain (LA1 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	1. Ironclad Captain (LA1 Named Elite 1)	Class words	100 degree
+game-plan/ENEMIES-elites.md	1. Ironclad Captain (LA1 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	60 %, 98 %, 1.9 L
+game-plan/ENEMIES-elites.md	Shield-Wall Rally, Ironclad Captain	Recovery	0.45 s, 0.25 x
+game-plan/ENEMIES-elites.md	Shield-Wall Rally, Ironclad Captain	Strike	0.2 s, 3 L, 0.5 x, 0.5 x, 4 s
+game-plan/ENEMIES-elites.md	Shield-Wall Rally, Ironclad Captain	Tell	3 L, 0.9 s
+game-plan/ENEMIES-elites.md	Shield-Wall Rally, Ironclad Captain	When	3 L, 6 s
+game-plan/ENEMIES-elites.md	Shield-Wall Rally, Ironclad Captain	Wind-up	3 L
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Changes	1.9 L, 0.8 s, 1.9 L, 70 degree, 0.14 s, 0.9 s
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Recovery	0.78 s, 0.5 x
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Rider answer	2.5 L
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Strike	0.16 s, 2.5 L, 110 degree
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Tell	0.95 s, 0.8 s, 2.5 L, 110 degree
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	When	2.3 L, 3.4 s
+game-plan/ENEMIES-elites.md	Heavy Cleave, Ironclad Captain	Wind-up	80 %
+game-plan/ENEMIES-elites.md	2. Houndmaster (LA1 Named Elite 2)	Arrival, withdrawal and chest	0.4 s, 0.5 s
+game-plan/ENEMIES-elites.md	2. Houndmaster (LA1 Named Elite 2)	Class words	4.4 L
+game-plan/ENEMIES-elites.md	2. Houndmaster (LA1 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.25 L
+game-plan/ENEMIES-elites.md	Kennel Call, Houndmaster	Changes	1.15 s
+game-plan/ENEMIES-elites.md	Kennel Call, Houndmaster	Recovery	0.5 s, 0.5 x
+game-plan/ENEMIES-elites.md	Kennel Call, Houndmaster	Strike	0.2 s, 0.6 s
+game-plan/ENEMIES-elites.md	Kennel Call, Houndmaster	Tell	0.35 L, 1.15 s
+game-plan/ENEMIES-elites.md	Kennel Call, Houndmaster	When	5 L, 6.5 s, 1.1 L, 1.5 L
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	Changes	3.2 L, 3.2 L, 0.55 L, 30 degree, 0.78 s, 0.65 s
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	Recovery	0.58 s, 0.5 x
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	Rider answer	0.55 L
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	Strike	0.22 s, 0.55 L, 0.65 L, 3.2 L, 3.2 L
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	Tell	0.85 s, 3.2 L, 0.55 L
+game-plan/ENEMIES-elites.md	Chain-Collar Lash, Houndmaster	When	3.4 L, 3.2 s
+game-plan/ENEMIES-elites.md	3. Alpha Dire Wolf (LA2 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	3. Alpha Dire Wolf (LA2 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	0.2 L, 0.1 L, 3 L
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	Changes	0.3 s, 3 L, 2.1 L, 2.4 L, 0.65 L, 0.82 s, 0.75 s
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	Recovery	0.3 s, 0.25 x, 0.75 s, 0.5 x
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	Rider answer	0.75 s
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	Strike	0.28 s, 2.4 L, 0.65 L, 0.7 L, 0.9 L, 0.6 s, 2 s, 1.5 s, 1.63 L, 1.16 L
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	Tell	2.4 L, 0.65 L, 0.84 s, 0.82 s, 0.82 s, 0.8 s
+game-plan/ENEMIES-elites.md	Triple Briar Lunge, Alpha Dire Wolf	When	3 L, 4.2 s, 3 L, 2.1 L
+game-plan/ENEMIES-elites.md	Pack Snarl, Alpha Dire Wolf	Recovery	0.45 s, 0.5 x
+game-plan/ENEMIES-elites.md	Pack Snarl, Alpha Dire Wolf	Rider answer	0.45 s
+game-plan/ENEMIES-elites.md	Pack Snarl, Alpha Dire Wolf	Strike	0.18 s, 3.2 L, 3 s
+game-plan/ENEMIES-elites.md	Pack Snarl, Alpha Dire Wolf	Tell	3.2 L, 0.8 s
+game-plan/ENEMIES-elites.md	Pack Snarl, Alpha Dire Wolf	When	3.2 L, 6.5 s
+game-plan/ENEMIES-elites.md	4. Elder Briar Witch (LA2 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	4. Elder Briar Witch (LA2 Named Elite 2)	Class words	4.8 L
+game-plan/ENEMIES-elites.md	4. Elder Briar Witch (LA2 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.15 L, 0.08 L, 0.82 s
+game-plan/ENEMIES-elites.md	Crossed Hex-Wands, Elder Briar Witch	Changes	4.8 L, 0.95 L, 0.95 L, 0.82 s, 0.56 s
+game-plan/ENEMIES-elites.md	Crossed Hex-Wands, Elder Briar Witch	Recovery	0.56 s, 0.5 x
+game-plan/ENEMIES-elites.md	Crossed Hex-Wands, Elder Briar Witch	Strike	0.16 s, 0.24 L, 5.2 L, 0.65 s, 0.9 L, 0.6 s, 2 s, 0.3 s, 1.5 s, 1.63 L, 1.16 L
+game-plan/ENEMIES-elites.md	Crossed Hex-Wands, Elder Briar Witch	Tell	0.9 s, 0.7 L, 0.7 L, 5.2 L
+game-plan/ENEMIES-elites.md	Crossed Hex-Wands, Elder Briar Witch	When	4.8 L, 3.5 s
+game-plan/ENEMIES-elites.md	Briar Ring Call, Elder Briar Witch	Changes	1.15 s
+game-plan/ENEMIES-elites.md	Briar Ring Call, Elder Briar Witch	Recovery	0.52 s, 0.5 x
+game-plan/ENEMIES-elites.md	Briar Ring Call, Elder Briar Witch	Strike	0.2 s, 0.6 s
+game-plan/ENEMIES-elites.md	Briar Ring Call, Elder Briar Witch	Tell	0.35 L, 1.15 s
+game-plan/ENEMIES-elites.md	Briar Ring Call, Elder Briar Witch	When	4.8 L, 6.8 s, 0.95 L, 50 degree, 50 degree, 1.5 L
+game-plan/ENEMIES-elites.md	5. Bile-Belly Troll (LA3 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	Acid Stampede, Bile-Belly Troll	Recovery	0.72 s, 0.5 x
+game-plan/ENEMIES-elites.md	Acid Stampede, Bile-Belly Troll	Strike	0.58 s, 3.6 L, 0.95 L, 0.95 L, 1.5 L, 0.6 s, 1 L, 0.74 s, 0.7 s, 2.5 s, 1.5 s, 2.1 L
+game-plan/ENEMIES-elites.md	Acid Stampede, Bile-Belly Troll	Tell	0.95 s, 0.8 s, 3.6 L, 0.95 L
+game-plan/ENEMIES-elites.md	Acid Stampede, Bile-Belly Troll	When	3.4 L, 4.2 s
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Changes	1 L, 0.74 s, 2.5 s, 2 L, 90 degree, 1.5 s, 2.1 L
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Frames to draw	2 L
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Recovery	0.85 s, 0.5 x
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Rider answer	2 L, 0.85 s
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Strike	0.16 s, 2 L, 2 L
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	Tell	1.05 s, 0.8 s, 2 L
+game-plan/ENEMIES-elites.md	Belly Belch, Bile-Belly Troll	When	2.1 L, 1.8 L, 4.8 s
+game-plan/ENEMIES-elites.md	6. Coven Mire-Witch (LA3 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	6. Coven Mire-Witch (LA3 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.3 L
+game-plan/ENEMIES-elites.md	Drowned Toll, Coven Mire-Witch	Changes	1.2 s
+game-plan/ENEMIES-elites.md	Drowned Toll, Coven Mire-Witch	Recovery	0.55 s, 0.5 x
+game-plan/ENEMIES-elites.md	Drowned Toll, Coven Mire-Witch	Strike	0.22 s, 0.6 s, 3 L, 3.5 s
+game-plan/ENEMIES-elites.md	Drowned Toll, Coven Mire-Witch	Tell	0.35 L, 3 L, 1.2 s
+game-plan/ENEMIES-elites.md	Drowned Toll, Coven Mire-Witch	When	5.2 L, 3 L, 7 s, 1.05 L, 1.5 L, 3 L
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	Changes	1.35 L, 2.8 L, 1.55 s, 0.14 s, 1.55 s, 0.3 s
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	Recovery	0.54 s, 0.5 x
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	Strike	0.14 s, 0.95 s, 1.25 s, 1.35 L
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	Tell	1.35 L, 0.4 L, 1.6 L, 2.1 L, 1.63 L, 0.95 s, 1.25 s
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	When	5 L, 3.8 s
+game-plan/ENEMIES-elites.md	Mire Grasp, Coven Mire-Witch	Wind-up	1.55 s
+game-plan/ENEMIES-elites.md	7. Obsidian Scarab-Guard (LA4 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	7. Obsidian Scarab-Guard (LA4 Named Elite 1)	Class words	110 degree
+game-plan/ENEMIES-elites.md	7. Obsidian Scarab-Guard (LA4 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	0.35 L, 0.14 L, 2.6 L
+game-plan/ENEMIES-elites.md	Obsidian Lance-Charge, Obsidian Scarab-Guard	Changes	2.6 L, 0.3 s, 0.9 s, 2.4 L, 0.9 L, 0.05 L, 0.48 L, 0.78 s
+game-plan/ENEMIES-elites.md	Obsidian Lance-Charge, Obsidian Scarab-Guard	Recovery	0.68 s, 0.25 x, 0.5 x
+game-plan/ENEMIES-elites.md	Obsidian Lance-Charge, Obsidian Scarab-Guard	Strike	0.6 s, 3.8 L, 0.9 L, 0.95 L, 0.05 L, 0.48 L, 0.45 L, 0.7 s, 2 s, 1.5 s, 1.16 L, 1.63 L
+game-plan/ENEMIES-elites.md	Obsidian Lance-Charge, Obsidian Scarab-Guard	Tell	0.95 s, 0.8 s, 3.8 L, 0.9 L
+game-plan/ENEMIES-elites.md	Obsidian Lance-Charge, Obsidian Scarab-Guard	When	3.6 L, 4.2 s, 110 degree
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	Changes	0.9 s
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	Recovery	0.8 s, 0.5 x
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	Rider answer	0.85 L, 0.8 s
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	Strike	0.18 s, 2.6 L, 0.85 L, 0.1 L, 2.6 L, 0.45 L, 0.7 s, 2 s, 1.5 s, 1.16 L, 1.63 L
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	Tell	0.9 s, 0.8 s, 2.6 L, 0.85 L
+game-plan/ENEMIES-elites.md	Horn-Toss Fissure, Obsidian Scarab-Guard	When	2.5 L, 3.8 s
+game-plan/ENEMIES-elites.md	8. Sun-Priestess (LA4 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	8. Sun-Priestess (LA4 Named Elite 2)	Class words	4.6 L
+game-plan/ENEMIES-elites.md	8. Sun-Priestess (LA4 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.4 L, 0.35 L, 0.45 L, 0.15 L
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	Changes	0.9 s
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	Recovery	0.45 s, 0.5 x, 2.5 L
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	Rider answer	3.2 L
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	Strike	0.2 s, 3.2 L, 5 s, 2.5 L, 3.2 L, 5 s
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	Tell	3.2 L, 0.9 s
+game-plan/ENEMIES-elites.md	Solar Standard, Sun-Priestess	When	3.2 L, 7.5 s
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	Changes	1.8 L, 0.2 L, 2.2 L, 0.76 s, 2.1 L
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	Recovery	0.52 s, 0.5 x
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	Rider answer	3 L
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	Strike	0.34 L, 3 L, 0.62 s, 0.16 s, 3 L, 2.1 L, 0.76 s, 2.2 L, 0.2 L, 2.2 L, 0.38 s
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	Tell	0.9 s, 3 L, 4.8 L, 3 L, 2.1 L, 2.2 L, 90 degree, 0.76 s, 0.7 s
+game-plan/ENEMIES-elites.md	Sunburst Split-Orb, Sun-Priestess	When	4.8 L, 3.6 s
+game-plan/ENEMIES-elites.md	9. Frost Giant Jarl (LA5 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	9. Frost Giant Jarl (LA5 Named Elite 1)	Class words	0.25 x, 0 x, 0.5 x
+game-plan/ENEMIES-elites.md	9. Frost Giant Jarl (LA5 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	0.25 L, 0.1 L
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	Changes	35 degree, 70 degree, 0.78 s, 2.1 L
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	Recovery	0.84 s, 0.5 x
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	Rider answer	3 L, 2.3 L
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	Strike	0.55 s, 0 s, 0.9 L, 0.1 s, 0.55 s, 0.55 L, 0.9 L, 3 L, 0.45 s, 0.55 s, 2.1 L, 2.3 L, 35 degree, 0.78 s, 0.18 L, 2.3 L, 0.42 s
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	Tell	1.1 s, 0.8 s, 3 L, 0.65 L, 0.9 L
+game-plan/ENEMIES-elites.md	Glacial Cleave, Frost Giant Jarl	When	2.8 L, 4.6 s
+game-plan/ENEMIES-elites.md	Frost-Wake Drag, Frost Giant Jarl	Changes	0.9 s
+game-plan/ENEMIES-elites.md	Frost-Wake Drag, Frost Giant Jarl	Recovery	0.82 s, 0.5 x
+game-plan/ENEMIES-elites.md	Frost-Wake Drag, Frost Giant Jarl	Strike	0.16 s, 2.5 L, 65 degree
+game-plan/ENEMIES-elites.md	Frost-Wake Drag, Frost Giant Jarl	Tell	0.9 s, 0.8 s, 2.5 L, 65 degree
+game-plan/ENEMIES-elites.md	Frost-Wake Drag, Frost Giant Jarl	When	2.4 L, 3.8 s
+game-plan/ENEMIES-elites.md	10. Blizzard Caller (LA5 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	10. Blizzard Caller (LA5 Named Elite 2)	Class words	5 L, 2 L
+game-plan/ENEMIES-elites.md	10. Blizzard Caller (LA5 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.3 L, 0.3 L, 0.35 L, 0.1 L, 90 degree, 45 degree
+game-plan/ENEMIES-elites.md	10. Blizzard Caller (LA5 Named Elite 2)	What the rider learns	180 degree, 45 degree
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	Changes	90 degree, 1 s, 0.2 s, 0.16 s, 0.9 s, 45 degree, 1.1 s
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	Recovery	0.56 s, 0.5 x
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	Rider answer	3 L, 45 degree, 2.1 L, 3 L, 90 degree
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	Strike	0.16 s, 0.18 L, 5.2 L, 0.68 s
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	Tell	1.05 s, 180 degree, 45 degree, 0 degree, 90 degree, 5.2 L, 45 degree, 3 L, 0.18 L, 2.12 L, 2.1 L, 3.8 L, 5.2 L
+game-plan/ENEMIES-elites.md	Crystal Hail Fan, Blizzard Caller	When	5 L, 3.8 s
+game-plan/ENEMIES-elites.md	Drift Summon, Blizzard Caller	Changes	1.15 s
+game-plan/ENEMIES-elites.md	Drift Summon, Blizzard Caller	Recovery	0.52 s, 0.5 x
+game-plan/ENEMIES-elites.md	Drift Summon, Blizzard Caller	Strike	0.2 s, 0.6 s
+game-plan/ENEMIES-elites.md	Drift Summon, Blizzard Caller	Tell	0.35 L, 1.15 s
+game-plan/ENEMIES-elites.md	Drift Summon, Blizzard Caller	When	5.2 L, 6.8 s, 1.2 L, 1.5 L
+game-plan/ENEMIES-elites.md	11. Dread Champion (LA6 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	11. Dread Champion (LA6 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	0.25 L, 0.12 L
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	Changes	0.9 s
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	Recovery	0.25 s, 2.5 L, 0.68 s, 0.5 x
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	Rider answer	0.95 L
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	Strike	0.54 s, 3.5 L, 0.95 L, 0.95 L
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	Tell	0.9 s, 0.8 s, 3.5 L, 0.95 L
+game-plan/ENEMIES-elites.md	Twin-Blade Rush, Dread Champion	When	3.5 L, 4 s
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Changes	0.7 L, 1.1 L, 0.9 s, 2.1 L, 0.14 s, 0.4 s
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Recovery	0.8 s, 0.5 x
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Rider answer	100 %, 0.8 s
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Strike	0.16 s, 2.4 L, 65 degree
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Tell	0.9 s, 0.8 s, 2.4 L, 65 degree, 10 degree, 75 degree, 75 degree, 75 degree, 210 degree
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	When	2.5 L, 2.2 L, 3.6 s
+game-plan/ENEMIES-elites.md	X-Cleave Finish, Dread Champion	Wind-up	80 %
+game-plan/ENEMIES-elites.md	12. Brimstone Warlock (LA6 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	12. Brimstone Warlock (LA6 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.3 L
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Changes	5.2 L, 2.1 L, 1 L, 0.8 s, 0.14 s
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Recovery	0.62 s, 0.5 x
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Rider answer	0.62 s
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Strike	0.24 L, 5.2 L, 0.62 s, 0.5 s, 0.14 s
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Tell	5.2 L, 0.85 s, 0.8 s, 0.45 s, 0.8 s, 0.45 s, 0.7 s
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	When	5.2 L, 4.2 s, 2.1 L
+game-plan/ENEMIES-elites.md	Tri-Orb Barrage, Brimstone Warlock	Wind-up	0.8 s
+game-plan/ENEMIES-elites.md	Cinder Muster, Brimstone Warlock	Changes	1.1 s
+game-plan/ENEMIES-elites.md	Cinder Muster, Brimstone Warlock	Recovery	0.52 s, 0.5 x
+game-plan/ENEMIES-elites.md	Cinder Muster, Brimstone Warlock	Strike	0.2 s, 0.6 s
+game-plan/ENEMIES-elites.md	Cinder Muster, Brimstone Warlock	Tell	0.35 L, 1.1 s
+game-plan/ENEMIES-elites.md	Cinder Muster, Brimstone Warlock	When	5.2 L, 6.8 s, 1.1 L, 1.5 L
+game-plan/ENEMIES-elites.md	13. Huntsman of the Glade (LA7 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	13. Huntsman of the Glade (LA7 Named Elite 1)	Painter brief for reference chat (LA7, 1.8x)	1.8 x
+game-plan/ENEMIES-elites.md	13. Huntsman of the Glade (LA7 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	0.2 L, 2.1 L, 1.6 L
+game-plan/ENEMIES-elites.md	13. Huntsman of the Glade (LA7 Named Elite 1)	What the rider learns	2.1 L
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	Changes	0.95 s
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	Recovery	0.66 s, 0.5 x
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	Rider answer	0.6 L
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	Strike	0.46 s, 4.2 L, 0.6 L, 0.7 L
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	Tell	0.95 s, 0.8 s, 4.2 L, 0.6 L, 2.1 L, 0.22 s, 0.95 s, 0.43 L, 0.2 s, 0.95 s
+game-plan/ENEMIES-elites.md	Glamour Spear-Vault, Huntsman of the Glade	When	4.2 L, 4 s, 0.75 L, 0.1 L, 0.96 L, 0.25 s
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Changes	2.1 L, 1.6 L, 2.1 L, 0.85 s, 0.16 s, 1.6 L, 1.6 L, 0.7 s
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Frames to draw	2.1 L, 3.1 L, 1.6 L
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Recovery	0.7 s, 0.5 x
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Rider answer	3.1 L, 2.1 L
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Strike	0.24 s, 2.1 L, 3.1 L, 2.1 L, 1.67 L, 0.43 L, 360 degree
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Tell	0.95 s, 0 L, 2.1 L, 1.67 L, 0.43 L, 1.63 L, 0.64 L, 2.1 L, 3.1 L
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	When	3.1 L, 4.4 s
+game-plan/ENEMIES-elites.md	Chain-Snare Orbit, Huntsman of the Glade	Wind-up	3.1 L
+game-plan/ENEMIES-elites.md	14. Armillary Countess (LA7 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	14. Armillary Countess (LA7 Named Elite 2)	Class words	5 L
+game-plan/ENEMIES-elites.md	14. Armillary Countess (LA7 Named Elite 2)	Painter brief for reference chat (LA7, 1.8x)	1 x
+game-plan/ENEMIES-elites.md	14. Armillary Countess (LA7 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	1.4 L
+game-plan/ENEMIES-elites.md	14. Armillary Countess (LA7 Named Elite 2)	What the rider learns	1.4 L
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Changes	0.2 s, 1.4 L, 2.1 L, 0.85 s, 0.14 s, 1.4 L, 2.1 L, 2.1 L, 0.3 s
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Recovery	0.52 s, 0.5 x
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Rider answer	1.4 L
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Strike	0.18 s, 1.4 L, 0.6 s
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Tell	1.2 s, 1.4 L, 0.35 L
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	When	5 L, 6 s, 1.4 L, 0.65 L, 1.08 L, 1.5 L
+game-plan/ENEMIES-elites.md	Fairy Ring Snare, Armillary Countess	Wind-up	1.4 L
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Changes	0.95 s
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Recovery	0.54 s, 0.5 x
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Rider answer	44 degree
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Strike	0.16 s, 0.22 L, 5 L, 0.65 s
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Tell	0.95 s, 5 L, 44 degree, 22 degree, 34 degree, 22 degree, 34 degree
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	When	5 L, 3.7 s
+game-plan/ENEMIES-elites.md	Armillary Ring-Volley, Armillary Countess	Wind-up	5 L
+game-plan/ENEMIES-elites.md	15. Judicator of the Gate (LA8 Named Elite 1)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	15. Judicator of the Gate (LA8 Named Elite 1)	Class words	120 degree
+game-plan/ENEMIES-elites.md	15. Judicator of the Gate (LA8 Named Elite 1)	Painter brief for reference chat (LA8, 1.8x)	1.8 x
+game-plan/ENEMIES-elites.md	15. Judicator of the Gate (LA8 Named Elite 1)	Veteran trim from Level 6 (PROPOSAL)	45 degree, 0.45 L, 0.4 L, 0.5 L, 0.15 L, 45 degree, 45 degree
+game-plan/ENEMIES-elites.md	15. Judicator of the Gate (LA8 Named Elite 1)	What the rider learns	1.95 L
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	Changes	0.95 s
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	Recovery	0.65 s, 0.25 x, 0.5 x
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	Rider answer	1.15 L
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	Strike	0.58 s, 3.4 L, 1.15 L, 0.95 L
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	Tell	0.95 s, 0.8 s, 3.4 L, 1.15 L
+game-plan/ENEMIES-elites.md	Cardinal Bastion March, Judicator of the Gate	When	3.4 L, 0.85 L, 2.1 L, 4.2 s, 120 degree
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Changes	2.6 L, 45 degree, 0.95 s, 2.4 L, 0.6 L, 0.85 s
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Recovery	0.85 s, 0.5 x
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Rider answer	1.95 L, 0.85 s
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Strike	0.18 s, 2.6 L, 0.65 L
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Tell	1 s, 0.8 s, 2.6 L, 0.65 L
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	When	2.6 L, 4.4 s
+game-plan/ENEMIES-elites.md	Judgement Halberd-Cross, Judicator of the Gate	Wind-up	2.6 L
+game-plan/ENEMIES-elites.md	16. Chime Caller (LA8 Named Elite 2)	Arrival, withdrawal and chest	0.4 s
+game-plan/ENEMIES-elites.md	16. Chime Caller (LA8 Named Elite 2)	Class words	0.43 L
+game-plan/ENEMIES-elites.md	16. Chime Caller (LA8 Named Elite 2)	Painter brief for reference chat (LA8, 1.8x)	1.8 x
+game-plan/ENEMIES-elites.md	16. Chime Caller (LA8 Named Elite 2)	Veteran trim from Level 6 (PROPOSAL)	0.3 L, 240 degree, 120 degree
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Changes	0.9 s, 120 degree, 2.6 L, 120 degree, 0.16 s, 2.1 L, 2.6 L, 1.4 s, 0.9 s
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Frames to draw	240 degree
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Recovery	0.55 s, 0.5 x, 1.1 s, 0.5 x
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Rider answer	120 degree, 1.4 s, 2.6 L
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Strike	1.4 s, 1.4 s, 240 degree, 1.5 s, 1.1 s, 1.4 s, 0.18 s, 240 degree, 2.6 L, 120 degree, 2.6 L, 240 degree, 1.4 s
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Tell	1.4 s, 0.7 s, 1.8 L, 240 degree, 2.6 L, 120 degree, 240 degree
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	When	4.8 L, 1.8 L, 1.5 L, 2.1 L, 4.6 s, 240 degree
+game-plan/ENEMIES-elites.md	Resonant Chime-Staff, Chime Caller	Wind-up	240 degree
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Changes	0.92 s, 1.5 s
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Frames to draw	1.5 s
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Recovery	0.55 s, 0.5 x
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Rider answer	1.5 s
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Strike	0.18 s, 3.4 L, 3.4 L, 4 s, 1.5 s, 1.5 s
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	Tell	3.4 L, 0.92 s
+game-plan/ENEMIES-elites.md	Harmonic Cadence, Chime Caller	When	3.4 L, 6.2 s
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	10. Blizzard Caller	180 degree, 45 degree
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	13. Huntsman of the Glade	2.1 L
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	14. Armillary Countess	1.4 L
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	15. Judicator of the Gate	1.95 L
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	16. Chime Caller	120 degree, 240 degree
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Elder Briar Witch vs Blizzard Caller and Armillary Countess	44 degree, 180 degree, 45 degree
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Huntsman of the Glade vs Alpha Dire Wolf	4.2 L, 0.22 s, 0.96 L, 2.1 L, 1.67 L
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Ironclad Captain's unmarked Rally	0.5 x, 4 s
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Judicator of the Gate vs Chime Caller (LR53)	45 degree, 240 degree, 120 degree, 120 degree, 240 degree
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Obsidian Scarab-Guard vs Judicator of the Gate	2.6 L, 45 degree
+game-plan/ENEMIES-elites.md	Sixteen distinct lessons and overlap resolutions	Sun-Priestess vs bolt-fan casters	3.2 L
+game-plan/ENEMIES-elites.md	What is UNKNOWN and awaits play-review testing	Final play-review tuning of Level 6 veteran-trim follow-up timings, breakable Chime-Staff durability and LA7/LA8 phone-width contrast	0.5 x, 2.1 L, 1.4 s
+game-plan/ENEMIES-elites.md	What is UNKNOWN and awaits play-review testing	How near the rider must ride to break the planted Chime-Staff	120 degree, 1.22 L, 1.5 L
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Arena	3 s, 2 L, 8 L, 8 L, 4 L
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Arrival	900 s, 3 s, 1 s
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Damage and resets	3 x, 0.75 s
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Danger marks	1 L, 1 L
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Room to answer	2.1 L, 1.63 L, 1.16 L, 1.16 L, 1.16 L, 0.3 s
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Targeting	0.7 L
+game-plan/ENEMIES-lords.md	Fight, space and warnings	Tell floors	1.05 s, 1.2 s, 0.2 s, 0.2 s
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	Card settings and key poses	0.35 s, 0 %, 50 %, 90 %, 55 %, 90 %, 0.25 s
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	End states	2.5 s, 3 s, 3 s, 2 s, 75 %
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	Helpers	2 L, 9 s
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	Loops	1 s, 1.2 s, 2 L
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	Phase outlines	2.2 L
+game-plan/ENEMIES-lords.md	Phases, loops, helpers and the wall	Phases	2 s, 1.7 s, 2 s
+game-plan/ENEMIES-lords.md	Borderland Keep: Castellan Vane	Helpers	3.2 L, 0.9 s, 0.55 s, 0.72 s, 2.25 s
+game-plan/ENEMIES-lords.md	V1. Gate Sweep, Castellan Vane	Keys	0 s
+game-plan/ENEMIES-lords.md	V1. Gate Sweep, Castellan Vane	Recovery	0.97 s
+game-plan/ENEMIES-lords.md	V1. Gate Sweep, Castellan Vane	Strike	0.35 s, 115 degree, 2.6 L
+game-plan/ENEMIES-lords.md	V1. Gate Sweep, Castellan Vane	Tell	1.25 s
+game-plan/ENEMIES-lords.md	V1. Gate Sweep, Castellan Vane	When	2.6 L
+game-plan/ENEMIES-lords.md	V2. Gate Thrust, Castellan Vane	Keys	0 s
+game-plan/ENEMIES-lords.md	V2. Gate Thrust, Castellan Vane	Recovery	0.92 s, 1.36 s
+game-plan/ENEMIES-lords.md	V2. Gate Thrust, Castellan Vane	Strike	0.3 s, 1 L, 3.5 L
+game-plan/ENEMIES-lords.md	V2. Gate Thrust, Castellan Vane	Tell	1.05 s
+game-plan/ENEMIES-lords.md	V3. Pike Wall, Castellan Vane	Keys	0.18 s
+game-plan/ENEMIES-lords.md	V3. Pike Wall, Castellan Vane	Recovery	0.96 s
+game-plan/ENEMIES-lords.md	V3. Pike Wall, Castellan Vane	Strike	0.35 s, 0.18 s, 0.8 L
+game-plan/ENEMIES-lords.md	V3. Pike Wall, Castellan Vane	Tell	1.25 s
+game-plan/ENEMIES-lords.md	V3. Pike Wall, Castellan Vane	When	2.1 L
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	Keys	0 s
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	Recovery	0.94 s, 1.4 s
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	Strike	0.5 s, 1.5 L, 5 L, 0.5 s
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	Tell	1.45 s
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	What changes	0.2 s
+game-plan/ENEMIES-lords.md	V4. Last Gate, Castellan Vane	When	5 L
+game-plan/ENEMIES-lords.md	V5. Banner Reversal, Castellan Vane	Keys	0 s
+game-plan/ENEMIES-lords.md	V5. Banner Reversal, Castellan Vane	Recovery	0.96 s
+game-plan/ENEMIES-lords.md	V5. Banner Reversal, Castellan Vane	Strike	0.4 s, 145 degree, 2.5 L
+game-plan/ENEMIES-lords.md	V5. Banner Reversal, Castellan Vane	Tell	1.25 s
+game-plan/ENEMIES-lords.md	V5. Banner Reversal, Castellan Vane	When	2.5 L
+game-plan/ENEMIES-lords.md	V6. To the Gate, Castellan Vane	Recovery	0.95 s
+game-plan/ENEMIES-lords.md	V6. To the Gate, Castellan Vane	Strike	0.35 s
+game-plan/ENEMIES-lords.md	V6. To the Gate, Castellan Vane	Tell	0.65 L, 1.1 s
+game-plan/ENEMIES-lords.md	V6. To the Gate, Castellan Vane	When	3 L
+game-plan/ENEMIES-lords.md	Blackwood Weald: The Horned Warden	Helpers	2.95 s
+game-plan/ENEMIES-lords.md	W1. Antler Rush, The Horned Warden	Keys	0 s
+game-plan/ENEMIES-lords.md	W1. Antler Rush, The Horned Warden	Recovery	0.86 s
+game-plan/ENEMIES-lords.md	W1. Antler Rush, The Horned Warden	Strike	0.65 s, 0.7 L, 4.5 L, 0.65 s, 1.25 L
+game-plan/ENEMIES-lords.md	W1. Antler Rush, The Horned Warden	Tell	1.3 s, 1.8 L, 1.25 L, 2.4 L, 0.45 L, 1.5 L
+game-plan/ENEMIES-lords.md	W1. Antler Rush, The Horned Warden	When	4.5 L
+game-plan/ENEMIES-lords.md	W2. Crooked Axe, The Horned Warden	Keys	0 s
+game-plan/ENEMIES-lords.md	W2. Crooked Axe, The Horned Warden	Recovery	0.85 s, 1.12 s
+game-plan/ENEMIES-lords.md	W2. Crooked Axe, The Horned Warden	Strike	0.35 s
+game-plan/ENEMIES-lords.md	W2. Crooked Axe, The Horned Warden	Tell	1.05 s, 1.05 L, 2.5 L, 100 degree
+game-plan/ENEMIES-lords.md	W2. Crooked Axe, The Horned Warden	When	2.5 L
+game-plan/ENEMIES-lords.md	W3. Root Snare, The Horned Warden	Keys	0.09 s
+game-plan/ENEMIES-lords.md	W3. Root Snare, The Horned Warden	Recovery	0.86 s
+game-plan/ENEMIES-lords.md	W3. Root Snare, The Horned Warden	Strike	0.35 s, 0.09 s
+game-plan/ENEMIES-lords.md	W3. Root Snare, The Horned Warden	Tell	1.25 L, 1.05 s
+game-plan/ENEMIES-lords.md	W4. Call the Hunt, The Horned Warden	Recovery	0.85 s
+game-plan/ENEMIES-lords.md	W4. Call the Hunt, The Horned Warden	Strike	0.4 s
+game-plan/ENEMIES-lords.md	W4. Call the Hunt, The Horned Warden	Tell	0.7 L, 1.1 s
+game-plan/ENEMIES-lords.md	W4. Call the Hunt, The Horned Warden	When	5 L
+game-plan/ENEMIES-lords.md	W5. Cut Down the Trail, The Horned Warden	Keys	0 s
+game-plan/ENEMIES-lords.md	W5. Cut Down the Trail, The Horned Warden	Recovery	0.85 s, 1.13 s
+game-plan/ENEMIES-lords.md	W5. Cut Down the Trail, The Horned Warden	Strike	0.5 s, 6 L, 0.5 s
+game-plan/ENEMIES-lords.md	W5. Cut Down the Trail, The Horned Warden	Tell	1.1 L, 6 L, 1.3 s
+game-plan/ENEMIES-lords.md	W6. Crown in the Oak, The Horned Warden	Keys	0 s
+game-plan/ENEMIES-lords.md	W6. Crown in the Oak, The Horned Warden	Recovery	0.72 s, 1.25 s
+game-plan/ENEMIES-lords.md	W6. Crown in the Oak, The Horned Warden	Strike	0.8 s, 0 s, 0.7 L, 4.8 L, 0.8 s
+game-plan/ENEMIES-lords.md	W6. Crown in the Oak, The Horned Warden	Tell	1.5 s
+game-plan/ENEMIES-lords.md	W6. Crown in the Oak, The Horned Warden	When	0.8 L, 45 degree, 4.8 L, 0.65 L, 3.8 L, 2.1 L
+game-plan/ENEMIES-lords.md	B1. Anchor Fall, The Drowned Baron	Keys	0.18 s
+game-plan/ENEMIES-lords.md	B1. Anchor Fall, The Drowned Baron	Recovery	0.73 s, 1.11 s
+game-plan/ENEMIES-lords.md	B1. Anchor Fall, The Drowned Baron	Strike	0.35 s, 0.18 s
+game-plan/ENEMIES-lords.md	B1. Anchor Fall, The Drowned Baron	Tell	1.35 L, 1.35 s
+game-plan/ENEMIES-lords.md	B1. Anchor Fall, The Drowned Baron	When	3 L, 1.9 L
+game-plan/ENEMIES-lords.md	B2. Bog Gates, The Drowned Baron	Keys	0 s
+game-plan/ENEMIES-lords.md	B2. Bog Gates, The Drowned Baron	Recovery	0.73 s, 1.12 s
+game-plan/ENEMIES-lords.md	B2. Bog Gates, The Drowned Baron	Strike	1.1 s, 0.8 L, 5.5 L, 2 L
+game-plan/ENEMIES-lords.md	B2. Bog Gates, The Drowned Baron	Tell	1.35 s, 5.5 L, 2 L, 70 degree
+game-plan/ENEMIES-lords.md	B3. Mire Breath, The Drowned Baron	Keys	0.4 s
+game-plan/ENEMIES-lords.md	B3. Mire Breath, The Drowned Baron	Recovery	0.72 s
+game-plan/ENEMIES-lords.md	B3. Mire Breath, The Drowned Baron	Strike	0.65 s, 0.25 s, 0.4 s, 0.52 s, 0.65 s
+game-plan/ENEMIES-lords.md	B3. Mire Breath, The Drowned Baron	Tell	1 L, 1.03 s
+game-plan/ENEMIES-lords.md	B3. Mire Breath, The Drowned Baron	When	2.6 L
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	Keys	0 s
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	Recovery	0.75 s
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	Rider answer	4.8 L
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	Strike	0.9 s, 0 s, 0.65 L, 5 L, 0.9 s
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	Tell	1.35 s
+game-plan/ENEMIES-lords.md	B4. Undertow Mooring, The Drowned Baron	When	1.15 L, 55 degree, 5 L, 35 degree, 2.1 L, 4.8 L
+game-plan/ENEMIES-lords.md	B5. The Toll Returns, The Drowned Baron	Keys	0 s, 0.35 s, 0.62 s, 1.05 s
+game-plan/ENEMIES-lords.md	B5. The Toll Returns, The Drowned Baron	Recovery	0.7 s, 1.16 s
+game-plan/ENEMIES-lords.md	B5. The Toll Returns, The Drowned Baron	Strike	1.05 s, 0 s, 0.6 L, 3 L, 0.35 s, 0.62 s, 0.62 s, 3 L, 1.05 s
+game-plan/ENEMIES-lords.md	B5. The Toll Returns, The Drowned Baron	Tell	1.55 s
+game-plan/ENEMIES-lords.md	B5. The Toll Returns, The Drowned Baron	When	3 L, 75 degree, 1.75 L
+game-plan/ENEMIES-lords.md	B6. Empty Basin, The Drowned Baron	Keys	0 s
+game-plan/ENEMIES-lords.md	B6. Empty Basin, The Drowned Baron	Recovery	0.64 s
+game-plan/ENEMIES-lords.md	B6. Empty Basin, The Drowned Baron	Strike	1.2 s, 0 s, 1.2 s
+game-plan/ENEMIES-lords.md	B6. Empty Basin, The Drowned Baron	Tell	1.35 s
+game-plan/ENEMIES-lords.md	B6. Empty Basin, The Drowned Baron	When	1 L, 5 L, 1 L, 3 L, 0.105 L
+game-plan/ENEMIES-lords.md	D1. Twin Pillar Sight, Pharaoh of Dust	Keys	0.22 s
+game-plan/ENEMIES-lords.md	D1. Twin Pillar Sight, Pharaoh of Dust	Recovery	0.62 s, 1 s
+game-plan/ENEMIES-lords.md	D1. Twin Pillar Sight, Pharaoh of Dust	Strike	0.45 s, 0.22 s, 7 L
+game-plan/ENEMIES-lords.md	D1. Twin Pillar Sight, Pharaoh of Dust	Tell	0.8 L, 1.4 s, 2.1 L
+game-plan/ENEMIES-lords.md	D2. Sandstorm Wall, Pharaoh of Dust	Keys	0 s
+game-plan/ENEMIES-lords.md	D2. Sandstorm Wall, Pharaoh of Dust	Recovery	0.6 s, 1.02 s
+game-plan/ENEMIES-lords.md	D2. Sandstorm Wall, Pharaoh of Dust	Strike	1.35 s, 0.75 L, 1.35 s
+game-plan/ENEMIES-lords.md	D2. Sandstorm Wall, Pharaoh of Dust	Tell	1.4 s, 2.4 L, 2 L
+game-plan/ENEMIES-lords.md	D3. Beneath the Crown, Pharaoh of Dust	Keys	0.22 s
+game-plan/ENEMIES-lords.md	D3. Beneath the Crown, Pharaoh of Dust	Recovery	0.65 s
+game-plan/ENEMIES-lords.md	D3. Beneath the Crown, Pharaoh of Dust	Strike	0.45 s, 0.22 s
+game-plan/ENEMIES-lords.md	D3. Beneath the Crown, Pharaoh of Dust	Tell	1.25 L, 1.4 s
+game-plan/ENEMIES-lords.md	D3. Beneath the Crown, Pharaoh of Dust	When	1.3 L, 4.2 L
+game-plan/ENEMIES-lords.md	D4. Sarcophagus Mouth, Pharaoh of Dust	Keys	0 s
+game-plan/ENEMIES-lords.md	D4. Sarcophagus Mouth, Pharaoh of Dust	Recovery	0.61 s
+game-plan/ENEMIES-lords.md	D4. Sarcophagus Mouth, Pharaoh of Dust	Strike	0.5 s, 0.38 s
+game-plan/ENEMIES-lords.md	D4. Sarcophagus Mouth, Pharaoh of Dust	Tell	1 s
+game-plan/ENEMIES-lords.md	D4. Sarcophagus Mouth, Pharaoh of Dust	When	1.1 L
+game-plan/ENEMIES-lords.md	D5. Crossed Horizons, Pharaoh of Dust	Keys	0.6 s
+game-plan/ENEMIES-lords.md	D5. Crossed Horizons, Pharaoh of Dust	Recovery	0.64 s
+game-plan/ENEMIES-lords.md	D5. Crossed Horizons, Pharaoh of Dust	Strike	0.85 s, 0.12 s, 0.25 s, 0.6 s, 0.85 s
+game-plan/ENEMIES-lords.md	D5. Crossed Horizons, Pharaoh of Dust	Tell	1.6 s
+game-plan/ENEMIES-lords.md	D5. Crossed Horizons, Pharaoh of Dust	When	1.5 L, 1 L, 90 degree, 2.2 L
+game-plan/ENEMIES-lords.md	D6. The Two Sand Glasses, Pharaoh of Dust	Keys	0.35 s
+game-plan/ENEMIES-lords.md	D6. The Two Sand Glasses, Pharaoh of Dust	Recovery	0.68 s, 1.4 s
+game-plan/ENEMIES-lords.md	D6. The Two Sand Glasses, Pharaoh of Dust	Strike	0.65 s, 0.3 s, 0.65 s
+game-plan/ENEMIES-lords.md	D6. The Two Sand Glasses, Pharaoh of Dust	Tell	1.4 s
+game-plan/ENEMIES-lords.md	D6. The Two Sand Glasses, Pharaoh of Dust	When	1 L, 2.4 L
+game-plan/ENEMIES-lords.md	D7. Pillars of the Last Door, Pharaoh of Dust	Keys	0 s, 0.45 s, 1.1 s, 1.7 s
+game-plan/ENEMIES-lords.md	D7. Pillars of the Last Door, Pharaoh of Dust	Recovery	0.64 s, 1.18 s
+game-plan/ENEMIES-lords.md	D7. Pillars of the Last Door, Pharaoh of Dust	Strike	1.7 s, 0.45 s, 0.45 s, 1.1 s, 90 degree, 1.1 s, 1.7 s
+game-plan/ENEMIES-lords.md	D7. Pillars of the Last Door, Pharaoh of Dust	Tell	1.6 s
+game-plan/ENEMIES-lords.md	D7. Pillars of the Last Door, Pharaoh of Dust	When	1.25 L, 2.1 L, 90 degree, 2.1 L
+game-plan/ENEMIES-lords.md	Frostpeak Pass: The Winter Sovereign	Arena	8 L, 6.25 L
+game-plan/ENEMIES-lords.md	F1. Boreal Sweep, The Winter Sovereign	Keys	0 s
+game-plan/ENEMIES-lords.md	F1. Boreal Sweep, The Winter Sovereign	Recovery	0.59 s
+game-plan/ENEMIES-lords.md	F1. Boreal Sweep, The Winter Sovereign	Strike	0.75 s, 0.75 L
+game-plan/ENEMIES-lords.md	F1. Boreal Sweep, The Winter Sovereign	Tell	80 degree, 6.5 L, 1.45 s, 0.75 L
+game-plan/ENEMIES-lords.md	F1. Boreal Sweep, The Winter Sovereign	When	40 degree, 40 degree
+game-plan/ENEMIES-lords.md	F2. Needles in the Snow, The Winter Sovereign	Keys	0.22 s
+game-plan/ENEMIES-lords.md	F2. Needles in the Snow, The Winter Sovereign	Recovery	0.58 s
+game-plan/ENEMIES-lords.md	F2. Needles in the Snow, The Winter Sovereign	Strike	0.8 s, 0.22 s, 0.76 s
+game-plan/ENEMIES-lords.md	F2. Needles in the Snow, The Winter Sovereign	Tell	0.85 L, 0.98 s
+game-plan/ENEMIES-lords.md	F2. Needles in the Snow, The Winter Sovereign	When	2.2 L
+game-plan/ENEMIES-lords.md	F3. Glacier Draws In, The Winter Sovereign	Recovery	0.6 s
+game-plan/ENEMIES-lords.md	F3. Glacier Draws In, The Winter Sovereign	Strike	0.8 s
+game-plan/ENEMIES-lords.md	F3. Glacier Draws In, The Winter Sovereign	Tell	6.25 L, 8 L, 2 s
+game-plan/ENEMIES-lords.md	F4. Low Diamonds, The Winter Sovereign	Keys	0 s
+game-plan/ENEMIES-lords.md	F4. Low Diamonds, The Winter Sovereign	Recovery	0.57 s, 0.9 s
+game-plan/ENEMIES-lords.md	F4. Low Diamonds, The Winter Sovereign	Strike	0.82 s, 0 s, 0.5 L, 5.5 L, 0.82 s
+game-plan/ENEMIES-lords.md	F4. Low Diamonds, The Winter Sovereign	Tell	0.98 s
+game-plan/ENEMIES-lords.md	F4. Low Diamonds, The Winter Sovereign	When	0.75 L, 5.5 L, 35 degree, 1.8 L, 2.3 L
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	Keys	0.12 s
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	Recovery	0.58 s
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	Strike	0.5 s, 0.12 s
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	Tell	1.65 s
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	What changes	1.3 s
+game-plan/ENEMIES-lords.md	F5. Glass Faults, The Winter Sovereign	When	0.9 L, 4 L
+game-plan/ENEMIES-lords.md	F6. Avalanche Gate, The Winter Sovereign	Keys	0 s
+game-plan/ENEMIES-lords.md	F6. Avalanche Gate, The Winter Sovereign	Recovery	0.58 s, 0.92 s
+game-plan/ENEMIES-lords.md	F6. Avalanche Gate, The Winter Sovereign	Strike	1.45 s, 0 s, 0.7 L, 6 L, 3.2 L, 2.8 L, 1.45 s
+game-plan/ENEMIES-lords.md	F6. Avalanche Gate, The Winter Sovereign	Tell	1.45 s
+game-plan/ENEMIES-lords.md	F6. Avalanche Gate, The Winter Sovereign	When	120 degree, 6 L, 3.2 L, 36 degree
+game-plan/ENEMIES-lords.md	F7. Crown of Rime, The Winter Sovereign	Keys	0 s, 0.45 s, 0.9 s, 1.5 s
+game-plan/ENEMIES-lords.md	F7. Crown of Rime, The Winter Sovereign	Recovery	0.56 s, 1.1 s
+game-plan/ENEMIES-lords.md	F7. Crown of Rime, The Winter Sovereign	Strike	1.5 s, 0 s, 0.45 s, 0.45 s, 0.9 s, 1.5 s, 1.5 s
+game-plan/ENEMIES-lords.md	F7. Crown of Rime, The Winter Sovereign	Tell	1.65 s
+game-plan/ENEMIES-lords.md	F7. Crown of Rime, The Winter Sovereign	When	1.8 L, 75 degree, 4.05 L, 6.25 L, 0.09 L
+game-plan/ENEMIES-lords.md	A1. Furnace Lance, The Ashen Monarch	Keys	0 s, 0.22 s
+game-plan/ENEMIES-lords.md	A1. Furnace Lance, The Ashen Monarch	Recovery	0.56 s
+game-plan/ENEMIES-lords.md	A1. Furnace Lance, The Ashen Monarch	Strike	0.82 s, 0 s, 1.6 L, 0.7 L, 5 L, 0.6 s, 0.22 s
+game-plan/ENEMIES-lords.md	A1. Furnace Lance, The Ashen Monarch	Tell	1.5 s
+game-plan/ENEMIES-lords.md	A1. Furnace Lance, The Ashen Monarch	When	5 L, 110 degree, 1.65 L
+game-plan/ENEMIES-lords.md	A2. Iron Thurible, The Ashen Monarch	Keys	0 s
+game-plan/ENEMIES-lords.md	A2. Iron Thurible, The Ashen Monarch	Recovery	0.56 s
+game-plan/ENEMIES-lords.md	A2. Iron Thurible, The Ashen Monarch	Strike	0.4 s, 0.6 L, 0 s
+game-plan/ENEMIES-lords.md	A2. Iron Thurible, The Ashen Monarch	Tell	120 degree, 3 L, 1.5 s
+game-plan/ENEMIES-lords.md	A2. Iron Thurible, The Ashen Monarch	When	3 L
+game-plan/ENEMIES-lords.md	A3. Bellows Close, The Ashen Monarch	Keys	0 s, 0.65 s
+game-plan/ENEMIES-lords.md	A3. Bellows Close, The Ashen Monarch	Recovery	0.56 s, 0.9 s
+game-plan/ENEMIES-lords.md	A3. Bellows Close, The Ashen Monarch	Strike	1.1 s, 0.6 L, 0.22 s, 0.45 s, 0.65 s, 1.1 s
+game-plan/ENEMIES-lords.md	A3. Bellows Close, The Ashen Monarch	Tell	1.5 s, 6 L, 4.5 L, 2.2 L, 1 L
+game-plan/ENEMIES-lords.md	A4. Rake the Furnace, The Ashen Monarch	Keys	0 s
+game-plan/ENEMIES-lords.md	A4. Rake the Furnace, The Ashen Monarch	Recovery	0.55 s, 0.87 s
+game-plan/ENEMIES-lords.md	A4. Rake the Furnace, The Ashen Monarch	Strike	0.72 s, 0 s, 0.65 L
+game-plan/ENEMIES-lords.md	A4. Rake the Furnace, The Ashen Monarch	Tell	0.96 s
+game-plan/ENEMIES-lords.md	A4. Rake the Furnace, The Ashen Monarch	When	2 L, 0.7 L
+game-plan/ENEMIES-lords.md	A5. Ember Litany, The Ashen Monarch	Keys	0.75 s
+game-plan/ENEMIES-lords.md	A5. Ember Litany, The Ashen Monarch	Recovery	0.57 s, 1.32 s
+game-plan/ENEMIES-lords.md	A5. Ember Litany, The Ashen Monarch	Strike	1.05 s, 0 s, 0.3 s, 0.75 s, 1.05 s
+game-plan/ENEMIES-lords.md	A5. Ember Litany, The Ashen Monarch	Tell	1.7 s
+game-plan/ENEMIES-lords.md	A5. Ember Litany, The Ashen Monarch	When	0.95 L, 2.85 L, 2.85 L
+game-plan/ENEMIES-lords.md	A6. Hung Chain, The Ashen Monarch	Keys	0 s, 0.4 s, 0.85 s, 1.35 s
+game-plan/ENEMIES-lords.md	A6. Hung Chain, The Ashen Monarch	Recovery	0.56 s
+game-plan/ENEMIES-lords.md	A6. Hung Chain, The Ashen Monarch	Strike	1.35 s, 0 s, 0.4 s, 0.85 s, 13 degree, 0.7 L, 3.1 L, 1.35 s
+game-plan/ENEMIES-lords.md	A6. Hung Chain, The Ashen Monarch	Tell	1.5 s
+game-plan/ENEMIES-lords.md	A6. Hung Chain, The Ashen Monarch	When	1.4 L, 100 degree, 3.1 L
+game-plan/ENEMIES-lords.md	A7. Last Draught, The Ashen Monarch	Keys	0 s, 0.85 s, 0.95 s, 1.8 s
+game-plan/ENEMIES-lords.md	A7. Last Draught, The Ashen Monarch	Recovery	0.55 s, 1.12 s
+game-plan/ENEMIES-lords.md	A7. Last Draught, The Ashen Monarch	Strike	1.8 s, 0 s, 0.8 L, 5.2 L, 0.85 s, 0.85 s, 0.95 s, 1.8 s
+game-plan/ENEMIES-lords.md	A7. Last Draught, The Ashen Monarch	Tell	1.7 s
+game-plan/ENEMIES-lords.md	A7. Last Draught, The Ashen Monarch	When	125 degree, 8 L, 2.4 L, 0.9 L, 2.8 L
+game-plan/ENEMIES-lords.md	Gloaming Glade: The Gloaming Queen	Helpers	1.55 s
+game-plan/ENEMIES-lords.md	Gloaming Glade: The Gloaming Queen	Look and phases	2.2 L
+game-plan/ENEMIES-lords.md	G1. Thorn Courtesy, The Gloaming Queen	Keys	0 s
+game-plan/ENEMIES-lords.md	G1. Thorn Courtesy, The Gloaming Queen	Recovery	0.53 s
+game-plan/ENEMIES-lords.md	G1. Thorn Courtesy, The Gloaming Queen	Strike	0.85 s, 0.55 L, 2.6 L
+game-plan/ENEMIES-lords.md	G1. Thorn Courtesy, The Gloaming Queen	Tell	0.93 s, 110 degree
+game-plan/ENEMIES-lords.md	G1. Thorn Courtesy, The Gloaming Queen	When	2.6 L
+game-plan/ENEMIES-lords.md	G2. Mirror Court, The Gloaming Queen	Keys	0 s
+game-plan/ENEMIES-lords.md	G2. Mirror Court, The Gloaming Queen	Recovery	0.53 s
+game-plan/ENEMIES-lords.md	G2. Mirror Court, The Gloaming Queen	Strike	6 L, 0.5 s, 1.34 s, 0.45 s
+game-plan/ENEMIES-lords.md	G2. Mirror Court, The Gloaming Queen	Tell	0.9 L, 1.55 s, 0.3 s
+game-plan/ENEMIES-lords.md	G2. Mirror Court, The Gloaming Queen	When	60 degree, 4.5 L
+game-plan/ENEMIES-lords.md	G3. Bad Ground for Dancing, The Gloaming Queen	Keys	0.22 s
+game-plan/ENEMIES-lords.md	G3. Bad Ground for Dancing, The Gloaming Queen	Recovery	0.53 s, 0.85 s
+game-plan/ENEMIES-lords.md	G3. Bad Ground for Dancing, The Gloaming Queen	Strike	0.82 s, 0.22 s, 0.8 s
+game-plan/ENEMIES-lords.md	G3. Bad Ground for Dancing, The Gloaming Queen	Tell	0.93 s, 2.4 L, 0.65 L
+game-plan/ENEMIES-lords.md	G3. Bad Ground for Dancing, The Gloaming Queen	When	65 degree
+game-plan/ENEMIES-lords.md	G4. Loose the Pale Hunt, The Gloaming Queen	Recovery	0.53 s
+game-plan/ENEMIES-lords.md	G4. Loose the Pale Hunt, The Gloaming Queen	Strike	0.4 s
+game-plan/ENEMIES-lords.md	G4. Loose the Pale Hunt, The Gloaming Queen	Tell	0.7 L, 1.1 s
+game-plan/ENEMIES-lords.md	G4. Loose the Pale Hunt, The Gloaming Queen	When	5.5 L
+game-plan/ENEMIES-lords.md	G5. Kindly Lie, The Gloaming Queen	Keys	0.28 s
+game-plan/ENEMIES-lords.md	G5. Kindly Lie, The Gloaming Queen	Recovery	0.53 s, 1 s
+game-plan/ENEMIES-lords.md	G5. Kindly Lie, The Gloaming Queen	Strike	0.95 s, 0.28 s, 0.93 s
+game-plan/ENEMIES-lords.md	G5. Kindly Lie, The Gloaming Queen	Tell	1.15 L, 1.75 s
+game-plan/ENEMIES-lords.md	G5. Kindly Lie, The Gloaming Queen	When	2.5 L
+game-plan/ENEMIES-lords.md	G6. Thorn Through Glass, The Gloaming Queen	Keys	0 s, 1.25 s
+game-plan/ENEMIES-lords.md	G6. Thorn Through Glass, The Gloaming Queen	Recovery	0.53 s
+game-plan/ENEMIES-lords.md	G6. Thorn Through Glass, The Gloaming Queen	Strike	1.25 s, 0 s, 1.25 s
+game-plan/ENEMIES-lords.md	G6. Thorn Through Glass, The Gloaming Queen	Tell	1.55 s
+game-plan/ENEMIES-lords.md	G6. Thorn Through Glass, The Gloaming Queen	When	1 L, 6 L, 2.2 L
+game-plan/ENEMIES-lords.md	G7. Silver Footfall, The Gloaming Queen	Keys	0 s, 1.25 s
+game-plan/ENEMIES-lords.md	G7. Silver Footfall, The Gloaming Queen	Recovery	0.53 s
+game-plan/ENEMIES-lords.md	G7. Silver Footfall, The Gloaming Queen	Strike	1.25 s, 0 s, 1.1 s
+game-plan/ENEMIES-lords.md	G7. Silver Footfall, The Gloaming Queen	Tell	1.1 L, 1.55 s
+game-plan/ENEMIES-lords.md	G7. Silver Footfall, The Gloaming Queen	When	1.8 L, 1.1 L, 1.65 L
+game-plan/ENEMIES-lords.md	G8. Last Court, The Gloaming Queen	Keys	0 s, 0.75 s, 1.1 s, 1.85 s
+game-plan/ENEMIES-lords.md	G8. Last Court, The Gloaming Queen	Recovery	0.53 s, 1.05 s
+game-plan/ENEMIES-lords.md	G8. Last Court, The Gloaming Queen	Strike	1.85 s, 0 s, 0.7 L, 5.5 L, 0.75 s, 1.1 s, 1.85 s
+game-plan/ENEMIES-lords.md	G8. Last Court, The Gloaming Queen	Tell	1.75 s
+game-plan/ENEMIES-lords.md	G8. Last Court, The Gloaming Queen	When	110 degree, 5.5 L, 145 degree, 1.65 L, 35 degree, 3.5 L, 105 degree
+game-plan/ENEMIES-lords.md	Highdawn Terrace: The Dawn Archon	Test and first read	45 degree, 240 degree, 120 degree
+game-plan/ENEMIES-lords.md	R1. Justiciar Point, The Dawn Archon	Keys	0 s
+game-plan/ENEMIES-lords.md	R1. Justiciar Point, The Dawn Archon	Recovery	0.5 s
+game-plan/ENEMIES-lords.md	R1. Justiciar Point, The Dawn Archon	Strike	0.45 s, 0.7 L
+game-plan/ENEMIES-lords.md	R1. Justiciar Point, The Dawn Archon	Tell	1.1 L, 5.2 L, 1.6 s
+game-plan/ENEMIES-lords.md	R1. Justiciar Point, The Dawn Archon	When	0.65 L
+game-plan/ENEMIES-lords.md	R2. Divide the Terrace, The Dawn Archon	Keys	0.25 s
+game-plan/ENEMIES-lords.md	R2. Divide the Terrace, The Dawn Archon	Recovery	0.5 s
+game-plan/ENEMIES-lords.md	R2. Divide the Terrace, The Dawn Archon	Strike	0.5 s, 0.25 s
+game-plan/ENEMIES-lords.md	R2. Divide the Terrace, The Dawn Archon	Tell	0.85 L, 1.6 s
+game-plan/ENEMIES-lords.md	R2. Divide the Terrace, The Dawn Archon	When	45 degree, 2.1 L
+game-plan/ENEMIES-lords.md	R3. Procession of Blades, The Dawn Archon	Keys	0 s
+game-plan/ENEMIES-lords.md	R3. Procession of Blades, The Dawn Archon	Recovery	0.5 s, 0.84 s
+game-plan/ENEMIES-lords.md	R3. Procession of Blades, The Dawn Archon	Strike	1 s, 0.8 L
+game-plan/ENEMIES-lords.md	R3. Procession of Blades, The Dawn Archon	Tell	1.6 s
+game-plan/ENEMIES-lords.md	R3. Procession of Blades, The Dawn Archon	When	1.25 L, 2 L
+game-plan/ENEMIES-lords.md	R4. Marble Sentence, The Dawn Archon	Keys	0 s, 0.65 s, 0.78 s, 1.45 s
+game-plan/ENEMIES-lords.md	R4. Marble Sentence, The Dawn Archon	Recovery	0.5 s
+game-plan/ENEMIES-lords.md	R4. Marble Sentence, The Dawn Archon	Strike	1.45 s, 0 s, 0.65 s, 0.65 s, 0.78 s, 1.45 s, 1.45 s
+game-plan/ENEMIES-lords.md	R4. Marble Sentence, The Dawn Archon	Tell	1.6 s
+game-plan/ENEMIES-lords.md	R4. Marble Sentence, The Dawn Archon	When	2.25 L
+game-plan/ENEMIES-lords.md	R5. The Three Edicts, The Dawn Archon	Keys	0.9 s
+game-plan/ENEMIES-lords.md	R5. The Three Edicts, The Dawn Archon	Recovery	0.5 s, 1 s
+game-plan/ENEMIES-lords.md	R5. The Three Edicts, The Dawn Archon	Strike	1.2 s, 0.25 s, 0.45 s, 0.9 s, 0.7 s, 1.2 s, 1.15 s
+game-plan/ENEMIES-lords.md	R5. The Three Edicts, The Dawn Archon	Tell	0.85 L, 1.6 s
+game-plan/ENEMIES-lords.md	R5. The Three Edicts, The Dawn Archon	When	4.8 L
+game-plan/ENEMIES-lords.md	R6. First Light, The Dawn Archon	Keys	0 s, 0.2 s, 0.3 s, 0.3 s
+game-plan/ENEMIES-lords.md	R6. First Light, The Dawn Archon	Recovery	0.5 s, 1.4 s
+game-plan/ENEMIES-lords.md	R6. First Light, The Dawn Archon	Strike	2.7 s, 0.12 s, 0.35 s, 2.35 s, 2.7 s, 2 s, 2 s, 2 s
+game-plan/ENEMIES-lords.md	R6. First Light, The Dawn Archon	Tell	1.9 s, 0.94 L
+game-plan/ENEMIES-lords.md	R6. First Light, The Dawn Archon	When	90 degree, 1.5 L
+game-plan/ENEMIES-lords.md	R7. Hinge Line, The Dawn Archon	Keys	0 s
+game-plan/ENEMIES-lords.md	R7. Hinge Line, The Dawn Archon	Recovery	0.5 s
+game-plan/ENEMIES-lords.md	R7. Hinge Line, The Dawn Archon	Strike	0.94 s, 0 s, 0.6 L, 4.4 L, 0.94 s
+game-plan/ENEMIES-lords.md	R7. Hinge Line, The Dawn Archon	Tell	0.9 s
+game-plan/ENEMIES-lords.md	R7. Hinge Line, The Dawn Archon	When	0.7 L, 4.4 L
+game-plan/ENEMIES-lords.md	R8. A Terrace Apart, The Dawn Archon	Keys	0 s, 1.45 s
+game-plan/ENEMIES-lords.md	R8. A Terrace Apart, The Dawn Archon	Recovery	0.5 s
+game-plan/ENEMIES-lords.md	R8. A Terrace Apart, The Dawn Archon	Strike	1.45 s, 0 s, 1.45 s, 1.24 s
+game-plan/ENEMIES-lords.md	R8. A Terrace Apart, The Dawn Archon	Tell	1.6 s
+game-plan/ENEMIES-lords.md	R8. A Terrace Apart, The Dawn Archon	When	75 degree, 7.8 L, 2.1 L
+game-plan/ENEMIES-lords.md	Live lord overlays (UI51)	Level clear	3 s
+game-plan/ENEMIES-lords.md	Live lord overlays (UI51)	Phase break	2 s

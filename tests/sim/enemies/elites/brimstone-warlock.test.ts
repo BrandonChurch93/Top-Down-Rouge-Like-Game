@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, prove } from './bed';
+import { summonPrintsSpots } from './looks';
 
 describe('Brimstone Warlock (ENEMIES-elites.md l.394)', () => {
   it('Tri-Orb Barrage: three shots, one after another, each its own Hit', () => {
@@ -36,5 +37,11 @@ describe('Brimstone Warlock (ENEMIES-elites.md l.394)', () => {
         expect(seen.laid.every((l) => l.form === 'mark')).toBe(true);
       },
     });
+  });
+  // "No red danger mark. One neutral broken ash-swirl spawn circle per clamped Ash Thrall (1 to 3 circles,
+  // radius 0.35 L), rotating inward for 1.10 s" (l.416). The lead's ruling of Dec 5, 2026, 5:55 AM MT: "The
+  // summons' circles carry the contract's 'spot'" (R71; ENEMIES-behaviours.md l.378; l.21).
+  it('Cinder Muster: every circle of its tell prints the contract\'s neutral mark `spot`, one an Ash Thrall told, from the tell\'s first tick to its last (l.416, l.21; R71)', () => {
+    summonPrintsSpots('Cinder Muster, Brimstone Warlock');
   });
 });

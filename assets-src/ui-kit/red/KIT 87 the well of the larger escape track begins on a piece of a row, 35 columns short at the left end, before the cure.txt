@@ -1,0 +1,45 @@
+KIT 87, the red before the cure. Read off the machine's clock: 3:16 PM MT, Dec 6, 2026. On agent/world-kit-e3, cut from KIT 83 9a564e741446002ce10632a7aeecd7e40c142184 (in the first head of T53, 1d699623).
+The command: npx vitest run tests/world/kit/ui_kit.redrawn_well.test.ts ; exit 1
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.redrawn_well.test.ts (4 tests | 2 failed) 47ms
+   ❯ the well of a track painted again larger (4)
+     ✓ is read on a track, and every named row is a track of the index 3ms
+     × begins and ends on a row: the named outermost row steps in from the row next toward the middle, both ends together, no farther than the other side's does 28ms
+     × cuts a row of the named tracks and of no other, and the track's row gives the well that is left 1ms
+     ✓ red control: a first row left as a piece at one end is found 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn_well.test.ts > the well of a track painted again larger > begins and ends on a row: the named outermost row steps in from the row next toward the middle, both ends together, no farther than the other side's does
+AssertionError: bar.escape.track: the first row of its well: expected 39 to be less than or equal to 4
+ ❯ tests/world/kit/ui_kit.redrawn_well.test.ts:72:92
+     70|       const steps = stepsOf(rowsOf(mask));
+     71|       said.push(`${name}: its well's first row (row ${steps.top}) step…
+     72|       if (CUT[name] === 'first') expect(steps.first, `${name}: the fir…
+       |                                                                                            ^
+     73|       if (CUT[name] === 'last') expect(steps.last, `${name}: the last …
+     74|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn_well.test.ts > the well of a track painted again larger > cuts a row of the named tracks and of no other, and the track's row gives the well that is left
+AssertionError: bar.escape.track: expected 0 to be greater than 0
+ ❯ tests/world/kit/ui_kit.redrawn_well.test.ts:82:35
+     80|       if (CUT[name] === undefined) { expect(mask.cut_px, name).toBe(0)…
+     81|       else {
+     82|         expect(mask.cut_px, name).toBeGreaterThan(0);
+       |                                   ^
+     83|         // The row that is left is the measure's: the mask begins one …
+     84|         const side = CUT[name] === 'first' ? 1 : 3;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  22:16:48
+   Duration  2.65s (import 96%, tests 2%, transform 2%)
+

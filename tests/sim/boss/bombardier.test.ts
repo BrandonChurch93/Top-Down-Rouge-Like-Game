@@ -11,14 +11,14 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { AnyShape, Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
-import { at, boxOfLane, fightOf, hazardById, HEALTH, inside, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, cueTicksNamed, fightOf, hazardById, HEALTH, inside, momentNamed, momentsNamed, momentsSince, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
@@ -140,13 +140,34 @@ function stage(f: F, body: Vec, rider: Vec): void {
   rideTo(f, rider);
 }
 
-/** Play on, the rider in the middle, to the last tick before the loop's place `step` begins (its attack would start on the next). */
+/** The Powder Ring's place in the loop of either form (l.366, l.406): read off the loop's own order. */
+const RING_AT = (['lob', 'roll', 'ring', 'barrel'] as BombardierAttack[]).indexOf('ring');
+/**
+ * THE WALK IN (the row O1807; the lead's ruling of Dec 6, 2026, 4:52 PM MT; bombardier.ts, `walksIn`): with
+ * the ring locked, before a Powder Ring's tell it walks toward the ring's middle until it stands no farther
+ * from it than the ring's radius less the card's length to its kegs. How far outside that place it stands,
+ * in L: nought or less where it tells from where it stands. The whole of it is held in
+ * bombardier-ring-wall.test.ts; here the tests that come to a Powder Ring count with it.
+ */
+const outOfReach = (f: F): number => (f.fight.ring!.locked ? far(f.body.pos, middle(f)) - (f.fight.ring!.r - f.kit.ring.awayL) : 0);
+/** The ticks of that walk from where it stands, a whole stride of Walk a tick: the test's own reckoning. */
+const walkInTicks = (f: F): number => Math.max(0, Math.ceil(outOfReach(f) / (walk(f) / f.data.stepHz)));
+/** True before a tick in which it walks in: the rest before the Powder Ring, its own time over, too far out. */
+const walksInNext = (f: F): boolean => {
+  const o = own(f);
+  return o.phase === 'rest' && o.step === RING_AT - 1 && f.state.clock.tick + 1 >= o.until && outOfReach(f) > 0;
+};
+
+/**
+ * Play on, the rider in the middle, to the last tick before the loop's place `step` begins (its attack would
+ * start on the next). Before the Powder Ring's place that is the last tick of the walk in, where it walks.
+ */
 function before(f: F, step: number, loop = 0): void {
   until(f, () => {
     const o = own(f);
     if (o.loop === loop) {
       if (step === 0 && o.phase === 'start') return true;
-      if (o.phase === 'rest' && o.step === step - 1 && f.state.clock.tick + 1 >= o.until) return true;
+      if (o.phase === 'rest' && o.step === step - 1 && f.state.clock.tick + 1 >= o.until && !(step === RING_AT && walksInNext(f))) return true;
     }
     if (step === 0 && o.loop === loop - 1 && o.phase === 'opening' && f.state.clock.tick + 1 >= o.until) return true;
     park(f);
@@ -200,6 +221,8 @@ describe('the Bombardier\'s kit', () => {
     expect(k.barrel).toEqual({
       name: kitCard('Bo4').name, class: 'Heavy', radiusL: kitCardNumber('Bo4', 'Tell', 'radius_L'), tellS: n(f, 'bombardier.barrel.tell_s'),
       windupS: kitCardDurationS('Bo4', 'Wind-up'), strikeS: kitCardDurationS('Bo4', 'Strike'), recoveryS: 0,
+      // The counted fuse marks of the tell (l.409 "three fuse marks on its rim burn down one after another, 0.8 s each"), off the card's words.
+      marks: kitNumber('Bo4', 'Tell', 'count'), markS: kitCardNumber('Bo4', 'Tell', 'time_s'),
     });
   });
 });
@@ -208,6 +231,10 @@ describe('the Bombardier\'s loop (l.366)', () => {
   it('plain: Keg Lob, rest, Fuse Roll, rest, Powder Ring, opening; the first loop\'s tells are longer by the extra, its wind-up is not', () => {
     const f = fixture();
     const t = (s: number) => f.ctx.ticks(s);
+    // It stands by the wall, as the frame lays it, and this kit rides nowhere: before its first Powder Ring it
+    // walks in (O1807), and the rest before the ring is longer by the walk.
+    const walkIn = walkInTicks(f);
+    expect(walkIn).toBeGreaterThan(0);
     const log = phaseLog(f, () => {
       park(f);
       return own(f).loop >= 1;
@@ -225,13 +252,16 @@ describe('the Bombardier\'s loop (l.366)', () => {
       // The keg rolls its lane at Run and bursts at the end, one tick.
       { phase: 'strike', attack: 'roll', loop: 0, ticks: travel + 1 },
       { phase: 'recovery', attack: 'roll', loop: 0, ticks: t(kitCardDurationS('Bo2', 'Recovery')) },
-      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
+      // The land's rest, and the walk in going on in it (O1807).
+      { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) + walkIn },
       { phase: 'tell', attack: 'ring', loop: 0, ticks: t(n(f, 'bombardier.ring.tell_s') + extra(f)) },
       { phase: 'strike', attack: 'ring', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo3', 'Strike')) },
       // "Recovery: straight into the opening" (l.400).
       { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
     ]);
     expect(own(f).blasted).toBe(0);
+    // It stands where it walked to: the second loop's rests are the land's own, each one.
+    expect(walkInTicks(f)).toBe(0);
     // From the second loop its tells are plain.
     const second = phaseLog(f, () => {
       park(f);
@@ -243,6 +273,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
       { phase: 'tell', attack: 'roll', loop: 1, ticks: t(n(f, 'bombardier.roll.tell_s')) },
       { phase: 'tell', attack: 'ring', loop: 1, ticks: t(n(f, 'bombardier.ring.tell_s')) },
     ]);
+    expect(second.filter((l) => l.phase === 'rest').map((l) => l.ticks)).toEqual([restTicks(f), restTicks(f)]);
   });
 
   it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.406)', () => {
@@ -296,11 +327,16 @@ describe('the Bombardier\'s loop (l.366)', () => {
     tick(f);
     expect(own(f).loop).toBe(1);
     expect(f.calls.helpers).toHaveLength(cap);
-    // One has died: the next loop calls one, and no more than the cap stand.
+    // One has died: the next loop calls one for each that died, and no more than the cap stand. (Since the
+    // walk in, O1807, it stands nearer the ring's middle after its first Powder Ring, and the Fuse Roll of
+    // this loop, bowled from there at a rider in the middle, bursts by the far wall, where a helper stands:
+    // the dead are counted on the last tick before the loop, the one this test takes among them.)
     helpersOf(f)[0]!.gone = true;
     before(f, 0, 2);
+    const dead = cap - helpersOf(f).length;
+    expect(dead).toBeGreaterThanOrEqual(1);
     tick(f);
-    expect(f.calls.helpers).toHaveLength(cap + 1);
+    expect(f.calls.helpers).toHaveLength(cap + dead);
     expect(helpersOf(f)).toHaveLength(cap);
   });
 });
@@ -667,6 +703,61 @@ describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
     expect(f.body.pos).toEqual(stood);
   });
 
+  it('its Landing ring carries the printed word fuse from the tick of the tell (l.409 "three fuse marks on its rim burn down one after another"; contract types.ts, DANGER_MARK_KINDS): the ring\'s own circle, the tick its tell began, and it keeps the word live and spent', () => {
+    const f = fixture(true);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel' });
+    const told = f.state.clock.tick;
+    const rings = ringsOf(f, 'barrel');
+    expect(rings).toHaveLength(1);
+    const barrel = rings[0]!;
+    // The word, the ring's own circle (a copy: not the shape that hurts itself), and the tick it shows from.
+    expect(barrel.hazard.mark).toEqual({ kind: 'fuse', shape: { ...barrel.shape }, from: told });
+    expect(barrel.hazard.mark!.shape).not.toBe(barrel.hazard.shape);
+    // The tick its tell began (H6): the share of the tell that is spent is counted from it.
+    expect(barrel.hazard.tellAt).toBe(told);
+    // It is the one hazard of the fight that carries the word.
+    expect(f.state.hazards.filter((h) => h.mark?.kind === 'fuse').map((h) => h.id)).toEqual([barrel.hazard.id]);
+    const mark = JSON.stringify(barrel.hazard.mark);
+    until(f, () => barrel.hazard.phase === 'live', 'the barrel bursts');
+    expect(JSON.stringify(barrel.hazard.mark)).toBe(mark);
+    until(f, () => barrel.hazard.phase === 'spent', 'the burst is over');
+    expect(JSON.stringify(barrel.hazard.mark)).toBe(mark);
+  });
+
+  it('no ring of a Keg Lob, a Fuse Roll or a Powder Ring carries the word fuse: a whole loop of the stronger form before its Great Barrel', () => {
+    const f = fixture(true);
+    const seen = new Set<string>();
+    until(f, () => {
+      for (const h of f.state.hazards) {
+        if (h.owner !== 'boss') continue;
+        seen.add(h.attack);
+        if (h.attack !== kitCard('Bo4').name) expect(h.mark?.kind, h.attack).not.toBe('fuse');
+      }
+      park(f);
+      return own(f).attack === 'barrel';
+    }, 'the Great Barrel begins');
+    expect([...seen].sort()).toEqual([kitCard('Bo1').name, kitCard('Bo2').name, kitCard('Bo3').name, kitCard('Bo4').name].sort());
+  });
+
+  it('where a land\'s signature lays other rings for the Great Barrel, each of them carries the word', () => {
+    const twice: BombardierSeams = {
+      rings: (_state, _ctx, _fight, _body, attack, _nth, kitRings) => (attack === 'barrel' ? { rings: [...kitRings, ...kitRings.map((r) => ({ ...r }))] } : null),
+    };
+    const f = fixture(true, twice);
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel' });
+    const rings = ringsOf(f, 'barrel');
+    expect(rings).toHaveLength(2);
+    for (const r of rings) expect(r.hazard.mark).toEqual({ kind: 'fuse', shape: { ...r.shape }, from: f.state.clock.tick });
+  });
+
   /** Play a Great Barrel set at a spot with the rider at a place, to its burst: where the body stood on every tick of its run. */
   const barrelRun = (f: F, spot: Vec, rider: Vec, laid?: () => void) => {
     before(f, 3);
@@ -816,6 +907,26 @@ describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
     expect(far(f.body.pos, spot)).toBeGreaterThan(0);
     expect(own(f).blasted).toBe(1);
     expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
+  });
+
+  it.each<[string, (share: number) => number]>([
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('bombardier.self_blast_share of %s (the lead\'s order of Dec 4, 2026, 2:02 PM MT): a blast of its own adds no health, and its health stays a number', (_name, of) => {
+    const f = fixture(true);
+    const real = f.ctx.data;
+    const share = of(n(f, 'bombardier.self_blast_share'));
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'bombardier.self_blast_share' ? share : real.number(asked)) };
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    f.body.slowMult = 1 / 4;
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    toBurst(f, barrel.hazard);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBe(HEALTH);
+    expect(f.body.hp).toBeLessThanOrEqual(f.body.maxHp);
   });
 
   it('"Any of its other kegs ... inside the ring go off with it" (l.411): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
@@ -1120,14 +1231,35 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
 describe('how it moves (l.362)', () => {
   it('stands through its rests where its kit holds none of the lengths of its ride, and inside the ring wall always', () => {
     const f = fixture();
-    const stood = { ...f.body.pos };
+    // By the wall, as the frame lays it, it stands through every rest but the walk in before its Powder Ring
+    // (O1807; bombardier-ring-wall.test.ts): on a tick of that walk it comes a stride nearer the ring's
+    // middle, and on every other tick of the loop it stands where it stood.
+    let stood = { ...f.body.pos };
+    let walkedIn = 0;
     until(f, () => {
       // The rider rides at it, nearer each rest.
       if (own(f).phase === 'rest') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), 1));
       else park(f);
+      if (far(f.body.pos, stood) > 0) {
+        expect(own(f)).toMatchObject({ phase: 'rest', step: RING_AT - 1 });
+        expect(f.state.clock.tick).toBeGreaterThanOrEqual(own(f).until);
+        expect(far(f.body.pos, stood)).toBeCloseTo(walk(f) / f.data.stepHz, 9);
+        near(f.body.pos, at(stood, bearing(stood, middle(f)), far(f.body.pos, stood)));
+        walkedIn += 1;
+        stood = { ...f.body.pos };
+      }
       expect(f.body.pos).toEqual(stood);
+      expect(far(f.body.pos, middle(f))).toBeLessThanOrEqual(f.fight.ring!.r - f.body.radius + NEAR / 1000);
       return own(f).loop >= 1;
     }, 'a loop');
+    expect(walkedIn).toBeGreaterThan(0);
+    // Where it stands near enough it walks nowhere: a loop more, and it has not moved.
+    until(f, () => {
+      if (own(f).phase === 'rest') rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)), 1));
+      else park(f);
+      expect(f.body.pos).toEqual(stood);
+      return own(f).loop >= 2;
+    }, 'a loop more');
   });
 
   it('"keeps 3 to 4 L away at Walk": farther than the band\'s far end it walks in at the rider in its rests, no nearer than that end; there it stands; it walks in no other phase', () => {
@@ -1137,15 +1269,24 @@ describe('how it moves (l.362)', () => {
     // The case: the rider in the ring's middle, the Bombardier by the wall, farther from him than the far end.
     expect(far(f.body.pos, middle(f))).toBeGreaterThan(to);
     let walked = 0;
+    // The strides of the walk in before a Powder Ring (O1807; bombardier-ring-wall.test.ts): not the band's.
+    let drawnIn = 0;
     const play = (stop: () => boolean, what: string): void => {
       until(f, () => {
         if (stop()) return true;
         park(f);
         const was = { ...f.body.pos };
         const before = far(was, middle(f));
+        const drawn = walksInNext(f);
         tick(f);
         const moved = far(f.body.pos, was);
-        if (own(f).phase === 'rest') {
+        if (drawn) {
+          // The walk in: a whole stride of Walk at the ring's middle, where the rider stands.
+          expect(own(f).phase).toBe('rest');
+          expect(moved).toBeCloseTo(stride, 9);
+          near(f.body.pos, at(was, bearing(was, middle(f)), moved));
+          drawnIn += 1;
+        } else if (own(f).phase === 'rest') {
           // One stride of Walk at the rider, or what is left to the far end.
           expect(moved).toBeCloseTo(Math.max(0, Math.min(stride, before - to)), 9);
           if (moved > 0) {
@@ -1159,11 +1300,29 @@ describe('how it moves (l.362)', () => {
     play(() => far(f.body.pos, middle(f)) <= to + NEAR / 1000, 'the far end of the band');
     expect(walked).toBeGreaterThan(0);
     expect(far(f.body.pos, middle(f))).toBeCloseTo(to, 9);
-    // Inside the band it stands: a whole loop more, and it has not moved.
-    const stood = { ...f.body.pos };
+    expect(drawnIn).toBe(0);
+    // Inside the band it stands, but for the walk in before its Powder Ring where the band's far end lies
+    // farther out than the plus may be told from: to the end of this loop it moves by that walk alone.
     const loop = own(f).loop;
+    const strides = walked;
+    const wantIn = walkInTicks(f);
+    const whence = far(f.body.pos, middle(f));
+    play(() => own(f).loop > loop, 'the loop\'s end');
+    expect(walked).toBe(strides);
+    // (`play` looks at every second tick, so it sees a part of the walk's strides; the whole walk is told by
+    // where it stands: so many whole strides nearer, and less than a stride nearer than it had to come.)
+    expect(drawnIn).toBeGreaterThan(0);
+    expect(drawnIn).toBeLessThanOrEqual(wantIn);
+    expect(far(f.body.pos, middle(f))).toBeCloseTo(whence - wantIn * stride, 9);
+    expect(outOfReach(f)).toBeLessThanOrEqual(0);
+    expect(outOfReach(f)).toBeGreaterThan(-stride);
+    // A whole loop more, and it has not moved: it stands in the band and near enough for the plus.
+    const stood = { ...f.body.pos };
+    const drew = drawnIn;
+    expect(far(stood, middle(f))).toBeGreaterThanOrEqual(from);
     play(() => own(f).loop > loop + 1, 'a loop more');
     near(f.body.pos, stood);
+    expect(drawnIn).toBe(drew);
   });
 
   it('nearer than the band\'s near end and outside the nearer length it backs off at Walk, straight from the rider, no farther than that end', () => {
@@ -1380,6 +1539,49 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'ring']);
     expect(log.filter((l) => l.phase === 'rest')).toHaveLength(2);
     // The last is the next loop's first.
+    expect(asked).toEqual(['lob', 'roll', 'ring', 'lob']);
+  });
+
+  it('before with `plain`: the plain attack takes the attack\'s place (ENEMIES-bosses.md l.144, l.145: the Keg Lob); it begins at once with its whole wind-up, the attack is not asked for again, and what follows the attack follows', () => {
+    const asked: string[] = [];
+    let plain = false;
+    const seams: BombardierSeams = {};
+    seams.before = (_s, _c, _f, _b, attack) => {
+      asked.push(attack);
+      return plain && attack === 'roll' ? { plain: true } : null;
+    };
+    // The loop as the plain kit has it, for what follows.
+    const kit = fixture(false, seams);
+    const plainLoop = phaseLog(kit, () => {
+      park(kit);
+      return own(kit).loop >= 1;
+    });
+    expect(plainLoop.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'roll', 'ring']);
+
+    plain = true;
+    asked.length = 0;
+    const f = fixture(false, seams);
+    until(f, () => own(f).attack === 'lob', 'the loop\'s own Keg Lob');
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 0 });
+    const windup = own(f).until - own(f).from;
+    until(f, () => {
+      park(f);
+      return asked.includes('roll');
+    }, 'the Fuse Roll\'s turn');
+    // On that very tick the Keg Lob has begun in the Fuse Roll's place of the loop, with its whole wind-up.
+    expect(own(f)).toMatchObject({ phase: 'windup', attack: 'lob', step: 1 });
+    expect(own(f).until - own(f).from).toBe(windup);
+    expect(windup).toBeGreaterThan(0);
+    expect(own(f).inter ?? null).toBeNull();
+    const log = phaseLog(f, () => {
+      park(f);
+      return own(f).loop >= 1;
+    });
+    // The Keg Lob twice, the second in the Fuse Roll's place; the Powder Ring after it; as many rests as the plain loop.
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['lob', 'ring']);
+    expect(log.filter((l) => l.attack === 'roll')).toHaveLength(0);
+    expect(log.filter((l) => l.phase === 'rest').length + 1).toBe(plainLoop.filter((l) => l.phase === 'rest').length);
+    // Asked once for the Fuse Roll and never for the Keg Lob that took its place; the last is the next loop's first.
     expect(asked).toEqual(['lob', 'roll', 'ring', 'lob']);
   });
 
@@ -1929,5 +2131,144 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(played).toBe(true);
     expect(f.calls.helpers).toHaveLength(cap + 1);
     expect(helpersOf(f)).toHaveLength(cap);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Bombardier's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender
+// for every line of the data's sound triggers that stands at a tick of this role). Each moment is named by
+// the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Bombardier\'s moments (game-plan/sound/cues.tsv; l.370, l.375)', () => {
+  /** The plan's words of the moments: a thing that falls (the family's whistle, a body's own), and the kegs' way back. */
+  const FALLS = /between the throw or drop and the landing/;
+  const RESUPPLY = /the kegs come back onto the frame/;
+  /** The lands whose levels hold a fight of the plain Bombardier. */
+  const lands = levels.filter((l) => l.levels.some((lv) => lv.fights.some((x) => x.role === 'Bombardier' && x.strongerForm === false))).map((l) => l.number);
+  /** The kit alone, no signature, in a land: the body is the land's own. */
+  const inLand = (land: number, strong = false): F => {
+    const f = roleFixture((frame) => bombardier(frame, []), 'Bombardier', strong, land);
+    Object.assign(f.kit, STILL);
+    return f;
+  };
+  /** The loop is played, the rider in the middle, until a thing holds: every tick's moments, with the phase it was said in and the tick. */
+  function play(f: F, stop: () => boolean): { tick: number; phase: string; moment: string }[] {
+    const out: { tick: number; phase: string; moment: string }[] = [];
+    // Long enough for many loops: a limit of the test, no number of the game.
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit; i++) {
+      if (stop()) return out;
+      park(f);
+      for (const moment of tickSaid(f)) out.push({ tick: f.state.clock.tick, phase: own(f).phase, moment });
+    }
+    throw new Error('never reached: the end of the play');
+  }
+
+  it('the data keys a falling thing\'s cue to the Bombardier of two lands at least, and the first land\'s is the family\'s whistle', () => {
+    const with_ = lands.filter((land) => momentsNamed(inLand(land).body.body, FALLS).length > 0);
+    expect(with_.length).toBeGreaterThan(1);
+    expect(with_[0]).toBe(lands[0]);
+    expect(momentNamed(fixture().body.body, /falls toward its mark/)).toBe(momentNamed(fixture().body.body, FALLS));
+  });
+
+  it.each(lands)('land %i, "the whistle of each falling keg" (l.375): each keg of a Keg Lob says the body\'s cue of a falling thing once, on the tick the cue has its own length left before the keg lands (it ends as the keg lands), and no other attack of the loop says it', (land) => {
+    const f = inLand(land);
+    const words = momentsNamed(f.body.body, FALLS);
+    const length = words.length > 0 ? cueTicksNamed(f, f.body.body, FALLS) : 0;
+    // Every ring of the Keg Lob, by its hazard: the tick it was thrown and the tick it lands.
+    const kegs = new Map<number, { thrown: number; lands: number }>();
+    const said: number[] = [];
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && own(f).loop < 1; i++) {
+      park(f);
+      const heard = tickSaid(f);
+      for (const b of own(f).blasts) if (b.attack === 'lob' && !kegs.has(b.id)) kegs.set(b.id, { thrown: f.state.clock.tick, lands: b.liveAt });
+      for (const w of words) for (let k = 0; k < timesSaid(heard, w); k++) said.push(f.state.clock.tick);
+    }
+    expect(own(f).loop, 'the first loop was played').toBe(1);
+    expect(kegs.size).toBe(lobCount());
+    const want = [...kegs.values()].map((k) => Math.max(k.thrown, k.lands - length)).sort((a, b) => a - b);
+    expect(said).toEqual(words.length > 0 ? want : []);
+    // The fall is longer than the cue in the plan's numbers: it begins after the throw, in the keg's flight.
+    if (words.length > 0) for (const k of kegs.values()) expect(k.lands - length).toBeGreaterThan(k.thrown);
+  });
+
+  it('a keg whose ring a Rise again took says nothing more (LR34)', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, FALLS);
+    park(f);
+    untilPhase(f, 'tell', 'lob');
+    expect(ringsOf(f, 'lob')).toHaveLength(1);
+    const lands_ = ringsOf(f, 'lob')[0]!.hazard.liveAt;
+    expect(lands_ - cueTicksNamed(f, f.body.body, FALLS)).toBeGreaterThan(f.state.clock.tick);
+    const from = f.ctx.events.length;
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.open);
+    until(f, () => f.state.clock.tick >= lands_, 'the tick the keg would have landed');
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+  });
+
+  it('the re-supply (LR106, l.370): the kegs a Keg Lob threw come back in the rest that follows, and the frame\'s whole after a Powder Ring in the opening, one at a time, each with its clink, spread evenly over the rest or the opening; a Fuse Roll leaves the frame full; none in a wind-up, a tell, a strike or a recovery', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    // The phases of the loop as they begin: where a rest or an opening starts and ends, and what went before.
+    const phases: { phase: string; attack: string; from: number; until: number }[] = [];
+    let last = '';
+    const said = play(f, () => {
+      const o = own(f);
+      const key = `${o.phase}/${o.attack}/${o.step}`;
+      if (key !== last) {
+        phases.push({ phase: o.phase, attack: o.attack, from: o.from, until: o.until });
+        last = key;
+      }
+      return o.loop >= 1;
+    }).filter((m) => m.moment === word);
+    const count = lobCount();
+    // Evenly: the k-th of n at the k-th of n + 1 equal parts of the phase.
+    const spread = (p: { from: number; until: number }, kegs: number) => Array.from({ length: kegs }, (_, k) => p.from + Math.floor(((k + 1) * (p.until - p.from)) / (kegs + 1)));
+    const rests = phases.filter((p) => p.phase === 'rest');
+    const opening = phases.filter((p) => p.phase === 'opening');
+    expect(rests).toHaveLength(2);
+    expect(opening).toHaveLength(1);
+    // The rest after the Keg Lob: its kegs. The rest after the Fuse Roll: none. The opening after the Powder Ring: the frame's whole.
+    expect(said.map((m) => m.tick)).toEqual([...spread(rests[0]!, count), ...spread(opening[0]!, count)]);
+    for (const m of said) expect(['rest', 'opening']).toContain(m.phase);
+    // Each on a tick of its own, the frame full again before the next tell.
+    expect(new Set(said.map((m) => m.tick)).size).toBe(said.length);
+    expect(own(f).kegs).toEqual({ out: 0, of: 0 });
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+  });
+
+  it('a Keg Lob broken off after its first keg (l.158) brings one keg back, at the middle of its rest', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    // No way out of two rings together: the second keg cancels itself and those after it.
+    f.answer = (marks) => (marks.length > 1 ? false : undefined);
+    const before_ = play(f, () => own(f).phase === 'rest').filter((m) => m.moment === word);
+    expect(own(f).lob.thrown).toBe(1);
+    const rest = { from: own(f).from, until: own(f).until };
+    const said = play(f, () => own(f).phase !== 'rest').filter((m) => m.moment === word);
+    // The first tick of the rest was played with the last of the recovery: nothing was said on it.
+    expect([...before_, ...said].map((m) => m.tick)).toEqual([rest.from + Math.floor((rest.until - rest.from) / [f, f].length)]);
+  });
+
+  it('a Freeze holds the kegs\' way back with the rest (LR67): none rises on a held tick, and each rises once', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, RESUPPLY);
+    const hold = 9;
+    park(f);
+    untilPhase(f, 'rest');
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const from = f.ctx.events.length;
+    ticks(f, hold);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    const said = play(f, () => own(f).phase !== 'rest').filter((m) => m.moment === word);
+    expect(said).toHaveLength(lobCount());
+  });
+
+  it('the stronger form carries no small kegs in view (l.370): nothing comes back, and nothing is said', () => {
+    const f = fixture(true);
+    const word = momentNamed(f.body.body, RESUPPLY);
+    const said = play(f, () => own(f).loop >= 1).filter((m) => m.moment === word);
+    expect(said).toEqual([]);
+    expect(own(f).kegs).toEqual({ out: 0, of: 0 });
   });
 });

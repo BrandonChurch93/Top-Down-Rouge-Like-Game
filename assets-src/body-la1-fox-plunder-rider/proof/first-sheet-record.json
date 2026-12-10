@@ -1,0 +1,330 @@
+{
+ "main": "739c642a",
+ "tree": "The tree of the floor's stills: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "className": "Boss",
+ "drawnLengthL": 1.85,
+ "approvedPx": [
+  508,
+  521
+ ],
+ "takes": {
+  "move": {
+   "file": "original/t4_move.png",
+   "factor": 1.3257,
+   "groundRow": 580,
+   "figures": {
+    "move-1": {
+     "box": [
+      26,
+      149,
+      428,
+      542
+     ],
+     "liftPx": 50.4,
+     "widthPx": 533,
+     "heightPx": 521
+    },
+    "move-2": {
+     "box": [
+      468,
+      149,
+      862,
+      556
+     ],
+     "liftPx": 31.8,
+     "widthPx": 522,
+     "heightPx": 540
+    },
+    "move-3": {
+     "box": [
+      886,
+      149,
+      1312,
+      563
+     ],
+     "liftPx": 22.5,
+     "widthPx": 565,
+     "heightPx": 549
+    },
+    "move-4": {
+     "box": [
+      1345,
+      150,
+      1723,
+      580
+     ],
+     "liftPx": 0.0,
+     "widthPx": 501,
+     "heightPx": 570
+    },
+    "spare": {
+     "box": [
+      1771,
+      149,
+      2162,
+      581
+     ],
+     "liftPx": -1.3,
+     "widthPx": 518,
+     "heightPx": 573
+    }
+   }
+  },
+  "rest": {
+   "file": "original/t1_rest.png",
+   "factor": 1.06544,
+   "groundRow": 670,
+   "figures": {
+    "cal": {
+     "box": [
+      22,
+      182,
+      499,
+      671
+     ],
+     "liftPx": -1.1,
+     "widthPx": 508,
+     "heightPx": 521
+    },
+    "rest-2": {
+     "box": [
+      523,
+      182,
+      997,
+      671
+     ],
+     "liftPx": -1.1,
+     "widthPx": 505,
+     "heightPx": 521
+    },
+    "rest-3": {
+     "box": [
+      1020,
+      181,
+      1495,
+      671
+     ],
+     "liftPx": -1.1,
+     "widthPx": 506,
+     "heightPx": 522
+    },
+    "open-1": {
+     "box": [
+      1524,
+      188,
+      1980,
+      670
+     ],
+     "liftPx": 0.0,
+     "widthPx": 486,
+     "heightPx": 514
+    }
+   }
+  }
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80.0,
+   "zoom": 1,
+   "step": 59,
+   "seed": 0,
+   "knightPx": [
+    960,
+    583
+   ],
+   "figures": {
+    "approved": {
+     "drawnPx": [
+      144,
+      148
+     ],
+     "liftPx": 14.3
+    },
+    "move-1": {
+     "drawnPx": [
+      151,
+      148
+     ],
+     "liftPx": 14.3
+    },
+    "move-2": {
+     "drawnPx": [
+      148,
+      153
+     ],
+     "liftPx": 9.0
+    },
+    "move-3": {
+     "drawnPx": [
+      160,
+      156
+     ],
+     "liftPx": 6.4
+    },
+    "move-4": {
+     "drawnPx": [
+      142,
+      162
+     ],
+     "liftPx": 0.0
+    },
+    "rest-2": {
+     "drawnPx": [
+      143,
+      148
+     ],
+     "liftPx": 14.3
+    },
+    "rest-3": {
+     "drawnPx": [
+      144,
+      148
+     ],
+     "liftPx": 14.3
+    },
+    "open-1": {
+     "drawnPx": [
+      138,
+      146
+     ],
+     "liftPx": 0.0
+    }
+   },
+   "level": "LA1.4",
+   "capRow": "computer",
+   "handedView": {
+    "w": 24,
+    "h": 13.5,
+    "hudTop": 2.59375,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.25,
+      "y": 1.4375,
+      "w": 5.775,
+      "h": 1.0625
+     },
+     {
+      "part": "relics",
+      "x": 0.25,
+      "y": 2.5875000000000004,
+      "w": 5.775,
+      "h": 0.9
+     }
+    ],
+    "hudTray": 3.4875000000000003
+   },
+   "replaySha256": "cef60ff79573a65920ccca364caa5409a4e378f9d19af4181a5aed3f048e07ec",
+   "secondRideEqual": true,
+   "allSheet": {
+    "file": "Dusk Knight - The Fox Plunder-Rider, first sheet, every figure at 300 percent of the wide window on land 1's floor beside the knight on main 739c642a - 2288x1994.jpg",
+    "bytes": 1418972
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.442,
+   "zoom": 1,
+   "step": 59,
+   "seed": 0,
+   "knightPx": [
+    590,
+    1201
+   ],
+   "figures": {
+    "approved": {
+     "drawnPx": [
+      174,
+      178
+     ],
+     "liftPx": 17.3
+    },
+    "move-1": {
+     "drawnPx": [
+      183,
+      178
+     ],
+     "liftPx": 17.3
+    },
+    "move-2": {
+     "drawnPx": [
+      179,
+      185
+     ],
+     "liftPx": 10.9
+    },
+    "move-3": {
+     "drawnPx": [
+      193,
+      188
+     ],
+     "liftPx": 7.7
+    },
+    "move-4": {
+     "drawnPx": [
+      172,
+      195
+     ],
+     "liftPx": 0.0
+    },
+    "rest-2": {
+     "drawnPx": [
+      173,
+      178
+     ],
+     "liftPx": 17.3
+    },
+    "rest-3": {
+     "drawnPx": [
+      173,
+      179
+     ],
+     "liftPx": 17.3
+    },
+    "open-1": {
+     "drawnPx": [
+      166,
+      176
+     ],
+     "liftPx": 0.0
+    }
+   },
+   "level": "LA1.4",
+   "capRow": "phone",
+   "handedView": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607,
+    "hudTop": 5.956967227779902,
+    "hudOver": [
+     {
+      "part": "weapons",
+      "x": 0.49771005558474385,
+      "y": 3.515077267567253,
+      "w": 4.790459285003159,
+      "h": 0.9020994757473481
+     },
+     {
+      "part": "relics",
+      "x": 0.49771005558474385,
+      "y": 4.479390500262694,
+      "w": 4.790459285003159,
+      "h": 0.7465650833771157
+     }
+    ]
+   },
+   "replaySha256": "ba8f3816c157d54b2db9e260e97e5fc9523541b5651ac360ea923175397427a5",
+   "secondRideEqual": true,
+   "allSheet": {
+    "file": "Dusk Knight - The Fox Plunder-Rider, first sheet, every figure at 300 percent of the upright phone on land 1's floor beside the knight on main 739c642a - 2747x2375.jpg",
+    "bytes": 1894211
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, first sheet, the gallop and the rest at the game's size on land 1's floor beside his approved body and the knight, wide and upright phone at 100 and 300 percent on main 739c642a - 2765x1942.jpg",
+  "bytes": 1666468
+ },
+ "takesSheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, the gallop's and the rest's takes whole at their own size with his approved body - 2228x2291.jpg",
+  "bytes": 885697
+ }
+}

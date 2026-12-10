@@ -22,6 +22,8 @@ import { NEAR, bossFixture, own, rideTo, tick, warn } from '../../sim/boss/helpe
 import type { BossFixture } from '../../sim/boss/helpers';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
+/** The last test's own limit: it steps the real boss and the real rider through a warning and a lock. */
+const RIDES_MS = 240_000;
 const ALPHAS = [0, 0.25, 0.5, 1];
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
@@ -131,13 +133,7 @@ describe('the ring is drawn at the shown spot', () => {
   });
 
   const medium = (f: BossFixture, c: Vec): Solid => ({ id: 1, class: 'medium', shape: solidCircle(c.x, c.y, f.data.number('prop_medium_radius_L')) });
-  /** The camera's aim of this tick, where the rider's step keeps it (src/sim/rider/index.ts l.217, `cam.ax`, `cam.ay`). */
-  const aimOf = (f: BossFixture): Vec => {
-    const cam = (f.state.rider.own as unknown as { cam: { ax: number; ay: number } }).cam;
-    return { x: cam.ax, y: cam.ay };
-  };
-
-  it.runIf(RING_SLIDES_OFF_PROPS)('in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\'s own move and the glide\'s step, lies on the camera\'s aim on every tick, and does not step at the lock', () => {
+  it.runIf(RING_SLIDES_OFF_PROPS)('in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\'s own move and the glide\'s step, lies on the boss\'s shown spot on every tick, and does not step at the lock', () => {
     for (const late of [false, true]) {
       const f = bossFixture({ rider: true });
       const r = f.data.number('boss_arena_radius_L');
@@ -174,9 +170,12 @@ describe('the ring is drawn at the shown spot', () => {
         if (!lockedBefore && away({ x: ring.x - knight.x, y: ring.y - knight.y }, { x: ringBefore.x - knightBefore.x, y: ringBefore.y - knightBefore.y }) > glide) jumped += 1;
         if (!lockedBefore && ring.locked) locks += 1;
         const drawn = arenaOf(model, f.state, 1);
-        // On the shown spot of the tick, which is the camera's aim of the tick, to the last bit.
+        // On the shown spot of the tick, to the last bit. Where the camera aims is the rider's part's own to
+        // hold and no clause of this test (the lead's ruling of Dec 6, 2026, 11:22 PM MT: "drop the line that
+        // holds the drawn ring on the camera's aim, whole; the ring stays held on the boss's ringShown at
+        // every tick"; the rider field builder's camera cure ac9ae0c7 eases the aim over the warning and the
+        // slide after the lock).
         expect({ x: drawn.x, y: drawn.y }).toEqual({ ...own(f).ringShown });
-        expect({ x: drawn.x, y: drawn.y }).toEqual(aimOf(f));
         // No step: against the tick before, the knight's own move and the glide's step at the most; after
         // the lock the glide's step alone.
         const knightMoved = lockedBefore ? 0 : away(knight, knightBefore);
@@ -198,5 +197,5 @@ describe('the ring is drawn at the shown spot', () => {
       // At rest in the end: the drawn ring is the wall.
       expect({ x: drawnBefore.x, y: drawnBefore.y }).toEqual({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y });
     }
-  });
+  }, RIDES_MS);
 });

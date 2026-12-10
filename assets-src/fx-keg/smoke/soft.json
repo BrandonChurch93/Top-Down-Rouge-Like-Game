@@ -1,0 +1,33 @@
+{
+ "made": "assets-src/fx-keg/soft.py; MADE BY SCRIPT, NO TAKE",
+ "from": "smoke/puff-2.png",
+ "fromSha256": "2201b9556dfb7123e402f5f173908f04eea60d277345b07ce798537367c58077",
+ "file": "smoke/puff-soft.png",
+ "size": [
+  1481,
+  1596
+ ],
+ "bytes": 1367379,
+ "sha256": "58ba14ebb63b41681a3569858949aded296678d801108c8be424f587be5fe009",
+ "thePacksFrameOfThePuff": [
+  201,
+  217
+ ],
+ "pxOfTheFileToAPxOfThePack": 7.3682,
+ "featherPxOfThePack": 12,
+ "featherPxOfTheFile": 88.42,
+ "edgeAlpha": 8,
+ "coloursMoved": 0,
+ "pixelsWhoseAlphaFell": 669307,
+ "ofPaintedPixels": 1520406,
+ "meanAlphaOfThePaintBefore": 227.3,
+ "meanAlphaOfThePaintAfter": 183.58,
+ "againstTheSheetsWorkingFrame": {
+  "file": "out/work/pack_rim_feather/puff.png",
+  "how": "the new frame brought to the pack's size by this script (Lanczos, colour with its alpha), NOT by the packer: alpha against alpha, of 255",
+  "meanDifference": 3.08,
+  "largestDifference": 29.9,
+  "pixelsMoreThan16Apart": 822,
+  "ofPixels": 43617
+ }
+}

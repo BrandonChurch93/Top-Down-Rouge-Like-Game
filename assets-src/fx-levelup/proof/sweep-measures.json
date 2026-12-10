@@ -1,0 +1,638 @@
+{
+ "main": "7e5612b0",
+ "schedule": "bf1a49a1",
+ "strike_step": 17,
+ "rest_step": 29,
+ "hz": 60,
+ "moments": [
+  20,
+  23,
+  26
+ ],
+ "windows": {
+  "wide": {
+   "crop": [
+    542,
+    0,
+    835,
+    276
+   ],
+   "letters_size_px": 127.60000000000001,
+   "steps": {
+    "16": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "17": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "18": {
+     "share": 0.5417,
+     "lit_px": 190,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 10,
+     "strongest_share_toward_the_glint": 0.065,
+     "strength_told": 0.525,
+     "middle_px": 629.5,
+     "middle_wanted_px": 581.0,
+     "offset_px": 48.5,
+     "breadth_px": 23,
+     "breadth_wanted_px": 123.3,
+     "slant_rad": null,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 216.5,
+     "brightest_letter_without_of_255": 216.5
+    },
+    "19": {
+     "share": 0.5833,
+     "lit_px": 2884,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 56,
+     "strongest_share_toward_the_glint": 0.415,
+     "strength_told": 0.9,
+     "middle_px": 647.5,
+     "middle_wanted_px": 626.0,
+     "offset_px": 21.5,
+     "breadth_px": 62,
+     "breadth_wanted_px": 122.5,
+     "slant_rad": 0.053,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 224.9,
+     "brightest_letter_without_of_255": 224.9
+    },
+    "20": {
+     "share": 0.625,
+     "lit_px": 5580,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.402,
+     "strength_told": 0.9,
+     "middle_px": 689.6,
+     "middle_wanted_px": 692.1,
+     "offset_px": -2.5,
+     "breadth_px": 115,
+     "breadth_wanted_px": 121.7,
+     "slant_rad": 0.306,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 241.6,
+     "brightest_letter_without_of_255": 241.6
+    },
+    "21": {
+     "share": 0.6667,
+     "lit_px": 7017,
+     "lit_on_no_letter_pixel_px": 1,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 69,
+     "strongest_share_toward_the_glint": 0.486,
+     "strength_told": 0.9,
+     "middle_px": 771.6,
+     "middle_wanted_px": 773.6,
+     "offset_px": -1.9,
+     "breadth_px": 112,
+     "breadth_wanted_px": 121.0,
+     "slant_rad": 0.318,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 246.2,
+     "brightest_letter_without_of_255": 246.2
+    },
+    "22": {
+     "share": 0.7083,
+     "lit_px": 5354,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.633,
+     "strength_told": 0.9,
+     "middle_px": 861.0,
+     "middle_wanted_px": 864.7,
+     "offset_px": -3.7,
+     "breadth_px": 105,
+     "breadth_wanted_px": 120.2,
+     "slant_rad": 0.362,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 212.8,
+     "brightest_letter_without_of_255": 212.8
+    },
+    "23": {
+     "share": 0.75,
+     "lit_px": 7144,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.487,
+     "strength_told": 0.9,
+     "middle_px": 957.9,
+     "middle_wanted_px": 960.0,
+     "offset_px": -2.1,
+     "breadth_px": 110,
+     "breadth_wanted_px": 119.4,
+     "slant_rad": 0.381,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.2,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "24": {
+     "share": 0.7917,
+     "lit_px": 4207,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.503,
+     "strength_told": 0.9,
+     "middle_px": 1052.5,
+     "middle_wanted_px": 1054.1,
+     "offset_px": -1.6,
+     "breadth_px": 108,
+     "breadth_wanted_px": 118.7,
+     "slant_rad": 0.713,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 196.7,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "25": {
+     "share": 0.8333,
+     "lit_px": 5313,
+     "lit_on_no_letter_pixel_px": 1,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.452,
+     "strength_told": 0.9,
+     "middle_px": 1139.3,
+     "middle_wanted_px": 1141.7,
+     "offset_px": -2.4,
+     "breadth_px": 110,
+     "breadth_wanted_px": 117.9,
+     "slant_rad": 0.308,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.3,
+     "brightest_letter_without_of_255": 196.8
+    },
+    "26": {
+     "share": 0.875,
+     "lit_px": 5216,
+     "lit_on_no_letter_pixel_px": 1,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.473,
+     "strength_told": 0.9,
+     "middle_px": 1213.3,
+     "middle_wanted_px": 1217.8,
+     "offset_px": -4.5,
+     "breadth_px": 89,
+     "breadth_wanted_px": 117.1,
+     "slant_rad": 0.185,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.3,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "27": {
+     "share": 0.9167,
+     "lit_px": 1525,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 26,
+     "strongest_share_toward_the_glint": 0.193,
+     "strength_told": 0.667,
+     "middle_px": 1239.0,
+     "middle_wanted_px": 1277.3,
+     "offset_px": -38.3,
+     "breadth_px": 32,
+     "breadth_wanted_px": 116.4,
+     "slant_rad": 0.151,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 187.9,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "28": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "29": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "30": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    }
+   },
+   "lit_steps": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "length_steps": 10,
+   "length_s": 0.1667,
+   "calm": {
+    "reduced": {
+     "lit_px_at_rest": 16415,
+     "most_of_255_at_rest": 36,
+     "px_that_differ_between_two_steps_at_rest": 11,
+     "by_at_most_of_255": 1,
+     "through_the_run": [
+      {
+       "step": 20,
+       "lit_px": 18279,
+       "most_of_255": 36,
+       "left_px": 646,
+       "right_px": 1274
+      },
+      {
+       "step": 23,
+       "lit_px": 17872,
+       "most_of_255": 36,
+       "left_px": 652,
+       "right_px": 1268
+      },
+      {
+       "step": 26,
+       "lit_px": 17009,
+       "most_of_255": 36,
+       "left_px": 658,
+       "right_px": 1262
+      }
+     ]
+    },
+    "off": {
+     "lit_px_at_rest": 16415,
+     "most_of_255_at_rest": 36,
+     "px_that_differ_between_two_steps_at_rest": 11,
+     "by_at_most_of_255": 1,
+     "through_the_run": [
+      {
+       "step": 20,
+       "lit_px": 18279,
+       "most_of_255": 36,
+       "left_px": 646,
+       "right_px": 1274
+      },
+      {
+       "step": 23,
+       "lit_px": 17872,
+       "most_of_255": 36,
+       "left_px": 652,
+       "right_px": 1268
+      },
+      {
+       "step": 26,
+       "lit_px": 17009,
+       "most_of_255": 36,
+       "left_px": 658,
+       "right_px": 1262
+      }
+     ]
+    },
+    "reduce_motion": [
+     {
+      "step": 10,
+      "px_that_differ": 0
+     },
+     {
+      "step": 60,
+      "px_that_differ": 0
+     }
+    ]
+   },
+   "file": "Dusk Knight - Level Up, the sweep of light over the words, three moments, with beside without, computer - main 7e5612b0 - 2337x2092.png",
+   "bytes": 2701536
+  },
+  "phoneUpright": {
+   "crop": [
+    129,
+    385,
+    920,
+    406
+   ],
+   "letters_size_px": 141.0,
+   "steps": {
+    "16": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "17": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "18": {
+     "share": 0.5417,
+     "lit_px": 240,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 11,
+     "strongest_share_toward_the_glint": 0.07,
+     "strength_told": 0.525,
+     "middle_px": 225.0,
+     "middle_wanted_px": 171.7,
+     "offset_px": 53.3,
+     "breadth_px": 24,
+     "breadth_wanted_px": 136.2,
+     "slant_rad": null,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 224.1,
+     "brightest_letter_without_of_255": 224.1
+    },
+    "19": {
+     "share": 0.5833,
+     "lit_px": 3473,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 56,
+     "strongest_share_toward_the_glint": 0.435,
+     "strength_told": 0.9,
+     "middle_px": 244.5,
+     "middle_wanted_px": 221.4,
+     "offset_px": 23.2,
+     "breadth_px": 68,
+     "breadth_wanted_px": 135.4,
+     "slant_rad": 0.057,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 221.2,
+     "brightest_letter_without_of_255": 221.2
+    },
+    "20": {
+     "share": 0.625,
+     "lit_px": 6887,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.417,
+     "strength_told": 0.9,
+     "middle_px": 291.7,
+     "middle_wanted_px": 294.2,
+     "offset_px": -2.5,
+     "breadth_px": 127,
+     "breadth_wanted_px": 134.5,
+     "slant_rad": 0.341,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 239.8,
+     "brightest_letter_without_of_255": 239.8
+    },
+    "21": {
+     "share": 0.6667,
+     "lit_px": 8300,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.507,
+     "strength_told": 0.9,
+     "middle_px": 381.9,
+     "middle_wanted_px": 384.0,
+     "offset_px": -2.2,
+     "breadth_px": 124,
+     "breadth_wanted_px": 133.7,
+     "slant_rad": 0.318,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 240.1,
+     "brightest_letter_without_of_255": 240.1
+    },
+    "22": {
+     "share": 0.7083,
+     "lit_px": 6409,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.64,
+     "strength_told": 0.9,
+     "middle_px": 480.7,
+     "middle_wanted_px": 484.5,
+     "offset_px": -3.8,
+     "breadth_px": 116,
+     "breadth_wanted_px": 132.8,
+     "slant_rad": 0.379,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 208.3,
+     "brightest_letter_without_of_255": 208.3
+    },
+    "23": {
+     "share": 0.75,
+     "lit_px": 8525,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.491,
+     "strength_told": 0.9,
+     "middle_px": 587.4,
+     "middle_wanted_px": 589.5,
+     "offset_px": -2.1,
+     "breadth_px": 123,
+     "breadth_wanted_px": 132.0,
+     "slant_rad": 0.4,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.1,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "24": {
+     "share": 0.7917,
+     "lit_px": 5126,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.494,
+     "strength_told": 0.9,
+     "middle_px": 692.3,
+     "middle_wanted_px": 693.2,
+     "offset_px": -0.9,
+     "breadth_px": 121,
+     "breadth_wanted_px": 131.1,
+     "slant_rad": 0.698,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 197.5,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "25": {
+     "share": 0.8333,
+     "lit_px": 6298,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.463,
+     "strength_told": 0.9,
+     "middle_px": 786.9,
+     "middle_wanted_px": 789.8,
+     "offset_px": -2.8,
+     "breadth_px": 122,
+     "breadth_wanted_px": 130.3,
+     "slant_rad": 0.317,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.3,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "26": {
+     "share": 0.875,
+     "lit_px": 6117,
+     "lit_on_no_letter_pixel_px": 12,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 70,
+     "strongest_share_toward_the_glint": 0.493,
+     "strength_told": 0.9,
+     "middle_px": 868.6,
+     "middle_wanted_px": 873.6,
+     "offset_px": -5.1,
+     "breadth_px": 97,
+     "breadth_wanted_px": 129.4,
+     "slant_rad": 0.185,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 206.3,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "27": {
+     "share": 0.9167,
+     "lit_px": 1767,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 26,
+     "strongest_share_toward_the_glint": 0.198,
+     "strength_told": 0.667,
+     "middle_px": 896.5,
+     "middle_wanted_px": 939.2,
+     "offset_px": -42.8,
+     "breadth_px": 34,
+     "breadth_wanted_px": 128.6,
+     "slant_rad": 0.155,
+     "slant_wanted_rad": 0.35,
+     "brightest_letter_with_of_255": 188.1,
+     "brightest_letter_without_of_255": 181.4
+    },
+    "28": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "29": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    },
+    "30": {
+     "share": null,
+     "lit_px": 0,
+     "lit_on_no_letter_pixel_px": 0,
+     "lit_off_the_letters_px": 0,
+     "most_of_255": 0
+    }
+   },
+   "lit_steps": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "length_steps": 10,
+   "length_s": 0.1667,
+   "calm": {
+    "reduced": {
+     "lit_px_at_rest": 19615,
+     "most_of_255_at_rest": 36,
+     "px_that_differ_between_two_steps_at_rest": 13,
+     "by_at_most_of_255": 1,
+     "through_the_run": [
+      {
+       "step": 20,
+       "lit_px": 21736,
+       "most_of_255": 36,
+       "left_px": 244,
+       "right_px": 935
+      },
+      {
+       "step": 23,
+       "lit_px": 21159,
+       "most_of_255": 36,
+       "left_px": 250,
+       "right_px": 928
+      },
+      {
+       "step": 26,
+       "lit_px": 20182,
+       "most_of_255": 36,
+       "left_px": 257,
+       "right_px": 922
+      }
+     ]
+    },
+    "off": {
+     "lit_px_at_rest": 19615,
+     "most_of_255_at_rest": 36,
+     "px_that_differ_between_two_steps_at_rest": 13,
+     "by_at_most_of_255": 1,
+     "through_the_run": [
+      {
+       "step": 20,
+       "lit_px": 21736,
+       "most_of_255": 36,
+       "left_px": 244,
+       "right_px": 935
+      },
+      {
+       "step": 23,
+       "lit_px": 21159,
+       "most_of_255": 36,
+       "left_px": 250,
+       "right_px": 928
+      },
+      {
+       "step": 26,
+       "lit_px": 20182,
+       "most_of_255": 36,
+       "left_px": 257,
+       "right_px": 922
+      }
+     ]
+    },
+    "reduce_motion": [
+     {
+      "step": 10,
+      "px_that_differ": 0
+     },
+     {
+      "step": 60,
+      "px_that_differ": 0
+     }
+    ]
+   },
+   "file": "Dusk Knight - Level Up, the sweep of light over the words, three moments, with beside without, upright phone - main 7e5612b0 - 2556x2090.png",
+   "bytes": 2817265
+  }
+ }
+}

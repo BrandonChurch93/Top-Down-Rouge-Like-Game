@@ -1,0 +1,20 @@
+A sprite sheet for a pixel-art action game seen from a high, tilted camera (a three-quarter view from above, like a classic 16-bit action RPG: the ground is seen from above, but every tree, stone and plant STANDS UPRIGHT on the screen and shows its front). A TALL picture on a fully transparent background.
+
+It holds TWO separate straight strips of the EDGE OF AN OLD DARK OAK WOOD, standing side by side like two columns of a newspaper, with clear transparent space between them. Each strip runs perfectly straight from the picture's TOP edge to its BOTTOM edge and is cut off flat by both.
+
+Each strip is the RIGHT side of a forest clearing in that game. The wood lies to the RIGHT, the open clearing to the LEFT. The third image is the LEFT side of the same clearing, already painted: this picture is its partner on the other side, NOT its mirror image: other trees, other roots, and the light still comes from the upper LEFT, so here the sides of the trunks that face the clearing are the lit ones, dimly. The edge of the wood runs straight UP the screen, so the great oaks of the edge stand ONE BEHIND THE OTHER up the picture, like a row of trees along a road seen from a hill: the tree lower in the picture is nearer and its trunk and lowest boughs stand IN FRONT of the roots of the next tree above it and hide part of them.
+
+Every tree is drawn exactly as the trees of the first image are drawn (the first image is the UPPER edge of the same clearing, already painted for the game): UPRIGHT, its thick gnarled trunk rising straight UP the screen out of a wide flare of roots that grips the ground at its foot, seen from the front and a little from above. NOT seen from straight above: no star of roots lying flat, no tree lying on its side.
+
+From RIGHT to LEFT, each strip is:
+- deep darkness: the crowns, the hanging boughs and the black leaves of the wood reaching out to the right and melting into one unbroken very dark blue-green shadow, ending in a clean, straight, vertical RIGHT edge. The trunks rise only a short way and are then lost in this dark foliage; no bright sky, no whole crown;
+- the trunks and root flares of FOUR OR FIVE huge old oaks standing one behind the other up the strip at UNEVEN distances (two close together and overlapping, then a gap, then one alone), of UNLIKE girth, each with a different pattern of roots. The FOOT of every tree stands on one straight vertical line near the LEFT side of the strip. The great roots spread up and down along the edge and back into the wood; toward the clearing they are SHORT and soon hidden under ground ivy. Between the trees, upright as in the first image: a few mossy standing stones, ferns, low thorn, a few small purple foxgloves, ground ivy;
+- a RAGGED LEFT edge made ONLY of soft low growth: a band of ground ivy, moss cushions, small ferns and tiny pale flowers, at least as wide as a fern, stepping in and out unevenly. Every root ends INSIDE the strip, well before this band; no root tip and no stone lies in it or reaches out past the leaves on the left. No straight line, no border, no path.
+
+At the top end and at the bottom end of each strip there is only dark foliage and low undergrowth, no trunk cut in half: the strips will be joined end to end into one long edge of the wood.
+
+The two strips have the same width and the same scale but differ in everything else.
+
+NOTHING to the left of the ragged edge: no grass, no earth, no ground, no cast shadow, NO mist, NO haze, NO glow, no pale veil. Everything that is not the wood is fully, cleanly transparent.
+
+Scale and style: exactly the wood of the first image and of the third: the trunks, the roots, the leaves, the ferns, the foxgloves and the stones here are the SAME SIZE and seen from the SAME camera as there; the bark as dark and as cool as in the first image. Also the game's approved land painting (second image): crisp hand-pixelled 16-bit look, thin dark outlines, gnarled grey-brown bark with green moss, cold dusk light from the upper left, muted colours. NO orange leaves and nothing bright: the lightest things are pale moss and a few small pale flowers. No text, no labels, no frame, no characters.

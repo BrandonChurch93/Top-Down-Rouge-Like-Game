@@ -11,6 +11,7 @@ import type { Crack } from '../../../src/sim/boss/breaker-la6';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { bossBody, bossFixture, enter, hazard, hit, inside, laneOf, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+import { landings } from './role-helpers';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -52,6 +53,13 @@ function hazardOf(f: BossFixture, crack: Crack): Hazard | undefined {
 /** The marks of the signature that can hurt now. */
 function burning(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.attack === SIGN.name && h.phase === 'live');
+}
+
+/** The rectangle a crack's mark prints, by its two ends and its half width, as the helpers' laneOf reads a lane's. */
+function printedLane(h: Hazard): { x0: number; y0: number; x1: number; y1: number; r: number } {
+  const s = h.mark?.kind === 'patch' ? h.mark.shape : undefined;
+  if (s === undefined || s.kind !== 'box') throw new Error('the hazard carries no patch as a box');
+  return { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
 }
 
 /** From the Behemoth's middle to the middle of the Smash's ring (card B2). */
@@ -148,9 +156,13 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(h.class).toBe('Graze');
     expect(h.phase).toBe('live');
     expect(h.once).toBe(false);
-    // The crack carries the Charge's rectangle as its own mark, and hurts nowhere beyond it (lanes.test.ts).
-    expect(h.mark?.kind).toBe('lane');
-    expect(laneOf(h)).toEqual(lane);
+    // The crack is lingering ground that hurts (l.28): its mark says patch, the maker's word of the contract's
+    // DANGER_MARK_KINDS (the lead's ruling of Dec 5, 2026, 9:09 AM MT), and prints the Charge's rectangle, a
+    // box as before, beyond which it hurts nowhere (lanes.test.ts). It is its cast alone: it has no group.
+    // The Charge's own mark, which told the lane, says lane (runCharge reads the lane off it, helpers' laneOf).
+    expect(h.mark?.kind).toBe('patch');
+    expect(printedLane(h)).toEqual(lane);
+    expect(h.group).toBeUndefined();
     expect(h.mark?.from).toBe(f.state.clock.tick);
     expect(h.shape.kind).toBe('capsule');
     expect(inside(h.shape, { x: (lane.x0 + lane.x1) / 2, y: (lane.y0 + lane.y1) / 2 })).toBe(true);
@@ -164,6 +176,44 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
     expect(h.raw).toBeCloseTo(n('graze') * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes);
     expect(inside(h.shape, middle(lane))).toBe(true);
+  });
+
+  it('"Graze once per second inside" (l.28): the crack carries the clock of lingering ground, the data\'s lingering_ground_every_s', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    expect(h.again).toEqual({ every: T(f, 'lingering_ground_every_s') });
+  });
+
+  it('the crack is one mark and no piece of a cast: it carries no group, so its clock is its own (the contract\'s H3; M9\'s floor reads a group as a mark in pieces)', () => {
+    const f = behemoth();
+    runCharge(f);
+    expect(hazardOf(f, cracks(f)[0]!)!.group).toBeUndefined();
+  });
+
+  it('a rider held in the crack through its hot time takes the Grazes that clock allows and no more: one as it is laid, then one a clock\'s length', () => {
+    const f = behemoth();
+    runCharge(f);
+    const h = hazardOf(f, cracks(f)[0]!)!;
+    const every = T(f, 'lingering_ground_every_s');
+    // A clock of one tick could not be told from none.
+    expect(every).toBeGreaterThan(1);
+    const allowed: number[] = [];
+    for (let t = h.liveAt; t < h.endAt; t += every) allowed.push(t);
+    expect(allowed).toHaveLength(Math.ceil(T(f, 'behemoth.crack_hot_s') / every));
+    // The rider's own reading of a hazard that stays (role-helpers.ts, landings): he touches it on every tick.
+    expect(landings([h], h.liveAt, h.endAt, () => [h])).toEqual(allowed);
+  });
+
+  it('the next Charge\'s crack has a clock of its own: another mark, the same clock\'s length, no group', () => {
+    const f = behemoth();
+    runCharge(f);
+    const first = hazardOf(f, cracks(f)[0]!)!.id;
+    until(f, () => cracks(f).length === 2, 'the next Charge\'s crack');
+    const next = hazardOf(f, cracks(f)[1]!)!;
+    expect(next.id).not.toBe(first);
+    expect(next.again).toEqual({ every: T(f, 'lingering_ground_every_s') });
+    expect(next.group).toBeUndefined();
   });
 
   it('it burns to the end of its hot time and never after: the mark is spent on that tick, and the plate is cooled behemoth.plate_cool_s later', () => {

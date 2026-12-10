@@ -1,0 +1,201 @@
+{
+ "main": "5c604899",
+ "windows": {
+  "wide": {
+   "M1": {
+    "tick": 13306,
+    "tellTick": 13290,
+    "pxPerL": 80,
+    "listed": 5,
+    "radiusL": 0.125,
+    "stepPx": [
+     39.0,
+     36.3,
+     33.2,
+     29.9,
+     26.4
+    ],
+    "beforeUnlikeAfterPx": 6977,
+    "tellBeforeUnlikeAfterPx": 0,
+    "noShotsUnlikeNoShotsPx": 0,
+    "fitWantedPx": 3.2,
+    "before": {
+     "drawn": 2,
+     "fitFarthestPx": 10.05,
+     "missilePx": [
+      555,
+      589
+     ],
+     "shadows": 0,
+     "shadowMiddleOffGroundPx": null,
+     "paintAlongItsWayPx": [
+      44.0,
+      47.7
+     ]
+    },
+    "after": {
+     "drawn": 5,
+     "fitFarthestPx": 3.0,
+     "missilePx": [
+      914,
+      923,
+      926,
+      927,
+      931
+     ],
+     "shadows": 5,
+     "shadowMiddleOffGroundPx": 0.23,
+     "paintAlongItsWayPx": [
+      74.0,
+      74.9
+     ],
+     "fitPasses": true,
+     "fits": [
+      2.83,
+      2.83,
+      3.0,
+      3.0,
+      3.0
+     ]
+    }
+   },
+   "M2": {
+    "tick": 13901,
+    "tellTick": 13880,
+    "pxPerL": 80,
+    "listed": 1,
+    "radiusL": 0.125,
+    "stepPx": [
+     39.4
+    ],
+    "beforeUnlikeAfterPx": 1529,
+    "tellBeforeUnlikeAfterPx": 0,
+    "noShotsUnlikeNoShotsPx": 0,
+    "fitWantedPx": 3.2,
+    "before": {
+     "drawn": 0,
+     "fitFarthestPx": null,
+     "missilePx": [],
+     "shadows": 0,
+     "shadowMiddleOffGroundPx": null,
+     "paintAlongItsWayPx": null
+    },
+    "after": {
+     "drawn": 1,
+     "fitFarthestPx": 3.61,
+     "missilePx": [
+      851
+     ],
+     "shadows": 1,
+     "shadowMiddleOffGroundPx": 0.28,
+     "paintAlongItsWayPx": [
+      74.6,
+      74.6
+     ],
+     "fitPasses": false,
+     "fits": [
+      3.61
+     ]
+    }
+   }
+  },
+  "phoneUpright": {
+   "M1": {
+    "tick": 13306,
+    "tellTick": 13290,
+    "pxPerL": 96.44169222903548,
+    "listed": 5,
+    "radiusL": 0.125,
+    "stepPx": [
+     47.0,
+     43.8,
+     40.0,
+     36.0,
+     31.9
+    ],
+    "beforeUnlikeAfterPx": 10706,
+    "tellBeforeUnlikeAfterPx": 0,
+    "noShotsUnlikeNoShotsPx": 0,
+    "fitWantedPx": 3.86,
+    "before": {
+     "drawn": 2,
+     "fitFarthestPx": 12.17,
+     "missilePx": [
+      792,
+      853
+     ],
+     "shadows": 0,
+     "shadowMiddleOffGroundPx": null,
+     "paintAlongItsWayPx": [
+      53.0,
+      57.7
+     ]
+    },
+    "after": {
+     "drawn": 5,
+     "fitFarthestPx": 2.83,
+     "missilePx": [
+      1480,
+      1484,
+      1490,
+      1493,
+      1493
+     ],
+     "shadows": 5,
+     "shadowMiddleOffGroundPx": 0.57,
+     "paintAlongItsWayPx": [
+      91.0,
+      91.7
+     ],
+     "fitPasses": true,
+     "fits": [
+      2.24,
+      2.24,
+      2.0,
+      2.0,
+      2.83
+     ]
+    }
+   },
+   "M2": {
+    "tick": 13901,
+    "tellTick": 13880,
+    "pxPerL": 96.44169222903548,
+    "listed": 1,
+    "radiusL": 0.125,
+    "stepPx": [
+     47.5
+    ],
+    "beforeUnlikeAfterPx": 2366,
+    "tellBeforeUnlikeAfterPx": 0,
+    "noShotsUnlikeNoShotsPx": 0,
+    "fitWantedPx": 3.86,
+    "before": {
+     "drawn": 0,
+     "fitFarthestPx": null,
+     "missilePx": [],
+     "shadows": 0,
+     "shadowMiddleOffGroundPx": null,
+     "paintAlongItsWayPx": null
+    },
+    "after": {
+     "drawn": 1,
+     "fitFarthestPx": 2.83,
+     "missilePx": [
+      1376
+     ],
+     "shadows": 1,
+     "shadowMiddleOffGroundPx": 0.06,
+     "paintAlongItsWayPx": [
+      91.5,
+      91.5
+     ],
+     "fitPasses": true,
+     "fits": [
+      2.83
+     ]
+    }
+   }
+  }
+ }
+}

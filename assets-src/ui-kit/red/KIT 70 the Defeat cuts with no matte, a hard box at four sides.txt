@@ -1,0 +1,48 @@
+KIT 70. THE RED OF THE DEFEAT CUTS' MATTE, BEFORE THE CURE. Written Dec 6, 2026, 10:08 AM MT.
+MEASURED: npx vitest run tests/world/kit/ui_kit.test.ts -t 'holds the Defeat art' on agent/world-kit 7827a860 with the test's new lines alone: 1 failed.
+
+     ↓ checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write
+     ↓ holds what lies in public/assets/ui/, where it lies there, to the sources as they are now
+     ↓ lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came
+     × holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, faded to nothing at their four sides, registered not approved, asked by the placeholder's name 1171ms
+     ↓ lays the stepper's right arrow as a piece of its own: the left arrow's picture mirrored left to right, pixel for pixel (KIT 12)
+     ↓ holds the guide arrow's piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take's share of its box
+     ↓ holds the close icon's piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish's
+     ↓ stands, every test of it, under the limit the suite names, but for the control under its own
+     ↓ every suite of the kit's other test files names the same limit, and no test of them one of its own
+     ↓ THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red
+     ↓ prints the list of parts, of parts by code and of parts lacking
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, faded to nothing at their four sides, registered not approved, asked by the placeholder's name
+AssertionError: art.defeat.knight: px with ink at an edge, whole nearer a side than 18 px, not whole farther in, falling on the way in: expected { edge: 1098, soon: 18540, …(2) } to deeply equal { edge: +0, soon: +0, late: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "edge": 0,
++   "edge": 1098,
+    "falls": 0,
+    "late": 0,
+-   "soon": 0,
++   "soon": 18540,
+  }
+
+ ❯ tests/world/kit/ui_kit.test.ts:632:139
+    630|         if (alpha(inX, y) < alpha(x, y) || alpha(x, inY) < alpha(x, y)…
+    631|       }
+    632|       expect(faults, `${name}: px with ink at an edge, whole nearer a …
+       |                                                                                                                                           ^
+    633|     }
+    634|     // The two are one knight: the same left edge, top and width; the …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 skipped (29)
+   Start at  17:08:14
+   Duration  6.45s (import 79%, tests 19%, transform 2%)
+

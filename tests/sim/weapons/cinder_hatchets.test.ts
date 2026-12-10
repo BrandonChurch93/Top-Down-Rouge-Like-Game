@@ -13,7 +13,7 @@ import { settingColumns, settingNumber, settingNumbers } from '../../../src/data
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, dist, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { checkRows, checkTolerance, readPlan, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, forward, readPlan, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'cinder_hatchets';
@@ -119,7 +119,7 @@ describe('the Cinder Hatchets against the plan\'s check (check_weapons.py)', () 
   it('Rank 1: a still target dead ahead takes the One target column to its last digit', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
-    still(fx, modelDistance() * fx.state.rider.facing, 0);
+    still(fx, modelDistance() * forward(fx).x, 0);
     expect(Math.abs(settled(fx, cooldown(r)) - r.one)).toBeLessThanOrEqual(r.unit);
   });
 });
@@ -185,9 +185,9 @@ describe('the Cinder Hatchets: the fan, the flight, pierce, Burn', () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       fx.state.build.derived.areaMult = mult;
       // Beside the middle hatchet's line, past its authored width and inside its width at the cap of Area.
-      const beside = still(fx, (range / 2) * fx.state.rider.facing, (radius + radius * area) / 2);
+      const beside = still(fx, (range / 2) * forward(fx).x, (radius + radius * area) / 2);
       // Dead ahead, past the range by more than the hatchet's width at the cap of Area.
-      still(fx, (range + radius * area + radius) * fx.state.rider.facing, 0);
+      still(fx, (range + radius * area + radius) * forward(fx).x, 0);
       run(fx, flight(fx));
       expect(fx.hits.every((h) => h.enemyId === beside.id)).toBe(true);
       return fx.hits.map((h) => h.enemyId);
@@ -231,7 +231,7 @@ describe('the Cinder Hatchets: Wildfire Volley\'s burst', () => {
 
   it('a hatchet that hit nothing bursts nowhere; the rows below the evolved burst never', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
-    still(fx, -range / 2 * fx.state.rider.facing, 0);
+    still(fx, -range / 2 * forward(fx).x, 0);
     run(fx, flight(fx));
     expect(fx.hits.length).toBe(0);
     const base = rows.at(-1 - 1)!;
@@ -263,6 +263,55 @@ describe('the Cinder Hatchets: Quiver and Fletching', () => {
     const share = settingNumbers('quiver_extra_hit_share')[cap - 1]! / 100;
     expect(fx.hits.map((h) => h.enemyId).sort((a, b) => a - b)).toEqual(outside.map((e) => e.id).sort((a, b) => a - b));
     for (const h of fx.hits) expect(h.amount).toBeCloseTo(damage(r) * share);
+  });
+
+  // THE CAP OF THE QUIVER'S HITS ON ONE FOE (game-plan/BALANCE-build.md l.24: "On a single target,
+  // `quiver_extra_same_target_cap` = 1 Quiver hit per weapon cycle, in spawn order; unused extras can still hit
+  // other enemies"; cinder_hatchets.ts, the pairs of volley and foe). The lead's order of Dec 7, 2026, 3:58 PM
+  // MT: "build the test of the cap of the Cinder Hatchets (two hatchets on one body), red first by the cap line
+  // cut". Before it no test held the cap for this weapon: the test above lays one body for each extra hatchet.
+  // THE BED: Quiver's extras of one side fly next to each other, the fan's spacing apart. One body more of them
+  // than the cap meet, laid between the first and the last of those on a line through the knight, so near him
+  // that each of them holds it and no other hatchet of the volley does; and a lone body far out on the line of
+  // the last of them, which that hatchet alone meets.
+  /** One bed and one volley take a moment of the machine, not of the game: this test's own time limit, in milliseconds. */
+  const CAP_BED_MS = 60_000;
+  it('Quiver\'s cap on one foe: a body more extra hatchets of one volley meet than quiver_extra_same_target_cap takes the cap of them, and the hatchet that passes it by still strikes a body it alone meets', { timeout: CAP_BED_MS }, () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    relics(fx, ['relic_quiver']);
+    const extra = fx.state.build.derived.extraCount;
+    const quiverCap = settingNumber('quiver_extra_same_target_cap');
+    const spacing = fanDeg(r) / Math.max(1, count(r) - 1);
+    /** The bearing of Quiver's extra hatchet `i`, as the test above lays its bodies. */
+    const extraDeg = (i: number) => (i % 2 === 0 ? 1 : -1) * (fanDeg(r) / 2 + (Math.floor(i / 2) + 1) * spacing);
+    const volley = [
+      ...Array.from({ length: count(r) }, (_, i) => ({ deg: angleOf(r, i), extra: false })),
+      ...Array.from({ length: extra }, (_, i) => ({ deg: extraDeg(i), extra: true })),
+    ];
+    // The extras of the left side, in the order thrown; the first of them, one more than the cap, meet the body.
+    const left = volley.filter((h) => h.extra && h.deg > 0);
+    expect(left.length, 'extra hatchets of one side').toBeGreaterThan(quiverCap);
+    const meet = left.slice(0, quiverCap + 1);
+    const from = meet[0]!.deg;
+    const to = meet.at(-1)!.deg;
+    const bearing = (from + to) / [from, to].length;
+    const near = radius / sin((to - from) * DEG);
+    const body = at(fx, bearing, near);
+    const lone = at(fx, to, range - radius);
+    /** How far a body at a bearing and a distance stands from a hatchet's line. */
+    const off = (deg: number, d: number, h: { deg: number }) => d * sin(Math.abs(deg - h.deg) * DEG);
+    // The bed's own check: the hatchets that hold each body, by the weapon's own rule (frame.ts, inCapsule).
+    expect(volley.filter((h) => off(bearing, near, h) <= radius + body.hurtRadius)).toEqual(meet);
+    expect(volley.filter((h) => off(to, range - radius, h) <= radius + lone.hurtRadius)).toEqual([meet.at(-1)!]);
+    run(fx, flight(fx));
+    const share = settingNumbers('quiver_extra_hit_share')[cap - 1]! / 100;
+    const took = (e: Enemy) => blows(fx).filter((h) => h.enemyId === e.id);
+    // The body: the cap of the Quiver's hits and no more, though one more extra hatchet flew through it.
+    expect(took(body).length).toBe(quiverCap);
+    for (const h of took(body)) expect(h.amount).toBeCloseTo(damage(r) * share);
+    // The lone body: the hit of the hatchet that passed the first body by.
+    expect(took(lone).length).toBe(1);
+    for (const h of took(lone)) expect(h.amount).toBeCloseTo(damage(r) * share);
   });
 
   it('Fletching adds pierce and speed', () => {

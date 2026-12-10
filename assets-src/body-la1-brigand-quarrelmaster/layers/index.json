@@ -1,0 +1,361 @@
+{
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "body": {
+  "sheet": "original/t1_body.png",
+  "sheetSha256": "2162a54cb4bfa2b3c65a45e58408b90332c4fc40b6b7838714929073aa5676ea",
+  "sheetBox": [
+   986,
+   47,
+   1633,
+   894
+  ],
+  "factor": 0.60449,
+  "box": [
+   495,
+   388,
+   391,
+   512
+  ],
+  "tallerThanScaleFigure": 1.0
+ },
+ "bow": {
+  "sheet": "original/t1_arms.png",
+  "sheetSha256": "4a27fc1ebed196c90acda1a6dbfd8e130555611bf7356ccf134e36c2806f37e3",
+  "sheetBox": [
+   942,
+   195,
+   1672,
+   539
+  ],
+  "factor": 0.58182,
+  "box": [
+   530,
+   422,
+   425,
+   200
+  ],
+  "matchOffRms": 67.1,
+  "matchAtInScaleFigure": [
+   86,
+   59
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capPixels": 6822,
+  "lineFrom": [
+   826.7,
+   523.8
+  ],
+  "mouth": [
+   950.7,
+   508.7
+  ]
+ },
+ "bowUp": {
+  "sheet": "original/t2_aim_up.png",
+  "sheetSha256": "0a0671989ee27abda2da974a57da412da14530f06f095729deed2d2639cd6c6c",
+  "sheetBox": [
+   1174,
+   109,
+   1656,
+   548
+  ],
+  "factor": 0.82581,
+  "box": [
+   496,
+   237,
+   398,
+   363
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   584.7,
+   480.1
+  ],
+  "capPixels": 3160,
+  "matchOffRms": 59.1,
+  "matchAtInWholeMan": [
+   -1,
+   1
+  ],
+  "lineFrom": [
+   803.2,
+   330.3
+  ],
+  "mouth": [
+   867.6,
+   264.3
+  ],
+  "wholeManTallerThanScaleFigureByBow": 1.2968,
+  "touchesTheSheetsEdge": false
+ },
+ "bowDown": {
+  "sheet": "original/t2_aim_down.png",
+  "sheetSha256": "29ec9f7cbb047ed46781ecae53f788e44c02b9a3f44018a4bd9f5e3032100fde",
+  "sheetBox": [
+   1228,
+   295,
+   1639,
+   684
+  ],
+  "factor": 0.81529,
+  "box": [
+   552,
+   455,
+   335,
+   317
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   614.9,
+   498.3
+  ],
+  "capPixels": 3454,
+  "matchOffRms": 69.6,
+  "matchAtInWholeMan": [
+   60,
+   53
+  ],
+  "lineFrom": [
+   794.1,
+   675.1
+  ],
+  "mouth": [
+   869.1,
+   725.7
+  ],
+  "wholeManTallerThanScaleFigureByBow": 0.9538,
+  "touchesTheSheetsEdge": false
+ },
+ "dreadBow": {
+  "sheet": "original/t3_dread_arms.png",
+  "sheetSha256": "524156084519b5d8c3fd0f8c8eece37ca7c1e69797d057c91a7942e1a8ab7963",
+  "sheetBox": [
+   928,
+   178,
+   1657,
+   560
+  ],
+  "factor": 0.66841,
+  "box": [
+   500,
+   386,
+   487,
+   255
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   612.1,
+   484.0
+  ],
+  "capPixels": 6765,
+  "matchOffRms": 71.1,
+  "matchAtInWholeMan": [
+   47,
+   54
+  ],
+  "lineFrom": [
+   814.2,
+   507.7
+  ],
+  "mouth": [
+   979.9,
+   497.0
+  ],
+  "wholeManTallerThanScaleFigureByBow": 1.0,
+  "touchesTheSheetsEdge": false
+ },
+ "dreadBowDown": {
+  "sheet": "original/t1_dread_aim_down.png",
+  "sheetSha256": "6af02f78b20c774d64553b7b2bd08945b0230ec8f6d2ae77a0b261b1e93de668",
+  "sheetBox": [
+   1203,
+   288,
+   1634,
+   697
+  ],
+  "factor": 0.88889,
+  "box": [
+   553,
+   449,
+   383,
+   364
+  ],
+  "pivot": [
+   630.8,
+   485.5
+  ],
+  "capMiddle": [
+   632.9,
+   490.6
+  ],
+  "capPixels": 2349,
+  "matchOffRms": 71.2,
+  "matchAtInWholeMan": [
+   78,
+   34
+  ],
+  "lineFrom": [
+   806.3,
+   671.2
+  ],
+  "mouth": [
+   904.1,
+   750.3
+  ],
+  "wholeManTallerThanScaleFigureByBow": 0.884,
+  "touchesTheSheetsEdge": false
+ },
+ "crank": {
+  "handlePixels": 1848,
+  "shaftDeg": -19.2,
+  "frames": {
+   "bow-1": {
+    "file": "layers/bow.png",
+    "across": 1,
+    "differs": 0
+   },
+   "bow-2": {
+    "file": "layers/bow-2.png",
+    "across": 0.5,
+    "differs": 1963
+   },
+   "bow-3": {
+    "file": "layers/bow-3.png",
+    "across": -0.5,
+    "differs": 2918
+   },
+   "bow-4": {
+    "file": "layers/bow-4.png",
+    "across": -1,
+    "differs": 3177
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "dreadCrank": {
+  "handlePixels": 2620,
+  "shaftDeg": -24.4,
+  "frames": {
+   "dreadbow-1": {
+    "file": "layers/dreadbow.png",
+    "across": 1,
+    "differs": 0
+   },
+   "dreadbow-2": {
+    "file": "layers/dreadbow-2.png",
+    "across": 0.5,
+    "differs": 2908
+   },
+   "dreadbow-3": {
+    "file": "layers/dreadbow-3.png",
+    "across": -0.5,
+    "differs": 4261
+   },
+   "dreadbow-4": {
+    "file": "layers/dreadbow-4.png",
+    "across": -1,
+    "differs": 4583
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "crankDown": {
+  "from": "t2_aim_down.png",
+  "shaftDeg": 4.2,
+  "frames": {
+   "bow-down-1": {
+    "file": "layers/bow-down-1.png",
+    "across": 1,
+    "differs": 3032
+   },
+   "bow-down-2": {
+    "file": "layers/bow-down-2.png",
+    "across": 0.5,
+    "differs": 2653
+   },
+   "bow-down-3": {
+    "file": "layers/bow-down-3.png",
+    "across": -0.5,
+    "differs": 2647
+   },
+   "bow-down-4": {
+    "file": "layers/bow-down-4.png",
+    "across": -1,
+    "differs": 2984
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ },
+ "dreadCrankDown": {
+  "from": "t1_dread_aim_down.png",
+  "shaftDeg": -21.8,
+  "frames": {
+   "dreadbow-down-1": {
+    "file": "layers/dreadbow-down-1.png",
+    "across": 1,
+    "differs": 2402
+   },
+   "dreadbow-down-2": {
+    "file": "layers/dreadbow-down-2.png",
+    "across": 0.5,
+    "differs": 2167
+   },
+   "dreadbow-down-3": {
+    "file": "layers/dreadbow-down-3.png",
+    "across": -0.5,
+    "differs": 2160
+   },
+   "dreadbow-down-4": {
+    "file": "layers/dreadbow-down-4.png",
+    "across": -1,
+    "differs": 2409
+   }
+  },
+  "turn": [
+   1,
+   2,
+   3,
+   4,
+   3,
+   2
+  ]
+ }
+}

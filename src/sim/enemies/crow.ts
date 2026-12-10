@@ -282,10 +282,13 @@ export const crowSweep: Hand = {
   },
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {
-    // PICK (ENEMIES-behaviours.md l.112 to l.121: the lane and the band are one mark of the whole flock, and
-    // no line says what they do when a bird is frozen; BALANCE-build.md l.96, LR80, stops the frozen body's
-    // own clocks and marks): the band is the flock's and goes on; a bird that is held falls behind it. To
-    // undo: shift the band (liveAt, endAt, own.launch) by a tick here while every bird of the flock is held.
+    // RULED, the reading stands (the manager's BUILD-57, point 10 (c), work/manager/BUILD-57.md l.62, "The
+    // other two picks stand", of the lead's mail 43, point 7: "a crow frozen before the launch falls
+    // behind"). The lane and the band (ENEMIES-behaviours.md l.112 to l.121) are one mark of the whole
+    // flock. What the band times: the flock's crossing (liveAt, the end of the stampede's warning; endAt, the
+    // tick it reaches the far edge; own.launch, the tick the head row leaves). Whose it is: the flock's (one
+    // hazard a sweep, of no one bird), so LR80, which stops the frozen body's own clocks and marks
+    // (BALANCE-build.md l.94), does not stop it: the band goes on and a bird that is held falls behind it.
     // A bird's own clock, its recovery, stands with it (LR80).
     const play = playOf(e);
     if (play.rest >= 0) play.rest += 1;

@@ -1,0 +1,149 @@
+{
+  "note": "Written by hand; read by `python3 assets-src/ui-kit/tall/make.py` (which makes the taller picture and holds every number here to the pictures, the carried layouts and the data: --check) and by `node pipeline/art/ui_kit.mjs` (which lays `words` on the rows of the register). KIT 47, THE TWO-LINE WARNING PLATE (the lead's order of Dec 5, 2026, 7:55 PM MT: \"a taller plate of the same family for each of the two files, made by the kits own composer from the KEPT plates pieces (corners, studs, edges, the red field), no new painting if the pieces allow it ... its record names the rooms: the names room for TWO lines at the names full size, and the kind words room wide enough for the longest kind word of the data at the size BOSS has today, the hairlines moved out to it\"; of 8:05 PM MT: \"the record names for both plates the names room, the kind words room and the four studs boxes\"; his ruling of 8:26 PM MT after his look at the sheet: \"(a) YES one taller picture of 240 px for the four windows; (b) YES banner.danger.tall, bound like the kept plate; (c) KEEP, the rules at the rooms sides for every kind word\"). `words` is the shape the third screens helper reads (src/ui/kit-register.ts; his mails of 8:00 and 8:12 PM MT): `lines` the lines of the name the plate holds; `name` and `kind` the rooms, px of the row's own picture as px IN from its left, top, right and bottom (so they hold at any run); `studs` the four studs' boxes [x, y, w, h], upper left, upper right, lower left, lower right; `taller`, on the one-line plate alone, the row of its taller plate. `of` and `high` are the make's: the row whose picture the taller one is made of, and its height in px. WHERE THE NUMBERS COME FROM (proof_warning_tall.py `rooms`, MEASURED Dec 5, 2026, 8:20 PM MT on main bb9f84f1; the sheet the lead looked at): the studs are read on the take; the name's sides are a stud's far edge and half a stud more; its top is where the name's line stands in the window whose type is largest against the plate; its room is as high as its lines at full size there; the kind word's room lies under it, as high as the kind word's line in the window where that is highest against the plate, its sides the middle of the least that leaves a rule of the layouts' length and gap clear of the name's side and the most that holds the longest kind word of the data at full size on the narrowest plate of the layouts. The make holds each of these as a bound, not as an equality: a layout that moves so that a room no longer holds its line is a fault of --check.",
+  "rows": {
+    "banner.danger": {
+      "words": {
+        "lines": 1,
+        "name": [
+          51,
+          9,
+          52,
+          62.5
+        ],
+        "kind": [
+          224,
+          90.5,
+          224,
+          4.5
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            114,
+            20,
+            19
+          ],
+          [
+            674,
+            113,
+            19,
+            19
+          ]
+        ],
+        "taller": "banner.danger.tall"
+      }
+    },
+    "banner.danger.tall": {
+      "of": "banner.danger",
+      "high": 240,
+      "words": {
+        "lines": 2,
+        "name": [
+          51,
+          9,
+          52,
+          68
+        ],
+        "kind": [
+          224,
+          172,
+          224,
+          4
+        ],
+        "studs": [
+          [
+            20,
+            22,
+            20,
+            19
+          ],
+          [
+            673,
+            22,
+            20,
+            18
+          ],
+          [
+            21,
+            201,
+            20,
+            19
+          ],
+          [
+            674,
+            200,
+            19,
+            19
+          ]
+        ]
+      }
+    },
+    "plate.boss_name.tall": {
+      "of": "plate.boss_name",
+      "high": 195,
+      "moved": {
+        "row": 56,
+        "side": 59,
+        "foot": 99,
+        "ends": 36,
+        "far": 124,
+        "stud": [
+          36,
+          57,
+          88,
+          43
+        ],
+        "shade": [
+          [
+            36,
+            100,
+            88,
+            3
+          ],
+          [
+            44,
+            103,
+            80,
+            6
+          ]
+        ]
+      },
+      "words": {
+        "lines": 2,
+        "name": [
+          96,
+          27,
+          97,
+          29
+        ],
+        "studs": [
+          [
+            35,
+            76,
+            40,
+            41
+          ],
+          [
+            1733,
+            76,
+            41,
+            41
+          ]
+        ],
+        "one_line": 159
+      }
+    }
+  }
+}

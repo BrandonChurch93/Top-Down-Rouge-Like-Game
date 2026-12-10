@@ -1,0 +1,176 @@
+{
+ "zoomRow": 0.75,
+ "paintedKnightL": 0.7769,
+ "lowestHoofUnderPivotL": 0.0712,
+ "paintedSideL": [
+  1.827,
+  1.413
+ ],
+ "takes": {
+  "away": {
+   "file": "original/t5_away.png",
+   "pxALOfTheTake": 514.9,
+   "rightFigurePx": [
+    356,
+    876
+   ],
+   "rightFigureL": [
+    0.691,
+    1.701
+   ]
+  },
+  "toward": {
+   "file": "original/t6_toward.png",
+   "pxALOfTheTake": 594.7,
+   "rightFigurePx": [
+    495,
+    879
+   ],
+   "rightFigureL": [
+    0.832,
+    1.478
+   ]
+  }
+ },
+ "windows": {
+  "wide": {
+   "name": "the computer",
+   "size": [
+    1920,
+    1080
+   ],
+   "step": 2,
+   "enemies": 0,
+   "floors": [
+    {
+     "floor": "the palest floor",
+     "place": [
+      -5.08,
+      1.08
+     ],
+     "pxPerL": 106.66666666666667,
+     "cut": [
+      258,
+      512,
+      578,
+      746
+     ],
+     "meanLuma": 131.9,
+     "pixelsThatDiffer": {
+      "rightFromLeft": 17178,
+      "rightFromField": 14113,
+      "leftFromField": 14091
+     }
+    },
+    {
+     "floor": "the darkest floor",
+     "place": [
+      5.94,
+      1.38
+     ],
+     "pxPerL": 106.66666666666667,
+     "cut": [
+      1434,
+      544,
+      1754,
+      778
+     ],
+     "meanLuma": 120.4,
+     "pixelsThatDiffer": {
+      "rightFromLeft": 17113,
+      "rightFromField": 14035,
+      "leftFromField": 14042
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "name": "the upright phone",
+   "size": [
+    1179,
+    2556
+   ],
+   "step": 2,
+   "enemies": 0,
+   "floors": [
+    {
+     "floor": "the palest floor",
+     "place": [
+      -1.34,
+      6.59
+     ],
+     "pxPerL": 128.5889229720473,
+     "cut": [
+      224,
+      1824,
+      610,
+      2107
+     ],
+     "meanLuma": 127.2,
+     "pixelsThatDiffer": {
+      "rightFromLeft": 24972,
+      "rightFromField": 20473,
+      "leftFromField": 20475
+     }
+    },
+    {
+     "floor": "the darkest floor",
+     "place": [
+      1.27,
+      5.6
+     ],
+     "pxPerL": 128.5889229720473,
+     "cut": [
+      560,
+      1696,
+      946,
+      1979
+     ],
+     "meanLuma": 123.1,
+     "pixelsThatDiffer": {
+      "rightFromLeft": 24889,
+      "rightFromField": 20368,
+      "leftFromField": 20385
+     }
+    }
+   ]
+  }
+ },
+ "cost": {
+  "table": {
+   "gallop": 6,
+   "halt": 2,
+   "rear": 2,
+   "mane": 3,
+   "tail": 3,
+   "knight": 1,
+   "cape": 3,
+   "capeHang": 3,
+   "fall": 2
+  },
+  "painted": 25,
+  "made": {
+   "edge": 25,
+   "rim": 25,
+   "frost": 30,
+   "frostFlash": 30
+  },
+  "frames": 135,
+  "px": 443050,
+  "bytes": 1772200,
+  "packPxPerL": 98.534446,
+  "commonSheets": [
+   [
+    2048,
+    1608
+   ]
+  ],
+  "commonBytes": 13172736
+ },
+ "sheets": [
+  "Dusk Knight - The knight riding away and toward, working pictures beside his two painted sides, the palest and the darkest floor of land 1 at the closer view, computer at 100 percent - 1534x1262.jpg",
+  "Dusk Knight - The knight riding away and toward, working pictures beside his two painted sides, the palest and the darkest floor of land 1 at the closer view, computer at 300 percent - 4094x1659.jpg",
+  "Dusk Knight - The knight riding away and toward, working pictures beside his two painted sides, the palest and the darkest floor of land 1 at the closer view, upright phone at 100 percent - 1798x1284.jpg",
+  "Dusk Knight - The knight riding away and toward, working pictures beside his two painted sides, the palest and the darkest floor of land 1 at the closer view, upright phone at 300 percent - 4886x1934.jpg"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "note": "THE HERALD'S BANNER, TWO OFFERS (the lead's order of Dec 5, 2026, 2:51 and 3:29 AM MT). What banner-offer.py reads to make the offers' keys from the kept keys of the walk: nothing here is of the game, no key of keys/ is changed, nothing is packed. Every place is px of a key's canvas, read by eye off a grid laid over the key. `pole`: the pole's middle line from its joint with the crossbar down to where the shoulder hides it. `bar`: the crossbar's middle line from its free end to the joint. `tails`: a shape that holds the cloth's tails below the hem and nothing of his body.",
+  "hemY": [452, 462],
+  "hemStep": 14,
+  "hemEdge": 4,
+  "poleWide": 15,
+  "barWide": 12,
+  "poleOver": 30,
+  "knob": 8,
+  "shade": 0.78,
+  "edge": 3,
+  "keys": {
+    "move-1": { "pole": [427, 376, 432, 436], "bar": [336, 320, 427, 368], "tails": [[250, 440], [404, 440], [404, 500], [385, 505], [360, 562], [250, 562]] },
+    "move-2": { "pole": [417, 370, 424, 436], "bar": [336, 312, 417, 362], "tails": [[300, 440], [404, 440], [404, 500], [391, 512], [389, 590], [300, 590]] },
+    "move-3": { "pole": [413, 376, 418, 436], "bar": [333, 317, 412, 368], "tails": [[300, 440], [392, 440], [392, 500], [386, 505], [374, 568], [300, 568]] },
+    "move-4": { "pole": [424, 376, 430, 436], "bar": [336, 310, 424, 362], "tails": [[250, 440], [406, 440], [406, 500], [385, 510], [370, 562], [250, 562]] }
+  }
+}

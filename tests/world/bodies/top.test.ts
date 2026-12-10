@@ -10,11 +10,11 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
-import { attackAt } from '../../../src/world/bodies/clip';
+import { attackAt, poseAt } from '../../../src/world/bodies/clip';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
-import { regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
+import { frozenOf, momentOf, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
 import { bodyTopL, bodyTopOf, topAmong } from '../../../src/world/bodies/top';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
@@ -26,8 +26,11 @@ const PLACES = 1e4;
 const roundUp = (l: number): number => Math.ceil(l * PLACES - 1e-9) / PLACES;
 
 const PACK = 'public/assets/la1/pack.json';
-const FRAMES = existsSync(PACK) ? (JSON.parse(readFileSync(PACK, 'utf8')) as { frames: Record<string, FrameFacts> }).frames : {};
-const book: FrameBook = (name) => FRAMES[name] ?? null;
+const PACKED = existsSync(PACK) ? (JSON.parse(readFileSync(PACK, 'utf8')) as { frames: Record<string, FrameFacts>; parts?: Record<string, { edge?: string }> }) : { frames: {} };
+const FRAMES = PACKED.frames;
+/** THE BAKED EDGE: the pack says the word of a part (pack.json, parts.<part>.edge), and the sheets say it of each of its frames (src/world/sheets/pack.ts, PackFrame.baked): so does this book. */
+const bakedPart = (name: string): boolean => PACKED.parts?.[name.slice(0, name.indexOf('/'))]?.edge === 'baked';
+const book: FrameBook = (name) => { const f = FRAMES[name]; return f === undefined ? null : bakedPart(name) ? { ...f, baked: true } : f; };
 
 /** The four windows of the proofs (config/showcase.json) and the cap row of each (src/core/window.ts l.30): the windows of a proof, not numbers of the game. */
 const ROWS: Record<string, string> = { wide: 'computer', ipad: 'ipad', phoneUpright: 'phone', phoneSideways: 'phone' };
@@ -62,8 +65,24 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
   const paint = regularPainter(body, book);
   const dark = edgeAndShadow().darkOutsideL;
   const seen: Seen = { own: -Infinity, ownAt: '', all: -Infinity, lineFrom: -Infinity, ice: -Infinity };
+  let own0 = 0;
   const look = (now: number, moment: Record<string, unknown>, what: string): void => {
     for (const facing of [1, -1]) {
+      const laid = (made: boolean) => (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax = 0.5, ay = 0.5) => {
+        if (frame === SHADOW_FRAME) return;
+        const r = rise(sx, sy, rot, ax, ay, y);
+        seen.all = Math.max(seen.all, r);
+        // a Flier's own place is its pose's lift over its ground point (regular.ts, `iy`): a line by code is
+        // measured from there, and the lift itself is in the body's top (the bar stands over it in flight)
+        const off = Math.hypot(x, y - own0);
+        // A line's shape made at the draw of a key with its edge baked in (regular.ts, `outside`) reaches the
+        // dark edge's outer side already: its box IS the body's own. Any other line's shape (a plain key's; the
+        // stored layers of a head that travels) ends the edge's outer strip short of it.
+        const short = made && bakedPart(frame) ? 0 : dark;
+        const own = off > 0 ? r - (off - short) : r;
+        if (off > 0) seen.lineFrom = Math.max(seen.lineFrom, own);
+        if (own > seen.own) { seen.own = own; seen.ownAt = `${frame} ${what} tick ${now}`; }
+      };
       const sink = {
         now,
         add: (shape: string, _x: number, y: number, sx: number, sy: number, rot: number) => {
@@ -71,18 +90,17 @@ function sweep(B: (typeof PAINTED)[number], form: string, flags = 0, more: Recor
           const pts = shape === 'tri' ? [[sx / 2, 0], [-sx / 2, -sy / 2], [-sx / 2, sy / 2]] : [[-sx / 2, -sy / 2], [sx / 2, -sy / 2], [-sx / 2, sy / 2], [sx / 2, sy / 2]];
           for (const [lx, ly] of pts) seen.ice = Math.max(seen.ice, -(y + lx! * Math.sin(rot) + ly! * Math.cos(rot)));
         },
-        picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax = 0.5, ay = 0.5) => {
-          if (frame === SHADOW_FRAME) return;
-          const r = rise(sx, sy, rot, ax, ay, y);
-          seen.all = Math.max(seen.all, r);
-          const off = Math.hypot(x, y);
-          const own = off > 0 ? r - (off - dark) : r;
-          if (off > 0) seen.lineFrom = Math.max(seen.lineFrom, own);
-          if (own > seen.own) { seen.own = own; seen.ownAt = `${frame} ${what} tick ${now}`; }
-        },
+        picture: laid(false),
+        // a flash made at the draw (regular.ts, `one`: the plain frame's shape by the plain frame's own box, size
+        // and anchor): a body with no stored head flash lays its rim's and its ring's lines by this word alone,
+        // so a sink without it would see no line of such an elite (found on the elite Brigand Crossbowman, Dec 5, 2026)
+        shapeOf: laid(true),
         ...more,
       } as unknown as WorldSink;
-      paint(item(B.id, form, { facing, flags, ...moment }), sink);
+      const it = item(B.id, form, { facing, flags, ...moment });
+      const pose = poseAt(body.clips, frozenOf(it) ? { ...momentOf(it), held: true } : momentOf(it), now);
+      own0 = pose.lift === undefined ? 0 : -pose.lift * body.drawnL;
+      paint(it, sink);
     }
   };
   const c = body.clips;

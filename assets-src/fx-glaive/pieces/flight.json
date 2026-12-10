@@ -1,0 +1,48 @@
+{
+ "made": "fx-glaive/cut_flight.py; no take",
+ "from": "pieces/glaive.png",
+ "fromSha256": "ee325809c02797effa110b4aa0337547f0fb8b38ab7a0e9185eda4ad6997b01e",
+ "file": "pieces/flight.png",
+ "sha256": "d07c2969490a1149c155c778060556c67f8b84d421e8f72c994f816db0f94366",
+ "size": [
+  407,
+  344
+ ],
+ "cutOfTheWholeFrame": [
+  111,
+  0,
+  407,
+  344
+ ],
+ "middlePx": [
+  194.0,
+  191.0
+ ],
+ "circleRadiusPx": 236.84,
+ "farthestSolidPaintPx": 236.84,
+ "partRadiusPx": 246.87,
+ "headPxHeld": 134299,
+ "headPxOfPaint": 36978,
+ "headPxMoved": 0,
+ "headPxOfNoAlphaWhoseUnseenColourWasCleared": 211,
+ "tipPx": [
+  374,
+  45
+ ],
+ "takenOutOfTheHaftPx": 168.65,
+ "lengthOfTheWholePx": 641.78,
+ "headTimes": 1.3,
+ "rim": 0.04,
+ "ownRad": -0.725866,
+ "ownSays": "the turn of the line from the butt to the top in the picture, radians clockwise on the screen from the picture's right",
+ "icePaleRgb": [
+  253,
+  255,
+  255
+ ],
+ "iceCyanRgb": [
+  77,
+  208,
+  236
+ ]
+}

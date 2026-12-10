@@ -26,6 +26,11 @@ BODY = {
     'counts': [(199, 'Tell 4', 'cutin-tell'), (199, 'Recovery 3', 'cutin-recovery'), (201, 'Tell 4', 'pounce-tell'),
                (201, 'Three impacts', 'pounce-strike')],
     'maxFigures': 4,
+    'lookAgain': {2: "Mind this above all, since the last try got it wrong: the WHOLE leech is inside the picture and nothing of it "
+                     "is cut off by the picture's edge. Leave a wide empty transparent margin on all four sides, at least a "
+                     "tenth of the picture's width between any part of it and each edge; the round rim of the mouth at the "
+                     "right and the tip of the tail are both whole and well inside the picture. Draw it a little smaller "
+                     "if it would not fit."},
     'words': {
         'stands': 'the underside of the body',
         'foot': 'its underside and the tip of its tail',

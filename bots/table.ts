@@ -4,7 +4,7 @@
 // lever where the reading is not inside its band. Under it: the gold, the middle boss, the attacks avoided, the
 // lines by minute, the opening minute, the cap and the events. Nothing here is a number of the game.
 import { ADDENDUM, ADDENDUM_FILE, GIANT_LEVERS } from './manager';
-import { BALANCE_FILE, CORRECTED_OUTPUT_FILE, modelGold, modelReading, readLevers } from './plan';
+import { BALANCE_FILE, CORRECTED_OUTPUT_FILE, NO_CELL, S_PER_MIN, modelGold, modelReading, readLevers } from './plan';
 import type { Band, LevelFacts, Measure, ModelOutput, RiderName, TargetRow } from './plan';
 import type { RunRecord } from './play';
 import { ATTACK_KINDS } from './policy';
@@ -40,6 +40,37 @@ export interface TableInput {
   gemCap?: number;
   /** A note under the heading: what the rules under the riders were (the real modules or stand-ins). */
   note?: string;
+}
+
+/**
+ * What every table of the riders that counts harm says of the rider's eyes (the lead's ruling of Dec 6, 2026,
+ * 3:56 PM MT, on the shield shove: "every table of yours that counts harm says in one line that the test
+ * rider is blind to a wind-up with no mark"). No rule and no number moves by it; a rider that draws for such
+ * a tell is a row of the balance pass of Phase 3.
+ */
+export const BLIND_NOTE = "The harm these rows count is that of a test rider who is blind to a wind-up with no mark: he steers by a mark on the ground and by a shot alone, so a strike whose only warning is the body's wind-up (game-plan/ENEMIES-behaviours.md l.168, \"No ground mark for a regular\") lands on him where a player who reads the wind-up rides clear (the lead's ruling of Dec 6, 2026, 3:56 PM MT; a rider that draws for such a tell is a row of the balance pass of Phase 3).";
+
+/** The role of the boss whose bolts the rider rides back into (the riders' finding RIDERS-AT): the data's own word of a fight's row. */
+export const STEERING_ROLE = 'Marksman';
+
+/** One fight of a level as the data's row holds it: what steeringNote reads. */
+export interface FightRow { atS: number; row: { role?: string; cardName?: string; who: string } }
+
+/**
+ * What a table that holds a Marksman's fight says more (the lead's ruling of Dec 6, 2026, 5:29 PM MT: "every
+ * table with a Marksman ... carries one line that it counts harm of his steering"): the fights of that role
+ * among the levels given, each with its level and its clock, or null where none of them holds one.
+ */
+export function steeringNote(levels: readonly { id: string; fights: readonly FightRow[] }[]): string | null {
+  const held = levels.flatMap((level) => level.fights.filter((fight) => fight.row.role === STEERING_ROLE).map((fight) => `${level.id} at ${clockText(fight.atS)} (${fight.row.cardName ?? fight.row.who})`));
+  if (held.length === 0) return null;
+  return `These rows count harm of the rider's own steering in the fight of a ${STEERING_ROLE}: ${held.join(', ')}. He leaves the lane of a bolt he read and rides back across it before it flies, since his cost of a place counts a read mark with no clock (the riders' finding RIDERS-AT, work/reports/riders_builder.md; the lead's ruling of Dec 6, 2026, 5:29 PM MT). A clock in that cost is a row of its own, not in the rider of these rows.`;
+}
+
+/** The lines on harm a table of these levels carries under its head: the blind line always, the steering line where a level holds such a fight. */
+export function harmNotes(levels: readonly { id: string; fights: readonly FightRow[] }[]): string[] {
+  const steering = steeringNote(levels);
+  return steering === null ? [BLIND_NOTE] : [BLIND_NOTE, steering];
 }
 
 /** The riders' reading of a measure: the number, its 95% interval, the runs it is of and the runs played. */
@@ -100,10 +131,31 @@ export function show(value: number | null, unit = ''): string {
   return unit === '%' ? `${text}%` : unit === '' ? text : `${text} ${unit}`;
 }
 
-function showReading(r: Reading, measure: Measure, band: Band): string {
+/** What opens the head's sentence of a level the model prints no cell for (bots/plan.ts, ModelOutput.cells). */
+export const NO_CELL_NOTE = 'The model prints no cell for this level';
+/** What the head says of the expected rider on a level after the campaign's first (bots/command.ts, runCommand). */
+export const NOT_THE_PLANS_EXPECTED = 'NOT ridden as the plan means him';
+
+/**
+ * The model's cell of a row: its reading with its seeds and line, or NO_CELL alone where the model prints no
+ * cell for the level (the line of the model's cells table stands once, in the head).
+ */
+function modelCell(text: string, seeds: number | null, line: number, more = ''): string {
+  return text === NO_CELL ? NO_CELL : `${text}${more} (${seeds ?? '-'} seeds, l.${line})`;
+}
+
+/** The whole minutes of the level: the clocks of the tables by minute where the model prints no row (bots/play.ts, `wholeMinutes`). */
+const wholeMinutesOf = (input: TableInput): number => Math.floor(input.level.lengthS / S_PER_MIN);
+
+/** A reading as the table words it: the number, the seeds it is of and its 95% interval. */
+export function showReading(r: Reading, measure: Measure, band: Band): string {
   if (r.value === null) return `- (0 of ${r.played} ${r.ofWhat === 'runs' ? 'runs' : r.ofWhat})`;
   const unit = measure === 'clearRate' || measure === 'lostPerMin' || measure === 'worstMinute' ? '%' : band.unit === '%' ? '' : band.unit || (measure === 'firstEvolutionMin' ? 'min' : measure.endsWith('S') ? 's' : '');
-  if (measure === 'fullBuild') return `${r.value} of ${r.played} runs`;
+  if (measure === 'fullBuild') {
+    // A count of rides worded against a line of the plan: the 95% interval of its seeds stands beside it as a share of the rides, as the clear rate's does.
+    const i = rateInterval(r.value, r.played);
+    return `${r.value} of ${r.played} runs (${i ? `95% ${show(i.lo * 100)} to ${show(i.hi * 100)}% of the runs` : 'no interval at this count'})`;
+  }
   const seeds = r.of === r.played ? `${r.played} seeds` : `${r.of} ${r.ofWhat} of ${r.played} seeds`;
   const interval = r.interval ? `, 95% ${show(r.interval.lo)} to ${show(r.interval.hi)}` : ', no interval at this count';
   const ends = r.least === undefined || r.most === undefined ? '' : `; least ${show(r.least)}, most ${show(r.most)}`;
@@ -153,7 +205,7 @@ function targetLines(input: TableInput, group: RiderRuns[]): string[] {
       const verdict = verdictOf(r, band);
       const lever = verdict === 'not met' || verdict === 'at the edge' ? leversOf(input, row.measure, runs.rider) : '-';
       const p = modelReading(input.plan, row.measure, runs.rider, input.level);
-      const model = `${m.text}${row.measure === 'fullBuild' ? ' rank points of the build (median)' : ''} (${m.seeds ?? '-'} seeds, l.${m.line})${p.text === m.text ? '' : `; the plan's file: ${p.text} (l.${p.line})`}`;
+      const model = `${modelCell(m.text, m.seeds, m.line, row.measure === 'fullBuild' ? ' rank points of the build (median)' : '')}${p.text === m.text ? '' : `; the plan's file: ${p.text} (l.${p.line})`}`;
       out.push(bar([`${row.name} (l.${row.line})`, runs.rider, band.kind === 'none' ? '-' : band.text, model, showReading(r, row.measure, band), verdict, lever]));
     }
   }
@@ -174,7 +226,9 @@ function goldLines(input: TableInput, group: RiderRuns[]): string[] {
       const i = medianInterval(values);
       return values.length === 0 ? `- (0 ${what})` : `${show(median(values))} (${values.length} ${what}${i ? `, 95% ${show(i.lo)} to ${show(i.hi)}` : ''})`;
     };
-    out.push(bar([runs.rider, one(clear, 'clears'), `${show(g.clear)} (${g.seeds} seeds, l.${g.line})`, `${show(p.clear)} (${p.seeds} seeds, l.${p.line})`, one(defeat, 'defeats'), show(g.defeat), show(p.defeat)]));
+    const printed = (m: typeof g) => (m.seeds === null ? NO_CELL : `${show(m.clear)} (${m.seeds} seeds, l.${m.line})`);
+    const lost = (m: typeof g) => (m.seeds === null ? NO_CELL : show(m.defeat));
+    out.push(bar([runs.rider, one(clear, 'clears'), printed(g), printed(p), one(defeat, 'defeats'), lost(g), lost(p)]));
   }
   return out;
 }
@@ -194,8 +248,8 @@ function middleBossLines(input: TableInput, group: RiderRuns[]): string[] {
     const p = modelReading(input.plan, 'bossMiddleS', runs.rider, input.level);
     out.push(bar([
       runs.rider, band.kind === 'none' ? '-' : band.text, showReading(r, 'bossMiddleS', band), verdictOf(r, band),
-      `${m.text} (${m.seeds ?? '-'} seeds, l.${m.line})`, plain(m.value, band),
-      `${p.text} (${p.seeds ?? '-'} seeds, l.${p.line})`, plain(p.value, band), leversOf(input, 'bossMiddleS', runs.rider),
+      modelCell(m.text, m.seeds, m.line), plain(m.value, band),
+      modelCell(p.text, p.seeds, p.line), plain(p.value, band), leversOf(input, 'bossMiddleS', runs.rider),
     ]));
   }
   return out;
@@ -240,12 +294,14 @@ function clockText(seconds: number): string {
 function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kills'): string[] {
   const model = what === 'level' ? input.model.levelByMinute : input.model.killsByMinute;
   const first = what === 'level' ? 0 : 1;
-  const count = model.value.length;
+  // Where the model prints no row, the clocks are the level's own whole minutes, as the riders count them (bots/play.ts).
+  const count = model === null ? wholeMinutesOf(input) + 1 - first : model.value.length;
   const heads = Array.from({ length: count }, (_, i) => clockText((i + first) * 60));
   const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
-  out.push(bar([`Model, corrected copy, expected rider (l.${model.line})`, ...model.value.map((v) => show(v))]));
   const plan = what === 'level' ? input.plan.levelByMinute : input.plan.killsByMinute;
-  if (plan.value.join() !== model.value.join()) out.push(bar([`The plan's file, expected rider (l.${plan.line})`, ...plan.value.map((v) => show(v))]));
+  if (model === null) out.push(bar([`Model, corrected copy, expected rider: ${NO_CELL}`, ...heads.map(() => '-')]));
+  else out.push(bar([`Model, corrected copy, expected rider (l.${model.line})`, ...model.value.map((v) => show(v))]));
+  if (plan !== null && plan.value.join() !== model?.value.join()) out.push(bar([`The plan's file, expected rider (l.${plan.line})`, ...plan.value.map((v) => show(v))]));
   for (const runs of group) {
     const of = what === 'level' ? runs.records : runs.records.filter((r) => r.cleared);
     const line = heads.map((_, i) => show(median(of.map((r) => (what === 'level' ? r.levelByMinute[i] : r.killsByMinute[i]) ?? 0))));
@@ -256,7 +312,7 @@ function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kil
 
 /** The ground by minute: the gems lying and the share of the kills' XP gathered, each the mean of the runs that reached the clock. */
 function groundLines(input: TableInput, group: RiderRuns[]): string[] {
-  const count = input.model.levelByMinute.value.length;
+  const count = input.model.levelByMinute === null ? wholeMinutesOf(input) + 1 : input.model.levelByMinute.value.length;
   const heads = Array.from({ length: count }, (_, i) => clockText(i * 60));
   const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
   const meanOf = (values: (number | null)[]): number | null => {
@@ -447,6 +503,31 @@ export function withoutElites(lines: readonly string[]): string[] {
   return out;
 }
 
+/** The head of the lines of the fights a boss got away from. */
+export const GOT_AWAY_HEAD = '### Fights the boss got away from';
+
+/**
+ * The fights a boss got away from (the Runner through its gate), by rider and fight: the count of runs.
+ * Nothing where no boss got away, so the table of a level without one keeps its bytes. Such a fight is no
+ * kill: it stands in no median of a boss kill time (readingOf counts the runs that won the fight).
+ */
+export function gotAwayLines(group: readonly { rider: RiderName; modelWay: boolean; records: readonly Pick<RunRecord, 'bossGotAway'>[] }[]): string[] {
+  const rows: string[] = [];
+  for (const runs of group) {
+    const fights = Math.max(0, ...runs.records.map((r) => r.bossGotAway.length));
+    for (let i = 0; i < fights; i++) {
+      const away = runs.records.filter((r) => r.bossGotAway[i] === true).length;
+      if (away > 0) rows.push(bar([runs.rider, i + 1, `${away} of ${runs.records.length} runs`]));
+    }
+  }
+  if (rows.length === 0) return [];
+  return [
+    '', GOT_AWAY_HEAD, '',
+    'A fight that ended with its boss gone through its gate is no kill: it has no kill time and stands in no median of the rows above, which count the runs that won the fight.',
+    '', bar(['Rider', 'Fight (in fight order)', 'The boss got away in']), bar(['---', '---', '---']), ...rows,
+  ];
+}
+
 /** The whole print of the command, as text with bars. */
 export function printTable(input: TableInput, eventTypes: readonly string[] = []): string {
   const out: string[] = [];
@@ -463,6 +544,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', `## Rows of ${wayName(modelWay)}`, '');
     out.push(...targetLines(input, group));
     if (!reach) continue;
+    out.push(...gotAwayLines(group));
     out.push('', '### Gold banked (ruling O4)', '', `The plan's model pays a gold runner's purse on every level; the plan's gold runner is the land's Plunderer and runs only from level 6 on, so the corrected copy pays none here (${ADDENDUM_FILE}, rules 2 and 4).`, '', ...goldLines(input, group));
     out.push('', '### The middle boss (ruling O8)', '', `The plan's model plays a giant at the full Boss class; the plan's Giant has that health times \`giant_hp_share\`, which the rules build and the corrected copy plays (${ADDENDUM_FILE}, rules 2, 3 and 7). A row that reads not met is listed with its levers and no setting is changed (LR93).`, '', ...middleBossLines(input, group));
     out.push('', '### Attacks really avoided, by kind (ruling O10)', '', 'An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed.', '', ...attackLines(input, group));

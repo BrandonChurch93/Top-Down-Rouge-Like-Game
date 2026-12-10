@@ -1,0 +1,413 @@
+{
+ "main": "c2535c66",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "straight": {
+    "quarrel": {
+     "piece": "fx-quarrel/quarrel",
+     "piecePx": [
+      40.04,
+      6.92
+     ],
+     "legPx": 230.4,
+     "legTicks": 15,
+     "lanePx": 20,
+     "flightPx": 30.4,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 577,
+       "lengthPx": 40.0,
+       "breadthPx": 25.0,
+       "offAlongPx": 0.3,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 575,
+       "lengthPx": 40.0,
+       "breadthPx": 39.0,
+       "offAlongPx": 0.2,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 570,
+       "lengthPx": 40.0,
+       "breadthPx": 25.0,
+       "offAlongPx": 0.1,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 182,
+       "lengthPx": 40.0,
+       "breadthPx": 7.0,
+       "offAlongPx": 0.0,
+       "offAcrossPx": -0.1,
+       "offRootPx": [
+        0.0,
+        -0.1
+       ]
+      }
+     ]
+    },
+    "knife": {
+     "piece": "fx-knife/knife",
+     "piecePx": [
+      40.02,
+      7.84
+     ],
+     "legPx": 230.4,
+     "legTicks": 15,
+     "lanePx": 20,
+     "flightPx": 30.4,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 721,
+       "lengthPx": 40.0,
+       "breadthPx": 27.0,
+       "offAlongPx": 0.3,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 712,
+       "lengthPx": 40.0,
+       "breadthPx": 40.0,
+       "offAlongPx": 0.2,
+       "offAcrossPx": 0.4
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 713,
+       "lengthPx": 40.0,
+       "breadthPx": 27.0,
+       "offAlongPx": 0.1,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 243,
+       "lengthPx": 40.0,
+       "breadthPx": 8.0,
+       "offAlongPx": 0.0,
+       "offAcrossPx": 0.4,
+       "offRootPx": [
+        0.0,
+        0.4
+       ]
+      }
+     ]
+    },
+    "paintKnifeOfQuarrel": 1.34
+   },
+   "turned": {
+    "quarrel": {
+     "piece": "fx-quarrel/quarrel",
+     "piecePx": [
+      40.04,
+      6.92
+     ],
+     "legPx": 208.07,
+     "legTicks": 15,
+     "lanePx": 20,
+     "flightPx": 30.4,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 600,
+       "lengthPx": 42.4,
+       "breadthPx": 26.6,
+       "offAlongPx": -0.8,
+       "offAcrossPx": -0.1
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 603,
+       "lengthPx": 42.2,
+       "breadthPx": 39.9,
+       "offAlongPx": -0.9,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 622,
+       "lengthPx": 42.4,
+       "breadthPx": 26.6,
+       "offAlongPx": -0.7,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 188,
+       "lengthPx": 42.1,
+       "breadthPx": 7.7,
+       "offAlongPx": -0.9,
+       "offAcrossPx": -0.0,
+       "offRootPx": [
+        -0.9,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "knife": {
+     "piece": "fx-knife/knife",
+     "piecePx": [
+      40.02,
+      7.84
+     ],
+     "legPx": 208.07,
+     "legTicks": 15,
+     "lanePx": 20,
+     "flightPx": 30.4,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 729,
+       "lengthPx": 42.4,
+       "breadthPx": 27.6,
+       "offAlongPx": -0.7,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 731,
+       "lengthPx": 42.1,
+       "breadthPx": 40.7,
+       "offAlongPx": -0.9,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 737,
+       "lengthPx": 42.4,
+       "breadthPx": 27.5,
+       "offAlongPx": -0.7,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 250,
+       "lengthPx": 42.0,
+       "breadthPx": 8.7,
+       "offAlongPx": -1.0,
+       "offAcrossPx": -0.0,
+       "offRootPx": [
+        -1.0,
+        -0.0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "straight": {
+    "quarrel": {
+     "piece": "fx-quarrel/quarrel",
+     "piecePx": [
+      48.27,
+      8.35
+     ],
+     "legPx": 277.75,
+     "legTicks": 15,
+     "lanePx": 24.11,
+     "flightPx": 36.65,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 853,
+       "lengthPx": 49.0,
+       "breadthPx": 31.0,
+       "offAlongPx": 0.0,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 829,
+       "lengthPx": 48.0,
+       "breadthPx": 47.0,
+       "offAlongPx": 0.2,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 842,
+       "lengthPx": 48.0,
+       "breadthPx": 31.0,
+       "offAlongPx": -0.1,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 253,
+       "lengthPx": 48.0,
+       "breadthPx": 9.0,
+       "offAlongPx": 0.3,
+       "offAcrossPx": -0.0,
+       "offRootPx": [
+        0.4,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "knife": {
+     "piece": "fx-knife/knife",
+     "piecePx": [
+      48.25,
+      9.45
+     ],
+     "legPx": 277.75,
+     "legTicks": 15,
+     "lanePx": 24.11,
+     "flightPx": 36.65,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 1055,
+       "lengthPx": 49.0,
+       "breadthPx": 33.0,
+       "offAlongPx": 0.0,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 1032,
+       "lengthPx": 48.0,
+       "breadthPx": 48.0,
+       "offAlongPx": 0.2,
+       "offAcrossPx": 0.5
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 1040,
+       "lengthPx": 48.0,
+       "breadthPx": 33.0,
+       "offAlongPx": -0.1,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 350,
+       "lengthPx": 47.0,
+       "breadthPx": 9.0,
+       "offAlongPx": -0.2,
+       "offAcrossPx": 0.0,
+       "offRootPx": [
+        -0.1,
+        0.0
+       ]
+      }
+     ]
+    },
+    "paintKnifeOfQuarrel": 1.38
+   },
+   "turned": {
+    "quarrel": {
+     "piece": "fx-quarrel/quarrel",
+     "piecePx": [
+      48.27,
+      8.35
+     ],
+     "legPx": 250.83,
+     "legTicks": 15,
+     "lanePx": 24.11,
+     "flightPx": 36.65,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 846,
+       "lengthPx": 50.6,
+       "breadthPx": 31.7,
+       "offAlongPx": -0.7,
+       "offAcrossPx": 0.1
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 870,
+       "lengthPx": 50.7,
+       "breadthPx": 47.8,
+       "offAlongPx": -0.8,
+       "offAcrossPx": -0.0
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 856,
+       "lengthPx": 50.6,
+       "breadthPx": 31.8,
+       "offAlongPx": -0.8,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 276,
+       "lengthPx": 50.6,
+       "breadthPx": 9.3,
+       "offAlongPx": -0.8,
+       "offAcrossPx": -0.0,
+       "offRootPx": [
+        -0.8,
+        -0.0
+       ]
+      }
+     ]
+    },
+    "knife": {
+     "piece": "fx-knife/knife",
+     "piecePx": [
+      48.25,
+      9.45
+     ],
+     "legPx": 250.83,
+     "legTicks": 15,
+     "lanePx": 24.11,
+     "flightPx": 36.65,
+     "shares": [
+      {
+       "share": 0.2,
+       "piecesPx": 1047,
+       "lengthPx": 50.4,
+       "breadthPx": 33.0,
+       "offAlongPx": -0.8,
+       "offAcrossPx": 0.1
+      },
+      {
+       "share": 0.5,
+       "piecesPx": 1067,
+       "lengthPx": 50.6,
+       "breadthPx": 49.0,
+       "offAlongPx": -0.8,
+       "offAcrossPx": -0.0
+      },
+      {
+       "share": 0.8,
+       "piecesPx": 1055,
+       "lengthPx": 50.6,
+       "breadthPx": 33.0,
+       "offAlongPx": -0.8,
+       "offAcrossPx": 0.0
+      },
+      {
+       "share": 1.0,
+       "piecesPx": 362,
+       "lengthPx": 49.9,
+       "breadthPx": 10.4,
+       "offAlongPx": -1.2,
+       "offAcrossPx": -0.0,
+       "offRootPx": [
+        -1.2,
+        -0.0
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

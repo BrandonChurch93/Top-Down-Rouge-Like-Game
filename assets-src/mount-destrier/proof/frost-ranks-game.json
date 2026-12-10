@@ -1,0 +1,856 @@
+{
+ "ranks": [
+  1,
+  2,
+  3
+ ],
+ "differBy": 6,
+ "proofReachL": 1.6,
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 80,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "states": {
+    "halt": {
+     "step": 90,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 111,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        11,
+        15
+       ],
+       "box": [
+        988,
+        522,
+        999,
+        537
+       ],
+       "furthestFromRiderL": 0.877
+      },
+      "2": {
+       "pixelsThatDiffer": 205,
+       "pixelsThatDifferFromTheRankUnder": 192,
+       "boxPx": [
+        13,
+        32
+       ],
+       "box": [
+        986,
+        510,
+        999,
+        542
+       ],
+       "furthestFromRiderL": 0.994
+      },
+      "3": {
+       "pixelsThatDiffer": 247,
+       "pixelsThatDifferFromTheRankUnder": 206,
+       "boxPx": [
+        20,
+        31
+       ],
+       "box": [
+        979,
+        511,
+        999,
+        542
+       ],
+       "furthestFromRiderL": 0.987
+      }
+     }
+    },
+    "gallop": {
+     "step": 4726,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 185,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        17,
+        20
+       ],
+       "box": [
+        913,
+        541,
+        930,
+        561
+       ],
+       "furthestFromRiderL": 0.942
+      },
+      "2": {
+       "pixelsThatDiffer": 360,
+       "pixelsThatDifferFromTheRankUnder": 345,
+       "boxPx": [
+        17,
+        37
+       ],
+       "box": [
+        913,
+        530,
+        930,
+        567
+       ],
+       "furthestFromRiderL": 1.023
+      },
+      "3": {
+       "pixelsThatDiffer": 408,
+       "pixelsThatDifferFromTheRankUnder": 319,
+       "boxPx": [
+        24,
+        37
+       ],
+       "box": [
+        913,
+        530,
+        937,
+        567
+       ],
+       "furthestFromRiderL": 1.023
+      }
+     }
+    },
+    "hit": {
+     "step": 4686,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 94,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        15,
+        21
+       ],
+       "box": [
+        1003,
+        542,
+        1018,
+        563
+       ],
+       "furthestFromRiderL": 0.743
+      },
+      "2": {
+       "pixelsThatDiffer": 254,
+       "pixelsThatDifferFromTheRankUnder": 234,
+       "boxPx": [
+        19,
+        36
+       ],
+       "box": [
+        999,
+        529,
+        1018,
+        565
+       ],
+       "furthestFromRiderL": 0.808
+      },
+      "3": {
+       "pixelsThatDiffer": 269,
+       "pixelsThatDifferFromTheRankUnder": 199,
+       "boxPx": [
+        20,
+        36
+       ],
+       "box": [
+        998,
+        529,
+        1018,
+        565
+       ],
+       "furthestFromRiderL": 0.8
+      }
+     }
+    },
+    "down": {
+     "step": 8192,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 43,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        9,
+        14
+       ],
+       "box": [
+        941,
+        495,
+        950,
+        509
+       ],
+       "furthestFromRiderL": 1.118
+      },
+      "2": {
+       "pixelsThatDiffer": 132,
+       "pixelsThatDifferFromTheRankUnder": 126,
+       "boxPx": [
+        27,
+        27
+       ],
+       "box": [
+        939,
+        486,
+        966,
+        513
+       ],
+       "furthestFromRiderL": 1.215
+      },
+      "3": {
+       "pixelsThatDiffer": 156,
+       "pixelsThatDifferFromTheRankUnder": 115,
+       "boxPx": [
+        29,
+        26
+       ],
+       "box": [
+        939,
+        487,
+        968,
+        513
+       ],
+       "furthestFromRiderL": 1.204
+      }
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 96.44169222903548,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "states": {
+    "halt": {
+     "step": 90,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 158,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        14,
+        18
+       ],
+       "box": [
+        623,
+        1128,
+        637,
+        1146
+       ],
+       "furthestFromRiderL": 0.875
+      },
+      "2": {
+       "pixelsThatDiffer": 279,
+       "pixelsThatDifferFromTheRankUnder": 263,
+       "boxPx": [
+        16,
+        39
+       ],
+       "box": [
+        621,
+        1113,
+        637,
+        1152
+       ],
+       "furthestFromRiderL": 0.995
+      },
+      "3": {
+       "pixelsThatDiffer": 345,
+       "pixelsThatDifferFromTheRankUnder": 305,
+       "boxPx": [
+        25,
+        37
+       ],
+       "box": [
+        612,
+        1114,
+        637,
+        1151
+       ],
+       "furthestFromRiderL": 0.985
+      }
+     }
+    },
+    "gallop": {
+     "step": 601,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 220,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        21,
+        23
+       ],
+       "box": [
+        609,
+        1155,
+        630,
+        1178
+       ],
+       "furthestFromRiderL": 0.776
+      },
+      "2": {
+       "pixelsThatDiffer": 496,
+       "pixelsThatDifferFromTheRankUnder": 477,
+       "boxPx": [
+        21,
+        43
+       ],
+       "box": [
+        609,
+        1139,
+        630,
+        1182
+       ],
+       "furthestFromRiderL": 0.858
+      },
+      "3": {
+       "pixelsThatDiffer": 538,
+       "pixelsThatDifferFromTheRankUnder": 474,
+       "boxPx": [
+        27,
+        44
+       ],
+       "box": [
+        603,
+        1138,
+        630,
+        1182
+       ],
+       "furthestFromRiderL": 0.844
+      }
+     }
+    },
+    "hit": {
+     "step": 561,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 183,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        21,
+        28
+       ],
+       "box": [
+        535,
+        1123,
+        556,
+        1151
+       ],
+       "furthestFromRiderL": 1.021
+      },
+      "2": {
+       "pixelsThatDiffer": 439,
+       "pixelsThatDifferFromTheRankUnder": 411,
+       "boxPx": [
+        24,
+        46
+       ],
+       "box": [
+        534,
+        1112,
+        558,
+        1158
+       ],
+       "furthestFromRiderL": 1.07
+      },
+      "3": {
+       "pixelsThatDiffer": 450,
+       "pixelsThatDifferFromTheRankUnder": 312,
+       "boxPx": [
+        26,
+        47
+       ],
+       "box": [
+        535,
+        1111,
+        561,
+        1158
+       ],
+       "furthestFromRiderL": 1.073
+      }
+     }
+    },
+    "down": {
+     "step": 6589,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 59,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        12,
+        16
+       ],
+       "box": [
+        578,
+        1090,
+        590,
+        1106
+       ],
+       "furthestFromRiderL": 1.158
+      },
+      "2": {
+       "pixelsThatDiffer": 213,
+       "pixelsThatDifferFromTheRankUnder": 198,
+       "boxPx": [
+        32,
+        33
+       ],
+       "box": [
+        560,
+        1079,
+        592,
+        1112
+       ],
+       "furthestFromRiderL": 1.294
+      },
+      "3": {
+       "pixelsThatDiffer": 263,
+       "pixelsThatDifferFromTheRankUnder": 215,
+       "boxPx": [
+        37,
+        32
+       ],
+       "box": [
+        555,
+        1080,
+        592,
+        1112
+       ],
+       "furthestFromRiderL": 1.295
+      }
+     }
+    }
+   }
+  },
+  "ipad": {
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 98.53444594169613,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "states": {
+    "halt": {
+     "step": 90,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 162,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        14,
+        17
+       ],
+       "box": [
+        1058,
+        755,
+        1072,
+        772
+       ],
+       "furthestFromRiderL": 0.883
+      },
+      "2": {
+       "pixelsThatDiffer": 317,
+       "pixelsThatDifferFromTheRankUnder": 293,
+       "boxPx": [
+        16,
+        40
+       ],
+       "box": [
+        1056,
+        739,
+        1072,
+        779
+       ],
+       "furthestFromRiderL": 0.994
+      },
+      "3": {
+       "pixelsThatDiffer": 359,
+       "pixelsThatDifferFromTheRankUnder": 297,
+       "boxPx": [
+        25,
+        39
+       ],
+       "box": [
+        1047,
+        739,
+        1072,
+        778
+       ],
+       "furthestFromRiderL": 0.986
+      }
+     }
+    },
+    "gallop": {
+     "step": 306,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 171,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        14,
+        18
+       ],
+       "box": [
+        1049,
+        744,
+        1063,
+        762
+       ],
+       "furthestFromRiderL": 0.811
+      },
+      "2": {
+       "pixelsThatDiffer": 320,
+       "pixelsThatDifferFromTheRankUnder": 315,
+       "boxPx": [
+        17,
+        40
+       ],
+       "box": [
+        1046,
+        728,
+        1063,
+        768
+       ],
+       "furthestFromRiderL": 0.919
+      },
+      "3": {
+       "pixelsThatDiffer": 409,
+       "pixelsThatDifferFromTheRankUnder": 344,
+       "boxPx": [
+        25,
+        40
+       ],
+       "box": [
+        1038,
+        728,
+        1063,
+        768
+       ],
+       "furthestFromRiderL": 0.924
+      }
+     }
+    },
+    "hit": {
+     "step": 266,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 146,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        19,
+        26
+       ],
+       "box": [
+        1062,
+        775,
+        1081,
+        801
+       ],
+       "furthestFromRiderL": 0.944
+      },
+      "2": {
+       "pixelsThatDiffer": 379,
+       "pixelsThatDifferFromTheRankUnder": 358,
+       "boxPx": [
+        24,
+        44
+       ],
+       "box": [
+        1058,
+        760,
+        1082,
+        804
+       ],
+       "furthestFromRiderL": 1.051
+      },
+      "3": {
+       "pixelsThatDiffer": 406,
+       "pixelsThatDifferFromTheRankUnder": 312,
+       "boxPx": [
+        24,
+        44
+       ],
+       "box": [
+        1057,
+        760,
+        1081,
+        804
+       ],
+       "furthestFromRiderL": 1.042
+      }
+     }
+    },
+    "down": {
+     "step": 6658,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 53,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        11,
+        17
+       ],
+       "box": [
+        1057,
+        718,
+        1068,
+        735
+       ],
+       "furthestFromRiderL": 1.192
+      },
+      "2": {
+       "pixelsThatDiffer": 193,
+       "pixelsThatDifferFromTheRankUnder": 190,
+       "boxPx": [
+        33,
+        34
+       ],
+       "box": [
+        1038,
+        707,
+        1071,
+        741
+       ],
+       "furthestFromRiderL": 1.261
+      },
+      "3": {
+       "pixelsThatDiffer": 235,
+       "pixelsThatDifferFromTheRankUnder": 190,
+       "boxPx": [
+        38,
+        33
+       ],
+       "box": [
+        1033,
+        708,
+        1071,
+        741
+       ],
+       "furthestFromRiderL": 1.254
+      }
+     }
+    }
+   }
+  },
+  "phoneSideways": {
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 96.44169222903547,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "states": {
+    "halt": {
+     "step": 90,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 163,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        14,
+        18
+       ],
+       "box": [
+        1311,
+        563,
+        1325,
+        581
+       ],
+       "furthestFromRiderL": 0.881
+      },
+      "2": {
+       "pixelsThatDiffer": 299,
+       "pixelsThatDifferFromTheRankUnder": 289,
+       "boxPx": [
+        16,
+        38
+       ],
+       "box": [
+        1309,
+        549,
+        1325,
+        587
+       ],
+       "furthestFromRiderL": 0.995
+      },
+      "3": {
+       "pixelsThatDiffer": 360,
+       "pixelsThatDifferFromTheRankUnder": 305,
+       "boxPx": [
+        25,
+        38
+       ],
+       "box": [
+        1300,
+        549,
+        1325,
+        587
+       ],
+       "furthestFromRiderL": 0.987
+      }
+     }
+    },
+    "gallop": {
+     "step": 562,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 184,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        22,
+        27
+       ],
+       "box": [
+        1247,
+        547,
+        1269,
+        574
+       ],
+       "furthestFromRiderL": 0.998
+      },
+      "2": {
+       "pixelsThatDiffer": 454,
+       "pixelsThatDifferFromTheRankUnder": 434,
+       "boxPx": [
+        24,
+        46
+       ],
+       "box": [
+        1247,
+        535,
+        1271,
+        581
+       ],
+       "furthestFromRiderL": 1.084
+      },
+      "3": {
+       "pixelsThatDiffer": 459,
+       "pixelsThatDifferFromTheRankUnder": 323,
+       "boxPx": [
+        26,
+        46
+       ],
+       "box": [
+        1247,
+        535,
+        1273,
+        581
+       ],
+       "furthestFromRiderL": 1.08
+      }
+     }
+    },
+    "hit": {
+     "step": 522,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 183,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        23,
+        27
+       ],
+       "box": [
+        1277,
+        590,
+        1300,
+        617
+       ],
+       "furthestFromRiderL": 0.771
+      },
+      "2": {
+       "pixelsThatDiffer": 477,
+       "pixelsThatDifferFromTheRankUnder": 445,
+       "boxPx": [
+        23,
+        47
+       ],
+       "box": [
+        1277,
+        576,
+        1300,
+        623
+       ],
+       "furthestFromRiderL": 0.887
+      },
+      "3": {
+       "pixelsThatDiffer": 490,
+       "pixelsThatDifferFromTheRankUnder": 368,
+       "boxPx": [
+        25,
+        47
+       ],
+       "box": [
+        1275,
+        576,
+        1300,
+        623
+       ],
+       "furthestFromRiderL": 0.881
+      }
+     }
+    },
+    "down": {
+     "step": 8485,
+     "ranks": {
+      "1": {
+       "pixelsThatDiffer": 53,
+       "pixelsThatDifferFromTheRankUnder": null,
+       "boxPx": [
+        11,
+        16
+       ],
+       "box": [
+        1250,
+        510,
+        1261,
+        526
+       ],
+       "furthestFromRiderL": 1.333
+      },
+      "2": {
+       "pixelsThatDiffer": 211,
+       "pixelsThatDifferFromTheRankUnder": 204,
+       "boxPx": [
+        33,
+        33
+       ],
+       "box": [
+        1247,
+        499,
+        1280,
+        532
+       ],
+       "furthestFromRiderL": 1.429
+      },
+      "3": {
+       "pixelsThatDiffer": 251,
+       "pixelsThatDifferFromTheRankUnder": 206,
+       "boxPx": [
+        36,
+        32
+       ],
+       "box": [
+        1248,
+        500,
+        1284,
+        532
+       ],
+       "furthestFromRiderL": 1.421
+      }
+     }
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "proof/Dusk Knight - The Destrier, the three ranks of the frost in the game, cut frames, the rank said by the proof page - 1874x2510.jpg",
+  "bytes": 1744704,
+  "jpegQuality": 92
+ }
+}

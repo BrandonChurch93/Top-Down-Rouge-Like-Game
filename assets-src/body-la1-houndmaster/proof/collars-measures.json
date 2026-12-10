@@ -1,0 +1,464 @@
+{
+ "_how": {
+  "gameHeightPx": 87.6,
+  "approvedHolesPx": [
+   97,
+   47,
+   44,
+   41,
+   32,
+   2
+  ],
+  "floorPx": 22.0,
+  "note": "holes: clear places wholly ringed by paint, in px at the game size, largest first; the largest of a figure may be the gap between his arm and the chains"
+ },
+ "original/t2_look.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    69,
+    37,
+    35,
+    27
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 84.6,
+   "holesPx": [
+    101,
+    24,
+    23
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 82.6,
+   "holesPx": [
+    52,
+    37,
+    27,
+    24
+   ]
+  }
+ ],
+ "original/t1_move.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    41,
+    39,
+    34,
+    27
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 89.7,
+   "holesPx": [
+    28,
+    23
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 83.2,
+   "holesPx": [
+    26
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 89.1,
+   "holesPx": [
+    151,
+    28
+   ]
+  },
+  {
+   "figure": 5,
+   "heightPx": 87.1,
+   "holesPx": [
+    31,
+    28,
+    28,
+    22
+   ]
+  },
+  {
+   "figure": 6,
+   "heightPx": 82.4,
+   "holesPx": [
+    28,
+    24
+   ]
+  },
+  {
+   "figure": 7,
+   "heightPx": 89.1,
+   "holesPx": [
+    121,
+    30,
+    29,
+    23
+   ]
+  }
+ ],
+ "original/t1_idle.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    86,
+    35,
+    30,
+    23
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 86.4,
+   "holesPx": []
+  },
+  {
+   "figure": 3,
+   "heightPx": 82.7,
+   "holesPx": [
+    108,
+    24
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 82.4,
+   "holesPx": []
+  }
+ ],
+ "original/t1_arrival.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    49,
+    30,
+    25
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 78.8,
+   "holesPx": [
+    120
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 85.6,
+   "holesPx": [
+    92,
+    22
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 88.7,
+   "holesPx": [
+    38,
+    26,
+    22,
+    22
+   ]
+  },
+  {
+   "figure": 5,
+   "heightPx": 79.3,
+   "holesPx": []
+  }
+ ],
+ "original/t1_kenneltell.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    50,
+    29,
+    24
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 81.7,
+   "holesPx": [
+    36
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 97.4,
+   "holesPx": [
+    48,
+    25,
+    23
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 104.7,
+   "holesPx": [
+    23
+   ]
+  },
+  {
+   "figure": 5,
+   "heightPx": 86.7,
+   "holesPx": [
+    40,
+    31,
+    28,
+    22
+   ]
+  }
+ ],
+ "original/t1_kennelstrike.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    65
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 78.5,
+   "holesPx": [
+    161
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 78.0,
+   "holesPx": []
+  },
+  {
+   "figure": 4,
+   "heightPx": 86.2,
+   "holesPx": []
+  },
+  {
+   "figure": 5,
+   "heightPx": 87.6,
+   "holesPx": []
+  }
+ ],
+ "original/t1_kennelrecovery.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    87,
+    39,
+    36,
+    33,
+    30
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 88.3,
+   "holesPx": [
+    42,
+    27
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 79.0,
+   "holesPx": []
+  },
+  {
+   "figure": 4,
+   "heightPx": 80.6,
+   "holesPx": [
+    28,
+    24
+   ]
+  }
+ ],
+ "original/t1_lashtell.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    28,
+    27,
+    25
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 85.8,
+   "holesPx": []
+  },
+  {
+   "figure": 3,
+   "heightPx": 110.0,
+   "holesPx": [
+    38,
+    24,
+    23,
+    23
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 124.5,
+   "holesPx": [
+    26,
+    24,
+    22
+   ]
+  },
+  {
+   "figure": 5,
+   "heightPx": 100.2,
+   "holesPx": [
+    75
+   ]
+  }
+ ],
+ "original/t1_lashstrike.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    73,
+    30,
+    30
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 87.8,
+   "holesPx": [
+    43,
+    38
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 83.8,
+   "holesPx": [
+    71,
+    69
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 94.8,
+   "holesPx": [
+    84,
+    37
+   ]
+  },
+  {
+   "figure": 5,
+   "heightPx": 84.6,
+   "holesPx": []
+  }
+ ],
+ "original/t1_lashrecovery.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    29,
+    23
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 81.6,
+   "holesPx": []
+  },
+  {
+   "figure": 3,
+   "heightPx": 82.3,
+   "holesPx": [
+    24
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 79.0,
+   "holesPx": [
+    59
+   ]
+  }
+ ],
+ "original/t1_hit.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    82,
+    31,
+    27
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 86.2,
+   "holesPx": []
+  },
+  {
+   "figure": 3,
+   "heightPx": 95.4,
+   "holesPx": [
+    28,
+    24,
+    22
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 78.4,
+   "holesPx": [
+    24
+   ]
+  }
+ ],
+ "original/t1_death.png": [
+  {
+   "figure": 1,
+   "heightPx": 87.6,
+   "holesPx": [
+    66,
+    30,
+    27,
+    25
+   ]
+  },
+  {
+   "figure": 2,
+   "heightPx": 97.3,
+   "holesPx": [
+    25
+   ]
+  },
+  {
+   "figure": 3,
+   "heightPx": 78.4,
+   "holesPx": [
+    86,
+    24
+   ]
+  },
+  {
+   "figure": 4,
+   "heightPx": 65.1,
+   "holesPx": []
+  }
+ ]
+}

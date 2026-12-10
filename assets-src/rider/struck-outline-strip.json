@@ -1,0 +1,22 @@
+{
+ "title": "THE HURT'S OUTLINE ON THE STRUCK POSE UNDER FLASHING OFF: the first eight pictures of the death moment, before above after, the palest and the darkest floor of land 1, the computer at true size",
+ "what": "Knight struck dead under Flashing off, the first eight pictures of the death moment before and after the outline of the hurt on the struck pose, on the palest and the darkest floor of land 1, computer true size",
+ "intro": [
+  "THE RULING (the lead, Dec 6, 2026, 6:36 PM MT, on row O1801): by GAME-PLAN-settings.md l.36 (off removes all flashes and uses steady outlines) and l.96, under Flashing off the outline of the hurt is laid on the struck pose for the length of the white. BEFORE is the built page of the tree before the change (the pictures of the sheet of agent/knight-t54 30302ca5, taken again from the same two rides); AFTER is the built page with it. One change of src/world/rider/index.ts (poseAt), held by tests/world/rider/struck-outline.test.ts.",
+  "DRAWN BY THE GAME'S OWN BUILT PAGE (the computer's window 1920 x 1080, the driven loop) from the two rides of the rules of assets-src/rider/death-white.mjs (LA1.1, a first run with no Revive; the knight stands on the piece of floor until he is felled). Flashing is set off as a player sets it (setFlashing). Picture 1 is the picture of the ending step; each later picture is one more call of the loop, drawn at the call itself. Every cell is cut from the window at true size, the same cell in every picture of a ride."
+ ],
+ "floors": {
+  "palest": "PALEST FLOOR",
+  "darkest": "DARKEST FLOOR"
+ },
+ "rows": {
+  "before": "BEFORE, Flashing off",
+  "after": "AFTER, Flashing off"
+ },
+ "faults": [
+  "WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; LOOKED AT whole at true size by the knight's painter, no number given):",
+  "1. flicker or pop: the outline stands at the width of the hit's own tick for the white's three pictures and is gone in one, on the same picture as the one-picture change to the thrown pose (that change stands as ruled until Brandon has seen the fall at play review). While he lives the same line thins over the whole safety; here it is cut. By its size (about as many pixels as his own shape, MEASURED above) it may read as one pale blink under the word that asks for no flash; it is a line round him and his own colours stay, where on lays a flat white figure.",
+  "2. parts pass through each other (darkest floor): the fire of the shot that felled him lies across the outline and the horse's legs, before and after alike; named to the mapper on Dec 6, 2026, no cure ordered now.",
+  "NOT A FAULT FOUND: on the palest floor the pale line still stands clear of the floor by its dark rim. THE FALL (pictures 4 to 8) is the same picture before and after, pixel for pixel."
+ ]
+}

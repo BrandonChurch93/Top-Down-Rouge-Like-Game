@@ -1,0 +1,405 @@
+{
+ "main": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "cut": {
+  "wide": [
+   480,
+   40,
+   1440,
+   1040
+  ],
+  "phoneUpright": [
+   110,
+   701,
+   1070,
+   1701
+  ]
+ },
+ "windows": {
+  "wide": {
+   "pictures": 100,
+   "ticks": [
+    1129,
+    1228
+   ],
+   "px_per_L": 106.66646590256566,
+   "the_round_L": 3,
+   "the_round_across_px_by_the_page": 640.0,
+   "tell_ticks": [
+    1153,
+    1167
+   ],
+   "ring_ticks_by_the_rules": [
+    1168,
+    1203
+   ],
+   "the_two_ways_differ_outside_the_tell_px": 0,
+   "the_two_ways_differ_in_the_tell": {
+    "ticks": 15,
+    "pixels_least": 263542,
+    "pixels_most": 270022,
+    "wide_px": [
+     639,
+     640
+    ],
+    "high_px": [
+     640,
+     640
+    ],
+    "middle_of_the_drawn_round_off_the_knights_point_of_that_picture_px_each_tick": [
+     [
+      -0.5,
+      0.0
+     ],
+     [
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.5,
+      -0.4
+     ],
+     [
+      -0.3,
+      0.2
+     ],
+     [
+      -0.3,
+      -0.4
+     ],
+     [
+      0.1,
+      0.2
+     ],
+     [
+      -0.2,
+      -0.1
+     ],
+     [
+      0.0,
+      0.3
+     ],
+     [
+      0.1,
+      -0.0
+     ],
+     [
+      0.3,
+      -0.2
+     ],
+     [
+      -0.1,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.3
+     ],
+     [
+      -0.2,
+      -0.3
+     ],
+     [
+      0.2,
+      -0.2
+     ],
+     [
+      0.3,
+      0.1
+     ]
+    ],
+    "the_listed_twin_off_the_knights_point_px_each_tick": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "bodies_in_the_round_as_the_ring_begins": 7,
+   "mark": {
+    "a_copy_of": [
+     {
+      "kind": "sector",
+      "seenAtTick": 11896,
+      "attack": "Heavy Cleave"
+     },
+     {
+      "kind": "capsule",
+      "seenAtTick": 15228,
+      "attack": "Fuse Roll"
+     },
+     {
+      "kind": "circle",
+      "seenAtTick": 15228,
+      "attack": "Fuse Roll"
+     }
+    ],
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "laid_at_tick": 1150,
+    "tell_from": 1150,
+    "live_from": 1207,
+    "end": 1217,
+    "pixels_of_its_fill_colour_in_the_cut": {
+     "the tick before it is laid": 1991,
+     "in the round's tell (the rim)": 80679,
+     "in the round's tell (the half)": 83746,
+     "live": 65129,
+     "after its end": 1777
+    }
+   }
+  },
+  "phoneUpright": {
+   "pictures": 100,
+   "ticks": [
+    1129,
+    1228
+   ],
+   "px_per_L": 128.58868094667682,
+   "the_round_L": 3,
+   "the_round_across_px_by_the_page": 771.5,
+   "tell_ticks": [
+    1153,
+    1167
+   ],
+   "ring_ticks_by_the_rules": [
+    1168,
+    1203
+   ],
+   "the_two_ways_differ_outside_the_tell_px": 0,
+   "the_two_ways_differ_in_the_tell": {
+    "ticks": 15,
+    "pixels_least": 416877,
+    "pixels_most": 429344,
+    "wide_px": [
+     771,
+     772
+    ],
+    "high_px": [
+     771,
+     772
+    ],
+    "middle_of_the_drawn_round_off_the_knights_point_of_that_picture_px_each_tick": [
+     [
+      0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.3,
+      0.2
+     ],
+     [
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.2,
+      -0.0
+     ],
+     [
+      -0.1,
+      0.1
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      -0.3,
+      0.1
+     ],
+     [
+      0.0,
+      -0.2
+     ],
+     [
+      0.0,
+      0.2
+     ],
+     [
+      -0.0,
+      0.4
+     ],
+     [
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      0.5
+     ],
+     [
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.2,
+      0.3
+     ]
+    ],
+    "the_listed_twin_off_the_knights_point_px_each_tick": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "bodies_in_the_round_as_the_ring_begins": 7,
+   "mark": {
+    "a_copy_of": [
+     {
+      "kind": "sector",
+      "seenAtTick": 11769,
+      "attack": "Heavy Cleave"
+     },
+     {
+      "kind": "capsule",
+      "seenAtTick": 14942,
+      "attack": "Crow Sweep"
+     },
+     {
+      "kind": "circle",
+      "seenAtTick": 14748,
+      "attack": "Powder Ring"
+     }
+    ],
+    "attack": "Heavy Cleave",
+    "class": "Heavy",
+    "laid_at_tick": 1150,
+    "tell_from": 1150,
+    "live_from": 1207,
+    "end": 1217,
+    "pixels_of_its_fill_colour_in_the_cut": {
+     "the tick before it is laid": 3327,
+     "in the round's tell (the rim)": 100783,
+     "in the round's tell (the half)": 104379,
+     "live": 111465,
+     "after its end": 2799
+    }
+   }
+  }
+ },
+ "film": {
+  "name": "Dusk Knight - The tell of a round about him then the strike in a crowd, RIM beside HALF, a foe's danger mark across it, true speed then a quarter, computer and upright phone, a stand-in - main d76bc4f5 - 1920x1080.mp4",
+  "bytes": 2890200,
+  "seconds": 16.67,
+  "pictures_a_second": 60,
+  "kbit_a_second_asked": 1382,
+  "order": "each window at true speed, then at a quarter (each picture four times); the computer first"
+ }
+}

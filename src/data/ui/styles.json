@@ -6,6 +6,11 @@
     "blur": 0,
     "color": "rgba(0,0,0,.6)"
   },
+  "dim_layer_chest": {
+    "_note": "Addendum 045 (the chest's show stands on a darker ground): the ground between the field and the chest's show, on every moment of that show from the chest landing to the close of its summary and under a lesson laid over it; no blur, as every dim layer. dim_layer_play keeps its own for Level up, Evolve and Pause. (`chest_show_ground_black` = 0.85, kit/addenda/045-the-chests-show-on-a-darker-ground.md line 11). Written as dim_layer_play is, with the setting's black. Added by pipeline/lib/stylesadded.mjs (pipeline/styles-added.where.tsv line 2) beside the grounds of the composed styles, which are carried as they stand.",
+    "blur": 0,
+    "color": "rgba(0,0,0,.85)"
+  },
   "dim_layer_panel": {
     "blur": 0,
     "color": "rgba(0,0,0,.45)"

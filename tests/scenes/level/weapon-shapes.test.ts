@@ -17,7 +17,7 @@ import { censer } from '../../../src/sim/weapons/censer';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { ALPHA, COLOUR, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, recorder, rideLevel } from './run';
 import type { Part } from './run';
 
 let painted: string | null = null;
@@ -37,7 +37,7 @@ function laid(state: State, id: number, shape: AnyShape, over: Partial<WeaponSha
   state.shapes.push(sh);
   return sh;
 }
-const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => copy(model.list(state, alpha)).filter((it) => it.kind === 'shape');
+const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => firsts(copy(model.list(state, alpha))).filter((it) => it.kind === 'shape');
 const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
 
 /** The slack of a sum of floats, no number of the game. */
@@ -108,9 +108,12 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // The blight's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the effects'
     // painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies in your
     // one capped layer"; BALANCE-weapons.md l.1211, "never draw above this opacity anywhere").
-    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id].sort());
-    const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
-    const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
+    // The Iron Snares' snare and the Plague Mire's pool with them (the effects' painter's ask of Dec 9, 2026,
+    // 7:43 AM MT; BALANCE-weapons.md l.1211 names both; ground-snares-pools.test.ts reads the rules' own shapes).
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id, 'iron_snares', 'plague_mire'].sort());
+    // A solid that stands lies among the bodies (R93; solid-anchor.test.ts): over a shape of the ground.
+    const UNDER = ['ground', 'prop', 'arena', 'warning', 'hazard'];
+    const OVER = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));
       const state = dev.state;
@@ -127,7 +130,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, dev.events);
       const check = (): void => {
         for (const alpha of ALPHAS) {
-          const list = copy(model.list(state, alpha));
+          const list = firsts(copy(model.list(state, alpha)));
           const at = (id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
           const onBody = list.findIndex((it) => it.kind === 'enemy' && it.id === body.id && it.deadAt === undefined);
           expect(onBody).toBeGreaterThanOrEqual(0);
@@ -139,7 +142,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
           const kinds = new Set(list.map((it) => it.kind));
           for (const kind of ['hazard', 'enemy', 'rider']) expect(kinds.has(kind as DrawItem['kind']), kind).toBe(true);
           for (const [i, it] of list.entries()) {
-            if (UNDER.includes(it.kind)) expect(i, it.kind).toBeLessThan(at(trail.id));
+            if (UNDER.includes(it.kind) && it.line !== true) expect(i, it.kind).toBeLessThan(at(trail.id));
             if (OVER.includes(it.kind)) {
               expect(i, it.kind).toBeGreaterThan(at(smoke.id));
               // Every other shape stays over the bodies, the knight and the shots.
@@ -179,7 +182,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, dev.events);
       const check = (kept: readonly number[]): void => {
         for (const alpha of ALPHAS) {
-          const list = copy(model.list(state, alpha));
+          const list = firsts(copy(model.list(state, alpha)));
           const knight = list.find(isKnight)!;
           expect([knight.x, knight.y]).toEqual([lerp(rider.prev.x, rider.pos.x, alpha), lerp(rider.prev.y, rider.pos.y, alpha)]);
           const shapes = list.filter((it) => it.kind === 'shape');
@@ -245,7 +248,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       expect(made.map((m) => m.shape.kind).sort()).toEqual([...WEAPON_SHAPES].sort());
       expect(new Set(made.map((m) => m.phase))).toEqual(new Set(WEAPON_SHAPE_PHASES));
       model.tick(state, []);
-      const list = copy(model.list(state, 0));
+      const list = firsts(copy(model.list(state, 0)));
       const items = list.filter((it) => it.kind === 'shape');
       // In the rules' own order, each with its weapon, its form, its slot, its phase and its two ticks.
       expect(items.map((it) => it.id)).toEqual(made.map((m) => m.id));
@@ -264,10 +267,12 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
           expect(Math.sin(it.angle) * Math.hypot(s.hx, s.hy)).toBeCloseTo(s.hy, 12);
         }
       }
-      // Over the bodies, the knight and the shots; under every mark of the scene's own.
+      // Over the bodies, the knight and the shots; under every mark of the scene's own, and under the edges
+      // of every danger mark (kinds.ts, DrawItem.edges: "draw marks above weapon effects", ENEMIES-lords.md l.31).
       const first = list.findIndex((it) => it.kind === 'shape');
       const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'shape');
       for (const [i, it] of list.entries()) {
+        if (it.kind === 'hazard' && it.edges === true) { expect(i, 'a mark\'s edges').toBeGreaterThan(last); continue; }
         if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider', 'shot'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
         if (['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
       }
@@ -294,7 +299,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     // The sense a painter reads on `facing`: 1 is a turn the player sees as clockwise.
     const withClock = CLOCKWISE === 1 ? 1 : -1;
     for (const facing of [1, -1] as const) {
-      state.rider.facing = facing;
+      rideLevel(state, facing);
       const face = facingAngle(state);
       const share = quarter / 3;
       // The middle of a cut on his left lies between his facing and his left hand; its mirror on his right.
@@ -316,7 +321,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       // A cut keeps its sense when the knight turns under it after it was laid and it left the list.
       state.clock.tick++;
       state.shapes = [];
-      state.rider.facing = facing === 1 ? -1 : 1;
+      rideLevel(state, facing === 1 ? -1 : 1);
       ticked.tick(state, []);
       expect(shapesOf(ticked, state, 0).map((it) => it.facing)).toEqual([withClock, -withClock, withClock, withClock, 1]);
     }
@@ -348,7 +353,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       model.tick(state, []);
       lastTick = state.clock.tick;
       for (const alpha of ALPHAS) {
-        const list = copy(model.list(state, alpha));
+        const list = firsts(copy(model.list(state, alpha)));
         const knight = list.find(isKnight)!;
         const [a, b] = list.filter((it) => it.kind === 'shape') as [DrawItem, DrawItem];
         expect(knight.x).toBeCloseTo(lerp(rider.prev.x, rider.pos.x, alpha), 12);

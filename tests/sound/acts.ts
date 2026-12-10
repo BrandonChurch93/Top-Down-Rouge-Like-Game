@@ -18,8 +18,8 @@
 // marksmanKit; the roles' shared reckoning of a line to the first wall, toFirstWall (role.ts); the signatures'
 // by cutoffOwn, clapperOwn and bankPlaces, downdraftOwn, forkOwn, breathOwn, crewOwn, cutLooseOwn, shadowOwn
 // and shadowOf, squareOwn, railsOwn, graftOwn, sprayOwn with sprayLines and threatens, quarrelOwn with
-// blindMid, looseDrumOwn (and its type Drum), followOwn with archesOf, acidOwn with ACID_CENTRE_IN, and their
-// names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
+// blindMid, looseDrumOwn (and its type Drum), followOwn with archesOf, acidOwn with ACID_CENTRE_IN, mirrorOwn,
+// hotSlabOwn, standardOwn, and their names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
 //
 // Three kinds of ride beside the blow and the short ride: the Titan's drum is pushed by the knight's steering
 // (state.rider.steer, the one thing of his the drum reads beside his place), so those rides set it as they
@@ -41,6 +41,7 @@ import type { Drum } from '../../src/sim/boss/breaker-la8';
 import { boss, bossOwn } from '../../src/sim/boss/index';
 import { marksmanKit, marksmanOwn } from '../../src/sim/boss/marksman';
 import { ACID_CENTRE_IN, acidOwn } from '../../src/sim/boss/marksman-la3';
+import { mirrorOwn } from '../../src/sim/boss/marksman-la4';
 import { archesOf, followOwn } from '../../src/sim/boss/marksman-la7';
 import { toFirstWall } from '../../src/sim/boss/role';
 import { runnerOwn } from '../../src/sim/boss/runner';
@@ -49,9 +50,12 @@ import { cutLooseOwn } from '../../src/sim/boss/runner-la5';
 import { shadowOf, shadowOwn } from '../../src/sim/boss/runner-la7';
 import { railsOwn } from '../../src/sim/boss/runner-la8';
 import { skylordKit, skylordOwn } from '../../src/sim/boss/skylord';
+import type { Block } from '../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, downdraftOwn } from '../../src/sim/boss/skylord-la4';
 import { FROST_BREATH, breathOwn } from '../../src/sim/boss/skylord-la5';
+import { hotSlabOwn } from '../../src/sim/boss/skylord-la6';
 import { warlordOwn } from '../../src/sim/boss/warlord';
+import { standardOwn } from '../../src/sim/boss/warlord-la1';
 import { bankPlaces, clapperOwn } from '../../src/sim/boss/warlord-la3';
 import { forkOwn } from '../../src/sim/boss/warlord-la4';
 import { PLATFORM_CREW, crewOwn } from '../../src/sim/boss/warlord-la5';
@@ -62,6 +66,7 @@ import { TEST_WEAPON, at, bossFixture, hit, rideTo, tick, tickWithWall, warn } f
 import { start } from '../sim/integration/bed';
 import type { BossFixture } from '../sim/boss/helpers';
 import type { BossRide, BossRow } from './bosses';
+import { rideBegun } from './read';
 
 /** A blow of an act takes this share of the body's whole health: the script's own. */
 const BLOW = 0.01;
@@ -341,6 +346,30 @@ function backwashPlan(r: Riding): Backwash | null {
     }
   }
   return best && best.far <= least + (radius - least) * HALF ? best : null;
+}
+
+/**
+ * The Warchief's planted standard is struck down: the knight at its foot, blows on its body (the role's part,
+ * warlordOwn().standard) until the signature's own state says it fell in this loop. The role reads what the
+ * standard lost when it next looks, so each blow is followed by a tick.
+ */
+function strikeStandard(r: Riding): void {
+  const standing = (): Enemy | undefined => {
+    const role = warlordOwn(r.fight());
+    if (role.toppled || standardOwn(r.fight()).fell === role.loop) return undefined;
+    return r.f.state.enemies.find((e) => e.id === role.standard && !e.gone && e.targetable);
+  };
+  r.until(() => standing() !== undefined, 'the standard stands, a target');
+  const loop = warlordOwn(r.fight()).loop;
+  r.act(() => {
+    for (let n = 0; n <= 1 / BLOW && standardOwn(r.fight()).fell !== loop; n++) {
+      const part = standing() ?? r.fail('the standard is no target any more, and has not fallen');
+      rideTo(r.f, at(part.pos, Math.atan2(part.pos.y - r.body().pos.y, part.pos.x - r.body().pos.x), part.radius));
+      boss.damage(r.f.state, r.f.ctx, part, { enemyId: part.id, amount: part.maxHp * BLOW, weapon: TEST_WEAPON, crit: false });
+      r.step();
+    }
+  });
+  r.made(standardOwn(r.fight()).fell === loop, 'the standard fell in this loop');
 }
 
 export const ACTS: readonly Act[] = [
@@ -679,6 +708,78 @@ export const ACTS: readonly Act[] = [
       r.made(acidOwn(r.fight()).earned, 'her Fall Back\'s wake runs through the live pool');
     },
   },
+  {
+    cue: 'B172',
+    what: 'the Sun-Archer: as his third shot is sighted on a mirror the knight rides to his shaded side, inside the flank\'s range, before the tell ends',
+    ride(r) {
+      // The knight keeps by him, half the flank's range from his middle on the side he comes from, at his own
+      // pace: a knight who is to cross to the shaded side within one tell is near him when it starts.
+      const range = r.f.data.number('sunarcher.flank_range_L');
+      const by = () => {
+        const body = r.body();
+        const from = r.f.state.rider.pos;
+        rideToward(r, at(body.pos, Math.atan2(from.y - body.pos.y, from.x - body.pos.x), range * HALF));
+      };
+      r.until(() => mirrorOwn(r.fight()).sight !== null, 'a shot is sighted on a mirror', by);
+      const before = mirrorOwn(r.fight()).broken;
+      // His shaded side is the ground behind him as he looks at the mirror's gold face: the knight rides, at
+      // his own pace, to the place straight behind him from that face, half the flank's range from his middle.
+      let ridden = 0;
+      r.act(() => {
+        for (; mirrorOwn(r.fight()).sight !== null && mirrorOwn(r.fight()).broken === before; ridden++) {
+          const sight = mirrorOwn(r.fight()).sight!;
+          const body = r.body();
+          rideToward(r, at(body.pos, Math.atan2(body.pos.y - sight.fy, body.pos.x - sight.fx), range * HALF));
+          r.step();
+        }
+      }, () => r.until(() => mirrorOwn(r.fight()).sight === null, 'the sighting\'s tell is over', by));
+      r.made(mirrorOwn(r.fight()).broken > before, `the sighting is broken (he rode ${ridden} ticks to the shaded side)`);
+    },
+  },
+  {
+    cue: 'B261',
+    also: ['B590'],
+    what: 'the Wyrm: the knight at a cracked slab that lies while the Wyrm hovers in the reach of its smoke, and blows on the slab until it breaks',
+    ride(r) {
+      // A slab that lies with a body a weapon reaches, and the Wyrm in the air over the ring, no dive under
+      // way, its middle within the smoke's reach of the slab's.
+      const reach = r.f.data.number('ember_wyrm.slab_vent_range_L');
+      const under = (): Block | undefined => {
+        const role = skylordOwn(r.fight());
+        if (role.air !== 'air' || role.phase === 'strike') return undefined;
+        const lies = hotSlabOwn(r.fight()).slabs.map((slab) => role.blocks.find((block) => block.id === slab.block));
+        return lies.find((block) => block !== undefined && block.part !== undefined && away(r.body().pos, block) <= reach);
+      };
+      r.until(() => under() !== undefined, 'a cracked slab lies under the hovering Wyrm');
+      const block = under()!;
+      const part = r.f.state.enemies.find((e) => e.id === block.part && !e.gone && e.targetable) ?? r.fail('the slab has no body a weapon reaches');
+      // He is at the slab's edge, on its side away from the Wyrm.
+      rideTo(r.f, at(block, Math.atan2(block.y - r.body().pos.y, block.x - r.body().pos.x), block.r + part.radius));
+      const lies = () => hotSlabOwn(r.fight()).slabs.some((slab) => slab.block === block.id);
+      r.act(() => {
+        for (let n = 0; n <= 1 / BLOW && lies(); n++) boss.damage(r.f.state, r.f.ctx, part, { enemyId: part.id, amount: part.maxHp * BLOW, weapon: TEST_WEAPON, crit: false });
+      });
+      r.made(!lies(), 'the slab is broken');
+      // The smoke reached it: it drops where it hovered.
+      r.made(skylordOwn(r.fight()).air === 'ground', 'the Wyrm is dropped to the floor');
+    },
+  },
+  {
+    cue: 'B051',
+    what: 'the Warchief: the knight at the foot of its planted standard, blows on the standard until it topples',
+    ride(r) {
+      strikeStandard(r);
+    },
+  },
+  {
+    cue: 'B052',
+    what: 'the Warchief: its standard struck down as above, and the Warchief left to run to it and heave it upright',
+    ride(r) {
+      strikeStandard(r);
+      r.act(() => r.until(() => warlordOwn(r.fight()).phase === 'raise', 'the Warchief heaves its standard upright'));
+      r.made(warlordOwn(r.fight()).phase === 'raise', 'the Warchief heaves its standard upright');
+    },
+  },
 ];
 
 /** The body the pairing keys a cue's moment to. */
@@ -693,6 +794,7 @@ export function actedRides(row: BossRow, body: string, idle = false): BossRide[]
   const out: BossRide[] = [];
   for (const act of ACTS) {
     if (bodyOfCue(act.cue) !== body) continue;
+    rideBegun();
     const f = act.real ? bossFixture({ level: row.level, rider: true }) : bossFixture({ level: row.level });
     warn(f, row.fight);
     const ride: BossRide = { ...row, rider: 'acting', end: 'long', act: act.cue, also: act.also ?? [], body: '', start: { ...start, level: row.level }, events: f.ctx.events as SimEvent[], fought: 0, killed: false };

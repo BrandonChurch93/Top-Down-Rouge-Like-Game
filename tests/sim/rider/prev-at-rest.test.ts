@@ -7,13 +7,18 @@
 //
 // UNDER A CLOSED GATE (a hand, the revive prompt, Pause, a run that is over) no tick of the world runs and
 // no module is called: the state stands as its last tick left it, his prev the place he rode that last
-// stride from. Held here as it is built, with the wanted reading beside it as a test that fails today.
-// PICK (the lead's word names these states too; src/sim/loop/sim.ts l.119 to l.124 runs nothing of the
-// rider under a closed gate, and at a Pause nothing at all): left as built. To mend it in the rules the
-// loop would have to call the rider at a closing gate, every stored checkpoint `beforeHand`, `beforeChest`,
-// `pause` and `revivePrompt` would move, and the picture of the gate's last tick would lose its stride; and
-// every enemy's prev stands the same way under the same gate. The reading that is easiest to undo is the
-// drawing's: a world that stands is drawn at its pos.
+// stride from. Held here as it is built, and RULED so (OWED O931; the lead's ruling of Dec 4, 2026, 12:44 AM
+// MT, as src/scenes/level/model.ts, shareOf, and tests/scenes/level/stands-at-one.test.ts carry it: "no rule
+// of the sim moves for those four; the drawing lays every body at its place (alpha 1) while the gate is
+// closed"). The ruling took the reading this file had named as the easiest to undo: the cure is the
+// drawing's, a world that stands is drawn at its pos (held by the scene's test above). So the wanted
+// reading that stood here as four tests that fail ("prev equals pos while the gate is closed", the lead's
+// word of 12:23 AM, twenty-one minutes before his ruling) is no longer wanted and is taken out; the four
+// pins AS BUILT stay, and would turn red if a rule of the sim were moved for these states after all.
+// Why the rules were left: src/sim/loop/sim.ts runs nothing of the rider under a closed gate, and at a
+// Pause nothing at all; to mend it there the loop would have to call the rider at a closing gate, every
+// stored checkpoint `beforeHand`, `beforeChest`, `pause` and `revivePrompt` would move, and the picture of
+// the gate's last tick would lose its stride; and every enemy's prev stands the same way under the same gate.
 //
 // The real rider and the real field in the loop of the rules, every other module a stub. No expected
 // number is typed: the fly-in's length is victory_settle_s.
@@ -146,12 +151,6 @@ describe('under a closed gate the world stands: no tick, and no step of his', ()
         expect(placeOf(sim)).toEqual(at);
         expect(fromOf(sim)).toEqual(from);
       }
-    });
-
-    it.fails(`${hold.name}, WANTED BY THE LEAD'S WORD, NOT SO TODAY: prev equals pos while the gate is closed`, () => {
-      const sim = closed(hold);
-      for (let i = 0; i < SETTLE; i++) sim.step();
-      expect(fromOf(sim)).toEqual(placeOf(sim));
     });
   }
 });

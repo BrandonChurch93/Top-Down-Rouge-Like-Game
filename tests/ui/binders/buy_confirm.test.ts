@@ -17,7 +17,7 @@ import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/bi
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
-import { pressable, unanswered } from './g2-kit';
+import { artOn, artsTold, pressable, unanswered } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -47,6 +47,16 @@ const live = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)]
 const fileOf = (moment: string, family: string, size: string): LayoutFile => FILES.find((f) => f.moment === moment && f.family === family && f.size === size)!.file;
 
 describe('the binder of Buy confirm', () => {
+  it('the thing bought is shown: a whole picture of an item that is an element of its own, in no panel, is told to the painter by the item\'s file, in every file as bound', () => {
+    let places = [].length;
+    for (const of of [...FILES, ...LAID]) {
+      const alone = shown(of.file, viewOn(of.file.elements)).filter((el) => el.hidden !== true && artOn(el) !== null);
+      expect(artsTold(of.file, alone), of.name).toEqual(alone.map(artOn));
+      places += alone.length;
+    }
+    // A weapon bought shows one in every family and Text size.
+    expect(places).toBeGreaterThanOrEqual(FAMILIES.length * TEXT_SIZES.length);
+  });
   it('is found by its file; every composed file, in each family and text size, is the binder\'s showing of the purchase read off it', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     for (const moment of MOMENTS) for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(FILES.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);

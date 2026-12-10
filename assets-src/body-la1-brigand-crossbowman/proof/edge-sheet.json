@@ -1,0 +1,148 @@
+{
+ "strength": 0,
+ "rows": [
+  {
+   "body": "body-la1-brigand-crossbowman",
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the palest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "drawnTallPx": 56,
+   "keyPaintTimesFactorPx": 55.9,
+   "pxThePairChanges": 1088,
+   "pxTheDarkEdgeChanges": 854,
+   "pxTheTwoDiffer": 576,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0,
+   "quarrelRedPx": {
+    "no edge": 8,
+    "the pair whole": 1,
+    "the dark edge alone": 3
+   }
+  },
+  {
+   "body": "body-la1-brigand-crossbowman",
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the darkest place",
+   "pxPerL": 80,
+   "factor": 0.1382716049382716,
+   "drawnTallPx": 56,
+   "keyPaintTimesFactorPx": 55.9,
+   "pxThePairChanges": 1085,
+   "pxTheDarkEdgeChanges": 851,
+   "pxTheTwoDiffer": 576,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0,
+   "quarrelRedPx": {
+    "no edge": 8,
+    "the pair whole": 1,
+    "the dark edge alone": 3
+   }
+  },
+  {
+   "body": "body-la1-brigand-crossbowman",
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the palest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "drawnTallPx": 70,
+   "keyPaintTimesFactorPx": 68.8,
+   "pxThePairChanges": 1572,
+   "pxTheDarkEdgeChanges": 1223,
+   "pxTheTwoDiffer": 773,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0,
+   "quarrelRedPx": {
+    "no edge": 14,
+    "the pair whole": 3,
+    "the dark edge alone": 8
+   }
+  },
+  {
+   "body": "body-la1-brigand-crossbowman",
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the darkest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.17030644977577108,
+   "drawnTallPx": 69,
+   "keyPaintTimesFactorPx": 68.8,
+   "pxThePairChanges": 1572,
+   "pxTheDarkEdgeChanges": 1223,
+   "pxTheTwoDiffer": 773,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0,
+   "quarrelRedPx": {
+    "no edge": 14,
+    "the pair whole": 3,
+    "the dark edge alone": 8
+   }
+  },
+  {
+   "body": "body-la1-warhorn-herald",
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the palest place",
+   "pxPerL": 80,
+   "factor": 0.17237569060773483,
+   "drawnTallPx": 74,
+   "keyPaintTimesFactorPx": 73.8,
+   "pxThePairChanges": 1578,
+   "pxTheDarkEdgeChanges": 1272,
+   "pxTheTwoDiffer": 815,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0
+  },
+  {
+   "body": "body-la1-warhorn-herald",
+   "key": "move-1",
+   "window": "the wide window",
+   "place": "the darkest place",
+   "pxPerL": 80,
+   "factor": 0.17237569060773483,
+   "drawnTallPx": 74,
+   "keyPaintTimesFactorPx": 73.8,
+   "pxThePairChanges": 1576,
+   "pxTheDarkEdgeChanges": 1270,
+   "pxTheTwoDiffer": 814,
+   "shareTheDarkEdgeIsDarker": 1.0,
+   "furthestFromTheBodyPx": 0.0
+  },
+  {
+   "body": "body-la1-warhorn-herald",
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the palest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.2123117895981298,
+   "drawnTallPx": 91,
+   "keyPaintTimesFactorPx": 90.9,
+   "pxThePairChanges": 2286,
+   "pxTheDarkEdgeChanges": 1822,
+   "pxTheTwoDiffer": 1114,
+   "shareTheDarkEdgeIsDarker": 0.999,
+   "furthestFromTheBodyPx": 0.0
+  },
+  {
+   "body": "body-la1-warhorn-herald",
+   "key": "move-1",
+   "window": "the iPad",
+   "place": "the darkest place",
+   "pxPerL": 98.53444594169613,
+   "factor": 0.2123117895981298,
+   "drawnTallPx": 91,
+   "keyPaintTimesFactorPx": 90.9,
+   "pxThePairChanges": 2283,
+   "pxTheDarkEdgeChanges": 1819,
+   "pxTheTwoDiffer": 1114,
+   "shareTheDarkEdgeIsDarker": 0.999,
+   "furthestFromTheBodyPx": 0.0
+  }
+ ],
+ "sheet": "Dusk Knight - The Brigand Crossbowman and the Warhorn Herald, no edge beside the pair whole and the dark edge alone at the game's size on land 1's floor, wide window and iPad - 1550x3226.jpg",
+ "bytes": 1702916,
+ "quality": 92
+}

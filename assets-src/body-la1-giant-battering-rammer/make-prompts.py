@@ -20,6 +20,34 @@ ONE_LOG = ("Mind this above all, since the last try got it wrong: there is ONE l
            "log in its hands is the same log that is on its back in image 1: short and thick, about as long as the brute "
            "is tall, of rough split brown wood with both ends ragged and splintered, bound by three riveted iron straps.")
 
+# What every sheet that shows the ram off its back is told since the manager's one fault (BUILD-55, the lead's mail of
+# Dec 4, 2026, 9:56 AM MT): "the ram in his hands is not one thing across the keys (a studded pale head in the two
+# ram-tell keys, plain ends in the breaker's keys, squared timbers on his back in the approved painting). The outcome:
+# one ram in every key, the approved painting's." Each such take is passed, third, the close view of the ram cut off
+# the approved painting by script (BODY['detail']).
+ONE_RAM = ("Mind this above all, since the sheets before got it wrong: THE RAM IS NOT A ROUND LOG AND NOT A TREE TRUNK. "
+           "It is the thing strapped on the brute's back in image 1, and image 3 is a close view of it, cut out of image "
+           "1: a bundle of four squared timber beams of rough-hewn warm brown wood lying side by side, their ends uneven, "
+           "broken off and splintered, bound together by three flat bands of dull grey iron, each band with two round "
+           "rivets showing. It has no head, no cap, no tip, no studs, no spikes, no pale end and no carved face: both "
+           "of its ends are only the ragged brown ends of the beams, and no end shows growth rings. It is about as long "
+           "as the brute is tall and about as thick as the brute's thigh. Paint this same one ram in every figure of "
+           "the sheet: the same four beams, the same length and thickness, the same three riveted bands at the same "
+           "places along it, the same brown; where it is seen end on, the square ends of four beams show. There is "
+           "only one ram: in every figure where it is in the hands, under the arm or on the ground, the brute's back is "
+           "bare, with nothing on its back or behind its helm but the leather straps of the harness, and no piece of "
+           "wood shows above its shoulders.")
+
+# What a take after ONE_RAM is told where the sheet before drew the ram on the back AND a second one in the hands. It
+# is passed, fourth, the kept sheet of the opening of this same mend (original/t2_opening.png, a working picture), whose
+# second figure shows the one ram whole on the ground and the back bare.
+BARE_BACK = ("Mind this too, since the last sheet got it wrong: ONLY FIGURE 1 carries the ram on its back. In every other "
+             "figure of this sheet the ram has been taken off the back and is in the brute's hands; there the back is "
+             "bare and the harness is empty: no timber, no beam, no bundle and no wood at all is on the back or behind "
+             "the helm. Never paint two rams in one figure. Image 4 is another sheet of this same brute: in its second "
+             "figure the ram lies on the ground, whole, seen from its side, and the brute's back is bare. That is the "
+             "ram and that is the bare back: paint that same ram, with its three riveted bands, in the hands here.")
+
 BODY = {
     'id': 'enemy_la1_giant_battering_rammer', 'name': 'Giant Battering Rammer', 'land': 1, 'landName': 'Borderland Keep',
     'giantOf': 'Telegraphed Charger',
@@ -36,6 +64,8 @@ BODY = {
     'counts': [(220, 'Tell 3', 'ram-tell'), (220, 'Strike 3', 'ram-strike'), (220, 'Recovery 3', 'ram-recovery'),
                (221, 'Tell 4', 'breaker-tell'), (221, 'Strike 2', 'breaker-strike'), (221, 'Recovery 3', 'breaker-recovery')],
     'maxFigures': 5,
+    'detail': {'slug': 'ram', 'box': (20, 15, 340, 335), 'times': 3,
+               'what': 'the ram on its back as the approved painting has it, squared timbers bound by riveted iron bands'},
     'words': {
         'who': ("a hunched, massively built brute on two legs, bent forward under a great log: a thick short battering ram "
                 "made of a rough split tree trunk bound with three riveted iron straps, carried slung across its back on a "
@@ -95,7 +125,8 @@ BODY = {
                           "level and seen from its side; the brute stands bent double over it, the knees bent, both hands "
                           "set on its knees, the arms straight, the helm hung low between the shoulders with the "
                           "face-plate pointing at the ground, the back heaved up.")),
-          pick='one key, held and breathing by code, as the Keep\'s first giant has one (the card: "Held and breathing").'),
+          pick='one key, held and breathing by code, as the Keep\'s first giant has one (the card: "Held and breathing").',
+          again={2: ONE_RAM + " In figure 2 the ram lies level on the ground line across the front of its boots, seen from its side, whole, both ends seen."}),
         P('flinch', 'the flinch', [(218, 'Flinch: 1, the helm rings; 2, a step back; 3, settles')],
           B("These three are a flinch from a heavy blow; the log stays on its back.",
             ('flinch-1', "Flinch one, the helm rings: the helm knocked hard back and aside, the face-plate tipped up, the "
@@ -118,7 +149,8 @@ BODY = {
                            "level, the knees bent."),
             ('ram-tell-3', "Wind-up three, held, it scuffs a foot: the same lowered stance with the rear foot dragged far "
                            "back along the ground line, its toe dug in, the rear leg stretched almost straight, the "
-                           "weight loaded forward over the bent front knee."))),
+                           "weight loaded forward over the bent front knee.")),
+          again={2: ONE_RAM + " In figures 3 and 4 the front end of the ram, the end that leads toward the right, is the plain ragged end of the four beams and nothing else."}),
         P('ram-strike', 'the strike of the inherited Giant Ram',
           [(220, 'S1, the launch, first stride; S2, the travel pose, the run with the log levelled; S3, the arrival and brake as movement ends, with no second hit'),
            (BEHAVIOURS, 230, 'S1 launches in the drive pose, S2 extends during travel, S3 brakes at the endpoint or earlier blocked stop'),
@@ -140,7 +172,9 @@ BODY = {
                     "leading toward the right, and its back is bare: nothing at all is on its back or behind its helm but "
                     "the leather straps of the harness. There is one log only; it is the same log that is on its back in "
                     "image 1: short and thick, about as long as the brute is tall, of rough split brown wood with both "
-                    "ends ragged and splintered, bound by three riveted iron straps."},
+                    "ends ragged and splintered, bound by three riveted iron straps.",
+                 3: ONE_RAM + " In figures 2, 3 and 4 the ram is in its arms, held level under the arm nearer the viewer like a lance, its plain ragged front end leading toward the right.",
+                 4: ONE_RAM + " In figures 2, 3 and 4 the ram is in its arms, held level under the arm nearer the viewer like a lance, its plain ragged front end leading toward the right.\n\n" + BARE_BACK},
           pick='three keys, the card\'s S1, S2 and S3.'),
         P('ram-recovery', 'the recovery of the inherited Giant Ram', [(220, 'Recovery 3: skid; log down; heave up')],
           B("These three are the recovery after the charge; it is open and off balance.",
@@ -151,7 +185,8 @@ BODY = {
                                "hung."),
             ('ram-recovery-3', "Recovery three, the heave up: both arms hauling the log up and back over the shoulder "
                                "toward its place on the back, the log slanting up behind the helm, the legs pushing "
-                               "straight."))),
+                               "straight.")),
+          again={2: ONE_RAM, 3: ONE_RAM + "\n\n" + BARE_BACK}),
         P('breaker-tell', 'the wind-up of Wall Breaker',
           [(221, 'Tell 4: swings the log ram off its back; levels it; stamps once; stamps a third time (held)')],
           B("These four are the wind-up of its great move, a charge that ends with the ram driven into the ground; each "
@@ -168,7 +203,7 @@ BODY = {
                                "the ground line, the front knee deeply bent, the rear leg stretched back, the log drawn "
                                "back along the hip in both hands like a ram about to be swung, the helm lowered.")),
           pick='four keys, the card\'s four; the log carried in both hands across the chest is the painter\'s, so that this tell does not read as the Ram\'s; no line of the plan dresses the two tells apart.',
-          again={2: ONE_LOG}),
+          again={2: ONE_LOG, 3: ONE_RAM}),
         P('breaker-strike', 'the strike of Wall Breaker',
           [(221, 'Strike 2: travel pose, the run; impact pose, the ram driven into the ground at the lane\'s end as the end ring\'s damage starts')],
           B("These two are the strike, toward the right.",
@@ -181,7 +216,7 @@ BODY = {
                                  "over the top of the log.")),
           sheetNote="In the key of the run a foot that is off the ground stands only a little above the ground line.",
           pick='two keys, the card\'s two; the cracked ground and the ring are the effects\', not painted into a key.',
-          again={2: ONE_LOG}),
+          again={2: ONE_LOG, 3: ONE_RAM}),
         P('breaker-recovery', 'the recovery of Wall Breaker',
           [(221, 'Recovery 3: the ram stuck upright; it heaves at it; it pulls it free, open')],
           B("These three are its recovery; the ram is stuck in the ground and it is open.",
@@ -194,7 +229,8 @@ BODY = {
             ('breaker-recovery-3', "Recovery three, it pulls it free: the log torn loose and swung up slanting across "
                                    "the chest in both hands, the body staggering a step back off balance, the helm "
                                    "thrown back, the chest wide open.")),
-          pick='three keys, the card\'s three.'),
+          pick='three keys, the card\'s three.',
+          again={2: ONE_RAM + " In figure 2 the ram stands upright by itself, whole, its lower end on the ground line."}),
         P('death', 'the death', [(219, 'Death: 1, drops the ram; 2, staggers; 3, falls across the ram; 4, a short spray, fading')],
           B("These three are its death; no spray is painted here.",
             ('death-1', "Death one, it drops the ram: the harness gone slack and the log sliding off its back, the log "
@@ -210,7 +246,8 @@ BODY = {
           again={2: "Mind this above all, since the last try got it wrong: in figure 4 the log is plainly seen. It lies level "
                     "on the ground line, seen from its side, and the brute lies face down across its middle, so that both "
                     "ends of the log stick out well beyond the body, one to the left and one to the right. There is one "
-                    "log only, and in figures 3 and 4 nothing is on the brute's back."}),
+                    "log only, and in figures 3 and 4 nothing is on the brute's back.",
+                 3: ONE_RAM + " In figure 4 the ram is plainly seen: it lies level on the ground line, seen from its side, and the brute lies face down across its middle, so that both ragged ends of the ram stick out well beyond the body, one to the left and one to the right."}),
     ],
 }
 

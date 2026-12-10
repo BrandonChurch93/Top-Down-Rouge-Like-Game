@@ -1,0 +1,498 @@
+{
+  "part": "body-la1-battlement-gargoyle",
+  "pack": "la1",
+  "size": {
+    "px": 632,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; laid along the width of this body, wing tip to beak (the lead's ruling C of Dec 5, 2026, 1:52 PM MT). 632 px is EN5-1's width on the approved sheet, measured by cut-keys.py on passed-in/EN5-1-crop-alpha.png, to which it scales the scale figure of every sheet. tests/world/bodies/battlement.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    768,
+    1000
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "death-4",
+      "file": "keys/death-4.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "swoop-tell-1",
+      "file": "keys/swoop-tell-1.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "swoop-tell-2",
+      "file": "keys/swoop-tell-2.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "swoop-strike-1",
+      "file": "keys/swoop-strike-1.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "swoop-strike-2",
+      "file": "keys/swoop-strike-2.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "call-tell-1",
+      "file": "keys/call-tell-1.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "call-tell-2",
+      "file": "keys/call-tell-2.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "call-tell-3",
+      "file": "keys/call-tell-3.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "call-strike-1",
+      "file": "keys/call-strike-1.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "perch-1",
+      "file": "keys/perch-1.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "perch-2",
+      "file": "keys/perch-2.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "perch-3",
+      "file": "keys/perch-3.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "call-recovery-1",
+      "file": "keys/call-recovery-1.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "call-recovery-2",
+      "file": "keys/call-recovery-2.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "call-recovery-3",
+      "file": "keys/call-recovery-3.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "open-2",
+      "file": "keys/open-2.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "drop-tell-1",
+      "file": "keys/drop-tell-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "drop-strike-1",
+      "file": "keys/drop-strike-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "drop-recovery-1",
+      "file": "keys/drop-recovery-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "drop-recovery-2",
+      "file": "keys/drop-recovery-2.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "crash-1",
+      "file": "keys/crash-1.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "crash-2",
+      "file": "keys/crash-2.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "crash-3",
+      "file": "keys/crash-3.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "crash-4",
+      "file": "keys/crash-4.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t5_hover.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t6_rest.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t7_open.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "edge-death-4",
+      "file": "edge/death-4.png",
+      "from": "original/t8_death.png"
+    },
+    {
+      "name": "edge-swoop-tell-1",
+      "file": "edge/swoop-tell-1.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "edge-swoop-tell-2",
+      "file": "edge/swoop-tell-2.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "edge-swoop-strike-1",
+      "file": "edge/swoop-strike-1.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "edge-swoop-strike-2",
+      "file": "edge/swoop-strike-2.png",
+      "from": "original/t9_swoop.png"
+    },
+    {
+      "name": "edge-call-tell-1",
+      "file": "edge/call-tell-1.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "edge-call-tell-2",
+      "file": "edge/call-tell-2.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "edge-call-tell-3",
+      "file": "edge/call-tell-3.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "edge-call-strike-1",
+      "file": "edge/call-strike-1.png",
+      "from": "original/t10_call.png"
+    },
+    {
+      "name": "edge-perch-1",
+      "file": "edge/perch-1.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-perch-2",
+      "file": "edge/perch-2.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-perch-3",
+      "file": "edge/perch-3.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-call-recovery-1",
+      "file": "edge/call-recovery-1.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-call-recovery-2",
+      "file": "edge/call-recovery-2.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-call-recovery-3",
+      "file": "edge/call-recovery-3.png",
+      "from": "original/t11_ground.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-open-2",
+      "file": "edge/open-2.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-drop-tell-1",
+      "file": "edge/drop-tell-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-drop-strike-1",
+      "file": "edge/drop-strike-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-drop-recovery-1",
+      "file": "edge/drop-recovery-1.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-drop-recovery-2",
+      "file": "edge/drop-recovery-2.png",
+      "from": "original/t12_drop.png"
+    },
+    {
+      "name": "edge-crash-1",
+      "file": "edge/crash-1.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "edge-crash-2",
+      "file": "edge/crash-2.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "edge-crash-3",
+      "file": "edge/crash-3.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "edge-crash-4",
+      "file": "edge/crash-4.png",
+      "from": "original/t13_crash.png"
+    },
+    {
+      "name": "block",
+      "file": "block/laid.png",
+      "from": "original/t4_block.png"
+    },
+    {
+      "name": "edge-block",
+      "file": "edge/block.png",
+      "from": "original/t4_block.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_battlement_gargoyle",
+      "form": "boss",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3",
+          "death-4"
+        ],
+        "swoop-tell": [
+          "swoop-tell-1",
+          "swoop-tell-2"
+        ],
+        "swoop-strike": [
+          "swoop-strike-1",
+          "swoop-strike-2"
+        ],
+        "call-tell": [
+          "call-tell-1",
+          "call-tell-2",
+          "call-tell-3"
+        ],
+        "call-strike": [
+          "call-strike-1"
+        ],
+        "perch": [
+          "perch-1",
+          "perch-2",
+          "perch-3"
+        ],
+        "call-recovery": [
+          "call-recovery-1",
+          "call-recovery-2",
+          "call-recovery-3"
+        ],
+        "open": [
+          "open-1",
+          "open-2"
+        ],
+        "drop-tell": [
+          "drop-tell-1"
+        ],
+        "drop-strike": [
+          "drop-strike-1"
+        ],
+        "drop-recovery": [
+          "drop-recovery-1",
+          "drop-recovery-2"
+        ],
+        "crash": [
+          "crash-1",
+          "crash-2",
+          "crash-3",
+          "crash-4"
+        ],
+        "block": [
+          "block"
+        ]
+      }
+    }
+  ]
+}

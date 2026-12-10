@@ -19,6 +19,7 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 const BODIES = [
   { id: 'enemy_la1_boar_raider', name: 'Boar Raider', part: 'body-la1-boar-raider' },
   { id: 'enemy_la1_gargoyle_hound', name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound' },
+  { id: 'enemy_la1_ogre_knight', name: 'Ogre-Knight', part: 'body-la1-ogre-knight' },
 ] as const;
 const m = codeMotionOfRegular();
 const hz = stepHz();

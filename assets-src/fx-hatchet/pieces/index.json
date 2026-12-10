@@ -1,0 +1,53 @@
+{
+ "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+ "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+ "item": "cinder_hatchets",
+ "box": [
+  66,
+  252,
+  460,
+  445
+ ],
+ "join": 6,
+ "pieces": 1,
+ "clearedPx": 0,
+ "frame": [
+  460,
+  445
+ ],
+ "solidAreaPx": 59484,
+ "middlePx": [
+  255.2,
+  200.7
+ ],
+ "middle": [
+  0.5548,
+  0.4511
+ ],
+ "sweepRadiusPx": 332.0,
+ "endsPx": [
+  [
+   18,
+   433
+  ],
+  [
+   433,
+   61
+  ]
+ ],
+ "lengthPx": 557.3,
+ "buttPx": [
+  18,
+  433
+ ],
+ "edgePaintPx": 3644,
+ "heelPx": [
+  314,
+  269
+ ],
+ "toePx": [
+  437,
+  76
+ ],
+ "paintJustOutsideTheBoxPx": 0
+}

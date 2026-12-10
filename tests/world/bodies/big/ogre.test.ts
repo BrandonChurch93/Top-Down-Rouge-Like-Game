@@ -149,11 +149,27 @@ describe('the Breaker Charge\'s run', () => {
 describe('the states of its own', () => {
   const stun = ticksOf(b.wallStunS), open = ticksOf(settingNumber('ogre.wrongfoot_open_s')), quick = ticksOf(settingNumber('boss_flinch_s'));
 
-  it('plays the Wall Stun\'s keys evenly over the stun, to the tick it ends', () => {
-    const c = clips.own!.wallStun!;
+  // THE WALL STUN IS TOLD FROM HIS STANDING (O1899; the lead's ruling of Dec 6, 2026, 11:45 PM MT: "key 1 (the impact
+  // recoil) and key 4 (shakes its head and lifts the club) each as short as a key of his flinch, keys 2 and 3 share
+  // the rest of the stun; the shares are a pick of the build"). The card orders the four keys and times none
+  // (game-plan/boss-cards/LA1-borderland-keep.md l.42). No number typed: the stun's and the flinch's are the data's.
+  it('plays the Wall Stun to the tick it ends: the impact and the end each as short as a key of his flinch, the reel and the daze sharing the rest', () => {
+    const c = clips.own!.wallStun!, n = keys.wallstun!, key = clips.flinch.ticks / keys.flinch!, each = (stun - 2 * key) / (n - 2);
+    expect(n).toBeGreaterThan(2);
     expect(c.clip.ticks).toBe(stun);
-    expect(c.clip.starts).toEqual(named('wallstun').map((_, k) => (stun * k) / keys.wallstun!));
-    expect(shown(at({ state: 'wallStun', until: 500 + stun, open: true }), 500, 500 + stun)).toEqual(named('wallstun'));
+    expect(c.clip.starts).toEqual(Array.from({ length: n }, (_, k) => (k === 0 ? 0 : k === n - 1 ? stun - key : key + each * (k - 1))));
+    const m = at({ state: 'wallStun', until: 500 + stun, open: true });
+    expect(shown(m, 500, 500 + stun)).toEqual(named('wallstun'));
+    // the club up of the impact is gone when a key of his flinch has passed: he reels, and is told from his standing
+    expect(bigPoseAt(clips, m, 500).frame).toBe('wallstun-1');
+    expect(bigPoseAt(clips, m, 500 + Math.ceil(key)).frame).toBe('wallstun-2');
+    // he lifts the club only as the stun ends
+    expect(bigPoseAt(clips, m, 500 + stun - Math.ceil(key) - 1).frame).toBe(`wallstun-${n - 1}`);
+    expect(bigPoseAt(clips, m, 500 + stun - 1).frame).toBe(`wallstun-${n}`);
+    // each key of the reel and the daze stands longer than the impact and the end together
+    expect(each).toBeGreaterThan(2 * key);
+    // red control: the keys split evenly, as they stood, are another clip
+    expect(c.clip.starts).not.toEqual(named('wallstun').map((_, k) => (stun * k) / n));
   });
 
   it('stumbles through the Wrong Foot\'s first keys, holds the knee as the opening and pushes up as it ends', () => {
@@ -207,7 +223,7 @@ describe('the Ogre\'s painter', () => {
     const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, ...over } as WorldItem);
     const lay = (it: WorldItem, now: number): number => {
       let n = 0;
-      paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; } } as WorldSink);
+      paint(it, { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: () => { n += 1; }, shapeOf: () => { n += 1; } } as WorldSink); // the sink has the word, as the scene's has: the hit's shape is made of the key's own frame (shape.ts), the part holds no stored one
       return n;
     };
     const states: [string, string | undefined, number][] = [['entry', undefined, clips.entry.ticks], ['approach', undefined, clips.move.ticks], ['rest', undefined, clips.rest.ticks], ['opening', undefined, times.opening]];

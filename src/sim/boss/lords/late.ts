@@ -3,7 +3,7 @@
 // with the marks kept from the card before, and a wedge that crosses a fan. No number of the game is typed
 // here.
 import { atan2, hypot } from '../../../core/math';
-import type { Shape, Vec } from '../../contract/index';
+import type { AnyShape, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
 import { heldMarks, moment, wayOut } from './frame';
 import type { CardCtx, LordCard } from './frame';
@@ -38,7 +38,7 @@ export function tellSeconds(c: CardCtx, strikeAt: number): number {
  * then takes the fallback. A mark kept from the card before counts with each (l.33 "Recheck LR29 at the
  * follow-up lock against the full current mark").
  */
-export function firstLegal(c: CardCtx, strikeAt: number, placements: Shape[][]): number {
+export function firstLegal(c: CardCtx, strikeAt: number, placements: AnyShape[][]): number {
   const tellS = tellSeconds(c, strikeAt);
   const kept = heldMarks(c).map((h) => h.shape);
   const at = placements.findIndex((shapes) => shapes.length + kept.length === 0 || wayOut(c, [...shapes, ...kept], tellS));

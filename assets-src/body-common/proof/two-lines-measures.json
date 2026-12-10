@@ -1,0 +1,479 @@
+{
+  "what": "the Brigand Crossbowman and the Warhorn Herald painted in the real level (assets-src/body-common/two-lines-proof.py)",
+  "tree": "TREE: 65bfbd06104fe81547b122f26ac0fa6b33acb3ce, no uncommitted file of src/ or assets-src/",
+  "main": "main f66c178e",
+  "seed": 20261202,
+  "rider": "round",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "bodies": {
+    "body-la1-brigand-crossbowman": {
+      "wide": {
+        "width": 1920,
+        "height": 1080,
+        "level": "LA1.2",
+        "card": "Single Bolt, Skirmisher",
+        "bodyId": 247,
+        "pxPerL": 80,
+        "basePxPerL": 80,
+        "zoom": 1,
+        "planL": 0.7,
+        "planPx": 56.0,
+        "approvedLaidPx": [
+          58,
+          56
+        ],
+        "keyTopOverFeetPx": 36.91851851851851,
+        "keyTopOverFeetL": 0.4614814814814814,
+        "readBackTopOverFeetPx": 32.0,
+        "readBackTopOverFeetL": 0.4,
+        "pixelsOnOffOffInThePlace": 4883,
+        "place": [
+          778,
+          555,
+          160,
+          160
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11405,
+            "key": "move-4",
+            "state": "move",
+            "sha256": "a5d2e58753c2f651aa60aa8b202e316d57685c70532581a605e0397f418e426a"
+          },
+          "tell": {
+            "tick": 11455,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "31d0022b00f2fa755cf802a76002bdc95d8278622e3ae041fd43fcd6ff0416bb"
+          },
+          "strike": {
+            "tick": 11456,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "da63b98317cd3fec24e01182268a76a5f0eda08919a8db7a4cc7d69a313a5e7a"
+          },
+          "recover": {
+            "tick": 11481,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "30a24d685e664c37f8e032b1ffd7066752ad72f32cda9142c137a6e43639e793"
+          }
+        },
+        "standIn": {
+          "tick": 11455,
+          "sha256": "f3a23f2018e6afd000073d10b4d056eaaefea8f2739c92fcbbc2368be33b5a52",
+          "standInsFlagged": 11
+        }
+      },
+      "ipad": {
+        "width": 2048,
+        "height": 1536,
+        "level": "LA1.2",
+        "card": "Single Bolt, Skirmisher",
+        "bodyId": 242,
+        "pxPerL": 98.53444594169613,
+        "basePxPerL": 98.53444594169613,
+        "zoom": 1,
+        "planL": 0.7,
+        "planPx": 68.97411215918729,
+        "approvedLaidPx": [
+          71,
+          69
+        ],
+        "keyTopOverFeetPx": 45.47182209013088,
+        "keyTopOverFeetL": 0.46148148148148144,
+        "readBackTopOverFeetPx": 51.0,
+        "readBackTopOverFeetL": 0.5175854952305434,
+        "pixelsOnOffOffInThePlace": 5189,
+        "place": [
+          559,
+          966,
+          197,
+          197
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11209,
+            "key": "hit-1",
+            "state": "move",
+            "sha256": "c87f62d078119710285746bb181742c6b46ddd2e7d9fa47d381afd041c90cc39"
+          },
+          "tell": {
+            "tick": 11259,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "5b87b36ab4acd85279b1b3f0031a017ce04876aeb06705c916209702bf7b6fa8"
+          },
+          "strike": {
+            "tick": 11260,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "57979f5109fed0cc8c8234a73027a79db9963161e8edf8e858edbe3365ade5b5"
+          },
+          "recover": {
+            "tick": 11285,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "1f1186dcde7b5aecdd97bf981f4b40d921dbf94d0a1030aaccd19c59e11e4c5b"
+          }
+        },
+        "standIn": {
+          "tick": 11259,
+          "sha256": "67b97a7a3518fb89d976cdb4d6ffd5f9d33aab304f7b48a3f20c9468df16c24f",
+          "standInsFlagged": 11
+        }
+      },
+      "phoneUpright": {
+        "width": 1179,
+        "height": 2556,
+        "level": "LA1.2",
+        "card": "Single Bolt, Skirmisher",
+        "bodyId": 228,
+        "pxPerL": 96.44169222903548,
+        "basePxPerL": 96.44169222903548,
+        "zoom": 1,
+        "planL": 0.7,
+        "planPx": 67.50918456032483,
+        "approvedLaidPx": [
+          70,
+          68
+        ],
+        "keyTopOverFeetPx": 44.50605500643636,
+        "keyTopOverFeetL": 0.4614814814814814,
+        "readBackTopOverFeetPx": 44.0,
+        "readBackTopOverFeetL": 0.45623421761934846,
+        "pixelsOnOffOffInThePlace": 5340,
+        "place": [
+          425,
+          1225,
+          193,
+          193
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11008,
+            "key": "move-4",
+            "state": "move",
+            "sha256": "140eb736959d0475da8b1e0c7ed3cc46ef09aab40ba9845490cd16b697db8cc0"
+          },
+          "tell": {
+            "tick": 11058,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "b891bccdb446f8544ac61bc81f1321825132bab66e88348d9edffee104913fb7"
+          },
+          "strike": {
+            "tick": 11059,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "10d3f42bead2cd4196fd0cc0b29383cb5d38cdb8e50557d2968c9ec011005643"
+          },
+          "recover": {
+            "tick": 11084,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "cb3652e0dcaae39231498bf3ee8b2668b247d5f0a75249aca1d6b2a43e56151b"
+          }
+        },
+        "standIn": {
+          "tick": 11058,
+          "sha256": "6dd2c2b7d4659cbf08eed3a29015210c96cc179c990b4999b049c1a0ce2dce3d",
+          "standInsFlagged": 11
+        }
+      },
+      "phoneSideways": {
+        "width": 2556,
+        "height": 1179,
+        "level": "LA1.2",
+        "card": "Single Bolt, Skirmisher",
+        "bodyId": 201,
+        "pxPerL": 96.44169222903547,
+        "basePxPerL": 96.44169222903547,
+        "zoom": 1,
+        "planL": 0.7,
+        "planPx": 67.50918456032483,
+        "approvedLaidPx": [
+          70,
+          68
+        ],
+        "keyTopOverFeetPx": 44.50605500643636,
+        "keyTopOverFeetL": 0.46148148148148144,
+        "readBackTopOverFeetPx": 51.0,
+        "readBackTopOverFeetL": 0.5288169340587904,
+        "pixelsOnOffOffInThePlace": 4486,
+        "place": [
+          1000,
+          117,
+          193,
+          193
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11291,
+            "key": "move-3",
+            "state": "move",
+            "sha256": "72e6ac73284a4b58a3abf6cafc9978757dcccfba02cc0a98c702fe88e66a972f"
+          },
+          "tell": {
+            "tick": 11341,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "1adaa7978550959e8cc64c49ebe9171a9d17ba10babc283e77cd633992ff5c8d"
+          },
+          "strike": {
+            "tick": 11342,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "d2430abe724f6527bcfa0a292699df6bfd3117416b3d72c76df4b9270ae26ccf"
+          },
+          "recover": {
+            "tick": 11367,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "e4c4a5c4d1afffc351d0b8b98c930ab46817414629eaabb5813ace360c6e67c7"
+          }
+        },
+        "standIn": {
+          "tick": 11341,
+          "sha256": "2e700c7d11585dea5d81292ef1bb86dc83b0e2ea25cb4ff8115af0def09cbcc4",
+          "standInsFlagged": 11
+        }
+      }
+    },
+    "body-la1-warhorn-herald": {
+      "wide": {
+        "width": 1920,
+        "height": 1080,
+        "level": "LA1.4",
+        "card": "Rally, War Banner",
+        "bodyId": 64,
+        "pxPerL": 80,
+        "basePxPerL": 80,
+        "zoom": 1,
+        "planL": 0.78,
+        "planPx": 62.400000000000006,
+        "approvedLaidPx": [
+          66,
+          79
+        ],
+        "keyTopOverFeetPx": 88.94585635359117,
+        "keyTopOverFeetL": 1.1118232044198897,
+        "readBackTopOverFeetPx": 82.0,
+        "readBackTopOverFeetL": 1.025,
+        "pixelsOnOffOffInThePlace": 5509,
+        "place": [
+          778,
+          549,
+          160,
+          160
+        ],
+        "moments": {
+          "walk": {
+            "tick": 3805,
+            "key": "move-3",
+            "state": "move",
+            "sha256": "5110dfb721689e41dafbb8889300a38d2db1927b92f300941021e8920c86190b"
+          },
+          "tell": {
+            "tick": 3852,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "ef4f385261860593799e2c2399d5d2060542c506fd03a7afffa5a85508c8951c"
+          },
+          "strike": {
+            "tick": 3853,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "2d6d1c7d75116cb7a605c9c46e3c7ca4f8e88efac38014743051fb02301761d7"
+          },
+          "recover": {
+            "tick": 3880,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "daff21e29a8ec59889ce9c02f4c4c6389aa4891d57fb67d18cb06bc5bfdbf691"
+          }
+        },
+        "standIn": {
+          "tick": 3852,
+          "sha256": "4ff83872a679b784e0bc2bb12790e48a76481c59bf6d146f966e845a7e5a5ccf",
+          "standInsFlagged": 11
+        }
+      },
+      "ipad": {
+        "width": 2048,
+        "height": 1536,
+        "level": "LA1.4",
+        "card": "Rally, War Banner",
+        "bodyId": 68,
+        "pxPerL": 98.53444594169613,
+        "basePxPerL": 98.53444594169613,
+        "zoom": 1,
+        "planL": 0.78,
+        "planPx": 76.85686783452299,
+        "approvedLaidPx": [
+          82,
+          97
+        ],
+        "keyTopOverFeetPx": 109.55288343263499,
+        "keyTopOverFeetL": 1.1118232044198897,
+        "readBackTopOverFeetPx": 102.0,
+        "readBackTopOverFeetL": 1.0351709904610868,
+        "pixelsOnOffOffInThePlace": 9542,
+        "place": [
+          713,
+          354,
+          197,
+          197
+        ],
+        "moments": {
+          "walk": {
+            "tick": 3948,
+            "key": "move-3",
+            "state": "move",
+            "sha256": "ba766b0391976a7f4c4325179c66f0f66d866b3383671d831938406057056d3d"
+          },
+          "tell": {
+            "tick": 3995,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "c4af988fe6f805dde6953f3d5616ddfccff90d8152afacefba2d8993df7815f8"
+          },
+          "strike": {
+            "tick": 3996,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "c280b676c00d2b6a425f1ce99c970ac915cbfb4d8abbdc79ff254cfa25f04285"
+          },
+          "recover": {
+            "tick": 4023,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "576a3a2fe35f1292aa437d7bb90c87c90732c33bf1eee9051bd63a2587f00c73"
+          }
+        },
+        "standIn": {
+          "tick": 3995,
+          "sha256": "30e0845ff38a8af724086fa7cbc5b543ce0e0e437dbb93a3e953bb40be89dd38",
+          "standInsFlagged": 11
+        }
+      },
+      "phoneUpright": {
+        "width": 1179,
+        "height": 2556,
+        "level": "LA1.4",
+        "card": "Rally, War Banner",
+        "bodyId": 65,
+        "pxPerL": 96.44169222903548,
+        "basePxPerL": 96.44169222903548,
+        "zoom": 1,
+        "planL": 0.78,
+        "planPx": 75.22451993864767,
+        "approvedLaidPx": [
+          80,
+          95
+        ],
+        "keyTopOverFeetPx": 107.226111293763,
+        "keyTopOverFeetL": 1.1118232044198897,
+        "readBackTopOverFeetPx": 98.0,
+        "readBackTopOverFeetL": 1.016158030152185,
+        "pixelsOnOffOffInThePlace": 7124,
+        "place": [
+          279,
+          588,
+          193,
+          193
+        ],
+        "moments": {
+          "walk": {
+            "tick": 3858,
+            "key": "hit-2",
+            "state": "move",
+            "sha256": "6a64e6b8672434128e9b4373e66d1ae140ecdfb33f3a730ca9a800f4771296d1"
+          },
+          "tell": {
+            "tick": 3905,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "da50f89f707951788cc990be1d2367329d271e100628561554cdb98268a904d2"
+          },
+          "strike": {
+            "tick": 3906,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "de4d7619d6dcc3254ddcfabebedd16f2801e0438fffe4e2512c52c98c6e7fe0b"
+          },
+          "recover": {
+            "tick": 3933,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "9cf9beddb049184e2132fff336c629b39b28ef6d61160c0e96020eeea6e2a921"
+          }
+        },
+        "standIn": {
+          "tick": 3905,
+          "sha256": "900c2453d31bf458ce3ffac6dc89eb3e098f9fb03361924e903aad9ae737052d",
+          "standInsFlagged": 11
+        }
+      },
+      "phoneSideways": {
+        "width": 2556,
+        "height": 1179,
+        "level": "LA1.4",
+        "card": "Rally, War Banner",
+        "bodyId": 68,
+        "pxPerL": 96.44169222903547,
+        "basePxPerL": 96.44169222903547,
+        "zoom": 1,
+        "planL": 0.78,
+        "planPx": 75.22451993864767,
+        "approvedLaidPx": [
+          80,
+          95
+        ],
+        "keyTopOverFeetPx": 107.22611129376298,
+        "keyTopOverFeetL": 1.1118232044198897,
+        "readBackTopOverFeetPx": 98.0,
+        "readBackTopOverFeetL": 1.0161580301521853,
+        "pixelsOnOffOffInThePlace": 8247,
+        "place": [
+          702,
+          432,
+          193,
+          193
+        ],
+        "moments": {
+          "walk": {
+            "tick": 3891,
+            "key": "move-2",
+            "state": "move",
+            "sha256": "0534545d6140bcb852f92f23141b281a4bc6fa15ab7400cbbaed13f1f4f5dccf"
+          },
+          "tell": {
+            "tick": 3938,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "3e055abb0b90d827e2fb460be09406dbe875a93b2876bcaeeb9c7fa6d7828132"
+          },
+          "strike": {
+            "tick": 3939,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "631fa9b33ce49770b0d9001afd6df30a2f155d465adee5b538badc1573c941b5"
+          },
+          "recover": {
+            "tick": 3966,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "159ed26f77668f6ae6dddecdae6b8bd1ba05c61654a1b0cd19b43fedf97b1b09"
+          }
+        },
+        "standIn": {
+          "tick": 3938,
+          "sha256": "c44d2842482e4c053a33680c2cf39cac61ae77c6a8ec36758627ff91cd187e18",
+          "standInsFlagged": 11
+        }
+      }
+    }
+  }
+}

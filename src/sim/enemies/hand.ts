@@ -2,7 +2,7 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import { isHoled, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
+import { isHoled, lessonOf, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
 import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
@@ -190,10 +190,9 @@ export function linked(state: State, o: Enemy): boolean {
   return typeof until === 'number' && state.clock.tick < until;
 }
 
-/** True while the first lesson beat of a role runs (the director keeps its end in its own bag: a stand-in). */
+/** True while the first lesson beat of a role runs: the contract's one reading of the director's words (lessonOf). */
 export function inLesson(state: State): boolean {
-  const lesson = state.director.own['lessonUntil'];
-  return typeof lesson === 'number' && state.clock.tick < lesson;
+  return lessonOf(state) !== null;
 }
 
 /**
@@ -299,11 +298,15 @@ export function insideRing(state: State, p: Vec, r: number): boolean {
  * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
  * live hazard"): no solid of the field, not on the rider's body, in no live hazard, and inside the wall of a
  * locked ring.
+ * A live hazard of effect 'none' closes no ground (the lead's ruling of Dec 5, 2026, 8:00 AM MT, on the
+ * elites' builder's finding: an aura's ring is live for its card's Strike and hurts nobody, and a Splitter's
+ * children and a Summoner's spots under it were moved or skipped): a mark that does nothing is no hazard of
+ * l.340. A slow patch and a solid close their ground as before.
  */
 export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
   if (!insideRing(state, p, r)) return false;
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
   if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
   if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;
-  return !state.hazards.some((h) => h.phase === 'live' && shapeTouches(h.shape, p, r));
+  return !state.hazards.some((h) => h.phase === 'live' && h.effect !== 'none' && shapeTouches(h.shape, p, r));
 }

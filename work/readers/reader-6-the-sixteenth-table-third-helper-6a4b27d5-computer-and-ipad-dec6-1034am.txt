@@ -1,0 +1,56 @@
+READER 6, SIXTEENTH TABLE: the third helper's first T53 sha, computer and iPad (clock read at writing: 10:34 AM MT, Dec 6)
+
+HEAD SAID BACK (MEASURED): 6a4b27d5a5f2a5b574b15bcdd479c5748951dd94, tree 0d2ae41b191f1af18c05d3d117ba70b852a250e2. Fetched by sha, detached, sparse lines 10, git status 0 lines, nothing committed or pushed, no gc, no repack (gc.auto 0 and maintenance.auto false set in the clone, as allowed).
+BUILD (MEASURED): npm run build exit 0.
+WALK (MEASURED): the same 12 screens, windows wide + ipad: PASS, 125 stills (63 computer, 62 iPad), 0 failed.
+NOT RUN: the tests. NOT WALKED: the phones (reader 7's).
+READ AGAINST: main fe55e8f6 and T52's second head ccf2bd12 (my own walks of both).
+STATED by the helper (his report): this branch stands over the joined head 797e7172 + c688bbde, NOT over the second head.
+
+HOW THE FACE WAS TAKEN: plates of the kit's table (src/ui/part-edges.json) by the table's flat rows where I say "by the table"; elsewhere by my still (rows within 4 of the face's light, under the top's shade). The lesson plate is a frame cut in nine and has no row in the table: its face is read from the still, in the plate's middle (the mean of 26 to 85 clear columns between the words, away from the cut corners): the rows within 4 of the face's light (33).
+
+WHAT MOVED FROM THE SECOND HEAD (MEASURED): 23 of 63 computer stills and 33 of 62 iPad stills are pixel-equal to the second head. The rest moved in the rows below and nowhere else that I found.
+
+A. CLOSED ON THIS SHA (MEASURED)
+  C19 level_up "1 of 3", computer: capitals y190..214 on face y183..222: T7 B8 (second head T5 B10, main T3 B12). iPad: y307..338 on y297..350: T10 B12 (second head T9 B13).
+  C12 lesson plate (teach_ride), computer, up and down: capitals y802..840 on face y785..858 (y859 and y860 are 4.3 and 5.8 under the face's light): T17 B18, 0.5 high (main and second head y798..836: T13 B22, 4.5 high).
+  C12 sideways, group (caps + words + trail) against the face x610..1308: keys -0.5 (main -2.5), controller -1.0 (main -3.0).
+  P12 lesson plate, iPad, SIDEWAYS only: touch -0.5, controller -1.5, keys -1.0 (main -4.5, -4.0, -3.5).
+  Tool row, iPad (Reroll 2, Hold 1, Banish 1, Cancel): groups 0.0 to +0.5 on all (main -1.5; Cancel main +5.0, now L104 R104).
+  One-line lesson captions (first_boss, first_boss_alt, first_hand's two, first_chest_summary). Computer: capitals 20 rows on a face of 45 (first_boss y1031..1075, capitals y1044..1063): T13 B12 on four, T12 B12 on first_chest_summary: 0.0 to 0.5 low (main 2 px higher: 1.5 high). iPad: capitals 27 rows on a face of 58 (first_boss y1423..1480, capitals y1437..1463): T14 B17, 1.5 high (main 4 px higher: 5.5 high, a fault there). Tails keep 5 (computer) and 7 (iPad) clear rows.
+  Pale pill, iPad ("Holy"): capitals y781 base y802 tail y810. By the table (pill.pale flat, box y772 + 48) the flat face is y780.0..812.9, last whole row y812: 2 clear rows, the rule's line. (By my still the face ends y813: 3 clear; the table holds.)
+
+B. STILL OPEN OR NEWLY OFF ON THIS SHA
+  B1. P12 lesson plate, iPad, UP AND DOWN: OVER THE MARK BY THE RULE'S FACE, UNDER IT BY THE GOLD LINES: FOR THE LEAD (MEASURED). Capitals y1159..1200 (main and second head y1156..1197). Same in all three stills (touch, controller_not_approved, keys_not_approved).
+        By D1's wording (first and last row within 4 of the face's light 33.4): face y1142..1223: T17 B23, 3.0 px high (main T14 B26, 6.0): halved, 1 px over the mark.
+        The foot is a close call: y1219 is 29.4, y1220 and y1221 are 28.6 and 28.0 (5 under, so not within 4), y1222 is 29.5 and y1223 is 33 (lit by the gold line). If those two faint rows end the face (y1142..1219): T17 B19, 1.0 high, closed.
+        Between the gold lines' inner edges, which is what the eye takes for the plate (y1138..1223): 1.0 high.
+        The one-line captions on this same sha read T14 B17 by the same count, so this plate's words stand 1.5 px higher on their face than the captions' do. Cause (deduced, not read in code): the group is set to the middle of the frame's box.
+  B2. Tool row, COMPUTER (a key cap is seated at the right of each plate). Group = icon + word + figure; room = from the inner rim to the key cap's first column (x552 / x908 / x1263), which is what the eye reads as the plate's free face (MEASURED):
+        gold: Reroll 2 L61 R66 (-2.5; main -3.0) | Hold 1 L77 R81 (-2.0; main -3.0) | Banish 1 L56 R60 or 61 (-2.0 to -2.5; main -3.0) | Cancel L75 R79 (-2.0 to -2.5; main L77 R76, +0.5: MOVED 3 px LEFT, WORSE than main)
+        iron (dimmed, inner rim read at x266, a shade to x270): Reroll 2 L55 R66 (-5.5; main -6.0) | Hold 1 about -5 | Banish 1 about -5.5
+      The helper's own figures (STATED: Cancel +6.25 to +0.25, Hold 1 -1.75 to +0.25) do not match mine. Cause (deduced): his room begins at the plate's outer box, 5 to 6 px outside the gold plate's lit face and about 10 px outside the iron's. FOR THE LEAD TO RULE: which room holds. By mine the gold ones sit on or 0.5 past the mark and the iron ones are faults.
+  B3. C12 mouse plates, computer, sideways: mouse_hold and mouse_point +2.0 (L51 R47; main -2.0). On the mark, not past it, but they changed sides with no gain: 4 px moved, 0 won.
+  B4. BOSS NAME, COMPUTER: A STEP BACK FROM T52 (MEASURED). On the second head it stood closed: base y149, tail y157, 2 clear rows by my still (face y127..159). On this sha every name's rows equal MAIN's again: capitals y127..150, tail y158, 1 clear. By the table (plate.boss_name flat, box y116.5 + 53) the flat face is only y130.6..155.8: the capitals begin 4 rows above it and the tail ends 3 rows under it. The helper names the plate too low (STATED, D1/D2, the kit's). So the row is the kit's by the plate, but if this sha joins as it is, the computer's boss name loses the 1 px T52 gave it. iPad boss name: equal to the second head (caps y210 base y241 tail y254).
+  B5. Chest names: on main's rows as the helper says (computer summary base y509 tail y519, overflow y503/y513; iPad summary base y719 tail y730, overflow y747/y758). By the lead's 10:17 ruling C25, P25, P26 are OPEN BY THE PLATE (the kit's), with C30 and P30.
+  B6. Pale pill, computer ("Holy"): back on main's line, base y522 tail y527. By the table the flat face is y504.5..529.2, last whole row y528: 1 clear row. The kit's too-low pill (helper: 2 rows short, STATED). C21 open by the plate.
+  B7. NOT TOUCHED by this sha, pixel-equal to the second head (figures as in the fourteenth table): C11 and P11 "Escaping" | C24 Skip of two lines, T1 | P29 "+550" T21 B26 (the lead's word: leave it).
+
+C. LOOKED AT AND FOUND WITHIN 1 PX (MEASURED; all moved 1 px right from the second head)
+  Pause, computer (iron face x432..804, gold x427..809): SETTINGS +0.5, RESTART +0.5, LEAVE +1.0, RESUME 0.0. iPad (iron x325..812, gold x321..817): +0.5, +1.0, +1.0, 0.0.
+  Chest Skip: computer +1.0 (face x55..223), iPad +1.5 (x60..342). Redraw (1), computer +0.5 (x635..944).
+  Redraw (1), iPad: about L6 R3, +1.5 (my old read L5 R4 and 1 px right since), but the icon and the ")" still run from rim to rim (my old F20, as on main): seen at once, a fit and not a centring.
+  Card kind chip ("Mutation"): -1.0 in both windows, as on main.
+
+COUNT AGAINST THE FIFTEENTH TABLE (as the lead's 10:17 ruling re-set it)
+  COMPUTER. Was open 7: C19, C12, C11, C21, C24, C30, C25 (by the plate).
+    Closed here: C19, C12. Open: C11, C24 (not touched) | C21, C25, C30 (the kit's plates). = 5.
+    New on this sha: B2 the tool row's room (to be ruled; Cancel made worse) and B4 the boss name back down 1 px (the kit's plate).
+  IPAD. Was open 6: P29, P12, P11, P30, P25, P26.
+    Closed here: P12 sideways. Open: P12 up and down (3.0 high by D1's wording, 1.0 by the gold lines: yours to rule) | P11 (not touched) | P29 (left by order) | P25, P26, P30 (the kit's plates). = 6.
+    New on this sha: none.
+
+NOT COUNTED (as ruled): dashes for values, the purple Defeat art box, chest_burst's box and chest_open's field, dim 164 / 96.
+UNKNOWN: anything in a ride (the stills are fixed moments); the tests' result on this sha; the phones; why the boss name came back to main's row (the helper's D1 is STATED, I did not read his code).
+
+FILES: reader6_T53h_tool_row_computer.png (B2), reader6_T53h_lesson_plate_ipad.png (B1), reader6_T53h_lesson_plate_computer.png (C12, B3), reader6_T53h_boss_name_computer.png (B4), reader6_T53h_captions_buttons_computer.png (captions, Skip, Redraw). Each: main / second head / this sha, rows numbered; the last one main / this sha only.

@@ -16,9 +16,12 @@ vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
+// THE WHITE SHAPE OF A WHOLE KEY IS MADE AT THE DRAW (the sink's `shapeOf`, src/contracts/world.ts; no pack holds its
+// `flash-` frame since the lead's ruling of Dec 4, 2026, 11:03 PM MT): this file's sink has the word and reads a shape
+// under the name `<part>/flash-<key>`, the name its stored frame had, so every expect stands as written.
 function sink(now: number, sinceEnd?: number): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
-  return { laid, sink: { now, ...(sinceEnd === undefined ? {} : { sinceEnd }), add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); } } };
+  return { laid, sink: { now, ...(sinceEnd === undefined ? {} : { sinceEnd }), add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); }, shapeOf: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame: frame.replace('/', '/flash-'), x, y, sx, sy, rot, tint, alpha, add: add === true }); } } };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 const paint = (over: Partial<WorldItem>, now: number, frames: FrameBook = every, sinceEnd?: number): Laid[] => {
@@ -563,47 +566,44 @@ describe('the painter of the knight on the Destrier', () => {
     expect(death).toBeGreaterThan(0);
   });
 
-  it('plays the fall in the death moment by the sink\'s ticks since the end, never by the world\'s clock: the horse rears and comes down, the knight is thrown from the saddle to the ground behind it and lies there; the last picture where the scene gives no such ticks, and after the moment', () => {
+  it('plays the fall in the death moment by the sink\'s ticks since the end, never by the world\'s clock: after the white\'s length the horse rears and comes down, the knight is thrown from the saddle to the ground behind it and lies there; the last picture where the scene gives no such ticks (the eased play is held in fall-eased.test.ts)', () => {
     const play = rig.fallPlay;
-    expect(fallAt(item(), 0, death)).toBeNull();
-    expect(fallAt(item({ state: 'risen' }), 0, death)).toBeNull();
-    expect(poseAt(item({ flags: FLAG.down }), 300, plan, undefined, 0).fall).toBeNull();
-    // the horse: each key from its share of the moment on, the rear first, a halt key last
-    for (const [from, key] of play.horse as [number, string][]) {
-      const got = fallAt(item(fallen()), from * death + QUARTER, death)!;
-      expect(got.state).toBe(key === 'halt' ? rig.halt[0] : key);
-    }
-    expect((play.horse as [number, string][]).map((k) => k[0])).toEqual([...(play.horse as [number, string][]).map((k) => k[0])].sort((x, y) => x - y));
-    expect(rig.rear).toContain(fallAt(item(fallen()), 0, death)!.state);
-    expect(fallAt(item(fallen()), death, death)!.state).toBe(rig.halt[0]);
-    // the knight: out of the first rearing key's saddle, along an arc, down behind the horse
-    const first = fallAt(item(fallen()), 0, death)!;
+    const flash = plan.flashTicks, span = death - flash;
+    expect(fallAt(item(), flash, death, flash)).toBeNull();
+    expect(fallAt(item({ state: 'risen' }), flash, death, flash)).toBeNull();
+    expect(poseAt(item({ flags: FLAG.down }), 300, plan, undefined, flash).fall).toBeNull();
+    // the white's length: no fall yet, he stands in the pose he was struck in
+    for (const since of [-1, 0, flash - 1]) expect(fallAt(item(fallen()), since, death, flash)).toBeNull();
+    // the horse: its standing key first, a rearing key at the top of the rear, the standing key last
+    const first = fallAt(item(fallen()), flash, death, flash)!;
+    expect(first.state).toBe(rig.halt[0]);
+    expect(rig.rear).toContain(fallAt(item(fallen()), flash + play.rise * span, death, flash)!.state);
+    expect(fallAt(item(fallen()), death, death, flash)!.state).toBe(rig.halt[0]);
+    // the knight: out of the standing key's saddle, along an arc, down behind the horse
     expect(first.key).toBe(rig.fall[0]);
-    expect(first.at).toEqual(rig.states[rig.rear[0] as keyof typeof rig.states].seat);
-    const mid = fallAt(item(fallen()), play.fly * death / 2, death)!;
+    expect(first.at).toEqual(rig.states[rig.halt[0] as keyof typeof rig.states].seat);
+    const mid = fallAt(item(fallen()), flash + play.fly * span / 2, death, flash)!;
     expect(mid.key).toBe(rig.fall[0]);
     expect(mid.at[0]!).toBeCloseTo((first.at[0]! + play.land[0]!) / 2, 9);
     expect(mid.at[1]!).toBeCloseTo((first.at[1]! + play.land[1]!) / 2 - play.arc, 9);
-    const landed = fallAt(item(fallen()), play.fly * death, death)!;
+    const landed = fallAt(item(fallen()), flash + play.fly * span, death, flash)!;
     expect(landed).toMatchObject({ key: rig.fall[1], at: play.land, rot: 0 });
     expect(play.land[0]!).toBeLessThan(rig.states['halt-1'].dock[0]!);
     // the last picture: where the sink gives no ticks since the end, and from the moment's end on
-    const last = fallAt(item(fallen()), death, death)!;
-    expect(fallAt(item(fallen()), undefined, death)).toEqual(last);
-    expect(fallAt(item(fallen()), death * 3, death)).toEqual(last);
-    // never before its start: the first picture
-    expect(fallAt(item(fallen()), -1, death)).toEqual(first);
+    const last = fallAt(item(fallen()), death, death, flash)!;
+    expect(fallAt(item(fallen()), undefined, death, flash)).toEqual(last);
+    expect(fallAt(item(fallen()), death * 3, death, flash)).toEqual(last);
     // the world's clock and the tick of the end move nothing of it
-    for (const since of [0, death / 2, death]) {
+    for (const since of [flash, death / 2, death]) {
       const a = poseAt(item(fallen()), 300, plan, undefined, since), b = poseAt(item(fallen({ stateSince: 7 })), 9000, plan, undefined, since);
       expect(b.fall).toEqual(a.fall);
       expect(b.state).toBe(a.state);
     }
-    expect(poseAt(item(fallen()), 300, plan, undefined, 0).fall).not.toEqual(poseAt(item(fallen()), 300, plan, undefined, death).fall);
+    expect(poseAt(item(fallen()), 300, plan, undefined, flash).fall).not.toEqual(poseAt(item(fallen()), 300, plan, undefined, death).fall);
   });
 
   it('lays the fall as the tail, the horse, the mane and the knight\'s one key, each with its outline pair, whole and not faint, with no outline of a hurt and no aura; mirrored by his facing', () => {
-    for (const since of [0, death / 2, death]) {
+    for (const since of [plan.flashTicks, death / 2, death]) {
       const pose = poseAt(item(fallen({ hitAt: 300, endAt: 400 })), 300, plan, undefined, since);
       expect(pose.fall).not.toBeNull();
       expect([pose.hurt, pose.aura]).toEqual([0, 0]);
@@ -613,19 +613,21 @@ describe('the painter of the knight on the Destrier', () => {
       for (const l of laid.slice(1)) expect(l.alpha).toBe(1);
       const horse = laid.find((l) => l.frame === `${MOUNT}/horse-${pose.state}`)!;
       const knight = laid.find((l) => l.frame === `${KNIGHT}/${pose.fall!.key}`)!;
-      expect(knight.x - horse.x).toBeCloseTo(pose.fall!.at[0]!, 9);
-      expect(knight.y - horse.y).toBeCloseTo(pose.fall!.at[1]!, 9);
+      // the horse is laid turned about its hind hooves (fall-eased.test.ts); the knight from the rider's place, thrown by the hit as the horse is
+      const here = [pose.pivot[0]! - pose.pivot[0]! * Math.cos(pose.turn) + pose.pivot[1]! * Math.sin(pose.turn), pose.pivot[1]! - pose.pivot[0]! * Math.sin(pose.turn) - pose.pivot[1]! * Math.cos(pose.turn)];
+      expect(knight.x - horse.x).toBeCloseTo(pose.fall!.at[0]! - here[0]!, 9);
+      expect(knight.y - horse.y).toBeCloseTo(pose.fall!.at[1]! - here[1]!, 9);
       expect(knight.rot).toBe(pose.fall!.rot);
       const left = paint(fallen({ facing: -1, angle: 2 }), 300, every, since);
       const horseL = left.find((l) => l.frame === `${MOUNT}/horse-${pose.state}`)!, knightL = left.find((l) => l.frame === `${KNIGHT}/${pose.fall!.key}`)!;
-      expect(knightL.x - horseL.x).toBeCloseTo(-pose.fall!.at[0]!, 9);
+      expect(knightL.x - horseL.x).toBeCloseTo(-(pose.fall!.at[0]! - here[0]!), 9);
       expect(knightL.sx).toBe(-knight.sx);
       expect(knightL.rot).toBeCloseTo(-pose.fall!.rot, 12);
     }
     // the same moment gives the same picture: nothing but the item and the sink's ticks is read
     expect(paint(fallen(), 300, every, death / 2)).toEqual(paint(fallen(), 300, every, death / 2));
     // the sink's ticks since the end are what moves it: the same item at the same world tick, two pictures
-    expect(paint(fallen(), 300, every, 0)).not.toEqual(paint(fallen(), 300, every, death));
+    expect(paint(fallen(), 300, every, plan.flashTicks)).not.toEqual(paint(fallen(), 300, every, death));
   });
 
   it('lays the white shape of the hit that felled him for the flash\'s own ticks since the end and not a tick more: the world\'s tick stands in the death moment, so the item\'s flash bit never ends by it (seen on a death by the rules, the scene\'s rev 05e31912)', () => {
@@ -637,8 +639,9 @@ describe('the painter of the knight on the Destrier', () => {
       const over = fallen({ hitAt: 300, endAt: 400 });
       const felled = { ...over, flags: (over.flags ?? 0) | bit };
       for (const since of [0, flashTicks - 1]) {
+        // on the pose he was struck in (the lead's ruling of Dec 6, 2026, 9:34 AM MT): his five layers, the knight in the saddle
         const laid = paint(felled, 300, every, since);
-        expect(whites(laid).length).toBe(4);
+        expect(whites(laid).length).toBe(5);
         for (const l of laid.filter((x) => part(x.frame).startsWith('flash-'))) expect(l.alpha).toBe(bit === FLAG.flash ? 1 : rig.look.flashCap);
       }
       for (const since of [flashTicks, flashTicks + 1, death / 2, death, death * 2]) expect(whites(paint(felled, 300, every, since))).toEqual([]);

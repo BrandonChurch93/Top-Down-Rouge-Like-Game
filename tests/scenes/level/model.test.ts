@@ -3,18 +3,18 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
-/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62); the scene's own marks may lie among each other, the numbers are last. */
+/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
@@ -47,7 +47,7 @@ describe('the model of a level\'s scene', () => {
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       shown(model, dev);
-      const all = copy(model.list(dev.state, 0.5));
+      const all = firsts(copy(model.list(dev.state, 0.5)));
       // The striking part of a stand-in's body that winds up is laid apart, over the rider (model.ts, winders):
       // one such body is in the demo state, in its strike; its part is no body of its own.
       const parts = all.filter((it) => it.windPart);
@@ -64,7 +64,17 @@ describe('the model of a level\'s scene', () => {
         expect(all.indexOf(take)).toBeLessThan(all.findIndex(isKnight));
         expect(all.indexOf(take)).toBeGreaterThan(all.reduce((last, it, i) => (it.kind === 'enemy' && !it.windPart ? i : last), -1));
       }
-      const list = all.filter((it) => !it.windPart && !takes.includes(it));
+      // The Level Up ring is laid apart as well, on the ground under every mark (the lead's ruling of Dec 6,
+      // 2026, 1:12 AM MT; kinds.ts, RINGS_UNDER_THE_MARKS): the demo state holds one; its own place is
+      // measured in take-rings.test.ts, here it lies after the floor and before the first mark.
+      const grounded = all.filter((it) => it.kind === 'ring' && (RINGS_UNDER_THE_MARKS as readonly string[]).includes(it.look));
+      expect(grounded.length).toBeGreaterThan(0);
+      for (const ring of grounded) {
+        expect(all.indexOf(ring)).toBeGreaterThan(all.findIndex((it) => it.kind === 'ground'));
+        expect(all.indexOf(ring)).toBeLessThan(all.findIndex((it) => it.kind === 'hazard' || it.kind === 'warning'));
+      }
+      // A mark's second item, its pale line, is listed apart as well (R123; mark-line.test.ts holds its place).
+      const list = all.filter((it) => !it.windPart && !takes.includes(it) && !grounded.includes(it) && it.line !== true);
       expect(list[0]!.kind).toBe('ground');
       for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
       const bodies = list.filter((it) => it.kind === 'enemy');
@@ -88,7 +98,7 @@ describe('the model of a level\'s scene', () => {
     for (let i = 0; i < 3; i++) model.tick(run.dev.state, run.step());
     const state = run.dev.state;
     // By kind and id; a body's status marks by their look too (a body may carry more than one).
-    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
+    const at = (alpha: number): Map<string, DrawItem> => new Map(firsts(copy(model.list(state, alpha))).filter((it) => it.line !== true).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
     const zero = at(0);
     const zeroCam = { ...model.camera };
     const one = at(1);
@@ -109,8 +119,8 @@ describe('the model of a level\'s scene', () => {
     expect(zeroCam.x).toBeCloseTo(state.view.x - (r.pos.x - r.prev.x), 12);
     expect(zeroCam.y).toBeCloseTo(state.view.y - (r.pos.y - r.prev.y), 12);
     // An alpha outside 0 to 1 is held to it.
-    expect(copy(model.list(state, -3))).toEqual([...zero.values()]);
-    expect(copy(model.list(state, 7))).toEqual([...one.values()]);
+    expect(firsts(copy(model.list(state, -3))).filter((it) => it.line !== true)).toEqual([...zero.values()]);
+    expect(firsts(copy(model.list(state, 7))).filter((it) => it.line !== true)).toEqual([...one.values()]);
   });
 
   it('gives the same lists for a replayed sequence of ticks, whatever list() calls came between', () => {
@@ -153,7 +163,7 @@ describe('the model of a level\'s scene', () => {
     const e = dev.state.enemies[0]!;
     const tick = dev.state.clock.tick;
     model.tick(dev.state, [{ type: 'enemyKilled', tick, id: e.id, body: e.body, form: e.form, weapon: null, credit: true, pos: { ...e.pos } }]);
-    const life = ticksOf(LIFE_S.burst);
+    const life = deathBurstTicks();
     const burst = (alpha: number) => model.list(dev.state, alpha).find((it) => it.kind === 'burst');
     expect(burst(0)).toMatchObject({ x: e.pos.x, y: e.pos.y, size: e.radius, t: 0 });
     expect(burst(0.5)!.t).toBeCloseTo(0.5 / life, 12);
@@ -416,8 +426,15 @@ describe('the model of a level\'s scene', () => {
     model.tick(dev.state, []);
     const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === ENTRY_MARK_LOOK && it.size === riderRadius());
     const seen = wall();
+    // Each lies at the rules' point on the wall and names the ring, its middle and its wall, and stands
+    // unturned: the marks' painter draws it inward and turns a gap to the wall (the lead's ruling of Dec 5,
+    // 2026, 8:19 AM MT: "the scene hands the rules point, the ring and the turning; the painter shifts and
+    // turns; never both").
     expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
-    for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+    for (const it of seen) {
+      expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+      expect([it.x2, it.y2, it.size2, it.angle]).toEqual([ring.x, ring.y, ring.r, 0]);
+    }
     // The entry mark has a word of its own (R27): no event's mark wears it, and every entry mark does. Each
     // carries the call's two ticks (R29).
     expect(seen.length).toBe(n);
@@ -530,11 +547,13 @@ describe('the model of a level\'s scene', () => {
     // The plan's own cells (game-plan/GAME-PLAN-settings.md l.96 and l.97), read here apart from the scene.
     const cells = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat());
     const lengthS = Number(/(\d+(?:\.\d+)?) s `HitFlash`/.exec(cells.find((c) => c.includes('s `HitFlash` and recoil'))!)![1]);
-    const mostPerS = Number(/\(up to (\d+(?:\.\d+)?)\/s\)/.exec(cells.find((c) => c.includes('hit pulse'))!)![1]);
+    // With no word of `flashing` handed the scene shows the setting's start, `on`: the plan's most flashes
+    // a second (l.353; the manager's BUILD-55; flash-cap.test.ts reads the three words).
+    const mostPerS = Number(/>(\d+) flashes\/s/.exec(cells.find((c) => c.includes('flashes/s'))!)![1]);
     expect(hitFlashS()).toBe(lengthS);
-    expect(hitFlashMostPerS()).toBe(mostPerS);
+    expect(hitFlashMostPerS(FLASHING.on)).toBe(mostPerS);
     const flash = ticksOf(lengthS);
-    const every = ticksOf(1 / mostPerS);
+    const every = Math.ceil(ticksOf(1) / mostPerS);
     expect(flash).toBeGreaterThan(0);
     expect(every).toBeGreaterThan(flash);
 
@@ -689,7 +708,8 @@ describe('the model of a level\'s scene', () => {
     expect(n.slamMaxL).toBeLessThanOrEqual(n.maxL);
     const decay = ticksOf(settingNumber('camera_shake_decay_s'));
 
-    const dev = demoScene(aspectOf('wide'));
+    // The plan's amounts are in L of the window itself: the bed is laid there, by name. What a closer view does to them: screen-shake-door.test.ts.
+    const dev = demoScene(aspectOf('wide'), undefined, ZOOM_NONE);
     const state = dev.state;
     const weapon = state.meta.start.loadout.starter;
     const body = state.enemies.find((e) => e.form === 'regular')!;
@@ -732,12 +752,13 @@ describe('the model of a level\'s scene', () => {
     let ticks = 0;
     while (step([]) > 0) expect(++ticks).toBeLessThan(decay * decay);
     expect(model.shake).toEqual({ x: 0, y: 0, roll: 0, amplitudeL: 0 });
-    // A boss's crush turning live: the high end of the slams, which the ceiling holds.
+    // A boss's crush turning live shakes nothing of its own (the lead's ruling of Dec 6, 2026, 9:55 PM MT;
+    // strike-shake.test.ts): the amounts are of a HIT (game-plan/SOUND.md l.259, row M012).
     const crush = addHazard(state, { ownerId: -1, owner: 'boss', attack: 'a test crush', class: 'Crushing', phase: 'tell', shape: { kind: 'circle', x: 0, y: 0, r: body.radius }, liveAt: state.clock.tick + 1, endAt: state.clock.tick + decay, once: false, raw: 1, own: {} });
     expect(step([])).toBe(0);
     crush.phase = 'live';
-    expect(step([])).toBeCloseTo(n.slamMaxL * n.share);
-    expect(step([])).toBeLessThan(n.slamMaxL * n.share);
+    expect(step([])).toBe(0);
+    expect(step([])).toBe(0);
     // A hit on the knight shakes by its class, whoever deals it: a Graze and a Hit the rider's amount, a Heavy
     // the slams' low end, a Crushing their high end; a lighter one after a heavier one lowers nothing.
     state.hazards.splice(state.hazards.indexOf(crush), 1);
@@ -774,7 +795,8 @@ describe('the model of a level\'s scene', () => {
     expect(pickupSize()).toBe(settingNumber('pickup_collect_radius_L'));
     expect(riderRadius()).toBe(settingNumber('rider_body_radius_L'));
     expect(gemTiers()).toBe(settingNumbers('gem_tier_breaks').length + 1);
-    const dev = demoScene(aspectOf('ipad'));
+    // The window itself, by name: the view's sides are the window's.
+    const dev = demoScene(aspectOf('ipad'), undefined, ZOOM_NONE);
     expect({ w: dev.state.view.w, h: dev.state.view.h }).toEqual(viewOf(aspectOf('ipad')));
     const model = new SceneModel();
     const list = copy(model.list(dev.state, 1));

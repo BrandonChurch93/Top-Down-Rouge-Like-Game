@@ -1,0 +1,143 @@
+{
+  "made": "python3 assets-src/walls-la1/proof16.py",
+  "tree_before": "ee3bc1658aa844baf1a68ab9485d715b16539df5",
+  "tree": "d5202a7166f9cf87dfc19acd6234a5e3faa6cba1",
+  "tree_words": "the mend's own commit; the tree before is the red test's commit, which holds the walls' pictures as 9afb20b0 did",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": "node tests/world/floors/dev/walls-still.mjs --windows wide --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view",
+  "level": "LA1.3",
+  "seed": 20261202,
+  "tick": 233,
+  "rider": {
+    "x": 0,
+    "y": -15.357333333333303
+  },
+  "view": {
+    "x": 0,
+    "y": -15.34375,
+    "w": 24,
+    "h": 13.5
+  },
+  "bodies": 11,
+  "pictures_drawn": 319,
+  "sha256": {
+    "before": "3cba6055ec25ac4c644cf802467b2525a5e5a006e479f02825df01bb9eec1b6e",
+    "after": "1d0a4365130c36581613469933f67eeb218b4232f62adf4f0933c41b1fadbe28"
+  },
+  "differ": {
+    "px": 9409,
+    "of_px": 2073600,
+    "rows": [
+      240,
+      324
+    ],
+    "column_runs": [
+      [
+        823,
+        881
+      ],
+      [
+        1039,
+        1096
+      ]
+    ],
+    "greatest_step_of_255": 226
+  },
+  "iron_columns": [
+    881,
+    1039
+  ],
+  "line": {
+    "share": 0.5,
+    "dark": 0.6,
+    "near_px": 3,
+    "before": [
+      [
+        826,
+        0.6
+      ],
+      [
+        1094,
+        0.82
+      ]
+    ],
+    "after": []
+  },
+  "made_by_script": {
+    "joint": {
+      "rows_src_px": [
+        65,
+        242
+      ],
+      "columns_px": 0,
+      "left": {
+        "least_share_of_the_light_beside": 1.014,
+        "columns_px": 0
+      },
+      "right": {
+        "least_share_of_the_light_beside": 0.87,
+        "columns_px": 0
+      }
+    },
+    "piers": [
+      {
+        "side": "left",
+        "merlon": 3,
+        "from_px": [
+          679,
+          795
+        ],
+        "at_px": [
+          2791,
+          2907
+        ],
+        "face_as_run": {
+          "rows_src_px": [
+            65,
+            242
+          ],
+          "columns_src_px": [
+            2791,
+            2905
+          ],
+          "px": 20151,
+          "px_kept_the_piers_own": 3
+        }
+      },
+      {
+        "side": "right",
+        "merlon": 6,
+        "from_px": [
+          1294,
+          1410
+        ],
+        "at_px": [
+          3249,
+          3365
+        ],
+        "face_as_run": {
+          "rows_src_px": [
+            65,
+            242
+          ],
+          "columns_src_px": [
+            3251,
+            3365
+          ],
+          "px": 20149,
+          "px_kept_the_piers_own": 15
+        }
+      }
+    ]
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - The upper gate's piers before and after the mend - seventeenth sheet - 2198x2565.jpg",
+    "bytes": 1394030,
+    "quality": 92,
+    "size": [
+      2198,
+      2565
+    ]
+  }
+}

@@ -15,6 +15,12 @@
 // asks (ENEMIES-elites.md l.540: the rider within the card's two ranges), else as the bed's rider does; at
 // the first tick the staff is a target, one keg is laid under the knight; until then his health is filled
 // before each tick, so that he reaches the tell. Everything after the lay is the loop's.
+//
+// The ride is the loop's own, so a keg of the field's own drops may be taken beside the laid one in the two
+// steps read (MEASURED Dec 5, 2026 on the weapons' rule of the direction last ridden, seed 20261203: a keg
+// dropped on the step of the lay was taken on the step after). The rule asked is a keg's, so it is asked of
+// each keg taken: the kegs taken from the lay on are counted by the loop's own pickupCollected, and the staff
+// takes one hit of the elite's pair for each of them and none more. The laid keg is still asked by its tick.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, levelId, takeId, ticksOf } from '../../../src/sim/contract/index';
@@ -92,6 +98,9 @@ interface Told {
   all: Extract<SimEvent, { type: 'enemyHit' }>[];
   hits: Extract<SimEvent, { type: 'enemyHit' }>[];
   kills: number;
+  /** The kegs taken from the lay to the ride's end, by the loop's own pickupCollected; of them those of the lay's own step. */
+  kegs: number;
+  kegsAtLay: number;
   /** After the step past the hit. */
   hpAfter: number;
   gone: boolean;
@@ -103,7 +112,7 @@ function ride(seed: number): Told {
   const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
   const state = sim.state;
   state.clock.wave = ticksOf(row.eliteTimesS[where.slot]!) - 1;
-  const told: Told = { caller: -1, laidAt: -1, hitAt: -1, id: -1, owner: '', maxHp: 0, hpBefore: 0, all: [], hits: [], kills: 0, hpAfter: 0, gone: true };
+  const told: Told = { caller: -1, laidAt: -1, hitAt: -1, id: -1, owner: '', maxHp: 0, hpBefore: 0, all: [], hits: [], kills: 0, kegs: 0, kegsAtLay: 0, hpAfter: 0, gone: true };
   const rider = new InTheBand(new EveryTickRider(seed), () => told.caller);
   const cap = TWO * ticksOf(row.lengthS);
   let past = 0;
@@ -122,6 +131,10 @@ function ride(seed: number): Told {
     for (const e of sim.step(rider.inputs(state)).events) {
       if (e.type === 'eliteArrived' && e.slot === where.slot && told.caller < 0) told.caller = e.id;
       if (told.id < 0) continue;
+      if (e.type === 'pickupCollected' && e.kind === PICKUP.keg) {
+        told.kegs += 1;
+        if (state.clock.tick === told.laidAt + 1) told.kegsAtLay += 1;
+      }
       if (e.type === 'enemyKilled' && e.id === told.id) told.kills += 1;
       if (e.type !== 'enemyHit' || e.id !== told.id) continue;
       told.all.push(e);
@@ -141,21 +154,24 @@ function ride(seed: number): Told {
 
 describe('a keg on the Chime Caller\'s planted staff, in the real loop with every real module', () => {
   for (const seed of BED_SEEDS) {
-    it(`seed ${seed}: one hit of the elite's pair on the staff's own max health, no kill`, () => {
+    it(`seed ${seed}: one hit a keg of the elite's pair on the staff's own max health, no kill`, () => {
       const t = ride(seed);
       const amount = Math.min(t.maxHp * ELITE_SHARE, ELITE_CAP);
       // The director brought the Caller, the Caller planted its staff, and the staff is the enemies' own part.
       expect(t.caller).toBeGreaterThanOrEqual(0);
       expect(t.laidAt).toBeGreaterThanOrEqual(0);
       expect(t.owner).toBe('enemies');
-      // The keg was taken on the step it lay under the knight.
+      // The keg was taken on the step it lay under the knight, and hit on that step.
+      expect(t.kegsAtLay).toBeGreaterThanOrEqual(1);
       expect(t.hitAt).toBe(t.laidAt + 1);
-      // One hit, of the elite's pair: min(max health x share, cap). The boss's pair would give another amount.
-      expect(t.hits.map((h) => h.amount)).toEqual([amount]);
+      // One hit a keg taken, of the elite's pair: min(max health x share, cap). The boss's pair would give
+      // another amount; a keg that hit twice, or not at all, another count.
+      expect(t.hits.map((h) => h.amount)).toEqual(new Array<number>(t.kegs).fill(amount));
+      expect(t.hits.filter((h) => h.tick === t.hitAt)).toHaveLength(t.kegsAtLay);
       expect(amount).toBeGreaterThan(0);
       expect(amount).not.toBe(t.maxHp * BOSS_SHARE);
-      // The staff stood with more than the hit, so this asks the keg's rule and not a staff that fell to it.
-      expect(t.hpBefore).toBeGreaterThan(amount);
+      // The staff stood with more than the hits, so this asks the keg's rule and not a staff that fell to it.
+      expect(t.hpBefore).toBeGreaterThan(amount * t.kegs);
       // Not killed by the keg: no kill of the body is sent and the body is there.
       expect(t.kills).toBe(0);
       expect(t.gone).toBe(false);

@@ -18,13 +18,13 @@ const ROLE = 'Plunderer';
 const KICK = 'Back Kick, Plunderer';
 
 // The role's own measures (`burstWithin_L`, `plunderer_burst_s`, `plunderer_burst_rest_s`: ENEMIES-behaviours.md
-// l.488) stand in the plan's prose alone and the data names none of them: the body runs with no burst until
-// it does (burstOf below asks for each by its name).
+// l.488) are asked of the data, each by its name (burstOf below): where the data names all three the body
+// bursts, and where it names none of them it runs with no burst.
 
-/** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. */
-interface Play extends JsonObject { seenAt: number; burstUntil: number; restUntil: number; kicked: boolean }
+/** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. (Read by the tests' bed, which lays a spent burst before a kick.) */
+export interface Play extends JsonObject { seenAt: number; burstUntil: number; restUntil: number; kicked: boolean }
 
-function playOf(e: Enemy): Play {
+export function playOf(e: Enemy): Play {
   return bagOf<Play>(e, 'plunderer', () => ({ seenAt: -1, burstUntil: 0, restUntil: 0, kicked: false }));
 }
 
@@ -33,9 +33,11 @@ export interface Burst { within_L: number; burst_s: number; rest_s: number }
 
 /**
  * The burst as the data names it (l.488; l.500, "Tougher tier ... shortens `plunderer_burst_rest_s`"), or
- * null while the data names no part of it.
+ * null while the data names no part of it. The rest is the body's own: the shorter one of a tougher body
+ * (./reads.ts, tougher: the director's word, no number of the level), the data's of a plain one and where
+ * no body is asked of.
  */
-export function burstOf(state: State, ctx: Ctx): Burst | null {
+export function burstOf(_state: State, ctx: Ctx, e?: Enemy): Burst | null {
   const settings = ctx.data.tables.settings as Record<string, { value: unknown } | undefined>;
   const setting = (name: string): number | null => {
     const v = settings[name]?.value;
@@ -44,7 +46,7 @@ export function burstOf(state: State, ctx: Ctx): Burst | null {
   const burst = setting('plunderer_burst_s');
   const rest = setting('plunderer_burst_rest_s');
   if (burst === null || rest === null || !has(KICK, 'burstWithin_L')) return null;
-  return { within_L: num(KICK, 'burstWithin_L'), burst_s: burst, rest_s: tougher(state, ctx) ? num(KICK, 'tougher_burstRest_s') : rest };
+  return { within_L: num(KICK, 'burstWithin_L'), burst_s: burst, rest_s: e !== undefined && tougher(e) ? num(KICK, 'tougher_burstRest_s') : rest };
 }
 
 /**
@@ -322,6 +324,10 @@ function gateStep(state: State, ctx: Ctx, e: Enemy, play: Play, eligible: boolea
 }
 
 export const plunderer: Hand = {
+  // O297 (Hand.walks): the flight from the rider and the way to a gate (l.488) are the body's walk between
+  // its cards; a boss's pause and sending take them (no boss's list names a Plunderer today).
+  walks: true,
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike (l.496, "feet anchor stays until Recovery"; the manager's BUILD-31, item 7 (f): no push in a pose
   // written planted). The Recovery takes the class's push.
@@ -332,6 +338,13 @@ export const plunderer: Hand = {
 
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
+  },
+
+  // The Back Kick of a body it lays no mark for (l.493): the cone behind it, as the strike lays it below.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell' || hazardBy(state, k.hz)) return [];
+    return [{ shape: coneOf(e), ticks: ctx.ticks(num(KICK, 'strike_s')) }];
   },
 
   think(state: State, ctx: Ctx, e: Enemy, host: Host) {
@@ -379,7 +392,7 @@ export const plunderer: Hand = {
       return 'busy';
     }
     const d = dist(e.pos, rider);
-    const burst = burstOf(state, ctx);
+    const burst = burstOf(state, ctx, e);
     const gait = gaitAt(play, tick, burst !== null && d <= burst.within_L, burst ? ctx.ticks(burst.burst_s) : 0, burst ? ctx.ticks(burst.rest_s) : 0);
     const len = host.stride(e, gait);
     // PICK (ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` on first visible entry", says nothing
@@ -440,8 +453,18 @@ export const plunderer: Hand = {
     return 'busy';
   },
 
-  hold(): void {
-    // One hazard, the module's to shift (ai.hz); the escape's clock is the level's and runs on.
+  hold(state: State, _ctx: Ctx, e: Enemy): void {
+    // One hazard, the module's to shift (ai.hz). The burst and the rest after it are clocks of the body
+    // (BALANCE-build.md l.94, LR80, "its body and all its clocks stop ... At the thaw the body, clocks and
+    // marks resume from the same point"): what is left of each at the freeze is left at the thaw. One that
+    // is over is not moved, so a freeze gives no step of a Sprint and takes none of a rest.
+    // The escape's clock (seenAt, l.488) is a clock of the body too and stands with it (the lead's ruling of
+    // Dec 5, 2026, 4:49 AM MT; LEAD-RULINGS.md l.106, LR80, "stops the body and all its clocks").
+    const play = playOf(e);
+    const tick = state.clock.tick;
+    if (tick < play.burstUntil) play.burstUntil += 1;
+    if (tick < play.restUntil) play.restUntil += 1;
+    if (play.seenAt >= 0) play.seenAt += 1;
   },
 
   leave(state: State, _ctx: Ctx, e: Enemy): void {

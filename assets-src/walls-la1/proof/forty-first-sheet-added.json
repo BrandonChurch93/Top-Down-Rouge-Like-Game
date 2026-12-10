@@ -1,0 +1,928 @@
+{
+ "made": "python3 assets-src/walls-la1/proof41b.py",
+ "tree": "8a914cff721dabfe57de351bc12617d3f7efb67f",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "windows": {
+  "wide": {
+   "level": "LA1.3",
+   "the_fight_ended_at_tick": 14734,
+   "the_bands_fade_ticks": 48,
+   "stills_after_the_death": 27,
+   "banners_seen_at_the_deaths_tick": 9,
+   "of_them_whole_in_the_window": 6,
+   "of_those_covered_at_the_next_still": 1,
+   "read": 5,
+   "the_lowest_blue_px_farthest_below_where_it_hung_L": 0.09464967487833231,
+   "the_last_still_a_banner_read_is_seen_at": 16,
+   "the_banners_whole_in_the_window": [
+    {
+     "lower_half": false,
+     "from_x_L": -4.782218387776874,
+     "to_x_L": -3.9812116707759473,
+     "top_L": -5.315886027113827,
+     "foot_L": -4.683121896449549,
+     "px": 1303,
+     "strength": 72.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 1303,
+       "top_L": -5.315886027113827,
+       "foot_L": -4.683121896449549,
+       "strength": 72.0,
+       "px_per_L": 64.91815476190476,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "2": {
+       "px": 1311,
+       "top_L": -5.326419964437135,
+       "foot_L": -4.695029273118415,
+       "strength": 72.0,
+       "px_per_L": 64.9360222818103,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "4": {
+       "px": 1310,
+       "top_L": -5.323441138314502,
+       "foot_L": -4.692561329933904,
+       "strength": 72.0,
+       "px_per_L": 64.98860710924116,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "6": {
+       "px": 1306,
+       "top_L": -5.314322173519569,
+       "foot_L": -4.699641685352319,
+       "strength": 72.0,
+       "px_per_L": 65.0744586334035,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "8": {
+       "px": 1322,
+       "top_L": -5.299907039381141,
+       "foot_L": -4.670997592818161,
+       "strength": 72.0,
+       "px_per_L": 65.19221522918271,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "10": {
+       "px": 1318,
+       "top_L": -5.219832255385017,
+       "foot_L": -4.6229597743398205,
+       "strength": 72.0,
+       "px_per_L": 65.34058988899308,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "12": {
+       "px": 1069,
+       "top_L": -5.044923987349359,
+       "foot_L": -4.617562842915527,
+       "strength": 72.0,
+       "px_per_L": 65.51835693227186,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 73.0
+      },
+      "14": {
+       "px": 538,
+       "top_L": -4.822608972982607,
+       "foot_L": -4.609598084133023,
+       "strength": 67.0,
+       "px_per_L": 65.72433961291993,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 10,
+     "last_seen_at": 14
+    },
+    {
+     "lower_half": false,
+     "from_x_L": -2.9669515837172473,
+     "to_x_L": -2.181081921541105,
+     "top_L": -6.413538717796194,
+     "foot_L": -5.795878276893934,
+     "px": 1052,
+     "strength": 71.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 1052,
+       "top_L": -6.413538717796194,
+       "foot_L": -5.795878276893934,
+       "strength": 71.0,
+       "px_per_L": 64.91815476190476,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "2": {
+       "px": 1046,
+       "top_L": -6.41980384452565,
+       "foot_L": -5.78841315320693,
+       "strength": 71.0,
+       "px_per_L": 64.9360222818103,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "4": {
+       "px": 1049,
+       "top_L": -6.415940318680902,
+       "foot_L": -5.785060510300305,
+       "strength": 71.0,
+       "px_per_L": 64.98860710924116,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "6": {
+       "px": 1057,
+       "top_L": -6.359279003403895,
+       "foot_L": -5.713864490828282,
+       "strength": 71.0,
+       "px_per_L": 65.0744586334035,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "8": {
+       "px": 1004,
+       "top_L": -6.220262327034283,
+       "foot_L": -5.714066918825055,
+       "strength": 71.5,
+       "px_per_L": 65.19221522918271,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "10": {
+       "px": 710,
+       "top_L": -6.015662230111946,
+       "foot_L": -5.709573778293897,
+       "strength": 69.0,
+       "px_per_L": 65.34058988899308,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "12": {
+       "px": 115,
+       "top_L": -5.747017296062084,
+       "foot_L": -5.701228602015601,
+       "strength": 57.0,
+       "px_per_L": 65.51835693227186,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 59.5
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 8,
+     "last_seen_at": 12
+    },
+    {
+     "lower_half": false,
+     "from_x_L": 3.9826435732525036,
+     "to_x_L": 4.783650290253431,
+     "top_L": -5.319500137565469,
+     "foot_L": -4.702240077416441,
+     "px": 991,
+     "strength": 69.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 991,
+       "top_L": -5.319500137565469,
+       "foot_L": -4.702240077416441,
+       "strength": 69.0,
+       "px_per_L": 64.91815476190476,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "2": {
+       "px": 1004,
+       "top_L": -5.326419964437135,
+       "foot_L": -4.695029273118415,
+       "strength": 69.0,
+       "px_per_L": 64.9360222818103,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "4": {
+       "px": 991,
+       "top_L": -5.323441138314502,
+       "foot_L": -4.692561329933904,
+       "strength": 69.0,
+       "px_per_L": 64.98860710924116,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "6": {
+       "px": 1008,
+       "top_L": -5.314322173519569,
+       "foot_L": -4.699641685352319,
+       "strength": 70.0,
+       "px_per_L": 65.0744586334035,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "8": {
+       "px": 1013,
+       "top_L": -5.31524629417536,
+       "foot_L": -4.686336847612379,
+       "strength": 70.0,
+       "px_per_L": 65.19221522918271,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "10": {
+       "px": 1006,
+       "top_L": -5.265745523157725,
+       "foot_L": -4.6229597743398205,
+       "strength": 70.0,
+       "px_per_L": 65.34058988899308,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "12": {
+       "px": 943,
+       "top_L": -5.12123847742683,
+       "foot_L": -4.617562842915527,
+       "strength": 70.0,
+       "px_per_L": 65.51835693227186,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "14": {
+       "px": 536,
+       "top_L": -4.9291144174073995,
+       "foot_L": -4.609598084133023,
+       "strength": 68.0,
+       "px_per_L": 65.72433961291993,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "16": {
+       "px": 85,
+       "top_L": -4.660507356673602,
+       "foot_L": -4.615023452373249,
+       "strength": 64.0,
+       "px_per_L": 65.95739847198529,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 62.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 12,
+     "last_seen_at": 16
+    },
+    {
+     "lower_half": true,
+     "from_x_L": -5.1616350266070485,
+     "to_x_L": -4.34522433427918,
+     "top_L": 4.435664481409005,
+     "foot_L": 5.052891176495264,
+     "px": 992,
+     "strength": 70.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 992,
+       "top_L": 4.435664481409005,
+       "foot_L": 5.052891176495264,
+       "strength": 70.0,
+       "px_per_L": 64.91815476190476,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "2": {
+       "px": 989,
+       "top_L": 4.4216363186055405,
+       "foot_L": 5.022227464006273,
+       "strength": 70.0,
+       "px_per_L": 64.9360222818103,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "4": {
+       "px": 1001,
+       "top_L": 4.43211492298547,
+       "foot_L": 5.047607418966541,
+       "strength": 70.0,
+       "px_per_L": 64.98860710924116,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "6": {
+       "px": 1003,
+       "top_L": 4.428363563931349,
+       "foot_L": 5.05841106430278,
+       "strength": 69.0,
+       "px_per_L": 65.0744586334035,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "8": {
+       "px": 1005,
+       "top_L": 4.471198264536384,
+       "foot_L": 5.100107711099365,
+       "strength": 69.0,
+       "px_per_L": 65.19221522918271,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "10": {
+       "px": 969,
+       "top_L": 4.590302625383473,
+       "foot_L": 5.12595741606506,
+       "strength": 70.0,
+       "px_per_L": 65.34058988899308,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "12": {
+       "px": 617,
+       "top_L": 4.78438233462878,
+       "foot_L": 5.135428988985142,
+       "strength": 68.0,
+       "px_per_L": 65.51835693227186,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "14": {
+       "px": 218,
+       "top_L": 5.036752168055282,
+       "foot_L": 5.128042548990818,
+       "strength": 62.0,
+       "px_per_L": 65.72433961291993,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 64.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 10,
+     "last_seen_at": 14
+    },
+    {
+     "lower_half": true,
+     "from_x_L": 4.358088455567972,
+     "to_x_L": 5.1590951725689,
+     "top_L": 4.430482213007199,
+     "foot_L": 5.063246343671476,
+     "px": 1309,
+     "strength": 72.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 1309,
+       "top_L": 4.430482213007199,
+       "foot_L": 5.063246343671476,
+       "strength": 72.0,
+       "px_per_L": 64.91815476190476,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "2": {
+       "px": 1306,
+       "top_L": 4.4216363186055405,
+       "foot_L": 5.068426782883253,
+       "strength": 73.0,
+       "px_per_L": 64.9360222818103,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "4": {
+       "px": 1312,
+       "top_L": 4.43211492298547,
+       "foot_L": 5.047607418966541,
+       "strength": 72.0,
+       "px_per_L": 64.98860710924116,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "6": {
+       "px": 1331,
+       "top_L": 4.428363563931349,
+       "foot_L": 5.05841106430278,
+       "strength": 72.0,
+       "px_per_L": 65.0744586334035,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "8": {
+       "px": 1323,
+       "top_L": 4.455859009742165,
+       "foot_L": 5.084768456305145,
+       "strength": 72.0,
+       "px_per_L": 65.19221522918271,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "10": {
+       "px": 1299,
+       "top_L": 4.559693780201669,
+       "foot_L": 5.12595741606506,
+       "strength": 73.0,
+       "px_per_L": 65.34058988899308,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "12": {
+       "px": 982,
+       "top_L": 4.753856538597792,
+       "foot_L": 5.135428988985142,
+       "strength": 72.5,
+       "px_per_L": 65.51835693227186,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "14": {
+       "px": 349,
+       "top_L": 4.991106977587513,
+       "foot_L": 5.128042548990818,
+       "strength": 63.0,
+       "px_per_L": 65.72433961291993,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 64.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 10,
+     "last_seen_at": 14
+    }
+   ],
+   "the_ring": {
+    "x": 0,
+    "y": 0,
+    "r": 6
+   }
+  },
+  "phoneUpright": {
+   "level": "LA1.3",
+   "the_fight_ended_at_tick": 14850,
+   "the_bands_fade_ticks": 48,
+   "stills_after_the_death": 27,
+   "banners_seen_at_the_deaths_tick": 8,
+   "of_them_whole_in_the_window": 8,
+   "of_those_covered_at_the_next_still": 3,
+   "read": 5,
+   "the_lowest_blue_px_farthest_below_where_it_hung_L": 0.09332063542214009,
+   "the_last_still_a_banner_read_is_seen_at": 16,
+   "the_banners_whole_in_the_window": [
+    {
+     "lower_half": false,
+     "from_x_L": -4.790444110364141,
+     "to_x_L": -3.9816652700389317,
+     "top_L": -5.323289022289096,
+     "foot_L": -4.690782493316817,
+     "px": 2878,
+     "strength": 72.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 2878,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.690782493316817,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "2": {
+       "px": 2893,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.680413533825469,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "4": {
+       "px": 2908,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.680413533825469,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "6": {
+       "px": 2887,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.680413533825469,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "8": {
+       "px": 2880,
+       "top_L": -5.3025511033063975,
+       "foot_L": -4.670044574334119,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "10": {
+       "px": 2888,
+       "top_L": -5.209230467884259,
+       "foot_L": -4.607830817386027,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "12": {
+       "px": 2342,
+       "top_L": -5.053696075514026,
+       "foot_L": -4.607830817386027,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 73.0
+      },
+      "14": {
+       "px": 1167,
+       "top_L": -4.825578966704352,
+       "foot_L": -4.607830817386027,
+       "strength": 67.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 10,
+     "last_seen_at": 14
+    },
+    {
+     "lower_half": false,
+     "from_x_L": -2.9758761993780953,
+     "to_x_L": -2.1670973590528866,
+     "top_L": -6.422398728372071,
+     "foot_L": -5.779523239908444,
+     "px": 2327,
+     "strength": 71.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 2327,
+       "top_L": -6.422398728372071,
+       "foot_L": -5.779523239908444,
+       "strength": 71.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "2": {
+       "px": 2312,
+       "top_L": -6.422398728372071,
+       "foot_L": -5.779523239908444,
+       "strength": 71.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "4": {
+       "px": 2311,
+       "top_L": -6.422398728372071,
+       "foot_L": -5.769154280417096,
+       "strength": 71.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "6": {
+       "px": 2310,
+       "top_L": -6.360184971423978,
+       "foot_L": -5.727678442451699,
+       "strength": 71.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "8": {
+       "px": 2214,
+       "top_L": -6.225388498036445,
+       "foot_L": -5.706940523469003,
+       "strength": 71.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 71.0
+      },
+      "10": {
+       "px": 1539,
+       "top_L": -6.028378267700816,
+       "foot_L": -5.706940523469003,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "12": {
+       "px": 219,
+       "top_L": -5.758785320925746,
+       "foot_L": -5.706940523469003,
+       "strength": 59.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 59.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 8,
+     "last_seen_at": 12
+    },
+    {
+     "lower_half": false,
+     "from_x_L": 2.1671277083309235,
+     "to_x_L": 2.934430710690737,
+     "top_L": -6.412029768880723,
+     "foot_L": -5.779523239908444,
+     "px": 2129,
+     "strength": 68.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 2129,
+       "top_L": -6.412029768880723,
+       "foot_L": -5.779523239908444,
+       "strength": 68.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "2": {
+       "px": 2128,
+       "top_L": -6.412029768880723,
+       "foot_L": -5.789892199399793,
+       "strength": 68.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "4": {
+       "px": 2148,
+       "top_L": -6.412029768880723,
+       "foot_L": -5.789892199399793,
+       "strength": 68.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "6": {
+       "px": 2128,
+       "top_L": -6.34981601193263,
+       "foot_L": -5.727678442451699,
+       "strength": 68.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "8": {
+       "px": 2084,
+       "top_L": -6.225388498036445,
+       "foot_L": -5.686202604486304,
+       "strength": 68.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 68.0
+      },
+      "10": {
+       "px": 1568,
+       "top_L": -6.028378267700816,
+       "foot_L": -5.686202604486304,
+       "strength": 66.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 67.0
+      },
+      "12": {
+       "px": 80,
+       "top_L": -5.748416361434398,
+       "foot_L": -5.686202604486304,
+       "strength": 49.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 52.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 8,
+     "last_seen_at": 12
+    },
+    {
+     "lower_half": false,
+     "from_x_L": 3.9816956193169686,
+     "to_x_L": 4.790474459642176,
+     "top_L": -5.323289022289096,
+     "foot_L": -4.690782493316817,
+     "px": 2204,
+     "strength": 70.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 2204,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.690782493316817,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "2": {
+       "px": 2205,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.690782493316817,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "4": {
+       "px": 2209,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.680413533825469,
+       "strength": 69.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "6": {
+       "px": 2201,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.690782493316817,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "8": {
+       "px": 2205,
+       "top_L": -5.323289022289096,
+       "foot_L": -4.690782493316817,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "10": {
+       "px": 2200,
+       "top_L": -5.2610752653410024,
+       "foot_L": -4.628568736368724,
+       "strength": 69.5,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "12": {
+       "px": 2063,
+       "top_L": -5.126278791953467,
+       "foot_L": -4.607830817386027,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 70.0
+      },
+      "14": {
+       "px": 1145,
+       "top_L": -4.929268561617841,
+       "foot_L": -4.607830817386027,
+       "strength": 69.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 69.0
+      },
+      "16": {
+       "px": 215,
+       "top_L": -4.6596756148427705,
+       "foot_L": -4.607830817386027,
+       "strength": 63.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 60.5
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 12,
+     "last_seen_at": 16
+    },
+    {
+     "lower_half": true,
+     "from_x_L": 4.354978161005526,
+     "to_x_L": 5.163757001330734,
+     "top_L": 4.423532899578802,
+     "foot_L": 5.06640838804243,
+     "px": 2901,
+     "strength": 72.0,
+     "whole_in_the_window": true,
+     "stills": {
+      "0": {
+       "px": 2901,
+       "top_L": 4.423532899578802,
+       "foot_L": 5.06640838804243,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "2": {
+       "px": 2819,
+       "top_L": 4.4339018590701516,
+       "foot_L": 5.004194631094338,
+       "strength": 72.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "4": {
+       "px": 2810,
+       "top_L": 4.423532899578802,
+       "foot_L": 5.004194631094338,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "6": {
+       "px": 2817,
+       "top_L": 4.4339018590701516,
+       "foot_L": 5.004194631094338,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "8": {
+       "px": 2746,
+       "top_L": 4.465008737544198,
+       "foot_L": 5.045670469059733,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "10": {
+       "px": 2303,
+       "top_L": 4.579067291949035,
+       "foot_L": 5.087146307025128,
+       "strength": 73.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 73.0
+      },
+      "12": {
+       "px": 1391,
+       "top_L": 4.744970643810617,
+       "foot_L": 5.087146307025128,
+       "strength": 70.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 72.0
+      },
+      "14": {
+       "px": 135,
+       "top_L": 4.9938256716029885,
+       "foot_L": 5.087146307025128,
+       "strength": 57.0,
+       "px_per_L": 96.44169222903548,
+       "cut_by_the_window": false,
+       "the_same_part_at_the_deaths_tick": 63.0
+      }
+     },
+     "covered_at_the_next_still": false,
+     "first_seen_lower_at": 10,
+     "last_seen_at": 14
+    }
+   ],
+   "the_ring": {
+    "x": 0,
+    "y": 0,
+    "r": 6
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The ring's banners fall with their stakes as the game lays them, main c2535c66 - forty-first sheet, added page 3 - 2210x2255.jpg",
+   "bytes": 1428207,
+   "quality": 92,
+   "size": [
+    2210,
+    2255
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's banners fall with their stakes as the game lays them, main c2535c66 - forty-first sheet, added page 4 - 2403x2087.jpg",
+   "bytes": 1327710,
+   "quality": 92,
+   "size": [
+    2403,
+    2087
+   ]
+  }
+ ],
+ "fault": "(1) VISIBLE EDGE: a banner coming down ends at a straight level cut where it hung to, above the ground (the 300 percent panel): it reads as sinking behind a sill no one sees, not as cloth falling. (2) EMPTY OR UNFINISHED: nothing of a banner lies after; among the fallen stakes no cloth and no bar is on the ground. (3) MOTION THAT FLOATS: the banner comes down upright and stiff with its bar level, no tilt and no sway (a still cannot judge the motion: a clip must). (4) ONE THING READS AS ANOTHER: at its last still a banner is its bar alone, a dark level line in the air (end+12, end+16). (5) NOT THE WALL'S: the game's red lane lies over a part of the ring from the tick after the death and the banners under it are not read (the lead's Phase 3 look row). (6) NO STILL OF WAS stands on these pages: WAS is the forty-first sheet's pages 1 and 2. (7) Two windows of four; one death, one level; the boss a stand-in. ",
+ "seen": "At the death's tick the banners hang whole among the stakes. From about end+8 each comes down with its bar, at its whole colour, one after another (not all at one tick), while the stakes about it break and lie; by end+16 the last is a sliver and after it none is seen, long before the band is gone (the fade is 48 ticks). The fallen stakes and the band stay and fade as on the forty-first sheet. No banner is see-through at any still. "
+}

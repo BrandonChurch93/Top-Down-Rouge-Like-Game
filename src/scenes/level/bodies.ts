@@ -3,9 +3,10 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { pickNumber, planTable, settingNumber } from '../../data/index';
+import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
-import type { Enemy, State } from '../../sim/contract/index';
+import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
+import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -70,6 +71,16 @@ export function paintedHealthBarLiftOver(topL: number, r: number): number {
   return topL + tall + (tall * RATIO.hpBackTall) / 2;
 }
 
+/**
+ * How wide the dark back of a painted body's health mark stands past its fill, over it and under it, in L:
+ * half the back's height less half the fill's. The nearest a body is let be drawn to its mark's lower edge
+ * before the mark is lifted over it (model.ts, the health marks).
+ */
+export function paintedHealthBarRim(r: number): number {
+  const tall = r * RATIO.hpTall;
+  return (tall * RATIO.hpBackTall - tall) / 2;
+}
+
 /** From the middle of a painted body's health mark to its top, dark back and all (in L). */
 export function paintedHealthBarHalf(r: number): number {
   return (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
@@ -81,34 +92,63 @@ export function paintedHealthBarTop(r: number): number {
 }
 
 /**
- * How far sideways a body's direction must lean before it turns to that side, as a share of the direction's
- * length.
- * PICK (game-plan/BALANCE-feel.md l.519 gives `facing_flip_deadzone` for the knight's mount; the plan has no
- * line for an enemy's turn, and src/sim/contract/types.ts l.541 to l.545 give an enemy a way it faces and no
- * side): an enemy turns by the mount's dead zone, over the way its owner tells as over the way it moves. A
- * body that comes straight down the screen at the knight then keeps the side it had, where it flipped on
- * every tick its sideways part crossed zero.
+ * How far sideways an ENEMY's direction must lean before it turns to that side, as a share of the direction's
+ * length: the plan's `enemy_mirror_deadzone_share` (game-plan/ENEMIES-behaviours.md l.618: "of horizontal
+ * travel relative to total travel; inside it retain last clear side"). The lead's order of Dec 4, 2026,
+ * 10:49 PM MT, point 2: "THE PLAN'S LINE RULES and my ruling of Dec 3 falls ... for an ENEMY facingDeadShare
+ * reads enemy_mirror_deadzone_share (the mount keeps facing_flip_deadzone)". The mount's own dead zone is
+ * the rules' to read (src/sim/rider); the scene reads it nowhere. A body that comes straight down the
+ * screen at the knight keeps the side it had, where it would flip on every tick its sideways part crossed
+ * zero ("Flip once, not on every vertical step").
  */
 export function facingDeadShare(): number {
-  return settingNumber('facing_flip_deadzone');
+  return settingNumber('enemy_mirror_deadzone_share');
 }
 
 /**
- * The seconds from one turn of an ENEMY's body to its next, at the least: the data's pick
- * `enemy_turn_hold_s`, read by its name (pipeline/picks.where.tsv; the lead's order of Dec 3, 2026, 11:39 PM
- * MT: a pick may be a number the plan lends, here the plan's own value of `facing_flip_s`,
- * game-plan/BALANCE-feel.md l.520, as it stands before the row of the overrides).
- * PICK, RULED by the lead on Dec 3, 2026, 11:20 PM MT, point 1 ("AN ENEMY'S TURN STAYS AS IT IS TODAY. Its
- * hold between two turns keeps today's 0.10 s by a name of the scene's own"): until that day the hold read
- * the mount's `facing_flip_s`, the scene's pick for a thing the plan has no line for. The manager's BUILD-38
- * took that setting to no time for the RIDER ("A turn narrows the rider by nothing"; the plan narrows no
- * other body: ENEMIES-bosses.md l.220, ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv;
- * the enemies keep the plan's value, so that no enemy's picture changes. The scene types no number for it:
- * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold the read to the plan's line.
- * To undo: another name of the data.
+ * The seconds from one turn of an ENEMY's body to its next, at the least: the plan's `enemy_mirror_hold_s`
+ * (game-plan/ENEMIES-behaviours.md l.618: "with `enemy_mirror_hold_s` 0.12 s to prevent jitter"), by the
+ * same order. Until that day the hold read the data's pick `enemy_turn_hold_s` (the lead's ruling of Dec 3,
+ * 2026, 11:20 PM MT, which stood on the plan having no line for an enemy's turn; it has this one). The
+ * RIDER's flip is another setting (riderFlipS below) and is read by no enemy.
  */
 export function enemyTurnHoldS(): number {
-  return pickNumber('enemy_turn_hold_s');
+  return settingNumber('enemy_mirror_hold_s');
+}
+
+/** The act of a body in its wind-up (src/sim/contract/types.ts, EnemyAct.state). */
+const WIND_UP: EnemyAct['state'] = 'tell';
+
+/**
+ * The states of a body's act in which its side is locked (game-plan/ENEMIES-behaviours.md l.618: "Lock
+ * mirror choice during wind-up and strike, then allow it in recovery or movement"): the wind-up and the
+ * strike, by the contract's own words (EnemyAct.state). A body with no act moves.
+ * PICK (the line says the lock and not the step it falls on; the lead's word of Dec 4, 2026, 11:03 PM MT,
+ * point 2: YES): the wind-up's FIRST step, the first tick the scene sees the body in that wind-up, is the
+ * last step the ordinary rule runs (the dead zone and the hold), where the aim takes no side (aimSide
+ * below, which stands over it on that step); from the next tick to the strike's last the side stands. A turn the hold forbids on that first step is not made later in the wind-up. A strike
+ * the scene saw no wind-up of is locked from its first tick. To undo: BodyMoments.tick, the lines that read
+ * this list.
+ */
+export const TURN_LOCKED_STATES: readonly EnemyAct['state'][] = [WIND_UP, 'strike'];
+
+/**
+ * The side an act's aim leans to (EnemyAct.dir), -1 or 1, or 0 where it leans less than `deadShare` of its
+ * length to either side, or has no length. The lead's ruling of Dec 5, 2026, 3:24 AM MT, on the scene's
+ * measure of the wind-ups begun against their aim (18 on the nine stored rides): "On a wind-up's first step
+ * the side is taken from the aim where it leans past the dead share, the hold not waited for, and locked
+ * from there through wind-up and strike; NO lock through the recovery, as the plan's l.618 says"
+ * (game-plan/ENEMIES-behaviours.md l.618). An aim that leans to no side leaves that first step to the
+ * ordinary rule, as the ruling of Dec 4, 11:03 PM MT gave it.
+ * A body whose owner tells its way (Enemy.facing) is turned by its aim on that step as every other is: the
+ * ruling names no exception, and MEASURED on the stored ride judged/la1-1-none-seed-20261202-ipad the three
+ * wind-ups begun against their aim were all of told bodies whose told way WAS the aim (Gargoyle Hounds, the
+ * card "Cut-in, Pack Flanker"), kept from their turn by the hold alone.
+ */
+export function aimSide(act: EnemyAct, deadShare: number): -1 | 0 | 1 {
+  const length = Math.hypot(act.dir.x, act.dir.y);
+  if (length <= 0 || Math.abs(act.dir.x) < deadShare * length) return 0;
+  return act.dir.x < 0 ? -1 : 1;
 }
 
 /**
@@ -155,23 +195,39 @@ export function deadBodyListedS(): number {
 export const FIGHT_FORMS: readonly Enemy['form'][] = ['giant', 'boss'];
 
 /**
- * The seconds a dead body of a fight stays on the scene's list (kit/REQUESTS.md R20; the lead's mail of
+ * The ticks a dead body of a fight stays on the scene's list (kit/REQUESTS.md R20; the lead's mail of
  * Dec 3, 2026, 3:45 AM MT): a dead giant or boss stays for its hitstop and its fall
- * (game-plan/ENEMIES-bosses.md l.223, l.231), where the regular's time cut its death short.
- * PICK (the data names no hitstop and no fall of a boss's death yet: R21 asks the names boss_death_hitstop_s,
- * boss_death_key_s and boss_death_fall_s of the data, and the item's form tells no lord from a boss): a dead
- * body of a fight is listed for the lord's death, `lord_death_s` (game-plan/ENEMIES-lords.md l.892), the
- * longest death the plan gives such a body, over a boss's hitstop and fall of l.223. A painter draws nothing
- * once its own death is spent (src/contracts/world.ts, WorldItem.deadAt), so the longer listing shows
- * nothing more. Never shorter than a regular's. To undo: the sum of R21's two names for a giant and a boss.
+ * (game-plan/ENEMIES-bosses.md l.223, "0.12 s of hitstop ... then the body falls and fades in 1.0 s"; l.231,
+ * "the four keys take 0.25 s each of the 1.0 s fall"), where the regular's time cut its death short. The
+ * data names the times (kit/REQUESTS.md R21: `boss_death_hitstop_s`, `boss_death_fall_s`, and the key's
+ * `boss_death_key_s`, which divides the fall and adds nothing to it), and the big bodies' painter counts its
+ * death by the same two, each in whole ticks (src/world/bodies/big/plan.ts): so are they summed here.
+ * Never shorter than a regular's.
+ * PICK (the item's form tells no lord from a boss: a lord's body has the form `boss`, and the contract gives
+ * the scene no other word for it at a death): a dead body of the form `boss` is listed for the lord's death,
+ * `lord_death_s` (game-plan/ENEMIES-lords.md l.892), where that is the longer. A painter draws nothing once
+ * its own death is spent (src/contracts/world.ts, WorldItem.deadAt), so the longer listing of a boss that
+ * is no lord shows nothing more. To undo: the two names alone for every form.
  */
-export function deadFightBodyListedS(): number {
-  return Math.max(settingNumber('lord_death_s'), deadBodyListedS());
+export function deadFightBodyListedTicks(form: Enemy['form']): number {
+  const own = Math.max(ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')), ticksOf(deadBodyListedS()));
+  return form === 'boss' ? Math.max(own, ticksOf(settingNumber('lord_death_s'))) : own;
+}
+
+/**
+ * THE WHOLE FLINCH OF A BOSS AND OF A LORD, IN TICKS (the lead's order sc42 of Dec 9, 2026, 12:24 PM MT):
+ * `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228).
+ * PICK (game-plan/ENEMIES-lords.md l.40 names no time of a lord's flinch, and the item's form tells no lord
+ * from a boss): the same length for a lord, as the lords' painter picked (src/world/bodies/lord.ts l.126 to
+ * l.127). To undo: another setting's name here, read by the fight's role.
+ */
+export function flinchTicks(): number {
+  return ticksOf(settingNumber('boss_flinch_s'));
 }
 
 /** The ticks a dead body of the form `form` stays on the scene's list. */
 export function deadBodyListedTicks(form: Enemy['form']): number {
-  return ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+  return FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
 }
 
 /**
@@ -200,12 +256,102 @@ interface Memo {
   /** 0: not looked at yet (a body hit on the tick it was made). */
   facing: -1 | 0 | 1;
   turnedAt: number;
+  /** The first tick (EnemyAct.since) of the wind-up whose first step was looked at; undefined outside a wind-up and a strike. */
+  windSince: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began the flinch in course, or the last one that ran out (hit, below). */
+  flinchAt: number | undefined;
   since: number | undefined;
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it carries the word of a body that came in its tougher form (src/sim/contract/types.ts,
+   * Enemy.tougher, read bare: `=== true`), as it stood at the tick it was last seen alive. The rules write
+   * the word at the spawn alone, so it is the same at every tick the body lived.
+   */
+  tougher: boolean;
+  /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
+  frozen: boolean;
+  /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
+  frozenSince: number | undefined;
+  /** The first tick of the hold that stands (the rules' Enemy.stunUntil past the tick: a stun, a Freeze), as the scene saw it; undefined while nothing holds it. */
+  heldSince: number | undefined;
+  /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
+  air: boolean;
+  /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
+  open: boolean;
+  /**
+   * Where its owner said it is at the tick it was last seen alive (Enemy.pose; undefined on the ground, the
+   * word 'ground' and no word being one), and the first tick the scene saw it with that word.
+   */
+  pose: EnemyPose | undefined;
+  poseSince: number;
+  /** The card of its act at the tick it was last seen alive ('' with no act), and the act's aim as an item says it (0 with none). */
+  card: string;
+  aim: number;
+  /**
+   * On a part alone (PART_FORM): how its maker said it stands at the tick it was last seen alive (Enemy.stand,
+   * a copy; undefined with no word), and the body that holds it (Enemy.parent, and the fight's body where it
+   * names none; undefined where neither is known).
+   */
+  stand: PartStand | undefined;
+  holder: number | undefined;
 }
+
+/** The form of a boss (src/sim/contract/types.ts, EnemyForm): the bodies whose items say where they are (poseWord). */
+export const BOSS_FORM: EnemyForm = 'boss';
+
+/** The pose of a body on the ground, where its owner writes the word (EnemyPose: "'ground' as every body is today"). */
+export const POSE_GROUND: EnemyPose = 'ground';
+
+/**
+ * Where a body is, as an item says it (the lead's row of Dec 5, 2026, 6:57 PM MT: "the body's own word: air,
+ * out, or nothing for the ground"): the owner's word, and undefined for 'ground' and for no word.
+ */
+export function poseWord(pose: EnemyPose | undefined): EnemyPose | undefined {
+  return pose === POSE_GROUND ? undefined : pose;
+}
+
+/**
+ * The form of a boss's part that is a target (src/sim/contract/types.ts, EnemyForm: "a boss's part that is a
+ * target and is neither the boss nor a helper ... drawn by its `body`"): the Warlord's standing standard.
+ */
+export const PART_FORM: EnemyForm = 'part';
+
+/** The pose of a body aloft (src/sim/contract/types.ts, EnemyPose: "a Flier, a boss aloft"; its owner writes it each tick). */
+export const POSE_ALOFT: EnemyPose = 'air';
+
+/**
+ * The word a dead body's item says as its `state` where it died aloft (DeadBody.air; the lead's row of Dec 5,
+ * 2026, 6:00 PM MT, on the bodies' builder's ask: "a dead enemy's item says whether the body died aloft ...
+ * the word aloft"), so that a painter lets it fall from its flight; with no word it died on the ground.
+ * PICK (src/contracts/world.ts, WorldItem.state: "absent ... on a dead body", and the contract has no word
+ * of its own for it): the item's `state`, which a dead body does not use, and no tick with it. A need of
+ * one doc line of the world's contract (asked of the contract's builder). To undo: model.ts, layDead.
+ */
+export const DEAD_ALOFT = 'aloft';
+
+/**
+ * The word of a stand open: the fight's pose, and so the `state` of its living body's item, while the body
+ * stands open to the knight (src/sim/boss/index.ts, showFight: the phase 'opening'; a role's bag says the same
+ * word; src/contracts/world.ts, WorldItem.state lists it). A fight is open under other words too (an open
+ * recovery, a wall stun, a signature's earned opening under its own word): those are not this word.
+ */
+export const STATE_OPENING = 'opening';
+
+/**
+ * The word of state the living item of the fight's own body says (model.ts, the living bodies: "the fight's
+ * pose for a body of the fight, else its own act"): the fight's pose where it says one, else the state of the
+ * body's own act, else none. For the body `fight.enemyId` alone; read here for the memory of its death.
+ */
+export function saidState(e: Enemy, fight: NonNullable<State['boss']>): string | undefined {
+  if (fight.pose !== undefined && fight.pose !== '') return fight.pose;
+  return e.act !== undefined ? e.act.state : undefined;
+}
+
+/** The pose of a body under the ground (src/sim/contract/types.ts, EnemyPose: "'under' the ground (a Burrower)"). */
+export const POSE_UNDER: EnemyPose = 'under';
 
 /** A body that died, as the scene lists it for a painter. */
 export interface DeadBody {
@@ -218,31 +364,179 @@ export interface DeadBody {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /**
+   * Whether it lived in its tougher form (Enemy.tougher): the state's own body where the list still holds it
+   * on the tick of the death, else the word as the scene last saw it alive. A dead body keeps the picture
+   * it lived with (model.ts, pictureOf).
+   */
+  tougher: boolean;
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
+  /** The tick of the hit that began its last flinch, as its memo held it at the death (BodyMoments.hit). */
+  flinchAt: number | undefined;
+  /**
+   * Whether it died inside a Freeze (kit/REQUESTS.md R105): the rules showed it `frozen` at the last tick
+   * the scene saw it alive. A Freeze laid on the very tick of the death is not seen: the scene looks at a
+   * body once a tick, after the tick's events, and a body that died is no longer looked at.
+   */
+  frozen: boolean;
+  /**
+   * Whether it died aloft (src/sim/contract/types.ts, EnemyPose 'air', at the last tick the scene saw it
+   * alive): a flier is drawn over every solid (game-plan/GAME-PLAN-systems.md l.451, "fliers pass over"),
+   * and "A BODY DOES NOT CHANGE ITS SIDE OF A SOLID WHEN IT DIES" (BUILD-57, point 9 (e)).
+   */
+  air: boolean;
+  /**
+   * Whether it died in its opening (the lead's order of Dec 8, 2026, 3:31 AM MT: "the dead item of a giant, a
+   * boss and a lord carries the state the body was in at its last step alive (at the least whether it was in
+   * its opening), in the words the scene already has"; his yes of 3:34 AM MT: "the bit open of flags"): at
+   * the last tick the scene saw it alive its fight was open on it AND its living item's word of state was
+   * the opening's (STATE_OPENING). His order of 4:45 AM MT, on the giants' painter's measure: "the scene
+   * keeps the bit for the death ONLY where the living item's state on its last step alive was the word
+   * opening"; a fight is open in an open recovery and in a wall stun too, which a living body shows by their
+   * own keys, and a death in one of those "stays the death of before". The fight's own body alone (a giant,
+   * a boss, a lord): no other body's item says the bit. An opening that began on the very tick of the death
+   * is not seen, as a Freeze is not (`frozen`, above). The scene chooses no pose: what a painter draws of it
+   * is the painter's.
+   */
+  open: boolean;
+  /** On a part that died with its boss alone (partFell): how it stood at the last tick the scene saw it alive (Enemy.stand); undefined with no word. */
+  stand: PartStand | undefined;
 }
+
+/**
+ * A body that perished at its own live blast (src/sim/contract/types.ts, Departure.blast, T48; the mapper's
+ * row O1608; the lead's ruling of Dec 5, 2026, 8:29 AM MT), as the scene keeps it for a painter: "the scene
+ * keeps an item at `pos` for the strike and the recovery of a body that is no longer in the list".
+ */
+export interface BlastBody {
+  id: number;
+  /** The tick it left, the tick its card's strike ends and the tick its recovery ends (Departure.tick, blast). */
+  at: number;
+  strikeUntil: number;
+  recoverUntil: number;
+  x: number;
+  y: number;
+  radius: number;
+  body: string;
+  form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
+  facing: 1 | -1;
+  since: number | undefined;
+  hitAt: number | undefined;
+  /** The card it wound up and its aim, as its living item said them at the last tick it was seen alive. */
+  card: string;
+  aim: number;
+  air: boolean;
+}
+
+/** The words of a living body's act that a body kept at its blast says (EnemyAct.state). */
+/**
+ * How long a body the field's clearing took stays on the scene's list, in ticks of the rules: the plan's
+ * "each crumples and fades to grey ash in 0.4 s" (game-plan/ENEMIES-bosses.md l.67), read from the data
+ * (`field_clearing_ash_fade_s`, a number read from the plan's prose).
+ */
+export function ashListedTicks(): number {
+  return ticksOf(proseNumber('field_clearing_ash_fade_s'));
+}
+
+/**
+ * A body the field's clearing took at a boss's warning (src/sim/boss/index.ts, clearField; the lead's row of
+ * Dec 6, 2026, 2:14 PM MT), as the scene lists it for the ash's time: itself, where it left, as it stood.
+ */
+export interface AshBody {
+  id: number;
+  /** The tick of the clearing, and the tick it leaves the list. */
+  at: number;
+  until: number;
+  x: number;
+  y: number;
+  radius: number;
+  body: string;
+  form: Enemy['form'];
+  /** Whether it lived in its tougher form (Enemy.tougher), as the scene last saw it alive (DeadBody.tougher). */
+  tougher: boolean;
+  facing: 1 | -1;
+  since: number | undefined;
+  hitAt: number | undefined;
+  /** Whether it was aloft at the last tick the scene saw it alive: a flier is drawn over every solid (DeadBody.air). */
+  air: boolean;
+}
+
+export const BLAST_STRIKE: EnemyAct['state'] = 'strike';
+export const BLAST_RECOVER: EnemyAct['state'] = 'recover';
 
 export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
   private readonly hold = ticksOf(enemyTurnHoldS());
+  private readonly flinch = flinchTicks();
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
+  /** The bodies that perished at their own live blast and are still listed, the oldest first. */
+  readonly blasts: BlastBody[] = [];
+  /** The bodies the field's clearing took and that are still listed, the oldest first. */
+  readonly ashes: AshBody[] = [];
 
   reset(): void {
     this.memo.clear();
     this.dead.length = 0;
+    this.blasts.length = 0;
+    this.ashes.length = 0;
   }
 
-  /** A hit of the body that no guard halved, at `tick`. */
+  /**
+   * The body `id` perished at its own live blast at `tick`, at `x`, `y`: kept until `recoverUntil`. Called
+   * before this tick's look (tick, below), while the body's memo still stands. Nothing is kept of a body the
+   * scene never saw alive, and a record read a second time (it stays in the state for two ticks) keeps
+   * nothing more.
+   */
+  blasted(id: number, tick: number, x: number, y: number, strikeUntil: number, recoverUntil: number): BlastBody | null {
+    const m = this.memo.get(id);
+    if (!m || m.body === '' || m.facing === 0) return null;
+    for (const b of this.blasts) if (b.id === id) return null;
+    const kept: BlastBody = { id, at: tick, strikeUntil, recoverUntil, x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, card: m.card, aim: m.aim, air: m.air };
+    this.blasts.push(kept);
+    return kept;
+  }
+
+  /**
+   * The body `id` was taken by the field's clearing at `tick`, at `x`, `y`: kept for the ash's time. Called
+   * before this tick's look (tick, below), while the body's memo still stands. Nothing is kept of a body the
+   * scene never saw alive, and a record read a second time keeps nothing more.
+   */
+  cleared(id: number, tick: number, x: number, y: number): AshBody | null {
+    const m = this.memo.get(id);
+    if (!m || m.body === '' || m.facing === 0) return null;
+    for (const a of this.ashes) if (a.id === id) return null;
+    const kept: AshBody = { id, at: tick, until: tick + ashListedTicks(), x, y, radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, air: m.air };
+    this.ashes.push(kept);
+    return kept;
+  }
+
+  /** The radius of the body `id` at the last tick the scene saw it alive; undefined where it never did. */
+  radiusOf(id: number): number | undefined {
+    const m = this.memo.get(id);
+    return m && m.body !== '' ? m.radius : undefined;
+  }
+
+  /**
+   * A hit of the body that no guard halved, at `tick`. It is the body's last hit; and it begins a flinch
+   * where none is in course (the lead's ruling of Dec 9, 2026, 12:24 PM MT: "a hit inside a flinch in course
+   * does not begin it anew"): a flinch is in course on the `flinchTicks` ticks from the hit that began it,
+   * that hit's own tick the first of them. The clock runs by the hits alone, whatever the body does and
+   * whatever its painter shows of it.
+   */
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular' };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
+    if (m.flinchAt === undefined || tick - m.flinchAt >= this.flinch) m.flinchAt = tick;
   }
 
   /**
@@ -260,12 +554,74 @@ export class BodyMoments {
       radius: known ? known.radius : body!.radius,
       body: known ? known.body : body!.body,
       form,
+      // The word is written at the spawn alone: the state's own body says it where the list still holds it.
+      tougher: body ? body.tougher === true : known!.tougher,
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
+      flinchAt: m ? m.flinchAt : undefined,
+      frozen: m !== undefined && m.frozen,
+      air: m !== undefined && m.air,
+      open: m !== undefined && m.open,
+      stand: undefined,
     };
     this.dead.push(dead);
     return dead;
+  }
+
+  /**
+   * A BOSS'S PART DIES WITH ITS BOSS (T51; the lead's taking of Dec 5, 2026, 10:55 PM MT, "a boss's part says
+   * how it stands and dies with its boss", and its order of Dec 6, 12:48 AM MT: "keep the part listed with
+   * deadAt by the record of the frame on the step of the kill"). The boss's frame takes a part off with its
+   * boss and says no kill of it (src/sim/boss/index.ts, clearMade: the part removed, its record written with
+   * no credit); `departed` is the state's records (state.departed). A record of a part of the boss's is kept
+   * as a dead body, died on the record's tick at the record's place, where a record of the same tick says
+   * the body that held it was killed with the credit (a boss that got away, or one removed, leaves the part
+   * to fade as before). Called once a tick BEFORE this tick's look (tick, below), while the part's memo still
+   * stands; nothing is kept of a part the scene never saw alive, and a record read a second time (it stays
+   * in the state for two ticks) keeps nothing more.
+   * PICKS (game-plan/boss-cards/LA1-borderland-keep.md l.138, "the standard tilts and falls with it"; the
+   * order names the record, the step and `deadAt`, and no more):
+   *  - whose kill: the body the part's memo names as its holder (Enemy.parent; the fight's body where it
+   *    names none, as model.ts reads a part's boss), and, where the scene knows no holder, any body of a
+   *    fight's form (FIGHT_FORMS) killed with the credit on that tick. To undo: the one condition below.
+   *  - how long it is listed: as long as the dead body of the one that held it (deadBodyListedTicks of the
+   *    holder's form), so that its painter may play the part's death through the whole of its boss's; "A
+   *    painter draws nothing once its own death is spent" (src/contracts/world.ts, WorldItem.deadAt), so
+   *    the longer listing shows nothing a painter does not paint. To undo: the part's own form there.
+   *  - where in the order of the dead: a part that lay inside its holder's body circle is laid right
+   *    BEFORE him, as it was alive (the lead's ruling of Dec 5, 2026, 6:19 PM MT); any other after him, in
+   *    the order the records stand. To undo: push it last.
+   */
+  partsFell(departed: readonly Departure[]): void {
+    for (const d of departed) {
+      if (d.form !== PART_FORM || d.owner !== 'boss' || d.credit) continue;
+      const m = this.memo.get(d.enemyId);
+      if (!m || m.body === '' || m.facing === 0) continue;
+      let known = false;
+      for (const k of this.dead) if (k.id === d.enemyId) known = true;
+      if (known) continue;
+      let by: Departure | undefined;
+      for (const k of departed) {
+        if (k === d || k.tick !== d.tick || !k.credit) continue;
+        if (m.holder !== undefined ? k.enemyId === m.holder : FIGHT_FORMS.includes(k.form)) by = k;
+      }
+      if (!by) continue;
+      const dead: DeadBody = {
+        id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
+        radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
+        frozen: m.frozen, air: m.air, open: false, stand: m.stand,
+      };
+      let at = this.dead.length;
+      for (let k = 0; k < this.dead.length; k++) {
+        const boss = this.dead[k]!;
+        if (boss.id !== by.enemyId || boss.at !== d.tick) continue;
+        const dx = dead.x - boss.x;
+        const dy = dead.y - boss.y;
+        if (dx * dx + dy * dy < boss.radius * boss.radius) at = k;
+      }
+      this.dead.splice(at, 0, dead);
+    }
   }
 
   /** Once a tick, after the tick's events: every living body looked at, the others forgotten. */
@@ -276,19 +632,74 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, heldSince: undefined, air: false, open: false, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
       m.radius = e.radius;
       m.body = e.body;
       m.form = e.form;
+      m.tougher = e.tougher === true;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+      m.air = e.pose === POSE_ALOFT;
+      // Whether it stands open: the condition of its living item's bit (model.ts, FLAG.open) and the word of
+      // the opening as that item's `state` (saidState), kept for its death.
+      const fight = state.boss;
+      m.open = fight ? fight.open && fight.enemyId === e.id && saidState(e, fight) === STATE_OPENING : false;
+      // Where it is: a word that changed began on this tick (the ground's too).
+      const pose = poseWord(e.pose);
+      if (pose !== m.pose) {
+        m.pose = pose;
+        m.poseSince = now;
+      }
+      // A part's word of how it stands, copied (the state's object is its maker's to write), and its holder.
+      if (e.form === PART_FORM) {
+        const stand = e.stand;
+        if (stand === undefined) m.stand = undefined;
+        else {
+          // Each key the maker wrote and no other (`until`, and `fall`, the side a lying part fell to: T55).
+          const kept: PartStand = { how: stand.how, since: stand.since };
+          if (stand.until !== undefined) kept.until = stand.until;
+          if (stand.fall !== undefined) kept.fall = stand.fall;
+          m.stand = kept;
+        }
+        m.holder = e.parent ?? (state.boss ? state.boss.enemyId : undefined);
+        if (m.holder === e.id) m.holder = undefined;
+      }
+      m.card = e.act !== undefined ? e.act.card : '';
+      m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
+      // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
+      // laid anew after a thaw has its own first tick.
+      if (!m.frozen) m.frozenSince = undefined;
+      else if (m.frozenSince === undefined) m.frozenSince = now;
+      // The same of every hold of the rules, a stun's as a Freeze's (the health mark's eased lift, model.ts).
+      if (e.stunUntil <= now) m.heldSince = undefined;
+      else if (m.heldSince === undefined) m.heldSince = now;
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
         m.turnedAt = now - this.hold;
         continue;
+      }
+      // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES). On the wind-up's first
+      // step the side is the aim's where the aim leans past the dead share, the hold not waited for
+      // (aimSide); where it leans to no side that step is the last the rule below runs.
+      const act = e.act;
+      if (act !== undefined && TURN_LOCKED_STATES.includes(act.state)) {
+        const first = act.state === WIND_UP && m.windSince !== act.since;
+        if (act.state === WIND_UP) m.windSince = act.since;
+        if (!first) continue;
+        const aimed = aimSide(act, this.deadShare);
+        if (aimed !== 0) {
+          if (aimed !== m.facing) {
+            m.facing = aimed;
+            m.turnedAt = now;
+          }
+          continue;
+        }
+      } else {
+        m.windSince = undefined;
       }
       // The direction its owner tells (Enemy.facing); not told, the direction it moves in; standing, the
       // direction to the rider. The dead zone and the hold stand over all three.
@@ -308,6 +719,12 @@ export class BodyMoments {
     let kept = 0;
     for (const d of this.dead) if (now < d.until) this.dead[kept++] = d;
     this.dead.length = kept;
+    kept = 0;
+    for (const b of this.blasts) if (now < b.recoverUntil) this.blasts[kept++] = b;
+    this.blasts.length = kept;
+    kept = 0;
+    for (const a of this.ashes) if (now < a.until) this.ashes[kept++] = a;
+    this.ashes.length = kept;
   }
 
   /** The side the body looks to at the state's tick; 0 where this tick was not shown to the scene. */
@@ -316,8 +733,39 @@ export class BodyMoments {
     return m && m.seen === now ? m.facing : 0;
   }
 
+  /**
+   * The first tick of the hold in ice a living body is in, as the scene saw it (kit/REQUESTS.md R104), or
+   * undefined: it is not held, or the scene has not looked at it yet.
+   */
+  frozenSinceOf(id: number): number | undefined {
+    return this.memo.get(id)?.frozenSince;
+  }
+
+  /**
+   * The first tick of the hold a living body is in (the rules' Enemy.stunUntil past the tick), as the scene
+   * saw it, or undefined: nothing holds it, or the scene has not looked at it yet.
+   */
+  heldSinceOf(id: number): number | undefined {
+    return this.memo.get(id)?.heldSince;
+  }
+
+  /**
+   * The first tick the scene saw a living body with the word `pose` (poseWord), where that is the word it
+   * was last looked at with; undefined where the scene has not looked at it, or saw another word (a state
+   * the scene was not ticked with).
+   */
+  poseSinceOf(id: number, pose: EnemyPose | undefined): number | undefined {
+    const m = this.memo.get(id);
+    return m && m.pose === pose ? m.poseSince : undefined;
+  }
+
   /** The tick of the body's last hit, where it was hit. */
   hitAtOf(id: number): number | undefined {
     return this.memo.get(id)?.hitAt;
+  }
+
+  /** The tick of the hit that began the body's flinch in course, or its last one where none is; undefined where it was never hit. */
+  flinchAtOf(id: number): number | undefined {
+    return this.memo.get(id)?.flinchAt;
   }
 }

@@ -1,0 +1,29 @@
+KIT 93 red, on the tree of cd8b2334 (the report's child of be3ae9db, which holds main d76bc4f5) with the new test alone, nice npx vitest run tests/world/kit/ui_kit.caps_asked.test.ts, 5:19 PM MT, Dec 6, 2026; exit 1
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+ ❯ tests/world/kit/ui_kit.caps_asked.test.ts (3 tests | 1 failed) 12ms
+   ❯ every cap a carried layout asks is a row of the register (3)
+     ✓ the carried layouts ask caps, and the kit is built with no fault 2ms
+     × no cap that is asked lacks its row: the painter draws no plain dark plate for one 8ms
+     ✓ each such row is a painted piece whose picture is a file of the pack 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.caps_asked.test.ts > every cap a carried layout asks is a row of the register > no cap that is asked lacks its row: the painter draws no plain dark plate for one
+AssertionError: expected [ Array(1) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "cap.stick: no row of the register; asked by teach_captions",
++ ]
+ ❯ tests/world/kit/ui_kit.caps_asked.test.ts:61:21
+     59|     const lacking = [...caps].filter(([name]) => made.register.parts[n…
+     60|       .map(([name, screens]) => `${name}: no row of the register; aske…
+     61|     expect(lacking).toEqual([]);
+       |                     ^
+     62|   });
+     63|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  00:18:53
+   Duration  3.17s (import 98%, transform 1%)

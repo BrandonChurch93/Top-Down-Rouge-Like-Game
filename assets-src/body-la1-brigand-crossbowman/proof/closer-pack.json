@@ -1,0 +1,85 @@
+{
+ "pack": "la1",
+ "waited": [
+  "body-la1-brigand-crossbowman",
+  "body-la1-warhorn-herald"
+ ],
+ "packPxPerL": 98.534446,
+ "parts": {
+  "body-la1-brigand-crossbowman": {
+   "game": {
+    "pxPerL": 98.534446,
+    "closer": null,
+    "frames": 23,
+    "memoryBytes": 540672,
+    "sheets": [
+     {
+      "width": 512,
+      "height": 264,
+      "bytes": 154278
+     }
+    ]
+   },
+   "closer": {
+    "pxPerL": 131.379261,
+    "closer": "field_zoom_start",
+    "frames": 23,
+    "memoryBytes": 909312,
+    "sheets": [
+     {
+      "width": 512,
+      "height": 444,
+      "bytes": 258706
+     }
+    ]
+   }
+  },
+  "body-la1-warhorn-herald": {
+   "game": {
+    "pxPerL": 98.534446,
+    "closer": null,
+    "frames": 23,
+    "memoryBytes": 765952,
+    "sheets": [
+     {
+      "width": 256,
+      "height": 748,
+      "bytes": 221662
+     }
+    ]
+   },
+   "closer": {
+    "pxPerL": 131.379261,
+    "closer": "field_zoom_start",
+    "frames": 23,
+    "memoryBytes": 1368064,
+    "sheets": [
+     {
+      "width": 512,
+      "height": 668,
+      "bytes": 363850
+     }
+    ]
+   }
+  }
+ },
+ "memoryBytes": {
+  "game": 193382544,
+  "closer": 194353296,
+  "more": 970752
+ },
+ "fileBytes": {
+  "game": 38954010,
+  "closer": 39200626
+ },
+ "otherSheetsTheSame": 32,
+ "otherPacksTheSame": [
+  "common",
+  "la4",
+  "la5"
+ ],
+ "packJsonSha256": {
+  "game": "06d22261a6fd39d3d23cfc6d299e76b9a9c7397079f3654c6a8544b1cb4522ff",
+  "closer": "4ec1f66a7271d48a46a84609340db7a52c55a3937ddd541076f46bb73aff546e"
+ }
+}

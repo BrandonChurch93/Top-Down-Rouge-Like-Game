@@ -7,13 +7,19 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
-import { itemAddress, itemOf } from './item-art';
+import { artAddress } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { linesTold } from './line-break';
-import { LINE_HEIGHT } from './own-words';
+import { linesTold, platedWords, toldMeet } from './line-break';
+import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { iconWidth } from './beside';
+import { headTitles } from './head-room';
+import { seatOf } from './seat';
+import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
-import type { Piece } from './kit-register';
+import { capRoomLines } from './cap-lines';
+import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
+import type { Piece, PlateRooms } from './kit-register';
 import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -105,9 +111,22 @@ export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
  */
 export interface Highlit { words: readonly string[]; color: Paint }
 
+/**
+ * `turn` on an item: the turn of the element that laid it, or of the element that holds that one, in degrees
+ * clockwise (src/ui/layouts.ts `rotate`). `about`: the point the item is turned about, in device px, where it is
+ * not the middle of the item's own box: the middle of the turned element's box (a card of the chest's fan turns
+ * its picture and its name about the card's middle). The painter turns the item so; `rect` and `clip` stay
+ * upright, as every check of the composing reads them.
+ * `line` on a plain box: the item is a line (K3 of O1280; research/round7/compose/SCHEMA.md l.76, `points`),
+ * stroked from `from` to `to` in device px, `strokeW` thick in `stroke`, its ends `butt` or `round`, dashed by
+ * `dash` (`[on, off]`, device px) where the file says so. `rect` is the record's box of it (compose.py l.1253
+ * to l.1258): what a window cuts and what a turn reads.
+ */
+export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; line?: Line }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -157,7 +176,17 @@ export interface Scroll {
   lead?: string;
 }
 
-export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
+/**
+ * A DEPTH OF THE PICTURE (`LayoutElement.depth`, set by a binder): where in `items` the element of that name
+ * stands. `at`: the place in the order where the depth begins, before everything laid at it (`at_depth`) and
+ * before the element's own; `from` to `to`: the element's own items and its children's, `to` not among them;
+ * `rect`: its box in the window, as drawn. A mark (an element with a depth and nothing to draw) has `from`
+ * and `to` alike. A painter seats a guest at `at` (src/ui/paint.ts `Painter.guest`).
+ */
+export interface Depth { name: string; at: number; from: number; to: number; rect: Rect }
+
+/** `depths`: the depths a binder named, in the order met; the key is absent where none was named. */
+export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[]; depths?: Depth[] }
 
 export interface ComposeOptions {
   /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
@@ -183,6 +212,13 @@ export interface ComposeOptions {
    * word is told none and the painter wraps it, as a compose with no page under it does.
    */
   iconWidth?(piece: Piece, h: number): number;
+  /**
+   * The rooms a plate keeps for its words as the painter draws it in `rect` (src/ui/kit-register.ts `plateRooms`),
+   * null for a part that names none: the boss warning's banner, whose name goes on the taller plate where one
+   * line would set it too small (src/ui/line-break.ts `platedWords`). Not given, the rooms are read from the
+   * register committed in the tree, which is the one the page draws by.
+   */
+  rooms?(piece: Piece, rect: Rect): PlateRooms | null;
   /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
@@ -221,42 +257,93 @@ const must = (css: string): Paint => parsePaint(css)!;
 
 /**
  * A fill of gradients that each fade from a side of the box to nothing within a few px ("linear-gradient(to
- * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, at the mean of the fade
- * (half the colour's strength). Null for every other fill.
+ * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, and in it the fade itself,
+ * the colour's whole strength at the box's side falling to nothing at the band's inner side (O1624, the lead's
+ * order of Dec 5, 2026, 11:40 AM MT: "the fade drawn AS a fade ... no hard inner edge"; before it each band was
+ * one flat colour at the mean of the fade). The bands lie one over another in the corners, as the fill's layers
+ * do on a page. Null for every other fill.
+ * PICK (game-plan/SCREENS-run.md l.943, "a soft danger-red edge vignette"; no line says how the painter is told
+ * it): each band is told as one `wash` of one sweep, which the painter already lays as a fading picture, so the
+ * painter is not moved. To undo: give each band its flat `fill` again.
  */
-export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; fill: Paint }[] | null {
+export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; wash: Wash }[] | null {
   const found = [...css.matchAll(/linear-gradient\(to (right|left|bottom|top),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})\s+([\d.]+)px\)/g)];
   if (found.length === 0) return null;
-  const bands: { rect: Rect; fill: Paint }[] = [];
+  const bands: { rect: Rect; wash: Wash }[] = [];
   for (const [, to, from, until, px] of found) {
     const start = parsePaint(from!);
     const end = parsePaint(until!);
     if (start === null || end === null || end.alpha !== 0) return null;
     const deep = Number(px) * scale;
-    const fill = { color: start.color, alpha: start.alpha / 2 };
-    // "to right" starts at the left side, and so on.
-    if (to === 'right') bands.push({ rect: { x: box.x, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'left') bands.push({ rect: { x: box.x + box.width - deep, y: box.y, width: deep, height: box.height }, fill });
-    else if (to === 'bottom') bands.push({ rect: { x: box.x, y: box.y, width: box.width, height: deep }, fill });
-    else bands.push({ rect: { x: box.x, y: box.y + box.height - deep, width: box.width, height: deep }, fill });
+    const right = box.x + box.width;
+    const foot = box.y + box.height;
+    // The band, and the line of its fade from the box's side inward. "to right" starts at the left side, and so on.
+    const [rect, line]: [Rect, Pick<Sweep, 'from' | 'to'>] =
+      to === 'right' ? [{ x: box.x, y: box.y, width: deep, height: box.height }, { from: { x: box.x, y: box.y }, to: { x: box.x + deep, y: box.y } }]
+      : to === 'left' ? [{ x: right - deep, y: box.y, width: deep, height: box.height }, { from: { x: right, y: box.y }, to: { x: right - deep, y: box.y } }]
+      : to === 'bottom' ? [{ x: box.x, y: box.y, width: box.width, height: deep }, { from: { x: box.x, y: box.y }, to: { x: box.x, y: box.y + deep } }]
+      : [{ x: box.x, y: foot - deep, width: box.width, height: deep }, { from: { x: box.x, y: foot }, to: { x: box.x, y: foot - deep } }];
+    bands.push({ rect, wash: { layers: [{ ...line, stops: [{ at: 0, paint: start }, { at: 1, paint: end }] }], ground: null } });
   }
   return bands;
 }
 /** A share written as a percent, not a number of the game. */
+/**
+ * What the name of a SAMPLE HIT's pieces begins with: the number and its shade the composing laid on a layout's
+ * stand-in of the field ("damage number 164", "damage number 164 shade"). They are the painting's, not the
+ * run's, and are drawn on no screen (the lead's ruling of Dec 6, 2026, 3:02 AM MT: "the children named "damage
+ * number ..." of a layout's stand-in field are hidden on EVERY screen ... by one rule in one place"). Here and
+ * not in a binder: a screen opened at a fixed moment runs no binder (src/ui/bound.ts). Over a ride the whole
+ * stand-in field is left out (`overScene`), these with it.
+ */
+const SAMPLE_HIT = 'damage number';
+/**
+ * A SMALLER PIECE MARKED `bleed` THAT GOES WITH ITS BLOCK (game-plan/rulings/LR515.md (e), by P2C-170 (b): "(1) A
+ * ground is a top-level piece marked `bleed` or `dim` that covers the whole design window ... (2) A smaller piece
+ * marked `bleed`: in a layout that lies over the field it is the field's and takes the ground's transform; in a
+ * layout of blocks it goes with its block"). A head's crest is one: its sprigs, its seal and the star rise over
+ * the top edge of the plate of the head's words (the files' own note: "goes with the head's block"). Taken for
+ * ground it was left out over a ride with the stand-in of the field, the plate drawn bare and its words low in
+ * it (reader 6's table 27: "LEVEL UP's words stand 14.0 px LOW in their plate"), and stood off its plate in a
+ * window of another shape than the family's own.
+ * PICK (the same lines; they name every smaller piece of a layout of blocks): ONLY a piece made wholly of the
+ * kit's parts goes with its block here. A placeholder of a painting or of an effect (a filled box with its
+ * words, a picture's layer) keeps the ground's transform and is left out over a ride as built: what stands in
+ * its place is the paintings' and the effects' row, not this one. Easiest to undo: this one test.
+ */
+function withBlock(el: LayoutElement, file: LayoutFile, ref: { width: number; height: number }): boolean {
+  if (file.over_field === true || el.dim !== undefined || el.box === undefined || el.children === undefined || el.children.length === 0) return false;
+  const [, , width, height] = el.box as [number, number, number, number];
+  if (width >= ref.width && height >= ref.height) return false;
+  if (el.part !== undefined || el.fill !== undefined || el.picture !== undefined) return false;
+  const ofKit = (kid: LayoutElement): boolean => kid.part !== undefined && kid.box !== undefined && (kid.children ?? []).every(ofKit);
+  return el.children.every(ofKit);
+}
 const PER_CENT = 100;
 const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
 const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
 const SHARE_ELLIPSE = /^ellipse\s+([\d.]+)%\s+([\d.]+)%\s+at\s+([\d.]+)%\s+([\d.]+)%$/;
-const TO_SIDES = 'closest-side';
+/**
+ * An ellipse told by a named reach: out to the NEARER or the FARTHER of the box's sides each way, round the box's
+ * middle or round a point named in shares of the box ("closest-side", "ellipse farthest-side at 50% 100%"). The
+ * word "ellipse" may stand before it and changes nothing (a reach to the sides of a box is an ellipse).
+ */
+const NAMED_ELLIPSE = /^(?:ellipse\s+)?(closest|farthest)-side(?:\s+at\s+([\d.]+)%\s+([\d.]+)%)?$/;
+const FARTHER = 'farthest';
+/** The share of a box at its middle: where a reach with no point named stands (half, the middle's own meaning). */
+const MIDDLE = PER_CENT / 2;
 
 /**
  * A fill that is one radial gradient of a form the layouts' grounds use, as the ellipse and the stops a painter
- * draws: "closest-side" (the ellipse that touches the box's sides, round its middle) or "ellipse RXpx RYpx at
- * Xpx Ypx" (in the element's own units, from its corner) or "ellipse RX% RY% at X% Y%" (shares of the box's
- * width and height). `box` is the element's box as drawn, `units` its
+ * draws: "closest-side" (the ellipse that touches the box's sides, round its middle), the same and
+ * "farthest-side" round a point named in shares of the box (`NAMED_ELLIPSE`: out to the nearer or the farther
+ * side each way), or "ellipse RXpx RYpx at Xpx Ypx" (in the element's own units, from its corner) or "ellipse
+ * RX% RY% at X% Y%" (shares of the box's width and height). `box` is the element's box as drawn, `units` its
  * width and height as composed. A stop with no place is the first at the middle or the last at the rim. Null
- * for every other fill (more gradients than one, another form, a stop with no place between two): it stays its
- * first solid colour.
+ * for every other fill (more gradients than one, a reach to a corner, a circle, a stop with no place between
+ * two): such a fill stays its first solid colour, and NO CARRIED LAYOUT HOLDS ONE (tests/ui/radial-named.test.ts
+ * goes through every file: the lead's order of Dec 6, 2026, 2:36 AM MT, which ends the pick of Dec 3, "stays its
+ * first solid colour", for the aura of the safety after a revive).
  */
 export function radialOf(css: string, box: Rect, units: { width: number; height: number }): Radial | null {
   const whole = /^radial-gradient\((.*)\)$/.exec(css.trim());
@@ -270,9 +357,12 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   let radii: Radial['radii'];
   const own = OWN_ELLIPSE.exec(head!);
   const shares = SHARE_ELLIPSE.exec(head!);
-  if (head === TO_SIDES) {
-    radii = { x: box.width / 2, y: box.height / 2 };
-    centre = { x: box.x + radii.x, y: box.y + radii.y };
+  const named = NAMED_ELLIPSE.exec(head!);
+  if (named !== null) {
+    const reach = named[1] === FARTHER ? Math.max : Math.min;
+    const [atX, atY] = [(Number(named[2] ?? MIDDLE) / PER_CENT) * box.width, (Number(named[3] ?? MIDDLE) / PER_CENT) * box.height];
+    radii = { x: reach(atX, box.width - atX), y: reach(atY, box.height - atY) };
+    centre = { x: box.x + atX, y: box.y + atY };
   } else if (own !== null) {
     radii = { x: Number(own[1]) * sx, y: Number(own[2]) * sy };
     centre = { x: box.x + Number(own[3]) * sx, y: box.y + Number(own[4]) * sy };
@@ -318,6 +408,16 @@ function stopsOf(colours: readonly string[], spread: boolean): Radial['stops'] |
 
 /** A half turn in degrees, as a layout writes an angle: the page's unit, not a number of the game. */
 const HALF_TURN = 180;
+/**
+ * THE PARTS THAT ARE TURNED BY THEIR ELEMENT'S `rotate` (the lead's mail of Dec 5, 2026, 11:56 AM MT, the second
+ * eye's stills of the iPad's first road: the chest's plate at the left border pointed INTO the window and the
+ * one on the bottom border lay unturned in its upright box; src/ui/edge-marker.ts `place` gives the plate its
+ * side's turn, and no part was ever turned here).
+ * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; R118's pick below turned an icon that
+ * stands alone and nothing else): the one part the fault names. `tooltip.pointer` and `path.dash` carry a turn
+ * in the committed files too and stay as they were, a row of their own. To undo: empty the list.
+ */
+export const TURNING_PARTS: readonly string[] = ['marker.chest'];
 const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
 const PLAIN = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})$/;
 
@@ -420,6 +520,34 @@ function faceOf(part: string, role: string | undefined, state: string | undefine
   return FACE.dark;
 }
 
+/** How a carried layout names a picture that stands in for a piece the kit did not hold when it was composed: its file's name begins so. */
+const STAND_IN_PICTURE = 'standin_';
+
+/**
+ * The part of the kit a layout's picture stands in for, or undefined. The carried layouts are byte copies of the
+ * planning's (src/ui/layouts/MANIFEST.json) and name, where the kit had no piece, a picture of the composing's
+ * own cache: `standin_<name>` with the note "STAND-IN: standin_<name> ... until the kit has ..." (the chest seen
+ * from the front, closed and open, on the chest's screens and the lesson's captions). No such file is in the
+ * site. Once the kit's register holds a part of that name, with dots for its underscores (`cut`; the kit's tool
+ * offers it by the same note, pipeline/art/ui_kit.mjs OFFERED), the element is that part: the painter lays the
+ * piece whole and centred in the layout's own box (src/ui/kit-register.ts `lay`: "as large as the box holds"),
+ * so NO BOX GROWS. Where the kit has not cut it nothing changes: the picture names no item and is not drawn.
+ * PICK (research/round7/compose/layouts/chest/chest_lands_computer.json l.1124 to l.1134, the element "chest,
+ * closed", which the plan settles as a picture and a note, not as a part; the lead's order of Dec 5, 2026, 5:21
+ * AM MT, with the screens' builder's and the kit's builder's yes of 5:40 and 5:41 AM MT): the reading easiest to
+ * undo, since no layout is edited. To undo: drop this function and the two places that read it; or, when the
+ * planning's layouts name the part themselves (`"part"`), this reads nothing and may go.
+ */
+export function standInPart(picture: string | undefined, cut: ComposeOptions['cut']): string | undefined {
+  if (picture === undefined || cut === undefined) return undefined;
+  const file = picture.slice(picture.lastIndexOf('/') + 1);
+  const dot = file.lastIndexOf('.');
+  const stem = dot < 0 ? file : file.slice(0, dot);
+  if (!stem.startsWith(STAND_IN_PICTURE)) return undefined;
+  const part = stem.slice(STAND_IN_PICTURE.length).replaceAll('_', '.');
+  return part.length > 0 && cut(part) ? part : undefined;
+}
+
 /** How light a colour is, 0 to 1 (the luma of ITU-R BT.601: the mathematics of a picture, not a number of the game). */
 function luma(p: Paint): number {
   const r = (p.color >> HEX) & BYTE;
@@ -499,6 +627,8 @@ const OFF_STATES = ['disabled', 'dimmed'];
 export const DIM_STATES: readonly string[] = [...OFF_STATES, 'locked'];
 /** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
 export const DEAD_STATE = OFF_STATES[0]!;
+/** The state of a thing shown dimmer than its neighbours and whole (src/data/ui/styles.json `states`, `dimmed`: its filter takes the part, no strength is taken off it). */
+export const DIMMED_STATE = OFF_STATES[1]!;
 /**
  * The kit's plates that are painted in the dead state already (research/round7/compose/SCHEMA.md l.555,
  * `painted_as`): the state's grey is not laid on them a second time, so they are drawn whole, not dim.
@@ -532,6 +662,10 @@ export function deadLabel(state: string | undefined): string | null {
  * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
  */
 const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes).filter((role) => role !== 'toggle');
+/** An element of a role that takes a press (`CONTROL_ROLES`): what is laid ahead of the hand keeps a control's own word (src/app/hand-ahead.ts `aheadFile`). */
+export function takesPress(el: LayoutElement): boolean {
+  return el.role !== undefined && CONTROL_ROLES.includes(el.role);
+}
 /** The roles of the header's own controls (game-plan/SCREENS-menus.md l.571, LR242: "an arrow in an icon box", "an X icon box"). */
 const ASIDE_ROLES = ['iconbox', 'icon'];
 /** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */
@@ -574,6 +708,83 @@ export const SPENT_ARROW = (styles.states as unknown as Record<string, { opacity
 function stepperCell(rect: Rect, scale: number, family: Family): number {
   const standard = (rules.shapes as unknown as Record<string, { sizes: { stepper: { h: number } } }>)[family]!.sizes.stepper.h * scale;
   return Math.min(rect.height, standard, rect.width / STEPPER_ENDS.length);
+}
+
+/**
+ * How a slider and a switch are drawn. A composed file asks for each by its `role` alone and names no part; the
+ * record draws them by rule (research/round7/compose/compose.py l.1307 to l.1319).
+ * A switch, as the record has it: `toggle.track` over the whole box, in the state on or off by the element's
+ * `on`; the round knob as far from the track's left end when off, and from its right end when on, as it stands
+ * from the top.
+ * A slider: its track as high as the family's groove, in the middle of the box and as wide as it; the gold fill
+ * on it from its left end to the knob's middle; the round knob, its middle half a knob from the left end at the
+ * value none and half a knob from the right end at the value whole.
+ * The knob's side and the groove's height are the family's by name (rules.json shapes.<family>.sizes.toggle.knob,
+ * .slider.knob, .slider.groove). The element's own state (`disabled`) goes to every piece of it: the record lays
+ * the state's filter on the whole element (compose.py l.1351 to l.1354).
+ * THE SLIDER'S TRACK AND FILL DEPART FROM THE RECORD (the lead's ruling of Dec 4, 2026, 11:48 PM MT, on a sheet
+ * of both tracks at none, 35 in 100 and whole in the four windows: "RULED: B, bar.groove.track, with the fill
+ * laid in the groove's well as the bars' fills are (compose's own well)"; it goes to Brandon once with the sheet,
+ * and "his word replaces it"). The record draws the groove with `slider.track` (compose.py l.1314; the record's
+ * settings RULES.md l.193 to l.194) and the fill two units lower than the groove, one clear of its top
+ * (l.1316). SEEN on the sheet: `slider.track` is a bright gold tube, so at the value none the whole of it read
+ * as full and the part past the knob read brighter than the filled part. Here the track is the kit's dark
+ * groove, `bar.groove.track` (the name of SCHEMA.md l.189 to l.195 and of kit_parts.json), and the fill lies in
+ * the well of the groove's picture and names its track, so the painter cuts it to the well's shape as it cuts a
+ * bar's (Item `well`). To undo: SLIDER_TRACK is `slider.track`, and the fill is the record's box with no track
+ * named.
+ */
+export const TOGGLE_TRACK = 'toggle.track';
+/** The switch's two states, off first. */
+export const TOGGLE_STATES = ['off', 'on'] as const;
+export const SLIDER_TRACK = 'bar.groove.track';
+export const SLIDER_FILL = 'bar.fill.gold';
+export const ROUND_KNOB = 'knob.round';
+type RoledSizes = { toggle: { knob: number }; slider: { groove: number; knob: number } };
+const roledSizes = (family: Family): RoledSizes => (rules.shapes as unknown as Record<string, { sizes: RoledSizes }>)[family]!.sizes;
+/**
+ * The smallest size the display face is set at in a family, never under the family's floor of text, in the
+ * layout's own units (rules.json shapes.<family>.display_face_min and text_min): the size of a quiet line.
+ */
+export const quietSize = (family: Family): number => {
+  const shape = (rules.shapes as unknown as Record<string, { display_face_min: number; text_min: number }>)[family]!;
+  return Math.max(shape.display_face_min, shape.text_min);
+};
+/**
+ * The floor of text in a family, in the layout's own units (rules.json shapes.<family>.text_min; LR125, the text floor; LR515 (g): "smallest
+ * text 11 pt or more" promised on a touch window): the smallest size a boss's name is set at on one line on its plate
+ * (src/ui/strip-words.ts `namePlates`; the lead's order of Dec 7, 2026, 10:39 AM MT: "down to the floor of the text size and no further").
+ */
+export const textFloor = (family: Family): number => (rules.shapes as unknown as Record<string, { text_min: number }>)[family]!.text_min;
+/** How high the kit's groove is drawn in a family, in the layout's own units (rules.json shapes.<family>.sizes.slider.groove). */
+export const grooveHigh = (family: Family): number => roledSizes(family).slider.groove;
+/**
+ * The pieces of a switch or a slider in its box, in the order they are drawn; none for another role. `fills`: the
+ * piece is the fill of the piece before it, given here as that track's box as far as the fill reaches; the
+ * composer lays it in the track's well.
+ */
+function roledPieces(el: LayoutElement, rect: Rect, scale: number, family: Family): { part: string; rect: Rect; state?: string; face: Paint; fills?: true }[] {
+  if (el.role === 'toggle') {
+    const side = roledSizes(family).toggle.knob * scale;
+    const room = (rect.height - side) / 2;
+    const on = el.on === true;
+    return [
+      { part: TOGGLE_TRACK, rect, state: TOGGLE_STATES[on ? 1 : 0], face: on ? FACE.gold : FACE.dark },
+      { part: ROUND_KNOB, rect: { x: on ? rect.x + rect.width - side - room : rect.x + room, y: rect.y + room, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  if (el.role === 'slider') {
+    const { groove, knob } = roledSizes(family).slider;
+    const side = knob * scale, high = groove * scale;
+    const top = rect.y + (rect.height - high) / 2;
+    const at = side / 2 + Math.max(0, Math.min(1, el.value ?? 0)) * (rect.width - side);
+    return [
+      { part: SLIDER_TRACK, rect: { x: rect.x, y: top, width: rect.width, height: high }, face: FACE.dark },
+      { part: SLIDER_FILL, rect: { x: rect.x, y: top, width: at, height: high }, face: FACE.gold, fills: true },
+      { part: ROUND_KNOB, rect: { x: rect.x + at - side / 2, y: rect.y + (rect.height - side) / 2, width: side, height: side }, face: FACE.light },
+    ];
+  }
+  return [];
 }
 
 /**
@@ -679,6 +890,76 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
 
 /** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
 const HAIR = 1e-3;
+/**
+ * THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (the lead's word of Dec 6, 2026, 10:44 AM MT, by the mail of the builder
+ * of Victory and Defeat): the ending of the name of a band laid over a window's cut edge. An element named
+ * `<name>` + this ending whose list holds a window named `<name>` (a list cut at its top and foot, `clip: "y"`), laid
+ * after that window, is drawn only while rows lie under the window.
+ */
+export const FADE_OF = ' fade';
+
+/**
+ * An item carried with the list or the window that holds it: its box, the part of it in sight, the point it is
+ * turned about, its track's well and its fading ground (a `glow`, the layers of a `wash`), each told in device px where the item stands. A
+ * ground left behind lay off its box: a hairline rule moved further than its own length was past its fade's
+ * ends and drawn clear, and the fog of a map that pans stayed on the glass (O1488; tests/ui/moved-ground.test.ts).
+ * NOT BUILT: the `fade` of a window that stands inside a moved list (one object on every item of the window, by
+ * which the painter groups them): no carried file holds such a window.
+ */
+function carry(item: Item, dx: number, dy: number): void {
+  const moved = <T extends { x: number; y: number }>(p: T): T => ({ ...p, x: p.x + dx, y: p.y + dy });
+  item.rect = moved(item.rect);
+  if (item.clip !== undefined) item.clip = moved(item.clip);
+  if (item.about !== undefined) item.about = moved(item.about);
+  if (item.kind === 'text') return;
+  if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
+  if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
+  if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre) };
+  if (item.wash !== undefined) item.wash = { ...item.wash, layers: item.wash.layers.map((layer) => 'centre' in layer ? { ...layer, centre: moved(layer.centre) } : { ...layer, from: moved(layer.from), to: moved(layer.to) }) };
+}
+
+/**
+ * The turn of an element told on the items it and its children laid (from `from` on), about the middle of its
+ * box; an item whose own middle is not that point names the point (`about`). A round mark that stands on the
+ * point (the stand-in ring of an icon) is the same picture turned: it is told none.
+ * PICK (no line of the record says how two turns of one branch meet in one item; CSS lays the inner first and
+ * the outer over it): an item that carries the turn of an inner element keeps it and is told no second one. No
+ * carried file turns an element inside a turned one (tests/ui/turned-groups.test.ts holds that).
+ */
+function tellTurn(items: Item[], from: number, degrees: number, about: { x: number; y: number }): void {
+  for (let i = from; i < items.length; i++) {
+    const item = items[i]!;
+    if (item.turn !== undefined) continue;
+    const mid = { x: item.rect.x + item.rect.width / 2, y: item.rect.y + item.rect.height / 2 };
+    const onIt = Math.abs(mid.x - about.x) <= HAIR && Math.abs(mid.y - about.y) <= HAIR;
+    if ((item.kind === 'ellipse' || item.kind === 'ring') && item.wash === undefined && onIt && Math.abs(item.rect.width - item.rect.height) <= HAIR) continue;
+    item.turn = degrees;
+    if (!onIt) item.about = { ...about };
+  }
+}
+
+/** The ends' form of a line that names none (SCHEMA.md l.76: "`cap` is `butt` or `round`"; the record's default). */
+const FLAT_END = 'butt';
+const ROUND_END = 'round';
+/**
+ * A line as its file tells it (K3 of O1280; SCHEMA.md l.76: "`points`: for `line`: `[x1, y1, x2, y2]`; no
+ * `box`. `stroke_w` is its thickness, `dash` (`[on, off]`) makes it dashed, `cap` is `butt` or `round`"), and
+ * the record's box of it, in the file's units (research/round7/compose/compose.py l.1253 to l.1258): the two
+ * points' box with half the thickness round them, but along a level or an upright line with flat ends, which
+ * is as long as its points say. Null where the element is no line or names no two points.
+ * The three fields are read here by their names: src/ui/layouts.ts (G's) does not name them yet.
+ */
+function lineOf(el: LayoutElement): { box: [number, number, number, number]; from: [number, number]; to: [number, number]; cap: 'butt' | 'round'; dash: readonly number[] | null } | null {
+  if (el.shape !== 'line') return null;
+  const told = el as LayoutElement & { points?: readonly number[]; dash?: readonly number[]; cap?: string };
+  const [x1, y1, x2, y2] = told.points ?? [];
+  if (x1 === undefined || y1 === undefined || x2 === undefined || y2 === undefined) return null;
+  const round = told.cap === ROUND_END;
+  const half = (el.stroke_w ?? 1) / 2;
+  const padX = round || y1 !== y2 || x1 === x2 ? half : 0;
+  const padY = round || x1 !== x2 || y1 === y2 ? half : 0;
+  return { box: [Math.min(x1, x2) - padX, Math.min(y1, y2) - padY, Math.abs(x2 - x1) + 2 * padX, Math.abs(y2 - y1) + 2 * padY], from: [x1, y1], to: [x2, y2], cap: round ? ROUND_END : FLAT_END, dash: told.dash !== undefined && told.dash.length > 0 ? told.dash : null };
+}
 
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
@@ -751,6 +1032,18 @@ export function clearLines(el: LayoutElement, siblings: readonly LayoutElement[]
   return clear;
 }
 
+/**
+ * The share of its size a one-line word wider than its room is drawn at, by the widths' table (the painter
+ * fits it by the canvas's own measure, which the table was made of); null where it has room, or the table or
+ * the style's measure is not known.
+ */
+function shrunk(el: LayoutElement, words: string, sizePx: number, room: number): number | null {
+  const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+  if (measure === null || !(room > 0)) return null;
+  const wide = measure(words, sizePx);
+  return wide > room ? room / wide : null;
+}
+
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
   const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
@@ -758,8 +1051,124 @@ function crosses(part: Rect, box: Rect): boolean {
   return out && on;
 }
 
-export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+/**
+ * THE CHEST'S SHOW STANDS ON ITS OWN GROUND (kit/addenda/045-the-chests-show-on-a-darker-ground.md, rule 1: "On
+ * every moment of the chest's show, from the chest landing to the close of its summary, and under a lesson laid
+ * over it, the ground between the field and the show is black at `chest_show_ground_black`"; rule 4: "the page
+ * answering the layouts' `"dim": "play"` with the chest's value on a chest moment"). The carried files of the
+ * chest's screen say live play's ground; where the ground is laid, the styles' row of the chest is taken in its
+ * place (src/data/ui/styles.json `dim_layer_chest`, made by the data from the setting: no strength is typed
+ * here). Level up, Evolve and Pause are other screens and keep the word their files carry (rule 2). It is done
+ * here and not on the file: a screen opened from outside is its file as it stands (src/ui/bound.ts).
+ */
+export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
+
+export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
+  // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
+  // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
+  const roomsOf = options.rooms ?? ((piece: Piece, rect: Rect): PlateRooms | null => plateRooms(COMMITTED, piece, rect));
+  // Before anything else: where a card or its seal would lie on a slot of the top strip, no slot of the strip is laid
+  // (the lead's order of Dec 6, 2026, 10:06 AM MT; src/ui/strip-words.ts `slotsClear`): the carry's own way at that window's other Text sizes.
+  // Then the words of the run's top strip take the clear rooms of their plates and are set by their ink (the
+  // lead's rule of Dec 5, 2026, 10:01 PM MT; src/ui/strip-words.ts `stripWords`): the plates' inner edges are
+  // the committed register's (`clearOf`), as the rooms above; a file with no word of the strip is as it was.
+  // A plate whose row of the register names how many times its word's size it stands high is laid so, its top edge kept
+  // (the lead's rulings of Dec 6, 2026, 7:21 AM MT on the strip "Escaping"; src/ui/strip-words.ts `tallPlates`): the figure is the row's `words_tall`, read here and typed nowhere.
+  const tallOf = (el: LayoutElement): number | null => (rowOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 })?.row as { words_tall?: number } | undefined)?.words_tall ?? null;
+  // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
+  // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
+  const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(carried)), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  const platedAs = platedWords(
+    tall,
+    (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
+    (el, box) => roomsOf({ part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box),
+  );
+  // Then a boss's name and its plate: the plate as wide as the name and the carry's margin, a name too wide for the bar on two lines on a bar-wide plate
+  // one line higher, what hangs under the plate moved with its foot (the lead's ruling of Dec 6, 2026, 5:41 PM MT; src/ui/strip-words.ts `namePlates`).
+  /** The lines a trial box is told so that the breaker wraps the words in it: more than one. */
+  const WRAPPED = 2;
+  const wideOf = (el: LayoutElement): { said: string; wide: number; size: number; weight: number; line: number; least: number } | null => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const size = sizeAt(el, platedAs);
+    return { said, wide: measure(said, size), size, weight: textPaint(el.style).weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1), least: textFloor(carried.shape) };
+  };
+  const named = namePlates(platedAs, wideOf);
+  // Then the got-away notice and its plate: the plate as wide as its sentence and the carry's margin, a sentence too wide for the bar on the lines the record's breaker
+  // makes of it on a bar-wide plate as high as its lines, the bar moved with its foot (the lead's order of Dec 6, 2026, 7:30 PM MT; src/ui/strip-words.ts `noticePlates`).
+  const plated = noticePlates(named, (el) => {
+    const of = wideOf(el);
+    if (of === null) return null;
+    // The lines of the sentence in a room: one where the room holds it, else the breaker's on a box of that width (two lines told, so the words wrap).
+    const linesIn = (room: number): number => (of.wide <= room ? 1 : (linesTold({ ...el, box: [0, 0, room, of.line * WRAPPED], lines: WRAPPED, break: el.break ?? 'sentence' }, named, of.said) ?? [of.said]).length);
+    return { ...of, linesIn };
+  });
+  const clearIn = (el: LayoutElement, box: Rect) => clearOf(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box);
+  // The strip's rooms end where the PAINT ends (the lead's rule of Dec 6, 2026, 1:48 AM MT; `paintedClear`): the part as the register lays it on its box.
+  const paintedIn = (el: LayoutElement, box: Rect, on?: string) => paintedClear(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box, clearIn(el, box), on);
+  const stripped = stripWords(plated, paintedIn, (el) => (el.size === undefined ? null : capsOf(sizeAt(el, plated), textPaint(el.style).weight)));
+  // Then the label and the figure of a stat's plate stand, as one, in the middle of the room right of its icon
+  // (the lead's ruling of Dec 5, 2026, 11:52 PM MT, (2); `statWords`): by their ink, in the file's own units.
+  const saidOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null);
+  const sidesIn = (el: LayoutElement) => {
+    const said = saidOf(el);
+    return said === null || el.size === undefined ? null : wordInk(said, sizeAt(el, stripped), textPaint(el.style).weight);
+  };
+  const stats = statWords(stripped, clearIn, sidesIn);
+  // Then the figure of a pill beside its coin and its rule stands in the middle of the room they leave (the lead's
+  // ruling (C) of the words rule; `coinFigures`): the pill's inner rims as the register lays the part on its box.
+  const coined = coinFigures(stats, (el, box) => faceEnds(layPart(COMMITTED, { part: el.part!, ...(el.state !== undefined ? { state: el.state } : {}), pt: 1 }, box), box));
+  // Then a word and the figure after it with its icon stand, as one group, in the middle of their plate (the
+  // lead's rule of a word in its box, Dec 6, 2026, 1:50 AM MT, point 2; the sixth reader's row B22; `pairWords`):
+  // by their ink, the letters' width by the widths' table, the icon as the committed register shapes it.
+  const wideIn = (el: LayoutElement): number | null => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return said === null || el.size === undefined || measure === null ? null : measure(said, sizeAt(el, stripped));
+  };
+  const paired = pairWords(coined, wideIn, sidesIn, (el) => (el.icon === undefined || el.icon_h === undefined ? null : iconWidth(COMMITTED, { part: iconPart(el.icon), pt: 1 }, el.icon_h)));
+  // Then a plate's own word that keeps the same room at both ends stands in the middle of the plate (the same
+  // rule, points 1, 5 and 6; the sixth reader's row B23; `headWords`): by its ink.
+  // Then the pieces on both sides of a line frame's word stand with it, as one group, in the middle of the frame
+  // (the same rule, point 2, on the lesson's plate; the lead's order of Dec 6, 2026, 8:40 AM MT, row (4); `lineGroups`).
+  // An icon alone in its box is laid in a square of its `icon_h` (else half its box's height) about the box's middle, as drawn below, and is as
+  // wide there as the register lays its picture (a tall picture does not fill the square across: the lesson's mouse; the lead's ruling (C) of
+  // Dec 6, 2026, 10:35 AM MT on the sixth reader's row C12, the mouse plates 2.0 px right of the middle between the frame's inner rims).
+  const aloneWide = (part: string, side: number): number => {
+    const drawn = layPart(COMMITTED, { part, pt: 1 }, { x: 0, y: 0, width: side, height: side });
+    return drawn.kind === 'whole' ? drawn.width : side;
+  };
+  const lined = lineGroups(headWords(paired, sidesIn), wideIn, sidesIn, (el) => (el.icon === undefined || saidOf(el) !== null || !Array.isArray(el.box) ? null : { part: iconPart(el.icon), side: aloneWide(iconPart(el.icon), el.icon_h ?? el.box[3]! / 2) }));
+  // Then the pictures before a plate's words stand with the words, as one group, in the middle of the plate, and a word on more lines
+  // than one by its ink up and down (the lead's order of Dec 6, 2026, 4:12 PM MT on the mount's plate; `plateGroups`): the lines are the breaker's.
+  const linesIn = (el: LayoutElement): GroupLines | null => {
+    const said = saidOf(el);
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    if (said === null || el.size === undefined || measure === null) return null;
+    const [size, weight] = [sizeAt(el, lined), textPaint(el.style).weight];
+    const lines = linesTold(el, lined, said) ?? [said];
+    const starts = lines.map((line) => wordInk(line, size, weight)?.left ?? 0);
+    const ends = lines.map((line) => measure(line, size) - (wordInk(line, size, weight)?.right ?? 0));
+    return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
+  };
+  // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
+  const file = plateGroups(lined, linesIn, (el) => el.fit === FIT_WHOLE && artAddress(el) !== null);
   const items: Item[] = [];
+  /** The depths a binder named (`LayoutElement.depth`), and what waits to be laid at one (`at_depth`), in the file's order. */
+  const depths: Depth[] = [];
+  const putOff: { to: string; lay: () => void }[] = [];
+  /** The element laid now from `putOff`: it is not put off again. */
+  let laidLate: LayoutElement | null = null;
+  /** Lay what waits for the depth of this name; every one that still waits, where no name is given (the file's end). */
+  const meet = (name: string | null): void => {
+    for (let i = 0; i < putOff.length;) {
+      if (name === null || putOff[i]!.to === name) putOff.splice(i, 1)[0]!.lay();
+      else i += 1;
+    }
+  };
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
@@ -773,6 +1182,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   let cards = 0;
   /** The controls the app refuses (ComposeOptions.shut): each is drawn and taken as one its binder turned off. */
   const shutEls = new Set<LayoutElement>();
+  /** The plates drawn dead in the place of a live one (`DEAD_PLATE`: a control its binder turned off), each with the part it stood as alive. */
+  const stoodAs = new Map<Item, string>();
+  /** How wide a word's letters are on one line with the picture beside it and their gap, by the breaker's measure, in the window's pixels (`PlateWords.wide`). */
+  const wides = new WeakMap<Item, number>();
   const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
@@ -784,14 +1197,35 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     return inner;
   };
 
+  // THE BAND OF A CUT EDGE FOLLOWS THE SCROLL (`FADE_OF`): a band named for a window of its own list, laid after it, is spent (not drawn) when no row
+  // lies under that window: the window does not scroll (it laid no `Scroll`), or it stands at its end (what is left of its way is under a hair).
+  function spentFade(el: LayoutElement, home: readonly LayoutElement[]): boolean {
+    if (!el.name.endsWith(FADE_OF)) return false;
+    const of = el.name.slice(0, -FADE_OF.length);
+    if (!home.some((other) => other !== el && other.name === of && other.clip === 'y')) return false;
+    const list = scrolls.find((sc) => sc.name === of && sc.place !== true);
+    return list === undefined || list.over - list.at < HAIR;
+  }
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
-    const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+    // LAID AT A DEPTH (`at_depth`, a binder's): not here, but where the depth of that name begins; `meet` lays it.
+    if (el.at_depth !== undefined && laidLate !== el) {
+      putOff.push({ to: el.at_depth, lay: () => { laidLate = el; walk(el, origin, k, alpha, top, within, above); } });
+      return;
+    }
+    laidLate = null;
+    // A DEPTH BEGINS HERE (`depth`, a binder's): what waited for it is laid first, then the element's own.
+    const depthAt = items.length;
+    if (el.depth !== undefined) meet(el.depth);
+    const first = items.length;
+    // A line has no box of its own: it is placed by the record's box of its two points (lineOf).
+    const drawnLine = lineOf(el);
+    const [bx, by, bw, bh] = (drawnLine?.box ?? el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
     let rect: Rect;
     let scale = k;
     if (top) {
-      if (el.bleed === true) {
+      if (el.bleed === true && !withBlock(el, carried, ref)) {
         // A ground fills the whole window: scaled to cover, centred (LR515 (e)); no black bar shows.
         scale = cover;
         rect = { x: (lay.widthPx - ref.width * cover) / 2 + bx * cover, y: (lay.heightPx - ref.height * cover) / 2 + by * cover, width: bw * cover, height: bh * cover };
@@ -815,6 +1249,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
+    const depth: Depth | null = el.depth === undefined ? null : { name: el.depth, at: depthAt, from: first, to: first, rect };
+    if (depth !== null) depths.push(depth);
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
     // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
     // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
@@ -838,10 +1274,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     let own: Piece | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
-      const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
+      // The chest's show stands on its own ground (`CHEST_GROUND`): a file of the chest's screen that says live
+      // play's ground is answered with the chest's row, bound or opened from outside; the file is not changed.
+      const ground = el.dim === CHEST_GROUND.says && carried.screen_id === CHEST_GROUND.screen ? CHEST_GROUND.lays : el.dim;
+      const key = ground === true ? 'dim_layer' : `dim_layer_${ground}`;
       const row = st[key] as { color: string } | undefined;
       if (!row) throw new Error(`The layout asks for the dim layer "${key}", which styles.json does not hold.`);
-      items.push({ kind: 'rect', rect: whole, fill: must(row.color), stroke: null, strokeW: 0, radius: 0, alpha: a });
+      // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's
+      // colour as strong as the light that is gone; told none, it is the style's own.
+      const paint = must(row.color);
+      items.push({ kind: 'rect', rect: whole, fill: el.light === undefined ? paint : { color: paint.color, alpha: 1 - el.light }, stroke: null, strokeW: 0, radius: 0, alpha: a });
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
@@ -850,7 +1292,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // The treatment that ink is the colour of, by its name: the dead label's own, or the one a dead control hands its label.
       const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
       // A stepper that names no part is the stepper's plate (STEPPER_PLATE).
-      const named = el.part ?? (el.role === 'stepper' ? STEPPER_PLATE : undefined);
+      // A picture that stands in for a piece the kit has cut is that piece (`standInPart`).
+      const stoodIn = el.part === undefined ? standInPart(el.picture, options.cut) : undefined;
+      const named = el.part ?? stoodIn ?? (el.role === 'stepper' ? STEPPER_PLATE : undefined);
       const part = isOff(el) && named !== undefined ? DEAD_PLATE[named] ?? named : named;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
       // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
@@ -865,21 +1309,42 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let art: Art | null = null;
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       own = piece;
-      if (part !== undefined) {
+      if (stoodIn !== undefined) {
+        // The piece alone, with no stand-in face and no rim under it: a clear face holds its place until the kit
+        // holds the picture (as an item's picture at a file's top level does, below), so nothing is drawn there
+        // meanwhile, as nothing was before.
+        fill = { ...FACE.dark, alpha: 0 };
+      } else if (part !== undefined) {
         fill = faceOf(part, el.role, state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
-      } else if (el.picture !== undefined && !top) {
-        // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
-        // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
-        fill = { ...FACE.dark, alpha: 0.5 };
-        radius = Math.min(rect.width, rect.height) / 8;
+      } else if (el.picture !== undefined) {
         // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
-        const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
-        if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
+        // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
+        const address = el.fit === FIT_WHOLE ? artAddress(el) : null;
+        if (address !== null) art = { address, fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        if (!top) {
+          // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
+          // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
+          fill = { ...FACE.dark, alpha: 0.5 };
+          radius = Math.min(rect.width, rect.height) / 8;
+        } else if (art !== null) {
+          // An item's picture that is an element of its own, in no panel (the Store's medallion, the thing of
+          // the Buy prompt): the picture alone, with no stand-in plate under it (G's yes of Dec 4, 2026, 3:29
+          // PM MT, to G2's mend): a clear face holds its place until the kit has the file. Every other picture
+          // at a file's top level is not drawn, as before.
+          fill = { ...FACE.dark, alpha: 0 };
+        }
       }
+      // A turning part (TURNING_PARTS) is told its turn, as an icon is, and the painter draws it turned about its
+      // box's middle; where the turn lays it on its side (a quarter, three quarters) the box it is given is the
+      // element's own turned back, so the picture keeps its shape and fills the element's box once turned.
+      const turnBy = part !== undefined && TURNING_PARTS.includes(part) && el.rotate !== undefined && el.rotate % (HALF_TURN + HALF_TURN) !== 0 ? el.rotate : null;
+      const onSide = turnBy !== null && turnBy % HALF_TURN !== 0 && (turnBy + turnBy) % HALF_TURN === 0;
+      const laidIn: Rect = onSide ? { x: rect.x + (rect.width - rect.height) / 2, y: rect.y + (rect.height - rect.width) / 2, width: rect.height, height: rect.width } : rect;
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
       // the dim behind a panel over the field). PICK (the lead's ruling, Dec 3, 2026, 11:38 PM MT: "post_revive's
@@ -894,10 +1359,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // stroke over it. To undo: drop the `stroke === null` and draw the stroke over the wash.
       const wash = glow === null && stroke === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
       if (edges !== null) {
-        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
+        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: a, wash: band.wash });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
+        const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
+        const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
+        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
+        if (named !== undefined && part !== named) stoodAs.set(items[items.length - 1]!, named);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
       // painter by its part; the ring is the STAND-IN of an icon the kit has not cut and the painter does not
@@ -918,6 +1387,22 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           if (options.cut?.(icon) !== true && !FILLED_ICONS.includes(icon)) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
         });
       }
+      // A switch's and a slider's own pieces, where the file names no part (TOGGLE_TRACK's note). Each is told to
+      // the painter by its part; its face is the STAND-IN until the kit holds the picture, dim in a dead state as
+      // any other part is. A fill lies in the well of the track before it, as a bar's fill does (SCHEMA.md l.544):
+      // in the room inside the track's rims as the kit's picture gives it, as far as the fill reaches, and the
+      // track's whole height where the kit gives no well (the bars' STAND-IN, above).
+      if (el.part === undefined) {
+        let track: { piece: Piece; rect: Rect } | null = null;
+        for (const made of roledPieces(el, rect, scale, lay.family)) {
+          const told = state ?? made.state;
+          const mine: Piece = { part: made.part, ...(told !== undefined ? { state: told } : {}), pt, unit: scale };
+          const inner = made.fills === true && track !== null ? wellIn(track.piece, track.rect) : null;
+          const laid = inner === null ? made.rect : { x: inner.x, y: inner.y, width: Math.max(0, made.rect.x + made.rect.width - inner.x), height: inner.height };
+          items.push({ kind: 'rect', rect: laid, fill: made.face, stroke: FACE.rim, strokeW: scale, radius: Math.min(laid.width, laid.height) / 2, alpha: off && options.cut?.(made.part) !== true ? a / 2 : a, piece: mine, ...(made.fills === true && track !== null ? { well: { piece: track.piece, rect: { ...track.rect } } } : {}) });
+          track = { piece: mine, rect: made.rect };
+        }
+      }
       let beside: Beside | null = null;
       if (el.icon !== undefined) {
         const icon = iconPart(el.icon);
@@ -932,6 +1417,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
+        // An icon's turn is its element's, told with every other turned piece's at the walk's end (THE TURN, below).
         if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
@@ -971,7 +1457,17 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
         const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
-        const told = mark !== null ? null : linesTold(el, file, words, taken);
+        const broken = mark !== null ? null : linesTold(el, file, words, taken);
+        // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
+        // breaker's lines where they are more than stand clear AND meet a word under it on its own ground
+        // (src/ui/line-break.ts `toldMeet`, by the boxes of their lines): the breaker counts by the element's own
+        // `lines`, and the painter draws told lines as they are told, so the lines over lay on the word below (the
+        // lead's order of Dec 5, 2026, 6:56 PM MT: SIEGE-BREAKER / OGRE in the boss warning's banner, OGRE under
+        // the kind word). Untold, the painter sets the word on its clear lines, smaller (clearLines' own note). A
+        // word whose told lines stand clear stays on them (the lead's rule of 7:04 PM MT: a name behind a prompt's dim layer).
+        const told = broken !== null && lines < (el.lines ?? 1) && broken.length > lines
+          && toldMeet(el, file.elements, file, broken, lines, (other) => (other.text !== undefined ? other.text : other.text_key !== undefined ? options.words(other.text_key, other.vars) : other.name_id !== undefined ? options.nameOf(other.name_id) : null))
+          ? null : broken;
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
@@ -982,6 +1478,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...(told !== null ? { told } : {}),
+          // A word of the run's top strip: set by its ink in its clear room (`stripWords`).
+          ...((el as Inked).ink === true ? { ink: true as const } : {}),
+          // A word in the middle of its box that may stand on one line: where the painter draws it on one, it
+          // sets it up and down by its capitals' height, not by its line (the lead's ruling of Dec 5, 2026,
+          // 11:52 PM MT, (1); src/ui/strip-words.ts `inkRow`). Not a word told more lines than one, and not a
+          // word under its own icon: the two are placed as one group.
+          // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
+          // Such a word wider than its room, by the widths' table: the share of its size the painter draws it at (the tail rule counts its tail so).
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, words, sizeAt(el, file) * scale, room.width)! } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
@@ -989,6 +1495,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
+        const wideOf = mark !== null ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+        if (wideOf !== null) wides.set(items[items.length - 1]!, wideOf(words, sizeAt(el, file)) * scale + (beside === null || beside.side === 'top' ? 0 : iconWidth(COMMITTED, beside.piece, beside.h) + beside.gap));
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
@@ -1007,7 +1515,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
+    // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
+    const madeUpField = top && el.bleed === true && el.dim === undefined && el.children !== undefined;
+    for (const child of el.children ?? []) if (!(madeUpField && child.name.startsWith(SAMPLE_HIT)) && !spentFade(child, el.children!)) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -1017,12 +1527,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const over = Math.max(0, bottom - (rect.y + rect.height));
       if (over >= 1) {
         const at = Math.min(over, Math.max(0, options.scroll?.[el.name] ?? 0));
-        for (let i = from; i < items.length; i++) {
-          const item = items[i]!;
-          item.rect = { ...item.rect, y: item.rect.y - at };
-          if (item.clip !== undefined) item.clip = { ...item.clip, y: item.clip.y - at };
-          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: { ...item.well.rect, y: item.well.rect.y - at } };
-        }
+        for (let i = from; i < items.length; i++) carry(items[i]!, 0, -at);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         // The one scroll bar of a list that scrolls (LEAD-RULINGS.md l.391, LR304: "a dark track and a gold thumb with
         // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
@@ -1067,12 +1572,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
         const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
         const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
-        for (let i = from; i < items.length; i++) {
-          const item = items[i]!;
-          item.rect = shift(item.rect);
-          if (item.clip !== undefined) item.clip = shift(item.clip);
-          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: shift(item.well.rect) };
-        }
+        for (let i = from; i < items.length; i++) carry(items[i]!, by.x, by.y);
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
         const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
         if (bar !== null) items.push(...bar.items);
@@ -1115,9 +1615,24 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         f.drawn = seen;
       }
     }
+    // THE TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise"; research/round7/compose/SCHEMA.md gives it to
+    // any element, and compose.py l.1287 writes it as `transform:rotate(<deg>)` on the element, so about the
+    // middle of its box). R118 (the lead, Dec 4, 2026, 2:47 PM MT) told the turn of an icon that stands alone;
+    // O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT): every piece is turned. K2, one that stands alone: a
+    // part (the dashes of a land's way, a tooltip's pointer), a plain face (the points of the FALLEN ring, the
+    // marks of a land's rule), a picture's plate. K1, one with children, and they with it: the cards of the
+    // chest's fan, the parts of an evolution and a fusion, the new card with its seal, their words too. The
+    // turn is told on each item the element and its children laid and the painter draws that item turned
+    // about the middle of the ELEMENT's box (tellTurn); the boxes stay upright for every check of this file,
+    // and so does the box of a control inside a turned piece (NOT BUILT: a turned hit box; the one role the
+    // carried files give inside a turned piece is `read`, a card that is read).
+    if (el.rotate !== undefined && el.rotate !== 0) tellTurn(items, first, el.rotate, { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
+    if (depth !== null) depth.to = items.length;
   }
 
-  for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  // What waited for a depth no element named: last of all.
+  meet(null);
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
@@ -1139,5 +1654,55 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
-  return { items, controls, scrolls };
+  // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit
+  // (the lead's orders of Dec 6, 2026, 4:09 and 4:25 AM MT; src/ui/strip-words.ts `capsOnPlates`), and a word
+  // on a tail's line is lifted clear of the foot of its plate's lit face (his ruling of 6:41 AM MT, ONE PLATE, ONE
+  // LINE); the word on a lit plate's empty twin (a plate painted dead) stands on the lit plate's line.
+  const plateWords: PlateWords = {
+    screen: carried.screen_id,
+    window: { width: lay.widthPx, height: lay.heightPx },
+    plate: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.kind === 'plate',
+    well: (item) => item.kind !== 'text' && item.piece !== undefined && rowOf(COMMITTED, item.piece)?.row.well !== undefined,
+    dead: (item) => item.kind !== 'text' && item.piece !== undefined && PAINTED_DEAD.includes(item.piece.part),
+    face: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    alive: (item) => {
+      const live = stoodAs.get(item);
+      return live === undefined || item.kind === 'text' || item.piece === undefined ? null : faceRows(layPart(COMMITTED, { ...item.piece, part: live }, item.rect), item.rect);
+    },
+    ground: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceRows(layPart(COMMITTED, item.piece, item.rect), item.rect, true) : null),
+    ends: (item) => (item.kind !== 'text' && item.piece !== undefined ? faceEnds(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
+    toggle: (item) => item.kind !== 'text' && item.piece?.part === TOGGLE_TRACK,
+    wide: (item) => wides.get(item) ?? null,
+    rows: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { top: drawn.y, foot: drawn.y + drawn.height } : null;
+    },
+    across: (item) => {
+      const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
+      return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
+    },
+  };
+  const byCapitals = capsOnPlates(items, plateWords);
+  // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
+  // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).
+  capRooms(items, plateWords);
+  // The lines of a plate that holds more than one beside its key cap stand in the same room (reader 6's table 27,
+  // C4: Skip's two lines; src/ui/cap-lines.ts, the stand-in in the screens' own file).
+  capRoomLines(items, plateWords);
+  // Then an icon and its word that stand alone in the middle of a plate are one group by their ink (the lead's
+  // rule of a word in its box, point 2; his order of Dec 6, 2026, 9:11 AM MT, (b); `besideInk`): by the kit's
+  // whole picture of the icon. An icon of a plate's seat stands in its socket (src/ui/seat.ts) and is no group.
+  const seat = seatOf(COMMITTED)?.seat.icons ?? [];
+  besideInk(items, (icon) => {
+    const row = rowOf(COMMITTED, icon.piece)?.row;
+    return row === undefined || row.bleed !== undefined || row.turned === true || seat.includes(icon.piece.part) ? null : iconWidth(COMMITTED, icon.piece, icon.h);
+  });
+  // Every other one-line word on a container is laid by its capitals too (the lead's ruling (A) of Dec 7, 2026, 1:05 PM MT;
+  // `capsOnPlates` gives them back): marked here, after the passes that read the mark as a word alone on its plate.
+  for (const word of byCapitals) word.caps = true;
+  // And the picture beside a one-line word that is not set by its capitals comes up to the middle of the word's
+  // capitals (the lead's yes of Dec 7, 2026, 2:29 AM MT: "the word holds, the picture comes to it"; `besideRows`).
+  besideRows(items, (item) => wides.get(item) ?? null, (icon) => seat.includes(icon.piece.part));
+  return depths.length > 0 ? { items, controls, scrolls, depths } : { items, controls, scrolls };
 }

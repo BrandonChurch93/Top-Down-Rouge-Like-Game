@@ -12,19 +12,18 @@ import { landCode } from '../../src/app/save/index';
 import showcase from '../../config/showcase.json';
 import { compose } from '../../src/ui/compose';
 import { nameOf, words } from '../../src/ui/words';
-import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField } from './helpers';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField, toDefeat } from './helpers';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
-/** A ride of the first level ended by End the run: the Defeat. */
+/** A ride of the first level ended by a real death (./helpers `toDefeat`): the Defeat. */
 function defeated(window?: string): Core {
   const core = makeCore(window);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   return core;
 }
 /** The level ridden, by the land's code and the level's number. */
@@ -135,15 +134,20 @@ describe('the Defeat', () => {
   // (game-plan/SCREENS-run.md l.856, LR75); the ended run stands under the screen, as under the Victory. The
   // lead's ruling of Dec 3, 2026, 5:46 PM MT (E): no row named PLACEHOLDER is drawn over the ended run; the
   // stilled field shows dimmed under the panel.
-  it('lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window', () => {
+  // The dim's strength is the styles' own `dim_layer` (the lead's rulings of Dec 6, 2026, 2:58 PM MT: "black of
+  // 0.60 over the field for DEFEAT ALONE ...; Victory keeps 0.50", and of 3:25 PM MT: "Defeat takes dim_layer of
+  // the styles ..., no new key ...: if dim_layer is tuned later, Defeat follows it"; KIT 88, the kit builder's
+  // word in src/ui/binders/results.ts `FIELD_DIM`). Until then it was Victory's.
+  it('lays no placeholder over the ended run: the stilled field shows under the styles\' one dim, laid where Victory lays its own, and nothing else covers the whole window', () => {
     for (const window of WINDOWS) {
       const core = defeated(window);
       expect(core.screen().id, window).toBe('defeat');
       const lay = core.layout();
       const whole = composed(core).items.filter((item) => 'rect' in item && item.rect.width >= lay.widthPx && item.rect.height >= lay.heightPx);
-      // Victory's own dim, as its layout lays it over the field (styles.json `dim_layer_victory`).
+      // The layer Victory's layout lays over the field, its place and its size, at the styles' own strength
+      // (styles.json `dim_layer`, a layout's `"dim": true`) in the place of Victory's (`dim_layer_victory`).
       const victory = layoutFile('victory', 'victory_first_clear', lay.family);
-      const won = compose({ ...victory, elements: victory.elements.filter((el) => el.dim !== undefined) }, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
+      const won = compose({ ...victory, elements: victory.elements.filter((el) => el.dim !== undefined).map((el) => ({ ...el, dim: true })) }, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
       expect(won.items.length, window).toBe(1);
       expect(whole, window).toEqual(won.items);
       expect(composed(core).items.flatMap((item) => ('text' in item && /^(Defeat art|Defeat background)/.test(String(item.text)) ? [item.text] : [])), window).toEqual([]);

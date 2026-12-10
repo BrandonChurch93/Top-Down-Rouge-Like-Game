@@ -3,18 +3,16 @@
 // says how fast it goes, since when it is on screen and when it was last hit; a body that died stays listed,
 // for a painter alone, for the longest death of the plan's clip table; and a body turns by a dead zone and a
 // hold counted in ticks. Every expected number is read from the data or from the made run itself.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldPainter } from '../../../src/contracts/world';
-import { pickNumber, planTable, settingNumber } from '../../../src/data/index';
-import settingsProvenance from '../../../src/data/provenance/settings.json';
+import { planTable, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
-import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedS, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
+import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedTicks, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { measuresTop } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
@@ -45,8 +43,6 @@ const dead = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((i
  * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
  */
 const HEAVY_TEST_MS = 60_000;
-/** The data's name of an enemy's hold between two turns (pipeline/picks.where.tsv). */
-const TURN_HOLD = 'enemy_turn_hold_s';
 
 describe('the moment of a body on the scene\'s item', () => {
   it('reads the death\'s listed time from the plan\'s clip table: the longest of its row, and the turn from the two settings', () => {
@@ -56,25 +52,26 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(lengths.length).toBe(table.header.length - 1);
     for (const s of lengths) expect(deadBodyListedS()).toBeGreaterThanOrEqual(s);
     expect(lengths).toContain(deadBodyListedS());
-    expect(facingDeadShare()).toBe(settingNumber('facing_flip_deadzone'));
-    // An enemy's hold between two turns is the scene's own, apart from the rider's flip (the lead's ruling of
-    // Dec 3, 2026, 11:20 PM MT, point 1): the plan's `facing_flip_s` (game-plan/BALANCE-feel.md l.520) as the
-    // plan gives it, read from the data's provenance where a row of the overrides moved the setting.
-    const moved = (settingsProvenance as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>).facing_flip_s?.overridden;
-    expect(enemyTurnHoldS()).toBe(moved ? Number(moved.plan_value) : settingNumber('facing_flip_s'));
+    // An enemy's turn is the plan's own line (game-plan/ENEMIES-behaviours.md l.618; the lead's order of Dec 4,
+    // 2026, 10:49 PM MT, point 2): its dead zone and its hold by the plan's two names. The lock of a wind-up
+    // and a strike has its own file (enemy-mirror.test.ts).
+    expect(facingDeadShare()).toBe(settingNumber('enemy_mirror_deadzone_share'));
+    expect(enemyTurnHoldS()).toBe(settingNumber('enemy_mirror_hold_s'));
     expect(ticksOf(enemyTurnHoldS())).toBeGreaterThan(1);
-    // The hold is the data's own pick, a number the plan lends (the lead's order of Dec 3, 2026, 11:39 PM MT;
-    // pipeline/picks.where.tsv, `enemy_turn_hold_s`: the plan's own value of `facing_flip_s`), read by its
-    // name: the scene types no number for it and keeps no constant of its own.
-    expect(enemyTurnHoldS()).toBe(pickNumber(TURN_HOLD));
-    const source = readFileSync(resolve(__dirname, '../../../src/scenes/level/bodies.ts'), 'utf8');
-    expect(source).toContain(`pickNumber('${TURN_HOLD}')`);
-    expect(source).not.toMatch(/ENEMY_TURN_HOLD_S\s*=/);
   }, HEAVY_TEST_MS);
 
-  it('lists a dead body of a fight, a giant or a boss, for the lord\'s death and never shorter than a regular\'s (R20)', () => {
-    expect(deadFightBodyListedS()).toBe(Math.max(settingNumber('lord_death_s'), deadBodyListedS()));
-    expect(deadFightBodyListedS()).toBeGreaterThan(deadBodyListedS());
+  it('lists a dead giant for its hitstop and its fall by the data\'s names, a dead boss for the lord\'s death where that is longer, and neither shorter than a regular\'s (R20, R21)', () => {
+    // game-plan/ENEMIES-bosses.md l.223: "0.12 s of hitstop ... then the body falls and fades in 1.0 s"; l.231:
+    // "the four keys take 0.25 s each of the 1.0 s fall": the three names of R21, read and never typed.
+    // The painter of the big bodies counts each in whole ticks (src/world/bodies/big/plan.ts): so the sum of the two.
+    const fall = ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s'));
+    const regular = ticksOf(deadBodyListedS());
+    expect(settingNumber('boss_death_fall_s') / settingNumber('boss_death_key_s')).toBe(Math.round(settingNumber('boss_death_fall_s') / settingNumber('boss_death_key_s')));
+    expect(deadFightBodyListedTicks('giant')).toBe(Math.max(fall, regular));
+    expect(deadFightBodyListedTicks('boss')).toBe(Math.max(fall, ticksOf(settingNumber('lord_death_s')), regular));
+    for (const form of FIGHT_FORMS) expect(deadFightBodyListedTicks(form), form).toBeGreaterThan(regular);
+    // A giant's listing ends with its own death, short of the lord's.
+    expect(deadFightBodyListedTicks('giant')).toBeLessThan(deadFightBodyListedTicks('boss'));
     const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
     const forms = [...new Set(state.enemies.map((e) => e.form))];
     for (const form of FIGHT_FORMS) expect(forms, form).toContain(form);
@@ -84,7 +81,7 @@ describe('the moment of a body on the scene\'s item', () => {
     for (const form of forms) {
       const body = state.enemies.find((e) => e.form === form)!;
       const dead = moments.killed(body.id, tick, body.pos.x, body.pos.y, body, state.rider.pos.x)!;
-      const ticks = ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
+      const ticks = FIGHT_FORMS.includes(form) ? deadFightBodyListedTicks(form) : ticksOf(deadBodyListedS());
       expect(deadBodyListedTicks(form), form).toBe(ticks);
       expect([dead.form, dead.at, dead.until], form).toEqual([form, tick, tick + ticks]);
     }
@@ -184,11 +181,24 @@ describe('the moment of a body on the scene\'s item', () => {
     // Two models ride one run, tick for tick. `late` is ticked with no painter of a body registered (a page
     // stepped with no picture between, its packs not yet in); `early` with one. Then each picture is taken
     // with the same painters for both: the two lists must be one list, the dead and the bursts with them.
+    // THE NUMBERS' STACK IS OUT OF THIS TEST (numbersAsBefore, the switch the stack's sheet is made with): a
+    // damage number is laid clear of the others ONCE, on the tick it is born, by the boxes the painters of
+    // THAT tick lay (the lead's ruling of Dec 5, 2026, 2:55 PM MT; model.ts, stackNumbers: how high a number
+    // starts over its body is its painter's, kit/REQUESTS.md R39), so that the stack is the ticks' and never
+    // the pictures' pace. A number born while a body's painter was not yet in keeps the room it was born
+    // with, and the one the cap let go stays gone: where two models are ticked under two sets of painters
+    // their stacks are two, and with them the ids of the effects born after (a hit summed into a number of
+    // one stack is a new number in the other). MEASURED with the stack in, Dec 5, 2026: places of numbers up
+    // to 1.61 L apart from step 1, the ids one apart from step 17. The law of this test is the deaths'.
+    // PICK (no line of the plan speaks of a pack that comes in during a ride; the app holds its packs before
+    // the first tick, STATED): the stack is not laid again when a painter comes in. To undo: lay it at the picture.
     const painter: WorldPainter = (item, s) => { s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1); };
     const run = madeRun();
     const state = run.dev.state;
     const late = new SceneModel();
     const early = new SceneModel();
+    late.numbersAsBefore = true;
+    early.numbersAsBefore = true;
     const seen = { deadPainted: 0, burstsPainted: 0, deadBare: 0, burstsBare: 0 };
     for (let n = 0; n < STEPS; n++) {
       const events = run.step();
@@ -218,7 +228,8 @@ describe('the moment of a body on the scene\'s item', () => {
   it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark and no burst of the scene\'s over it', () => {
     const asked: DrawItem[] = [];
     paintBodies((item, s) => {
-      asked.push({ ...(item as DrawItem) });
+      // What the list hands the painter: a body's top is measured with a sink of its own, with a body that is not the state's (measure.ts, measuresTop).
+      if (!measuresTop(s)) asked.push({ ...(item as DrawItem) });
       s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1);
     });
     const run = madeRun();

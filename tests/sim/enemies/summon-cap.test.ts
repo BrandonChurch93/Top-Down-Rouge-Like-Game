@@ -110,6 +110,34 @@ describe('Host.births and Host.promise: the room of a cast under the cap', () =>
   });
 });
 
+describe('enemies.promisedBirths, the contract\'s word for the director (R97; src/sim/contract/modules.ts)', () => {
+  it('counts the births the casts that stand have promised and not yet borne, one a place: less by a birth, by a cast its caster ends and by a caster gone', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const a = caster(bed);
+    const b = caster(bed, num(RAISE, 'sideSpot_L'));
+    const host = hostOf(bed.state, bed.ctx);
+    const child = swarmBody(bed.ctx, a.body);
+    const ofA: Vec[] = [{ x: a.pos.x, y: a.pos.y + 1 }, { x: a.pos.x, y: a.pos.y + 1 + 1 }, { x: a.pos.x, y: a.pos.y + 1 + 1 + 1 }];
+    const ofB: Vec[] = [{ x: b.pos.x - 1, y: b.pos.y }, { x: b.pos.x - 1 - 1, y: b.pos.y }];
+    leave(bed, ofA.length + ofB.length);
+    const count = (): number | undefined => enemies.promisedBirths?.(bed.state);
+    expect(count()).toBe(0);
+    expect(host.promise!(a, child, ofA)).toEqual(ofA);
+    expect(count()).toBe(ofA.length);
+    expect(host.promise!(b, child, ofB)).toEqual(ofB);
+    expect(count()).toBe(ofA.length + ofB.length);
+    // A birth: the place it was told is no longer promised.
+    expect(host.spawnChild(child, ofA[0]!, a)).not.toBeNull();
+    expect(count()).toBe(ofA.length - 1 + ofB.length);
+    // The caster ends its cast itself.
+    expect(host.promise!(b, child, [])).toEqual([]);
+    expect(count()).toBe(ofA.length - 1);
+    // The caster is gone.
+    enemies.remove(bed.state, bed.ctx, a.id, 'silent');
+    expect(count()).toBe(0);
+  });
+});
+
 describe('Raise, Summoner, at the device\'s cap (BUILD-53, 10)', () => {
   it('on a field with room the count told is the count born, each at its circle, and the beat is said once', { timeout: RIDE_LIMIT_MS }, () => {
     const bed = makeBed();

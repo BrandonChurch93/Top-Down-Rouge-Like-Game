@@ -1,0 +1,398 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Rime Glaive the plan's words and the draft laid by script, computer at the closer view - main 06f459f6 - 3180x5067.png",
+   "bytes": 1288054
+  },
+  {
+   "sheet": "Dusk Knight - Rime Glaive the plan's words and the draft laid by script, upright phone at the closer view - main 06f459f6 - 3380x4449.png",
+   "bytes": 1000819
+  }
+ ],
+ "main": "06f459f6",
+ "cut": {
+  "original": "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+  "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+  "item": "rime_glaive",
+  "box": [
+   600,
+   227,
+   518,
+   473
+  ],
+  "join": 6,
+  "pieces": 1,
+  "clearedPx": 0,
+  "frame": [
+   518,
+   473
+  ],
+  "solidAreaPx": 50277,
+  "endsPx": [
+   [
+    9,
+    468
+   ],
+   [
+    489,
+    42
+   ]
+  ],
+  "lengthPx": 641.8,
+  "buttPx": [
+   9,
+   468
+  ],
+  "bladePaintPx": 9590,
+  "bladeBoxPx": [
+   324,
+   5,
+   189,
+   237
+  ],
+  "bladeMiddlePx": [
+   453.6,
+   96.6
+  ],
+  "tipPx": [
+   485,
+   45
+  ],
+  "icePaleRgb": [
+   253,
+   255,
+   255
+  ],
+  "iceCyanRgb": [
+   77,
+   208,
+   236
+  ],
+  "paintJustOutsideTheBoxPx": 0
+ },
+ "takenOutPx": 168.64771672205742,
+ "lengthPx": 641.775661738586,
+ "circlePx": [
+  [
+   305.0,
+   191.0
+  ],
+  236.83855260493382
+ ],
+ "measures": [
+  {
+   "boxPx": [
+    58,
+    53
+   ],
+   "paintPx": 699,
+   "farthestPx": 36.2,
+   "middlePx": [
+    965.0,
+    266.5
+   ],
+   "offPx": [
+    0.21,
+    -0.11
+   ],
+   "window": "wide",
+   "column": "A",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.4143143143948,
+   "hitRadiusPx": 37.2,
+   "largestPx": [
+    106.6,
+    97.3
+   ]
+  },
+  {
+   "boxPx": [
+    61,
+    52
+   ],
+   "paintPx": 1028,
+   "farthestPx": 36.2,
+   "middlePx": [
+    965.5,
+    266.0
+   ],
+   "offPx": [
+    0.39,
+    0.21
+   ],
+   "window": "wide",
+   "column": "B",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.4143143143948,
+   "hitRadiusPx": 37.2,
+   "largestPx": [
+    144.3,
+    131.8
+   ]
+  },
+  {
+   "boxPx": [
+    71,
+    65
+   ],
+   "paintPx": 1026,
+   "farthestPx": 44.2,
+   "middlePx": [
+    1029.5,
+    439.5
+   ],
+   "offPx": [
+    -0.41,
+    -0.11
+   ],
+   "window": "ipad",
+   "column": "A",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.03842970788372,
+   "hitRadiusPx": 45.9,
+   "largestPx": [
+    131.3,
+    119.9
+   ]
+  },
+  {
+   "boxPx": [
+    76,
+    64
+   ],
+   "paintPx": 1541,
+   "farthestPx": 44.3,
+   "middlePx": [
+    1030.0,
+    439.0
+   ],
+   "offPx": [
+    -0.31,
+    0.41
+   ],
+   "window": "ipad",
+   "column": "B",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 131.03842970788372,
+   "hitRadiusPx": 45.9,
+   "largestPx": [
+    177.7,
+    162.3
+   ]
+  },
+  {
+   "boxPx": [
+    70,
+    64
+   ],
+   "paintPx": 1003,
+   "farthestPx": 43.8,
+   "middlePx": [
+    595.0,
+    820.0
+   ],
+   "offPx": [
+    -0.26,
+    0.44
+   ],
+   "window": "phoneUpright",
+   "column": "A",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.3245795414145,
+   "hitRadiusPx": 44.9,
+   "largestPx": [
+    128.5,
+    117.4
+   ]
+  },
+  {
+   "boxPx": [
+    74,
+    63
+   ],
+   "paintPx": 1481,
+   "farthestPx": 43.8,
+   "middlePx": [
+    596.0,
+    818.5
+   ],
+   "offPx": [
+    0.35,
+    -0.06
+   ],
+   "window": "phoneUpright",
+   "column": "B",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.3245795414145,
+   "hitRadiusPx": 44.9,
+   "largestPx": [
+    174.1,
+    158.9
+   ]
+  },
+  {
+   "boxPx": [
+    70,
+    64
+   ],
+   "paintPx": 1003,
+   "farthestPx": 43.8,
+   "middlePx": [
+    1284.0,
+    255.0
+   ],
+   "offPx": [
+    0.25,
+    0.23
+   ],
+   "window": "phoneSideways",
+   "column": "A",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.35049368572487,
+   "hitRadiusPx": 44.9,
+   "largestPx": [
+    128.6,
+    117.4
+   ]
+  },
+  {
+   "boxPx": [
+    74,
+    63
+   ],
+   "paintPx": 1481,
+   "farthestPx": 43.5,
+   "middlePx": [
+    1284.0,
+    254.5
+   ],
+   "offPx": [
+    -0.13,
+    0.72
+   ],
+   "window": "phoneSideways",
+   "column": "B",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 128.35049368572487,
+   "hitRadiusPx": 44.9,
+   "largestPx": [
+    174.1,
+    159.0
+   ]
+  },
+  {
+   "window": "wide",
+   "turnAskedPx": [
+    1345.8,
+    700.2
+   ],
+   "turnOffPx": [
+    0.31,
+    0.77
+   ],
+   "throwPx": 404.4,
+   "riderPx": [
+    963.7,
+    588.0
+   ]
+  },
+  {
+   "window": "wide",
+   "tick": 4,
+   "what": "just thrown, falling from the saddle to its lane",
+   "movedPx": 3668
+  },
+  {
+   "window": "wide",
+   "tick": 16,
+   "what": "on its way out, the broken trace behind it",
+   "movedPx": 3898
+  },
+  {
+   "window": "wide",
+   "tick": 28,
+   "what": "at its turn",
+   "movedPx": 3658
+  },
+  {
+   "window": "wide",
+   "tick": 41,
+   "what": "on its way back, shedding chips",
+   "movedPx": 4157
+  },
+  {
+   "window": "wide",
+   "tick": 53,
+   "what": "about to be caught",
+   "movedPx": 4460
+  },
+  {
+   "window": "wide",
+   "liftDrawnPx": 21,
+   "liftAskedPx": 20.2,
+   "shadowDrawnWidePx": 78,
+   "shadowAskedWidePx": 74.5
+  },
+  {
+   "window": "phoneUpright",
+   "turnAskedPx": [
+    967.7,
+    1495.9
+   ],
+   "turnOffPx": [
+    -0.4,
+    0.14
+   ],
+   "throwPx": 487.6,
+   "riderPx": [
+    593.9,
+    1207.1
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 4,
+   "what": "just thrown, falling from the saddle to its lane",
+   "movedPx": 5383
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 16,
+   "what": "on its way out, the broken trace behind it",
+   "movedPx": 5653
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 28,
+   "what": "at its turn",
+   "movedPx": 5331
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 41,
+   "what": "on its way back, shedding chips",
+   "movedPx": 5764
+  },
+  {
+   "window": "phoneUpright",
+   "tick": 53,
+   "what": "about to be caught",
+   "movedPx": 6499
+  },
+  {
+   "window": "phoneUpright",
+   "liftDrawnPx": 24,
+   "liftAskedPx": 24.4,
+   "shadowDrawnWidePx": 93,
+   "shadowAskedWidePx": 89.8
+  }
+ ]
+}

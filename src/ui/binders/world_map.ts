@@ -13,7 +13,9 @@ import type { Step } from '../road';
 import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
+import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['world_map'] as const;
 
@@ -29,6 +31,11 @@ export interface MapView {
   picked: number;
   /** The land whose fog is lifting now, after its neighbour's lord fell (GAME-PLAN-exact-rules.md l.89, F6); else null. */
   lifting: number | null;
+  /**
+   * Lands held open whatever was cleared, by their numbers: the mark of the review door of the play copy
+   * (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT). No view of the plain build holds it.
+   */
+  open?: readonly number[];
 }
 
 /** The lands in the order of the plan, each with the code the layouts name it by. */
@@ -50,6 +57,7 @@ export const clearedIn = (view: MapView, n: number): number => Math.max(0, Math.
 export function isOpen(view: MapView, n: number): boolean {
   const prev = before(n);
   if (landOf(n) === undefined) return false;
+  if (view.open?.includes(n) === true) return true;
   return prev === undefined || (isOpen(view, prev.number) && clearedIn(view, prev.number) >= prev.levels.length);
 }
 
@@ -336,7 +344,9 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
   showLands(elements, view, shape);
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
+const laid: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
+/** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
+export const bind: Binder = headed(walleted(laid));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

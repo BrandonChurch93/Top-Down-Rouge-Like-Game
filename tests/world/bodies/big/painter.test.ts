@@ -8,9 +8,9 @@ import * as iceModule from '../../../../src/world/bodies/ice';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, GIANT_BOAR_PART, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
+import { BODIES, GIANT_BOAR_PART, LINES, WAITING, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
-import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
+import { codeMotionOfBig, hitPulseRgb } from '../../../../src/world/bodies/big/plan';
 
 /**
  * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
@@ -27,6 +27,11 @@ function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   return { laid, sink: { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+/** A sink that has the contract's word `shapeOf`, as the scene's has: a shape made at the draw is a lay like a picture. */
+function worded(now: number): { laid: Laid[]; sink: WorldSink } {
+  const s = sink(now);
+  return { laid: s.laid, sink: { ...s.sink, shapeOf: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { s.laid.push({ frame, x, y, sx, sy, rot, tint, alpha }); } } as WorldSink };
+}
 
 describe('the painter of a big painted body', () => {
   it('lays the shadow, the key and the outline pair in that order, on the body\'s place', () => {
@@ -105,8 +110,9 @@ describe('the painter of a big painted body', () => {
       bigPainter(body, every)(item({ flags, ...more }), { ...s.sink, flashing } as WorldSink);
       return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
     };
-    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    // the pulse's colour is the data's (addendum 047, `HitFlash_rgb`), read by the big bodies' one reader
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
     // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
     // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
     // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
@@ -131,8 +137,8 @@ describe('the painter of a big painted body', () => {
     expect(hitAt('reduced', T + tint.ticks)).toBeUndefined();
     expect(hitAt('reduced', T + tint.ticks + 1)).toBeUndefined();
     // the white shape stands as long as the scene's flag does
-    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
-    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
+    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
+    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
   });
 
   it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
@@ -203,14 +209,16 @@ describe('the painter of a big painted body', () => {
     const asked = new Set<string>();
     const book: FrameBook = (name) => { asked.add(name); return held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null; };
     const paint = bigPainter(body, book);
+    // the sink has the word, as the scene's has: the hit's shape is asked of the key's own frame (shape.ts) and no
+    // stored shape is asked of the book, which holds none since the part's flash frames left it (flash.test.ts)
     const states: [string, string | undefined][] = [['entry', undefined], ['approach', undefined], ['rest', undefined], ['opening', undefined], ['wallStun', undefined], ['wrongFoot', undefined]];
     for (const a of body.clips.attacks) for (const state of ['tell', 'strike', 'recovery']) states.push([state, a.names[0]]);
     for (const [state, card] of states) for (let now = 0; now < 130; now++) {
-      const s = sink(now);
+      const s = worded(now);
       paint(item({ state, until: 130, card, flags: FLAG.flash, hitAt: now % 2 ? 0 : undefined }), s.sink);
       expect(s.laid.length, `${state} at ${now}`).toBe(4);
     }
-    for (let now = 0; now < 60; now++) { const s = sink(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
+    for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
     for (const name of asked) expect(held.has(name), name).toBe(true);
     // and every painted key is one a state shows
     const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
@@ -221,8 +229,26 @@ describe('the painter of a big painted body', () => {
 
 describe('the two doors of the big bodies', () => {
   it('hangs each line on its pack, look and form', () => {
-    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant']]);
-    for (const line of BODIES) expect(typeof line.painter(every)).toBe('function');
+    expect(LINES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant'],
+      ['la2', 'enemy_la2_giant_briar_thrall', 'giant'], ['la2', 'enemy_la2_giant_dire_wolf', 'giant'], ['la2', 'enemy_la2_giant_barkskin_treant', 'giant'],
+      ['la1', 'enemy_la1_houndmaster', 'namedElite'],
+      ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant'],
+      ['la4', 'enemy_la4_giant_sand_skitterer', 'giant'], ['la4', 'enemy_la4_giant_jackal_raider', 'giant'], ['la4', 'enemy_la4_giant_sandstone_golem', 'giant'],
+      ['la5', 'enemy_la5_giant_frost_draugr', 'giant'], ['la5', 'enemy_la5_giant_snow_stalker', 'giant'], ['la5', 'enemy_la5_giant_glacial_ram', 'giant'],
+      ['la1', 'enemy_la1_brigand_quarrelmaster', 'boss'], ['la1', 'enemy_la1_powder_badger', 'boss'],
+      ['la1', 'enemy_la1_skull_banner_warchief', 'boss'], ['la1', 'enemy_la1_skull_banner_warchief', 'part'],
+      ['la1', 'enemy_la1_fox_plunder_rider', 'boss'],
+      ['la7', 'enemy_la7_giant_redcap_cutthroat', 'giant'], ['la7', 'enemy_la7_giant_gloam_hound', 'giant'], ['la7', 'enemy_la7_giant_blackthorn_knight', 'giant'],
+      ['la8', 'enemy_la8_giant_marble_acolyte', 'giant'], ['la8', 'enemy_la8_giant_brazen_eye_wheel', 'giant'], ['la8', 'enemy_la8_giant_dawn_lancer', 'giant']]);
+    for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
+  });
+  it('names to the game every line but those that wait for their pack, each with its reason', () => {
+    for (const w of WAITING) {
+      expect(LINES.filter((l) => l.look === w.look && l.form === w.form), w.look).toHaveLength(1);
+      expect(w.why.trim().length, w.look).toBeGreaterThan(0);
+    }
+    expect(BODIES).toEqual(LINES.filter((l) => !WAITING.some((w) => w.look === l.look && w.form === l.form)));
+    expect(BODIES.length).toBe(LINES.length - WAITING.length);
   });
   it('installBig names its lines and is safe to call twice', () => {
     expect(installBig()).toBe(BODIES.length);

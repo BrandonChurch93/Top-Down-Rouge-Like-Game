@@ -2,7 +2,8 @@
 // name (pipeline/art/PACK.md, "The single pictures: the item icons (OWED O798)": "`public/assets/items/<id>.webp`,
 // the address a screen's layout names as `art/cache/<id>.webp` (the binding is the screens' own rev)"). The ids
 // are the data's own; no list of them is typed here.
-import { fusions, relics, weapons } from '../data/index';
+import { dataTable, dataTableIds, fusions, relics, weapons } from '../data/index';
+import type { HandCard } from '../sim/contract/index';
 import type { LayoutElement } from './layouts';
 
 /** The folder a layout names an item's picture in (research/round7/compose/SCHEMA.md l.227: "give them as `picture`"). */
@@ -22,14 +23,84 @@ export const ITEM_IDS: ReadonlySet<string> = new Set([
   ...Object.keys(relics.items),
 ]);
 
+/**
+ * The cards that are no item's (src/sim/contract/types.ts, `HandCard.kind`; game-plan/SCREENS-run.md l.1037, LR24:
+ * "slot 3 fills with `Heal` ... slots 2 and 3 fill with `Heal` and `Gold`"), in the order a hand deals them.
+ */
+export const SUPPLY_KINDS = ['heal', 'gold'] as const satisfies readonly HandCard['kind'][];
+/** The head of the name the composed files give such a card's picture (`pickup_heal`, `pickup_gold`: SEEN in src/ui/layouts/level_up). */
+const SUPPLY_HEAD = 'pickup_';
+/**
+ * The name of such a card's picture. PICK (research/round7/compose/art/ART-INDEX.md l.107, l.116: "ids of mine
+ * where the catalogue has none (... `pickup_gold`, `pickup_heal` ...)"; no file of the plan names them): the
+ * composed files' own names are kept, so a file of the site stands for the name a layout gives, as an item's does.
+ */
+export const supplyOf = (kind: (typeof SUPPLY_KINDS)[number]): string => `${SUPPLY_HEAD}${kind}`;
+/** The pictures of the cards that are no item's: single files beside the items', none of them an item's. */
+export const SUPPLY_IDS: ReadonlySet<string> = new Set(SUPPLY_KINDS.map(supplyOf));
+
+/**
+ * The tail of a larger cut of a picture: where a box asks more than the first cut holds, the composing names the
+ * same piece by its cut's side (research/round7/compose/dk/art.py l.39: "f'{pid}.webp') if max_px == 640 else
+ * ... f'{pid}_{max_px}.webp'"). The site keeps one file an item (pipeline/art/PACK.md, "The single pictures"),
+ * so every cut of an item is that item's one file.
+ */
+const CUT = /_\d+$/;
+
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
 
-/** The item a layout's picture names, or null where it names no item (a body, a look, a land: not single files). */
+/**
+ * The single picture a layout's picture names (an item's, or that of a card that is no item's: O1456), or null
+ * where it names none (a body, a look, a land: not single files).
+ */
 export function itemOf(picture: string): string | null {
   if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
-  const id = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
-  return ITEM_IDS.has(id) ? id : null;
+  const stem = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
+  const single = (id: string): boolean => ITEM_IDS.has(id) || SUPPLY_IDS.has(id);
+  if (single(stem)) return stem;
+  const id = stem.replace(CUT, '');
+  return id !== stem && single(id) ? id : null;
+}
+
+/**
+ * The pictures of the mount's mutation stages: two single files a stage (public/assets/mutations/pack.json,
+ * `note`: "two a mutation stage (`<id>.webp` the stall's, `<id>_cue.webp` the cue's)"). The stages are the
+ * data's (the mutations' table, game-plan/BALANCE-build.md l.146 to l.163); a layout names a stage's picture as
+ * it names an item's, `art/cache/<id>.webp`.
+ */
+export const MUTATIONS_AT = 'assets/mutations/';
+/** The tail of the cue's file: the planning's cut of the stage's picture, made as a file of its own. */
+const CUE = '_cue';
+/** Every stage of every mutation line. */
+export const MUTATION_IDS: ReadonlySet<string> = new Set(dataTableIds('mutations').flatMap((line) => (dataTable('mutations').rows[line].stages ?? []).map((stage) => stage.id)));
+/** The address of a stage's whole picture (the Stable's stall). */
+export const stallAddress = (id: string): string => `${MUTATIONS_AT}${id}${KIND}`;
+/** The address of a stage's cue (the mount's cue on the card of a change). */
+export const cueAddress = (id: string): string => `${MUTATIONS_AT}${id}${CUE}${KIND}`;
+
+/** The stage a layout's picture names (any cut of it: `CUT`), or null where it names none. */
+export function mutationOf(picture: string): string | null {
+  if (!picture.startsWith(COMPOSED_AT) || !picture.endsWith(KIND)) return null;
+  const stem = picture.slice(COMPOSED_AT.length, picture.length - KIND.length);
+  if (MUTATION_IDS.has(stem)) return stem;
+  const id = stem.replace(CUT, '');
+  return id !== stem && MUTATION_IDS.has(id) ? id : null;
+}
+
+/**
+ * The address of the single picture an element shows whole in its box, or null where it shows none. An item's
+ * picture is its one file; NOT BUILT: a `crop` of an item's picture (two places of the carried layouts) is
+ * counted in the pixels of the planning's own file, which the site does not hold, so such a place tells none. A
+ * stage of the mount's mutations is its stall's file where the layout shows it whole and its cue's where the
+ * layout cuts the cue out of it: the cue's file IS that cut, made as a file of its own, so it is shown whole.
+ */
+export function artAddress(el: { picture?: string; crop?: unknown }): string | null {
+  if (el.picture === undefined) return null;
+  const id = el.crop === undefined ? itemOf(el.picture) : null;
+  if (id !== null) return itemAddress(id);
+  const stage = mutationOf(el.picture);
+  return stage === null ? null : el.crop === undefined ? stallAddress(stage) : cueAddress(stage);
 }
 
 /** The picture a layout names for an item. */

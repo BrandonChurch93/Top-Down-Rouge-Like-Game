@@ -1,0 +1,222 @@
+{
+ "note": "MADE BY assets-src/rider/outline-look.py measure. The plan's measure of the rider's edge (the procedure of contrast-pass.py, unchanged) with the edge by the lever of the outline look. Reported, no gate; nothing of it is built.",
+ "plan": "game-plan/BALANCE-feel.md l.217",
+ "passAtLeast": 3.0,
+ "percentile": 10.0,
+ "reachPx": 2,
+ "rigHeightPx": 91.0,
+ "pxPerL": 67.41,
+ "palest": "wear a",
+ "darkest": "grass 1",
+ "madeFrom": "c11aa29aa41e2a75cc748207585b7a6b34b010ce12ec9a80badeb4e6646ee9d9",
+ "columns": {
+  "pair": {
+   "patches": {
+    "grass 1": {
+     "worstKey": "gallop-3",
+     "tenth": 3.83,
+     "passes": true
+    },
+    "grass 2": {
+     "worstKey": "gallop-6",
+     "tenth": 3.8,
+     "passes": true
+    },
+    "grass 3": {
+     "worstKey": "gallop-4",
+     "tenth": 3.83,
+     "passes": true
+    },
+    "wear a": {
+     "worstKey": "gallop-4",
+     "tenth": 4.24,
+     "passes": true
+    },
+    "wear c": {
+     "worstKey": "gallop-2",
+     "tenth": 3.96,
+     "passes": true
+    },
+    "wear e": {
+     "worstKey": "gallop-4",
+     "tenth": 4.02,
+     "passes": true
+    },
+    "paving a": {
+     "worstKey": "gallop-4",
+     "tenth": 3.96,
+     "passes": true
+    },
+    "paving d": {
+     "worstKey": "gallop-4",
+     "tenth": 3.89,
+     "passes": true
+    },
+    "paving f": {
+     "worstKey": "gallop-2",
+     "tenth": 3.88,
+     "passes": true
+    }
+   },
+   "passing": 9,
+   "of": 9,
+   "least": 3.8
+  },
+  "dark": {
+   "patches": {
+    "grass 1": {
+     "worstKey": "gallop-5",
+     "tenth": 3.33,
+     "passes": true
+    },
+    "grass 2": {
+     "worstKey": "gallop-5",
+     "tenth": 3.15,
+     "passes": true
+    },
+    "grass 3": {
+     "worstKey": "halt-1",
+     "tenth": 3.3,
+     "passes": true
+    },
+    "wear a": {
+     "worstKey": "gallop-6",
+     "tenth": 3.65,
+     "passes": true
+    },
+    "wear c": {
+     "worstKey": "gallop-4",
+     "tenth": 3.4,
+     "passes": true
+    },
+    "wear e": {
+     "worstKey": "gallop-5",
+     "tenth": 3.61,
+     "passes": true
+    },
+    "paving a": {
+     "worstKey": "gallop-4",
+     "tenth": 3.4,
+     "passes": true
+    },
+    "paving d": {
+     "worstKey": "gallop-4",
+     "tenth": 3.32,
+     "passes": true
+    },
+    "paving f": {
+     "worstKey": "gallop-2",
+     "tenth": 3.32,
+     "passes": true
+    }
+   },
+   "passing": 9,
+   "of": 9,
+   "least": 3.15
+  },
+  "third": {
+   "patches": {
+    "grass 1": {
+     "worstKey": "gallop-5",
+     "tenth": 3.26,
+     "passes": true
+    },
+    "grass 2": {
+     "worstKey": "gallop-5",
+     "tenth": 3.06,
+     "passes": true
+    },
+    "grass 3": {
+     "worstKey": "halt-1",
+     "tenth": 3.22,
+     "passes": true
+    },
+    "wear a": {
+     "worstKey": "gallop-6",
+     "tenth": 3.61,
+     "passes": true
+    },
+    "wear c": {
+     "worstKey": "gallop-6",
+     "tenth": 3.29,
+     "passes": true
+    },
+    "wear e": {
+     "worstKey": "gallop-4",
+     "tenth": 3.61,
+     "passes": true
+    },
+    "paving a": {
+     "worstKey": "gallop-4",
+     "tenth": 3.39,
+     "passes": true
+    },
+    "paving d": {
+     "worstKey": "gallop-5",
+     "tenth": 3.22,
+     "passes": true
+    },
+    "paving f": {
+     "worstKey": "gallop-2",
+     "tenth": 3.26,
+     "passes": true
+    }
+   },
+   "passing": 9,
+   "of": 9,
+   "least": 3.06,
+   "ifTheFaintLineCountsAsInk": {
+    "patches": {
+     "grass 1": {
+      "worstKey": "gallop-5",
+      "tenth": 3.3,
+      "passes": true
+     },
+     "grass 2": {
+      "worstKey": "gallop-5",
+      "tenth": 3.12,
+      "passes": true
+     },
+     "grass 3": {
+      "worstKey": "halt-1",
+      "tenth": 3.22,
+      "passes": true
+     },
+     "wear a": {
+      "worstKey": "gallop-2",
+      "tenth": 3.67,
+      "passes": true
+     },
+     "wear c": {
+      "worstKey": "halt-1",
+      "tenth": 3.45,
+      "passes": true
+     },
+     "wear e": {
+      "worstKey": "gallop-5",
+      "tenth": 3.61,
+      "passes": true
+     },
+     "paving a": {
+      "worstKey": "gallop-4",
+      "tenth": 3.4,
+      "passes": true
+     },
+     "paving d": {
+      "worstKey": "gallop-5",
+      "tenth": 3.24,
+      "passes": true
+     },
+     "paving f": {
+      "worstKey": "gallop-2",
+      "tenth": 3.27,
+      "passes": true
+     }
+    },
+    "passing": 9,
+    "of": 9,
+    "least": 3.12
+   }
+  }
+ }
+}

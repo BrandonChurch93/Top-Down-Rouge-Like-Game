@@ -5,10 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settings } from '../../../../src/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { keyAt } from '../../../../src/world/bodies/clip';
-import { attackOf, bigPoseAt, deathTicks } from '../../../../src/world/bodies/big/big';
+import { attackOf, bigPoseAt, deathTicks, recoiled } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
+import { foxBody } from '../../../../src/world/bodies/big/fox';
 import { giantBody } from '../../../../src/world/bodies/big/giant';
-import { bigLineNumber, bigTimes, codeMotionOfBig, dataOrLineNumber, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
+import { bigLineNumber, bigTimes, codeMotionOfBig, dataOrLineNumber, gaitLs, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 
 const body = giantBody();
 const clips = body.clips;
@@ -208,14 +209,61 @@ describe('the states the fight\'s script plays', () => {
     expect(seen.size).toBe(clips.move.starts.length);
   });
 
-  it('shows the flinch\'s keys only where it rests or walks', () => {
+  it('shows the flinch\'s keys only where it stands, at rest or with no word', () => {
     const F = clips.flinch.ticks;
-    const seen: string[] = [];
-    for (let now = 0; now < F; now++) seen.push(bigPoseAt(clips, at({ state: 'rest', until: 400, hitAt: 0 }), now).frame);
-    expect([...new Set(seen)]).toEqual(clips.flinch.starts.map((_, k) => `flinch-${k + 1}`));
+    // he stands where the speed told is 0 or none is told (src/contracts/world.ts, `speed`: "0 where it stands")
+    for (const stood of [at({ state: 'rest', until: 400, hitAt: 0 }), at({ state: 'rest', until: 400, hitAt: 0, speed: 0 }), at({ state: 'approach', until: 400, hitAt: 0, speed: 0 }), at({ hitAt: 0, speed: 0 }), at({ hitAt: 0 })]) {
+      const seen: string[] = [];
+      for (let now = 0; now < F; now++) seen.push(bigPoseAt(clips, stood, now).frame);
+      expect([...new Set(seen)]).toEqual(clips.flinch.starts.map((_, k) => `flinch-${k + 1}`));
+      expect(bigPoseAt(clips, stood, F).clip).not.toBe('flinch');
+    }
     expect(bigPoseAt(clips, at({ state: 'rest', until: 400, hitAt: 0 }), F).clip).toBe('rest');
     expect(bigPoseAt(clips, at({ state: 'opening', until: 400, hitAt: 0 }), 1).frame).toBe('open-1');
     expect(bigPoseAt(clips, at({ state: 'entry', until: clips.entry.ticks, hitAt: 0 }), 1).clip).toBe('entry');
+  });
+});
+
+describe('a hit where he moves (RULED Dec 6, 2026, the lead, 5:34 AM MT: where the speed told is above 0 a hit recoils the move\'s key by code and the walk\'s keys go on)', () => {
+  const F = clips.flinch.ticks, walk = gaitLs('Walk');
+  const moving = [at({ state: 'approach', until: 400, speed: walk }), at({ state: 'rest', until: 400, speed: walk }), at({ speed: walk })];
+
+  it('keeps the walk\'s and the rest\'s own keys through the hit, every key of the walk still shown, and names no flinch key', () => {
+    expect(walk).toBeGreaterThan(0);
+    for (const plain of moving) for (let hitAt = 0; hitAt < Math.ceil(clips.move.ticks); hitAt++) {
+      const struck = { ...plain, hitAt };
+      for (let now = hitAt; now <= hitAt + F; now++) {
+        const p = bigPoseAt(clips, plain, now), q = bigPoseAt(clips, struck, now);
+        expect(q.frame, `${plain.state} at ${now}`).toBe(p.frame);
+        expect(q.clip, `${plain.state} at ${now}`).toBe(p.clip);
+        expect(q.clip).not.toBe('flinch');
+      }
+      expect(bigPoseAt(clips, struck, hitAt + F)).toEqual(bigPoseAt(clips, plain, hitAt + F));
+    }
+    // under hits that never pause (one each tick) the walk shows every key of its clip
+    const seen = new Set<string>();
+    for (let now = 0; now < Math.ceil(clips.move.ticks); now++) seen.add(bigPoseAt(clips, at({ state: 'approach', until: 400, speed: walk, hitAt: now }), now).frame);
+    expect([...seen].sort()).toEqual(clips.move.starts.map((_, k) => `move-${k + 1}`));
+  });
+
+  it('recoils by the code\'s one recoil (recoiled), back and down, inside the plan\'s squash and tilt, and no more than the Fox\'s ride recoils', () => {
+    const fox = foxBody(), ride = { id: 0, open: false, state: 'run', stateSince: 0, until: 400, speed: walk };
+    expect(fox.clips.flinch.ticks).toBe(F);
+    for (const plain of moving) {
+      const struck = { ...plain, hitAt: 0 };
+      for (let now = 0; now < F; now++) {
+        const p = bigPoseAt(clips, plain, now), q = bigPoseAt(clips, struck, now);
+        expect(q).toEqual(recoiled(clips, p, struck, now));
+        expect(q.tilt).toBeLessThan(p.tilt);
+        expect(q.squash).toBeLessThan(p.squash);
+        expect(Math.abs(q.squash)).toBeLessThanOrEqual(motion.squashShare + EPS);
+        expect(Math.abs(q.tilt)).toBeLessThanOrEqual(motion.tiltRad + EPS);
+        // the Fox's ride on the same tick of the same hit: a share of the body's height and a turn about its feet, so the same in px a length of body
+        const f = fox.poseAt!(ride, now), g = fox.poseAt!({ ...ride, hitAt: 0 }, now);
+        expect(p.tilt - q.tilt, `tilt at ${now}`).toBeLessThanOrEqual(f.tilt - g.tilt + EPS);
+        expect(p.squash - q.squash, `squash at ${now}`).toBeLessThanOrEqual(f.squash - g.squash + EPS);
+      }
+    }
   });
 });
 

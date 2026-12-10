@@ -1,6 +1,7 @@
 // A giant of the Telegraphed Charger (game-plan/ENEMIES-bosses.md, the giants' table and card G3): the Giant
 // Battering Rammer of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.211 to l.222; the approved picture is
-// EN3's rammer, bottom right). Its clips, timed by the rules' own kit of a giant's fight.
+// EN3's rammer, bottom right), the Giant Glacial Ram of land 5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.198 to
+// l.210) and the Giant Dawn Lancer of land 8 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.236 to l.249). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -13,6 +14,8 @@ import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLa
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_RAMMER_PART: PartName = 'body-la1-giant-battering-rammer';
+export const GIANT_RAM_PART: PartName = 'body-la5-giant-glacial-ram';
+export const GIANT_LANCER_PART: PartName = 'body-la8-giant-dawn-lancer';
 
 /** The names the boss module gives a giant Charger's two attacks and the state its Wall Breaker ends in (src/sim/boss/index.ts). */
 const RAM = 'ram';
@@ -44,6 +47,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     move: even(n('move'), (n('move') * stepHz()) / giantMovePoseRate(id), true),
     rest: even(n('rest'), times.rest),
     flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
     deathKeys: n('death'),
     attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
     own: {
@@ -52,6 +56,5 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  n('open');
   return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
 }

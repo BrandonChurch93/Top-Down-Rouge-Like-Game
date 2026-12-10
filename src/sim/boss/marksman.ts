@@ -28,19 +28,26 @@
 //   line ends at the first wall, the ring's or the map's where the field wrote one (ENEMIES-behaviours.md
 //   l.246; role.ts, toFirstWall), and passes over the props as LR71 has it. The body is stopped by the
 //   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
-// - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
+//
+// A line of a shape that is no straight one (LA7's arc, LA7-gloaming-glade.md l.76) waits no more: the
+// signature answers it through `lines` as the pieces of ONE bolt (`pieceOf`; marksman-la7-lure.ts), and the
+// role carries the pieces as one bolt (lock, clocks). A line with no `pieceOf` is one capsule, as before.
 import { asin } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
+import { PIECE_OF, sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
+
+/** The Arbiter of Rays' patch of sparks fizzes on the floor (LA8), a loop: a moment no attack's beat carries (beats.ts, sayMoment). */
+const SPARKS = 'B368';
 
 /** Its attacks, by the word a joint and a seam name them: M1, M2, M4, and the trigger M3. */
 export type MarksmanAttack = 'fan' | 'burst' | 'wall' | 'fallback';
@@ -101,8 +108,15 @@ export interface MarksmanSeams extends BeatSeams {
    * of the kit's (a shorter line, a line on another bearing, a bent line as several); `also` are marks that
    * lock, tell and strike with them and are checked with them (a class null is a neutral mark, no hazard);
    * `delayS` is how long after the tell's end each line flies, a number a line.
+   * `pieceOf` is for a bent line (LA7-gloaming-glade.md l.76, the arc): the bolt each answered line is a
+   * piece of, a number a line, from nought and never falling; the pieces of a bolt stand one after another
+   * from the bow, each beginning where the one before ends. They are ONE bolt: one number (`nth`), one tell
+   * and one strike (beats.ts, PIECE_OF), one hit (Hazard.group), the card's strike time for the whole of
+   * its way, one `flown`; its `delayS` is its first piece's. Absent: each line is a bolt of its own.
+   * (This `pieceOf` is the seam's own, a bolt's number among the answered lines. The role writes the
+   * contract's word of the same name, `Hazard.pieceOf`, on the hazards it lays: the first piece's id.)
    */
-  lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[] } | null;
+  lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[]; pieceOf?: number[] } | null;
   /** Told when lines have locked (they passed the check): as they stand, `nth` the number of the first. */
   locked?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): void;
   /** Told when a line's strike is over. The answer is ground laid beside the loop (beat.ts). */
@@ -269,6 +283,16 @@ export type Shot = Bolt & {
   endAt: Tick;
   /** The card's width of its line. */
   wideL: number;
+  /**
+   * A piece of a bent bolt (MarksmanSeams.lines, `pieceOf`); absent on a line that is a bolt whole.
+   * `head`: the hazard of the bolt's first piece. `from` and `until`: the ticks the whole bolt flies from and
+   * to (the piece's own `liveAt` and `endAt` are the ticks the bolt is on it). `before` and `whole`: the
+   * length of the bolt's way before this piece, and of all of it. `lead` and `trail`: how far the piece's
+   * line as it is told reaches past its first and its last end, half the line's width at a joint with a
+   * neighbour and nought at the bolt's own two ends. `last`: the piece at the bolt's far end. `mx`, `my`: the
+   * bolt's mouth.
+   */
+  bent?: { head: number; from: Tick; until: Tick; before: number; whole: number; lead: number; trail: number; last: boolean; mx: number; my: number };
 };
 
 export type MarksmanOwn = LoopOwn & BeatsOwn & {
@@ -324,6 +348,20 @@ function orderOf(own: MarksmanOwn): MarksmanVolley[] {
  * track is painted with round ends (rulings/LR490.md l.45).
  */
 const capsule = (b: Bolt, wideL: number): Shape => laneTold(lineOf(b), wideL);
+
+/**
+ * A piece of a bent bolt as a lane of its own: its line, reaching `lead` past its first end and `trail`
+ * past its last. Told and flown through `bandOn`, which draws a lane in by half its width at both ends, a
+ * piece that reaches half the width past a joint has its round end's middle ON the joint: the pieces of a
+ * bolt join with no gap and no notch, and at the bolt's own two ends (no reach) nothing is past the bow's
+ * mouth or the wall (BUILD-36).
+ */
+function pieceLine(b: Bolt, lead: number, trail: number): LaneLine {
+  const line = lineOf(b);
+  const ux = line.length > 0 ? (line.x1 - line.x0) / line.length : 1;
+  const uy = line.length > 0 ? (line.y1 - line.y0) / line.length : 0;
+  return { x0: line.x0 - ux * lead, y0: line.y0 - uy * lead, x1: line.x1 + ux * trail, y1: line.y1 + uy * trail, length: line.length + lead + trail };
+}
 
 /** A bolt's line with its length. */
 const lineOf = (b: { x0: number; y0: number; x1: number; y1: number }): LaneLine => ({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, length: dist({ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y1 }) });
@@ -385,21 +423,69 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const changed = seams?.lines?.(state, ctx, fight, body, attack, nth, kitLines) ?? null;
     const lines = changed?.lines ?? kitLines;
     const also = changed?.also ?? [];
-    const marks: AnyShape[] = lines.map((l) => capsule(l, card.wideL));
+    // The bolts: a line is a bolt whole, or the pieces of a bent one stand together (`pieceOf`).
+    const bolts: number[][] = [];
+    lines.forEach((_, k) => {
+      const of = changed?.pieceOf?.[k];
+      const before = k > 0 ? changed?.pieceOf?.[k - 1] : undefined;
+      if (of !== undefined && of === before) bolts[bolts.length - 1]!.push(k);
+      else bolts.push([k]);
+    });
+    // What is told of each line: a whole bolt's capsule; a piece's reaches to its joints (pieceLine).
+    const half = card.wideL / 2;
+    const told: Shape[] = [];
+    for (const bolt of bolts) bolt.forEach((k, i) => told.push(bolt.length === 1 ? capsule(lines[k]!, card.wideL) : laneTold(pieceLine(lines[k]!, i > 0 ? half : 0, i < bolt.length - 1 ? half : 0), card.wideL)));
+    const marks: AnyShape[] = [...told];
     // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
     for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
     if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
     const liveAt = state.clock.tick + ctx.ticks(tellS);
     const strike = Math.max(1, ctx.ticks(card.strikeS));
     const raw = frame.raw(state, ctx, card.class);
-    lines.forEach((l, k) => {
-      const from = liveAt + ctx.ticks(changed?.delayS?.[k] ?? 0);
-      // A shot is spent by its first landed hit (l.156 "A volley is one attack: it can hit the knight once").
-      const hazard = addHazard(state, {
-        ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: capsule(l, card.wideL),
-        liveAt: from, endAt: from + strike, once: true, raw, own: {},
+    bolts.forEach((bolt, j) => {
+      const from = liveAt + ctx.ticks(changed?.delayS?.[bolt[0]!] ?? 0);
+      if (bolt.length === 1) {
+        const l = lines[bolt[0]!]!;
+        // A shot is spent by its first landed hit (l.156 "A volley is one attack: it can hit the knight once").
+        const hazard = addHazard(state, {
+          ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: capsule(l, card.wideL),
+          liveAt: from, endAt: from + strike, once: true, raw, own: {},
+        });
+        own.shots.push({ id: hazard.id, attack, nth: nth + j, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
+        return;
+      }
+      // A bent bolt: its pieces are one group, spent by one hit (types.ts, H2), one mark (beats.ts,
+      // PIECE_OF: every further piece names the first, which is laid first) and one drawn thing (pieceOf). "a shot covers its whole
+      // line in the card's strike time" (l.156): each piece is live on the ticks the bolt is on it.
+      const lengths = bolt.map((k) => lineOf(lines[k]!).length);
+      const whole = lengths.reduce((sum, length) => sum + length, 0);
+      const mouth = lines[bolt[0]!]!;
+      let head = -1;
+      let before = 0;
+      bolt.forEach((k, i) => {
+        const l = lines[k]!;
+        const last = i === bolt.length - 1;
+        const on = whole > 0 ? Math.min(strike - 1, Math.floor((before * strike) / whole)) : 0;
+        const off = last || !(whole > 0) ? strike : Math.min(strike, Math.max(on + 1, Math.ceil(((before + lengths[i]!) * strike) / whole)));
+        const hazard = addHazard(state, {
+          ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: { ...told[k]! },
+          liveAt: from + on, endAt: from + off, once: true, raw, own: {},
+        });
+        if (i === 0) head = hazard.id;
+        else {
+          hazard.own[PIECE_OF] = head;
+          // The contract's word for the picture (types.ts, Hazard.pieceOf: "a piece of the one drawn thing
+          // whose first piece has this id, laid first piece first"), beside the bag's word the look reads.
+          hazard.pieceOf = head;
+        }
+        hazard.group = head;
+        hazard.groupUntil = from + strike;
+        own.shots.push({
+          id: hazard.id, attack, nth: nth + j, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from + on, endAt: from + off, wideL: card.wideL,
+          bent: { head, from, until: from + strike, before, whole, lead: i > 0 ? half : 0, trail: last ? 0 : half, last, mx: mouth.x0 + 0, my: mouth.y0 + 0 },
+        });
+        before += lengths[i]!;
       });
-      own.shots.push({ id: hazard.id, attack, nth: nth + k, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
     });
     for (const m of also) {
       // What the signature tells with the attack, kept while it stands (Ground.told).
@@ -435,9 +521,16 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       const dropped: Shot[] = [];
       for (const s of own.shots) {
         const hazard = state.hazards.find((h) => h.id === s.id);
-        if (tick < s.liveAt) {
-          // A line still in its tell is the signature's to drop (drops): it alone is cleared.
-          if (seams?.drops?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, liveAt: s.liveAt }) === true) {
+        const bent = s.bent;
+        if (tick < (bent ? bent.from : s.liveAt)) {
+          // A line still in its tell is the signature's to drop (drops): it alone is cleared. A bent bolt
+          // is asked of once, by its first piece, and dropped whole.
+          if (bent && bent.head !== s.id) {
+            if (dropped.some((d) => d.id === bent.head)) {
+              if (hazard) hazard.phase = 'spent';
+              dropped.push(s);
+            }
+          } else if (seams?.drops?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, liveAt: s.liveAt }) === true) {
             if (hazard) hazard.phase = 'spent';
             dropped.push(s);
           }
@@ -446,8 +539,26 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           // A shot that landed is spent by the rider's hand before its strike ends.
           const hit = !hazard || hazard.phase === 'spent';
           if (hazard) hazard.phase = 'spent';
-          const ground = seams?.flown?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, hit }) ?? null;
+          // A bent bolt flies on over its next piece: `flown` is told of it once, at its far end. A hit on
+          // any piece has spent them all by then, the last with them (the rider's hand: types.ts, H2, "A
+          // landed hit spends every live `once` hazard of its group", and a mark of a spent group "is spent
+          // from its first tick").
+          if (bent && !bent.last) continue;
+          const ground = seams?.flown?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: bent ? bent.mx : s.x0, y0: bent ? bent.my : s.y0, x1: s.x1, y1: s.y1, hit }) ?? null;
           if (ground) bt.ground(state, ctx, fight, body, ground);
+        } else if (bent && tick >= s.liveAt && hazard && hazard.phase !== 'spent') {
+          // A piece of a bent bolt: the part of the bolt's way flown on this tick that lies on it, with
+          // the joint's round end where the bolt comes on from a neighbour or goes on to one. Its mouth is
+          // the bolt's, and the way behind it is along the bent path (types.ts, T49: "not the straight
+          // line, where it turns").
+          hazard.phase = 'live';
+          const line = lineOf(s);
+          const span = Math.max(1, bent.until - bent.from);
+          const a = Math.min(Math.max((bent.whole * (tick - bent.from)) / span - bent.before, 0), line.length);
+          const b = Math.min(Math.max((bent.whole * Math.min(span, tick - bent.from + 1)) / span - bent.before, 0), line.length);
+          hazard.mouth ??= { x: bent.mx + 0, y: bent.my + 0 };
+          hazard.flown = bent.before + a + 0;
+          hazard.shape = flownPart(pieceLine(s, bent.lead, bent.trail), s.wideL, a + bent.lead, b + bent.lead);
         } else if (tick >= s.liveAt && hazard && hazard.phase !== 'spent') {
           hazard.phase = 'live';
           // "a shot covers its whole line in the card's strike time" (l.156): it hurts where it is on this
@@ -455,8 +566,22 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           // Nothing of it hurts behind the bow's end of the line or beyond its far end (BUILD-36; the
           // STAND-IN of role.ts, flownPart).
           const line = lineOf(s);
+          const span = Math.max(1, s.endAt - s.liveAt);
+          // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the bolt's mouth, the place it
+          // left the bow, is the first point of its line as it locked (`mouth`, or the point a signature's
+          // line begins at, MarksmanSeams.lines), written once, on the tick of the release, as a point of the
+          // hazard's own; and the way behind it, nought at the release and a tick's step more on each tick
+          // it is laid again. A bolt a hit has spent is laid no more and keeps both as they stood.
+          // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds
+          // each tick's step on the tick it lays the shot again", does not say whether a tick's own step is
+          // behind the shot on that tick; game-plan/ENEMIES-bosses.md l.156, "a shot covers its whole line
+          // in the card's strike time"): `flown` is the way to the near end of this tick's piece, where the
+          // bolt stood as the tick began, as the Runner's knives say it (runner.ts, `act`). The contract's
+          // builder's word of Dec 6, 2026, 1:41 AM MT: it stands. To undo: the far end, `b` of the piece
+          // below.
+          hazard.mouth ??= { x: s.x0 + 0, y: s.y0 + 0 };
+          hazard.flown = (line.length * (tick - s.liveAt)) / span + 0;
           if (line.length > 0) {
-            const span = Math.max(1, s.endAt - s.liveAt);
             const a = (line.length * (tick - s.liveAt)) / span;
             const b = (line.length * Math.min(span, tick - s.liveAt + 1)) / span;
             hazard.shape = flownPart(line, s.wideL, a, b);
@@ -766,7 +891,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       const word = own.phase === 'opening' ? 'opening' : own.phase === 'rest' || own.attack === '' ? 'rest' : own.attack;
       // "its marks not yet live are cleared; marks already striking finish" (l.160).
       const unlit = new Set<number>();
-      for (const s of own.shots) if (tick < s.liveAt) unlit.add(s.id);
+      // A bent bolt that flies finishes whole: its pieces yet to be flown over are no marks not yet live.
+      for (const s of own.shots) if (tick < (s.bent ? s.bent.from : s.liveAt)) unlit.add(s.id);
       for (const p of own.also) if (tick < p.liveAt) unlit.add(p.id);
       for (const p of own.patches) if (tick < p.liveAt) unlit.add(p.id);
       if (unlit.size > 0) {
@@ -909,6 +1035,13 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
             own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
+            // "the caltrops land in the four rings" (l.338; the family's cue, "the patch is thrown and
+            // lands", role.ts, sayCaltrops): on the tick they land, where a patch of this Fall Back lands.
+            if (own.patches.some((p) => p.liveAt === tick)) sayCaltrops(ctx, body);
+            // "ground effect that stays (M3)" (game-plan/sound/cues.tsv, the Arbiter's spark_patch_fizz, a
+            // loop; LA8-dawnreach-terrace.md l.80 "then the striped patch, drawn as scattered gold sparks"):
+            // begun on the tick the patches of this Fall Back lie; the data ends it with the patch's own end.
+            if (own.patches.some((p) => p.liveAt === tick)) sayMoment(ctx, body, SPARKS);
             // A leap the signature called unseen: no target from its first tick to its end.
             if (own.unseen) body.targetable = false;
             return;
@@ -1103,16 +1236,36 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
     },
 
-    /** The Marksman dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
+    /**
+     * The Marksman dies: its land's signature is told (ended). The role keeps nothing that outlives it.
+     * Killed in a leap its signature called unseen (a tick of a status pays on her there: BUILD-57 point 3
+     * (a), state 5), she is set where she is next seen, at her leap's landing, a target again, so that her
+     * death is played and the frame lays what it pays where it is seen (BUILD-57 point 3 (d) "A BOSS'S
+     * DEATH IS SEEN WHOLE AND PAYS ONCE"; the frame's die() reads the body's place after this). The landing
+     * is the leap's own end, cut at a solid where one stood on its way (fallBack, toSolid): a place she
+     * stands on. A leap that is seen, and the tell of an unseen one, leave her where she is.
+     */
     died(state, ctx, fight, body) {
+      const own = marksmanOwn(fight);
+      // `unseen` stands from the leap's lock: through its tell she is seen, and dies where she stands.
+      if (own.unseen === true && own.phase === 'strike' && own.attack === 'fallback') {
+        body.pos.x = own.leap.x1;
+        body.pos.y = own.leap.y1;
+        seen(own, body);
+      }
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = marksmanOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { fan: 'M1', burst: 'M2', fallback: 'M3', wall: 'M4' });
 }

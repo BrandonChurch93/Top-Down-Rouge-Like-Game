@@ -1,0 +1,265 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py",
+  "../body-common/bake.py"
+ ],
+ "files": {
+  "assets-src/body-la1-carrion-crow-swarm/keys/death-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/death-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/death-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/death-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/death-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/death-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/death-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/death-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/death-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/hit-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/hit-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/hit-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/hit-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/hit-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/hit-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/strike-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/strike-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/strike-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/strike-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/strike-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/strike-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/strike-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/strike-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/strike-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/windup-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/windup-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/windup-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/windup-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/windup-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/windup-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/windup-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/windup-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/windup-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/windup-4.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/windup-4.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/windup-4.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/keys/windup-5.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/edge/windup-5.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/flash/windup-5.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/windup-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/windup-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/windup-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/windup-4.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/windup-5.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png",
+   "sha256": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/strike-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/strike-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/strike-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t2_one.png",
+   "sha256": "3303b20ac9faa6f8dc26764b97e1c510b22a0642cb9c260223232e3a45057b34"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/recovery-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/recovery-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/recovery-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/hit-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/hit-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t4_recover_hit.png",
+   "sha256": "551786b3f92adc5a50701022589c9af299e9405b2d2bfac6edf956a5e4a56a75"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/death-1.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/death-2.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  },
+  "assets-src/body-la1-carrion-crow-swarm/baked/death-3.png": {
+   "original": "assets-src/body-la1-carrion-crow-swarm/original/t5_death.png",
+   "sha256": "cf688ef7bef6bac960de84dd978279a6268ca1fb7165b6c3063534e763bc3aa0"
+  }
+ }
+}

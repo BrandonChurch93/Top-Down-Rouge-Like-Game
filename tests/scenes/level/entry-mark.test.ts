@@ -9,7 +9,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { addHazard, ticksOf } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ENTRY_MARK_LOOK, WARNING_LOOKS, riderRadius } from '../../../src/scenes/level/kinds';
+import { ENTRY_MARK_LOOK, FACING_MARK_LOOK, WARNING_LOOKS, riderRadius } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { layItem } from '../../../src/scenes/level/table';
@@ -65,6 +65,9 @@ describe('the entry marks of a boss\'s call, painted', () => {
           pictures++;
           for (const it of list) {
             if (it.kind !== 'warning' || it.size !== riderRadius()) continue;
+            // The knight's own quiet mark is a warning of his radius too (kit/addenda/036, rule 8), listed
+            // wherever its painter is laid: it is no entry mark of a call.
+            if (it.look === FACING_MARK_LOOK) continue;
             entryMarks++;
             expect(it.look).toBe(ENTRY_MARK_LOOK);
             const one = recorder();

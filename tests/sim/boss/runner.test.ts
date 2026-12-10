@@ -9,13 +9,13 @@ import { describe, expect, it, vi } from 'vitest';
 // whole run on two cores has made a file many times slower. No number of the game.
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels, runnerLand, runnerStrongerSpill } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
-import { HEALTH, NEAR, at, cardLane, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { HEALTH, NEAR, at, cardLane, cuesNamed, fightOf, hazardById, inside, momentNamed, momentsSince, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sharedClock, standing, tick, tickSaid, ticks, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -552,6 +552,32 @@ describe('card R4, Cart Fishtail (the stronger form; l.587 to l.595)', () => {
     expect(own(f).until - f.state.clock.tick).toBe(restTicks(f));
   });
 
+  // Card R4, Recovery (l.593 "then thumps down, spilling extra coins"), land by land: the data's view
+  // runnerStrongerSpill names what each land's own card spills there, by the settings' names. A land whose
+  // card says the recovery "uses the same spill" (boss-cards/LA2-blackwood-weald.md l.172, the Hart's Shrine
+  // Swing) spills its kit health spill, pouches and coins both.
+  it.each(levels.map((l) => l.number))('in land %i the cart\'s recovery spills what the land\'s own card names for it (the data\'s view runnerStrongerSpill)', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const named = runnerStrongerSpill(`LA${land}`);
+    const pouches = named.settings.pouches === undefined ? 0 : n(f, named.settings.pouches);
+    const coins = named.settings.coins === undefined ? 0 : n(f, named.settings.coins);
+    // Every land's card names a thing spilt there: a view that named none would make this test say nothing.
+    expect(pouches + coins).toBeGreaterThan(0);
+    if (named.same) {
+      const of = runnerLand(`LA${land}`).runner;
+      expect(named.settings).toEqual({ pouches: `${of}.spill.pouches`, coins: `${of}.spill.coins` });
+    }
+    toCart(f);
+    untilPhase(f, 'strike', 'cart');
+    expect(f.calls.placed).toHaveLength(0);
+    untilPhase(f, 'recovery', 'cart');
+    const placed = f.calls.placed as { kind: string; gold: number; line: string }[];
+    expect(placed.filter((thing) => thing.line === 'pouch')).toHaveLength(pouches);
+    expect(placed.filter((thing) => thing.line === 'coin')).toHaveLength(coins);
+    for (const thing of placed) expect(thing).toMatchObject({ kind: 'coin', gold: n(f, thing.line === 'pouch' ? 'pouch' : 'coin') });
+    expect(own(f).spilt).toBe(pouches * n(f, 'pouch') + coins * n(f, 'coin'));
+  });
+
   it('with no way out of its cone, the Knife Flick is played in its place', () => {
     const f = fixture(true);
     reach(f, 'cart');
@@ -958,6 +984,87 @@ describe('the Runner\'s gold (l.544, l.545)', () => {
   });
 });
 
+describe('the Runner\'s gold on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  /**
+   * The most turns the spill's count may take in one hit before the test calls it endless: a limit of the
+   * test, far above the turns of any spill the cap leaves room for. No number of the game.
+   */
+  const TURNS = 100_000;
+  /** The fixture's data with the test's own share under the spill's name: the condition the test sets. */
+  function shared(f: F, value: number): void {
+    const real = f.ctx.data;
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'runner.spill_every_share' ? value : real.number(asked)) };
+  }
+  /** The bag's count of spills behind a counter of its writes: the test's own bound on a loop that would not end. */
+  function counted(f: F): { turns: number } {
+    const seen = { turns: 0 };
+    const bag = own(f) as unknown as Record<string, unknown>;
+    let spills = own(f).spills;
+    Object.defineProperty(bag, 'spills', {
+      enumerable: true, configurable: true,
+      get: () => spills,
+      set: (v: number) => {
+        seen.turns += 1;
+        if (seen.turns > TURNS) throw new Error(`the spill's count took more than ${TURNS} turns in one hit`);
+        spills = v;
+      },
+    });
+    return seen;
+  }
+
+  it.each([['0', 0], ['1e-9', 1e-9], ['no number (NaN)', Number.NaN]])('a share of %s: the count of one hit ends by its own bound, the gold stays in runner.trail_gold_cap, and the bag can be saved', (_name, share) => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    shared(f, share);
+    const seen = counted(f);
+    // One hit that takes all but a part of its health.
+    f.body.hp = HEALTH / TURNS;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    const placed = f.calls.placed as { gold: number }[];
+    const cap = n(f, 'runner.trail_gold_cap');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    expect(one).toBeGreaterThan(0);
+    expect(placed.reduce((sum, t) => sum + t.gold, 0)).toBeLessThanOrEqual(cap);
+    expect(own(f).spilt).toBeLessThanOrEqual(cap);
+    // A share that names a whole count of parts pays every spill the cap has room for and no more turns
+    // than that and one; a share that names none (0, no number) spills nothing.
+    if (Number.isFinite(Math.round(1 / share))) {
+      expect(placed).toHaveLength(Math.floor(cap / one) * (n(f, 'fox.spill.pouches') + n(f, 'fox.spill.coins')));
+      expect(seen.turns).toBeLessThanOrEqual(Math.floor(cap / one) + 1);
+    } else {
+      expect(placed).toHaveLength(0);
+      expect(seen.turns).toBe(0);
+    }
+    expect(Number.isFinite(own(f).spills)).toBe(true);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    // A second hit on the same health takes no turn that pays.
+    const before = placed.length;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(placed).toHaveLength(before);
+  });
+
+  it('at the plan\'s own share nothing moves: a hit past the cap counts its parts as it did, one by one or at once', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    const one = n(f, 'fox.spill.pouches') * n(f, 'pouch') + n(f, 'fox.spill.coins') * n(f, 'coin');
+    const parts = Math.round(1 / n(f, 'runner.spill_every_share'));
+    own(f).spilt = n(f, 'runner.trail_gold_cap') - one + n(f, 'coin');
+    for (let k = 1; k <= parts; k++) {
+      f.body.hp = HEALTH - (HEALTH * k * n(f, 'runner.spill_every_share'));
+      f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+      expect(own(f).spills).toBe(k);
+    }
+    expect(f.calls.placed).toHaveLength(0);
+    const g = fixture();
+    reach(g, 'caltrop');
+    own(g).spilt = n(g, 'runner.trail_gold_cap') - one + n(g, 'coin');
+    g.body.hp = HEALTH / TURNS;
+    g.role.hit!(g.state, g.ctx, g.fight, g.body, 0);
+    expect(own(g).spills).toBe(parts - 1);
+    expect(g.calls.placed).toHaveLength(0);
+  });
+});
+
 describe('the Runner\'s loop (l.550, l.552)', () => {
   it('plays Caltrop Spill, rest, Knife Flick, rest, Wheel and Gore, opening with the rider at its heels', () => {
     const f = fixture();
@@ -1261,5 +1368,299 @@ describe('a signature\'s ring at the end of the Wheel and Gore\'s lane (RunnerSe
     expect(own(f).landing).toBeNull();
     ticks(f, f.ctx.ticks(LIFE) + f.ctx.ticks(n(f, 'runner.gore.travel_s')));
     expect(ring.phase).toBe('spent');
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The Runner's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT: a sender for
+// every line of the data's sound triggers that stands at a tick of this role). Each moment is named by the
+// plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () => {
+  /** The plan's words of the Runner's moments. */
+  const CALTROPS = /the patch is thrown and lands/;
+  const BURST = /bursts to Sprint/;
+  const SPILL = /loses a fifth of its health/;
+  const GATE = /the gate opens|turns for the far gate/;
+  const BAR = /the bar's clock steps/;
+  /** It loses so many fifths of its health in one hit, and the moments said by the hit. */
+  function lose(f: F, parts: number): string[] {
+    const from = f.ctx.events.length;
+    f.body.hp = HEALTH - (HEALTH * parts * n(f, 'runner.spill_every_share'));
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    return momentsSince(f, from);
+  }
+
+  it('the caltrops (card R1, l.558 "the caltrops land in the rings"; the family\'s cue, "the patch is thrown and lands"): said once, on the tick the tell ends and they lie, and on no tick of the tell', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, CALTROPS);
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    const from = f.ctx.events.length;
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('caltrop');
+    const liveAt = hazardById(f, own(f).hazards[0]!).liveAt;
+    until(f, () => f.state.clock.tick === liveAt - 1, 'the last tick of the tell');
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    expect(timesSaid(tickSaid(f), word)).toBe(1);
+    expect(own(f).patches.length).toBeGreaterThan(0);
+    // And no more of it while they lie.
+    const after = f.ctx.events.length;
+    park(f);
+    until(f, () => own(f).patches.length === 0, 'the caltrops taken up');
+    expect(timesSaid(momentsSince(f, after), word)).toBe(0);
+  });
+
+  it('the Sprint burst (l.541; "every 5.0 s it bursts to Sprint for 1.0 s, kicking up dust"): said on the tick each burst begins, and on no other', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, BURST);
+    const every = f.ctx.ticks(n(f, 'runner.burst_every_s'));
+    const lasts = f.ctx.ticks(n(f, 'runner.burst_s'));
+    park(f);
+    tick(f);
+    let began = 0;
+    for (let i = 0; i < 2 * every + lasts; i++) {
+      park(f);
+      const was = own(f).burstLeft;
+      const said = tickSaid(f);
+      const begins = was === 0 && own(f).burstLeft > 0;
+      if (begins) began += 1;
+      expect(timesSaid(said, word), `tick ${i}`).toBe(begins ? 1 : 0);
+    }
+    expect(began).toBe(2);
+  });
+
+  it('a burst whose time passes under a gait of a land\'s signature (RunnerSeams.pace) says nothing: no dust is kicked up', () => {
+    const f = signed({ pace: (_state, ctx) => ctx.data.number('speed_run') * ctx.data.number('knight_ride_speed_L_s') });
+    const word = momentNamed(f.body.body, BURST);
+    const every = f.ctx.ticks(n(f, 'runner.burst_every_s'));
+    park(f);
+    tick(f);
+    const from = f.ctx.events.length;
+    let began = 0;
+    for (let i = 0; i < 2 * every; i++) {
+      park(f);
+      const was = own(f).burstLeft;
+      tick(f);
+      if (was === 0 && own(f).burstLeft > 0) began += 1;
+    }
+    expect(began).toBeGreaterThan(0);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+  });
+
+  it('the coin spill (l.544; the family\'s cue, "the Runner loses a fifth of its health"): said once a spill that paid, with the hit that took the fifth; none for a hit short of a fifth, for the same fifth again, or for a spill past runner.trail_gold_cap (l.545)', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, SPILL);
+    reach(f, 'caltrop');
+    // A hit short of the first fifth.
+    const from = f.ctx.events.length;
+    f.body.hp = HEALTH - (HEALTH * n(f, 'runner.spill_every_share')) / 2;
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    expect(timesSaid(lose(f, 1), word)).toBe(1);
+    // The same fifth pays once; a hit that takes two more fifths pays two spills.
+    expect(timesSaid(lose(f, 1), word)).toBe(0);
+    expect(timesSaid(lose(f, 3), word)).toBe(2);
+    expect(own(f).spills).toBe(3);
+    // Past the cap a fifth spills nothing, and says nothing.
+    const g = fixture();
+    reach(g, 'caltrop');
+    const one = n(g, 'fox.spill.pouches') * n(g, 'pouch') + n(g, 'fox.spill.coins') * n(g, 'coin');
+    own(g).spilt = n(g, 'runner.trail_gold_cap') - one + n(g, 'coin');
+    expect(timesSaid(lose(g, 1), word)).toBe(0);
+    expect(g.calls.placed).toHaveLength(0);
+  });
+
+  it('the gate (l.542 "the gate farthest from the knight unbars"; the cues "the escape bar fills and the gate opens" and "the Runner turns for the far gate", one word of the data): said once, on the tick the escape begins, and on no tick of the ride to the gate', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, GATE);
+    // Two cues of the plan stand on this one word.
+    expect(new Set(cuesNamed(f.body.body, GATE).map((c) => c.cue)).size).toBeGreaterThan(1);
+    const last = f.ctx.ticks(n(f, 'runner.escape_s')) - 1;
+    const from = f.ctx.events.length;
+    until(f, () => {
+      park(f);
+      return own(f).lived === last;
+    }, 'the last tick of the escape clock');
+    expect(own(f).gate).toBe(null);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    park(f);
+    expect(timesSaid(tickSaid(f), word)).toBe(1);
+    expect(own(f).leaving).toBe(true);
+    expect(own(f).gate).not.toBe(null);
+    const after = f.ctx.events.length;
+    until(f, () => own(f).phase === 'gone', 'the Runner away');
+    ticks(f, 3);
+    expect(timesSaid(momentsSince(f, after), word)).toBe(0);
+  });
+
+  it('the escape bar\'s last seconds ("Runner: escape bar, last five seconds, one tick": "one tick each time the bar\'s clock steps"; SOUND.md l.169): said on the tick the bar comes to each whole second left, from the count of the cue\'s own name down to one, and at no other', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, BAR);
+    const cues = cuesNamed(f.body.body, BAR);
+    expect(cues).toHaveLength(1);
+    // "last five seconds": the count is the word of the cue's own name.
+    const count = WORDS.indexOf(/last (\w+) seconds/.exec(String(cues[0]!.row['name']))?.[1] ?? '');
+    expect(count).toBeGreaterThan(0);
+    const whole = f.ctx.ticks(n(f, 'runner.escape_s'));
+    const left: number[] = [];
+    // Long enough for the whole bar: a limit of the test, no number of the game.
+    for (let i = 0; i < whole + whole && !own(f).leaving; i++) {
+      park(f);
+      const lived = own(f).lived;
+      const said = timesSaid(tickSaid(f), word);
+      expect(said).toBeLessThanOrEqual(1);
+      if (said > 0) {
+        expect(own(f).lived).toBe(lived + 1);
+        left.push(whole - own(f).lived);
+      }
+    }
+    expect(own(f).leaving, 'the escape begun').toBe(true);
+    expect(left).toEqual(Array.from({ length: count }, (_, k) => (count - k) * f.data.stepHz));
+  });
+
+  it('the escape bar says nothing on a tick its clock stands (LR63: the Runner cannot be hit)', () => {
+    const f = fixture();
+    const word = momentNamed(f.body.body, BAR);
+    const whole = f.ctx.ticks(n(f, 'runner.escape_s'));
+    // To the tick before the bar comes to a whole second of its last.
+    until(f, () => {
+      park(f);
+      return whole - own(f).lived === f.data.stepHz + 1;
+    }, 'the tick before the last whole second');
+    f.body.targetable = false;
+    const from = f.ctx.events.length;
+    ticks(f, 9);
+    expect(whole - own(f).lived).toBe(f.data.stepHz + 1);
+    expect(timesSaid(momentsSince(f, from), word)).toBe(0);
+    f.body.targetable = true;
+    park(f);
+    expect(timesSaid(tickSaid(f), word)).toBe(1);
+  });
+
+  // The cue's row: "faster as the bar empties". The plan names no rate of it: nothing is built
+  // (the lead's standing order: an unnamed number stays off behind a test marked todo).
+  it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
+});
+
+// The time out of reach (ENEMIES-bosses.md, LR63): every land's Runner has a setting of its own for it, and
+// the data's view runnerLand names the Runner's word the setting opens with. Two cards (the Hart's, LA2 l.172,
+// and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)") write no name in their own words; the
+// data names both all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`), and the kit reads
+// every land's by its name.
+describe('the Runner\'s time out of reach, land by land (LR63)', () => {
+  it.each(levels.map((l) => l.number))('in land %i the kit holds the land\'s own unreachable_max_s, read by the name of the data\'s view runnerLand', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    const name = `${runnerLand(`LA${land}`).runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
+    expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
+  });
+});
+
+describe('the pose word of three stretches of a Runner (LoopOwn.pose; the giants painter\'s line of Dec 5, 2026, 11:41 AM MT for kit/REQUESTS.md)', () => {
+  /** The seconds a shy's opening lasts in these tests: a stand-in of the test, no number of the game. */
+  const SHY_S = 1;
+  /** The pose the role's bag says now, or null where it says none (the phase is the pose then). */
+  const pose = (f: F): string | null => ('pose' in own(f) ? (own(f) as { pose?: string }).pose ?? null : null);
+
+  it('the rest that follows a Caltrop Spill is `spilled`: no word in the tell, the word through the whole rest, no word after it', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'caltrop' });
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'rest');
+    expect(own(f).step).toBe(placeOf(f, 'caltrop'));
+    let rested = 0;
+    while (own(f).phase === 'rest') {
+      expect(pose(f)).toBe('spilled');
+      park(f);
+      tick(f);
+      rested += 1;
+      expect(rested).toBeLessThanOrEqual(restTicks(f) + 1);
+    }
+    expect(rested).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+    // The bag stays JSON: no key of the word is left behind.
+    expect('pose' in own(f)).toBe(false);
+  });
+
+  it('the opening that follows a Wheel and Gore is `gored`: no word in its tell and its charge, the word through the whole opening, no word after it', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'gore' });
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'strike');
+    expect(pose(f)).toBeNull();
+    untilPhase(f, 'opening');
+    expect(f.fight.open).toBe(true);
+    let stood = 0;
+    while (own(f).phase === 'opening') {
+      expect(pose(f)).toBe('gored');
+      tick(f);
+      stood += 1;
+      expect(stood).toBeLessThanOrEqual(f.ctx.ticks(n(f, 'runner.opening_s')) + 1);
+    }
+    expect(stood).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+  });
+
+  it('the opening that follows a Knife Flick played in the Wheel and Gore\'s place says no word: it is the phase\'s own', () => {
+    const f = fixture();
+    reach(f, 'gore');
+    f.answer = (marks) => (marks.length === 1 ? false : undefined);
+    stage(f, middle(f), at(middle(f), 2, kitCardNumber('R3', 'When', 'within_L') / 2));
+    tick(f);
+    expect(own(f).attack).toBe('flick');
+    untilPhase(f, 'opening');
+    expect(pose(f)).toBeNull();
+  });
+
+  it('a rest that follows a Knife Flick says no word', () => {
+    const f = fixture();
+    reach(f, 'flick');
+    behindIt(f, kitCardNumber('R2', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'flick' });
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBeNull();
+  });
+
+  it('the opening of a shy is `shied`, through the whole of it, and no word after it; a shy in a `spilled` rest takes the word over', () => {
+    let shies = false;
+    const f = signed({ shies: () => (shies ? { openS: SHY_S, coins: 0 } : null) });
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBe('spilled');
+    shies = true;
+    tick(f);
+    shies = false;
+    expect(own(f)).toMatchObject({ phase: 'opening', shied: true });
+    let stood = 0;
+    while (own(f).phase === 'opening') {
+      expect(pose(f)).toBe('shied');
+      tick(f);
+      stood += 1;
+      expect(stood).toBeLessThanOrEqual(f.ctx.ticks(SHY_S) + 1);
+    }
+    expect(stood).toBeGreaterThan(1);
+    expect(pose(f)).toBeNull();
+  });
+
+  it('a Runner that rides for its gate out of a `spilled` rest says the word no longer', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    untilPhase(f, 'rest');
+    expect(pose(f)).toBe('spilled');
+    own(f).leaving = true;
+    tick(f);
+    expect(own(f).phase).toBe('gate');
+    expect(pose(f)).toBeNull();
   });
 });

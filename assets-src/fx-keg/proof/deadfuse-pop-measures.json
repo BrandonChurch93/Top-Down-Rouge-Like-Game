@@ -1,0 +1,128 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, computer at the closer view - main 06f459f6 - 3006x3141.png",
+   "bytes": 2107174
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse pop the plan's words and the draft laid by script from kept pieces, upright phone at the closer view - main 06f459f6 - 3598x2956.png",
+   "bytes": 2480318
+  }
+ ],
+ "main": "06f459f6",
+ "radiusL": 1.35,
+ "strikeTicks": 6,
+ "recoveryTicks": 21,
+ "measures": [
+  {
+   "window": "wide",
+   "pxPerL": 106.43124367126968,
+   "radiusPx": 143.7,
+   "placePx": [
+    1249,
+    885
+   ],
+   "bodiesWithin": 14,
+   "reachPx": 136.1,
+   "flashPx": [
+    98,
+    78
+   ],
+   "flashAskedPx": [
+    98,
+    78
+   ],
+   "flashOffPx": [
+    -0.5,
+    -0.5
+   ],
+   "movedPxByTick": {
+    "0": 3011,
+    "1": 6331,
+    "2": 9514,
+    "3": 8556,
+    "4": 10165,
+    "5": 11161,
+    "6": 11543,
+    "7": 11664,
+    "8": 11846,
+    "9": 11880,
+    "10": 11968,
+    "11": 12041,
+    "12": 12096,
+    "13": 12090,
+    "14": 12049,
+    "15": 11852,
+    "16": 11547,
+    "17": 11047,
+    "18": 10347,
+    "19": 9236,
+    "20": 7300,
+    "21": 4817,
+    "22": 2532,
+    "23": 1260,
+    "24": 918,
+    "25": 532,
+    "26": 84,
+    "27": 0
+   },
+   "largestPuffPx": 73,
+   "puffFilePx": 219
+  },
+  {
+   "window": "phoneUpright",
+   "pxPerL": 128.47488378331835,
+   "radiusPx": 173.4,
+   "placePx": [
+    851,
+    1552
+   ],
+   "bodiesWithin": 6,
+   "reachPx": 167.6,
+   "flashPx": [
+    118,
+    94
+   ],
+   "flashAskedPx": [
+    118,
+    94
+   ],
+   "flashOffPx": [
+    -0.5,
+    -0.5
+   ],
+   "movedPxByTick": {
+    "0": 4392,
+    "1": 9225,
+    "2": 14006,
+    "3": 12540,
+    "4": 14832,
+    "5": 16283,
+    "6": 16867,
+    "7": 17130,
+    "8": 17320,
+    "9": 17588,
+    "10": 17703,
+    "11": 17773,
+    "12": 17968,
+    "13": 18023,
+    "14": 17952,
+    "15": 17772,
+    "16": 17462,
+    "17": 16794,
+    "18": 15898,
+    "19": 14382,
+    "20": 11765,
+    "21": 7838,
+    "22": 3726,
+    "23": 1922,
+    "24": 1428,
+    "25": 837,
+    "26": 122,
+    "27": 0
+   },
+   "largestPuffPx": 88,
+   "puffFilePx": 219
+  }
+ ]
+}

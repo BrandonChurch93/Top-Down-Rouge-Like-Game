@@ -7,8 +7,8 @@ import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
-  addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
-  ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
+  addChill, aimable, animScale, byNearThenOld, cycle, wayForward, foes, freeze, hit, inCapsule, isBig, nameOf, nearestFirst, num,
+  ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps, wallStop,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -36,9 +36,10 @@ function loose(f: Fire, arrows: Arrow[]): void {
     const t = targets[i] ?? targets[0]!;
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
     const len = hypot(aim.x, aim.y);
-    // A foe on the knight himself: the arrow leaves on the facing.
-    const dx = len === 0 ? f.state.rider.facing : aim.x / len;
-    const dy = len === 0 ? 0 : aim.y / len;
+    // A foe on the knight himself: the arrow leaves on the facing, the direction last ridden (frame.ts, wayForward).
+    const facing = wayForward(f.state);
+    const dx = len === 0 ? facing.x : aim.x / len;
+    const dy = len === 0 ? facing.y : aim.y / len;
     arrows.push({
       x: at.x, y: at.y, dx, dy, left: num('w_longbow_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
@@ -78,6 +79,14 @@ function tick(f: Fire): void {
       a.y = stop.y;
       a.left = 0;
     }
+    // A map's wall ends the arrow where its middle meets the wall's face (frame.ts, wallStop: the lead's
+    // ruling of Dec 6, 2026, 9:58 AM MT, the plan silent): what stood in the stretch before the face is hit.
+    const wall = wallStop(f, from.x, from.y, a.x, a.y);
+    if (wall) {
+      a.x = wall.x;
+      a.y = wall.y;
+      a.left = 0;
+    }
     // For the scene (contract 3, W1): the arrow in flight, from where it was to where it is on this tick.
     show(f, `arrow${a.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: a.x, y1: a.y, r: radius }, { from: a.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
@@ -91,7 +100,7 @@ function tick(f: Fire): void {
       }
       a.taken.push(e.id);
       a.hits -= 1;
-      const big = rowHas(f, 'big_bonus') && isBig(e) ? 1 + row(f, 'big_bonus') : 1;
+      const big = rowHas(f, 'big_bonus') && isBig(e, f.state) ? 1 + row(f, 'big_bonus') : 1;
       // For a guard: a direct hit from the arrow's place; it pierces when its pierce count is 1 or more,
       // whatever gave it (the row's or Fletching's: the lead's pick of Dec 2, 2026, 10:47 PM MT).
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
@@ -108,4 +117,7 @@ function tick(f: Fire): void {
   f.own['quiver'] = quiver;
 }
 
-export const longbow: WeaponDef = { id: 'longbow', key: 'longbow', prefix: 'w', tick };
+export const longbow: WeaponDef = {
+  id: 'longbow', key: 'longbow', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'flightSpeedMult', 'extraCount', 'extraPierce', 'more.quiverHitShare'],
+};

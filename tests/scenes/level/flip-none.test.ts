@@ -5,13 +5,13 @@
 // and after the data moves:
 //  - the RIDER's turn reads the data's setting by a name of its own (riderFlipS): the beginning of a turn
 //    (turnFrom) is the turn itself, on every turn, and every number of his item is a number;
-//  - an ENEMY's turn stays as it was: its hold between two turns is the scene's own (enemyTurnHoldS), the
-//    plan's 0.10 s of the day of the ruling, and no reader of `facing_flip_s`;
+//  - an ENEMY's turn is the plan's own line (game-plan/ENEMIES-behaviours.md l.618; the lead's order of Dec 4,
+//    2026, 10:49 PM MT): its hold between two turns is `enemy_mirror_hold_s` (enemyTurnHoldS), and no reader
+//    of `facing_flip_s`;
 //  - the dev sheets' marks have a length of their own.
 // The turn at a flip above no time is held in seam-rider.test.ts, by a flip of that file's own hand.
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import settingsProvenance from '../../../src/data/provenance/settings.json';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { isKnight } from '../../../src/scenes/level/kinds';
@@ -28,16 +28,6 @@ vi.mock('../../../src/data/index', async (theirs) => {
   const real = await theirs<typeof import('../../../src/data/index')>();
   return { ...real, settingNumber: (name: string) => (name === FLIP ? NO_TIME : real.settingNumber(name as never)) };
 });
-
-/**
- * The plan's own `facing_flip_s` (game-plan/BALANCE-feel.md l.520): where a row of the pipeline's overrides
- * moved it, the value the plan gives, kept in the data's provenance; else the data's value as it stands.
- */
-async function planFlipS(): Promise<number> {
-  const record = (settingsProvenance as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>)[FLIP];
-  if (record?.overridden) return Number(record.overridden.plan_value);
-  return (await vi.importActual<typeof import('../../../src/data/index')>('../../../src/data/index')).settingNumber('facing_flip_s');
-}
 
 function begin(): { model: SceneModel; state: State } {
   return { model: new SceneModel(), state: demoScene(aspectOf(PHASE_1_WINDOWS[0])).state };
@@ -89,9 +79,9 @@ describe('a turn with no time (facing_flip_s at 0 ticks)', () => {
     }
   });
 
-  it('turns an enemy as before the ruling: by the dead zone, and once a hold of the scene\'s own, the plan\'s flip of the day of the ruling', async () => {
-    // The hold is the plan's own value of the mount's flip, and no reader of the setting that went to no time.
-    expect(enemyTurnHoldS()).toBe(await planFlipS());
+  it('turns an enemy by the plan\'s own line: by the dead zone, and once a hold of the enemies\' own setting', () => {
+    // The hold is the plan's `enemy_mirror_hold_s` (ENEMIES-behaviours.md l.618), and no reader of the setting that went to no time.
+    expect(enemyTurnHoldS()).toBe(settingNumber('enemy_mirror_hold_s'));
     const hold = ticksOf(enemyTurnHoldS());
     expect(hold).toBeGreaterThan(1);
     const { model, state } = begin();

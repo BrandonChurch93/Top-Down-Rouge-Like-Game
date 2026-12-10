@@ -7,7 +7,7 @@ import { settingNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { DEG } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, dataView, ridden, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'frost_horn';
@@ -98,7 +98,7 @@ describe('the Frost Horn: the cone, the gust, Area', () => {
   it('turns with the knight: facing left, the gust takes the foe on the left', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
-    fx.state.rider.facing = -1;
+    ridden(fx, -1, 0);
     still(fx, length(r) / 2, 0);
     const left = still(fx, -length(r) / 2, 0);
     attack(fx, r);
@@ -121,11 +121,13 @@ describe('the Frost Horn: the cone, the gust, Area', () => {
 
   it('Area scales the cone\'s length and not its angle', () => {
     const r = rows[0]!;
-    const fx = weaponFixture(ID, r.rank, r.form);
+    // A test about the view: on the view the data starts a ride at (helper.ts, dataView).
+    const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: dataView() } });
     const area = settingNumber('area_mult_cap');
     fx.state.build.derived.areaMult = area;
-    // The rider-centred cap of BALANCE-build.md l.36, from its own setting and the view.
-    const cap = Math.max(length(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.w, fx.state.view.h));
+    // The rider-centred cap of BALANCE-build.md l.36, from its own setting and the window at 1.00x (shapes.ts,
+    // radial: state.view.base, not the rectangle shown).
+    const cap = Math.max(length(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.base.w, fx.state.view.base.h));
     const grown = Math.min(length(r) * area, cap);
     expect(grown).toBeGreaterThan(length(r));
     const far = still(fx, (length(r) + grown) / 2, 0);

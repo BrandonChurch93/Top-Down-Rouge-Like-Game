@@ -1,5 +1,3187 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 9, 2026, 9:19 AM MT (clock read 9:17:51). en4: a body born of another body pays nothing, a ride for each way it is born; R4 and R5 named; Hazard.mark and Hazard.effect
+
+By the lead's order en4 of Dec 9, 8:42 AM MT. Code commit ffb7ecd6af9dd99dc75bdbc90f017b17894882a2, ONE
+commit over main 988badfcc1f3260a6bc346f61221a67cef699955 on the branch agent/enemies-pays, TESTS ALONE (one
+new file, no file of src moved); the commit over it holds this file alone. It stands apart from the held
+0785a1c1 (agent/enemies-coin, the coin's cure): neither holds the other. This file is added to at its top
+on both branches: at the join the two entries are laid one over the other by hand.
+
+WHAT IT HOLDS: tests/sim/enemies/child-pays-nothing.test.ts, 10 tests (5 ways, each on the two seeds of the
+bed, BED_SEEDS), on the REAL LOOP with every module the game's own (src/sim/index buildModules: the pay is
+the field's and the chests' own, no stub's), at a view of 1 by name, each with its own limit of
+RIDE_LIMIT_MS, every loop bounded by the level's own length. The ride's stream `gold.carrier` gives its
+least number at each draw, so every body of the waves carries a coin and a child would pay one if it paid.
+For each way: on the tick the child is first seen, the rider's kill of it (EnemiesModule.kill) is counted in
+stats.kills, the ground holds the gems, coins, pickups and chests it held before, and state.xp and
+state.gold stand as they stood; and the count moves: the kill of a body of the waves of the child's own
+kind, put beside it, lays one gem and one coin.
+ 1. a Summoner's summon (the Coven Hexer's Raise);
+ 2. an elite's summon, the Houndmaster's hound of Kennel Call (and there the elite's own kill lays his one
+    chest: the chests' count moves on that ride);
+ 3. a Splitter's Small Child (the Sand Wraith's brood; the Splitter itself lays its gem);
+ 4. a helper's child, a helper Summoner's summon (born of the form 'helper', and a summon);
+ 5. a helper's child, a helper Splitter's Small Child (the helper Splitter itself lays nothing).
+THE GAME DOES NOT FAIL: all 10 pass on main as it stands. No cure, no finding of a fault.
+
+RED ON A MUTANT (MEASURED 8:49 AM on ffb7ecd6, the file alone, each mutant put back): paysNothing of
+src/sim/enemies/index.ts (l.2063) without `isSummon(e)`: 4 failed, 6 passed (1 and 2, both seeds);
+without `aiOf(e).small === 1`: 4 failed, 6 passed (3 and 5, both seeds); without `e.form === 'helper'`: 10
+passed, for a helper's body is refused a second time by the field's own drop (src/sim/field/index.ts l.1017);
+without that clause AND without the field's (a probe in another owner's file, put back, not committed): 2
+failed (5, "the helper Splitter itself lays nothing"), 8 passed. So a helper's CHILD is held by its being a
+summon or a Small Child; a helper Summoner's summon is held three times over.
+
+THE TESTS THAT HOLD IT TODAY, by way (before this file):
+- a Summoner's summon: tests/sim/enemies/wiring.test.ts l.216 ("a Summoner's summon comes with no touch in
+  its grace, and pays nothing when it is killed"): no call of field.drop at its kill, on the bed's stub
+  field; no chest is asked there.
+- a Splitter's Small Child: tests/sim/enemies/wiring.test.ts l.173 ("its Small Children walk, touch as
+  Graze and pay nothing"): the same, on the stub.
+- an elite's summon: tests/sim/enemies/elites/children-loop.test.ts l.74 and l.126 (the elites' builder's:
+  the six summoning elites, the Houndmaster among them, on the levels that bring them, on the real loop with
+  the real field: "the kill of his child lays no gem, coin, pickup or chest").
+- a helper's child: NONE before this file. Written: 4 and 5.
+- on the real field and the real chests, a Summoner's summon and a Small Child: NONE before this file.
+
+A FACT read on the way, not a fault of the pay and not built on: a helper Splitter's Small Child is born of
+the form 'regular', not 'helper' (src/sim/enemies/splitter.ts l.181 hands spawnChild a parent of null, the
+Splitter being dead at the rise; childForm, index.ts l.1808, reads the parent). It pays nothing (test 5). It
+is therefore counted in no helper cap of a boss (src/sim/boss/index.ts l.2699 counts form 'helper'). l.699
+speaks of the pay alone. MY PICK: leave it; a word of the lead's if the cap should count it.
+
+O450, THE OTHER TWO (tests of main, named; nothing written):
+- Hazard.mark: tests/sim/enemies/chevrons.test.ts l.129; tests/sim/enemies/charger.test.ts l.51.
+- Hazard.effect: tests/sim/enemies/patch-word.test.ts l.42; tests/sim/enemies/wayout.test.ts l.662;
+  tests/sim/enemies/m9.test.ts l.153.
+
+R4 AND R5 OF THE TOLD-BLOWS ORDER (their words, from this file's entries of Dec 7, 9:09 PM and 10:59 PM):
+- R4: ride the boss bed's 16 rides with the boss's way-out READING EnemiesModule.toldBlows (his reader
+  merged under my head), my list and tests/sim/boss whole, and his count of the locks a guard's told blow
+  turns, card by card (his J 89: of 157 locks on those rides 75 stood beside a guard in its tell that had
+  laid no hazard).
+  NOT HOLDABLE ON MAIN, A FINDING (STATED, by rg and by read of main 988badfc): no file of src outside
+  src/sim/contract and src/sim/enemies calls toldBlows. The boss's way-out, src/sim/boss/index.ts, wayOut
+  l.1022 and wayOutOf l.1040 to l.1100, counts the boss's own mark, the solids and its own body; it reads
+  no state.hazards of a guard and no told blow (its PICK of l.1004: "no mark of the boss is live while a tell
+  is laid"; ENEMIES-bosses.md l.144 asks a path clear of "every mark live then"). So the answer the contract carries has no reader, and R4
+  needs a change in the boss builder's file: the reader, in wayOutOf.
+  WHAT IS HELD ON MAIN OF MY SIDE: tests/sim/enemies/told-blows.test.ts (47 tests): the entries are the
+  hazards the strikes then lay; the call changes no state (the same ride of the real loop with and without a
+  reader asking every step, the same checkpoints); nothing of the enemies' hurts unsaid on that ride.
+- R5: the shot's WORKING PICK in toldBlows (a shot's entry is the whole ground one ray's shot crosses from
+  its release to the end of its travel, one entry a ray; marked PICK in src/sim/enemies/skirmisher.ts l.424
+  with ENEMIES-behaviours.md l.39), to be read again after the boss builder's count. With no reader there is
+  no count to read it against: MOOT until a reader stands; it stays the lead's working pick, held by
+  told-blows.test.ts l.277 (a mutant that gave the first step's piece alone was red, 10 failed, Dec 7).
+  CLOSED as moot.
+
+MEASURED alone on ffb7ecd6, nothing beside it, niced, 8:49:29 to 9:17:44 AM MT:
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies, tests/sim/director) at 0.75: 234 files, 6360 passed, 0 failed, 1 skipped, 1 todo.
+- my list at 1.00: 234 files, 6357 passed, 0 failed, 2 skipped, 1 todo.
+- npm run build: exit 0.
+The skips and the todo are main's own; none is new.
+NOT RUN: the whole npm test (the other owners' lists); the stored rides (no file of src is moved: no ride
+can move by this sha, STATED, not measured); the mutants above were run on the one file, not the whole list.
+src/data/MANIFEST.json: not moved. No ride stored. tests/sound/owed.json: not moved (no sender added).
+PICKS: none new (216 marks in 25 files of mine, as main).
+OUTSIDE MY FOLDERS: this file alone.
+
+## Dec 8, 2026, 4:44 AM MT (clock read). D ROWS: the Splitter's count is the data's; no cue asks a beat no card of mine says; my older rows read to their cause
+
+By the lead's yes of 3:48 AM MT ("your older rows of work/OWED.md that wait on nothing, each read against
+the tree to its cause, and ONE sha of what can be closed with a test"). Code commit
+f5536d9f55104709b719965bba4e2b18eeb38777 over 7400b1ad (which is e66f8992 and one report commit); the commit
+over it holds this file alone. main 17fae168 is under it, merged, never rebased.
+
+WHAT IT HOLDS (three paths, all mine)
+- src/sim/enemies/splitter.ts, childCount: the count of a Split's children is the data's view of the body's
+  own roster lines (`rosterChild(body).count`, views.rosterChildren) in the place of the rule's own read of
+  the roster's line by a pattern. The comment there said it: "A stand-in until the data names the count on
+  the body"; the data names it now. For a body the view names no child for: the plan's lesser count
+  (ENEMIES-behaviours.md l.340, "Two children unless the roster names three"). The twin of O1868.
+- tests/sim/enemies/splitter-count.test.ts, 4 tests: every Splitter of the rosters has the view's count and
+  both counts are met; with every roster line emptied the bodies of the greater count still have it; in play
+  such a body killed over the emptied lines lays that many birth circles; a body with no child in the view
+  has the lesser count. RED FIRST, MEASURED: 2 of the 4 red on the tree before the mend ("Bramble Pod:
+  expected 2 to be 3"), and again with splitter.ts put back after it.
+- tests/sim/enemies/beats-asked.test.ts, 2 tests (row O450, the beats 'preview', 'lock', 'end'): no line of
+  the sound's triggers asks one of those three of a body of the rosters or of the data's word for any body;
+  the contract's sentence is "'lock' and 'end' are sent only by a card whose cue needs them" (events.ts
+  l.14). The day the sound list names such a cue the test is red and the sender is owed. A guard, no mend:
+  shown to read by a mutant (with 'recovery' struck from the beats said, red: "A059 * recovery").
+
+NO PLAY MOVES, MEASURED: the first test of splitter-count is green before and after the mend (the same count
+for each of the 7 Splitters of the rosters); the data's builder's tests on the same clause
+(tests/data/splitter-children-every-land.test.ts, roster-children.test.ts) 18 passed; the stored rides
+"PASS 21 of 21 replays equal at every checkpoint and at the end".
+
+MEASURED alone on f5536d9f (3:56:57 to 4:40:04 AM MT, niced, nothing beside it; /tmp/zz126/k-*.txt)
+- tsc: exit 0.
+- own list (tests/sim/enemies, tests/sim/director) at 0.75: 233 files passed; 6350 passed, 0 failed,
+  1 skipped, 1 todo (744.98 s). Six more than on 545fc854: the six new tests.
+- own list at 1.00: 233 files passed; 6347 passed, 0 failed, 2 skipped, 1 todo (775.18 s). The second skip
+  is the walls' stored ride, NOT JUDGED at a view that is not the data's, as before.
+- build: exit 0 (built in 10.03 s).
+- the two tests of tests/data named above: 2 files, 18 passed.
+- the stored rides (tools/replay.mjs, replays/ and judged/, at the data's view): PASS 21 of 21.
+NOT RUN: tests/sim/boss, the other neighbours, the whole `npm test`. MANIFEST: not moved. No ride's hash
+moves, none stored. No new skip, todo or expected fail. PICKS: 216 lines in 25 files, none new. Files outside
+my folders: none. Lands with: nothing; it stands in the place of e66f8992 (it holds it).
+
+SEEN, NOT TOUCHED (another owner's): the header of tests/data/splitter-children-every-land.test.ts says the
+game reads the body's lines itself ("apart from the game's own reading of it"); after this sha the game
+reads the same view, so that sentence is stale and the test is no longer a second reading.
+
+A QUESTION, MY PICK: NOT BUILT. O559's rest, ENEMIES-behaviours.md l.595: "The reservation prevents a new
+same-kind tell until this attempt cancels or the true tell starts". STATED by read (index.ts, the count
+`active` and hand.ts inProgress read `st !== 'move'`; a body in a land rule's step stands at 'move'): a
+body in the Fae Glamour's step holds the land's place and is NOT counted under its behaviour's own cap. So
+through the step (GlamourStep) another body of the kind may begin its tell; the stepping body then finds
+its cap full at the step's end, begins nothing and gives its place back. The cap is never passed; the
+reservation is not kept. To build it: count a stepping body under the card it stepped for (index.ts) and
+in inProgress (hand.ts), and not against itself on the tick its step ends. It changes play on LA7 (one
+stored ride is of LA7) and its tests stand beside the land rules' builder's glamour tests. My pick: it
+waits for the lead's word; no figure of how often it happens is measured.
+
+MY OLDER ROWS, READ AGAINST THE TREE (the keeper's list of 4:35 AM MT, rev 174, and the rest of rev 170).
+STATED by read of the named lines unless said.
+- O32, the lane: a body's lane ends at a solid: tests/sim/enemies/lanes.test.ts l.168 ("BUILD-26 point 2c:
+  a solid ends the travel and starts Recovery, with no second impact"; a prop and a barrier); a stampede's
+  lane at a map's wall: tests/sim/director/walls.test.ts l.600 ("the lane's mark ends at the wall").
+- O33: "A regular reveal teaches one pool": held of the Skirmisher's own attacks alone, as skirmisher.ts
+  l.10 to l.13 says: tests/sim/enemies/toad.test.ts l.167 (an early level's cap of one) and l.255 (the pool
+  holds the place of the cap of a lesson to its last live tick). No rule holds ANOTHER role's attack back
+  for it: not built, said there. The recheck at the lock: tests/sim/enemies/wayout.test.ts l.521 ("a Toad
+  asks for its glob's lane, and for its pool where the glob stops, before the ring: with none there is no
+  pool").
+- O575, the Toad's pool's place of the land: tests/sim/enemies/budget.test.ts l.107, the row of the Venom
+  Toad ("the place is its from the first tick of the tell to the last tick its attack can hurt"); the rule
+  is settlePlace of index.ts (l.269 of the plan quoted there).
+- O651: the ring clipped: tests/sim/enemies/pools-walls.test.ts l.55; the safe gap:
+  skirmisher-safe-gap.test.ts; the sand puff: NOT OWED of a rule (a picture; no event of the contract names
+  it); a ridge that rises on a body or a shot: ridges.ts is the lords' builder's file now, the row's part
+  goes with it; the beats: beats-asked.test.ts (this sha); hazardEnded: tests/sim/enemies/hazard-ended.test.ts;
+  `Hand.settle`: no such word in frame.ts, a hand keeps its place by Hand.keeps and Hand.places; the veteran's
+  word: tests/sim/director/veteran-word.test.ts; root and push in a travel: flier-root-push, crow-root-push,
+  burrower-root-push, burrower-push; two lesson beats: tests/sim/director/lesson-two-beats.test.ts; the
+  site barred by a solid: tests/sim/enemies/site-solid.test.ts; Briar Snags through landRuleAttackNumber:
+  landrule.ts reads it (O1882); the leech's contact: RULED closed by the lead (O575, Dec 7, 12:28 AM MT).
+- O711's three NOT DONE: the land rules' rev 9 is on main with the rest of that builder's work;
+  `landRuleMet` is built (the director says it once a run: src/sim/director/index.ts l.1748 and
+  rule-met.ts; tests/sim/director/rule-met.test.ts); the site barred by a `solid` hazard:
+  site-solid.test.ts. The budget itself: tests/sim/director/file-budget.test.ts.
+- O827, A CORRECTION OF MY LINE OF DEC 7: I answered it with the cards' Keep a way out (index.ts, askWay),
+  which is not what the row asks. The SAFE of the minute's SLOTS (l.645 "no safe eligible body", l.661 "if
+  it has a safe exit", l.667 "subject to the safe gap") is NOT BUILT as an asking of the rider's way out: it
+  stands as the PICK of src/sim/director/plan-of-level.ts l.381 ("the plan gives no test of 'safe' a slot
+  could be asked"), the lead's to read. Held as picked: tests/sim/director/minute-rows.test.ts l.133. l.648's
+  "wait for the next safe tick": tests/sim/director/walls.test.ts l.280 and l.713, crossing.test.ts l.222.
+- O42: built: the director hands `heading` in its spawn request (director/index.ts, request, l.955 to
+  l.958; contract 3, E1). O430: its first half is two readings no state of the game tells apart (the entry of
+  ENEMIES 5 says why); its second: tests/sim/director/lesson-two-beats.test.ts. O450: the beats as above;
+  hazardEnded, the veteran's word and landRuleMet built. O685: `planted` of index.ts holds the tell and the
+  strike (tests/sim/enemies/tell-planted.test.ts). O780: the Burrower's strip is still a capsule laid and
+  read by burrower.ts alone; the table's own test is on main (tests/sim/integration/box-readers.test.ts, not
+  mine, not run here). O826: the three marks through the scene's door are the scene's to measure. O1116:
+  86a146eb is under main (MEASURED by git merge-base). O34: the Summoner's "inner screen edge" is stepInView
+  of summoner.ts; the Charger's blind corner stays open (the state holds no sight line). O35's rest: the
+  tier's working picks, the lead's to read.
+
+## Dec 8, 2026, 3:44 AM MT (clock read). No rev: a correction of mine, R7, and three old rows read (O969, O1344, O1868)
+
+A SLIP OF MINE, said: my mail to the lead of "3:43 AM MT (clock read)" (the correction of R7) carried a
+stamp I did not read; the clock read after it said 3:42:32 AM, so the mail went about 3:41 AM.
+
+R7 HOLDS NOTHING TO BUILD: I forecast "the tier a9d95747 over this main, measured anew" without reading the
+ancestry. MEASURED by git merge-base: a9d95747 (agent/enemies-t56, the tier with the turn to the contract's
+word) is under main 17fae168; the tier landed whole in T58. Left of it: its working picks, the lead's to
+read (the entries of Dec 7, 9:26 AM, 11:22 AM, 2:54 PM MT).
+
+O1868 (the Summoner's count by a stand-in): BUILT, ON MAIN. 59ce0e4e76 is under main 17fae168 (MEASURED by
+git merge-base); summoner.ts l.100 reads `rosterRaise`; tests/sim/enemies/summoner-count.test.ts (in the
+whole own list of 545fc854, passed).
+
+O1344 (the horde as one tight block by 40 to 60 s, the lead's question of Dec 4, 11:03 PM MT): ANSWERED BY
+THE BUILD, STATED by read. The lead ruled on it at 11:12 PM MT that night ("in a pressed block every
+pursuing pair holds the 0.90; a follower with no room ahead stops": the header of src/sim/enemies/pack.ts
+carries it), and the pack's rule is that build: packStep in pursue, held by tests/sim/enemies/pack.test.ts,
+pack-reach, pack-reads, pack-cost (all in the whole own list, passed). The figure in that header ("26 to 41
+pursuing pairs under the 0.90 at every tick of seconds 40 to 60") is of the tree BEFORE the rule; no figure
+of the same ride after it is measured by me tonight.
+
+O969 (does anything but the chase keep the elite Boar Raider's larger body off the knight; a line I owe the
+lead): MY LINE, STATED by read of index.ts and pack.ts on 545fc854, nothing run: (1) nothing in the walk
+keeps any body off the knight: pursue's goal is the rider's own place (goal, l.1120; a Pack Flanker's is
+its side of him), with no stand-off; (2) the pack's rule counts the bodies of the crowd alone: pack.ts
+names no rider (MEASURED by rg: no "rider" and no "knight" in the file); (3) what does hold a body off
+him for a time is its own card: a card that starts at its range plants the body through its tell, strike
+and recovery; (4) a touch is the plan's own: contact is the meeting of the two circles (mayTouch). So for
+the elite Boar Raider: its card and the chase, nothing else. The elites' builder's "least distance 3.908 L"
+is his figure, not measured by me.
+
+O1882: its two hands (glamour.ts, formation.ts) are the land rules' builder's files, not mine; MEASURED by
+rg: `landRuleAttackNumber` is read in src/sim by landrule.ts alone.
+
+Told to the keeper by low mail (3:03 and 3:43 AM); nothing here changes a rule or a test.
+
+## Dec 8, 2026, 3:40 AM MT (clock read). D HOLES: row O1850, the enemies' readers that fill a hazard's hole; the walls' refused ride a skip: 545fc8542a686ad6e61d4e274a9875f79d73fcbf
+
+ONE commit over b0e1e727 (taken by the lead at 3:07 AM), four paths, all mine: src/sim/enemies/index.ts,
+src/sim/enemies/landrule.ts, tests/sim/enemies/holed.test.ts, tests/sim/director/walls-ride.test.ts.
+NO RULE'S LINE MOVES: every src line of the commit is a comment (MEASURED by the diff: no added or removed
+src line that is not a `//` line).
+
+THE ROW (work/OWED.md rev 170, O1850): "each reader turned to test the hole, or named with its why", the
+enemies' builder's lines "src/sim/enemies/landrule.ts l.138, l.145, l.212; elites/play.ts l.290, l.1222;
+index.ts l.235. Seen: a foe holds a mark back where its site meets the strip."
+
+MY FOUR READERS, each NAMED at its line, each stays FILLED (wholeOf):
+1. landrule.ts, siteFree, the footprint asked for. Why: no rule of this folder lays a footprint with a hole
+   (MEASURED by grep: no shapeHoled and no kind 'holed' under src/sim/enemies); were one asked, filled holds
+   a follow-up back and never costs a safe place (ENEMIES-behaviours.md l.519, "use the plain parent result").
+   Held by the test of before: "a holed footprint asked for is read by its whole shape".
+2. landrule.ts, siteFree, the shape it is read against. Why, by what the shape is: a mark of an attack in
+   its tell (l.519, "or obscure another mark"): its hole is the floor the mark shows clear, the one place it
+   leaves safe, so an effect laid there stands on the way out and paints over what the mark shows: filled is
+   the rule's own reading; a rule's effect that stands, a site at rest, a wall to be: filled holds a site
+   back and no more. Held by one test of before (a wall to be) and TWO NEW (a mark in its tell; a rule's
+   effect, in its tell and live).
+3. landrule.ts, restSite. Why: l.523, "any intersection of shapes counts as the same site": the rest is of
+   where the shape reaches. Held by the test of before.
+4. index.ts, landsAt (the place of a strike's beat). Why: a place for the sound, nothing a player stands
+   on; a hole moves no middle, as the contract's clip.ts and hits.ts and the boss's beats.ts have it. Held
+   by ONE NEW test: a Rookery Gargoyle's Dive, its landing given a hole of no width before its strike; the
+   beat lands where the whole landing's does, and not at the hole's middle.
+
+THE ROW'S "SEEN" DOES NOT HAPPEN, MEASURED by ONE NEW test: the first hole on main is the Quake's strip
+(src/sim/boss/index.ts, quakeMark: the boss's own, a class that hurts, no effect). siteFree reads another
+owner's hazard only where it is a solid to be or standing, so a boss's holed mark bars no site, in its hole
+or on its band, in its tell or live. That reading stood with no mark; it is now a PICK at its line
+(landrule.ts: l.519's "or obscure another mark" names no owner; the enemies' own marks alone; to undo: read
+every owner's mark in its tell there). Whether a body of the field ever lays a rule's effect beside a
+boss's mark is NOT MEASURED (the plan, l.517: "Drop pending or live land effects on an arena boundary or
+stage end"; "arena helpers keep the plain attack unless the fight explicitly calls for the land variant").
+
+NOT MINE, not touched: elites/play.ts l.290, l.1222 (the elites' builder's). SEEN beside the row, not
+touched, no hole reaches it on main: sapper.ts l.201 reads a blast's middle only where the shape is a
+circle or a ring, and takes the body's place otherwise, so a holed blast's beat would be said from the body.
+
+MUTANTS, MEASURED 3:11 to 3:12 AM (tests/sim/enemies/holed.test.ts alone, each undone after): the other
+shape tests the hole: 3 failed; every owner's mark is read: 1 failed; the beat lands at the hole's middle:
+1 failed; the rest keeps the holed shape: 1 failed. 4 of 4 red.
+
+THE WALLS' OLDER BRANCH (the lead's yes of 3:07 AM): where the loop refuses the stored ride by name
+(ReplayDataSetError) the test prints "WALLS: replays/la1-1-death.json: NOT JUDGED: REFUSED as a ride of
+another data set (...)" and is a skip with that reason, never a pass. MEASURED once at 3:10 AM by a scratch
+turn of the ride's dataHash (undone at once by git checkout, never committed): 1 skipped with that line;
+at the data's own view after it: 41 of 41 checkpoints equal.
+
+MEASURED alone on exactly 545fc854 (3:13:05 to 3:39:27 AM MT, nothing beside it; /tmp/zz126/h-*.txt):
+- tsc --noEmit: exit 0.
+- own list at 0.75: 231 files passed, 6344 passed, 0 failed, 1 skipped, 1 todo (762.19 s).
+- own list at 1.00: 231 files passed, 6341 passed, 0 failed, 2 skipped, 1 todo (772.05 s).
+- npm run build: exit 0 (built in 11.30 s).
+NOT RUN on it: tests/sim/boss, the stored rides, the neighbours' lists, the whole npm test: the src lines
+are comments alone; their measures stand on dc3dc89e.
+
+MANIFEST: not moved. Stored rides: none moves, none stored. No new skip at the data's own view; the skip at
+1.00 is the one named at 3:02 AM; the refused branch's skip shows only on a tree whose rides are of another
+data set. PICKS: 216 lines in 25 files (214 before: one new PICK mark, and one line that points to it).
+
+## Dec 8, 2026, 3:02 AM MT (clock read). D RIDES: the walls' stored ride at the other view (the lead's ruling of 2:30 AM): 3accb35f455ed6819250063dc3817297ebe4de5a
+
+ONE commit over 345994f19d99ecff3c96c5108b8c49b1d1ce459e (taken by the lead at 2:30 AM), test only, ONE path:
+tests/sim/director/walls-ride.test.ts. No path of src/, no data, no ride.
+
+WHAT IT HOLDS
+- The test "the walls' seam: an Open Field does not move > WALLS: the stored ride replays/la1-1-death.json of
+  LA1.1 plays equal at every checkpoint and at its end" reads the sha256 of src/data/settings.json on disk
+  and the one the MANIFEST names (files['settings.json']). Equal: the ride is held whole, as before. Not
+  equal (a measure at the other view turns settings.json on disk and leaves the MANIFEST): the test prints
+  "WALLS: replays/la1-1-death.json: NOT JUDGED: the settings on disk are not the file the MANIFEST names (a
+  measure at another view), so the ride is of another data set" and is counted as SKIPPED with that reason,
+  never as a pass (vitest's skip of the running test).
+- PICK mark in the test's comment, with the lead's words of 2:30 AM and the way to undo (the block).
+
+THE CAUSE (read first, row (iv)): T58's stored rides are of the data's view 0.75 and carry no
+start.fieldZoomStart, so a ride starts at the view the settings name; the start is hashed whole, so the test
+cannot name a view for it; the loop's refusal reads the MANIFEST's hash of the data, which a turned
+settings.json does not move. So at 1.00 the ride differs from tick 0.
+
+RED FIRST (MEASURED): the test at 1.00 on dc3dc89e, in the whole own list (1:16 to 2:23 AM, "0 of 41
+checkpoints equal, the end NOT equal"), and alone on main 17fae168 at 2:24 AM, red the same way.
+
+MEASURED alone on exactly 3accb35f (2:34:59 to 3:01:30 AM MT, nothing beside it; /tmp/zz126/h-*.txt):
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies tests/sim/director) at 0.75: 231 files passed, 6340 passed, 0 failed,
+  1 skipped, 1 todo (757.83 s); the ride: "41 of 41 checkpoints equal, the end equal".
+- own list at 1.00: 231 files passed, 6337 passed, 0 failed, 2 skipped, 1 todo (783.52 s); the ride: the
+  NOT JUDGED line above. The second skip is this one, NEW at 1.00 only, by the ruling.
+- npm run build: exit 0 (built in 10.82 s).
+A RUN THROWN AWAY: the measure started 2:28:28 AM on the first cut of this mend (9b558567, local only, never
+pushed; it said NOT JUDGED and returned, which counts as a pass) was stopped at 2:33:39 AM when the ruling
+came ("never as a pass"); the commit was made anew as 3accb35f before any push and measured from nought.
+
+NOT RUN on 3accb35f: tests/sim/boss, the stored rides (tools/replay.mjs), the neighbours' lists, the whole
+npm test. A test-only change of one file of mine; their measures stand on dc3dc89e (the entry below).
+
+MANIFEST: not moved. Stored rides: none moves, none stored. PICKS in src: 214 in 25 files, as before (this
+PICK is in a test).
+
+NOT TOUCHED, by the ruling: the test's older branch (the loop REFUSES a ride of another data set by name:
+it prints REFUSED ... NOT JUDGED and returns, a pass) stands as on main; every other test that plays a
+stored ride (other owners') is not changed: one low line to the keeper, UNKNOWN until measured.
+
+## Dec 8, 2026, 2:26 AM MT (clock read). D GOLD: the lost runner closed (the lead's ruling of 1:05 AM): dc3dc89ec3cad0ef67c65b3920e72c78d4aeb3f7
+
+TWO commits over a4cd90a5 (taken by the lead at 1:05 AM), on agent/enemies-told, never rebased:
+- eb713228b6: main 17fae1689f179d3a9914e6574024154ef6e00274 (round T58) merged under mine, no clash, the
+  trailer on it.
+- dc3dc89ec3cad0ef67c65b3920e72c78d4aeb3f7: the cure and its test, two paths:
+  src/sim/director/index.ts and tests/sim/director/gold-last-step.test.ts (new, 4 tests).
+
+THE RULE AS BUILT (the lead: "the runner goes before the kinds on the one step from which no later gap-over
+step is left before the clear window that would take him away; the lord level by the same rule; everywhere
+else the order by kind stands"). lastStep(state, ctx, level): true when an event told now puts the next
+tick the gap is over (the wave clock's ticks plus ev_min_gap_s) inside ev_boss_clear_s before the warning of
+the level's LAST boss, or past it. On such a tick, with the gap over and no boss near, the runner is asked
+first; where he comes, no kind is told on that tick. Only the last boss's window is asked: after an earlier
+fight the wave clock runs on and a time that waited comes.
+PICK (one new, marked in runEvents): the ruling names the step and not what a runner with no place on it
+does. Built as the mirror of the old order: where he does not come on a last step (none is owed, the runner
+before him is still on the field, or he has no place inside walls on that tick), the kinds are asked as
+ever, and he is not asked a second time on the tick (so the draws of the place stream are as many as
+before). To undo: hold the kinds back on a last step for as long as a runner is owed.
+
+RED FIRST (MEASURED 1:14 AM MT on the src before the cure, /tmp/zz126/gold/red.txt): 2 of 4 red, each at the
+clause meant: the ten minute case "expected +0 to be 1" (no runner said before the window); the lord's case
+"expected [ 'stampede', 'ring' ] to deeply equal [ 'stampede', 'goldRunner' ]". With the cure: 4 of 4.
+The four tests:
+1. the data holds a ten minute level on an Open Field and a lord's level, each with a gold runner and a
+   stampede that is no flock (found by the data, none typed);
+2. the ten minute case as the lead named it: the stampede on its clock at his last time, the ring and the
+   ambush owed from before it and held back by no room under the event's cap to the tick before his time,
+   free from it on. Said in order: stampede at his time, ring, ambush, ring, then HE on the step whose next
+   would lie in the window (the ambush waits and loses one gap);
+3. the lord's level by the same rule: he and the kinds with no place inside walls until two gaps before the
+   window, then the walls open: a kind on the first step, he on the last;
+4. the guard of "everywhere else": on a step from which a later one is left, a kind due with him is told
+   first and he comes one gap later. (Green before the cure and after: it holds the order of O1946.)
+
+TWO CORRECTIONS OF MY MAIL OF 12:47 AM (both STATED there, by hand count; now by a probe model of the event
+clock in seconds, /tmp/zz126/gold/model.mjs, not committed, so still STATED; the tests above hold one case
+of each level):
+(a) the ten minute level, the windows. By ROOM (which holds all three kinds, the stampede too): he is lost
+    where the three are held from before the ring's and the ambush's last times and come free in the 20 s
+    BEFORE his last time or on its very tick (460 s to 480 s), not in the 40 s after: held past his time he
+    comes on it, since no kind is told. By NO PLACE inside walls for the ring and the ambush alone, the
+    stampede told at 8:00: free in the 20 s after his time (480 s to 500 s), the ambush up to 40 s after.
+    Test 2 lays the one moment both readings share: free on the tick of his time.
+(b) the lord's level. I wrote "narrower: four or five owed starts". Wrong: the kinds ALONE cannot take him
+    there. Each kind owes one start at most (a held kind's window closes at its next time and its clock
+    moves one turn), so from 675 s to the window at 880 s there are at most 8 starts (3 owed, 5 that fall
+    due) for 10 steps. He is lost there only where he waits himself into the last gaps: the runner before
+    him still on the field (he leaves by gold_runner_escape_s or a gate, so a long stay is unlikely), or no
+    place for him inside walls. Test 3 lays the second (walls with no place for anyone, opened two gaps
+    before the window): without the cure the ring took the last step.
+WHAT THE CURE DOES NOT CLOSE (STATED, outside the ruling): a runner who is not ready on any last step (the
+runner before him on the field to the window, or no place for him to the window) still does not come.
+
+MEASURED, alone on dc3dc89e (1:16:09 to 2:23:14 AM MT, niced, one thing at a time, nothing beside it):
+- tsc: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 231 files passed, 6340 passed, 0 failed,
+  1 skipped, 1 todo (758.76 s).
+- tests/sim/boss at 0.75: 300 files (295 passed, 5 skipped), 4988 passed, 0 failed, 40 skipped, 10 todo.
+- own list at 1.00: 231 files, 230 passed, 1 FAILED; 6337 passed, 1 failed, 1 skipped, 1 todo (the red
+  below).
+- tests/sim/boss at 1.00: 300 files (295 passed, 5 skipped), 4988 passed, 0 failed, 40 skipped, 10 todo.
+- build: exit 0 (built in 22.24 s).
+- main's stored rides on dc3dc89e at the data's view (node tools/replay.mjs replays/*.json judged/*.json,
+  2:06 to 2:23 AM): "PASS 21 of 21 replays equal at every checkpoint and at the end". NO STORED RIDE MOVES.
+NOT RUN: the whole npm test; the neighbours (tests/sim/contract, integration, sound, ui, scenes, bots,
+capture, weapons); any bot ride of a whole level.
+
+THE ONE RED, at 1.00 only, word for word:
+"FAIL tests/sim/director/walls-ride.test.ts > the walls' seam: an Open Field does not move > WALLS: the
+stored ride replays/la1-1-death.json of LA1.1 plays equal at every checkpoint and at its end";
+"WALLS: replays/la1-1-death.json: 0 of 41 checkpoints equal, the end NOT equal"; the first difference at
+index 0, why rideStart, tick 0 (recorded hash 414b6b63df60b801, played 4edd285c00b07788).
+READ TO ITS CAUSE: it is main's, not the cure's. MEASURED 2:24 AM on main 17fae168 itself (detached, the
+same one test at 1.00): red the same way, "0 of 41 checkpoints equal". The ride was stored anew in T58 at
+the data's view (0.75) and carries no row of its own (start.fieldZoomStart absent: "the setting stands"),
+so on a tree whose settings.json is turned to 1.00 it starts at another view and differs from tick 0.
+Until T58 the file was of the old data set, the loop refused it and the test said NOT JUDGED, at both
+views; the measure's edit of settings.json is not seen by the loop's refusal, since the data's hash is the
+MANIFEST's. The start is hashed whole, so the ride cannot be played at a named view either.
+MY PICK, as a sha of its own over this one (test only, tests/sim/director/walls-ride.test.ts): where
+src/data/settings.json on disk is not the file the MANIFEST names (its sha256), the stored ride is of
+another data set and is said NOT JUDGED, as one the loop refuses; at the data's own view it is held whole
+as now. Every other test that plays a stored ride will meet the same at a measure at 1.00 (STATED, not run).
+
+MANIFEST: not moved. Rides: none stored, none moves (21 of 21). No new skip, todo or expected fail in
+dc3dc89e. PICKS: 214 lines in 25 files (one new). Files outside my folders: none. Lands with: nothing
+else; it stands over main 17fae168 with a4cd90a5 under it.
+NOT DONE: R4 and R5 (wait on the boss builder's sha); R7 (the tier, after this); the mapper's row O1850
+(the readers of a hazard's hole, mail of 1:36 AM, not read yet); the 37 older rows of OWED rev 168.
+Free disk 3,233 MB.
+
+## Dec 8, 2026, 12:47 AM MT (clock read). D EVENTS: the PICK mark of O1946, a comment alone: dd36ab44a631109b63b0f57057b35b1558f2ee58; and the lead's question by reading: CAN A GOLD RUNNER NEVER COME? YES, in one narrow case
+
+ONE commit over 23631ecb (D WORDS, taken by the lead at 12:30 AM), on agent/enemies-told. It moves one
+file, src/sim/director/index.ts, by seven lines of comment in runEvents: the PICK mark the lead ordered at
+12:30 AM ("YOUR PICK YES. The order by kind stands as built, with the PICK mark in your next sha"). No line
+of code moves (MEASURED: the diff holds added comment lines alone).
+
+MEASURED, alone on dd36ab44 (12:33:47 to 12:47:01 AM MT, niced, nothing beside it): tsc exit 0; own list
+(tests/sim/enemies + tests/sim/director) at 0.75: 230 files passed, 6336 passed, 0 failed, 1 skipped,
+1 todo (746.83 s); build exit 0 (built in 15.27 s).
+NOT RUN on it, since no line of code moves: the own list at 1.00, tests/sim/boss, the neighbours, main's 17
+rides, the whole npm test. Their measures stand on 66f49834, the entry below. MANIFEST not moved; no ride
+stored; no ride's hash moves; no new skip, todo or expected fail. PICKS: 213 lines in 25 files (one new:
+src/sim/director/index.ts, runEvents). Files outside my folders: none.
+
+THE LEAD'S QUESTION ("ONE LINE BY READING, no ride run for it: can a gold runner who waits behind the three
+kinds come so late that the 20 s before the last boss warning, or the end of the level, take him away?").
+All of it is STATED: read in runEvents and sendGold and counted by hand on the data's numbers; no ride run.
+
+What the code does. On a tick the wave's clock runs, with the gap over (ev_min_gap_s, 20 s since the last
+event) and no boss near (ev_boss_clear_s, the 20 s before a fight that is not done): the due kinds are
+asked in the order stampede, ring, ambush, and the first that may start is told; a kind with no room or no
+place is passed and "holds no other event back". Only on a tick none of the three is told is the runner
+sent, if his time is due and the runner before him is off the field. A kind that is told takes its next
+time from its DUE time (next + every), not from the tick it started on. A runner's time that waits has no
+end of its own. The level's last fight stands at the level's length (600 s; 900 s on the lord's level), so
+after the clear window before it no event starts.
+
+With nothing held back (every kind starts on its first tick), counted by hand:
+- a 10 minute level, fights at 300 and 600: stampede 120; RUNNER 140 (due 135); stampede 210; ring 240;
+  stampede 300, ambush 320; stampede 390, ring 410, ambush 430; stampede 480; RUNNER 500 (due 480); ring
+  540, ambush 560. He comes 80 s before the clear window (580).
+- a 10 minute level, fights at 210, 420 and 600: the same two times, 140 and 500.
+- the lord's level, fights at 300, 600, 900: RUNNER 180 (due 180), 510 (due 510), and the third, due 675:
+  stampede 660, ambush 680, ring 700 (due 690), RUNNER 720. That is the data builder's measure (720.0), and
+  it leaves him 160 s before the clear window (880).
+
+THE CASE in which he never comes. The last runner of a 10 minute level (due 480) has at most five ticks
+with the gap over before the clear window at 580 (20 s apart once kinds start). Three are the kinds' own
+(stampede 480, ring 540, ambush 540). If the ring and the ambush were BOTH held back from before 8:00 (no
+room under the event's cap, or no place inside the walls of a level with walls) and both become free in
+about the 40 s after 8:00, each starts twice: once for the time it owed and once for 540, since its next
+time is counted from its due time. Then the five ticks are stampede, ring, ambush, ring, ambush; the clear
+window follows, then the last boss, and the runner of 8:00 never comes in that level. If the kinds stay
+held, he comes (they hold nobody back); if they come free earlier, they are spent before 8:00. On the
+lord's level the third runner has ten such ticks and the kinds' own take five or six, so it needs four or
+five owed starts in 200 s: narrower still. The first runner (135) cannot be taken: only the stampede is
+due before him.
+
+MY PICK: it stands as built for now: the case needs two kinds held for a minute or more and freed in one
+narrow window, and what the player loses is one runner's gold. If the lead wants it closed, the cure that
+moves fewest rides (STATED, not measured): the runner goes before the kinds on the one tick from which no
+later tick with the gap over is left before the last fight's clear window (now + ev_min_gap_s reaches it).
+It moves no ride in which he came earlier than that tick. A sha of its own, red first, on the lead's word.
+
+## Dec 8, 2026, 12:25 AM MT (clock read). D WORDS (row R6): the enemies and the director ask the shared words of the contract: 66f49834bdc805d2cf9c54218870843f0fc1c0e8
+
+ONE commit over 7a979019 (D TOLD rev 2, taken by the lead at 11:04 PM), on the same branch
+agent/enemies-told. It is a sha of its own: the lead may take 7a979019 without it. Never rebased. Main read
+at d84a114e, unchanged. It closes the builders' side of OWED O433, O43, O44 and O1884 (the mapper's line of
+11:23 PM: "what stays is your reads turned into calls").
+
+WHAT IT HOLDS (five files, all mine):
+
+- src/sim/enemies/index.ts: the local promisedBodies is gone, the contract's is asked (the same body, line
+  for line); the lesson's beat of the tick's book is lessonOf (its role, '' with none; `told` read of a
+  running beat alone, and it is asked of a beat with a role alone, takePlace); the Cut-in's lesson cap is
+  `lessonOf(state) !== null`; a ring's gap is ringGapAt and a stampede's crossing crossingAt, on the tick
+  the body is born.
+- src/sim/enemies/hand.ts: inLesson is `lessonOf(state) !== null`.
+- src/sim/director/index.ts: an elite withdrawn is kept as `{ ...carryOf(e), rx, ry }` and handed back by
+  `carryBack(e, kept)`; the row Kept names rx and ry alone.
+- tests/sim/enemies/director-words-asked.test.ts (3 tests): no file of the enemies' folder names
+  `director.own` (the whole folder is read, the files of other builders in it too: none of them names the
+  bag today; the rule is the contract's, of a module); the test's own reader is held on a line of each kind.
+- tests/sim/director/carry-words.test.ts (5 tests): no file of the director's names a word of CARRY_WORDS
+  in a body's bag; its index asks carryOf and carryBack; the test's own reader is held.
+
+NOT TURNED, and why: the enemies' own writes of `left` and `note` in a body's bag (index.ts remove and the
+walk's take-up, rules.ts rulesTakeUp). The contract says of the two words "the enemies write each": the
+bag is the enemies' own and they are its writer. The director's word of a file's body in a body's bag
+(FILE_KEY, file.ts) is no carried word and stays.
+
+NO VALUE MOVES, how it is known:
+
+- By reading: each reading is the line it took the place of. Two forms differ where no rule can meet them:
+  a gap or a crossing with a tick but no number beside it (the director writes numbers alone), and the
+  order and the undefined `left` of the kept row's keys (the hash sorts keys and leaves an undefined out,
+  src/sim/contract/hash.ts l.10 and l.91).
+- MEASURED: main's 17 stored rides on main d84a114e with the three src files of this commit laid over it
+  (the patch of the commit; its one hunk on the import line laid by hand, since main's line lacks the type
+  ToldBlow): tsc 0; 17 of 17 PASS, every checkpoint and the end equal, each end hash equal to the record of
+  7:56 PM (12:07:28 to 12:23:25 AM MT, alone, niced). The tree was put back; nothing of it is committed.
+- MEASURED: the contract's own ride of the readings (tests/sim/integration/director-words-ride.test.ts,
+  2 tests) passes on this sha.
+
+RED FIRST (MEASURED): with the three src files as they stood in 7a979019 the two new files hold 4 red of
+8 (the enemies' bag clause; `left`; `note`; the director's two calls).
+
+MEASURED, alone on 66f49834 (Dec 7, 11:06:08 PM to Dec 8, 12:06:13 AM MT, niced, one at a time, nothing
+beside it but my waiting; tree clean at each start but the untracked node_modules link and the
+settings.json edit of the 1.00 block, put back by the script):
+
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 230 files passed; 6336 passed, 0 failed,
+  1 skipped, 1 todo (744.81 s). Two files and eight tests more than on badbdbf1.
+- own list at 1.00: 230 files passed; 6334 passed, 0 failed, 1 skipped, 1 todo (771.90 s).
+- tests/sim/boss whole at 0.75: 300 files (295 passed, 5 skipped); 4978 passed, 0 failed, 46 skipped,
+  10 todo (576.18 s). At 1.00: the same counts (564.58 s).
+- build: exit 0 (built in 15.56 s).
+- neighbours (the 127 files of before and director-words-ride.test.ts, 128): 3 files failed, 38 tests
+  failed, 1058 passed, 1 skipped (884.45 s). THE KNOWN RED of the cut, the same 38 rows by name (the sorted
+  list of FAIL lines equal byte for byte to that of badbdbf1 and of 1c1e8845): players-ride 26, ride-list 6,
+  words-made 6, each "refused (ReplayDataSetError): This replay was made on the data set
+  136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+
+NOT RUN: the whole `npm test`; the bed's 16 rides with the boss's reader (R4). MANIFEST: not moved. No
+ride stored; no ride's hash moves (measured on main's 17, above). No new skip, todo or expected fail.
+PICKS: 212 lines in 25 files, none new. Files outside my folders: none. Lands with: over 7a979019; alone
+of its kind (the contract's words are on main).
+
+O1946 (the mapper's line of 11:23 PM; the data builder's ask: the order among events that wait on the
+gap). READ, src/sim/director/index.ts runEvents: of the events due on a tick the first told is by kind, in
+the order of EVENT_KINDS (stampede, ring, ambush), and the gold runner is sent only on a tick none of the
+three was told. So a ring that came due after a gold runner's time goes before it where both wait on the
+gap. BALANCE.md l.321 to l.332 give each event its times and the gap, and no order among those that wait.
+It is an order I built and did not mark. MY PICK: it stands as built, and the PICK mark is written in my
+next sha (first due first is the other reading; it would move every stored ride in which two events wait
+on one gap). To the lead as a question.
+
+OPEN: R4, R5 (wait on the boss builder), R7 (the tier waits), the PICK mark of O1946. Free disk 3,340 MB.
+
+## Dec 7, 2026, 10:59 PM MT (clock read). D TOLD rev 2: the elites and the real loop read by tests (rows R1, R2, R3 of my mail of 9:15 PM): badbdbf1a2f9d0c41f33c6cfa01f359c95822d20
+
+ONE commit over 72622092 (the D TOLD the lead took at 9:13 PM), tests alone: tests/sim/enemies/driver.ts
+and tests/sim/enemies/told-blows.test.ts. No file of src/ moved. Main is not merged anew: main stood at
+d84a114e when I last read it and the line is the cut 4b557790 with the contract's d1bf5200 under it, as
+before. Never rebased.
+
+A CORRECTION of my hand-in of 9:09 PM. I wrote "Elites: no entry". That is wrong as worded for eight
+bodies. The elite of a body whose regular shoots is played by the same hand as the regular (my
+skirmisher.ts, not the folder elites/), and that hand says its blows: the Fan Shot of the elite brigand
+crossbowman, thorn archer, sun cult archer, rime javelineer, cinder acolyte, will-o-wisp and choir cantor,
+and the Acid Glob of the elite venom toad. By design: their aiming line is a hazard in its tell that is
+spent at the tell's end (liveAt = endAt, it never hurts), and the shots are laid live at the release, so
+without an entry they would hurt unsaid. Every other elite has no entry, and every hurting hazard of it
+first stands in its tell. The contract's text names "the Skirmisher's Single Bolt and the Toad's Acid
+Glob, of every tier" and says "the elites' hands say no entry": the first lacks the card's name Fan Shot,
+the second is true of the folder elites/ only. Said to the contract builder in one low line; the text is
+his.
+
+WHAT IT HOLDS:
+
+- R1, the elites (the lead: "UNKNOWN until a test reads it"). A new describe in told-blows.test.ts: every
+  (body, form) pair the director's elite slots name on any level of any land (48, read from the data, none
+  typed), each put beside the rider on its own level for a watch of the test's own (WATCH_S), with a
+  reader that holds state.hazards and the call from tick to tick. Held for each: (1) no hurting hazard of
+  the enemies' first stands live without a tell of its own or an entry of the tick before (same maker,
+  liveAt, endAt, and of a capsule a shape that holds it); (2) the elite attacked in the watch, so the
+  clause is not empty; (3) it has entries exactly where a hurting shape of its own first stood live with
+  no tell; (4) such an elite is played by the hand of its body's regular. And one test that the slots name
+  elites of every land.
+- The real loop, one clause one test: the ride of the real loop is now a memo read by two tests. "the
+  call changes no state" (as before), and new: "on that ride of the real loop nothing of the enemies'
+  hurts unsaid". Both carry LEVEL_RIDE_LIMIT_MS of the director's driver (the ride takes about 105 s alone).
+- The bed of the enemies' tests (driver.ts, makeBed) takes a level by name as a third, optional
+  parameter. No caller moved.
+- R2, the stun: closed by search, no test added. MEASURED by rg: src/sim/weapons holds no word of a stun
+  but `stunUntil`; its two writers (frame.ts, freezeFrom and freeze) both write
+  `e.stunUntil = Math.max(e.stunUntil, until)`, the word my test of (b) writes. There is no second clock.
+- R3: tests/sim/boss whole at the view 1.00 on this sha, once (below).
+
+MEASURED, alone on badbdbf1 (9:58:24 PM to 10:58:18 PM MT, niced, one at a time, nothing beside it but
+my own waiting; tree clean at each start but the untracked node_modules link, and the settings.json edit
+of the 1.00 block, put back by the script):
+
+- tsc --noEmit: exit 0.
+- own list (tests/sim/enemies + tests/sim/director) at 0.75: 228 files passed; 6328 passed, 0 failed,
+  1 skipped, 1 todo (736.51 s). Fifty more than on 1c1e8845 (6278): the 49 of the elites and the one new
+  clause of the real loop.
+- own list at 1.00: 228 files passed; 6326 passed, 0 failed, 1 skipped, 1 todo (761.80 s).
+- tests/sim/boss whole at 0.75: 300 files (295 passed, 5 skipped); 4978 passed, 0 failed, 46 skipped,
+  10 todo (574.51 s).
+- tests/sim/boss whole at 1.00 (R3): 300 files (295 passed, 5 skipped); 4978 passed, 0 failed,
+  46 skipped, 10 todo (558.51 s).
+- build: exit 0 (built in 15.19 s).
+- neighbours (the same 127 files as on 1c1e8845): 3 files failed, 38 tests failed, 1056 passed,
+  1 skipped (900.06 s). THE KNOWN RED of the cut, the same 38 rows by name as on 1c1e8845 and as on the cut
+  alone (the sorted list of FAIL lines is equal byte for byte to that of 8:01 PM): players-ride 26,
+  ride-list 6, words-made 6. Word for word: "refused (ReplayDataSetError): This replay was made on the
+  data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+- The skip and the todo of my list are the old ones (elites/glamour-pair, mark-none); none is new.
+
+RED FIRST (MEASURED, each change put back, src/sim/enemies/index.ts read equal to the committed file
+afterwards): no entry for a hand's body that is not a regular: 8 of the elites' tests red; an entry for a
+card that lays its own mark: 25 red of 96; no entry for the Cut-in: the new clause of the real loop red
+(18 faults).
+
+STATED (probes of mine, held by no test; files in /tmp only, never committed): a census on the real
+loop, level 1 and level 9 of all 8 lands, whole levels: no hurting hazard of the enemies' first live with
+neither tell nor entry; the one row "live, no entry" is the sun priestess's Solar Standard, which does
+not hurt. Seen there with entries, times equal: Hook, Cut-in, Single Bolt, Acid Glob, Fan Shot. NOT met
+in those rides: Shield Shove, Back Kick, Shell Snap; those three are held by the unit tests alone.
+
+NOT RUN: the whole `npm test` (only the lists above); main's 17 rides on this sha (no file of src/ moved
+since they were measured equal on main + my five files); nothing with the boss builder's reader (R4).
+MANIFEST: not moved. No ride stored, no ride's hash moves (tests alone). No new skip, todo or expected
+fail. PICKS: 212 lines in 25 files, as before; this sha adds none. Files outside my folders: none.
+Lands with: 72622092 (it is over it and takes its place).
+
+OPEN: R4 (the bed's rides with the boss's reader, when he names his sha), R5 (the shot's working pick,
+after his count), R6 (the director's words read through the contract, a sha of its own), R7 (the tier
+waits). Free disk 3,343 MB.
+
+## Dec 7, 2026, 9:09 PM MT (clock read). THE BLOWS TO COME: the body of EnemiesModule.toldBlows, ONE commit over the cut with the contract's word merged under it: 1c1e8845f34b525ddda462346ad7505e03f27db7
+
+The lead's order of 7:19 PM MT, its correction of 7:20 PM and his rulings of 7:25 PM (on the boss builder's
+J 89: of 157 locks on the bed's 16 rides, 75 stand beside a guard in its tell, and in all 75 the guard has
+laid no hazard, since a card that lays no mark lays its shape on the strike's first tick).
+
+THE LINE, never rebased:
+
+- the cut 4b557790d5103bb5955f4bfdff0d945d3be4b9aa (trial t58);
+- cedc485b96: the contract builder's d1bf5200d02ab418360eda6763724625cb4a85a7 merged (the sha the lead set
+  at 8:06 PM; it holds c8ff551a, named at 7:43 PM, and one commit of text over it). CLEAN, no conflict;
+  trailer. It brings 8 files that are not mine: src/contracts/world.ts, src/sim/contract/README.md,
+  modules.ts, stubs.ts, tests/sim/contract/contract3.test.ts, enemies-told-blows.test.ts,
+  tests/sim/integration/stub-beside-real.test.ts, work/INTEGRATION.md. None by my hand;
+- 1c1e8845f3: MY ONE COMMIT, six files, all mine: src/sim/enemies/frame.ts, index.ts, plunderer.ts,
+  skirmisher.ts, splitter.ts; tests/sim/enemies/told-blows.test.ts (new);
+- this report over it (this file alone).
+
+WHAT IT HOLDS:
+
+- `toldBlows(state, ctx)` in src/sim/enemies/index.ts: for each body of the enemies' (owner 'enemies', not
+  gone, no part) whose stage is the tell of a card that lays no mark: `ownerId` the body's id, `shape` the
+  card's shape at the body's place along the locked bearing (the very call the strike lays it with),
+  `liveAt` the tell's end, `endAt` that plus the card's strike. It reads only.
+- `Hand.told?(state, ctx, e)` in frame.ts (optional): a hand says the blows of its own cards; filled by the
+  Plunderer (Back Kick), the Splitter (Shell Snap) and the Skirmisher's hand (the Single Bolt, and the
+  Toad's Acid Glob by the same hand).
+- THE LIST of the cards that lay no mark, seven, as the data says them (a card whose Tell opens "No ground
+  mark"; the test reads that list from the data and holds it equal to these): the Hook, the Cut-in, the
+  Shield Shove (a regular, a helper, an event's body); the Plunderer's Back Kick; the Splitter's Shell
+  Snap; the Skirmisher's Single Bolt; the Toad's Acid Glob. The elites' hands say no entry: every hurting
+  hazard of src/sim/enemies/elites/play.ts is laid in the phase 'tell' (STATED, by a search alone; that
+  folder is not mine).
+- (a) DEATH: a body that is gone has no entry from that step. HELD against the end: no hazard is laid.
+- (b) A HOLD (a Freeze, a stun: one clock, Enemy.stunUntil): the entry stays, THE THAW COUNTED IN:
+  `liveAt = the tell's end as it stands + the held ticks still to come`, counted from after the enemies'
+  move of the tick, where the boss asks. Asked before that move a held body reads one tick early. Not kept
+  in two cases, as the contract's text says: a second hold makes the blow later than said, a hold cut
+  short sooner (src/sim/boss/lords/frame.ts l.1507). HELD against the hazard laid after the thaw.
+- (c) A HIT and A ROOT change no entry. HELD against the hazard laid in the end. No push moves these
+  bodies through such a tell (planted).
+- THE TWO SHAPES THAT ARE WIDER THAN THE FIRST LIVE TICK (the lead's rulings of 7:25 PM): a LANE (the
+  Cut-in) is the card's whole lane as strikeHazard lays it (the travel trims it to the box behind the body
+  on the same tick); a SHOT is the whole ground one ray's shot crosses from its release to the end of its
+  travel, one entry a ray, so one ownerId may stand more than once. The shot is the lead's WORKING PICK,
+  marked PICK in skirmisher.ts with ENEMIES-behaviours.md l.39.
+
+HELD BY tests/sim/enemies/told-blows.test.ts, 47 tests, RED FIRST (before the body: 46 failed, 1 passed):
+for each of the seven cards the entry against the hazard as laid (shape, liveAt, endAt, ownerId), the
+shape's clause, (a), (b), (c) hit, (c) root; an elite's marked card (Raking Pair) has no entry; an empty
+field an empty list; ONE test at each closer view for the Hook, the Cut-in and the Shield Shove; each ask
+is made twice on a tick and the state's hash is the same before and after; a ride of the real loop (half
+a level) with and without a reader asking every step gives the same checkpoints, with entries read.
+FOUR MUTATIONS, each red, each put back (STATED: probes of my own on the scratch copy, at about 7:35 PM
+MT): no gone check, 7 failed; no thaw count, 7 failed; the shot as its first step's piece, 10 failed; a
+write in the call, the hash check and the ride fail.
+
+MEASURED, alone on 1c1e8845f34b525ddda462346ad7505e03f27db7 (one script, one after the other, niced,
+nothing beside it on my machine, 8:01:31 PM to 8:52:55 PM MT; the tree clean but for the node_modules link):
+
+- tsc --noEmit: exit 0.
+- my list (tests/sim/enemies + tests/sim/director) at the view 0.75: 228 files passed, 6278 passed, 0
+  failed, 1 skipped, 1 todo (716 s). At the view 1.00: 228 files passed, 6276 passed, 0 failed, 1 skipped,
+  1 todo (736 s). The skip and the todo are the old ones (glamour-pair, mark-none); none is new.
+- tests/sim/boss WHOLE at 0.75: 300 files, 295 passed, 5 skipped; 4978 passed, 0 failed, 46 skipped, 10
+  todo (667 s). The skips are that folder's own.
+- npm run build: exit 0, built in 36.88 s.
+- the neighbours I keep (127 files; tests/sim/contract whole among them): 124 files passed, 3 FAILED, 38
+  tests failed, 1056 passed, 1 skipped (876 s). READ TO THE CAUSE: all three are the stored rides, refused
+  on the cut by its data set, word for word "refused (ReplayDataSetError): This replay was made on the
+  data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and not played."
+  (tests/capture/players-ride.test.ts 26, tests/ui/ride-list.test.ts 6, tests/ui/words-made.test.ts 6).
+  THE CONTROL: the same three files on the cut 4b557790 alone, with nothing of mine (8:53:14 PM to
+  9:07:47 PM MT): 38 failed, 27 passed, and the 38 rows are the same 38 by name (diff empty). The red is
+  the cut's, owed to the ONE recording; not of this commit.
+
+MAIN'S 17 STORED RIDES (6 of replays/, 11 of judged/): on the cut they cannot be played (the refusal
+above), so the measure is on main d84a114ef638213131950148c2f37b699f84ab89 with my five src files laid
+over it and a scratch copy of the contract's line, uncommitted (7:40 PM to 7:55:41 PM MT): tsc 0 there;
+tools/replay.mjs, "17 of 17 replays equal at every checkpoint and at the end", exit 0. TWO THINGS SAID
+PLAINLY: (1) by a slip two plays of the same 17 ran side by side (the first was not stopped as I thought);
+both wrote the same record; the proof is the equality of hashes, no time is claimed of it. (2) The
+index.ts of the commit differs from the one measured there by the PLACE of the method in the object
+alone (moved above a comment that belongs to the next call; 6 lines moved, no line of code changed).
+ALSO MEASURED by a search on 1c1e8845: nothing of src/ outside src/sim/contract calls `toldBlows`, and
+`Hand.told` is called by toldBlows alone; so no ride can move by this sha alone.
+
+DOES NOT MOVE: src/data/MANIFEST.json (not in the diff of my commit; the merge brings none either). No
+ride's hash by this sha. No ride stored, no MANIFEST moved, no sender added (tests/sound/owed.json stands).
+
+PICKS: 212 lines in 25 files of mine (211 before; the one new line is the shot's, skirmisher.ts).
+
+NOT RUN, by name: the whole `npm test`; tests/sim/weapons, tests/sim/rider, tests/sim/integration (but
+the two files of my neighbours' list), tests/scenes, tests/ui, tests/sound, tests/bots, tests/world (but
+the files of that list); tests/sim/boss at the view 1.00; the bed's 16 rides with the boss's reader (the
+boss builder's); a stun apart from a freeze (one clock; the test writes Enemy.stunUntil).
+
+ONE WORD SENT to the contract builder at 8:01 PM MT (my mail said 8:03: a stamp written without a clock
+read, my slip): in (c) "a body stunned ... with the timers as they are now" belongs in (b), since a stun
+is the same hold as a Freeze with the enemies.
+
+FREE DISK: 3,346 MB at 9:08 PM MT. Two fetches by full sha under 4 GB free (c8ff551a, then d1bf5200),
+each a few objects; the lead took 3,397 MB at 7:25 PM with the floor of 1,500 MB.
+
+## Dec 7, 2026, 2:54 PM MT (clock read). THE TOUGHER TIER OVER THE LANDED MAIN d84a114e, THE TURN TO THE CONTRACT'S WORD DONE: 6251c637812d49084473ed25467557f991990da1
+
+The lead's landing mail of 2:13 PM MT (round T57 on main, d84a114ef638213131950148c2f37b699f84ab89): "merge
+this main under it in ONE new sha, measured anew". Three commits over the handed 9a4a3bd84f:
+
+- 7c4cb4df23: the landed main merged (no conflict; trailer). Never rebased.
+- bb856f0225: THE TURN to the contract's word of a body. The director asks by `SpawnRequest.tougher` and
+  writes nothing on the body (src/sim/director/index.ts, request); the enemies' `spawn` copies it to
+  `Enemy.tougher` and nothing writes it after (src/sim/enemies/index.ts; reads.ts, markTougher); every rule
+  reads it bare through `tougher(e)`. The stand-in is OUT: no key of a body's bag, `TOUGH_KEY` gone from
+  director/tier.ts and enemies/reads.ts. Red first: tier-clock.test.ts and tier-body.test.ts turned to the
+  contract's word, 14 failed and 31 passed before the turn (MEASURED on the scratch tree over the lead's
+  cut d95c206c), all passed after.
+- 6251c63781: a clause for the lead's line of 11:53 AM MT (tests/sim/director/tier-clock.test.ts): on all
+  80 levels each body an event can bring is of a class BALANCE.md l.325 to l.327 name for its kind, and a
+  body asked for tougher is born with the class, the health and the size of the plain one. Checked by a
+  mutation (health doubled for a tougher body at the spawn: the clause red, "expected [ 'Fodder', 16, 8,
+  0.2, 0.24 ] to deeply equal [ 'Fodder', 8, 8, 0.2, 0.24 ]"), the mutation taken out.
+  PRINTED by it (MEASURED in the whole run): ring = Swarmer, Fodder, on 80 levels of 80; stampede =
+  Swarmer, Fodder and Pack Flanker, Light, on 80; ambush = Pack Flanker, Light, on 80, and a Medium:
+  Telegraphed Charger on 33, War Banner on 7, Splitter on 24.
+
+THE LEAD'S WORDS SINCE THE ENTRY BELOW (taken, nothing built on them but the clause above)
+
+- 11:53 AM MT: the elite Splitter's Fodder brood is no pick: l.354 ("all use the Fodder child rules of
+  Split"). (a) a body an event brings takes the tier of a wave arrival of its role: YES, a working pick.
+  (b) the tougher lead read by pursuit and by the Cut-in's lock: YES. (c) "the first middle fight ended" =
+  `fightsDone.length > 0`: YES; my line: fightsDone holds the indices of the level's own boss fights,
+  written by the boss module alone (boss/index.ts die and leave, boss/lords/frame.ts finish); a boss that
+  got away counts as ended.
+- 11:58 AM MT: the Light children of a tougher Splitter in an ambush are the plan's own word (l.347).
+- The other picks of the entry below stand until he has read them.
+
+MEASURED, alone, on 6251c637812d49084473ed25467557f991990da1 (2:14:16 PM to 2:53:04 PM MT; nothing beside
+it on the machine)
+
+- tsc --noEmit: 0 (2:13 PM MT, on the same tree, before the run).
+- My own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 227 files, 6,231 passed,
+  0 failed, 1 skipped, 1 todo (676.58 s). At 1.00 (the setting overlaid, then restored): 227 files, 6,229
+  passed, 0 failed, 1 skipped, 1 todo (712.60 s). The skip and the todo are the two standing ones
+  (elites/glamour-pair, mark-none); none is new.
+- The neighbours' list of /tmp/zz126/measure3.sh (33 paths): 134 files, 131 passed, 3 failed; 1,177
+  passed, 38 failed, 1 skipped. THE 38 ARE THE STORED KIND, red by the moved data set alone:
+  tests/capture/players-ride.test.ts (26), tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6).
+  Word for word: "refused (ReplayDataSetError): This replay was made on the data set
+  136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7; the data set here is
+  facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b". Not mine to cure: the ONE recording.
+- npm run build: exit 0 (built in 12.64 s).
+- FIRST READS, not hand-in figures (on the scratch tree 672c9596c0 over the lead's cut, with other reading
+  beside them): tests/sim/integration + tests/sim/contract 166 files, 1,335 passed, 0 failed, 38 skipped,
+  4 todo; the fighter's rides of LA1.6 to LA1.10 passed under the rule.
+
+src/data/MANIFEST.json MOVES against the landed main: data set facc23d8... (main: 136ea754...), by the
+merged pipeline sha a3434cc0 alone; no file of src/data by my hand.
+
+STORED RIDES: all 6 of replays/ and all 11 of judged/ name the old data set and are refused on this one
+before a step is played: every one is made anew in the ONE recording by the capture builder. Which of them
+the tier itself would move is UNKNOWN by measure here; by the rule, a ride that reaches a level of 6 or
+more (judged/la1-10-all-seed-20261203-ipad.json, replays/la7-5-all-seed-0.json is level 5 and is not). I
+stored none.
+
+NOT RUN, by name: `npm test` whole; tests/sim/integration and tests/sim/contract on THIS sha (the first
+read above was on the scratch tree); the machine riders' tables of levels 6 to 10; the neighbours' list and
+the build at the view of 1.00. tests/sim/director/walls-ride.test.ts's stored clause passes and prints
+"REFUSED as a ride of another data set, NOT JUDGED here".
+
+FILES OUTSIDE MY FOLDERS against the landed main: 13, all the pipeline builder's own, by his sha a3434cc0
+merged unchanged (pipeline/attacks.where.tsv, pipeline/views.where.tsv, src/data/MANIFEST.json,
+src/data/provenance/views.json, src/data/views.json, src/data/views.ts, six files of tests/data,
+work/reports/pipeline_builder.md). None by my hand.
+
+WHAT IT MUST LAND TOGETHER WITH: the scene's read of `Enemy.tougher` (READ on this tree: the scene still
+paints a regular by the level's number, src/scenes/level/model.ts l.2445 and l.2966, so a plain body of
+levels 6 to 10 would wear the tougher picture; src/scenes/level/kinds.ts l.542 says the rules read the same
+setting, which this sha ends); the bodies builder's proof; the pipeline builder's hand-in (the same code and
+data as the a3434cc0 under mine); then ONE recording by the capture builder.
+
+PICK lines in my folders (a grep count of lines, the lent files of other owners left out): 211 in 25 files,
+as in the entry below.
+
+## Dec 7, 2026, 11:22 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK, BUILT: 522f1b706c9e70112b82d34c70ea761864c2d9c9
+
+The lead's order of 9:35 AM MT ("YES, BUILD IT"), his ruling of 9:37 AM MT (the two numbers, over the
+pipeline builder's sha) and his clause of 9:44 AM MT (the 180 s held by a test). Three commits over my
+pushed 5e4e8073 (main c1274b26 under it):
+
+- 2d2c46e62a: the director says which arrivals are tougher (src/sim/director/tier.ts, new; index.ts wired);
+  the enemies read the BODY's word and no number of the level.
+- b182666d88: the pipeline builder's a3434cc0ac15641161ded81dd73f26787d6e1891 merged (no conflict; trailer).
+  src/data/MANIFEST.json MOVES by this merge: data set facc23d8... (was 136ea754...).
+- 522f1b706c: the two numbers read (part (ii)).
+
+WHAT IT HOLDS
+
+- The schedule (src/sim/director/tier.ts): `tierStep` (none, first, pair, cap, route: no level typed, the
+  tier's first is `tier2_from_level`, the cap's `roleCaps().capstoneLevels.from`), `learnedRoles`,
+  `firstPastPursuit`, `tierPlan` (a block a minute: the roles tougher before the first middle fight has
+  ended and after), `tierOfArrival` (plain, tough, first) and the book of the beat (`TierBook`, `shownNow`).
+  It draws no random number and reads no clock but the world's ticks.
+- The wiring (src/sim/director/index.ts, `request()`): each arrival of the waves, of an event or of a file
+  is asked; a tougher body gets the word at its birth; a first showing writes the book (`own.tier`).
+- The enemies: every read of the tier is by the body (`tougher(e)`, `tierNum(e, heading, name)` of
+  src/sim/enemies/reads.ts). Shieldbearer's arc (index.ts, guardHalfOf), Charger, Flier, Banner, Sapper,
+  Burrower, Skirmisher, Summoner, Splitter (the brood by the parent), Plunderer (`burstOf(_state, ctx, e?)`).
+  A body sent plain on a level of the tier is plain in every card.
+- The two numbers: a tougher body's cooldown at its card's recovery end is the card's `tougher_cooldown_s`
+  where the card names one (today "Hook, Swarmer": 1.85 s, l.88); a tougher Pack Flanker's lead is
+  `flanker_tougher_tier_lead_time_s` (0.52 s, l.137) with the same cap.
+- NOT BUILT, by the ruling of 9:22 AM MT: the health class of l.88 and l.137 (Fodder to Light, Light to
+  Medium); no multiplier on health, damage or experience; `tier2_hp`, `tier2_dmg`, `tier2_xp` read by no rule.
+
+THE TABLE OF THE PICKS (lines of game-plan/ENEMIES-behaviours.md). Each stands at its line as a PICK.
+
+| No. | Plan line | The pick, as built | Where |
+|---|---|---|---|
+| 1 | l.717 "From minute 3" | 180 s of the wave clock, found by the rows: the first row that writes a role other than a lesson's name or the pursuit pair; no number typed | tier.ts, firstPastPursuit |
+| 2 | l.717 "keep its introductory form plain" | the role new on a level is plain the whole of that level | tier.ts, learnedRoles |
+| 3 | l.717 "one previously learned role at a time" | one role A BLOCK tougher, every arrival of that role in the block | tier.ts, tierPlan |
+| 4 | no line says which role | the learned role tougher in the fewest earlier blocks, ties by the row's slot order; no random stream | tier.ts, tierPlan |
+| 5 | l.718 "Level 7 reuses familiar two-role pairs" | from the first block that sends two roles (the row at 60 s); the cap's level alike | tier.ts, tierPlan |
+| 6 | l.718 "Keep a plain member with a tougher version" | on the cap's level every learned role of a block but one | tier.ts, tierPlan |
+| 7 | l.719 "Start with plain pursuit ... only after the first middle fight" | opening pursuit rows plain; one a block from the block past them until a fight of the level has ended; after it every learned role; "known" = first met before this level | tier.ts, tierPlan, learnedRoles |
+| 8 | l.717 `tier_first_beat_s` | a clock of the director: while a role's first showing's beat runs, no OTHER role's tougher form is first shown; a role already shown stays tougher | tier.ts, tierOfArrival |
+| 9 | l.646 "Recolours wait" | no tougher arrival while a lesson's beat runs | tier.ts, tierOfArrival |
+| 10 | l.647, l.121, l.500 | the gold runner and a Crow Sweep's flock are no role of a block: tougher from the tier's first level on a level after the one that first met them; they neither start the beat nor wait for it | tier.ts, tierOfArrival |
+| 11 | l.347, l.373 | a tougher Splitter's brood is Light and carries the word; a plain one's Fodder; a Summoner's adds plain | splitter.ts, childClassOf; index.ts, spawnChild |
+
+Fixed by the plan, no pick: l.703 (plain alone under the tier's first level); l.643, l.645 (a body on the
+field keeps the tier it came with).
+
+PICKS THAT ARE NOT AMONG THE ELEVEN (new in this build; each cheap to undo, said here for the lead's word)
+
+- A body of a role of the waves that an EVENT brings (a ring's, a stampede's, an ambush's; BALANCE.md l.325
+  to l.327 say nothing of its tier): it is what an arrival of the waves of its role would be on that tick,
+  by the same block and the same beat. To undo: `form !== 'regular'` answers plain (tier.ts, tierOfArrival).
+- l.137 stands in the Cut-in's Changes and says "lead time": the tougher lead is read by the Flanker's
+  pursuit AND by its Cut-in's lock, as the plain one is by both (index.ts, leadPoint).
+- "The first middle fight has ended" is `state.fightsDone.length > 0`: any fight of the level, the first
+  that ends (tier.ts, tierOfArrival).
+- The beat counts the ticks of the world, as a lesson's beat does.
+- The old PICK at index.ts (guardHalfOf) is written anew: BALANCE.md l.958 and the ruling of 9:22 AM MT.
+
+WHAT MOVES IN PLAY, SAID PLAINLY
+
+- On levels 6 to 10 a body is tougher only where the schedule says so. As built before, EVERY regular body
+  of those levels was tougher from step 0, the level's new role too.
+- An ELITE Splitter's brood is Fodder on every level. As built before it was Light on levels 6 and up
+  (the class went by the level's number). l.351 names no tier of the elite. If the lead reads l.347
+  otherwise, the turn is one line (`tough` in `died`).
+- `childClass(_state, _ctx)` of splitter.ts is kept for the elites' tests (tests/sim/enemies/elites/
+  rallies.test.ts asks it on the first level); it answers the plain brood's class and reads neither argument.
+- STATED by the data's arithmetic and printed by tests/sim/enemies/tier-two-numbers.test.ts: at the knight's
+  riding speed of 4 L/s both leads are capped at 1.25 L, so the tougher Flanker differs from the plain one
+  only when the rider moves slower than 3.125 L/s. Held by a test below that speed; not a fault, a fact of
+  the plan's two numbers.
+- The clause of 9:44 AM MT (tests/sim/director/tier-plan.test.ts): the read gives 180 s on level 6 of Land
+  1, held; printed for LA1.7, LA1.8, LA1.9, LA1.10: 180 s each (MEASURED in the whole run).
+
+THE STAND-IN FOR THE BODY'S WORD
+
+The contract's word (`SpawnRequest.tougher?: true`, `Enemy.tougher?: true`; the contract builder's 67a294a0)
+is not in this tree: the lead's word of 10:39 AM MT, no merge of it now. Until a main holds it the word is
+a key of the body's own bag, `e.ai['tough']` (`TOUGH_KEY`, written twice: director/tier.ts and
+enemies/reads.ts; tier-body.test.ts holds the two equal). The scene cannot read a body's bag: until the turn
+and the scene's read, the scene paints by the level's number while the rule goes by the body, so a plain body
+of level 6 wears the tougher picture. That is why this sha lands with the others and not alone.
+THE TURN, when a main holds the word (small, NOT DONE): the director hands `tougher: true` on the
+SpawnRequest; `spawn` of the enemies writes `e.tougher = true`; `tougher(e)` reads `e.tougher === true`;
+`TOUGH_KEY` goes from both files.
+
+MEASURED, alone, on 522f1b706c9e70112b82d34c70ea761864c2d9c9 (10:30:56 AM to 11:09:32 AM MT; beside it one
+`ls` and one clock read at 11:08:56 AM MT, nothing else on the machine)
+
+- tsc --noEmit: 0 (run after the whole run, 11:13 AM MT, same tree).
+- My own list (tests/sim/enemies, tests/sim/director) at field_zoom_start 0.75: 227 files, 6,229 passed,
+  0 failed, 1 skipped, 1 todo (686.83 s). At 1.00 (the setting overlaid, then restored): 227 files, 6,227
+  passed, 0 failed, 1 skipped, 1 todo (713.68 s). The skip and the todo are the two standing ones
+  (elites/glamour-pair, mark-none); none is new.
+- The neighbours' list of /tmp/zz126/measure3.sh (33 paths): 128 files, 125 passed, 3 failed; 1,144 passed,
+  38 failed, 1 skipped. THE 38 ARE THE STORED KIND, red by the moved data set alone: tests/capture/
+  players-ride.test.ts (26), tests/ui/ride-list.test.ts (6), tests/ui/words-made.test.ts (6). Word for word:
+  "refused (ReplayDataSetError): This replay was made on the data set 136ea754261b2df75208c45a470184c730412d44e0b942e71604a8876bdf6ab7;
+  the data set here is facc23d8644e17c692fcc9f5c5c52c16b56d5346defee912e37fa4b5ab1ff39b. It is refused and
+  not played." The same three files and the same counts the pipeline builder measured on his sha alone
+  (his mail of 10:46 AM MT, STATED by him). Not mine to cure: the ONE recording by the capture builder.
+- npm run build: exit 0 (built in 12.76 s).
+- Red first, MEASURED in the build: tier-plan.test.ts red before tier.ts stood; `tierOfArrival` answering
+  plain: 7 of the 12 unit clauses red; the enemies' tests against the old src: 11 files, 28 failed, 149
+  passed, on the new 177 passed; tier-two-numbers.test.ts without the two reads: 2 failed, 6 passed
+  ("expected 126 to be 111" and the tougher Flanker's heading).
+- On the head of the lead's cut d95c206c3efc6b34bb507cf1cd57ed89138be61b (his ask of 10:39 AM MT), alone,
+  11:14:24 to 11:19:00 AM MT: tsc 0; tests/sim/enemies 185 files, 5,634 passed, 0 failed, 1 skipped, 1 todo.
+  That head does not hold this build.
+
+NOT RUN, by name
+
+- `npm test` whole (every folder): not run on this tree; the two lists above are what ran.
+- The contract builder's integration rides of levels 6 to 10 under this rule; the machine riders' tables of
+  levels 6 to 10 (the lead's condition (c): run anew on the round).
+- tests/sim/director/walls-ride.test.ts, the clause of the stored ride replays/la1-1-death.json: it passes
+  and prints "REFUSED as a ride of another data set, NOT JUDGED here": NOT JUDGED on this data set until
+  the one recording.
+- No stored ride was made anew by me, and none was played against this rule: every ride of replays/ and
+  judged/ is refused on the new data set before a step is played. Which of them the tier itself moves is
+  therefore UNKNOWN by measure on this tree; by the rule, a ride moves if it reaches a level of 6 or more
+  (judged/la1-10-all-seed-20261203-ipad.json: STATED, my earlier measure before the data set moved).
+- The view of 1.00 for the neighbours' list; the build at 1.00.
+
+WHAT IT MUST LAND TOGETHER WITH
+
+The pipeline builder's sha (a3434cc0, or his handed 3e9f8709: the same code and data; it is under mine); the
+contract's word of a body (in T57's cut); my small turn to that word; the scene's read of the word; the
+bodies builder's proof; then ONE recording by the capture builder.
+
+FILES OUTSIDE MY FOLDERS: none by my hand. The merge b182666d88 brings the pipeline builder's own files
+(his sha, unchanged). PICK lines in my folders (a grep count of lines, the lent files of other owners left
+out): 211 in 25 files; before this build 196 in 24.
+
+## Dec 7, 2026, 9:26 AM MT (clock read). THE TOUGHER TIER BY THE CLOCK (tier_first_beat_s): my reading before any build
+
+The lead's order of 9:22 AM MT: reading (a) stands (a tougher body changes what its cards change and nothing
+of health, damage or experience); tier_first_beat_s is ordered of me; FIRST this reading, no build before
+his yes. Everything below is STATED by reading (the plan's lines and the tree of the joined head c7b52d26);
+nothing of it is built or run. Lines are game-plan/ENEMIES-behaviours.md unless a file is named.
+
+AS BUILT (read): the tier is the level's number alone. `tougher(state, ctx)` of src/sim/enemies/reads.ts
+l.67 is `level >= tier2_from_level`; `tierNum` (l.72) and guardHalfOf (index.ts l.1102) read it, and through
+them every regular body of the level, the level's new role too, from step 0: the Shieldbearer's arc, the
+Charger's lane, the Skirmisher's, Splitter's, Summoner's cooldown, the Sapper's, Flier's radius, the
+Burrower's strip and dig, the Banner's targets, the Splitter's children, the Plunderer's rest. NOT FOUND by
+grep (no read of a tougher measure in their hands): the tougher Swarmer's 1.85 s cooldown (l.88) and the
+tougher Flanker's 0.52 s lead (l.137); whether they are built under another name is UNKNOWN to me now, and
+I look before the build. No rule names tier_first_beat_s. The scene paints by the same number
+(src/scenes/level/model.ts l.2335 and pictureOf l.2856; level-looks.ts l.28; src/world/sheets/levels.ts
+l.110 lists ONE picture of a regular for a level: the first under level 6, the further from it).
+
+WHAT THE PLAN FIXES AND WHAT IT LEAVES OPEN, LEVEL BY LEVEL (a block = a row of the minute pattern, l.651)
+
+| Level | Fixed by the plan | Open, with my pick |
+|---|---|---|
+| 1 to 5 | plain alone (l.703, "Starting tier is the only regular tier until level 6") | nothing |
+| 6 | the level's new regular stays plain (l.717, "keep its introductory form plain"); nothing tougher before minute 3; from then ONE role learned before, at a time; two tougher forms are not first shown together (tier_first_beat_s); a tougher form waits out a lesson's beat (l.646, "Recolours wait until the plain variant's introductory beat ends") | O1 "minute 3": PICK 180 s of the wave clock, the table's own "180 s (3:00)", not the third minute (120 s). O2 how long the new role stays plain: PICK the whole level. O3 "one at a time": PICK one role A BLOCK arrives tougher and every other role of the block plain; the other reading (roles turn one after another and each stays tougher) is not taken. O4 which role, and the order: PICK among the block's filled slots whose role was first met before this level, the role that was the tougher one in the fewest earlier blocks of this level, ties by the row's written slot order. So the first is slot one of the row at 180 s (Skirmisher, or Sapper), then the Swarmer at 240 s, then the Heavy or the Flanker: a walk through the learned roles, no draw of a random stream. O5 every arrival of that role in its block is tougher (PICK), no share. |
+| 7 | "familiar two-role pairs with ONE tougher role" (l.718) | O6 from when: PICK from the first pair, the row at 60 s (the loose stream of the row at 0 s plain); the role by O4. |
+| 8 | the late mix cap (l.649: four roles in the late blocks); "Keep a plain member with a tougher version on first appearance of that version" (l.718) | O7 how many roles of a block: PICK every learned role of the block but ONE, so a plain member always stands beside (a pair holds one tougher role, a block of four three); the plain one is the last by O4's order. "Member" read as a role of the pairing, not a second body of the same role. From the row at 60 s as level 7. |
+| 9, 10 | "Start with plain pursuit"; "known tougher waves and elites approaching the peaks"; "the hardest known combination only after the first middle fight"; "rely on the final few blocks rather than giving every enemy a bigger hit" (l.719) | O8 PICK: the pursuit rows (0, 60, 120 s) plain; from 180 s one role a block as level 7 until the level's first middle fight has ended; after it every learned role of a block is tougher. "Known" read as first met before this level (the rule keeps no memory of an earlier level's run). Level 10 by the 900 s column, the same three steps. The other reading (all but one as level 8, every role only in the last blocks) is not taken: the plan names no block. |
+
+FOR ALL OF 6 TO 10, with my picks
+- O9, what tier_first_beat_s does where a block holds one tougher role: PICK it is a clock of the director.
+  The first tougher arrival of a role in this level starts it; while it runs no OTHER role's tougher form is
+  first shown (that role arrives plain until the clock ends). Between blocks it bites only when the first
+  arrival came late in its block; in levels 8 to 10 it spaces the two or three roles of one block.
+- O10, a lesson's beat (l.646): PICK no tougher arrival of any role while lessonUntil runs.
+- O11, event bodies and the gold runner (l.647: "Plunderer and scripted formations use their own clocks";
+  l.121 the tougher flock, l.500 the tougher Plunderer): PICK they are no role of a block and do not count
+  against the one; each is tougher from level 6 on a level after the one that first met it (so the
+  Plunderer of level 6 of lands 1, 2, 3, 7 is plain there and tougher from 7; the crows of LA1 from 6).
+- O12, a Splitter's children and a Summoner's adds: PICK children take their parent's tier (l.347, "Tougher
+  children are Light": by the ruling no health class moves, so the word alone is carried); a Summoner's adds
+  are plain (l.373 names the caster's cooldown, no tougher add).
+- Elites, named elites, giants, bosses, helpers, parts: no tier, as built (their own cards).
+
+WHAT A BODY ON THE FIELD DOES WHEN ITS ROLE TURNS: nothing. The plan fixes it: "These rows govern new
+arrivals, not removal of prior-wave bodies" (l.643), "Previously living bodies retain their scripts"
+(l.645). A body is plain or tougher from its spawn to its end; a turn changes the arrivals after it.
+
+WHAT THE SCENE MUST KNOW: today one word, the level's number. With this rule it is a word OF EACH BODY.
+- Contract (the contract builder's row): `SpawnRequest.tougher?: true`, written by the director, and
+  `Enemy.tougher?: true`, written by the enemies at the spawn; absent = plain. My stand-in until it lands:
+  a key of the body's own bag, which the scene cannot read, so my rev must LAND TOGETHER with that word and
+  the scene's read, or the picture and the rule part ways on levels 6 to 10.
+- Scene (the scene builder's row): pictureOf (model.ts l.2856) reads the body's word in the place of
+  `this.tougher`; level-looks.ts l.28 and src/world/sheets/levels.ts l.110 list BOTH pictures of a regular
+  for a level from 6 on (the sheets' builder says what that costs the pack's memory).
+- Bodies (the bodies builder's row): src/world/bodies/dev/tougher-level.mjs, its proof and
+  tests/world/bodies/tougher-level.test.ts hold "from the level's start".
+
+WHAT WOULD MOVE (STATED by grep and by reading, not run)
+- Stored rides: ONE can move, judged/la1-10-all-seed-20261203-ipad.json (level 10: every regular with a
+  tougher card is tougher from step 0 today, and plain in the pursuit rows under this rule); whether it does
+  is measured on the rev. The other 16 are of levels 1 and 5 and cannot move: under level 6 the rule reads
+  nothing and draws nothing.
+- Tests of other owners that name a level from 6 on: 31 files (tests/sim/boss 20; tests/bots 5; world/rider
+  2; sound, sim/weapons, doorways, app one each); those that ride the real loop there may find other cases.
+  By what they hold: tests/scenes/level/picture.test.ts and level-looks.test.ts, tests/world/sheets/
+  groups.test.ts l.204, tests/world/bodies/tougher-level.test.ts; the riders' tables of levels 6 to 10;
+  pipeline/settings-unread.read.tsv l.106 (tier_first_beat_s "unbuilt").
+- Mine: 10 test files that set the level to tier2_from_level to reach a tougher card set the body's word
+  instead; sapper-boss-wave (LA7.3, LA7.8) and flanker-weight (LA7.7) ride there and are measured anew.
+
+THE BUILD, on the yes: (1) director: the tier plan of a level, a pure reading of its resolved rows
+(plan-of-level.ts), the clock of O9 in the director's bag, the word on each spawn; (2) enemies: the word on
+the body, `tougher(state, ctx)` and tierNum read the BODY, the level's number read no more; (3) tests, red
+first: the plan row by row for levels 6 to 10 of each land, the beat's clock, the lesson's beat, a body
+that keeps its tier, a ride of levels 6 and 9 of land 1. FORECAST (STATED): about six hours from the yes
+to a measured sha, two whole runs in it.
+
+## Dec 7, 2026, 6:03 AM MT (clock read). D T56, fifth rev: my two own riders take RIDES_WITH; rev 4's rulings and measures
+
+On agent/enemies-t56 over rev 4 66f0b04d16c36351eacb793d3ed88418680b795d (taken by the lead in the join of the
+movers' round, 2:10 AM MT). It holds the riders' 8df94fc8f0e9edad005938353e97b7885b95a85e (RIDERS-BB) by a
+merge, as its builder wrote it, and LANDS TOGETHER WITH it. src/data/MANIFEST.json is not moved by me. No file
+outside my folders is touched by me. No new skip, todo or expected fail. No new PICK. The measures of this rev
+are in the mail, taken alone on the handed sha.
+
+REV 4, WHAT WAS RULED AND MEASURED (it stood in the mails alone)
+- The lead, 2:32 AM MT: the pick of stepInView is KEPT (ENEMIES-behaviours.md l.362: the edge is the
+  rectangle of state.view with the whole box of the body inside it). One low row of his, not mine to build
+  now: on the upright phone the box may stand under the top strip, a look for the mapper once a land with a
+  Summoner is played.
+- 9770cfc0 (after the entry below was written): summoner-edge.test.ts reads the start value from the setting
+  and holds at 0.75 and at 1.00 (41 tests). The whole run at 1.00 on 0970f7a4 was red in three tests of the
+  measure that took the setting for a closer view; the mend is in the test alone.
+- MEASURED alone on 66f0b04d, 1:15:57 to 1:52:10 AM MT, one script, nothing beside it: tsc 0; the neighbours'
+  list 126 files, 1,145 passed, 0 failed; tests/sim/enemies and tests/sim/director at 0.75: 221 files, 6,141
+  passed, 0 failed, 1 skipped, 1 todo; the same at 1.00: 6,138 passed, 1 failed (the known red of
+  walls-ride.test.ts, the stored ride of LA1.1), 1 skipped, 1 todo; build exit 0. After it:
+  tests/sim/cards/outside-rides.test.ts 48 passed. PLAYED: 0 of 16 stored rides moved.
+
+REV 5, THE TWO RIDERS (the lead's ruling of 5:54 AM MT by the riders' mail of 5:56 AM, his yes of 6:01 AM)
+The riders of bots/ now take the fight's boss body as solid (RIDES_WITH of bots/policy.ts, { bossBody: true }).
+Two tests of mine make a rider of their own with the switch off. Neither needs him AT the boss's body, so
+both take it, each with a comment at the call that says why:
+- tests/sim/enemies/flanker-weight.test.ts: it weighs what the Pack Flankers land on the rider the tables
+  ride, to the first fight's warning; no boss's body stands on the field before that.
+- tests/sim/enemies/sapper-boss-wave.test.ts: it only watches a Sapper's blast with the boss's body in its
+  disk. The rides in the fight move with the rider. MEASURED by a probe taken out again (a line that printed
+  the case found): with RIDES_WITH the seeds 26, 32, 41, 8, 3 of LA7.3 bring no case and seed 10 brings one
+  (tick 13,213, a live blast); LA7.8's first seed, 9, still brings a live Lit Fuse (tick 14,156). The file
+  alone before the reorder: 2 passed, 108.50 s (the first test 84.9 s). Seed 10 is set first in KNOWN, with
+  its line in the comment; no expect is moved.
+
+NOT DONE: the contract builder's eight reads of director-words (cb1cb927, his mail of 1:46 AM MT): I turn my
+lines when the lead says it is in.
+
+## Dec 7, 2026, 12:35 AM MT (clock read). D T56, fourth rev: the Summoner and the screen's edge (O34's rest); the hands' headers; my rows of OWED rev 160 read against the tree
+
+On agent/enemies-t56, three children of 2f0fc1dc0790f7fce8cba87a4fd4d74eef52c5df (rev 3, taken by the lead at
+12:28 AM MT for the round after T55, with the pick of thinkHand: YES). src/data/MANIFEST.json does not move.
+No file outside my folders is touched. No new skip, todo or expected fail. The measures of this rev are in
+the mail, taken alone on the handed sha.
+
+REV 3'S MEASURES, as mailed at 12:20 AM MT (they stood in the mail alone): MEASURED alone on b2af2d05,
+11:30 PM to 12:07 AM: tsc 0; the list 126 files, 1,144 passed, 1 failed (the first T55 head's own red, the
+judged iPad ride of players-ride, cured in the second head); own tests at 0.75: 220 files, 6,100 passed, 0
+failed, 1 skipped, 1 todo; at 1.00: 6,097 passed, 1 failed (the known walls-ride red); build 0. MEASURED
+alone on 2f0fc1dc, 12:08 to 12:19 AM: tsc 0; tests/capture/players-ride.test.ts and
+tests/sim/cards/outside-rides.test.ts, 2 files, 76 passed, 0 failed: all 16 stored rides play equal.
+
+### 1. O34's rest: "Walk along the inner screen edge" (ENEMIES-behaviours.md l.362)
+
+THE LEAD'S ORDER (12:28 AM MT): "NOT BY A READING ... MEASURE the smallest half view in lengths (the upright
+phone and the sideways phone at the closer start value, by the cameras own numbers) against the RitualBands
+5.00 L and say the two figures; if the band can lie outside the view the row stays open with your pick."
+
+THE MEASURE, held by tests/sim/enemies/summoner-edge.test.ts (the first block, 21 tests; the figures stand in
+the tests' names, reckoned from the contract's viewOf by the sides of config/showcase.json and viewAtStart at
+a row of `field_zoom_start_choices`, which is how src/ui/hud-top.ts windowView makes a window's ground).
+MEASURED, the lesser half of the view in L against the band's far edge 5.000 L (its near edge 3.200 L, a
+Summoner's radius 0.240 L):
+
+| window | 0.67 | 0.75 (the start value) | 0.83 | 1 |
+|---|---|---|---|---|
+| upright phone | 4.095 | 4.584 | 5.073 | 6.113 |
+| sideways phone | 4.095 | 4.584 | 5.073 | 6.113 |
+| wide screen | 4.522 | 5.063 | 5.603 | 6.750 |
+| iPad | 5.222 | 5.846 | 6.469 | 7.794 |
+
+So at the start value 0.75 the band's far edge lies OUTSIDE the view on both phones; on the wide screen a
+body on the far edge lies partly outside (5.063 under 5.000 + 0.240); on the iPad the band is inside. At the
+view of 1 the band is inside on every judged window. My reading of 12:26 AM ("inside every view") was wrong.
+
+WHAT IS BUILT (my pick; the lead at 12:34 AM MT: "YOUR PICK IS NOT RULED YET ... Build on as you are")
+- src/sim/enemies/summoner.ts, `stepInView`: the step of the hand's walk (the walk round the band and the
+  retreat) as the view lets it be taken. The body's whole box stays inside the rectangle of state.view. A
+  step that ends inside comes back as it was given, the same two numbers (so a ride where no edge is near
+  moves by no bit). One that would end past an edge ends on the edge's inner line, so the body goes along
+  the edge. A body that stands past the edge (it came into its band from off the screen) walks in, a stride
+  of its Walk a tick at most.
+- PICK (1 new; 196 in 24 files of mine, STATED by count): the edge is the rectangle of state.view, the
+  body's whole box inside it, with nothing taken off for the top HUD strip or a part of the HUD over the
+  field. To undo: give the step to `host.step` as it stands, one line of `think`.
+- Not built, said plainly: the Skirmisher's FireBand and the other hands read no edge of the view (the plan
+  names the screen's edge for the Summoner alone, l.362).
+
+THE TESTS (tests/sim/enemies/summoner-edge.test.ts, 41 tests since 9770cfc0, 39 when this was written; the rule's on the real module, the view the
+camera gives a judged window written on the bed's state)
+- at each closer view the data names (0.67, 0.75, 0.83), on each phone: set in its band inside the view, on
+  a whole way round the rider no part of its box leaves the view, it walks, and it is on the edge's inner
+  line for a time;
+- the upright phone, each closer view: a Summoner in its band past the edge walks in, no step longer than
+  its Walk's stride, and is whole inside after;
+- the upright phone, each closer view: on the edge it casts (a tell begins within a whole way round);
+- the upright phone, each closer view: pressed by the rider inside its retreat at the edge it goes along the
+  edge and never out;
+- the view of 1 by name on the upright phone: the walk is place for place the walk of a bed with no edge
+  near, on every tick of a whole way round;
+- the function's own: a step that ends inside comes back the same two numbers; a step past the edge ends on
+  its inner line; from past the edge by more than the reach the step in is the reach long.
+- MEASURED red first (98f769a9, the tests alone): 15 failed, 23 passed (the 21 of the measure, the twin at
+  the view of 1 and the body's own are green before the rule: they are the ground, not the rule's own).
+- MEASURED teeth, each by a probe taken out again: the pass-through of a step that ends inside off, 1 failed
+  (the function's own); the reach off, 4 failed (the three walks in and the function's own).
+- STATED, not held by a red of its own: the cast on the edge (red before the rule by the box past the edge,
+  never by the cast).
+- Two changes of the tests after their red commit, said plainly: (1) "the closer start" of the measure's two
+  named tests is the setting `field_zoom_start` (0.75), not the least choice (0.67), made before the red
+  commit's figures were mailed; (2) the bound of the walk in is twice the gap's own strides and no longer the
+  gap's strides and one: the way in is not straight, the walk round the band goes on beside it (MEASURED:
+  with the first bound the body stood 0.0003 L, 0.00006 L and 0.000003 L past the edge at its end).
+
+WHETHER A STORED RIDE MOVES: in the mail, measured on the handed sha. STATED by reading src/data/rosters.json:
+the Summoners are of LA2, LA4, LA6, LA7 and LA8 (Coven Hexer, Mirage Priest, Dread Herald, Ring-Weaver, Gate
+Prelate); every stored ride of replays/ and judged/ is of LA1.
+
+### 2. The hands' headers (2f34aed3, comments alone, no line of code)
+
+flier.ts, burrower.ts, summoner.ts, splitter.ts and skirmisher.ts said "the way out rule, l.39, is not
+built" and more of the kind. As the tree stands: each asks Keep a way out through the module (takePlace,
+hasRoom; tests/sim/enemies/wayout.test.ts holds the second dive, the second break, the snap and the ring); a
+body aloft is held by the solids that stop a flier (index.ts, fliersSolids) and a locked ring's wall; a summon
+pays nothing (index.ts, paysNothing); the land rules on a Bolt's start and end are asked of the module
+(Host.aim, Host.ruleStart, Host.ended). What each header still names as NOT BUILT is what is not built: the
+second dive's and the second site's "visibility" beyond their own tests; the Splitter's "open route" beyond
+its asking; the Charger's blind corner (charger.ts, not touched).
+
+### 3. My rows of OWED rev 160 read against the tree (STATED by read unless said; for the mapper)
+
+The row I named at 12:20 AM MT as the next (O1527/O1560) was not open; mended by mail at 12:26 AM MT.
+
+BUILT, the row stale:
+- O1527, O1560: tests/sim/enemies/pack-cost.test.ts is on main (381699c4, an ancestor of 6315bbcc, MEASURED by
+  ancestry; green in my own run on b2af2d05); "Heavy weight pushes light" is in pack.ts and index.ts
+  (separate).
+- O1528: the same line, in the tree (pack.ts, "a lighter body turns no stride of a heavier").
+- O32: its open part in the entry of Dec 6, 11:47 AM MT (D T53: a map's wall cuts a blast, a strip, a ring).
+- O642: mark.kind 'none' on a regular's own blows (ENEMIES 18, 8c76bd0e; the entry of Dec 5, 6:26 AM MT, 5).
+- O649: `postOf` (65f97793, the entry of Dec 5, 12:31 AM MT, 4).
+- O1192: control-grid.test.ts names its four readings RULED (the entry of Dec 5, 6:26 AM MT, 4).
+- O1421: `levelBodies` and tests/sim/director/level-bodies.test.ts (9743dda0).
+- O1380: Backlog Brood's second cue (the entry of Dec 6, 9:24 PM MT).
+- O711: the director's budget of the Formation's files (ENEMIES 23, the entry of Dec 3, 4:04 PM MT).
+- O1041: in the enemies' final of Dec 4, 10:43 AM MT.
+- O1155: the grid is tests/sim/enemies/control-grid.test.ts, every land (the entries of Dec 4, 9:13 AM and
+  11:49 AM MT: 1,211 cells).
+- O1164: my list was given (the riders' report, bots/held.ts: "the four levels the enemies' builder names for
+  the Burrower", "the five the enemies' builder named at 9:14 AM MT"); the second table is the riders'.
+- O1863, O1868: c0d625e0 and rev 3 (on the lead's list for the round after T55).
+- O33's "way-out recheck at the lock": skirmisher.ts asks hasRoom for the pool at the lock; wayout.test.ts.
+- O651's "when the safe gap remains": tests/sim/enemies/skirmisher-safe-gap.test.ts; "clipped against solid
+  terrain": the pool is laid with `clip: 'walls'` (the pick of the walls stands, as for the bile).
+- O827: Keep a way out is asked of the rider's `wayOut` alone (index.ts, askWay); no second measure of mine.
+- O481's rest: a start held at a run's end is counted by `wayHeld` (the sum begun + cancelled + held holds
+  at any tick); a death card lays no damage shape of the body's start and asks nothing. Nothing to build.
+
+ANSWERED, no build:
+- O1825: a body of the form giant is owner 'boss' (ruleland.ts l.46); its inherited moves are played in
+  src/sim/boss/index.ts (inheritedOf); `tierOf` of hand.ts is null for the form giant, so no hand of mine
+  plays it, and the director names no giant.
+- O575: RULED by the lead at 12:28 AM MT: "the riders own gate of hits is the rule, the row closed".
+- O1514: names src/sim/enemies/ridges.ts, the lords' builder's file.
+- O969 (does anything but the chase keep the elite Boar Raider's larger body off the knight): by the row
+  itself the lead holds the reason as the chase; UNKNOWN whether a line of mine on it was ever mailed, I
+  hold none. Since then the pack's rule (pack.ts) keeps a walking body off another body's place; whether it
+  keeps one off the knight's I did not read for this rev. NOT ANSWERED here.
+- O1344 (the horde as one tight block by 40 to 60 s): the pack's rule (pack.ts, the room of the crowd) is
+  what was built for the crowd; UNKNOWN whether the lead's question was answered by a mail of mine.
+
+OPEN, and why they wait:
+- The tougher tier (O35's rest, O1772; tier2_hp, tier2_dmg, tier2_xp, tier_first_beat_s read by no rule):
+  the planner's word (the lead, 12:28 AM MT).
+- O34: the Charger's blind corner (charger.ts l.3: the state holds no sight line; its lane must be passable).
+- O1433: a still of the spark (a picture; not mine to render).
+- O878, O706, O1035: as in the entries below; none is a rule of mine that waits on nothing.
+
+## Dec 6, 2026, 11:29 PM MT (clock read). D T56, third rev: the rest of O297, the hands' own walks
+
+On agent/enemies-t56, two children of c0d625e0 (handed 11:15 PM MT, taken by the lead at 11:17 PM MT, his
+Q1 YES: "the hands own walks ask goTo and pausedUntil through ONE line of the module before the hand is
+asked, red first per hand; the two Fliers (Roc-Chick, Plague Mosquito) among them"). src/data/MANIFEST.json
+does not move. No file outside my folders is touched. No new skip, todo or expected fail.
+
+WHAT IT HOLDS
+- src/sim/enemies/frame.ts: `Hand.walks?: true`, the word of a hand whose body goes by a walk of the hand's
+  own between two cards (it answers `busy` while its stage is `move`).
+- src/sim/enemies/index.ts, thinkHand: ONE line before the hand is asked keeps the place of a body of such
+  a hand that its boss stands still or sends (`pausedAt`, `sentTo` of the contract's sent.ts, the one
+  reading). The hand is then asked as on any tick. Where it holds no card after its answer, the step it
+  took by its own walk is put back and the module's pursuit walks the body: that walk heard the two words
+  already (c0d625e0), so a paused body takes no step, a sent one a stride at its own gait to the place, and
+  none on the place. A body with neither word goes through the same lines as before: `led` is null.
+- The word is said by five hands: the Skirmisher (retreat and strafe), the Summoner (retreat and the walk
+  round its band), the War Banner (the seeking and the way out of the rider's circle), the Flier (the orbit)
+  and the Plunderer (the flight and the way to a gate).
+- Not given the word, and why: the Charger, the Sapper, the Splitter and the Burrower above the soil answer
+  `free` and are walked by the pursuit, bound since c0d625e0. The Burrower under the soil travels its dig
+  (a card's travel). The Crow Sweep's flock is a lane of an event. The second hand (the elites) is the
+  elites builder's; formation.ts and glamour.ts are the sample mapper's.
+
+PICK (1 new; 195 in 24 files of mine, STATED by count)
+- src/sim/enemies/index.ts, thinkHand (types.ts, Enemy.goTo "holds back no attack", Enemy.pausedUntil "the
+  feet alone, by its own walk"; LA3-blighted-mire.md l.141 and LA4-scorched-wastes.md l.158 name guards and
+  no hand): a hand's walk between two cards is the body's walk and the words take it; a card is not. The
+  hand is asked on every tick: a card under way runs out with its travel (a dive's descent), and a card
+  that may begin begins (that it begins none is Enemy.holdAttackUntil, which the boss writes beside). A
+  Flier walked so stays aloft, its touch off (ENEMIES-behaviours.md l.436). To undo: `walks` off the hand.
+  The other reading, not taken: the hand is not asked at all while the word stands. It would hold back a
+  card the contract says the word does not hold back, and a Rally's refresh would wait for the pause's end.
+
+THE TESTS (tests/sim/enemies/sent-hands.test.ts, 34 tests, on the real module, a view of 1 by name)
+- Per hand, five tests each, for the LA4 Skirmisher, the LA4 Summoner, the LA3 War Banner, the LA4 Flier
+  (Desert Roc-Chick), the LA3 Flier (Plague Mosquito) and the LA3 Plunderer, each set where its hand takes
+  its own walk: with no word it goes from its first tick; paused it stands until the tick and goes on that
+  tick; sent it walks straight to the place, a stride a tick, the last step onto it; sent it stands there
+  while the rider rides off; with a pause that has passed it goes tick for tick as its twin.
+- The two Fliers keep their touch off on every tick paused, on the way and on the place.
+- A Flier paused in its dive flies the dive out as its twin, to the tick its card ends, and stands there.
+- A paused Skirmisher that is not held back begins its tell on the tick its twin does.
+- MEASURED red first (0ad54a08, the tests alone): 22 failed, 12 passed. The 12 green before the mend are
+  the six "no word" tests and the six twins: they are the ground and the guard, not the mend's own.
+- MEASURED teeth, each by a probe taken out again: the module's line off, 22 failed; `walks` off the
+  Skirmisher 4 failed, the Summoner 3, the War Banner 3, the Flier 9, the Plunderer 3, each the hand's own
+  tests; the check of the stage off (the step put back in a card), 1 failed, the dive.
+- STATED, not held by a red of its own: the Fliers' touch stays off (that test is red without the mend by
+  the place it ends on, never by the touch); the Skirmisher's tell (red without the mend by its place).
+- Two changes of the tests after their red commit, both the tests' own reckoning, said plainly: (1) a place
+  one stride off, where the stride as the test reckons it (speed / stepHz) is a last bit longer than the
+  walk's (speed x the tick's time), is reached on the second tick, so the test gives the walk the ticks of
+  the arrival grace to come onto it (MEASURED by probe on the War Banner: tick 1 at -0.03, tick 2 on the
+  very place, speed nought from tick 3); (2) the twin of the dive takes its first orbit step on the tick
+  its recovery ends, so the two are compared to the tick before and on that tick the paused one stands.
+
+WHETHER A STORED RIDE MOVES: in the mail, measured on the handed sha (tests/capture/players-ride.test.ts).
+STATED by read: a body that says neither word passes the same lines as before, and no stored ride moved
+when the walk first heard the words (0aaa5f09, 28 passed).
+
+NOT DONE
+- No boss's list names a Skirmisher, a Summoner, a War Banner or a Plunderer below LA7 (STATED by read of
+  src/sim/boss/warlord.ts l.90 for the Warlord: Swarmer, Pack Flanker, Heavy Shieldbearer); the Flier is
+  in the lists of LA1 to LA4. No ride with a boss that writes the words on a hand's body was run here.
+- The Plunderer between walls writes its place by its own gate step; that step is put back like any other.
+  No test of mine pauses a Plunderer at a gate.
+- The whole npm test was not run; the list at a view of 1.00 was not run.
+
+## Dec 6, 2026, 10:22 PM MT (clock read). D T56, second rev (in place of 4d221598 when the lead calls): the data's two swaps, and O297 in the walk
+
+On agent/enemies-t56, children of 4d221598 (handed 10:10 PM MT, taken by the lead at 10:11 PM MT). The
+lead's word of 10:11 PM MT: Q1 yes (the two swaps), then O297 in my walk over the contract builder's
+4b88ec4a. src/data/MANIFEST.json does not move. No file outside my folders is touched by my own commits;
+the merge brings the contract builder's files as he wrote them.
+
+THE DATA'S TWO SWAPS (no play moved; each red first)
+- castCount (src/sim/enemies/summoner.ts): for the card Raise the count is `rosterRaise(the body's roster
+  name).count` of src/data/index; where the view names no raise for the body, the plan's lesser count
+  (ENEMIES-behaviours.md l.366, "up to two ... unless the roster names three"). The stand-in (the roster
+  line read for the count's word before the swarm body's name) is gone.
+  tests/sim/enemies/summoner-count.test.ts, 2 tests: every Summoner that plays Raise casts the view's count
+  and both counts are met; with the words of every roster line emptied a body of the greater count still
+  casts it. MEASURED: without the mend 1 failed (Mirage Priest: 2, not 3), 1 passed; with it 2 passed.
+- The Briar Snag's numbers (src/sim/enemies/landrule.ts): snagRadius is half of
+  `landRuleAttackNumber(card, 'diameter_L')`; snagTimes' tell and live are the view's `tell_s` and
+  `live_s`; the rest of the site stays the shared card's `snagSiteRest_s` (the view's `recovery_s` is
+  another time and is not read). SNAG_RULE, snagRadius and snagTimes stay exported.
+  tests/sim/enemies/snag-numbers.test.ts, 3 tests, the view's function watched by a spy: the numbers are
+  the view's and are asked of it by the key's name. MEASURED: without the mend 2 failed, 1 passed; with
+  it 3 passed. glamour.ts and formation.ts are their owner's and are not touched.
+
+O297 IN THE WALK (src/sim/enemies/index.ts; the merge of the contract's 4b88ec4a first, no conflict)
+- pursue(): a body the boss stands still (`pausedAt`) takes no step before the tick; a body the boss sends
+  (`sentTo`) has the place for its goal in place of the rider, in the same walk (its own gait, round a
+  solid, in the room of the crowd), the last step onto the very place, and stands there. Neither word is
+  written or taken off by the walk. separate(): the crowd does not shift a paused body.
+- tests/sim/enemies/sent-walk.test.ts, 8 tests on the real module's move, a view of 1 by name: the walk to
+  the place; the stand on it while the rider rides off; the chase again when the word is taken off; no
+  step before the pause's tick and a stride on it; paused and sent; the crowd; the rider's push; a body
+  whose pause has passed tick for tick as its twin with no word. MEASURED: without the mend 7 failed,
+  1 passed (the twin); with it 8 passed. TEETH of the crowd's line, a probe edit put back: 1 failed.
+- PICKS (3, index.ts at pursue): a body with a post keeps to its post before a place; walking to the
+  place it faces the way it walks, standing on it the rider; its gait is its own. Each with its undo.
+- NOT DONE, said plainly: a hand's OWN walk does not read the two words. A body a hand plays (a
+  Skirmisher's retreat and strafe, a Summoner's walk in its band, a Banner's march, a Flier, a Burrower
+  under the soil) is walked by its hand on the ticks the hand says busy; the two words bind it only on the
+  ticks its hand says free. The module's own roles (Swarmer, Pack Flanker, Heavy Shieldbearer) are bound
+  whole. The same holds of `Enemy.post` today. The far removal does not ask the words either (a helper of
+  a ring does not stand past the edge). `harmlessUntil` is the rider field builder's reading, not mine.
+- THE STORED RIDES: the figures of players-ride are in the hand-in mail.
+
+## Dec 6, 2026, 9:24 PM MT (clock read). D T56 (for the round after T55): Backlog Brood's second cue says its moment (O1380)
+
+On agent/enemies-t56, a child of 6aa52b42 (the hand-in of T55, taken by the lead at 9:18 PM MT). The row named
+to the lead in one line and not refused ("read against ENEMIES-behaviours.md l.349 to l.351 ... build on as
+you picked"). src/data/MANIFEST.json does not move. No file outside my folders is touched. The figures of the
+whole measure are in the hand-in mail.
+
+- RED FIRST: the commit before the mend holds the tests alone. tests/sim/enemies/brood-second-cue.test.ts,
+  4 tests, the hand's bed at a view of 1 by name: (1) one attackBeat of 'Backlog Brood' on the tick the
+  second group's circles are laid and on no other tick, before or after: the beat 'tell', the class 'none',
+  the dead elite's number and data id, the corpse's place, the group's wait as its hazard, the tick the child
+  rises as liveAt; (2) "if capped or blocked, skip the second group": with no place clear at the cue no
+  circle is laid and nothing is said; (3) a regular Splitter says no such beat; (4) a second group cleared
+  by the warning before its cue says nothing.
+- MEASURED, the file alone: without the mend 1 failed (1), 3 passed; with it 4 passed. TEETH of (2), a probe
+  edit put back (the beat sent though no circle is laid): 2 failed (1 and 2). (3) and (4) are green without
+  a sender and have no probe of their own: a regular lays no wait, a cleared wait is spent.
+- THE MEND, one place: src/sim/enemies/splitter.ts, tick(), the SEED branch: after the circles are laid, one
+  ctx.emit of the attackBeat where at least one was laid.
+- PICK (splitter.ts, at the emit; l.352 names the cue and the contract no event for it; the list of
+  enemyBeat's beats is the contract's): an attackBeat of the attack's own name, as the Dead Fuse says its
+  pop. To undo: take the emit away.
+- A CHANGE FROM MY ONE LINE to the lead: I wrote "hazard the first birth circle laid". Built otherwise: the
+  hazard is the group's own wait at the corpse (the mark of no size the elite's death lays, spent on this
+  tick). The circles are laid under Split's name and the contract says of attackBeat "`attack` the name
+  Hazard.attack holds"; the wait is the one mark that holds 'Backlog Brood'. Where the group is skipped no
+  beat is sent at all (not a beat with -1).
+- THE RIDES: an event more on the tick an elite Splitter's second group is laid; no state moves, so no
+  hash. NOT MEASURED on the stored rides with this mend (the list's stored-rides test plays the shortest).
+- THE SOUND AND THE DATA follow it (the row's order of work): the data's line in
+  views.eliteMoveSounds.onDeath, then the sound; tests/sound/deaf.json names the card today and is the
+  sound's to move by its own tool. MEASURED with the mend: tests/sound/elite, owed and pairing green
+  (with five files of mine, 8 files, 113 passed); tests/sound/owed.json untouched.
+- NOT DONE: no test on a whole level with an elite Splitter's death; the scene's and the sound's reading
+  of the beat is theirs.
+- PICKS: +1 (splitter.ts). 191 marks in 24 files of src under my folders (STATED by count).
+- A SLIP OF MINE, named: my one line to the lead was stamped 9:22 PM MT with no clock read before it; the
+  clock read 9:17 PM (the lead's note of 9:18 PM, and my own read at 9:17:27 after the sending).
+
+## Dec 6, 2026, 8:19 PM MT (clock read). D T55: main 6315bbcc (T54 landed) merged into agent/enemies-t55
+
+The lead's order of 8:19 PM MT. A merge commit over 9cd185f4, never rebased; one conflict, this file, closed
+by hand: the entry the elites builder wrote here at 2:37 PM (it came with T54) is set under my three entries
+of T55, by its hour. The merge brings into my folders, by their owners: src/sim/enemies/landrule.ts and the
+tests briar-snags, snag-walls (the elites builder's Briar Snag at a solid) and three files of
+tests/sim/enemies/elites. No line of mine moves. The figures of the measure on the merged tree are in the
+hand-in mail. Of the entry below: the first run of my list on 9cd185f4 held three time-limit reds at 240,000
+ms (players-ride, judged phone-sideways; ride-list and words-made, la1-1-none-seed-0 in the window ipad),
+each green alone in 55.1 s, 153.4 s and 151.2 s, and the list again alone was 122 files, 986 passed in 791 s
+(MEASURED); STATED by a probe: one ride takes 46 to 48 s with the mend and without it.
+
+## Dec 6, 2026, 6:50 PM MT (clock read). D T55, third row: THE WRITER of Enemy.passesGates (the word of the gate)
+
+On agent/enemies-t55 over 13ebd89a (the row below), with the contract's 36c79e42 (agent/contract-t55:
+Enemy.passesGates, passerOf, gatePassStrays) merged in by a merge commit, f0da5a42, never rebased. The lead's
+order of 5:50 PM MT: "your solidsFor sets the word and takes it off, so that it says what your module already
+rules about who may pass a gate". src/data/MANIFEST.json does not move. It lands together with the contract's
+36c79e42 (the word and its guard are his). No file outside my folders is touched. The figures of the whole
+measure are in the hand-in mail.
+
+- RED FIRST: the commit before the mend holds the tests alone. tests/sim/enemies/gate.test.ts, a describe of
+  five tests more (23 in the file), a view of 1 by name, every loop bounded: (1, 2) Walled Courtyard and
+  Bridge: the Plunderer says nothing until its clock is over and true from that tick to the tick it leaves
+  by its gate, the word equal on every tick to the module's own answer (plunderer.ts, passesGates) and to
+  the contract's reading (passerOf gives GATE_PASSER), gatePassStrays empty on every tick; (3) an ordinary
+  ground body held at a gate for longer than the clock never says it; (4) a Plunderer on a field with no
+  walls never says it, past his clock too; (5) a word that stands where the module rules none is taken off
+  on the body's next step, never written false.
+- MEASURED, the file alone: without the mend 3 failed, 20 passed (1, 2 and 5); with it 23 passed. In the
+  red-first commit the count reads 4 failed: the fourth was (4), red by a fault of my bed (it read the walls
+  of a field that has none), mended in the bed in the mend's commit; (3) and (4) are green without a writer,
+  as they must be.
+- THEIR TEETH (probe edits of solidsFor, put back, the file alone): the word set on every ground body: 5 of
+  5 red; the word never taken off: 1 red (5).
+- THE MEND, one place: src/sim/enemies/index.ts, solidsFor. Where it leaves the gates out for the body (the
+  escaping Plunderer between walls whose clock is over) it sets e.passesGates = true; everywhere else,
+  fliers too, it deletes the key. Every body of the module comes through it on every tick (move's last pass,
+  after the crowd's push), so the word as a tick ends is the answer of that tick. No rule of mine reads the
+  word back; no rule moves, so no place, no count and no event of any ride moves.
+- THE RIDES: the word is hashed where given, so a hash moves only at a checkpoint taken while an escaping
+  Plunderer between walls is past his clock and not yet out. STATED by a scratch probe (deleted, 539 s,
+  6:41 to 6:50 PM MT; no test holds all of it): each of the 15 stored rides (5 of replays/, 10 of judged/;
+  LA1.1 and LA1.5) played on the real loop with the mend meets every checkpoint of its file and its end, and
+  on no tick of any does a body say the word. NOT RUN: the riders' table (bots); it holds counts, and no
+  count moves.
+- NOT DONE: nothing reads the word yet (the weapons builder's push is the first reader); no test of mine on
+  a whole level with a Plunderer past his clock (the bed of tests/sim/integration holds the form of the word
+  on every ride).
+- PICKS: none new. 189 marks in 24 files of src under my folders (STATED by count).
+- THE BURROWERS OF T54's HEAD (the lead's 6:19 PM; nothing built): my reading stood beside the weapons
+  builder's measured cause (the test's staging, moved by the Briar Snag laid at a solid). The far removal of
+  a plain Burrower alive with no credit is the plan's rule (BALANCE-feel.md l.400; ENEMIES-behaviours.md
+  l.29; index.ts, cleanUp). STATED by my probe: on the head the body met at tick 3625 at 11.3 L was gone at
+  4032 and never went under; with main's landrule.ts it dug at 4006 and 4767 and was gone at 7727.
+- A RUN THROWN AWAY: the whole measure of 13ebd89a was worked beside from 6:22 PM MT (the reading above) and
+  killed near 6:25 PM in its third part. Its first two parts ran alone, 5:46:37 to 6:07:33 PM, and stand
+  (own folders at 0.75 and at 1.00); its list and its build were not measured.
+
+## Dec 6, 2026, 5:46 PM MT (clock read). D T55, second row: "three from LA6 when the safe gap remains" (ENEMIES-behaviours.md l.242)
+
+On agent/enemies-t55 over 37def257 (the it.todo of the entry below). The lead's YES of 5:44 PM MT ("the safe
+gap asked of the wayOut of the rider with the bolt of the third added, one test red first if red, else green
+with its teeth shown; the PICK noted"). src/data/MANIFEST.json does not move. One file of src moves, mine,
+by a comment alone (skirmisher.ts): no rule moves, so no ride's hash moves and no stored ride is made anew.
+No file outside my folders is touched. The figures of the whole measure are in the hand-in mail.
+
+- THE READING, a PICK (skirmisher.ts, at skirmisherCap; it stood there as NOT BUILT): l.242 names no measure
+  of "the safe gap"; it is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+  another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place,
+  never a second measure of mine (the lead's rule SAFE). Every Skirmisher's start asks so already (takePlace
+  with shotLaid, index.ts wayKept), so the clause was held by the standing rule and no rule is built.
+- THE TEST, new: tests/sim/enemies/skirmisher-safe-gap.test.ts, 4 tests, in the real module, a view of 1 by
+  name, the way out a double the test answers for (as wayout.test.ts): one Skirmisher more than the later cap
+  on a land of the later cap, each in its band. (1) the card names the later cap over the usual one and the
+  scene stands on it; (2) with a way out at every asking the later cap attack at once and never one more,
+  each start asked of a shape of its own and told begun; (3) with no way out for one more than the usual cap,
+  the usual cap attack at once, the next is held and shows nothing (no act, no stage, no hazard), is told
+  delayed and asked again, and each refused asking came under the later cap; (4) the gap come again, the held
+  one begins beside the usual cap within one tell.
+- GREEN AS BUILT (no rule was broken, so no red-first commit). ITS TEETH: a probe edit of skirmisher.ts put
+  back (the start takes its place with no shape, so nothing is asked): 3 of 4 red (MEASURED, the file alone).
+- STATED by a scratch probe (deleted; the test holds the counts, not these ticks): with the way shut at two
+  attacking, the third and the fourth were held from tick 55 and asked again every 6 ticks.
+- PICKS: +1 (skirmisher.ts, the reading above; the NOT BUILT note is gone). 189 marks in 24 files of src
+  under my folders (STATED by count).
+- THE GIANTS (the lead's question of 5:41 PM): answered by the boss's builder at 5:43 PM and the bodies'
+  builder at 5:45 PM; no giant comes through bodyDef (the boss's addEnemy, owner 'boss'; MEASURED by the
+  boss's tests giant-heavy.test.ts l.512 to l.520 and l.196 to l.215, his run; STATED for my director: it
+  names the forms regular, event, elite and namedElite alone). The bodies' builder: MEASURED by him on the
+  riders' tape LA1.10 seed 9, the Ogre-Knight beside the Warchief (enemy 743) is of the form helper with the
+  card "Shield Shove, Heavy Shieldbearer"; the giants' lines are /root/giants_painter's. No row for me.
+
+NOT DONE: as in the entries below (O34, O42, O430's rest, O481's rest, O1380, O706, O1164, O1035, O878, the
+pipeline's stand-ins, a still of the spark; the tier's first showing by the planner's word).
+
+## Dec 6, 2026, 4:58 PM MT (clock read). D T55 (for the round after T54): THE SHIELD SHOVE READ; a helper's and an event body's act held by a test
+
+THE HAND-IN is one commit over main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53 as landed; the branch
+agent/enemies-t55 is made at it, so no merge was needed and none was made; no rebase, no force). It holds
+tests/sim/enemies/act.test.ts and this report, nothing else. No file of src moves. src/data/MANIFEST.json
+does not move. No ride's hash moves and no stored ride is made anew. No file outside my folders is touched.
+It lands alone. THE FIGURES OF ITS MEASURE are in the hand-in mail (the measure is run on the commit that
+holds this entry, so that the handed sha is the measured one).
+
+THE LEAD'S FINDING (4:46 PM MT): "THE SHIELD SHOVE CANNOT BE READ": the Ogre-Knight who helps the Warchief
+(the riders' tape seed 9 of LA1.10 on eea2d7e7, shoves at world ticks 18700 to 18751 and 19438 to 19489)
+stands in one pose through the 0.85 s of the wind-up, no mark on the ground, nothing that grows or counts.
+
+THE READ, each labelled.
+- THE PLAN (STATED, read): ENEMIES-behaviours.md l.168 "No ground mark for a regular (LR467 (1)). The
+  wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt."; l.170 three keys (W1 heels wide, the
+  shield dropped to show the eyes or visor; W2 the upper edge forward, rocked onto the back heel; W3 the chin
+  low behind the shield, the weapon arm hanging); l.36 "the body stays planted for the tell and the aim stays
+  locked from its first frame; no red is added to the body (LR467 (2))"; l.169 the Cone as a mark only "when
+  an elite, a giant, a boss or a lord uses this move". A helper is held to the same: ENEMIES-bosses.md l.110
+  "Helpers use their regular moves and tells, never shorter; a helper acting on its own plain card gets a
+  ground mark only where the regular rule gives one (LR467 (6))"; ENEMIES-lords.md l.31 the same of a lord's.
+  ENEMIES-rosters.md l.61 "Wind-up braces his iron-bound tower shield back tight against his chest while his
+  spiked morningstar hangs low". ENEMIES-animation.md l.46 to l.50: n = max(3, ceil(T/0.35)) keys, the last
+  reached at 0.8 T and held, "the code squash and tilt carry the motion between". So by the plan nothing
+  lies on the ground and nothing counts down: three painted keys, a lean, a sound.
+- THE RULES (mine: src/sim/enemies/index.ts setAct and sendBeat; bodies.ts, CardDef.mark; the contract's
+  types.ts l.682 EnemyAct): the scene is given Enemy.act { state 'tell', since, until = since + the card's
+  tell (51 ticks), card 'Shield Shove, Heavy Shieldbearer', dir locked } and the event attackBeat 'tell'
+  with liveAt; no hazard and no mark in the tell, the sector with the mark kind 'none' at the strike; the
+  contract holds no other pose word. MEASURED for the form regular before this rev (act.test.ts,
+  mark-none.test.ts). For the forms helper and event it was STATED by a scratch probe at 4:53 PM; IT IS
+  MEASURED BY THIS REV (below).
+- THE PICTURE (STATED by reading and by a scratch probe of the painter's own poseAt, not by the game's
+  screen; none of it is my folder): src/scenes/level/model.ts l.3362 to l.3368 copies act to the item for
+  every form; the Ogre-Knight is painted as a helper too (src/world/bodies/index.ts l.46); clip.ts
+  attackPose l.323 plays the wind-up keys 1, 2, 3 from ticks 0, 20.4 and 40.8 of 51, with a lean back that
+  grows to 8 degrees and a sink to about 6 percent (the settings enemy_facing_tilt_deg and
+  enemy_squash_height_share). The three painted keys (assets-src/body-la1-ogre-knight/keys/windup-1..3.png,
+  laid side by side with idle-1 and looked at by me): one stance, the shield a little more tilted and the
+  body a little lower key by key; the shield is not drawn back to the chest as the roster's l.61 says.
+  UNKNOWN to me: whether the lean shows on the capture builder's sheets (I have not seen them).
+- WHOSE: the attack's rules are mine and give what the plan names. The picture is the bodies' painter's
+  (/root/bodies_builder: src/world/bodies/, assets-src/body-la1-ogre-knight). The lead's finding went to him
+  from me at 4:54 PM MT with these lines.
+- THE CURE, as the lead ruled it at 4:55 PM MT: (a) YES, the three wind-up keys painted anew to the roster's
+  words, ordered of the bodies' builder, a sheet first; (b) NO CHANGE BY US: a cue for a regular that is no
+  ground mark and no red is a new rule of LR467, it goes to Brandon as a finding; (c) YES, this rev.
+
+WHAT THIS REV HOLDS: tests/sim/enemies/act.test.ts widened (25 tests, 10 before).
+- The one play of a card is now a function `play(heading, form, row, view)`; the regular's seven cases call
+  it as they stood (the bed on the data's view).
+- NEW, 14 tests: each of the seven cards whose Tell opens "No ground mark", played by the same roster body
+  as a helper and as a body of an event, on a view of 1 by name (not a test of the view): act says tell
+  from the tell's first tick for the card's whole tell with since, until, the card's heading and a bearing
+  of length 1; the strike is live on the tick the tell ends and on none before; then strike, recover,
+  nothing.
+- NEW in every play, the regular's too: one attackBeat 'tell' of the body, on the tick the tell began, of
+  the attack, with liveAt = the tick the strike is live. For a card of the module's own code (Hook, Cut-in,
+  Shield Shove): no hazard of the card lies on the field on any tick of the tell, and the bearing act says
+  on the tell's first tick is the one it says at the strike (l.36).
+- NEW, 1 test: the body of the Shield Shove here is LA1's Ogre-Knight, and the module reads that card for a
+  helper and for a body of an event with `mark` false.
+- GREEN AS BUILT: no rule is broken, so no red-first commit exists. ITS TEETH, shown by two probe edits of
+  src, each put back (git status clean of src after each): (1) bodies.ts, a helper's card read as no
+  regular's (`!elite && form !== 'helper'`): 4 red, the helper's Hook, Cut-in and Shield Shove and the
+  Ogre-Knight's test; (2) index.ts sendBeat, liveAt left off for an event's body: 7 red, every card as an
+  event. MEASURED, the file alone: 25 passed with src as it is.
+- Loops: the play's loop is bounded by the grace and the level's length as before; every time limit is the
+  driver's RIDE_LIMIT_MS (240,000).
+
+PICKS: none new. 188 marks in 24 files of src under my folders, as after row (5) (STATED: counted by git
+grep on this head).
+
+NOT DONE, and what is not mine in it: the picture (the bodies' builder's, ordered by the lead); a test that
+the scene's item carries act for a helper (the scene builder's folder; STATED by reading only). The older
+rows stand as in the entry below. Whether a body of the form 'giant' with a behaviour of the module's own
+would lay its mark (l.169 names the giant among the forms that keep it) is UNKNOWN: bodyDef reads every form
+that is no elite as a regular; I found no giant that is spawned through it (the giants are the boss's and
+the elites builder's), and I built nothing on it.
+ADDED 5:42 PM MT (clock read), by the lead's word of 5:41 PM: nothing built in src; ONE it.todo holds it,
+tests/sim/enemies/mark-none.test.ts, "ENEMIES-behaviours.md l.169: a body of the form giant with the Shield
+Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef". STATED by reading: a giant
+is added by the boss's module itself (src/sim/boss/index.ts l.609 to l.614, addEnemy, owner 'boss', form
+'giant') and plays the boss's kit (src/sim/boss/kit.ts l.239, the Giant Shield Shove, ENEMIES-behaviours.md
+l.188 to l.197); my module thinks for the owner 'enemies' alone, and no caller of its spawn names the form
+giant. Asked of the bodies' builder and of the boss's builder after this entry; the answer goes to the lead.
+
+OWED FROM THE LAST STRETCH, said here once.
+- SLIP: my line to the lead of 11:55 AM MT was stamped without a clock read.
+- SLIP: at about 11:59 AM MT a `git grep` of a rev over the whole tree fetched blobs lazily in this partial
+  clone (free disk 3.1 to 2.5 GB). Killed. Not done again: `rg` on the worktree.
+- The machine was paused from about 12:25 PM to 4:46 PM MT (recorded with the platform; said to the lead at
+  about 12:45, 1:45, 2:25 and 4:47 PM). My own measure of 94feaed4 stands for one run alone: own folders at
+  0.75, 12:05:02 to 12:15:03 PM, 209 files, 5,847 passed, 0 failed, 1 skipped (MEASURED). The run at 1.00
+  was caught by the pause and is thrown away; the list and the build of 94feaed4 were never run by me (the
+  elites builder measured them, his mail of 1:28 PM; it rode T53).
+- ROW (5)'s pick (PICK at src/sim/enemies/index.ts spawnChild: ENEMIES-elites.md l.77 "Fodder" read as the
+  health class alone) and the briar snag at a wall were written by the elites builder on agent/elites-briar
+  8520c454 for T54, with an entry on top of this file there. THIS ENTRY WILL MEET HIS at the top of the file
+  when both land: after T54 lands I merge the new main into this branch and set his entry under mine (a
+  merge, no rebase), and measure again.
+- DISK: free space was 2.5 GB at 4:47 PM. I took assets-src/*/proof (films and stills, 2.5 GB) out of my
+  worktree's sparse checkout at 4:54 PM: 5.0 GB free after it. No file of the repo changes by it and nothing
+  of it is in a commit; no test of my folders or of the list reads a proof (STATED by rg; held by the
+  measure of this rev if it is green).
+## Dec 6, 2026, 2:37 PM MT (clock read). WRITTEN BY /root/elites_builder from D's mail of 1:45 PM MT to the lead (the lead's order of 1:47 PM; D's machine was away): THE PICK OF ROW (5); and D's row of the briar snag at a map's wall, taken on agent/elites-briar
+
+THE PICK OF ROW (5) (STATED: the lead's words of 1:47 PM from D's mail of 1:45 PM; the writer did not read
+that mail): +1 PICK at src/sim/enemies/index.ts, spawnChild: game-plan/ENEMIES-elites.md l.77 and l.78,
+"Fodder" read as the health class alone. It stands on agent/enemies-t54
+94feaed4b30308eae21a96834d7a2389113e72db as `Host.spawnChild(body, pos, parent, small?, hpClass?)` (STATED: D's
+mail to the elites builder, 11:58 AM). The elites builder's measure of that sha is in
+work/reports/elites_builder.md of agent/elites (the block of 1:28 PM).
+
+THE BRIAR SNAG AT THE WALL OF A MAP (D's row; by the lead's orders of 1:29 and 1:47 PM the elites builder
+took it while D's machine was away, and "the row stays yours once you have a red"): branch
+agent/elites-briar over 94feaed4, red 98efdf4c, mend b8b07608 (src/sim/enemies/landrule.ts, leaveSnag
+alone, and one line of words at onFloor). What it holds, what was measured and the one new PICK are in
+work/reports/elites_builder.md of that branch, the top block. For T54 (the lead, 2:11 PM).
+
+## Dec 6, 2026, 11:47 AM MT (clock read). D T53: the shots' mouth and way flown; the Sprint bodies of lands 2 to 8; a map's wall cuts a blast, a strip and a ring (O32); the veteran's word; a test of mine made whole for addendum 042 (agent/enemies-t53)
+
+THE HAND-IN is this report alone over the code sha 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (main 7e5612b0, T52 as landed, merged in by ca4eb757, a merge and no rebase). No rebase, no force. src/data/MANIFEST.json does
+not move. Five files of src move, all mine: src/sim/enemies/skirmisher.ts, sapper.ts, burrower.ts, landrule.ts
+and src/sim/director/index.ts. No file outside my folders is touched.
+
+ROW 1, Hazard.mouth and Hazard.flown on my shots (the lead, Dec 6, 8:25 AM MT; src/sim/contract/types.ts).
+- RED FIRST c230d21c0: tests/sim/enemies/shot-mouth.test.ts, 14 tests, 10 red without the mend (MEASURED).
+- THE MEND b8fd96ced, skirmisher.ts alone, the one hand of mine that lays a shot that travels (the Single
+  Bolt, an elite's Fan Shot ray by ray, the Venom Toad's glob; shards.ts is the mapper's): at the release
+  `mouth` is a point of its own at the shooter's place and `flown` is nought; on each tick after, `flown`
+  grows by the piece of the tick before, so it is the way from the mouth to the first end of the piece laid
+  on that tick (the place of `prev`); the mouth is never written again. 14 of 14 green (MEASURED).
+- WHAT THE TEST HOLDS, a clause a test: the mouth at the release, a point of its own; flown nought at the
+  release; the same mouth on every tick; flown the way to the piece's first end and never less; on the last
+  tick the reach less the last step; shotStrays of the contract says no hazard strays on any tick; the fan,
+  each ray its own point and its own line; the rays of the tell (marks on the ground) say neither word; a
+  bolt a ridge ends keeps its mouth and stops short; a bolt that lands had said both on every tick; the glob.
+- THE RIDES: TWO JUDGED RIDES' CHECKPOINTS MOVE WITH THIS ROW, and must be made anew by their owner on
+  T53's trial: judged/la1-5-none-seed-20261202-wide.json and judged/la1-5-none-seed-20261202-phone-sideways.json.
+  MEASURED first on a dry merge of T52's second head ccf2bd12 into e6b0bcdf (10:31:27 to 10:40:18 AM, alone):
+  tests/capture/players-ride.test.ts, 2 failed, "28 of 40 checkpoints equal" and "28 of 42"; the other twelve
+  rides of replays/ and judged/ pass; ccf2bd12 alone passes both. The cause, by a bisect of my commits (red
+  from b8fd96ced on, the same words with every later row) and a scratch probe (STATED, no test holds it): only
+  the checkpoints taken while a bolt flies differ (wide: 29 and 31; sideways: 29 to 33), every other is equal
+  and the END IS EQUAL (route, tick, banked gold, run level, kills): the flying hazard carries two more words
+  in the state, no rule moves. I moved no expect and no ride. The earlier measure of this row (b8fd96ced,
+  8:32:10 to 8:50:33 AM, 286 files, 6,353 passed, 0 failed) stood on main fe55e8f6, which holds no judged
+  ride of LA1.5 (the four came with T52; LA1.1 has no Skirmisher): it could not see this.
+
+ROW 2, the Sprint bodies of lands 2 to 8 (the same mail). The row names no clause.
+- PICK (marked in the file's head): the only bodies of the rosters that say Sprint are the Plunderers
+  ("Run speed (Sprint bursts when chased)", game-plan/ENEMIES-rosters.md l.115, l.227, l.339, l.789), and
+  plunderer.test.ts asks the burst of LA1's Camp Looter alone; the row is read as those rules held on the
+  later lands' bodies. Asked of the lead at 9:18 AM MT; his YES at 9:19 AM ("that is what I meant").
+- f26a2e4f1, tests/sim/enemies/plunderer-lands.test.ts, 22 tests, no file of src moved: the bodies are found
+  by the roster's note, none by a typed name (the print: "of 8 lands, after LA1: LA2 Relic Stag (1.4x, first
+  met level 6); LA3 Sunken Peddler (1x, ...); LA7 Gilded Hob (1x, ...); none in LA4, LA5, LA6, LA8"). Of each:
+  it sprints faster than it runs and strides as the first land's body whatever its size; a fresh body bursts
+  before it kicks, kicks in its rest, only runs to the rest's end and bursts on the tick it is over; no burst
+  for a rider beyond the reach, a burst on the tick he is within it; the tougher tier's rest on the level it
+  is first met; frozen in its burst and in its rest it rides on as its never-frozen twin; and in the module
+  itself its longest step of the burst is longer than any after it and the kick's tell comes after the burst.
+- GREEN AS BUILT: no rule was found broken, so there is no mend. Its teeth, MEASURED by a probe edit put
+  back (the burst's gait made a Run in plunderer.ts): 6 of 22 red.
+- STATED by the test's print, not held as a number by an expect: in the module each of the three bursts at
+  4.40 L/s and runs at 3.20 L/s after it; the kick's tell on tick 43 where the burst is 42 ticks.
+- SEEN, not a fault of this row, STATED by reading the data: tier2_from_level is 6 and every Plunderer is
+  first met on level 6, so from the level it is first met a Plunderer rests the tougher tier's 2.4 s and the
+  data's 2.8 s plays only where one is laid on an earlier level. Whether a ride lays one there is UNKNOWN.
+
+ROW 3, O32, its open part: a map's wall cuts a blast, a strip and a ring (the lead's order of 9:34 AM MT and
+his YES of 9:37 AM; named to him before the build). Each red first.
+- THE SAPPER (ENEMIES-behaviours.md l.283, "Solid walls stop the hit; clip the shown disk at the wall";
+  l.292; l.305). RED 4410f40e3: tests/sim/enemies/sapper-walls.test.ts, 19 tests, 11 red. MEND f11459a5f,
+  sapper.ts: the Lit Fuse's circle, the Deep Fuse's core and ring and the Dead Fuse's pop carry the
+  contract's key `Hazard.clip` 'walls', so the rider's step, his way out and the scene's picture are cut by
+  the contract's one reading; blastBodies strikes no body, the boss's too, whose middle is cut from the
+  blast's middle (clipWalls, cutFrom), so a Sapper behind a wall is not chained. 19 of 19 (MEASURED).
+- THE BURROWER (l.467, "If terrain blocks the strip, clip it before the tell"; l.478). RED 315f7586b:
+  tests/sim/enemies/burrower-walls.test.ts, 26 tests, 13 red. MEND e0c24236b, burrower.ts: the contract's
+  key cuts nothing on a capsule or a box, so the hand shortens the strip: stripSpan asks the strip's middle
+  line from the seam, ahead and behind, of the same walls; what hurts (the capsule) and what is painted (the
+  box) end at the wall's near face; a strip shorter than it is wide hurts as the circle that lies in it; a
+  strip cut to nothing (a seam in a wall) is the harmless emergence, its two tests added with the mend and
+  red without the clause (MEASURED by a probe edit put back). 28 of 28. With no wall the strip is bit for
+  bit the old one (the old expression is kept on that branch; burrower.test.ts green as it stood).
+- THE RINGS LEFT ON THE GROUND (l.266 the Venom Toad's pool, "clipped against solid terrain"; l.551 Lingering
+  Bile, "clipped by solids"; l.586 Cinder Fall, "clipped for terrain before warning"). RED (5 of 5), then
+  the MEND 52215cfcc, skirmisher.ts and landrule.ts: each ring carries the key. The three older PICKs that
+  said "lay the clipped shape when the contract holds one" are rewritten to name the key (no new PICK there).
+- PICKS of the row, each marked: "terrain" and "Solid walls" name no class of a solid, so the solids are the
+  contract's own (clipWalls: a map's wall, a gate as the wall; no prop, pillar or barrier: l.25, "marks ...
+  pass over them") (sapper.ts, burrower.ts, skirmisher.ts); a body is behind a wall by its middle, as the
+  rider's place is read (sapper.ts); the strip is asked on its middle line and cut square (burrower.ts).
+- NOT IN IT: the Briar Snag (l.540, "clipped to dry playable floor"): a snag whose disk meets a solid is
+  still not laid at all (landrule.ts, onFloor; its PICK stands). A Sand Ridge (a barrier) cuts none of these.
+- THE RIDES: every key is absent where it was absent on a level with none of these bodies; MEASURED on
+  52215cfcc, alone but for one mail's clock read, 9:50:56 to 10:09:21 AM: the quick list, the stored rides'
+  readers and the neighbours that read these hazards (tests/sim/boss clear-marks, warlord-la6, bombardier-la7,
+  lords/lane-marks, lane-marks-late, m9-early, warden-cards, hit-from; tests/sim/weapons made_7a, 7b, 7c;
+  tests/world/marks/fuse; tests/scenes/level neutral-hazard, sapper-blast, enemy-source-hit): 305 files,
+  6,600 passed, 0 failed, 1 skipped, 1 todo (not mine); walls-ride 34 of 34 checkpoints equal. That measure
+  stood before T52 landed. On T52's rides (the measure at the foot): rows 3 and 4 move no ride of replays/ or
+  judged/ beyond row 1's two (the bisect of 10:42 AM: the same two reds, the same words, at each of my
+  commits from b8fd96ced to 24155e83a).
+
+ROW 4, the veteran's word (the lead's question of 9:58 AM MT, my YES of 10:00 AM; O450, O651).
+- RED: tests/sim/director/veteran-word.test.ts, 9 tests, 8 red. MEND 24155e83a, src/sim/director/index.ts,
+  arriveElite: `eliteArrived` carries `veteran: true` for a named body of the slots (E1, E2) on a level from
+  the data's `elite_veteran_from_level` on (ENEMIES-elites.md l.24; events.ts, V5), and no key at all else.
+  The test asks every slot of levels 1, the one before, that one and the last of every land, and that the
+  elites' own hand (elites/play.ts, veteranAt, read only) says the same of the level. 9 of 9 (MEASURED).
+- tests/sound/owed.test.ts is green as it stands with it: no line of tests/sound/owed.json falls, so the
+  sounds' tool wrote nothing (MEASURED: owed, pairing, contract3 green beside it).
+- A RIDE'S WORDS: an elite's arrival on a level from 6 on now says one key more in its event; no state
+  moves. Whether a judged ride of such a level stores its events is UNKNOWN to me (not my files).
+
+ROW 5, O33, a comment alone (e6b0bcdff): the Skirmisher's head said three things of the pool were not built
+that are (the way out at the ring's lock, the boundary's clearing, and now the clip). What is left of the
+row, STATED by reading: "A regular reveal teaches one pool before mixing it with other announced attacks"
+(l.272) is held of the Skirmisher's own attacks (toad.test.ts, the pool holds the lesson's one place); no
+rule holds another role's attack back in a Toad's lesson. QUESTION with my pick below.
+
+ROW 6, a test of mine made whole for the lead's addendum 042 (the rider's builder's mail of 11:07 AM MT; the
+lead's word of 11:16 AM). 1ed1a8915, tests/sim/enemies/hazard-ended.test.ts alone, no file of src: "the real
+loop and the real rider: a bolt that lands on the standing knight says a hit" rides the level past
+ticks(teach_ride_caption_s) before the Crossbowman is born, and asks that the knight stood where he stood.
+- MEASURED: on a dry merge of agent/rider-field-042 2639947f into ca4eb757 the test as it stood is RED
+  (1 failed, 9 passed: hazardEnded says hit false); with the cure GREEN there (10 of 10) and on this branch
+  alone (10 of 10).
+- MY PICK of the two ways, with its reason (the lead: the steer unless I have a reason for the other): the
+  test's own name and its expect are of a knight who STANDS; a step of steer moves him and turns him before
+  the bolt is aimed, the wait moves nothing (the director is a stub, no body is in play, his place is asked
+  equal after it). To undo: one line, a steered step in its place.
+
+THE WALLS' STORED RIDE UNDER A BARE OVERLAY OF THE VIEW (ruled by the lead at 10:33 AM: no fault, named here,
+no expect moved). With field_zoom_start laid to 1.00 over src/data/settings.json alone (MANIFEST not moved)
+tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays equal
+at every checkpoint and at its end", is red: "0 of 40 checkpoints equal, the end NOT equal". The ride is of
+the 0.75 data set; the loop refuses a ride of another data set by MANIFEST's dataSetHash
+(src/capture/game-interface.ts l.230), which a bare overlay leaves as it was, so the ride is played and not
+refused. MEASURED the same on T52's head ccf2bd12 with none of my rows (10:30 AM); at 0.75, 40 of 40.
+
+THE TOUGHER TIER, facts given to the lead at 10:30 AM (MEASURED on main fe55e8f6 by a scratch probe never
+committed; no test holds them, so STATED here): on LA1.5 against LA1.6 health and damage move by the level
+step alone (level_hp_step 0.09, x 1.0662; level_dmg_step 0.03, x 1.0268), XP is equal; tier2_hp, tier2_dmg,
+tier2_xp and tier_first_beat_s are read by no rule; a tougher level changes the cards' `tougher_` measures
+and the Ogre-Knight's arc alone. Ruled 10:33 AM: the pick stands, nothing is built until the planner's word.
+
+MEASURED, ALONE on 1ed1a89150e58f476df51c68b452f1dd11fc4f40 (one script, the four runs one after another,
+nothing beside them on this machine; the worktree clean but for the 1.00 overlay of the second run):
+- tsc --noEmit: 0.
+- tests/sim/enemies and tests/sim/director at 0.75 (the data as it stands), 11:16:00 to 11:26:07 AM:
+  208 files, 5,839 passed, 0 failed, 1 skipped; "WALLS: replays/la1-1-death.json: 40 of 40 checkpoints
+  equal, the end equal". (The folder holds the elites' and the mapper's tests too.)
+- the same at 1.00 (the bare overlay), 11:26:07 to 11:36:59 AM: 208 files, 5,836 passed, 1 FAILED, 1 skipped:
+  the walls' stored ride, the overlay's own red named above, word for word. Nothing else.
+- the quick list outside my folders, the stored rides' readers and the neighbours that read my hazards, at
+  0.75, 11:36:59 to 11:46:12 AM (tests/sim/contract, engine-math, no-clock, data/land-rule-targets, sound
+  glamour, owed, pairing, ticks, contract3; sim/integration/stored-rides, capture/players-ride, ui/ride-list,
+  ui/words-made, scenes/level marks-under-rider, shot-flight, shot-mouth-word, neutral-hazard, sapper-blast,
+  enemy-source-hit; bots/lane-ride; sim/boss clear-marks, warlord-la6, bombardier-la7, lords/lane-marks,
+  lane-marks-late, m9-early, warden-cards, hit-from; sim/weapons made_7a, 7b, 7c; world/marks/fuse):
+  107 files, 854 passed, 2 FAILED, 1 todo (not mine). THE TWO, word for word, both of row 1 and both ruled
+  by the lead at 10:47 AM (made anew by the capture builder on T53's trial):
+  "judged/la1-5-none-seed-20261202-phone-sideways.json passes the guard, played whole": "plays again otherwise
+  than its checkpoints: 28 of 42 checkpoints equal; checkpoint 29 of 42: recorded livePlay at step 11432
+  (world tick 11312) hash f28042e0706d7dfe, played livePlay at step 11432 (world tick 11312) hash
+  0445848773261cec";
+  "judged/la1-5-none-seed-20261202-wide.json passes the guard, played whole": "plays again otherwise than
+  its checkpoints: 28 of 40 checkpoints equal; checkpoint 29 of 40: recorded livePlay at step 11193 (world
+  tick 11073) hash 7cf3b9787892c189, played livePlay at step 11193 (world tick 11073) hash 2bcce8b147b00372".
+  The four rides of replays/ and the other eight of judged/ pass.
+- npm run build, 11:46:12 to 11:46:35 AM: exit 0.
+- About 0.5 hours of whole runs on this sha.
+
+NOT RUN, by name: the whole npm test; the whole page check and any reader of a built page; the neighbours'
+list at 1.00; the folders tests/sim/weapons, tests/sim/boss, tests/sim/rider, tests/sound, tests/ui,
+tests/scenes, tests/bots beyond the files named above; npm run replay; no still and no film was made; the
+tree with addendum 042 merged beyond the one file of row 6; the Burrower's and the Toad's clip on a real
+ride of a walled level of their lands (the beds alone hold them).
+
+WHAT MOVES: src/data/MANIFEST.json does NOT move. No ride of replays/ moves. Two judged rides must be made
+anew (row 1, above). LANDS WITH: those two rides made anew, and nothing else; it waits on no other seat.
+OUTSIDE MY FOLDERS: nothing touched, no lend used.
+
+PICKS: 187 marked in 24 files of src/sim/enemies and src/sim/director that are mine (182 before; +2
+sapper.ts, +2 burrower.ts, +1 skirmisher.ts), 1 in tests/sim/enemies/plunderer-lands.test.ts, and the pick
+of row 6 in tests/sim/enemies/hazard-ended.test.ts's comment and here.
+
+NOT DONE: the Briar Snag's clip (row 3); "when the safe gap remains" of the pool (skirmisher.ts l.103); the
+tougher form's first showing (tier_first_beat_s), by the lead's word; O34, O42, O430's rest, O481's rest,
+O1380, O706, O1164, O1035, O878, the pipeline's stand-ins, a still of the spark; the four time-limit reds of
+4a6bf27d were never run again alone.
+
+QUESTIONS, each with my pick:
+1. O33, l.272, "A regular reveal teaches one pool before mixing it with other announced attacks": my pick is
+   that it is held as built (of the Skirmisher's own attacks) and no rule holding other roles' attacks back
+   in a Toad's lesson is built unless you rule it.
+2. UNKNOWN to me: whether a judged ride of a level from 6 on stores its events; if one does, the new key
+   `veteran` of eliteArrived shows there (no state moves). My pick: nothing to do until such a ride exists.
+
+SLIPS OF MINE, said plainly: the one line naming O32 was stamped "9:40 AM MT" with no clock read (the clock
+stood at 9:35:51); the run of 9:50:56 to 10:09:21 AM had one clock read and one mail beside it; the measure
+of row 1 on b8fd96ced said "no stored ride's hash moves" of a main that held no ride with a Skirmisher: it
+was true of what it ran and blind to the rides T52 brought.
+
+## Dec 6, 2026, 8:24 AM MT (clock read). D T52, the Pack Flankers weighed (agent/enemies-t52)
+
+THE HAND-IN is this report alone over 850408fe19b1c4e4b548e5151073ea8a0eb853de (the test) over
+113a114469b8ff8571ab6caa639935e61e144eac (the merge of main fe55e8f662cc799016622cd89effe24964f967b4, round T51
+landed, into my T51 hand-in 9a23aed0; no conflict, no file of mine touched by the merge). No rebase, no force.
+No file of src/ moves; src/data/MANIFEST.json does not move; no ride's hash moves.
+
+THE ROW (the lead, Dec 6, 4:11 AM MT): "weigh the Pack Flankers (the 110 hits against 83 and the 1,104 taken
+against 998, over more seeds and a second level, HELD BY A TEST) before any number of theirs is touched."
+
+WHAT IS BUILT: tests/sim/enemies/flanker-weight.test.ts, 18 tests, about 137 s alone. It rides the rider `all`
+with his own start through the real loop to the first fight's warning or to his end, on LA7.7 (the finding's
+level) and LA1.1 (PICK, in the test: the lead's row names no second level; the first level of the game), on
+the finding's seeds 0 to 3, each ride once. HELD on each level: the Flankers do land on him; more than half
+of the seeds come to the first fight; fewer of the Flankers' hits fall on a tick he stands on than on one he
+rides on. PRINTED, a line a level ("FLANKERS WEIGHED"): hits, taken, the Flankers' share, by seed.
+FLANKER_WEIGH_SEEDS=<count> rides that many seeds from 0 (the wider weighing). NO RED FIRST: it is a guard
+and a measure, not a mend; no rule moved.
+
+MEASURED BY THE TEST'S OWN PRINT on 850408fe (8:10:41 to 8:13:00 AM, alone, 18 of 18):
+- LA7.7, 4 seeds: came to the first fight 3; hits 63, taken 545; of a Pack Flanker 52 hits (0 while he
+  stood), taken 467; seed 3 his end at tick 9160 (26 of 31 hits, 264 of 299 taken).
+- LA1.1, 4 seeds: came 4; hits 13, taken 42; of a Pack Flanker 10 hits (0 while he stood), taken 25.
+
+NOT HELD, AND WHY: a bound on the weight itself. The plan gives none (ENEMIES-behaviours.md l.123 to l.137
+give the Flanker's cards, no share of the hits), and the with-and-without comparison cannot be made by a test
+without a switch in src/: since T51 the contract's wayForward is asked by the forward weapons too, so a test
+that puts it back for my two readers puts it back for them as well.
+
+STATED, BY PROBES OF MINE (held by no test; on main fe55e8f6 merged, 16 seeds 0 to 15 a level, each ride to
+the warning or his end; two probes side by side on two cores, 7:51:33 to 8:01:37 AM and 8:04:37 to 8:10:00 AM;
+no times are read from them):
+(A) MY TWO READERS ALONE put back to the picture's side (src edited for the probe and restored; the rest as
+landed):
+- LA7.7: Flankers' hits 144 as built against 114; taken from them 1,197 against 887; all hits 174 against
+  158; all taken 1,458 against 1,318; up on 11 seeds, down on 5; one death (seed 3) against none.
+- LA1.1: Flankers' hits 34 against 29; taken from them 85 against 77; all hits 43 against 38; all taken 165
+  against 167; up on 6 seeds, down on 7, level on 3; no death either way.
+(B) THE WHOLE of addendum 036 put back (wayForward gives the picture's side to every asker: mine, the forward
+weapons, the scene's aim):
+- LA7.7: Flankers' hits 144 against 152; taken from them 1,197 against 1,157; all hits 174 against 197; all
+  taken 1,458 against 1,543; one death against none.
+- LA1.1: Flankers' hits 34 against 38; taken from them 85 against 95; all hits 43 against 46.
+READING: on LA7.7 rule 6 alone makes the Flankers about a quarter heavier in hits and a third in health
+taken (16 seeds; 11 up, 5 down: a lean, not a proof); on LA1.1 no lean. The addendum as a whole is level:
+what the Flankers gain by flanking the line he rides, the forward weapons pay back by striking the way he
+rides. The 110 against 83 of 3:59 AM (seeds 0 to 10, tree 9a23aed0) stands as it was said: STATED.
+UNKNOWN: a third level; more than 16 seeds; any rider but `all`; a human's ride.
+
+MEASURED on 850408fe, alone (0.75 by the data): tsc 0; tests/sim/enemies + tests/sim/director
+8:13:09 to 8:23:59 AM:
+201 files, 201 passed, 0 failed; 5,734 passed, 0 failed, 1 skipped; build 0 (8:23:59 to 8:24:25 AM).
+NOT RUN: the whole npm test; the quick list beyond my folders; the stored rides' other readers;
+tests/bots/lane-ride. Disk 3.4 GB free.
+PICKS: 182 in 24 files of src (none new); 1 new in the test (the second level).
+NOT DONE: Hazard.mouth and Hazard.flown on my shots; the Sprint bodies of lands 2 to 8; the older rows.
+
+## Dec 6, 2026, 3:47 AM MT (clock read). D T51, a rider who stands gives the way forward; enemyHit says a tick of a status (agent/enemies-t51)
+
+THE HAND-IN is the report alone (two commits, the second mends this stamp) over f48716a0d1f485936765b8033436588f86e839d1. It holds, by merges
+(no rebase, no force): main 06f459f606e86668a4520d2e1f8d8023a53359e4 (round T50 landed), the contract's
+07facf730d531c23977046f0152289fd1a2c9d80 (agent/contract-t51: wayForward, hitKindTold), the mapper's
+777bfc508a3bd79cc0450b899e85b1ba945f0550 (one line of glamour.test.ts). src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS:
+1. ADDENDUM 036, RULE 6 (my picks taken by the lead, Dec 5, 10:57 PM MT). Against a rider who STANDS:
+   - src/sim/enemies/index.ts, riderLine: the Pack Flanker's line (its side of the approach, ENEMIES-behaviours.md
+     l.125; the half its first Cut-in locks from, l.129) is the way forward, no longer the side his picture
+     shows. A rider who moves gives his velocity as before.
+   - src/sim/director/index.ts, heading: the arc ahead (BALANCE.md l.338, `spawn_ahead_share`,
+     `spawn_ahead_arc_deg`) lies about the way forward. A rider who moves, as before.
+   - Both ask the contract's ONE function, wayForward(state) (rider.dir; the told side, level, while a side is
+     told; the told bearing where the telling carried one). My two stand-ins of the first commit are gone.
+   - KEPT on the side his picture shows, as picked: the push's tie (enemies index.ts, `state.rider.facing`
+     where the body stands on him) and nearestEdge's tie (director index.ts).
+   - RED FIRST, MEASURED, on the real loop (buildModules; the knight steered up the screen by inputs and let
+     stand, so the rider's own step writes rider.dir):
+     tests/sim/enemies/flank-way-forward.test.ts, NEW, 6 tests: 3 of 5 red before the mend ("expected false
+     to be true", "expected true to be false", "expected +0 to be close to -0.1856..."); the told side red
+     against a mend that read rider.dir alone; the told bearing red against my stand-in's rule.
+     tests/sim/director/heading-way-forward.test.ts, NEW, 3 tests: 1 of 2 red before ("place 4, drawn ahead:
+     expected 0.9965... to be close to -0.0829..."); the told side red against rider.dir alone; the told
+     bearing red against the stand-in's rule. The places drawn ahead are known from a twin of the stream
+     `spawn.place` (same seed, same name, as many draws given): no figure typed.
+   - THE OLDER READERS of rider.facing in my tests read the way forward: tests/sim/enemies/driver.ts (wayOf,
+     acrossLine, halfOfLine, besideLine; toItsSide), cut-in-when (the wall and the control at the bed's own
+     way AND at one made up the screen: 3 of 8 red with the mend taken out), post, flank-joint, the director's
+     lesson. control-grid reads the side for the push's tie, which keeps it.
+2. THE EVENT enemyHit SAYS A TICK OF A STATUS (the lead's YES of Dec 5, 10:05 PM; the contract's 07facf73):
+   src/sim/enemies/index.ts spreads `...hitKindTold(hit)` into the event of a body's hit and of a part's hit;
+   the body that hurts another with no request carries none. tests/sim/enemies/hit-kind.test.ts, NEW, 2 tests,
+   2 of 2 red before the two spreads. tests/sound/owed.json: no sender added or moved; the sound's tool not
+   run; tests/sound/owed.test.ts 6 of 6.
+
+MEASURED ON f48716a0 (the merge of main 06f459f6), alone, niced:
+- tsc --noEmit: exit 0. npm run build: exit 0 (3:45:39 to 3:45:59 AM MT).
+- MY FOLDERS AND THE QUICK LIST in one call (tests/sim/enemies, tests/sim/director, tests/sim/contract,
+  engine-math, no-clock, data/land-rule-targets, sound glamour, owed, pairing, ticks) with the readers of the
+  stored rides and tests/bots/lane-ride: 3:31:27 to 3:45:20 AM MT, 280 files: 274 passed, 6 failed; 6,280
+  tests: 6,259 passed, 20 failed, 1 skipped. As the data stands (field_zoom_start 0.75 by the data on this
+  main; no line laid).
+- THE 20 REDS, each read to its cause; none is a rule shown as failed, all are rides that move with rule 6:
+  (a) the stored rides, 18: tests/capture/players-ride.test.ts 10 (the four of replays/, six of judged/),
+      tests/ui/ride-list.test.ts 3, tests/ui/words-made.test.ts 3, tests/sim/integration/stored-rides.test.ts
+      1, tests/sim/director/walls-ride.test.ts 1 ("replays/la1-1-death.json: 13 of 43 checkpoints equal, the
+      end NOT equal"). The lead's word of 10:57 PM: "the stored rides that move with it are recorded anew once
+      in that round". They are the riders builder's files (replays/, judged/); I write none.
+  (b) tests/bots/lane-ride.test.ts, 2, both seed 3, both on the test's PREMISE (l.181 `fight.flown > 0`,
+      l.187 `fight.locked > 0`: "expected 0 to be greater than 0"). On the base b3531f06 the file is 9 of 9;
+      with either of my two readers put back to rider.facing (each alone, uncommitted, put back) the two are
+      green. STATED (a probe line, put back, no test holds it): seed 3 of LA7.7, rider all, now ends in a
+      death at tick 9160, run level 12, 820 kills, before the first boss's warning. Mailed to the riders
+      builder at 3:31 AM with the pick left to him (another seed, or the premise asked of the seeds that
+      reach the fight).
+- THE WHOLE npm test on f48716a0: NOT RUN (the lead's ruling of 3:31 AM).
+- A WHOLE RUN BEFORE THE RULING, ALONE, on 4a6bf27d (the same code over trial/t50 b3531f06, before main
+  landed): 2:00:58 to 3:25:04 AM MT, 1,587 files: 1,575 passed, 12 failed; 26,424 passed, 38 failed; build
+  exit 0. Its reds read: 30 of the trial head's stored rides and riders' table (another data set there:
+  players-ride 19, ride-list 4, words-made 4, marks-under-rider 2, bots/table-data 1; all recorded anew on
+  main since); lane-ride 2 (above); tests/ui/binders/results-line-row.test.ts 1 ("at the Clear: expected null
+  not to be null"), RED ON THE BASE b3531f06 TOO (run alone there, 3:27 AM), not of this rev;
+  tests/world/bodies/outline-judge.test.ts 1 ("baked after the judge's run; run the judge again"), not mine;
+  four TIME-LIMIT reds, NOT run again alone (no time before the cut): tests/sim/rider/field-zoom-ride.test.ts
+  (b) 240,000 ms, tests/world/marks/role-lanes.test.ts 240,000 ms, tests/world/bodies/big/flash.test.ts
+  180,000 ms, tests/world/kit/ui_kit.offered.test.ts 60,000 ms. Two earlier whole runs were stopped by me and
+  thrown away when the contract's shas came: 1:35:30 to 1:45:34 AM on 2ed8d90e, 1:48:13 to 1:58:20 AM on
+  7fac0bc3.
+- BEFORE main moved, on a264bfb1 with trial/t50 merged uncommitted (0.75 in the data): my rows 199 files,
+  199 passed, 5,695 tests passed, 1 skipped (1:24:12 to 1:34:01 AM). On 24f53372 over the old main with 0.75
+  LAID (committed nowhere, put back): 197 files, 185 passed, 12 failed: the eleven of the T50 report and the
+  mapper's glamour.test.ts line, cured since by his 777bfc50.
+- walls-ride on the trial head b3531f06 itself (the lead's row of 12:54 AM): 5 of 5, the stored clause
+  "REFUSED as a ride of another data set, NOT JUDGED" (12:56 to 12:58 AM). No sha of mine was owed: the file
+  is the riders builder's.
+- Disk free: 4.0 GB.
+
+PICKS: 182 in 24 files of mine under src. NEW: 2 (src/sim/enemies/index.ts riderLine; src/sim/director/index.ts
+heading: a rider who moves gives his velocity, one who stands the way forward; to undo, one term each).
+
+NOT DONE:
+- The stored rides and the seed of lane-ride (above): their owner's, in this round.
+- The four time-limit reds of the whole run on 4a6bf27d: not run again alone.
+- No test of rule 6 at a closer view: neither reader reads the view; the two new files lay the view of 1 by
+  name and were run as the data stands (0.75) and green.
+- Hazard.mouth and Hazard.flown on my shots; the Sprint bodies of lands 2 to 8; the older open rows below.
+
+## Dec 6, 2026, 12:35 AM MT. D T50, the word chevrons on an elite's Cut-in lane; main 054cb0ea and contract f9681fcd merged (agent/enemies-t50)
+
+THE HAND-IN is the child (this report alone) of 0e971e348a6443798710a8d5c47d506ec912462c. It holds, by merges
+(no rebase, no force): main 054cb0eab64119687111e5304adfd9751b198574, the contract's
+f9681fcd742a84ca6edf30c5265322b5468d5497 (the word `chevrons`, rider.dir), and my rows: the closer-view rows
+(084ff521), the Hook at the closer views (749ade51) and the rev below (ce5896af). src/data/MANIFEST.json does
+not move.
+
+WHAT THE REV ce5896af HOLDS (the lead's row of Dec 5, 8:05 PM MT; the contract builder's mails of 9:23 PM and
+10:19 PM):
+- tests/sim/enemies/chevrons.test.ts, NEW, 9 tests, written before the mend. RED FIRST, MEASURED: 3 failed of
+  9 ("laneWay is not a function"; `[ 'lane', true, undefined ]`; "expected 'lane' to be 'chevrons'").
+- src/sim/enemies/bodies.ts: `laneWay(card)` gives the word of a lane card's mark, `CardDef.chevrons` holds it.
+  The way is read from the plan's table of the FX6 ways (ENEMIES-behaviours.md l.46 to l.49) against the code
+  the card's own words name; no card's name is typed. A PICK, written at the function, to undo: return 'lane'.
+- src/sim/enemies/index.ts, strikeHazard: the lane's mark says `chevrons` where the card is of way A, `lane`
+  where it is not. The shape is the lane's either way.
+- WAY A, prints `chevrons`: the Cut-in when an elite uses it (l.131, "Charge lane FX6-2") and the elite's
+  Crossing Pair (l.142, "FX6-2 chevrons"). A regular's Cut-in lays kind `none` as before (no ground mark).
+- NOT way A, stays `lane`: the Heavy Ram and the Turnback Ram of charger.ts l.98 (l.49, "Heavy Ram ... B:
+  sweeping band, FX6-3/5"; l.206, "Charge lane FX6-3"), elite or not. Said to the contract builder, 11:06 PM.
+- Two expects of my own moved: tests/sim/enemies/card-marks.test.ts and mark-none.test.ts (the Crossing Pair's
+  mark says `chevrons`). No expect of another owner moved.
+- tests/sound/owed.json: no sender added or moved (a mark's word alone); the sound's tool not run.
+
+MEASURED on 0e971e34:
+- tsc: exit 0.
+- THE WHOLE RUN, ALONE (nothing beside it on the machine), niced: 11:05:40 PM to 12:21:51 AM MT, 4,561 s.
+  1,470 files: 1,467 passed, 3 failed. 23,794 tests: 23,657 passed, 9 failed, 10 expected fail, 103 skipped,
+  15 todo. Build: exit 0. Disk free after it: 5.1 GB.
+- The 9 reds, each read to its cause:
+  (a) tests/capture/players-ride.test.ts, 5: the stored rides (replays/la1-1-all-seed-0.json and four of
+      judged/). "83 of 130 checkpoints equal; checkpoint 84 ... world tick 24408": the hash moves where an
+      elite's lane first says `chevrons`. Expected by the lead's row: the stored rides are made anew once on
+      the trial. No rule read as failed.
+  (b) tests/app/review-zoom.test.ts, 3: not mine; it comes with the contract's f9681fcd over this main. The
+      lead's mail of 11:43 PM: cured in the contract's c5486939, which the trial joins. Not merged here.
+  (c) tests/sim/rider/field-zoom-ring.test.ts, 1, "(e) the field's value goes on under a fight": a TIME-LIMIT
+      red, not mine: timed out at 60,000 ms in the whole run (the file took 231 s there); run again ALONE,
+      12:22 AM: 42 of 42 passed, that test in 0.3 s.
+- An earlier whole run, alone, on ce5896af (the rev over the OLD main bb9f84f1 and contract 10c65460), 9:42 PM
+  to 10:54 PM: 1,462 files, 1,457 passed, 5 failed (players-ride as (a); four files of the field's zoom that
+  the contract's 10c65460 left red over the old main); build 0. Superseded by the run above.
+- WITH field_zoom_start 0.75 LAID over src/data/settings.json (committed nowhere, put back), on 0e971e34:
+  - the files the lead named red on his dry join, which did not hold my rows (glamour.test.ts,
+    glamour.hounds.test.ts, formation.share.test.ts) and glamour.hold.test.ts: 4 files, 101 of 101 passed,
+    12.8 s. They stand on my driver's bed, which lays the view of 1 by name since 084ff521.
+  - chevrons, card-marks, mark-none, lanes, hook-closer-view: 5 files, 51 of 51 passed.
+  - my rows whole (tests/sim/enemies, tests/sim/director, tests/sound/glamour.test.ts): 12:24 to 12:35 AM, 195 files:
+    184 passed, 11 failed; 3,994 tests passed, 17 failed, 4 skipped. The 11 files are those of the evening's
+    measure on 084ff521, none a row of this rev: walls-ride (my stored ride, anew on the trial);
+    director/lesson-late-tell (the weapons helper's cure 65b6c282 is not in this tree); nine of elites/
+    (cards-window, bile-belly-troll, finality-clear, mire-rings, module, obsidian-scarab-guard, trims-marks,
+    walls-clip, way-out: the elites builder's cure, ELITES 39 3331076e, is not in this tree).
+- OVER THE WEAPONS BUILDER'S AIM RULE (his c6b6d5ce merged uncommitted over 0e971e34, then aborted), as the
+  data stands: my rows 195 files, 194 passed, 1 failed; 4,409 tests passed, 1 failed, 1 skipped. The one red:
+  tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-death.json (a ride's fact, anew on the
+  trial). tests/sim/enemies/sapper-boss-ride.test.ts: 17 of 17, no cure needed (said to him, 11:06 PM).
+
+STATED, not measured by me: that the scene takes `chevrons` into CUT_BEHIND in its own sha (the contract
+builder, 10:19 PM). Until it does, a live `chevrons` lane is not cut behind the body in the picture
+(src/scenes/level/footprint.ts l.38 holds `lane` and `stampede` alone on this tree).
+
+A READ for the lead's line of 10:05 PM (rg over my 130 test files, not a run): none lays a view of 1.00 by a
+typed number; none reads the side he faces to know where a forward weapon strikes. Six read rider.facing for
+the Pack Flanker's line or the push's tie (cut-in-when, flank-joint, post, control-grid, driver.ts,
+director/lesson): they move with addendum 036 rule 6 in T51.
+
+PICKS: 180 in 24 files of mine under src (the count of the word, as before). NEW in this rev: 2.
+src/sim/enemies/bodies.ts (laneWay: way A by the code the card's words name);
+tests/sim/enemies/chevrons.test.ts (its time limit, 60,000 ms).
+
+NOT DONE:
+- enemyHit `kind: 'status'` (the lead's YES of 10:05 PM): the contract's event holds no such key on f9681fcd;
+  built when the contract builder hands the key.
+- Addendum 036 rule 6 (the Flanker's sides and the director's heading read the way forward): picks taken by
+  the lead at 10:57 PM; T51, red first on the real loop with the writer of rider.dir in my tree.
+- tests/sim/director/walls-ride.test.ts: the stored ride, recorded anew once on the trial.
+- tests/sim/enemies/glamour.hold.test.ts, the bound of the loop at l.122: the mapper's file; passed on to the
+  mapper at 10:57 PM with the rider and field builder's sha 36dd9737. On my tree it ends at 0.75 (above).
+- The rows that stood open before (the report below).
+
+## Dec 5, 2026, 9:24 PM MT. D T50, the Hook at the closer views on the real loop (agent/enemies-t50)
+
+A child of the hand-in 084ff521: one new file, tests/sim/enemies/hook-closer-view.test.ts (9 tests), no src
+file moved, src/data/MANIFEST.json does not move. The row was NOT DONE in the section below.
+
+WHAT IT ASKS: the first minute of the first ride of a new save (LA1.1, the bed's own start) and of the level
+the sample of the files counts its Hooks on (LA8.3, found by formation.share's lowLevel), on the real loop
+with every module the game's own, at every view of field_zoom_start_choices, on the bed's two seeds. A knight
+who stands and fights (his health filled each step): Hooks begun and completed, none begun out of sight. The
+bed's kiter beside him: no Hook begun out of sight (his count is logged, not asked: it is his luck).
+
+MEASURED by the test's log, alone, 9:21 to 9:22 PM MT as the data stands (9 of 9, 82 s) and 9:22 to 9:24 PM
+MT with field_zoom_start 0.75 laid uncommitted and put back (9 of 9, 81 s; the same lines to the letter, the
+rides lay their view by name). tsc --noEmit exit 0. NOT RUN: npm test whole, npm run build.
+The knight who stands, Hooks begun / completed in the minute, seeds 20261202 and 20261203:
+- LA1.1: view 1: 16 / 3 and 50 / 20; 0.83: 21 / 5 and 54 / 23; 0.75: 19 / 4 and 53 / 22; 0.67: 23 / 3 and
+  59 / 23. The first tell at tick 272 and 275 (view 1), 219 and 222 (0.75), 203 and 205 (0.67).
+- LA8.3: view 1: 92 / 29 and 116 / 59; 0.83: 122 / 38 and 122 / 59; 0.75: 116 / 36 and 121 / 55; 0.67:
+  142 / 40 and 134 / 60.
+Out of sight: 0 on every one of the 32 rides. So at a closer view the Hooks come no later and no fewer: NO
+fault of the rules shown.
+The kiter (logged only): LA1.1: no Hook at any view, 1 included (2 or 3 kills in the minute: he keeps off).
+LA8.3: view 1: 13 and 11 begun; 0.83: 3 and 3; 0.75: 7 and 21; 0.67: 6 and 8. So the 0 of my earlier probe
+(the sample's ride, the upright phone, 0.75) is the luck of that ride and no gate of the view: STATED still,
+since no test rides that window at 0.75.
+
+PICK (1): the test's limit, 480,000 ms (twice the least the rule names: one test rides a minute four times).
+
+## Dec 5, 2026, 8:54 PM MT. D T50, the closer view: eleven rows hold at 0.75 and at 1.00 (agent/enemies-t50)
+
+THE CODE is the commit 1f829dd424f19a4a0bf8b794352937c28e901436 (tests only, 15 files, no src file moved) on
+fd0ce2cf (my T49 head 7cf5203b merged with main bb9f84f1, a merge, never a rebase). This report is its child
+and the sha handed in. src/data/MANIFEST.json does not move.
+
+WHAT IT HOLDS (the lead's rule of 7:55 PM MT, ruled 8:06 PM MT):
+- tests/sim/enemies/driver.ts, handbed.ts: VIEW_OF_ONE (the contract's ZOOM_NONE), closerViews(data) (every
+  row of field_zoom_start_choices under 1: 0.67, 0.75, 0.83), makeBed(seed, view), makeHandBed(hands, seed,
+  view).
+- Not about the view, laid at a view of 1 BY NAME: glamour, glamour.hounds, glamour.hold (its loop bounded:
+  grace + 1 ticks, then it throws with the place and the view), tests/sound/glamour (lent), the one red test
+  of briar-snags, the one red test of plunderer, the hooked ride of formation.share (lent).
+- About the view, reckoned from the data: director/stampede-ring (the lanes ridden at every row of the
+  choices, the window's half and the row's time reckoned by the view), director/file (the corner file: its
+  head is laid onto the view's own span, so "one radius off the ring" is asked only of a head set from the
+  ring), plunderer's edge test (it.each over 1 and every closer view).
+- ONE test of the rule at the closer view: tests/sim/enemies/closer-view.test.ts (31 tests: at each closer
+  view a body out of sight begins no tell, one just inside does; the Fae Glamour's copy is shown in sight
+  alone for each carrier; its cap is counted on the carriers in sight).
+- The lead's 3 (b): tests/sim/director/lesson-closer-view.test.ts (5 tests): the real loop of LA4.5, the
+  knight stands and fights, two seeds, every view of the choices.
+- land-rules-ride (lent): the arrows block rides SEED, SEED + 1, SEED + 2 in order until an arrow ends on a
+  crest (the rider unchanged).
+- A named limit on the three files of mine that stood on vitest's 5,000 (closer-view 60,000; file and
+  stampede-ring 240,000).
+
+MEASURED, each run alone (nothing beside it on this machine), the same command both times:
+npx vitest run tests/sim/enemies tests/sim/director tests/sound/glamour.test.ts
+- AS THE DATA STANDS (1.00), 8:32:23 to 8:41:34 PM MT: EXIT 0. 193 files of 193; 4,392 tests passed, 0
+  failed, 1 skipped.
+- WITH THE ONE LINE field_zoom_start 0.75 LAID (uncommitted, put back; git status clean of it), 8:41:59 to
+  8:51:51 PM MT: EXIT 1. 193 files: 182 passed, 11 failed; 3,976 tests passed, 17 failed, 4 skipped. The
+  count is lower than at 1.00 because elites/cards-window fails as it loads and its tests are not counted.
+  The eleven red files, NONE of my eleven rows:
+  (a) director/walls-ride (1 test, l.284): the stored ride, "nothing now" by the rule (v);
+  (b) director/lesson-late-tell (l.148, its three tests skipped): the weapons helper's, cured by him on
+      agent/helper-rows2 65b6c282 (his mail of 8:42 PM MT; NOT in this sha, not run by me);
+  (c) nine of tests/sim/enemies/elites/ (the elites builder's): bile-belly-troll 1, cards-window (file
+      error, l.352), finality-clear 5, mire-rings 1, module 5, obsidian-scarab-guard 1, trims-marks 1,
+      walls-clip 1, way-out 1. Not read to their cause by me.
+- Before any mend, 0.75 laid, 8:18:26 to 8:28:34 PM MT: 193 files, 12 failed; 3,975 passed, 21 failed, 1
+  skipped (the twelfth was director/file, mine, mended since).
+- After the two runs the three limits were added (closer-view, file, stampede-ring): those 3 files run again,
+  116 of 116 at 1.00 and 116 of 116 with 0.75 laid. tsc --noEmit exit 0 on the tree of 1f829dd4.
+- NOT RUN: npm test whole and npm run build (no src file moved). Disk 5.1 GB free.
+
+THE READINGS (MEASURED where a test of this sha holds it, else STATED):
+- THE LESSON (3 b), MEASURED by lesson-closer-view: the beat of the Splitter's lesson of LA4.5 runs from tick
+  3,600 to 4,680. With a knight who stands and fights the first Splitter tell begins at tick 3,853 at a view
+  of 1 (both seeds), 3,802 and 3,795 at 0.83, 3,788 and 3,778 at 0.75, 3,772 and 3,775 at 0.67: inside the
+  beat at every view, sooner the closer. NO fault shown. STATED only (my probe, no test): with the bot that
+  flees, the first tell at 0.75 came 84.2 s in.
+- THE STAMPEDE, MEASURED by stampede-ring's log (Computer 16:9; the plan's row at a view of 1 says 2.85 s,
+  the tell 1.5 s): the head row is where the knight stood, after the warning's start, at a view of 1: 3.433 s
+  from the top, 3.067 s from the bottom; 0.83: 3.150, 2.833; 0.75: 3.000, 2.733; 0.67: 2.867, 2.617. From
+  the bottom at 0.75 that is 0.117 s under the row's 2.85 s; the plan's own pass (BALANCE-feel.md l.107,
+  tell_s >= dodge_need_from_rest, 1.50 against 0.75) reads no view and holds. Put to the lead as a question.
+- THE FILE: a file's first place is laid BY THE VIEW (spawnPlace: the view's edge + spawn_ring_margin_L +
+  the radius; fileHead moves a corner place onto the view's own span); the bodies behind it by the card's
+  fixed gap (filePlace). STATED from the code (src/sim/director/index.ts l.269, file.ts l.76, l.82).
+- formation.share, STATED (my probe): its red at 0.75 is the Hooks' share (l.231); the files come. With the
+  bot that flees no Hook is asked in the first minute at 0.75.
+- land-rules-ride, MEASURED by its own log with 0.75 laid: seed 20261203 no arrow of 5,097 stretches ended on
+  a crest; seed 20261204 four (the first on tick 6,196). At 1.00 the first seed serves.
+- STATED (my probes): the Plunderer reaches the camera's edge sooner at a closer view and turns along it; at
+  0.67 a Will-o'-Wisp has no place in sight on the knight's own line that is out of its Bolt's reach with
+  room for its copy (closer-view lays it off that line).
+- THE FILES THAT MARCHED UNSEEN, STATED (my probe, mailed to the mapper after 8:06 PM MT, the minute not read): seed 20261202, the first
+  minute, with 0.75 laid: LA8.4 late 2 unseen of 8 entered, LA8.3 late 3 of 19, LA8.3 new 1 of 13; 0 at 1.00.
+
+PICKS of this rev (4, all in tests): land-rules-ride.test.ts (count over three seeds, the rider unchanged);
+the three limits (closer-view.test.ts, file.test.ts, stampede-ring.test.ts). Readings taken without a mark:
+only the RED tests were laid at a view of 1 by name where a file's other tests hold at both views; "the
+closer view" is every choice under 1.
+
+NOT DONE: no Hook test at the closer view on the real loop; walls-ride (the stored ride, the round the data
+moves); the nine elites files; the unseen files unread to their cause; the chevrons row (waits on the
+contract builder's sha).
+
+## Dec 5, 2026, 4:52 PM MT. D T49, the second cure on the rides' head: the ONE sha 8bce0685 (agent/enemies-t49)
+
+THE SHA handed in at 4:40 PM MT: 8bce0685a2a7aa8156440817e7fc422bf6ef9b0f. This report is a later child of it
+and no part of the hand-in. How it is built, all by merges, never a rebase:
+- 11980d7d (the cure f51f633c on main c2535c66, with its report; handed in 2:44 PM MT, TAKEN, and replaced by
+  this one on the lead's YES of 2:45 PM MT);
+- 09f2fa3c = 11980d7d merged with the rides' head of T49 a3db6945. Two files resolved by me:
+  src/sim/enemies/pack.ts (the ridge's `light` and the cure's `widest` both kept in the Pack and in openPack)
+  and this report (both sections kept, newest on top);
+- 8bce0685 = 09f2fa3c merged with the riders' child 35ad3c59 (the stored rides and the table anew; no code).
+Against a3db6945 my tree differs in three files: src/sim/enemies/pack.ts, tests/sim/enemies/pack-reach.test.ts
+and this report (git diff --stat). src/data/MANIFEST.json moves only as a3db6945 moves it.
+
+MEASURED, each alone (nothing beside it on this machine):
+- tsc --noEmit exit 0 on 09f2fa3c's tree (before its commit); pack-reach and pack-reads, 2 files, 4 of 4.
+  tsc was NOT run on 8bce0685 (the riders' child adds no code).
+- Whole run on 09f2fa3c, 2:45:38 to 3:42:48 PM MT: EXIT 1. 1,399 files: 1,390 passed, 9 FAILED; 22,770 tests:
+  22,610 passed, 34 failed, 103 skipped, 8 expected fail, 15 todo. Build exit 0. Disk 5.6 GB free.
+  The nine red files, none in src/sim or tests/sim:
+  (a) tests/bots/table-data: "bots/out/LA1.1.md is of another data set than src/data";
+  (b) tests/sound/deaf, elite, ends, pairing (5 tests): the sound's lists behind the data of the rides' head
+      (Two-Head Quarrel, split; E076; R017; B221, E076, E077);
+  (c) the stored rides: tests/capture/players-ride (19), tests/ui/ride-list (4), tests/ui/words-made (4),
+      tests/ui/binders/results-line-row (1).
+  (a) and (b) MEASURED red the same on a3db6945 itself (checked out and back, 3:43:46 to 3:49:41 PM MT: 5
+  files, the same 6 tests). The lead ruled at 3:51 PM MT: no second whole run.
+- Replay on 8bce0685 WITHOUT the six of judged/ laid, 3:49:57 to 3:58:54 PM MT: EXIT 1, 4 of 10: the four of
+  replays/ (the riders' child) equal at every checkpoint and at the end, twice, at 30, 60, 120 pictures a
+  second (clears at 38,434 and 41,076; deaths at 12,737 and 13,059, the ticks the lead named); the six of
+  judged/ REFUSED before a step (ReplayDataSetError: made on another data set).
+- The five files on 8bce0685 WITHOUT the six laid, 3:59:19 to 4:04:20 PM MT: results-line-row 2 of 2;
+  table-data 2 of 2; words-made 4 of 4; ride-list 20 of 20; players-ride 22 tests, 16 passed, 6 failed (the
+  six of judged/, refused).
+- On the lead's order of 4:00 PM MT the eight paths of the capture builder's child fbbe7f49 (config/showcase.json,
+  judged/README.md, the six rides) were laid into my tree UNCOMMITTED: replay, 4:04:41 to 4:39:29 PM MT: EXIT
+  0, 10 of 10 equal (the six of judged/ clear at 43,570; 45,441; 45,436; 46,201; 37,869; 38,435);
+  players-ride, 4:39:29 to 4:46:40 PM MT: 22 of 22. The eight paths were taken out again at 4:46 PM MT (git
+  status clean); nothing of them is in a commit of mine.
+
+WHAT THIS SAYS: the cure moves no ride. Every stored ride made WITHOUT the cure (the riders' four on
+a3db6945, the capture builder's six) plays equal WITH it.
+
+SLIPS, mine:
+- the whole run on cea2e8d2 went red in one file by my own sparse clone (references/ left out); the file is in
+  the checkout now (references/approved/MANIFEST.sha256).
+- a figure left uncorrected: I offered a replay of the four rides on 35ad3c59 "in about 9 minutes"; the lead
+  took the 9 minutes for the replay with the six laid, and I did not say that ten rides are longer: it took
+  34 minutes 48 seconds, and players-ride 7 minutes 11.
+- the hand-in went at 4:40 PM MT with players-ride (six laid) still running and named so; its count went at
+  4:47 PM MT.
+
+PICKS: 176 in 24 files; none added.
+
+THE CUT: the lead mailed at 4:48 PM MT that 8bce0685 is in the cut of T49 (made 4:44 PM MT, 27 pieces, no
+conflict).
+
+NOT DONE / NOT RUN: a whole run on 8bce0685 (ruled out by the lead); a count or a time on the built cure (the
+savings of the section below stay STATED); Hazard.mouth and Hazard.flown on my shots (waits for the
+contract's one handed sha).
+
+## Dec 5, 2026, 2:44 PM MT. D T49, the second cure of the pack's cost (agent/enemies-t49): the reach by the walker's own radius
+
+Branch agent/enemies-t49, over the child handed in at 1:06 PM MT (ddfc4247, TAKEN for T49). THE SHA of the
+whole run: cea2e8d2f644da8ed8fe7dd692275ef1599a8f92 = the cure f51f633c67b2f5f02f4c9d31a33aa0dcf286842a
+merged with main c2535c66 (T48 landed; a merge, never a rebase); the sha handed in is its one child, this
+report alone over it. src/data/MANIFEST.json does NOT move (equal to main's). The lead's YES of 11:09 AM MT ("the second cure (the reach by the
+walkers own radius): YES as you pick, T49 after the ridge, with its red-first count and the stored rides
+as judge"). Built WITHOUT the ridge so that the nine stored rides can judge it; the merge with the ridge is
+named below.
+
+WHAT IT IS. `src/sim/enemies/pack.ts`, packStep. For a stride the pack looks up the cells of the grid round
+the stride's end. Before: one cell (the distance the two widest bodies of the crowd keep) and two strides
+to each side, 9 to 16 cells, whoever walks. Now: the distance THIS walker keeps to the widest body of the
+crowd, two strides, and the rounding's width (the file's own ROUNDINGS, a bound of the arithmetic and no
+number of the game). `Pack.widest` is the crowd's widest radius, read once at openPack. No rule moves: the
+cells are a sieve before the test `near` of each body; a cell left out holds no body under its own `near`,
+so the bodies read, their order and the stride laid are the same, bit for bit.
+- Red first (0d7ff74c1), the count: `tests/sim/enemies/pack-reach.test.ts`, test 1: the narrowest Swarmer of the
+  rosters in a crowd with the widest regular body, its stride ending on a corner of four cells: 16 cells
+  looked up before ("expected 16 to be 4"), 4 after. The expected count is computed from the rosters' radii,
+  enemy_sep_factor and the gait's stride; no number typed.
+- The guard, test 2 (green before and after): a lattice of narrow and widest bodies round the walker, the
+  stride's end at each place of a lattice finer than the cell: every body under its `near` is in a cell
+  looked up. It IS live: with the reach cut to the walker's own radius twice it went red with 680 bodies
+  missed (tried on the tree at 1:07 PM MT and put back; not committed).
+- The rounding's width: a body a rounding inside its `near` of a widest walker could lie a rounding past the
+  last cell looked up (the old look had the same edge for a widest walker beside a widest body). The width
+  closes it; it can only add a cell, never drop one.
+
+THE STORED RIDES, MEASURED by `npm run replay` on f51f633c (the cure before main's merge), alone (nothing beside it but this draft under
+/tmp and two reads of git with GIT_NO_LAZY_FETCH=1): 1:07:52 PM to 1:42:22 PM MT, exit 0: 9 of 9 replays equal at every checkpoint and at the end, twice, at 30, 60, 120 pictures a second.
+
+MEASURED, whole run ALONE on cea2e8d2 (the merge): START 1:44:15 PM, END 2:42:24 PM MT, npm test
+EXIT 1, said as it is: 1,378 files, 1,377 passed, 1 FAILED; 22,498 tests, 22,374 passed, 1 failed, 102 skipped,
+6 expected fail, 15 todo; 3,481 s. Build after it: BUILD EXIT 0.
+- THE ONE RED IS MY CLONE'S, NOT THE REV'S, and no time limit: tests/world/kit/ui_kit.portraits.test.ts (came
+  in with main's T48), its third test: "Error: ENOENT: no such file or directory, open
+  '/tmp/wtm/references/approved/MANIFEST.sha256'". My worktree is sparse and left references/ out. I put that
+  one file into the checkout (git sparse-checkout add; a tracked file of the tree, nothing written) and ran
+  the file alone, 2:42:56 to 2:43:02 PM MT: 1 file, 6 of 6 passed. The whole run was NOT run again.
+- BESIDE THE RUN (said plainly; the run is not "alone" in the strict sense for these minutes): about 2:24 to
+  2:26 PM MT I answered the sheets' builder's question of the lead's order by reading (rg, sed, short python
+  reads of src and game-plan), and drafted this report under /tmp. No vitest, tsc, node tool or git write
+  beside it. No time-limit red came of it.
+tsc --noEmit exit 0 on cea2e8d2 (before the whole run). Disk: 5.6 GB free of 25 GB after the run (df, 2:42 PM MT).
+
+HOW MUCH IT SAVES: STATED, counted before it was built on one LA1.1 ride of the bots (no rider, seed 0) and
+not counted again on the built code: bodies read 24.97 million for 31.26 million, cells looked up 36.7
+million for 46.0 million; 87% of the strides are a body narrower than the widest. No time was taken: a
+time of mine beside other work would be no measure; the prober's bench is the judge of the time.
+
+THE MERGES, dry (`git merge-tree --write-tree --name-only`), MEASURED 2:43 PM MT on cea2e8d2 (the handed
+sha's own measure is in the mail):
+- with the ridge 94de1f29: TWO files in conflict, src/sim/enemies/pack.ts and work/reports/enemies_builder.md.
+- with the rides' head of T49 a3db6945 (the lead's mail of 2:30 PM MT; it holds the ridge, main and ddfc4247):
+  ONE file in conflict, src/sim/enemies/pack.ts.
+- pack.ts, the same place in both: the Pack's fields and openPack's lines. The ridge added `light` (the one
+  weight of the regulars, "heavy pushes light"), this adds `widest`: both are kept, side by side. STATED by
+  reading, not run: the cure stands under the weights' rule as it is; that rule passes over more bodies, it
+  reads none farther.
+- the report: both put a section on top; both are kept.
+The merged tree was NOT run. The rides' head moves stored rides, so the replay above (on main's rides) does
+not judge the cure on it. MY PICK, built on next: I make the merge with a3db6945 myself (pack.ts is mine to
+resolve), run the replay there as judge and a whole run, and hand in that ONE sha in place of this one.
+
+SLIPS, mine: two mails stamped without the clock read: to the weapons' builder "1:23 PM" and to the sounds'
+builder "1:27 PM" (the clock read 1:25:53 PM just after the second). Neither went to the lead.
+
+PICKS: 176 in 24 files; none added (the cure is no reading of the plan).
+
+NOT DONE / NOT RUN: the merged tree with the ridge; a count or a time on the built cure; Hazard.mouth and
+Hazard.flown on my shots (waits for the contract's one handed sha of agent/contract-t49).
+
+## Dec 5, 2026, 1:06 PM MT. D T49, the child (agent/enemies-t49): the patch word, Departure.blast, the Dead Fuse's beat, on 6e3f8432 and the contract's 461e781b, WITHOUT the ridge
+
+Branch agent/enemies-t49 (new; the lead's YES of 11:24 AM MT to its base). THE SHA of the whole run:
+8a8c67e9d724744defe829dc6b04432e41fb92c4; the sha handed in is its one child, this report alone over it. It
+holds main 1fe21cdc (by 6e3f8432) and the contract's handed sha 461e781b by a merge (06239ef5), never a
+rebase. src/data/MANIFEST.json does NOT move. No file outside src/sim/enemies/, tests/sim/enemies/ and this
+report is written by me in it.
+
+WHAT IT HOLDS OVER 6e3f8432, each red first (6f9ba31ae: the three new test files, 9 of their 12 tests red;
+the 3 green ones are guards that stay as they are: no group on a patch, no blast on another leaving, no beat
+on a live blast named Dead Fuse).
+1. a6588dd33 THE PATCH WORD (the lead's rulings of 7:12 and 7:14 AM MT, "the maker of the hazard writes the
+   word"). Hazard.mark of kind 'patch', its shape the hazard's own, on the three lingering grounds of mine:
+   - the Briar Snag (src/sim/enemies/landrule.ts, leaveSnag): from the tick it is left;
+   - the Lingering Bile ring (landrule.ts, leaveBile): from the tick its tell opens;
+   - the pool an Acid Glob leaves (src/sim/enemies/skirmisher.ts, poolsFollow): from the tick it is warned.
+   No Hazard.group on any of the three. tests/sim/enemies/patch-word.test.ts, 4 tests.
+   8a8c67e9d: my own tests/sim/enemies/mark-none.test.ts read every hazard of the Toad's hand as a missile;
+   its clause now parts the flights (no mark) from the pools (kind patch). Found red by the targeted run on
+   dee70e90, cured before the whole run.
+2. 0f0ecfcf4 DEPARTURE.BLAST (the lead's ruling of 8:29 AM MT; the contract's key of 461e781b). A Sapper
+   that perishes at its own live blast leaves `blast: { strikeUntil, recoverUntil }` on its record of
+   state.departed (src/sim/enemies/sapper.ts, after host.perish); the two ends are summed from the card
+   (strike_s, recovery_s) by `recoveryOf` (src/sim/enemies/reads.ts). Absent on every other leaving: a
+   Sapper killed, a Dead Fuse's pop, every other body. No recovery beat is sent (none asked by the sounds'
+   builder). tests/sim/enemies/sapper-blast-key.test.ts, 5 tests.
+   - `num(heading, 'recovery_s')` throws for the fuse cards (the number is no row of the reads' table), so
+     `recoveryOf` reads `attackCard('behaviours', heading).recovery_s`: the data's own card, no number typed.
+3. dee70e907 THE DEAD FUSE'S BEAT (the lead's YES of 11:09 AM MT; the sounds' builder's gap of 9:28 AM, E073
+   with 8 lines and no sender). attackBeat 'Dead Fuse', phase strike, class none, on the tick the pop goes
+   off (sapper.ts, popBeat); each link of a chain says its own. A chain's link carries its body's id in
+   Hazard.own.body so the beat can name it. tests/sim/enemies/dead-fuse-beat.test.ts, 3 tests; my
+   sapper-blast-beat.test.ts's killed-in-its-tell case reworded (the pop now says a beat of its own name,
+   the live blast's beat is still not said).
+
+STATE KEYS (what can move an end hash): Hazard.mark on the three patches; Departure.blast on a Sapper's
+record; Hazard.own.body on a chain's link. THE STORED RIDES, MEASURED by `npm run replay` (node
+tools/replay.mjs --twice --all-rates) on dee70e90 (the src of the handed sha: 8a8c67e9d over it is a test
+alone), 11:27:33 AM to 12:01:50 PM MT, exit 0: "9 of 9 replays equal at every checkpoint and at the end,
+and at 30, 60, 120 pictures a second". No stored ride moves by any of the three. (None of the nine holds a
+Sapper, a Briar Snag, a Bile ring or a Toad: they are LA1.1 rides. STATED from their names, not counted.)
+
+DRY MERGE with the ridge, `git merge-tree --write-tree --name-only 8a8c67e9d 94de1f29`: exit 0, no file in
+conflict (tree 071d6c5b). MEASURED 12:06 PM MT. The merged tree was not run.
+
+MEASURED, whole run ALONE on 8a8c67e9d (nothing beside it on my machine: no vitest, no tsc, no replay; the
+worktree untouched; drafts under /tmp, mails, three reads of git with GIT_NO_LAZY_FETCH=1, and the reading
+named below):
+12:06:58 PM to 1:05:09 PM MT, `npm test` exit 0: 1,300 files, 1,300 passed, 0 failed; 21,235 tests, 21,122
+passed, 0 failed, 91 skipped, 6 expected fail, 16 todo (3,483 s). `npm run build` exit 0 (1:05:28 PM).
+BESIDE IT, said plainly: the lead's field-zoom question of 12:43 PM was answered by reading while it ran
+(rg, sed and four short python reads of src/data JSON and game-plan files, about 12:44 to 12:49 PM); no
+vitest, tsc, node tool or git write. No time-limit red arose, so no red rests on that load.
+tsc --noEmit exit 0 (before the run). Disk: 6.6 GB free of 25 GB at 1:05 PM MT.
+Before it, targeted and beside the replay (so thrown away as a time, kept as a finding): tests/sound,
+tests/world/marks, tests/scenes/level, tests/sim/contract, tests/sim/enemies on dee70e90, 11:52:34 AM to
+12:05:34 PM: 343 files, 342 passed, 1 failed (mark-none, mine, cured in 8a8c67e9d: 15 of 15 alone at 12:06 PM).
+tests/sound green there: no list of the sounds' builder went red by the new sender; tests/sound/owed.json
+is not touched (its lists are the middle bosses').
+
+PICKS: 176 in 24 files of src/sim/enemies and src/sim/director (the count of 6e3f8432; this child adds none).
+
+SLIPS, mine: (a) the ridge's hand-in mail was stamped 11:24 AM and sent at about 11:23:45 (the clock read
+11:23:38 before it and 11:23:54 after). (b) The targeted run of 11:52 AM was started beside the replay; a
+replay's verdict is a hash and stands, the targeted run's times do not.
+
+NOT DONE / NOT RUN: the merged tree with the ridge (dry merge only); the second cure (next, below); Hazard.mouth
+and Hazard.flown on my shots (waits for the contract's one handed sha of agent/contract-t49); no ride of the
+scene or the sound with a Sapper was run by me (the scene's builder and the sounds' builder have the sha).
+
+## Dec 5, 2026, 11:22 AM MT. D RIDGE 1 (agent/enemies-pack): a Heavy pushes a Light, merged over the first piece of T48; T49's first piece
+
+THE SHA of the tests: 5bcaa0c57f4a237e040d1e1335852b225d3c3b3c = 7d691d11 (the rule, handed in before)
+merged with agent/enemies-t48 6e3f8432 (the first piece of T48, which holds main 1fe21cdc); the sha handed
+in is its one child, this report alone. src/data/MANIFEST.json does NOT move. One conflict, in
+src/sim/enemies/pack.ts, of two comments at one place: both sides kept (the ridge's `oneWeight` and
+`weightOf`, the cure's order of `outOfCrowd`); no line of code of either side changed.
+It rides ONLY with the rider's way out ce278665 (the lead's ruling of 10:19 AM MT: T49, the rides made anew
+ahead on trial/t49-rides by their owners).
+
+MEASURED on 5bcaa0c5: tsc 0. 35 files, 11:09:36 to 11:21:53 AM MT (one run, niced, nothing beside it but
+two mails): 29 passed, 6 failed; 464 tests, 447 passed, 16 failed, 1 todo.
+- GREEN, the pack's own: tests/sim/enemies/pack.test.ts, pack-cost.test.ts, pack-reads.test.ts,
+  burrower-crowd.test.ts, sapper-boss-ride.test.ts; and clear-none, sapper-blast-beat, director/level-bodies.
+- GREEN, the four files that were red by D PACK 2 and are cured on main by T47: tests/sim/boss/elites-t0,
+  tests/sound/count, tests/sound/deaf, tests/sim/enemies/sapper-boss-wave.
+- RED, every one a reader of a stored ride, by the rule (the rides move; they are made anew at the join):
+  - tests/capture/players-ride.test.ts, 9 of 21: each of the nine stored and judged rides "passes the
+    guard, played whole" (the captures' builder's). So this rule alone moves ALL NINE.
+  - tests/ui/ride-list.test.ts, 2 of 15: la1-1-none-seed-0.json and seed-3.json in the window ipad.
+  - tests/ui/words-made.test.ts, 2 of 3: the same two rides.
+  - tests/ui/binders/results-line-row.test.ts, 1 of 2: la1-1-all-seed-0.json no longer plays to its Clear
+    ("at the Clear: expected null not to be null"; run again alone, the same).
+  - tests/sim/integration/stored-rides.test.ts, 1 of 2: the shortest stored ride at its checkpoints.
+  - tests/sim/director/walls-ride.test.ts, 1 of 5 (mine): replays/la1-1-none-seed-3.json at every
+    checkpoint; green again when the ride is made anew, no line of it to change.
+- GREEN among the readers of a stored ride (17 files): tests/bots (owed-view, replays, run), tests/capture
+  (game-interface, view, views), tests/config, tests/scenes/level (forms-held, marks-under-rider, no-wait),
+  tests/sim/boss (run-stop, warlord-stored-rides), tests/tools (gate-record, gate, gate2),
+  tests/ui/paint-warm, tests/world/effects/measure.
+- RED, NOT a reader of a stored ride, and missed by my first list of 35 (a slip, mended here): the
+  rider's field builder's tests/sim/rider/ridge-ride.test.ts, 2 of 2 (seeds 20261202 and 20261203: "no
+  solid in its tell, read by the way out as the solid it will be"; "expected null not to be null"). MEASURED
+  on 5bcaa0c5 alone, 11:23:15 to 11:23:18 AM. It is the red the lead ruled on at 8:24 AM: my rule stands
+  and the cure is the reader's (src/sim/rider/way-out.ts, his ce278665); STATED cured there, not run by me.
+NOT RUN on this sha: the whole npm test (the lead's ruling of 10:14 and 10:19 AM: the rule's own whole run
+of 7:07:13 to 8:14:51 AM on 7d691d11 stands: 1,236 files, 9 failed; 20,472 tests, 13 failed); npm run
+build; the bots' rides; the played check. The 13 of that run, read again from its log now: sound/count 1
+and sound/deaf 1 and boss/elites-t0 2 (D PACK 2's, cured on main by T47, green above);
+ui/ride-list 2, ui/words-made 2, scenes/level/marks-under-rider 1, director/walls-ride 1,
+integration/stored-rides 1 (readers of a stored ride); rider/ridge-ride 2. That run had no
+capture/players-ride and no results-line-row red: both are red above on main 1fe21cdc's tree;
+marks-under-rider is green above.
+STATED, as before: a mixed block of heavy and light no longer holds 0.90 at every tick; an anchored
+lighter body and a heavier walker overlap while its card lasts (PICK in pack.ts).
+## Dec 5, 2026, 11:08 AM MT. D T48, the first piece (agent/enemies-t48): the pack's cost, clearAt, levelBodies, the Sapper's strike beat, on main 1fe21cdc
+
+Branch agent/enemies-t48. THE SHA of the whole run: dffab98c9a7ec6b947870eb5a54ff31101846ca2; the sha handed in is its one child,
+this report alone over it (work/reports/enemies_builder.md; no file of src or tests). It holds main 1fe21cdc (T47 landed) by a merge, never a rebase. src/data/MANIFEST.json does NOT move.
+
+WHAT IT HOLDS OVER 61e75a83 (the lead's question of 9:47 AM MT): three things, each red first, and the merge.
+- 9743dda0 O1421, `levelBodies(data, level)` (src/sim/director/index.ts; `roleOfBody`, `landBodyOfRole` in
+  plan-of-level.ts): what a level can bring, asked by the sheets' builder. A new door; nothing calls it in
+  the rules.
+- 377f495b (red test 496945c7) the Sapper's strike beat at its live blast (src/sim/enemies/sapper.ts, the
+  lead's ruling of 8:29 AM MT). An event; no state key.
+- dffab98c the merge of main 1fe21cdc.
+Under 61e75a83, as mailed before: fbc8af8b clearAt skips a hazard of effect none (src/sim/enemies/hand.ts),
+61e75a83 the pack's cost (src/sim/enemies/pack.ts).
+
+1. THE PACK'S COST (the lead's order of 7:52 and 7:59 AM MT). `src/sim/enemies/pack.ts`, outOfCrowd asks
+   the Burrower's own word (`burrower.plays`) before it searches the hands (`handOf`). No rule moved.
+   - Which walk: each walking body against the bodies of the grid's cells within one cell and two strides
+     of its stride's end (9 to 16 cells); neither its pack alone nor the whole crowd.
+   - MEASURED counts, one LA1.1 ride of the bots (no rider, seed 0): 4.25 million strides, 46.0 million
+     cells looked up (10.8 a stride), 31.3 million bodies read (7.35 a stride), 7.58 million near (1.78 a
+     stride), 1.59 million strides turned. Each read searched all eleven hands: about 35 million searches.
+   - Red first: `tests/sim/enemies/pack-reads.test.ts`, 2 tests: 45,351 searches in the pack's step of a
+     pressed crowd of 140 Swarmers before, 0 after; a Burrower under the soil is passed over and it alone
+     is searched.
+   - MEASURED time, the same ride, the same commit both sides (2954a22a, the cure as a change of the
+     tree), alone, one each: 113.80 s before, 105.93 s after; 119 of 119 checkpoints and the end equal
+     (the two records compared by me). A second cured ride under the profiler 105.55 s; a third with
+     counters in it 103.45 s. Main 5c604899 on this machine 112.00 s: another ride (no pack, 117
+     checkpoints), no measure of the step.
+   - THE PROOF THAT NO RULE MOVED, on this sha: tests/sim/integration/stored-rides.test.ts and
+     tests/sim/director/walls-ride.test.ts green, with the readers of the stored and judged rides
+     (tests/ui/ride-list, tests/ui/words-made, tests/scenes/level/marks-under-rider): MEASURED, 14 files 75
+     of 75, 9:56:51 to 10:08:50 AM MT, and again in the whole run. The prober's (STATED by him, 9:46 AM):
+     bit-equal on 12 runs of the judged iPad ride; a step's mean 3.90 to 3.47 ms plain, 18.10 to 14.77
+     slowed fourfold; by the body 5.7 in a hundred over main.
+   - STATED, one profile each (main's figure is the weapons builder's): pursue inclusive 34.97 then
+     24.61 s (main 19.3); packStep inclusive 10.40 then 5.69 s; outOfCrowd 3.91 then 0.59 s.
+   - WHERE THE REMAINING TWO FIFTHS GO (the lead's question; STATED, the one profile after the cure, 108 s
+     of samples): they are the walk itself. packStep's own lines 4.06 s (the grid's look-ups, 10.8 cells a
+     stride, and the reads, 7.35 bodies a stride, to find 1.78 near), what it calls 1.63 s (outOfCrowd
+     0.59, of which the Burrower's word; the square roots; openPack, the grid's making, 0.57 s beside it).
+     Nothing of it is a search any more.
+   - A SECOND CURE IN REACH WITHOUT MOVING A RIDE: yes, one, COUNTED AND NOT BUILT (the lead's yes of
+     8:46 AM): the reach by the walker's own radius. The grid's cell is the widest body's; 87 in a hundred
+     strides are a narrower body's. Such a reach reads 24.97 million bodies instead of 31.26 (a fifth
+     fewer) and 36.7 million cells instead of 46.0, and missed none of the 7.58 million near ones on that
+     ride. By reading it is equal where the grid holds each body's place of now; where another body's card
+     moves a body mid tick it is not proven by reading, so it wants its own red-first count and the stored
+     rides as judge. A third, smaller: the grid as numbers in one array instead of a Map of lists (the
+     look-up's own cost); not counted.
+   - The tenth is NOT claimed by me: at a pressed block (pack-cost's ratio, a scratch print, two runs each
+     turn about) 1.59 and 1.61 before, 1.26 and 1.43 after.
+2. clearAt (the lead's ruling of 8:00 AM): `src/sim/enemies/hand.ts` clearAt skips a hazard of effect
+   none; `tests/sim/enemies/clear-none.test.ts`, 3 tests, 2 red without the mend. It rides with ELITES 34
+   5da759ce. Stored rides moved: none (the same 14 files).
+3. O1421, `levelBodies`: `tests/sim/director/level-bodies.test.ts`, 6 tests, three rides of the real loop.
+   NOT HELD: a boss's, a giant's, a lord's bodies and their helpers; what a named elite's card bears; a
+   land rule's own. One PICK (the key (body, form) and the first cause).
+4. THE SAPPER AT ITS LIVE BLAST: attackBeat strike on the blast's tick (id, the first ring's id, attack,
+   class, pos the ring's middle); `tests/sim/enemies/sapper-blast-beat.test.ts`, 3 tests, 2 red without.
+   The sound's builder MEASURED on a scratch join (9:23 to 9:27 AM): no list of his moves; it feeds the 8
+   lines of E070, E071, E072. No recovery beat. The key Departure.blast is the NEXT child (below).
+
+MEASURED, the whole run, alone (nothing beside it on this machine but drafts written under /tmp, two
+mails, one fetch of a branch's head, two files read from the host by gh and one git merge-tree with no
+checkout; no vitest, no tsc, no node): 10:09:03 to 11:07:39 AM MT on dffab98c, `nice -n 15 npm test`
+exit 0: 1,291 files, 1,291 passed, 0 failed; 21,196 tests, 21,083 passed, 0 failed, 91 skipped, 6 expected
+fail, 16 todo; 3,507.80 s. `npm run build` exit 0 after it. tsc 0 on it before the run. Disk 6.6 GB free
+at its end. No ENOSPC and no file not written in its log (the shared disk's two minutes of 10:08 to
+10:10 AM left no mark on it).
+An earlier whole run, of 377f495b BEFORE the merge of main, 9:00:36 to 9:55:42 AM: 1,240 files, 9 failed;
+20,485 tests, 12 failed; every one a red of the old base (the stored rides' holders and readers, sound
+count and deaf, boss elites-t0, sapper-boss-wave) and green on this sha (the 14 files above).
+
+PICKS: 176 in 24 files of src/sim/enemies and src/sim/director that are mine (175 at D PACK 2; one new, levelBodies in
+src/sim/director/index.ts).
+
+NOT DONE, and what comes next:
+- The patch word on my three hazards (Briar Snag, Lingering Bile ring, the Toad's pool) and Departure.blast:
+  T49 with its own whole run (the lead's ruling of 10:14 AM), on this sha and the contract's 461e781b
+  (mailed to me at 10:02 AM), red first.
+- The ridge 7d691d11 (a Heavy pushes a Light): T49's first piece by the lead's ruling of 10:19 AM, merged
+  over this sha in its own sha, with the rider's ce278665; the rides are made anew by their owners.
+- The mapper's rows of 10:22 AM: O1527 is cured here (tests/sim/enemies/pack-cost.test.ts is in this
+  tree); O1514 names src/sim/enemies/ridges.ts, the lords' builder's file, not mine; O1528 and O1560 are
+  the ridge above.
+- THE DEAD FUSE says no beat (the sound's builder, 9:28 AM: E073 has 8 lines and no sender). A question
+  for the lead; my pick is his: attackBeat 'Dead Fuse' strike, class 'none', on the tick the pop goes off.
+  A chain's link needs its body's data id on the pop (Hazard.own, a state key).
+- O1380 (Backlog Brood's second cue), the pipeline's stand-ins (landrule.ts, summoner.ts rosterRaise,
+  splitter.ts rosterChild), O706, O1164, O1035, ENEMIES 29, O878, the followUp comment of index.ts, a
+  still of the spark.
+- Mixed heavy and light: a block no longer holds 0.90 at every tick (STATED, of 7d691d11). An anchored
+  lighter body and a heavier walker overlap while its card lasts (PICK there).
+- The Warlord's Lit Fuse case was dropped from my sapper-boss-ride test (lit: false) in an earlier rev.
+
+Slips of mine in this stretch, named:
+- Stamps ahead of the clock: a mail to the elites' builder stamped 8:46 AM, sent at 8:43; a mail to the
+  contract builder stamped 8:57 AM, sent at 8:55; earlier a mail stamped 6:30 AM sent at about 6:29.
+- The mail to the lords' builder on the stale routeOpen/routeRound wording of ridges.ts was NOT sent.
+- What I did not run: the bots' sixty rides, the played check, the captures, the gate; the prober's
+  measure is his.
+
+## Dec 5, 2026, 6:26 AM MT. D PACK 2 (agent/enemies-pack): the freeze clocks, the Dead Fuse's spark, O1192, on T46's join child
+
+MANIFEST NOT MOVED against main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46 landed; `git diff` of
+src/data/MANIFEST.json against it: 0 lines); no commit of mine touches src/data/. The commit of the whole run
+is eaff782c60385352dcb3162596dd98f59b8b8559 (tree 71ce68a03ffe7dc058b4cf9c115d3a3dd956a27e) = D PACK 1
+de68bf27 + D THAW 1 f2e9b361 (merge aa9b4ef7) + eight commits of this rev (head 8be4e2e5) + the merge of
+T46's join child 958ffeb0 (ordered by the lead, 5:12 AM MT). Over it: the merge of main fb17ae59 (main's
+tree is the child's, so the tree is the SAME 71ce68a0, MEASURED by rev-parse; tsc 0 on it) and this report.
+It takes D PACK 1's place for T47.
+
+1. THE CLOCKS OF A FROZEN BODY STAND WITH IT (BALANCE-build.md l.94, LR80; LEAD-RULINGS.md l.106; the lead's
+   ruling of 4:49 AM MT: "every clock of a body stands while THAT body is held"). New file
+   tests/sim/enemies/freeze-clocks.test.ts, one clause a case, each red before its mend:
+   (a) the Plunderer's escape clock (plunderer.ts, hold: seenAt): red 2666a19e (1,206 against 1,251, the
+       freeze's 45 ticks), mend 7834e30a. The PICK of D THAW 1 is gone; the comment names the ruling.
+   (b) a Split child's rise and grace (splitter.ts, hold: bornAt): same two commits.
+   (c) the far removal's delay (index.ts, standStill: ai.far): same two commits.
+   (d) a linked body's link end stands with the linked body (index.ts, standStill: ai.rallyUntil,
+       Enemy.rallyUntil, and the Banner hand's record ai.rally.until): red ccf7374b, mend 8bceae08.
+   (e) the Banner's refresh and its record of its links' end stand with the Banner (banner.ts, hold:
+       refreshAt, linkUntil): same two commits. WITH IT, and why: the Marching Rally's refresh now lays each
+       live link again to THAT link's own end, not to the Banner's record (l.428 "no new link"): else a
+       frozen Banner's late pulse would lengthen every link, and a frozen linked body would lose its stand.
+       play.linkUntil is read by no rule after this (kept so that the bag keeps its keys; shifted as ruled).
+   (f) THE CROW'S BAND, said and not moved: it times the flock's crossing (liveAt, the end of the stampede's
+       warning; endAt, the tick it reaches the far edge; own.launch, the tick the head row leaves) and is the
+       FLOCK's, one hazard a sweep, of no one bird. It goes on; a held bird falls behind (crow.ts, hold).
+       RULED to stand by the manager's BUILD-57 point 10 (c) (work/manager/BUILD-57.md l.62, "The other two
+       picks stand", of the lead's mail 43 point 7): the comment says so now, in the code and in the grid.
+   STILL NOT SHIFTED IN MY FILES, by reading (STATED): stamps alone (ai.place, began, ask, way, wayNext;
+   the Sapper's blastAt; onScreenTick; spawnTick; rallyRefreshedAt).
+2. THE SAME IN THE FILES OF OTHERS, by reading with rg, NOT RUN, none mended (each to its owner):
+   THE ELITES' BUILDER, src/sim/enemies/elites/play.ts (its hold, l.2039, shifts until, start, cds, later,
+   refreshAt and its marks):
+   - EliteBag.rallyUntil (l.58; written l.891; read l.940 and l.943) is not shifted while refreshAt is: a
+     frozen elite's late pulse lays every live link again to the elite's own unshifted end (l.943), which
+     also takes back the stand my standStill now gives a frozen linked body; and a pulse that comes after
+     that end is dropped (l.940). The cure of banner.ts (each link's own end) is the like.
+   - Zone.until (l.78, l.897, the planted rally zone) and Site.until (l.75; l.1221, l.1321, l.1465, a
+     site's rest) are not shifted: they read as the ground's, not the body's (l.2078 "whether their bodies
+     think on this tick or are held"), as a land rule's placed effect is (ruled as built, Dec 4, 12:48 PM).
+   THE SAMPLE MAPPER (the land rules' files):
+   - glamour.ts l.450, the copy's own.formedAt (read l.217): the copy's forming is not shifted when its
+     carrier is frozen; the step is (ai.ruleStep; l.597). Whether the forming is the body's clock: its owner's.
+   - shards.ts l.116 to l.135 (a ray's liveAt, endAt): a placed effect of the land, ruled as built.
+     formation.ts Note.at and glamour.ts Note.seen are stamps; Note.left is a count that stands with the
+     step. ruleland.ts: no clock found.
+   THE FIRST LORDS' BUILDER (ridges.ts is its, the land rules' builder's word of 5:21 AM MT): a ridge's
+   liveAt and endAt: a placed effect of the land, ruled as built.
+3. THE DEAD FUSE'S SPARK (O1433; the lead's order of 4:20 AM MT; ENEMIES-behaviours.md l.303). Red 222fb2b5
+   (tests/sim/enemies/sapper.test.ts, 1 of 14: the pop of a direct kill and a link's wait carry no mark),
+   mend 5722ae1f: sapper.ts writes mark { kind 'spark', shape, from } on the pop, a hazard with effect
+   'none' (the contract's rule of the neutral words, types.ts l.859). 1 PICK: the mark's shape is the pop's
+   own disk (l.303 names no size). DOES A RIDE MOVE BY IT: no rule reads the mark (rg of src/sim: the scene
+   alone), so no hit, body, drop or event moves (STATED by reading); the State of a ride in which a Sapper
+   dies before its blast holds one key more from that tick, so such a ride's hash moves. The stored rides
+   are red on this rev by the pack mend already, so the whole run cannot show the spark's share apart.
+   NOT LOOKED AT: the spark as the scene paints it (src/world/marks/paint.ts l.700; a look, the scene's).
+4. O1192: tests/sim/enemies/control-grid.test.ts names its four readings RULED, each with its ruling, and
+   holds no PICK (2ed28790, comments only): the arrival grace in a Freeze (BUILD-57 10 (c), against the
+   pick, built in D GRACE); a root still holding at a tell's end and the crow's band (BUILD-57 10 (c), "The
+   other two picks stand"); a land rule's placed effect (the lead, Dec 4, 12:48 PM MT, as built).
+5. O642: BUILT BEFORE, nothing new: ENEMIES 18 8c76bd0e wrote mark.kind 'none' on a regular's own blows
+   (index.ts l.1209; reads.ts unmarked; tests/sim/enemies/mark-none.test.ts). I found no blow left by rg.
+6. THE PACK, ONE TEST MORE (8be4e2e5; the lead's ruling of 4:54 AM MT, point 3): a stride that would end on
+   another body's very place is not taken, the body keeps the place it had (pack.ts l.174). As built: green
+   at once; shown red with the line made to answer another place, and it reaches the line (a throw there).
+
+MEASURED, the whole run, ALONE (no test, tsc, build or page beside it on this machine; beside it I read
+files with rg and sed, the run's own output among them, ran one `git ls-files`, and wrote this report's
+draft in /tmp), `nice -n 15 npm test` on eaff782c, 5:13:39 to 6:25:24 AM MT
+(4,296 s): 1,235 files: 1,226 passed, 9 failed; 20,469 tests: 20,354 passed, 12 failed, 6 expected fail, 80
+skipped, 17 todo. `npm run build` after it: exit 0 (6:25:48 AM MT). tsc 0 on eaff782c and on fb17ae59. Disk
+free after it: 7.1 GB.
+THE TWELVE REDS, each named, and no other:
+ BY DESIGN, readers of a stored ride (the pack mend moves every real ride; recorded anew at T47's join), 7:
+  tests/sim/director/walls-ride.test.ts 1; tests/sim/integration/stored-rides.test.ts 1;
+  tests/ui/ride-list.test.ts 2; tests/ui/words-made.test.ts 2; and NEW ON THIS MAIN, not in D PACK 1's ten:
+  tests/scenes/level/marks-under-rider.test.ts 1 (the stored ride la1-1-none-seed-3.json, l.141: "expected 0
+  to be greater than 0"; the scene's builder's file).
+ CURED ON ANOTHER BRANCH, 3: tests/sim/boss/elites-t0.test.ts 2 (the boss's builder's mend 2cd8a1a0 in J 56
+  8b1ec86e: 5 of 5 on its union with de68bf27, MEASURED by it, its mail of 5:05 AM MT);
+  tests/sound/count.test.ts l.168, 1 (the Crossing Pair in the count's own list: cured in the sound's
+  06aecf9b, 14 of 14 on its join with de68bf27, MEASURED by it, its mail of 4:55 AM MT).
+ THE WEAPONS' HELPER'S, 1: tests/sim/enemies/sapper-boss-wave.test.ts l.158 (named by the lead for T47).
+ NEW, THE SOUND'S, 1: tests/sound/deaf.test.ts l.215, "no word outside the list is strange": the word
+  `enemyBeat 2 split` (the Splitter's beat 'split', a sender that stood before this rev: I added and moved
+  none, so tests/sound/owed.json is not touched). The file's rides now go beyond a land's first level
+  (the sound's c252d94e, in main with T46) and on this tree one of them reaches a Split; no line of the
+  sound names the beat and tests/sound/deaf.json does not hold it. UNKNOWN: whether the same ride reaches
+  it on main without the pack mend, and which level it is (the file's rides are made at its import; I ran
+  it on no other tree). Mailed to the sound's builder at once.
+ A TIME, not a red: tests/sound/deaf.test.ts was the last file of the run by about 20 minutes on one core
+  (its 64 rides are made at the file's import, under no time limit). UNKNOWN whether the pack mend makes
+  them longer; NOT RUN on main alone.
+MEASURED BEFORE THE MERGE, my quick list alone on 8be4e2e5, 5:00:01 to 5:11:50 AM MT: 180 files, 178 passed,
+2 failed (walls-ride's stored ride; sapper-boss-wave l.158); 4,207 tests, 4,204 passed, 1 skipped.
+PICKS: 175 in 24 files under src/sim/enemies and src/sim/director without the elites' and the land rules'
+files (git grep -c): against D PACK 1 with D THAW 1, the escape clock's PICK and the crow's are gone (ruled)
+and the spark's shape is new.
+NOT DONE: no still of the spark; the cost test of the pack (ruled yes, 4:54 AM MT: a ratio, turn about, five
+rounds, the middle one) and "heavy pushes light" (one later rev): T48. O1421, O706, O1164, O1380's second
+cue, the pipeline's four stand-ins: T48. The elites' rallyUntil and the Glamour copy's forming (point 2)
+are their owners'.
+QUESTIONS: none new.
+
+## Dec 5, 2026, 4:48 AM MT. D PACK 1 (agent/enemies-pack): the pack mend, R89's door, R130's fill; ten named reds; the crowd pair
+
+MANIFEST NOT MOVED. Cut from D NEXT 1 bbe89568c8f9327d0867c2f8de70b8fc036b038d; holds main
+739c642a341e7e1b8c9d7a00e1d868af4a47ebbf (T45) by the merge c5afdc0609d72a46742d0da0dd8459a9ace5af99. The tree
+of the whole run is bf631cd7572f168b1491763d1502629b996d3210; over it this report alone. It does NOT hold
+D THAW 1 (agent/enemies-thaw f2e9b361, the Plunderer's burst in a Freeze, handed in for T46 at 4:47 AM MT).
+
+1. THE PACK MEND (the lead's ruling for T47; BALANCE-feel.md l.248, enemy_sep_factor 0.90 of the two radii;
+   ENEMIES-behaviours.md l.24). Red first 72643053 (tests/sim/enemies/pack.test.ts, 4 of 5 red; the fifth,
+   that the slip never ends in a prop, was green before the mend and says so), the mend 59fec0a2: new
+   src/sim/enemies/pack.ts and its call in index.ts. A pursuing body's stride stops at the crowd's distance
+   from the body ahead; a follower beside the line slips round on its own side; one with no room stops and
+   does not move the body ahead. The rule sets no number of its own (enemy_sep_factor and the bodies' radii).
+   2 PICKs in pack.ts.
+   MY TESTS MOVED WITH IT, and why: pack.test.ts (the slip's expect, to the side the follower is on),
+   wayout.test.ts and flock-place.test.ts (places that stood closer than the crowd's distance are laid at
+   it), sapper-boss-ride.test.ts (12d0a3ee: the rides moved, so the case is sought on the bed's seeds in
+   turn, not on one ride's luck; an ended ride breaks the seeking).
+2. R89'S DOOR. Red first b4e5ee8b (tests/sim/enemies/land-rule-door.test.ts, 6 of 6), the door 92dc06a3: the
+   enemies' module answers landRuleAim, landRuleStart, landRuleCarry, landRuleEnded over the list of the
+   land's rules, with no cast; the words are the contract's own. The boss's builder starts R89's asking on
+   this sha.
+3. R130'S FILL (the contract's Enemy.rallyRefreshedAt, on main with T45). Red first f52079be
+   (tests/sim/enemies/rally-refresh-tick.test.ts, 4 of 5), the fill a048e7fa: banner.ts writes the tick of the
+   Marching Rally's refresh on every live link; index.ts unlink takes it away with rallyUntil. PICK: a link
+   laid anew carries none until its first refresh. The elites' line of the same field is in ELITES 32
+   abca9f98 (not mine).
+4. "HEAVY WEIGHT PUSHES LIGHT WEIGHT" (ENEMIES-behaviours.md l.26) IS NOT IN THIS REV. Built (910def51 red,
+   1648b7e0) and taken out again (bf631cd7). Why, MEASURED in whole run 1 (a048e7fa, 2:34:18 to 3:24:32 AM
+   MT, alone: 7 files and 11 tests failed, 19,682 passed): tests/sim/rider/ridge-ride.test.ts red 2 of 2 at
+   l.234: the Sandstone Golem (radius 0.34), turned by no lighter body, walks onto the standing knight's very
+   place, and the way-out's rule finds no way out at the ridge's end. With the clause off the file is green on
+   both seeds. The separation still halves an overlap as before. In kind this is as on main: a Scorpion at
+   0.03 L of the knight's point; the weapons' helper's Burrower finding (its made_7b: my rule stands).
+5. WHOLE RUN 2, THE HAND-IN'S MEASURE, on bf631cd7, ALONE (nothing beside it): 3:31:58 to 4:25:03 AM MT,
+   exit 1. 1,203 files: 1,196 passed, 7 failed. 19,794 tests: 19,682 passed, 10 failed, 6 expected fail, 81
+   skipped, 15 todo; 3,177 s. npm run build after it: exit 0. tsc 0. Disk: 7.5 GB free.
+   THE TEN REDS, and no other:
+   - the stored rides, by design (the riders' builder makes them anew on T47's join):
+     tests/sim/director/walls-ride.test.ts (mine, 1), tests/sim/integration/stored-rides.test.ts (1),
+     tests/ui/words-made.test.ts (2), tests/ui/ride-list.test.ts (2, "expected 12749 to be 42154": the
+     stored ride is not played whole).
+   - tests/sim/boss/elites-t0.test.ts (2): the bed's `stood`; mended by the boss's builder on agent/boss-39
+     2cd8a1a0. NOT MEASURED on the union.
+   - tests/sound/count.test.ts l.168 (1): the elite-form Gargoyle Hound's "Crossing Pair"
+     (ENEMIES-behaviours.md l.139, l.141): known, waits on the sound's builder's one line for T47 (the lead's
+     word of 3:30 AM: named, not cured by me).
+   - tests/sim/enemies/sapper-boss-wave.test.ts l.158 (1, the weapons' helper's): "no ride of the seeds 8, 3,
+     10, 12, 0, 1, 2, 4, 5, 6, 7, 9, 11, 13, 14, 15 brought a Sapper's blast onto the boss's body: the rides
+     moved; pick seeds anew" (248 s). Mailed to its owner with this sha. It was green in whole run 1 (with
+     the clause in).
+   THROWN AWAY: a look-run of 1:26:40 to 2:10:35 AM MT that I worked beside.
+6. WHAT THE MEND DOES, ALL STATED (my own probes, scratch tests not committed; held by no test but the
+   rule's five cases of pack.test.ts):
+   - the pack's shape, LA1.1, the knight circling, both bed seeds, seconds 40 to 60: BEFORE 26 to 41 pursuing
+     pairs closer than 0.90 of their radii at every tick, the least 0.6273 to 0.7268; AFTER 0 pairs closer,
+     the least 0.9000.
+   - a step's cost, the unit bed of LA1 Swarmers, 1,200 timed steps, niced, mean ms a step at 220 / 300 / 450
+     bodies: standing BEFORE 1.504 / 2.479 / 4.490, AFTER 2.715 / 4.113 / 7.038; circling BEFORE 1.582 /
+     2.503 / 4.493, AFTER 2.821 / 4.165 / 6.916. The 95th of a hundred at 450: 5.2 before, 9.0 and 7.8
+     after. A step at 60 a second is 16.7 ms.
+   - bodies alive on the bed's every-tick rider kept alive (a square view; NOT the riders' judged policy),
+     seeds 20261202 / 20261203: minute 5 BEFORE 130 / 154, AFTER 107 / 66; minute 9 BEFORE 1 / 51, AFTER
+     92 / 80; kills by minute 9 BEFORE 166 / 203, AFTER 880 / 625; the run's level at minute 9 BEFORE 2 / 3,
+     AFTER 7 / 5.
+   - the riders' table before the mend (bots/gate/LA1.1-before-the-pack-mend.md): level 1 loses 7.9% of
+     health a minute against 25 to 40. A looser pack may hurt less still: a risk, not measured; the riders'
+     60 rides after the mend are theirs.
+7. THE CROWD PAIR THE LEAD ASKED FOR (3:33 AM MT): four stills by the project's own tools/view.mjs
+   (npm run view), not by a draw of mine; rides recorded by a scratch test on the merged tree, the bed's
+   every-tick rider kept alive, seed 20261202, LA1.1, the view by viewOf of the window (wide 24.00 x 13.50 L
+   on the cap row computer; upright phone 12.23 x 26.50 L on the cap row phone). BEFORE is main's
+   src/sim/enemies on the same tree, AFTER this rev. Not committed (each over 3 MB); sent with the mail.
+   - upright phone, step 15000 (second 250): BEFORE 129 in view (152 alive), AFTER 105 in view (113 alive).
+   - wide, step 14700 (second 245): BEFORE 90 in view (123 alive), AFTER 77 in view (111 alive). No step of
+     the wide ride held 100 in view on both sides; this is the fullest step the two share.
+   WHAT I SEE, PLAINLY: on the upright phone the crowd STILL READS AS ONE CLUMP after the mend: a dense
+   block of hounds whose pictures lie over one another, somewhat smaller and with a looser tail than
+   before. On the wide window the after reads looser: strings and knots with ground between them, where
+   the before is one block. WHY THE CLUMP STAYS (STATED, by the eye and the data's radii, not measured): a
+   hound's picture is drawn far wider than its body's circle (radius 0.24 L), and the crowd's distance is
+   0.90 of the two radii, 0.43 L between two hounds' middles; the rule holds that distance and the pictures
+   still overlap. More room than that is a number of the plan (enemy_sep_factor or the radii), not of this
+   rule.
+8. PICKS: 175 in 24 files of mine at bf631cd7 (pack.ts 2, index.ts 1 more for the link laid anew).
+9. NOT DONE: the Dead Fuse's 'spark' (O1433); O642 (mark.kind none); O1192 (my tests' names, ruled not
+   PICK); O1421 (the one word of a level's bodies); O1380 (the Backlog Brood's second cue) and the
+   pipeline's four stand-ins (landrule.ts, summoner.ts rosterRaise, splitter.ts rosterChild); O706; O1164;
+   O1035; ENEMIES 29; O878; the comment of index.ts followUp that the rider's d893ce82f makes stale (it is
+   not on main). Q1 is ruled; its two lines went to the sample mapper.
+   NOT RUN: the union with the boss's, the elites' and the sound's shas; the riders' 60 rides after the
+   mend; the gate's frame measure; this rev with D THAW 1 merged.
+10. QUESTIONS, each with my pick:
+   (a) l.26, heavy pushes light: one later rev for the walk and the separation together, the rider's builder
+       told first, since a Heavy then reaches a standing knight and the way-out answers none.
+   (b) A body may stand on the knight's very place (as on main): as built; the lead's to rule.
+   (c) Followers exactly behind a standing body, or two bodies head-on along one prop's edge, stand until
+       the goal moves (STATED): as built.
+   (d) THE ONE TEST THAT WOULD HOLD THE STEP'S COST, named, not built: tests/sim/enemies/pack-cost.test.ts,
+       a named limit of its own: the unit bed of 450 LA1 Swarmers pressed on a standing knight, 1,200
+       steps timed twice in the one test, with the pack's rule and with it skipped; it asks that the mean
+       step with the rule is at most TWICE the mean step without it (measured today 1.57 and 1.54 times).
+       My pick is the line against the same machine's own step, not a count of milliseconds: a
+       millisecond line (half a step at 60 a second, 8.3 ms, against 7.0 measured niced here) would turn
+       red on a slow machine for no fault of the rule. Twice is a number of the test's, a PICK.
+## Dec 5, 2026, 4:47 AM MT. D THAW 1 (agent/enemies-thaw): the Plunderer's burst and rest stand in a Freeze (LR80), the red of T46's join
+
+MANIFEST NOT MOVED. Cut from D NEXT 1 bbe89568c8f9327d0867c2f8de70b8fc036b038d (the rev of mine that is in
+the join 7e959ab6802eceb2bc1645ef1c90c078322a1de7); two commits and this report; no merge in it. The lead's
+order of 4:30 AM MT, changed in one point at 4:44 AM MT (cell 2 is the cell's fault, not the rule's).
+
+1. THE FAULT. BALANCE-build.md l.94 (LR80): "When a regular or an elite freezes, its body and all its clocks
+   stop ... At the thaw the body, clocks and marks resume from the same point." The Plunderer's burst and the
+   rest after it (ENEMIES-behaviours.md l.488) are two steps of the level's clock in his bag (burstUntil,
+   restUntil); the hand's hold shifted neither. With DV55's two settings (in the join, not on main) burstOf
+   is no longer null, so a Looter frozen inside a burst thawed at a Run where his twin still Sprinted.
+2. RED FIRST, 0eaa2a1e6ae19fb43b74482929d71628d5743c26: tests/sim/enemies/plunderer.test.ts, two cases (frozen
+   inside the burst, frozen inside the rest), each with a named limit (RIDE_LIMIT_MS). A twin and a frozen
+   body on the hands' bed, the rider trailing each; the freeze is status_freeze_s; from the thaw the frozen
+   body's place is the twin's, step for step, through what is left of the stage, the rest and the next burst
+   (burst + rest + burst steps, 252 on the join's data: more than the 60 ordered); the next burst begins on
+   the same step of both rides; each clock stands later by the held steps. The body has kicked in this life
+   (a stand-in of the test), so the ride is its flight alone. MEASURED red 2 of 2 on bbe89568's tree (the
+   data names no burst there: the stand-in lengths are the card's recovery and its tougher rest) and red
+   2 of 2 on the join with the cure taken out ("expected 210 to be 255", "expected 168 to be 213").
+3. THE CURE, 029efd63ed4050bf0a20816a2dff2019ddbd683b: src/sim/enemies/plunderer.ts, hold: each of the two
+   clocks that is still under way on a held tick is moved a tick; one that is over is not moved, so a freeze
+   gives no step of a Sprint and takes none of a rest. No other file of src.
+4. MEASURED (the scratch merge of this branch into 7e959ab6, clean, not pushed; tsc 0 there and on the branch):
+   - tests/sim/enemies/plunderer.test.ts: 16 passed, 0 failed (on the branch's own tree too).
+   - tests/sim/weapons/made_7e_grid.test.ts with it, alone, 4:37:26 to 4:40:34 AM MT: 624 tests, 623 passed,
+     1 failed. The grid's two lines:
+     GREEN "LA1 Plunderer (Camp Looter): Freeze by frost_horn in the state 'walking' (step 28, the body put
+     1/16 of the view before the rider)".
+     RED, as it stands: "LA1 Plunderer (Camp Looter): Freeze by frostfire_maelstrom in the state 'walking'
+     (step 170, the rider riding at it): after the thaw it does not resume from the same point: 1 steps on
+     it is 0.0733 L off the twin". The cell's fault (the lead, 4:44 AM; the weapons' helper mends its file).
+     My probe of that cell (STATED, a scratch copy of the grid that prints, not committed): the twin stands
+     at 12.1441 with the rider riding up behind it; in the frozen ride the rider passes the body in the
+     Freeze, and at the thaw it Sprints back the other way, its burst still under way (burstUntil 209 at
+     the Freeze, 253 at the thaw: moved by the 44 held steps). The clocks are where they stopped; the
+     field is not.
+   - my own files that freeze a Plunderer or ride one, on the same merge, 4:45:48 to 4:46:12 AM MT, alone:
+     tests/sim/enemies/control-grid.test.ts (the enemies' grid, the real loop), grace-freeze.test.ts,
+     gate.test.ts, plunderer-wayout.test.ts (the weapons' helper's), plunderer.test.ts,
+     tests/engine-math.test.ts, tests/no-clock.test.ts: 7 files, 1,273 passed, 0 failed.
+   NOT RUN: a whole run (the lead cuts the round on this sha and runs it); npm run build.
+5. (a) "THE ESCAPE'S CLOCK IS THE LEVEL'S AND RUNS ON" (gold_runner_escape_s under a Freeze): A PICK OF MINE,
+   NOT RULED, and until this rev not marked: the line is of the hand's first commit (b10854294, wave 0) and
+   no ruling names it. ENEMIES-behaviours.md l.488 ("Start `gold_runner_escape_s` on first visible entry ...
+   Do not escape before that clock expires") says nothing of a freeze. Now marked PICK in hold's comment, not
+   moved. MY PICK for the ruling: by LR80's letter it stands with the body (seenAt moved a tick on each held
+   tick while it is set): one line and one test; a frozen Looter is then on the field the freeze's length
+   longer, which is the player's gain.
+   (b) EVERY OTHER CLOCK OF A BODY OF MINE THAT IS A STEP OF THE LEVEL'S CLOCK KEPT IN A BAG AND NOT SHIFTED
+   BY A FREEZE (STATED: one grep of my files for a field set from the tick, each read against the hand's
+   hold and the module's standStill; held by no test):
+   - plunderer.ts seenAt: the escape's clock, above.
+   - banner.ts linkUntil and refreshAt (the Banner's own), the linked body's rally.until and index.ts
+     ai.rallyUntil: the Rally's link and the elite's refresh run on whether the Banner or the linked body
+     is frozen (hold's comment: "A link runs by the clock of the field, held or not"; not marked PICK).
+   - splitter.ts bornAt: a Split child's childGrace_s (no touch) and rise_s run on while the child is
+     frozen (hold's comment: "a child's grace runs on"; not marked PICK). The Summoner's child differs:
+     its grace stands (index.ts holdSummon).
+   - crow.ts: the flock's band (the hazard's liveAt, endAt, own.launch): marked PICK, the band is the
+     flock's and goes on; the bird's own recovery stands.
+   - index.ts ai.far: the tick a body was first found far behind (the delay before it is brought near)
+     runs on.
+   SHIFTED, for the list's other side: ai.until, ai.cds, the hazard of ai.hz, the arrival grace
+   (graceHeld), a Summoner's child's grace, a land rule's step (index.ts standStill); the Burrower's dig
+   and travel; the Flier's touchdown; the crow's recovery; the Sapper's outer zone; the Skirmisher's and
+   the Summoner's other marks; now the Plunderer's burst and rest.
+   STAMPS THAT COUNT NOTHING DOWN and are not of the list: ai.place, ai.began, ai.ask, ai.way (the budget's
+   and the way-out's), the Sapper's blastAt (a same-tick mark), onScreenTick, spawnTick.
+   NOT READ: src/sim/enemies/elites/ and the land rules' files (not mine).
+6. PICKS: 172 in 23 files of mine at this sha (one more: the escape's clock, plunderer.ts hold).
+
+## Dec 5, 2026, 12:31 AM MT. D NEXT 1 (agent/enemies-next): the Plunderer's burst tests (O1331), the Burrower out of the separation, the O1298 measure pinned, postOf from the contract (O649); O224, O1302 and O1303 read
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). Cut from D SLOT 1
+cc260154227df2dd8ccbd9689ab4a6d9b5e08f95; holds main f66c178ee9f7fc7c641195aee51167059aedc21a (T44 landed) by
+the merge f3b4a53f37ebc10468579925c8282dc85e8367cf, which is the tree of the whole run. Six commits of mine
+under the merge:
+
+1. THE PLUNDERER'S BURST, THE TESTS FIRST (the lead's order of 10:49 PM MT; ENEMIES-behaviours.md l.488,
+   l.492). 6419f0a0ac48768d39e6a1f3835664fe455b0be3 and a9b3dfee91fa04e1e8b57f186bcb36fa4faba4e2.
+   - THE READING: the burst does NOT break the kick against the plan. With the three names in the data a
+     fresh body with the rider inside the kick's 0.70 L stands inside the burst's 1.20 L, so it bursts on
+     its first tick (l.488, "Once within 1.20 L of the rider, can Sprint for `plunderer_burst_s`") and a
+     body whose "movement is ... already in a Sprint burst" kicks at no one (l.492). The kick then comes in
+     the rest (2.80 s of Run; the kick's tell, strike and recovery are 1.24 s), and the body bursts again
+     when the rest is over. Every red test was red because its bed laid a FRESH body at half the kick's
+     range. So the tests turn, and no rule of the game moves.
+   - WHAT TURNED: tests/sim/enemies/handbed.ts has `spendBurst(bed, e)`: the two clocks of the body's bag
+     as the hand leaves them at a burst's end, the rest the data's own; it writes nothing where the data
+     names no burst, so each test stands with the burst in the data and without it. The kick's beds of
+     plunderer.test.ts, m9, mark-none, rally-class and wayout lay it before the kick. plunderer-wayout.test.ts
+     is the weapons helper's: its yes by mail of 11:28 PM MT ("lay the two lines ... in your rev ... so one
+     sha holds all 15"); two lines of setup, no expect moved. plunderer.ts: `playOf` and `Play` exported for
+     the bed, the header says both readings; no other line of src.
+   - ONE NEW TEST (plunderer.test.ts): where the data names a burst the fresh body sprints its whole burst
+     with no warning, warns on the first tick of its Run, only runs to the rest's end however near the rider
+     is, and sprints again on the tick the rest is over; where the data names none it warns at once.
+   - MEASURED, the burst OFF (today's data): in the whole run below. MEASURED, the burst ON, on a scratch
+     merge of the pipeline's side branch origin/agent/data-views-plunderer
+     fc818e8b20b0373a3733edf6ba21ab6fc26536d9 (settings 0.7 and 2.8 read back; never pushed, deleted): on
+     6419f0a0 the quick list 169 of 170 files, 3,714 passed, 4 failed (the four of plunderer-wayout, not yet
+     turned), 1 skipped, END 11:35:24 PM MT; on a9b3dfee the seven files that name the kick (the six and
+     hands.test.ts): 117 of 117. The 16 reds before the turn, on a stand-in of the three names: the 15 the
+     pipeline named (m9 1, mark-none 1, plunderer 6, plunderer-wayout 4, rally-class 1, wayout 2) and one of
+     hands.test.ts that was my stand-in's own lack (the card's row), green on the true branch.
+   - NOT MEASURED: the whole run with the burst ON (the pipeline builder's, over this sha, as it wrote).
+     The director's and the real loop's tests of the gold runner were green with the burst ON in the quick
+     list above; what the burst does to a real chase of a gold runner (how often the kick still comes) is
+     UNKNOWN.
+2. THE BURROWER UNDER THE SOIL IS OUT OF THE SEPARATION, BOTH WAYS (the weapons helper's finding of 10:26 PM
+   MT and its pick, taken). b3eb5e308826586e455b412be7690372beb1b1bc (tests/sim/enemies/burrower-crowd.test.ts,
+   three tests, 2 of 3 red) and 60843b5003f5dab6b3edd57534fe48758f04e234 (the mend, src/sim/enemies/index.ts,
+   `separate`): a body under the soil is neither pushed by the bodies above it nor pushes them, and the
+   crowd's hold (`ai.wait`) is not laid on it. One PICK (ENEMIES-behaviours.md l.462, "Underground, body has
+   no contact and ordinary hits miss", names no crowd). The helper's second finding (a root laid in step 7 of
+   tick N stops the stride from tick N+2) is not acted on: no ask.
+3. THE O1298 MEASURE, PINNED. 28b6fc8f5d00913728961a47820c4e1c09b7118c, tests/sim/enemies/birth-walls.test.ts
+   (one test added to the file; red when the ring's clause of legalBirth is taken out, MEASURED). The question: does a brood's
+   circle laid before a ring locks bear a child past the ring's wall. MEASURED: 14 Splitters (regular and
+   elite, LA2 to LA8), 1,120 made deaths; 2,560 first circles, 1,536 of them past or across the wall's line
+   when the ring locked; 448 second circles (laid with the ring locked), 0 past; 1,472 children born, 0 past
+   or across the wall; 1,536 circles bore no child; the nearest child 0.0953 L inside the wall. COUNT: 0.
+   What follows (my pick): nothing to build. A circle cut off by a wall that locks later shows its harmless
+   cue and bears no child (told is not born for that circle); STATED: the warning's clearing spends such
+   circles before a fight anyway.
+4. O649. 65f97793be4c29c762e068450d50e0edfe39265c, src/sim/enemies/post.ts: `postOf` returns the contract's
+   `e.post`, and `Post` is the contract's `EnemyPost`. post.test.ts 15 of 15.
+5. READ, NOT BUILT (three one-line answers).
+   - O224, "Cinder Fall never at a called guard's death": ALREADY BUILT since ENEMIES 11 (0b509643):
+     `carries` (src/sim/enemies/landrule.ts l.193 to l.196) answers no for every form but 'regular' and
+     'elite', the boss's frame spawns its guards with form 'helper' (src/sim/boss/index.ts l.2422, read), and
+     tests/sim/enemies/cinder-fall.test.ts l.130 ("no pulse for a helper ...") is green in the whole run
+     below. So the todo at tests/sim/boss/warlord-la6.test.ts l.524 is free for its owner now.
+   - O1302, the Horse-Thief's hounds of land 7: the Flanker's card asks the start of the land's rule for
+     every body (src/sim/enemies/index.ts, rulesStart), and the rule's own start (glamour.ts,
+     carriesGlamour: the sample mapper's file) answers no for form 'helper'. So the hounds get NO copy: NOT
+     BUILT against the boss card LA7-gloaming-glade.md l.199 and ENEMIES-behaviours.md l.601 (glamour.ts
+     itself says NOT HERE at l.56).
+   - O1303, the carrier in a fight: the Queen's pair is no carrier by ENEMIES-lords.md l.558 ("G4 calls the
+     base Cut-in only, with no regular land rule"), built so. The one line to build for O1302 would stand in
+     glamour.ts (the sample mapper's), telling the Runner's hounds from the Queen's pair.
+6. MEASURED, THE QUICK LIST (tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets,
+   sound pairing and owed), the burst OFF, on 65f97793 (before the two commits of 1 and before the merge),
+   END 11:21:45 PM MT: 170 files passed, 3,717 tests passed, 1 skipped, 415 s. With the burst OFF after the
+   turn: the six files of the kick on the tree of 6419f0a0, 113 of 113; plunderer-wayout on a9b3dfee, 5 of 5. `npx tsc --noEmit` 0 on a9b3dfee
+   and on the merge f3b4a53f.
+7. MEASURED, THE WHOLE RUN, ALONE on the merge f3b4a53f (nothing beside it on the machine: I read mails and
+   source and polled the wait), niced: `npm test` 11:52:28 PM to
+   12:30:44 AM MT, 2,288 s, EXIT 0: 1,154 files, 1,154 passed, 0 failed; 18,488 tests: 18,390 passed, 0
+   failed, 6 expected fail, 78 skipped, 14 todo. `npm run build` after it, alone: EXIT 0.
+   A whole run on a9b3dfee (before main moved) was begun 11:36:16 PM and STOPPED by me at 11:52:01 PM MT when
+   T44 landed: thrown away, no count of it is used.
+8. DISK: 7.9 GB free of 25 GB at 12:31 AM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 171 in 23 files of mine on the merge (173 on D SLOT 1, one added here, and three of banner.ts fewer
+by main: the weapons helper's 1de44d0c, landed with T44, cites them as the manager's ruling); the one added: src/sim/enemies/index.ts, `separate` (ENEMIES-behaviours.md l.462): a
+Burrower under the soil is out of the separation both ways. To undo: its filter.
+
+CLOCK WARTS of the last hand-in, said: the heading of D SLOT 1 reads 11:04 PM (the clock read 11:03:31 PM);
+my two mails said 11:08 and 11:09 PM (the clock read 11:07:32 and 11:07:55 PM).
+
+NOT DONE: the pack mend and R130's fill (for the round after T45, ruled 11:12 PM MT; the pack's measure
+before the mend is in my mail of 11:08 PM: LA1.1, both bed seeds, the 8 s circle: 26 to 41 pursuing pairs
+under the 0.90 at every sampled tick, least 0.7268 and 0.6273 of the radii's sum); R89's door (O1332, the four calls of the
+contract's seam in the module's object: see QUESTIONS); O706 (no order); the O1035 count; ENEMIES 29 and O878 (not begun).
+
+QUESTIONS, each with my pick:
+- O1302: who builds the hounds' copy. My pick: the sample mapper, one line in its glamour.ts; I build
+  nothing in its file.
+- O1332 (R89's door: EnemiesModule.landRuleAim, landRuleStart, landRuleCarry, landRuleEnded in
+  src/sim/enemies/index.ts): the sample mapper's mail of 11:59 PM MT names the four lines its rules need
+  (agent/land-rules-giants 16548ad2) and says the door is mine. No module answers them on main (MEASURED by
+  git grep). My pick: I build the door red first in my next rev, for the round after T45, so that it lands
+  in one round with the boss's asking (the sample mapper's pick too); say so if it is wanted sooner.
+
+## Dec 4, 2026, 11:04 PM MT. D SLOT 1 (agent/enemies-slot): the event-only flock's role place (O1100 question 2, ruled 8:57 PM MT)
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T45. Cut from D MARCH 1
+67fe795fdbd88611637ddc6247bea4e176d76f26. Two commits of code: 75bf6749190637739806e03b908d0e3551c91104 (the
+tests, red) and aaf04cf4e2c1765e46c0938bab04bd517ffb71ab (the mend). Four files: src/sim/director/index.ts,
+src/sim/director/plan-of-level.ts, tests/sim/director/flock-place.test.ts (new), tests/sim/director/
+role-caps.test.ts (its todo is now the test).
+
+1. WHAT IS BUILT (ENEMIES-behaviours.md l.645, l.647, l.649, as ruled). While a Crow Sweep's flock is active
+   (a living body of form 'event' and the role 'Swarmer (event)') in a minute whose sending slots already
+   fill the block's count (data's roleCaps(): the ordinary count, the capstone count on the capstone levels),
+   one slot of the minute is zero and the shares are made anew over the others, no later slot sliding into
+   an earlier weight: the row's optional slot, else its last slot that names no lesson, never the first
+   unless it is the only one. The event does not wait for a block with room. Bodies of that slot already on
+   the field are not touched. The slot returns on the step the last body of the flock is off the field.
+   Where: liveNow (index.ts) reads `flock`; liveShares and flockSlot (plan-of-level.ts) give the slot;
+   MinutePlan.roleCap and blockRoles(level) carry the count. No number typed: every count is the data's.
+2. TESTS, red first. On 75bf6749 (tests alone): 8 of 18 failed in the two files (and tsc not 0 on that
+   commit, said in its message: the tests name fields the mend adds). On aaf04cf4: 18 of 18. One clause, one
+   test: the full block gives its optional slot; a block with room gives none; the shares are made anew
+   without a slide; the slot returns; living bodies keep their scripts; the "else" branch and "never the
+   first" on made-up rows (no minute of the game reaches either); the count of the capstone levels.
+3. MEASURED, THE QUICK LIST on the committed tree (tests/sim/enemies, tests/sim/director, engine-math,
+   no-clock, land-rule-targets, sound pairing and owed), END 10:14:05 PM MT: 169 files passed, 3,713 tests
+   passed, 1 skipped, 402 s. `npx tsc --noEmit` 0.
+4. MEASURED, THE WHOLE RUN, ALONE on aaf04cf4 (nothing beside it on the machine: I read mails and polled the
+   wait), niced: `npm test` 10:15:20 PM to 10:52:57 PM MT, 2,257 s: 1,127 files, 1,127 passed, 0 failed;
+   17,780 tests: 17,682 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo (one fewer than D MARCH 1:
+   the todo of role-caps). `npm run build` after it, alone: EXIT 0.
+5. THE MINUTES THAT GIVE A SLOT, MEASURED by a scratch reading of every row of the game (not committed): ten.
+   LA1 levels 5, 6 and 7, each in minute 4 (the Sapper's optional slot), minute 6 (the Pack Flanker's) and
+   minute 8 (the Skirmisher's); LA1 level 10 in minute 14 (the War Banner's). In every one the slot given is
+   the row's optional slot. LA1.10 minute 8, slot two, is the row's own scripted-event clause and is as it
+   was.
+6. WHICH RIDES MOVE.
+   - The nine STORED rides (replays/ 3, judged/ 6): NONE moves. MEASURED in the whole run of 4: all nine
+     replay equal at every checkpoint and at the end. All nine are LA1.1, which has no such minute.
+   - Rides of LA1.5, 1.6, 1.7 and 1.10 move ONLY where a flock is alive in one of the ten minutes of 5.
+     MEASURED, real loop, seed 20261202, 72,000 steps or to the end, the bare tree (67fe795f's two director
+     files) against mine, end hashes:
+       LA1.3 steer up and steer 0: equal (3e335286715eca4a; no flock).
+       LA1.5 steer up: equal (549dc4a1fcefde51). LA1.5 steer 0: flock in minute 2 only (c514b027ad10e296
+         on mine; the bare ride of this one was not made: UNKNOWN, STATED equal by the minute).
+       LA1.6 steer up: MOVES (bare 177536067c6837ef, mine 873408b90bd69d98; flock steps in minutes 2, 3, 5
+         and 6: 311, 310, 187, 164 on both).
+       LA1.6 steer 0: MOVES (bare 25fbdc4810da3bd4, mine 41c2357333a1c3a5; minutes 2, 3, 5, 6).
+       LA1.7 steer up: equal (20e4b596c5a7b3c8; flock in minute 2 only).
+       LA1.7 steer 0: MOVES (bare 01f897e5406e967a, clear at tick 49723, 4,304 kills; mine
+         36cb1103c0088e5f, clear at tick 49675, 4,581 kills; flock in minutes 2, 3, 5, 6 and 8).
+     LA1.10 was not ridden: STATED by 5 that a ride of it with a flock alive in minute 14 moves.
+     So a stored ride of LA1.6, of LA1.7 (where the flock lives into minute 6 or 8) or of LA1.10 made
+     before this rev is made anew at the join; one of LA1.5 only if a flock of it lives in minute 4, 6 or 8.
+7. DISK: 8.1 GB free of 25 GB at 11:02 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 173 in 23 files of mine; five added, all of this rule, each with its line and its undo:
+- src/sim/director/index.ts, liveNow (l.649, "while active"): from the step the flock's bodies form outside
+  an edge to the step the last of them is off the field.
+- src/sim/director/plan-of-level.ts, liveShares (four): "fill the count" counts the slots that send on this
+  tick, after the other clauses; of two optional slots, the last that sends; a "lesson slot" is one the row
+  writes with a lesson's name; when the first slot is all that is left, none is given and the block is one
+  over its count for the flock's time (no minute of the game comes to it).
+
+O1171 (enemyHit copies the request's source): NOTHING TO BUILD. It is built and on main: commit 7fe8bd3e
+("enemies.damage copies the request's source to the event enemyHit, on a body and on a part (contract 3,
+H13)"), test tests/sim/enemies/hit-source.test.ts; MEASURED by ancestry on origin/main aad6367d and green in
+the whole run of 4.
+
+NOT DONE, in order: the O224 line (Cinder Fall never at a called guard's death; the line is in my
+landrule.ts); the O1298 measure (a brood's circle laid before a ring locks); O1331, the Plunderer's burst
+(my tests first, then the pipeline's rows, one cut); the weapons helper's finding of 10:26 PM MT (a Burrower
+under the soil in the separation); the one line of O1302 and O1303; O649 (postOf from the contract's field).
+Also as below: the beat (ruled out), the second exact cut (not now), O706 (no order), R89 and O1332 (the
+lead's), O1035's count, ENEMIES 29, O878.
+
+## Dec 4, 2026, 10:02 PM MT. D MARCH 1, THE HAND-IN (agent/enemies-march): R126 on the landed main, by merges; the second whole run alone, all green
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine; the merges bring the trial's and main's).
+For T44. What is built, its tests and the measures behind it stand as in the section below; this section
+names what came after 9:22 PM MT. (The heading below read 9:23 PM MT; the clock I had read was 9:22:45 PM.)
+
+1. THE TRIAL'S HEAD MOVED during the first whole run to the join e19d8229b12ffb97d7d5cd726feb5cdfbeaec1f9 (the
+   stored rides made anew on it). Merged as a1aaff6e6ea02f1f7635cbd9970a0fced7a60e74. T43 landed at 9:28 PM
+   MT as main e72159e3 (the tree of e19d8229); main then moved to aad6367d97d430eb96b43568613295a3f8cc0951
+   (the lead's update 27: kit/CLOCK.json, kit/PROGRESS.md, kit/REQUESTS.md and five files of work/lead/; no
+   path of src/ or tests/). Merged as dabb0e3ed70b1600ba5576e856cb1a7b2ac1d7f4, whose message names e72159e3:
+   it holds e72159e3 and aad6367d both. Not amended (never rewritten); said here instead.
+2. MEASURED on a1aaff6e, THE SECOND WHOLE RUN, ALONE (nothing beside it on the machine: I read mails and
+   polled the wait), niced: `npm test` 9:23:49 PM to 10:00:48 PM MT, 2,219 s of vitest: 1,126 files, 1,126
+   passed, 0 failed; 17,769 tests: 17,670 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo. `npm run
+   build` after it, alone: EXIT 0. The three red files of the first run (the cut's expected red) are green on
+   the join.
+3. MEASURED on dabb0e3e (the handed tree; over a1aaff6e it differs by the eight files of 1 alone): `npx tsc
+   --noEmit` 0; tests/tools (the tests that read the kit's files), 10:01:41 PM MT: 17 files, 358 passed, 1
+   skipped, 14 s. The whole run was NOT run again on dabb0e3e: STATED, not measured, that three files of the
+   kit and five of work/lead/ move no other test.
+4. THE STORED RIDES (the lead's (iii)), MEASURED in the whole run of 2: the nine stored rides of the trial
+   (replays/ 3, judged/ 6, made anew on the join) replay equal on my sha at every checkpoint and at the end
+   (tests/capture/judged-ride.test.ts and the stored-rides tests green; none red, none skipped for its data
+   set). All nine are LA1.1, an Open Field, where the cut never acts; the four walled rides of the section
+   below (bare against mine, equal end hashes) are the measure where it does.
+5. DISK: 8.1 GB free of 25 GB at 10:01 PM MT (df). No clone or tree made for this rev beyond /tmp/wtm.
+
+PICKS: 168 in 23 files of mine; none added or taken by this rev.
+
+NOT DONE, in the lead's order of 8:57 PM and 9:30 PM MT: O1100 question 2 (the event's slot, a rev of its
+own, next); O1171 (enemyHit copies the request's source); the O1191 measure (a brood's circle laid before a
+ring locks); the O224 line (Cinder Fall never at a called guard's death). Also as below: the beat (ruled
+out), the second exact cut (not now), R89, O1035's count, ENEMIES 29, O878.
+
+## Dec 4, 2026, 9:22 PM MT. D MARCH 1 (agent/enemies-march): R126, the exact cut of the march; the beat not built
+
+MANIFEST NOT MOVED (no path of src/data/ is in a commit of mine). For T44. Code tip
+93449ca8d6884964825d0e8eca8cdb16318e3007; this report is the one commit over it. The branch was cut from
+origin/trial/t43 af162fd8 and holds the trial's head 2e2aa8ecd5be0c9187137b35f86f0a2883ee8afd by a merge
+(93449ca8: an addendum of the kit alone came with it, no path of mine). Commits: d0e6deb0 (the tests, red),
+bd88922c (the mend, and test (a) moved, see 3), 93449ca8 (the merge).
+
+THE RULING (the lead, 7:56 PM MT, on my measures of 7:55 PM MT): "R126 is the exact cut of the march; the beat
+and its row ev_no_place_retry_s are not built and not asked of the data."
+
+1. WHAT IS BUILT (src/sim/director/index.ts, freeOutward and the new pastWalls; nothing else of the rules).
+   The march walks a blocked place outward a body's radius a step and asks field.freePlace at each point. A
+   point whose centre is past a wall of state.field.bounds, on a way that does not lead back across that
+   wall, is never free and neither is any point after it: the field holds a thing inside the walls before it
+   looks at a solid. There the field is no longer asked; the march is walked to its end by the same sums (the
+   same additions in the same order), so the place given is the place given before, to the last bit. A field
+   with no freePlace (the stubs) is asked nothing and cuts nothing, as before. No draw, no setting, no
+   event's tick, no place moves.
+2. THE LAW IT STANDS ON, named by the lead to the field's builder: on the real field a place whose centre is
+   past a bound is never given back unmoved. Test (c) holds it on every walled level of the game; it reds if
+   the field's hold changes.
+3. THE TESTS, tests/sim/director/march.test.ts (7), red first (d0e6deb0; red measured again on the last form
+   of the tests with the mend stashed: 3 red on their own clauses, 4 green):
+   - (a) a waiting second in the corner of a Courtyard's top wall and its left, on the real loop with every
+     real module: two rides of one level and seed step for step, the stampede due in the one and no event in
+     the other, so what the one asks of the field over the other is the waiting event's. Each step it is
+     asked with a new draw of `spawn.event` and waits unsaid; over the second the field is asked no more than
+     bodies x arcs x lays x the second's steps (ev_stampede_size's `to`, EDGES_CLOCKWISE.length, the two lays
+     of eventFits, stepHz: no typed number). Red without the mend: 53,659 asks against 9,600; with it 1,296.
+     TWO THINGS MOVED FROM WHAT I WROTE AT 7:55 PM, both said here: the rider stands in the corner and not at
+     the wall's middle, because at the middle in the bed's view (18 by 18) a lane along the wall is found
+     within the second (step 47), so the wait ends; and the bound is held by the second's steps together, not
+     by each step alone, because a body whose place a wall holds on a way along that wall is still asked at
+     each point of its march (at the wall's middle: 24 to 211 asks a step after the cut, 432 to 630 before).
+   - (a1) a centre past a wall, walked on away from it: 0 asks (7 before). (a2) a place inside that a wall
+     holds, walked out through it: asked only while its centre is not past (1; 7 before).
+   - (b) THE PLAIN MARCH AS THE JUDGE (the lead's (i)), kept in the test alone: on every level of the game with
+     walls (all eight lands; a level is walled where the field wrote bounds with an edge), over places at
+     each wall (seven offsets across the face, two along it), 8 ways and every body radius of the enemies'
+     classes: the place equal by Object.is on x and y, and the same object where the place itself is free.
+   - (c) the law of 2. (d) a field with no such word, walls on the state: the place as it is.
+4. THE STORED RIDES (the lead's (iii)). MEASURED 8:10 to 8:33 PM MT by a throwaway test (not committed): none
+   of the nine stored rides (replays/ 3, judged/ 6) is of this trial's data set (the loop refuses each by
+   name, as the cut's expected red says), so none replays against its file on the cut or on my sha. Played by
+   their inputs on this tree's data, each of the nine gives the same end hash and the same hash at every
+   checkpoint with the cut's director and with mine (48 to 128 checkpoints a ride). All nine are LA1.1, an
+   Open Field: the cut never acts in them. So also four rides of walled levels, 8:34 to 8:42 PM MT, the cut's
+   director against the committed one, equal end hashes: LA1.3 seed 0 at the top wall (355de9276d867427,
+   48,876 steps, clear at tick 48,573, 4 windows closed with no place), LA1.5 seed 0 (e5d7f43304fc96e5),
+   LA1.6 seed 7 at the left wall (ea3cf8c75ff5ad30, 50,000 steps), LA2.9 seed 3 at the bottom wall
+   (b0c8378d74049244, 50,000 steps, 4 windows closed).
+5. THE MEASURES BEHIND THE RULING (7:37 to 7:54 PM MT, throwaway tests on origin/trial/t43 af162fd8, each ride
+   alone; the field builder's own ride: LA1.3, seed 0, view 24 by 13.5 with hudTop 2.59375 and hudTray
+   3.4875, firstRun false, steered up).
+   - 14,437 waiting steps, all the stampede's; 647 asks of field.freePlace a step before, 66 after; 8.88 of
+     9.34 million asks were the march of a place past a wall. The plain march and the cut run side by side
+     over 924,468 marches: no place differed.
+   - Time, the step timed whole: a waiting step 2.19 ms before, 1.55 ms after; any other step 0.70 to 0.72.
+     With every module's call timed (the wrappers add to each): enemies.move 0.80 against 0.39 and
+     weapons.fire 0.16 against 0.10 in a waiting step, with 61.7 bodies alive against 31.9 in the other steps
+     after the first wait; the director's own 0.42 against 0.13; field.freePlace 0.08.
+   - Why not the beat (LA1.3, seed 20261202, the bed's view, 48 draws probed a step: two sizes, two bodies,
+     twelve bearings): the draws that fit are 0 of 48 at the wall, 6 to 8 from 0.5 to 2 L off it, 24 at 4 L, 48
+     only from 10.3 L. STATED from that curve, not ridden: a rider 1 L off a wall is told in about 7 steps
+     today and in about 200 at a beat of 30 steps.
+   - A FAULT OF MY MAIL OF 7:55 PM, corrected: I wrote the stampede's share at the wall as 0 of 48. That held
+     in that ride's view at its place; in the bed's 18 by 18 view at the top wall's middle a lane along the
+     wall is found (3, above). The curve's other numbers stand as measured.
+6. UNKNOWN, logged by the lead's word and not profiled: where the director's own 0.29 ms over lies in a
+   waiting step (four lays a step).
+
+MEASURED on 93449ca8, the whole run ALONE (nothing beside it on the machine: I read three mails and polled
+the wait), niced: `npm test` 8:43:09 PM to 9:21:28 PM MT, 2,292 s of vitest: plan-values held, tsc 0;
+1,124 files: 1,121 passed, 3 failed; 17,763 tests: 17,658 passed, 5 failed, 6 expected fail, 79 skipped, 15
+todo. THE THREE RED FILES are of the cut's expected red (the lead's mail of 7:34 PM MT), not mine and not
+touched: tests/ui/words-made.test.ts (3: the three stored rides in the window ipad), tests/world/sheets/
+held.test.ts (1), tests/world/sheets/passed.test.ts (1). The stored-rides test and the replay proofs did not
+red here: they skip by name where no stored ride is of the tree's data set. `npm run build` after it, alone:
+EXIT 0. tests/sim/director/march.test.ts in that run: 7 passed, 3.1 s. The run began 31 s before the end of
+the disk's 0 B window (8:42 to 8:43:40 PM MT, the lead's mail of 8:57 PM): nothing in it failed for the disk
+or reads oddly. Before it, alone: tests/sim/director, 32 files, 462 passed, 1 todo, 294 s (on bd88922c).
+PICKS: 168 in 23 files of mine (the count's command as before; no PICK added or taken by this rev; I did not
+search why the count read 169 at D FROM 1).
+
+NOT DONE: the beat (ruled out); a second exact cut in the lays (the lead: not now); O1100 question 2 (the
+event-only flock's role place, ruled 8:57 PM MT: a rev of its own after this one); R89 (waits the lead's
+order); O1035's count (the script is gone, not counted again); ENEMIES 29 and O878 (not begun).
+
+## Dec 4, 2026, 3:31 PM MT. D FROM 1 (agent/enemies-grace, over D GRACE 2 6fed38f9): R113 enemyHit.from at the enemies' senders, R97 enemies.promisedBirths and the director's reading of it, two cases more of the grace
+
+MANIFEST NOT MOVED BY ME (the merges bring main's and the trial's; no path of src/data/ is in a commit of
+mine). For the round after (the lead's landing mail of 2:39 PM MT and the mail of 2:56 PM MT). Code tip
+5118e2025b41cd5b6398d03de38d8960aeaa4829; this report is the one commit over it. It holds main a5415529 and
+trial/t41's head 19c2c122991fa47588853dd9fd7093ef282a8f51 by merges (first aff077ff, the head named at 2:39 PM,
+in 85567465; then 19c2c122 in 5118e202, clean, no path of mine in it).
+
+1. R113, enemyHit.from (src/sim/contract/events.ts, the contract's 94440daa: "the middle of the blast or of the
+   body that dealt it on the tick of the hit ...; a new object, never the request's; absent where the hit has
+   no place, and on every hit whose source is no enemy"). Red 2c3f00d6 (7 of 12 red, measured when it was made and not run again), then three mends:
+   - enemies.damage (9302baa6): `fromOf(hit)` on its two lines that tell a hit, a body's and a part's: the
+     request's `from` where the request says `source: 'enemy'` and names a place, as an object of the event's
+     own; nothing on a foe's hit with no place; nothing on any other hit whatever its request holds.
+   - Host.hurt, H13 (56586f4a): `hurt(target, cls, by, from?: Vec)` in src/sim/enemies/frame.ts. The place is
+     `from`, the blast's middle, where the strike gives one; else the place of `by`, the body that hurt; with
+     neither, none is named. A new object each time. `from` is OPTIONAL, as the frame's later words are (the
+     stand-in hosts of other builders' beds are Host literals).
+   - the Sapper's blast (427b1365): blastBodies hands its `centre` to host.hurt (so a Dead Fuse's blast, where
+     no body is left to have dealt it, still names its place), and names it on its request to boss.damage,
+     `from: { x: centre.x, y: centre.y }`, for the boss's builder to copy to its own event.
+   Tests: tests/sim/enemies/hit-source.test.ts (2 new), hurt-hit.test.ts (a new describe; the fourth case's
+   expects carry `from`), sapper-boss.test.ts (`hitOf(o, raw, by)` with `from`). The contract's own
+   tests/sim/contract/enemy-hit-from.test.ts green beside them.
+   NOT MINE and not done here: boss.damage's copy of the request's `from` to its event (the boss's builder).
+2. R97, promisedBirths (src/sim/contract/modules.ts l.557-570: "The director reads this word and no bag of a
+   body's `ai`"; "absent is 0"). Red 1b1f5df4 (3 red, measured when it was made and not run again: "8 to be 6", "4 to be 6",
+   "undefined to be 0").
+   - the enemies (0403bc3c): `promisedBirths: (state) => promisedBirths(state, null)` on the module: the births
+     the casts that stand have promised and not yet borne; it reads and moves nothing. The bag key `births`
+     stays this module's alone.
+   - the director (c4b5f5a9): its stand-in that read `e.ai['births']` is gone;
+     `ctx.modules.enemies.promisedBirths?.(state) ?? 0`; eventRoom and arrivalsCap take ctx (five call sites).
+     It still imports nothing of the enemies' folder.
+   Tests: tests/sim/enemies/summon-cap.test.ts (a new describe), tests/sim/director/summon-room.test.ts (a new
+   describe, two cases over a stand-in module that speaks a word of its own, so a bag read fails).
+3. THE GRACE, TWO CASES MORE (the lead, 1:19 PM and 2:33 PM MT: "one test each, no hurry"), 54b40fdb, in
+   tests/sim/enemies/grace-freeze.test.ts (7 cases now): an elite's own card (the elite held inside its grace
+   tells later than its twin by the ticks it was held) and a stun (two short holds that both end inside the
+   grace add up). GREEN AS BUILT: no mend under them, so neither was ever red; they pin what D GRACE 2 built.
+4. MEASURED on 5118e202, ALONE on the machine:
+   whole run `nice -n 15 npm test`, 2:56:05 PM to 3:30:57 PM MT (vitest's own start; 2,091.41 s): 1,048 files,
+   1,048 passed, 0 failed; 16,582 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo; exit 0. No red file
+   (tests/world/kit/ui_kit.icon.test.ts green; tests/bots/bar-view.test.ts green, the riders' c07dfdbf is in
+   the trial). Then `npm run build`: exit 0. Beside the run on the machine: reads of files (git log, git diff,
+   rg, sed), this draft under /tmp, the polls of the run's own output; no tsc, no test, no build, no mail, and
+   nothing written in the run's tree.
+   Before it, on 54b40fdb (the same code without the merge of 19c2c122), the quick list 2:49:16 to 2:55:37 PM
+   MT: 165 files, 165 passed; 3,666 passed, 1 skipped, 1 todo, 0 failed. `npx tsc --noEmit`: 0 on 54b40fdb and
+   0 on 5118e202, before the run.
+5. TRAILER: once, last line, on every commit and merge of mine over 6fed38f9 (read by a loop over
+   6fed38f9..HEAD). The loop named two merges that are NOT mine, 7bd8fe39 and f1d75fff (the lords' line, in the
+   trial): the trailer is there once, but git's "# Conflicts:" lines stand after it.
+6. PICKS: 169 in 23 files, as on 6fed38f9; none new.
+7. R117's CLAUSE IS NOT IN THIS SHA, as ruled at 2:33 PM MT: it stands apart on origin/agent/enemies-tick
+   475541722ba9073cae46dd8d6eacabb2af4d3c58 (red b02b5f02, mend 47554172, over 6fed38f9; quick list only, no
+   whole run of mine) for the boss's builder's one union. UNKNOWN to me: whether that union is made.
+8. NOT DONE: R89, O878, ENEMIES 29. No sound sender added or moved (tests/sound/owed.json untouched;
+   owed.test.ts and pairing.test.ts green in the quick list).
+
+## Dec 4, 2026, 2:32 PM MT. D GRACE 2 (agent/enemies-grace): the arrival grace stands in a Freeze, one reading for every file, the Summoner's child's grace with it, the guard's line and the land rules' sha merged
+
+MANIFEST NOT MOVED. For the round after (the lead's rulings of 1:19 PM and 1:53 PM MT). Code tip
+963e2d7809d980f64dcd44337778ffc2aa87e5b1; this report is the one commit over it. Under it: D GUARD 1 3771747e
+(taken), D GRACE 1 88acbfb8 (BUILD-57 10 (c), red then by the land rules' eight cases), and:
+
+1. Host.graceOver (the lead's ruling 2 of 1:19 PM MT: "the land rules' file keeps no reading of its own of the
+   grace"): `graceOver?(e: Enemy): boolean` in src/sim/enemies/frame.ts, given always by the module's host
+   (hostOf, src/sim/enemies/index.ts). The arrival grace alone: false before the body was on screen, through
+   the grace and through every tick it was held inside it; true from the tick it ends. OPTIONAL, as the
+   frame's later words are (place, room, follow): the elites' bed and other stand-in hosts are object literals
+   of Host in files that are not mine, and a required word breaks their tsc. Red 53c6d7a0 (the word in
+   frame.ts and the test; undefined), mend 2fb6e57e.
+2. THE SUMMONER'S CHILD (the lead's yes 1 of 1:19 PM MT; ENEMIES-behaviours.md l.369, "use touch and Hook only
+   after 0.60 s grace on appearance"; BALANCE-build.md l.94, LR80): the grace of its appearance stands while
+   the child is held. `holdSummon` (src/sim/enemies/summoner.ts), called by the module's standStill; a grace
+   that has ended takes nothing. Its Hook's cooldown stood already (standStill's own). Red 53c6d7a0 (a child
+   held past the arrival's grace and inside the appearance's touched on the thaw: 146 against 156), mend
+   7394e40b. tests/sim/enemies/grace-freeze.test.ts: 5 cases.
+3. MERGED: the guard's line 3771747e (9069e668; the report's order alone conflicted) and the land rules'
+   origin/agent/land-rules-grace 2a5076cca1650533fe2063436641e7ae0c86d37b (963e2d78; its four paths, none
+   mine): formation.ts asks `host.graceOver?.(e) ?? true` and keeps no reading of the grace; the eight cases
+   of glamour.test.ts stand through the grace by a zero speed and hold from its end, no expect moved (its
+   builder's word and measure).
+4. MEASURED on 963e2d78, alone on the machine:
+   whole run `nice -n 15 npm test`, 1:59:30 PM to 2:31:50 PM MT (vitest's own start; 1,940.05 s): 993 files,
+   992 passed, 1 failed; 15,942 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. The one red file is
+   tests/bots/bar-view.test.ts (5 of 17), the riders' own, known on the head 0592589f (mended in eeb09f67, not
+   merged here: this rev touches no tests/bots). Then `npm run build`: exit 0. `npx tsc --noEmit`: 0, before
+   the run. Beside the run on the machine: reads of files (git show, rg), this draft under /tmp, one mail to
+   the weapons' builder; no tsc, no test, no build, and nothing written in the run's tree.
+   Before it, on 9069e668 (without the land rules' sha), the quick list 1:53 to 1:59 PM MT: 163 files, 162
+   passed; 3,608 passed, 8 failed: the eight of glamour.test.ts alone, which 2a5076cc turns.
+5. PICKS: 169 in 23 files (the grace's old PICK is gone since D GRACE 1); none new of mine. The land rules'
+   file marks one of its own (formation.ts l.410, what a host that hands no graceOver means).
+6. NOT DONE: one test each for an elite's own card and a stun under the grace (the lead: no hurry). R97
+   promisedBirths and R113 enemyHit.from wait for the landing mail. R89, O878, ENEMIES 29.
+7. ASKED BY THE WEAPONS' BUILDER (2:08 PM MT), BUILD-57 3 (a): a status tick on a boss's body that is not
+   targetable pays in states 5 and 6 and stays lost in 4, 8 and 9. NOT WRITTEN on any sha: enemies.damage's
+   first line turns such a tick away before boss.damage is called (the PICK over it, since 2944d3f8), and
+   boss.damage reads no `targetable`. MY PICK, put to the lead: mine is one clause (every status tick on a
+   boss's body that is not a part goes on to boss.damage; I read no state of the boss's); the boss's builder's
+   is the guard in boss.damage for 4 and 8 (the lords' for 9) and how a kill out of sight is seen (3 (d)). My
+   clause lands with or after that guard, never before: alone it makes 4, 8 and 9 pay.
+
+## Dec 4, 2026, 1:50 PM MT. D GUARD 1 (agent/enemies-summon, over D LINE 1 4fb4ba10): the guard under the HUD's parts over the field (R82, the contract's hudOverGround)
+
+MANIFEST NOT MOVED. Two commits over the taken sha 4fb4ba10, laid anew by cherry-pick from the never-pushed
+scratch-relic (90476e2f, e97461fd), where they waited for the contract's t39; that contract is in the trial's
+head 0592589f. The grace's work (D GRACE 1, red by another owner's test) is NOT under it: it stands apart on
+agent/enemies-grace.
+
+1. THE RULE (ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or denied room do
+   not enter wind-up"; BUILD-44, 3 orders the guard; R82 hands the HUD's parts that lie over the field):
+   `underHud` (src/sim/enemies/index.ts) takes, beside the top strip, every rectangle the contract's
+   `hudOverGround(state)` hands, and reads no name of a part. A body with a part of its box inside one begins
+   no card that would hurt; a box that only touches one is not under it (the PICK over underHud says so;
+   none new).
+2. RED 4f590409 (tests/sim/enemies/strip-guard.test.ts, three cases more; 2 red of 8: the crowd's and the
+   hands'; the control green). MEND eb69afb6 (index.ts alone, the import and five lines): 8 of 8.
+3. MEASURED on eb69afb6, alone on the machine:
+   whole run `nice -n 15 npm test`, 1:17:50 PM to 1:50:24 PM MT (vitest's own start; 1,953.80 s): 992 files,
+   991 passed, 1 failed; 15,936 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. The one red file is
+   tests/bots/bar-view.test.ts (5 of 17), the riders' own, known on the head 0592589f (mended in eeb09f67, not
+   merged here: this rev touches no tests/bots). Then `npm run build`: exit 0. `npx tsc --noEmit`: 0, before
+   the run. Beside the run on the machine: reads of files by git show, drafts written under /tmp, one mail to
+   the land rules' builder; no tsc, no test, no build, and nothing written in the run's tree.
+4. PICKS: 170 in 23 files; none new.
+5. NOT DONE: as D LINE 1 and D GRACE 1.
+
 ## Dec 4, 2026, 1:15 PM MT. D GRACE 1, NOT HANDED IN (agent/enemies-grace, over D LINE 1 4fb4ba10): the arrival grace stands in a Freeze (BUILD-57 10 (c)); eight cases of the land rules' glamour.test.ts stand against it
 
 MANIFEST NOT MOVED. The manager's BUILD-57, point 10 (c) (work/manager/BUILD-57.md l.62 on main 204ce03a, read
@@ -54,6 +3236,7 @@ plan's line is built, red first." I hold no reason that stands against LR80; the
    - SO: NO HAND-IN. This rev is red until the land rules' owner turns those eight; then one more whole
      run on the union. No whole run was made on c2404585.
 6. NOT DONE: as D LINE 1; the child's touch grace (point 4).
+
 
 ## Dec 4, 2026, 12:36 PM MT. D LINE 1 ON THE TRIAL'S HEAD (agent/enemies-summon): the one line merged with origin/trial/t39 0592589f; the Wisp's wait (O1029, O1099); the Flier's last step
 

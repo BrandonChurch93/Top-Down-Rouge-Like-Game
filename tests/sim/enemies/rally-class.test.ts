@@ -8,7 +8,7 @@ import { plunderer } from '../../../src/sim/enemies/plunderer';
 import { classOf, num } from '../../../src/sim/enemies/reads';
 import { splitter } from '../../../src/sim/enemies/splitter';
 import { summoner } from '../../../src/sim/enemies/summoner';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const SNAP = 'Shell Snap, Splitter';
@@ -91,6 +91,8 @@ describe('a rally\'s raise of the next Graze strike', () => {
       const { state, ctx } = bed;
       bed.rider({ x: 0 - num(KICK, 'range_L') / 2, y: 0 });
       const e = bed.put('LA1', 'Camp Looter', 'regular', { x: 0, y: 0 });
+      // Its burst spent: a body in a Sprint burst kicks at no one (ENEMIES-behaviours.md l.492).
+      spendBurst(bed, e);
       expect(classOf(KICK)).toBe('Graze');
       const tell = ctx.ticks(num(KICK, 'tell_s'));
       if (linked) link(e, state.clock.tick + tell + tell, true);

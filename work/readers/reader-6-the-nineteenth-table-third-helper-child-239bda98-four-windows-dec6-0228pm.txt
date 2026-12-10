@@ -1,0 +1,120 @@
+READER 6, TABLE 19: the third helper's child 239bda98, on four windows (both phones, computer, iPad)
+Sent: see the mail's stamp (clock read at sending). Mountain Time, Dec 6.
+
+WHAT WAS READ
+- sha 239bda98acfa1da645dd692bc4bd777f0bc5b580 (agent/screens-3-ink), tree 604de78722ad60ddcd975d328c2782e2eff1698c. 43 commits over f957cb44; f957cb44 and the landed main 7e5612b0 are both ancestors. Fetched by the full sha. Status clean before and after. MEASURED.
+- Build: exit 0. Walk: PASS 249 stills = 62 upright + 62 sideways + 63 computer + 62 iPad, 0 failed, 1:53 PM. Text 100 only. MEASURED.
+- Tests: NOT RUN by me. The helper's figures (511 pairs, the kit's cells) are STATED, not mine.
+- Compared with: landed main (walks of this morning; phones walked 12:37 PM) and f957cb44 (computer and iPad only; I hold no walk of f957cb44 on the phones).
+- The phones are measured by me here for the first time.
+- Measure: capitals from baseline to top; tails not counted. T / B = clear rows over / under the capitals. "+N high" = the capitals' middle stands N px over the middle of the room. For a plate with gold lines the room is between the gold lines (10:35 AM); for a plate without, the lit flat face (D1). Verdicts by your ruling of 2:20 PM: capitals in the middle where a tail then keeps 2 clear rows; 2.5 high listed and left; 3.0 and more a fault.
+
+SHORT FORM
+- CURED, both moments, four windows: N1, the boss's name on one line (no tail: in the middle; a tail: lifted to 2 clear rows, sideways 3).
+- CURED, computer: N2, the key caps on Pause's foot (cap lifted 3 with its word; word and legend on one baseline, exact).
+- CURED on the phones (first measure): the counter "1 of 3" (0.0), the lesson plate "Hold to ride" (+0.5), the tool row left to right (within 1.0).
+- FAULT, NEW IN THIS CHILD (R1, as sent 2:02 PM): the tags under the boss's bar stand high again: computer 4.0, sideways 5.5, iPad 5.0 (iPad is exact as landed: f957cb44's cure is gone). Upright 5.5, exact as landed (never cured).
+- FAULT, NEW (R2, as sent): computer Level Up, the pale pill's dark edge lies on the first row of the text line under it (0 clear rows; was 5). On all 8 hands and both pills. iPad: 2 clear rows (was 5), no touch. Phones: pill not grown, 11 clear rows and more.
+- FAULT, NEW (R3): the pale pill's word: computer 2.0 to 2.5 high (listed), iPad 3.5 high, both phones 3.5 to 4.0 high. On the phones the pill did not grow at all and the word was moved UP 2 px from landed (landed 1.5 to 2.0).
+- FAULT, NEW (R4): the tall chest ribbon. The ribbon grew 10 to 24 rows but the names were not put in its middle: between the gold lines computer 2.0 (three cards) and 4.0 (one, two cards); iPad 5.0; sideways 4.0 to 4.5 on the summaries (1.5 to 2.0 overflow and peak_three, 6.5 peak_one); upright 3.0 to 6.0. Landed upright and sideways were within 1.0 on the summaries. A tail now has 8 to 41 clear rows where 2 are asked: capitals in the middle would leave every tail 4 rows and more.
+- FAULT, NEW (R5, your row 388, here with figures): the grown ribbon covers the top of the gold diamond rule under it, four windows: 0 clear rows (landed 3), 2 to 8 rows of the diamond gone.
+- OPEN, phones (R6, first measure): "Escaping" stands 4.5 high (upright) and 3.0 high (sideways) by the face, with the tail 4 rows clear where 2 are asked: 2 px to give. Landed was 9.0 / 8.5 high.
+- One baseline in every row of chest names and in every tag row: exact, four windows.
+- 239bda98 is NOT to be called cured. R1 to R5 are its own.
+
+1. N1, THE BOSS'S NAME (ruling of 12:35 PM)   MEASURED, 41 stills, four windows
+   Window     plate (gold lines; lit face)        no tail (both moments)         with a tail (Giant Battering Rammer, Twin Forge-Wardens)
+   computer   y121 / y160; face y131..155         y131..154  T0 B1  (+0.5)       y126..149, tail y157: 2 clear rows to the gold line
+   iPad       y202 / y255; face y215..248         y215..246  T0 B2  (+1.0)       y210..241, tail y252: 2 clear
+   upright    y400 / y455; face y413..447         y412..445  T-1 B2 (+1.5)       Twin y407..440, tail y452: 2 clear
+   sideways   y167 / y222; face y181..215         y180..213  T-1 B2 (+1.5)       y173..206, tail y218: 3 clear (one more than asked; landed y174..207, 2 clear)
+   - boss_bar and hud moments hold the same rows: exact. These are the rows you named at 12:35 PM.
+   - Upright: Dread and Giant are on two-line plates, exact as landed. Not counted here.
+   - Sideways, a name with a tail is 1 px higher than the exception asks. Listed, under the mark.
+   - UNKNOWN: a tailed name on the bar of a live ride (no still shows it).
+
+2. N2, THE KEY CAPS (ruling of 12:29 PM (4))   MEASURED, computer Pause
+   Esc and Enter: capitals y950..966; RESUME and CONFIRM: capitals y950..966. One baseline, exact. The cap's dark face y945..969 (was y948..972): lifted 3 with its word.
+   Of the 12 screens on the computer only Pause moved a cap. Other sizes and windows: UNKNOWN.
+
+3. R1, THE TAGS UNDER THE BOSS'S BAR   MEASURED
+   Window     plate                                        capitals     by the face           between the gold lines   was
+   computer   face y225..261 (37; was 33), gold y220/y263  y228..250    T3 B11  = 4.0 high    T7 B12 = 2.5 high        f957 +1.0 / 0.0; landed 5.0
+   computer   "One health for both"                        y226..249    4.0 high              3.0 high                 f957 +1.0 / 0.0
+   iPad       face y345..400, gold y339/y403               y350..385    T5 B15  = 5.0 high    T10 B17 = 3.5 high       exact as landed; f957 0.0
+   sideways   face y311..363 (53; was 47), gold y305/y366  y315..348    T4 B15  = 5.5 high    T9 B17 = 4.0 high        landed 7.5 / 6.0
+   upright    face y547..598 (52), gold end y542, begin y600  y550..584 T3 B14  = 5.5 high    T7 B15 = 4.0 high        exact as landed
+   - CORRECTION of my first word (2:02 PM): I gave the upright tag as 4.5 / 5.0 high. Measured again now: 5.5 by the face, 4.0 between the gold lines. The verdict does not change.
+   - No tag in my stills has a tail: every one of these is a word with no tail lifted for a tail it does not have.
+   - Nothing touches: the gap bar to tag on the computer went from about 15 to 11 px. LOOKED.
+
+4. R2 AND R3, THE PALE PILL (Steel, Holy, Frost)   MEASURED, every hand of Level Up and the two lessons
+   Window     where          pill with its rim       lit face          capitals    T / B    middle       tail        clear rows to the text under
+   computer   Level Up       y493..540 (48; was 36)  y500..533 (34)    y506..522   T6 B11   2.5 high     5 clear     0  (was 5): THE RIM LIES ON THE LINE (the hand of two items: T6 B10, 2.0 high, also 0 clear)
+   computer   lessons        y468..503 (36)          y473..498 (26)    y477..493   T4 B5    +0.5         none        5   exact as f957cb44
+   iPad       Level Up       y769..822 (54; was 48)  y777..815 (39)    y782..803   T5 B12   3.5 high     4 clear     2  (was 5)
+   iPad       lessons        y698..745 (48)          y705..739 (35)    y711..732   T6 B7    +0.5         none        5   exact as f957cb44
+   upright    Level Up       y758..817 (60, not grown) y767..808 (42)  y772..796   T5 B12..13  3.5 to 4.0 high  3 to 4      none within 20 rows
+   upright    lessons        y792..851 (60)          y801..843 (43)    y809..833   T8 B10   +1.0         none        -
+   sideways   Level Up       y264..323 (60, not grown) y273..315 (43)  y278..302   T5 B12..13  3.5 to 4.0 high  4 clear  11 and more
+   sideways   lessons        y261..320 (60)          y270..312 (43)    y278..302   T8 B10   +1.0         none        11 and more
+   - Landed on the phones' Level Up: T7 B10 / T7 B11 (1.5 to 2.0 high). The child moved the word UP 2. A regression on a plate it did not grow.
+   - Level Up and the lessons now hold the same pill at two heights on the computer (48 and 36) and on the iPad (54 and 48), and the same word on two lines in it.
+   - By your rule, computer: capitals in the middle (T8 B9) would leave the tail 3 clear rows. iPad: T7 B10 leaves the tail 2. So no lift over the middle is needed on the computer, 1.5 on the iPad.
+   - Text 150 ("Knight's Lance" kind pill, the helper's known open): NOT in my walk. UNKNOWN.
+
+5. R4, THE TALL CHEST RIBBON (C30, the kit's row (w))   MEASURED between the gold lines
+   Window     moment                               rows between gold lines   capitals T / B   middle      tail clear   landed / f957
+   computer   summary of three, redraw 0/1, lesson   62 (was 52)             T14 B18          2.0 high    8            +2.0 / +1.0
+   computer   peak_one                               62 (was 52)             T14 B18          2.0 high    -            +2.0 / -2.0
+   computer   overflow, summary_one                  58 (was 48)             T10 B18          4.0 high    8            +4.0 / +3.0, 0.0
+   iPad       summary of three, redraw, overflow, summary_one, lesson   66 (was 54)   T12 B22   5.0 high   11          +3.0 / +2.0, +1.0
+   iPad       peak_one                               89 (was 74)             T21 B26          2.5 high    -            +3.0 / -2.0
+   upright    summary (two rows of cards), overflow, lesson   134 (was 110)  T46..47 B53      3.0 to 3.5  41           -1.0 to -0.5
+   upright    summary_one, peak_three                78 (was 65)             T17..18 B26      4.0 to 4.5  14           +0.5 to +1.0
+   upright    peak_one                               95 (was 79)             T19 B31          6.0 high    -            +3.0
+   sideways   summary of three, summary_one, lesson  78 (was 65)             T17..18 B26      4.0 to 4.5  14           +0.5 to +1.0
+   sideways   overflow, peak_three                   83 (was 69)             T22..23 B26      1.5 to 2.0  14           -2.5 to -2.0
+   sideways   peak_one                               96 (was 79)             T19 B32          6.5 high    -            +3.0
+   - One baseline in every row of cards, tail or none: exact, four windows.
+   - By the lit face: its first row holds (computer 10, iPad 7 rows under the gold line), but its last row moves up to 30 rows from card to card with the grain of the plate, so my reading of the face is NOT a figure here. The longest reading gives computer 2.5, iPad 3.5 high. Between the gold lines is exact.
+   - The eye sees it at once on the iPad and the phones: more room under the name than over (crops).
+   - The helper's known open, chest_overflow iPad "Gilded Spurs": capitals y717..748, tail y759, gold lines y704 / y771: 5.0 high, as its neighbours. chest_peak_three sideways Text 150: UNKNOWN (not in my walk).
+   - The fanned side cards of peak_three and peak_five on the computer and iPad: my tool does not read tilted strips. LOOKED only: no name touches a rim.
+
+6. R5, THE RIBBON OVER THE GOLD DIAMOND RULE (your row 388)   MEASURED on the summary of three, the middle card
+   Window     ribbon with its rim ends   the diamond rule begins (landed)   clear rows   rows of the diamond covered
+   computer   y535 (landed y530)         y534                               0 (was 3)    2; only the lower tip shows (LOOKED at 3 times)
+   iPad       y750 (landed y744)         y748                               0 (was 3)    3
+   sideways   y611 (landed y604)         y608                               0 (was 3)    4
+   upright    y1065 (landed y1054)       y1058                              0 (was 3)    8
+   The ribbon grew the same down as up; over it the picture's box lost the same rows. LOOKED: nothing else is covered.
+
+7. THE PHONES, FIRST MEASURE (the rest)
+   - R6 "Escaping": upright capitals y558..591, tail y603; face y551..607, gold lines y536 / y609: by the face T7 B16 = 4.5 high, tail 4 clear; between the gold lines T21 B17 = 2.0 low.
+       sideways y326..359, tail y371; face y316..375, gold y303 / y377: by the face T10 B16 = 3.0 high, tail 4 clear; between the gold lines 2.5 low.
+       Landed: upright 9.0 high by the face, sideways 8.5 (capitals over the face's first row). Much better, not closed: the face is the measure on a name strip (12:29 PM (2)), and the tail has 2 rows to give.
+       The face's first row differs 2 between the two phones on the same plate (grain); the figure is within 2.
+   - Counter "1 of 3": upright capitals y491..525 between gold lines y479 / y537: T11 B11 (0.0); landed 4.0 high. Sideways y158..192, y146 / y204: T11 B11 (0.0); landed 4.0 high. CLOSED.
+   - Lesson plate "Hold to ride" (touch, controller, keys): upright capitals y815..860 between gold lines y788 / y888: T26 B27 (+0.5); sideways y209..254, y182 / y282: T26 B27 (+0.5). Landed 6.5 high on both. CLOSED.
+       Left to right, the group between the studs: upright L42 R45 (1.5 left), sideways L41 R45 (2.0 left, on the mark's edge). Landed L37 R50 (6.5 left). CLOSED.
+   - Tool row left to right, between the inner rims: upright Reroll 2 L48 R49, Hold 1 L80 R80, Banish 1 L36 R37; sideways L48 R50, L80 R81, L37 R39. Within 1.0. Landed 2.0 to 3.0 left. CLOSED.
+   - "Relic" and "New" pills, upright: capitals y1625..1649 on the face y1617..1658: T8 B9 (+0.5). No fault.
+   - War chest "+550": the still is exact as landed on both phones. Between the gold lines: upright T28 B26 (1.0 low), sideways T23 B23 (0.0). No fault.
+   - Pause's buttons, sideways: every group moved 1 px right. RESUME and SETTINGS stand within 1.5 of the middle between the panel's two edges. The plates' own rims not measured: LOOKED for the rest.
+   - Upright Pause, Defeat, Victory, Revive: only the panels' thin edge lines redrawn (as on the computer); no word moved. Title 8 stills, boss_warning, post_revive, hud_wave, levelups_waiting, teach first_boss: exact as landed.
+   NOT MEASURED on the phones: Pause's stat rows, Defeat, Victory, Revive words, the Title, the dark empty squares, the Skip of two lines, chest card texts. They are exact as landed or moved by nothing but the panel edges; they were never walked by a reader on the phones.
+
+8. EXACTNESS
+   upright 20 of 62 exact as landed; sideways 15 of 62. Computer 26 of 63 exact as f957cb44 (16 as landed); iPad 18 of 62 exact as f957cb44 (10 as landed; the 7 Title stills within 3 of f957cb44).
+
+9. CARRIED, NOT MEASURED AGAIN (STATED from table 18)
+   C11 Escaping computer and P11 iPad (strip exact as f957cb44); C24 Skip of two lines; P29 "+550" iPad 2.5 low; the wax seal over the dimmed strip (apps builder); R6-1 to R6-5, F20, F21.
+
+UNKNOWN
+   Text 125 and 150; anything in a live ride; a tailed boss name on a ride's bar; the tests.
+
+FILES (look/send19)
+   reader6_T19_tags_computer_land_f957_c239.png, reader6_T19_tags_ipad_land_f957_c239.png, reader6_T19_pale_pill_on_text_computer.png (sent 2:02 PM)
+   reader6_T19_pale_pill_upright_land_c239_3x.png, reader6_T19_chest_ribbon_ipad_land_f957_c239_2x.png, reader6_T19_chest_ribbon_upright_land_c239_2x.png
+   reader6_T19_ribbon_over_diamond_rule_computer_3x.png, reader6_T19_ribbon_over_diamond_rule_sideways_3x.png, reader6_T19_escaping_upright_land_c239.png

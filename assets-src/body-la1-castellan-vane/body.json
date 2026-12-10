@@ -1,0 +1,16 @@
+{
+  "readBy": "my eye, on a grid of the key's own pixels laid over the key eight times enlarged (Dec 6, 2026). No script found a box. STATED, good to about a pixel and a half of the key a side, which on a piece this small is about a sixteenth.",
+  "whatIsBoxed": "the gold round clasp of his cloak on the shoulder: the outer edge of its gold ring",
+  "guard": "p2-guard-1",
+  "clasp": {
+    "p2-guard-1": [1005, 702, 1030, 729],
+    "p2-v2-tell-2": [994, 703, 1020, 730],
+    "p2-v2-tell-3": [1028, 686, 1057, 715],
+    "p2-v2-strike-1": [1127, 709, 1150, 735],
+    "p2-v3-tell-1": [975, 586, 1004, 618],
+    "p2-v3-tell-2": [1002, 627, 1030, 655],
+    "p2-v3-strike-1": [983, 659, 1012, 688],
+    "p2-v3-rec-1": [927, 645, 955, 670]
+  },
+  "noBoot": { "p2-v3-rec-1": "his front boot is turned and half under the halberd's head: the script's run is not a boot's length" }
+}

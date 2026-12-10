@@ -1,0 +1,807 @@
+{
+ "main": "d76bc4f5fa369c3bba11f42389b0def180772ee1",
+ "tick": 900,
+ "fill": {
+  "colour": [
+   228,
+   236,
+   246
+  ],
+  "alpha": 0.5
+ },
+ "trial": {
+  "half": 0.5,
+  "rimFrom": 0.45,
+  "rimTo": 0.8
+ },
+ "rings": [
+  [
+   0.1,
+   0.3
+  ],
+  [
+   0.46,
+   0.54
+  ],
+  [
+   0.58,
+   0.66
+  ],
+  [
+   0.7,
+   0.78
+  ],
+  [
+   0.82,
+   0.86
+  ]
+ ],
+ "stills": {
+  "tellPyre pale wide": {
+   "differ": 310348,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 319.99,
+     "reachOffPx": -0.01
+    }
+   ],
+   "outside": 0,
+   "strength": 0.482,
+   "covered": 0.01,
+   "lighter": 45.3,
+   "strongest": 0.5,
+   "floorLuma": 139.7,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.481,
+     "differ": 0.761
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.483,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.483,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.484,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 41399,
+   "lightAdded": 1.0,
+   "file": "out/work/tt_1.5/keys-wide-t900-tellPyre-a0.png",
+   "sha256": "e7de9263ba4c3f3a419476b158164031796d89af4864ec68746524a9021c606d",
+   "bare": "out/work/tt_1.5_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreHalf pale wide": {
+   "differ": 309788,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 319.99,
+     "reachOffPx": -0.01
+    }
+   ],
+   "outside": 0,
+   "strength": 0.25,
+   "covered": 0.011,
+   "lighter": 22.4,
+   "strongest": 0.281,
+   "floorLuma": 139.8,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.245,
+     "differ": 0.752
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.25,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.25,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.253,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.253,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 40885,
+   "lightAdded": 0.489,
+   "file": "out/work/tt_1.5/keys-wide-t900-tellPyreHalf-a0.png",
+   "sha256": "3601bf11c7b5c99b4bc1289599914cb823b72b3d83e97629e0532612e6837e9d",
+   "bare": "out/work/tt_1.5_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreRim pale wide": {
+   "differ": 260886,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 320.0,
+     "reachOffPx": -0.0
+    }
+   ],
+   "outside": 0,
+   "strength": 0.305,
+   "covered": 0.149,
+   "lighter": 28.1,
+   "strongest": 0.495,
+   "floorLuma": 140.2,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.0,
+     "differ": 0.0
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.154,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.315,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.466,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 0,
+   "lightAdded": 0.661,
+   "file": "out/work/tt_1.5/keys-wide-t900-tellPyreRim-a0.png",
+   "sha256": "0d212f9e8ec1ae3f1bd3edadda1e167544740af7d8cf4477bd6b8ba595300281",
+   "bare": "out/work/tt_1.5_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyre pale phoneUpright": {
+   "differ": 447714,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.75,
+     "reachOffPx": -0.02
+    }
+   ],
+   "outside": 0,
+   "strength": 0.482,
+   "covered": 0.016,
+   "lighter": 45.1,
+   "strongest": 0.5,
+   "floorLuma": 139.1,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.481,
+     "differ": 0.761
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.483,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.482,
+     "differ": 0.997
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.484,
+     "differ": 0.979
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.483,
+     "differ": 0.996
+    }
+   ],
+   "differInMiddle": 60142,
+   "lightAdded": 1.0,
+   "file": "out/work/tt_1.5/keys-phoneUpright-t900-tellPyre-a0.png",
+   "sha256": "6dc50322248b722d7a3e600bb966399166e6620b7f73c2799b98047d903e1251",
+   "bare": "out/work/tt_1.5_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreHalf pale phoneUpright": {
+   "differ": 446615,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.75,
+     "reachOffPx": -0.02
+    }
+   ],
+   "outside": 0,
+   "strength": 0.25,
+   "covered": 0.017,
+   "lighter": 22.4,
+   "strongest": 0.281,
+   "floorLuma": 139.3,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.245,
+     "differ": 0.752
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.25,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.248,
+     "differ": 0.997
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.253,
+     "differ": 0.978
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.253,
+     "differ": 0.996
+    }
+   ],
+   "differInMiddle": 59400,
+   "lightAdded": 0.489,
+   "file": "out/work/tt_1.5/keys-phoneUpright-t900-tellPyreHalf-a0.png",
+   "sha256": "0abf09881530e9c12e37a8ea981ba359bbd8c97d9ad8fbc92cd23a80481a4be1",
+   "bare": "out/work/tt_1.5_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreRim pale phoneUpright": {
+   "differ": 375837,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.75,
+     "reachOffPx": -0.01
+    }
+   ],
+   "outside": 0,
+   "strength": 0.302,
+   "covered": 0.154,
+   "lighter": 27.8,
+   "strongest": 0.495,
+   "floorLuma": 139.6,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.0,
+     "differ": 0.0
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.154,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.314,
+     "differ": 0.997
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.465,
+     "differ": 0.979
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.483,
+     "differ": 0.996
+    }
+   ],
+   "differInMiddle": 0,
+   "lightAdded": 0.658,
+   "file": "out/work/tt_1.5/keys-phoneUpright-t900-tellPyreRim-a0.png",
+   "sha256": "38e81a64af42d82eb33597e2336588d835fd7489c27e90dabd1ceb9bbef67022",
+   "bare": "out/work/tt_1.5_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyre dark wide": {
+   "differ": 309601,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 319.99,
+     "reachOffPx": -0.01
+    }
+   ],
+   "outside": 0,
+   "strength": 0.484,
+   "covered": 0.015,
+   "lighter": 51.9,
+   "strongest": 0.495,
+   "floorLuma": 126.1,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.483,
+     "differ": 0.764
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.484,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.485,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.484,
+     "differ": 0.98
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 41568,
+   "lightAdded": 1.0,
+   "file": "out/work/tt_1.1/keys-wide-t900-tellPyre-a0.png",
+   "sha256": "7f8b0a5d96a2e6359cce68205fdb6848ba649901b01d6894b86fb31fc921afa1",
+   "bare": "out/work/tt_1.1_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreHalf dark wide": {
+   "differ": 308951,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 319.99,
+     "reachOffPx": -0.01
+    }
+   ],
+   "outside": 0,
+   "strength": 0.238,
+   "covered": 0.016,
+   "lighter": 24.9,
+   "strongest": 0.289,
+   "floorLuma": 126.3,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.235,
+     "differ": 0.754
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.238,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.238,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.24,
+     "differ": 0.979
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.241,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 41036,
+   "lightAdded": 0.475,
+   "file": "out/work/tt_1.1/keys-wide-t900-tellPyreHalf-a0.png",
+   "sha256": "2eb8d0c96cc8bd6e52c813fae97225ff15acbe38e29cf8316b85b21ffc6537c7",
+   "bare": "out/work/tt_1.1_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreRim dark wide": {
+   "differ": 259957,
+   "pxPerL": 106.67,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 320.0,
+     "reachPx": 320.0,
+     "reachOffPx": -0.0
+    }
+   ],
+   "outside": 0,
+   "strength": 0.303,
+   "covered": 0.153,
+   "lighter": 31.8,
+   "strongest": 0.494,
+   "floorLuma": 126.7,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.0,
+     "differ": 0.0
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.156,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.316,
+     "differ": 1.0
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.466,
+     "differ": 0.98
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 0,
+   "lightAdded": 0.655,
+   "file": "out/work/tt_1.1/keys-wide-t900-tellPyreRim-a0.png",
+   "sha256": "5f23646360ee6d5b1b64ae3d1e5b6a169d96f7aa143845f5fa48b3a17dc3b3fe",
+   "bare": "out/work/tt_1.1_bare/keys-wide-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyre dark phoneUpright": {
+   "differ": 450973,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.74,
+     "reachOffPx": -0.03
+    }
+   ],
+   "outside": 0,
+   "strength": 0.484,
+   "covered": 0.012,
+   "lighter": 52.0,
+   "strongest": 0.495,
+   "floorLuma": 126.3,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.483,
+     "differ": 0.763
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.484,
+     "differ": 1.0
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.484,
+     "differ": 0.996
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.485,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 60454,
+   "lightAdded": 1.0,
+   "file": "out/work/tt_1.1/keys-phoneUpright-t900-tellPyre-a0.png",
+   "sha256": "1fa2524dce9a3f4f54c97b36fb67293e194532cdbe21efe222029584c267733f",
+   "bare": "out/work/tt_1.1_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreHalf dark phoneUpright": {
+   "differ": 450047,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.74,
+     "reachOffPx": -0.03
+    }
+   ],
+   "outside": 0,
+   "strength": 0.238,
+   "covered": 0.013,
+   "lighter": 25.0,
+   "strongest": 0.289,
+   "floorLuma": 126.4,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.235,
+     "differ": 0.754
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.238,
+     "differ": 0.999
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.238,
+     "differ": 0.996
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.24,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.241,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 59641,
+   "lightAdded": 0.475,
+   "file": "out/work/tt_1.1/keys-phoneUpright-t900-tellPyreHalf-a0.png",
+   "sha256": "9cfe29fa6155a3bc4fde71fd72bed09d2253ef586167bb9edb87c600bff425a9",
+   "bare": "out/work/tt_1.1_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  },
+  "tellPyreRim dark phoneUpright": {
+   "differ": 378785,
+   "pxPerL": 128.59,
+   "shapes": [
+    {
+     "shape": "circle",
+     "look": "pyre_nova",
+     "radiusPx": 385.77,
+     "reachPx": 385.77,
+     "reachOffPx": 0.0
+    }
+   ],
+   "outside": 0,
+   "strength": 0.305,
+   "covered": 0.151,
+   "lighter": 32.0,
+   "strongest": 0.494,
+   "floorLuma": 126.8,
+   "rings": [
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "strength": 0.0,
+     "differ": 0.0
+    },
+    {
+     "from": 0.46,
+     "to": 0.54,
+     "strength": 0.154,
+     "differ": 0.999
+    },
+    {
+     "from": 0.58,
+     "to": 0.66,
+     "strength": 0.316,
+     "differ": 0.996
+    },
+    {
+     "from": 0.7,
+     "to": 0.78,
+     "strength": 0.466,
+     "differ": 1.0
+    },
+    {
+     "from": 0.82,
+     "to": 0.86,
+     "strength": 0.484,
+     "differ": 1.0
+    }
+   ],
+   "differInMiddle": 0,
+   "lightAdded": 0.657,
+   "file": "out/work/tt_1.1/keys-phoneUpright-t900-tellPyreRim-a0.png",
+   "sha256": "2f2e36628633f94353bef1ab68848e7ad7d952ff811e78027295c1b657725155",
+   "bare": "out/work/tt_1.1_bare/keys-phoneUpright-t900-tellPyre-a0-bare.png"
+  }
+ },
+ "worst": {
+  "outside": 0,
+  "reachOffPx": [
+   -0.03,
+   -0.0
+  ],
+  "rimDifferInMiddle": 0,
+  "lightAdded": {
+   "tellPyre": [
+    1.0,
+    1.0
+   ],
+   "tellPyreHalf": [
+    0.475,
+    0.489
+   ],
+   "tellPyreRim": [
+    0.655,
+    0.661
+   ]
+  },
+  "strengthByRing": {
+   "tellPyre": [
+    [
+     0.481,
+     0.483
+    ],
+    [
+     0.483,
+     0.484
+    ],
+    [
+     0.482,
+     0.485
+    ],
+    [
+     0.484,
+     0.485
+    ],
+    [
+     0.483,
+     0.484
+    ]
+   ],
+   "tellPyreHalf": [
+    [
+     0.235,
+     0.245
+    ],
+    [
+     0.238,
+     0.25
+    ],
+    [
+     0.238,
+     0.25
+    ],
+    [
+     0.24,
+     0.253
+    ],
+    [
+     0.241,
+     0.253
+    ]
+   ],
+   "tellPyreRim": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.154,
+     0.156
+    ],
+    [
+     0.314,
+     0.316
+    ],
+    [
+     0.465,
+     0.466
+    ],
+    [
+     0.483,
+     0.484
+    ]
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The tell before the hit, the round three ways, as it is, half and the rim alone, the palest and the darkest floor, computer and upright phone at true size, a stand-in - main d76bc4f5 - 2889x4256.jpg",
+  "bytes": 2670955
+ }
+}

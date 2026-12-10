@@ -37,7 +37,13 @@ export function verifyData(dataDir, root, overridesFile) {
     if (p.source === 'prose') {
       // a setting the plan states only in its words: the line must hold the words, and the words the value's own text
       const number = typeof s.raw === 'string' ? s.raw.split(' ')[0] : null;
+      const o = overrides.get(name);
       if (text === undefined || !p.words || !text.includes(p.words)) differ.push({ name, why: `${p.file}:${p.line} does not hold the plan's words the setting was read from` });
+      else if (o) {
+        // it has a line of the overrides: the words hold the plan's value the line was written against, and the data the new one
+        if (o.file !== p.file || o.line !== p.line || !p.words.includes(o.plan)) differ.push({ name, why: `the override was written against ${o.file}:${o.line} = ${o.plan}; the plan's words there do not hold that` });
+        else if (s.raw !== o.next || s.overridden !== true) differ.push({ name, why: `the data holds ${s.raw}, the override says ${o.next}` });
+      } else if (s.overridden) differ.push({ name, why: 'the data holds a changed value of the plan\'s words and the overrides have no line for it' });
       else if (s.kind === 'colour') {
         // a colour of the plan's words: the words hold it as the plan writes it
         if (typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the colour ${JSON.stringify(s.raw)}` });
@@ -50,7 +56,8 @@ export function verifyData(dataDir, root, overridesFile) {
       } else if (p.numberInAWord) {
         // the plan writes this number as a word: the words hold the word, and the word is the value's number
         if (number === null || !p.words.includes(number) || WORD_NUMBERS[number.toLowerCase()] !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a number in a word` });
-      } else if (number === null || !p.words.includes(number) || Number(number.replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });
+      // a share in hundredths bears its sign in the value's text ("8%"): the words hold it with the sign
+      } else if (number === null || !p.words.includes(number) || Number((s.unitInValue === '%' ? number.replace(/%$/, '') : number).replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });
       proseSettings++;
       continue;
     }
@@ -88,8 +95,31 @@ export function verifyData(dataDir, root, overridesFile) {
     strings++;
     const p = textProv[key];
     const line = p ? lineOf(p.file, p.line) : undefined;
+    // A string laid as a marked pick (pipeline/words.picks.tsv) is held against its row: the key, the words, what they fill, the mark.
+    if (p?.source === 'pick') {
+      const cells = (line ?? '').split('\t');
+      if (cells[0] !== key || cells[1] !== value || cells[2] !== p.fills || cells[3] !== p.pick || !String(p.pick).startsWith('PICK: ') || String(p.file).startsWith('game-plan/')) differ.push({ name: key, why: 'the row of the picks does not hold the key, the words, what they fill and the mark' });
+      continue;
+    }
+    // A string a ruling changed (pipeline/WORDS-OVERRIDES.tsv) is the plan plus its row: the plan's line still holds
+    // the key and the words the row was written against, and the row holds the key, the plan's place, both words.
+    if (p?.overridden) {
+      const o = p.overridden;
+      const cells = (lineOf(o.overridesFile, o.overridesLine) ?? '').split('\t');
+      if (!line || !line.includes('`' + key + '`') || !line.includes('`' + o.plan_words + '`')) differ.push({ name: key, why: `the words were changed against ${p.file}:${p.line} = ${o.plan_words}; the plan line does not hold the key and those words any more` });
+      else if (cells[0] !== key || cells[1] !== p.file || cells[2] !== String(p.line) || cells[3] !== o.plan_words || cells[4] !== value || o.new_words !== value || String(o.overridesFile).startsWith('game-plan/')) differ.push({ name: key, why: 'the data holds changed words and the row of the changed words does not hold the key, the plan\'s place, the plan\'s words and the new words' });
+      continue;
+    }
     if (!line || !line.includes('`' + key + '`') || !line.includes('`' + value + '`')) differ.push({ name: key, why: 'the plan line does not hold the key and the string' });
   }
+  // and the other way: every row of the changed words is a string of the data that says the row changed it
+  const WORD_OVERRIDES = 'pipeline/WORDS-OVERRIDES.tsv';
+  fs.readFileSync(path.join(root, WORD_OVERRIDES), 'utf8').split('\n').forEach((l, i) => {
+    if (i === 0 || l === '') return;
+    const key = l.split('\t')[0];
+    const o = textProv[key]?.overridden;
+    if (!o || o.overridesFile !== WORD_OVERRIDES || o.overridesLine !== i + 1) differ.push({ name: key, why: `${WORD_OVERRIDES}:${i + 1} changes the words and the data does not say so` });
+  });
   for (const key of Object.keys(text.rankCards)) {
     const p = textProv[key];
     const line = p ? lineOf(p.file, p.line) : undefined;

@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
-import { composedPicture, itemAddress, itemOf, ITEM_IDS, ITEMS_AT } from '../../src/ui/item-art';
+import { composedPicture, itemAddress, itemOf, ITEM_IDS, ITEMS_AT, SUPPLY_IDS } from '../../src/ui/item-art';
 import { addressesOf, heldIn, readRegister } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit, KitIo } from '../../src/ui/paint';
@@ -42,7 +42,9 @@ describe('an item\'s picture: the file a layout\'s name stands for', () => {
       expect(itemOf(composedPicture(id)), id).toBe(id);
       expect(existsSync(resolve(ROOT, SITE, itemAddress(id))), itemAddress(id)).toBe(true);
     }
-    const files = readdirSync(resolve(ROOT, SITE, ITEMS_AT)).filter((name) => name.endsWith('.webp')).map((name) => `${ITEMS_AT}${name}`).sort();
+    // The two cards that are no item's have their pictures in the folder too (O1456; tests/ui/supplies-art.test.ts holds them).
+    const supplies = new Set([...SUPPLY_IDS].map(itemAddress));
+    const files = readdirSync(resolve(ROOT, SITE, ITEMS_AT)).filter((name) => name.endsWith('.webp')).map((name) => `${ITEMS_AT}${name}`).filter((address) => !supplies.has(address)).sort();
     expect(files).toEqual(IDS.map(itemAddress).sort());
   });
 
@@ -64,7 +66,7 @@ describe('an item\'s picture: the file a layout\'s name stands for', () => {
         const go = (el: unknown): void => {
           if (typeof el !== 'object' || el === null) return;
           const row = el as { picture?: unknown; fit?: unknown };
-          if (typeof row.picture === 'string' && itemOf(row.picture) !== null) { places += 1; fits.add(String(row.fit)); }
+          if (typeof row.picture === 'string' && ITEM_IDS.has(itemOf(row.picture) ?? '')) { places += 1; fits.add(String(row.fit)); }
           for (const value of Object.values(el)) go(value);
         };
         go(JSON.parse(readFileSync(path, 'utf8')));
@@ -132,7 +134,9 @@ describe('an item\'s picture: what the painter draws', () => {
     ask: (address) => { asked.push(address); },
   });
 
-  for (const [what, width, height] of [['taller than wide', BOX.width / 4, BOX.height / 2], ['wider than tall', BOX.width * 2, BOX.height / 2], ['the box\'s own shape', BOX.width * 2, BOX.height * 2]] as const) {
+  // Each made-up file is at least its box on one side: a file smaller than its box is drawn at its own size and
+  // fills no side (the lead's ruling of Dec 6, 2026, 2:17 AM MT; tests/ui/art-size.test.ts holds that).
+  for (const [what, width, height] of [['taller than wide', BOX.width, BOX.height * 2], ['wider than tall', BOX.width * 2, BOX.height / 2], ['the box\'s own shape', BOX.width * 2, BOX.height * 2]] as const) {
     it(`a picture ${what}: whole in the box, its shape kept, in the middle, at the item's strength`, () => {
       const asked: string[] = [];
       const painter = new paint.ScreenPainter(kitWith(new Map([[ADDRESS, picture(width, height)]]), asked));
@@ -201,7 +205,10 @@ describe('an item\'s picture: what the painter draws', () => {
       expect(kit.stamp()).toBeGreaterThan(before);
     });
 
-    it('it is kept through a ride and after it: never let go, never loaded twice', async () => {
+    // TURNED with the lead's order of Dec 4, 2026, 11:27 PM MT ("at a word that is not a ride's the loader empties
+    // wanted first": a ride left lets its single pictures go, tests/ui/paint-left.test.ts). Before it the clause
+    // held "kept through a ride and after it: never let go, never loaded twice".
+    it('it is kept through a ride told with no list, never let go in it and never loaded twice; the ride left, it is let go once and comes again when a screen asks', async () => {
       const log: string[] = [];
       const kit = paint.kitOf(MADE_UP, ioOf(log));
       await kit.ready;
@@ -212,10 +219,15 @@ describe('an item\'s picture: what the painter draws', () => {
       // the red control of the holding: the menus' own picture did go
       expect(addressesOf(MADE_UP).filter((address) => !heldIn(MADE_UP, RUN).includes(address)).map((address) => count(log, `unload ${address}`))).toEqual([1]);
       expect(kit.texture(ADDRESS)).toBe(had);
-      await kit.hold!(MENUS);
-      expect(kit.texture(ADDRESS)).toBe(had);
       expect(count(log, `unload ${ADDRESS}`)).toBe(0);
       expect(count(log, `load ${ADDRESS}`)).toBe(1);
+      await kit.hold!(MENUS);
+      expect(kit.texture(ADDRESS)).toBeUndefined();
+      expect(count(log, `unload ${ADDRESS}`)).toBe(1);
+      kit.ask!(ADDRESS);
+      await kit.asked!();
+      expect(kit.texture(ADDRESS)).toBeDefined();
+      expect(count(log, `load ${ADDRESS}`)).toBe(2);
     });
 
     it('a file that fails is named among the faults; it is not fetched at every asking, and is tried again when the holding turns', async () => {

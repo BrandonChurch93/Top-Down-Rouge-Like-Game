@@ -1,0 +1,236 @@
+{
+ "tree": "TREE: 0e190a9a4f4883bca9b516edd4a1d422942e6c63, no uncommitted file of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+ "approvedSha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Giant Frost Draugr",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1145,
+    1374
+   ],
+   "outline": [
+    942,
+    1284
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "file": "assets-src/body-la5-giant-frost-draugr/original/t1_look.png",
+   "take": 1
+  },
+  {
+   "name": "Giant Snow Stalker",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "outline": [
+    1402,
+    987
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "file": "assets-src/body-la5-giant-snow-stalker/original/t2_look.png",
+   "take": 2
+  },
+  {
+   "name": "Giant Glacial Ram",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "outline": [
+    1398,
+    1022
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   },
+   "file": "assets-src/body-la5-giant-glacial-ram/original/t1_look.png",
+   "take": 1
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "open snow",
+   "patch": [
+    800,
+    270,
+    1370,
+    490
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Giant Frost Draugr",
+     "asTaken": {
+      "p10": 2.6,
+      "middle": 4.51,
+      "contourPx": 602,
+      "differPx": 5394
+     },
+     "darkEdge": {
+      "p10": 3.21,
+      "middle": 6.04,
+      "contourPx": 560,
+      "differPx": 5708
+     }
+    },
+    {
+     "name": "Giant Snow Stalker",
+     "asTaken": {
+      "p10": 3.31,
+      "middle": 5.53,
+      "contourPx": 517,
+      "differPx": 5981
+     },
+     "darkEdge": {
+      "p10": 2.99,
+      "middle": 5.86,
+      "contourPx": 488,
+      "differPx": 6252
+     }
+    },
+    {
+     "name": "Giant Glacial Ram",
+     "asTaken": {
+      "p10": 2.69,
+      "middle": 4.57,
+      "contourPx": 485,
+      "differPx": 6580
+     },
+     "darkEdge": {
+      "p10": 3.29,
+      "middle": 5.92,
+      "contourPx": 441,
+      "differPx": 6805
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the dark paving",
+   "patch": [
+    520,
+    390,
+    780,
+    610
+   ],
+   "laidTimes": 3,
+   "looks": [
+    {
+     "name": "Giant Frost Draugr",
+     "asTaken": {
+      "p10": 1.78,
+      "middle": 3.4,
+      "contourPx": 602,
+      "differPx": 5354
+     },
+     "darkEdge": {
+      "p10": 2.41,
+      "middle": 4.28,
+      "contourPx": 560,
+      "differPx": 5685
+     }
+    },
+    {
+     "name": "Giant Snow Stalker",
+     "asTaken": {
+      "p10": 2.01,
+      "middle": 3.89,
+      "contourPx": 517,
+      "differPx": 5820
+     },
+     "darkEdge": {
+      "p10": 2.05,
+      "middle": 3.73,
+      "contourPx": 488,
+      "differPx": 6090
+     }
+    },
+    {
+     "name": "Giant Glacial Ram",
+     "asTaken": {
+      "p10": 1.73,
+      "middle": 3.23,
+      "contourPx": 485,
+      "differPx": 6545
+     },
+     "darkEdge": {
+      "p10": 1.97,
+      "middle": 3.94,
+      "contourPx": 441,
+      "differPx": 6750
+     }
+    }
+   ]
+  },
+  {
+   "ground": "open snow again",
+   "patch": [
+    800,
+    270,
+    1370,
+    490
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Snow Stalker, take 1, not kept",
+     "asTaken": {
+      "p10": 3.16,
+      "middle": 5.44,
+      "contourPx": 504,
+      "differPx": 5077
+     },
+     "darkEdge": {
+      "p10": 3.15,
+      "middle": 5.9,
+      "contourPx": 453,
+      "differPx": 5356
+     }
+    },
+    {
+     "name": "Snow Stalker, take 2, KEPT",
+     "asTaken": {
+      "p10": 3.09,
+      "middle": 5.58,
+      "contourPx": 517,
+      "differPx": 5987
+     },
+     "darkEdge": {
+      "p10": 3.18,
+      "middle": 5.78,
+      "contourPx": 488,
+      "differPx": 6266
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL THREE are laid by the page with no rim and no shadow and lie flat; the ground is a painting's, not the game's floor: how they read on the game's floor of land 5 is UNKNOWN. The Giant Frost Draugr and the Giant Glacial Ram are the files of the first sheet, unchanged, and my faults of them stand as written there (the blade across the shins; the Ram whole in its canvas by one pixel).",
+  "GIANT SNOW STALKER, TAKE 2, AS RULED: the tail hangs down against the hind legs and nothing reaches out behind the rump, so the body itself is drawn at the class's length: beside the first take on the same snow it is clearly the larger and heavier animal and stands with the Ram as a giant. The coat is dark slate with a charcoal back: a dark mass on the snow, no longer the snow's grey.",
+  "ITS FAULTS: (1) at 100 percent the darker coat swallows the drawing inside it: the mane, the back and the far legs are one dark shape, and the amber eyes are two pixels, hardly seen; the pale ruff and muzzle and the pale paws carry the head and the feet. (2) The tucked tail and the hind legs make one dark clump behind, which at 100 percent can read as a fifth leg. (3) It reaches forward in a long stalking stride, the near forepaw far in front, more than it stands on four flat paws as asked. (4) The tool gave 1536x1024 where 1:1 was asked.",
+  "THE PAINTER'S ROUGH MEASURE says no more of take 2 than of take 1: with the dark edge 2.99 on the open snow where it stands among the three and 3.18 beside take 1 (3.15), 2.05 on the dark paving (take 1: 2.21). The measure moves by that much with the place on the patch (take 1 read 3.08 on the first sheet), so no difference between the takes is found by it. On the dark paving all three still lose their feet.",
+  "CHANGE I WOULD ASK: none of the look. Its sheets are asked with the tail low and close unless a pose says where the tail is, and with the eyes painted large and bright."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 5 giants, the kept looks with the Snow Stalker's second take, on the approved Frostpeak Pass, a reference ground, 100 percent and 200 - 1590x4260.jpg",
+ "bytes": 1826336
+}

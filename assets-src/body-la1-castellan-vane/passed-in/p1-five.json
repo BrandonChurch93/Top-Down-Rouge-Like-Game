@@ -1,0 +1,51 @@
+{
+ "file": "passed-in/p1-five.png",
+ "from": "references/approved/Dusk Knight - Approved - EN6 - Borderland Keep lord Castellan Vane three phases - 1672x941.png",
+ "figure": 0,
+ "approvedBox": [
+  57,
+  38,
+  430,
+  898
+ ],
+ "scale": 0.7332333083270817,
+ "boxes": [
+  [
+   81,
+   35,
+   273,
+   631
+  ],
+  [
+   515,
+   35,
+   273,
+   631
+  ],
+  [
+   950,
+   35,
+   273,
+   631
+  ],
+  [
+   1384,
+   35,
+   273,
+   631
+  ],
+  [
+   1818,
+   35,
+   273,
+   631
+  ]
+ ],
+ "places": [
+  434.4,
+  434.4,
+  434.4,
+  434.4,
+  434.4
+ ]
+}

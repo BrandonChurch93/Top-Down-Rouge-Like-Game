@@ -7,18 +7,30 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wholePart } from './whole-part.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const OUT = 'src/world/bodies/big/keys.json';
 /** The parts of the big bodies, in the order they are painted (work/SAMPLE-MAP.md, P9). */
-export const PARTS = ['body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain', 'body-la1-giant-gargoyle-hound', 'body-la1-giant-battering-rammer'];
+export const PARTS = [
+  'body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain', 'body-la1-giant-gargoyle-hound', 'body-la1-giant-battering-rammer',
+  'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf', 'body-la2-giant-barkskin-treant',
+  'body-la1-houndmaster',
+  'body-la3-giant-bog-drowned', 'body-la3-giant-marsh-leech', 'body-la3-giant-mire-troll',
+  'body-la4-giant-sand-skitterer', 'body-la4-giant-jackal-raider', 'body-la4-giant-sandstone-golem',
+  'body-la5-giant-frost-draugr', 'body-la5-giant-snow-stalker', 'body-la5-giant-glacial-ram',
+  'body-la1-brigand-quarrelmaster', 'body-la1-powder-badger', 'body-la1-skull-banner-warchief', 'body-la1-warchief-standard',
+  'body-la1-fox-plunder-rider',
+  'body-la7-giant-redcap-cutthroat', 'body-la7-giant-gloam-hound', 'body-la7-giant-blackthorn-knight',
+  'body-la8-giant-marble-acolyte', 'body-la8-giant-brazen-eye-wheel', 'body-la8-giant-dawn-lancer',
+];
 
 export function read(root = ROOT) {
   const parts = {};
   for (const name of PARTS) {
     const file = join(root, 'assets-src', name, 'part.json');
     if (!existsSync(file)) continue;
-    const part = JSON.parse(readFileSync(file, 'utf8'));
+    const part = wholePart(name, root);   // with the frames of a further picture, which stand beside part.json (whole-part.mjs)
     if (part.looks.length !== 1) throw new Error(`keys: ${name} holds ${part.looks.length} looks; one is read`);
     const look = part.looks[0];
     const names = new Set(part.frames.map((f) => f.name));
@@ -26,7 +38,9 @@ export function read(root = ROOT) {
     for (const [clip, keys] of Object.entries(look.sets)) {
       keys.forEach((key, i) => {
         if (key !== `${clip}-${i + 1}`) throw new Error(`keys: ${name}: key ${i + 1} of ${clip} is named ${key}`);
-        for (const frame of [key, `edge-${key}`, `flash-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        for (const frame of [key, `edge-${key}`]) if (!names.has(frame)) throw new Error(`keys: ${name} holds no frame ${frame}`);
+        // the key's white shape is no frame of the part (shape.ts: made at the draw from the key's own frame); its file stands beside the key
+        if (!existsSync(join(root, 'assets-src', name, 'flash', `${key}.png`))) throw new Error(`keys: ${name} holds no file flash/${key}.png`);
       });
       clips[clip] = keys.length;
     }

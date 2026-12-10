@@ -205,11 +205,10 @@ for (const { code: land, number: n } of LANDS) {
     const twin = ride(n, b.body, null);
     TWINS.set(b.body, twin);
     for (const state of STATES) {
-      // PICK (BALANCE-feel.md l.399, LR91: a body "must wait at least `arrival_grace_s`" after it "crosses onto
-      // the visible screen"; BALANCE-build.md l.96, LR80, stops "all its clocks" in a Freeze and does not name
-      // this one): the grace is the screen's wait, not a clock of the body, and runs on in a Freeze; a
-      // state's stretch is looked for from the grace's end, so no control of the grid lands in it. To undo:
-      // look from step 0, and shift Enemy.onScreenTick in the module's standStill.
+      // RULED (the manager's BUILD-57, point 10 (c), work/manager/BUILD-57.md l.62: "the grace is a clock of
+      // that body"; BALANCE-build.md l.94, LR80): a tick a body is held inside its arrival grace is no tick
+      // of the grace (the module's standStill; tests/sim/enemies/grace-freeze.test.ts). A state's stretch is
+      // looked for from the grace's end, so no control of the grid lands in it.
       // Not to be hit and above the soil (a Burrower in the first key of its tell, ENEMIES-behaviours.md
       // l.468) is the cell of 'untargetable' where a ride shows it: under the soil is a cell of its own.
       const bare = (f: Frame): boolean => f.states.includes('untargetable') && !f.states.includes('under ground');
@@ -286,10 +285,13 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
       const has = firstNot(got, at, 'tell');
       if (want !== has) out.push(`the tell does not run on: it ends at step ${has}, the twin's at ${want}`);
       else if (want >= 0 && want <= at + n && t[want]!.states.includes('travelling strike')) {
-        // PICK (BALANCE-build.md l.108 says what a root does that lands in a travelling strike, "the body
+        // RULED, the reading stands (the manager's BUILD-57, point 10 (c), work/manager/BUILD-57.md l.62,
+        // "The other two picks stand", of the lead's mail 43, point 7: "a root still holding when a tell ends
+        // lets the strike end into its recovery"). BALANCE-build.md l.108 says what a root does that lands
+        // in a travelling strike, "the body
         // stops where it is ... and the strike ends into its recovery", and not what one does that still
-        // holds when the travel would begin): the same, at the strike's first step: no step is gone, the
-        // lane ahead is cleared and the recovery begins where the body stands. To undo: this branch.
+        // holds when the travel would begin: the same, at the strike's first step: no step is gone, the
+        // lane ahead is cleared and the recovery begins where the body stands.
         const rec = firstAct(got, want, 'recover');
         if (rec < 0 || rec > want + 1) out.push(`rooted at its tell's end, the travelling strike does not end into its recovery at once (recovery at step ${rec}, the tell's end ${want})`);
       } else if (want >= 0 && g[want]!.act !== t[want]!.act) out.push(`after its tell the act is '${g[want]!.act}', the twin's '${t[want]!.act}'`);
@@ -355,13 +357,14 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
     }
     // "Its danger marks stay as they are and stop filling. ... Shots already loosed fly on": a mark that
     // is still a warning when the Freeze lands is a warning yet at the thaw.
-    // PICK (BALANCE-build.md l.94, LR80, "Its danger marks stay as they are and stop filling", names the
+    // RULED, as built (the lead's mail to all builders of Dec 4, 2026, 12:48 PM MT: "a land rule's placed
+    // effect fills on while the body that laid it is frozen (as built)"). BALANCE-build.md l.94, LR80, "Its
+    // danger marks stay as they are and stop filling", names the
     // frozen body's marks; ENEMIES-behaviours.md l.517 calls a land rule's follow-up a "delayed follow-up"
     // with a warning place of its own, dropped "on an arena boundary or stage end, not merely because their
-    // source gets hit"; no line says whether such an effect, once placed, stops filling while the body that
-    // laid it is frozen): it is the land's and fills on, as a shot already loosed flies on; the marks LR80
-    // stops are those of the body's own attack. As built (landrule.ts, ridges.ts, shards.ts, the Toad's
-    // pool). To undo: drop `!k.land` here and in `warns`, and hold those marks in the module's standStill.
+    // source gets hit"; such an effect, once placed, is the land's and fills on, as a shot already loosed
+    // flies on; the marks LR80 stops are those of the body's own attack (landrule.ts, ridges.ts, shards.ts,
+    // the Toad's pool).
     const kept = g[Math.min(at + n, g.length - 1)]!.marks;
     for (const m of g[at]!.marks.filter((k) => k.phase === 'tell' && !k.land)) {
       const now = kept.find((k) => k.id === m.id);
@@ -370,10 +373,12 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
     }
     // "At the thaw the body, clocks and marks resume from the same point": the ride from the thaw on is the
     // twin's from the step the Freeze landed, step by step (the rider stands, nothing else is on the field).
-    // PICK (ENEMIES-behaviours.md l.112 to l.121: the Crow Sweep's lane and band are one mark of the whole
-    // flock, and no line says what the band does when a bird of it is frozen before the launch): the band
-    // is the flock's and goes on; a held bird falls behind it (src/sim/enemies/crow.ts, hold). A bird's own
-    // clock, its recovery, stops as LR80 says. To undo: drop `flocks`.
+    // RULED, the reading stands (the manager's BUILD-57, point 10 (c), work/manager/BUILD-57.md l.62, "The
+    // other two picks stand", of the lead's mail 43, point 7: "a crow frozen before the launch falls behind").
+    // The Crow Sweep's lane and band (ENEMIES-behaviours.md l.112 to l.121) are one mark of the whole flock:
+    // the band times the flock's crossing (the tick it is live, the tick it reaches the far edge, the tick
+    // the head row is launched) and is the flock's, not a bird's; it goes on, and a held bird falls behind
+    // it (src/sim/enemies/crow.ts, hold). A bird's own clock, its recovery, stops as LR80 says.
     const flocks = twin.role === FLOCK && actAt !== 'recover';
     for (let k = 1; !flocks && at + n + k < g.length; k++) {
       const a = g[at + n + k]!;

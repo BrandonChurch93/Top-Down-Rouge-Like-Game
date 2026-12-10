@@ -27,27 +27,39 @@ import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.m
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
+import { readRunnerStrongerSpill, RunnerStrongerSpillError } from './runnerstrongerspill.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
+import { readWordPicks, WordPickError } from './wordpicks.mjs';
+import { readWordOverrides, applyWordOverrides, readLengthModel, WordOverrideError } from './wordoverrides.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
 import { readCardOverrides, CardOverrideError } from './cardoverrides.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
+import { readRosterRaises, RosterRaiseError } from './rosterraises.mjs';
+import { readEliteMoveSounds, EliteMoveSoundError } from './elitemovesounds.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
+import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
+import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmoveposerate.mjs';
+import { readLandRuleNames, LandRuleNameError } from './landrulenames.mjs';
+import { readLawful, checkLawful } from './lawful.mjs';
+import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
+import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
-import { readSoundEnds } from './soundends.mjs';
+import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
+import { readStylesAdded, StyleAddedError } from './stylesadded.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
 
@@ -55,6 +67,7 @@ import { readEliteNumbers } from './elitenumbers.mjs';
 const PACKS_PLAN_FILE = 'PACKS.md';
 const PACK_LIST_WORDS = 'the pack list';
 import { makeIndexTs } from './indexts.mjs';
+import { readNameInSentence } from './nameinsentence.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
 export class BuildError extends Error {}
@@ -118,6 +131,12 @@ export function buildData(root, opt = {}) {
   const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
   Object.assign(settings, proseSettings.values);
   Object.assign(settingsProv, proseSettings.provenance);
+  // A line of the overrides that names one of them is laid now, as a line of a setting the plan names is: against
+  // the file and line the setting was read from and the value as the plan's words write it (figures, or the word
+  // where the plan writes the number as a word). The provenance keeps the plan's words and the line's record.
+  const overProse = proseOverrides.filter((o) => Object.hasOwn(proseSettings.values, o.setting));
+  applyOverrides(settings, settingsProv, overProse, overridesName);
+  for (const o of overProse) proseOverrides.splice(proseOverrides.indexOf(o), 1);
 
   // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
   // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
@@ -127,6 +146,11 @@ export function buildData(root, opt = {}) {
   Object.assign(settings, addendaSettings.values);
   Object.assign(settingsProv, addendaSettings.provenance);
   for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
+
+  // The values a setting may not take, by a ruling (pipeline/LAWFUL.tsv): the settings as they stand after the
+  // overrides are held to its lines, and the build stops by name on a value a line refuses.
+  const lawfulName = 'pipeline/LAWFUL.tsv';
+  const lawfulRows = checkLawful(settings, settingsProv, readLawful(fs.readFileSync(path.join(root, lawfulName), 'utf8'), lawfulName), lawfulName, overridesName);
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -153,6 +177,39 @@ export function buildData(root, opt = {}) {
     for (const n of o.notParsed) notParsed.push({ what: 'words', ...n });
   }
   for (const n of words.notParsed) notParsed.push({ what: 'words', ...n });
+  // The words of the plan that a ruling changed (pipeline/WORDS-OVERRIDES.tsv, the sister of the settings' table):
+  // laid over the text file's own words AFTER the plan's other files were read against them, so what another file
+  // of the plan says of a key is still held to the plan's own words. The plan's file and line stay the source.
+  const wordOverridesWhere = 'pipeline/WORDS-OVERRIDES.tsv';
+  let wordOverrides;
+  try {
+    wordOverrides = applyWordOverrides(words.strings, words.provenance, readWordOverrides({ path: wordOverridesWhere, text: fs.readFileSync(path.join(root, wordOverridesWhere), 'utf8') }),
+      words.placeholders, otherWords.strings, wordOverridesWhere, () => readLengthModel(textPath, readSource(textPath)));
+  } catch (e) { if (e instanceof WordOverrideError) throw new BuildError(e.message); throw e; }
+  // The words no line of the plan gives, laid by a ruling as marked picks (pipeline/words.picks.tsv): strings
+  // beside the plan's, each with its row as its source. A key the plan holds stops the build.
+  const wordPicksWhere = 'pipeline/words.picks.tsv';
+  let wordPicks;
+  try {
+    // the plan's own blanks that the game's strings fill (the pack list's blank is the packs' alone, as below)
+    const planBlanks = Object.fromEntries(Object.entries(words.placeholders)
+      .filter(([n]) => !String(words.provenance[`{${n}}`]?.filledFrom ?? '').includes(PACK_LIST_WORDS))
+      .map(([n, v]) => [n, { longest: v.longest, file: words.provenance[`{${n}}`].file, line: words.provenance[`{${n}}`].line }]));
+    wordPicks = readWordPicks({ path: wordPicksWhere, text: fs.readFileSync(path.join(root, wordPicksWhere), 'utf8') }, { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), planBlanks);
+  } catch (e) { if (e instanceof WordPickError) throw new BuildError(e.message); throw e; }
+  // The words an addendum of the kit lays (pipeline/addenda-words.where.tsv): one table in the text file's own form
+  // under a heading of the addendum, read by the plan's own reader of a table of words. A key the plan or a pick
+  // holds stops the build. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaWordsWhere = 'pipeline/addenda-words.where.tsv';
+  let addendaWords;
+  try {
+    addendaWords = readAddendaWords((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+      { ...words.strings, ...otherWords.strings }, new Set(Object.keys(words.rankCards)), wordPicks.strings,
+      { path: addendaWordsWhere, text: fs.readFileSync(path.join(root, addendaWordsWhere), 'utf8') });
+  } catch (e) { if (e instanceof AddendumWordError) throw new BuildError(e.message); throw e; }
+  // Every string of the data and its source: the text file's, the other plan files', the picks', the addenda's.
+  const allStrings = { ...words.strings, ...otherWords.strings, ...wordPicks.strings, ...addendaWords.strings };
+  const allStringsProv = { ...words.provenance, ...otherWords.provenance, ...wordPicks.provenance, ...addendaWords.provenance };
   for (const d of words.double) notParsed.push({ what: 'words', name: d.key, file: d.file, line: d.line, why: 'the key is in the text file twice; the first stands' });
 
   // 4. The sound events and the list of music.
@@ -263,6 +320,18 @@ export function buildData(root, opt = {}) {
   // window_rule, nothing changed. The provenance keeps the carried file's own hash and names what was added.
   const windowPromise = readWindowPromise(firstRun.byPath, `${planDir}/rulings/LR515.md`, ui.rules);
   uiProv.rules.added = { by: 'pipeline/lib/windowpromise.mjs', note: windowPromise.note, values: windowPromise.provenance };
+  // A ground of the styles an addendum of the kit lays (the composed styles are carried and not edited by hand):
+  // one name a row of pipeline/styles-added.where.tsv, its black a setting's value, nothing changed. The
+  // provenance keeps the carried file's own hash and names what was added.
+  const stylesAdded = (() => {
+    const stylesWhere = 'pipeline/styles-added.where.tsv', by = 'pipeline/lib/stylesadded.mjs';
+    let r;
+    try {
+      r = readStylesAdded({ path: stylesWhere, text: fs.readFileSync(path.join(root, stylesWhere), 'utf8') }, ui.styles, settings, settingsProv, by);
+    } catch (e) { if (e instanceof StyleAddedError) throw new BuildError(`styles added: ${e.message}`); throw e; }
+    uiProv.styles.added = { by, values: r.provenance };
+    return r;
+  })();
 
   // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
   // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
@@ -309,7 +378,7 @@ export function buildData(root, opt = {}) {
     // The two lists the line rule holds in the record's own code: the little words and the sentence keys.
     try {
       const b = readLineBreakRules((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
-        { ...words.strings, ...otherWords.strings }, { ...words.provenance, ...otherWords.provenance });
+        allStrings, allStringsProv);
       views.values.lineBreakRules = b.value;
       views.provenance.lineBreakRules = { ...b.provenance, sha256: Object.fromEntries(b.files.map((f) => [f, sources[f].sha256])) };
       views.counts.views++;
@@ -359,6 +428,20 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof RosterChildError) throw new BuildError(e.message); throw e; }
+  // How many bodies a land's Summoner raises in one cast, and which, by the body's own line and the rows of
+  // pipeline/roster-raises.where.tsv (views.rosterRaises).
+  const rosterRaises = (() => {
+    const raisesWhere = 'pipeline/roster-raises.where.tsv';
+    if (!views.values.summonerRaiseCount) throw new BuildError('view rosterRaises: the view summonerRaiseCount is not made before it');
+    try {
+      const r = readRosterRaises({ path: raisesWhere, text: fs.readFileSync(path.join(root, raisesWhere), 'utf8') }, firstRun.rosters.values, firstRun.rosters.provenance, views.values.summonerRaiseCount);
+      views.values.rosterRaises = r.value;
+      views.provenance.rosterRaises = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof RosterRaiseError) throw new BuildError(e.message); throw e; }
+  })();
   // What the table of the land rules gives beside each cap: the shares, the starts a minute, the levels and the
   // numbers of the review (views.landRuleTargets).
   try {
@@ -418,6 +501,51 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The most times one body begins a flash in a second, by the word of the player's flashing
+  // (views.hitFlashMostPerS), by the rows of pipeline/hit-flash-most.where.tsv: numbers the data already holds
+  // by name from the plan's words (after the overrides), or none by the plan's own words for the setting's word.
+  const hitFlashMost = (() => {
+    const flashWhere = 'pipeline/hit-flash-most.where.tsv';
+    const linesOf = (file) => firstRun.byPath.get(file)?.lines ?? [];
+    let r;
+    try {
+      r = readHitFlashMost({ path: flashWhere, text: fs.readFileSync(path.join(root, flashWhere), 'utf8') }, settings, settingsProv, views.values.prose, views.provenance.prose.values, linesOf);
+    } catch (e) { if (e instanceof HitFlashMostError) throw new BuildError(`view hitFlashMostPerS: ${e.message}`); throw e; }
+    views.values.hitFlashMostPerS = r.value;
+    views.provenance.hitFlashMostPerS = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The poses a second of a regular's walk, by its gait (views.regularMovePoseRate): the plan's own name in code
+  // marks in a cell of its table of clips, by the row of pipeline/regular-move-pose-rate.where.tsv.
+  const regularMovePoseRate = (() => {
+    const rateWhere = 'pipeline/regular-move-pose-rate.where.tsv';
+    let r;
+    try {
+      r = readRegularMovePoseRate({ path: rateWhere, text: fs.readFileSync(path.join(root, rateWhere), 'utf8') }, planDir, (file) => firstRun.byPath.get(file)?.lines);
+    } catch (e) { if (e instanceof RegularMovePoseRateError) throw new BuildError(`view regularMovePoseRate: ${e.message}`); throw e; }
+    views.values.regularMovePoseRate = r.value;
+    views.provenance.regularMovePoseRate = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The text key of the name of a land's rule, by land (views.landRuleNames): the run of keys the row of a blank
+  // gives in the plan's table of blanks; what fills the blank of the Land view's "Land rule" line.
+  const landRuleNames = (() => {
+    let r;
+    try {
+      r = readLandRuleNames(
+        Object.keys(words.placeholders).map((name) => ({ name, ...words.provenance[`{${name}}`] })),
+        allStrings, (key) => allStringsProv[key], levels.values.lands);
+    } catch (e) { if (e instanceof LandRuleNameError) throw new BuildError(e.message); throw e; }
+    views.values.landRuleNames = r.value;
+    views.provenance.landRuleNames = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The two sentences of every Bestiary entry, from the three places the plan keeps them in, under one name
   // (views.bestiaryWords), and the lords' three class words in capitals.
   const bestiaryWords = (() => {
@@ -461,6 +589,25 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof RunnerLandError) throw new BuildError(e.message); throw e; }
     views.values.runnerLands = r.value;
     views.provenance.runnerLands = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // What the stronger Runner's own card spills as it recovers, by land: the names of the settings, by the rows
+  // of pipeline/runner-stronger-spill.where.tsv (views.runnerStrongerSpill).
+  const runnerStrongerSpill = (() => {
+    const spillWhere = 'pipeline/runner-stronger-spill.where.tsv';
+    const linesOf = (file) => {
+      const md = firstRun.byPath.get(file);
+      if (!md) throw new BuildError(`view runnerStrongerSpill: the plan holds no file ${file}`);
+      return md.lines;
+    };
+    let r;
+    try {
+      r = readRunnerStrongerSpill({ path: spillWhere, text: fs.readFileSync(path.join(root, spillWhere), 'utf8') }, runnerLands, levels.cards.values, levels.cards.provenance, { value: kitCards.values, provenance: kitCards.provenance }, settings, linesOf);
+    } catch (e) { if (e instanceof RunnerStrongerSpillError) throw new BuildError(e.message); throw e; }
+    views.values.runnerStrongerSpill = r.value;
+    views.provenance.runnerStrongerSpill = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -663,6 +810,11 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers of the kit cards a ruling holds (pipeline/LAWFUL.cards.tsv): no setting, and no line of the
+  // overrides reaches them, so the plan's own value is held and a change of the plan that breaks a rule stops here.
+  const lawfulCardsName = 'pipeline/LAWFUL.cards.tsv';
+  const lawfulCardRows = checkLawfulCards(kitCards.values, views.values.kitNumbers, readLawfulCards(fs.readFileSync(path.join(root, lawfulCardsName), 'utf8'), lawfulCardsName), lawfulCardsName);
+
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
@@ -672,6 +824,22 @@ export function buildData(root, opt = {}) {
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
   const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
     { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') }, kitCards.values);
+  // A trigger no line names waits on no one: it leaves (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1324).
+  for (const name of triggersThatWait(soundTriggers.value, soundEnds.value)) throw new SoundEndError(`${soundWhere}:${soundTriggers.provenance.triggers[name].line}: the trigger "${name}" is named by no line that starts a cue and by no end of a loop: a row that waits on no one leaves the list`);
+  // The sound of an elite form's move: the rate of the plan's line (game-plan/SOUND.md, section 5.3) and, beside
+  // the lines of the sound triggers, the lines of each elite card made of its regular's (views.eliteMoveSounds).
+  const eliteMoveSounds = (() => {
+    const eliteSoundsWhere = 'pipeline/elite-move-sounds.where.tsv', cardsFile = `${planDir}/ENEMIES-behaviours.md`;
+    try {
+      const r = readEliteMoveSounds({ path: eliteSoundsWhere, text: fs.readFileSync(path.join(root, eliteSoundsWhere), 'utf8') }, { path: soundPlan, text: readSource(soundPlan) },
+        { path: cardsFile, text: readSource(cardsFile) }, behaviourNumbers.behaviourField.lines, soundTriggers.value, soundEnds.value.loops, Object.fromEntries(cues.order.map((id) => [id, cues.rows[id].name])));
+      views.values.eliteMoveSounds = r.value;
+      views.provenance.eliteMoveSounds = r.provenance;
+      views.counts.views++;
+      views.names = Object.keys(views.values).sort(cmp);
+      return r;
+    } catch (e) { if (e instanceof EliteMoveSoundError) throw new BuildError(e.message); throw e; }
+  })();
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -715,9 +883,9 @@ export function buildData(root, opt = {}) {
     (String(words.provenance[`{${n}}`]?.filledFrom ?? '').includes(PACK_LIST_WORDS) ? packPlaceholders : gamePlaceholders)[n] = v;
   }
   if (!Object.keys(packPlaceholders).length) throw new BuildError(`no placeholder of the text file is filled from "${PACK_LIST_WORDS}" any more; the row that held the sample pack's name no longer reads so`);
-  put('text.json', { strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, placeholders: gamePlaceholders });
+  put('text.json', { strings: allStrings, rankCards: words.rankCards, placeholders: gamePlaceholders });
   put('packs-text.json', { placeholders: packPlaceholders });
-  put('provenance/text.json', { ...words.provenance, ...otherWords.provenance });
+  put('provenance/text.json', allStringsProv);
   put('sound.json', { cues: cues.rows, cueOrder: cues.order, music: music.rows, musicOrder: music.order });
   put('provenance/sound.json', { cues: cues.provenance, music: music.provenance, columns: { cues: cues.columns, music: music.columns }, numericColumns: { cues: cues.numericColumns, music: music.numericColumns } });
   for (const [slug, t] of Object.entries(planTables.values)) put(`plan-tables/${slug}.json`, t);
@@ -769,6 +937,7 @@ export function buildData(root, opt = {}) {
     settingsFromProse: proseSettings.count,
     settingsFromAddenda: addendaSettings.count,
     addendaRead: addendaSettings.files,
+    addendaSetAnew: addendaSettings.setAnew,
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
@@ -781,11 +950,16 @@ export function buildData(root, opt = {}) {
     differInsideThePlan: disagreements.length + otherWords.differ.length,
     overrideRows: overrides.length,
     planSettingsBeforeOverrides: planSettingCount,
-    strings: Object.keys(words.strings).length + Object.keys(otherWords.strings).length,
+    strings: Object.keys(allStrings).length,
     stringsInTextFile: Object.keys(words.strings).length,
     stringsInOtherFiles: Object.keys(otherWords.strings).length,
+    stringsLaidAsPicks: wordPicks.order.length,
+    stringsFromAddenda: addendaWords.order.length,
+    addendaWordsRead: addendaWords.files,
+    addendaWordsSetAnew: addendaWords.setAnew,
     rankCards: Object.keys(words.rankCards).length,
     placeholders: Object.keys(words.placeholders).length,
+    wordOverrideRows: wordOverrides.length,
     soundCues: cues.order.length,
     music: music.order.length,
     planTables: planTables.count,
@@ -820,7 +994,7 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values).filter((n) => n !== packsSlug), packs: { slug: packsSlug }, settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values).filter((n) => n !== packsSlug), packs: { slug: packsSlug }, settings, strings: allStrings, rankCards: words.rankCards, cues: cues.order, music: music.order, nameInSentence: readNameInSentence(words.provenance) });
   for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
   manifest.onlyThePacksRead = { module: 'packs.ts', files: [`plan-tables/${packsSlug}.json`, 'packs-text.json'], why: `${planDir}/${PACKS_PLAN_FILE}: a build with packs off holds no pack list, no sample list and no plugin name; index.ts and its modules import none of these` };
@@ -847,11 +1021,19 @@ export function buildData(root, opt = {}) {
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
+  counts.runnerStrongerSpill = runnerStrongerSpill.counts;
+  counts.rosterRaises = rosterRaises.counts;
+  counts.eliteMoveSounds = eliteMoveSounds.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
   counts.cardOverrides = cardOverrides.counts;
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
+  counts.hitFlashMost = hitFlashMost.counts;
+  counts.regularMovePoseRate = regularMovePoseRate.counts;
+  counts.landRuleNames = landRuleNames.counts;
+  counts.stylesAdded = stylesAdded.count;
+  const wordOverrideRows = wordOverrides.map((key) => ({ key, ...words.provenance[key].overridden, plan_file: words.provenance[key].file, plan_line: words.provenance[key].line }));
+  return { files, manifest, counts, notParsed, overrides, wordOverrideRows, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, lawfulCards: { path: lawfulCardsName, rows: lawfulCardRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

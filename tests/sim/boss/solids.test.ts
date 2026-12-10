@@ -360,7 +360,10 @@ describe("a rest in an attack's place, the knight pinned against the ring wall b
       ['opening', 'charge', loop + 1, open],
     ]);
     expect(f.state.hazards.length).toBe(marks);
-    // The Ogre walked at him through its rests and never into the block.
+    // The Ogre gave ground through its rests (index.ts, giveGround; the manager's BUILD-55, point 3): set on
+    // the ring's middle, it stands there, and walks at him in none of them. Never in the block. He is pinned
+    // by the block and the ring's wall and not by its body, so no way opens: the rests go on (l.145).
+    expect(away(bossBody(f).pos, ring)).toBeLessThanOrEqual(NEAR);
     expect(clearOf(f, bossBody(f).pos, bossBody(f).radius)).toBeGreaterThan(-NEAR);
   });
 
@@ -713,6 +716,33 @@ describe("the contract's revision 2 on the boss's own events", () => {
     expect(hits[1]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, shockSpent: true });
     expect('smite' in hits[1]!).toBe(false);
     expect(hits[2]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, smite: true, shockSpent: true });
+  });
+
+  it('a hit no weapon of the rider dealt says so on enemyHit, copied from the request (contract 3, H13; modules.ts EnemyHit.weapon: "the event enemyHit then carries `source: \'enemy\'` too"), with a data id in weapon as with a null; every other hit carries no such key', () => {
+    // Every fight of the fixture's level that the boss's own frame plays: a giant and a Breaker (a role's and a
+    // lord's bodies land their hits in files of their own builders).
+    const level = bossFixture().data.level(bossFixture().state.meta.start.level);
+    const kinds: string[] = [];
+    for (let fight = 0; fight < level.fights.length; fight++) {
+      if (level.fights[fight]!.row.lord === true) continue;
+      const f = bossFixture();
+      const b = enter(f, fight);
+      const kind = own(f).kind;
+      if (kind !== 'giant' && kind !== 'breaker') continue;
+      kinds.push(kind);
+      const part = b.maxHp / 8;
+      hit(f, part);
+      boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: TEST_WEAPON, crit: false, source: 'enemy' });
+      boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: null, crit: false, source: 'enemy' });
+      boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: TEST_WEAPON, crit: false, source: 'enemy', smite: true, shockSpent: true });
+      const hits = events(f, 'enemyHit');
+      expect(hits.length).toBe(4);
+      expect('source' in hits[0]!).toBe(false);
+      expect(hits[1]).toMatchObject({ type: 'enemyHit', id: b.id, weapon: TEST_WEAPON, amount: part, source: 'enemy' });
+      expect(hits[2]).toMatchObject({ type: 'enemyHit', id: b.id, weapon: null, amount: part, source: 'enemy' });
+      expect(hits[3]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, source: 'enemy', smite: true, shockSpent: true });
+    }
+    expect([...new Set(kinds)].sort()).toEqual(['breaker', 'giant']);
   });
 
   it('the last boss that dies burning says so on enemyKilled, as its record does; one that did not burn carries no such key', () => {

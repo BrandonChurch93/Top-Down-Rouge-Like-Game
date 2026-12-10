@@ -1,0 +1,128 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 4:34 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN32-3 of Round 5: the same squat fae cutthroat in rust-brown leather, with the long ears, the big nose, the two tusks and the beard. STATED, my eye: it stands on both boots, flat and set apart, where EN32-3 lunges; the sickle is held up and forward in the near hand and crosses neither leg nor boot; a row of brass bells hangs at the belt; the cap is soft and its point bends back, not the stiff tall cap asked; the far hand hangs open in front of the far thigh. MEASURED: the tool gave 1254x1254; 2 islands of paint above alpha 24, the largest holds the share 1.0 to five places; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the same goblin in all four, the sickle carried in front of the chest; three keys of a walk, the near boot forward, the legs passing with the far boot lifted, the far boot forward; the cap's point moves little between them. MEASURED: the tool gave 1983x793 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the hop with the knees drawn up and the sickle thrown back overhead; landed squat, the blade drawn across the thumb; the grin under the cap with the sickle forward. The hop's figure faces down and to the right. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: crouched with the sickle hooked over the near shoulder; the far hand at the cap, the sickle low and level; shifted, the bells swung out at the back of the belt, the sickle low. All three crouch lower than the look. MEASURED: the tool gave 2126x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: two keys of one held pose, sat on its heels with both hands on the sickle's grip and the point down between the boots: the mouth open and the head up, then the head sunk with the cap over one eye. Both are turned nearer to full face than the look's three-quarter view. MEASURED: the tool gave 2032x774 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the cap knocked back off the brow, the mouth open; the hop back with both boots off the ground and the far hand thrown out; landed squat with the far hand flat on the cap. The first two are turned nearer to full face than the look. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hooktell",
+  "piece": "hook-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: the fingertips of the reaching hand of figure 4 stand on the right edge of the canvas (MEASURED: 9 px of paint on the right column, rows 384 to 392). The three poses are the card's. Take 2 asks the same with the hand whole inside the picture. MEASURED: the tool gave 1959x803 where 16:9 was asked; 4 figures stand apart; 9 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the sickle trailing low by the near boot, the body bent; a step forward with the sickle still low; upright with the sickle back over the near shoulder. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crytell",
+  "piece": "cry-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the sickle's blade at the bells of the belt, the fists at the hips; the same with the far fist raised; the head thrown back under the cap with both arms flung wide, the sickle out behind. The last is turned to the right in side view and is leaner than the look. MEASURED: the tool gave 2021x778 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crystrike",
+  "piece": "cry-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: one key: bent forward with the mouth wide open and the tusks showing, the sickle raised overhead in the near hand, the far fist clenched at the chest. Two figures were asked and two stand. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: a stamp with the near boot lifted high and the far hand clawing; the far hand at the cap; then the walk's stance with the sickle forward. MEASURED: the tool gave 2131x738 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:19 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the sickle on the ground at its boots, the arms hanging; sat down with the head sunk, the sickle lying in front; toppled on its side with the cap fallen off beside the head and the sickle under the hand. The dropped sickle of figure 2 lies apart from the body (five islands of paint, MEASURED): the cut joins it to the body nearest to it. The card's fourth, the spray of dust, is the effects' and not painted. MEASURED: the tool gave 2076x757 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookstrike",
+  "piece": "hook-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:21 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. The words first asked for this sheet were REFUSED by the tool at 5:19 PM MT (\"Content blocked by OpenAI moderation\"): no picture was made and no take is counted for it; this take asks the same three poses as one sweep of the sickle. STATED, my eye, the sheet seen whole at about two thirds of its size: the sickle swung forward and level beside the near hip; the near arm stretched forward and low with the blade curved round at the height of the knees; the sickle carried up and across the chest, the shoulders twisted. In the last the blade stands in front of the far shoulder, not beyond the far hip as asked. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_hooktell",
+  "piece": "hook-tell",
+  "take": 2,
+  "at": "Dec 6, 2026, 5:21 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the sickle swung back behind the near hip; the same with the far arm reached forward, the fingers spread; sunk low over the back leg, the far hand still reaching, the sickle far back. The reaching hand stands whole inside the picture. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

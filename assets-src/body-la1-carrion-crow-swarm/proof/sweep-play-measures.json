@@ -1,0 +1,211 @@
+{
+ "main": "054cb0ea",
+ "level": "LA1.5",
+ "seed": 20261202,
+ "browser": "159.0.8154.6",
+ "sheets": [
+  "Dusk Knight - Carrion Crow-Swarm sweep at play in its own level LA1.5, one crow a body drawn loose, hung 3 in 4 of its length (main 054cb0ea), part 1 of 3, the window and cuts at 100 percent - 1900x4505.jpg",
+  "Dusk Knight - Carrion Crow-Swarm sweep at play in its own level LA1.5, one crow a body drawn loose, hung 3 in 4 of its length (main 054cb0ea), part 2 of 3, the window and cuts at 100 percent - 1984x1945.jpg",
+  "Dusk Knight - Carrion Crow-Swarm sweep at play in its own level LA1.5, one crow a body drawn loose, hung 3 in 4 of its length (main 054cb0ea), part 3 of 3, cuts at 300 percent - 1654x3077.jpg"
+ ],
+ "sweeps": [
+  {
+   "window": "wide",
+   "sweep": 1,
+   "size": 15,
+   "formed": 7200,
+   "heading": "down",
+   "states": {
+    "tell": {
+     "from": 7200,
+     "to": 7293
+    },
+    "strike": {
+     "from": 7294,
+     "to": 7418
+    },
+    "recover": {
+     "from": 7419,
+     "to": 7463
+    }
+   },
+   "inViewFrom": 7302,
+   "inViewTo": 7430,
+   "mostInView": 15,
+   "died": 14,
+   "pxPerL": 80,
+   "approvedPx": 44,
+   "planPx": 44.0,
+   "stills": 13
+  },
+  {
+   "window": "wide",
+   "sweep": 2,
+   "size": 20,
+   "formed": 14945,
+   "heading": "left",
+   "states": {
+    "tell": {
+     "from": 15000,
+     "to": 15026
+    },
+    "strike": {
+     "from": 15027,
+     "to": 15241
+    },
+    "recover": {
+     "from": 15242,
+     "to": 15294
+    }
+   },
+   "inViewFrom": 15183,
+   "inViewTo": 15217,
+   "mostInView": 17,
+   "died": 0,
+   "pxPerL": 80,
+   "approvedPx": 44,
+   "planPx": 44.0,
+   "stills": 5
+  },
+  {
+   "window": "wide",
+   "sweep": 3,
+   "size": 18,
+   "formed": 20344,
+   "heading": "right",
+   "states": {
+    "tell": {
+     "from": 20400,
+     "to": 20426
+    },
+    "strike": {
+     "from": 20427,
+     "to": 20613
+    }
+   },
+   "inViewFrom": 20497,
+   "inViewTo": 20613,
+   "mostInView": 18,
+   "died": 17,
+   "pxPerL": 80,
+   "approvedPx": 44,
+   "planPx": 44.0,
+   "stills": 11
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 1,
+   "size": 15,
+   "formed": 7200,
+   "heading": "left",
+   "states": {
+    "tell": {
+     "from": 7200,
+     "to": 7281
+    },
+    "strike": {
+     "from": 7282,
+     "to": 7395
+    },
+    "recover": {
+     "from": 7396,
+     "to": 7440
+    }
+   },
+   "inViewFrom": 7370,
+   "inViewTo": 7440,
+   "mostInView": 15,
+   "died": 0,
+   "pxPerL": 96.44169222903548,
+   "approvedPx": 53,
+   "planPx": 53.0,
+   "stills": 7
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 2,
+   "size": 20,
+   "formed": 15328,
+   "heading": "left",
+   "states": {
+    "tell": {
+     "from": 15360,
+     "to": 15409
+    },
+    "strike": {
+     "from": 15410,
+     "to": 15523
+    },
+    "recover": {
+     "from": 15524,
+     "to": 15575
+    }
+   },
+   "inViewFrom": 15499,
+   "inViewTo": 15575,
+   "mostInView": 20,
+   "died": 0,
+   "pxPerL": 96.44169222903548,
+   "approvedPx": 53,
+   "planPx": 53.0,
+   "stills": 8
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 3,
+   "size": 18,
+   "formed": 20727,
+   "heading": "left",
+   "states": {
+    "tell": {
+     "from": 20760,
+     "to": 20808
+    },
+    "strike": {
+     "from": 20809,
+     "to": 20834
+    }
+   },
+   "inViewFrom": 20760,
+   "inViewTo": 20834,
+   "mostInView": 18,
+   "died": 4,
+   "pxPerL": 96.44169222903548,
+   "approvedPx": 53,
+   "planPx": 53.0,
+   "stills": 7
+  }
+ ],
+ "every": [
+  {
+   "window": "wide",
+   "sweep": 1,
+   "size": 15
+  },
+  {
+   "window": "wide",
+   "sweep": 2,
+   "size": 20
+  },
+  {
+   "window": "wide",
+   "sweep": 3,
+   "size": 18
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 1,
+   "size": 15
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 2,
+   "size": 20
+  },
+  {
+   "window": "phoneUpright",
+   "sweep": 3,
+   "size": 18
+  }
+ ]
+}

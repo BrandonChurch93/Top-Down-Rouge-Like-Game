@@ -1,0 +1,81 @@
+{
+ "tree": "TREE: fdcf76bef87df5883b11981f92453ac32db2ff33, with 1 uncommitted file(s) of src/ or assets-src/",
+ "replay": "out/work/bots/LA1.1/none/seed-0.json",
+ "step": 18700,
+ "tick": 18440,
+ "pxPerL": 64.91815476190476,
+ "with": {
+  "file": "out/work/giants/land3/fight0-wide-rules.png",
+  "sha256": "c0b579df7fea5deb8e89eb5f64d986148e39960887507f9eed71f409f23a260f"
+ },
+ "without": {
+  "file": "out/work/giants/land2-none/fight0-wide-rules.png",
+  "sha256": "de7437f91ca10080b2c63d82fecbb3d0e2bc4b3feb45f5f824a40dbdbc02654e"
+ },
+ "beside": "enemy_la3_giant_bog_drowned:-2.6:0:rest,enemy_la3_giant_marsh_leech:2.9:0:rest,enemy_la3_giant_mire_troll:-5.2:0:rest,enemy_la3_giant_bog_drowned:-2.6:2.5:tell,enemy_la3_giant_marsh_leech:2.9:2.5:tell,enemy_la3_giant_mire_troll:-5.2:2.5:tell",
+ "cells": [
+  {
+   "word": "Giant Bog Drowned, stands (rest)",
+   "box": [
+    685,
+    530,
+    853,
+    722
+   ],
+   "differPx": 7744
+  },
+  {
+   "word": "Giant Marsh Leech, stands (rest)",
+   "box": [
+    1042,
+    530,
+    1210,
+    722
+   ],
+   "differPx": 6866
+  },
+  {
+   "word": "Giant Mire Troll, stands (rest)",
+   "box": [
+    516,
+    530,
+    684,
+    722
+   ],
+   "differPx": 10395
+  },
+  {
+   "word": "Giant Bog Drowned, the tell of its first attack",
+   "box": [
+    685,
+    692,
+    853,
+    884
+   ],
+   "differPx": 9892
+  },
+  {
+   "word": "Giant Marsh Leech, the tell of its first attack",
+   "box": [
+    1042,
+    692,
+    1210,
+    884
+   ],
+   "differPx": 6354
+  },
+  {
+   "word": "Giant Mire Troll, the tell of its first attack",
+   "box": [
+    516,
+    692,
+    684,
+    884
+   ],
+   "differPx": 12004
+  }
+ ],
+ "differOutsidePx": 0,
+ "sheet": "Dusk Knight - Work In Progress - Land 3 giants drawn by the game beside the Giant Boar Raider on land 1's floor, 100 percent and 200 - 1418x1566.jpg",
+ "bytes": 775384
+}

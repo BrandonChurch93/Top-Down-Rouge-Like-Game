@@ -13,7 +13,7 @@ import { bodyDef, bodyId, enemies } from '../../src/sim/enemies/index';
 import { GLAMOUR_CARRIERS, copyOf, formed, glamourMeasures, glamourStage } from '../../src/sim/enemies/glamour';
 import { ruleCap } from '../../src/sim/enemies/landrule';
 import { num } from '../../src/sim/enemies/reads';
-import { makeBed } from '../sim/enemies/driver';
+import { VIEW_OF_ONE, makeBed } from '../sim/enemies/driver';
 import type { Bed } from '../sim/enemies/driver';
 import { start } from './ride';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -42,7 +42,7 @@ const at = (h: Hazard): Vec => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h
 
 /** A bed on the rule's land, at the first level where the rule's own cap holds. */
 function bedAt(): Bed {
-  const bed = makeBed();
+  const bed = makeBed(undefined, VIEW_OF_ONE);
   const land = Number(LAND.replace(/\D/g, ''));
   bed.state.meta.level = { ...bed.state.meta.level, land, level: 1 };
   const own = bed.data.number(CAP);
@@ -144,7 +144,7 @@ function rideOf(name: string, idle: boolean): Heard {
 describe('the step of the Fae Glamour copy, heard as L078', () => {
   it('names three carriers, each a body of land 7', () => {
     expect(GLAMOUR_CARRIERS).toHaveLength(new Set(GLAMOUR_CARRIERS).size);
-    for (const name of GLAMOUR_CARRIERS) expect(() => bodyId(makeBed().data, LAND, name), name).not.toThrow();
+    for (const name of GLAMOUR_CARRIERS) expect(() => bodyId(makeBed(undefined, VIEW_OF_ONE).data, LAND, name), name).not.toThrow();
   });
 
   for (const name of GLAMOUR_CARRIERS) {

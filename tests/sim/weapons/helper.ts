@@ -5,8 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
-import { makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
-import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, buildData, fieldZoomChoices, fieldZoomStart, firstRideStart, makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
+import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot, Vec } from '../../../src/sim/contract/index';
+import { wayForward } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 
 export const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -50,20 +51,55 @@ export function testEnemies(hits: Landed[]): EnemiesModule {
 export type Form = 'base' | 'evolved' | 'fusion';
 
 /**
+ * THE VIEW A BED STANDS ON, BY NAME (the lead's rule of Dec 5, 2026, 7:55 PM MT: "before the datas start value
+ * moves, every test holds at field_zoom_start 0.75 AND at 1.00 ... (ii) A test that is not about the view lays
+ * its bed at a view of 1 BY NAME, so that it says which view it stands on"): the window itself, the contract's
+ * ZOOM_NONE, given to the start as RunStart.fieldZoomStart. A unit and a row of field_zoom_start_choices, no
+ * number of the game. A test that IS about the view gives its own (`dataView`, `closerViews`).
+ */
+export const BED_VIEW = ZOOM_NONE;
+
+/** The view the data starts a ride at that gives none (the setting field_zoom_start, by the contract's one reader). */
+export const dataView = (): number => fieldZoomStart(firstRideStart(), buildData());
+
+/** The closer views a ride may start at: the rows of field_zoom_start_choices under the window itself, in the list's order. */
+export const closerViews = (): number[] => fieldZoomChoices(buildData()).filter((z) => z < ZOOM_NONE);
+
+/**
  * A run at tick 0 that carries `weapon` alone at a rank and a form, with no crit (the plan's check has
- * none: check_weapons.py computes rows without it).
+ * none: check_weapons.py computes rows without it). It stands on the view of 1 by name (BED_VIEW) unless the
+ * test gives a start of its own view (`options.start.fieldZoomStart`: a test about the view).
  */
 export function weaponFixture(weapon: string, rank: number, form: Form = 'base', options: FixtureOptions = {}): WeaponFixture {
   const hits: Landed[] = [];
-  const fx = makeFixture({ ...options, modules: { weapons, enemies: testEnemies(hits), ...options.modules } });
+  const fx = makeFixture({ ...options, start: { fieldZoomStart: BED_VIEW, ...options.start }, modules: { weapons, enemies: testEnemies(hits), ...options.modules } });
   fx.state.build.weapons = [{ item: weapon, rank, form, since: fx.state.clock.tick, own: {} }];
   weapons.rebuild(fx.state, fx.ctx);
   fx.state.build.derived.critChancePct = 0;
+  // THE PICTURE'S SIDE IS LAID AGAINST THE WAY FORWARD, by name: the side his picture shows (rider.facing;
+  // BALANCE-feel.md l.263) is no direction of a weapon (game-plan/GAME-PLAN-systems.md l.92; frame.ts,
+  // wayForward), so on this bed it shows the side he has NOT ridden to. A test that lays a body ahead of him
+  // by the picture's side then lays it behind him and goes red: the body is laid by `forward(fx)`.
+  // (A run's start shows the side of its way forward, state.ts: the bed turns that side about.)
+  fx.state.rider.facing = -fx.state.rider.facing as 1 | -1;
   // The mount's mutation lines are taken off: a weapon's rows and the check's columns count no mutation
   // (BALANCE-build.md l.167). A test of the mutations makes the build again (weapons.rebuild) to show them.
   fx.state.build.mutation = {};
   return { ...fx, hits, slot: fx.state.build.weapons[0]! };
 }
+
+/**
+ * The knight has last ridden along (x, y), a direction of length 1, and stands: the contract's word rider.dir
+ * (types.ts: "the last direction ridden, kept at a standstill"; the rider's step writes it), laid by the test's
+ * hand on a fixture no rider module rides. THE ONE PLACE of these tests that lays it. The side his PICTURE
+ * shows (rider.facing) is not touched: it is the picture's (BALANCE-feel.md l.263) and no weapon reads it.
+ */
+export function ridden(fx: Fixture, x: number, y: number): void {
+  fx.state.rider.dir = { x, y };
+}
+
+/** The way forward of the knight's weapons, as they read it (frame.ts, wayForward): for a test that lays bodies ahead of him. */
+export const forward = (fx: Fixture): Vec => wayForward(fx.state);
 
 /** A still body that cannot die in a test, at an offset from the knight. */
 export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {
@@ -84,6 +120,28 @@ export function run(fx: Fixture, ticks: number, each?: (fx: Fixture) => void): v
 }
 
 /**
+ * A LOOP IN A TEST HAS A BOUND (the lead's rule of Dec 5, 2026, 7:55 PM MT, (iii)). The bound of a wait for a
+ * thing a weapon does: the length of the fixture's own level in ticks (the data's). `more()` is asked once a
+ * turn of the loop; a loop that has turned as often as the level has ticks throws, so a thing that never
+ * comes is a red that says so and no time limit. No number of the game is typed.
+ */
+export function bound(fx: Fixture): () => true {
+  const most = fx.ctx.ticks(fx.data.level(fx.state.meta.start.level).lengthS);
+  let turns = 0;
+  return () => {
+    if (turns >= most) throw new Error(`a wait of the test outlasted the ${most} ticks of the level ${fx.state.meta.start.level}`);
+    turns += 1;
+    return true;
+  };
+}
+
+/** Step 7 alone, a tick at a time, while `more` says so, under the bound above. `each` runs before every tick's fire. */
+export function runWhile(fx: Fixture, more: () => boolean, each?: (fx: Fixture) => void): void {
+  const turn = bound(fx);
+  while (more() && turn()) run(fx, 1, each);
+}
+
+/**
  * Takes Rot and Shock off every body: the check's columns count neither (BALANCE-weapons.md l.57: they are
  * cross-weapon bonuses, shown apart), so a row is read with the marks lifted before each tick.
  */
@@ -94,16 +152,20 @@ export function liftMarks(fx: Fixture): void {
   }
 }
 
-/** The knight rides straight along his facing at the build's mount speed, and every body rides with him. */
+/** The knight rides straight along his way forward at the build's mount speed, and every body rides with him. */
 export function rideStraight(fx: Fixture): void {
   const r = fx.state.rider;
-  const step = fx.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+  const step = fx.state.build.derived.mountSpeed * stepSeconds();
+  const way = forward(fx);
   r.prev = { ...r.pos };
-  r.pos.x += step;
-  fx.state.view.x += step;
+  r.pos.x += step * way.x;
+  r.pos.y += step * way.y;
+  fx.state.view.x += step * way.x;
+  fx.state.view.y += step * way.y;
   for (const e of fx.state.enemies) {
     e.prev = { ...e.pos };
-    e.pos.x += step;
+    e.pos.x += step * way.x;
+    e.pos.y += step * way.y;
   }
 }
 

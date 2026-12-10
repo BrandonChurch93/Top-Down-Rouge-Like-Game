@@ -1,0 +1,189 @@
+{
+ "tree": "TREE: b231d15a969ac98a8a4f9c93458f0867345086a7, with 3 uncommitted file(s) of src/ or assets-src/",
+ "approved": "references/approved/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+ "approvedSha256": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "Giant Ash Thrall",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1180,
+    1333
+   ],
+   "outline": [
+    1129,
+    1264
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Giant Hellhound",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1536,
+    1024
+   ],
+   "outline": [
+    1436,
+    967
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "Giant Iron Juggernaut",
+   "model": "gpt_image_2_6_flare",
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1183,
+    1141
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  }
+ ],
+ "grounds": [
+  {
+   "ground": "the dark paving",
+   "patch": [
+    470,
+    300,
+    1040,
+    520
+   ],
+   "laidTimes": 1,
+   "looks": [
+    {
+     "name": "Giant Ash Thrall",
+     "asTaken": {
+      "p10": 1.47,
+      "middle": 2.18,
+      "contourPx": 720,
+      "differPx": 5270
+     },
+     "darkEdge": {
+      "p10": 1.68,
+      "middle": 2.25,
+      "contourPx": 675,
+      "differPx": 5679
+     }
+    },
+    {
+     "name": "Giant Hellhound",
+     "asTaken": {
+      "p10": 1.32,
+      "middle": 2.11,
+      "contourPx": 607,
+      "differPx": 5073
+     },
+     "darkEdge": {
+      "p10": 1.74,
+      "middle": 2.21,
+      "contourPx": 564,
+      "differPx": 5385
+     }
+    },
+    {
+     "name": "Giant Iron Juggernaut",
+     "asTaken": {
+      "p10": 1.38,
+      "middle": 1.91,
+      "contourPx": 548,
+      "differPx": 9330
+     },
+     "darkEdge": {
+      "p10": 1.65,
+      "middle": 2.06,
+      "contourPx": 526,
+      "differPx": 9621
+     }
+    }
+   ]
+  },
+  {
+   "ground": "the pale ash",
+   "patch": [
+    300,
+    190,
+    560,
+    410
+   ],
+   "laidTimes": 3,
+   "looks": [
+    {
+     "name": "Giant Ash Thrall",
+     "asTaken": {
+      "p10": 1.43,
+      "middle": 1.96,
+      "contourPx": 720,
+      "differPx": 5140
+     },
+     "darkEdge": {
+      "p10": 1.59,
+      "middle": 2.04,
+      "contourPx": 675,
+      "differPx": 5549
+     }
+    },
+    {
+     "name": "Giant Hellhound",
+     "asTaken": {
+      "p10": 1.27,
+      "middle": 1.9,
+      "contourPx": 607,
+      "differPx": 4979
+     },
+     "darkEdge": {
+      "p10": 1.57,
+      "middle": 1.99,
+      "contourPx": 564,
+      "differPx": 5328
+     }
+    },
+    {
+     "name": "Giant Iron Juggernaut",
+     "asTaken": {
+      "p10": 1.31,
+      "middle": 1.83,
+      "contourPx": 548,
+      "differPx": 9261
+     },
+     "darkEdge": {
+      "p10": 1.56,
+      "middle": 2.03,
+      "contourPx": 526,
+      "differPx": 9510
+     }
+    }
+   ]
+  }
+ ],
+ "faults": [
+  "ALL THREE are laid by the page with no rim and no shadow, so they lie flat on the ground: a fault of how a first look is laid, not of the paint. The ground is a painting's, not the game's floor: how they read on the game's floor of land 6 is UNKNOWN.",
+  "A DARK LAND UNDER DARK BODIES: by the painter's rough measure every one of the three stands under 2 at the tenth part on both grounds, with the dark edge too (land 5's three, with the dark edge, stood at 3.08 and over on their snow and at 1.97 to 2.41 on their dark paving). To the eye each still stands apart at 100 percent, by its colour more than by its edge. The patch named the pale ash is hardly paler than the paving: the approved picture of this land holds no pale ground.",
+  "GIANT ASH THRALL: NEAREST TO THE GROUND of the three, grey-brown bone and rust on grey-brown stone; it is carried by the pale rags of the surcoat and the long cleaver. It stands tall as asked and the cleaver slants forward and up, clear of both legs. Its two eyes are a pixel or two at 100 percent, hardly seen. The helm came with a brim, a kettle helm more than the dome of the approved picture.",
+  "GIANT HELLHOUND: READS BEST, the molten-orange cracks draw the whole body on any ground, and the tail is down as asked. It is the SMALLEST of the three on the sheet: a long low body brought to the class's length by its longer side stands low, as land 5's Stalker did. Its claws came very large and pale.",
+  "GIANT IRON JUGGERNAUT: the largest mass, rust-orange iron on grey stone, the furnace glow behind the bars seen at 100 percent; the gauntlets hang beside the knees and it holds no weapon, as asked. The iron is the rust-brown of the approved picture where the card's word is dark iron: asked so, a pick, as ruled on land 5's Ram.",
+  "The tool gave 1180x1333, 1536x1024 and 1254x1254 where 1:1 was asked."
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Land 6 giants as first looks on the approved Ashen Citadel, a reference ground, 100 percent and 200 - 1590x3038.jpg",
+ "bytes": 1279986
+}

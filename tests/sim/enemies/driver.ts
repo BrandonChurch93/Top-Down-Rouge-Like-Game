@@ -3,8 +3,8 @@
 import { vi } from 'vitest';
 import { enemyCards, proseNumbers } from '../../../src/data/index';
 import type { EnemyCard } from '../../../src/data/index';
-import { makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, fieldZoomChoices, makeFixture, stubModules, wayForward } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, LevelId, SimData, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
 import { attacking, enemies } from '../../../src/sim/enemies/index';
 
@@ -32,11 +32,33 @@ export interface Bed extends Fixture {
   put(body: DataId, form: EnemyForm, pos: Vec, hpMult?: number, heading?: Vec): Enemy;
 }
 
-export function makeBed(seed?: number): Bed {
+/**
+ * The view of 1 by name (the lead's rule of Dec 5, 2026, 7:55 PM MT, (ii): "A test that is not about the view
+ * lays its bed at a view of 1 BY NAME, so that it says which view it stands on"): the field shown whole, the
+ * contract's ZOOM_NONE, a row of the setting `field_zoom_start_choices`. A bed made with it stands on that
+ * view whatever the setting `field_zoom_start` holds; a bed made with none stands on the setting.
+ */
+export const VIEW_OF_ONE = ZOOM_NONE;
+
+/**
+ * The closer views the data names: every row of `field_zoom_start_choices` under the view of 1, the closest
+ * first. The one test of a rule that reads the view rides each (the same rule, "add ONE test of that rule at
+ * the closer view"); no row is typed here.
+ */
+export function closerViews(data: SimData): number[] {
+  return fieldZoomChoices(data).filter((zoom) => zoom < VIEW_OF_ONE).sort((a, b) => a - b);
+}
+
+/**
+ * `view`: the zoom the bed's field starts at (VIEW_OF_ONE, or a row of closerViews); the data's setting when not given.
+ * `level`: the level the bed's ride starts on; the first Ride's when not given.
+ */
+export function makeBed(seed?: number, view?: number, level?: LevelId): Bed {
   const calls: Calls = { drops: [], chests: [], bossHits: [] };
   const stubs = stubModules();
   const f = makeFixture({
     ...(seed === undefined ? {} : { seed }),
+    ...(view === undefined && level === undefined ? {} : { start: { ...(view === undefined ? {} : { fieldZoomStart: view }), ...(level === undefined ? {} : { level }) } }),
     modules: {
       enemies,
       field: { ...stubs.field, drop: (_s, _c, from, credit) => void calls.drops.push({ id: from.id, credit }) },
@@ -102,6 +124,33 @@ export function nearOf(card: EnemyCard): number {
 }
 
 /**
+ * The line of a rider who stands, of length 1: the way forward, by the contract's one function of it
+ * (addendum 036, rules 5 and 6: rider.dir, the last direction he rode, GAME-PLAN-systems.md l.92, or what is
+ * told while a side is told). The Pack Flanker's halves are counted against it (ENEMIES-behaviours.md l.125,
+ * l.129). The beds' rider stands still; a test of a rider who moves reckons his line from his velocity.
+ */
+export function wayOf(state: State): Vec {
+  return wayForward(state);
+}
+
+/** How far a place lies off the rider's line, signed: over 0 on the half a side of +1 is given, 0 on the line. */
+export function acrossLine(state: State, at: Vec): number {
+  const way = wayOf(state);
+  return (at.y - state.rider.pos.y) * way.x - (at.x - state.rider.pos.x) * way.y;
+}
+
+/** +1 or -1: the half of the rider's line a place lies on; 0 on the line. */
+export function halfOfLine(state: State, at: Vec): number {
+  return Math.sign(acrossLine(state, at));
+}
+
+/** The place `d` off the rider, square to his line, on the half a side (+1 or -1) is given; `d` under 0 is the other half. */
+export function besideLine(state: State, side: number, d: number): Vec {
+  const way = wayOf(state);
+  return { x: state.rider.pos.x - way.y * side * d, y: state.rider.pos.y + way.x * side * d };
+}
+
+/**
  * A Pack Flanker stood on its assigned half of the rider's line, as far from him as it was set down: the
  * first cut locks only from there (ENEMIES-behaviours.md l.129). On the line it is turned a quarter round
  * him to its half; on the other half it is laid over the line. Any other body is left where it is.
@@ -110,13 +159,13 @@ export function toItsSide(f: Fixture, e: Enemy): Enemy {
   if (e.role !== 'Pack Flanker') return e;
   const rider = f.state.rider;
   const side = e.ai['side'] as number;
-  // The bed's rider stands still: his line is his facing.
-  const line = rider.facing;
-  const dx = e.pos.x - rider.pos.x;
-  const dy = e.pos.y - rider.pos.y;
-  const across = dy * line;
+  // The bed's rider stands still: his line is the way forward.
+  const way = wayOf(f.state);
+  const across = acrossLine(f.state, e.pos);
   if (across * side > 0) return e;
-  const to = across === 0 ? { x: rider.pos.x, y: rider.pos.y + side * line * Math.abs(dx) } : { x: e.pos.x, y: rider.pos.y - dy };
+  const along = (e.pos.x - rider.pos.x) * way.x + (e.pos.y - rider.pos.y) * way.y;
+  // Laid over the line: the place along the line as it was, the place across it turned about.
+  const to = across === 0 ? besideLine(f.state, side, Math.abs(along)) : { x: e.pos.x + 2 * across * way.y, y: rider.pos.y + along * way.y - across * way.x };
   e.pos = to;
   e.prev = { x: to.x, y: to.y };
   return e;

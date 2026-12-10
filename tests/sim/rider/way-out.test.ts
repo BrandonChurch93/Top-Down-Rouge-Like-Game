@@ -13,7 +13,7 @@ import { WAY_OUT_OUTCOMES as CONTRACT_OUTCOMES, hashState, makeFixture, placeFre
 import type { AnyShape, BossFight, Fixture, Hazard, RiderModule, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
-import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
+import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, closerParts, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts, wayOutFirstLook } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
 import { ROOT, body, hazard } from './helpers';
 import { TEST_LIMIT_MS } from './ride-limit';
@@ -429,14 +429,30 @@ describe('a solid to be: a hazard of effect `solid` in its tell (the Sand Ridges
     return { f, lanes: [laid(f, shapeBox(spine - long, o.y, spine, o.y, long), hurtFrom, hurtFrom + N)], spine, edge: spine + depth / TWO, stride, made };
   }
 
-  it('from the tick it stands it stops the swept travel as a wall does: a stride that would end clear on its far side is not free, and he has no way out', () => {
+  // The scene of the two tests below: the ridge stands from the end of the first step of the plan's
+  // (`route_probe_step_s`), and his side comes to hurt a step after. Since the closer look (OWED O447, the
+  // lead's ruling of Dec 6, 2026, 11:54 AM MT; way-out.ts, CLOSER_PARTS) the two looks answer it apart, and
+  // each answer is held: the first test held `wayOut` itself to none before that look was built.
+  it('from the tick it stands it stops the swept travel as a wall does: by the plan\'s step a stride that would end clear on its far side at that tick is not free, and the first look finds no way out', () => {
     const { f, lanes, edge, stride, made } = scene(1, N * N, TWO);
     const o = at(f);
     expect(made.phase).toBe('tell');
     // The end of the stride straight at it is clear of it by his body and the pad; no solid is in the state.
     expect(o.x + stride - edge).toBeGreaterThan(BODY + PAD);
     expect(solidsOf(f.state)).toEqual([]);
-    expect(wayOut(f.state, f.ctx, lanes)).toBeNull();
+    expect(wayOutFirstLook(f.state, f.ctx, lanes)).toBeNull();
+  });
+
+  it('the closer look finds the way he has there (\"No solid collision in the tell\"): he is over its footprint and clear of it before the tick it stands, by a part of the stride', () => {
+    const { f, lanes, spine, edge, made } = scene(1, N * N, TWO);
+    expect(closerParts()).toBeGreaterThan(1);
+    expect(STEP).toBeGreaterThanOrEqual(closerParts());
+    const out = wayOut(f.state, f.ctx, lanes)!;
+    expect(out).not.toBeNull();
+    expect(out.still).toBe(false);
+    expect(out.at).toBeLessThan(made.liveAt!);
+    expect(out.place.x).toBeGreaterThanOrEqual(spine + FROM_DAMAGE - HAIR);
+    expect(out.place.x).toBeGreaterThanOrEqual(edge + FROM_SOLID - HAIR);
   });
 
   it('before it stands it stops nothing (\"No solid collision in the tell\"): he rides over its footprint in one stride, and the disk keeps way_out_clear_L / 2 from the solid it will be', () => {
@@ -538,7 +554,9 @@ describe('a solid to be: a hazard of effect `solid` in its tell (the Sand Ridges
     expect((wide.out!.place.x - wide.o.x) * WAYS[0]!.x + (wide.out!.place.y - wide.o.y) * WAYS[0]!.y).toBeGreaterThan(wide.inner);
   });
 
-  it('with nothing laid and nothing that hurts a solid to be is nothing to get out of: he is where he is', () => {
+  // The way out of a barrier alone (OWED O611, l.564) has its own file, way-out-barrier.test.ts: a solid to be
+  // is asked of where nothing hurts too, and here it stands beside open ground.
+  it('with nothing laid and nothing that hurts, a solid to be beside open ground: he need not move, he is where he is', () => {
     const { f } = scene(1, N * N, TWO);
     expect(wayOut(f.state, f.ctx, [])).toEqual({ place: at(f), at: now(f), still: true });
   });

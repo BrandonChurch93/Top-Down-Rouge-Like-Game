@@ -4,18 +4,18 @@
 //
 //   rules      an event of the contract (src/sim/contract/events.ts: every name of SimEvent, the events
 //              CONTRACT 3 added among them), or a thing told from those events and the run's start alone;
-//   contract3  an event the contract does not carry yet: none since CONTRACT 3 was cut; the word stays for
-//              the next ask;
 //   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
 //   scene      a thing only the picture knows (a drawn prop in view).
 //
 // A signal is a trigger with a key: the id the event carries (a body, a weapon, a land, a card), parts joined
 // by `|`. In the pairing a part may be `*`: any.
-import type { SimEvent } from '../sim/contract/index';
+import type { EnemyForm, SimEvent } from '../sim/contract/index';
 
 type EventType = SimEvent['type'];
 
-export type TriggerSource = 'rules' | 'contract3' | 'app' | 'scene';
+/** Every word of where a trigger comes from; tests/sound/count.test.ts holds that each is some trigger's. */
+export const TRIGGER_SOURCES = ['rules', 'app', 'scene'] as const;
+export type TriggerSource = (typeof TRIGGER_SOURCES)[number];
 
 export interface TriggerFacts {
   source: TriggerSource;
@@ -162,6 +162,12 @@ export interface Signal {
    * (src/sound/pairing.ts, `cuesOf`). Absent on every other signal.
    */
   after?: Signal;
+  /**
+   * On a beat of a body's own (`enemyBeat`): the form of the body that said it, where the sound saw that body
+   * come. A beat's key holds the body and the beat and no form; what goes low at an elite's move reads the form
+   * here (src/sound/low.ts). Absent on every other signal, and on the beat of a body the sound never saw come.
+   */
+  form?: EnemyForm;
 }
 
 /** One line of the pairing: this cue is fired by this trigger with this key (`*` in a part: any). */

@@ -1,0 +1,242 @@
+{
+ "take": "original/t1_look.png",
+ "tree": "TREE: 62b08579c3df68dc416e6a7a5af4b715457716c7, no uncommitted file of src/ or assets-src/",
+ "main": "c2535c66",
+ "floorMain": "1fe21cdc",
+ "floorMade": "Dec 5, 2026, 12:05 PM",
+ "drawnL": 0.55,
+ "radiusL": 0.2,
+ "laneL": 1.4,
+ "sweep": [
+  12,
+  20
+ ],
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 44.0,
+   "approvedPx": 44,
+   "approvedTallPx": 29,
+   "cellPx": 88,
+   "cutsSearched": 3540,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1628,
+      242
+     ],
+     "luminance": 0.279678761887017
+    },
+    "darkest": {
+     "atPx": [
+      990,
+      814
+     ],
+     "luminance": 0.18535266617450435
+    }
+   },
+   "still": "out/work/bodies/floor-painted-wide.png",
+   "stillSha256": "242a75983eaf9573b6a0ad25ad3ce2e0c92e8c10e1287d92aa848c26561927b1",
+   "takePx": [
+    [
+     44,
+     29
+    ],
+    [
+     43,
+     31
+    ],
+    [
+     42,
+     27
+    ],
+    [
+     42,
+     29
+    ]
+   ],
+   "sweep12": {
+    "columns": 3,
+    "ranks": 4,
+    "px": [
+     216,
+     156
+    ]
+   },
+   "sweep20": {
+    "columns": 3,
+    "ranks": 7,
+    "px": [
+     312,
+     156
+    ]
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "planPx": 54.2,
+   "approvedPx": 54,
+   "approvedTallPx": 35,
+   "cellPx": 108,
+   "cutsSearched": 3474,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1836,
+      405
+     ],
+     "luminance": 0.27681725321044737
+    },
+    "darkest": {
+     "atPx": [
+      1053,
+      1107
+     ],
+     "luminance": 0.1847021907262086
+    }
+   },
+   "still": "out/work/bodies/floor-painted-ipad.png",
+   "stillSha256": "f87af597a6c584519297fd59147adb7ab36fb4688009a43839c3e3f504387ded",
+   "takePx": [
+    [
+     54,
+     35
+    ],
+    [
+     53,
+     39
+    ],
+    [
+     52,
+     34
+    ],
+    [
+     52,
+     36
+    ]
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 53.0,
+   "approvedPx": 53,
+   "approvedTallPx": 35,
+   "cellPx": 106,
+   "cutsSearched": 3629,
+   "floor": {
+    "palest": {
+     "atPx": [
+      208,
+      2366
+     ],
+     "luminance": 0.2864818092654694
+    },
+    "darkest": {
+     "atPx": [
+      858,
+      2340
+     ],
+     "luminance": 0.17749866380246673
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneUpright.png",
+   "stillSha256": "52ff3851023988968e8819228f2083629a199c3325eb5b675cb7f8749870f807",
+   "takePx": [
+    [
+     53,
+     35
+    ],
+    [
+     52,
+     38
+    ],
+    [
+     51,
+     33
+    ],
+    [
+     51,
+     35
+    ]
+   ],
+   "sweep12": {
+    "columns": 3,
+    "ranks": 4,
+    "px": [
+     260,
+     188
+    ]
+   },
+   "sweep20": {
+    "columns": 3,
+    "ranks": 7,
+    "px": [
+     376,
+     188
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "planPx": 53.0,
+   "approvedPx": 53,
+   "approvedTallPx": 35,
+   "cellPx": 106,
+   "cutsSearched": 3629,
+   "floor": {
+    "palest": {
+     "atPx": [
+      2288,
+      962
+     ],
+     "luminance": 0.27824313959392316
+    },
+    "darkest": {
+     "atPx": [
+      1300,
+      910
+     ],
+     "luminance": 0.1851869267444063
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneSideways.png",
+   "stillSha256": "b5cbda060b373724a3e5b6ea2cd930f2ab77f98b85d4d13babfefe10e7b175d2",
+   "takePx": [
+    [
+     53,
+     35
+    ],
+    [
+     52,
+     38
+    ],
+    [
+     51,
+     33
+    ],
+    [
+     51,
+     35
+    ]
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - Carrion Crow-Swarm look, take 1, at the game size on land 1's painted floor beside EN2-4, four windows at 100 percent, part 1 of 3 (main c2535c66, floor of 1fe21cdc) - 600x1814.jpg",
+   "bytes": 486404
+  },
+  {
+   "name": "Dusk Knight - Carrion Crow-Swarm look, take 1, at the game size on land 1's painted floor beside EN2-4, wide at 300 percent, part 2 of 3 (main c2535c66, floor of 1fe21cdc) - 1380x1012.jpg",
+   "bytes": 469228
+  },
+  {
+   "name": "Dusk Knight - Carrion Crow-Swarm look, take 1, at the game size on land 1's painted floor beside EN2-4, a sweep of flocks as the rules form it, part 3 of 3 (main c2535c66, floor of 1fe21cdc) - 956x2466.jpg",
+   "bytes": 642528
+  }
+ ]
+}

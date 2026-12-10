@@ -1,0 +1,10 @@
+Image 1 is the approved look: a hand-inked, painted game sprite of a brown war horse's head in profile, facing right, whose muzzle is crusted with frost: a rough crust of white and pale blue rime with short ice spikes standing off it, covering the nose from the noseband forward, with the nostril showing as a dark hole in the crust. Ignore the cloud of breath in front of the nose, the floating ice chip and the rider in image 1: they are not wanted.
+Image 2 is the game's own horse head as it is drawn in the game, in profile, facing right.
+
+Make one sprite sheet in 16:9 on a fully transparent background with exactly two figures side by side, at the same size and the same angle, well apart, nothing else on the sheet:
+
+LEFT: the horse head and neck of image 2, as it is drawn there (the same pose, the same bridle and noseband, the same brown coat and white blaze, the same thick dark ink outline), now wearing the frost crust of image 1 on its muzzle: white and pale blue rime with short ice spikes, from the noseband forward over the nose, the lips and the chin, the nostril a dark hole in the crust. The eye, the cheek, the ears and the neck stay free of frost.
+
+RIGHT: the same frost crust alone, lifted off the horse: the identical shape, size and angle as on the left figure, with no horse under it and nothing inside its outline but frost, the nostril hole dark.
+
+Style of both: the hand-inked painted look of the two images: a thick dark brown-black ink outline round every shape, flat painterly shading with crisp edges, cold whites and pale blues with a few darker blue-grey cracks. No glow, no soft haze, no breath cloud, no particles floating free of the crust, no ground shadow, no text, no frame.

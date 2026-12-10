@@ -1,0 +1,38 @@
+{
+ "made": "fx-hatchet/cut_flight.py; no take",
+ "from": "pieces/hatchet.png",
+ "fromSha256": "bf5388e91f932bb4ab299b41b51cbf91674f7d18d6e1909c488c2a1d60731f87",
+ "file": "pieces/flight.png",
+ "sha256": "4a761c3a31c0de281d3c0eeca12cac1344048bd2af69b350093fe4e693dacf44",
+ "size": [
+  370,
+  324
+ ],
+ "cutOfTheWholeFrame": [
+  90,
+  0,
+  370,
+  324
+ ],
+ "middlePx": [
+  181.0,
+  187.0
+ ],
+ "circleRadiusPx": 205.32,
+ "farthestSolidPaintPx": 205.32,
+ "partRadiusPx": 214.39,
+ "headPxHeld": 83574,
+ "headPxOfPaint": 39159,
+ "headPxMoved": 0,
+ "headPxOfNoAlphaWhoseUnseenColourWasCleared": 237,
+ "heelPx": [
+  224,
+  269
+ ],
+ "takenOutOfTheHaftPx": 147.78,
+ "lengthOfTheWholePx": 557.32,
+ "headTimes": 1.3,
+ "rim": 0.04,
+ "ownRad": -0.730815,
+ "ownSays": "the turn of the line from the butt to the top in the picture, radians clockwise on the screen from the picture's right"
+}

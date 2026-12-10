@@ -1,0 +1,122 @@
+{
+ "word": "clothGold",
+ "share": 0.5,
+ "asked": [
+  230,
+  200,
+  143
+ ],
+ "boneWhite": [
+  242,
+  235,
+  221
+ ],
+ "gold": [
+  217,
+  164,
+  65
+ ],
+ "main": "054cb0ea",
+ "windows": {
+  "wide": {
+   "tick": 17850,
+   "pxPerL": 80,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "pixelsDifferingWithNoStandInThenAndNow": 0,
+   "pixelsDifferingBeforeAndBuilt": 140,
+   "pixelsDifferingRestAndPulse": 7156,
+   "before": {
+    "cloth": [
+     239,
+     225,
+     200
+    ],
+    "towardGold": 0.135
+   },
+   "built": {
+    "paintPx": 976,
+    "palePx": 145,
+    "worn": 6,
+    "box": [
+     1049,
+     205,
+     1300,
+     416
+    ],
+    "cloth": [
+     230,
+     200,
+     143
+    ],
+    "clothPx": 124,
+    "readBackOff": 0.0,
+    "towardGold": 0.498
+   },
+   "pulse": {
+    "cloth": [
+     238,
+     218,
+     179
+    ],
+    "clothPxAtRest": 124,
+    "ofThemLitInThePulse": 124,
+    "share": 0.5
+   },
+   "againstTheSheetsHalf": {
+    "pixelsDiffering": 140,
+    "mostInAChannel": 1
+   }
+  },
+  "phoneUpright": {
+   "tick": 7200,
+   "pxPerL": 96.44169222903548,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "pixelsDifferingWithNoStandInThenAndNow": 205,
+   "pixelsDifferingBeforeAndBuilt": 314,
+   "pixelsDifferingRestAndPulse": 6749,
+   "before": {
+    "cloth": [
+     239,
+     225,
+     200
+    ],
+    "towardGold": 0.135
+   },
+   "built": {
+    "paintPx": 737,
+    "palePx": 109,
+    "worn": 6,
+    "box": [
+     718,
+     1021,
+     814,
+     1112
+    ],
+    "cloth": [
+     230,
+     200,
+     143
+    ],
+    "clothPx": 109,
+    "readBackOff": 0.0,
+    "towardGold": 0.498
+   },
+   "pulse": {
+    "cloth": [
+     238,
+     218,
+     179
+    ],
+    "clothPxAtRest": 264,
+    "ofThemLitInThePulse": 94,
+    "share": 0.5
+   },
+   "againstTheSheetsHalf": {
+    "pixelsDiffering": 292,
+    "mostInAChannel": 1
+   }
+  }
+ }
+}

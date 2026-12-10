@@ -1,0 +1,197 @@
+{
+ "made_by": "cure1-sheet.py",
+ "trial": true,
+ "tree": "KNIGHT T50a 696a8146 (agent/body-tougher), keys as they lie; Dec 5, 2026, 4:53 PM MT",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "clip": [
+  "p1-guard-1",
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4",
+  "p1-v1-strike-1"
+ ],
+ "tell": [
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4"
+ ],
+ "cellPx": [
+  286,
+  292
+ ],
+ "measure": {
+  "what": "the helm's box of heads.json (my eye, STATED), px of the game [width, height]; a key's share is the root of width over the middle's times height over the middle's",
+  "phase": "I",
+  "countedKeys": 22,
+  "middle": [
+   22.0,
+   24.6
+  ],
+  "keys": {
+   "p1-v1-tell-1": {
+    "asItIs": [
+     21.4,
+     27.7
+    ],
+    "cut": [
+     19.2,
+     25.0
+    ],
+    "share": 1.049,
+    "over": 1.111,
+    "shareAfter": 0.944
+   },
+   "p1-v1-tell-2": {
+    "asItIs": [
+     24.3,
+     27.5
+    ],
+    "cut": [
+     21.9,
+     24.7
+    ],
+    "share": 1.111,
+    "over": 1.111,
+    "shareAfter": 1.0
+   },
+   "p1-v1-tell-3": {
+    "asItIs": [
+     25.7,
+     24.9
+    ],
+    "cut": [
+     23.6,
+     22.8
+    ],
+    "share": 1.088,
+    "over": 1.088,
+    "shareAfter": 1.0
+   },
+   "p1-v1-tell-4": {
+    "asItIs": [
+     24.9,
+     28.6
+    ],
+    "cut": [
+     22.4,
+     25.8
+    ],
+    "share": 1.148,
+    "over": 1.111,
+    "shareAfter": 1.033
+   }
+  }
+ },
+ "sheets": {
+  "t1_p1sweeptell.png": {
+   "keys": [
+    "p1-v1-tell-1",
+    "p1-v1-tell-2",
+    "p1-v1-tell-4"
+   ],
+   "over": 1.111
+  },
+  "t1_p1sweepmid.png": {
+   "keys": [
+    "p1-v1-tell-3"
+   ],
+   "over": 1.088
+  }
+ },
+ "boot": {
+  "what": "the near boot heel to toe, px of the key, my eye (STATED); the others are p1-open-1, p1-v1-strike-1",
+  "others": {
+   "p1-open-1": 91,
+   "p1-v1-strike-1": 90
+  },
+  "keys": {
+   "p1-v1-tell-1": {
+    "asItIs": 105,
+    "cut": 94.5,
+    "overTheOthers": 1.16,
+    "afterOverTheOthers": 1.044
+   },
+   "p1-v1-tell-3": {
+    "asItIs": 113,
+    "cut": 103.9,
+    "overTheOthers": 1.249,
+    "afterOverTheOthers": 1.148
+   }
+  }
+ },
+ "paintPx": {
+  "what": "the box of each key's paint [width, height] in px of the key, and the cut's factor, as it is and in the trial",
+  "keys": {
+   "p1-v1-tell-1": {
+    "key": [
+     464,
+     735
+    ],
+    "trial": [
+     418,
+     662
+    ],
+    "factor": [
+     1.32991,
+     1.19704
+    ]
+   },
+   "p1-v1-tell-2": {
+    "key": [
+     721,
+     580
+    ],
+    "trial": [
+     649,
+     522
+    ],
+    "factor": [
+     1.32991,
+     1.19704
+    ]
+   },
+   "p1-v1-tell-3": {
+    "key": [
+     629,
+     647
+    ],
+    "trial": [
+     578,
+     595
+    ],
+    "factor": [
+     1.40343,
+     1.28991
+    ]
+   },
+   "p1-v1-tell-4": {
+    "key": [
+     767,
+     549
+    ],
+    "trial": [
+     691,
+     494
+    ],
+    "factor": [
+     1.32991,
+     1.19704
+    ]
+   }
+  }
+ },
+ "otherKeysEqual": 89,
+ "floor": {
+  "step": 59,
+  "seed": 0,
+  "level": "LA1.4"
+ },
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase I, the sweep's tell as it is and cut smaller by code by the helm's measure, a trial, wide window at 100 and 300 percent - 5234x2602.jpg",
+  "bytes": 2931534
+ }
+}

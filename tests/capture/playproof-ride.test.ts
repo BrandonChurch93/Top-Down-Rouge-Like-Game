@@ -72,9 +72,20 @@ afterEach(() => vi.unstubAllGlobals());
 interface Pressed { id: string; screen: string }
 
 /** The page and the device of a ride on the fake: what the proof calls, with the fake under it. */
-function stand(options: { chests?: boolean; reveal?: boolean; lesson?: boolean }) {
+function stand({ asksLand = false, ...options }: { chests?: boolean; reveal?: boolean; lesson?: boolean; asksLand?: boolean }) {
   const game: FakeGame = createFakeGame({ windows: windows(), window: 'wide', ...options });
-  const showcase = gameCalls(game);
+  const calls = gameCalls(game);
+  // A page that asks the door for the level's land at the press that starts it (src/app/core.ts, R119, the
+  // lead's ruling of Dec 4, 2026, 2:58 PM MT): the ride begins when the door has answered, the screen before
+  // stays until then and takes no press, and a picture waits for the answer (src/app/game.ts, draw).
+  let asked: (() => void) | null = null;
+  const showcase = !asksLand ? calls : {
+    ...calls,
+    async renderGame(given?: Parameters<typeof calls.renderGame>[0]) {
+      if (asked !== null) { const go = asked; asked = null; go(); }
+      return calls.renderGame(given);
+    },
+  };
   const rider = {
     start() { /* The rider of this test keeps nothing. */ },
     // As the proof's own rider in the page does: steps until he has something to send, or the screen changes.
@@ -105,7 +116,15 @@ function stand(options: { chests?: boolean; reveal?: boolean; lesson?: boolean }
   const device = {
     sent: { events: 0 },
     saw() { /* No focus to follow: the device presses by the control's id. */ },
-    async press(control: { id: string }) { pressed.push({ id: control.id, screen: showcase.screen().id }); game.press(control.id); device.sent.events += 1; },
+    async press(control: { id: string }) {
+      const screen = showcase.screen();
+      pressed.push({ id: control.id, screen: screen.id });
+      device.sent.events += 1;
+      // While the door is asked the page takes no press: a second press of the proof's is said here.
+      if (asked !== null) throw new Error(`pressed ${control.id} while the land was asked for: the page takes no press then`);
+      if (asksLand && showcase.clock() === null && control.id === SEAM.lead(screen) && screen.id === SEAM.routes.first.screen) { asked = () => game.press(control.id); return; }
+      game.press(control.id);
+    },
     /** The screens the proof steered on (the rides here hold no steering off the rest: the page takes none). */
     steeredOn: [] as string[],
     async steer() { device.steeredOn.push(showcase.screen().id); },
@@ -193,6 +212,28 @@ describe('a ride on a screen of live play that is not the HUD alone', () => {
     expect(played.screens).toContain(LESSON);
     expect(played.end).toEqual(whole.end);
     expect(played.collected).toBe(collects(whole));
+  });
+});
+
+describe('a page that asks for the level\'s land at the press that starts it', () => {
+  it('is waited for by one picture after the press: the ride begins once, and is the ride under Node', async () => {
+    const { page, device, pressed } = stand({ chests: true, asksLand: true });
+    const played = await playRoute({ page }, device, tape(), 'first', dir);
+    // The Ride pressed once, on the screen the route opens at; nothing pressed while the door was asked.
+    expect(pressed.filter((p) => p.screen === SEAM.routes.first.screen).map((p) => p.id)).toEqual([SEAM.lead({ id: SEAM.routes.first.screen, moment: SEAM.routes.first.moment })]);
+    expect(played.end).toEqual(whole.end);
+    expect(played.steps).toBe(whole.steps);
+    expect(played.replay.inputs).toEqual(whole.inputs);
+  });
+
+  it('rides the state-reading rider on such a page as on one that asks nothing', async () => {
+    const one = stand({ chests: true, asksLand: true });
+    const played = await playRoute({ page: one.page }, one.device, tape(), 'first', dir, live());
+    const plain = stand({ chests: true });
+    const before = await playRoute({ page: plain.page }, plain.device, tape(), 'first', dir, live());
+    expect(played.end).toEqual(before.end);
+    expect(played.steps).toBe(before.steps);
+    expect(played.replay.inputs).toEqual(before.replay.inputs);
   });
 });
 

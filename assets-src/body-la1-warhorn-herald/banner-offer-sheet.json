@@ -1,0 +1,28 @@
+{
+  "what": "The words of the Herald's banner sheet (banner-offer.py sheet). Plain words for Brandon's eye, no codes. The moments are steps of my two rides (beside-ride.mjs of the Crossbowman's folder, out/work/bodies-q4/banner/herald-<window>.json), picked early in the ride, where the Herald walks with a Boar Raider near him and few gems lie about (seven moments a window were drawn and looked at).",
+  "moments": { "wide": 4257, "phoneUpright": 4455 },
+  "name": "The Warhorn Herald's banner, the picture Brandon approved, the Herald as the game draws him and two offers, wide screen and upright phone at 100 and 300 percent",
+  "title": "The Warhorn Herald's banner: at the game's size it reads as wings. Two offers, nothing built.",
+  "keyLabel": "The picture you approved, at its own size.",
+  "intro": [
+    "In the picture you approved the Herald carries one orange cloth on one pole strapped to his back, its lower edge torn into two long tails.",
+    "The game draws him about a fifth of that size. There the thin pole is lost and the two tails trail from his shoulders, so a fresh eye can take him for a winged thing with a horn. That can mislead play: he is the one who speeds up the bodies around him, and he should read as a banner bearer at a glance.",
+    "Below, the same moment of the same ride is drawn three times by the game itself: as he is now, and with each of two offers. Both offers are sketches made by code on his four walking pictures only; no new picture was generated. Either one departs from the picture you approved, so neither is built before your word.",
+    "Each row shows the game's own size first (what a player sees), then the same pixels three times as large (to see what changed)."
+  ],
+  "columns": {
+    "kept": "As he is now",
+    "pole": "Offer 1: same cloth and colour, the pole and its top made to read",
+    "short": "Offer 2: the same pole, and the two long tails cut to a short ragged flag"
+  },
+  "rows": {
+    "wide": "Wide screen (1920 by 1080).",
+    "phoneUpright": "Upright phone (1179 by 2556)."
+  },
+  "plain": "The game's own size.",
+  "big": "The same pixels, three times as large.",
+  "foot": [
+    "What a fresh eye may still fault. As he is now: one thing reads as another (the cloth as a wing). Offer 1: the two tails still trail from the shoulder, so the wing is weaker but not gone; the pale pole is a plain line laid by code, flatter than painted wood. Offer 2: it no longer matches the picture you approved (the long torn tails are gone), and the short flag is small beside his head at the wide screen's size.",
+    "How it was made: the game's own page drew every still, from one recorded ride a window (the ride's seed {seed}, each ride made twice and equal); only the Herald's four walking pictures were swapped between the three columns. The script that laid this sheet first proved the three stills of a window differ pixel for pixel, and differ at the Herald."
+  ]
+}

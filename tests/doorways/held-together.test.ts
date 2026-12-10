@@ -4,7 +4,7 @@
 // a land's own sizes are held, and judges them by the two functions held here (tests/doorways/held-together.mjs).
 // This file holds the judging itself, on made rows: a page that holds both at one frame is told, with the frame.
 import { describe, expect, it } from 'vitest';
-import { heldTogether, ownSizes } from './held-together.mjs';
+import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on
 // the runner's default).
@@ -36,5 +36,18 @@ describe('the frames at which the menus\' pictures and a land\'s are held togeth
     // The lands together: a size two lands share is still a land's alone; one the base has too is not.
     expect(ownSizes(rows, (g) => g !== 'base' && g !== 'menus')).toEqual(['40x40']);
     expect(ownSizes(rows, (g) => g === 'none')).toEqual([]);
+  }, OWN_MS);
+
+  it('a land\'s group is one named by a land\'s code: the groups of the words over and asked are no land\'s, though they are neither the base nor the menus', () => {
+    const rows = [
+      { group: 'base', size: '10x10' }, { group: 'menus', size: '30x30' },
+      { group: 'over', size: '50x50' }, { group: 'asked', size: '60x60' },
+      { group: 'LA1', size: '40x40' }, { group: 'LA2', size: '40x40' },
+    ];
+    const ofLand = ofLands(['LA1', 'LA2', 'LA3']);
+    expect(['base', 'menus', 'over', 'asked', 'LA1', 'LA2', 'LA3', 'la1'].filter(ofLand)).toEqual(['LA1', 'LA2', 'LA3']);
+    // So a picture marked over or asked, held with the menus, is never counted as a land's held with them.
+    expect(ownSizes(rows, ofLand)).toEqual(['40x40']);
+    expect(ownSizes(rows, (g) => g !== 'base' && g !== 'menus'), 'the reading before: every group but two').toEqual(['50x50', '60x60', '40x40']);
   }, OWN_MS);
 });

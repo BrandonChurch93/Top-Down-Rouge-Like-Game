@@ -30,16 +30,18 @@ describe('the keys of the knight on the Destrier', () => {
     }
   });
 
-  it('hold every frame the painter lays: each key, its outline pair and its white shape', () => {
+  it('hold every frame the painter lays: each key and its outline pair; its white shape is made at the draw of the key itself and is no frame of the pack (the lead\'s ruling of Dec 4, 2026, 11:03 PM MT)', () => {
     const names = (m: Part) => new Set(m.frames.map((f) => f.name));
     const horse = [...rig.gallop, ...rig.halt, ...rig.rear].map((s) => `horse-${s}`);
-    for (const key of [...horse, ...rig.mane, ...rig.tail]) for (const pre of ['', 'edge-', 'flash-']) expect(names(mount), `${pre}${key}`).toContain(`${pre}${key}`);
-    for (const key of ['knight', ...rig.fall, ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'edge-', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
+    for (const key of [...horse, ...rig.mane, ...rig.tail]) for (const pre of ['', 'edge-']) expect(names(mount), `${pre}${key}`).toContain(`${pre}${key}`);
+    for (const key of ['knight', ...rig.fall, ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'edge-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
+    for (const key of [...horse, ...rig.mane, ...rig.tail]) expect(names(mount), `flash-${key}`).not.toContain(`flash-${key}`);
+    for (const key of ['knight', ...rig.fall, ...rig.cape, ...rig.capeHang]) expect(names(knight), `flash-${key}`).not.toContain(`flash-${key}`);
     expect(Object.keys(rig.states).sort()).toEqual([...rig.gallop, ...rig.halt, ...rig.rear].sort());
     // the death moment plays on keys the rig holds
     expect(rig.rear.length).toBeGreaterThan(0);
     expect(rig.fall).toHaveLength(2);
-    for (const [, key] of rig.fallPlay.horse as [number, string][]) expect(['halt', ...rig.rear]).toContain(key);
+    for (const [, key] of rig.fallPlay.keys as [number, string][]) expect(['halt', ...rig.rear]).toContain(key);
   });
 
   it('leave the narrow gaps open (BALANCE-feel l.214): the cut says, for every key with an edge, how many pixels of gap it left unfilled, and the legs, the hair and the knight have some', () => {
@@ -81,7 +83,12 @@ describe('the keys of the knight on the Destrier', () => {
           expect(recipe).toContain(theirs.sha256);
           continue;
         }
-        const key = index[f.name.replace(/^(edge|flash|rim)-/, '')]!;
+        // a frame of the frost on the horse's nose is cut from its own take (assets-src/mount-destrier/frostcut.py)
+        // and a frame of the near wing from its own (assets-src/mount-destrier/wingcut.py); each of the three pictures
+        // of Holy stage 3 from its own (assets-src/mount-destrier/holycut.py)
+        const cut = ['frost', 'wing', 'holy'].find((dir) => f.file.startsWith(`${dir}/`));
+        const own = cut ? (JSON.parse(readFileSync(join(folder(m.part), cut, 'index.json'), 'utf8')) as { keys: typeof index }).keys : index;
+        const key = own[f.name.replace(/^(edge|flash|rim)-/, '')]!;
         expect(join(ROOT, key.sheet)).toBe(join(folder(m.part), f.from));
         expect(sha(join(folder(m.part), f.from)), f.from).toBe(key.sheetSha256);
         expect(recipe).toContain(key.sheetSha256);

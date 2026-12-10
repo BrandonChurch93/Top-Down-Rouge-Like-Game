@@ -1,5 +1,7 @@
 // What ends each loop of the sound list, as code reads it. Every expected value is read from the made data or
 // its provenance; none is typed here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_JOIN, kitCards, soundCues, soundCueIsLoop, soundEndLines, soundEnds, soundTrigger, soundTriggerLines } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-ends.json';
@@ -76,6 +78,44 @@ describe('the sound ends', () => {
     expect(hazards).toBeGreaterThan(0);
     expect(cueMoments).toBeGreaterThan(0);
     expect(shortNames).toBeGreaterThan(0);
+  }, READS_MADE_DATA_MS);
+
+  it('ends a loop a count starts also at the moments of the show that the where file names for it, after the count\'s own end', () => {
+    // The sound owner's lines of Dec 5, 2026, 1:27 PM MT. The loops and the moments are the ones the rows of the
+    // kind endedAtShow of the where file name; no cue, trigger or moment is typed here.
+    const rows = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n').map((l) => l.split('\t')).filter((c) => c[0] === 'endedAtShow');
+    expect(rows.length).toBeGreaterThan(0);
+    for (const cue of new Set(rows.map((c) => c[1]!))) {
+      const moments = rows.filter((c) => c[1] === cue).map((c) => c[3]!);
+      const lines = soundEndLines(cue);
+      expect(lines.length, cue).toBeGreaterThan(moments.length);
+      const added = lines.slice(lines.length - moments.length);
+      expect(added.map((l) => l.key), cue).toEqual(moments);
+      const show = new Set(added.map((l) => l.trigger));
+      expect(show.size, cue).toBe(1);
+      const trigger = added[0]!.trigger;
+      expect(soundTrigger(trigger).name, cue).toBe(trigger);
+      // the lines before them are the ends of the loop's own starts, of other triggers
+      for (const l of lines.slice(0, lines.length - moments.length)) expect(l.trigger, cue).not.toBe(trigger);
+      // the show's own trigger: one of the moments starts a cue there
+      expect(Object.keys(soundCues).some((id) => soundTriggerLines(id).some((l) => l.trigger === trigger && moments.includes(l.key))), cue).toBe(true);
+      expect(new Set(lines.map((l) => `${l.trigger} ${l.key}`)).size, cue).toBe(lines.length);
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('ends no loop on a line that starts it', () => {
+    // The kind of fault the Mosquito Queen's wing buzz was (the sound owner's line of Dec 6, 2026, 4:36 PM MT): a
+    // loop whose start and whose cut fall together is never heard or never stops. Read here for every loop: no
+    // line of its ends is a line of its starts.
+    const loops = Object.keys(soundEnds.ends);
+    expect(loops.length).toBeGreaterThan(0);
+    const both: string[] = [];
+    for (const cue of loops) {
+      const starts = new Set(soundTriggerLines(cue).map((l) => `${l.trigger} ${l.key}`));
+      expect(starts.size, `${cue}: the loop has a start`).toBeGreaterThan(0);
+      for (const e of soundEndLines(cue)) if (starts.has(`${e.trigger} ${e.key}`)) both.push(`${cue}: ${e.trigger} ${e.key}`);
+    }
+    expect(both, 'lines that start a loop and end it').toEqual([]);
   }, READS_MADE_DATA_MS);
 
   it('throws on a cue that is no loop', () => {

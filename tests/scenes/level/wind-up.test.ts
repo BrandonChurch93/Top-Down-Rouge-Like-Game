@@ -15,7 +15,7 @@ import { COLOUR, RATIO } from '../../../src/scenes/level/standin-style';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, firsts, recorder } from './run';
 import type { Part } from './run';
 
 /** The Boar Raider's Hook (src/data/enemy-cards.json l.381: "No ground mark for a regular ... The wind-up is the warning"). */
@@ -184,7 +184,7 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     const b = bed();
     const tick = b.state.clock.tick;
     const dir = { x: -Math.SQRT1_2, y: Math.SQRT1_2 };
-    const kinds = (): string[] => b.model.list(b.state, 0).map((it) => (it.kind === 'enemy' && it.windPart ? 'windPart' : it.kind));
+    const kinds = (): string[] => firsts(b.model.list(b.state, 0)).map((it) => (it.kind === 'enemy' && it.windPart ? 'windPart' : it.kind));
     const before = kinds();
     expect(before).not.toContain('windPart');
     // The demo state holds what the part must lie under: a shot and a weapon's shape.
@@ -196,9 +196,11 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     // Two more items, right after the rider; the list is else as it was but for the bodies' own order.
     const rider = now.indexOf('rider');
     expect(now.slice(rider + 1, rider + 3)).toEqual(['windPart', 'windPart']);
-    // A body's status marks go with it (R62), so they are counted and the others are held to their order.
-    const notStatus = (k: string): boolean => k !== 'status';
+    // A body's status marks go with it (R62), and a solid that stands lies among the bodies and under every
+    // one that winds up (R93; solid-anchor.test.ts): both are counted, and the others are held to their order.
+    const notStatus = (k: string): boolean => k !== 'status' && k !== 'solid';
     expect(now.filter((k) => k !== 'windPart' && notStatus(k))).toEqual(before.filter(notStatus));
+    expect(now.filter((k) => k === 'solid').length).toBe(before.filter((k) => k === 'solid').length);
     expect(now.length).toBe(before.length + 2);
     expect(now.indexOf('shot')).toBeGreaterThan(rider + 2);
     expect(now.indexOf('shape')).toBeGreaterThan(rider + 2);

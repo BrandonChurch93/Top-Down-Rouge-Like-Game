@@ -12,9 +12,10 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ELITE_FORMS, FORMS_WITH_HEALTH, RING_COMING, RING_GOING, eliteComingFromL, eliteComingS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import { SceneModel } from '../../../src/scenes/level/model';
+import { STANDS_AT, SceneModel, shareOf } from '../../../src/scenes/level/model';
 import { COLOUR, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
+import { hudSafe } from '../../../src/ui/edge-marker';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -32,6 +33,16 @@ const INTO: Record<Edge, { dx: number; dy: number }> = { left: { dx: 1, dy: 0 },
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
+
+/**
+ * How far inside the edge of the view he comes through the plan's border lies (game-plan/BALANCE-feel.md
+ * l.405; the lead's ruling of Dec 9, 2026, 4:55 AM MT: along his way the second place lies on that border):
+ * the other markers' own read (src/ui/edge-marker.ts, hudSafe), no inset typed.
+ */
+function borderIn(view: State['view'], edge: Edge): number {
+  const s = hudSafe(view);
+  return edge === 'left' ? s.left - (view.x - view.w / 2) : edge === 'right' ? view.x + view.w / 2 - s.right : edge === 'up' ? s.top - (view.y - view.h / 2) : view.y + view.h / 2 - s.bottom;
+}
 
 /** How far outside an edge the rules bring an elite on: the spawn margin and his radius (src/sim/director/index.ts). */
 const outBy = (e: Enemy): number => settingNumber('spawn_ring_margin_L') + e.radius;
@@ -52,6 +63,30 @@ function putOut(state: State, e: Enemy, edge: Edge, more = 0): void {
 function onScreen(state: State, e: Enemy): boolean {
   const v = state.view;
   return Math.max(Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius, Math.abs(e.pos.y - v.y) - v.h / 2 - e.radius) < 0;
+}
+
+/**
+ * His place is in the field, the view less the top strip the rules hold (the lead's YES of Dec 9, 2026, 7:56
+ * AM MT: "the time counted from the first step his PLACE is in the field"; game-plan/BALANCE-feel.md l.405).
+ */
+function placeIn(state: State, e: Enemy): boolean {
+  const v = state.view;
+  return Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > v.y - v.h / 2 + v.base.hudTop * v.zoom && e.pos.y < v.y + v.h / 2;
+}
+/**
+ * The tick the cue's time runs from, asked once at every tick after the scene's: the first tick the rules
+ * have him on screen and his place is in the field (the rules' own tick, where that is the first tick they
+ * have him); -1 until then.
+ */
+function timer(): (state: State, e: Enemy) => number {
+  let from = -1;
+  let waited = false;
+  return (state, e) => {
+    if (from >= 0 || e.onScreenTick < 0) return from;
+    if (placeIn(state, e)) from = waited ? state.clock.tick : e.onScreenTick;
+    else waited = true;
+    return from;
+  };
 }
 
 /** One tick as the rules run a body: the tick, where it was, its first tick on screen, then its move. */
@@ -111,10 +146,11 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           expect([cue!.id, cue!.form, cue!.x, cue!.y, cue!.size, cue!.flags, cue!.t]).toEqual([e.id, form, e.pos.x, e.pos.y, e.radius, 0, 0]);
           expect(Math.cos(cue!.angle)).toBeCloseTo(INTO[edge].dx, 12);
           expect(Math.sin(cue!.angle)).toBeCloseTo(INTO[edge].dy, 12);
-          // His place held to the view: on the edge he comes through, at his own place along it.
+          // His place held to the plan's border: inside the edge he comes through, at his own place along it.
           const v = state.view;
-          expect([cue!.x2, cue!.y2]).toEqual([clamp(e.pos.x, v.x - v.w / 2, v.x + v.w / 2), clamp(e.pos.y, v.y - v.h / 2, v.y + v.h / 2)]);
-          expect(Math.hypot(cue!.x2 - cue!.x, cue!.y2 - cue!.y)).toBeCloseTo(outBy(e), 9);
+          const safe = hudSafe(v);
+          expect([cue!.x2, cue!.y2]).toEqual([clamp(e.pos.x, safe.left, safe.right), clamp(e.pos.y, safe.top, safe.bottom)]);
+          expect(Math.hypot(cue!.x2 - cue!.x, cue!.y2 - cue!.y)).toBeCloseTo(outBy(e) + borderIn(v, edge), 9);
           // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
           const list = model.list(state, 0);
           const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_COMING);
@@ -137,7 +173,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     }
   });
 
-  it('holds t at 0 until the rules have him on screen, then runs it over the arrival\'s grace between two ticks too, holds his second place to the view, and is gone at the grace\'s end', () => {
+  it('holds t at 0 until the rules have him on screen and his place is in the field, then runs it over the arrival\'s grace between two ticks too, holds his second place to the view, and is gone at the grace\'s end', () => {
     for (const edge of EDGES) {
       const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
       const e = eliteOf(state);
@@ -150,13 +186,16 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       let risen = 0;
       let outside = 0;
       let ended = false;
+      const fromOf = timer();
+      let from = -1;
       for (let i = 0; i < waited + grace + grace && !ended; i++) {
         walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
         model.tick(state, []);
         const now = state.clock.tick;
         const v = state.view;
+        from = fromOf(state, e);
         for (const alpha of SHARES) {
-          const spent = e.onScreenTick < 0 ? 0 : (now + alpha - e.onScreenTick) / grace;
+          const spent = from < 0 ? 0 : (now + alpha - from) / grace;
           const got = cues(model, state, alpha);
           if (spent >= 1) {
             expect(got, `tick ${now} share ${alpha}`).toEqual([]);
@@ -169,7 +208,8 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           const y = lerp(e.prev.y, e.pos.y, alpha);
           expect([c.x, c.y]).toEqual([x, y]);
           expect(c.t).toBeCloseTo(spent, 12);
-          expect([c.x2, c.y2]).toEqual([clamp(x, v.x - v.w / 2, v.x + v.w / 2), clamp(y, v.y - v.h / 2, v.y + v.h / 2)]);
+          const safe = hudSafe(v);
+          expect([c.x2, c.y2]).toEqual([clamp(x, safe.left, safe.right), clamp(y, safe.top, safe.bottom)]);
           expect(Math.cos(c.angle)).toBeCloseTo(INTO[edge].dx, 12);
           expect(Math.sin(c.angle)).toBeCloseTo(INTO[edge].dy, 12);
           if (c.x2 !== c.x || c.y2 !== c.y) outside++;
@@ -183,9 +223,12 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       expect(outside).toBeGreaterThan(0);
       expect(risen).toBeGreaterThan(SHARES.length);
       expect(ended).toBe(true);
-      // Done: at the first tick past his grace and after it, no cue.
-      expect(state.clock.tick).toBeGreaterThanOrEqual(e.onScreenTick + grace - 1);
-      state.clock.tick = e.onScreenTick + grace;
+      // Done: at the first tick past his grace and after it, no cue. The time began his radius after the
+      // rules' tick, where his place crossed the edge.
+      expect(from).toBeGreaterThan(e.onScreenTick);
+      expect(from - e.onScreenTick).toBeLessThanOrEqual(Math.ceil(e.radius / step) + 1);
+      expect(state.clock.tick).toBeGreaterThanOrEqual(from + grace - 1);
+      state.clock.tick = from + grace;
       model.tick(state, []);
       for (const alpha of SHARES) expect(cues(model, state, alpha)).toEqual([]);
     }
@@ -355,7 +398,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     }
   });
 
-  it('is listed on a run of the real rules at the first elite\'s arrival: from the tick the rules say he arrived, t 0 while he is outside, then over his grace, and gone at its end', () => {
+  it('is listed on a run of the real rules at the first elite\'s arrival: from the tick the rules say he arrived, t 0 while his place is outside, then over his grace, and gone at its end', () => {
     const sim = createSim({ ...firstRideStart(), view: viewOf(aspectOf(PHASE_1_WINDOWS[0])), keptAlive: true }, 1, 'computer', buildModules());
     const model = new SceneModel();
     // The length of the test's ride at the most, standing still and taking the first card of each hand: a
@@ -366,6 +409,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     let outside = 0;
     let risen = 0;
     let done = false;
+    const fromOf = timer();
     for (let i = 0; i < RIDE_TICKS && !done; i++) {
       const overlay = sim.state.run.overlay;
       const inputs: InputEvent[] = overlay !== null && overlay.kind === 'hand' && sim.state.run.gateTick >= overlay.inputFrom ? [{ type: 'pick', position: 0, tick: sim.state.run.gateTick }] : [];
@@ -386,7 +430,11 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       const e = state.enemies.find((o) => o.id === id);
       expect(e, `the elite ${id} stands at tick ${now}`).toBeDefined();
       const own = got.filter((c) => c.id === id);
-      const spent = e!.onScreenTick < 0 ? 0 : (now - e!.onScreenTick) / grace;
+      // The picture's own moment: the tick's start while the world runs, the tick itself while it stands under a
+      // hand (model.ts, shareOf: a world that stands is drawn at alpha 1).
+      const at = shareOf(state, 0);
+      const from = fromOf(state, e!);
+      const spent = from < 0 ? 0 : (now + at - from) / grace;
       if (spent >= 1) {
         expect(own).toEqual([]);
         done = true;
@@ -396,9 +444,15 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       const c = own[0]!;
       const v = state.view;
       expect([c.form, c.size, c.flags]).toEqual([e!.form, e!.radius, 0]);
-      expect([c.x, c.y]).toEqual([e!.prev.x, e!.prev.y]);
+      // His place at the picture's own moment.
+      const drawn = at === STANDS_AT ? e!.pos : e!.prev;
+      expect([c.x, c.y]).toEqual([drawn.x, drawn.y]);
       expect(c.t).toBeCloseTo(spent, 12);
-      expect([c.x2, c.y2]).toEqual([clamp(c.x, v.x - v.w / 2, v.x + v.w / 2), clamp(c.y, v.y - v.h / 2, v.y + v.h / 2)]);
+      // Held to the plan's border in the view of THIS picture (the model's camera at the picture's own moment:
+      // a field that starts closer drifts between two ticks), under the top strip the rules hold.
+      const cam = model.camera;
+      const safe = hudSafe({ ...v, x: cam.x, y: cam.y, w: cam.w, h: cam.h });
+      expect([c.x2, c.y2]).toEqual([clamp(c.x, safe.left, safe.right), clamp(c.y, safe.top, safe.bottom)]);
       // The way he comes is into the view, along one of its two axes.
       expect(Math.abs(Math.cos(c.angle)) + Math.abs(Math.sin(c.angle))).toBeCloseTo(1, 12);
       // The stand-in's points lie inside the view at every tick of the cue.
@@ -419,7 +473,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     expect(done).toBe(true);
   }, LONG_TEST_MS);
 
-  it('counts the cue\'s time from the first tick a part of him is under the top HUD strip: t 0 while the rules have him on screen and the strip hides the whole of him, then his grace whole; from the rules\' own tick at the other edges and with no strip (RED CONTROL)', () => {
+  it('counts the cue\'s time from the first tick his place is in the field: t 0 while the rules have him on screen and his place is behind the top HUD strip or outside an edge, then his grace whole', () => {
     // A strip to try: a share of the test's own, no number of the game.
     const STRIP_SHARE = 0.125;
     const step = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s') * stepSeconds();
@@ -435,7 +489,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
         putOut(state, e, edge);
         const model = new SceneModel();
         model.tick(state, []);
-        // The first tick a part of his box is under the strip's lower side, with the rules' word for him.
+        // The first tick his place is in the field (the view less the strip), with the rules' word for him.
         let from = -1;
         let hidden = 0;
         let ended = false;
@@ -444,7 +498,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
           model.tick(state, []);
           const now = state.clock.tick;
-          if (from < 0 && e.onScreenTick >= 0 && e.pos.y + e.radius > under) from = now;
+          if (from < 0 && e.onScreenTick >= 0 && placeIn(state, e)) from = now;
           if (e.onScreenTick >= 0 && from < 0) hidden++;
           for (const alpha of SHARES) {
             const spent = from < 0 ? 0 : (now + alpha - from) / grace;
@@ -459,18 +513,14 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           }
         }
         expect(ended, edge).toBe(true);
-        // From above, behind a strip: the rules had him on screen for ticks in which the strip hid the whole
-        // of him, and the cue stood at 0 through them; its time began after the rules' tick and ran whole.
-        // Everywhere else the time is the rules' own: no tick of his was hidden.
-        if (strip && edge === 'up') {
-          expect(hidden).toBeGreaterThan(0);
-          expect(from).toBe(e.onScreenTick + hidden);
-          // As many ticks as the strip is deep at his step, to the tick.
-          expect(hidden).toBeGreaterThanOrEqual(Math.floor((base.hudTop * v.zoom) / step) - 1);
-        } else {
-          expect(hidden, `${edge}, a strip: ${strip}`).toBe(0);
-          expect(from, `${edge}, a strip: ${strip}`).toBe(e.onScreenTick);
-        }
+        // The rules had him on screen for ticks in which his place was not in the field, and the cue stood
+        // at 0 through them; its time began after the rules' tick and ran whole. Through every edge: as many
+        // ticks as his radius is deep at his step; from above behind a strip, as the strip and his radius.
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeGreaterThan(0);
+        expect(from, `${edge}, a strip: ${strip}`).toBe(e.onScreenTick + hidden);
+        const deep = e.radius + (strip && edge === 'up' ? under - (v.y - v.h / 2) : 0);
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeGreaterThanOrEqual(Math.floor(deep / step) - 1);
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeLessThanOrEqual(Math.ceil(deep / step) + 1);
       }
     }
   }, LONG_TEST_MS);
@@ -485,35 +535,37 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           const state = demoScene(aspectOf(n)).state;
           const e = eliteOf(state, form);
           const base = state.view.base;
-          // RED CONTROL: with no strip the cue of one that comes from above lies on the view's own top edge.
+          // RED CONTROL: with no strip the cue of one that comes from above lies on the plan's border under the view's own top edge.
           putOut(state, e, 'up');
           let model = new SceneModel();
           model.tick(state, []);
           expect(base.hudTop).toBe(0);
-          expect(cues(model, state)[0]!.y2).toBe(state.view.y - state.view.h / 2);
+          expect(cues(model, state)[0]!.y2).toBe(hudSafe(state.view).top);
+          const bare = borderIn(state.view, 'up');
           // The window at 1.00x with a strip, and a zoom that stands: w and h as the loop writes them.
           base.hudTop = base.h * STRIP_SHARE;
           state.view.zoom = zoom;
           state.view.w = base.w * zoom;
           state.view.h = base.h * zoom;
           const v = state.view;
-          const under = v.y - v.h / 2 + base.hudTop * zoom;
           for (const edge of EDGES) {
             putOut(state, e, edge);
             model = new SceneModel();
             model.tick(state, []);
             const [cue] = cues(model, state);
             expect([cue!.x, cue!.y]).toEqual([e.pos.x, e.pos.y]);
-            expect([cue!.x2, cue!.y2], `${n} ${form} ${edge} x${zoom}`).toEqual([clamp(e.pos.x, v.x - v.w / 2, v.x + v.w / 2), clamp(e.pos.y, under, v.y + v.h / 2)]);
-            // From above: under the strip, a strip's height in L of the view shown below the view's top.
-            if (edge === 'up') expect(cue!.y2 - (v.y - v.h / 2)).toBeCloseTo(base.hudTop * zoom, 12);
+            const safe = hudSafe(v);
+            expect([cue!.x2, cue!.y2], `${n} ${form} ${edge} x${zoom}`).toEqual([clamp(e.pos.x, safe.left, safe.right), clamp(e.pos.y, safe.top, safe.bottom)]);
+            // From above: under the strip, a strip's height in L of the view shown below the view's top, and
+            // under its foot by what the border lies under a top with no strip.
+            if (edge === 'up') expect(cue!.y2 - (v.y - v.h / 2)).toBeCloseTo(base.hudTop * zoom + bare, 12);
             // The top of his health mark, over his place: the stand-in's where no painter stands, and over the
             // middle of the mark the list holds for him.
             expect(FORMS_WITH_HEALTH).toContain(form);
             expect(cue!.size2).toBe(healthBarTop(form === 'namedElite', e.radius));
           }
-          // Inside the view and behind the strip: held under it; inside and clear of it: his own place.
-          for (const [dy, y2] of [[base.hudTop * zoom / 2, under], [base.hudTop * zoom * 2, v.y - v.h / 2 + base.hudTop * zoom * 2]] as const) {
+          // Inside the view and behind the strip: held under it, on the border; inside and clear of both: his own place.
+          for (const [dy, y2] of [[base.hudTop * zoom / 2, hudSafe(v).top], [base.hudTop * zoom * 2, v.y - v.h / 2 + base.hudTop * zoom * 2]] as const) {
             putOut(state, e, 'up');
             e.pos = { x: v.x, y: v.y - v.h / 2 + dy };
             e.prev = { ...e.pos };

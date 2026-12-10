@@ -1,4 +1,5 @@
-// The painter of a big painted body: its contact shadow, the key of its moment, the outline pair over it, the
+// The painter of a big painted body: its contact shadow, the key of its moment, the outline pair over it (and a
+// second key with its own edge where the pose names one, BigPose.over), the
 // flash of a hit, as /root/bodies_builder's painter of a regular lays them (src/world/bodies/regular.ts). It
 // reads the item and the moment (`sink.now`) and changes nothing; it keeps no memory, so the same run gives the
 // same pictures.
@@ -8,33 +9,50 @@ import { noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
-import type { BigClips, BigMoment } from './big';
+import type { BigClips, BigMoment, BigPose } from './big';
 import { bigMomentOf, bigPoseAt } from './big';
+import { hitPulseRgb } from './plan';
+import { layShape } from './shape';
 
 export interface BigBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
-  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`. */
+  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...` and, in a pack that still stores a key's white shape, `<part>/flash-...` (shape.ts). */
   readonly part: string;
   readonly clips: BigClips;
   /** The radius the keys were painted for, in L: a body the rules made larger is drawn larger by the same share. */
   readonly radiusL: number;
   /** The share of the shared shadow's frame it wears. */
   readonly shadowShare: number;
+  /**
+   * The pose of a moment, where the body's clips alone do not say it (./badger.ts: a pose that stands on a key
+   * of another clip, the throws of a Keg Lob). Absent: `bigPoseAt` of its clips.
+   */
+  readonly poseAt?: ((at: BigMoment, now: number) => BigPose) | undefined;
 }
 
 const WHITE = 0xffffff;
 
 /**
- * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
- * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
+ * What a body lays BEHIND its key, over its shadow: a thing it holds that is painted apart and drawn by code
+ * (./carried.ts: the Warchief's standard in his fist). It is handed the pose as it is shown (the plain form's
+ * key where the book holds no further picture), the body's scale and its strength.
  */
-export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number) => void;
+
+/**
+ * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`, where given,
+ * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test);
+ * `behind`, where given, lays what the body holds behind it.
+ */
+export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
-    const pose = bigPoseAt(body.clips, at, now);
-    if (pose.alpha <= 0) return;
+    const asked = body.poseAt ? body.poseAt(at, now) : bigPoseAt(body.clips, at, now);
+    if (asked.alpha <= 0) return;
+    // a further picture the book does not hold is the plain form's, frame by frame (BigPose.plain)
+    const pose = asked.plain !== undefined && !frames(`${body.part}/${asked.frame}`) ? { ...asked, frame: asked.plain } : asked;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
     const scale = body.radiusL > 0 && item.size > 0 ? item.size / body.radiusL : 1;
@@ -44,26 +62,48 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
+    if (behind) behind(item, sink, pose, scale, alpha);
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
     if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
-    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
+    // A second layer over the first (BigPose.over): its key and its dark edge, hung on the same feet and moved
+    // down the picture's own space, so squashed and leaned about the feet with the key under it.
+    const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
+    const down = over ? over.dy * scale * tall : 0;
+    const ox = item.x - down * Math.sin(pose.tilt) * item.facing, oy = item.y + down * Math.cos(pose.tilt);
+    if (over && top) {
+      sink.picture(`${body.part}/${over.frame}`, ox, oy, top.wL * scale * item.facing, top.hL * scale * tall, rot, WHITE, alpha, top.ax, top.ay);
+      const rim = frames(`${body.part}/edge-${over.frame}`);
+      if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
+    }
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the key's whole
+    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047, typed nowhere
+    // here); under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
     // tint's own time from the hit where the moment gives the hit's tick, else for the flag's length; under
-    // `off` nothing, whatever the flag says.
+    // `off` nothing, whatever the flag says. The shape is the key's own, made at the draw where the sink has the
+    // word (shape.ts, layShape; the contract's WorldSink.shapeOf): no second picture of the key is asked of the sheets.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      const flash = hit === 'none' ? undefined : frames(`${body.part}/flash-${pose.frame}`);
-      const shown = hit === 'white' || at.hitAt === undefined || now - at.hitAt < tint.ticks;
-      if (flash && shown) sink.picture(`${body.part}/flash-${pose.frame}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * tall, rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha, flash.ax, flash.ay);
+      const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
+      if (shown) {
+        layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+        if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
+      }
     }
     // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the
     // scene's `frozen` item right after it lays the ice block round the body as drawn, not round its disc. No
     // ice is laid here: a stunned boss or elite is not always frozen (the Wall Stun), and the scene knows.
     if ((item.flags & FLAG.stunned) !== 0) {
-      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+      let [cx, cy, w, h] = boxOf(f, item, scale, tall);
+      if (over && top) {
+        // two layers: the one box that holds both keys
+        const [ux, uy, uw, uh] = boxOf(top, item, scale, tall);
+        const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
+        const y0 = Math.min(cy - h / 2, uy + down - uh / 2), y1 = Math.max(cy + h / 2, uy + down + uh / 2);
+        [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+      }
       noteBody(sink, item.id, cx, cy, w, h, alpha);
     }
   };

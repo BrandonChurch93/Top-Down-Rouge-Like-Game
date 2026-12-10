@@ -1,0 +1,175 @@
+READER 6, TABLE 27. THE PLAY COPY OF LANDED MAIN 6315bbcc (round T54): THE FIRST TWO MINUTES OF LEVEL 1 AS A NEW PLAYER MEETS IT
+Sent 8:58 PM MT Dec 6 (clock read at sending). Free disk 2338 MB (floor 1.5 GB).
+
+WHAT I WALKED. The hosted play copy at the address of play_url.txt (it opened from my machine, http 200; the address is in no
+file, name or line of mine). Nothing pressed on the Title but RIDE (finger on the phone, Enter on the computer); the closer
+start stood as the default ("75 chosen"). I changed nothing, committed nothing, pushed nothing; main 6315bbcc was not checked out.
+  Upright phone 393 x 852 by touch: rides pc1 and pc2 (1 picture px per window px), pc4 (the same, to 2:00), and pc3 at
+    2 picture px per window px for the measures (to the second hand only).
+  Computer 1920 x 1080 by keys: rides km2 and km3 (true size), plus km1 cut short by me at about 0:12 of play.
+STATED, the limits of my machine: its browser draws by software. Phone about 17 pictures a second; computer about 3 a second,
+  and the game then pauses itself ("The game stalled and paused itself."): 355 times in km2 with my picture recorder on, 68
+  times in km3 with it off; my script resumed each by the mouse. So I give NO judgement of how motion feels on the computer.
+  The phone at its true 3 picture px per window px could not ride at all on this machine (a stall Pause after every Resume):
+  NOT SEEN at 3; the phone's measures are at 2 and given in the window's own px.
+MEASURED = read from the page (its own clock, its state) or from pixels of a still. STATED = my reasoning. LOOKED = eye only.
+Up and down I give both figures: against the middle of the lit face, and against the rule's line (2:20 PM). + is right / low.
+
+ROW 1. THE CLOSER START, AND THE VIEW OPENING AS THE LEVEL GOES ON.  SAW (MEASURED, the page's own zoom figure).
+                      at 0:05              at 1:00               at 2:00
+  phone  pc1          0.7500               0.7596                NOT SEEN (Defeat at 1:40; 0.7801 at 1:34)
+  phone  pc2          0.7500               0.7596                NOT SEEN (Defeat at 1:36; 0.7802 at 1:34)
+  phone  pc4          0.7500 (tick 308)    0.7596 (tick 3601)    0.8022 (tick 7204)
+  computer km2        0.7500 (tick 304)    0.7596 (tick 3600)    0.8022 (tick 7202)
+  computer km3        0.7500 (tick 300)    0.7596 (tick 3603)    0.8022 (tick 7200)
+  The field in view: phone 9.17 x 19.88 units at the start, 9.29 x 20.13 at 1:00, 9.81 x 21.26 at 2:00; computer 18.00 x
+  10.13, then 18.23 x 10.25, then 19.25 x 10.83. So it opens 1.3% in the first minute and 7.0% by 2:00, faster as it goes
+  (0.7504 at 0:28, 0.7531 at 0:42, 0.770 at 1:19, 0.780 at 1:34). LOOKED: I could not see it move in any ride; the eye
+  only finds it by laying the 0:05 picture beside the 2:00 one.
+
+ROW 2. THE FIRST LEVEL UP HAND RISING CARD AFTER CARD.  SAW. Picture C (phone, eight pictures in a row as the page showed them).
+  Phone, by the page's clock from the hand's screen standing (MEASURED):
+    pc1: card 1 +324 ms, card 2 +457, card 3 +685, the four tools +853.   pc4: +420, +484, +599, +785.
+    pc2: +351, +528, +638, +721.
+  Each card comes faint and fills, moving up as it comes (pc4, the card's own middle: card 1 y328 -> 301, card 2 y478 -> 457,
+  card 3 y610 -> 598). The dark panel with the seal and "LEVEL UP" stands whole before the first card (row P2 of table 24).
+  Computer (MEASURED, but at 3 pictures a second, so one card a picture): km2 +2.2 s, +2.6, +3.0, tools +3.5 s;
+    km3 +1.2 s, +1.7, +2.1, tools +2.5 s. STATED: these lengths are my machine's, not the game's.
+  The first hand came at 0:06 to 0:09 of play in every ride, and was the same hand in all six rides (Knight's Lance, Blight
+  Curse, Troll's Heart; the second hand Censer, Iron Bulwark, Longbow). STATED: whether one hand for every ride is meant I do not know.
+
+ROW 3. EVERY WORD IN THE MIDDLE OF ITS PLATE.  SAW, MEASURED on stills; the words' middle against the face's middle, window px.
+  3a. TOP STRIP. Pictures A (phone) and F (computer).
+                               phone (left-right / up-down)     computer (left-right / up-down)
+    Level 1 (room right of seal)   -0.2 / 0.0                      -0.5 / -0.5
+    health 95 / 100, 100 / 100     0.0 / +0.2                      within 0.5 / +1.0 (face y59..96, figures y67..90)
+    gold 0 (room right of coins)   +0.5 / 0.0                      +0.5 / +0.5
+    kills 5 (room right of skull)  0.0 / -0.5                      +0.5 / -0.5
+    All exact or within 1.0. No tail in any; the line is the middle; both figures the same.
+    The twelve dark squares under the level cell are there in both windows: the first holds the sword, eleven stand dark and
+    empty at the start (six filled by 1:31 on the phone). LOOKED: Level 8 with 34 / 110 and 5 / 110 at 1:31 still sit in their rooms.
+  3b. THE LESSON "Hold to ride".
+    phone (pc1, face x73..319 y221..250 between the gold lines): ring + words + star -1.0; capitals -1.0 up-down; exact by the rule.
+      The words alone stand 7.5 left of the pill's middle, the ring and the star taken out; listed, as before.
+    computer (a picture of my recorder, JPEG, true size; face x623..1295 between the studs, y786..857): the four key caps
+      W A S D + words + star +1.5; capitals y802..840, -0.5 up-down. Within 2.
+  3c. THE HAND'S CARDS. Pictures B (phone) and G (computer).
+    phone:    tag Weapon -0.2 / -0.8 against the middle, +1.0 against the line; its tail keeps 1.0 window px clear (2 picture
+                rows at 2; STATED 3 rows at the phone's true 3). tag New +0.2 / -0.8. tag Mutation (sign + word) 0.0 / -0.8.
+              pill Holy 0.0 / -1.2 against the middle, +0.5 against the line; the tail of y keeps 1.5.
+    computer: tag Weapon +1.5 (gaps 10 / 7), tag New -1.0 (7 / 9), tag Mutation sign + word 0.0 (7 / 7).
+              Up and down, all three: face y416..441 (26 rows), capitals y417..433: gaps 1 over / 8 under = 3.5 HIGH AGAINST THE
+              MIDDLE; against the rule's line (the tail of p set 2 clear, so 1.5 over the middle) 2.0 HIGH; the tail of p keeps 4.
+              C1, FOR YOUR RULING: 2.0 by the line is listed; 3.5 by the middle would be a fault. One plate, one line: I read it as listed.
+    C2, NEW TO MY TABLES, computer only: THE LAST LINE OF A CARD, "Evolves with ...", STANDS RIGHT OF THE CARD'S MIDDLE.
+              Parchment between its dark lines: card 1 x267..698, card 2 x744..1175, card 3 x1221..1652 (MEASURED).
+              first hand:  Knight's Lance "Evolves with Gilded Spurs"   gaps 53 / 27 = 13.0 right
+                           Blight Curse "Evolves with Gambler's Bones"  gaps 34 / 5  = 14.5 right (5 px from the dark line)
+                           Troll's Heart "Evolves Censer"               gaps 119 / 97 = 11.0 right
+              second hand: Censer "Evolves with Troll's Heart" 3.5 right; Iron Bulwark "Evolves with Barding" 13.0 right;
+                           Longbow "Evolves with Fletching" 9.5 right.
+              On the same cards the line above ("Your mount gains ...") stands -0.5, -1.0, -0.5, and the two lines of the
+              card's words -0.5 and 0.0 / -0.5 and -1.0. So one line of each card is off by 3.5 to 14.5, the others exact.
+              STATED: the offset changes with the small picture before the words, as if the picture's empty box were
+              counted. On the phone these lines are set from the left under the words (not a centred line): no finding there.
+  3d. "LEVEL UP" ITSELF.
+    P1 STANDS ON THE PLAY COPY. phone: the letters x78..226.5, middle 152.25, against the panel's middle 196.0 = 43.8 LEFT.
+      computer: the plate x717..1044, middle 880.5, against the window's middle 960 = 79.5 LEFT (the row of cards and the
+      strip of twelve stand in the middle). Seen at once in pictures B and G. In pick mode the plate "Choose a card to
+      banish." is in the middle (+0.5): picture H, top.
+    C3, computer, up and down: face between its gold lines y165..239 (75 rows), the capitals y197..235: gaps 32 over / 4
+      under = 14.0 LOW. No tail; the line is the middle; 14.0 against both. Seen at once (picture I, bottom right). The same
+      in an earlier walk of mine before this main (pm1, 1280 x 720: 20 over / 3 under there). Left-right the words are +0.5
+      in that plate.
+  3e. THE TOOLS.
+    phone:    Reroll 1 0.0 / -0.2, Hold 1 0.0 / -0.2, Banish 1 +0.2 / 0.0 (sign + words).
+              Skip (two lines) +0.2 / -2.0: 1.0 over "Skip", 5.0 under "+1 XP": exactly 2.0 high, listed.
+    computer, in the room left of the key cap: Reroll 1 0.0 / 0.0, Hold 1 +0.5, Banish 1 +1.0 / 0.0.
+              C4: Skip: line 1 (sign + "Skip") gaps 87 / 93 = 3.0 LEFT; line 2 "+1 XP" gaps 109 / 116 = 3.5 LEFT, in the room
+              x1328..1618 where the three others stand within 1.0. Up and down the block has 2 over / 6 under = 2.0 high, listed.
+              key caps R and B: +0.5 / -2.0 (4 over, 8 under): exactly 2.0 high, listed.
+  3f. THE BANISH PANEL. phone: CANCEL -0.2 / -0.5, BANISH -0.2 / 0.0; "Choose a card to banish." middle 195.75 and "BANISH?"
+      196.0 against 196.0. computer: CANCEL +1.0 / -1.5, BANISH 0.0 / 0.0.
+  NOT MEASURED: the words of the Title, the Pause panel and Defeat (outside the order's list); the clock 00:05 (no plate).
+
+ROW 4. THE SMALL BLADE ON THE GROUND THAT POINTS THE WAY HE RIDES.  SAW, both windows. Picture E.
+  A small grey wedge at the rider's feet. Phone (pc3, and pc2): steered right, up, left, down, the wedge points right, up,
+  left, down; the page's own direction read (1,0), (0,-1), (-1,0), (0,1) at each still (MEASURED). Computer: key D it points
+  right, key W up (km3 stills), and up-left at 0:05 (km1); the lesson's first picture shows it too (picture F).
+  The knight's own picture only looks left or right: riding straight up he looks right while the wedge points up.
+  Standing still: UNKNOWN whether the wedge stays; each of my stills for it fell on a hand or on a stall Pause.
+
+ROW 5. WHERE EACH WEAPON STRIKES AGAINST WHERE HE FACES.  SAW (MEASURED from the page's own strike shapes; figures in units).
+  Every aimed weapon follows THE WAY HE RIDES (the wedge), never the left or right look of the knight's picture.
+    Greatsword    two fans a swing, reach 2, each 55 degrees either side of its own middle, the first 45 degrees to one side
+                  of the way he rides, the second 45 to the other (rides 0: fans at -45 then +45; rides 135: fan at 180).
+    Knight's Lance  a bar 2.2 long, 0.3 thick, straight along the way he rides (rides up-left: bar up-left), shown first as a warning.
+    Frost Horn    a fan, reach 3, 30 degrees either side, straight along the way he rides (rides -120: fan -120.1).
+    Frost Breath (the mount's)  a fan, reach 2, 22.5 degrees either side, straight along the way he rides.
+    Censer        a ring of 1.4 round the rider, all sides.
+    Spiked Flail  a ball of 0.35 circling 1.6 from the rider, all sides in turn.
+    Longbow, Blight Curse  go to the nearest foe wherever he faces (the curse seen 2 to 5 away, behind him too; the arrow
+                  seen flying to his right while he rode left), as their cards say.
+  STATED, as a player: riding up or down, the knight looks sideways while sword, lance and horn strike up or down. It reads
+  right only once the wedge is noticed. Picture E, second in each row: riding up, the knight looks right, the sword sweeps above.
+
+ROW 6. THE FLOOR SHARP OR SOFT AT THE CLOSER START.  SAW at 1 and 2 picture px; NOT SEEN at the phone's true 3. Picture I, top.
+  LOOKED: on the computer at true size the grass and the paving read sharp enough, edges one to two px wide, no blocks.
+  On the phone at 2 the floor reads a little soft, and exactly as soft as the knight standing on it; no blocks, no smear.
+  MEASURED (the mean step between neighbouring px over the step two px apart; 1.0 is pixel-sharp, 0.5 a smooth ramp):
+  phone at 2: floor 0.62, knight 0.63. computer: floor 0.59, knight 0.62. phone at 1: floor 0.73.
+  So the floor is as sharp as the figures on it. Whether it softens at 3 on a real phone: UNKNOWN from my machine.
+
+ROW 7. A BOSS OR ELITE NAME INSIDE ITS PLATE.  NOT SEEN: no name came.
+  An elite (718 health) came at 1:30 in all five rides that reached it (ticks 5400 to 5408). It bears a red health bar over
+  its head and no name, no plate (stills at 1:31, 1:33 phone, 1:58 computer: picture I, bottom). No boss inside 2:00.
+
+ROW 8. THE BANISH PANEL: DOES ANOTHER HAND SHOW BEHIND IT.  SAW: YES, B1 STANDS ON THE PLAY COPY, both windows, every ride
+  (pc1, pc2, pc4, km2, km3). Pictures D (phone) and H (computer).
+  The real hand in pick mode: Censer, Iron Bulwark, Longbow; "Reroll 1"; "Skip +1 XP"; two things carried.
+  Behind the panel: card 2 reads "Evolve Ready", card 3 is Whetstone ("Sharpens every weapon you carry. Damage +8%",
+  "Evolves Greatsword or Spiked Flail"); "Reroll 2"; "Skip +18 XP"; three things in the strip. And INSIDE the panel the small
+  picture beside "Remove Censer from choices for this run." is the grey whetstone bar, not the censer.
+  Phone (MEASURED, pc4): the panel opens 147 ms after the finger goes DOWN on the card (the lift came at +217); BANISH
+  answers at the finger DOWN too (down, the hand changed +184 ms, lift +250): Censer gone, Blight Curse in its place.
+  Computer by keys: B, then 1, opens the panel; the gold ring stands on CANCEL and ENTER ANSWERS CANCEL (twice seen, km2 and
+  km3: the hand unchanged; in km2 Banish 1 was still charged after it). No key cap is printed on CANCEL or BANISH. Which key says BANISH: UNKNOWN,
+  I tried Enter only.
+
+ROW 9. A CARD CHOSEN AT THE FINGER DOWN OR AT THE LIFT.  SAW.
+  PHONE: AT THE FINGER DOWN, three rides (MEASURED, the page's clock; the finger held 1 s inside the card):
+    pc1: down, the cards gone +244 ms, the ride on +454 ms, the lift only at +1,151 ms.
+    pc2: down, the cards gone +179 ms, the lift at +1,093 ms (the ride already on).
+    pc4: down, the cards gone +177 ms, the ride on +454 ms, the lift at +1,109 ms.
+    Your ruled fault of 6:59 PM stands on the play copy.
+  COMPUTER BY KEY (1, 2, 3): AT THE KEY'S LIFT. km2: key down, three pictures with nothing changed, key up at +1,021 ms, the
+    cards gone 814 ms after the lift. km3: key up at +1,004 ms, the cards gone 312 ms after the lift, the ride on +1,097.
+    STATED: at 3 pictures a second a picture is 330 ms, so "at the lift" is sure and the delay after it is not.
+  By the mouse on the computer: NOT SEEN (the order was keys).
+
+ROW 10. WHAT READS AS BROKEN TO A NEW PLAYER, IN MY OWN WORDS.
+  N1. "LEVEL UP" is not in the middle of the first thing he must read: 43.8 px left on the phone, the plate 79.5 px left on
+      the computer and its words sunk 14 px to the plate's foot (rows 3d, C3). This is what Brandon's words describe.
+  N2. On the phone a card is taken the instant the finger lands; a finger still down from steering when the hand comes can
+      take a card unread (your rows of 6:59 PM).
+  N3. Banish shows a different hand behind its question and a whetstone for the censer (row 8); on the computer Enter cancels.
+  N4. On the computer the "Evolves with ..." line hangs to the right on most cards (C2), and Skip's words sit left (C4).
+  N5. The Title in my fresh browser opens with a bar "Progress cannot be saved" and two buttons "Retry save" / "Export code"
+      over the top, before anything is played. STATED: my browser has no stored data and may refuse storage; whether
+      Brandon's phone shows it is UNKNOWN. Under the name stand the review copy's own lines ("Review copy: every loaded level is
+      open. Field view at a level start: 75 chosen" and "67 / 75 (today) / 83 / 100"), small, white, over the castle and the
+      sun: hard to read (LOOKED). They belong to the review copy, not to the game.
+  N6. My script, steering in a ring and not fleeing, died at 1:40 and 1:36 on the phone (Defeat); fleeing from 0:42 it stood
+      at 56 health at 2:00 on the phone (pc4) and 62 and 110 of 110 on the computer (km2, km3). STATED: a bot's play, no measure of hardness.
+  N7. Beyond these, LOOKED only: in the stills of the top strip, the lesson, the hands and the panel I saw no word outside
+      its plate and no empty picture box.
+
+STILL UNKNOWN: the phone at its true 3 picture px (floor, tails' clear rows); the key that says BANISH; the mouse on a card;
+  a boss name; the wedge when he stands still.
+
+PICTURES (true size unless said; no address in any name):
+  A_phone_top_strip_lesson.png                          B_phone_first_hand_2px.png
+  C_phone_first_hand_rising_cast_pictures.png           D_phone_banish_pick_panel_after.png
+  E_blade_and_sword_phone_and_computer.png              F_computer_top_strip_0m05_and_lesson_with_blade.png
+  G_computer_first_hand_true_size.png                   H_computer_banish_pick_and_panel_true_size.png
+  I_floor_elite_and_level_up_plate.png

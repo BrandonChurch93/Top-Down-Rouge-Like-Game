@@ -1,0 +1,126 @@
+{
+ "wide": {
+  "tick": 600,
+  "pxPerL": 80,
+  "box": [
+   994,
+   490,
+   1027,
+   562
+  ],
+  "crescentPx": 1477,
+  "edgeNewPx": 2217,
+  "darkerThanTheFloorPx": 1235,
+  "edgeReachPx": 3.16,
+  "edgeWantedPx": 1.66,
+  "floorLinear": 0.3967,
+  "floorMeanOf255": 173.0,
+  "contourPx": 274,
+  "without": {
+   "p10": 1.16,
+   "median": 1.31,
+   "shareAtOrOver": 0.113
+  },
+  "with": {
+   "p10": 5.82,
+   "median": 7.57,
+   "shareAtOrOver": 0.989
+  },
+  "replay": null,
+  "main": "739c642a",
+  "passes": true
+ },
+ "ipad": {
+  "tick": 600,
+  "pxPerL": 98.53444594169613,
+  "box": [
+   1065,
+   715,
+   1107,
+   803
+  ],
+  "crescentPx": 2248,
+  "edgeNewPx": 3354,
+  "darkerThanTheFloorPx": 1874,
+  "edgeReachPx": 4.12,
+  "edgeWantedPx": 2.04,
+  "floorLinear": 0.3967,
+  "floorMeanOf255": 173.0,
+  "contourPx": 353,
+  "without": {
+   "p10": 1.13,
+   "median": 1.26,
+   "shareAtOrOver": 0.099
+  },
+  "with": {
+   "p10": 5.27,
+   "median": 7.48,
+   "shareAtOrOver": 0.997
+  },
+  "replay": null,
+  "main": "739c642a",
+  "passes": true
+ },
+ "phoneSideways": {
+  "tick": 600,
+  "pxPerL": 96.44169222903547,
+  "box": [
+   1319,
+   524,
+   1359,
+   611
+  ],
+  "crescentPx": 2159,
+  "edgeNewPx": 3229,
+  "darkerThanTheFloorPx": 1804,
+  "edgeReachPx": 4.47,
+  "edgeWantedPx": 2.0,
+  "floorLinear": 0.3967,
+  "floorMeanOf255": 173.0,
+  "contourPx": 344,
+  "without": {
+   "p10": 1.13,
+   "median": 1.26,
+   "shareAtOrOver": 0.096
+  },
+  "with": {
+   "p10": 4.79,
+   "median": 7.44,
+   "shareAtOrOver": 0.994
+  },
+  "replay": null,
+  "main": "739c642a",
+  "passes": true
+ },
+ "phoneUpright": {
+  "tick": 600,
+  "pxPerL": 96.44169222903548,
+  "box": [
+   630,
+   1089,
+   671,
+   1175
+  ],
+  "crescentPx": 2157,
+  "edgeNewPx": 3235,
+  "darkerThanTheFloorPx": 1780,
+  "edgeReachPx": 4.47,
+  "edgeWantedPx": 2.0,
+  "floorLinear": 0.3967,
+  "floorMeanOf255": 173.0,
+  "contourPx": 331,
+  "without": {
+   "p10": 1.13,
+   "median": 1.27,
+   "shareAtOrOver": 0.088
+  },
+  "with": {
+   "p10": 5.21,
+   "median": 7.49,
+   "shareAtOrOver": 0.997
+  },
+  "replay": null,
+  "main": "739c642a",
+  "passes": true
+ }
+}

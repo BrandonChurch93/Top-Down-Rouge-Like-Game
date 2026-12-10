@@ -1,0 +1,1000 @@
+{
+ "closeBy": 1,
+ "ways": {
+  "A": "A  MADE AT THE DRAW (the sink's shapeOf), the pack whole: the game as built",
+  "B": "B  THE STORED FRAMES (asked by the page), the pack whole: the game as it was",
+  "C": "C  MADE AT THE DRAW, the 25 frames out of the pack's register",
+  "D": "D  THE STORED FRAMES asked, the 25 frames out: nothing to lay"
+ },
+ "shots": [
+  {
+   "still": "states/wide-hit.png",
+   "what": "WIDE WINDOW 1920x1080, the tick after his first hit: the white shape and the hurt's outline.",
+   "cut": [
+    861,
+    448,
+    1091,
+    628
+   ],
+   "AB": {
+    "pixelsThatDiffer": 18,
+    "mostApart": 1,
+    "box": [
+     906,
+     492,
+     1017,
+     586
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 10385,
+    "mostApart": 255,
+    "box": [
+     900,
+     479,
+     1052,
+     598
+    ]
+   }
+  },
+  {
+   "still": "states/ipad-hit.png",
+   "what": "IPAD 2048x1536, the tick after his first hit.",
+   "cut": [
+    909,
+    681,
+    1139,
+    861
+   ],
+   "AB": {
+    "pixelsThatDiffer": 61,
+    "mostApart": 1,
+    "box": [
+     931,
+     708,
+     1072,
+     843
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 16694,
+    "mostApart": 255,
+    "box": [
+     926,
+     698,
+     1123,
+     845
+    ]
+   }
+  },
+  {
+   "still": "states/phoneUpright-hit.png",
+   "what": "UPRIGHT PHONE 1179x2556, the tick after his first hit.",
+   "cut": [
+    476,
+    1041,
+    706,
+    1221
+   ],
+   "AB": {
+    "pixelsThatDiffer": 16,
+    "mostApart": 1,
+    "box": [
+     576,
+     1064,
+     674,
+     1203
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 15818,
+    "mostApart": 255,
+    "box": [
+     495,
+     1056,
+     688,
+     1206
+    ]
+   }
+  },
+  {
+   "still": "states/phoneSideways-hit.png",
+   "what": "SIDEWAYS PHONE 2556x1179, the tick after his first hit.",
+   "cut": [
+    1132,
+    503,
+    1362,
+    683
+   ],
+   "AB": {
+    "pixelsThatDiffer": 23,
+    "mostApart": 1,
+    "box": [
+     1162,
+     538,
+     1293,
+     662
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 15746,
+    "mostApart": 255,
+    "box": [
+     1152,
+     518,
+     1342,
+     669
+    ]
+   }
+  },
+  {
+   "still": "states/wide-down.png",
+   "what": "WIDE WINDOW, the tick of the run's end by death: the fall's white shape.",
+   "cut": [
+    867,
+    442,
+    1097,
+    622
+   ],
+   "AB": {
+    "pixelsThatDiffer": 15,
+    "mostApart": 1,
+    "box": [
+     960,
+     477,
+     1041,
+     567
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 8405,
+    "mostApart": 255,
+    "box": [
+     916,
+     470,
+     1048,
+     595
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/wide-hit.png",
+   "what": "WIDE WINDOW, the tick after his first hit, FROST RANK 3 said by the page (the scene does not tell it yet): the ice's white shape is a stored frame in all four, so in D the ice alone is whitened.",
+   "cut": [
+    861,
+    448,
+    1091,
+    628
+   ],
+   "AB": {
+    "pixelsThatDiffer": 15,
+    "mostApart": 1,
+    "box": [
+     906,
+     492,
+     1016,
+     586
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 10187,
+    "mostApart": 255,
+    "box": [
+     900,
+     479,
+     1052,
+     598
+    ]
+   }
+  }
+ ],
+ "everyOtherStill": [
+  {
+   "still": "states/ipad-down.png",
+   "AB": {
+    "pixelsThatDiffer": 33,
+    "mostApart": 1,
+    "box": [
+     939,
+     712,
+     1074,
+     822
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12617,
+    "mostApart": 255,
+    "box": [
+     937,
+     688,
+     1099,
+     842
+    ]
+   }
+  },
+  {
+   "still": "states/ipad-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/ipad-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/ipad-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/phoneSideways-down.png",
+   "AB": {
+    "pixelsThatDiffer": 6,
+    "mostApart": 1,
+    "box": [
+     1263,
+     513,
+     1372,
+     614
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12213,
+    "mostApart": 255,
+    "box": [
+     1220,
+     480,
+     1379,
+     630
+    ]
+   }
+  },
+  {
+   "still": "states/phoneSideways-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 24,
+    "mostApart": 1,
+    "box": [
+     1247,
+     490,
+     1394,
+     608
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 14751,
+    "mostApart": 255,
+    "box": [
+     1206,
+     480,
+     1400,
+     622
+    ]
+   }
+  },
+  {
+   "still": "states/phoneSideways-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/phoneSideways-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/phoneUpright-down.png",
+   "AB": {
+    "pixelsThatDiffer": 58,
+    "mostApart": 1,
+    "box": [
+     464,
+     1062,
+     616,
+     1180
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12228,
+    "mostApart": 255,
+    "box": [
+     461,
+     1060,
+     619,
+     1210
+    ]
+   }
+  },
+  {
+   "still": "states/phoneUpright-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 24,
+    "mostApart": 1,
+    "box": [
+     490,
+     1103,
+     667,
+     1218
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 8921,
+    "mostApart": 226,
+    "box": [
+     488,
+     1079,
+     671,
+     1221
+    ]
+   }
+  },
+  {
+   "still": "states/phoneUpright-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/phoneUpright-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/wide-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 15,
+    "mostApart": 1,
+    "box": [
+     883,
+     486,
+     1027,
+     579
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 5311,
+    "mostApart": 220,
+    "box": [
+     879,
+     485,
+     1037,
+     601
+    ]
+   }
+  },
+  {
+   "still": "states/wide-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states/wide-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/ipad-down.png",
+   "AB": {
+    "pixelsThatDiffer": 32,
+    "mostApart": 1,
+    "box": [
+     939,
+     712,
+     1074,
+     822
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12472,
+    "mostApart": 255,
+    "box": [
+     937,
+     688,
+     1099,
+     842
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/ipad-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/ipad-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/ipad-hit.png",
+   "AB": {
+    "pixelsThatDiffer": 59,
+    "mostApart": 1,
+    "box": [
+     931,
+     708,
+     1072,
+     843
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 16411,
+    "mostApart": 255,
+    "box": [
+     926,
+     698,
+     1123,
+     845
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/ipad-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/phoneSideways-down.png",
+   "AB": {
+    "pixelsThatDiffer": 6,
+    "mostApart": 1,
+    "box": [
+     1263,
+     513,
+     1372,
+     614
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12123,
+    "mostApart": 255,
+    "box": [
+     1220,
+     480,
+     1379,
+     630
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneSideways-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 22,
+    "mostApart": 1,
+    "box": [
+     1247,
+     490,
+     1394,
+     608
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 14381,
+    "mostApart": 255,
+    "box": [
+     1206,
+     480,
+     1400,
+     622
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneSideways-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/phoneSideways-hit.png",
+   "AB": {
+    "pixelsThatDiffer": 22,
+    "mostApart": 1,
+    "box": [
+     1162,
+     538,
+     1293,
+     662
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 15404,
+    "mostApart": 255,
+    "box": [
+     1152,
+     518,
+     1342,
+     669
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneSideways-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/phoneUpright-down.png",
+   "AB": {
+    "pixelsThatDiffer": 58,
+    "mostApart": 1,
+    "box": [
+     464,
+     1062,
+     616,
+     1180
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 12141,
+    "mostApart": 255,
+    "box": [
+     461,
+     1060,
+     619,
+     1210
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneUpright-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 20,
+    "mostApart": 1,
+    "box": [
+     490,
+     1103,
+     667,
+     1218
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 8567,
+    "mostApart": 226,
+    "box": [
+     488,
+     1079,
+     671,
+     1221
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneUpright-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/phoneUpright-hit.png",
+   "AB": {
+    "pixelsThatDiffer": 16,
+    "mostApart": 1,
+    "box": [
+     576,
+     1064,
+     674,
+     1203
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 15467,
+    "mostApart": 255,
+    "box": [
+     495,
+     1056,
+     688,
+     1206
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/phoneUpright-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/wide-down.png",
+   "AB": {
+    "pixelsThatDiffer": 15,
+    "mostApart": 1,
+    "box": [
+     960,
+     477,
+     1041,
+     567
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 8315,
+    "mostApart": 255,
+    "box": [
+     916,
+     470,
+     1048,
+     595
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/wide-gallop.png",
+   "AB": {
+    "pixelsThatDiffer": 13,
+    "mostApart": 1,
+    "box": [
+     883,
+     486,
+     1027,
+     579
+    ]
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 5052,
+    "mostApart": 220,
+    "box": [
+     879,
+     485,
+     1037,
+     601
+    ]
+   }
+  },
+  {
+   "still": "states-frost3/wide-halt.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  },
+  {
+   "still": "states-frost3/wide-turn.png",
+   "AB": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "AC": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   },
+   "CD": {
+    "pixelsThatDiffer": 0,
+    "mostApart": 0,
+    "box": null
+   }
+  }
+ ],
+ "sheet": {
+  "file": "proof/Dusk Knight - The knight and the Destrier, the white shape of a hit made at the draw beside the stored frame, four windows at 200 percent - 1940x3096.jpg",
+  "bytes": 2365736,
+  "jpegQuality": 92
+ }
+}

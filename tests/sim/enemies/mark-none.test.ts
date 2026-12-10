@@ -11,7 +11,7 @@ import { bodyDef, bodyId, cardDef } from '../../../src/sim/enemies/bodies';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { num, unmarked } from '../../../src/sim/enemies/reads';
 import { hazardsOf, makeBed } from './driver';
-import { makeHandBed } from './handbed';
+import { makeHandBed, spendBurst } from './handbed';
 import type { HandBed } from './handbed';
 
 const SET = 'behaviours';
@@ -19,7 +19,7 @@ const ORIGIN: Vec = { x: 0, y: 0 };
 const nameOf = (heading: string): string => heading.split(',')[0]!.trim();
 
 /** What one hazard of a played card was: its phase when first seen, its mark then, and whether its mark's shape was its shape on every tick. */
-interface Seen { phase: Hazard['phase']; tick: number; mark: Hazard['mark']; raw: number; same: boolean }
+interface Seen { phase: Hazard['phase']; tick: number; mark: Hazard['mark']; raw: number; same: boolean; hand?: unknown }
 
 /** The forms of a card that are a missile in flight (the data's form of the card). */
 const MISSILES: readonly string[] = ['shot', 'shotPool'];
@@ -60,7 +60,7 @@ function playHand(heading: string, lay: (bed: HandBed) => Enemy): Seen[] {
   bed.until(() => false);
   const attack = nameOf(heading);
   return [...bed.seen.values()].filter((s) => s.hazard.attack === attack)
-    .map((s) => ({ phase: s.phase, tick: s.tick, mark: s.hazard.mark, raw: s.hazard.raw ?? 0, same: !s.hazard.mark || JSON.stringify(s.hazard.mark.shape) === JSON.stringify(s.hazard.shape) }));
+    .map((s) => ({ phase: s.phase, tick: s.tick, mark: s.hazard.mark, raw: s.hazard.raw ?? 0, same: !s.hazard.mark || JSON.stringify(s.hazard.mark.shape) === JSON.stringify(s.hazard.shape), hand: s.hazard.own?.['hand'] }));
 }
 
 const wraith = (form: EnemyForm) => (bed: HandBed): Enemy => {
@@ -69,7 +69,10 @@ const wraith = (form: EnemyForm) => (bed: HandBed): Enemy => {
 };
 const looter = (form: EnemyForm) => (bed: HandBed): Enemy => {
   bed.rider({ x: 0 - num('Back Kick, Plunderer', 'range_L') / 2, y: 0 });
-  return bed.put('LA1', 'Camp Looter', form, ORIGIN);
+  const e = bed.put('LA1', 'Camp Looter', form, ORIGIN);
+  // Its burst spent: a body in a Sprint burst kicks at no one (ENEMIES-behaviours.md l.492).
+  spendBurst(bed, e);
+  return e;
 };
 const shooter = (land: string, name: string, heading: string) => (bed: HandBed): Enemy => {
   bed.rider(ORIGIN);
@@ -101,8 +104,8 @@ const ELITES: Record<string, () => Seen[]> = {
   'Elite Shell Snap, elite Splitter': () => playHand('Elite Shell Snap, elite Splitter', wraith('elite')),
 };
 
-/** The elites' cards whose mark is a rectangle, and the family of each. */
-const RECTANGLES: Record<string, string> = { 'Crossing Pair, elite Pack Flanker': 'lane', 'Elite Shell Snap, elite Splitter': 'clamp' };
+/** The elites' cards whose mark is a rectangle, and the family of each (the Crossing Pair's lane is of way A: the contract's word chevrons, chevrons.test.ts). */
+const RECTANGLES: Record<string, string> = { 'Crossing Pair, elite Pack Flanker': 'chevrons', 'Elite Shell Snap, elite Splitter': 'clamp' };
 
 describe('a regular\'s strike paints no ground mark: mark kind none on its own blows (l.81, l.40)', () => {
   it('the data names the own blows of a regular that lay nothing, and each is played here', () => {
@@ -144,6 +147,12 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     }
   });
 
+  // Written where the next hand meets it (the lead, Dec 6, 2026, 5:41 PM MT; nothing built in src): bodyDef
+  // reads every form that is no elite as a regular, so a body of the form giant that came through it would
+  // lay no mark. No giant does today: the boss's module adds its giants itself and plays its own cards
+  // (src/sim/boss/index.ts, addEnemy with the owner boss; kit.ts, the Giant Shield Shove), read and not tested.
+  it.todo('ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef');
+
   for (const [heading, play] of Object.entries(ELITES)) {
     it(`${nameOf(heading)}, an elite's card: its mark is laid in its tell and is no kind none`, () => {
       expect(attackCardLaysMark(SET, heading, false)).toBe(true);
@@ -183,7 +192,14 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     }
     const shots = [...playHand(bolt, shooter('LA1', 'Brigand Crossbowman', bolt)), ...playHand(glob, shooter('LA3', 'Venom Toad', bolt))];
     expect(shots.filter((s) => s.raw > 0).length).toBeGreaterThan(1);
-    for (const s of shots) expect(s.mark).toBeUndefined();
+    // The puddle a glob leaves is no missile: it is lingering ground and carries the word 'patch' (the
+    // lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT; patch-word.test.ts holds the word itself).
+    const flights = shots.filter((s) => s.hand !== 'skirmisher.pool');
+    const pools = shots.filter((s) => s.hand === 'skirmisher.pool');
+    expect(flights.length).toBeGreaterThan(1);
+    expect(pools.length).toBeGreaterThan(0);
+    for (const s of flights) expect(s.mark).toBeUndefined();
+    for (const s of pools) expect(s.mark?.kind).toBe('patch');
   });
 
   it('a regular\'s attack that keeps its ground mark keeps it: the Ram\'s lane is laid in its tell, with no kind none', () => {

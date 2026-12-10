@@ -10,7 +10,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, RIDER_STATE, isKnight } from '../../../src/scenes/level/kinds';
+import { FLAG, RIDER_STATE, STATUS_FROZEN, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -117,7 +117,7 @@ describe('the rider\'s fall and the safety after a rise, on his item', () => {
     expect(three(riderOf(model, state))).toEqual([RIDER_STATE.risen, rose.tick, until]);
     state.rider.reviveSafetyUntil = until + 1;
     expect(three(riderOf(model, state))).toEqual([RIDER_STATE.risen, rose.tick, until + 1]);
-    for (const o of copy(model.list(state, 0))) if (o.kind !== 'rider' && o.kind !== 'enemy' && o.kind !== 'swing' && o.kind !== 'shape') expect(three(o), o.kind).toEqual(NONE);
+    for (const o of copy(model.list(state, 0))) if (o.kind !== 'rider' && o.kind !== 'enemy' && o.kind !== 'swing' && o.kind !== 'shape' && !(o.kind === 'status' && o.look === STATUS_FROZEN)) expect(three(o), o.kind).toEqual(NONE);
     // Taken back by the rules: gone; a reset forgets the rise.
     state.rider.reviveSafetyUntil = 0;
     expect(three(riderOf(model, state))).toEqual(NONE);

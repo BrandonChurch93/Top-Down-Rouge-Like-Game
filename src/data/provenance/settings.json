@@ -38,6 +38,17 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "HitFlash_rgb": {
+    "file": "kit/addenda/047-a-hits-pulse-is-warm-white.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 19
+    }
+  },
   "LandRule.BriarSnagsCap": {
     "file": "game-plan/ENEMIES-behaviours.md",
     "line": 527,
@@ -625,6 +636,28 @@
     "line": 94,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "bar_lift_ease_steps": {
+    "file": "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 14
+    }
+  },
+  "bar_lift_pose_steps": {
+    "file": "kit/addenda/039-a-small-bar-lifts-over-a-long-pose.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 14
+    }
   },
   "behemoth.armour_break_open_s": {
     "also": [
@@ -2064,6 +2097,17 @@
     "source": "table",
     "tableLine": 922
   },
+  "censer_smoke_alpha_max_outside_mark": {
+    "file": "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 20
+    }
+  },
   "chainbearer.haul_tell_s": {
     "also": [
       {
@@ -2172,6 +2216,17 @@
     "line": 203,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "chest_flashes_most_per_s": {
+    "file": "kit/addenda/030-the-chests-show.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 6
+    }
   },
   "chest_gold": {
     "also": [
@@ -2337,6 +2392,28 @@
     "source": "table",
     "tableLine": 922
   },
+  "chest_reduce_motion_fade_s": {
+    "file": "kit/addenda/030-the-chests-show.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 6
+    }
+  },
+  "chest_show_ground_black": {
+    "file": "kit/addenda/045-the-chests-show-on-a-darker-ground.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 18
+    }
+  },
   "clear_bonus": {
     "also": [
       {
@@ -2422,6 +2499,18 @@
     "line": 34,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "column_release_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 734,
+    "nameIsThePlans": "the plan's own name: how near the rider a marching file of the Geometric Formation is let go to its ordinary chase, in code marks in the row of LA8 of the table of the lands (game-plan/ENEMIES-behaviours.md l.734); the card's Strike says the same length without the name (l.608), and tests/data/role-names.test.ts holds the two equal (the formation's hand reads it by place until the data names it: src/sim/enemies/formation.ts l.69)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 150
+    },
+    "words": "Swarmer columns march straight until `column_release_L` 2.00 L"
   },
   "cone_arc_surround_L": {
     "also": [
@@ -2737,6 +2826,54 @@
     ],
     "source": "table",
     "tableLine": 55
+  },
+  "crow_sweep_pose_rate_per_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 117,
+    "nameIsThePlans": "the plan's own name: how many painted frames a second the three poses of the Crow Sweep loop at across the crossing, in code marks in the Strike of the Crow Sweep (game-plan/ENEMIES-behaviours.md l.117); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 154
+    },
+    "words": "at `crow_sweep_pose_rate_per_s` 11 painted frames/s"
+  },
+  "crow_sweep_recovery_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Recovery of the Crow Sweep, the third of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 168
+    },
+    "words": "5 / 3 / 3 flock key poses"
+  },
+  "crow_sweep_strike_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Strike of the Crow Sweep, the second of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 167
+    },
+    "words": "5 / 3 / 3 flock key poses"
+  },
+  "crow_sweep_tell_keys": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 119,
+    "nameIsAPick": "PICK: the count of the flock's key poses of the Wind-up of the Crow Sweep, the first of the three counts of its card's line Frames to draw (game-plan/ENEMIES-behaviours.md l.119); the plan gives the count no name; the name is in the manner of the plan's own names of the card (`crow_sweep_pose_rate_per_s`); asked by the owner of the painted bodies for the Carrion Crow-Swarm's painter, whose working name it is (the keys of the sweep's flock)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 166
+    },
+    "words": "5 / 3 / 3 flock key poses"
   },
   "crowd_eff": {
     "columns": {
@@ -3264,6 +3401,27 @@
     },
     "words": "neutral ivory companion `#E7E6E1`"
   },
+  "edge_ivory_strength": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 215,
+    "nameIsAPick": "PICK: the strength of the ivory companion, the standing pale line, from nothing (no pale line) to the whole line the plan adds: the plan adds one companion (game-plan/BALANCE-feel.md l.215), and that one is the whole strength; the plan gives the value no name (asked by the lead, Dec 4, 2026, 2:47 PM MT, for the bakers of the bodies, the giants and the knight, who lay the pale band at this strength)",
+    "numberInAWord": true,
+    "overridden": {
+      "date": "2026-12-04",
+      "new_value": "0",
+      "overridesLine": 7,
+      "plan_value": "one",
+      "reason": "the lead's ruling of Dec 4, 2026, 2:47 PM MT (THE OUTLINE, RULED; the lead's addendum 027 is to carry it): \"THE STANDING PALE LINE GOES FROM EVERY BODY AND FROM THE KNIGHT. The dark edge stays as it is: colour, width, place.\"; the pale line's colour and width stay the plan's (the knight's hurt outline, the ice of code and the marks' hole strip read them); with this line taken out the plan's one stands again and the line comes back without a painting",
+      "who_asked": "the lead, mail of Dec 4, 2026, 2:47 PM MT"
+    },
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 149
+    },
+    "words": "add one non-glowing neutral ivory companion"
+  },
   "effect_in_mark_alpha": {
     "also": [
       {
@@ -3626,6 +3784,18 @@
     "source": "table",
     "tableLine": 441
   },
+  "enemy_facing_tilt_deg": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: the most an enemy's picture is tilted into its travel by code, in degrees, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table (the bodies read it from the words of the plan's table until the data names it: src/world/bodies/plan.ts l.223)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 155
+    },
+    "words": "A code tilt of up to `enemy_facing_tilt_deg` 8 degrees into travel"
+  },
   "enemy_fodder_body_radius_L": {
     "columns": {
       "Differs by shape?": "No",
@@ -3818,6 +3988,30 @@
     "source": "table",
     "tableLine": 441
   },
+  "enemy_mirror_deadzone_share": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: the share of an enemy's whole travel that its sideways travel must pass before its picture is mirrored, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 151
+    },
+    "words": "`enemy_mirror_deadzone_share` is 0.10 of horizontal travel"
+  },
+  "enemy_mirror_hold_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 618,
+    "nameIsThePlans": "the plan's own name: how long an enemy keeps its last clear side inside the dead zone of its mirror, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.618); it stands in no setting table. The pick enemy_turn_hold_s of pipeline/picks.where.tsv is another name and stands as it was",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 152
+    },
+    "words": "with `enemy_mirror_hold_s` 0.12 s"
+  },
   "enemy_sep_factor": {
     "columns": {
       "Differs by shape?": "No",
@@ -3849,6 +4043,18 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "enemy_squash_height_share": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 632,
+    "nameIsThePlans": "the plan's own name: the most an enemy's picture is squashed, as the plan writes it, in hundredths of its height, in code marks in the animation set (game-plan/ENEMIES-behaviours.md l.632); it stands in no setting table (the bodies read it from the words of the plan's table until the data names it: src/world/bodies/plan.ts l.222)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 156
+    },
+    "words": "small squash feedback (`enemy_squash_height_share` 8% height)"
   },
   "escape_gate_width_L": {
     "columns": {
@@ -5558,6 +5764,127 @@
     "source": "table",
     "tableLine": 1042
   },
+  "facing_blade_clear_gap_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_half_h_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_half_w_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_clear_up_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 19,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_rgb": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 20,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_hair_strength": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 21,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_length_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_near_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_strength": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 18,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
+  "facing_blade_width_L": {
+    "file": "kit/addenda/036-forward-weapons-strike-the-way-he-rides.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 11
+    }
+  },
   "facing_flip_deadzone": {
     "columns": {
       "Differs by shape?": "No",
@@ -5641,6 +5968,105 @@
     "line": 85,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "field_zoom_crowd_hi": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_lo": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_crowd_smooth_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_full_share": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_hold_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_rate_per_s": {
+    "file": "kit/addenda/031-the-fields-view-starts-closer.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 7
+    }
+  },
+  "field_zoom_review_start": {
+    "file": "kit/addenda/034-the-review-copy-opens-closer.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 9
+    }
+  },
+  "field_zoom_start": {
+    "file": "kit/addenda/035-the-start-value-is-three-quarters.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 10
+    }
+  },
+  "field_zoom_start_choices": {
+    "file": "kit/addenda/032-the-start-values-a-ride-may-carry.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 8
+    }
   },
   "first_chest_rank_count": {
     "columns": {
@@ -6901,6 +7327,28 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hidden_hazard_marker_reach_L": {
+    "file": "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 15
+    }
+  },
+  "hidden_hazard_marker_share": {
+    "file": "kit/addenda/041-a-marker-for-a-hidden-danger-mark.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 15
+    }
+  },
   "hierarch.align_every_s": {
     "also": [
       {
@@ -7826,6 +8274,358 @@
     "source": "table",
     "tableLine": 922
   },
+  "level_up_card_gap_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 25,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_card_rise_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 24,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_cards_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 23,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_chain_input_opens_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 37,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_chain_swap_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 36,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_fall_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 30,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_fly_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 31,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_fly_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 32,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_lift_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 33,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_lift_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 34,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_pulse_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 29,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_choice_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 35,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_dim_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_field_light": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_heading_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 15,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_heading_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 16,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_heading_scales": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 17,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_input_opens_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 28,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_long_press_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 40,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_number_roll_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 21,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_number_roll_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 22,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_pip_breath_s": {
+    "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 17
+    }
+  },
+  "level_up_rays_turn_s": {
+    "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 17
+    }
+  },
+  "level_up_reduce_motion_fade_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 38,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_reduce_motion_input_opens_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 39,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_ring_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_sparks_from_s": {
+    "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 17
+    }
+  },
+  "level_up_sparks_most": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 20,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_sparks_s": {
+    "file": "kit/addenda/044-the-level-up-paint-keeps-time.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 17
+    }
+  },
+  "level_up_tools_fade_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 27,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_tools_from_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 26,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
+  "level_up_xp_pulse_s": {
+    "file": "kit/addenda/037-level-up-is-a-moment.md",
+    "heading": "## The settings",
+    "line": 14,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 12
+    }
+  },
   "lingering_ground_every_s": {
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 158,
@@ -7996,6 +8796,18 @@
     "source": "table",
     "tableLine": 256
   },
+  "lord_death_key_every_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 43,
+    "nameIsAPick": "PICK: the seconds from one key of a lord's death to the next, the time of the second of its six keys (game-plan/ENEMIES-lords.md l.43); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 161
+    },
+    "words": "play its six death keys at 0.00, 0.50, 1.00, 1.50, 2.00 and 2.50 s in"
+  },
   "lord_death_s": {
     "file": "game-plan/ENEMIES-lords.md",
     "line": 43,
@@ -8076,6 +8888,18 @@
     ],
     "source": "table",
     "tableLine": 281
+  },
+  "lord_gate_key_every_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 38,
+    "nameIsAPick": "PICK: the seconds from one key of a gate's break to the next, the time of the second of its three keys (game-plan/ENEMIES-lords.md l.38); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 160
+    },
+    "words": "Use the three per-gate keys below at 0.00, 0.85 and 1.70 s"
   },
   "lord_helper_clearance_L": {
     "file": "game-plan/ENEMIES-lords.md",
@@ -8254,6 +9078,30 @@
     "source": "table",
     "tableLine": 922
   },
+  "lord_open_guard_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where an open recovery picks up toward guard, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 165
+    },
+    "words": "breathe through its second key at 55%, and pick up toward guard at 90%"
+  },
+  "lord_open_key_2_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the second key of an open recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 164
+    },
+    "words": "breathe through its second key at 55%, and pick up toward guard at 90%"
+  },
   "lord_payout_levels": {
     "columns": {
       "What it changes": "A fight's one payment, in the rider's current level-ups (LR1). Helpers pay nothing."
@@ -8295,6 +9143,30 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "lord_recovery_key_2_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the second key of a plain recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 162
+    },
+    "words": "For plain use keys at 0%, 50% and 90% of its duration"
+  },
+  "lord_recovery_key_3_pct": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 45,
+    "nameIsAPick": "PICK: where the third key of a plain recovery stands, in hundredths of its duration (game-plan/ENEMIES-lords.md l.45); the plan gives the value no name; asked by the owner of the painted bodies for the lords' painter, whose working name it is (the mapper's row O1606)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 163
+    },
+    "words": "For plain use keys at 0%, 50% and 90% of its duration"
   },
   "lord_wave_dmg_land_mult": {
     "also": [
@@ -9607,6 +10479,30 @@
     },
     "words": "A written ledger of picture memory, with a danger line at about 300 MB"
   },
+  "plunderer_burst_rest_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 488,
+    "nameIsThePlans": "the plan's own name: how long the Plunderer runs, at the least, between two bursts, in code marks in the Plunderer's opening words (game-plan/ENEMIES-behaviours.md l.488); the tougher tier's shorter rest is the key tougher_burstRest_s of the card Back Kick, Plunderer (l.500); the Plunderer's hand asks the settings for it by this name (src/sim/enemies/plunderer.ts l.45)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 159
+    },
+    "words": "Run for at least `plunderer_burst_rest_s` 2.80 s"
+  },
+  "plunderer_burst_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 488,
+    "nameIsThePlans": "the plan's own name: how long the Plunderer's burst of Sprint runs, in code marks in the Plunderer's opening words (game-plan/ENEMIES-behaviours.md l.488); it stands in no setting table, and the Plunderer's hand asks the settings for it by this name (src/sim/enemies/plunderer.ts l.44: the body runs with no burst until the data names it)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 158
+    },
+    "words": "can Sprint for `plunderer_burst_s` 0.70 s"
+  },
   "post_boss_dip": {
     "also": [
       {
@@ -10573,6 +11469,39 @@
     "source": "table",
     "tableLine": 9
   },
+  "results_dim_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
+  "results_panel_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 12,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
+  "results_reduce_motion_fade_s": {
+    "file": "kit/addenda/043-a-results-screen-rises.md",
+    "heading": "## The settings",
+    "line": 13,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 16
+    }
+  },
   "revive_aura_across_L": {
     "file": "game-plan/LEAD-RULINGS.md",
     "line": 658,
@@ -11509,6 +12438,17 @@
     "line": 142,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "shipped_picture_side_max_px": {
+    "file": "kit/addenda/028-the-largest-side-of-a-shipped-picture.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 5
+    }
   },
   "shot_body_max_len_L": {
     "columns": {
@@ -12447,6 +13387,17 @@
     "source": "table",
     "tableLine": 441
   },
+  "status_icon_plain_min_px": {
+    "file": "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 21
+    }
+  },
   "status_rot_damage_taken": {
     "file": "game-plan/BALANCE-build.md",
     "line": 90,
@@ -12476,6 +13427,18 @@
     "line": 89,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "steel_blood_fade_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 63,
+    "nameIsThePlans": "the plan's own name: how long the dark spray of a death by steel takes to fade, in code marks in the row Steel of the table of the deaths (game-plan/ENEMIES-behaviours.md l.63); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 153
+    },
+    "words": "`steel_blood_fade_s` 0.50 s; no pools"
   },
   "steer_analog_curve": {
     "columns": {
@@ -12868,6 +13831,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "tier_first_beat_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 717,
+    "nameIsThePlans": "the plan's own name: how long after one tougher form is first shown the next may be, in code marks in the rule of Level 6 (game-plan/ENEMIES-behaviours.md l.717); it stands in no setting table",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 157
+    },
+    "words": "`tier_first_beat_s` 18 s prevents two recolours"
+  },
   "titan.drum_across_L": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 56,
@@ -13118,6 +14093,17 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "touch_stick_rest_strength": {
+    "file": "kit/addenda/038-level-up-keeps-one-margin.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 13
+    }
   },
   "touch_stick_sensitivity": {
     "also": [

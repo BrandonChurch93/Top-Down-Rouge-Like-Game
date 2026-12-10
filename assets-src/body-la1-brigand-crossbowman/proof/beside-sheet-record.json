@@ -1,0 +1,1171 @@
+{
+ "main": "739c642a",
+ "tree": "Tree: agent/bodies-q4-sheet 232a20ff = main 739c642a (T45) with the bodies' builder's two lines 1d017340 (BODIES 7 863f81f8 in it) and RIDER 29 d78427fa; npm run art of that tree.",
+ "windows": {
+  "wide": {
+   "crossbowman": {
+    "palest": {
+     "level": "LA1.2",
+     "step": 15525,
+     "tick": 15184,
+     "pxPerL": 80.0,
+     "zoom": 1,
+     "luma": 135.4,
+     "piece": [
+      475,
+      580,
+      644,
+      709
+     ],
+     "apartL": 0.921,
+     "crowd": 0,
+     "riderL": 4.72,
+     "body": {
+      "id": 1057,
+      "x": -4.547626175422744,
+      "y": 1.2628173374390321,
+      "st": "move",
+      "hp": 27.395333333333337,
+      "maxHp": 27.395333333333337,
+      "drawn": {
+       "differPx": 4099,
+       "topPx": 630,
+       "lowPx": 705,
+       "tallPx": 76,
+       "tallL": 0.95,
+       "groundPx": [
+        596.2,
+        684.2
+       ]
+      }
+     },
+     "boar": {
+      "id": 1228,
+      "x": -5.468695316472245,
+      "y": 1.2687278944102238,
+      "st": "move",
+      "hp": 11.262146444444445,
+      "maxHp": 11.262146444444445,
+      "drawn": {
+       "differPx": 2249,
+       "topPx": 638,
+       "lowPx": 689,
+       "tallPx": 52,
+       "tallL": 0.65,
+       "groundPx": [
+        522.5,
+        684.7
+       ]
+      }
+     },
+     "cutAt": [
+      329,
+      474
+     ],
+     "stillSha256": "22aa5f4fb1eae3faa7cc34df06eb8ffb07c5b46e76c9bcd4f471de1d2cdc35bf",
+     "replaySha256": "07598ffa6f281ea9bddb0cbd7e0578f8df34e4c26a4100dcea8ffa691c7816e9",
+     "floorStep": 59,
+     "moments": 1392,
+     "taken": 24,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.4,
+      135.4
+     ]
+    },
+    "darkest": {
+     "level": "LA1.2",
+     "step": 15615,
+     "tick": 15274,
+     "pxPerL": 80.0,
+     "zoom": 1,
+     "luma": 118.6,
+     "piece": [
+      896,
+      812,
+      1070,
+      948
+     ],
+     "apartL": 0.983,
+     "crowd": 0,
+     "riderL": 4.17,
+     "body": {
+      "id": 1127,
+      "x": 0.7778698422976938,
+      "y": 4.258606467779469,
+      "st": "move",
+      "hp": 27.867545555555555,
+      "maxHp": 27.867545555555555,
+      "drawn": {
+       "differPx": 4716,
+       "topPx": 868,
+       "lowPx": 955,
+       "tallPx": 88,
+       "tallL": 1.1,
+       "groundPx": [
+        1022.2,
+        923.9
+       ]
+      }
+     },
+     "boar": {
+      "id": 1250,
+      "x": -0.2001910156688418,
+      "y": 4.16346193549727,
+      "st": "move",
+      "hp": 11.297244444444445,
+      "maxHp": 11.297244444444445,
+      "drawn": {
+       "differPx": 4574,
+       "topPx": 871,
+       "lowPx": 919,
+       "tallPx": 49,
+       "tallL": 0.61,
+       "groundPx": [
+        944.0,
+        916.3
+       ]
+      }
+     },
+     "cutAt": [
+      753,
+      710
+     ],
+     "stillSha256": "cc004fa03d12632b63704a9b4d6ad262a4c03b099719f1cffdf81c140bfa9c9e",
+     "replaySha256": "07598ffa6f281ea9bddb0cbd7e0578f8df34e4c26a4100dcea8ffa691c7816e9",
+     "floorStep": 59,
+     "moments": 1392,
+     "taken": 24,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.4,
+      135.4
+     ]
+    }
+   },
+   "herald": {
+    "palest": {
+     "level": "LA1.4",
+     "step": 7455,
+     "tick": 7234,
+     "pxPerL": 80.0,
+     "zoom": 1,
+     "luma": 134.2,
+     "piece": [
+      356,
+      622,
+      578,
+      763
+     ],
+     "apartL": 1.577,
+     "crowd": 0,
+     "riderL": 5.72,
+     "body": {
+      "id": 401,
+      "x": -5.375744177783363,
+      "y": 1.942875489560322,
+      "st": "move",
+      "hp": 64.817625,
+      "maxHp": 64.817625,
+      "drawn": {
+       "differPx": 2694,
+       "topPx": 662,
+       "lowPx": 757,
+       "tallPx": 96,
+       "tallL": 1.2,
+       "groundPx": [
+        529.9,
+        738.6
+       ]
+      }
+     },
+     "boar": {
+      "id": 415,
+      "x": -6.94405564700544,
+      "y": 1.7794292447693414,
+      "st": "move",
+      "hp": 11.558693333333332,
+      "maxHp": 11.558693333333332,
+      "drawn": {
+       "differPx": 1397,
+       "topPx": 679,
+       "lowPx": 730,
+       "tallPx": 52,
+       "tallL": 0.65,
+       "groundPx": [
+        404.5,
+        725.6
+       ]
+      }
+     },
+     "cutAt": [
+      237,
+      522
+     ],
+     "stillSha256": "1a3cbf748ebb4852c411ac67b0f552c8b8673ca6c17fa88deecbc2e9050a883d",
+     "replaySha256": "cfa48b299665d0d027ad0563d396598ac2cbde369a7aef4ec75ed3cddc511c2b",
+     "floorStep": 59,
+     "moments": 998,
+     "taken": 84,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.4,
+      134.2
+     ]
+    },
+    "darkest": {
+     "level": "LA1.4",
+     "step": 5610,
+     "tick": 5470,
+     "pxPerL": 80.0,
+     "zoom": 1,
+     "luma": 121.1,
+     "piece": [
+      1242,
+      674,
+      1419,
+      825
+     ],
+     "apartL": 1.05,
+     "crowd": 0,
+     "riderL": 4.95,
+     "body": {
+      "id": 291,
+      "x": 4.130966081597323,
+      "y": 2.7212144356855554,
+      "st": "move",
+      "hp": 62.95072499999999,
+      "maxHp": 62.95072499999999,
+      "drawn": {
+       "differPx": 2965,
+       "topPx": 723,
+       "lowPx": 807,
+       "tallPx": 85,
+       "tallL": 1.06,
+       "groundPx": [
+        1290.5,
+        800.9
+       ]
+      }
+     },
+     "boar": {
+      "id": 294,
+      "x": 5.139510681457221,
+      "y": 2.4307703586349696,
+      "st": "move",
+      "hp": 11.198154444444445,
+      "maxHp": 11.198154444444445,
+      "drawn": {
+       "differPx": 1439,
+       "topPx": 731,
+       "lowPx": 782,
+       "tallPx": 52,
+       "tallL": 0.65,
+       "groundPx": [
+        1371.2,
+        777.7
+       ]
+      }
+     },
+     "cutAt": [
+      1101,
+      579
+     ],
+     "stillSha256": "5f97ff4d1a59b07a06921f51b7aa81b8dde5fea8d7c01db6aae3774ac22bb2e4",
+     "replaySha256": "cfa48b299665d0d027ad0563d396598ac2cbde369a7aef4ec75ed3cddc511c2b",
+     "floorStep": 59,
+     "moments": 998,
+     "taken": 84,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.4,
+      134.2
+     ]
+    }
+   }
+  },
+  "ipad": {
+   "crossbowman": {
+    "palest": {
+     "level": "LA1.2",
+     "step": 11550,
+     "tick": 11250,
+     "pxPerL": 98.534,
+     "zoom": 1,
+     "luma": 133.4,
+     "piece": [
+      1408,
+      511,
+      1629,
+      694
+     ],
+     "apartL": 1.077,
+     "crowd": 0,
+     "riderL": 4.79,
+     "body": {
+      "id": 871,
+      "x": 4.493034068779494,
+      "y": -1.6728421527174078,
+      "st": "move",
+      "hp": 26.479733333333332,
+      "maxHp": 26.479733333333332,
+      "drawn": {
+       "differPx": 5088,
+       "topPx": 597,
+       "lowPx": 672,
+       "tallPx": 76,
+       "tallL": 0.77,
+       "groundPx": [
+        1466.7,
+        664.6
+       ]
+      }
+     },
+     "boar": {
+      "id": 877,
+      "x": 5.538373855250308,
+      "y": -1.9336826845613233,
+      "st": "move",
+      "hp": 10.596301777777779,
+      "maxHp": 10.596301777777779,
+      "drawn": {
+       "differPx": 2496,
+       "topPx": 582,
+       "lowPx": 645,
+       "tallPx": 64,
+       "tallL": 0.65,
+       "groundPx": [
+        1569.7,
+        638.9
+       ]
+      }
+     },
+     "cutAt": [
+      1288,
+      432
+     ],
+     "stillSha256": "7dbf1d1fd9f3b73bc96b1852c3acf6a718bf9378717461e1849082c657b9e9d2",
+     "replaySha256": "379244e7bfac9e1a20e94fc11885d396c9e5c9fef39f46e90eee013e339e6a6e",
+     "floorStep": 59,
+     "moments": 1502,
+     "taken": 31,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.8,
+      134.6
+     ]
+    },
+    "darkest": {
+     "level": "LA1.2",
+     "step": 11529,
+     "tick": 11229,
+     "pxPerL": 98.534,
+     "zoom": 1,
+     "luma": 118.8,
+     "piece": [
+      879,
+      1145,
+      1132,
+      1324
+     ],
+     "apartL": 1.379,
+     "crowd": 0,
+     "riderL": 4.53,
+     "body": {
+      "id": 850,
+      "x": -0.8675196810420591,
+      "y": 4.717711973618415,
+      "st": "tell",
+      "hp": 26.403433333333336,
+      "maxHp": 26.403433333333336,
+      "drawn": {
+       "differPx": 2708,
+       "topPx": 1238,
+       "lowPx": 1302,
+       "tallPx": 65,
+       "tallL": 0.66,
+       "groundPx": [
+        938.5,
+        1294.3
+       ]
+      }
+     },
+     "boar": {
+      "id": 884,
+      "x": 0.4940748484641193,
+      "y": 4.502410645270297,
+      "st": "move",
+      "hp": 10.608679333333335,
+      "maxHp": 10.608679333333335,
+      "drawn": {
+       "differPx": 2387,
+       "topPx": 1216,
+       "lowPx": 1280,
+       "tallPx": 65,
+       "tallL": 0.66,
+       "groundPx": [
+        1072.7,
+        1273.1
+       ]
+      }
+     },
+     "cutAt": [
+      776,
+      1064
+     ],
+     "stillSha256": "74656fa4a3a5d19250321f2a8efa3bb9c11d38a49d1dceb4c5f02ee60b236c6a",
+     "replaySha256": "379244e7bfac9e1a20e94fc11885d396c9e5c9fef39f46e90eee013e339e6a6e",
+     "floorStep": 59,
+     "moments": 1502,
+     "taken": 31,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.8,
+      134.6
+     ]
+    }
+   },
+   "herald": {
+    "palest": {
+     "level": "LA1.4",
+     "step": 7443,
+     "tick": 7221,
+     "pxPerL": 98.534,
+     "zoom": 1,
+     "luma": 133.2,
+     "piece": [
+      199,
+      804,
+      476,
+      989
+     ],
+     "apartL": 1.634,
+     "crowd": 0,
+     "riderL": 6.25,
+     "body": {
+      "id": 415,
+      "x": -7.769683163766318,
+      "y": 1.3147068363237446,
+      "st": "move",
+      "hp": 65.01764999999999,
+      "maxHp": 65.01764999999999,
+      "drawn": {
+       "differPx": 4156,
+       "topPx": 865,
+       "lowPx": 967,
+       "tallPx": 103,
+       "tallL": 1.05,
+       "groundPx": [
+        258.4,
+        959.0
+       ]
+      }
+     },
+     "boar": {
+      "id": 416,
+      "x": -6.158984047735461,
+      "y": 1.0385905414732328,
+      "st": "move",
+      "hp": 11.558693333333332,
+      "maxHp": 11.558693333333332,
+      "drawn": {
+       "differPx": 1823,
+       "topPx": 878,
+       "lowPx": 938,
+       "tallPx": 61,
+       "tallL": 0.62,
+       "groundPx": [
+        417.1,
+        931.8
+       ]
+      }
+     },
+     "cutAt": [
+      108,
+      726
+     ],
+     "stillSha256": "8d6ea72463b3b38a06d3d82edd0dea7631200c245638a1029d3bd7ac5e5d46d3",
+     "replaySha256": "c3729ae6d7de2f672fb77f3f2a8d05aa9866c4dd7d631e0ad3a9a9f3cb92f2c2",
+     "floorStep": 59,
+     "moments": 1042,
+     "taken": 74,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.2,
+      133.9
+     ]
+    },
+    "darkest": {
+     "level": "LA1.4",
+     "step": 6096,
+     "tick": 5956,
+     "pxPerL": 98.534,
+     "zoom": 1,
+     "luma": 118.9,
+     "piece": [
+      1442,
+      1045,
+      1656,
+      1235
+     ],
+     "apartL": 1.019,
+     "crowd": 0,
+     "riderL": 5.97,
+     "body": {
+      "id": 314,
+      "x": 5.813841099890393,
+      "y": 3.812136400209681,
+      "st": "move",
+      "hp": 29.62298125000001,
+      "maxHp": 63.222981250000004,
+      "drawn": {
+       "differPx": 10465,
+       "topPx": 1018,
+       "lowPx": 1239,
+       "tallPx": 222,
+       "tallL": 2.25,
+       "groundPx": [
+        1596.9,
+        1205.1
+       ]
+      }
+     },
+     "boar": {
+      "id": 328,
+      "x": 4.846201774451609,
+      "y": 3.4911473945342903,
+      "st": "move",
+      "hp": 11.297920000000001,
+      "maxHp": 11.297920000000001,
+      "drawn": {
+       "differPx": 10238,
+       "topPx": 1043,
+       "lowPx": 1212,
+       "tallPx": 170,
+       "tallL": 1.73,
+       "groundPx": [
+        1501.5,
+        1173.4
+       ]
+      }
+     },
+     "cutAt": [
+      1319,
+      970
+     ],
+     "stillSha256": "6d50750b79b5d9726ed10a2fb877880c6b86f282037c236c50d819eeab77020d",
+     "replaySha256": "c3729ae6d7de2f672fb77f3f2a8d05aa9866c4dd7d631e0ad3a9a9f3cb92f2c2",
+     "floorStep": 59,
+     "moments": 1042,
+     "taken": 74,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.2,
+      133.9
+     ]
+    }
+   }
+  },
+  "phoneUpright": {
+   "crossbowman": {
+    "palest": {
+     "level": "LA1.2",
+     "step": 11358,
+     "tick": 11058,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 126.6,
+     "piece": [
+      369,
+      645,
+      612,
+      827
+     ],
+     "apartL": 1.356,
+     "crowd": 0,
+     "riderL": 4.2,
+     "body": {
+      "id": 937,
+      "x": -1.6910095398920384,
+      "y": -4.463740135993499,
+      "st": "move",
+      "hp": 26.378,
+      "maxHp": 26.378,
+      "drawn": {
+       "differPx": 4685,
+       "topPx": 688,
+       "lowPx": 778,
+       "tallPx": 91,
+       "tallL": 0.94,
+       "groundPx": [
+        426.4,
+        770.8
+       ]
+      }
+     },
+     "boar": {
+      "id": 938,
+      "x": -0.3644073809803883,
+      "y": -4.181371825325161,
+      "st": "move",
+      "hp": 10.5512,
+      "maxHp": 10.5512,
+      "drawn": {
+       "differPx": 3179,
+       "topPx": 743,
+       "lowPx": 805,
+       "tallPx": 63,
+       "tallL": 0.65,
+       "groundPx": [
+        554.4,
+        798.1
+       ]
+      }
+     },
+     "cutAt": [
+      260,
+      566
+     ],
+     "stillSha256": "427f7d8807582dca5ef325ff9bb24bb347478f638fca3782ff2c8d44a2aee88f",
+     "replaySha256": "8e6fb5fcf660eded566cf3bc2c3e11e48723309f20c32f8b778b5bc0a72675e8",
+     "floorStep": 59,
+     "moments": 1232,
+     "taken": 4,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.6,
+      131.7
+     ]
+    },
+    "darkest": {
+     "level": "LA1.2",
+     "step": 13065,
+     "tick": 12703,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 123.5,
+     "piece": [
+      602,
+      1391,
+      841,
+      1570
+     ],
+     "apartL": 1.308,
+     "crowd": 0,
+     "riderL": 3.59,
+     "body": {
+      "id": 1007,
+      "x": 0.7266191743615802,
+      "y": 3.519744361368875,
+      "st": "move",
+      "hp": 26.645473888888887,
+      "maxHp": 26.645473888888887,
+      "drawn": {
+       "differPx": 15008,
+       "topPx": 1475,
+       "lowPx": 1547,
+       "tallPx": 73,
+       "tallL": 0.76,
+       "groundPx": [
+        659.6,
+        1540.8
+       ]
+      }
+     },
+     "boar": {
+      "id": 1083,
+      "x": 2.0100785435788917,
+      "y": 3.266267203773773,
+      "st": "move",
+      "hp": 10.833170888888889,
+      "maxHp": 10.833170888888889,
+      "drawn": {
+       "differPx": 12712,
+       "topPx": 1463,
+       "lowPx": 1522,
+       "tallPx": 60,
+       "tallL": 0.62,
+       "groundPx": [
+        783.4,
+        1516.3
+       ]
+      }
+     },
+     "cutAt": [
+      491,
+      1310
+     ],
+     "stillSha256": "829653bcdd81cd22010dbd00af2bb46417a03598d5bd612dd0a3308279e1ccc1",
+     "replaySha256": "8e6fb5fcf660eded566cf3bc2c3e11e48723309f20c32f8b778b5bc0a72675e8",
+     "floorStep": 59,
+     "moments": 1232,
+     "taken": 4,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.6,
+      131.7
+     ]
+    }
+   },
+   "herald": {
+    "palest": {
+     "level": "LA1.4",
+     "step": 4455,
+     "tick": 4355,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 126.5,
+     "piece": [
+      817,
+      1337,
+      1024,
+      1529
+     ],
+     "apartL": 1.028,
+     "crowd": 0,
+     "riderL": 4.28,
+     "body": {
+      "id": 245,
+      "x": 2.9568632699207287,
+      "y": 3.0998523199550694,
+      "st": "move",
+      "hp": 61.54277125,
+      "maxHp": 61.54277125,
+      "drawn": {
+       "differPx": 5022,
+       "topPx": 1412,
+       "lowPx": 1507,
+       "tallPx": 96,
+       "tallL": 1.0,
+       "groundPx": [
+        874.7,
+        1500.3
+       ]
+      }
+     },
+     "boar": {
+      "id": 263,
+      "x": 3.906101121265414,
+      "y": 2.7063850039570405,
+      "st": "move",
+      "hp": 11.001586666666666,
+      "maxHp": 11.001586666666666,
+      "drawn": {
+       "differPx": 2783,
+       "topPx": 1407,
+       "lowPx": 1467,
+       "tallPx": 61,
+       "tallL": 0.63,
+       "groundPx": [
+        966.2,
+        1462.3
+       ]
+      }
+     },
+     "cutAt": [
+      690,
+      1263
+     ],
+     "stillSha256": "c5b5ac825719769337d0301793894b87a8f38214cea90e151f4819938b1c406b",
+     "replaySha256": "8113e0abdc0203a53344f6340fcc558201843c1e056c17e943801a1dae9f40fe",
+     "floorStep": 59,
+     "moments": 260,
+     "taken": 8,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      121.5,
+      130.0
+     ]
+    },
+    "darkest": {
+     "level": "LA1.4",
+     "step": 3819,
+     "tick": 3739,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 123.0,
+     "piece": [
+      191,
+      653,
+      467,
+      845
+     ],
+     "apartL": 1.706,
+     "crowd": 0,
+     "riderL": 4.41,
+     "body": {
+      "id": 222,
+      "x": -3.531495696517991,
+      "y": -4.388851609855984,
+      "st": "move",
+      "hp": 61.1505,
+      "maxHp": 61.1505,
+      "drawn": {
+       "differPx": 3701,
+       "topPx": 685,
+       "lowPx": 785,
+       "tallPx": 101,
+       "tallL": 1.05,
+       "groundPx": [
+        248.9,
+        778.1
+       ]
+      }
+     },
+     "boar": {
+      "id": 211,
+      "x": -1.8723569313900268,
+      "y": -3.991066321661306,
+      "st": "move",
+      "hp": 10.847493333333334,
+      "maxHp": 10.847493333333334,
+      "drawn": {
+       "differPx": 1998,
+       "topPx": 761,
+       "lowPx": 822,
+       "tallPx": 62,
+       "tallL": 0.64,
+       "groundPx": [
+        408.9,
+        816.4
+       ]
+      }
+     },
+     "cutAt": [
+      99,
+      579
+     ],
+     "stillSha256": "d673bb4902d10285702aced224c26a64a7d8d64f078a74708c362a6a696b0eea",
+     "replaySha256": "8113e0abdc0203a53344f6340fcc558201843c1e056c17e943801a1dae9f40fe",
+     "floorStep": 59,
+     "moments": 260,
+     "taken": 8,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      121.5,
+      130.0
+     ]
+    }
+   }
+  },
+  "phoneSideways": {
+   "crossbowman": {
+    "palest": {
+     "level": "LA1.2",
+     "step": 15903,
+     "tick": 15562,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 128.0,
+     "piece": [
+      1576,
+      472,
+      1795,
+      648
+     ],
+     "apartL": 1.094,
+     "crowd": 0,
+     "riderL": 3.7,
+     "body": {
+      "id": 1253,
+      "x": 4.763613362400762,
+      "y": -0.4034994058900101,
+      "st": "move",
+      "hp": 28.282108888888892,
+      "maxHp": 28.282108888888892,
+      "drawn": {
+       "differPx": 9648,
+       "topPx": 415,
+       "lowPx": 612,
+       "tallPx": 198,
+       "tallL": 2.05,
+       "groundPx": [
+        1737.4,
+        597.7
+       ]
+      }
+     },
+     "boar": {
+      "id": 1257,
+      "x": 3.693626700680227,
+      "y": -0.17728184039561345,
+      "st": "move",
+      "hp": 11.3142,
+      "maxHp": 11.3142,
+      "drawn": {
+       "differPx": 13204,
+       "topPx": 436,
+       "lowPx": 657,
+       "tallPx": 222,
+       "tallL": 2.3,
+       "groundPx": [
+        1634.2,
+        619.6
+       ]
+      }
+     },
+     "cutAt": [
+      1456,
+      390
+     ],
+     "stillSha256": "120b1a380b0367f8668ef1740dd1c6499abe45c32728f83cde9208b2b32e0562",
+     "replaySha256": "dca34f9dd6c00217df948679d34936875b1d83fc0eb2b4741f33cecc239c2042",
+     "floorStep": 59,
+     "moments": 1446,
+     "taken": 37,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.7,
+      134.4
+     ]
+    },
+    "darkest": {
+     "level": "LA1.2",
+     "step": 13281,
+     "tick": 12940,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 121.2,
+     "piece": [
+      1559,
+      608,
+      1788,
+      763
+     ],
+     "apartL": 1.179,
+     "crowd": 0,
+     "riderL": 3.66,
+     "body": {
+      "id": 991,
+      "x": 4.691481219907942,
+      "y": 0.9993320256756021,
+      "st": "move",
+      "hp": 27.16558555555556,
+      "maxHp": 27.16558555555556,
+      "drawn": {
+       "differPx": 11227,
+       "topPx": 550,
+       "lowPx": 771,
+       "tallPx": 222,
+       "tallL": 2.3,
+       "groundPx": [
+        1730.5,
+        733.0
+       ]
+      }
+     },
+     "boar": {
+      "id": 992,
+      "x": 3.5126676528577727,
+      "y": 1.0134149355028648,
+      "st": "move",
+      "hp": 10.866573333333333,
+      "maxHp": 10.866573333333333,
+      "drawn": {
+       "differPx": 16220,
+       "topPx": 551,
+       "lowPx": 772,
+       "tallPx": 222,
+       "tallL": 2.3,
+       "groundPx": [
+        1616.8,
+        734.4
+       ]
+      }
+     },
+     "cutAt": [
+      1444,
+      515
+     ],
+     "stillSha256": "832631d4185090c7b333edddd8312e4a216d0e520da3899ca151dea70efd1cce",
+     "replaySha256": "dca34f9dd6c00217df948679d34936875b1d83fc0eb2b4741f33cecc239c2042",
+     "floorStep": 59,
+     "moments": 1446,
+     "taken": 37,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      118.7,
+      134.4
+     ]
+    }
+   },
+   "herald": {
+    "palest": {
+     "level": "LA1.4",
+     "step": 7755,
+     "tick": 7514,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 133.2,
+     "piece": [
+      802,
+      596,
+      1021,
+      776
+     ],
+     "apartL": 1.11,
+     "crowd": 0,
+     "riderL": 3.38,
+     "body": {
+      "id": 404,
+      "x": -3.2602050599395582,
+      "y": 0.8806011105908095,
+      "st": "move",
+      "hp": 64.95097500000001,
+      "maxHp": 64.95097500000001,
+      "drawn": {
+       "differPx": 4406,
+       "topPx": 628,
+       "lowPx": 759,
+       "tallPx": 132,
+       "tallL": 1.37,
+       "groundPx": [
+        963.6,
+        721.6
+       ]
+      }
+     },
+     "boar": {
+      "id": 415,
+      "x": -4.3382448599261085,
+      "y": 1.1432059622582897,
+      "st": "move",
+      "hp": 11.594253333333333,
+      "maxHp": 11.594253333333333,
+      "drawn": {
+       "differPx": 1722,
+       "topPx": 692,
+       "lowPx": 753,
+       "tallPx": 62,
+       "tallL": 0.64,
+       "groundPx": [
+        859.6,
+        746.9
+       ]
+      }
+     },
+     "cutAt": [
+      682,
+      516
+     ],
+     "stillSha256": "22c77f2f08b7b6b4db0c7e182772b9a5daa68db6b00a0b1ff73e9f4e91cacb0e",
+     "replaySha256": "2a3ca99b096a73c58b4e281d6756b335002155249d6da6e6c06f603bcd8f215d",
+     "floorStep": 59,
+     "moments": 485,
+     "taken": 36,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      119.1,
+      133.2
+     ]
+    },
+    "darkest": {
+     "level": "LA1.4",
+     "step": 6852,
+     "tick": 6631,
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "luma": 119.8,
+     "piece": [
+      1681,
+      755,
+      1921,
+      946
+     ],
+     "apartL": 1.335,
+     "crowd": 0,
+     "riderL": 5.41,
+     "body": {
+      "id": 362,
+      "x": 4.783332095393823,
+      "y": 2.5294150020050656,
+      "st": "move",
+      "hp": 64.15754249999999,
+      "maxHp": 64.15754249999999,
+      "drawn": {
+       "differPx": 4831,
+       "topPx": 789,
+       "lowPx": 887,
+       "tallPx": 99,
+       "tallL": 1.03,
+       "groundPx": [
+        1739.3,
+        880.6
+       ]
+      }
+     },
+     "boar": {
+      "id": 368,
+      "x": 6.063444574360322,
+      "y": 2.90723797696754,
+      "st": "move",
+      "hp": 11.428306666666668,
+      "maxHp": 11.428306666666668,
+      "drawn": {
+       "differPx": 2215,
+       "topPx": 862,
+       "lowPx": 922,
+       "tallPx": 61,
+       "tallL": 0.63,
+       "groundPx": [
+        1862.8,
+        917.0
+       ]
+      }
+     },
+     "cutAt": [
+      1571,
+      681
+     ],
+     "stillSha256": "1b24129cbbb7101b3c8441fee40eaf754794edf8693854f3e67244899cd2c1cb",
+     "replaySha256": "2a3ca99b096a73c58b4e281d6756b335002155249d6da6e6c06f603bcd8f215d",
+     "floorStep": 59,
+     "moments": 485,
+     "taken": 36,
+     "takenAs": "no other body by the pair, the knight away",
+     "span": [
+      119.1,
+      133.2
+     ]
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Brigand Crossbowman and the Warhorn Herald drawn by the game beside a Boar Raider, 100 percent, the four windows, the palest and the darkest floor on main 739c642a - 1920x2508.jpg",
+  "bytes": 2330258,
+  "quality": 92
+ },
+ "picks": {
+  "sideByL": [
+   0.9,
+   0.45
+  ],
+  "gapPx": 2,
+  "pieceL": [
+   0.6,
+   1.3,
+   0.3
+  ],
+  "knightL": [
+   1.6,
+   2.4,
+   0.9
+  ],
+  "riderL": 1.5,
+  "boxL": [
+   0.8,
+   1.9,
+   0.4
+  ],
+  "midL": 0.3,
+  "differ": 30,
+  "drawnL2": 0.12,
+  "rowPx": 3,
+  "cell": [
+   460,
+   340
+  ],
+  "liftL": 0.5
+ }
+}

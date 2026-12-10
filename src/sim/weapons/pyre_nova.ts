@@ -48,7 +48,19 @@ function tick(f: Fire): void {
     // the tick a ring after the first starts; the first ring's start is the attack's `fire`.
     if (r.no > 0 && f.now === r.at) beat(f, 'second', at);
     const into = f.now - (r.at + from);
-    if (into < 0 || into >= span) continue;
+    if (into < 0) {
+      // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
+      // takes, from the first tick of the wind-up; where the place can still move in the wind-up the show goes
+      // with it"; BALANCE-weapons.md l.130 names the wind-up's time): from the tick the ring's clock starts to
+      // the tick before it grows, round the knight as he stands on this tick. A shape of its own beside the
+      // ring's (`tell<ring>@`, phase `tell` for its whole life): no rule reads it. To undo: this one `show`.
+      // PICK (l.130, "The ring grows from 0.5 L to its last radius", gives the strike no one shape): the tell
+      // is the whole circle of the ring's last radius, the ground the ring will cross, as the Bulwark's tell is
+      // the whole circle its wave will reach (iron_bulwark.ts). The lead's working value of 6:16 PM MT.
+      if (f.now >= r.at) show(f, `tell${r.no}@${r.at}`, { kind: 'circle', x: at.x, y: at.y, r: last }, { from: r.at, until: r.at + from - 1, phase: 'tell' });
+      continue;
+    }
+    if (into >= span) continue;
     const { inner, outer } = bandAt(last, into, span);
     // For the scene (contract 3, W1): the ring's band as it stands on this tick, for the ring's whole growth.
     show(f, `ring${r.no}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at + from, until: r.at + from + span - 1 });
@@ -67,4 +79,7 @@ function tick(f: Fire): void {
   f.own['rings'] = rings.filter((r) => f.now < r.at + from + span - 1) as Json;
 }
 
-export const pyreNova: WeaponDef = { id: 'pyre_nova', key: 'pyre', prefix: 'w', tick };
+export const pyreNova: WeaponDef = {
+  id: 'pyre_nova', key: 'pyre', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

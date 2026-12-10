@@ -1,0 +1,11 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds SIX separate torn BLUE BANNERS for the palisade of the first image (the game's own sharpened stakes; its four small banners in the lower row are too grey and too small and are painted here anew). Three banners in an upper row and three in a lower row, each on its own, well apart from its neighbours with clear transparent space between them, none touching another. No stakes in this picture.
+
+EACH BANNER: a broad hanging cloth of strong BLUE, hung from a dark wooden spar at its top by three ties of hemp rope; the spar is a little longer than the cloth is wide and lies level. The cloth is about one and a half times as wide as it is tall. THE BLUE IS THE POINT: a clear, deep cobalt blue, the blue of a heraldic field, with lighter blue where the warm low light from the upper left catches its folds and dark navy in the folds' shade; it must still read as BLUE, not grey and not slate, when the banner is seen very small against brown wood and green grass. It is an old war banner all the same: its lower edge torn into three to five long uneven tongues, one or two holes through which nothing is seen (transparent), frayed threads, a darker stain or two, its dye a little worn along the top hem. In its middle one bold pale device, worn and cracked, large and simple so that it is seen from afar: a plain pale ring on one, a broad pale chevron on another, a pale upright bar on a third, a pale diamond, a pale cross of two bars, a pale tower shape; no letters.
+
+The six are torn differently: one hangs nearly whole, one has lost its lower right third, one is split up its middle into two halves, one hangs by two of its three ties so that a corner droops, one is little more than three long strips, one has a large hole beside its device. All six the same width, their spars on level lines.
+
+NOTHING else: no ground, no grass, no cast shadow, no stakes, no poles under the spar. Everything that is not cloth, rope or the spar's wood is fully transparent.
+
+Style: the stakes and banners of the first image and the game's approved land painting (second image): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left. No text, no labels, no frame, no characters.

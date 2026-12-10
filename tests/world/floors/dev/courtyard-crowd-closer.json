@@ -1,0 +1,16 @@
+{
+  "what": "The ride of the still 'a pillar against a crowd' where the field starts at a CLOSER view than the whole window (the data's field_zoom_start under the view of the window itself), read by the still script (courtyard-still.mjs --crowd closer) and by the test (../courtyard.test.ts). WHY a way of its own: the knight stands in the view's middle and rides a ring by the pillar, and the crowd stands about the pillar while he is nearly a ring's radius off it; in the closer view a low window (the wide one, the sideways phone) is too low to hold both where he is then above or below the pillar. So a low window rides the same ring laid beside the pillar the other way (its middle above or below the pillar, so that he is left or right of it as the crowd stands), and the ride stops only where the pillar is whole in the view and every body the measure counts is inside it ('seen'). The measure is courtyard-crowd.json's own. Every value is the rider's way or the still's own measure; none is a number of the game.",
+  "pillar": 0,
+  "share": 0.6,
+  "seconds": 20,
+  "ring": { "offL": { "x": 2.6, "y": 0 }, "radiusL": 4.5, "leadTurn": 0.08 },
+  "rings": {
+    "wide": { "offL": { "x": 0, "y": -2.6 }, "radiusL": 4.5, "leadTurn": 0.08 },
+    "phoneSideways": { "offL": { "x": 0, "y": 2.6 }, "radiusL": 4.5, "leadTurn": 0.08 }
+  },
+  "seen": true,
+  "capS": 80,
+  "reachL": 1.5,
+  "atLeast": 18,
+  "eachSide": 3
+}

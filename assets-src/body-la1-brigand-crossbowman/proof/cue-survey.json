@@ -1,0 +1,304 @@
+{
+ "made_by": "cue-survey.py",
+ "pieceMinPx": 40,
+ "eatenMinShare": 0.25,
+ "folders": {
+  "body-la1-battering-rammer": {
+   "keysWithTheColour": 1,
+   "keysNamed": 0,
+   "worstKey": "hit-3",
+   "dangerPx": 1,
+   "largestPiecePx": 1,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    469,
+    373,
+    470,
+    374
+   ],
+   "named": {}
+  },
+  "body-la1-boar-raider": {
+   "keysWithTheColour": 23,
+   "keysNamed": 0,
+   "worstKey": "death-3",
+   "dangerPx": 190,
+   "largestPiecePx": 118,
+   "ofItUnderTheEdgePx": 18,
+   "box": [
+    373,
+    432,
+    415,
+    457
+   ],
+   "named": {}
+  },
+  "body-la1-boar-raider-elite": {
+   "keysWithTheColour": 31,
+   "keysNamed": 0,
+   "worstKey": "arrival-1",
+   "dangerPx": 867,
+   "largestPiecePx": 331,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    370,
+    303,
+    412,
+    345
+   ],
+   "named": {}
+  },
+  "body-la1-brigand-crossbowman": {
+   "keysWithTheColour": 20,
+   "keysNamed": 0,
+   "worstKey": "arrival-1",
+   "dangerPx": 215,
+   "largestPiecePx": 177,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    569,
+    358,
+    603,
+    374
+   ],
+   "named": {}
+  },
+  "body-la1-gargoyle-hound": {
+   "keysWithTheColour": 5,
+   "keysNamed": 0,
+   "worstKey": "arrival-1",
+   "dangerPx": 1,
+   "largestPiecePx": 1,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    763,
+    509,
+    764,
+    510
+   ],
+   "named": {}
+  },
+  "body-la1-gargoyle-hound-elite": {
+   "keysWithTheColour": 1,
+   "keysNamed": 0,
+   "worstKey": "recovery-3",
+   "dangerPx": 3,
+   "largestPiecePx": 3,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    771,
+    435,
+    775,
+    436
+   ],
+   "named": {}
+  },
+  "body-la1-giant-battering-rammer": {
+   "keysWithTheColour": 2,
+   "keysNamed": 0,
+   "worstKey": "breaker-recovery-1",
+   "dangerPx": 1,
+   "largestPiecePx": 1,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    509,
+    554,
+    510,
+    555
+   ],
+   "named": {}
+  },
+  "body-la1-giant-boar-raider": {
+   "keysWithTheColour": 31,
+   "keysNamed": 0,
+   "worstKey": "cry-recovery-1",
+   "dangerPx": 327,
+   "largestPiecePx": 148,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    544,
+    416,
+    577,
+    450
+   ],
+   "named": {}
+  },
+  "body-la1-giant-gargoyle-hound": {
+   "keysWithTheColour": 6,
+   "keysNamed": 0,
+   "worstKey": "cutin-tell-2",
+   "dangerPx": 2,
+   "largestPiecePx": 2,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    725,
+    656,
+    726,
+    658
+   ],
+   "named": {}
+  },
+  "body-la1-houndmaster": {
+   "keysWithTheColour": 6,
+   "keysNamed": 0,
+   "worstKey": "arrival-4",
+   "dangerPx": 1,
+   "largestPiecePx": 1,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    566,
+    424,
+    567,
+    425
+   ],
+   "named": {}
+  },
+  "body-la1-ironclad-captain": {
+   "keysWithTheColour": 42,
+   "keysNamed": 0,
+   "worstKey": "death-3",
+   "dangerPx": 182,
+   "largestPiecePx": 152,
+   "ofItUnderTheEdgePx": 3,
+   "box": [
+    542,
+    471,
+    560,
+    505
+   ],
+   "named": {}
+  },
+  "body-la1-ogre-knight": {
+   "keysWithTheColour": 26,
+   "keysNamed": 0,
+   "worstKey": "arrival-1",
+   "dangerPx": 143,
+   "largestPiecePx": 64,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    547,
+    282,
+    571,
+    302
+   ],
+   "named": {}
+  },
+  "body-la1-siege-breaker-ogre": {
+   "keysWithTheColour": 42,
+   "keysNamed": 0,
+   "worstKey": "charge-recovery-1",
+   "dangerPx": 47,
+   "largestPiecePx": 15,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    702,
+    754,
+    707,
+    762
+   ],
+   "named": {}
+  },
+  "body-la1-warhorn-herald": {
+   "keysWithTheColour": 6,
+   "keysNamed": 0,
+   "worstKey": "strike-1",
+   "dangerPx": 9,
+   "largestPiecePx": 9,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    436,
+    396,
+    441,
+    402
+   ],
+   "named": {}
+  },
+  "body-la2-giant-barkskin-treant": {
+   "keysWithTheColour": 1,
+   "keysNamed": 0,
+   "worstKey": "slam-strike-1",
+   "dangerPx": 2,
+   "largestPiecePx": 2,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    496,
+    436,
+    499,
+    438
+   ],
+   "named": {}
+  },
+  "body-la3-giant-marsh-leech": {
+   "keysWithTheColour": 36,
+   "keysNamed": 0,
+   "worstKey": "cutin-recovery-1",
+   "dangerPx": 21,
+   "largestPiecePx": 10,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    729,
+    651,
+    737,
+    654
+   ],
+   "named": {}
+  },
+  "body-la4-giant-sandstone-golem": {
+   "keysWithTheColour": 4,
+   "keysNamed": 0,
+   "worstKey": "entry-1",
+   "dangerPx": 2,
+   "largestPiecePx": 2,
+   "ofItUnderTheEdgePx": 0,
+   "box": [
+    418,
+    493,
+    419,
+    495
+   ],
+   "named": {}
+  },
+  "mount-destrier": {
+   "keysWithTheColour": 10,
+   "keysNamed": 0,
+   "worstKey": "horse-rear-2",
+   "dangerPx": 3493,
+   "largestPiecePx": 2165,
+   "ofItUnderTheEdgePx": 9,
+   "box": [
+    26,
+    231,
+    102,
+    336
+   ],
+   "named": {}
+  },
+  "rider": {
+   "keysWithTheColour": 9,
+   "keysNamed": 1,
+   "worstKey": "knight",
+   "dangerPx": 568,
+   "largestPiecePx": 155,
+   "ofItUnderTheEdgePx": 96,
+   "box": [
+    179,
+    461,
+    233,
+    476
+   ],
+   "named": {
+    "knight": {
+     "dangerPx": 568,
+     "largestPiecePx": 155,
+     "ofItUnderTheEdgePx": 96,
+     "box": [
+      179,
+      461,
+      233,
+      476
+     ]
+    }
+   }
+  }
+ }
+}

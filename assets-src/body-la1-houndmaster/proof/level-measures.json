@@ -1,0 +1,81 @@
+{
+ "tree": "TREE: 725e451fdbee1455abefe479ef8cbad545204bb0, with 2 uncommitted file(s) of src/ or assets-src/",
+ "replay": "la1-1-none-seed-0",
+ "step": 6265,
+ "tick": 6145,
+ "pxPerL": 80,
+ "with": {
+  "file": "out/work/giants/houndmaster/elite-tell-wide-rules.png",
+  "sha256": "84baea0ca215eacc52a539edc1ec68242f8fd8ddecd762a84d38fdadd6116987"
+ },
+ "without": {
+  "file": "out/work/giants/houndmaster-none/elite-tell-wide-rules.png",
+  "sha256": "bd5f06e3d2566cf62f897975bdda17094a68a56b97ff6655c6708715b364a31e"
+ },
+ "beside": "enemy_la1_houndmaster:-1.9:0:rest,enemy_la1_houndmaster:1.9:0:move,enemy_la1_houndmaster:-3.8:0:tell:0:0.95,enemy_la1_houndmaster:3.8:0:strike:0:0.6,enemy_la1_houndmaster:-1.9:1.9:tell:1:0.95,enemy_la1_houndmaster:1.9:1.9:strike:1:0.3",
+ "cells": [
+  {
+   "word": "stands (idle)",
+   "box": [
+    573,
+    579,
+    789,
+    790
+   ],
+   "differPx": 8431
+  },
+  {
+   "word": "runs (move)",
+   "box": [
+    877,
+    579,
+    1093,
+    790
+   ],
+   "differPx": 10954
+  },
+  {
+   "word": "Kennel Call, tell, held at 0.95 of the clip",
+   "box": [
+    421,
+    579,
+    637,
+    790
+   ],
+   "differPx": 8830
+  },
+  {
+   "word": "Kennel Call, strike, held at 0.6 of the clip",
+   "box": [
+    1029,
+    579,
+    1245,
+    790
+   ],
+   "differPx": 9140
+  },
+  {
+   "word": "Chain-Collar Lash, tell, held at 0.95 of the clip",
+   "box": [
+    573,
+    731,
+    789,
+    942
+   ],
+   "differPx": 11947
+  },
+  {
+   "word": "Chain-Collar Lash, strike, held at 0.3 of the clip",
+   "box": [
+    877,
+    731,
+    1093,
+    942
+   ],
+   "differPx": 12080
+  }
+ ],
+ "differOutsidePx": 1,
+ "sheet": "Dusk Knight - Work In Progress - Houndmaster drawn by the game beside the Ironclad Captain on land 1's floor, 100 percent and 300 - 1678x2645.jpg",
+ "bytes": 1416088
+}

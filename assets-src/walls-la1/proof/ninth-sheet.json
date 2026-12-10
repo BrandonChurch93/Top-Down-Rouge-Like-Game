@@ -1,0 +1,312 @@
+{
+  "made": "python3 assets-src/walls-la1/proof8.py",
+  "tree": "7d3faad3943d46f19d4d8abd3500718de8e73881",
+  "tree_words": "a scratch union, local and never pushed: the trial's tree bc913752 with the scene's fill 6ea7523e, the contract's 3e02cd6c and this branch's 0178f65b",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": {
+    "upper": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,2 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 15 --own-view",
+    "lower": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,2 --near 0.3 --seconds 40 --seed 20261202 --lower --bridge --along 15 --own-view"
+  },
+  "settings": {
+    "bridge_escape_gate_spacing_L": 24,
+    "escape_gate_width_L": 2,
+    "courtyard_size_L": 36
+  },
+  "stills": {
+    "upper wide": {
+      "file": "walls-wide-bridge-in-the-game.png",
+      "sha256": "f6efb6295d7ac78d5e0d78a6d4864c315f35ee0fca2795df45d4d57fcc38f6b3",
+      "size": [
+        1920,
+        1080
+      ],
+      "level": "LA1.5",
+      "seed": 20261202,
+      "tick": 260,
+      "view": {
+        "x": 15.010896347807266,
+        "y": -8.34375,
+        "w": 24,
+        "h": 13.5
+      },
+      "px_per_L": 80.0,
+      "bound_row_px": 328,
+      "band_rows_px": [
+        152,
+        424
+      ],
+      "px_that_differ_from_the_stand_ins_still": 2073600,
+      "stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "painted_gate": {
+        "columns_px": [
+          1119,
+          1277
+        ],
+        "wide_px": 159,
+        "wide_L": 1.988,
+        "from_L": 17.0,
+        "to_L": 18.99
+      },
+      "rules_gates_in_the_view": [
+        {
+          "id": "N1",
+          "middle_L": 24.0,
+          "columns_px": [
+            1599,
+            1759
+          ],
+          "whole_in_the_view": true,
+          "iron_columns_drawn_there": 0
+        }
+      ]
+    },
+    "upper phoneUpright": {
+      "file": "walls-phoneUpright-bridge-in-the-game.png",
+      "sha256": "eba1cc65de2fa34afc1095dbb06062d57449789da38132cb6b0f7a90f9bd1321",
+      "size": [
+        1179,
+        2556
+      ],
+      "level": "LA1.5",
+      "seed": 20261202,
+      "tick": 261,
+      "view": {
+        "x": 15.05890948592835,
+        "y": -5.205436997836099,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "px_per_L": 96.442,
+      "bound_row_px": 719,
+      "band_rows_px": [
+        506,
+        834
+      ],
+      "px_that_differ_from_the_stand_ins_still": 3013524,
+      "stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "painted_gate": {
+        "columns_px": [
+          777,
+          968
+        ],
+        "wide_px": 192,
+        "wide_L": 1.991,
+        "from_L": 17.0,
+        "to_L": 18.99
+      },
+      "rules_gates_in_the_view": []
+    },
+    "lower wide": {
+      "file": "walls-wide-bridge-lower-in-the-game.png",
+      "sha256": "32abac8332823f0d06dd239d9ddbef22516b37a663f7e16b40fc97a151538752",
+      "size": [
+        1920,
+        1080
+      ],
+      "level": "LA1.5",
+      "seed": 20261202,
+      "tick": 263,
+      "view": {
+        "x": 15.051256497247063,
+        "y": 5.75,
+        "w": 24,
+        "h": 13.5
+      },
+      "px_per_L": 80.0,
+      "bound_row_px": 960,
+      "band_rows_px": [
+        784,
+        1056
+      ],
+      "px_that_differ_from_the_stand_ins_still": 2073600,
+      "stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "painted_gate": {
+        "columns_px": [
+          1117,
+          1275
+        ],
+        "wide_px": 159,
+        "wide_L": 1.988,
+        "from_L": 17.01,
+        "to_L": 19.0
+      },
+      "rules_gates_in_the_view": [
+        {
+          "id": "S0",
+          "middle_L": 12.0,
+          "columns_px": [
+            636,
+            796
+          ],
+          "whole_in_the_view": true,
+          "iron_columns_drawn_there": 0
+        }
+      ]
+    },
+    "lower phoneUpright": {
+      "file": "walls-phoneUpright-bridge-lower-in-the-game.png",
+      "sha256": "860c85a0749b559d85f0c2b4cbf5ae3cb5d2800c414106f953875aee63b642a2",
+      "size": [
+        1179,
+        2556
+      ],
+      "level": "LA1.5",
+      "seed": 20261202,
+      "tick": 263,
+      "view": {
+        "x": 15.051256497247063,
+        "y": -0.7515302299438034,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "px_per_L": 96.442,
+      "bound_row_px": 2411,
+      "band_rows_px": [
+        2198,
+        2526
+      ],
+      "px_that_differ_from_the_stand_ins_still": 3013524,
+      "stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "painted_gate": {
+        "columns_px": [
+          778,
+          968
+        ],
+        "wide_px": 191,
+        "wide_L": 1.98,
+        "from_L": 17.01,
+        "to_L": 18.99
+      },
+      "rules_gates_in_the_view": [
+        {
+          "id": "S0",
+          "middle_L": 12.0,
+          "columns_px": [
+            199,
+            392
+          ],
+          "whole_in_the_view": true,
+          "iron_columns_drawn_there": 0
+        }
+      ]
+    }
+  },
+  "take": {
+    "file": "assets-src/walls-la1/original/bridge_look_t1.png",
+    "sha256": "ff9085c617a0c1d6d0b48e94bf80f0eeeb263d8ef042d24c741b84cd44270fe6",
+    "size": [
+      1672,
+      941
+    ],
+    "model": "gpt_image_2_6_sunburst",
+    "prompt": "assets-src/walls-la1/prompts/take5_bridge_look.txt",
+    "input": "assets-src/walls-la1/prompts/take5_input_still.png",
+    "input_size": [
+      1920,
+      1080
+    ],
+    "mean_apart_per_channel_in_the_band_of_the_wall_and_past_it": 22.82,
+    "mean_apart_per_channel_in_the_field_under_it": 9.5,
+    "px_not_equal_to_the_still_scaled": 1573267,
+    "px": 1573352,
+    "water_share_past_the_wall": {
+      "take": 0.892,
+      "today": 0.051
+    },
+    "wall_rows_share_of_height": {
+      "take": [
+        0.2221,
+        0.2848
+      ],
+      "today": [
+        0.2139,
+        0.2907
+      ]
+    },
+    "wall_deep_L": {
+      "take": 0.86,
+      "today": 1.05
+    },
+    "gate": "NOT MEASURED on the take: its bars are a grey of no hue of their own, no rule of colour finds them"
+  },
+  "plain_wall": {
+    "tree": "0178f65b11f09e59f01eb2d2ffe1e881b1722620",
+    "file": "walls-wide-bridge-in-the-game.png",
+    "sha256": "cad0563e3c4026d8a24d8ea6f7406311df41f26b982c68578973768c4b714f25",
+    "tick": 260,
+    "colours_of_WALL_LOOK_plain": [
+      [
+        110,
+        108,
+        112
+      ],
+      [
+        60,
+        58,
+        64
+      ]
+    ],
+    "rows_wholly_of_those_colours_px": [
+      0,
+      327
+    ],
+    "bound_row_px": 328,
+    "px_that_differ_from_the_still_with_the_fill": 722612
+  },
+  "whole_pictures": [
+    {
+      "file": "Dusk Knight - the Bridge today, in the game, the wide window, the upper wall - 1920x1080.jpg",
+      "bytes": 744411
+    },
+    {
+      "file": "Dusk Knight - the Bridge today, in the game, the upright phone, wall to wall - 1179x2556.jpg",
+      "bytes": 1032828
+    },
+    {
+      "file": "Dusk Knight - the Bridge's look, take 1, WORKING, nothing cut - 1672x941.jpg",
+      "bytes": 518012
+    },
+    {
+      "file": "Dusk Knight - the Bridge on a tree without the scene's fill, the plain wall - 1920x1080.jpg",
+      "bytes": 563181
+    }
+  ],
+  "sheet": {
+    "file": "Dusk Knight - map wall ninth sheet, the Bridge today and its look - 2000x3868.jpg",
+    "bytes": 2208589,
+    "quality": 92,
+    "size": [
+      2000,
+      3868
+    ]
+  }
+}

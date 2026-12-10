@@ -41,9 +41,11 @@
 // arrow is to be drawn, from the end's disc to the gap. It draws nothing itself; of the tell it says one
 // sound, the dry snap of the last beat (the `tick` seam below).
 //
+// THE WALL (l.168, "solid to both riders while live"): the role raises each ring as a barrier of the field
+// from the tick its tell ends to its time (runner.ts, `raiseWall`), so the rings are among the solids this
+// signature reads (`solidsOf`, in `firstHit` and in the gap's clear disk) for as long as they stand.
+//
 // WAITS:
-// - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`) and lays no
-//   barrier of the contract yet, so the wall stops nobody until the role does (runner.ts, its own WAITS).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';

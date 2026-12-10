@@ -1,0 +1,1119 @@
+{
+ "made": "python3 assets-src/walls-la1/proof42.py",
+ "tree": "2cc193317674a212660949706537ceba693a684d",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "mine": "8240b1e428137c5a5ae218a9b3d60549a6ba41ce",
+ "scene": "0bd4e4fde47457abb4f456a23ecb0f1ab364154b",
+ "windows": {
+  "wide": {
+   "px_per_L": 64.918,
+   "drops": [
+    {
+     "level": "LA1.4",
+     "stills": 31,
+     "the_mark_as_the_rules_hold_it": {
+      "id": 924,
+      "phase": "tell",
+      "liveAt": 45209,
+      "endAt": 45218,
+      "x": 1.0193235895361774,
+      "y": 4.45070767665505,
+      "r": 1.6
+     },
+     "the_fall_ticks": 9,
+     "the_tell_ticks_seen": 60,
+     "the_rider_left_at_ticks_before_the_strike": 40,
+     "the_knight_off_the_mark_from_tell_minus": 21,
+     "the_tell": {
+      "-60": {
+       "tick": 45149,
+       "px_that_differ_from_the_bare_still": 24,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.8,
+       "all_darker": true,
+       "their_box_px": [
+        16,
+        4
+       ],
+       "the_farthest_from_the_place_L": 0.13,
+       "the_darkest_px_under_the_bare_still_of_255": 3
+      },
+      "-57": {
+       "tick": 45152,
+       "px_that_differ_from_the_bare_still": 38,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.64,
+       "all_darker": true,
+       "their_box_px": [
+        17,
+        5
+       ],
+       "the_farthest_from_the_place_L": 0.13,
+       "the_darkest_px_under_the_bare_still_of_255": 4
+      },
+      "-54": {
+       "tick": 45155,
+       "px_that_differ_from_the_bare_still": 53,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.48,
+       "all_darker": true,
+       "their_box_px": [
+        18,
+        6
+       ],
+       "the_farthest_from_the_place_L": 0.14,
+       "the_darkest_px_under_the_bare_still_of_255": 5
+      },
+      "-51": {
+       "tick": 45158,
+       "px_that_differ_from_the_bare_still": 72,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.32,
+       "all_darker": true,
+       "their_box_px": [
+        19,
+        8
+       ],
+       "the_farthest_from_the_place_L": 0.16,
+       "the_darkest_px_under_the_bare_still_of_255": 6
+      },
+      "-48": {
+       "tick": 45161,
+       "px_that_differ_from_the_bare_still": 133,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.04,
+       "the_boss_from_the_place_L_by_the_rules": 1.16,
+       "all_darker": true,
+       "their_box_px": [
+        21,
+        8
+       ],
+       "the_farthest_from_the_place_L": 0.18,
+       "the_darkest_px_under_the_bare_still_of_255": 6
+      },
+      "-45": {
+       "tick": 45164,
+       "px_that_differ_from_the_bare_still": 146,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.2,
+       "the_boss_from_the_place_L_by_the_rules": 1.0,
+       "all_darker": true,
+       "their_box_px": [
+        28,
+        9
+       ],
+       "the_farthest_from_the_place_L": 0.22,
+       "the_darkest_px_under_the_bare_still_of_255": 11
+      },
+      "-42": {
+       "tick": 45167,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.4,
+       "the_boss_from_the_place_L_by_the_rules": 0.84
+      },
+      "-39": {
+       "tick": 45170,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.58,
+       "the_boss_from_the_place_L_by_the_rules": 0.68
+      },
+      "-36": {
+       "tick": 45173,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.77,
+       "the_boss_from_the_place_L_by_the_rules": 0.52
+      },
+      "-33": {
+       "tick": 45176,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.97,
+       "the_boss_from_the_place_L_by_the_rules": 0.36
+      },
+      "-30": {
+       "tick": 45179,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.2
+      },
+      "-27": {
+       "tick": 45182,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.04
+      },
+      "-24": {
+       "tick": 45185,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-21": {
+       "tick": 45188,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.76,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-18": {
+       "tick": 45191,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.96,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-15": {
+       "tick": 45194,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-12": {
+       "tick": 45197,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-9": {
+       "tick": 45200,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-6": {
+       "tick": 45203,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.76,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-3": {
+       "tick": 45206,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.96,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-1": {
+       "tick": 45208,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 3.09,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      }
+     },
+     "the_fall": {
+      "+0": {
+       "tick": 45209,
+       "px_that_differ_from_the_bare_still": 2431,
+       "the_knight_from_the_place_L_by_the_rules": 3.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        65,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 2.5
+      },
+      "+1": {
+       "tick": 45210,
+       "px_that_differ_from_the_bare_still": 2439,
+       "the_knight_from_the_place_L_by_the_rules": 3.22,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        66,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 2.39
+      },
+      "+2": {
+       "tick": 45211,
+       "px_that_differ_from_the_bare_still": 2434,
+       "the_knight_from_the_place_L_by_the_rules": 3.29,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        66,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 2.2
+      },
+      "+3": {
+       "tick": 45212,
+       "px_that_differ_from_the_bare_still": 2409,
+       "the_knight_from_the_place_L_by_the_rules": 3.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        65,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 1.93
+      },
+      "+4": {
+       "tick": 45213,
+       "px_that_differ_from_the_bare_still": 2381,
+       "the_knight_from_the_place_L_by_the_rules": 3.42,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        65,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 1.6
+      },
+      "+5": {
+       "tick": 45214,
+       "px_that_differ_from_the_bare_still": 2445,
+       "the_knight_from_the_place_L_by_the_rules": 3.49,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        66,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 1.19
+      },
+      "+6": {
+       "tick": 45215,
+       "px_that_differ_from_the_bare_still": 2465,
+       "the_knight_from_the_place_L_by_the_rules": 3.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        65,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 0.7
+      },
+      "+7": {
+       "tick": 45216,
+       "px_that_differ_from_the_bare_still": 2437,
+       "the_knight_from_the_place_L_by_the_rules": 3.62,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        66,
+        58
+       ],
+       "its_lower_edge_over_the_place_L": 0.16
+      },
+      "+8": {
+       "tick": 45217,
+       "px_that_differ_from_the_bare_still": 0,
+       "the_knight_from_the_place_L_by_the_rules": 3.69,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      }
+     },
+     "stills_of_the_tell_with_px_seen": 6,
+     "stills_with_more_px_than_the_still_before": 5,
+     "the_most_px_seen_at": "-45",
+     "no_px_seen_from": "-42",
+     "the_blocks_box_px": [
+      65,
+      58
+     ]
+    },
+    {
+     "level": "LA1.4",
+     "stills": 31,
+     "the_mark_as_the_rules_hold_it": {
+      "id": 926,
+      "phase": "tell",
+      "liveAt": 45546,
+      "endAt": 45555,
+      "x": 0.49576367687949874,
+      "y": 8.198491480156594,
+      "r": 1.6
+     },
+     "the_fall_ticks": 9,
+     "the_tell_ticks_seen": 60,
+     "the_rider_left_at_ticks_before_the_strike": 40,
+     "the_knight_off_the_mark_from_tell_minus": 27,
+     "the_tell": {
+      "-60": {
+       "tick": 45486,
+       "px_that_differ_from_the_bare_still": 14,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 0.91,
+       "all_darker": true,
+       "their_box_px": [
+        14,
+        4
+       ],
+       "the_farthest_from_the_place_L": 0.11,
+       "the_darkest_px_under_the_bare_still_of_255": 3
+      },
+      "-57": {
+       "tick": 45489,
+       "px_that_differ_from_the_bare_still": 1,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.76,
+       "all_darker": true,
+       "their_box_px": [
+        1,
+        1
+       ],
+       "the_farthest_from_the_place_L": 0.06,
+       "the_darkest_px_under_the_bare_still_of_255": 3
+      },
+      "-54": {
+       "tick": 45492,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.32,
+       "the_boss_from_the_place_L_by_the_rules": 0.61
+      },
+      "-51": {
+       "tick": 45495,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.48,
+       "the_boss_from_the_place_L_by_the_rules": 0.48
+      },
+      "-48": {
+       "tick": 45498,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.63,
+       "the_boss_from_the_place_L_by_the_rules": 0.36
+      },
+      "-45": {
+       "tick": 45501,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.75,
+       "the_boss_from_the_place_L_by_the_rules": 0.29
+      },
+      "-42": {
+       "tick": 45504,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.85,
+       "the_boss_from_the_place_L_by_the_rules": 0.25
+      },
+      "-39": {
+       "tick": 45507,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.95,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-36": {
+       "tick": 45510,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.15,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-33": {
+       "tick": 45513,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.35,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-30": {
+       "tick": 45516,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.54,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-27": {
+       "tick": 45519,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.73,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-24": {
+       "tick": 45522,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.92,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-21": {
+       "tick": 45525,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.11,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-18": {
+       "tick": 45528,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.29,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-15": {
+       "tick": 45531,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.46,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-12": {
+       "tick": 45534,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.63,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-9": {
+       "tick": 45537,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.79,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-6": {
+       "tick": 45540,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.95,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-3": {
+       "tick": 45543,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 3.09,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-1": {
+       "tick": 45545,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 2567,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 3.18,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      }
+     },
+     "the_fall": {},
+     "stills_of_the_tell_with_px_seen": 2,
+     "stills_with_more_px_than_the_still_before": 0,
+     "the_most_px_seen_at": "-60",
+     "no_px_seen_from": "-54"
+    }
+   ]
+  },
+  "phoneUpright": {
+   "px_per_L": 96.442,
+   "drops": [
+    {
+     "level": "LA1.4",
+     "stills": 31,
+     "the_mark_as_the_rules_hold_it": {
+      "id": 842,
+      "phase": "tell",
+      "liveAt": 45155,
+      "endAt": 45164,
+      "x": -0.8834270264774714,
+      "y": 3.861995801351995,
+      "r": 1.6
+     },
+     "the_fall_ticks": 9,
+     "the_tell_ticks_seen": 60,
+     "the_rider_left_at_ticks_before_the_strike": 40,
+     "the_knight_off_the_mark_from_tell_minus": 21,
+     "the_tell": {
+      "-60": {
+       "tick": 45095,
+       "px_that_differ_from_the_bare_still": 54,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.81,
+       "all_darker": true,
+       "their_box_px": [
+        22,
+        7
+       ],
+       "the_farthest_from_the_place_L": 0.12,
+       "the_darkest_px_under_the_bare_still_of_255": 4
+      },
+      "-57": {
+       "tick": 45098,
+       "px_that_differ_from_the_bare_still": 81,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.65,
+       "all_darker": true,
+       "their_box_px": [
+        25,
+        8
+       ],
+       "the_farthest_from_the_place_L": 0.13,
+       "the_darkest_px_under_the_bare_still_of_255": 4
+      },
+      "-54": {
+       "tick": 45101,
+       "px_that_differ_from_the_bare_still": 120,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.49,
+       "all_darker": true,
+       "their_box_px": [
+        28,
+        9
+       ],
+       "the_farthest_from_the_place_L": 0.15,
+       "the_darkest_px_under_the_bare_still_of_255": 5
+      },
+      "-51": {
+       "tick": 45104,
+       "px_that_differ_from_the_bare_still": 154,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 1.33,
+       "all_darker": true,
+       "their_box_px": [
+        29,
+        11
+       ],
+       "the_farthest_from_the_place_L": 0.16,
+       "the_darkest_px_under_the_bare_still_of_255": 5
+      },
+      "-48": {
+       "tick": 45107,
+       "px_that_differ_from_the_bare_still": 297,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.04,
+       "the_boss_from_the_place_L_by_the_rules": 1.17,
+       "all_darker": true,
+       "their_box_px": [
+        31,
+        13
+       ],
+       "the_farthest_from_the_place_L": 0.19,
+       "the_darkest_px_under_the_bare_still_of_255": 6
+      },
+      "-45": {
+       "tick": 45110,
+       "px_that_differ_from_the_bare_still": 283,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.2,
+       "the_boss_from_the_place_L_by_the_rules": 1.01,
+       "all_darker": true,
+       "their_box_px": [
+        37,
+        13
+       ],
+       "the_farthest_from_the_place_L": 0.21,
+       "the_darkest_px_under_the_bare_still_of_255": 10
+      },
+      "-42": {
+       "tick": 45113,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.4,
+       "the_boss_from_the_place_L_by_the_rules": 0.85
+      },
+      "-39": {
+       "tick": 45116,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.58,
+       "the_boss_from_the_place_L_by_the_rules": 0.69
+      },
+      "-36": {
+       "tick": 45119,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.77,
+       "the_boss_from_the_place_L_by_the_rules": 0.53
+      },
+      "-33": {
+       "tick": 45122,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 0.97,
+       "the_boss_from_the_place_L_by_the_rules": 0.37
+      },
+      "-30": {
+       "tick": 45125,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.21
+      },
+      "-27": {
+       "tick": 45128,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.05
+      },
+      "-24": {
+       "tick": 45131,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-21": {
+       "tick": 45134,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.76,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-18": {
+       "tick": 45137,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 1.96,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-15": {
+       "tick": 45140,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-12": {
+       "tick": 45143,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-9": {
+       "tick": 45146,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-6": {
+       "tick": 45149,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.76,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-3": {
+       "tick": 45152,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 2.96,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      },
+      "-1": {
+       "tick": 45154,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 0,
+       "parts_more_than_the_bare_picture": 1,
+       "the_knight_from_the_place_L_by_the_rules": 3.09,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      }
+     },
+     "the_fall": {
+      "+0": {
+       "tick": 45155,
+       "px_that_differ_from_the_bare_still": 5398,
+       "the_knight_from_the_place_L_by_the_rules": 3.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        87
+       ],
+       "its_lower_edge_over_the_place_L": 2.48
+      },
+      "+1": {
+       "tick": 45156,
+       "px_that_differ_from_the_bare_still": 5407,
+       "the_knight_from_the_place_L_by_the_rules": 3.22,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        87
+       ],
+       "its_lower_edge_over_the_place_L": 2.36
+      },
+      "+2": {
+       "tick": 45157,
+       "px_that_differ_from_the_bare_still": 5421,
+       "the_knight_from_the_place_L_by_the_rules": 3.29,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 2.19
+      },
+      "+3": {
+       "tick": 45158,
+       "px_that_differ_from_the_bare_still": 5362,
+       "the_knight_from_the_place_L_by_the_rules": 3.36,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 1.93
+      },
+      "+4": {
+       "tick": 45159,
+       "px_that_differ_from_the_bare_still": 5060,
+       "the_knight_from_the_place_L_by_the_rules": 3.42,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 1.6
+      },
+      "+5": {
+       "tick": 45160,
+       "px_that_differ_from_the_bare_still": 4817,
+       "the_knight_from_the_place_L_by_the_rules": 3.49,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 1.19
+      },
+      "+6": {
+       "tick": 45161,
+       "px_that_differ_from_the_bare_still": 5431,
+       "the_knight_from_the_place_L_by_the_rules": 3.56,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 0.7
+      },
+      "+7": {
+       "tick": 45162,
+       "px_that_differ_from_the_bare_still": 5457,
+       "the_knight_from_the_place_L_by_the_rules": 3.62,
+       "the_boss_from_the_place_L_by_the_rules": 0.0,
+       "the_box_of_the_px_that_differ": [
+        97,
+        86
+       ],
+       "its_lower_edge_over_the_place_L": 0.15
+      },
+      "+8": {
+       "tick": 45163,
+       "px_that_differ_from_the_bare_still": 0,
+       "the_knight_from_the_place_L_by_the_rules": 3.69,
+       "the_boss_from_the_place_L_by_the_rules": 0.0
+      }
+     },
+     "stills_of_the_tell_with_px_seen": 6,
+     "stills_with_more_px_than_the_still_before": 4,
+     "the_most_px_seen_at": "-48",
+     "no_px_seen_from": "-42",
+     "the_blocks_box_px": [
+      97,
+      87
+     ]
+    },
+    {
+     "level": "LA1.4",
+     "stills": 31,
+     "the_mark_as_the_rules_hold_it": {
+      "id": 844,
+      "phase": "tell",
+      "liveAt": 45492,
+      "endAt": 45501,
+      "x": -1.4081021355850205,
+      "y": 7.6062966383986925,
+      "r": 1.6
+     },
+     "the_fall_ticks": 9,
+     "the_tell_ticks_seen": 60,
+     "the_rider_left_at_ticks_before_the_strike": 40,
+     "the_knight_off_the_mark_from_tell_minus": 27,
+     "the_tell": {
+      "-60": {
+       "tick": 45432,
+       "px_that_differ_from_the_bare_still": 28,
+       "px_that_differ_elsewhere_in_the_window": 5680,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.0,
+       "the_boss_from_the_place_L_by_the_rules": 0.91,
+       "all_darker": true,
+       "their_box_px": [
+        7,
+        6
+       ],
+       "the_farthest_from_the_place_L": 0.12,
+       "the_darkest_px_under_the_bare_still_of_255": 4
+      },
+      "-57": {
+       "tick": 45435,
+       "px_that_differ_from_the_bare_still": 1,
+       "px_that_differ_elsewhere_in_the_window": 5683,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.16,
+       "the_boss_from_the_place_L_by_the_rules": 0.76,
+       "all_darker": true,
+       "their_box_px": [
+        1,
+        1
+       ],
+       "the_farthest_from_the_place_L": 0.07,
+       "the_darkest_px_under_the_bare_still_of_255": 1
+      },
+      "-54": {
+       "tick": 45438,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5664,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.32,
+       "the_boss_from_the_place_L_by_the_rules": 0.61
+      },
+      "-51": {
+       "tick": 45441,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5690,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.48,
+       "the_boss_from_the_place_L_by_the_rules": 0.48
+      },
+      "-48": {
+       "tick": 45444,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5696,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.63,
+       "the_boss_from_the_place_L_by_the_rules": 0.36
+      },
+      "-45": {
+       "tick": 45447,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5678,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.75,
+       "the_boss_from_the_place_L_by_the_rules": 0.29
+      },
+      "-42": {
+       "tick": 45450,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5664,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.85,
+       "the_boss_from_the_place_L_by_the_rules": 0.25
+      },
+      "-39": {
+       "tick": 45453,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5678,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 0.95,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-36": {
+       "tick": 45456,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5697,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.15,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-33": {
+       "tick": 45459,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5668,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.35,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-30": {
+       "tick": 45462,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5680,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.54,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-27": {
+       "tick": 45465,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5683,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.73,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-24": {
+       "tick": 45468,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5677,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 1.92,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-21": {
+       "tick": 45471,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5701,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.11,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-18": {
+       "tick": 45474,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5685,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.29,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-15": {
+       "tick": 45477,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5685,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.46,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-12": {
+       "tick": 45480,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5676,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.63,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-9": {
+       "tick": 45483,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5691,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.79,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-6": {
+       "tick": 45486,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5699,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 2.95,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-3": {
+       "tick": 45489,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5699,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 3.09,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      },
+      "-1": {
+       "tick": 45491,
+       "px_that_differ_from_the_bare_still": 0,
+       "px_that_differ_elsewhere_in_the_window": 5695,
+       "parts_more_than_the_bare_picture": 3,
+       "the_knight_from_the_place_L_by_the_rules": 3.18,
+       "the_boss_from_the_place_L_by_the_rules": 0.24
+      }
+     },
+     "the_fall": {},
+     "stills_of_the_tell_with_px_seen": 2,
+     "stills_with_more_px_than_the_still_before": 0,
+     "the_most_px_seen_at": "-60",
+     "no_px_seen_from": "-54"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The falling block's shadow where the knight rides off the place, laid by the game, main c2535c66 with the scene's T50 branch - forty-second sheet, page 1 of 2 - 2642x3567.jpg",
+   "bytes": 2875692,
+   "quality": 92,
+   "size": [
+    2642,
+    3567
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The falling block's shadow where the knight rides off the place, laid by the game, main c2535c66 with the scene's T50 branch - forty-second sheet, page 2 of 2 - 2415x4128.jpg",
+   "bytes": 2737833,
+   "quality": 92,
+   "size": [
+    2415,
+    4128
+   ]
+  }
+ ],
+ "fault": "(1) DOES NOT MATCH THE PLAN, EMPTY OR UNFINISHED: the plan's line (game-plan/ENEMIES-bosses.md l.442, \"the block's shadow grows inside it as the fill closes\") IS NOT MET TO THE EYE EVEN WHERE THE KNIGHT RIDES OFF THE PLACE. The shadow is seen only at the tell's first quarter, while the knight still stands on it (a few px by his horse's hooves); from 42 ticks before the strike not one px of it is seen, through the rest of the tell and the whole fall, though the knight is off the mark from 21 ticks before the strike: the Gargoyle's stand-in comes to stand on the very place and covers it. The painter lays it at every tick (the tests hold that); what hides it is the Gargoyle drawn on the ground where he should hover (the thirty-seventh sheet's FAULT 1, waiting on his picture). (2) PARTS PASS THROUGH EACH OTHER, ONE THING READS AS ANOTHER: the block comes down onto the Gargoyle himself, who stands on the place while his own block lands on him (the fall's row). (3) ONE THING READS AS ANOTHER: where the shadow is seen it is a small dark smear under the horse's hooves on the mark's red fill; a fresh eye takes it for the horse's own shadow, not for a block's. (4) AT THE SECOND DROP the boss is already within a body's width of the place at the tell's first tick: the shadow is seen at two stills (a few px, then one px). (5) The knight is steered by the page's rider, not by a player: a player may leave earlier or another way; one ride, one level, two windows of four; the Gargoyle a stand-in; nothing was looked at in motion. ",
+ "seen": "The red mark opens under the knight and its fill closes toward the strike. For the tell's first quarter the knight stands on the place and a small dark shadow lies by his horse's hooves, a little wider at each still. He then rides down off the mark; as he goes the Gargoyle's stand-in (the dark round with the spiked rim) comes onto the place and stands on its middle to the landing. From there no shadow is seen: the place under the stand-in looks as the bare still's. The block comes down whole in nine ticks onto the stand-in. At the second drop the stand-in is on the place almost from the tell's first tick. "
+}

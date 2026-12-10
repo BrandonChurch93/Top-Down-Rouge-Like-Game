@@ -1,0 +1,93 @@
+{
+ "what": "Castellan Vane's pike row (game-plan/ENEMIES-lords.md, V3 Pike Wall: \"Paint a separate pike row rising, standing and sinking\"). The part is ONE CLUMP of five pikes; the laying code sets clumps side by side along the row (the lead, Dec 5, 2026, 7:16 AM MT: \"THE CLUMP AS THE PART, laid by code side by side: YES for a run that lies across the window\").",
+ "sheet": "original/t1_look.png",
+ "figures": [
+  "rise-1",
+  "rise-2",
+  "rise-3",
+  "stand-1"
+ ],
+ "canvas": {
+  "width": 187,
+  "height": 502,
+  "footX": 91,
+  "footY": 361
+ },
+ "groundY": 762,
+ "groundSay": "The ground line of the take, read by eye at 300 percent: where the five shafts go into the chips (the take's y 762; the collar of chips lies from about 728 to 808, so a little under half of it lies behind the line and the rest before it). It is the part's anchor: the row's spine. To undo: this number.",
+ "yardRow": 20,
+ "yardSay": "The four figures are held to ONE scale by the pitch of their five pikes, measured on the row this many px over the ground line; a figure whose pitch parts from the standing figure's is scaled by the share.",
+ "sets": {
+  "rise": [
+   "rise-1",
+   "rise-2",
+   "rise-3"
+  ],
+  "stand": [
+   "stand-1"
+  ],
+  "band": [
+   "band-1",
+   "band-2",
+   "band-3"
+  ]
+ },
+ "setsSay": "The sinking is the rise's three keys from last to first: not painted anew, so not a set of its own. `band` is no clip: its three keys are three pieces of one flat band, taken by turns along the row (clump n takes key n modulo three), laid under every body and never thinned.",
+ "ground": {
+  "rise-1": "the front half of the collar of broken paving lies before the ground line",
+  "rise-2": "the front half of the collar of broken paving lies before the ground line",
+  "rise-3": "the front half of the collar of broken paving lies before the ground line",
+  "stand-1": "the front half of the collar of broken paving lies before the ground line",
+  "band-1": "a flat piece of the ground: the front half of the band of broken paving lies before the ground line",
+  "band-2": "a flat piece of the ground: the front half of the band of broken paving lies before the ground line",
+  "band-3": "a flat piece of the ground: the front half of the band of broken paving lies before the ground line"
+ },
+ "barOff": {
+  "keys": [
+   "stand-1"
+  ],
+  "overPx": 6,
+  "capPx": 7,
+  "plainShare": 0.5,
+  "barRowsMin": 20,
+  "barRowsMax": 45,
+  "say": "The locking bar runs off both sides of the standing clump (the lead, Dec 5, 2026, 8:24 AM MT, the floors' builder's line: the bars of neighbour clumps meet end to end and the join shows unless a clump's bar runs off both sides). The script takes the bar's end cap off (capPx: the dark outline and its lit lip, read by eye at 400 percent) and lays the bar's own plain iron on outward, mirrored, to half the clump's pitch and overPx more on each side, so that two clumps laid a pitch apart lap by twice overPx. plainShare: the share of a pike's pitch that is plain iron between two rivets. To undo: take `barOff` out."
+ },
+ "height": {
+  "L": 1.17,
+  "say": "PICK, ruled YES by the lead (Dec 5, 2026, 8:29 AM MT: \"1.17 L, the mounted knight's helmet, a pick, marked, shown to Brandon\"): the standing clump from its ground line to its tallest tip is as high as the top of the mounted knight's helmet (not his plume) over his place, read by eye on the wide still with a ruler. The plan names no height for the row. It is the part's size (part.json, size.L). To undo: this number; the band's depth on the canvas follows it."
+ },
+ "band": {
+  "sheet": "original/t1_band.png",
+  "card": "V3. Pike Wall, Castellan Vane",
+  "keys": [
+   "band-1",
+   "band-2",
+   "band-3"
+  ],
+  "firstPx": 200,
+  "everyPx": 330,
+  "lap": [
+   4,
+   28
+  ],
+  "lapPx": 48,
+  "earthLum": 80,
+  "edgePx": 60,
+  "say": "The band of broken paving under the pikes (the lead, Dec 5, 2026, 8:29 AM MT: \"a flat band of broken paving as wide as the footprint (0.8 L) under the pikes ... it must not read as a danger mark (no red, no line of a mark), it comes with rise-1 and goes with the sinking, and the gap stays clean paving\"). The footprint is read from src/data/enemy-card-measures.json (the card's Strike, wide_L), never typed here. Three keys, a clump's step each, taken by turns along the row. firstPx, everyPx: the middle of the first stretch on the take and the step to the next (six stretches: three rear, three front). lap: how far over half a step, at the least and the most, a stretch is cut (take px): the cut is the cheapest way down the earth between those columns, at most `lean` columns aside a row. lipPx: the cut's edge is laid over this wide (take px) with the take's own darkest colour (darkPct: the percentile read as its outline), so that a stone the cut crosses reads as a broken stone with its outline and not as a sawn one. lapPx: how far the rear and the front strip lap under the chips (canvas px). earthLum: under this brightness a pixel is earth and costs the cut nothing; where no way of earth alone runs between the columns the cut crosses a stone (keys/index.json writes the dearest pixel each key's cuts crossed). edgePx: the band's ragged outer edge, not held to be whole. To undo the band: take `band`, `sets.band` and the three `ground` rows out.",
+  "lean": 3,
+  "lipPx": 3,
+  "darkPct": 3
+ },
+ "work": {
+  "width": 400,
+  "height": 1100,
+  "footX": 200,
+  "footY": 800
+ },
+ "workSay": "The working canvas, at the take's own size: the keys are cut, held to one scale and the bar run off on it; barOff's and the band's px are its px.",
+ "reference": {
+  "heightPx": 324,
+  "heightPxFrom": "Vane's own px a L (assets-src/body-la1-castellan-vane: keys.json reference.heightPx over his part's size.L, the Lord row's drawn length read from the plan's table) times the row's height (`height`), rounded: the prop is drawn as sharp as the lord who raises it and no sharper (at the take's own size the seven keys would have cost over four times the picture memory). cut-keys.py works it out again and stops if this number or `canvas` parts from it."
+ }
+}

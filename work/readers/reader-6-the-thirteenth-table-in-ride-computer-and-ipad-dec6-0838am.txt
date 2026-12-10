@@ -1,0 +1,125 @@
+THIRTEENTH TABLE, reader 6 (floor_reader_6). The in-ride boxes, computer (1920x1080) and iPad (2048x1536): main against the third helper's side. Sent 8:38 AM MT.
+
+FIRST LINE, WHICH STILLS. NEW COLUMN = e0731ec4c494f6fed73a36e42f16dd11907ec37a, walked by me this hour (53 computer stills, 52 iPad, 0 failed): by git its screen code differs from 46a3f3e0 (STATED from my git read: the merge of main, some 70 files under the screens), so I read it afresh and did not let the 46a3f3e0 stills stand. MEASURED all the same: in the shared in-ride stills every plate's pixels on e0731ec4 equal those of 46a3f3e0; only the field's dim damage numbers and post_revive's field differ. OLD COLUMN = main fe55e8f662cc799016622cd89effe24964f967b4, walked fresh by me this hour (53 / 52, 0 failed).
+
+HOW TO READ A ROW. T / B = clear rows over the capitals and under the baseline, to the lit flat face (4:09 and 6:41 rules, D1 for the last row). L / R = clear pixels left and right of the ink. "main -> helper". All figures MEASURED on my own stills in the window's own pixels unless marked STATED or UNKNOWN. Verdicts by the rule with D1 and D3: CLOSED / NEARER / MAIN'S PIXELS (plate pixel-equal to main) / FURTHER. I changed nothing, committed nothing, pushed nothing. The phones are not in this table.
+
+==== COMPUTER ====
+TOP STRIP
+C1  Level plate "Level 21": T7 B8 L11 R10 both sides. MAIN'S PIXELS, inside the mark.
+C2  Health figure "79 / 100": T7 B6 both; L60 R62 (STATED, my earlier read, same pixels). MAIN'S PIXELS, inside the mark.
+C3  Gold pill: T9 B7 L38 R39 both. MAIN'S PIXELS, inside the mark.
+C4  Kills pill: T9 B7 L26 R26 both. MAIN'S PIXELS, inside the mark.
+C5  No word in a box, not counted: the clock (stands on no plate), the Pause button (a picture only), the XP bar (no words; its right end x1778..1899 y12..37 and its fill end are drawn anew on the helper's side: Row P, known).
+WEAPON SLOTS
+C6  Twelve squares: four with a picture and rank pips, eight DARK EMPTY (real, kept). No word. Pixels equal to main. The pips' centring and the figure on the seal when level-ups wait: UNKNOWN, not measured.
+BOSS BAR AND NAME PLATE (face y127..159 by hand)
+C7  Boss name with a tail (Giant Battering Rammer): main T0 B9, tail 1 clear -> T0 B10, tail 2 clear. CLOSED by (ii). The capitals stand on the face's first row both sides: the plate is low for its letters (kit's). L/R only looked: evenly between the studs.
+C8  Boss name without a tail (Dread Hollow Sentinel): baseline y150 -> y149, the same line as C7. CLOSED by (iii). L/R only looked.
+C9  Tag "One health for both" (face y223..251): T4 B2 -> T3 B3; L16 R16. CLOSED.
+C10 Tags "Level clear", "Guarded", "Phase 2 of 3": T5 B1 -> T4 B2. NEARER; no fault on either side. The tag plate cannot hold a tail with 2 clear rows: kit's, KNOWN (D2).
+C11 Tag "Escaping": T0 B8, tail y250, 1 clear, both sides. MAIN'S PIXELS, FAULT STANDS: it rides 5 to 6 px above the other tags' line on the same plate. Kit's, KNOWN (D2).
+LESSON PLATE (teach_ride; face y785..859 between the gold lines, x617..1301)
+C12 Words "Hold to ride" with the four key caps as one group: T13 B23 (5 px HIGH); group x657..1255, L40 R46 (3 px LEFT). Both sides the same. MAIN'S PIXELS, FAULT STANDS both ways. New by my read: the helper's.
+C13 Key caps W A S D (cap face y809..836, 28 rows): letter D T3 B9, L9 R10; W L5 R5. Both sides the same. MAIN'S PIXELS, inside the mark: the rule's line for a cap that may say Space is baseline y828 or y829 (tail of 5 to 6 px STATED from the chips' like size), the letters stand on y827.
+EDGE MARKERS
+C14 Edge marker (hud_chest_arrow, right edge x1805..1890 y525..575): a dark plate with a gold rim, a dim square in it, no word, no figure. Pixels equal to main. Nothing to centre; kept as a DARK EMPTY box.
+GATE CLOCK
+C15 Gate clock (bar_runner_running): a gate picture and an orange bar, no word. Pixels equal to main.
+PAUSE
+C16 Tabs: T9 B15 -> T12 B12; L56 R55 on the middle row. CLOSED.
+C17 RESUME gold: T14 B25 -> T19 B20; L66 R67. CLOSED.
+C18 Iron buttons: T11 or 12, B22 -> T15 or 16, B18 (1 to 1.5 high); picture and word as one group L54 R55 (read on main; the word did not move sideways). CLOSED.
+     Not counted (made-up): the dashes on "Damage dealt" and "Hits taken". Not read: the rows inside Pause's panels.
+LEVEL UP
+C19 Counter "1 of 3" (face y183..222): T3 B12 -> T5 B10; L15 R14. NEARER, FAULT STANDS: 2.5 px high; by D3 it stands in the middle, T7 or 8 each way. The helper's.
+C20 Chips "Weapon" and the like (face y416..441): T2 B7, tail 1 clear -> T1 B8, tail 2 clear; the chip with no tail on the same line; L4 R5. CLOSED by (ii).
+C21 Pale pills (face y507..527): "Steel" T0 B5 -> T0 B6; "Holy" tail past the face -> tail on the face's last row, 0 clear. NEARER, FAULT STANDS. Plate too low: kit's, KNOWN (D2).
+C22 Card key cap "1": pixels equal to main; its face not read: UNKNOWN.
+C23 Reroll / Hold / Banish: T17 B25 -> T21 B21. CLOSED. L/R only looked: picture, word and number sit as one group in the middle.
+C24 Skip of two lines: pixels equal to main, T1 (the upper line touches the rim). MAIN'S PIXELS, FAULT STANDS, known row.
+CHEST SCREENS
+C25 Names on the summary (face y478..521 by D1): main baseline y509, tail y519, 2 clear -> baseline y510, tail y520, 1 clear. FURTHER by 1 px (F3, ruled back up 1 px). The helper's.
+C26 Names on chest_overflow: pixels equal to main; T2 B11 with the tail on the face's last row by a face I did not read by hand today: UNKNOWN, not counted. One line of words under them (x761..1157 y667..695) changed and is not read.
+C27 COLLECT gold: T13 B26 -> T19 B20; L86 R87. The gold button of summary_one the same, L26 R27. CLOSED.
+C28 Skip iron on chest_lands: T15 B24 -> T19 B20; arrows and word as one group L26 R25. CLOSED.
+C29 War chest "+550": T4 B20 -> T10 B14 (2.0 high, on the mark's edge). CLOSED.
+C30 Name plate of chest_peak_one "Greatsword" (face y539..577, 39 rows; capitals 29 rows): T0 B10 -> T0 B9; L/R not read past the studs. The word moved 1 px down and still stands on the face's first row; a tail of this size cannot clear the foot. NOT CLOSED: the plate is too low for its letters, kit's, new by my read.
+C31 Small name plates of chest_peak_five: T4 B9 -> T5 B8, L62 R61, by a face (y547..576) STATED and not read by hand: not counted.
+     Not counted (made-up): chest_burst's purple box, chest_open's field.
+REVIVE PROMPT
+C32 RISE AGAIN gold: T13 B25 -> T19 B19; L36 R36. CLOSED.
+C33 FALL iron: T13 B24 -> T17 B20; L26 R26 (read on main; the word did not move sideways). CLOSED.
+DEFEAT AND VICTORY
+C34 Defeat head plate "GOLD": T5 or 6, B13 -> T10 B10 (weapon_revealed T10 B8); L91 R102 -> L96 R97 (plate ends off a 2x zoom, within 1 px); on defeat_boss_ring L90 R136 (23 px left) -> L113 R113. CLOSED both ways.
+C35 Victory head plate "GOLD": T5 B15 -> T10 B10 (face rows by main's read of the same plate); L90 R259 (84.5 px left) -> L174 R175. CLOSED both ways.
+C36 Strip "Damage by weapon" (face y376..408): tail 1 clear -> tail 2 clear. CLOSED by (ii).
+C37 Total gold "+461": T7 B20 -> T13 B14. CLOSED.
+C38 RETRY gold: T16 B30 -> T22 B24; L79 R79. CLOSED.
+C39 UPGRADES and MAIN MENU iron: T11 B21 -> T15 B17; L53 R55 and L61 R63 (read on main; the words did not move sideways). CLOSED. (MAIN MENU reads T14 B19 by the automatic face, two rows longer at the foot; same plate, same line.)
+C40 Gold button of defeat_boss_ring: T13 B26 -> T19 B20; L111 R111. CLOSED.
+C41 Gold button of Victory: T13 B26 -> T19 B20; L26 R26. CLOSED.
+     Not counted (made-up): the purple "Defeat background / Defeat art" box; the dim 164 / 96 beside a seal.
+
+COMPUTER, THE COUNT: 34 boxes read to a verdict (C1-4, C7-13, C16-21, C23-25, C27-30, C32-41).
+  CLOSED 21 | NEARER 3 (C10 no fault either side; C19 and C21 fault stands) | MAIN'S PIXELS 8 (5 inside the mark: C1-4, C13; 3 with the fault standing: C11, C12, C24) | FURTHER 1 (C25) | plate too low, not closed 1 (C30).
+  Of the 28 that were faults on main, 21 are CLOSED; 7 stand: C19, C25, C12 (the helper's); C11, C21, C30 (kit's); C24 (known row).
+
+==== iPAD ====
+The whole stills of the top strip (hud_wave), the edge marker (hud_chest_arrow), the gate clock (bar_runner_running), the lesson (teach_ride) and the boss names (bar_giant, bar_dread) are pixel-equal to main on the iPad.
+TOP STRIP
+P1  Level plate: T10 B12 L16 R14. MAIN'S PIXELS, inside the mark.
+P2  Health figure: T9 B10; L/R not read again. MAIN'S PIXELS, inside the mark.
+P3  Gold pill: T12 B12 L53 R51. MAIN'S PIXELS, inside the mark.
+P4  Kills pill: T12 B12 L34 R35. MAIN'S PIXELS, inside the mark.
+P5, P6  As C5 and C6: no word; the slots and their dark empty squares pixel-equal to main.
+BOSS BAR AND NAME PLATE (face y210..254 by hand)
+P7  Boss name with a tail: T0 B13, tail y252, 2 clear, both sides. MAIN'S PIXELS, on the rule's line (ii).
+P8  Boss name without a tail: the same line (baseline y241). MAIN'S PIXELS, inside the mark.
+P9  Tag "One health for both" (face y341..390): T6 B7 -> T7 B6; L25 R25. Moved 1 px; no fault on either side.
+P10 Tag "Level clear": T9 B5 both sides (2.0 low, on the mark's edge); L27 R26. MAIN'S PIXELS, inside the mark. Its baseline (y385) is 1 px under P9's (y384) on the helper's side: two like plates not level by 1 px, under the mark.
+P11 Tag "Escaping": capitals y340, 1 row over the face's top; baseline y375, tail y386, 4 clear; 9 px above the other tags' line. Both sides. MAIN'S PIXELS, FAULT STANDS. Kit's, KNOWN (D2).
+LESSON PLATE (face y1143..1222, x698..1350)
+P12 Words and key caps as one group: T13 B25 (6 px HIGH); group x736..1302, L38 R48 (5 px LEFT). Both sides. MAIN'S PIXELS, FAULT STANDS both ways. The helper's.
+P13 Key caps, P14 edge marker, P15 gate clock: whole stills pixel-equal to main; the caps' faces not read on the iPad: UNKNOWN.
+PAUSE
+P16 Tabs: T20 B31 -> T26 B25; L93 R91 on the middle row. CLOSED.
+P17 RESUME gold: T25 B43 -> T33 B35; L74 R75. CLOSED.
+P18 Iron buttons: T23 B33 -> T27 B29. CLOSED. L/R not read.
+LEVEL UP
+P19 Counter "1 of 3" (face y297..350): T5 B17 -> T9 B13; L21 R20. CLOSED on the mark's edge: it is 2.0 px high where D3 puts it in the middle (T11 B11).
+P20 Chips (face y610..643): T2 B10, tail y641, 2 clear, both sides. MAIN'S PIXELS, on the rule's line. L/R not read cleanly: UNKNOWN.
+P21 Pale pills (37 rows; "Holy" face y777..813): T3 B12, tail 4 clear -> T5 B10, tail 2 clear; "Steel" on the same line, L12 R12. CLOSED by (ii).
+P22 Card key cap, P24 Skip of two lines: not read on the iPad.
+P23 Reroll / Hold / Banish: T30 or 31, B39 -> T34 or 35, B35. CLOSED. L/R only looked, as C23.
+CHEST SCREENS
+P25 Names on the summary (face's last row y733 by D1): main T2 B16, tail y730, 3 clear -> T5 B13, tail y733, 0 clear. FURTHER (F1, ruled back up 2 px). The helper's.
+P26 Names on chest_overflow moved the same way (their boxes changed); not read singly.
+P27 COLLECT gold: T25 B43 -> T33 B35; L131 R131. Gold button of summary_one: T31 B45 -> T37 B39; L54 R56. CLOSED.
+P28 Skip iron on chest_lands: T27 B37 -> T31 B33. CLOSED. L/R UNKNOWN (the plate's left end not found).
+P29 War chest "+550": T14 B33 -> T21 B26. NEARER, FAULT STANDS by half a pixel: 2.5 high, by the automatic face (y1338..1440), not a hand face. The helper's.
+P30 Name plate of chest_peak_one (face y780..835, 56 rows; capitals 42): T2 B12 -> T1 B13; L/R not read. The word moved 1 px UP. NOT CLOSED: plate too low for its letters, kit's, new by my read.
+REVIVE PROMPT
+P32 RISE AGAIN gold: T26 B42 -> T33 B35; L89 R89. CLOSED.
+P33 FALL iron: T24 B32 -> T27 B29; L240 R239. CLOSED.
+DEFEAT AND VICTORY
+P34 Defeat head plate: T9 or 10, B21 or 22 -> T16 B12 (2.0 low, on the mark's edge; the foot's last row reads y614 on the helper's side and y617 on main by the automatic face, so B is 12 to 15); L77 R81 -> L78 R80; boss_ring L83 R83 -> L84 R82. CLOSED.
+P35 Victory head plate: T9 B22 -> T16 B15; L77 R121 (22 px left) -> L98 R100; weapon_revealed L83 R123 -> L104 R102. CLOSED both ways.
+P36 Strip "Damage by weapon" (face y548..603): T5 B16, tail 3 clear -> T6 B15, tail 2 clear. CLOSED by (ii).
+P37 Total gold "+461": T18 B33 -> T25 B26. CLOSED.
+P38 RETRY gold: T25 B43 -> T33 B35; L63 R63. CLOSED.
+P39 UPGRADES and MAIN MENU iron: T23 B34 -> T27 B30; T22 B34 -> T26 B30 (2.0 high, on the mark's edge); L109 R111 and L74 R77. CLOSED.
+P40 Gold button of defeat_boss_ring: T25 B43 -> T33 B35; L113 R113. CLOSED.
+P41 Gold button of Victory: T31 B45 -> T37 B39; L52 R53. CLOSED.
+
+iPAD, THE COUNT: 32 boxes read to a verdict (P1-4, P7-12, P16-21, P23, P25, P27-30, P32-41).
+  CLOSED 18 | NEARER 1 (P29, fault stands) | MAIN'S PIXELS 10 (8 inside the mark: P1-4, P7, P8, P10, P20; 2 with the fault standing: P11, P12) | FURTHER 1 (P25) | moved, no fault either side 1 (P9) | plate too low, not closed 1 (P30).
+  Of the 23 that were faults on main, 18 are CLOSED; 5 stand: P25, P29, P12 (the helper's); P11, P30 (kit's).
+
+WHAT STANDS OPEN, BY HAND
+  Third helper: C19 counter 2.5 high (D3); C25 / P25 chest names FURTHER (F3 up 1 px, F1 up 2 px, as ruled); C12 / P12 lesson words 5 and 6 px high, 3 and 5 px left (main's pixels, untouched); P29 "+550" 2.5 high.
+  Kit builder: C11 / P11 "Escaping" above the tags' line; C21 pale pill; C30 / P30 chest_peak_one's name plate too low (new); C10's tag plate (KNOWN).
+  Known row: C24 Skip of two lines.
+
+WHAT I DID NOT READ (UNKNOWN): the seal's waiting figure and the rank pips; the card key cap's face; the rows inside Pause's panels; the changed line of words on chest_overflow; L/R of the buttons that carry a picture or a number beside the word where marked; the iPad's key caps and its Skip of two lines; post_revive (field only). Faces marked "automatic" are my tool's run of the face, not a hand read; C26 and C31 rest on faces I did not read by hand and are left out of the counts.
+Disk: 3.1 GB free (MEASURED). Clone: detached at e0731ec4, 0 changes, no gc, no repack.

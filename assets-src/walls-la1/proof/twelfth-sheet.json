@@ -1,0 +1,695 @@
+{
+  "made": "python3 assets-src/walls-la1/proof11.py",
+  "tree": "ed3d25fb9628b5e250964b8701337ae4298d40a0",
+  "tree_words": "agent/world-floors ed3d25fb9628b5e250964b8701337ae4298d40a0, which holds the trial's head 0592589f; the pack made again from it by pipeline/art/pack.mjs",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "seed": 20261202,
+  "level": "LA1.5",
+  "stills_made": {
+    "upper": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,ipad,phoneUpright,phoneSideways --along 24 --in 2 --interface off --out out/work/floors/game-upper",
+    "lower": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,ipad,phoneUpright,phoneSideways --along 12 --in 2 --lower --interface off --out out/work/floors/game-lower"
+  },
+  "ride": "this script's own rider; no committed replay",
+  "take": {
+    "file": "original/rail_run_t1.png",
+    "sha256": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b",
+    "model": "gpt_image_2_6_sunburst"
+  },
+  "rule": {
+    "river": "green and blue over red by 8, no channel as light as 100",
+    "stone": "channels no farther apart than 45, the lightest over 60",
+    "of": 255
+  },
+  "upper": {
+    "wide": {
+      "window_px": [
+        1920,
+        1080
+      ],
+      "px_per_L": 80.0,
+      "tick": 383,
+      "clockS": 6.383,
+      "rider": {
+        "x": 23.75279857657156,
+        "y": -8.907299466214278
+      },
+      "view": {
+        "x": 24.038891673989216,
+        "y": -8.344,
+        "w": 24,
+        "h": 13.5,
+        "zoom": 1,
+        "hudTop": 2.594
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 327.52,
+      "line_drawn_px": 328,
+      "coping_row_px": 264,
+      "post_row_px": 248,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 120,
+        "stone_L": 0.8,
+        "stone_at_a_post_L": 1.0,
+        "river_L": 0.7,
+        "stone_share": 0.533,
+        "river_share": 0.467
+      },
+      "shown_past_the_line_L": 4.094,
+      "drop": {
+        "river_light_within_L": 0.2,
+        "near": 28.49,
+        "far_L": [
+          0.8,
+          1.0
+        ],
+        "far": 42.39
+      },
+      "cutwater": {
+        "top_row_px": 239,
+        "over_the_coping_L": 0.312,
+        "rail_L": 0.8,
+        "light": 29.54,
+        "rail_face_light": 108.29
+      },
+      "gate": {
+        "rules_id": 18,
+        "rules_x_L": 24,
+        "rules_px": 956.89,
+        "iron_cols_px": [
+          877,
+          1036
+        ],
+        "iron_middle_px": 956.5,
+        "apart_px": 0.39,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.955,
+        "rail_face": 18.861
+      },
+      "sha256": {
+        "interface": "348787208cd132fef9ee8bacca79c4c5b63e7bf9b75ca8acad0bf19d8d2bad2b"
+      },
+      "strip": {
+        "hudTop_L": 2.594,
+        "hudTop_px": 207.5,
+        "interface_px_over_the_coping": 161920,
+        "of_them_over_the_river": 160105,
+        "river_light_under_it": 41.84,
+        "river_light_spread_under_it": 4.33,
+        "interface_light_there": {
+          "mean": 56.77,
+          "p10": 19.0,
+          "p90": 164.0
+        },
+        "apart_15_or_more_share": 0.662,
+        "interface_px_on_the_rail_rows": 6444,
+        "lowest_interface_row_px": 278
+      }
+    },
+    "phoneSideways": {
+      "window_px": [
+        2556,
+        1179
+      ],
+      "px_per_L": 96.442,
+      "tick": 383,
+      "clockS": 6.383,
+      "rider": {
+        "x": 23.75779233218526,
+        "y": -8.909172124569416
+      },
+      "view": {
+        "x": 24.04387822423825,
+        "y": -9.3275,
+        "w": 26.503,
+        "h": 12.225,
+        "zoom": 1,
+        "hudTop": 2.94
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 428.2,
+      "line_drawn_px": 428,
+      "coping_row_px": 352,
+      "post_row_px": 333,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 145,
+        "stone_L": 0.788,
+        "stone_at_a_post_L": 0.985,
+        "river_L": 0.715,
+        "stone_share": 0.524,
+        "river_share": 0.476
+      },
+      "shown_past_the_line_L": 4.44,
+      "drop": {
+        "river_light_within_L": 0.2,
+        "near": 28.16,
+        "far_L": [
+          0.8,
+          1.0
+        ],
+        "far": 42.35
+      },
+      "cutwater": {
+        "top_row_px": 322,
+        "over_the_coping_L": 0.311,
+        "rail_L": 0.788,
+        "light": 31.16,
+        "rail_face_light": 108.55
+      },
+      "gate": {
+        "rules_id": 18,
+        "rules_x_L": 24,
+        "rules_px": 1273.77,
+        "iron_cols_px": [
+          1178,
+          1369
+        ],
+        "iron_middle_px": 1273.5,
+        "apart_px": 0.27,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.818,
+        "rail_face": 16.054
+      },
+      "sha256": {
+        "interface": "a3b7468600c7e4ff930fa8035ff59094585da2333cae5d2dd0ee0b791a0bae90"
+      },
+      "strip": {
+        "hudTop_L": 2.94,
+        "hudTop_px": 283.5,
+        "interface_px_over_the_coping": 238330,
+        "of_them_over_the_river": 235574,
+        "river_light_under_it": 42.0,
+        "river_light_spread_under_it": 4.36,
+        "interface_light_there": {
+          "mean": 59.16,
+          "p10": 19.33,
+          "p90": 158.33
+        },
+        "apart_15_or_more_share": 0.659,
+        "interface_px_on_the_rail_rows": 2484,
+        "lowest_interface_row_px": 356
+      }
+    },
+    "ipad": {
+      "window_px": [
+        2048,
+        1536
+      ],
+      "px_per_L": 98.533,
+      "tick": 383,
+      "clockS": 6.383,
+      "rider": {
+        "x": 23.747804820957857,
+        "y": -8.90542680785914
+      },
+      "view": {
+        "x": 24.033901526465087,
+        "y": -7.913,
+        "w": 20.785,
+        "h": 15.588,
+        "zoom": 1,
+        "hudTop": 3.207
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 463.79,
+      "line_drawn_px": 464,
+      "coping_row_px": 386,
+      "post_row_px": 366,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 148,
+        "stone_L": 0.792,
+        "stone_at_a_post_L": 0.995,
+        "river_L": 0.71,
+        "stone_share": 0.527,
+        "river_share": 0.473
+      },
+      "shown_past_the_line_L": 4.707,
+      "drop": {
+        "river_light_within_L": 0.2,
+        "near": 28.13,
+        "far_L": [
+          0.8,
+          1.0
+        ],
+        "far": 42.46
+      },
+      "cutwater": {
+        "top_row_px": 355,
+        "over_the_coping_L": 0.315,
+        "rail_L": 0.792,
+        "light": 30.98,
+        "rail_face_light": 107.43
+      },
+      "gate": {
+        "rules_id": 18,
+        "rules_x_L": 24,
+        "rules_px": 1020.66,
+        "iron_cols_px": [
+          924,
+          1118
+        ],
+        "iron_middle_px": 1021.0,
+        "apart_px": 0.34,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.844,
+        "rail_face": 16.172
+      },
+      "sha256": {
+        "interface": "b3145be91b54d8a9ec1dac9c50bae89729fc967e9f93c32af37f269a42ab9ec0"
+      },
+      "strip": {
+        "hudTop_L": 3.207,
+        "hudTop_px": 316.0,
+        "interface_px_over_the_coping": 259367,
+        "of_them_over_the_river": 254970,
+        "river_light_under_it": 42.06,
+        "river_light_spread_under_it": 4.23,
+        "interface_light_there": {
+          "mean": 59.07,
+          "p10": 19.33,
+          "p90": 169.67
+        },
+        "apart_15_or_more_share": 0.671,
+        "interface_px_on_the_rail_rows": 5241,
+        "lowest_interface_row_px": 395
+      }
+    },
+    "phoneUpright": {
+      "window_px": [
+        1179,
+        2556
+      ],
+      "px_per_L": 96.442,
+      "tick": 383,
+      "clockS": 6.383,
+      "rider": {
+        "x": 23.762786087798965,
+        "y": -8.911044782924554
+      },
+      "view": {
+        "x": 24.047484083471502,
+        "y": -5.2055,
+        "w": 12.225,
+        "h": 26.503,
+        "zoom": 1,
+        "hudTop": 5.957
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 719.17,
+      "line_drawn_px": 718,
+      "coping_row_px": 639,
+      "post_row_px": 619,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 145,
+        "stone_L": 0.819,
+        "stone_at_a_post_L": 1.027,
+        "river_L": 0.684,
+        "stone_share": 0.545,
+        "river_share": 0.455
+      },
+      "shown_past_the_line_L": 7.457,
+      "drop": {
+        "river_light_within_L": 0.2,
+        "near": 28.61,
+        "far_L": [
+          0.8,
+          1.0
+        ],
+        "far": 42.44
+      },
+      "cutwater": {
+        "top_row_px": 609,
+        "over_the_coping_L": 0.311,
+        "rail_L": 0.819,
+        "light": 29.98,
+        "rail_face_light": 101.51
+      },
+      "gate": {
+        "rules_id": 18,
+        "rules_x_L": 24,
+        "rules_px": 584.92,
+        "iron_cols_px": [
+          489,
+          681
+        ],
+        "iron_middle_px": 585.0,
+        "apart_px": 0.08,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.81,
+        "rail_face": 14.949
+      },
+      "sha256": {
+        "interface": "86138e4302137e7c15a2850c9352a013d328b952226bc6f7d8b2a3db0892efac"
+      },
+      "strip": {
+        "hudTop_L": 5.957,
+        "hudTop_px": 574.5,
+        "interface_px_over_the_coping": 172651,
+        "of_them_over_the_river": 172651,
+        "river_light_under_it": 42.62,
+        "river_light_spread_under_it": 3.37,
+        "interface_light_there": {
+          "mean": 60.32,
+          "p10": 19.0,
+          "p90": 168.0
+        },
+        "apart_15_or_more_share": 0.742,
+        "interface_px_on_the_rail_rows": 0,
+        "lowest_interface_row_px": 503
+      }
+    }
+  },
+  "lower": {
+    "wide": {
+      "window_px": [
+        1920,
+        1080
+      ],
+      "px_per_L": 80.0,
+      "tick": 223,
+      "clockS": 3.717,
+      "rider": {
+        "x": 11.786666666666648,
+        "y": 8.839999999999987
+      },
+      "view": {
+        "x": 12.031107800759813,
+        "y": 5.75,
+        "w": 24,
+        "h": 13.5,
+        "zoom": 1,
+        "hudTop": 2.594
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 960.0,
+      "line_drawn_px": 960,
+      "coping_row_px": 1040,
+      "post_row_px": 1040,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 120,
+        "stone_L": 1.0,
+        "stone_at_a_post_L": 1.0,
+        "river_L": 0.5,
+        "stone_share": 0.667,
+        "river_share": 0.333
+      },
+      "shown_past_the_line_L": 1.5,
+      "drop": null,
+      "cutwater": null,
+      "gate": {
+        "rules_id": 14,
+        "rules_x_L": 12,
+        "rules_px": 957.51,
+        "iron_cols_px": [
+          878,
+          1036
+        ],
+        "iron_middle_px": 957.0,
+        "apart_px": 0.51,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.893,
+        "rail_face": 12.378
+      },
+      "sha256": {
+        "interface": "0f8981e046ac71bc9b7838c04fd484fca4bbf26d9e73deb548034766edc7f978"
+      }
+    },
+    "phoneSideways": {
+      "window_px": [
+        2556,
+        1179
+      ],
+      "px_per_L": 96.442,
+      "tick": 223,
+      "clockS": 3.717,
+      "rider": {
+        "x": 11.778133333333315,
+        "y": 8.833599999999988
+      },
+      "view": {
+        "x": 12.020684555947055,
+        "y": 6.3875,
+        "w": 26.503,
+        "h": 12.225,
+        "zoom": 1,
+        "hudTop": 2.94
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 1034.34,
+      "line_drawn_px": 1034,
+      "coping_row_px": 1134,
+      "post_row_px": 1134,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 145,
+        "stone_L": 1.037,
+        "stone_at_a_post_L": 1.037,
+        "river_L": 0.467,
+        "stone_share": 0.69,
+        "river_share": 0.31
+      },
+      "shown_past_the_line_L": 1.5,
+      "drop": null,
+      "cutwater": null,
+      "gate": {
+        "rules_id": 14,
+        "rules_x_L": 12,
+        "rules_px": 1276.01,
+        "iron_cols_px": [
+          1178,
+          1369
+        ],
+        "iron_middle_px": 1273.5,
+        "apart_px": 2.51,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.795,
+        "rail_face": 10.651
+      },
+      "sha256": {
+        "interface": "2caeedb91e77d4564ed13ed102c4d1eb48bd5be89b7aec6ff381bc557557b024"
+      }
+    },
+    "ipad": {
+      "window_px": [
+        2048,
+        1536
+      ],
+      "px_per_L": 98.533,
+      "tick": 223,
+      "clockS": 3.717,
+      "rider": {
+        "x": 11.765333333333317,
+        "y": 8.82399999999999
+      },
+      "view": {
+        "x": 12.003214460834908,
+        "y": 4.706,
+        "w": 20.785,
+        "h": 15.588,
+        "zoom": 1,
+        "hudTop": 3.207
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 1388.13,
+      "line_drawn_px": 1388,
+      "coping_row_px": 1486,
+      "post_row_px": 1486,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 148,
+        "stone_L": 0.995,
+        "stone_at_a_post_L": 0.995,
+        "river_L": 0.507,
+        "stone_share": 0.662,
+        "river_share": 0.338
+      },
+      "shown_past_the_line_L": 1.501,
+      "drop": null,
+      "cutwater": null,
+      "gate": {
+        "rules_id": 14,
+        "rules_x_L": 12,
+        "rules_px": 1023.68,
+        "iron_cols_px": [
+          927,
+          1121
+        ],
+        "iron_middle_px": 1024.0,
+        "apart_px": 0.32,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.757,
+        "rail_face": 10.613
+      },
+      "sha256": {
+        "interface": "81c94578c337e5dfb0e94f9a94550e67fed269de8a55bba76a943c5f6b5552a6"
+      }
+    },
+    "phoneUpright": {
+      "window_px": [
+        1179,
+        2556
+      ],
+      "px_per_L": 96.442,
+      "tick": 223,
+      "clockS": 3.717,
+      "rider": {
+        "x": 11.786666666666648,
+        "y": 8.839999999999987
+      },
+      "view": {
+        "x": 12.031107800759813,
+        "y": -0.7515000000000001,
+        "w": 12.225,
+        "h": 26.503,
+        "zoom": 1,
+        "hudTop": 5.957
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "line_by_the_state_px": 2411.33,
+      "line_drawn_px": 2411,
+      "coping_row_px": 2507,
+      "post_row_px": 2507,
+      "band": {
+        "setting": "camera_wall_overscan_L",
+        "L": 1.5,
+        "px": 145,
+        "stone_L": 0.995,
+        "stone_at_a_post_L": 0.995,
+        "river_L": 0.508,
+        "stone_share": 0.662,
+        "river_share": 0.338
+      },
+      "shown_past_the_line_L": 1.5,
+      "drop": null,
+      "cutwater": null,
+      "gate": {
+        "rules_id": 14,
+        "rules_x_L": 12,
+        "rules_px": 586.5,
+        "iron_cols_px": [
+          490,
+          681
+        ],
+        "iron_middle_px": 585.5,
+        "apart_px": 1.0,
+        "gates_of_the_rules_in_view_on_this_side": 1,
+        "iron_elsewhere_cols": 0
+      },
+      "step": {
+        "river": 0.751,
+        "rail_face": 10.72
+      },
+      "sha256": {
+        "interface": "e703cb951e8bbe4c12aa0b4cbc7289192a49b97e3c69ffe045ac24562311ba9b"
+      }
+    }
+  },
+  "whole_stills": [
+    {
+      "file": "Dusk Knight - the Bridge's upper rail in the game, the interface on, wide window - 1920x1080.jpg",
+      "bytes": 725514
+    },
+    {
+      "file": "Dusk Knight - the Bridge's upper rail in the game, the interface on, sideways phone - 2556x1179.jpg",
+      "bytes": 927533
+    },
+    {
+      "file": "Dusk Knight - the Bridge's upper rail in the game, the interface on, iPad - 2048x1536.jpg",
+      "bytes": 967463
+    },
+    {
+      "file": "Dusk Knight - the Bridge's upper rail in the game, the interface on, upright phone - 1179x2556.jpg",
+      "bytes": 926324
+    },
+    {
+      "file": "Dusk Knight - the Bridge's lower rail in the game, the interface on, wide window - 1920x1080.jpg",
+      "bytes": 774600
+    },
+    {
+      "file": "Dusk Knight - the Bridge's lower rail in the game, the interface on, upright phone - 1179x2556.jpg",
+      "bytes": 988376
+    }
+  ],
+  "sheet": {
+    "file": "Dusk Knight - map wall twelfth sheet, the Bridge's rail in the game - 2126x4756.jpg",
+    "bytes": 2765916,
+    "quality": 92,
+    "size": [
+      2126,
+      4756
+    ]
+  }
+}

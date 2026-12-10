@@ -1,0 +1,14 @@
+{
+  "about": "The things M15's search for a key or a password found in a tracked file that were read and are named no secret (tools/lib/gate-keys.mjs, keysReadOf; tools/GATE-2.md, M15). A row takes one thing out of M15's count: the file, the name git gives its blob, the line, the kind as the search names it, who read it, when (Mountain Time) and why. The lead's four rules of Dec 6, 2026, 3:20 AM MT: (a) a row is only for a thing that is plainly no credential by its own words, a placeholder or an example of a public page; a thing with the shape of a live credential is NEVER listed, it is said to the lead at once and goes to the owner of the repository; (b) the reader of a row is the lead, and a row read by anyone else is not whole and M15 is FAIL; (c) M15's line prints every row used, in full, every time; (d) the lead says every row once to the owner of the repository. An agent writes a row only from the lead's own mail, with the lead's hour and reason. A row holds for that blob alone: when the file changes, the thing is found again and the row is said to name nothing. Taking a row out makes M15 red by the thing again.",
+  "read": [
+    {
+      "path": "research/round7/reports/store_plan_checker/pages10/7db6c2271e0a.txt",
+      "blob": "f42e399f1603e67fad86b075cf39781aa2fb2443",
+      "line": 1635,
+      "what": "a password, secret, token or key set to a value",
+      "by": "the lead",
+      "at": "Dec 6, 2026, 3:18 AM MT",
+      "why": "l.1629 to 1638, the sample code of a saved public page (a purchases plug-in's own guide): the value is the words your-app-shared-secret, beside the comment that names where a real one would come from. A placeholder: no key and no password"
+    }
+  ]
+}

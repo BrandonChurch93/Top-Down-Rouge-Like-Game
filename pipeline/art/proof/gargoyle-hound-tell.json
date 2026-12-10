@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound\" --replay judged/la1-1-none-seed-20261202-wide.json --teller regular --forms regular,event,helper",
-  "tree": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
-  "head": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -12,14 +12,14 @@
   "now": 4023.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 535,
+    "actsOfTheForm": 564,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
-    "steps": 44946,
+    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+    "steps": 45436,
     "checkpoints": {
       "passed": 12,
       "equal": 12,
-      "of": 112
+      "of": 117
     }
   },
   "door": {
@@ -98,9 +98,23 @@
       "body-la1-gargoyle-hound/edge-move-2"
     ]
   },
+  "walkersMeasured": [
+    {
+      "id": 152,
+      "px": 1844
+    },
+    {
+      "id": 155,
+      "px": 1758
+    },
+    {
+      "id": 150,
+      "px": 1760
+    }
+  ],
   "file": "pipeline/art/proof/Dusk Knight - Gargoyle Hound in a tell beside one walking through the door, seed 20261202 tick 4023 - 1920x1080.png",
-  "bytes": 5229589,
-  "sha256": "a18c780b58d86a6b110cec1dd1a8c0ef91adc5e7a0add9c80353c5a8f951bea5",
+  "bytes": 5229773,
+  "sha256": "5c26fbe2be5f54decc0b8e6ca72d047f400504741bd4a263850bc071c0514851",
   "outside": 0,
   "errors": [],
   "drawn": {

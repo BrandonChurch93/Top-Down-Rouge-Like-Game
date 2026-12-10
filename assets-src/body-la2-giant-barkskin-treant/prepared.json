@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 17 takes made, 37 keys cut of 37 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la2_giant_barkskin_treant",
  "name": "Giant Barkskin Treant",
  "land": 2,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-barkskin-treant-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "82204517f880d1c995e2764b00e984c7077565231f9e15a1585025952dd33b70",
+  "box": [
+   8,
+   16,
+   1254,
+   1183
+  ],
+  "w": 1294,
+  "h": 1215,
+  "bytes": 2238843,
+  "sha256": "40b37c79a094f90f29a7ed9400a1e7dce783952b99387ae7a548c302877b1f6a",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 24,
+   "top": 0,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Slow",
   "rest": "Slow",
@@ -162,7 +184,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the shuffle, the card's gait",
@@ -190,7 +212,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -217,7 +239,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -248,7 +270,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -275,7 +297,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -303,7 +325,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Shield Shove",
@@ -329,7 +351,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Shield Shove",
@@ -366,7 +388,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Shield Shove",
@@ -393,7 +415,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Bulwark Slam",
@@ -418,7 +440,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the release of Bulwark Slam",
@@ -445,7 +467,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Bulwark Slam, open from the back",
@@ -472,7 +494,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -489,6 +511,109 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_slamstrike",
+   "piece": "slam-strike",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: in figures 2 and 3 the slab is ONE flat plank, seen as in image 1, and never two planks side by side and never a thick block. In figure 2 and in figure 3 alike the slab stands planted upright on the ground line in front of both feet with its lower edge in the ground, and both hands rest on its top edge. Figure 3 is NOT the pose of image 1: the slab is still planted in front of it exactly as in figure 2, the hands still on its top edge; only the body has sprung up a little behind it and the orange shoulder caps have bobbed upward."
+  },
+  {
+   "file": "t3_slamstrike",
+   "piece": "slam-strike",
+   "take": 3,
+   "adds": "Mind this above all, since the last two tries got it wrong: there is exactly ONE slab in each figure, and it is one flat plank as in image 1, never a thick block and never two planks. In figure 2 and in figure 3 that one slab stands planted upright on the ground line in front of both feet, and both hands rest on its top edge; its leading arm reaches down to the planted slab and carries nothing else, and nothing stands behind its shoulder or beside its body: no second slab anywhere. Figure 3 is figure 2 drawn a second time, the same planted slab, the same hands on its top edge, with two small differences only: the body has sprung up a little behind the slab and the orange shoulder caps have bobbed upward and tilted. Figure 3 is NOT the pose of image 1."
+  },
+  {
+   "file": "t4_slamstrike",
+   "piece": "slam-strike",
+   "take": 4,
+   "adds": "Mind this above all, since the last tries got it wrong. Figures 2 and 3 are the same pose drawn twice: the body crouched behind its slab, which stands upright in the ground in front of its feet, with both hands gripping the slab's top edge. In figures 2 and 3 the slab is in the ground and in its hands; it is not on its arm. In figure 3 the outline around the body is plain: above the planted slab only the head, the two shoulders with their orange caps and the two arms are seen, and to the right of its shoulders there is only empty background. The only differences between figure 2 and figure 3: in figure 3 the body stands a little higher behind the slab, the head is lifted and the orange shoulder caps are tilted upward."
+  },
+  {
+   "file": "t5_slamstrike",
+   "piece": "slam-strike",
+   "take": 5,
+   "adds": "Mind this above all, since the last tries got it wrong by drawing a second slab behind figure 3. Figure 3 is changed from what is written above: it is a LOWER pose than figure 2, not a higher one. In figure 3 the body is pressed down hard behind the planted slab, lower than in figure 2, the knees bent deep, the elbows flared out wide to both sides, the head ducked so that only its eyes and the top of its head show over the slab's top edge, both hands gripping that top edge, the orange shoulder caps bobbed upward and tilted. In figures 2 and 3 the slab stands in the ground in its hands, one flat plank; it is not on its arm."
+  }
+ ],
+ "built": {
+  "keys": 37,
+  "keyNames": [
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "shove-recovery-1",
+   "shove-recovery-2",
+   "shove-recovery-3",
+   "shove-strike-1",
+   "shove-strike-2",
+   "shove-strike-3",
+   "shove-tell-1",
+   "shove-tell-2",
+   "shove-tell-3",
+   "shove-tell-4",
+   "slam-recovery-1",
+   "slam-recovery-2",
+   "slam-recovery-3",
+   "slam-strike-1",
+   "slam-strike-2",
+   "slam-tell-1",
+   "slam-tell-2",
+   "slam-tell-3",
+   "slam-tell-4"
+  ],
+  "sheets": [
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png",
+   "original/t1_shoverecovery.png",
+   "original/t1_shovestrike.png",
+   "original/t1_shovetell.png",
+   "original/t1_slamrecovery.png",
+   "original/t1_slamtell.png",
+   "original/t5_slamstrike.png"
+  ],
+  "clips": {
+   "move": 4,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "shove-tell": 4,
+   "shove-strike": 3,
+   "shove-recovery": 3,
+   "slam-tell": 4,
+   "slam-recovery": 3,
+   "death": 3,
+   "slam-strike": 2
+  },
+  "reference": {
+   "file": "passed-in/look-giant-barkskin-treant-crop.png",
+   "measure": "height",
+   "px": 385,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -513,6 +638,374 @@
    "sha256": "82204517f880d1c995e2764b00e984c7077565231f9e15a1585025952dd33b70",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the shield on its arm, no weapon, no red. MEASURED: 9 solid pixels on the right canvas edge, the shield's outer plank cut by a hair; no key is cut from a look."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:32 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1730377,
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09",
+   "kept": true,
+   "why": "KEPT: five figures apart, the look's own pose first, then the shuffle's four keys; the shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on an edge, 14 px of clear canvas right of the last figure, 13 px left of the first). The steps are small by paint, as the card's Slow shuffle. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2450625,
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2057,
+   "h": 765,
+   "bytes": 1815161,
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2057x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2057,
+   "h": 764,
+   "bytes": 2029576,
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). The two winded keys sag behind the slab. MEASURED: the tool gave 2057x764 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2046,
+   "h": 768,
+   "bytes": 1869477,
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2046x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovetell",
+   "piece": "shove-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shovetell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1818472,
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21",
+   "kept": true,
+   "why": "KEPT: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovestrike",
+   "piece": "shove-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shovestrike",
+   "w": 2078,
+   "h": 757,
+   "bytes": 1835585,
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2078x757 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shoverecovery",
+   "piece": "shove-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_shoverecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2138422,
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamtell",
+   "piece": "slam-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamtell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2020968,
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82",
+   "kept": true,
+   "why": "KEPT: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of Bulwark Slam; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). The slab leaves the ground and is held over the head in the last two keys: one slab, rectangular, with its caps. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamstrike",
+   "piece": "slam-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamstrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2639924,
+   "sha256": "7460204904e9ded24533649026c96f1dfd282a0b031842fa1b9e0e5b6db21eff",
+   "kept": false,
+   "why": "NOT KEPT: in figure 2 the slab reads as two planks side by side, a thick block, where the body has one flat slab; and figure 3 is the reference pose again, the slab back on the arm, where the key asked is the slab still planted: the recovery's first key, which holds the slab in the ground, would follow a key with the slab up. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamrecovery",
+   "piece": "slam-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_slamrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2176923,
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Bulwark Slam, open from the back; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2120,
+   "h": 742,
+   "bytes": 1654242,
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 2120x742 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_slamstrike",
+   "piece": "slam-strike",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t2_slamstrike",
+   "w": 1942,
+   "h": 809,
+   "bytes": 2158528,
+   "sha256": "4be6659855fc520ec6b493c5f7be9a9f7f81478282a83a0794c04479ed1d4f0f",
+   "kept": false,
+   "why": "NOT KEPT: figure 2 is right (one flat slab planted in front, both hands on its top edge), but figure 3 holds TWO slabs, one planted in front and a second on the arm behind it, where the body has one. MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t3_slamstrike",
+   "piece": "slam-strike",
+   "take": 3,
+   "at": "Dec 4, 2026, 8:44 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t3_slamstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1732744,
+   "sha256": "6363aed29801ea6664f294576159086c891acc13bc685cd0583181e65dfad7ae",
+   "kept": false,
+   "why": "NOT KEPT: as take 2: figure 2 is right, figure 3 again holds TWO slabs, the planted one and a second on the arm behind it. Words that forbid the second slab did not remove it. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t4_slamstrike",
+   "piece": "slam-strike",
+   "take": 4,
+   "at": "Dec 4, 2026, 8:46 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t4_slamstrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2497335,
+   "sha256": "a84d3ffc2357a09024a74b6aeb7711f0d6e2bb6989da47a06956ba082153f945",
+   "kept": false,
+   "why": "NOT KEPT: as takes 2 and 3: figure 2 is right, figure 3 holds a second slab on the arm behind the planted one. Words that say what is seen around the body did not remove it: the figure asked sprung up comes back with the reference pose's slab. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t5_slamstrike",
+   "piece": "slam-strike",
+   "take": 5,
+   "at": "Dec 4, 2026, 8:47 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t5_slamstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1743440,
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then the slam's two keys with ONE flat slab planted in front in both and both hands on its top edge; the second key asked LOWER than the first (the body pressed down behind the slab, the caps bobbed up), which is what removed the second slab of takes 2 to 4. The shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on a canvas edge). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
@@ -555,5 +1048,5 @@
   "slam-tell-4"
  ],
  "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
- "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 }

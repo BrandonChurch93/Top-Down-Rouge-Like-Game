@@ -3,11 +3,11 @@
 // item into the item its painter reads.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
-import { settingNumber, weapons } from '../../../src/data/index';
+import { fusions, settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { curseLifeTicks, shapeFacts, weaponLines } from '../../../src/world/effects/index';
+import { curseLifeTicks, installEffects, mutationLines, shapeFacts, WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { AFTER, TELL, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
+import { AFTER, DIM_IN_MARK, TELL, lightLeft, listed, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -20,8 +20,10 @@ type Seen = { who: string; item: WorldItem; brightness: number };
 function spies(seen: Seen[]): ShapePainters {
   const spy = (who: string) => (s?: (sink?: WorldSink) => EffectSettings): WorldPainter => (it, sink) => { seen.push({ who, item: it, brightness: s ? s(sink).brightness : 1 }); };
   return {
+    // the reach's two painters (reach.ts; tests/world/effects/reach.test.ts holds them) say nothing here: this file reads what the blow's own painters are given
+    greatswordReach: () => () => undefined, lanceBand: () => () => undefined,
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'), unbrokenWave: spy('unbrokenWave'), pyre: spy('pyre'), stone: () => spy('stone')(), hatchet: () => spy('hatchet')(), glaive: () => spy('glaive')(), falcon: spy('falcon'), ray: spy('ray'), snare: spy('snare'), mire: spy('mire'), comet: spy('comet'), cathedralSmoke: spy('cathedralSmoke'), cathedralStar: spy('cathedralStar'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
@@ -35,11 +37,12 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id of the data, once: the ten weapons of the look sample that lay a shape', () => {
+  it('each is named by a weapon id or a fusion id of the data, once: the ten weapons of the look sample that lay a shape, the Pyre Nova and the Rune Stones (the lead\'s order of Dec 6, 2026, 12:30 AM MT), the Cinder Hatchets and the Rime Glaive (his ruling of 4:30 AM MT), the Unbroken Charge (O961), the Storm Falcons, the Saint\'s Ray, the Iron Snares, the Comet Flail and the Cathedral of Dawn (his order of Dec 9, 2026, 3:57 AM MT)', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
-    for (const l of looks) expect(Object.keys(weapons)).toContain(l);
-    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'spiked_flail', 'thunder_bell']);
+    for (const l of looks) expect([...Object.keys(weapons), ...Object.keys(fusions)]).toContain(l);
+    expect(looks.filter((l) => l in fusions)).toEqual(['unbroken_charge', 'comet_flail', 'cathedral_of_dawn']);
+    expect(looks.sort()).toEqual(['blight_curse', 'cathedral_of_dawn', 'censer', 'cinder_hatchets', 'comet_flail', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'iron_snares', 'knight_lance', 'longbow', 'plague_mire', 'pyre_nova', 'rime_glaive', 'rune_stones', 'saints_ray', 'spiked_flail', 'storm_falcons', 'thunder_bell', 'unbroken_charge']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
@@ -51,9 +54,19 @@ describe('the lines of the weapons', () => {
     expect(f.curseLifeTicks).toBeGreaterThan(ticksOf(settingNumber('w_curse_jump_gap_s')));
     expect(f.fireballLobShare).toBeCloseTo(settingNumber('w_fireball_lob_s') / (settingNumber('w_fireball_lob_s') + settingNumber('w_fireball_windup_s')), 12);
   });
-  it('over a book with no frame every line lays nothing and throws nothing', () => {
+  it('over a book with no frame every line lays nothing and throws nothing; but the Saint\'s Ray, which is laid by code alone and asks no frame (ray.ts; tests/world/effects/ray.test.ts holds that it lays no picture), and the Plague Mire, which lays a pool of code where the pack holds no picture (the lead\'s yes of Dec 9, 2026, 9:11 AM MT, 4; mire.ts) and no picture', () => {
     const none: FrameBook = () => null;
+    const coded = ['saints_ray'];
+    const pooled = ['plague_mire'];
     for (const l of weaponLines(none)) {
+      if (coded.includes(l.look)) continue;
+      if (pooled.includes(l.look)) {
+        const shapes: string[] = [];
+        l.painter(item({ look: l.look, shape: 'circle', x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 99 }), { now: 40, add: (shape) => { shapes.push(shape); }, picture: () => { throw new Error('laid a picture without a frame'); } });
+        expect(shapes.length, l.look).toBeGreaterThan(0);
+        expect(shapes.every((sh) => sh === 'disc'), l.look).toBe(true);
+        continue;
+      }
       for (const shape of ['circle', 'capsule', 'sector', 'ring', 'box']) {
         l.painter(item({ look: l.look, shape, x2: 3, size: 1, arc: 1, state: 'live', stateSince: 0, until: 9 }), { now: 4, add: () => { throw new Error('no stand-in shape'); }, picture: () => { throw new Error('laid a picture without a frame'); } });
       }
@@ -86,6 +99,20 @@ describe('a line answers the geometry its rules lay', () => {
     expect(lay('iron_bulwark', { shape: 'circle', state: 'live', stateSince: 8, until: 20 }, 8).length).toBe(1);
     // a Fireball's tell is its flight and is drawn still (fireballOf)
     expect(lay('fireball', { shape: 'circle', state: TELL, stateSince: 0, until: 40, x2: 3 }, 30).length).toBeGreaterThan(0);
+  });
+  it('THE TELL BEFORE THE HIT is not painted as the blow (the weapons builder\'s row of Dec 6, 2026, 5:41 PM MT by the lead; his word of 5:57 PM MT: a shape of its own in the phase tell, the hit\'s whole shape, ending the tick before the first live tick): the Greatsword\'s sector, the Frost Horn\'s sector and the Pyre Nova\'s circle in that phase lay nothing of the cut, the gust or the ring', () => {
+    for (const [look, shape] of [['greatsword', 'sector'], ['frost_horn', 'sector'], ['pyre_nova', 'circle'], ['pyre_nova', 'ring']] as const) {
+      for (const form of ['base', 'evolved']) {
+        for (const now of [0, 3, 7]) {
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, size: 2, arc: 1 }, now), `${look} ${shape} ${form} at ${now}`).toEqual([]);
+          expect(lay(look, { shape, form, state: TELL, stateSince: 0, until: 7, endAt: 7, size: 2, arc: 1 }, 7 + now), `${look} ${shape} ${form} let go`).toEqual([]);
+        }
+      }
+    }
+    // the blow itself is drawn from its first live tick, as before
+    expect(lay('greatsword', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['greatsword']);
+    expect(lay('frost_horn', { shape: 'sector', state: 'live', stateSince: 8, until: 20, size: 2, arc: 1 }, 8).map((s) => s.who)).toEqual(['horn']);
+    expect(lay('pyre_nova', { shape: 'ring', state: 'live', stateSince: 8, until: 20, size: 2, size2: 1 }, 8).map((s) => s.who)).toEqual(['pyre']);
   });
   it("the Sunder's one-tick circle at the lane's end is the burst's and not a thrust: its share of life is counted from the tick it was laid", () => {
     const circle = { shape: 'circle', stateSince: 5, until: 5, t: 1 };
@@ -192,5 +219,75 @@ describe('the Fireball', () => {
   });
   it('after the rules let it go the blast is at its end', () => {
     expect(lay('fireball', { ...one, state: 'live', endAt: 141, t: 1 }, 143)[0]!.item.t).toBe(1);
+  });
+});
+
+describe('R88: the looks that are held down inside a danger mark say so on their painter (src/contracts/world.ts, WorldPainter.dimInMark)', () => {
+  const none: FrameBook = () => null;
+  /** What installEffects names, as the register is given it: kind|look -> the painter. */
+  const named = (): Map<string, WorldPainter> => {
+    const out = new Map<string, WorldPainter>();
+    installEffects({ paint: (_pack, kind, look, _form, painter) => { out.set(_form === '*' ? `${kind}|${look}` : `${kind}|${look}|${_form}`, painter); }, frameInfo: none, ANY: '*' });
+    return out;
+  };
+  it('the plan\'s list (game-plan/BALANCE-weapons.md l.1208: "must hold their brightness down inside a mark: Greatsword (Crimson Oath circle), Knight\'s Lance (Sunderlance line and burst), Fireball, ... Frost Horn, Iron Bulwark, Thunder Bell, ... Censer"): the seven looks of it this folder paints, the Lance\'s two pictures under its one look', () => {
+    // and the Rune Stones, which the plan's line does not name: a working pick of the lead (Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895)
+    // the Storm Falcons, the same line's "Storm Falcons (Storm Eagles' bolts)", are NOT listed whole: their evolved form alone says the word (falcons.ts, FALCON_HELD_FORM; tests/world/effects/falcons.test.ts)
+    // and the Saint's Ray, the same line's "Saint's Ray", whole (ray.ts; tests/world/effects/ray.test.ts)
+    // and the Plague Mire, the same line's "Plague Mire", whole (mire.ts; tests/world/effects/mire.test.ts)
+    // and the Comet Flail, of the same line's "and all six fusions", whole (comet.ts; tests/world/effects/comet.test.ts)
+    // and the Cathedral of Dawn, of the same words, whole (cathedral.ts; tests/world/effects/cathedral.test.ts)
+    expect([...DIM_IN_MARK]).toEqual(['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    expect(weaponLines(none).filter((l) => l.forms !== undefined).map((l) => [l.look, Object.keys(l.forms!)])).toEqual([['storm_falcons', ['evolved']]]);
+    for (const p of Object.values(weaponLines(none).find((l) => l.look === 'storm_falcons')!.forms!)) expect(p.dimInMark).toBe(true);
+    for (const l of weaponLines(none)) expect(l.painter.dimInMark, l.look).toBe(DIM_IN_MARK.includes(l.look) ? true : undefined);
+    // the weapons of the opening that the plan's line does not name are drawn as they are
+    for (const look of ['spiked_flail', 'longbow', 'blight_curse']) expect('dimInMark' in weaponLines(none).find((l) => l.look === look)!.painter, look).toBe(false);
+  });
+  it('the manager\'s BUILD-56 ("Inside a danger mark and round a drawn enemy shot the field effects of a mutation line draw at effect_in_mark_alpha"): every mutation line\'s shapes', () => {
+    const lines = mutationLines(none);
+    expect(lines.length).toBe(6);
+    for (const l of lines) expect(l.painter.dimInMark, l.look).toBe(true);
+  });
+  it('the word reaches the register on the very painter it is given, on the kind `shape` alone: a death, a spark, a ring, a mark of a body, a swing and the trace say nothing', () => {
+    const got = named();
+    let shapes = 0;
+    for (const [key, painter] of got) {
+      const [kind, look, form] = key.split('|') as [string, string, string | undefined];
+      if (kind === 'shape' && form === undefined) { shapes++; expect(painter.dimInMark, key).toBe(DIM_IN_MARK.includes(look) || look.startsWith('mutation_') ? true : undefined); }
+      else if (kind === 'shape') { shapes++; expect(painter.dimInMark, key).toBe(true); }
+      else expect('dimInMark' in painter, key).toBe(false);
+    }
+    // a line: its painter for every form, and one more for each form it names a painter of its own for
+    const handed = [...weaponLines(none), ...mutationLines(none)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
+    expect(shapes).toBe(handed.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0));
+  });
+  it('a look whose sheets wait on the lead\'s look is built and tested and NOT in the game\'s register (the lead, Dec 6, 2026, 2:27 and 3:29 AM MT: the Pyre Nova; Dec 9, 2026, 3:57 AM MT: the Storm Falcons, the Saint\'s Ray and the Iron Snares; 9:11 AM MT: the Plague Mire; 3:57 AM MT, the fusions: the Comet Flail and the Cathedral of Dawn); every other line is', () => {
+    const got0 = named();
+    // the Storm Falcons have left it, base and evolved together (the lead, Dec 9, 2026, 9:05 AM MT, row O2275; tests/world/effects/falcons.test.ts)
+    // the Saint's Ray has left it, base and evolved together (my pick by the lead's Rule 24 of Dec 9, 2026, 1:08 PM MT; tests/world/effects/ray.test.ts)
+    // the Pyre Nova has left it, base and evolved together (the lead's fx20 of Dec 9, 2026, 1:51 PM MT: "my hold is lifted; your pick stands"; tests/world/effects/pyre.test.ts)
+    expect([...WAITS_ON_A_LOOK]).toEqual(['iron_snares', 'plague_mire', 'comet_flail', 'cathedral_of_dawn']);
+    expect(got0.has('shape|pyre_nova')).toBe(true);
+    expect(got0.has('shape|saints_ray')).toBe(true);
+    expect(got0.has('shape|storm_falcons')).toBe(true);
+    expect(got0.has('shape|storm_falcons|evolved')).toBe(true);
+    const got = got0;
+    for (const l of [...weaponLines(none), ...mutationLines(none)]) expect(got.has(`shape|${l.look}`), l.look).toBe(!WAITS_ON_A_LOOK.includes(l.look));
+    expect(got.has('shape|rune_stones')).toBe(true);
+    for (const look of WAITS_ON_A_LOOK) expect(weaponLines(none).filter((l) => l.look === look).length, look).toBe(1);
+  });
+  it('`listed` says the word and changes nothing the painter lays; nothing of this folder dims a picture by the word (the scene\'s sink does, to the pixel: the lead, Dec 4, 2026, 4:46 AM MT)', () => {
+    const laid: unknown[][] = [];
+    const sink = { now: 4, add: () => undefined, picture: (...a: unknown[]) => { laid.push(a); } } as unknown as WorldSink;
+    const plain: WorldPainter = (it0, s) => s.picture('a/b', it0.x, it0.y, 1, 1, 0, 0xffffff, 0.8);
+    plain(item({ x: 2, y: 3 }), sink);
+    const said = listed((it0, s) => s.picture('a/b', it0.x, it0.y, 1, 1, 0, 0xffffff, 0.8));
+    expect(said.dimInMark).toBe(true);
+    said(item({ x: 2, y: 3 }), sink);
+    expect(laid[1]).toEqual(laid[0]);
+    // inside a mark or out of it the painter lays the same: it asks the sink nothing
+    said(item({ x: 2, y: 3 }), { ...sink, inMark: () => true } as unknown as WorldSink);
+    expect(laid[2]).toEqual(laid[0]);
   });
 });

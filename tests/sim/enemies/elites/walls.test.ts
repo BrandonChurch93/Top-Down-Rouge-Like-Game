@@ -69,26 +69,31 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void,
     const out: Ride = { lines: [], bed };
     const note = (): void => {
       for (const h of bed.hazards()) {
-        if (h.own['form'] !== form || h.shape.kind !== 'capsule') continue;
-        const c = h.shape;
+        // A shot is the ground its disk sweeps, a capsule; a strip is the contract's box (BUILD-36; row O785).
+        if (h.own['form'] !== form) continue;
+        const s = h.shape;
+        if (s.kind !== (form === 'shot' ? 'capsule' : 'box')) continue;
+        // The two ends of its middle line and its half width: a capsule's two points, a box's middle less and
+        // plus its half vector.
+        const c = s.kind === 'capsule' ? s : s.kind === 'box' ? { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w } : null;
+        if (c === null) continue;
         let line = seen.get(h.id);
         if (!line) {
           const mid = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
           const m = h.own['m'] as { k: string; x?: number; y?: number; ux?: number; uy?: number; len?: number; r?: number };
-          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane). A
-          // strip's shape is set in by its radius at both ends (the lane of ../../../../src/sim/enemies/elites/cards.ts),
-          // so its origin is a radius behind the capsule's first point and its reach a radius past its last. A
-          // shot's shape is the ground its disk sweeps (the manager's BUILD-28, 2d): its two points are where the
-          // disk's middle is, and its length is how far that middle goes.
+          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane), from
+          // its box's first end to its second, square at both. A shot's shape is the ground its disk sweeps (the
+          // manager's BUILD-28, 2d): its two points are where the disk's middle is, and its length is how far
+          // that middle goes.
           const shot = m.k === 'sweep';
           const u = shot ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / mid, y: (c.y1 - c.y0) / mid };
-          const o = shot ? { x: m.x!, y: m.y! } : { x: c.x0 - u.x * c.r, y: c.y0 - u.y * c.r };
-          const laidLen = (c.x1 - o.x) * u.x + (c.y1 - o.y) * u.y + (shot ? 0 : c.r);
+          const o = shot ? { x: m.x!, y: m.y! } : { x: c.x0, y: c.y0 };
+          const laidLen = (c.x1 - o.x) * u.x + (c.y1 - o.y) * u.y;
           line = { o, u, len: shot ? m.len! : laidLen, r: shot ? m.r! : c.r, laidLen, flew: 0, last: 0, shot, mark: null };
           seen.set(h.id, line);
           out.lines.push(line);
         }
-        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y + (line.shot ? 0 : c.r));
+        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y);
         line.last = bed.state.clock.tick;
         const printed = h.mark?.shape;
         // A shot's printed line is a capsule, its length between its two points; a strip's is the card's
@@ -148,6 +153,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
 
     it.each(['wall', 'gate'] as const)(`${name} (${form}): a %s on its first ${form}'s line ends that one there and no other`, (cls) => {
       const open = ride(card, form);
+      expect(open.lines.length, `a ${form} is laid as ${form === 'shot' ? 'a capsule' : 'the contract\'s box'}`).toBeGreaterThan(0);
       const first = open.lines[0]!;
       expect(first.laidLen).toBeCloseTo(first.len);
       expect(first.flew).toBeCloseTo(first.len);
@@ -181,6 +187,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
 
     it(`${name} (${form}): a pillar there ends nothing; a solid laid for a time ends a shot when it says so, and never a strip`, () => {
       const open = ride(card, form);
+      expect(open.lines.length, `a ${form} is laid as ${form === 'shot' ? 'a capsule' : 'the contract\'s box'}`).toBeGreaterThan(0);
       const first = open.lines[0]!;
       const same = (r: Ride): void => {
         expect(r.lines.length).toBe(open.lines.length);

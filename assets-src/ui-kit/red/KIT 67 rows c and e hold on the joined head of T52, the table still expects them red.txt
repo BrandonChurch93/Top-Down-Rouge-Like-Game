@@ -1,0 +1,11 @@
+KIT 67, the red of the joined head of T52 (trial/t52 797e71729274bd59c1f731250efa93e05b2f2d06), written before the cure.
+The kit's list (tests/world/kit and the 9 files beside it), MEASURED alone Dec 6, 2026, 8:58:50 to 9:08:57 AM MT on that head; the lines of the run's output that name a red, as vitest wrote them:
+
+     × (c) the word as far from the one stud as from the other, to 2 px: holds in every cell. TODAY: L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left 3ms
+     × (e) the group as far from the face's one end as from the other, to 2 px: holds in every cell. TODAY: L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1 3ms
+ FAIL  tests/world/kit/ui_kit.lay.test.ts > the page's own faults of lay, measured on the painted still (KIT 53) > (c) the word as far from the one stud as from the other, to 2 px: holds in every cell. TODAY: L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left
+ FAIL  tests/world/kit/ui_kit.lay.test.ts > the page's own faults of lay, measured on the painted still (KIT 53) > (e) the group as far from the face's one end as from the other, to 2 px: holds in every cell. TODAY: L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1
+Error: Expect test to fail
+ Test Files  1 failed | 39 passed (40)
+      Tests  2 failed | 463 passed | 14 expected fail (479)
+   Duration  411.27s (tests 75%, import 22%, transform 3%)

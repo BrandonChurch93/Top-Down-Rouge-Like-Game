@@ -9,9 +9,9 @@
 //    l.263) is the same rule's and counts under the same cap.
 // A follow-up is a hazard of its own, laid by the body that carries the rule and outliving it (l.517: "Drop
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
-import { addHazard, wholeOf } from '../contract/index';
+import { addHazard, clipWalls, firstHit, solidGap, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
-import { eliteAttackNumber, enemyCardNumber } from '../../data/index';
+import { eliteAttackNumber, enemyCardNumber, landRuleAttackNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Host } from './frame';
@@ -135,12 +135,23 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
 export function siteFree(state: State, footprint: HazardShape): boolean {
   // A shape with a hole is read whole, the hole filled (contract 3, wholeOf: wrong toward a site held back
   // only), the footprint asked for and every shape it is read against.
+  // NAMED, row O1850, the footprint asked for: FILLED. Why: no rule of this folder lays a footprint with a
+  // hole; were one asked, a wall to be, a site at rest or a mark that lies in its hole holds it back, which
+  // costs a follow-up and never a safe place (l.519, "If a follow-up cannot meet the tests, use the plain
+  // parent result").
   const shape = wholeOf(footprint);
   const disks = disksOf(shape);
   // Both ways (the box readers' table of Dec 3, 2026, work/INTEGRATION.md: a chain of discs leaves a box's
   // corners and the rim between two discs unread): the footprint's disks against the other shape, and the
   // other shape's against the footprint, each by the exact test of a shape and a disk. A disk or a point
   // is its own chain, so a footprint against one is read whole, corners and all.
+  // NAMED, row O1850, the shape it is read against: FILLED. Why, by what the shape is:
+  //  - a mark of an attack in its tell (l.519, "or obscure another mark"): its hole is the floor the mark
+  //    shows clear, the one place it leaves safe; an effect laid there stands on the way out and paints
+  //    over what the mark shows, so the hole is no room for a site: filled is the rule's own reading here;
+  //  - a rule's effect that stands, a site at rest, a wall to be: filled holds a site back and no more.
+  // The first hole on main, the Quake's strip of LA7 (the boss's, a mark that hurts and no solid), is not
+  // read here at all: see the PICK below.
   const meets = (holed: HazardShape): boolean => {
     const other = wholeOf(holed);
     return disks.some((d) => shapeTouches(other, d, d.r))
@@ -149,6 +160,13 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
   for (const h of state.hazards) {
     // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
     if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
+    // PICK (ENEMIES-behaviours.md l.519, "or obscure another mark", names no owner of the mark): the marks
+    // of the enemies' own attacks, as built since siteFree was first written. A boss's mark that hurts bars
+    // no site, so the Quake's strip holds no foe's mark back. The plan's lines beside it (l.517): "Drop
+    // pending or live land effects on an arena boundary or stage end"; "arena helpers keep the plain attack
+    // unless the fight explicitly calls for the land variant". Whether a body of the field ever lays a
+    // rule's effect beside a boss's mark is not measured here. To undo: read every owner's mark in its
+    // tell at this line.
     if (h.owner !== 'enemies' || h.phase === 'spent') continue;
     if (typeof h.own['rule'] === 'string') {
       if (h.own['rest'] === true) {
@@ -169,6 +187,7 @@ export function siteFree(state: State, footprint: HazardShape): boolean {
  * same patch: "no overlap with walls"): the contract holds one shape a hazard and no clipped one, so a patch
  * whose disk meets a solid of the field or leaves its bounds is not laid at all (l.519, "If a follow-up
  * cannot meet the tests, use the plain parent result"). To undo: lay it and clip its picture.
+ * The Briar Snag reads this no more: it is laid and clipped (leaveSnag, the lead's ruling of Dec 6, 2026).
  * NOT BUILT: "dry": the field holds no water.
  */
 export function onFloor(state: State, ctx: Ctx, at: Vec, r: number): boolean {
@@ -208,6 +227,8 @@ export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNA
 export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: string, card: string | undefined, footprint: HazardShape, endAt: number, of: number): Hazard {
   const until = endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
   // The footprint that rests is the whole shape, a hole filled (wholeOf): only its reach is kept.
+  // NAMED, row O1850: FILLED. Why: l.523, "any intersection of shapes counts as the same site": the rest is
+  // of the site, and a site is where the shape reaches; siteFree reads the rest filled too.
   const shape = wholeOf(footprint);
   const at = disksOf(shape)[0]!;
   return addHazard(state, {
@@ -257,16 +278,14 @@ function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingNam
   return layRule(state, ctx, host, e, cap, [init])?.[0] ?? null;
 }
 
-/** The snag's disk: "0.90 L diameter" (l.540), the first length of its Tell. */
+/** The snag's disk: "0.90 L diameter" (l.540), the diameter the data's view of the land rules names for the card. */
 export function snagRadius(): number {
-  const across = measure(cardOf(SNAGS), 'Tell', 'L', 0);
-  if (across === null) throw new Error(`The card "${SNAGS}" names no length in its Tell`);
-  return across / 2;
+  return landRuleAttackNumber(SNAGS, 'diameter_L') / 2;
 }
 
-/** The snag's times in seconds: its tell (l.540), its live time (l.542) and the rest of its site (l.523). */
+/** The snag's times in seconds: its tell (l.540) and its live time (l.542), the view's by their keys, and the rest of its site (l.523). */
 export function snagTimes(): { tell: number; live: number; rest: number } {
-  return { tell: enemyCardNumber(SNAGS, 'Tell', 'time_s'), live: enemyCardNumber(SNAGS, 'Strike', 'time_s'), rest: eliteAttackNumber(SHARED, 'snagSiteRest_s') };
+  return { tell: landRuleAttackNumber(SNAGS, 'tell_s'), live: landRuleAttackNumber(SNAGS, 'live_s'), rest: eliteAttackNumber(SHARED, 'snagSiteRest_s') };
 }
 
 /**
@@ -277,17 +296,42 @@ export function snagTimes(): { tell: number; live: number; rest: number } {
  * The patch (l.540 to l.543): a disk in its tell, then live: "no damage, but rider movement inside it uses
  * `BriarSpeedShare` 0.85 of the current movement speed"; the fade is the picture's alone.
  * The cap, the site, the land's place and the way out are layEffect's.
+ * AT A SOLID (l.540, "clipped to dry playable floor at lock"; the lead's ruling of Dec 6, 2026, 12:05 PM MT:
+ * laid and clipped, not left out): the snag is its whole disk with the contract's key of the walls
+ * (Hazard.clip 'walls', clip.ts), as the pools of this file are; who reads the key (clippedAt, clipCuts)
+ * cuts it. A solid that is no wall nor gate cuts nothing (the key's own rule).
+ * NOT BUILT, the rider's: his slow (src/sim/rider/words.ts, slowShare) reads the whole disk and no key.
+ * PICK (l.539 names the anchors, "Hook fan tip, bolt terminal ground point or Clamp box far-face midpoint",
+ * and none of them is kept out of a wall; the key cuts a shape whose centre stands inside a wall from
+ * every place, clip.ts): an anchor that stands in or on a wall or a gate is locked instead at the last
+ * place on the straight way from its carrier's feet to it where the carrier's own body stands clear of
+ * every wall (the Venom Toad's pool, l.266: "at its last legal ground point"); when that place stands in a
+ * wall too (the carrier's own feet do), no snag (l.519). To undo: leave such a snag out, or lay it at the
+ * anchor (it is then cut whole).
  */
 export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
   if (!carriesSnags(ctx, e)) return null;
   const r = snagRadius();
-  if (!onFloor(state, ctx, at, r)) return null;
+  const walls = clipWalls(state);
+  const inWall = (p: Vec): boolean => walls.some((w) => !(solidGap(w.shape, p.x, p.y) > 0));
+  let lock = at;
+  if (inWall(at)) {
+    const hit = firstHit(walls, e.pos.x, e.pos.y, at.x, at.y, e.radius);
+    if (hit === null) return null;
+    lock = { x: hit.x, y: hit.y };
+    if (inWall(lock)) return null;
+  }
   const times = snagTimes();
   const liveAt = state.clock.tick + ctx.ticks(times.tell);
   return layEffect(state, ctx, host, e, 'LandRule.BriarSnagsCap', {
     ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
-    effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS,
+    shape: { kind: 'circle', x: lock.x, y: lock.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
+    effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS, clip: 'walls',
+    // The word of lingering ground (the lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT, "the maker of
+    // the hazard writes the word"; the contract's DANGER_MARK_KINDS: "a patch that slows carries it beside
+    // its effect"): the snag's own disc, whole (the cut is the reader's, by the key), from the tick it is
+    // laid. No Hazard.group: it is its cast alone.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: lock.x, y: lock.y, r }, from: state.clock.tick },
     own: { hand: SNAG, stays: true },
   });
 }
@@ -345,9 +389,10 @@ export function cinderMeasures(): { radius: number; tell: number; strike: number
  * picture's. Null, and "only ordinary elemental finish plays", when "it is not visible, already capped or
  * the safe route fails" (the cap, the site, the place and the way out are layEffect's).
  * "Not visible" is inView's reading.
- * PICK (l.586, "clipped for terrain before warning"): the contract holds one shape a hazard and no clipped
- * one; the disk is laid whole, and what of it lies in a solid meets no rider (he is never in one). To undo:
- * lay the clipped shape when the contract holds one.
+ * PICK (l.586, "clipped for terrain before warning", names no class of a solid): the disk is laid whole
+ * with the contract's key of the walls (Hazard.clip 'walls'; clip.ts), so it neither hurts nor is shown
+ * past a map's wall or a gate, as the Sapper's blast. To undo: the one line of the key, and another word
+ * of Hazard.clip when the contract holds one.
  */
 export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard | null {
   if (!carriesCinder(ctx, e)) return null;
@@ -358,7 +403,7 @@ export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard
   return layEffect(state, ctx, host, e, 'LandRule.CinderFallCap', {
     ownerId: e.id, owner: 'enemies', attack: CINDER_RULE, class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.strike), once: true, raw: host.raw(cls),
-    card: CINDER, own: { hand: PULSE },
+    card: CINDER, clip: 'walls', own: { hand: PULSE },
   });
 }
 
@@ -410,9 +455,10 @@ export function claimBile(state: State, ctx: Ctx, e: Enemy): Hazard | null {
  * PICK (ENEMIES-behaviours.md l.550, "interrupted attacks never deposit", names no interruption): a rush
  * that a solid or a root stopped short of its lane (`blocked`; l.28, "If Root interrupts a travelling
  * strike") was interrupted and leaves none. To undo: the test of `blocked` below.
- * PICK (l.551, "clipped by solids"): the contract holds one shape a hazard and no clipped one; the disk is
- * laid whole, as Cinder Fall's and the Toad's pool are, and what of it lies in a solid meets no rider. To
- * undo: lay the clipped shape when the contract holds one.
+ * PICK (l.551, "clipped by solids", names no class of a solid): the disk is laid whole with the contract's
+ * key of the walls (Hazard.clip 'walls'; clip.ts), as Cinder Fall's and the Toad's pool are, so it neither
+ * hurts nor is shown past a map's wall or a gate. To undo: the one line of the key, and another word of
+ * Hazard.clip when the contract holds one.
  * NOT BUILT: "No contact double-count with the leech" (l.553) beyond the rider's own gate of hits.
  */
 export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, after: number, blocked: boolean): Hazard | null {
@@ -428,6 +474,10 @@ export function leaveBile(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec,
     ownerId: e.id, owner: 'enemies', attack: BILE_RULE, class: cls, phase: 'tell',
     shape: { kind: 'circle', x: at.x, y: at.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.live), once: true, raw: host.raw(cls),
     tellAt, card: BILE,
+    // The word of lingering ground (the same rulings): the ring's own disc, from the tick its tell begins
+    // (`tellAt`: it is laid before that, "after parent damage ends", l.551). No Hazard.group.
+    mark: { kind: 'patch', shape: { kind: 'circle', x: at.x, y: at.y, r: m.radius }, from: tellAt },
+    clip: 'walls',
     own: { hand: BILE_POOL, stays: true },
   });
 }

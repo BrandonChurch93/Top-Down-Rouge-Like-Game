@@ -10,7 +10,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId, power } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { rideStraight, run, still, weaponFixture } from './helper';
+import { forward, rideStraight, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 
 const cap = settingNumber('rank_cap');
@@ -66,10 +66,13 @@ const sent = (fx: WeaponFixture, name: string) => fx.hits.filter((h) => h.weapon
 /** The knight rides on alone: the bodies stay where they stand. */
 function rideAlone(fx: Fixture): void {
   const r = fx.state.rider;
-  const step = fx.state.build.derived.mountSpeed * stepSeconds() * r.facing;
+  const step = fx.state.build.derived.mountSpeed * stepSeconds();
+  const way = forward(fx);
   r.prev = { ...r.pos };
-  r.pos.x += step;
-  fx.state.view.x += step;
+  r.pos.x += step * way.x;
+  r.pos.y += step * way.y;
+  fx.state.view.x += step * way.x;
+  fx.state.view.y += step * way.y;
 }
 
 const tuple = (name: string) => {
@@ -211,9 +214,14 @@ describe('Steel', () => {
     expect(shapesOf(fx, 'steel')).toEqual([]);
     fx.state.stats.hitsTaken += 1;
     run(fx, 1);
-    // For the scene (contract 3, W1): the pulse's circle about the knight on the tick it goes off.
-    expect(shapesOf(fx, 'steel')).toEqual([{ kind: 'circle', x: fx.state.rider.pos.x, y: fx.state.rider.pos.y, r: radius! * pw.G }]);
+    // For the scene (contract 3, W1): the pulse's circle about the knight on the tick it goes off, and with
+    // it one capsule a pushed body (R114, below).
     const asked = near.status['push'] as { x: number; y: number };
+    const at = fx.state.rider.pos;
+    expect(shapesOf(fx, 'steel')).toEqual([
+      { kind: 'circle', x: at.x, y: at.y, r: radius! * pw.G },
+      { kind: 'capsule', x0: at.x, y0: at.y, x1: near.pos.x + asked.x, y1: near.pos.y + asked.y, r: near.radius },
+    ]);
     expect(Math.hypot(asked.x, asked.y)).toBeCloseTo(pushL! * pw.f);
     expect(far.status['push']).toBeUndefined();
     delete near.status['push'];
@@ -224,6 +232,242 @@ describe('Steel', () => {
     fx.state.stats.hitsTaken += 1;
     run(fx, 1);
     expect(near.status['push']).toBeDefined();
+  });
+
+  // R114 (the lead's order of Dec 4, 2026, 4:00 PM MT): "on a pulse's tick (the Steel line's pulse) the rules
+  // list one capsule a pushed body, weapon mutation_steel: x0,y0 the knight's place; x1,y1 the body's place
+  // after its push; r the body's radius; from = until = that tick. A body the rule does not push gets none."
+  describe('R114: on the pulse\'s tick, one capsule a pushed body', () => {
+    const [, radius, , cooldown] = tuple('mutation_steel_ironclad');
+    /** The whole of what the line lists on the last tick that ran: its capsules. */
+    const capsules = (fx: WeaponFixture) => fx.state.shapes.filter((s) => s.weapon === mutationId('steel') && s.shape.kind === 'capsule');
+    /** A body's size in the scene: the stub gives a body none. The scene's own, no number of the game's rules. */
+    const SIZE = settingNumber('rider_body_radius_L') / 2;
+    /** A still body with a size, at a share of the pulse's radius from the knight, along the two axes given. */
+    function body(fx: WeaponFixture, share: number, ax: number, ay: number, form: Enemy['form'] = 'regular'): Enemy {
+      const reach = radius! * power(fx.state).G * share;
+      const e = still(fx, ax * reach, ay * reach, form);
+      e.radius = SIZE;
+      e.hurtRadius = SIZE + SIZE;
+      return e;
+    }
+    /** One quiet tick, then a hit that removed rider health, then the tick of the pulse. */
+    function pulse(fx: WeaponFixture): number {
+      run(fx, 1);
+      fx.state.stats.hitsTaken += 1;
+      const tick = fx.state.clock.tick;
+      run(fx, 1);
+      return tick;
+    }
+    /** The capsule R114 words for one body, from the push that stands on it. */
+    function worded(fx: WeaponFixture, e: Enemy) {
+      const asked = e.status['push'] as { x: number; y: number };
+      const at = fx.state.rider.pos;
+      return { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x + asked.x, y1: e.pos.y + asked.y, r: e.radius };
+    }
+
+    it('each pushed body has one: from the knight\'s place to the body\'s place after its push, as wide as the body, under mutation_steel, on that tick alone', () => {
+      const fx = line('steel', 3);
+      const pushed = [body(fx, 1 / 2, 0, -1), body(fx, 1 / 2, 1, 0), body(fx, 1 / 4, 0, 1)];
+      const tick = pulse(fx);
+      const listed = capsules(fx);
+      expect(listed.length).toBe(pushed.length);
+      for (const e of pushed) {
+        expect(e.status['push']).toBeDefined();
+        const mine = listed.filter((s) => s.shape.kind === 'capsule' && s.shape.x1 === worded(fx, e).x1 && s.shape.y1 === worded(fx, e).y1);
+        expect(mine.length).toBe(1);
+        expect(mine[0]!.shape).toEqual(worded(fx, e));
+        expect(mine[0]!.weapon).toBe(mutationId('steel'));
+        expect(mine[0]!.from).toBe(tick);
+        expect(mine[0]!.until).toBe(tick);
+        // The body's place after its push is not the body's place: the capsule has a length past the body.
+        const s = worded(fx, e);
+        expect(Math.hypot(s.x1 - s.x0, s.y1 - s.y0)).toBeGreaterThan(Math.hypot(e.pos.x - s.x0, e.pos.y - s.y0));
+      }
+      // Each has an id of its own.
+      expect(new Set(listed.map((s) => s.id)).size).toBe(pushed.length);
+    });
+
+    it('it stands for the pulse\'s tick alone: none on the tick before, none on the tick after, none on a hit inside the cooldown', () => {
+      const fx = line('steel', 3);
+      const e = body(fx, 1 / 2, 0, -1);
+      run(fx, 1);
+      expect(capsules(fx)).toEqual([]);
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      expect(capsules(fx).length).toBe(1);
+      delete e.status['push'];
+      run(fx, 1);
+      expect(capsules(fx)).toEqual([]);
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      expect(capsules(fx)).toEqual([]);
+      delete e.status['push'];
+      run(fx, fx.ctx.ticks(cooldown!));
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      expect(capsules(fx).length).toBe(1);
+    });
+
+    it('a body the rule does not push gets none: one outside the radius, a giant, a boss, a boss\'s part, one behind a wall', () => {
+      const fx = line('steel', 3);
+      const reach = radius! * power(fx.state).G;
+      const out = body(fx, 2, 0, -1);
+      const giant = body(fx, 1 / 2, 1, 0, 'giant');
+      const boss = body(fx, 1 / 2, -1, 0, 'boss');
+      const part = body(fx, 1 / 4, 1, 0, 'part');
+      part.owner = 'boss';
+      const walled = body(fx, 1 / 2, 0, 1);
+      solid(fx, 'wall', 0, reach / 4, reach, reach / 8, ALONG);
+      // The test's own teeth: one body the rule does push, in the same scene.
+      const open = body(fx, 1 / 2, 0, -1);
+      pulse(fx);
+      for (const e of [out, giant, boss, part, walled]) expect(e.status['push']).toBeUndefined();
+      expect(capsules(fx).map((s) => s.shape)).toEqual([worded(fx, open)]);
+    });
+
+    it('a body whose push the cap of the lines has spent (mutation_cc_cap) gets none', () => {
+      const capL = tuple('mutation_cc_cap')[1]!;
+      const fx = line('steel', 3);
+      const e = body(fx, 1 / 2, 0, -1);
+      // The second's whole push is spent on the body by the lines already (mutation.ts, pushOf: its own book).
+      e.status['mutPush'] = [[fx.state.clock.tick + 1, capL]];
+      pulse(fx);
+      expect(e.status['push']).toBeUndefined();
+      expect(capsules(fx)).toEqual([]);
+    });
+
+    it('a body that takes a share of the push (an elite) has its capsule to the place its own push takes it to', () => {
+      const fx = line('steel', 3);
+      const elite = body(fx, 1 / 2, 0, -1, 'elite');
+      const plain = body(fx, 1 / 2, 0, 1);
+      pulse(fx);
+      const length = (e: Enemy) => Math.hypot((e.status['push'] as { x: number }).x, (e.status['push'] as { y: number }).y);
+      expect(length(elite)).toBeCloseTo(length(plain) * settingNumber('elite_push_root_share'));
+      expect(capsules(fx).map((s) => s.shape)).toEqual([worded(fx, elite), worded(fx, plain)]);
+    });
+
+    it('the body\'s place after its push is by the push that stands on it when the lines are through: a longer push of the same tick moves the capsule\'s end with it', () => {
+      const [period, reach] = tuple('mutation_holy_wings_of_light');
+      const fx = line('holy', 2);
+      fx.state.build.mutation[factsOf(weaponOfLine('steel'))!.element] = shares.length;
+      const pw = power(fx.state);
+      const side = settingNumber('rider_body_radius_L') + (reach! * pw.G) / 2;
+      expect(side).toBeLessThan(radius! * pw.G);
+      const e = still(fx, 0, side);
+      e.hpClass = 'Light';
+      e.radius = SIZE;
+      // The wings sweep on the period's tick; the pulse goes off on the same tick.
+      run(fx, fx.ctx.ticks(period!));
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      expect(shapesOf(fx, 'holy').length).toBeGreaterThan(0);
+      expect(e.status['push']).toBeDefined();
+      expect(capsules(fx).map((s) => s.shape)).toEqual([worded(fx, e)]);
+    });
+
+    // THE CLIP (BALANCE-build.md l.112, "then clip displacement along the line away from the source against
+    // terrain or arena edges"): the body's place after its push is where its owner puts it, so the capsule
+    // ends where the clip leaves the body (frame.ts, pushEnd; kept equal to the owner's move on the real loop
+    // by steel_pulse_loop.test.ts). The scenes below: one body straight up from the knight, half the pulse's
+    // reach away, and what stops it a share of the push further on.
+    /** The share of the asked push the scenes leave a body before it is stopped: the scene's own, no number of the game. */
+    const ROOM = 1 / 2;
+    /** The body of the scenes, and how far an ordinary body is asked to go. */
+    function scene(fx: WeaponFixture): { e: Enemy; reach: number; asked: number } {
+      const pw = power(fx.state);
+      return { e: body(fx, 1 / 2, 0, -1), reach: radius! * pw.G, asked: tuple('mutation_steel_ironclad')[2]! * pw.f };
+    }
+    /** A solid across the body's way, its near face `gap` past the body's far edge. */
+    function beyond(fx: WeaponFixture, cls: SolidClass, at: { reach: number }, gap: number): void {
+      solid(fx, cls, 0, -(at.reach / 2 + SIZE + gap + SIZE / 2), at.reach, SIZE, ALONG);
+    }
+    /** The one capsule of the tick. */
+    function theCapsule(fx: WeaponFixture): { x0: number; y0: number; x1: number; y1: number } {
+      const listed = capsules(fx).map((c) => c.shape);
+      expect(listed.length).toBe(1);
+      return listed[0] as { x0: number; y0: number; x1: number; y1: number };
+    }
+
+    it('a solid on the body\'s way stops it short: the capsule ends where the body\'s circle first meets the solid', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      beyond(fx, 'pillar', at, at.asked * ROOM);
+      pulse(fx);
+      expect(at.e.status['push']).toBeDefined();
+      const c = theCapsule(fx);
+      expect(c.x1).toBeCloseTo(at.e.pos.x);
+      expect(c.y1).toBeCloseTo(at.e.pos.y - at.asked * ROOM);
+    });
+
+    it('a body that stands in a solid and is pushed into it goes nowhere: the capsule ends at the body\'s own place', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      beyond(fx, 'pillar', at, -SIZE / 2);
+      pulse(fx);
+      expect(at.e.status['push']).toBeDefined();
+      const c = theCapsule(fx);
+      expect([c.x1, c.y1]).toEqual([at.e.pos.x, at.e.pos.y]);
+    });
+
+    it('a solid the body touches and is pushed off does not stop it: the capsule ends at the whole push', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      // Between the knight and the body, in the body's near edge; a pillar cuts no area of a line.
+      solid(fx, 'pillar', 0, -(at.reach / 2 - SIZE), at.reach / 2, SIZE, ALONG);
+      pulse(fx);
+      expect(theCapsule(fx)).toEqual(worded(fx, at.e));
+    });
+
+    /** A fight under way whose ring is about the knight, with room for the body to go `gap` further out. */
+    function ring(fx: WeaponFixture, at: { reach: number }, gap: number, locked: boolean): void {
+      const now = fx.state.clock.tick;
+      const k = fx.state.rider.pos;
+      fx.state.boss = {
+        fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: -1, stage: 'fight', warningUntil: now,
+        ring: { x: k.x, y: k.y, r: at.reach / 2 + gap + SIZE, locked }, open: false, openUntil: now, own: {},
+      };
+    }
+
+    it('the wall of a locked ring stops it short: the capsule ends where the body\'s edge meets the wall', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      ring(fx, at, at.asked * ROOM, true);
+      pulse(fx);
+      expect(at.e.status['push']).toBeDefined();
+      const c = theCapsule(fx);
+      expect(c.x1).toBeCloseTo(at.e.pos.x);
+      expect(c.y1).toBeCloseTo(at.e.pos.y - at.asked * ROOM);
+    });
+
+    it('a ring that is not locked stops nothing: the capsule ends at the whole push', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      ring(fx, at, at.asked * ROOM, false);
+      pulse(fx);
+      expect(theCapsule(fx)).toEqual(worded(fx, at.e));
+    });
+
+    it('a body in the air is not stopped by a solid that stops no flier: the capsule ends at the whole push', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      at.e.pose = 'air';
+      beyond(fx, 'pillar', at, at.asked * ROOM);
+      pulse(fx);
+      expect(theCapsule(fx)).toEqual(worded(fx, at.e));
+    });
+
+    it('a body in the air is stopped by a wall, as a body on the ground: the capsule ends where its circle meets the wall', () => {
+      const fx = line('steel', 3);
+      const at = scene(fx);
+      at.e.pose = 'air';
+      beyond(fx, 'wall', at, at.asked * ROOM);
+      pulse(fx);
+      expect(at.e.status['push']).toBeDefined();
+      const c = theCapsule(fx);
+      expect(c.x1).toBeCloseTo(at.e.pos.x);
+      expect(c.y1).toBeCloseTo(at.e.pos.y - at.asked * ROOM);
+    });
   });
 });
 
@@ -477,6 +721,69 @@ describe('Holy', () => {
     expect(flash.map((h) => h.enemyId)).toEqual([elite.id, ...others.slice(1).map((e) => e.id)]);
     expect(flash[0]!.amount).toBeCloseTo(hp! * pw.P * (1 + settingNumber('status_smite_bonus')));
     expect(flash[1]!.amount).toBeCloseTo(hp! * pw.P);
+  });
+
+  // frame.ts, showStatuses, PICK (BALANCE-build.md l.89, "Flag of this hit, not a debuff"): `smite` is shown
+  // on the tick a hit on the body took the Smite bonus, and on that tick only. The flash's hit takes it as a
+  // weapon's does, so the body shows it as under a weapon's.
+  it('stage 3: a big body the flash strikes with Smite shows `smite` on the tick of that strike, as on every tick a hit on it took Smite and on no other; a plain body the flash strikes shows none', () => {
+    const [period] = tuple('mutation_holy_radiant_glory');
+    const fx = line('holy', 3);
+    const far = fx.state.view.h / 2 - settingNumber('aim_view_margin_L');
+    const elite = still(fx, 0, far, 'elite');
+    const plain = still(fx, 0, -far);
+    const flashed: number[] = [];
+    const byAWeapon: number[] = [];
+    const shown: number[] = [];
+    const plainFlashed: number[] = [];
+    const plainShown: number[] = [];
+    const span = fx.ctx.ticks(period!) + 1;
+    for (let i = 0; i < span; i++) {
+      const before = fx.hits.length;
+      const tick = fx.state.clock.tick;
+      run(fx, 1);
+      const now = fx.hits.slice(before);
+      if (now.some((h) => h.enemyId === elite.id && h.smite === true && h.weapon === mutationId('holy'))) flashed.push(tick);
+      if (now.some((h) => h.enemyId === elite.id && h.smite === true && h.weapon !== mutationId('holy'))) byAWeapon.push(tick);
+      if (now.some((h) => h.enemyId === plain.id && h.weapon === mutationId('holy'))) plainFlashed.push(tick);
+      if (elite.shown?.includes('smite')) shown.push(tick);
+      if (plain.shown?.includes('smite')) plainShown.push(tick);
+    }
+    expect(flashed.length).toBeGreaterThan(0);
+    expect(plainFlashed.length).toBeGreaterThan(0);
+    // The teeth: on the tick of the flash no weapon's hit took Smite on the body, so what is shown there is the flash's.
+    expect(flashed.filter((tick) => byAWeapon.includes(tick))).toEqual([]);
+    expect(shown).toEqual([...new Set([...flashed, ...byAWeapon])].sort((a, b) => a - b));
+    expect(plainShown).toEqual([]);
+  });
+
+  // The lead's ruling of Dec 4, 2026, 4:28 PM MT: no Smite on a part that is a thing, "FOR EVERY SUCH PART
+  // (the staff an elite plants, the Warchief's standard, the slab of land 6, the clapper of land 3)". A part
+  // takes Smite only as a body of the fight's one bar (frame.ts, `smites`), where it is its boss.
+  it('stage 3: the flash lands plain on a part that is a thing, the enemies\' and the boss\'s: no bonus and no flag; on a part that is a body of the fight\'s one bar, Smite as on its boss', () => {
+    const [period, , hp] = tuple('mutation_holy_radiant_glory');
+    const plain = [1, undefined] as const;
+    const smote = [1 + settingNumber('status_smite_bonus'), true] as const;
+    for (const [owner, word, bar, [mult, flag]] of [['enemies', 'Light', false, plain], ['boss', '', false, plain], ['boss', '', true, smote]] as const) {
+      const fx = line('holy', 3);
+      const pw = power(fx.state);
+      const far = fx.state.view.h / 2 - settingNumber('aim_view_margin_L');
+      const part = still(fx, 0, far, 'part');
+      part.owner = owner;
+      part.hpClass = word;
+      const now = fx.state.clock.tick;
+      if (bar) {
+        fx.state.boss = {
+          fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: part.id, stage: 'fight', warningUntil: now, ring: null,
+          open: false, openUntil: now, own: {}, enemyIds: [part.id],
+        };
+      }
+      run(fx, fx.ctx.ticks(period!) + 1);
+      const flash = sent(fx, 'holy');
+      expect(flash.map((h) => h.enemyId)).toEqual([part.id]);
+      expect(flash[0]!.amount).toBeCloseTo(hp! * pw.P * mult);
+      expect(flash[0]!.smite).toBe(flag);
+    }
   });
 
   it('contract 3: the flash is shown on each body it strikes, on the tick of the strike alone, as wide as the body is to a hit', () => {

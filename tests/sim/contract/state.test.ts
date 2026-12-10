@@ -9,6 +9,7 @@ import {
 } from '../../../src/sim/contract/index';
 import type { Enemy, InputEvent, RuleStream } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
+import { atViewOfOne } from './field-zoom-data';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -97,10 +98,12 @@ describe('the data reader', () => {
   it('refuses a level the data does not hold', () => {
     expect(() => data.level(levelId({ land: levels.length + 1, level: 1 }))).toThrow(/no level/);
   });
-  it('the camera at a ring: the view starts at 1.00x on the window, and the top HUD strip of the start stands in its base', () => {
+  it('the camera at a ring: the view starts at the data\'s start value on the window, and the top HUD strip of the start stands in its base', () => {
     const plain = makeFixture().state.view;
-    const v = { w: plain.w, h: plain.h };
-    expect(plain).toEqual({ x: 0, y: 0, w: v.w, h: v.h, zoom: ZOOM_NONE, base: { w: v.w, h: v.h, hudTop: 0 } });
+    // The window at 1.00x is the base; the rectangle shown is its sides times the field's start value.
+    const start = settingNumber('field_zoom_start');
+    const v = { w: plain.base.w, h: plain.base.h };
+    expect(plain).toEqual({ x: 0, y: 0, w: v.w * start, h: v.h * start, zoom: start, base: { w: v.w, h: v.h, hudTop: 0 } });
     // A share of the height (the plan's windows each give one): here what the zoom's cap stands over 1.00x.
     const share = settingNumber('boss_camera_max_zoom_out') - ZOOM_NONE;
     expect(share).toBeGreaterThan(0);
@@ -110,8 +113,8 @@ describe('the data reader', () => {
     expect('hudTop' in viewOf(v.w / v.h)).toBe(false);
     const held = makeFixture({ start: { view: withHud } }).state.view;
     expect(held.base).toEqual({ w: withHud.w, h: withHud.h, hudTop: share * withHud.h });
-    expect(held.zoom).toBe(ZOOM_NONE);
-    expect([held.w, held.h]).toEqual([withHud.w, withHud.h]);
+    expect(held.zoom).toBe(start);
+    expect([held.w, held.h]).toEqual([withHud.w * start, withHud.h * start]);
   });
 
   it('the camera at a ring: the loop\'s write of a window sets the base, and w and h as the base\'s times the zoom that stands', () => {
@@ -126,7 +129,10 @@ describe('the data reader', () => {
   });
 
   it('the hash, rule 6: a camera at rest is hashed as if its zoom and its base were not there; one that moved is hashed whole', () => {
-    const { state } = makeFixture();
+    // Rest is the window itself (ZOOM_NONE), whatever the data's start value: the bed is laid at a view of 1
+    // by name. A closer start is hashed from tick 0 (tests/sim/contract/field-zoom.test.ts).
+    const { state } = makeFixture({ data: atViewOfOne() });
+    expect(state.view.zoom).toBe(ZOOM_NONE);
     const rest = hashState(state);
     const before = structuredClone(state) as unknown as { view: Record<string, unknown> };
     delete before.view['zoom'];

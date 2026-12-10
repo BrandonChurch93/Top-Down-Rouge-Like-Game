@@ -11,7 +11,7 @@
 import { cos, sin } from '../../core/math';
 import { shapeBox } from '../contract/index';
 import type { JsonObject } from '../contract/index';
-import { cycle, DEG, facingAngle, foes, hit, inCircle, LEFT, num, row, show, strikeProps } from './frame';
+import { cycle, DEG, facingAngle, flash, foes, hit, inCircle, LEFT, num, ownNumber, row, show, strikeProps } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { inBeam } from './saints_ray';
 import { radial, sized } from './shapes';
@@ -38,7 +38,9 @@ function star(f: Fire): void {
   const own = (f.own['star'] ??= {}) as JsonObject;
   // PICK (BALANCE-weapons.md l.1129, "flash every 1.0 s", names no wind-up and no length of a flash): the
   // flash is one tick, the tick its cooldown starts; the Ray's wind-up and sweep are not kept.
-  if (!cycle({ ...f, own }, row(f, 'beam_cooldown_s'))) return;
+  // The tick the next flash falls on, as the cooldown holds it before this tick's turn (frame.ts, cycle).
+  const due = ownNumber(own, 'nextAt', f.now);
+  const flashes = cycle({ ...f, own }, row(f, 'beam_cooldown_s'));
   const at = f.state.rider.pos;
   // As the Ray's beam (saints_ray.ts; l.1239, "Area up to 5.87 L"): Area scales the width and the length,
   // the length held to the Ray's own cap and never below the row's own length.
@@ -55,12 +57,27 @@ function star(f: Fire): void {
     for (let b = 0; b < beams; b++) if (inBeam(body, at, facing + LEFT * b * step, length, half)) return true;
     return false;
   };
+  const beamAt = (b: number) => {
+    const angle = facing + LEFT * b * step;
+    return shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half);
+  };
+  if (!flashes) {
+    // THE TELL (the lead's ruling of Dec 6, 2026, 5:41 PM MT: "one show ... in the place and shape the strike
+    // takes ...; where the place can still move in the wind-up the show goes with it"): the beams the next
+    // flash will be, from the knight on his facing as they lie on this tick. Shapes of their own
+    // (`tell<beam>@`, phase `tell` for their whole life): no rule reads them. To undo: this one `show`.
+    // PICK (BALANCE-weapons.md l.1129, "flash every 1.0 s", names no wind-up, and the flash keeps none: the
+    // PICK above; the ruling asks the tell "from the first tick of the wind-up"; l.1239, the beams take the
+    // stats "as the Saint's Ray"): the tell lies for the Ray's own wind-up, w_ray_windup_s, BEFORE the flash's
+    // cooldown ends, and never from sooner than the tick after the flash before it. So the first flash of a
+    // carry, on its first tick, has none. No hit moves. The lead's working value of 6:16 PM MT.
+    const from = Math.max(due - f.ctx.ticks(num('w_ray_windup_s')), ownNumber(own, 'startAt', f.now) + 1);
+    if (f.now >= from && f.now < due) for (let b = 0; b < beams; b++) show(f, `tell${b}@${due}`, beamAt(b), { from, until: due - 1, phase: 'tell' });
+    return;
+  }
   strikeProps(f, crossed);
   // For the scene (contract 3, W1): the beams of this flash, each from the knight to its end, on its one tick.
-  for (let b = 0; b < beams; b++) {
-    const angle = facing + LEFT * b * step;
-    show(f, `beam${b}@${f.now}`, shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half), { from: f.now, until: f.now });
-  }
+  for (let b = 0; b < beams; b++) flash(f, `beam${b}@${f.now}`, beamAt(b));
   // PICK (BALANCE-weapons.md l.1129, "for 12 damage on each foe they cross"): a foe that two beams cross,
   // near the knight where they meet, is hit once a flash.
   // Stable id order. For a guard, as the Ray's pass (saints_ray.ts): a direct hit from the beams' root, the
@@ -73,4 +90,7 @@ function tick(f: Fire): void {
   star(f);
 }
 
-export const cathedralOfDawn: WeaponDef = { id: 'cathedral_of_dawn', key: 'cathedral', prefix: 'f', tick };
+export const cathedralOfDawn: WeaponDef = {
+  id: 'cathedral_of_dawn', key: 'cathedral', prefix: 'f', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

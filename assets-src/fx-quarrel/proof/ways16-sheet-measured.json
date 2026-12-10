@@ -1,0 +1,152 @@
+{
+ "main": "5c604899",
+ "bands": [
+  {
+   "what": "quarrelmaster",
+   "window": "wide",
+   "stills": "qm16_wide",
+   "pxPerL": 80,
+   "radiusL": 0.125,
+   "radiusPx": 10.0,
+   "allowedPx": 3.2,
+   "shafts": {
+    "0.7": {
+     "acrossPx": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "wantedPx": 15.0,
+     "worstFitPx": 3.61,
+     "waysOver": [
+      135.0
+     ],
+     "missilePx": [
+      918,
+      937
+     ],
+     "unlikeFirstPx": 0
+    },
+    "0.8": {
+     "acrossPx": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "wantedPx": 16.0,
+     "worstFitPx": 3.0,
+     "waysOver": [],
+     "missilePx": [
+      934,
+      957
+     ],
+     "unlikeFirstPx": 1072
+    },
+    "0.9": {
+     "acrossPx": [
+      17,
+      17,
+      17,
+      17
+     ],
+     "wantedPx": 17.0,
+     "worstFitPx": 2.24,
+     "waysOver": [],
+     "missilePx": [
+      969,
+      983
+     ],
+     "unlikeFirstPx": 2226
+    }
+   }
+  },
+  {
+   "what": "crossbowman",
+   "window": "wide",
+   "stills": "q16_wide",
+   "pxPerL": 80,
+   "radiusL": 0.11,
+   "radiusPx": 8.8,
+   "allowedPx": 3.2,
+   "shafts": {
+    "0.7": {
+     "acrossPx": [
+      14,
+      14,
+      14,
+      14
+     ],
+     "wantedPx": 14.16,
+     "worstFitPx": 2.83,
+     "waysOver": [],
+     "missilePx": [
+      843,
+      864
+     ],
+     "unlikeFirstPx": 0
+    },
+    "0.8": {
+     "acrossPx": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "wantedPx": 15.04,
+     "worstFitPx": 2.24,
+     "waysOver": [],
+     "missilePx": [
+      862,
+      885
+     ],
+     "unlikeFirstPx": 998
+    }
+   }
+  },
+  {
+   "what": "quarrelmaster",
+   "window": "phoneUpright",
+   "stills": "qm16_up",
+   "pxPerL": 96.44169222903548,
+   "radiusL": 0.125,
+   "radiusPx": 12.06,
+   "allowedPx": 3.86,
+   "shafts": {
+    "0.7": {
+     "acrossPx": [
+      20,
+      20,
+      21,
+      20
+     ],
+     "wantedPx": 20.44,
+     "worstFitPx": 3.0,
+     "waysOver": [],
+     "missilePx": [
+      1466,
+      1518
+     ],
+     "unlikeFirstPx": 0
+    },
+    "0.8": {
+     "acrossPx": [
+      22,
+      22,
+      21,
+      22
+     ],
+     "wantedPx": 21.64,
+     "worstFitPx": 2.24,
+     "waysOver": [],
+     "missilePx": [
+      1501,
+      1554
+     ],
+     "unlikeFirstPx": 1697
+    }
+   }
+  }
+ ]
+}

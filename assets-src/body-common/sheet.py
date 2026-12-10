@@ -91,6 +91,17 @@ def wrap(draw, text, font, width):
     return out + [line]
 
 
+def main_of():
+    """Which main the tree stands on, for a sheet's name and legend (the lead's rule of Dec 4, 2026, 10:32 PM MT, point 5:
+    "A sheet or still that shows a body is made from the 9:28 PM main or later, and its name says which main"):
+    the newest commit of origin/main that this tree holds, by its first eight. The script stops where git cannot say."""
+    r = subprocess.run(['git', 'merge-base', 'HEAD', 'origin/main'], cwd=ROOT, capture_output=True, text=True)
+    sha = r.stdout.strip()
+    if r.returncode != 0 or len(sha) != 40:
+        raise SystemExit('sheet: which main this tree stands on cannot be said (git merge-base HEAD origin/main)')
+    return 'main ' + sha[:8]
+
+
 def legend(sheet, title, lines):
     """The sheet under a band of words: `title`, then `lines` (a line a thing), then the tree."""
     size = max(15, sheet.width // 110)

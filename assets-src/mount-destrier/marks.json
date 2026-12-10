@@ -264,6 +264,498 @@
   "assets-src/mount-destrier/aura/fleck.png": {
    "original": "assets-src/mount-destrier/original/t1_rings.png",
    "sha256": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/1-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/flash-1-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_frost.png",
+   "sha256": "6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/2-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/flash-2-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t5_frost.png",
+   "sha256": "9fa8f5f6763180c6779c2623058dd5622f69be29855560f8c66f7b46353b44c4"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/3-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/frost/flash-3-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t6_frost.png",
+   "sha256": "267998427383c1bd32b68ace4f270691bd15299b83cac1c406145f9d1fc47709"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/folded-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-folded-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/opening-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-opening-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/spread-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/wing/flash-spread-horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/holy/raised-wing.png": {
+   "original": "assets-src/mount-destrier/original/t1_wing.png",
+   "sha256": "06017d5e2b016b385392eb48c323b4c143140264d6c090fad063f5264bd35066"
+  },
+  "assets-src/mount-destrier/holy/far-wing.png": {
+   "original": "assets-src/mount-destrier/original/t2_wing.png",
+   "sha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "assets-src/mount-destrier/holy/rayed-ring.png": {
+   "original": "assets-src/mount-destrier/original/t3_halo.png",
+   "sha256": "4346e4ea48622a6c5d4dbff0d9bdfb090ba6142da0cf54ed9c10289a80ba3fae"
   }
  }
 }

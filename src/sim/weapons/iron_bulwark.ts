@@ -127,4 +127,7 @@ export function bulwarkBlock(state: State, ctx: Ctx): boolean {
   return true;
 }
 
-export const ironBulwark: WeaponDef = { id: ID, key: KEY, prefix: 'w', tick, block: (f) => bulwarkBlock(f.state, f.ctx) };
+export const ironBulwark: WeaponDef = {
+  id: ID, key: KEY, prefix: 'w', tick, block: (f) => bulwarkBlock(f.state, f.ctx),
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult'],
+};

@@ -3,6 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { PAINTED, deathBoxL } from '../../../src/world/bodies/index';
+import { LEVEL_HANG } from '../../../src/world/bodies/clip';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
 import { BODIES as BIG } from '../../../src/world/bodies/big/index';
@@ -18,7 +19,11 @@ describe('deathBoxL: a dying body\'s own picture on the tick of its death', () =
   it('answers every look and form this folder paints: the first death key about the body\'s place, and the death\'s length', () => {
     for (const b of PAINTED) for (const form of b.forms) {
       const box = deathBoxL(b.id, form, only(`${b.part}/death-1`));
-      expect(box, `${b.part} ${form}`).toEqual({ left: 1, right: 3, up: 1.75, down: 0.25, ticks: regularBody(b.id, b.part, b.elite === true).clips.death.ticks });
+      const body = regularBody(b.id, b.part, b.elite === true);
+      // a Flier dies in the air: its picture stands its drawn length over its place, and its box ends at the place;
+      // a sweep's bird dies at its own hang, a share of its drawn length (clip.ts, LEVEL_HANG)
+      const lift = body.clips.aloft === true ? body.drawnL : body.clips.level === true ? LEVEL_HANG * body.drawnL : 0;
+      expect(box, `${b.part} ${form}`).toEqual({ left: 1, right: 3, up: 1.75 + lift, down: Math.max(0, 0.25 - lift), ticks: body.clips.death.ticks });
       expect(box!.ticks).toBeGreaterThan(0);
     }
   });
@@ -29,7 +34,13 @@ describe('deathBoxL: a dying body\'s own picture on the tick of its death', () =
       const sink = { now: 100, add: () => { /* none */ }, picture: (frame: string, x: number, y: number, sx: number, sy: number, _r: number, _t: number, _a: number, ax = 0.5, ay = 0.5) => { if (frame === `${b.part}/death-1`) laid.push([x - sx * ax, x + sx * (1 - ax), y - sy * ay, y + sy * (1 - ay)]); } } as unknown as WorldSink;
       regularPainter(regularBody(b.id, b.part, b.elite === true), frames)({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: 0, deadAt: 100 } as WorldItem, sink);
       const box = deathBoxL(b.id, b.forms[0]!, frames)!;
-      expect(laid, b.part).toEqual([[3 - box.left, 3 + box.right, 4 - box.up, 4 + box.down]]);
+      const clips = regularBody(b.id, b.part, b.elite === true).clips;
+      if (clips.aloft !== true && clips.level !== true) { expect(laid, b.part).toEqual([[3 - box.left, 3 + box.right, 4 - box.up, 4 + box.down]]); continue; }
+      // a Flier and a sweep's bird (an item of no radius is drawn on its place: looseOf): the picture's top and sides are the box's; its foot stands over the place, and the box ends at the place
+      expect(laid.length, b.part).toBe(1);
+      expect(laid[0]!.slice(0, 3), b.part).toEqual([3 - box.left, 3 + box.right, 4 - box.up]);
+      expect(laid[0]![3], b.part).toBeLessThan(4);
+      expect(box.down, b.part).toBe(0);
     }
   });
 

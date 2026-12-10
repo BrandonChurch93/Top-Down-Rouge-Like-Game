@@ -1,0 +1,136 @@
+{
+ "window": "wide",
+ "pxPerL": 80.0,
+ "still": "herald-wide-s59-wide.png",
+ "patchPx": [
+  848,
+  256
+ ],
+ "factor": 0.13827,
+ "places": {
+  "palest": {
+   "at": [
+    8,
+    551
+   ],
+   "meanL": 54.6,
+   "figures": [
+    {
+     "key": "idle-1",
+     "cutPx": 56,
+     "liftedPx": 56,
+     "tougherPx": 57,
+     "pxThatDiffer": 1694,
+     "pxThatDifferByOver24": 1420
+    },
+    {
+     "key": "move-1",
+     "cutPx": 56,
+     "liftedPx": 56,
+     "tougherPx": 56,
+     "pxThatDiffer": 1652,
+     "pxThatDifferByOver24": 1133
+    },
+    {
+     "key": "hit-1",
+     "cutPx": 59,
+     "liftedPx": 59,
+     "tougherPx": 60,
+     "pxThatDiffer": 1999,
+     "pxThatDifferByOver24": 1604
+    },
+    {
+     "key": "windup-2",
+     "cutPx": 40,
+     "liftedPx": 40,
+     "tougherPx": 41,
+     "pxThatDiffer": 1312,
+     "pxThatDifferByOver24": 809
+    },
+    {
+     "key": "strike-2",
+     "cutPx": 45,
+     "liftedPx": 45,
+     "tougherPx": 46,
+     "pxThatDiffer": 1672,
+     "pxThatDifferByOver24": 1329
+    },
+    {
+     "key": "recovery-2",
+     "cutPx": 55,
+     "liftedPx": 55,
+     "tougherPx": 56,
+     "pxThatDiffer": 1787,
+     "pxThatDifferByOver24": 1437
+    }
+   ]
+  },
+  "darkest": {
+   "at": [
+    700,
+    803
+   ],
+   "meanL": 52.2,
+   "figures": [
+    {
+     "key": "idle-1",
+     "cutPx": 56,
+     "liftedPx": 56,
+     "tougherPx": 57,
+     "pxThatDiffer": 1608,
+     "pxThatDifferByOver24": 1084
+    },
+    {
+     "key": "move-1",
+     "cutPx": 56,
+     "liftedPx": 56,
+     "tougherPx": 56,
+     "pxThatDiffer": 1699,
+     "pxThatDifferByOver24": 1333
+    },
+    {
+     "key": "hit-1",
+     "cutPx": 59,
+     "liftedPx": 59,
+     "tougherPx": 60,
+     "pxThatDiffer": 1951,
+     "pxThatDifferByOver24": 1537
+    },
+    {
+     "key": "windup-2",
+     "cutPx": 40,
+     "liftedPx": 40,
+     "tougherPx": 41,
+     "pxThatDiffer": 1333,
+     "pxThatDifferByOver24": 948
+    },
+    {
+     "key": "strike-2",
+     "cutPx": 45,
+     "liftedPx": 45,
+     "tougherPx": 46,
+     "pxThatDiffer": 1665,
+     "pxThatDifferByOver24": 1333
+    },
+    {
+     "key": "recovery-2",
+     "cutPx": 55,
+     "liftedPx": 55,
+     "tougherPx": 56,
+     "pxThatDiffer": 1782,
+     "pxThatDifferByOver24": 1429
+    }
+   ]
+  }
+ },
+ "keys": [
+  "idle-1",
+  "move-1",
+  "hit-1",
+  "windup-2",
+  "strike-2",
+  "recovery-2"
+ ],
+ "file": "Dusk Knight - Brigand Crossbowman, the plain form as cut and lifted to the approved picture's lightness beside the tougher form, before anything is cut - 2592x2703.jpg",
+ "bytes": 2004577
+}

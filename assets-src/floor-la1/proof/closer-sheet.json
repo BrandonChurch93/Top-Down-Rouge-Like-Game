@@ -1,0 +1,422 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_closer.py",
+ "tree": "6fa3e5e30148027d651df43b7ca9dea7a3d7fd1b",
+ "the_stills_tree": "16bfca14424f2826ca2368f3007e8d0c7c30b213",
+ "main": "main 06f459f6",
+ "the_datas_start_of_the_view": 0.75,
+ "the_pack_is_cut_at_px_a_L": 98.53,
+ "the_pack_is_cut_for": "ipad",
+ "seed": 20261202,
+ "the_closer_stills_made_by": "node tests/world/floors/dev/courtyard-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --crowd closer",
+ "the_beds_stills_made_by": "node tests/world/floors/dev/courtyard-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --crowd",
+ "windows": {
+  "wide": {
+   "closer": {
+    "file": "out/work/floors/courtyard-closer/courtyard-wide-crowd-closer-through-the-door.png",
+    "sha256": "198ae353c9ddd1b6b7df919c075e6f3834fa608004d4b405c3a10da34e2f14f4",
+    "tick": 1720,
+    "clock_s": 28.67,
+    "the_view": {
+     "x": -10.49425162267906,
+     "y": -9.365023296961237,
+     "w": 18.01149675464188,
+     "h": 10.131466924486057
+    },
+    "px_a_L": 106.6,
+    "the_foot_the_state_gives_px": [
+     1279.2,
+     738.8
+    ],
+    "the_pillar_as_drawn_box": [
+     1208,
+     598,
+     1346,
+     770
+    ],
+    "the_pillar_as_drawn_wide_px": 139,
+    "the_pillar_as_drawn_high_px": 173,
+    "the_pillar_px": 14936,
+    "its_middle_beside_the_foot_px": -2.2,
+    "covered_by_a_body_px": 790,
+    "covered_by_a_body_higher_on_the_screen_px": 291,
+    "covered_by_a_body_lower_px": 499,
+    "the_crowds_px": 48843,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 21,
+     "over": 8,
+     "under": 10,
+     "left": 8,
+     "right": 10,
+     "nearestL": 0.7525570881619577
+    },
+    "enemies": 22
+   },
+   "the_bed": {
+    "file": "out/work/floors/courtyard-bed/courtyard-wide-crowd-through-the-door.png",
+    "sha256": "ba7a5b2623f20b29864e4d1712a95c905399b4bceacbccd0d33eaa145ce169c1",
+    "tick": 2505,
+    "clock_s": 41.75,
+    "the_view": {
+     "x": -6.015312315967421,
+     "y": -11.909142699089951,
+     "w": 24,
+     "h": 13.5
+    },
+    "px_a_L": 80.0,
+    "the_foot_the_state_gives_px": [
+     841.2,
+     892.7
+    ],
+    "the_pillar_as_drawn_box": [
+     791,
+     789,
+     893,
+     918
+    ],
+    "the_pillar_as_drawn_wide_px": 103,
+    "the_pillar_as_drawn_high_px": 130,
+    "the_pillar_px": 8369,
+    "its_middle_beside_the_foot_px": 0.8,
+    "covered_by_a_body_px": 131,
+    "covered_by_a_body_higher_on_the_screen_px": 120,
+    "covered_by_a_body_lower_px": 11,
+    "the_crowds_px": 31172,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 26,
+     "over": 12,
+     "under": 6,
+     "left": 8,
+     "right": 10,
+     "nearestL": 0.8164537877686024
+    },
+    "enemies": 27
+   },
+   "the_pillars_height_closer_by_the_beds_measured": 1.331,
+   "the_views_ratio": 1.333,
+   "the_closer_still_draws_the_pack_times_larger_than_cut": 1.08,
+   "the_beds_still_draws_the_pack_times": 0.81
+  },
+  "ipad": {
+   "closer": {
+    "file": "out/work/floors/courtyard-closer/courtyard-ipad-crowd-closer-through-the-door.png",
+    "sha256": "65c8270474b463178c14f6818449c04afebe078f9dddd7e7c32125721ee50f47",
+    "tick": 2892,
+    "clock_s": 48.2,
+    "the_view": {
+     "x": -5.303236274745641,
+     "y": -11.942293262779831,
+     "w": 16.18709658410564,
+     "h": 12.140322438079231
+    },
+    "px_a_L": 126.52,
+    "the_foot_the_state_gives_px": [
+     746.1,
+     1330.0
+    ],
+    "the_pillar_as_drawn_box": [
+     666,
+     1166,
+     829,
+     1371
+    ],
+    "the_pillar_as_drawn_wide_px": 164,
+    "the_pillar_as_drawn_high_px": 206,
+    "the_pillar_px": 20984,
+    "its_middle_beside_the_foot_px": 1.4,
+    "covered_by_a_body_px": 381,
+    "covered_by_a_body_higher_on_the_screen_px": 381,
+    "covered_by_a_body_lower_px": 0,
+    "the_crowds_px": 100190,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 34,
+     "over": 11,
+     "under": 7,
+     "left": 7,
+     "right": 11,
+     "nearestL": 0.771719889715134
+    },
+    "enemies": 36
+   },
+   "the_bed": {
+    "file": "out/work/floors/courtyard-bed/courtyard-ipad-crowd-through-the-door.png",
+    "sha256": "9262f12b5b489f9c34c2d55ba1a3130b9108a06fdd8b368c0fc4783ae28eedfb",
+    "tick": 4000,
+    "clock_s": 66.67,
+    "the_view": {
+     "x": -5.916130995011108,
+     "y": -11.705771365940052,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "px_a_L": 98.53,
+    "the_foot_the_state_gives_px": [
+     867.9,
+     1182.4
+    ],
+    "the_pillar_as_drawn_box": [
+     806,
+     1055,
+     933,
+     1214
+    ],
+    "the_pillar_as_drawn_wide_px": 128,
+    "the_pillar_as_drawn_high_px": 160,
+    "the_pillar_px": 12757,
+    "its_middle_beside_the_foot_px": 1.6,
+    "covered_by_a_body_px": 238,
+    "covered_by_a_body_higher_on_the_screen_px": 97,
+    "covered_by_a_body_lower_px": 147,
+    "the_crowds_px": 70465,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 38,
+     "over": 11,
+     "under": 7,
+     "left": 7,
+     "right": 11,
+     "nearestL": 0.7653923138883243
+    },
+    "enemies": 41
+   },
+   "the_pillars_height_closer_by_the_beds_measured": 1.288,
+   "the_views_ratio": 1.284,
+   "the_closer_still_draws_the_pack_times_larger_than_cut": 1.28,
+   "the_beds_still_draws_the_pack_times": 1.0
+  },
+  "phoneUpright": {
+   "closer": {
+    "file": "out/work/floors/courtyard-closer/courtyard-phoneUpright-crowd-closer-through-the-door.png",
+    "sha256": "a14b8526535ba9e2b38ad9ebda8fc512cd767520b5660f4671a5a184ce4f482c",
+    "tick": 2515,
+    "clock_s": 41.92,
+    "the_view": {
+     "x": -5.555831358622929,
+     "y": -9.421719397453964,
+     "w": 9.29756872488402,
+     "h": 20.15656120509207
+    },
+    "px_a_L": 126.81,
+    "the_foot_the_state_gives_px": [
+     343.0,
+     1521.7
+    ],
+    "the_pillar_as_drawn_box": [
+     263,
+     1358,
+     426,
+     1563
+    ],
+    "the_pillar_as_drawn_wide_px": 164,
+    "the_pillar_as_drawn_high_px": 206,
+    "the_pillar_px": 21051,
+    "its_middle_beside_the_foot_px": 1.5,
+    "covered_by_a_body_px": 312,
+    "covered_by_a_body_higher_on_the_screen_px": 306,
+    "covered_by_a_body_lower_px": 6,
+    "the_crowds_px": 86081,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 29,
+     "over": 10,
+     "under": 8,
+     "left": 6,
+     "right": 12,
+     "nearestL": 0.7829817891355624
+    },
+    "enemies": 30
+   },
+   "the_bed": {
+    "file": "out/work/floors/courtyard-bed/courtyard-phoneUpright-crowd-through-the-door.png",
+    "sha256": "b478c97f2c177c88306d453e1e7b5b8127ad226257d4f6208839ee166ac1e04b",
+    "tick": 2503,
+    "clock_s": 41.72,
+    "the_view": {
+     "x": -6.098277042277899,
+     "y": -6.248469770056197,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "px_a_L": 96.44,
+    "the_foot_the_state_gives_px": [
+     454.3,
+     1157.3
+    ],
+    "the_pillar_as_drawn_box": [
+     393,
+     1033,
+     518,
+     1188
+    ],
+    "the_pillar_as_drawn_wide_px": 126,
+    "the_pillar_as_drawn_high_px": 156,
+    "the_pillar_px": 12233,
+    "its_middle_beside_the_foot_px": 1.2,
+    "covered_by_a_body_px": 191,
+    "covered_by_a_body_higher_on_the_screen_px": 191,
+    "covered_by_a_body_lower_px": 0,
+    "the_crowds_px": 61639,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 35,
+     "over": 10,
+     "under": 8,
+     "left": 7,
+     "right": 11,
+     "nearestL": 0.8088251318270845
+    },
+    "enemies": 36
+   },
+   "the_pillars_height_closer_by_the_beds_measured": 1.321,
+   "the_views_ratio": 1.315,
+   "the_closer_still_draws_the_pack_times_larger_than_cut": 1.29,
+   "the_beds_still_draws_the_pack_times": 0.98
+  },
+  "phoneSideways": {
+   "closer": {
+    "file": "out/work/floors/courtyard-closer/courtyard-phoneSideways-crowd-closer-through-the-door.png",
+    "sha256": "9f47de860bcfdf2a5739cc2cac38b5f243d9a82ed4350b38e617b3408294e046",
+    "tick": 1937,
+    "clock_s": 32.28,
+    "the_view": {
+     "x": -3.618381689891948,
+     "y": -6.111131703128336,
+     "w": 19.92533454857603,
+     "h": 9.190911358674155
+    },
+    "px_a_L": 128.28,
+    "the_foot_the_state_gives_px": [
+     780.1,
+     411.3
+    ],
+    "the_pillar_as_drawn_box": [
+     696,
+     250,
+     861,
+     457
+    ],
+    "the_pillar_as_drawn_wide_px": 166,
+    "the_pillar_as_drawn_high_px": 208,
+    "the_pillar_px": 21549,
+    "its_middle_beside_the_foot_px": -1.6,
+    "covered_by_a_body_px": 471,
+    "covered_by_a_body_higher_on_the_screen_px": 471,
+    "covered_by_a_body_lower_px": 0,
+    "the_crowds_px": 79563,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 25,
+     "over": 11,
+     "under": 7,
+     "left": 10,
+     "right": 8,
+     "nearestL": 0.7932475797796178
+    },
+    "enemies": 25
+   },
+   "the_bed": {
+    "file": "out/work/floors/courtyard-bed/courtyard-phoneSideways-crowd-through-the-door.png",
+    "sha256": "e919b130acc66b9cad0956f7693a0f0f72bec079a05f1db4996e6e2f36f4ca0d",
+    "tick": 3249,
+    "clock_s": 54.15,
+    "the_view": {
+     "x": -6.1564434931391485,
+     "y": -11.814846585801453,
+     "w": 26.50306045988761,
+     "h": 12.225003240300271
+    },
+    "px_a_L": 96.44,
+    "the_foot_the_state_gives_px": [
+     1148.4,
+     1005.6
+    ],
+    "the_pillar_as_drawn_box": [
+     1087,
+     880,
+     1212,
+     1036
+    ],
+    "the_pillar_as_drawn_wide_px": 126,
+    "the_pillar_as_drawn_high_px": 157,
+    "the_pillar_px": 12202,
+    "its_middle_beside_the_foot_px": 1.1,
+    "covered_by_a_body_px": 173,
+    "covered_by_a_body_higher_on_the_screen_px": 156,
+    "covered_by_a_body_lower_px": 17,
+    "the_crowds_px": 56176,
+    "the_crowd_by_the_rides_own_measure": {
+     "pillar": 0,
+     "within": 18,
+     "seen": 18,
+     "inView": 31,
+     "over": 11,
+     "under": 7,
+     "left": 7,
+     "right": 11,
+     "nearestL": 0.8211664685684822
+    },
+    "enemies": 33
+   },
+   "the_pillars_height_closer_by_the_beds_measured": 1.325,
+   "the_views_ratio": 1.33,
+   "the_closer_still_draws_the_pack_times_larger_than_cut": 1.3,
+   "the_beds_still_draws_the_pack_times": 0.98
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - A pillar against a crowd at the closer view beside the view of the whole window, LA1.3, main 06f459f6 - page 1 of 4 - 1339x3584.jpg",
+   "bytes": 1612362,
+   "quality": 92,
+   "size": [
+    1339,
+    3584
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - A pillar against a crowd at the closer view beside the view of the whole window, LA1.3, main 06f459f6 - page 2 of 4 - 1600x2239.jpg",
+   "bytes": 982014,
+   "quality": 92,
+   "size": [
+    1600,
+    2239
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - A pillar against a crowd at the closer view beside the view of the whole window, LA1.3, main 06f459f6 - page 3 of 4 - 1500x2389.jpg",
+   "bytes": 993907,
+   "quality": 92,
+   "size": [
+    1500,
+    2389
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - A pillar against a crowd at the closer view beside the view of the whole window, LA1.3, main 06f459f6 - page 4 of 4 - 1597x2357.jpg",
+   "bytes": 1006307,
+   "quality": 92,
+   "size": [
+    1597,
+    2357
+   ]
+  }
+ ],
+ "fault": "1. SOFTNESS: at the closer view the grass and the worn earth are drawn larger than the pack is cut (most on the iPad and the two phones) and blur, beside bodies and a pillar whose dark outlines stay hard: two sharpnesses in one picture. 2. SOFTNESS: on the iPad and the phones the joints of the pillar's blocks and its moss go soft at 300 percent; at 100 percent it holds. 3. READING: the crowd closes into one dark mass on one side of the pillar; where bodies overlap, one body's outline runs into the next and a single raider cannot be counted. 4. READING: the paving slabs that lie by the pillar are of the pillar's own stone colour and at a glance read as a piece of it fallen. 5. WEIGHT: the outline about each body is heavy at the closer view, heavier than the pillar's own. 6. OF THE SHEET, not of the picture: the two stills of a row are two rides, so the crowd of the one is not the crowd of the other; and the closer stills of the iPad and of the two phones were taken after the view had begun to open (their px a L are under the start's; the wide window's is at the start), so the panels' label 'the data's start' is the ride's start and not the still's own view.",
+ "seen": "THE TREE: the stills were made on the merge of main 06f459f6 (the landing of round T50, the first main whose data starts the view closer) into the floors' branch. LOOKED AT by the floors builder before this page was written, on the dry pages of the same stills: page 1 whole at a third; of pages 1 to 4 lower parts at their own px (page 1: the 100 percent pair and the head of the 300 percent pair; page 2: the feet of the 100 percent pair and the whole 300 percent pair; page 3: the feet of the 100 percent pair and the head of the 300 percent pair; page 4: the foot of the 300 percent pair). The two wide stills whole at three quarters. NOT looked at at their own px: the upper halves of the 100 percent panels of pages 2 to 4."
+}

@@ -554,12 +554,90 @@ def nine_sheet(word):
     ], 'The picture field as a nine-slice, by script')
 
 
+# ---------------------------------------------------------------- 4. the field's states, by the game's own painter
+AS = os.path.join(ROOT, 'out', 'work', 'stills', 'kit-as')
+AS_LINE = os.path.join(ROOT, 'out', 'work', 'stills', 'kit-as-line')
+STATES_MOMENT = 'outfitter/owned_equip'
+STATES = [('tile look Knight\'s Plate', 'well.art.field', 'the field'), ('tile look Borderland Keep', 'well.art.field.locked', 'locked'), ('tile look Tourney Champion', 'well.art.field.chosen', 'chosen')]
+STATE_WINDOWS = {'wide': ('computer', 'the wide window'), 'ipad': ('ipad', 'the iPad'), 'phoneUpright': ('upright_phone', 'the upright phone')}
+# One still more, asked by the lead (9:57 AM MT, Dec 4): on the upright phone the chosen tile is out of sight at
+# STATES_MOMENT, so the same three panels at a moment of the same screen where it is in sight.
+PHONE_MOMENT = 'outfitter/tab_horse_cloth'
+PHONE_STATES = [None, ('tile look Midnight Chevrons', 'well.art.field.locked', 'locked'), ('tile look Crimson Sunbursts', 'well.art.field.chosen', 'chosen')]
+PHONE_WINDOWS = {'phoneUpright': STATE_WINDOWS['phoneUpright']}
+
+
+def differ(a, b):
+    """The px that differ between two stills and their box, or (0, None) where they are equal."""
+    d = (np.array(a).astype(int) != np.array(b).astype(int)).any(axis=2)
+    if not d.any():
+        return 0, None
+    ys, xs = np.where(d)
+    return int(d.sum()), (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+
+
+def states_sheet(word, moment=None, states=None, windows=None, title=None, name=None):
+    """The field and its two states on the Outfitter's tiles, drawn by the game's own painter (stills.mjs --as)."""
+    moment, states, windows = moment or STATES_MOMENT, states or STATES, windows or STATE_WINDOWS
+    said_of = '. '.join(f'{s[2][0].upper()}{s[2][1:]}: {s[0].replace("tile look ", "")}' for s in states if s) + '.'
+    laid_rows = [s[1] for s in states if s]
+    rows_said, how_many = ', '.join(laid_rows[:-1]) + ' and ' + laid_rows[-1], {2: 'two', 3: 'three'}[len(laid_rows)]
+    rows = []
+    for window, (shape, said) in windows.items():
+        tree = layout(moment, shape)
+        as_is, laid, lined = still(AS_IS, moment, window), still(AS, moment, window), still(AS_LINE, moment, window)
+        unit = unit_of(tree, as_is)
+        els = elements(tree)
+        tile_el, tile = named(els, states[2][0])
+        rim_el = next(c for c in tile_el['children'] if 'gold rim' in c.get('name', ''))
+        want = (round(tile[2] * unit), round(tile[3] * unit))            # the layout's own size of a tile, in px of this still
+        # PROVEN apart before anything is written: the game as it is against the parts laid, and where the chosen
+        # tile is in sight, its rim at the tile's line against its rim at the gold line's.
+        count, box = differ(as_is, laid)
+        assert count > 0, f'{window}: the stills with the parts laid equal the game\'s pixel for pixel'
+        more, chosen = differ(laid, lined)
+        crop = grown([box[0], box[1], box[2] - box[0], box[3] - box[1]], 10 * unit, as_is.size)
+        lines_b = [f'MEASURED: {count} px differ from the game\'s, all inside {box[2] - box[0]} x {box[3] - box[1]} px at {box[0]}, {box[1]}']
+        panels = [
+            panel(as_is.crop(crop), ['AS THE GAME IS: the tiles\' rim and ground by code', f'a tile {want[0]} x {want[1]} px ({tile[2]:g} x {tile[3]:g} of the layout), line {tile_el["stroke_w"]:g}, the gold line {rim_el["stroke_w"]:g}']),
+            panel(laid.crop(crop), [f'THE {how_many.upper()} ROWS LAID by the game\'s painter, each rim at the tile\'s line'] + lines_b),
+        ]
+        if chosen is not None:
+            got = (chosen[2] - chosen[0], chosen[3] - chosen[1])
+            # the place the sheet claims: what differs is the chosen tile and nothing else, the layout's size to 2 px
+            assert abs(got[0] - want[0]) <= 2 and abs(got[1] - want[1]) <= 2, (window, got, want)
+            panels.append(panel(lined.crop(crop), ['THE CHOSEN RIM AS THICK AS TODAY\'S GOLD LINE (the element\'s own slice_pt)', f'MEASURED: {more} px differ from the panel to the left, all inside {got[0]} x {got[1]} px at {chosen[0]}, {chosen[1]}: the chosen tile, {want[0]} x {want[1]} by the layout']))
+            near = grown([chosen[0], chosen[1], got[0] * 0.42, got[1]], 3 * unit, as_is.size)
+            times = max(2, round(ZOOM * 1.0 / unit)) if unit < 1.5 else 2
+            zooms = [panel(zoom(img, near, times), [f'{what}, x{times}']) for img, what in ((as_is, 'the chosen tile as the game is'), (laid, 'chosen, the rim at the tile\'s line'), (lined, 'chosen, the rim at the gold line\'s'))]
+        else:
+            zooms = []
+            panels[1] = panel(laid.crop(crop), ['THE FIELD AND LOCKED LAID by the game\'s painter (the chosen tile is out of sight at this moment)'] + lines_b)
+        rows.append(row(panels, f'{said}, {as_is.width} x {as_is.height}: the Outfitter ({moment}), at the game\'s own px. {said_of}'))
+        if zooms:
+            rows.append(row(zooms, f'{said}: the chosen tile\'s left end'))
+    wells = [(Image.open(os.path.join(HERE, 'original', 'redraw', f'well.art.{n}.png')).convert('RGBA'), n) for n in ('normal', 'chosen', 'locked')] if states is STATES else []
+    rows.append(row([panel(Image.alpha_composite(Image.new('RGBA', (w.width // 2, w.height // 2), GROUND + (255,)), w.resize((w.width // 2, w.height // 2), Image.LANCZOS)).convert('RGB'), [f'well.art.{n}.png, at half its own px', f'{w.width} x {w.height} px']) for w, n in wells], 'The three pictures the rows are cut from: the kit\'s own redrawn tiles, one fixed shape each, not judged') if wells else row([panel(Image.new('RGB', (8, 8), GROUND), ['The pictures the rows are cut from stand on the sheet of the wide rows (The picture field\'s states chosen and locked as nine slices, by the game\'s painter).'])], 'The same rows, the same pictures: one still more, where the chosen tile is in sight on the upright phone'))
+    return sheet(rows, title or 'The picture field and its states chosen and locked, as nine slices on the Outfitter\'s tiles: drawn by the game\'s own painter', [
+        f'Nothing generated, no pixel made: the rows {rows_said} lay the kit\'s own tiles as frames with their own centre. NOT APPROVED. Made by assets-src/ui-kit/proof_looks.py on {word}.',
+        f'The stills are the tool\'s trial, NOT a moment of the game: tests/world/kit/stills.mjs --as answers {how_many} elements of the layout with the part in place of the rim and ground by code, and the game\'s painter draws them.',
+        f'Only those {how_many} tiles are changed; every other tile stays by code, so the two ways stand side by side in one still. Each pair of stills was proven apart by the script before the sheet was written.',
+    ], name or 'The picture field\'s states chosen and locked as nine slices, by the game\'s painter')
+
+
+def states_phone_sheet(word):
+    """The same panels on the upright phone at a moment where the chosen tile is in sight."""
+    return states_sheet(word, PHONE_MOMENT, PHONE_STATES, PHONE_WINDOWS,
+                        'The picture field\'s states chosen and locked on the upright phone, the chosen tile in sight: drawn by the game\'s own painter',
+                        'The picture field\'s states chosen and locked on the upright phone, by the game\'s painter')
+
+
 def main():
     word = sys.argv[1] if len(sys.argv) > 1 else 'a tree not named'
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
     # The second word names the sheets to make; with none, the three of the first look. `open`: the open chest's alone;
     # `lid`: the open chest's lid rimmed in iron beside the take's (the same stills as `open`).
-    sheets = {'divider': divider_sheet, 'chest': chest_sheet, 'nine': nine_sheet, 'open': open_chest_sheet, 'lid': lid_sheet}
+    sheets = {'divider': divider_sheet, 'chest': chest_sheet, 'nine': nine_sheet, 'open': open_chest_sheet, 'lid': lid_sheet, 'states': states_sheet, 'states_phone': states_phone_sheet}
     for name in (sys.argv[2].split(',') if len(sys.argv) > 2 else ['divider', 'chest', 'nine']):
         sheets[name](word)
 

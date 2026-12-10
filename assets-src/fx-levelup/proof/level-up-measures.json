@@ -1,0 +1,705 @@
+{
+ "main": "bb9f84f1",
+ "addendum": "kit/addenda/037-level-up-is-a-moment.md at origin/lead/addenda-037 = 4e0866a547e811cc0d669a68be8fac2ce72d6033",
+ "seed": 20261202,
+ "look": {
+  "ring_reach": 0.3,
+  "ring_start": 0.04,
+  "ring_light": 0.95,
+  "ring_fade": 2.2,
+  "ring_width_pt": [
+   4.0,
+   1.6
+  ],
+  "ring_wake": 0.22,
+  "rays": 12,
+  "ray_rx": 0.64,
+  "ray_ry": 1.25,
+  "ray_turn_s": 48.0,
+  "ray_light": 0.5,
+  "ray_glow": 0.22,
+  "spark_born": 60,
+  "spark_life_s": [
+   0.24,
+   0.4
+  ],
+  "spark_size_pt": [
+   2.4,
+   5.0
+  ],
+  "spark_speed_pt": [
+   60.0,
+   230.0
+  ],
+  "spark_fall_pt": 260.0,
+  "sweep_width": 0.3,
+  "sweep_lean": 0.4,
+  "sweep_light": 0.95,
+  "steady_light": 0.4,
+  "pip_period_s": 1.2,
+  "pip_halo": [
+   0.5,
+   0.78
+  ],
+  "pip_light": [
+   0.18,
+   0.62
+  ],
+  "pip_steady": 0.5,
+  "xp_light": 0.8,
+  "xp_fill": 0.18,
+  "xp_glow_pt": 2.0,
+  "xp_steady": 0.55,
+  "peak_share": 0.6
+ },
+ "settings": {
+  "level_up_field_light": 0.4,
+  "level_up_dim_s": 0.25,
+  "level_up_ring_s": 0.35,
+  "level_up_xp_pulse_s": 0.12,
+  "level_up_heading_from_s": 0.08,
+  "level_up_heading_s": 0.4,
+  "level_up_heading_scales": [
+   0.6,
+   1.08,
+   1.0
+  ],
+  "level_up_sparks_from_s": 0.08,
+  "level_up_sparks_s": 0.7,
+  "level_up_sparks_most": 40.0,
+  "level_up_cards_from_s": 0.38,
+  "level_up_card_rise_s": 0.26,
+  "level_up_card_gap_s": 0.08,
+  "level_up_tools_from_s": 0.7,
+  "level_up_tools_fade_s": 0.15,
+  "level_up_input_opens_s": 0.8,
+  "level_up_choice_pulse_s": 0.18,
+  "level_up_choice_fall_s": 0.15,
+  "level_up_choice_lift_from_s": 0.2,
+  "level_up_choice_lift_s": 0.2,
+  "level_up_choice_s": 0.4,
+  "level_up_reduce_motion_fade_s": 0.15
+ },
+ "windows": {
+  "wide-pale": {
+   "step": 360,
+   "tick": 360,
+   "level": 1,
+   "enemies": 8,
+   "floor_under_ring": 128.0,
+   "floor_under_heading": 132.4,
+   "knight_px": [
+    958.8,
+    582.5
+   ],
+   "px_per_L": 106.67,
+   "layout_line_of_addendum": 86,
+   "knight_red_cloth_from_ring_middle_px": [
+    28.8,
+    -70.0,
+    671
+   ],
+   "xp_bar_drawn_minus_layout_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sparks": {
+    "dealt": 60,
+    "born": 48,
+    "alive_at": {
+     "0.12 s": 2,
+     "0.30 s": 20,
+     "0.48 s": 39,
+     "0.64 s": 22,
+     "0.80 s": 0
+    },
+    "most_alive_by_60_a_second": 40,
+    "allowed": 40,
+    "last_death_s": 0.78
+   },
+   "heading_middle_minus_window_middle_px": 0.5,
+   "ring": [
+    {
+     "t": 0.12,
+     "radius_px": 202,
+     "wanted_px": 202.7,
+     "middle_off_px": [
+      0.7,
+      -0.0
+     ]
+    },
+    {
+     "t": 0.3,
+     "radius_px": 318,
+     "wanted_px": 318.3,
+     "middle_off_px": [
+      -0.3,
+      -0.0
+     ]
+    }
+   ],
+   "pixels_left_at_choice_end": 0,
+   "reduce_motion_heading_crop_pixels_differing_0.40_vs_0.80": 0,
+   "full_heading_crop_pixels_differing_0.80_vs_1.60": 96733,
+   "side_by_side_least_pixels_differing": {
+    "heading": 36100,
+    "ring_xp_pips_choice": 11210
+   },
+   "lit": {
+    "in full 0.12 s": {
+     "share_of_window_lit_percent": 2.41,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.30 s": {
+     "share_of_window_lit_percent": 3.24,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.48 s": {
+     "share_of_window_lit_percent": 3.28,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.64 s": {
+     "share_of_window_lit_percent": 3.06,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.80 s": {
+     "share_of_window_lit_percent": 2.84,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.15 s": {
+     "share_of_window_lit_percent": 2.99,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.80 s": {
+     "share_of_window_lit_percent": 3.19,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.48 s": {
+     "share_of_window_lit_percent": 5.63,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.00 s": {
+     "share_of_window_lit_percent": 0.42,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.06 s": {
+     "share_of_window_lit_percent": 5.09,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.06 s": {
+     "share_of_window_lit_percent": 3.78,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.20 s": {
+     "share_of_window_lit_percent": 2.61,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.80 s": {
+     "share_of_window_lit_percent": 2.58,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 1.80 s": {
+     "share_of_window_lit_percent": 3.19,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 1.80 s": {
+     "share_of_window_lit_percent": 5.14,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.15 s": {
+     "share_of_window_lit_percent": 2.7,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.30 s": {
+     "share_of_window_lit_percent": 1.46,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.40 s": {
+     "share_of_window_lit_percent": 0.0,
+     "pixels_raised_past_the_palest_gold": 0
+    }
+   },
+   "most_lit_percent": 5.63,
+   "pixels_raised_past_the_palest_gold": 0
+  },
+  "wide-dark": {
+   "step": 7732,
+   "tick": 7612,
+   "level": 7,
+   "enemies": 52,
+   "floor_under_ring": 123.3,
+   "floor_under_heading": 118.6,
+   "knight_px": [
+    956.0,
+    572.7
+   ],
+   "px_per_L": 98.94,
+   "layout_line_of_addendum": 86,
+   "knight_red_cloth_from_ring_middle_px": [
+    -31.1,
+    -67.9,
+    667
+   ],
+   "xp_bar_drawn_minus_layout_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sparks": {
+    "dealt": 60,
+    "born": 48,
+    "alive_at": {
+     "0.12 s": 2,
+     "0.30 s": 20,
+     "0.48 s": 39,
+     "0.64 s": 22,
+     "0.80 s": 0
+    },
+    "most_alive_by_60_a_second": 40,
+    "allowed": 40,
+    "last_death_s": 0.78
+   },
+   "heading_middle_minus_window_middle_px": 0.5,
+   "ring": [
+    {
+     "t": 0.12,
+     "radius_px": 202,
+     "wanted_px": 202.7,
+     "middle_off_px": [
+      0.0,
+      -0.2
+     ]
+    },
+    {
+     "t": 0.3,
+     "radius_px": 318,
+     "wanted_px": 318.3,
+     "middle_off_px": [
+      -0.5,
+      -0.2
+     ]
+    }
+   ],
+   "pixels_left_at_choice_end": 0,
+   "reduce_motion_heading_crop_pixels_differing_0.40_vs_0.80": 0,
+   "full_heading_crop_pixels_differing_0.80_vs_1.60": 97163,
+   "side_by_side_least_pixels_differing": {
+    "heading": 36100,
+    "ring_xp_pips_choice": 11320
+   },
+   "lit": {
+    "in full 0.12 s": {
+     "share_of_window_lit_percent": 2.49,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.30 s": {
+     "share_of_window_lit_percent": 3.28,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.48 s": {
+     "share_of_window_lit_percent": 3.33,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.64 s": {
+     "share_of_window_lit_percent": 3.11,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.80 s": {
+     "share_of_window_lit_percent": 2.88,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.15 s": {
+     "share_of_window_lit_percent": 3.05,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.80 s": {
+     "share_of_window_lit_percent": 3.23,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.48 s": {
+     "share_of_window_lit_percent": 5.68,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.00 s": {
+     "share_of_window_lit_percent": 0.43,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.06 s": {
+     "share_of_window_lit_percent": 5.14,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.06 s": {
+     "share_of_window_lit_percent": 3.84,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.20 s": {
+     "share_of_window_lit_percent": 2.64,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.80 s": {
+     "share_of_window_lit_percent": 2.62,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 1.80 s": {
+     "share_of_window_lit_percent": 3.23,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 1.80 s": {
+     "share_of_window_lit_percent": 5.18,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.15 s": {
+     "share_of_window_lit_percent": 2.74,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.30 s": {
+     "share_of_window_lit_percent": 1.61,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.40 s": {
+     "share_of_window_lit_percent": 0.0,
+     "pixels_raised_past_the_palest_gold": 0
+    }
+   },
+   "most_lit_percent": 5.68,
+   "pixels_raised_past_the_palest_gold": 0
+  },
+  "phoneUpright-pale": {
+   "step": 3674,
+   "tick": 3594,
+   "level": 5,
+   "enemies": 13,
+   "floor_under_ring": 127.9,
+   "floor_under_heading": 126.2,
+   "knight_px": [
+    584.7,
+    1205.8
+   ],
+   "px_per_L": 126.98,
+   "layout_line_of_addendum": 87,
+   "knight_red_cloth_from_ring_middle_px": [
+    -40.1,
+    -87.2,
+    1248
+   ],
+   "xp_bar_drawn_minus_layout_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sparks": {
+    "dealt": 60,
+    "born": 48,
+    "alive_at": {
+     "0.12 s": 2,
+     "0.30 s": 20,
+     "0.48 s": 39,
+     "0.64 s": 22,
+     "0.80 s": 0
+    },
+    "most_alive_by_60_a_second": 40,
+    "allowed": 40,
+    "last_death_s": 0.78
+   },
+   "heading_middle_minus_window_middle_px": -0.5,
+   "ring": [
+    {
+     "t": 0.12,
+     "radius_px": 221,
+     "wanted_px": 221.3,
+     "middle_off_px": [
+      -0.7,
+      0.2
+     ]
+    },
+    {
+     "t": 0.3,
+     "radius_px": 347,
+     "wanted_px": 347.4,
+     "middle_off_px": [
+      -0.2,
+      -0.3
+     ]
+    }
+   ],
+   "pixels_left_at_choice_end": 0,
+   "reduce_motion_heading_crop_pixels_differing_0.40_vs_0.80": 0,
+   "full_heading_crop_pixels_differing_0.80_vs_1.60": 142414,
+   "side_by_side_least_pixels_differing": {
+    "heading": 18006,
+    "ring_xp_pips_choice": 10410
+   },
+   "lit": {
+    "in full 0.12 s": {
+     "share_of_window_lit_percent": 2.4,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.30 s": {
+     "share_of_window_lit_percent": 3.14,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.48 s": {
+     "share_of_window_lit_percent": 3.23,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.64 s": {
+     "share_of_window_lit_percent": 2.94,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.80 s": {
+     "share_of_window_lit_percent": 2.7,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.15 s": {
+     "share_of_window_lit_percent": 2.81,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.80 s": {
+     "share_of_window_lit_percent": 2.98,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.48 s": {
+     "share_of_window_lit_percent": 4.3,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.00 s": {
+     "share_of_window_lit_percent": 0.43,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.06 s": {
+     "share_of_window_lit_percent": 3.04,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.06 s": {
+     "share_of_window_lit_percent": 2.43,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.20 s": {
+     "share_of_window_lit_percent": 2.52,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.80 s": {
+     "share_of_window_lit_percent": 2.42,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 1.80 s": {
+     "share_of_window_lit_percent": 2.98,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 1.80 s": {
+     "share_of_window_lit_percent": 3.63,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.15 s": {
+     "share_of_window_lit_percent": 2.61,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.30 s": {
+     "share_of_window_lit_percent": 1.37,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.40 s": {
+     "share_of_window_lit_percent": 0.0,
+     "pixels_raised_past_the_palest_gold": 0
+    }
+   },
+   "most_lit_percent": 4.3,
+   "pixels_raised_past_the_palest_gold": 0
+  },
+  "phoneUpright-dark": {
+   "step": 12380,
+   "tick": 12220,
+   "level": 9,
+   "enemies": 54,
+   "floor_under_ring": 124.7,
+   "floor_under_heading": 109.0,
+   "knight_px": [
+    576.1,
+    1186.0
+   ],
+   "px_per_L": 108.36,
+   "layout_line_of_addendum": 87,
+   "knight_red_cloth_from_ring_middle_px": [
+    -39.4,
+    -77.3,
+    752
+   ],
+   "xp_bar_drawn_minus_layout_px": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sparks": {
+    "dealt": 60,
+    "born": 48,
+    "alive_at": {
+     "0.12 s": 2,
+     "0.30 s": 20,
+     "0.48 s": 39,
+     "0.64 s": 22,
+     "0.80 s": 0
+    },
+    "most_alive_by_60_a_second": 40,
+    "allowed": 40,
+    "last_death_s": 0.78
+   },
+   "heading_middle_minus_window_middle_px": -0.5,
+   "ring": [
+    {
+     "t": 0.12,
+     "radius_px": 221,
+     "wanted_px": 221.3,
+     "middle_off_px": [
+      0.4,
+      0.0
+     ]
+    },
+    {
+     "t": 0.3,
+     "radius_px": 347,
+     "wanted_px": 347.4,
+     "middle_off_px": [
+      -0.1,
+      -0.5
+     ]
+    }
+   ],
+   "pixels_left_at_choice_end": 0,
+   "reduce_motion_heading_crop_pixels_differing_0.40_vs_0.80": 0,
+   "full_heading_crop_pixels_differing_0.80_vs_1.60": 142938,
+   "side_by_side_least_pixels_differing": {
+    "heading": 18006,
+    "ring_xp_pips_choice": 11190
+   },
+   "lit": {
+    "in full 0.12 s": {
+     "share_of_window_lit_percent": 2.57,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.30 s": {
+     "share_of_window_lit_percent": 3.17,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.48 s": {
+     "share_of_window_lit_percent": 3.26,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.64 s": {
+     "share_of_window_lit_percent": 2.97,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.80 s": {
+     "share_of_window_lit_percent": 2.73,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.15 s": {
+     "share_of_window_lit_percent": 2.85,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 0.80 s": {
+     "share_of_window_lit_percent": 3.01,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.48 s": {
+     "share_of_window_lit_percent": 4.33,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.00 s": {
+     "share_of_window_lit_percent": 0.42,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 0.06 s": {
+     "share_of_window_lit_percent": 3.2,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 0.06 s": {
+     "share_of_window_lit_percent": 2.58,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.20 s": {
+     "share_of_window_lit_percent": 2.56,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in full 1.80 s": {
+     "share_of_window_lit_percent": 2.45,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in calm 1.80 s": {
+     "share_of_window_lit_percent": 3.01,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "in steady 1.80 s": {
+     "share_of_window_lit_percent": 3.66,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.15 s": {
+     "share_of_window_lit_percent": 2.64,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.30 s": {
+     "share_of_window_lit_percent": 1.47,
+     "pixels_raised_past_the_palest_gold": 0
+    },
+    "out full 0.40 s": {
+     "share_of_window_lit_percent": 0.0,
+     "pixels_raised_past_the_palest_gold": 0
+    }
+   },
+   "most_lit_percent": 4.33,
+   "pixels_raised_past_the_palest_gold": 0
+  }
+ },
+ "paint_colours": {
+  "gold": "#D9A441",
+  "palest": [
+   234,
+   211,
+   169
+  ],
+  "nearest_to_a_danger_colour_rgb_distance": 112.7,
+  "danger_line_of_addendum": 117
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - LEVEL UP paint - computer - pale ground - heading - main bb9f84f1 - 1620x2002.png",
+   "bytes": 1842851
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - computer - pale ground - ring, bar, pips, choice - main bb9f84f1 - 1620x3164.png",
+   "bytes": 2193728
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - computer - dark ground - heading - main bb9f84f1 - 1620x2002.png",
+   "bytes": 1966217
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - computer - dark ground - ring, bar, pips, choice - main bb9f84f1 - 1620x3165.png",
+   "bytes": 2296255
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - upright phone - pale ground - heading - main bb9f84f1 - 1774x2298.png",
+   "bytes": 2417267
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - upright phone - pale ground - ring, bar, pips, choice - main bb9f84f1 - 1914x3376.png",
+   "bytes": 2654281
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - upright phone - dark ground - heading - main bb9f84f1 - 1774x2298.png",
+   "bytes": 2881400
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - upright phone - dark ground - ring, bar, pips, choice - main bb9f84f1 - 1914x3376.png",
+   "bytes": 2962107
+  },
+  {
+   "file": "Dusk Knight - LEVEL UP paint - the whole window scaled - main bb9f84f1 - 2966x1443.png",
+   "bytes": 2057985
+  }
+ ]
+}

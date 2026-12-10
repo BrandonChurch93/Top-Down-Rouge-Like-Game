@@ -296,3 +296,136 @@ export function shelves(items, pad, max) {
   }
   return sheets;
 }
+
+/** By the key, for an order that is the same whatever the list's own order. */
+const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+/** The orders a sheet's frames are taken in: the tallest first (the old way), the largest, the widest, the longest side, the longest way round. */
+const ORDERS = {
+  height: (a, b) => b.h - a.h || b.w - a.w || byKey(a, b),
+  area: (a, b) => b.w * b.h - a.w * a.h || byKey(a, b),
+  width: (a, b) => b.w - a.w || b.h - a.h || byKey(a, b),
+  side: (a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) || byKey(a, b),
+  round: (a, b) => b.w + b.h - a.w - a.h || byKey(a, b),
+};
+/**
+ * The rules by which a frame takes one of the free rectangles that hold it; each gives numbers of which the
+ * least wins, the first number first. `low`: the lowest, then the leftmost (the old way). `rows`: the one that
+ * leaves the sheet the fewest rows, then the lowest, then the leftmost. `snug`: the fewest rows, then the one
+ * the frame fits tightest (the least left over on its tighter side), then the lowest, then the leftmost.
+ */
+const RULES = {
+  low: (f) => [f.y, f.x],
+  rows: (f, w, h, height) => [Math.max(height, f.y + h), f.y, f.x],
+  snug: (f, w, h, height) => [Math.max(height, f.y + h), Math.min(f.w - w, f.h - h), f.y, f.x],
+};
+const less = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+/** The ways a sheet is laid, `<order>/<rule>`: the old way is the first, and the first tried keeps a tie. */
+export const LAYS = Object.keys(ORDERS).flatMap((o) => Object.keys(RULES).map((r) => `${o}/${r}`));
+
+/**
+ * One sheet of `width` by at most `max`, laid one way of LAYS (`by`, the old way where none is named): every
+ * item placed in a free rectangle, the items in the way's order and each in the rectangle its rule picks; null
+ * where one does not fit. It fills a sheet tighter than shelves do when the frames of one sheet are of many
+ * heights (PACK.md, The lay), which is what a kind's own frames are.
+ */
+export function layBy(items, pad, width, max, by = LAYS[0]) {
+  const [o, r] = String(by).split('/');
+  const sort = ORDERS[o], rule = RULES[r];
+  if (!sort || !rule) throw new Error(`the lay ${by} is none of ${LAYS.join(', ')}`);
+  const order = [...items].sort(sort);
+  let free = [{ x: 0, y: 0, w: width, h: max }];
+  const at = new Map();
+  let height = 0;
+  for (const it of order) {
+    const w = it.w + 2 * pad, h = it.h + 2 * pad;
+    let spot = null, least = null;
+    for (const f of free) {
+      if (f.w < w || f.h < h) continue;
+      const score = rule(f, w, h, height);
+      if (!spot || less(score, least)) { spot = f; least = score; }
+    }
+    if (!spot) return null;
+    const x = spot.x, y = spot.y;
+    at.set(it.key, [x + pad, y + pad]);
+    height = Math.max(height, y + h);
+    // what is left of every free rectangle the frame lies in: the strips to its four sides
+    const next = [];
+    for (const f of free) {
+      if (x >= f.x + f.w || x + w <= f.x || y >= f.y + f.h || y + h <= f.y) { next.push(f); continue; }
+      if (x > f.x) next.push({ x: f.x, y: f.y, w: x - f.x, h: f.h });
+      if (x + w < f.x + f.w) next.push({ x: x + w, y: f.y, w: f.x + f.w - x - w, h: f.h });
+      if (y > f.y) next.push({ x: f.x, y: f.y, w: f.w, h: y - f.y });
+      if (y + h < f.y + f.h) next.push({ x: f.x, y: y + h, w: f.w, h: f.y + f.h - y - h });
+    }
+    // a strip that lies whole in another says nothing new (of two alike the first is kept)
+    const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
+    free = next.filter((a, i) => !next.some((b, k) => k !== i && inside(a, b) && (k < i || !inside(b, a))));
+  }
+  return { width, height: Math.min(max, Math.ceil(height / 4) * 4), at, by };
+}
+
+/**
+ * The step, in pixels, by which a sheet's width is tried by `tightest`. PICK (the sheets' builder's offer in
+ * work/reports/sheets_builder.md, "THE ONE OFFER", taken by the lead on Dec 8, 2026, 11:41 AM MT: "THE OFFER:
+ * GO, the sheets laid tighter, both rules"): 4, the step a sheet's height already stands on (`layBy` gives a
+ * height of whole fours). A number of the packer, not of the game.
+ */
+export const WIDTH_STEP = 4;
+/** The least width `tightest` tries, as it was before the step: no sheet is laid narrower. A number of the packer. */
+export const LEAST_WIDTH = 64;
+/**
+ * THE TIGHTER LAY (the lead's word of Dec 6, 2026, 5:09 AM MT; its widths the lead's GO of Dec 8, 2026,
+ * 11:41 AM MT): the frames of ONE sheet laid by every way of LAYS at every width from `max` down in steps of
+ * `step` (WIDTH_STEP; until Dec 8, 2026 the powers of two alone), and the fewest pixels kept; of two lays of the
+ * same pixels the first tried stays (the widest sheet, the old way), so a sheet no other way betters lies as it
+ * lay. Every frame keeps its size: only the empty pixels go. Null where no way holds the frames on one sheet.
+ */
+export function tightest(items, pad, max, step = WIDTH_STEP) {
+  let best = null;
+  const least = Math.max(LEAST_WIDTH, ...items.map((it) => it.w + 2 * pad));
+  for (let width = max; width >= least; width -= step) {
+    for (const by of LAYS) {
+      const s = layBy(items, pad, width, max, by);
+      if (s && (!best || s.width * s.height < best.width * best.height)) best = s;
+    }
+  }
+  return best;
+}
+
+/**
+ * Sheets of at most `max` a side on which what belongs together lies together. `items` are
+ * `{ key, w, h, kind, set }`: the frames of one `set` (a key's own layers: the picture, its edge, its flash)
+ * always lie on ONE sheet, and the sets of one `kind` (a part) follow each other, kind after kind by name and
+ * set after set by name, so that a kind lies on one sheet or on sheets in a row. A sheet takes the sets in that
+ * order for as long as they fit by the old way of the lay (`layBy`, the first of LAYS: which sets a sheet holds
+ * is what it was), then the next begins; its frames are then laid the tightest way (`tightest`: every way of
+ * LAYS at every width in steps of WIDTH_STEP, the fewest pixels). Gives `[{ width, height, at: Map(key -> [x, y]) }]`;
+ * the same frames always land in the same places, whatever the order they were handed in.
+ */
+export function together(items, pad, max) {
+  for (const it of items) if (it.w + 2 * pad > max || it.h + 2 * pad > max) throw new Error(`the frame ${it.key} is ${it.w} by ${it.h}: with its border it is over ${max} a side`);
+  const sets = new Map();
+  for (const it of items) {
+    const id = `${it.kind}\n${it.set}`;
+    if (!sets.has(id)) sets.set(id, { kind: it.kind, set: it.set, items: [] });
+    sets.get(id).items.push(it);
+  }
+  const by = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  let left = [...sets.values()].sort((a, b) => by(a.kind, b.kind) || by(a.set, b.set));
+  const sheets = [];
+  while (left.length) {
+    const one = (n) => layBy(left.slice(0, n).flatMap((s) => s.items), pad, max, max);
+    let count = 1, best = one(1);
+    if (!best) throw new Error(`the frames of ${left[0].set} fit no sheet of ${max} a side together`);
+    const all = one(left.length);
+    if (all) { best = all; count = left.length; }
+    else {
+      // the most sets, in their order, that one sheet holds
+      let over = left.length;
+      while (over - count > 1) { const mid = (count + over) >> 1; const s = one(mid); if (s) { count = mid; best = s; } else over = mid; }
+    }
+    sheets.push(tightest(left.slice(0, count).flatMap((s) => s.items), pad, max) ?? best);
+    left = left.slice(count);
+  }
+  return sheets;
+}

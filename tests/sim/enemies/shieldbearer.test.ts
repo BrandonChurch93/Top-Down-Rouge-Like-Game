@@ -10,6 +10,7 @@ import { cos, sin } from '../../../src/core/math';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, radians } from '../../../src/sim/enemies/bodies';
+import { markTougher } from '../../../src/sim/enemies/reads';
 import { attacking, cardOf, enemies, first, makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -238,13 +239,16 @@ describe('the tougher tier\'s wider arc, by the level', () => {
     return bed;
   }
 
+  // The tier is a word of the body (the director's, by its clock: src/sim/director/tier.ts), no number of the
+  // level: a plain body keeps the regular's arc on a level of the tier, a tougher one has the wider there.
   it.each([
-    { name: 'the level before the tier', level: TIER_LEVEL - 1, tough: false },
-    { name: 'the tier\'s first level', level: TIER_LEVEL, tough: true },
-    { name: 'the level after it', level: TIER_LEVEL + 1, tough: true },
-  ])('$name: a hit from between the two arcs is cut: $tough', ({ level, tough }) => {
+    { name: 'the level before the tier', level: TIER_LEVEL - 1 },
+    { name: 'the tier\'s first level', level: TIER_LEVEL },
+    { name: 'the level after it', level: TIER_LEVEL + 1 },
+  ].flatMap((row) => [{ ...row, tough: false }, { ...row, tough: true }]))('$name: a hit from between the two arcs is cut for a tougher body alone: $tough', ({ level, tough }) => {
     const bed = onLevel(level);
     const e = walking(bed);
+    if (tough) markTougher(e);
     const got = land1(bed, e, { kind: 'direct', from: placeAt(e, BETWEEN) });
     if (tough) cut(got);
     else whole(got);
@@ -253,9 +257,10 @@ describe('the tougher tier\'s wider arc, by the level', () => {
     whole(land1(bed, e, { kind: 'direct', from: placeAt(e, OUTSIDE) }));
   });
 
-  it('the elite form keeps the regular\'s arc on a level of the tier', () => {
+  it('the elite form keeps the regular\'s arc on a level of the tier, with the word on its body too: an elite holds no tier', () => {
     const bed = onLevel(TIER_LEVEL);
     const e = walking(bed, ours.id, 'elite');
+    markTougher(e);
     whole(land1(bed, e, { kind: 'direct', from: placeAt(e, BETWEEN) }));
     cut(land1(bed, e, { kind: 'direct', from: placeAt(e, INSIDE) }));
   });
@@ -263,6 +268,7 @@ describe('the tougher tier\'s wider arc, by the level', () => {
   it('the tier does not hold the guard up in the recovery', () => {
     const bed = onLevel(TIER_LEVEL);
     const e = windingUp(bed);
+    markTougher(e);
     bed.step(bed.ctx.ticks(first(shove, 'Tell', 's')) + bed.ctx.ticks(first(shove, 'Strike', 's')));
     expect(stageOf(e)).toBe('recover');
     whole(land1(bed, e, { kind: 'direct', from: placeAt(e, FRONT) }));

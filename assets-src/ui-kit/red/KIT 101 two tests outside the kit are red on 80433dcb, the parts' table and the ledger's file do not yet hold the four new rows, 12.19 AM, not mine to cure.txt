@@ -1,0 +1,40 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/doorways/one-window.test.ts > a picture of one window is counted with its window alone > THE TREE: every word of a window in a shipped pack is a family of the window rule, the ledger's file says which window is counted, and no picture has lost its row
+AssertionError: expected 367 to be 371 // Object.is equality
+
+- Expected
++ Received
+
+- 371
++ 367
+
+ ❯ tests/doorways/one-window.test.ts:214:87
+    212|       expect(m.groups.reduce((n, g) => n + (g.whole ?? g.bytes), 0)).t…
+    213|     }
+    214|     expect(text.split('\n').filter((l) => l !== '' && !l.startsWith('#…
+       |                                                                                       ^
+    215|   }, READ_MS);
+    216| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ui/caps-on-plates.test.ts > a word is set up and down by its capitals only where it stands alone in the middle of a plate > THE BOUND OF A PLATE THAT FADES (the lead's D1 of 8:08 AM MT): the carried table of the faces' rows is what the script reads from the kit's own pictures, a row of the face while its light is within 4 levels of the face's light beside the word
+AssertionError: expected '1 part-edges: src/ui/part-edges.json …' to match /^0 part-edges: \d+ parts, as carried$/
+
+- Expected:
+/^0 part-edges: \d+ parts, as carried$/
+
++ Received:
+"1 part-edges: src/ui/part-edges.json is not what the pictures give; run tests/ui/fit/part-edges.py"
+
+ ❯ tests/ui/caps-on-plates.test.ts:471:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 56 passed (58)
+      Tests  2 failed | 814 passed | 2 expected fail (818)
+   Start at  07:07:47
+   Duration  730.78s (tests 98%, import 1%)

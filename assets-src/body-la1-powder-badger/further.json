@@ -1,0 +1,172 @@
+{
+  "note": "MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json's own words. The game's packer reads part.json alone, so these are in no pack (the lead's ruling of Dec 5, 2026, 8:48 PM MT: nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.",
+  "part": "body-la1-powder-badger",
+  "frames": [
+    {
+      "name": "dreadentry-1",
+      "file": "keys/dreadentry-1.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "dreadentry-2",
+      "file": "keys/dreadentry-2.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "dreadentry-3",
+      "file": "keys/dreadentry-3.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "dreadentry-4",
+      "file": "keys/dreadentry-4.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "barrel-tell-1",
+      "file": "keys/barrel-tell-1.png",
+      "from": "original/t2_barrela.png"
+    },
+    {
+      "name": "barrel-tell-2",
+      "file": "keys/barrel-tell-2.png",
+      "from": "original/t2_barrela.png"
+    },
+    {
+      "name": "barrel-tell-3",
+      "file": "keys/barrel-tell-3.png",
+      "from": "original/t3_barrelb.png"
+    },
+    {
+      "name": "barrel-tell-4",
+      "file": "keys/barrel-tell-4.png",
+      "from": "original/t3_barrelb.png"
+    },
+    {
+      "name": "barrel-turn-1",
+      "file": "keys/barrel-turn-1.png",
+      "from": "original/t1_barrelc.png"
+    },
+    {
+      "name": "barrel-look-1",
+      "file": "keys/barrel-look-1.png",
+      "from": "original/t1_barrelc.png"
+    },
+    {
+      "name": "barrel-run-1",
+      "file": "keys/barrel-run-1.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "barrel-run-2",
+      "file": "keys/barrel-run-2.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "barrel-run-3",
+      "file": "keys/barrel-run-3.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "barrel-run-4",
+      "file": "keys/barrel-run-4.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "edge-dreadentry-1",
+      "file": "edge/dreadentry-1.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "edge-dreadentry-2",
+      "file": "edge/dreadentry-2.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "edge-dreadentry-3",
+      "file": "edge/dreadentry-3.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "edge-dreadentry-4",
+      "file": "edge/dreadentry-4.png",
+      "from": "original/t1_dreadentry.png"
+    },
+    {
+      "name": "edge-barrel-tell-1",
+      "file": "edge/barrel-tell-1.png",
+      "from": "original/t2_barrela.png"
+    },
+    {
+      "name": "edge-barrel-tell-2",
+      "file": "edge/barrel-tell-2.png",
+      "from": "original/t2_barrela.png"
+    },
+    {
+      "name": "edge-barrel-tell-3",
+      "file": "edge/barrel-tell-3.png",
+      "from": "original/t3_barrelb.png"
+    },
+    {
+      "name": "edge-barrel-tell-4",
+      "file": "edge/barrel-tell-4.png",
+      "from": "original/t3_barrelb.png"
+    },
+    {
+      "name": "edge-barrel-turn-1",
+      "file": "edge/barrel-turn-1.png",
+      "from": "original/t1_barrelc.png"
+    },
+    {
+      "name": "edge-barrel-look-1",
+      "file": "edge/barrel-look-1.png",
+      "from": "original/t1_barrelc.png"
+    },
+    {
+      "name": "edge-barrel-run-1",
+      "file": "edge/barrel-run-1.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "edge-barrel-run-2",
+      "file": "edge/barrel-run-2.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "edge-barrel-run-3",
+      "file": "edge/barrel-run-3.png",
+      "from": "original/t1_barrelrun.png"
+    },
+    {
+      "name": "edge-barrel-run-4",
+      "file": "edge/barrel-run-4.png",
+      "from": "original/t1_barrelrun.png"
+    }
+  ],
+  "sets": {
+    "dreadentry": [
+      "dreadentry-1",
+      "dreadentry-2",
+      "dreadentry-3",
+      "dreadentry-4"
+    ],
+    "barrel-tell": [
+      "barrel-tell-1",
+      "barrel-tell-2",
+      "barrel-tell-3",
+      "barrel-tell-4"
+    ],
+    "barrel-turn": [
+      "barrel-turn-1"
+    ],
+    "barrel-look": [
+      "barrel-look-1"
+    ],
+    "barrel-run": [
+      "barrel-run-1",
+      "barrel-run-2",
+      "barrel-run-3",
+      "barrel-run-4"
+    ]
+  }
+}

@@ -10,9 +10,11 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
-import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, Shape, State, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
+import { eliteChildClass, eliteChildGait } from './words';
+import { eliteLaneChevrons } from './way';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
 export type Form =
@@ -61,8 +63,8 @@ export interface Line { x: number; y: number; ux: number; uy: number; len: numbe
  * `line`: the lane of a rush, a lash or a strip as its card words it, kept so that ./play.ts can lay a strip no
  * farther than its first wall and can print the card's rectangle (`rect`) beside the shape that hurts. A shot
  * has none: its line is the ground its disk sweeps.
- * `shape` is an AnyShape so that a lane may be handed on as the contract's box the day the STAND-IN ends
- * (`lane` below); today every maker of this file gives a Shape.
+ * `shape` is an AnyShape: a lane, a lash and a strip are handed on as the contract's box (`lane` below; row
+ * O785), every other mark as a Shape.
  */
 export interface Laid { shape: AnyShape; motion: Motion; line?: Line }
 
@@ -99,6 +101,20 @@ export interface Mark {
    * second shape.
    */
   clip?: HazardClip;
+  /**
+   * The look of a mark that never hurts (`cls` null), a word of the contract's neutral families (R71,
+   * ../../contract/types.ts, NEUTRAL_MARK_KINDS: "the maker of a hazard with an effect writes `mark` with one
+   * of these words and the shape that is drawn"): ../play `lay` prints it as Hazard.mark beside the effect
+   * 'none'. Absent: the mark is laid with no word and is drawn "plain in the neutral family", as before.
+   */
+  neutral?: NeutralMarkKind;
+  /**
+   * A rush's lane is told the plan's way A, travelling chevrons: its card's line gives the lane a code of that
+   * way (./way.ts, `eliteLaneChevrons`; l.109, l.115, l.440), and ../play `printedOf` prints the contract's
+   * word 'chevrons' in place of 'lane'. Absent: way B or no code, the word 'lane'. Nothing else of the mark
+   * differs: the shape, the ticks and the hurt are a lane's.
+   */
+  chevrons?: boolean;
   make(l: Lock): Laid;
 }
 
@@ -133,6 +149,12 @@ export interface Look {
   regulars(r: number, who: Whom): Enemy[];
   /** The children of this body that live. */
   adds: number;
+  /**
+   * Of these sites, in their order, those a child of that shown name would be born at now: the place legal
+   * for it and inside the room the device's cap leaves (../frame.ts, Host.births: it asks and takes nothing).
+   * Under a host that lends no such word, every site.
+   */
+  bear(child: string, sites: readonly Vec[]): Vec[];
   lock(): Lock;
 }
 
@@ -152,6 +174,17 @@ export interface Clear {
 export interface Summon {
   /** The child's name in the catalogue, in the elite's own land. */
   child: string;
+  /**
+   * The health class the card's Strike line names of its child (./words.ts, eliteChildClass; l.21, l.77): the
+   * word the births hand to Host.spawnChild. Null: the line names none, and the roster's class stands.
+   */
+  childClass: string | null;
+  /**
+   * The gait the card's Strike line names of its child (./words.ts, eliteChildGait; l.21, l.77). The hand
+   * hands it to nobody: a child is born with the roster's gait (Host.spawnChild), and the roster's is this
+   * word (tests/sim/enemies/elites/children-gait.test.ts). Null: the line names none.
+   */
+  childGait: string | null;
   spots(l: Lock): Vec[];
   clear: number;
   batch: number;
@@ -270,6 +303,15 @@ export interface Patch {
   /** The land's rule it is, whose warning it sounds (SOUND.md, A055); false for a thing of the elite's own. */
   rule: boolean;
   /**
+   * The word its footprint prints (Hazard.mark.kind; the contract's types.ts, DANGER_MARK_KINDS): 'patch', a
+   * disc, or 'patch.cross' for the one patch the plan lays as a crossed X (l.143, the Hex-Cross Root Glyph:
+   * "distinct crossed-X neutral broken thorn-amber root glyph, visually distinct from regular circular LA2
+   * `Briar Snags`"; the contract's T52: "Its MAKER writes it in place of 'patch', on the Hex-Cross Root Glyph
+   * alone"; the lead's yes of Dec 6, 2026, 7:41 AM MT). The word says the footprint's form and nothing else of
+   * the patch: its circle, its times, its cap and what it does are the same under either word.
+   */
+  word: Extract<DangerMarkKind, 'patch' | 'patch.cross'>;
+  /**
    * Where and when it is attempted: 'stop', at the body's feet once the card's last strike is done (l.111,
    * "at the final completed lunge stop"); 'cross', where the two shots of the card's first cast cross, as
    * that strike begins (l.143, "at the exact crossing point where both bolts intersect").
@@ -323,6 +365,12 @@ export interface Prop {
   bodyR: number;
   /** The health of its class on the first level, before what a level adds. */
   hp: number;
+  /**
+   * The health class word of the plan the thing says of itself (the contract's Enemy.hpClass): its own, never
+   * its holder's, so a reader that asks a part what it is (the weapons' Smite, by the lead's ruling of Dec 4,
+   * 2026, 4:00 PM MT: "NO Smite on the staff ... the staff is of the Light health class") is answered by it.
+   */
+  cls: string;
   /** The card's recovery when the thing was broken. */
   recovery: number;
 }
@@ -353,8 +401,13 @@ export interface Card {
    * enter wind-up" (ENEMIES-behaviours.md l.37; the mapper's row O879 b, bound by the lead's ruling of Dec 3,
    * 2026, 10:09 PM MT: "THE HEAVY CLEAVE IS BOUND (a hurt shape ...)"): a tell of this card, its first and
    * each later act's, begins only while every shape of it that hurts, as it is painted (BALANCE-feel.md
-   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown and clear of the top strip (./play.ts,
-   * inFull).
+   * l.189, `mark_paint_outset_L`), lies whole in the rectangle shown, clear of the top strip and of the HUD's
+   * parts over the field (./play.ts, inFull).
+   * EVERY CARD WITH A MARK THAT HURTS is bound (the mapper's row O925; the manager's BUILD-44, 3: "ALL CARDS
+   * AND THE CROWD'S: ... all in the end, staged, red first, the count by card"; l.37 speaks of every tell):
+   * `build` below says it for a card that names nothing. A card with no mark that hurts has no shape to
+   * hold and stays unbound (the nine that say none at their start wait on the lead, row O1100). To undo for
+   * one card: `whole: false` on it. The counts by card, before and after: work/reports/elites_builder.md.
    */
   whole: boolean;
   /**
@@ -428,42 +481,38 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
 }
 
 /**
- * The shapes. A lane, a strip and a lash are capsules SET IN by half their width at both ends (a shot's line
- * is not a lane and is not set in: `flight`):
- * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
- * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
- * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
- * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots").
- * STAND-IN (the manager's BUILD-36 of Dec 3, 2026, 4:54 PM MT, "a lane hurts, is checked for a way out and is
- * painted as its card's rectangle, square at its two ends"; the lead's order of 5:27 PM MT, point 1: "UNTIL I
- * MAIL THAT THE TABLE READS RIGHT FOR EVERY READER, NO HAZARD THAT HURTS IS LAID AS A BOX ON MAIN ... what
- * hurts, what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
- * reaches past neither end of the card (the four corners short) ...; the card's rectangle is carried in the
- * hazard's mark as a box for the paint"): `lane` is that capsule and `rect` that rectangle. A round corner
- * cuts the lane short there and never reaches past it, so the paint shows no less than what hurts. To end the
- * stand-in: `lane` gives `rect`'s box (and a head's part of it), and nothing else of this folder changes
- * (./play.ts knows a lane by `long`, a capsule or a box). To undo: `lane`.
- * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
- * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
- * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
- * wide as it is long, between the origin and its end. To undo: the first line of `lane`.
+ * The shapes. A lane, a strip and a lash are their card's rectangle, the contract's box, square at its two
+ * ends: from the origin to the card's length, the card's width across (the manager's BUILD-36 of Dec 3, 2026,
+ * 4:54 PM MT, "a lane hurts, is checked for a way out and is painted as its card's rectangle, square at its
+ * two ends"; the cards' words: l.111, l.442 "hurtbox clipped inside lane", l.521 "strictly inside the four
+ * bars", l.86, l.440 "anchored at his boots"). The shape reaches nothing behind its origin and nothing past its
+ * length, and its four corners are in it. A shot's line is no lane: `flight`, round at its ends.
+ * THE STAND-IN HAS ENDED (the lead's order of Dec 4, 2026, 9:30 PM MT, row O785: "the boxes in the stand-ins
+ * place, as BUILD-36 rules (the box readers table reads right ...)"). Until then what hurt, what was told and
+ * what the way out asked was a capsule as wide as the lane, drawn in at both ends, the four corners short (the
+ * lead's order of Dec 3, 2026, 5:27 PM MT, point 1). `lane` is now the box that `rect` prints, and a head's
+ * part of it. To undo: `lane` (the capsule is in the history of this file, at 06c51521).
+ * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its back
+ * edge is at `from` and its front edge at `to`, both kept inside the lane. A head is as deep as the two say:
+ * a box may be less deep than it is wide, as a round head could not.
+ * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
-export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): Shape {
-  const r = Math.max(0, Math.min(wide, len) / 2);
-  const inside = (d: number): number => Math.min(Math.max(d, r), Math.max(r, len - r));
-  const b = inside(to - r);
-  const a = Math.min(inside(from + r), b);
-  return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): BoxShape {
+  const inside = (d: number): number => Math.min(Math.max(d, 0), Math.max(0, len));
+  const b = inside(to);
+  const a = Math.min(inside(from), b);
+  return shapeBox(x + ux * a, y + uy * a, x + ux * b, y + uy * b, wide / 2);
 }
 /**
  * A lane as its card draws it: the rectangle from its origin to its length, its width across, square at its two
- * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark` beside the STAND-IN that hurts (`lane`).
+ * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark`; the shape that hurts is the same box
+ * (`lane`), and a head's part of it while a head moves.
  * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
  */
 export function rect(l: Line): BoxShape {
   return shapeBox(l.x, l.y, l.x + l.ux * l.len, l.y + l.uy * l.len, l.wide / 2);
 }
-/** A lane with a head that moves along it (a rush, a lash): the stand-in that is told, and the card's lane. */
+/** A lane with a head that moves along it (a rush, a lash): the rectangle that is told, and the card's lane. */
 function run(x: number, y: number, ux: number, uy: number, len: number, wide: number): Pick<Laid, 'shape' | 'line'> {
   return { shape: lane(x, y, ux, uy, len, wide), line: { x, y, ux, uy, len, wide } };
 }
@@ -501,6 +550,8 @@ interface MarkInit {
   ends?: number;
   asks?: boolean;
   clip?: HazardClip;
+  neutral?: NeutralMarkKind;
+  chevrons?: boolean;
   make(l: Lock): Laid;
 }
 /** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
@@ -508,7 +559,7 @@ const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), ...(m.neutral ? { neutral: m.neutral } : {}), ...(m.chevrons ? { chevrons: true } : {}), make: m.make };
 }
 
 /**
@@ -573,7 +624,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false, glamour: c.glamour ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? c.acts.some((a) => a.marks.some((m) => m.cls !== null)), glamour: c.glamour ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
@@ -582,8 +633,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
    * A slow patch by its card's own names: `k` is the word the card's keys begin with ('snag', 'glyph') and
    * `size` the key of its width. Both cards name the one setting of its slow (l.111, l.143).
    */
-  const patchOf = (h: string, k: string, size: string, beat: Patch['beat'], of: string, rule: boolean, at: Patch['at']): Patch => ({
-    beat, of, rule, at, r: eliteNumber(h, size) / 2, tell: ticks(eliteNumber(h, `${k}Tell_s`)), live: ticks(eliteNumber(h, `${k}Live_s`)),
+  const patchOf = (h: string, k: string, size: string, beat: Patch['beat'], of: string, rule: boolean, at: Patch['at'], word: Patch['word']): Patch => ({
+    beat, of, rule, word, at, r: eliteNumber(h, size) / 2, tell: ticks(eliteNumber(h, `${k}Tell_s`)), live: ticks(eliteNumber(h, `${k}Live_s`)),
     rest: ticks(eliteNumber(h, `${k}SiteRest_s`)), cap: eliteNumber(h, `${k}Cap`), capLater: eliteNumber(h, `${k}CapLater`), laterFrom: eliteNumber(h, `${k}CapLaterFromLevel`),
     toSolid: eliteNumber(h, `${k}ToSolid_L`), toDamage: eliteNumber(h, `${k}ToDamage_L`), share: 'BriarSpeedShare',
   });
@@ -609,10 +660,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // The forms shared by more than one card.
 
   /** A cone at the body's feet. */
-  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string, whole = false): void => {
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, whole, ...(trim === undefined ? {} : { trim }),
+      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, ...(trim === undefined ? {} : { trim }),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
@@ -624,27 +675,34 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   /**
    * A rush: the body travels the lane in the strike; the hurt is the box it leads with (l.111 "leading 0.65 L
    * wide by 0.70 L deep hurtbox clipped inside lane", and so l.177, l.243, l.375, l.442, l.510), swept from
-   * where the body was a tick ago.
+   * where the body was a tick ago. Its lane is told the way its card's Tell gives it: travelling chevrons where
+   * the Tell names a code of the plan's way A (l.109, l.440), else as a lane (./way.ts, `eliteLaneChevrons`).
    */
   const rushAct = (h: string, tellKey: string): Act => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
       marks: [mark({
-        form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
+        form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')), chevrons: eliteLaneChevrons(h),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
       })],
     };
   };
 
-  /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null): void => {
+  /**
+   * A rally: a neutral ring for the tell, the link at the strike's first tick. `look`: the contract's word for
+   * the ring's printed footprint (`Mark.neutral`), where the card's ring is one of the plan's neutral looks;
+   * null: no word, the ring is drawn plain in the neutral family as before.
+   */
+  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = '', pushCap: number | null = null, look: NeutralMarkKind | null = null): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // An aura's locked ring stands through the card's Strike (the lead's ruling of Dec 5, 2026, 6:15 AM MT):
+        // its live time is the Strike's; a ring with no word ends with its tell.
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: look === 'aura' ? ticks(n('strike_s')) : 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
@@ -655,7 +713,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   const summonOf = (h: string, child: string, turns: readonly number[]): Summon => {
     const n = (k: string): number => eliteNumber(h, k);
     return {
-      child, clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      child, childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => turns.map((a) => { const u = turn(l.ux, l.uy, a); return { x: l.ox + u.x * n('spot_L'), y: l.oy + u.y * n('spot_L') }; }),
     };
   };
@@ -673,13 +731,22 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       },
     });
   };
-  const CHILD_WAITS = ['a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild'];
+  // The child's grace and its no pay (l.21) are built since Dec 6, 2026 (../play, the births: the Summoner's
+  // key on each child), and so is its health class (Summon.childClass, the word of the card's Strike line,
+  // handed to host.spawnChild). Its gait and, of the hounds, the pursuit and the Cut-in (l.77) are the
+  // roster's body's own, and the roster's are the card's words (Summon.childGait; held by
+  // tests/sim/enemies/elites/children-gait.test.ts): nothing of a child waits.
 
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {
     const h = 'Shield-Wall Rally, Ironclad Captain';
+    // The ring of its tell is the plan's neutral aura: "No red danger mark. Broken warm bone-gold circle,
+    // radius 3.00 L" (l.43), "broken bone-gold aura ring locks at 3.00 L" (l.44), "Bone-gold aura 3.00 L, 0.90 s,
+    // buff" (l.568), and its base's "None; broken neutral aura" (ENEMIES-behaviours.md l.784, l.785). The
+    // contract's word for it is 'aura' (R71, NEUTRAL_MARK_KINDS: "ENEMIES-elites.md l.568, the Captain's rally
+    // aura"); the lead's order of Dec 5, 2026, 4:20 AM MT.
     rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
-      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'));
+      ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'), 'aura');
     // "Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and
     // a safe route holds, Captain skips straight to a fresh 0.80 s tell ..., then sweeps a narrower 1.90 L,
     // 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery" (l.60).
@@ -697,13 +764,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // top strip. MEASURED before this line, 40 rides of LA1.1 to LA1.10 in the four windows: 15 of 230 tells
     // began so by the fan that hurts, all at the field's top edge (work/reports/elites_builder.md, ELITES 20,
     // with the count by the painted fan).
-    // PICK (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with it,
-    // until the lead rules on the hand's other cards. To undo or to widen: `whole` on a card.
-    coneCard(hc, 51, -1, true, [], true, backhand, t?.name, true);
+    // It was bound alone at first, its backhand with it (a pick then: the row bound the Heavy Cleave; l.37
+    // speaks of every tell). Row O925 widens it to every card with a mark that hurts (`whole`, above; `add`).
+    coneCard(hc, 51, -1, true, [], true, backhand, t?.name);
   }
 
   // 2. Houndmaster (l.64).
-  summonCard('Kennel Call, Houndmaster', 72, 'Gargoyle Hound', [LEFT, RIGHT, FORWARD_LEFT], [...CHILD_WAITS, 'Run speed and the Pack Flanker pursuit of the hounds (l.77)']);
+  summonCard('Kennel Call, Houndmaster', 72, 'Gargoyle Hound', [LEFT, RIGHT, FORWARD_LEFT], []);
   {
     const h = 'Chain-Collar Lash, Houndmaster';
     const n = (k: string): number => eliteNumber(h, k);
@@ -757,7 +824,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimSettle_s')), recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
-        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
+        // The fourth lunge is told the way its own line gives it (l.115, "FX6-2 lunge": the card's Changes).
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')), chevrons: eliteLaneChevrons(h, 'Changes'),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
@@ -765,13 +833,17 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line: 106, form: 'rush', forms: 'rush x3, linked + Briar Snag', rest: ticks(n('pivot_s')), ...(t ? { trim: t.name } : {}),
       waits: ['the snag\'s fade (ENEMIES-behaviours.md l.543): the scene\'s, a hazard holds no phase after live'],
       // "Attempts one exact LA2 Briar Snags warned neutral amber root patch" (l.111): the land's rule, by its name.
-      patch: patchOf(h, 'snag', 'snagDiameter_L', 'snag', 'Briar Snags', true, 'stop'),
+      patch: patchOf(h, 'snag', 'snagDiameter_L', 'snag', 'Briar Snags', true, 'stop', 'patch'),
       acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s'), ...fourth],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
     const s = 'Pack Snarl, Alpha Dire Wolf';
-    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
+    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Broken warm-ivory howl
+    // ring, radius 3.20 L, pulses outward with jagged fang-notches for 0.80 s" (l.120), "plus howling ring and
+    // ally speed-streak overlay" (l.124); the lead's ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... each a
+    // broken ring that never hurts". The fang notches are the painter's, by the card.
+    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -806,7 +878,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // PICK (l.143 "distinct crossed-X ... root glyph ... 0.90 L across" gives one size and no width of an
       // arm; ENEMIES-behaviours.md l.542 "acts when the rider's ground pivot is inside the painted shape"): the
       // glyph slows inside the circle 0.90 L across that holds its X. To undo: the shape in play.ts `seedPatch`.
-      patch: patchOf(h, 'glyph', 'glyphAcross_L', 'glyph', 'Hex-Cross Root Glyph', false, 'cross'),
+      // Its footprint's word is the crossed patch's (l.143 "distinct crossed-X ... visually distinct from regular
+      // circular LA2 `Briar Snags`"; the contract's T52 word, `Patch.word` above): the circle it slows in stays.
+      patch: patchOf(h, 'glyph', 'glyphAcross_L', 'glyph', 'Hex-Cross Root Glyph', false, 'cross', 'patch.cross'),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side, n('side_L')) })),
@@ -817,7 +891,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // sites lie spot_L from her centre on the bearing and spot_deg to each side of it.
     const c = 'Briar Ring Call, Elder Briar Witch';
     const side = radians(eliteNumber(c, 'spot_deg'));
-    summonCard(c, 149, 'Briar Thrall', [AHEAD, -side, side], CHILD_WAITS);
+    summonCard(c, 149, 'Briar Thrall', [AHEAD, -side, side], []);
   }
 
   // 5. Bile-Belly Troll (l.164).
@@ -887,10 +961,14 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // PICK (l.206 "around her raft at 1.05 L": the plan names no bearings): left, right and behind her.
     const summon = summonOf(h, 'Bog Drowned', [LEFT, RIGHT, BEHIND]);
     add({
-      heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: CHILD_WAITS,
+      heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // The ring about her raft is the contract's neutral 'aura' (R71): "plus one broken bone-green aura circle
+        // (3.00 L radius) for 1.20 s" (l.207); the lead's ruling of Dec 5, 2026, 5:55 AM MT, "with the two auras
+        // (LA3 Drowned Toll, LA8 Harmonic Cadence)". Her children's circles are the summon's (../play, 'spot').
+        // It stands locked through the card's Strike (the lead's ruling of 6:15 AM MT): its live time is the Strike's.
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), neutral: 'aura', make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
       rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0, pushCap: null },
@@ -961,7 +1039,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(t.n('trimTell_s')), strike: ticks(eliteNumber(h, 'strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimTurn_s')), recovery: ticks(t.n('trimRecovery_s')),
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
-        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')),
+        // The return lane is told the way its own line gives it (l.247, "FX6-3 lane": the card's Changes).
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')), chevrons: eliteLaneChevrons(h, 'Changes'),
         make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
@@ -989,8 +1068,14 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 8. Sun-Priestess (l.262).
   {
     const s = 'Solar Standard, Sun-Priestess';
+    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Broken warm bone-gold
+    // sunburst ring, radius 3.20 L, unfolds radially around her planted staff point for 0.90 s" (l.273),
+    // "anchoring a fixed ground aura zone (radius 3.20 L)" (l.275), "the 3.20 L gold circle" (l.278); the lead's
+    // ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... its mark's shape is the zone's own and not her
+    // body's": the ring is laid where she stands in her tell, the place the staff is planted at on the strike's
+    // first tick (../play, bag.zone), and the mark's shape is a copy that follows nobody.
     rallyCard(s, 270, OWN_WALKERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
-      [], true);
+      [], true, '', null, 'aura');
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
     // "Level 6 veteran trim upgrades a legal Stage 2 stop into a Four-Way Solar Cross (adds 1.80 L forward and
@@ -1100,7 +1185,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
-    summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], CHILD_WAITS);
+    summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], []);
   }
 
   // 11. Dread Champion (l.362).
@@ -1171,7 +1256,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (inRange(h, look) ? look.lock() : null),
     });
     // PICK (l.415 "1.10 L around his hovering robes": the plan names no bearings): left, right and behind him.
-    summonCard('Cinder Muster, Brimstone Warlock', 413, 'Ash Thrall', [LEFT, RIGHT, BEHIND], CHILD_WAITS);
+    summonCard('Cinder Muster, Brimstone Warlock', 413, 'Ash Thrall', [LEFT, RIGHT, BEHIND], []);
   }
 
   // 13. Huntsman of the Glade (l.428).
@@ -1218,7 +1303,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // PICK (l.472 "containing the clamped count (1 to 3) of neutral inner spawn spots": the plan names no places): the
     // disk's centre and, to each side of it, the place where a spawn circle touches the disk's rim from inside.
     const summon: Summon = {
-      child: 'Redcap Cutthroat', clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      child: 'Redcap Cutthroat', childClass: eliteChildClass(h), childGait: eliteChildGait(h), clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
       spots: (l) => [AHEAD, LEFT, RIGHT].map((a, i) => {
         const u = turn(l.ux, l.uy, a);
         const off = i === 0 ? 0 : n('reach_L') - n('mark_L');
@@ -1240,7 +1325,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       make: (l) => ({ shape: { kind: 'ring', x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L'), rInner: t.n('trimInner_L'), rOuter: t.n('trimOuter_L') }, motion: STAND }),
     })] : [];
     add({
-      heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [...CHILD_WAITS], ...(t ? { trim: t.name } : {}),
+      heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) }), ...echo],
@@ -1345,7 +1430,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // planted (kit/addenda/012-sizes-and-lengths.md, rule 3: "No setting is made").
       // PICK (l.540 names the class and the addendum its target circle; neither names the circle of its body,
       // which touches nothing and blocks nothing): the Light row's own, `enemy_light_body_radius_L`. To undo: `bodyR`.
-      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), recovery: ticks(n('brokenRecovery_s')) },
+      prop: { ahead: n('plant_L'), hurtR: settingNumber('enemy_light_hurt_radius_L'), bodyR: settingNumber('enemy_light_body_radius_L'), hp: settingNumber('hp_light'), cls: 'Light', recovery: ticks(n('brokenRecovery_s')) },
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
@@ -1358,7 +1443,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const c = 'Harmonic Cadence, Chime Caller';
-    rallyCard(c, 549, OWN_WALKERS, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link'], false, 'refresh_s');
+    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Crisp geometric octagonal
+    // broken bone-gold aura, radius 3.40 L, unfolds from Chime Caller's shadow under all danger marks for
+    // 0.92 s" (l.552); the lead's ruling of Dec 5, 2026, 5:55 AM MT. The octagon is the painter's, by the card.
+    rallyCard(c, 549, OWN_WALKERS, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link'], false, 'refresh_s', null, 'aura');
   }
 
   return cards;
@@ -1368,17 +1456,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
 const CARDINALS: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
 /**
- * The births of a summon on this lock: the sites far enough from the rider, clamped to the batch and to what
- * the cap of live children leaves (l.21: min(batch, LiveAdds - live, valid sites)).
+ * The births of a summon on this lock (l.21: "Every summon cast clamps its spawn batch to `min(requested,
+ * LiveAdds - current_live_adds, valid_sites)` (never overshooting `LiveAdds`, skipping the summon cleanly if
+ * zero slots or zero valid sites at least 1.50 L from the rider fit, and marking only the exact count of
+ * circles that will actually spawn)"). The valid sites are the card's, far enough from the rider, that the
+ * module would bear a child at now: the place legal for it and inside the room of the device's cap (the
+ * manager's BUILD-53, point 10 a: "The clamp takes the cap's room as one more term; where there is no room
+ * the cast is skipped"; kit/addenda/023, rule 1: "No warning is shown for a body that is not born"). Of those,
+ * in the card's order, the batch and no more than the cap of this body's live children leaves.
  */
 export function births(s: Summon, look: Look, l: Lock): Vec[] {
-  const room = Math.min(s.batch, s.cap - look.adds);
-  const out: Vec[] = [];
-  for (const p of s.spots(l)) {
-    if (out.length >= room) break;
-    if (hypot(p.x - l.ax, p.y - l.ay) >= s.clear) out.push(p);
-  }
-  return out;
+  const clear = s.spots(l).filter((p) => hypot(p.x - l.ax, p.y - l.ay) >= s.clear);
+  return look.bear(s.child, clear).slice(0, Math.max(0, Math.min(s.batch, s.cap - look.adds)));
 }
 
 const built = new Map<string, Card[]>();

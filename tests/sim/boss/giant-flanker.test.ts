@@ -8,7 +8,7 @@ import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, l
 import { boss } from '../../../src/sim/boss/index';
 import { kitOf } from '../../../src/sim/boss/kit';
 import type { LungeTold } from '../../../src/sim/boss/index';
-import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import type { DangerMarkKind, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -21,6 +21,12 @@ const FIXTURE_TEST_MS = 60_000;
 vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const CUT_IN = 'Giant Cut-in, inherited giant Pack Flanker move';
+/**
+ * T50: the word of a lane whose tell is the plan's way A, travelling chevrons (the contract's DANGER_MARK_KINDS;
+ * tsc holds the name). The Giant Cut-in (ENEMIES-behaviours.md l.48, LEAD-RULINGS.md LR270) and the three lanes
+ * of the Pounce Chain (ENEMIES-bosses.md l.638) are way A.
+ */
+const CHEVRONS: DangerMarkKind = 'chevrons';
 const cut = (field: string, name: string): number => enemyCardNumber(CUT_IN, field, name);
 const g2 = (field: string, name: string): number => kitCardNumber('G2', field, name);
 
@@ -271,7 +277,8 @@ describe('the Giant Cut-in', () => {
     expect(h.endAt - h.liveAt).toBe(f.ctx.ticks(cut('Strike', 'for_s')));
     // The lane as the plan draws it: square-ended, from the feet to the lunge's end.
     const mark = h.mark!;
-    expect(mark.kind).toBe('lane');
+    // T50: way A, FX6-2 (LR270: "The Giant Cut-in is FX6-2 too").
+    expect(mark.kind).toBe(CHEVRONS);
     expect(mark.from).toBe(f.state.clock.tick);
     const side = aim + Math.PI / 2;
     for (const shape of [mark.shape, h.shape]) {
@@ -450,7 +457,8 @@ describe('the Pounce Chain (card G2)', () => {
       expect(h.once).toBe(true);
       expect(h.class).toBe('Hit');
       expect(h.card).toBe('G2');
-      expect(h.mark!.kind).toBe('lane');
+      // T50: "three Charge lanes (FX6-2, way A)" (ENEMIES-bosses.md l.638).
+      expect(h.mark!.kind).toBe(CHEVRONS);
       expect(inside(h.mark!.shape, at(start, l.aim, long - NEAR))).toBe(true);
       expect(inside(h.mark!.shape, at(start, l.aim, long + NEAR))).toBe(false);
       expect(inside(h.mark!.shape, at(at(start, l.aim, long / 2), l.aim + Math.PI / 2, g2('Tell', 'wide_L') / 2 - NEAR))).toBe(true);

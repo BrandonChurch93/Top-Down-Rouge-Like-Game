@@ -27,10 +27,14 @@
 // end of a plate): a cooled plate stays until a Column Crush shatters it or the fight ends. To undo: a life
 // for a plate here, by a name of the data.
 //
-// WAITS: "Graze once per second inside" (l.28) is the shared clock of lingering ground (ENEMIES-bosses.md
-// l.158 "one Graze at most once a second"), and the data names no such second. Until it does the crack is a
-// hazard that stays with no clock of its own (the contract's Hazard.again absent): the rider's own safety
-// after a hit is all that spaces its touches, as with every lingering ground of the bosses today.
+// "Graze once per second inside" (l.28) is the clock of lingering ground (ENEMIES-bosses.md l.158 "one Graze
+// at most once a second, on one shared clock"; the data's `lingering_ground_every_s`): the crack carries
+// that clock as the contract's Hazard.again (types.ts, H3) and no group, so the clock is the crack's own.
+// The rider keeps the clock.
+// PICK (role.ts, `lingering`, gives the patches of one cast a group, and a group is a mark in pieces whose
+// places its cast's tell must have shown: m9.test.ts, the floor's reading): a crack is one mark, laid live
+// by the Charge whose own tell showed the lane, and is no piece of a cast; it is given the clock alone. To
+// undo: `lingering(ctx, [the crack])` and a tell of the crack's own.
 //
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { addHazard } from '../contract/index';
@@ -139,9 +143,15 @@ export function crackedStepPlates(): BreakerSignature {
             // "nothing of a lane hurts beyond its card's rectangle" (the ruling BUILD-36, point one;
             // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which lies in the
             // rectangle (lane.ts, laneTold, a STAND-IN), and carries the rectangle as its mark for the paint.
+            // The mark's word is patch (src/sim/contract/types.ts, DANGER_MARK_KINDS: "lingering ground ...
+            // The word says the footprint and nothing of how it lands"; the lead's ruling of Dec 5, 2026,
+            // 9:09 AM MT, on l.28): the crack is ground that goes on hurting after the run, no lane of a run.
+            // It is its cast alone, so it has no group; its printed shape is the rectangle, as before.
             shape: laneTold(lane),
             liveAt: tick, endAt: hotUntil, once: false, raw: now.raw('Graze'), own: {},
-            mark: { kind: 'lane', shape: laneBox(lane), from: tick },
+            // "Graze once per second inside" (l.28): the clock of lingering ground, the crack's own (H3).
+            again: { every: ctx.ticks(ctx.data.number('lingering_ground_every_s')) },
+            mark: { kind: 'patch', shape: laneBox(lane), from: tick },
           }).id;
           own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard, flash: false });
           // "starts when Magma Rush (B1) has run its lane: the lane hisses hot for 2.0 s, then cools for 2.0 s

@@ -1,0 +1,12 @@
+On fe0ca2ef85d3f99009e91231f91fe6dad85e42b5 (the child over the second head of T53 bb603347, before main d76bc4f5 was merged: main differs from it by tools/lib/git-hold.mjs and work/PICKS.md alone), three reds that are not the kit's to cure: tests/app/defeat-art.test.ts and tests/app/results.test.ts (the apps builder's pen), tests/ui/part-edges-size.test.ts (src/ui/part-edges.json is G3's, made by python3 tests/ui/fit/part-edges.py).
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/app/defeat-art.test.ts > the Defeat art > in every window the placeholder of the art is the kit's piece in the placeholder's box, once, over the dimmed field and under the panel, with nothing of the placeholder (its fill, its border, its words)
+AssertionError: phoneUpright: expected { kind: 'rect', …(7) } to deeply equal { kind: 'rect', …(7) }
+ FAIL  tests/app/results.test.ts > the Defeat > lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window
+AssertionError: wide: expected [ { kind: 'rect', …(6) } ] to deeply equal [ { kind: 'rect', …(6) } ]
+ FAIL  tests/ui/part-edges-size.test.ts > the table of the parts' edges is read from the pictures the register names > every part of the table holds the size the register gives its picture
+AssertionError: art.defeat.knight: the table says 410 x 141, the register 410 x 153: expected [ Array(1) ] to deeply equal []
+ Test Files  3 failed | 5 passed (8)
+      Tests  3 failed | 50 passed | 1 expected fail (54)
+   Duration  26.54s (tests 70%, import 23%, transform 7%)

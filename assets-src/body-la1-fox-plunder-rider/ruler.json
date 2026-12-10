@@ -1,0 +1,1522 @@
+{
+ "ofKeys": "4e6d478eb82b882ef992931fe57780b98e577ffe4c04ca172b63fd27bec85867",
+ "firstRidingKey": "rider-ride-1",
+ "breadthPx": 123,
+ "play": 0.02,
+ "seen": 0.35,
+ "off": 0.03,
+ "verdicts": {
+  "not measured": 8,
+  "within": 30,
+  "not ruled": 4,
+  "off, by one cut alone": 2,
+  "the cuts part": 2
+ },
+ "keys": {
+  "death-1": {
+   "face": {
+    "size": 0.91,
+    "agrees": 0.31,
+    "play": [
+     0.86,
+     0.965
+    ],
+    "found": [
+     662,
+     529,
+     107,
+     67
+    ]
+   },
+   "left": {
+    "size": 0.82,
+    "agrees": 0.32,
+    "play": [
+     0.8,
+     0.905
+    ],
+    "found": [
+     480,
+     778,
+     66,
+     71
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "death-2": {
+   "face": {
+    "size": 0.855,
+    "agrees": 0.29,
+    "play": [
+     0.8,
+     0.995
+    ],
+    "found": [
+     472,
+     829,
+     101,
+     63
+    ]
+   },
+   "left": {
+    "size": 0.855,
+    "agrees": 0.32,
+    "play": [
+     0.8,
+     0.99
+    ],
+    "found": [
+     534,
+     783,
+     69,
+     74
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "death-3": {
+   "face": {
+    "size": 0.8,
+    "agrees": 0.31,
+    "play": [
+     0.8,
+     0.855
+    ],
+    "found": [
+     374,
+     832,
+     94,
+     59
+    ]
+   },
+   "left": {
+    "size": 0.8,
+    "agrees": 0.31,
+    "play": [
+     0.8,
+     0.985
+    ],
+    "found": [
+     303,
+     786,
+     65,
+     69
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "death-4": {
+   "face": {
+    "size": 0.81,
+    "agrees": 0.3,
+    "play": [
+     0.8,
+     0.895
+    ],
+    "found": [
+     378,
+     826,
+     96,
+     60
+    ]
+   },
+   "left": {
+    "size": 0.82,
+    "agrees": 0.31,
+    "play": [
+     0.8,
+     0.955
+    ],
+    "found": [
+     304,
+     778,
+     66,
+     71
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "entry-1": {
+   "face": {
+    "size": 0.805,
+    "agrees": 0.3,
+    "play": [
+     0.8,
+     0.88
+    ],
+    "found": [
+     296,
+     759,
+     95,
+     60
+    ]
+   },
+   "left": {
+    "size": 0.82,
+    "agrees": 0.3,
+    "play": [
+     0.8,
+     1.095
+    ],
+    "found": [
+     377,
+     497,
+     66,
+     71
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "entry-2": {
+   "face": {
+    "size": 0.93,
+    "agrees": 0.31,
+    "play": [
+     0.8,
+     0.99
+    ],
+    "found": [
+     445,
+     792,
+     110,
+     69
+    ]
+   },
+   "left": {
+    "size": 0.855,
+    "agrees": 0.28,
+    "play": [
+     0.8,
+     0.925
+    ],
+    "found": [
+     687,
+     761,
+     69,
+     74
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "entry-3": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.5,
+    "play": [
+     0.965,
+     1.03
+    ],
+    "found": [
+     428,
+     505,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.94,
+    "agrees": 0.42,
+    "play": [
+     0.92,
+     0.97
+    ],
+    "found": [
+     416,
+     499,
+     76,
+     81
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 118.4,
+   "size": 0.962
+  },
+  "entry-4": {
+   "face": {
+    "size": 1.02,
+    "agrees": 0.47,
+    "play": [
+     0.98,
+     1.045
+    ],
+    "found": [
+     434,
+     515,
+     120,
+     75
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.37,
+    "play": [
+     0.94,
+     1.015
+    ],
+    "found": [
+     430,
+     507,
+     80,
+     85
+    ]
+   },
+   "verdict": "not ruled",
+   "breadthPx": 123.6,
+   "size": 1.005
+  },
+  "escape-1": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.37,
+    "play": [
+     0.95,
+     0.995
+    ],
+    "found": [
+     424,
+     466,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.35,
+    "play": [
+     0.96,
+     1.01
+    ],
+    "found": [
+     420,
+     458,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.5,
+   "size": 0.988
+  },
+  "escape-2": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.29,
+    "play": [
+     0.8,
+     0.995
+    ],
+    "found": [
+     311,
+     744,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.835,
+    "agrees": 0.32,
+    "play": [
+     0.82,
+     0.965
+    ],
+    "found": [
+     368,
+     553,
+     68,
+     72
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "escape-3": {
+   "face": {
+    "size": 0.99,
+    "agrees": 0.48,
+    "play": [
+     0.96,
+     0.995
+    ],
+    "found": [
+     399,
+     548,
+     117,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.46,
+    "play": [
+     0.98,
+     1.07
+    ],
+    "found": [
+     395,
+     540,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.8,
+   "size": 0.99
+  },
+  "flinch-1": {
+   "face": {
+    "size": 0.995,
+    "agrees": 0.74,
+    "play": [
+     0.99,
+     0.995
+    ],
+    "found": [
+     431,
+     477,
+     117,
+     74
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.7,
+    "play": [
+     0.985,
+     0.99
+    ],
+    "found": [
+     427,
+     469,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 122.1,
+   "size": 0.992
+  },
+  "flinch-2": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.74,
+    "play": [
+     0.98,
+     1.005
+    ],
+    "found": [
+     428,
+     477,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.985,
+    "agrees": 0.71,
+    "play": [
+     0.975,
+     1.01
+    ],
+    "found": [
+     424,
+     469,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.2,
+   "size": 0.985
+  },
+  "flinch-3": {
+   "face": {
+    "size": 1.02,
+    "agrees": 0.66,
+    "play": [
+     1.015,
+     1.035
+    ],
+    "found": [
+     423,
+     478,
+     120,
+     75
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.57,
+    "play": [
+     0.985,
+     1.035
+    ],
+    "found": [
+     420,
+     470,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 123.6,
+   "size": 1.005
+  },
+  "gore-recovery-1": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.74,
+    "play": [
+     0.97,
+     0.995
+    ],
+    "found": [
+     417,
+     504,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.985,
+    "agrees": 0.74,
+    "play": [
+     0.97,
+     0.99
+    ],
+    "found": [
+     413,
+     496,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.8,
+   "size": 0.982
+  },
+  "gore-recovery-2": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.69,
+    "play": [
+     0.975,
+     0.99
+    ],
+    "found": [
+     425,
+     492,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.985,
+    "agrees": 0.63,
+    "play": [
+     0.975,
+     0.99
+    ],
+    "found": [
+     421,
+     484,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.8,
+   "size": 0.982
+  },
+  "gore-recovery-3": {
+   "face": {
+    "size": 0.965,
+    "agrees": 0.73,
+    "play": [
+     0.96,
+     0.985
+    ],
+    "found": [
+     433,
+     506,
+     114,
+     71
+    ]
+   },
+   "left": {
+    "size": 0.965,
+    "agrees": 0.72,
+    "play": [
+     0.96,
+     0.99
+    ],
+    "found": [
+     429,
+     498,
+     78,
+     83
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 118.7,
+   "size": 0.965
+  },
+  "gore-strike-1": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.43,
+    "play": [
+     0.965,
+     0.995
+    ],
+    "found": [
+     415,
+     579,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.46,
+    "play": [
+     0.895,
+     0.99
+    ],
+    "found": [
+     410,
+     571,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.5,
+   "size": 0.988
+  },
+  "gore-strike-2": {
+   "face": {
+    "size": 0.97,
+    "agrees": 0.55,
+    "play": [
+     0.945,
+     0.98
+    ],
+    "found": [
+     424,
+     490,
+     114,
+     72
+    ]
+   },
+   "left": {
+    "size": 0.985,
+    "agrees": 0.58,
+    "play": [
+     0.95,
+     0.99
+    ],
+    "found": [
+     420,
+     482,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.2,
+   "size": 0.978
+  },
+  "gore-tell-1": {
+   "face": {
+    "size": 0.95,
+    "agrees": 0.48,
+    "play": [
+     0.93,
+     0.99
+    ],
+    "found": [
+     406,
+     507,
+     112,
+     70
+    ]
+   },
+   "left": {
+    "size": 0.965,
+    "agrees": 0.47,
+    "play": [
+     0.94,
+     0.99
+    ],
+    "found": [
+     398,
+     499,
+     78,
+     83
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 117.8,
+   "size": 0.958
+  },
+  "gore-tell-2": {
+   "face": {
+    "size": 0.99,
+    "agrees": 0.45,
+    "play": [
+     0.97,
+     0.995
+    ],
+    "found": [
+     453,
+     512,
+     117,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.905,
+    "agrees": 0.39,
+    "play": [
+     0.88,
+     1.09
+    ],
+    "found": [
+     421,
+     507,
+     73,
+     78
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 116.5,
+   "size": 0.948
+  },
+  "gore-tell-3": {
+   "face": {
+    "size": 0.99,
+    "agrees": 0.6,
+    "play": [
+     0.96,
+     0.995
+    ],
+    "found": [
+     421,
+     547,
+     117,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.55,
+    "play": [
+     0.98,
+     1.015
+    ],
+    "found": [
+     417,
+     539,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.8,
+   "size": 0.99,
+   "rescaledAtTheCut": 0.928
+  },
+  "headoff-1": {
+   "face": {
+    "size": 0.845,
+    "agrees": 0.36,
+    "play": [
+     0.805,
+     0.99
+    ],
+    "found": [
+     488,
+     732,
+     100,
+     63
+    ]
+   },
+   "left": {
+    "size": 0.81,
+    "agrees": 0.34,
+    "play": [
+     0.8,
+     1.07
+    ],
+    "found": [
+     485,
+     727,
+     66,
+     70
+    ]
+   },
+   "verdict": "not ruled",
+   "breadthPx": 103.9,
+   "size": 0.845
+  },
+  "headoff-2": {
+   "face": {
+    "size": 0.805,
+    "agrees": 0.31,
+    "play": [
+     0.8,
+     0.87
+    ],
+    "found": [
+     459,
+     438,
+     95,
+     60
+    ]
+   },
+   "left": {
+    "size": 0.8,
+    "agrees": 0.35,
+    "play": [
+     0.8,
+     0.82
+    ],
+    "found": [
+     456,
+     432,
+     65,
+     69
+    ]
+   },
+   "verdict": "off, by one cut alone",
+   "breadthPx": 98.4,
+   "size": 0.8
+  },
+  "headoff-3": {
+   "face": {
+    "size": 1.13,
+    "agrees": 0.31,
+    "play": [
+     1.09,
+     1.185
+    ],
+    "found": [
+     417,
+     505,
+     133,
+     84
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.32,
+    "play": [
+     0.855,
+     0.99
+    ],
+    "found": [
+     422,
+     746,
+     80,
+     85
+    ]
+   },
+   "verdict": "not measured"
+  },
+  "headoff-4": {
+   "face": {
+    "size": 1.075,
+    "agrees": 0.4,
+    "play": [
+     0.995,
+     1.135
+    ],
+    "found": [
+     442,
+     468,
+     127,
+     80
+    ]
+   },
+   "left": {
+    "size": 1.065,
+    "agrees": 0.38,
+    "play": [
+     1.02,
+     1.135
+    ],
+    "found": [
+     437,
+     458,
+     86,
+     92
+    ]
+   },
+   "verdict": "not ruled",
+   "breadthPx": 131.6,
+   "size": 1.07
+  },
+  "open-1": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.67,
+    "play": [
+     0.97,
+     0.995
+    ],
+    "found": [
+     432,
+     515,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.98,
+    "agrees": 0.67,
+    "play": [
+     0.97,
+     0.99
+    ],
+    "found": [
+     428,
+     507,
+     79,
+     84
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.5,
+   "size": 0.98
+  },
+  "open-2": {
+   "face": {
+    "size": 0.97,
+    "agrees": 0.6,
+    "play": [
+     0.95,
+     0.99
+    ],
+    "found": [
+     419,
+     508,
+     114,
+     72
+    ]
+   },
+   "left": {
+    "size": 0.96,
+    "agrees": 0.58,
+    "play": [
+     0.94,
+     0.99
+    ],
+    "found": [
+     415,
+     501,
+     78,
+     83
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 118.7,
+   "size": 0.965
+  },
+  "rider-caltrop-recovery-1": {
+   "face": {
+    "size": 1.025,
+    "agrees": 0.48,
+    "play": [
+     0.995,
+     1.03
+    ],
+    "found": [
+     427,
+     475,
+     121,
+     76
+    ]
+   },
+   "left": {
+    "size": 1.045,
+    "agrees": 0.48,
+    "play": [
+     1.02,
+     1.055
+    ],
+    "found": [
+     422,
+     466,
+     85,
+     90
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 127.3,
+   "size": 1.035
+  },
+  "rider-caltrop-recovery-2": {
+   "face": {
+    "size": 0.95,
+    "agrees": 0.39,
+    "play": [
+     0.92,
+     0.96
+    ],
+    "found": [
+     430,
+     477,
+     112,
+     70
+    ]
+   },
+   "left": {
+    "size": 0.965,
+    "agrees": 0.41,
+    "play": [
+     0.95,
+     0.99
+    ],
+    "found": [
+     426,
+     469,
+     78,
+     83
+    ]
+   },
+   "verdict": "the cuts part",
+   "breadthPx": 117.8,
+   "size": 0.958
+  },
+  "rider-caltrop-recovery-3": {
+   "face": {
+    "size": 0.95,
+    "agrees": 0.49,
+    "play": [
+     0.925,
+     0.965
+    ],
+    "found": [
+     429,
+     478,
+     112,
+     70
+    ]
+   },
+   "left": {
+    "size": 0.955,
+    "agrees": 0.46,
+    "play": [
+     0.925,
+     0.99
+    ],
+    "found": [
+     425,
+     470,
+     77,
+     82
+    ]
+   },
+   "verdict": "off, by one cut alone",
+   "breadthPx": 117.2,
+   "size": 0.952
+  },
+  "rider-caltrop-strike-1": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.34,
+    "play": [
+     0.94,
+     1.015
+    ],
+    "found": [
+     427,
+     475,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.35,
+    "play": [
+     0.96,
+     1.025
+    ],
+    "found": [
+     422,
+     467,
+     80,
+     85
+    ]
+   },
+   "verdict": "not ruled",
+   "breadthPx": 121.8,
+   "size": 0.99
+  },
+  "rider-caltrop-tell-1": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.28,
+    "play": [
+     0.95,
+     1.02
+    ],
+    "found": [
+     428,
+     477,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.965,
+    "agrees": 0.38,
+    "play": [
+     0.955,
+     1.015
+    ],
+    "found": [
+     425,
+     470,
+     78,
+     83
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 118.7,
+   "size": 0.965
+  },
+  "rider-caltrop-tell-2": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.5,
+    "play": [
+     0.96,
+     1.0
+    ],
+    "found": [
+     428,
+     476,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.985,
+    "agrees": 0.5,
+    "play": [
+     0.98,
+     1.03
+    ],
+    "found": [
+     424,
+     469,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.2,
+   "size": 0.985
+  },
+  "rider-caltrop-tell-3": {
+   "face": {
+    "size": 1.02,
+    "agrees": 0.41,
+    "play": [
+     0.975,
+     1.045
+    ],
+    "found": [
+     426,
+     475,
+     120,
+     75
+    ]
+   },
+   "left": {
+    "size": 1.045,
+    "agrees": 0.44,
+    "play": [
+     1.02,
+     1.07
+    ],
+    "found": [
+     421,
+     466,
+     85,
+     90
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 127.0,
+   "size": 1.032
+  },
+  "rider-knife-recovery-1": {
+   "face": {
+    "size": 0.995,
+    "agrees": 0.4,
+    "play": [
+     0.98,
+     1.02
+    ],
+    "found": [
+     428,
+     475,
+     117,
+     74
+    ]
+   },
+   "left": {
+    "size": 1.02,
+    "agrees": 0.39,
+    "play": [
+     0.98,
+     1.035
+    ],
+    "found": [
+     423,
+     466,
+     83,
+     88
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 123.9,
+   "size": 1.008
+  },
+  "rider-knife-recovery-2": {
+   "face": {
+    "size": 0.98,
+    "agrees": 0.43,
+    "play": [
+     0.96,
+     0.99
+    ],
+    "found": [
+     428,
+     476,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 1.015,
+    "agrees": 0.44,
+    "play": [
+     0.97,
+     1.03
+    ],
+    "found": [
+     423,
+     466,
+     82,
+     87
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 122.7,
+   "size": 0.997
+  },
+  "rider-knife-recovery-3": {
+   "face": {
+    "size": 0.965,
+    "agrees": 0.44,
+    "play": [
+     0.955,
+     0.995
+    ],
+    "found": [
+     428,
+     476,
+     114,
+     71
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.44,
+    "play": [
+     0.955,
+     1.005
+    ],
+    "found": [
+     423,
+     468,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.2,
+   "size": 0.978
+  },
+  "rider-knife-strike-1": {
+   "face": {
+    "size": 0.975,
+    "agrees": 0.36,
+    "play": [
+     0.965,
+     0.995
+    ],
+    "found": [
+     428,
+     476,
+     115,
+     72
+    ]
+   },
+   "left": {
+    "size": 0.98,
+    "agrees": 0.42,
+    "play": [
+     0.97,
+     0.99
+    ],
+    "found": [
+     424,
+     468,
+     79,
+     84
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.2,
+   "size": 0.978
+  },
+  "rider-knife-tell-1": {
+   "face": {
+    "size": 0.96,
+    "agrees": 0.33,
+    "play": [
+     0.94,
+     0.995
+    ],
+    "found": [
+     425,
+     465,
+     113,
+     71
+    ]
+   },
+   "left": {
+    "size": 0.98,
+    "agrees": 0.41,
+    "play": [
+     0.95,
+     1.005
+    ],
+    "found": [
+     421,
+     458,
+     79,
+     84
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 120.5,
+   "size": 0.98,
+   "rescaledAtTheCut": 1.045
+  },
+  "rider-knife-tell-2": {
+   "face": {
+    "size": 0.895,
+    "agrees": 0.42,
+    "play": [
+     0.885,
+     0.92
+    ],
+    "found": [
+     432,
+     480,
+     106,
+     66
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.35,
+    "play": [
+     0.965,
+     0.99
+    ],
+    "found": [
+     424,
+     467,
+     80,
+     85
+    ]
+   },
+   "verdict": "the cuts part",
+   "breadthPx": 115.9,
+   "size": 0.943
+  },
+  "rider-knife-tell-3": {
+   "face": {
+    "size": 0.965,
+    "agrees": 0.36,
+    "play": [
+     0.94,
+     0.995
+    ],
+    "found": [
+     429,
+     477,
+     114,
+     71
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.33,
+    "play": [
+     0.96,
+     1.02
+    ],
+    "found": [
+     424,
+     467,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 118.7,
+   "size": 0.965
+  },
+  "rider-rest-1": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.41,
+    "play": [
+     0.97,
+     1.025
+    ],
+    "found": [
+     427,
+     473,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 1.055,
+    "agrees": 0.46,
+    "play": [
+     1.03,
+     1.08
+    ],
+    "found": [
+     422,
+     465,
+     85,
+     91
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 125.5,
+   "size": 1.02
+  },
+  "rider-rest-2": {
+   "face": {
+    "size": 0.985,
+    "agrees": 0.44,
+    "play": [
+     0.975,
+     0.995
+    ],
+    "found": [
+     433,
+     486,
+     116,
+     73
+    ]
+   },
+   "left": {
+    "size": 0.99,
+    "agrees": 0.46,
+    "play": [
+     0.975,
+     1.035
+    ],
+    "found": [
+     429,
+     478,
+     80,
+     85
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 121.5,
+   "size": 0.988,
+   "rescaledAtTheCut": 0.95
+  },
+  "rider-ride-1": {
+   "face": {
+    "size": 1.0,
+    "agrees": 1.0,
+    "play": [
+     1.0,
+     1.0
+    ],
+    "found": [
+     428,
+     478,
+     118,
+     74
+    ]
+   },
+   "left": {
+    "size": 0.995,
+    "agrees": 1.0,
+    "play": [
+     0.995,
+     1.005
+    ],
+    "found": [
+     424,
+     470,
+     81,
+     86
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 122.7,
+   "size": 0.998
+  },
+  "rider-ride-2": {
+   "face": {
+    "size": 0.995,
+    "agrees": 0.63,
+    "play": [
+     0.995,
+     1.025
+    ],
+    "found": [
+     428,
+     476,
+     117,
+     74
+    ]
+   },
+   "left": {
+    "size": 0.995,
+    "agrees": 0.61,
+    "play": [
+     0.99,
+     1.02
+    ],
+    "found": [
+     424,
+     468,
+     81,
+     86
+    ]
+   },
+   "verdict": "within",
+   "breadthPx": 122.4,
+   "size": 0.995
+  }
+ }
+}

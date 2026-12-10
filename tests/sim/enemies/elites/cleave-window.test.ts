@@ -11,6 +11,7 @@
 // Each case moves the window alone: the body, the rider and the card stay as they are. The fan is read off
 // the hazard the card lays in the open; no number of the game is typed here.
 import { describe, expect, it } from 'vitest';
+import { ZOOM_NONE } from '../../../../src/sim/contract/index';
 import type { Shape, State, Vec } from '../../../../src/sim/contract/index';
 import { settingNumber } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
@@ -45,10 +46,15 @@ function hurtBox(s: Sector): Box {
   };
 }
 
-/** The window is laid so that the ground it shows clear of the top strip is this box; `strip` is the strip's height on the ground. */
+/**
+ * The window is laid so that the ground it shows clear of the top strip is this box; `strip` is the strip's
+ * height on the ground. The view it stands on is the window itself BY NAME (the contract's ZOOM_NONE; the
+ * lead's rule of Dec 5, 2026, 7:55 PM MT): the strip's height on the ground is then the base's own. The rule
+ * at the closer views is held by tests/sim/enemies/elites/cards-window.test.ts, this card among the 32.
+ */
 function show(state: State, clear: Box, strip = 0): void {
   const v = state.view;
-  v.zoom = 1;
+  v.zoom = ZOOM_NONE;
   v.w = clear.x1 - clear.x0;
   v.h = clear.y1 - clear.y0 + strip;
   v.x = half(clear.x0 + clear.x1);

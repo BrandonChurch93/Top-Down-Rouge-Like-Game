@@ -8,6 +8,7 @@
 // (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -53,6 +54,20 @@ export const LANCE = {
 } as const;
 
 /**
+ * How far along its lane the point of a thrust has gone, from the lane's near end, in L: `from` of the hit's
+ * length on the first tick, the whole of it (the lane and its round end) at `outBy` of the life. The thrust's
+ * pictures and the band of its reach (reach.ts) both read it. 0 for an item with no lane or no width.
+ */
+export function lanceOutL(item: WorldItem): number {
+  const lane = Math.hypot(item.x2 - item.x, item.y2 - item.y);
+  if (!(lane > 0) || !(item.size > 0)) return 0;
+  return (lane + item.size * LANCE.cap) * (LANCE.from + (1 - LANCE.from) * thrown(clamp01(item.t) / LANCE.outBy));
+}
+
+/** The names of the thrust's three pictures: a painter that lays only with the thrust asks the book for them. */
+export const LANCE_FRAMES: readonly string[] = [`${LANCE_PART}/thrust-tip`, `${LANCE_PART}/thrust-body`, `${LANCE_PART}/after`];
+
+/**
  * The Knight's Lance's thrust on its lane. It reads: x, y = the lane's near end (at the knight); x2, y2 = its
  * far end (the middle of the capsule's round end); size = the lane's HALF width; t = the share of the thrust's
  * life. `laneWidthL`: the lane's whole width the pieces were painted for (the setting part.json names). The
@@ -65,7 +80,6 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
     if (!(lane > 0) || !(item.size > 0) || !(laneWidthL > 0)) return;
-    const length = lane + item.size * LANCE.cap;
     const tip = book(`${LANCE_PART}/thrust-tip`), body = book(`${LANCE_PART}/thrust-body`), after = book(`${LANCE_PART}/after`);
     if (!tip || !body || !after) return;
     const t = clamp01(item.t);
@@ -74,7 +88,7 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
     const rot = Math.atan2(dy, dx);
     const ux = dx / lane, uy = dy / lane;
     // how far the point has gone, and how much of the thrust's light is left
-    const out = length * (LANCE.from + (1 - LANCE.from) * thrown(t / LANCE.outBy));
+    const out = lanceOutL(item);
     const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
     const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
     const tipL = Math.min(tip.wL * k, out);
@@ -83,7 +97,8 @@ export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: n
       if (alpha <= 0 || wL <= 0) return;
       const a = alpha > 1 ? 1 : alpha;
       sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.body, f.ax, f.ay, false);
-      sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+      if (flareLaid(sink)) sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
     };
     // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
     lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
@@ -125,7 +140,8 @@ export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: numb
     const k = (item.size / radiusL) * (SUNDER.from + (1 - SUNDER.from) * thrown(u / SUNDER.outBy));
     const name = `${SUNDER_PART}/burst`;
     sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.body, f.ax, f.ay, false);
-    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
+    // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
+    if (flareLaid(sink)) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
   };
 }
 

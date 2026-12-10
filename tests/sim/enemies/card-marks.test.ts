@@ -57,7 +57,7 @@ function fills(h: Hazard, label: string): void {
 }
 
 describe('the card\'s rectangle is the mark; what hurts is the capsule that lies in it (BUILD-36, the stand-in)', () => {
-  it('Crossing Pair, an elite Pack Flanker\'s lane: the whole lane in the tell, the moving front in the strike, kind lane', () => {
+  it('Crossing Pair, an elite Pack Flanker\'s lane: the whole lane in the tell, the moving front in the strike, the word chevrons (way A, ENEMIES-behaviours.md l.48, l.142; chevrons.test.ts)', () => {
     const bed = makeBed();
     const id = bodyId(bed.data, 'LA1', 'Gargoyle Hound');
     const card = bodyDef(bed.data, id, 'elite').cards.find((c) => c.name === 'Crossing Pair')!;
@@ -70,7 +70,7 @@ describe('the card\'s rectangle is the mark; what hurts is the capsule that lies
     const note = (): void => {
       for (const h of hazardsOf(bed, e)) {
         if (h.attack !== card.name || h.phase === 'spent') continue;
-        expect(h.mark?.kind).toBe('lane');
+        expect(h.mark?.kind).toBe('chevrons');
         const [long, short] = sidesOf(h.mark!.shape);
         if (h.phase === 'tell') {
           tells += 1;

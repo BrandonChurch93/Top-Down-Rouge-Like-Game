@@ -7,13 +7,20 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
-import { clipsOf, frameOf, poseAt } from './clip';
+import { APART_SHARE, clipsOf, frameOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
-import { iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { FLASH, flashFrom } from './flash';
+import { glassStands, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
-export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
+/**
+ * A frame's facts, as the sheets answer them. `baked`: the frame is of a part whose dark edge is baked into its
+ * keys (the pack's word `edge: 'baked'` of the part, the lead's ruling of Dec 6, 2026, 12:49 AM MT; the sheets'
+ * frameInfo says it of every frame of such a part): the part holds no `edge-` frame, and its key's shape reaches
+ * to the dark edge's outer side.
+ */
+export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number; readonly baked?: boolean }
 export type FrameBook = (name: string) => FrameFacts | null;
 
 /** The part of the sheets every body shares, and its one frame (assets-src/body-common/). */
@@ -46,6 +53,43 @@ export interface RegularBody {
    * page of this folder's own; in the level the item's bit says which body is one (`veteranBit`).
    */
   readonly veteran: boolean;
+  /**
+   * It is turned to its heading (a sweep's bird, which crosses the screen from any of four edges:
+   * src/sim/director/sweep.ts): the picture, painted facing right, is turned by the item's `angle` (the way of
+   * its act) and mirrored where that way leads left (`headingOf`). Absent: it faces by the item's `facing`.
+   */
+  readonly turned?: boolean;
+}
+
+/**
+ * How a picture painted facing right is laid for a heading (radians, atan2 on the ground: 0 to the right, a
+ * quarter turn down the screen): mirrored where the heading leads left, so that its back stays up, and turned
+ * by what is left, which is never more than a quarter turn. PICK (no line of the plan says how a flock that
+ * crosses down or up the screen is drawn, and `mirror the flock as one shape`, game-plan/ENEMIES-behaviours.md
+ * l.119, names the mirror alone): straight down and straight up are turned a quarter and not mirrored.
+ */
+export function headingOf(angle: number): { readonly facing: 1 | -1; readonly rot: number } {
+  const x = Math.cos(angle), y = Math.sin(angle);
+  return x < 0 ? { facing: -1, rot: Math.atan2(-y, -x) } : { facing: 1, rot: Math.atan2(y, x) };
+}
+
+/** A second share that never repeats, beside clip.ts's APART_SHARE: how far of its radius a loose body stands. The code's own, no number of the game. */
+const LOOSE_SHARE = Math.SQRT2 - 1;
+/** The part of `v` past its whole number, 0 to 1 (of a negative number too). */
+const past = (v: number): number => ((v % 1) + 1) % 1;
+
+/**
+ * How far off its place in a sweep the body `id` is drawn, in L, for a body of the radius `radius`: THE LEAD'S
+ * RULING of Dec 5, 2026, 4:05 PM MT, 3 (`DRAWN LOOSE BY THE ID: YES, a body radius at the most, the shadow with
+ * the body; no rule changes ... a bodys drawn place is a function of its id alone and never of the frame`). The
+ * rules form a sweep in ranks abreast (src/sim/director/sweep.ts), and drawn on their places the birds stand as
+ * a grid. The way is the id's share of a turn (the golden share, so neighbours part), the length the radius
+ * times the root of a second share (so the bodies fill their rounds evenly, not crowd the middle). Nothing of
+ * the tick, the state or the place is read: a body keeps its offset from its first tick to its last.
+ */
+export function looseOf(id: number, radius: number): readonly [number, number] {
+  const turn = TURN * past(id * APART_SHARE), far = Math.max(radius, 0) * Math.sqrt(past(id * LOOSE_SHARE));
+  return [far * Math.cos(turn), far * Math.sin(turn)];
 }
 
 /**
@@ -62,8 +106,18 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
+  // A regular of the Heavy row's Size plays the Heavy column of the clip table and is drawn at the Heavy
+  // row's length, whatever its health class (game-plan/BALANCE-feel.md l.244, LR200; plan.ts, bodyOfPlan).
+  // A Flier plays the Flier column (ENEMIES-behaviours.md l.622); its elite `uses the elite frame counts and the
+  // flier poses` (l.620), a table no body is painted for yet: it throws rather than play a walker's.
+  if (elite && body.flier) throw new Error(`No elite Flier is built yet (${id}): its clip table is the Elite's counts on the Flier's poses (game-plan/ENEMIES-behaviours.md l.620)`);
+  // The body of an event's own card (the Carrion Crow-Swarm of the Crow Sweep) plays that card's keys and is
+  // turned to its heading; the card allows no elite of it (l.121, `No elite or giant crow sweep`).
+  if (elite && body.sweep !== undefined) throw new Error(`No elite of a sweep's body is built (${id}): game-plan/ENEMIES-behaviours.md l.121`);
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true)
+    : body.sweep !== undefined ? sweepClipsOf(body)
+    : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}) };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -161,6 +215,14 @@ export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: re
  */
 export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
+  // Which plain frame a flash frame of this body is the shape of, where the draw can make it (flash.ts,
+  // flashFrom; null: a layer whose flash stays stored): asked once a frame's name, kept for the painter.
+  const made = new Map<string, string | null>();
+  const madeOf = (flash: string): string | null => {
+    let from = made.get(flash);
+    if (from === undefined) made.set(flash, (from = flashFrom(flash)));
+    return from;
+  };
   // PICK (game-plan/BALANCE-feel.md l.222 gives one shadow, 0.75 L wide, for every enemy; l.235 gives the
   // Fodder a drawn length under it): the shadow is no wider than the body's drawn length, and keeps the plan's shape.
   const shadowShare = Math.min(1, body.drawnL / look.shadowWL);
@@ -184,25 +246,63 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   return (item: WorldItem, sink: WorldSink): void => {
     const frozen = frozenOf(item);
     const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item), sink.now ?? 0);
+    // A DEAD BODY WHOSE OWN DEATH IS SPENT LAYS NOTHING (src/contracts/world.ts, WorldItem.deadAt: "A painter draws
+    // nothing of it once its own death is spent"; the lead's word of Dec 7, 2026, 9:35 PM MT). The scene lists every
+    // dead regular for the longest death of the plan's table (src/scenes/level/bodies.ts, deadBodyListedTicks); a
+    // part's own death is mostly shorter, and by its end its last key has gone to nothing (clip.ts, keyPose), so
+    // each later draw laid a shadow, a key and an edge nobody saw. Told by the clip's own end, not by an opacity.
+    if (item.deadAt !== undefined && pose.clip === 'death' && pose.t >= body.clips.death.ticks) return;
     const key = frameOf(pose);
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
     const scale = radiusL > 0 && item.size > 0 ? item.size / radiusL : 1;
+    // THE BAKED EDGE (FrameFacts.baked): the key holds its dark edge, so the body is ONE picture, and no `edge-`
+    // frame is laid even where a book should hold one.
+    const baked = f.baked === true;
     const gone = (item.flags & FLAG.untargetable) !== 0 ? look.contourAlpha : 1;
     const alpha = pose.alpha * gone;
+    // A sweep's bird is drawn loose off its place by its id, its shadow with it (looseOf): every picture below is
+    // laid from (gx, gy), the item's own place for any other body.
+    const loose = body.turned === true ? looseOf(item.id, item.size) : null;
+    const gx = loose ? item.x + loose[0] : item.x, gy = loose ? item.y + loose[1] : item.y;
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
-      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
+      // A body ALOFT wears the plan's shot shadow's strength in place of the contact shadow's (the lead's ruling of
+      // Dec 5, 2026, 1:52 PM MT, D; plan.ts, aloftShadowAlpha). PICK (the plan gives a landing no strength): from
+      // the ground to its own drawn length the strength goes evenly from the one to the other by the pose's lift,
+      // so the shadow does not jump the tick a Flier lands, leaves or falls dead.
+      // (a body whose flight is not its own length high says its share of it: Pose.high, a sweep's bird)
+      const high = pose.high !== undefined ? Math.min(1, Math.max(0, pose.high)) : pose.lift === undefined ? 0 : Math.min(1, Math.max(0, pose.lift));
+      const strength = look.shadowAlpha + (look.aloftShadowAlpha - look.shadowAlpha) * high;
+      sink.picture(SHADOW_FRAME, gx, gy, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, strength * alpha, shadow.ax, shadow.ay);
     }
+    // A Flier is drawn over its ground point by its pose's lift of its own drawn length (clip.ts, flightOf); the
+    // shadow above stays on the ground. A body of the ground says no lift: `iy` is its ground point.
+    const iy = pose.lift === undefined ? gy : gy - pose.lift * body.drawnL * scale;
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
-    const rot = pose.tilt * item.facing;
+    // a body turned to its heading faces and turns by the way of its act; any other by the item's facing
+    const heading = body.turned === true ? headingOf(item.angle) : null;
+    const facing = heading ? heading.facing : item.facing;
+    const rot = pose.tilt * facing + (heading ? heading.rot : 0);
     // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
     const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
     // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
     // facing's mirror, the squash and the lean take a moved head with the body.
-    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
-      const p = frames(`${body.part}/${name}`);
-      if (p) sink.picture(`${body.part}/${name}`, x, y, p.wL * scale * item.facing, p.hL * scale * (1 + pose.squash), rot, rgb, a, p.ax - sx / p.wL, p.ay - sy / p.hL);
+    // THE FLASH MADE AT THE DRAW (flash.ts; the contract's WorldSink.shapeOf): a flash frame is its plain frame's
+    // shape in one colour. Where the draw can make it (madeOf: not a layer of FLASH.stored) NO PACK HOLDS IT (the
+    // lead's ruling of Dec 4, 2026, 11:12 PM MT; tests/world/bodies/flash-out.test.ts): the plain frame's shape is
+    // asked of the sink by the plain frame's own numbers (flash.ts: a made flash's box, size and anchor are its
+    // plain frame's), in the flash's place of the order. A SINK WITHOUT THE WORD LAYS NO SUCH FLASH: there is no
+    // stored frame to lay in its stead. The layers of FLASH.stored are laid by `picture`, as before.
+    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0, add = false): void => {
+      const frame = `${body.part}/${name}`;
+      const from = name.startsWith(FLASH.prefix) ? madeOf(frame) : null;
+      const p = frames(from ?? frame);
+      if (!p) return;
+      const w = p.wL * scale * facing, h = p.hL * scale * (1 + pose.squash), ax = p.ax - sx / p.wL, ay = p.ay - sy / p.hL;
+      if (from === null && add) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay, true);
+      else if (from === null) sink.picture(frame, x, y, w, h, rot, rgb, a, ax, ay);
+      else if (sink.shapeOf !== undefined) sink.shapeOf(from, x, y, w, h, rot, rgb, a, ax, ay);
     };
     // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
     // what stays and the head moved by its shift.
@@ -214,9 +314,13 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
-    const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
-    const within = frozen && lines !== null;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under');
+    const bx = gx + mx * scale * facing, by = iy + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
+    // the cluster behind it, the wash over its own shape, the panes and the row before it.
+    const within = frozen && (lines !== null || glassStands(frames));
+    // the side its back is on: the first pane stands there, away from the face
+    const back = facing < 0 ? 1 : -1;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -225,8 +329,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       // The ring's lines are the plan's own px in every window (BUILD-46, 12 (b)): nothing of the window's
       // width, height or cap row is read for them.
       const rings = worn ? lines.ring : rimLines;
-      const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
-      if (shape) {
+      if (rings.length) {
         const dark = pose.rimDark ?? 0;
         const pixelL = sink.pixelL ?? 0;
         for (const line of rings) {
@@ -235,39 +338,65 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
           // to the body's own dark edge, so that it is gone when the body starts to fade: a rim that stayed
           // its whole width would stand as a black band wider than any line of the picture and then drop
           // at one tick (seen on the strips of Dec 3, 4:20 AM MT).
-          const r = look.darkOutsideL * scale + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
-          for (const [dx, dy] of RIM_ROUND) lay('flash-', item.x + dx * r, item.y + dy * r, rgb, 1);
+          // A line's reach is counted from the dark edge's outer side. The shape laid is the key's: of a key with
+          // its edge baked in it reaches there already; of a plain key it ends the edge's outer strip short of it.
+          // (The two layers of a head that travels are stored shapes of their own, as they were: crest.py.)
+          const outside = baked && !shift ? 0 : look.darkOutsideL * scale;
+          const r = outside + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
+          for (const [dx, dy] of RIM_ROUND) lay('flash-', gx + dx * r, iy + dy * r, rgb, 1);
         }
       }
     }
+    // THE VEIL OF A BAKED BODY (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that the edge stays
+    // dark"): a wash laid over a key that holds its dark edge pales the edge with the body, and a held body without an
+    // edge over a danger mark is the fault the ice's allowance forbids. Such a body held in its ice is DRAWN IN THE
+    // ICE'S COLOUR (ice.ts, iceTint: the colour times the key, so a dark pixel stays dark) and no wash is laid on it
+    // below; over a danger mark it is laid once more there, added (the fifth way). The trial and its measures: assets-src/body-common/proof/edge-dark.json.
+    const tinted = baked && !shift && within;
     if (!shift) {
-      lay('', item.x, item.y, WHITE, alpha);
-      lay('edge-', item.x, item.y, WHITE, alpha);
+      lay('', gx, iy, tinted ? iceTint() : WHITE, alpha);
+      if (!baked) lay('edge-', gx, iy, WHITE, alpha);
     } else {
       // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
-      one(`nohead-${key}`, item.x, item.y, WHITE, alpha);
-      one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
+      one(`nohead-${key}`, gx, iy, WHITE, alpha);
+      one(`head-${key}`, gx, iy, WHITE, alpha, shift[0], shift[1]);
     }
-    // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
+    // The hit: the body's shape in the pulse's colour (plan.ts, hitPulseRgb, the setting HitFlash_rgb), whole; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
     // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
     // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
+      if (hit === 'white') lay('flash-', gx, iy, tint.rgb, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
         const since = item.hitAt;
-        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
+        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', gx, iy, tint.rgb, tint.alpha * alpha);
       }
     }
-    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
-    // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      noteBody(sink, item.id, bx, by, bw, bh, alpha);
+    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in.
+    // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
+    // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
+    const stunned = (item.flags & FLAG.stunned) !== 0;
+    // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
+    if (stunned) {
       if (within) {
-        const veil = iceVeil();
-        lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over');
+        // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
+        // over a danger mark, where the cluster gives way, at the whole strength (GLASS.washOnMark): the one answer a body a tick
+        const overMark = glassStands(frames) && iceOverMark(sink, frames, bx, by, bw, bh, item.id);
+        const veil = iceVeil(frames, overMark);
+        if (!tinted) lay('flash-', gx, iy, veil.rgb, veil.alpha * alpha);
+        // THE FIFTH WAY of the trial (the lead's order of Dec 6, 2026, 7:53 AM MT: "the tint AND the key added at the
+        // wash's opacity"): a baked body wears its veil as its own colour, above, and no wash; the colour alone reads
+        // as shaded, not iced. So it is laid ONCE MORE, ADDED, in the same colour at the opacity its wash had: frost
+        // on its lit parts, and a dark pixel added to itself stays dark. It ends a batch before and after it: two draw
+        // calls a held baked body. OVER A DANGER MARK ALONE (his order of 8:18 AM MT: "if it costs more than a tenth of
+        // the frame, the added lay only over a mark"; MEASURED in the real level at a Phial's Freeze, laid on every
+        // held body it cost more: assets-src/body-ice/proof/phial-measures.json, tests/world/bodies/ice-phial.test.ts):
+        // there, where its cluster gives way, at the wash's whole strength (ice.ts, iceVeil); clear of a mark a held
+        // baked body is its one picture in the ice's colour and adds no draw.
+        else if (overMark) one(key, gx, iy, iceTint(), veil.alpha * alpha, 0, 0, true);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }
   };

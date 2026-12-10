@@ -4,8 +4,10 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
-import { PACK, TILE_L, UNDER, floor } from './layout';
-import { paintSolids } from './solids';
+import { PACK, TILE_L, UNDER, deckOf, feetOf, floor, type Deck, type Foot } from './layout';
+import { paintRaisedSolids } from './raised';
+import { paintRingWalls } from './ring-wall';
+import { paintSolids, pillarShadows } from './solids';
 import { paintThings } from './things';
 
 const WHITE = 0xffffff;
@@ -18,6 +20,21 @@ const WHITE = 0xffffff;
  */
 export const LANDS: readonly string[] = ['LA1', ''];
 
+/**
+ * The deck of a ground's item: read from the legal ground the item carries (the contract's word `bounds`, which
+ * the scene fills on a wall's item today, kit/REQUESTS.md R80; on the ground's item it is the floors' ask of
+ * Dec 4, 2026). The word is named here so that this file reads the same on a tree whose contract or scene
+ * does not hold it yet: then no ground has a deck.
+ */
+function deckOfGround(item: WorldItem): Deck | undefined {
+  return deckOf((item as WorldItem & { readonly bounds?: Parameters<typeof deckOf>[0] }).bounds);
+}
+
+/** The feet of a Courtyard's pillars about which the paving keeps off (layout.ts, feetOf), told as the deck is: by the legal ground the ground's item carries. */
+function feetOfGround(item: WorldItem): readonly Foot[] | undefined {
+  return feetOf((item as WorldItem & { readonly bounds?: Parameters<typeof feetOf>[0] }).bounds);
+}
+
 /** The field: one box in the base's mean colour, the base laid plainly side by side in its one layer, then the land's decals. */
 export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   const w = item.x2;
@@ -27,7 +44,13 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   // `sink.quality` (src/contracts/world.ts) is absent until the app hands the player's option to the scene:
   // then the word the data starts with.
   const quality = sink.quality ?? settingWord('graphics_quality');
-  for (const p of floor(item.x, item.y, w, h, quality)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  // A Bridge's deck (look.ts, DECK): told by the legal ground the item carries, where the scene hands it one.
+  // A Courtyard's pillars (look.ts, offFeet): told the same way; no loose paving by a pillar's foot.
+  const feet = feetOfGround(item);
+  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item), feet)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  // A Courtyard's pillars' shadows (solids.ts, pillarShadows): with the ground, over all its floor, so that
+  // they lie under every danger mark and every body; the pillar's own painter lays none.
+  if (feet) pillarShadows(sink, feet, item.x, item.y, w, h);
 };
 
 /**
@@ -41,7 +64,14 @@ export function paintFloors(): void {
   paintThings();
   // the solid props that stand on it (solids.ts): the pillar, the tower, the wall
   paintSolids();
+  // the wall of a boss's ring (ring-wall.ts): its stakes, banners and gates, for the wall's own kind
+  paintRingWalls();
+  // the raised solids (raised.ts): Castellan Vane's pike row and the Battlement Gargoyle's fallen block
+  paintRaisedSolids();
 }
+
+/** The ticks a pike row's sinking lasts (raised.ts): the scene keeps a row that ended early for as long. */
+export { PIKE_SINK_TICKS } from './raised';
 
 /** Name it outright, with no pack (a test, a dev page that brings its own textures). */
 export function registerFloors(): void {

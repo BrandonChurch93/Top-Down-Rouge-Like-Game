@@ -6,10 +6,12 @@
 // or a shown name of the data. Where the rules hold no value yet, a line shows the dash the layouts
 // themselves use for "no value" and nothing is made up.
 import type { BossStage, State } from '../sim/contract/index';
+import { slotReady } from '../sim/cards/told';
 import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
 import { showItem, shownItem } from './item-art';
+import { hudWaveFiles } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
 
 /** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
@@ -23,6 +25,8 @@ export interface BindContext {
   sibling?(moment: string): LayoutFile | null;
   /** The screen's own view, as its reducer left it (src/ui/road.ts): the tab, the pick, the page. Absent on a screen of the run, and where the road holds no view of the screen yet (the binder then shows the view of a fresh account). */
   view?: unknown;
+  /** The word of the player's `flashing` as the app tells it to the scene (src/app/core.ts `flashing()`: the player's own, the row's middle word under Reduce Motion where the player had the first). Absent where none is given: a binder then shows what stands steady. */
+  flashing?: string;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
@@ -105,6 +109,37 @@ export function setPips(pips: LayoutElement[], rank: number): void {
 const READY = /^ ready /;
 /** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
 const SLOT = /^(weapon|relic) slot \d+$/;
+// The HUD's own composed files of a live field with no level-up waiting, of every family and Text size, are the
+// files that hold the seal's star: src/ui/hud-top.ts `hudWaveFiles` (every one under Node; in the built page
+// those the page holds, the window's own among them before a ride: the lead's ruling of Dec 6, 2026, 12:48 AM MT).
+const SEAL = 'level seal';
+const SEAL_STAR = 'level seal star';
+/** Where a seal stands and what it is: two seals are one seal when this is the same. */
+const sealPlace = (seal: LayoutElement): string => JSON.stringify([seal.part ?? null, seal.box ?? null, seal.pin ?? null]);
+/** The list of a tree that holds an element itself, or null. */
+function listOf(elements: LayoutElement[], el: LayoutElement): LayoutElement[] | null {
+  if (elements.includes(el)) return elements;
+  for (const e of elements) { const list = listOf(kids(e), el); if (list) return list; }
+  return null;
+}
+/**
+ * The seal's star where no level-up waits (the probe of trial/t44, (d); the lead's ruling of Dec 4, 2026,
+ * 11:12 PM MT: "the seal lays its star when no count waits, as the HUDs and Pauses files hold it"). A composed
+ * file that shows the count on the seal holds no star; the star is the HUD's own, a copy of the element the
+ * HUD's file of a live field lays in a seal that stands where this file's seal stands (in the carried files
+ * that is the file of the same family and Text size: tests/ui/binders/hud-seal.test.ts), laid where the count
+ * stood. Where the file holds no seal beside the count, holds a star already, or no file of the HUD holds that
+ * seal, or the files that hold it differ on its star, nothing is laid: no box is made up.
+ */
+function laySealStar(elements: LayoutElement[], count: LayoutElement): void {
+  const list = listOf(elements, count);
+  const seal = list?.find((el) => el.name === SEAL);
+  if (!list || !seal || list.some((el) => el.name === SEAL_STAR)) return;
+  const stars = hudWaveFiles().filter((file) => file.elements.some((el) => el.name === SEAL && sealPlace(el) === sealPlace(seal))).map((file) => file.elements.find((el) => el.name === SEAL_STAR));
+  const [star] = stars;
+  if (star === undefined || stars.some((other) => JSON.stringify(other) !== JSON.stringify(star))) return;
+  list.splice(list.indexOf(count), 0, structuredClone(star));
+}
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -114,7 +149,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
   setVars(elements, 'run.hud.gold', { gold: count(gold.collected) });
   setVars(elements, 'run.hud.kills', { kills: count(stats.kills) });
   const waiting = xp.handQueue.length;
-  for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else el.hidden = true; }
+  for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else { el.hidden = true; laySealStar(elements, el); } }
   const health = named(elements, 'health bar fill');
   if (health) health.amount = share(rider.hp, rider.maxHp);
   const need = xp.handQueue.length > 0 ? 1 : xpShare(state);
@@ -127,9 +162,11 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
       if (!m) continue;
       const slot = slots[Number(m[1]) - 1];
-      // The slot's ready frame and ready star: no evolution is told by the stubs. The slot's own parts (its
-      // picture, its rank pips) bear the slot's name too and are left to the slot.
-      if (m[2] !== undefined) { if (READY.test(m[2])) el.hidden = true; continue; }
+      // The slot's ready frame and ready star: shown where the rules' own door says the carried weapon stands
+      // ready to evolve (src/sim/cards/told.ts `slotReady`; the lead's ruling of Dec 5, 2026, 9:46 AM MT: the binder
+      // works out no rule), hidden everywhere else. The slot's own parts (its picture, its rank pips) bear the
+      // slot's name too and are left to the slot.
+      if (m[2] !== undefined) { if (READY.test(m[2]) && !(word === 'weapon' && slot !== undefined && slotReady(state, slot.item))) el.hidden = true; continue; }
       if (slot === undefined) { delete el.children; continue; }
       // A held slot the composed file left empty takes the parts of a slot the file filled (its picture and
       // its rank pips, in the slot's own box: every slot of a file has one size), of its own kind where the
@@ -143,6 +180,41 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
     }
   }
+  layReady(elements, state);
+}
+
+/** A weapon's slot of the HUD by its place, and the pieces that tell it ready. */
+const weaponSlot = (place: number): string => `weapon slot ${place}`;
+const READY_PIECE = /^(weapon slot \d+) ready /;
+/** A box is its left and its top, then its width and its height: where the size begins among its numbers. */
+const SIZE_AT = 2;
+/**
+ * The ready frame and the ready star of a ready weapon's slot the composed file drew none on (a file draws them
+ * on the slot of its sample): copies of the file's own pair of another slot, moved by as much as the two slots
+ * stand apart (every slot of a file has one size), under this slot's name, in the pair's own list. No new form.
+ */
+function layReady(elements: LayoutElement[], state: State): void {
+  const all = [...each(elements)];
+  const first = all.find((el) => READY_PIECE.test(el.name));
+  const of = first?.name.match(READY_PIECE)?.[1];
+  if (first === undefined || of === undefined) return;
+  const list = listOf(elements, first);
+  const from = all.find((el) => el.name === of)?.box;
+  if (list === null || from === undefined) return;
+  const pair = list.filter((el) => el.name.startsWith(`${of} ready `));
+  state.build.weapons.forEach((slot, i) => {
+    const name = weaponSlot(i + 1);
+    const to = all.find((el) => el.name === name)?.box;
+    if (to === undefined || !slotReady(state, slot.item) || all.some((el) => el.name.startsWith(`${name} ready `))) return;
+    for (const piece of pair) {
+      if (piece.box === undefined) continue;
+      const copy = structuredClone(piece);
+      copy.name = piece.name.replace(of, name);
+      copy.box = piece.box.map((v, at) => (at < SIZE_AT ? v + (to[at] ?? 0) - (from[at] ?? 0) : v));
+      delete copy.hidden;
+      list.splice(list.indexOf(piece) + 1, 0, copy);
+    }
+  });
 }
 
 /** How full the experience bar is: the experience held toward the next run level over what that level costs. */

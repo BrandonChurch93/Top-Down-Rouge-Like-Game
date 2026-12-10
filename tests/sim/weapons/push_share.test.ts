@@ -4,10 +4,15 @@
 // double that answers with the plan's own shares of a named elite by pose (the data's views), so the push
 // asked of a moving named elite is the wave's push times named_elite_push_share_moving.
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { Ctx, Enemy, EnemiesModule, State, Vec } from '../../../src/sim/contract/index';
 import { checkRows, rowSetting, run, still, testEnemies, weaponFixture } from './helper';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37: none
+// stands on vitest's own). No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const ID = 'iron_bulwark';
 const r = checkRows(ID)[0]!;
@@ -97,5 +102,23 @@ describe('the push asks the enemies for a body\'s share when the module has the 
   it('without the call the class share stands: elite_push_root_share on an elite, the whole push on an ordinary body', () => {
     expect(waved('elite').push!.x).toBeCloseTo(pushL * settingNumber('elite_push_root_share'));
     expect(waved('regular').push!.x).toBeCloseTo(pushL);
+  });
+});
+
+// The weapons' helper's finding 8 of Dec 4, 2026 (the Burrower that comes up on the standing knight's point
+// under the Pyre): frame.ts, push, PICK (BALANCE-build.md l.112, "clip displacement along the line away from
+// the source": a body on the source's very point has no such line).
+describe('a push from the very point the body stands on', () => {
+  it('is none: the wave hits the body, asks no push of it and leaves its place a place, and pushes the body beside it by the whole push', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const on = still(fx, 0, 0);
+    const beside = still(fx, radius / 2, 0);
+    const before = { x: on.pos.x, y: on.pos.y };
+    run(fx, fx.ctx.ticks(rowSetting('w_bulwark_pulse_s', r)));
+    expect(fx.hits.some((h) => h.enemyId === on.id), 'the wave hit the body on the knight\'s point').toBe(true);
+    expect(asked(on)).toBeUndefined();
+    expect(on.pos).toEqual(before);
+    expect(asked(beside)!.x).toBeCloseTo(pushL);
+    expect(asked(beside)!.y).toBeCloseTo(0);
   });
 });

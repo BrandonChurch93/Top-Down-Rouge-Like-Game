@@ -1,0 +1,466 @@
+{
+ "made_by": "cure2-cut-sheet.py",
+ "stillsBy": "clip-stills.mjs",
+ "tree": "2dfb25f7",
+ "was": "807b6289d210fe54fe2538bafc50a2c2a40af92f",
+ "clip": "Phase II, the Banner",
+ "cutLarger": [
+  "p2-v6-tell-1",
+  "p2-v6-tell-3",
+  "p2-v6-tell-4"
+ ],
+ "grown": {
+  "p2-v6-tell-1": 1.0705,
+  "p2-v6-tell-3": 1.07,
+  "p2-v6-tell-4": 1.0702
+ },
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "key": "p2-guard-1",
+     "cutLarger": false,
+     "tick": 66371,
+     "keyFirstTick": 66368,
+     "ticksPassedForAFlash": 3,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      893,
+      146,
+      1047,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-1-p2-guard-1.png"
+    },
+    {
+     "key": "p2-v6-tell-1",
+     "cutLarger": true,
+     "tick": 66229,
+     "keyFirstTick": 66229,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      909,
+      116,
+      1022,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-2-p2-v6-tell-1.png"
+    },
+    {
+     "key": "p2-v6-tell-2",
+     "cutLarger": false,
+     "tick": 66247,
+     "keyFirstTick": 66247,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      896,
+      110,
+      1022,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-3-p2-v6-tell-2.png"
+    },
+    {
+     "key": "p2-v6-tell-3",
+     "cutLarger": true,
+     "tick": 66265,
+     "keyFirstTick": 66265,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      847,
+      106,
+      1020,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-4-p2-v6-tell-3.png"
+    },
+    {
+     "key": "p2-v6-tell-4",
+     "cutLarger": true,
+     "tick": 66285,
+     "keyFirstTick": 66282,
+     "ticksPassedForAFlash": 3,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      858,
+      54,
+      1028,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-5-p2-v6-tell-4.png"
+    },
+    {
+     "key": "p2-v6-strike-1",
+     "cutLarger": false,
+     "tick": 66295,
+     "keyFirstTick": 66295,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      863,
+      55,
+      1029,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-6-p2-v6-strike-1.png"
+    },
+    {
+     "key": "p2-v6-rec-1",
+     "cutLarger": false,
+     "tick": 66316,
+     "keyFirstTick": 66316,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      960,
+      286.4
+     ],
+     "pxPerL": 64,
+     "zoom": 1.25,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      907,
+      147,
+      1058,
+      315
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-wide/clip-wide-3-7-p2-v6-rec-1.png"
+    }
+   ],
+   "sheets": [
+    {
+     "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, wide window at 100 percent - 1500x855.jpg",
+     "bytes": 367223,
+     "holds": [
+      "p2-guard-1",
+      "p2-v6-tell-1",
+      "p2-v6-tell-2",
+      "p2-v6-tell-3",
+      "p2-v6-tell-4",
+      "p2-v6-strike-1",
+      "p2-v6-rec-1"
+     ]
+    },
+    {
+     "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, wide window at 300 percent - 3251x1141.jpg",
+     "bytes": 985859,
+     "holds": [
+      "p2-guard-1",
+      "p2-v6-tell-1",
+      "p2-v6-tell-2",
+      "p2-v6-tell-3",
+      "p2-v6-tell-4",
+      "p2-v6-strike-1",
+      "p2-v6-rec-1"
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "seed": 1,
+   "level": "LA1.10",
+   "drawing": "software (SwiftShader)",
+   "stills": [
+    {
+     "key": "p2-guard-1",
+     "cutLarger": false,
+     "tick": 67743,
+     "keyFirstTick": 67743,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      489,
+      885,
+      720,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-1-p2-guard-1.png"
+    },
+    {
+     "key": "p2-v6-tell-1",
+     "cutLarger": true,
+     "tick": 67606,
+     "keyFirstTick": 67604,
+     "ticksPassedForAFlash": 2,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      512,
+      841,
+      683,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-2-p2-v6-tell-1.png"
+    },
+    {
+     "key": "p2-v6-tell-2",
+     "cutLarger": false,
+     "tick": 67622,
+     "keyFirstTick": 67622,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      493,
+      831,
+      683,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-3-p2-v6-tell-2.png"
+    },
+    {
+     "key": "p2-v6-tell-3",
+     "cutLarger": true,
+     "tick": 67640,
+     "keyFirstTick": 67640,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      419,
+      826,
+      679,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-4-p2-v6-tell-3.png"
+    },
+    {
+     "key": "p2-v6-tell-4",
+     "cutLarger": true,
+     "tick": 67657,
+     "keyFirstTick": 67657,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "tell",
+     "cell": [
+      436,
+      748,
+      692,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-5-p2-v6-tell-4.png"
+    },
+    {
+     "key": "p2-v6-strike-1",
+     "cutLarger": false,
+     "tick": 67670,
+     "keyFirstTick": 67670,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "strike",
+     "cell": [
+      444,
+      749,
+      693,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-6-p2-v6-strike-1.png"
+    },
+    {
+     "key": "p2-v6-rec-1",
+     "cutLarger": false,
+     "tick": 67691,
+     "keyFirstTick": 67691,
+     "ticksPassedForAFlash": 0,
+     "feetPx": [
+      589.5,
+      1097.16
+     ],
+     "pxPerL": 96.442,
+     "zoom": 1,
+     "facing": 1,
+     "state": "recovery",
+     "cell": [
+      509,
+      888,
+      737,
+      1141
+     ],
+     "cellMeetsTheWindowsEdge": false,
+     "file": "out/work/bodies-q4/vane-cure2/final-phoneUpright/clip-phoneUpright-3-7-p2-v6-rec-1.png"
+    }
+   ],
+   "sheets": [
+    {
+     "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, upright phone at 100 percent - 1677x905.jpg",
+     "bytes": 494947,
+     "holds": [
+      "p2-guard-1",
+      "p2-v6-tell-1",
+      "p2-v6-tell-2",
+      "p2-v6-tell-3",
+      "p2-v6-tell-4",
+      "p2-v6-strike-1",
+      "p2-v6-rec-1"
+     ]
+    },
+    {
+     "file": "Dusk Knight - Castellan Vane Phase II, the Banner's clip with tells 1, 3 and 4 cut larger by code, the game's own stills beside the guard, upright phone at 300 percent - 4847x1489.jpg",
+     "bytes": 1563189,
+     "holds": [
+      "p2-guard-1",
+      "p2-v6-tell-1",
+      "p2-v6-tell-2",
+      "p2-v6-tell-3",
+      "p2-v6-tell-4",
+      "p2-v6-strike-1",
+      "p2-v6-rec-1"
+     ]
+    }
+   ]
+  }
+ },
+ "packFrames": {
+  "p2-guard-1": {
+   "size": [
+    197,
+    197
+   ],
+   "pxForPxTheTrials": "as it was"
+  },
+  "p2-v6-rec-1": {
+   "size": [
+    193,
+    194
+   ],
+   "pxForPxTheTrials": "as it was"
+  },
+  "p2-v6-strike-1": {
+   "size": [
+    215,
+    336
+   ],
+   "pxForPxTheTrials": "as it was"
+  },
+  "p2-v6-tell-1": {
+   "size": [
+    136,
+    242
+   ],
+   "pxForPxTheTrials": "cut larger"
+  },
+  "p2-v6-tell-2": {
+   "size": [
+    155,
+    252
+   ],
+   "pxForPxTheTrials": "as it was"
+  },
+  "p2-v6-tell-3": {
+   "size": [
+    226,
+    258
+   ],
+   "pxForPxTheTrials": "cut larger"
+  },
+  "p2-v6-tell-4": {
+   "size": [
+    222,
+    337
+   ],
+   "pxForPxTheTrials": "cut larger"
+  }
+ }
+}

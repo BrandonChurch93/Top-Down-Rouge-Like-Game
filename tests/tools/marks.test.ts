@@ -12,7 +12,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BLOCK_CHUNK, BLOCK_PLACE, blocksOf, cborItem, jpegBlocks, jumbfBoxes, kindOf, markOf, pngChunks, readBlock, webpChunks } from '../../tools/lib/c2pa.mjs';
 import { hashLeavingOut, proofOf, SIGNATURES, toBeSigned } from '../../tools/lib/c2pa-proof.mjs';
 import { ENDINGS, LICENCE_NAME } from '../../src/app/doorways/rights.mjs';
-import { askOf, cells, check, coded, isPlainText, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
+import { askOf, cells, check, coded, isPlainText, isTypeface, judge, makerNames, makersNamed, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowModels, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -109,11 +109,13 @@ const LAY: Record<string, (block: Uint8Array, picture: number) => { file: Uint8A
 };
 type Signing = { kind?: string, service?: string, picture?: number, when?: string, alg?: number, key?: KeyObject, chain?: Uint8Array[], unsigned?: boolean };
 /** A whole picture file whose block holds together and is the file's, but for what `o` spoils. */
-function signed(model: string, o: Signing = {}): Uint8Array {
+function signed(model: string | null, o: Signing = {}): Uint8Array {
   const lay = LAY[o.kind ?? 'png'];
   const picture = o.picture ?? 7;
   const when = o.when ?? WHEN;
-  const actions = superbox('c2pa.actions.v2', box('cbor', cbor({ actions: [{ action: 'c2pa.created', when, softwareAgent: { name: 'API', version: model }, digitalSourceType: SOURCE }, { action: 'c2pa.converted', when }] })));
+  // A model of null lays a block that names no model and no agent: the maker's service alone says who made it.
+  const created = model === null ? { action: 'c2pa.created', when, digitalSourceType: SOURCE } : { action: 'c2pa.created', when, softwareAgent: { name: 'API', version: model }, digitalSourceType: SOURCE };
+  const actions = superbox('c2pa.actions.v2', box('cbor', cbor({ actions: [created, { action: 'c2pa.converted', when }] })));
   const sha = (bytes: Uint8Array) => new Uint8Array(createHash('sha256').update(bytes).digest());
   const blockWith = (start: number, length: number, fileHash: Uint8Array) => {
     const hash = superbox('c2pa.hash.data', box('cbor', cbor({ exclusions: [{ start: new Wide(start), length: new Wide(length) }], alg: 'sha256', hash: fileHash, name: 'jumbf manifest' })));
@@ -704,6 +706,113 @@ describe('the check, with the block asked whether it holds', () => {
 });
 
 // ---- O150, second part: "a shipped file outside public/assets/ is not held by rule 3".
+// R133 (the lead's mail of Dec 5, 2026, 12:51 AM MT): a maker whose block names the maker and no model. The
+// kit's Title pictures (agent/world-kit f6e81ca7) are such: the service "Google C2PA Core Generator Library",
+// no softwareAgent, signed whole. The row's model stands for the file where the terms table gives that model
+// the maker the block names.
+describe('a signed block that names its maker and no model', () => {
+  const A = `${ORIGINAL}/a.png`;
+  const SERVICE = 'GoodMaker C2PA Core Generator Library';
+  const bare = signed(null, { service: SERVICE });
+  const one = (cell: string, file: Uint8Array = bare) => check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, cell)]), [A]: file }));
+
+  it('lays a block that names no model and no agent, signed whole', () => {
+    const { mark, proof } = askOf(bare);
+    expect(mark.made?.model).toBeNull();
+    expect(mark.made?.agent).toBeNull();
+    expect(mark.made?.service).toBe(SERVICE);
+    expect(proof?.signed).toBe(true);
+    expect(proof?.faults).toEqual([]);
+  });
+
+  it('reads the names of a maker from its cell of the terms table, and the makers a block names', () => {
+    expect(makerNames('BadMaker (BadPlus Pte. Ltd.)').sort()).toEqual(['badmaker', 'badplus']);
+    expect(makerNames('GoodMaker')).toEqual(['goodmaker']);
+    const terms = termsOf(ledgerOf([]));
+    expect(makersNamed({ words: [SERVICE] }, terms)).toEqual([{ maker: 'GoodMaker', word: SERVICE }]);
+    expect(makersNamed({ words: ['A Library Of Nobody'] }, terms)).toEqual([]);
+    expect(makersNamed({ words: [] }, terms)).toEqual([]);
+  });
+
+  it('reads the models a row names: the bare word, and the word as the call wrote it (`model: x`, `model: "x"`)', () => {
+    const terms = termsOf(ledgerOf([]));
+    expect(rowModels('`generate_image`, `model_a_2`', terms)).toEqual(['model_a_2']);
+    expect(rowModels('`generate_image`, `model: model_a_2` named in the call, `background: opaque`', terms)).toEqual(['model_a_2']);
+    expect(rowModels('`generate_image`, `model: "model_a_1"`', terms)).toEqual(['model_a_1']);
+    expect(rowModels('`generate_image`, `Model-A.1` and `model_c`', terms)).toEqual(['model_a_1', 'model_c']);
+    expect(rowModels('`generate_image`, the default model (`model` not set), `aspect_ratio: 16:9`', terms)).toEqual([]);
+  });
+
+  it('takes the row\'s model as borne out where the terms table gives that model the maker the block names', () => {
+    for (const cell of ['`generate_image`, `model_a_2`', '`generate_image`, `model: model_a_2` named in the call, `background: opaque`', '`generate_image`, `model: "model_a_1"`']) {
+      const r = one(cell);
+      expect(r.faults).toEqual([]);
+      expect(r.lines[0]).toContain('model not named');
+      expect(r.lines[0]).toContain(`the block names no model and names its maker (GoodMaker: "${SERVICE}")`);
+      expect(r.lines[0]).toContain('which the terms table gives that maker');
+      expect(r.lines[0]).not.toContain('FAULT');
+    }
+    expect(one('`generate_image`, `model: model_a_2`').lines[0]).toContain('the row names `model_a_2`');
+  });
+
+  it('fails it where the row names a model of another maker, two makers\' models, or no model', () => {
+    const other = one('`generate_image`, `model_c`');
+    expect(other.faults.length).toBe(1);
+    expect(other.faults[0]).toContain(`${A}: its block names no model`);
+    expect(other.faults[0]).toContain('names `model_c`, which the terms table gives ThirdMaker');
+    const two = one('`generate_image`, `model_a_1` or `model_c`');
+    expect(two.faults.length).toBe(1);
+    expect(two.faults[0]).toContain('names `model_c`, which the terms table gives ThirdMaker');
+    const none = one('`generate_image`, the default model (`model` not set)');
+    expect(none.faults.length).toBe(1);
+    expect(none.faults[0]).toContain(`${A}: its block names no model`);
+    expect(none.faults[0]).toContain('its row (ASSETS.md l.');
+    expect(none.faults[0]).toContain('names no model of the terms table');
+  });
+
+  it('fails it where the block names no maker of the terms table', () => {
+    const r = one('`generate_image`, `model_a_2`', signed(null, { service: 'A Library Of Nobody' }));
+    expect(r.faults.length).toBe(1);
+    expect(r.faults[0]).toContain(`${A}: its block names no model`);
+    expect(r.faults[0]).toContain('names no maker of the terms table (it names: A Library Of Nobody)');
+  });
+
+  it('fails it where the block is not signed or does not hold: the row stands for no such block', () => {
+    const unsigned = one('`generate_image`, `model_a_2`', signed(null, { service: SERVICE, unsigned: true }));
+    expect(unsigned.faults.some((f) => f.includes('its block names no model') && f.includes('not a signed block that holds'))).toBe(true);
+    // The words changed after the signing: the block names another maker's service, and no longer holds.
+    const forged = one('`generate_image`, `model_c`', swapped(signed(null, { service: 'GoodMaker Media API' }), 'GoodMaker Media API', 'ThirdMaker Medi API'));
+    expect(forged.faults.some((f) => f.includes('its block names no model') && f.includes('not a signed block that holds'))).toBe(true);
+    // Not asked whether it holds (judge without a proof): the fault stands.
+    const { mark } = askOf(bare);
+    const terms = termsOf(ledgerOf([]));
+    const notAsked = judge({ path: A, mark, row: { line: 9, model: '`model_a_2`', dropped: false }, recipe: null, known: terms.map((t) => t.model), refused: null, terms });
+    expect(notAsked.faults).toEqual([expect.stringContaining('its block names no model') as unknown as string]);
+  });
+
+  it('fails a take with no row, a dropped one, and a judge that was given no terms table', () => {
+    const noRow = check(sourceOf({ 'ASSETS.md': ledgerOf([]), [`${ORIGINAL}/not-kept/b.png`]: bare }));
+    expect(noRow.faults).toEqual([`${ORIGINAL}/not-kept/b.png: its block names no model`]);
+    const dropped = check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, '`model_a_2`', '`dropped` Dec 3, 2026')]), [A]: bare }));
+    expect(dropped.faults).toEqual([`${A}: its block names no model`]);
+    const { mark, proof } = askOf(bare);
+    const old = judge({ path: A, mark, row: { line: 9, model: '`model_a_2`', dropped: false }, recipe: null, known: ['model_a_1', 'model_a_2'], refused: null, proof });
+    expect(old.faults.length).toBe(1);
+    expect(old.faults[0]).toContain('its block names no model');
+  });
+
+  it('still fails the refused maker\'s block that names no model, though its row names the refused model', () => {
+    const r = one('`generate_image`, `badmodel_5`', signed(null, { service: 'BadMaker Generator Library' }));
+    expect(r.faults.length).toBe(1);
+    expect(r.faults[0]).toContain('made by the refused maker (BadMaker (BadPlus Pte. Ltd.)): it names "BadMaker Generator Library"');
+  });
+
+  it('changes nothing for a block that names its model', () => {
+    const r = one('`generate_image`, `model: model_a_1`', signed('model-a-1', { service: SERVICE }));
+    expect(r.faults).toEqual([expect.stringContaining('the file says model-a-1, its row (ASSETS.md l.') as unknown as string]);
+  });
+});
+
 describe('a picture that ships from outside the packs', () => {
   const named = '`generate_image`, `model_a_1`';
 

@@ -1,0 +1,21 @@
+{
+ "order": "The lead's order of Dec 6, 2026, 12:49 AM MT: THE LANCE THAT TURNS, a sheet, nothing built. ONE sheet at the gallop, riding up, down and the four aslant, the closer view, computer and upright phone at 100 and 300 percent, palest and darkest floor: (a) as built in T50 with the blade on the ground; (b) the lance as a piece of its own in his hand, turned to the way he rides (the key of the knight without the lance, the lance as a part with its grip point), laid by the script on the game's own stills.",
+ "zoomRow": 0.75,
+ "tree": "eac85bd2 (this branch's parent; it holds the T50 hand-in 25d46fd4) with the scene's 6161514b (agent/scene-cap: the blade's item) and the marks painter's e2cf0d99 (agent/world-marks-facing: the blade's painter) merged on this machine, never pushed; the cut of T50 itself (b309c989) was not on origin when the stills were made",
+ "take": {
+  "file": "original/t8_nolance.png",
+  "sha256": "bbfaae6dd24d75cfc717a183bc4471407d4c885e51b54da9bc5e508f39385f4b",
+  "fist": [882, 455],
+  "fistR": 42
+ },
+ "key": {
+  "shaftFree": [665, 865],
+  "frontFree": [660, 1231],
+  "buttFree": [125, 205],
+  "band": [300, 540],
+  "nearFist": [420, 437]
+ },
+ "marks": "THE PAINTER'S EYE, no number of the game. take.fist, take.fistR: the middle and the half width of the closed fist of the knight without his lance, in pixels of the take: the lance's grip is laid there and the fist is laid again over the shaft. key (pixels of keys/knight.png): shaftFree, the columns where the shaft lies free in the air (the line of the lance is fitted there, and the shaft under his hands is filled from there); frontFree, the columns from before the far hand to the tip, kept as painted; buttFree, the columns of the butt behind his back, kept as painted; band, the rows the lance is looked for in; nearFist, the middle of the near hand on the shaft: the lance's grip point.",
+ "ways": [["up", 0, -1], ["up-right", 1, -1], ["down-right", 1, 1], ["down", 0, 1], ["down-left", -1, 1], ["up-left", -1, -1]],
+ "big": ["up", "up-right", "down-right", "down"]
+}

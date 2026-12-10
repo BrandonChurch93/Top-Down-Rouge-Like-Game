@@ -5,18 +5,19 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
-import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
-import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
+import { FIRST_SCREEN, FOLDER, LAST_RECORDED, LEVEL_WORDS, LORD_OF_LAND, MIDDLE_OF_LAND, MOVING, PLAN, README, SCREEN_RULE, WARLORD_OF_LAND, WARLORD_ROLE, apartLine, apartOf, apartWords, askOf, firstBossRowOf, isRouteRule, isScreenRule, landOf, lastRecordedOf, levelOfWord, levelWordOf, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenFault, screenOfRule, screenViews, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FINDERS, RING_DEFEAT, findMoment, thrownCall } from '../../tools/lib/judged-find.mjs';
+import { CHEST_DROPPED, DEATH_MOMENT, ENEMY_HIT, ENEMY_KILLED, FINAL_STAGE, NAMED_ELITE, RIDER_RIG, SCENE_BODIES, SCENE_KINDS, SCENE_LIVES, SCREEN_LISTS, VIEW_STATE, WAY_OUT_FILE, WAY_OUT_KEYS, bareChests, dyingOf, endScreen, dropMeasures, factsOf, fallMeasures, fightStruck, fileWord, flashMeasures, firstMomentOf, pictureMeasures, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { CLIP, SCROLLS, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
-import { CAP_ROW, WINDOW_NAME } from '../../bots/command';
+import { CAP_ROW, WINDOW_NAME, levelFactsOf } from '../../bots/command';
 import { RIDER_NAMES } from '../../bots/plan';
+import { everyLevel } from '../../bots/levels-ride';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -34,18 +35,30 @@ const windows = configWindows(real()) as Record<string, { width: number; height:
 const windowNames = Object.keys(windows);
 const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
-const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; ruled?: Record<string, { said: string; moved: string }> }>;
+const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; level?: Record<string, string>; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
+const WHOLE = ['sample', 'game', 'arsenal', 'screens-run', 'screens-menus', 'land-1'];
 /**
  * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
  * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
   rider: ['still4'],
-  'screens-menus': [CLIP],
 };
+/**
+ * The views of the Defeat inside a boss's ring that wait: NONE. They waited through the rounds T56 and T57 (the
+ * lead's word of Dec 7, 2026, 2:54 AM MT: "Seed 20261202 stays in every window; the four views of Defeat in a
+ * ring (screens-run still5 to still8) WAIT this round ... made by your way A in the round after"; his rulings of
+ * 9:35 AM and 10:40 AM MT: T57 goes without way A, whose search on the land's middle level found no ride for the
+ * iPad in fifteen seeds). By his word of 12:39 PM MT they ride the level of the land whose first boss is the
+ * Warlord, APART from the one seed (IN_RING below), so the one seed stays in every window. Were they to wait
+ * again: name the unit and the views here, and the test of the plan below reads them from the config, where each
+ * keeps its window and its turn.
+ */
+const IN_RING_WAITS: { unit: string; views: string[] } = { unit: 'screens-run', views: WAITS['screens-run'] ?? [] };
+/** The views of the Defeat inside a ring as the plan holds them by way A: the unit, and the six views in the config's order. */
+const IN_RING: { unit: string; views: string[] } = { unit: 'screens-run', views: ['still5', 'still6', 'still7', 'still8', 'still9', 'still10'] };
 
 describe('the plan of the units this command sets', () => {
   it('plans the units set whole and the units set in part, and no other', () => {
@@ -86,7 +99,8 @@ describe('the plan of the units this command sets', () => {
     const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
     for (const [unit, p] of Object.entries(plan)) {
       for (const [view, rule] of Object.entries(p.views)) {
-        if (!isScreenRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
+        // A clip of a route is no ride's moment either (tests/capture/judged-route.test.ts holds its rule).
+        if (!isScreenRule(rule) && !isRouteRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
         // A screen named by its id is a screen of the plan's lists, with a first moment.
         const id = screenOfRule(rule) as string | null;
         if (id !== null) expect(firstMomentOf(io, id), `${unit}.${view}`).toEqual(expect.any(String));
@@ -133,6 +147,205 @@ describe('the plan of the units this command sets', () => {
   });
 });
 
+describe('the level a planned view rides', () => {
+  const all = everyLevel(data) as string[];
+  const land = landOf(data, everyLevel, level) as string[];
+
+  it('is the data\'s first level where the plan gives the view no word', () => {
+    expect(levelOfWord(undefined, level, land)).toBe(level);
+    expect(levelWordOf(Object.keys(plan)[0]!, 'no_such_view')).toBeUndefined();
+  });
+
+  it('takes a land\'s levels from the data in the data\'s order, by the riders\' own naming, and says so of a level in no land', () => {
+    expect(land).toContain(level);
+    // The land's levels lie together in the data's order, and no level of another land is among them.
+    const from = all.indexOf(land[0]!);
+    expect(from).toBeGreaterThanOrEqual(0);
+    expect(all.slice(from, from + land.length)).toEqual(land);
+    expect(new Set(land).size).toBe(land.length);
+    expect(land.length).toBeLessThan(all.length);
+    expect(() => landOf(data, everyLevel, 'no such level')).toThrow(/No land of the data holds the level no such level/);
+  });
+
+  it('is, for the plan\'s word, the middle level of the first land: the earlier of the two where the count is even', () => {
+    // Made-up lands of one to four levels: the counts are this file's own.
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a'])).toBe('a');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b'])).toBe('a');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b', 'c'])).toBe('b');
+    expect(levelOfWord(MIDDLE_OF_LAND, 'a', ['a', 'b', 'c', 'd'])).toBe('b');
+    // On the data: a level of the first land, as many levels before it as after it, or one fewer before.
+    const middle = levelOfWord(MIDDLE_OF_LAND, level, land) as string;
+    const before = land.indexOf(middle);
+    const after = land.length - 1 - before;
+    expect(before).toBeGreaterThanOrEqual(0);
+    expect([0, 1]).toContain(after - before);
+  });
+
+  it('is, for the word of the lord, the level of the first land whose last fight is its lord', () => {
+    // Made-up lands: the reader of a lord is this file's own.
+    expect(levelOfWord(LORD_OF_LAND, 'a', ['a', 'b', 'c'], (l: string) => l === 'c')).toBe('c');
+    expect(levelOfWord(LORD_OF_LAND, 'a', ['a', 'b', 'c'], (l: string) => l !== 'a')).toBe('b');
+    expect(() => levelOfWord(LORD_OF_LAND, 'a', ['a', 'b'], () => false)).toThrow(/No level of the first land \(a, b\) ends with a lord/);
+    expect(() => levelOfWord(LORD_OF_LAND, 'a', ['a', 'b'])).toThrow(/asked with no reader of a level's lord/);
+    // On the data, by the riders' own reading of a level (bots/command.ts, levelFactsOf): a level of the first land that ends with a lord, and none before it does.
+    const lordOf = (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord;
+    const lords = levelOfWord(LORD_OF_LAND, level, land, lordOf) as string;
+    expect(land).toContain(lords);
+    expect(lordOf(lords)).toBe(true);
+    for (const before of land.slice(0, land.indexOf(lords))) expect(lordOf(before), before).toBe(false);
+    // The words that ask no lord go on with no reader.
+    expect(levelOfWord(MIDDLE_OF_LAND, level, land, lordOf)).toBe(levelOfWord(MIDDLE_OF_LAND, level, land));
+  });
+
+  it('is, for the word of the Warlord, the lowest level of the first land whose first boss is the Warlord in his plain form', () => {
+    // Made-up lands: the reader of a level's first boss is this file's own.
+    type Row = { role?: string; strongerForm?: boolean } | null;
+    const rows: Record<string, Row> = {
+      a: { role: 'Someone', strongerForm: false }, b: null, c: { role: WARLORD_ROLE, strongerForm: false }, d: { role: WARLORD_ROLE, strongerForm: false },
+      e: { role: WARLORD_ROLE, strongerForm: true }, f: { role: WARLORD_ROLE },
+    };
+    const firstBossOf = (l: string) => rows[l] ?? null;
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b', 'c', 'd'], undefined, firstBossOf)).toBe('c');
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'd', 'c'], undefined, firstBossOf)).toBe('d');
+    // The stronger form is passed over for the plain one after it ...
+    expect(levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'e', 'c'], undefined, firstBossOf)).toBe('c');
+    // ... and a land with the stronger form alone, or with no Warlord first, is refused: no fall to another level.
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b', 'e'], undefined, firstBossOf)).toThrow(new RegExp(`No level of the first land \\(a, b, e\\) begins its fights with the ${WARLORD_ROLE} in his plain form`));
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b'], undefined, firstBossOf)).toThrow(new RegExp(`No level of the first land \\(a, b\\) begins its fights with the ${WARLORD_ROLE} in his plain form`));
+    // A Warlord's row that does not say its form is refused by name, not read as either.
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'f', 'c'], undefined, firstBossOf)).toThrow(new RegExp(`The first fight of the level f is the ${WARLORD_ROLE}'s, and its row does not say whether he stands in his stronger form`));
+    expect(() => levelOfWord(WARLORD_OF_LAND, 'a', ['a', 'b'])).toThrow(/asked with no reader of a level's first boss/);
+    // On the data, by the data's own rows of a level's fights: a level of the first land whose first fight is the
+    // Warlord's in his plain form, and none before it is.
+    // The reader is the tool's own (firstBossRowOf), the one its rides are asked with.
+    const rowOf = firstBossRowOf(data) as (l: string) => Row;
+    expect(rowOf(level)).toEqual(data.level(level as Parameters<typeof data.level>[0]).fights[0]!.row);
+    const plain = (l: string) => rowOf(l)?.role === WARLORD_ROLE && rowOf(l)?.strongerForm === false;
+    const his = levelOfWord(WARLORD_OF_LAND, level, land, undefined, rowOf) as string;
+    expect(land).toContain(his);
+    expect(plain(his)).toBe(true);
+    for (const before of land.slice(0, land.indexOf(his))) expect(plain(before), before).toBe(false);
+    // The land holds the stronger form first on a later level too, so the form is what makes the word single.
+    expect(land.slice(land.indexOf(his) + 1).some((l) => rowOf(l)?.role === WARLORD_ROLE && rowOf(l)?.strongerForm === true)).toBe(true);
+    // It is a level of more than one fight (the ring a view asks is the first fight's, with the level after it), and not the data's first.
+    expect(data.level(his as Parameters<typeof data.level>[0]).fights.length).toBeGreaterThan(1);
+    expect(his).not.toBe(level);
+    // THE PIN (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "One test of yours pins what the word finds on the data
+    // of today, level 8 of Land 1; the test may type the number, the tool does not"; game-plan/ENEMIES-bosses.md
+    // l.919): the level is typed here and nowhere in the tool.
+    expect(his).toBe('LA1.8');
+    // The words that ask no first boss go on with no reader of one.
+    expect(levelOfWord(MIDDLE_OF_LAND, level, land, undefined, rowOf)).toBe(levelOfWord(MIDDLE_OF_LAND, level, land));
+  });
+
+  it('refuses a word it does not know and a land that does not hold the first level', () => {
+    expect(() => levelOfWord('someLevel', level, land)).toThrow(/names a level by the word "someLevel"/);
+    expect(() => levelOfWord('someLevel', level, land)).toThrow(new RegExp(`the words there are for a level beyond the first are ${LEVEL_WORDS.join(', ')}`));
+    expect(LEVEL_WORDS).toEqual([MIDDLE_OF_LAND, LORD_OF_LAND, WARLORD_OF_LAND]);
+    expect(() => levelOfWord(MIDDLE_OF_LAND, 'elsewhere', land)).toThrow(/do not hold the data's first level elsewhere/);
+  });
+
+  it('gives a word to planned views alone, and the word is one of those there are', () => {
+    let worded = 0;
+    for (const [unit, p] of Object.entries(plan)) {
+      for (const [view, word] of Object.entries(p.level ?? {})) {
+        worded += 1;
+        expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
+        expect(LEVEL_WORDS, `${unit}.${view}`).toContain(word);
+        expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(word);
+        // A view of a screen rides nothing and takes no word. Of the views with a word two kinds ride apart: the lord's
+        // (the rider of the unit's other views does not reach the lord, so that view has a rider and a seed of its
+        // own) and the Defeat inside a ring (way A: the one seed's ride need not end in a ring, so each has its seed).
+        expect(isScreenRule(p.views[view]!), `${unit}.${view}`).toBe(false);
+        expect(apartOf(unit, view) !== null, `${unit}.${view}`).toBe(word === LORD_OF_LAND || p.views[view] === 'defeatInRing');
+      }
+    }
+    expect(worded).toBeGreaterThan(0);
+  });
+
+  it('plans the first land\'s lord in a later phase on the level of the lord\'s word, apart, with a rider of the plan, in the config\'s window', () => {
+    // kit/07-QUALITY-BAR.md l.102, the third still of a land: "the land's lord in a later phase".
+    const land1 = plan['land-1']!;
+    expect(land1.views.still3).toBe('lordLaterPhase');
+    expect(Object.keys(FINDERS)).toContain('lordLaterPhase');
+    expect(levelWordOf('land-1', 'still3')).toBe(LORD_OF_LAND);
+    const line = apartOf('land-1', 'still3') as { rider: string } | null;
+    expect(line).not.toBeNull();
+    expect(RIDER_NAMES).toContain(line!.rider);
+    // The rider of the land's other views is another: he does not reach the lord.
+    expect(line!.rider).not.toBe(land1.rider);
+    expect(land1.apartSaid).toEqual(expect.stringMatching(/\S/));
+    expect((windowsOfUnit('land-1', real()) as Record<string, string>).still3).toBe((real().units['land-1']!.views.still3 as { window: string }).window);
+  });
+
+  it('plans the Defeat inside a ring once a window, in every window of the config, as it first stands; and once more in a window only with its list turned', () => {
+    const cfg = real();
+    const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'defeatInRing').map(([view]) => ({ unit, view, window: (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!, scroll: (cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll })));
+    // The views of the rule that wait (IN_RING_WAITS): read from the config, where each keeps its window and its turn.
+    const waiting = IN_RING_WAITS.views.map((view) => {
+      const held = cfg.units[IN_RING_WAITS.unit]!.views[view] as { window: string; scroll?: unknown; waitsOn?: unknown };
+      expect(held.waitsOn, `${IN_RING_WAITS.unit}.${view}`).toEqual(expect.stringMatching(/ring/));
+      return { unit: IN_RING_WAITS.unit, view, window: held.window, scroll: held.scroll };
+    });
+    // They wait together or ride together.
+    if (waiting.length > 0) expect(planned).toEqual([]);
+    else expect(planned.map((v) => `${v.unit}.${v.view}`)).toEqual(IN_RING.views.map((view) => `${IN_RING.unit}.${view}`));
+    // WAY A (the lead's words of Dec 7, 2026, 2:54 AM and 12:39 PM MT): each rides APART from the one seed, as the
+    // unit's own rider, so that a seed whose ride ends outside a ring is passed over for that view alone and the
+    // one seed stays in every window; and the unit names the word they are logged under.
+    for (const { unit, view } of planned) {
+      expect(apartOf(unit, view), `${unit}.${view}`).toEqual({ rider: plan[unit]!.rider });
+      expect(plan[unit]!.apartSaid, unit).toEqual(expect.stringMatching(/12:39 PM MT/));
+    }
+    // No view of the config still says that it waits on a ring.
+    for (const view of planned) expect((cfg.units[view.unit]!.views[view.view] as { waitsOn?: unknown }).waitsOn, `${view.unit}.${view.view}`).toBeUndefined();
+    const inRing = [...planned, ...waiting];
+    const plain = inRing.filter((v) => v.scroll === undefined);
+    expect(plain.map((v) => v.window).sort()).toEqual([...windowNames].sort());
+    // Each rides the level the word names, so that all are rides of one level.
+    // (the lead's word of Dec 7, 2026, 12:39 PM MT: the level whose first boss is the Warlord, where the rider who
+    // has bought nothing dies inside the ring often enough for a search of a few seeds).
+    for (const { unit, view } of planned) expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(WARLORD_OF_LAND);
+    // A still with its list turned (the lead's row for T53, Dec 6, 2026, 8:51 AM MT) stands beside the still of the
+    // same window as it first stands, in the same unit; its word is one of the list's, and no window holds two.
+    const turned = inRing.filter((v) => v.scroll !== undefined);
+    expect(turned.length).toBeGreaterThan(0);
+    for (const t of turned) {
+      expect(SCROLLS, `${t.unit}.${t.view}`).toContain(t.scroll);
+      expect(plain.filter((p) => p.unit === t.unit && p.window === t.window), `${t.unit}.${t.view}`).toHaveLength(1);
+    }
+    expect(new Set(turned.map((t) => t.window)).size).toBe(turned.length);
+  });
+
+  it('plans the knight thrown from the saddle once a window, in every window of the config, on the level of the word', () => {
+    // The lead's word for T53 (Dec 6, 2026, 9:45 AM MT): "one judged still a window at the moment the knight is thrown".
+    const cfg = real();
+    const thrown = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => rule === 'knightThrown').map(([view]) => ({ unit, view })));
+    expect(thrown.map(({ unit, view }) => (windowsOfUnit(unit, cfg) as Record<string, string>)[view]!).sort()).toEqual([...windowNames].sort());
+    for (const { unit, view } of thrown) {
+      expect(levelWordOf(unit, view), `${unit}.${view}`).toBe(MIDDLE_OF_LAND);
+      expect((cfg.units[unit]!.views[view] as { scroll?: unknown }).scroll, `${unit}.${view}`).toBeUndefined();
+    }
+  });
+
+  it('plans the first land\'s crowd and its clip on the level of the word, beside the sample\'s on the first level, and its named elite with a chest dropping', () => {
+    // kit/07-QUALITY-BAR.md l.102: "one of the land's levels with its crowd at its densest", "a named elite, a
+    // chest dropping", "a stretch of a committed replay of one of the land's middle levels".
+    const land = plan['land-1']!;
+    expect(land.views).toMatchObject({ still1: 'densestCrowd', still4: 'namedEliteChestDrop', [CLIP]: 'firstBossWarning' });
+    // The sample's first still is the same rule on the data's first level: the land's rides another level.
+    expect(plan.sample!.views.still1).toBe(land.views.still1);
+    expect(levelWordOf('sample', 'still1')).toBeUndefined();
+    expect(levelWordOf('land-1', 'still1')).toBe(MIDDLE_OF_LAND);
+    expect(levelWordOf('land-1', CLIP)).toBe(MIDDLE_OF_LAND);
+    expect(land.clipSeconds).toBeGreaterThan(0);
+    // The clip is drawn in the window of the unit's first still, where the config leaves its own open.
+    const cfg = real();
+    const of = windowsOfUnit('land-1', cfg) as Record<string, string>;
+    expect(of[CLIP]).toBe(of.still1);
+  });
+});
+
 describe('a unit\'s views once set', () => {
   const [unit] = Object.keys(plan) as [string];
   const cfg = real();
@@ -171,6 +384,21 @@ describe('a unit\'s views once set', () => {
     expect(Object.hasOwn(again[first]!, 'limit')).toBe(false);
   });
 
+  it('keeps the word of a turned list as the config holds it, writes the calls after the end a rule gives, and takes an earlier ride\'s off a view that has none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN && kindOf(n) === 'still') as [string];
+    const [word] = SCROLLS as [string];
+    const turnedCfg: Config = structuredClone(cfg);
+    (turnedCfg.units[unit]!.views[first] as Record<string, unknown>).scroll = word;
+    expect((viewsSet(unit, turnedCfg, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>)[first]!.scroll).toBe(word);
+    expect(Object.hasOwn(set[first]!, 'scroll')).toBe(Object.hasOwn(cfg.units[unit]!.views[first]!, 'scroll'));
+    const after = viewsSet(unit, cfg, { [first]: { ...found[first]!, afterEnd: 3 } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(after[first]!.afterEnd).toBe(3);
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = after;
+    expect(Object.hasOwn((viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>)[first]!, 'afterEnd')).toBe(false);
+    expect(MOVING).toContain('afterEnd');
+  });
+
   it('takes a clip\'s length from the rule that finds one, and the plan\'s else', () => {
     const clip = Object.keys(found).find((name) => kindOf(name) === 'clip')!;
     const longer = (plan[unit]!.clipSeconds ?? 0) + 1 / data.stepHz;
@@ -206,6 +434,19 @@ describe('a unit\'s views once set', () => {
     const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
     expect(Object.hasOwn(again[first]!, 'end')).toBe(false);
     for (const view of Object.values(set)) expect(Object.hasOwn(view, 'end')).toBe(false);
+  });
+
+  it('writes the end\'s moment on a view whose rule asks one, and takes an earlier ride\'s moment off a view that asks none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN) as [string];
+    const withMoment = viewsSet(unit, cfg, { [first]: { ...found[first]!, end: 'Defeat', endMoment: RING_DEFEAT } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect([withMoment[first]!.end, withMoment[first]!.endMoment]).toEqual(['Defeat', RING_DEFEAT]);
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = withMoment;
+    const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(again[first]!, 'endMoment')).toBe(false);
+    for (const view of Object.values(set)) expect(Object.hasOwn(view, 'endMoment')).toBe(false);
+    // A moment that moved between two settings is said as every other field that moves.
+    expect(MOVING).toContain('endMoment');
   });
 
   it('names the replays of the folder that the config\'s views name, each once', () => {
@@ -285,15 +526,18 @@ describe('the views that ride apart from the one seed', () => {
     const cfg = real();
     for (const [unit, p] of Object.entries(plan)) {
       for (const [name, rule] of Object.entries(p.views)) {
-        if (isScreenRule(rule)) continue;
-        const view = cfg.units[unit]!.views[name] as { seed: number; window: string; replay: string };
+        if (isScreenRule(rule) || isRouteRule(rule)) continue;
+        const view = cfg.units[unit]!.views[name] as { seed: number; level: string; window: string; replay: string };
         const line = p.apart?.[name];
+        // The level the view rides: the data's first, or the one the plan's word names (levelOfWord).
+        const ridden = levelOfWord(p.level?.[name], level, landOf(data, everyLevel, level), (l: string) => levelFactsOf(l as Parameters<typeof levelFactsOf>[0], data).lord, firstBossRowOf(data)) as string;
+        expect(view.level, `${unit}.${name}`).toBe(ridden);
         if (line === undefined) {
           expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);
-          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, p.rider, cfg.seed, view.window)}`);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, p.rider, cfg.seed, view.window)}`);
         } else {
           expect(view.seed, `${unit}.${name}`).toBeGreaterThan(cfg.seed);
-          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, line.rider, view.seed, view.window)}`);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(ridden, line.rider, view.seed, view.window)}`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(`${name} (seed ${view.seed}, rider ${line.rider})`);
           expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(p.apartSaid!);
         }
@@ -378,6 +622,21 @@ describe('the folder\'s README', () => {
     expect(next).toContain('build def5678');
     expect(next).not.toContain('build abc1234');
   });
+
+  it('leaves the line of the last recording as it stood where a run rode nothing: a set of screens and routes alone records no replay', () => {
+    const before = readmeEntries(text) as Map<string, string[]>;
+    const last = lastRecordedOf(text) as string;
+    expect(last.startsWith(LAST_RECORDED)).toBe(true);
+    expect(last).toContain('build abc1234');
+    const next = readme([], {}, hz, 'def5678', data.hash, before, last) as string;
+    expect(lastRecordedOf(next)).toBe(last);
+    expect(next).not.toContain('build def5678');
+    expect(readmeEntries(next)).toEqual(before);
+    // A run that rode a replay says its own build, whatever stood; and a README with no such line gets one.
+    expect(lastRecordedOf(readme([rideOf(aWindow)], {}, hz, 'def5678', data.hash, before, last) as string)).toContain('build def5678');
+    expect(lastRecordedOf(readme([], {}, hz, 'def5678', data.hash, before, lastRecordedOf('no such line')) as string)).toContain('build def5678');
+    expect(lastRecordedOf('no such line')).toBeNull();
+  });
 });
 
 describe('a judged replay\'s file name', () => {
@@ -418,7 +677,7 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0 });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0, barriers: '', barriersInView: 0, named: '', namedWhole: '', chests: '', drops: '', bare: '' });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
@@ -444,6 +703,259 @@ describe('what a state gives the finders', () => {
     expect(measures).toEqual({ finalStage: (dataIndex as unknown as { proseNumber: (name: string) => number }).proseNumber(FINAL_STAGE) });
     expect(measures.finalStage).toBeGreaterThan(0);
     await expect(traceMeasures({ load: async () => ({ proseNumber: () => 0 }) })).rejects.toThrow(/no last stage of a mutation/);
+  });
+});
+
+describe('what a state and its step\'s events give the rule of a named elite with a chest dropping', () => {
+  const view = { x: 0, y: 0, w: 4, h: 2 };
+  const body = (id: number, name: string, form: string, x: number, y: number) => ({ id, body: name, form, pos: { x, y }, radius: 0.5 });
+  const chest = (id: number, x: number, y: number, more: Record<string, unknown> = {}) => ({ id, pos: { x, y }, source: 'elite', opened: false, touched: false, ...more });
+  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, rider: { vel: { x: 0, y: 0 } }, build: { derived: { mountSpeed: 1 }, weapons: [] }, ...more });
+
+  it('names the named elites whose body touches the view, in the field\'s order, and no body of another form', () => {
+    const enemies = [body(3, 'a_captain', NAMED_ELITE, 0, 0), body(4, 'a_raider', 'elite', 1, 0), body(5, 'a_warden', NAMED_ELITE, 2.4, 0), body(6, 'a_far', NAMED_ELITE, 2.6, 0), body(7, 'a_boss', 'boss', 0, 0)];
+    expect(factsOf(state({ enemies }), 0).named).toBe('a_captain,a_warden');
+    expect(factsOf(state(), 0).named).toBe('');
+  });
+
+  it('lists the chests that lie in the view, neither touched nor opened, by id', () => {
+    const chests = [chest(1, 0, 0), chest(2, 2, 1), chest(3, 2.1, 0), chest(4, 0, 0.5, { touched: true }), chest(5, 0, -0.5, { opened: true })];
+    expect(factsOf(state({ field: { chests } }), 0).chests).toBe('1,2');
+    expect(factsOf(state({ field: {} }), 0).chests).toBe('');
+  });
+
+  it('lists the chests that the step\'s events say dropped in the view, and none of a step told no event', () => {
+    const events = [{ type: CHEST_DROPPED, id: 2, source: 'elite', pos: { x: 1, y: 0 } }, { type: 'enemyKilled', id: 9, pos: { x: 0, y: 0 } }, { type: CHEST_DROPPED, id: 3, source: 'boss', pos: { x: 9, y: 0 } }, { type: CHEST_DROPPED, id: 4, source: 'war', pos: { x: -2, y: -1 } }];
+    expect(factsOf(state(), 5, {}, events).drops).toBe('2,4');
+    expect(factsOf(state(), 5).drops).toBe('');
+  });
+
+  it('the two words are the contract\'s: an event\'s name and an enemy\'s form', () => {
+    expect(sim.EVENT_TYPES).toContain(CHEST_DROPPED);
+    // A named elite of the data stands in the field as that form (src/sim/contract/types.ts, EnemyForm).
+    const forms: Record<sim.EnemyForm, true> = { regular: true, elite: true, namedElite: true, giant: true, boss: true, helper: true, event: true, child: true, part: true };
+    expect(Object.keys(forms)).toContain(NAMED_ELITE);
+  });
+
+  it('reads the length of a chest\'s drop from the scene\'s own two lengths', async () => {
+    const lives = await import('../../src/scenes/level/standin-style');
+    const rules = { sim, load: async (file: string) => { expect(file).toBe(SCENE_LIVES); return lives; } };
+    const drop = await dropMeasures(rules) as { dropSteps: number };
+    // src/scenes/level/model.ts, the event chestDropped: the chest's ring lives a burst's life and a ring's life.
+    expect(drop).toEqual({ dropSteps: sim.ticksOf(lives.LIFE_S.burst) + sim.ticksOf(lives.LIFE_S.ring) });
+    expect(drop.dropSteps).toBeGreaterThan(0);
+    await expect(dropMeasures({ sim, load: async () => ({}) })).rejects.toThrow(/gives no length/);
+  });
+});
+
+// The lead's ruling of Dec 6, 2026, 12:16 PM MT: "a still named for a chest dropping must show the chest ... the
+// body of the chest is seen in the picture (not under the star, not under a body)". The sizes below are these
+// cases' own, of no data: a view eight wide and six high with a strip of one under its top, a chest whose
+// picture is half a unit across, a body drawn twice its radius high, a knight on a mount one unit long.
+describe('whether a chest lies bare in the picture', () => {
+  type Rect = { part: string; x: number; y: number; w: number; h: number };
+  const picture = { chestHalf: 0.25, drawnHigh: (r: number) => 2 * r, riderRadius: 0.5, mountHalf: 0.5, hudOver: (_: unknown): Rect[] => [], deadSteps: (form: string) => (form === 'boss' ? 10 : 4) };
+  const view = { x: 0, y: 0, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1 } };
+  const FAR = { x: 3, y: 2 };
+  const body = (x: number, y: number, radius = 0.5) => ({ id: 1, body: 'a_raider', form: 'regular', pos: { x, y }, radius });
+  const chest = (id: number, x: number, y: number, more: Record<string, unknown> = {}) => ({ id, pos: { x, y }, source: 'elite', opened: false, touched: false, ...more });
+  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, rider: { pos: FAR, vel: { x: 0, y: 0 } }, build: { derived: { mountSpeed: 1 }, weapons: [] }, field: { chests: [chest(1, 0, 0)] }, ...more });
+
+  it('says so of a chest in the open, and of none that is touched or opened', () => {
+    expect(bareChests(state(), picture)).toEqual([1]);
+    expect(bareChests(state({ field: { chests: [chest(1, 0, 0, { touched: true }), chest(2, 1, 0, { opened: true }), chest(3, -1, 0)] } }), picture)).toEqual([3]);
+    expect(bareChests(state({ field: {} }), picture)).toEqual([]);
+  });
+
+  it('says no of a chest that the picture of a body reaches: as high over the body\'s feet as its class is drawn, as wide as high', () => {
+    // A body of radius 0.5 is drawn 1 high and 1 wide: feet at (0, 0.5), its picture spans x -0.5 to 0.5, y -0.5 to 0.5.
+    expect(bareChests(state({ enemies: [body(0, 0.5)] }), picture)).toEqual([]);
+    // Feet far below: the picture's top still reaches the chest's foot (y 0.25) while the feet are less than 1.25 below.
+    expect(bareChests(state({ enemies: [body(0, 1.2)] }), picture)).toEqual([]);
+    expect(bareChests(state({ enemies: [body(0, 1.25)] }), picture)).toEqual([1]);
+    // Feet above the chest's top: the picture stands over its feet and reaches nothing under them.
+    expect(bareChests(state({ enemies: [body(0, -0.25)] }), picture)).toEqual([1]);
+    expect(bareChests(state({ enemies: [body(0, -0.2)] }), picture)).toEqual([]);
+    // Beside it: clear from where the two boxes only touch.
+    expect(bareChests(state({ enemies: [body(0.75, 0.5)] }), picture)).toEqual([1]);
+    expect(bareChests(state({ enemies: [body(0.7, 0.5)] }), picture)).toEqual([]);
+    // A taller body reaches further: drawn 2 high and 2 wide.
+    expect(bareChests(state({ enemies: [body(1.2, 2, 1)] }), picture)).toEqual([]);
+    // One body over it among many clear of it is enough.
+    expect(bareChests(state({ enemies: [body(2, 2), body(-2, 1), body(0, 0.5)] }), picture)).toEqual([]);
+  });
+
+  it('says no of a chest under a body that is dying there, for as long as the scene lists the dead', () => {
+    // Step 25085 of the ride of Dec 6, 2026: the boss's chest lay under the boss as he fell.
+    const dying = [{ pos: { x: 0, y: 0.5 }, radius: 0.5, until: 9 }];
+    expect(bareChests(state(), picture, dying)).toEqual([]);
+    expect(bareChests(state(), picture, [{ ...dying[0]!, pos: { x: 0.75, y: 0.5 } }])).toEqual([1]);
+    expect(bareChests(state(), picture, [])).toEqual([1]);
+  });
+
+  it('keeps the dying of a step from its kills: where each stood, how wide it was when it lived, and the world tick its death is spent by its form', () => {
+    // The scene counts a death in world ticks (bodies.ts: listed while the tick is under the kill's tick and the form's time), which stand while a screen holds the world: so the kill's own tick, never the step.
+    const killed = (id: number, form: string, x: number, y: number, tick: number) => ({ type: ENEMY_KILLED, tick, id, body: 'a_body', form, weapon: null, credit: true, pos: { x, y } });
+    const radii = new Map([[3, 0.5], [4, 1.5]]);
+    const first = dyingOf([], [killed(3, 'regular', 1, 2, 7), { type: CHEST_DROPPED, tick: 7, id: 1, pos: { x: 1, y: 2 } }, killed(4, 'boss', 0, 0, 7), killed(9, 'regular', 5, 5, 6)], 7, radii, picture);
+    // A regular's death is 4 ticks, a boss's 10; a body never seen alive has no width.
+    expect(first).toEqual([{ pos: { x: 1, y: 2 }, radius: 0.5, until: 11 }, { pos: { x: 0, y: 0 }, radius: 1.5, until: 17 }, { pos: { x: 5, y: 5 }, radius: 0, until: 10 }]);
+    // The spent are dropped as the world's tick comes to their end, and none while the tick stands.
+    expect(dyingOf(first, [], 9, radii, picture)).toEqual(first);
+    expect(dyingOf(first, [], 9, radii, picture)).toEqual(first);
+    expect(dyingOf(first, [], 10, radii, picture)).toEqual([first[0], first[1]]);
+    expect(dyingOf(first, [], 11, radii, picture)).toEqual([first[1]]);
+    expect(dyingOf(first, [], 17, radii, picture)).toEqual([]);
+  });
+
+  it('names the named elites whose picture stands whole in the view, under the strip and under no part of the interface, beside those that touch it', () => {
+    const elite = (name: string, x: number, y: number) => ({ id: 1, body: name, form: NAMED_ELITE, pos: { x, y }, radius: 0.5 });
+    // A picture 1 high and 1 wide over the feet. The view's sides at x -4 and 4, its foot at y 3, the strip's foot at y -2.
+    const enemies = [elite('a_whole', 0, 0), elite('at_the_side', 3.6, 0), elite('at_the_corner', -3.5, 3), elite('under_the_strip', 0, -1.1), elite('at_the_strip', 0, -1), elite('below_the_foot', 2, 3.1), { ...elite('a_raider', 1, 0), form: 'elite' }];
+    expect(factsOf(state({ enemies }), 0, { picture })).toMatchObject({ named: 'a_whole,at_the_side,at_the_corner,under_the_strip,at_the_strip,below_the_foot', namedWhole: 'a_whole,at_the_corner,at_the_strip' });
+    const tray: Rect = { part: 'tray', x: -0.5, y: -0.5, w: 0.25, h: 0.25 };
+    expect(factsOf(state({ enemies }), 0, { picture: { ...picture, hudOver: () => [tray] } }).namedWhole).toBe('at_the_corner,at_the_strip');
+    // With no sizes of the scene handed none is said to stand whole.
+    expect(factsOf(state({ enemies }), 0)).toMatchObject({ named: 'a_whole,at_the_side,at_the_corner,under_the_strip,at_the_strip,below_the_foot', namedWhole: '' });
+  });
+
+  it('says of a fight its phase of its phases, and whether the fight\'s own body stands whole in the view', () => {
+    const fighter = (x: number, y: number) => ({ id: 7, body: 'a_lord', form: 'boss', pos: { x, y }, radius: 0.5 });
+    const fight = (more: Record<string, unknown> = {}) => ({ fight: 2, last: true, stage: 'fight', enemyId: 7, ...more });
+    // A boss or a giant writes no phase: 1 of 1 (src/sim/contract/types.ts, BossFight.phase: "Absent = 1 and 1").
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 1, phases: 1, whole: true, flash: false });
+    expect(factsOf(state({ boss: fight({ phase: 2, phases: 3 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toEqual({ fight: 2, last: true, stage: 'fight', phase: 2, phases: 3, whole: true, flash: false });
+    // His picture 1 high and 1 wide over his feet: at the view's side, under the strip, and under a part of the interface he is not whole.
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(3.6, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, -1.1)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    const tray: Rect = { part: 'tray', x: -0.5, y: -0.5, w: 0.25, h: 0.25 };
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0, { picture: { ...picture, hudOver: () => [tray] } }).boss).toMatchObject({ whole: false });
+    // In a warning no body stands yet (enemyId -1); a body of another id is not the fight's; with no sizes of the scene none is said whole.
+    expect(factsOf(state({ boss: fight({ enemyId: -1 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight({ enemyId: 8 }), enemies: [fighter(0, 0)] }), 0, { picture }).boss).toMatchObject({ whole: false });
+    expect(factsOf(state({ boss: fight(), enemies: [fighter(0, 0)] }), 0).boss).toMatchObject({ phase: 1, phases: 1, whole: false });
+  });
+
+  // The lead's word of Dec 6, 2026, 5:29 PM MT: "a step where the lord is not in his white flash". The scene
+  // lays the white on a body from the hit that began it for the flash's length (src/scenes/level/model.ts,
+  // the event enemyHit and `life.flash`; a hit a guard halved lays none). The counts are this test's own.
+  it('RED FIRST: keeps the world tick of the last hit the fight\'s own body took, not a guarded one and not another body\'s', () => {
+    const fight = { fight: 2, last: true, stage: 'fight', enemyId: 7 };
+    const at = (tick: number, boss: unknown = fight) => state({ boss, clock: { tick } });
+    const hit = (id: number, more: Record<string, unknown> = {}) => ({ type: ENEMY_HIT, id, ...more });
+    expect(sim.EVENT_TYPES).toContain(ENEMY_HIT);
+    expect(fightStruck(null, [], at(4))).toBeNull();
+    expect(fightStruck(null, [hit(7)], at(4))).toEqual({ id: 7, tick: 4 });
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(8), hit(7, { guarded: true }), { type: ENEMY_KILLED, id: 7 }], at(6))).toEqual({ id: 7, tick: 4 });
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(8), hit(7)], at(6))).toEqual({ id: 7, tick: 6 });
+    // No fight, a warning with no body yet, another fight's body: the stamp of the body before is dropped.
+    expect(fightStruck({ id: 7, tick: 4 }, [], at(6, null))).toBeNull();
+    expect(fightStruck({ id: 7, tick: 4 }, [hit(7)], at(6, { ...fight, enemyId: -1 }))).toBeNull();
+    expect(fightStruck({ id: 7, tick: 4 }, [], at(6, { ...fight, enemyId: 9 }))).toBeNull();
+  });
+
+  it('RED FIRST: says of a fight whether its body may show the white of a hit: for the flash\'s steps from the hit, and not after', () => {
+    const fighter = { id: 7, body: 'a_lord', form: 'boss', pos: { x: 0, y: 0 }, radius: 0.5 };
+    const fight = { fight: 2, last: true, stage: 'fight', enemyId: 7 };
+    const at = (tick: number) => state({ boss: fight, enemies: [fighter], clock: { tick } });
+    const measures = { picture, flashSteps: 3 };
+    const flash = (tick: number, struck: { id: number; tick: number } | null, m: Record<string, unknown> = measures) => (factsOf(at(tick), 0, m, [], [], struck).boss as { flash: boolean }).flash;
+    expect(flash(10, null)).toBe(false);
+    expect([10, 11, 12, 13, 14].map((tick) => flash(tick, { id: 7, tick: 10 }))).toEqual([true, true, true, false, false]);
+    // A stamp of another body is not this fight's; and with no length of the flash handed, nothing is said.
+    expect(flash(10, { id: 8, tick: 10 })).toBe(false);
+    expect(flash(10, { id: 7, tick: 10 }, { picture })).toBe(false);
+  });
+
+  it('RED FIRST: reads the flash\'s length from the scene\'s own file, in steps as the scene turns it', async () => {
+    const kinds = await import('../../src/scenes/level/kinds');
+    const asked: string[] = [];
+    const measures = await flashMeasures({ sim, load: async (file: string) => { asked.push(file); return kinds; } });
+    expect(asked).toEqual([SCENE_KINDS]);
+    // src/scenes/level/model.ts: `flash: ticksOf(hitFlashS())`.
+    expect(measures).toEqual({ flashSteps: sim.ticksOf(kinds.hitFlashS()) });
+    expect(measures.flashSteps).toBeGreaterThan(0);
+    await expect(flashMeasures({ sim, load: async () => ({}) })).rejects.toThrow(/src\/scenes\/level\/kinds\.ts gives no length of a hit's flash \(hitFlashS\)/);
+  });
+
+  it('says no of a chest under the knight: as wide as his mount is long or as he is drawn high, the wider; as high over his feet as he is drawn, and his radius under them', () => {
+    const riding = (x: number, y: number) => state({ rider: { pos: { x, y }, vel: { x: 0, y: 0 } } });
+    expect(bareChests(riding(0, 0), picture)).toEqual([]);
+    // His picture: x -0.5 to 0.5 about him, from 1 over his feet to 0.5 under.
+    expect(bareChests(riding(0, 1.2), picture)).toEqual([]);
+    expect(bareChests(riding(0, 1.25), picture)).toEqual([1]);
+    expect(bareChests(riding(0, -0.7), picture)).toEqual([]);
+    expect(bareChests(riding(0, -0.75), picture)).toEqual([1]);
+    expect(bareChests(riding(0.75, 0), picture)).toEqual([1]);
+    // A longer mount is a wider picture.
+    expect(bareChests(riding(0.75, 0), { ...picture, mountHalf: 0.6 })).toEqual([]);
+  });
+
+  it('says no of a chest whose picture is not whole in the view under the top strip, at the zoom that stands', () => {
+    const at = (x: number, y: number, v = view) => bareChests(state({ view: v, field: { chests: [chest(1, x, y)] } }), picture);
+    // The view's sides at x -4 and 4, its foot at y 3; the strip's foot at y -2.
+    expect(at(3.75, 0)).toEqual([1]);
+    expect(at(3.8, 0)).toEqual([]);
+    expect(at(-3.8, 0)).toEqual([]);
+    expect(at(0, 2.75)).toEqual([1]);
+    expect(at(0, 2.8)).toEqual([]);
+    expect(at(0, -1.75)).toEqual([1]);
+    expect(at(0, -1.8)).toEqual([]);
+    // Zoomed out to twice the ground: the strip is twice as deep on the ground (state.view.base.hudTop times the zoom).
+    const wide = { x: 0, y: 0, w: 16, h: 12, zoom: 2, base: view.base };
+    expect(at(0, -3.75, wide)).toEqual([1]);
+    expect(at(0, -3.8, wide)).toEqual([]);
+    // A window with no strip.
+    expect(at(0, -2.75, { ...view, base: { w: 8, h: 6, hudTop: 0 } })).toEqual([1]);
+  });
+
+  it('says no of a chest under a part of the interface that lies over the field, as the contract lays the parts on the ground', () => {
+    const tray: Rect = { part: 'tray', x: -4, y: -2, w: 2, h: 1 };
+    const under = { ...picture, hudOver: (s: unknown): Rect[] => { expect(s).toMatchObject({ view }); return [tray]; } };
+    const at = (x: number, y: number) => bareChests(state({ field: { chests: [chest(1, x, y)] } }), under);
+    // The tray on the ground: x -4 to -2, y -2 to -1.
+    expect(at(-3, -1.5)).toEqual([]);
+    expect(at(-1.8, -1.5)).toEqual([]);
+    expect(at(-1.75, -1.5)).toEqual([1]);
+    expect(at(-3, -0.75)).toEqual([1]);
+  });
+
+  it('is what the trace says of each step, the ids in the field\'s order, and nothing where the scene\'s measures are not handed', () => {
+    const chests = [chest(1, 0, 0), chest(2, 2, 1), chest(3, -2, 1)];
+    const more = { enemies: [body(2, 1.5)], field: { chests } };
+    expect(factsOf(state(more), 0, { picture })).toMatchObject({ chests: '1,2,3', bare: '1,3' });
+    expect(factsOf(state(more), 0, { picture }, [], [{ pos: { x: -2, y: 1.5 }, radius: 0.5, until: 4 }])).toMatchObject({ chests: '1,2,3', bare: '1' });
+    expect(factsOf(state(more), 0)).toMatchObject({ chests: '1,2,3', bare: '' });
+    expect(factsOf(state(more), 0, { finalStage: 3 }).bare).toBe('');
+  });
+
+  it('reads the pictures\' sizes from the scene\'s own files and the interface\'s parts from the contract\'s', async () => {
+    const style = await import('../../src/scenes/level/standin-style');
+    const kinds = await import('../../src/scenes/level/kinds');
+    const bodies = await import('../../src/scenes/level/bodies');
+    const viewState = await import('../../src/sim/contract/state');
+    const modules: Record<string, object> = { [SCENE_LIVES]: style, [SCENE_KINDS]: kinds, [SCENE_BODIES]: bodies, [VIEW_STATE]: viewState };
+    const asked: string[] = [];
+    const measures = await pictureMeasures({ load: async (file: string) => { asked.push(file); return modules[file]!; } }) as typeof picture;
+    expect(asked.sort()).toEqual(Object.keys(modules).sort());
+    // src/scenes/level/table.ts, the chest's stand-in: `it.size * RATIO.chest`, the size a loose thing's (model.ts, `this.loose`).
+    expect(measures.chestHalf).toBe(kinds.pickupSize() * style.RATIO.chest);
+    expect(measures.chestHalf).toBeGreaterThan(0);
+    expect(measures.riderRadius).toBe(kinds.riderRadius());
+    expect(measures.mountHalf).toBe(kinds.MOUNT_HALF_LENGTH_L);
+    // src/scenes/level/model.ts, bodyBox: as high as its class is drawn.
+    for (const r of [kinds.pickupSize(), kinds.riderRadius(), kinds.riderRadius() + kinds.pickupSize()]) expect(measures.drawnHigh(r), String(r)).toBe(bodies.drawnHeightL(r));
+    expect(measures.drawnHigh(kinds.riderRadius())).toBeGreaterThan(0);
+    const some = { view: { x: 1, y: 2, w: 8, h: 6, zoom: 1, base: { w: 8, h: 6, hudTop: 1, hudOver: [{ part: 'tray', x: 0, y: 1, w: 2, h: 1 }] } } };
+    expect(measures.hudOver(some)).toEqual(viewState.hudOverGround(some as unknown as sim.State));
+    expect(measures.hudOver(some)).toHaveLength(1);
+    // How long the scene lists a dead body, by its form (bodies.ts, deadBodyListedTicks).
+    for (const form of ['regular', 'elite', NAMED_ELITE, 'giant', 'boss'] as sim.EnemyForm[]) expect(measures.deadSteps(form), form).toBe(bodies.deadBodyListedTicks(form));
+    expect(measures.deadSteps('regular')).toBeGreaterThan(0);
+    expect(sim.EVENT_TYPES).toContain(ENEMY_KILLED);
+    for (const lacks of [SCENE_LIVES, SCENE_KINDS, SCENE_BODIES, VIEW_STATE]) {
+      await expect(pictureMeasures({ load: async (file: string) => (file === lacks ? {} : modules[file]!) }), lacks).rejects.toThrow(new RegExp(`${lacks.replace(/[.]/g, '\\.')} gives no `));
+    }
   });
 });
 
@@ -518,6 +1030,41 @@ describe('the screen a ride ends on', () => {
   it('refuses a ride that is not over', async () => {
     await expect(endScreen(rules, io, { run: { end: null } })).rejects.toThrow(/is not over/);
   });
+
+  it('the moment the Defeat inside a ring asks is a moment of the death\'s screen in the plan\'s list, and not the one a death with no boss ends at', async () => {
+    const end = await endScreen(rules, io, ended('death'));
+    const screen = (SCREEN_LISTS as string[]).flatMap((file) => (JSON.parse(io.read(file)) as { screens: { id: string; moments?: { id: string }[] }[] }).screens).find((s) => s.id === end.id)!;
+    expect((screen.moments ?? []).map((m) => m.id)).toContain(RING_DEFEAT);
+    expect(end.moment).not.toBe(RING_DEFEAT);
+    // The rule asks that moment at the ride's last step, and says so of a ride with no end.
+    const trace = [{ step: 0, ended: false }, { step: 1, ended: true }];
+    expect(findMoment('defeatInRing', trace)).toMatchObject({ step: 1, atEnd: true, endMoment: RING_DEFEAT });
+    expect(() => findMoment('defeatInRing', trace.slice(0, 1))).toThrow(/reaches no end/);
+    // "the Results" asks no moment: its ride ends as it ends.
+    expect(Object.hasOwn(findMoment('results', trace), 'endMoment')).toBe(false);
+  });
+  it('the knight thrown is the ride\'s last step and some calls of the loop after it, in a ride that ends by a death; the call is the middle of his flight, of the rig\'s share and the data\'s moment', () => {
+    const trace = [{ step: 0, ended: false }, { step: 1, ended: true }];
+    const found = findMoment('knightThrown', trace, { thrownCall: 5, momentCalls: 20 }) as { step: number; afterEnd: number; endRoute: string; words: string; atEnd?: boolean };
+    expect(found).toMatchObject({ step: 1, afterEnd: 5, endRoute: 'death' });
+    // No view of the end's screen: the moment stands before it, so no end is written of it.
+    expect(found.atEnd).toBeUndefined();
+    expect(found.words).toContain('call 5 of 20');
+    expect(() => findMoment('knightThrown', trace.slice(0, 1), { thrownCall: 5, momentCalls: 20 })).toThrow(/reaches no end/);
+    expect(() => findMoment('knightThrown', trace)).toThrow(/death moment/);
+    // The call: half the share of the moment the knight flies, to the nearest call; inside the moment always.
+    expect(thrownCall(100, 0.5)).toBe(25);
+    expect(thrownCall(10, 1)).toBe(5);
+    expect(() => thrownCall(0, 0.5)).toThrow(/death moment/);
+    for (const fly of [0, -0.5, 1.5, Number.NaN]) expect(() => thrownCall(100, fly), String(fly)).toThrow(/share/);
+    // On the data and the rig as they stand: the moment is the setting's length in steps, the share the rig's own.
+    const fall = fallMeasures({ sim, data }, io) as { momentCalls: number; fly: number; thrownCall: number };
+    expect(fall.momentCalls).toBe(sim.ticksOf(data.number(DEATH_MOMENT)));
+    expect(fall.fly).toBe((JSON.parse(io.read(RIDER_RIG)) as { fallPlay: { fly: number } }).fallPlay.fly);
+    expect(fall.thrownCall).toBe(thrownCall(fall.momentCalls, fall.fly));
+    expect(fall.thrownCall).toBeGreaterThan(0);
+    expect(fall.thrownCall).toBeLessThan(fall.momentCalls * fall.fly);
+  });
 });
 
 // Keep a way out as a ride tells it (the lead's order of Dec 3, 2026, 7:12 AM MT). The counts here are made
@@ -578,5 +1125,62 @@ describe('the way-out reading of a ride', () => {
     expect(rides.find((r) => r.name === notRead.name)!.wayOut).toBeNull();
     expect(rides.find((r) => r.name === before.name)!.wayOut).toBeUndefined();
     expect(rideReadings('# nothing')).toEqual([]);
+  });
+});
+
+// The lead's rule of Dec 4, 2026, 3:27 PM MT, (c): "a view of a screen with no ride (window, screen, moment) is
+// set by those three, and its proof is that the view tool draws it on the built page"; his word of 3:33 PM MT:
+// "judged.mjs --check opens the six too, one command for all 28 set views". What the check opens is read here
+// with no browser: the page's answer is a made-up one.
+describe('the views of a screen that the check opens on the built page', () => {
+  const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
+  type ScreenView = { unit: string; view: string; rule: string; window: string | null; screen: string | null; moment: string | null; open: { id: string; moment: string } | null; fault: string | null };
+  const cfg = real();
+  const list = screenViews(cfg, io) as ScreenView[];
+
+  it('are every planned view of a screen, in the plan\'s order, each with the window, the screen and the moment the config holds', () => {
+    const planned = Object.entries(plan).flatMap(([unit, p]) => Object.entries(p.views).filter(([, rule]) => isScreenRule(rule)).map(([view, rule]) => ({ unit, view, rule })));
+    expect(planned.length).toBeGreaterThan(0);
+    expect(list.map((v) => ({ unit: v.unit, view: v.view, rule: v.rule }))).toEqual(planned);
+    for (const v of list) {
+      const held = cfg.units[v.unit]!.views[v.view] as { window?: unknown; screen?: unknown; moment?: unknown };
+      expect(v.fault, `${v.unit}.${v.view}`).toBeNull();
+      expect({ window: v.window, screen: v.screen, moment: v.moment }).toEqual({ window: held.window, screen: held.screen, moment: held.moment });
+      expect(windowNames).toContain(v.window);
+    }
+  });
+
+  it('are opened by the screen\'s id at the first moment the plan\'s lists give it, and the first screen as the page opens with nothing asked', () => {
+    for (const v of list) {
+      const id = screenOfRule(v.rule) as string | null;
+      if (id === null) expect(v.open, `${v.unit}.${v.view}`).toBeNull();
+      else expect(v.open).toEqual({ id, moment: firstMomentOf(io, id) });
+    }
+    expect(list.some((v) => v.open === null)).toBe(true);
+    expect(list.some((v) => v.open !== null)).toBe(true);
+  });
+
+  it('say so of a planned view the config holds no screen, no moment or no window of the config for, and of a moment that is not the list\'s first', () => {
+    const [named] = list.filter((v) => v.open !== null) as [ScreenView];
+    const without = (field: string, value?: unknown): ScreenView => {
+      const changed = structuredClone(cfg);
+      const view = changed.units[named.unit]!.views[named.view] as Record<string, unknown>;
+      if (value === undefined) delete view[field];
+      else view[field] = value;
+      return (screenViews(changed, io) as ScreenView[]).find((v) => v.unit === named.unit && v.view === named.view)!;
+    };
+    expect(without('screen').fault).toMatch(/holds no screen/);
+    expect(without('moment').fault).toMatch(/holds no moment/);
+    expect(without('window', 'no-such-window').fault).toMatch(/no window of the config/);
+    expect(without('screen', 'another_screen').fault).toContain(`the plan asks for the screen ${named.open!.id}`);
+    expect(without('moment', 'a_later_moment').fault).toContain(`the first moment of ${named.open!.id} in the plan's lists is ${named.open!.moment}`);
+  });
+
+  it('hold the page\'s answer against the config: the same screen and moment is no fault, another of either is named with both', () => {
+    const [v] = list as [ScreenView];
+    expect(screenFault(v, { screen: v.screen, moment: v.moment })).toBeNull();
+    expect(screenFault(v, { screen: 'another_screen', moment: v.moment })).toBe(`the config holds the screen ${v.screen}/${v.moment} in ${v.window}, and the built page stands on another_screen/${v.moment}`);
+    expect(screenFault(v, { screen: v.screen, moment: 'a_later_moment' })).toBe(`the config holds the screen ${v.screen}/${v.moment} in ${v.window}, and the built page stands on ${v.screen}/a_later_moment`);
+    expect(screenFault(v, { screen: v.screen, moment: null })).toContain('none');
   });
 });

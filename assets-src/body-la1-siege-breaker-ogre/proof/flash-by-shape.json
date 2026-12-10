@@ -1,0 +1,111 @@
+{
+ "body": "Siege-Breaker Ogre",
+ "before": "BEFORE, caad0704: the painter asks the pack for the stored flash frame",
+ "after": "AFTER, 965039a9: the painter calls the sink's shapeOf on the key itself",
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 40319,
+   "ride": "66e112c27db9",
+   "box": [
+    1218,
+    450,
+    1403,
+    681
+   ],
+   "counts": {
+    "on": {
+     "box": 1,
+     "boxPx": 42735,
+     "most": 1,
+     "whole": 1,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s40319-wide.png",
+     "beforeSha256": "afcfb8479809",
+     "after": "la1-1-none-seed-0-wide-s40319-wide.png",
+     "afterSha256": "ab2fb0a155c6"
+    },
+    "reduced": {
+     "box": 1,
+     "boxPx": 42735,
+     "most": 1,
+     "whole": 1,
+     "wholePx": 2073600,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-wide-s40319-wide-flashing-reduced.png",
+     "beforeSha256": "1f3926bfbf2f",
+     "after": "la1-1-none-seed-0-wide-s40319-wide-flashing-reduced.png",
+     "afterSha256": "7676376f9758"
+    },
+    "off": {
+     "box": 0,
+     "boxPx": 42735,
+     "most": 0,
+     "whole": 0,
+     "wholePx": 2073600,
+     "mostWhole": 0,
+     "before": "la1-1-none-seed-0-wide-s40319-wide-flashing-off.png",
+     "beforeSha256": "6cdf7b7d90c6",
+     "after": "la1-1-none-seed-0-wide-s40319-wide-flashing-off.png",
+     "afterSha256": "6cdf7b7d90c6"
+    }
+   },
+   "pxPerL": 64.918
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA1.1",
+   "seed": "0",
+   "step": 40086,
+   "ride": "90313ea99a18",
+   "box": [
+    686,
+    1022,
+    961,
+    1365
+   ],
+   "counts": {
+    "on": {
+     "box": 3,
+     "boxPx": 94325,
+     "most": 1,
+     "whole": 3,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright.png",
+     "beforeSha256": "9f046320ae59",
+     "after": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright.png",
+     "afterSha256": "5e4d6f42790f"
+    },
+    "reduced": {
+     "box": 3,
+     "boxPx": 94325,
+     "most": 1,
+     "whole": 3,
+     "wholePx": 3013524,
+     "mostWhole": 1,
+     "before": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright-flashing-reduced.png",
+     "beforeSha256": "c426ab2d5ff0",
+     "after": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright-flashing-reduced.png",
+     "afterSha256": "6fb7bfe1f017"
+    },
+    "off": {
+     "box": 0,
+     "boxPx": 94325,
+     "most": 0,
+     "whole": 0,
+     "wholePx": 3013524,
+     "mostWhole": 0,
+     "before": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright-flashing-off.png",
+     "beforeSha256": "73b6f72681b1",
+     "after": "la1-1-none-seed-0-phone-upright-s40086-phoneUpright-flashing-off.png",
+     "afterSha256": "73b6f72681b1"
+    }
+   },
+   "pxPerL": 96.442
+  }
+ ]
+}

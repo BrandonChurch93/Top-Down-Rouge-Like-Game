@@ -1,0 +1,25 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster in the game with the committed pack of main c2535c66, the stand-in and the painted body, wide window, 200 percent - 2300x884.jpg",
+ "bytes": 632996,
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "pack": "public/assets",
+ "replay": "out/work/giants/qm-seed-20261202/la1-4-none-seed-20261202-wide.json",
+ "step": 13200,
+ "tick": 13060,
+ "phase": "tell",
+ "attack": "M2",
+ "box": [
+  1011,
+  533,
+  1571,
+  933
+ ],
+ "times": 2,
+ "stills": {
+  "off": "b0b679f54952dd8a326a4b9d60aa33deb832374b2e5779d81760323ce5a7dc8d",
+  "item": "0c59eeeabc0964fa3ea355db6a04bbc98571d0133584198b9750e38128e9f261",
+  "rules": "0c59eeeabc0964fa3ea355db6a04bbc98571d0133584198b9750e38128e9f261"
+ },
+ "pixelsThatDiffer": 15890,
+ "ruleStillIsItemStill": true
+}

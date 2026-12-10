@@ -1,0 +1,183 @@
+{
+ "tree": "TREE: 92b1798b9e02b2b8f797b6496173bf3b63beded2, no uncommitted file of src/ or assets-src/",
+ "main": "main 1fe21cdc",
+ "browser": "159.0.8154.6",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "elitePx": 108.0,
+   "footPx": 130.69600000000003,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1664,
+      832
+     ],
+     "sidePx": 209,
+     "luminance": 0.2523727695921057
+    },
+    "darkest": {
+     "atPx": [
+      1352,
+      676
+     ],
+     "sidePx": 209,
+     "luminance": 0.19794254832745625
+    }
+   },
+   "joinAtTick": 69,
+   "stills": [
+    {
+     "tick": 67,
+     "key": "strike-4",
+     "heightPx": 86,
+     "widthPx": 137,
+     "pixels": 8827,
+     "topMovedPx": -9,
+     "topMovedShare": -0.083
+    },
+    {
+     "tick": 68,
+     "key": "strike-4",
+     "heightPx": 85,
+     "widthPx": 137,
+     "pixels": 8796,
+     "topMovedPx": -1,
+     "topMovedShare": -0.009
+    },
+    {
+     "tick": 69,
+     "key": "recovery-1",
+     "heightPx": 110,
+     "widthPx": 127,
+     "pixels": 10153,
+     "topMovedPx": 25,
+     "topMovedShare": 0.231
+    },
+    {
+     "tick": 70,
+     "key": "recovery-1",
+     "heightPx": 110,
+     "widthPx": 127,
+     "pixels": 10127,
+     "topMovedPx": 0,
+     "topMovedShare": 0.0
+    },
+    {
+     "tick": 71,
+     "key": "recovery-1",
+     "heightPx": 109,
+     "widthPx": 127,
+     "pixels": 10100,
+     "topMovedPx": -1,
+     "topMovedShare": -0.009
+    },
+    {
+     "tick": 72,
+     "key": "recovery-1",
+     "heightPx": 109,
+     "widthPx": 127,
+     "pixels": 10064,
+     "topMovedPx": 0,
+     "topMovedShare": 0.0
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "elitePx": 130.2,
+   "footPx": 157.55679259457528,
+   "floor": {
+    "palest": {
+     "atPx": [
+      126,
+      2268
+     ],
+     "sidePx": 251,
+     "luminance": 0.25808313449888076
+    },
+    "darkest": {
+     "atPx": [
+      756,
+      2268
+     ],
+     "sidePx": 251,
+     "luminance": 0.1984270875439506
+    }
+   },
+   "joinAtTick": 69,
+   "stills": [
+    {
+     "tick": 67,
+     "key": "strike-4",
+     "heightPx": 103,
+     "widthPx": 165,
+     "pixels": 12503,
+     "topMovedPx": -11,
+     "topMovedShare": -0.084
+    },
+    {
+     "tick": 68,
+     "key": "strike-4",
+     "heightPx": 102,
+     "widthPx": 165,
+     "pixels": 12455,
+     "topMovedPx": -1,
+     "topMovedShare": -0.008
+    },
+    {
+     "tick": 69,
+     "key": "recovery-1",
+     "heightPx": 132,
+     "widthPx": 153,
+     "pixels": 14317,
+     "topMovedPx": 30,
+     "topMovedShare": 0.23
+    },
+    {
+     "tick": 70,
+     "key": "recovery-1",
+     "heightPx": 132,
+     "widthPx": 153,
+     "pixels": 14291,
+     "topMovedPx": 0,
+     "topMovedShare": 0.0
+    },
+    {
+     "tick": 71,
+     "key": "recovery-1",
+     "heightPx": 131,
+     "widthPx": 153,
+     "pixels": 14255,
+     "topMovedPx": -1,
+     "topMovedShare": -0.008
+    },
+    {
+     "tick": 72,
+     "key": "recovery-1",
+     "heightPx": 131,
+     "widthPx": 153,
+     "pixels": 14218,
+     "topMovedPx": 0,
+     "topMovedShare": 0.0
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - Ogre-Knight elite, the join of its strike and its recovery tick by tick (fault b), with the rim on land 1's painted floor, wide and upright phone at 100 percent, part 1 of 3 (main 1fe21cdc) - 1570x1486.jpg",
+   "bytes": 858841
+  },
+  {
+   "name": "Dusk Knight - Ogre-Knight elite, the join of its strike and its recovery tick by tick (fault b), with the rim on land 1's painted floor, wide at 300 percent, part 2 of 3 (main 1fe21cdc) - 3814x1871.jpg",
+   "bytes": 2131906
+  },
+  {
+   "name": "Dusk Knight - Ogre-Knight elite, the join of its strike and its recovery tick by tick (fault b), with the rim on land 1's painted floor, upright phone at 300 percent, part 3 of 3 (main 1fe21cdc) - 4570x2213.jpg",
+   "bytes": 2766870
+  }
+ ]
+}

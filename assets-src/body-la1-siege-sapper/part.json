@@ -1,0 +1,208 @@
+{
+  "part": "body-la1-siege-sapper",
+  "pack": "la1",
+  "size": {
+    "px": 417,
+    "L": 0.7,
+    "closer": "field_zoom_start",
+    "pick": "game-plan/BALANCE-feel.md l.236: Light, drawn length 0.70 L, and no setting holds it; l.244: among `Size: 1x` regulars the health class picks the row, and the Siege Sapper is of Light health (game-plan/ENEMIES-rosters.md l.76). 417 px is EN1-5's height on the approved sheet with his fuse's spark, by the cutter's own rule, to which cut-keys.py scales the first figure of every sheet. tests/world/bodies/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    384,
+    600
+  ],
+  "edge": "baked",
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "baked/move-1.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-1.png",
+        "edge/move-1.png"
+      ]
+    },
+    {
+      "name": "move-2",
+      "file": "baked/move-2.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-2.png",
+        "edge/move-2.png"
+      ]
+    },
+    {
+      "name": "move-3",
+      "file": "baked/move-3.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-3.png",
+        "edge/move-3.png"
+      ]
+    },
+    {
+      "name": "move-4",
+      "file": "baked/move-4.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-4.png",
+        "edge/move-4.png"
+      ]
+    },
+    {
+      "name": "idle-1",
+      "file": "baked/idle-1.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/idle-1.png",
+        "edge/idle-1.png"
+      ]
+    },
+    {
+      "name": "idle-2",
+      "file": "baked/idle-2.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/idle-2.png",
+        "edge/idle-2.png"
+      ]
+    },
+    {
+      "name": "hit-1",
+      "file": "baked/hit-1.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/hit-1.png",
+        "edge/hit-1.png"
+      ]
+    },
+    {
+      "name": "hit-2",
+      "file": "baked/hit-2.png",
+      "from": "original/t1_idlehit.png",
+      "of": [
+        "keys/hit-2.png",
+        "edge/hit-2.png"
+      ]
+    },
+    {
+      "name": "arrival-1",
+      "file": "baked/arrival-1.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-1.png",
+        "edge/arrival-1.png"
+      ]
+    },
+    {
+      "name": "arrival-2",
+      "file": "baked/arrival-2.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-2.png",
+        "edge/arrival-2.png"
+      ]
+    },
+    {
+      "name": "arrival-3",
+      "file": "baked/arrival-3.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-3.png",
+        "edge/arrival-3.png"
+      ]
+    },
+    {
+      "name": "windup-1",
+      "file": "baked/windup-1.png",
+      "from": "original/t2_windup.png",
+      "of": [
+        "keys/windup-1.png",
+        "edge/windup-1.png"
+      ]
+    },
+    {
+      "name": "windup-2",
+      "file": "baked/windup-2.png",
+      "from": "original/t2_windup.png",
+      "of": [
+        "keys/windup-2.png",
+        "edge/windup-2.png"
+      ]
+    },
+    {
+      "name": "windup-3",
+      "file": "baked/windup-3.png",
+      "from": "original/t2_windup.png",
+      "of": [
+        "keys/windup-3.png",
+        "edge/windup-3.png"
+      ]
+    },
+    {
+      "name": "death-1",
+      "file": "baked/death-1.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-1.png",
+        "edge/death-1.png"
+      ]
+    },
+    {
+      "name": "death-2",
+      "file": "baked/death-2.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-2.png",
+        "edge/death-2.png"
+      ]
+    },
+    {
+      "name": "death-3",
+      "file": "baked/death-3.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-3.png",
+        "edge/death-3.png"
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_siege_sapper",
+      "form": "regular",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "idle": [
+          "idle-1",
+          "idle-2"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2"
+        ],
+        "arrival": [
+          "arrival-1",
+          "arrival-2",
+          "arrival-3"
+        ],
+        "windup": [
+          "windup-1",
+          "windup-2",
+          "windup-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

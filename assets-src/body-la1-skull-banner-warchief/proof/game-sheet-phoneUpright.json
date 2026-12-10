@@ -1,0 +1,129 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Skull-Banner Warchief at play in the game itself, upright phone, 100 and 300 percent - 3142x2870.jpg",
+ "bytes": 2607871,
+ "madeFrom": "the head of the T49 trial, origin trial/t49 06dea629de9dc0b458430ffc3a456b318d511d94 (main is c2535c667522c30a533a7c697ab913909764f26d); the stills were drawn in the build of 69eb70c3 and the tree moved after it by this sheet's own script alone",
+ "tree": "69eb70c3221d4d5268cd3aecc9993f326cb79e16",
+ "window": "phoneUpright",
+ "ride": {
+  "name": "la1-8-none-seed-20261202-phone-upright.json",
+  "path": "out/work/giants/wcg-seed-20261202/la1-8-none-seed-20261202-phone-upright.json",
+  "sha256": "e830c84c87df96617c9bb8fdf91c07f668b1771874b24fd9940cea7827ac8e32",
+  "steps": 17418,
+  "capRow": "phone"
+ },
+ "rows": [
+  {
+   "moment": "Warchief W1 tell",
+   "file": "la1-8-none-seed-20261202-phone-upright-s13021-phoneUpright.png",
+   "sha256": "87ba762c3a9b1cf6b30da86a750dc8771fc784ba798a52d215c7213d1a207fbd",
+   "step": 13021,
+   "tick": 12901,
+   "view": {
+    "w": 12.225,
+    "h": 26.503,
+    "x": 41.146,
+    "y": -0.752,
+    "hudTop": 5.957
+   },
+   "body": {
+    "x": 37.928,
+    "y": 4.383
+   },
+   "rider": {
+    "x": 41.43,
+    "y": 6.127
+   },
+   "whole": true,
+   "covered": false,
+   "said": "Skull-Banner Warchief: tell of W1, loop 0 step 0, 85 percent through (tell from tick 12840 to 12912)"
+  },
+  {
+   "moment": "Warchief W2 strike",
+   "file": "la1-8-none-seed-20261202-phone-upright-s13804-phoneUpright.png",
+   "sha256": "045969c7dd2172b1b6444a30ae01c0b92b604143e9136268e402d6b73f208fbf",
+   "step": 13804,
+   "tick": 13684,
+   "view": {
+    "w": 12.225,
+    "h": 26.503,
+    "x": 41.277,
+    "y": -0.752,
+    "hudTop": 5.957
+   },
+   "body": {
+    "x": 38.345,
+    "y": 7.258
+   },
+   "rider": {
+    "x": 41.049,
+    "y": 7.724
+   },
+   "whole": true,
+   "covered": false,
+   "said": "Skull-Banner Warchief: strike of W2, loop 0 step 0, 85 percent through and 1 ticks on, its flash of a hit ended (strike from tick 13632 to 13692)"
+  },
+  {
+   "moment": "Warchief W3 strike",
+   "file": "la1-8-none-seed-20261202-phone-upright-s14519-phoneUpright.png",
+   "sha256": "1b5076e4bb3c0d61afd47d07adb6399b002b152e3e6ed08fcf2d719bed9945c6",
+   "step": 14519,
+   "tick": 14399,
+   "view": {
+    "w": 12.225,
+    "h": 26.503,
+    "x": 42.51,
+    "y": -0.752,
+    "hudTop": 5.957
+   },
+   "body": {
+    "x": 38.93,
+    "y": 8.097
+   },
+   "rider": {
+    "x": 42.343,
+    "y": 7.01
+   },
+   "whole": true,
+   "covered": false,
+   "said": "Skull-Banner Warchief: strike of W3, loop 0 step 0, 85 percent through and 1 ticks on, IN ITS FLASH OF A HIT to the end of it (strike from tick 14388 to 14400)"
+  }
+ ],
+ "feetPxOfTheWindow": [
+  [
+   279,
+   1773
+  ],
+  [
+   307,
+   2050
+  ],
+  [
+   244,
+   2131
+  ]
+ ],
+ "cellAt100": [
+  684,
+  858
+ ],
+ "cellAt300": [
+  342,
+  429
+ ],
+ "wideCellTimesTheClose": 2,
+ "movedInside": [
+  [
+   false,
+   true
+  ],
+  [
+   false,
+   true
+  ],
+  [
+   false,
+   true
+  ]
+ ],
+ "pack": "the committed pack la1 of the T49 trial head 06dea629 under public/assets/, loaded by the game as it enters the level; no pack of mine, no dev page"
+}

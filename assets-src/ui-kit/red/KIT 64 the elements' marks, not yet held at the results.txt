@@ -1,0 +1,14 @@
+RED, written 7:49:15 AM MT, Dec 6, 2026, before the cure, on a8c48555dd56418eb154a307649b428d35a6461e (agent/world-kit over main fe55e8f6): npx vitest run tests/world/kit/ui_kit.element_marks.test.ts
+[31m     [31m×[31m the kit says which binder lays each mark by code, on the binder's own screens[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m builds with no fault; each mark's row is awaited by those screens beside the screens that ask it, and held over a land[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m the register as it ships under public/ says the same[39m[32m 3[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[41m[1m FAIL [22m[49m tests/world/kit/ui_kit.element_marks.test.ts[2m > [22mthe elements' marks are held where the results' list draws them[2m > [22mthe kit says which binder lays each mark by code, on the binder's own screens
+[31m[1mAssertionError[22m: LAID_BY_CODE: icon.element.blight: expected undefined to be defined[39m
+[41m[1m FAIL [22m[49m tests/world/kit/ui_kit.element_marks.test.ts[2m > [22mthe elements' marks are held where the results' list draws them[2m > [22mbuilds with no fault; each mark's row is awaited by those screens beside the screens that ask it, and held over a land
+[31m[1mAssertionError[22m: icon.element.blight: expected [] to deeply equal [ 'defeat', 'victory' ][39m
+[41m[1m FAIL [22m[49m tests/world/kit/ui_kit.element_marks.test.ts[2m > [22mthe elements' marks are held where the results' list draws them[2m > [22mthe register as it ships under public/ says the same
+[31m[1mAssertionError[22m: icon.element.blight (run pipeline/art/ui_kit.mjs): expected [] to deeply equal [ 'defeat', 'victory' ][39m
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Duration [22m 4.38s[2m (import 72%, transform 28%)[22m

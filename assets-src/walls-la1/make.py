@@ -38,6 +38,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FLOOR = os.path.join(ROOT, 'assets-src', 'floor-la1')
 sys.path.insert(0, FLOOR)
 from ground import _path, cast, FEATHER_PX  # noqa: E402 (the least-cost line and the colour curve of the kept floor)
+from stand import stands, FLAT, STAND  # noqa: E402 (the top of what stands, by column: assets-src/floor-la1/stand.py)
 
 TAKE_TOP = 'original/wall_run_top_t1.png'
 TAKE_LEFT = 'original/wall_run_left_t1.png'
@@ -126,7 +127,7 @@ BREACH = {'cells': 7, 'share': 0.86, 'wander_l': 1.1, 'low_l': (1.3, 3.4), 'deep
 GATE_SETTING = 'escape_gate_width_L'
 # The name of the setting that says how far past a wall's inner face the camera shows (BALANCE-feel.md l.175, l.460).
 OVERSCAN_SETTING = 'camera_wall_overscan_L'
-GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spear_px': 18, 'rise_px': 34, 'top_under_px': 26,
+GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spear_px': 18, 'rise_px': 34, 'top_under_px': 26, 'jamb_px': 2,
         'iron': {'line': [9, 10, 13], 'dark': [33, 36, 43], 'mid': [62, 67, 76], 'light': [112, 119, 128]}}
 # (i) THE FOOT: the shade is the wall's own outline thrown down and to the right (the light of LA1 comes from
 # the upper left): as deep as `per_height` of the wall's height above the place, moved right by `lean` of the
@@ -172,11 +173,14 @@ TOWER3 = {'wide_l': 1.8, 'courses': 5, 'shade_fall': 0.8}
 #    ('point_px'), a stile at each pier and two in the middle. Seen from above a gate that stands is its own
 #    edge and no more; what tells the line as BARS STANDING is the shade they throw:
 #  - the gate's shade, thrown as this wall's own shade on the field is (SHADE: across the wall by 'per_height'
-#    of what stands, down the run by 'lean' of that), by side_gate_shade() on the scaled run: a line for each
-#    bar and stile, a line for each rail ('rails': shares of the leaves' height; 'high': the leaves' height as
-#    a share of a stub's), 'shade_px' wide, as deep as the wall's own shade; it lies on the lit sill and, on the
-#    left wall, runs on into the field where the bay lets the light through the wall's shade.
-SIDE_GATE = {'sill_light': 1.1, 'sill_move': 0.5, 'point_px': 7, 'high': 1.0, 'rails': (0.1, 0.55, 1.0), 'shade_px': 4}
+#    of what stands, down the run by 'lean' of that), by side_gate_shade() on the scaled run ('high': the leaves'
+#    height as a share of a stub's); it lies on the lit sill and, on the left wall, runs on into the field where
+#    the bay lets the light through the wall's shade. ONE SOFT SHADE since the lead's ruling of Dec 5, 2026,
+#    1:06 AM MT on the twenty-fifth sheet: "THE LESSER OFFER IS CUT (one soft shade in the ladder's place,
+#    nothing else); the far end's side is NOT cut". Before it: a line for each bar and stile and a line for each
+#    rail, a ladder on the grass (the picks 'rails' and 'shade_px' went with it). Its depth, reach and soft edge
+#    are WAY's, the picks of the upper and the lower gate's one soft shade.
+SIDE_GATE = {'sill_light': 1.1, 'sill_move': 0.5, 'point_px': 7, 'high': 1.0}
 SIDE = {'bite_share': 0.3, 'salt': 'walls-la1 side', 'lip_px': 3, 'edge_alpha': 0.75, 'edge_l': 0.07, 'in_move': 0.5, 'in_drop': 0.36, 'right_move': 0.43}
 
 
@@ -781,6 +785,19 @@ def tuft(canvas, x, y, key, green):
             if f < 0.55: canvas[py, px + 1, :3] = green[0] if f < 0.3 else green[1]; canvas[py, px + 1, 3] = 255
 
 
+# THE WALL IS STONE, WHOLE (the lead's word of Dec 4, 2026, 11:07 AM MT, 3: "THE WALL'S PICTURES AT ALPHA 255:
+# YES"; the fault the eleventh sheet's count found: the takes' own alpha stands at 251 to 253 of 255 over a
+# wall's body, so the ground under the wall showed through it by about 1 part in 85). PICK: a pixel whose
+# alpha is `from` or more is whole; the soft edges and the shade a wall throws (114 and less) are as they were.
+WHOLE = {'from': 236}
+
+
+def made_whole(rgba):
+    out = rgba.copy()
+    out[..., 3][out[..., 3] >= WHOLE['from']] = 255
+    return out
+
+
 def png(rgba):
     buf = io.BytesIO()
     Image.fromarray(rgba, 'RGBA').save(buf, 'PNG', optimize=False, compress_level=9)
@@ -882,16 +899,275 @@ def second_parapet(strip, src, line_rgb, salt):
 #  - 'gate' (the manager's BUILD-53 by the lead's mail of Dec 4, 2026, 8:47 AM MT: "the gate's bars rise over the
 #    walk, so the lower gate reads as the upper gate's picture laid on"): the lower wall is seen from above and
 #    from its back, so its gate stands in its OUTER face, past the walk: in the bay the walk's place is a sill
-#    through the wall's depth (the take's own flags, not made a top, 'sill_light' of their light, a dark line
-#    and 'step_px' of shade where the walk's cut ends stand over it); a pier is a merlon of the parapet with
+#    through the wall's depth ('sill_as_walk': the walk's own flags as the walk wears them, by as_top, so the
+#    sill is no mossier than the walk beside it, and no dark line upright across the walk at the bay's ends;
+#    False: the take's own flags, not made a top, with that line, as GATES 1 had it; 'sill_light' of their
+#    light, and 'step_px' of shade of depth 'step_depth' where the walk's left cut end stands over it: none
+#    now, the sill being the walk itself, since a shade that begins at once reads as that line again); a pier is a merlon of the parapet with
 #    the walk before it, as every merlon of this run is; the iron is the upper gate's own by gate_bars(), its
 #    top rail as far under the lower parapet's low course as the upper gate's is under the upper's, so no iron
-#    rises over the parapet's tops and none over the walk but where a merlon does.
+#    rises over the parapet's tops and none over the walk but where a merlon does. 'face_as_run' (the lead's
+#    mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if no new
+#    piece is made"): under a pier's merlon, from the parapet's low course down to the foot, the wall is the
+#    run's own stones as they pass, not the pier's own columns with the bay's dark line down their outer side
+#    (a thin dark upright joint on the face under each pier's outer side); the bay's jamb line at the iron stays.
 #  - 'in_part': False until the sheet is answered: the pictures are made and kept in the folder, and no
 #    manifest names them (`--lower` on the command line names them in part.json, for the sheet's stills alone).
 LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
          'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low',
-         'gate': {'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.5}}
+         'gate': {'sill_as_walk': True, 'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.0, 'face_as_run': True, 'jamb_px': 2}}
+# An offer shown on a sheet before the lead's word (offer_gate.py sets it and writes under out/ alone): a function
+# that makes the upper gate another way. None: the kept pieces, as `--check` proves.
+OFFER = None
+
+# THE GATE IS A WAY THROUGH THE WALL (the lead's mail of Dec 4, 2026, 9:45 PM MT, on the nineteenth sheet: "OFFER 2
+# ALONE is cut, for the upper and the lower wall's gate in one hand-in", after one pass: "(a) the threshold reads as
+# a top that is walked on, with no courses showing through it; lay it as the lower wall's walk is laid since the
+# sixth sheet's mend; (b) the bars' shades become one soft shade falling from the iron toward the viewer, not
+# stripes; (c) its two ends are the piers' sides, not straight uprights"). PICK, none a number of the game:
+#  - 'moves': how far along the ring each band of the upper threshold's flags is moved (as LOWER['walk_moves'] moves
+#    the walk's; the upper run has its own, so that no broken stretch of the run comes under the gate);
+#  - 'low_move': the lower threshold is the walk's own flags, moved this share of the ring from the sill over it;
+#  - 'jamb_px': how wide each pier's side that faces the way is drawn; 'jamb_from_px': how many of the pier's own
+#    nearest columns it is made from (turned about, so the courses turn the corner); 'jamb_left_shade',
+#    'jamb_right_shade': how far each side is toned under the pier's face (the light of LA1 from the upper left);
+#    'jamb_top_px': how far the side's top falls toward the far end;
+#  - 'edge_px', 'edge_dark': the threshold's near edge, the step down to the ground;
+#  - 'shade', 'shade_reach', 'shade_soft_px': the one soft shade on the threshold, deepest at its far edge, gone at
+#    'shade_reach' of its depth, leaning as the walls' shades do (SHADE['lean']); 'pier_shade': the left pier's.
+WAY = {'moves': (0.43, 0.63), 'low_move': 0.31, 'jamb_px': 24, 'jamb_from_px': 48, 'jamb_left_shade': 0.42, 'jamb_right_shade': 0.2, 'jamb_top_px': 6,
+       'edge_px': 3, 'edge_dark': 0.45, 'shade': 0.62, 'shade_reach': 1.0, 'shade_soft_px': 5, 'pier_shade': 0.45}
+
+WAY_READ = {'stripe': 0.06}     # how a stripe of shade is read back (way_through)
+
+# THE THRESHOLD WORN (row O1362 of work/OWED.md, the lead's mail of Dec 5, 2026, 12:15 AM MT: "the walls threshold
+# of the gates cut: toned toward the walls own stone and its near edge broken"). CUT IN by the lead's ruling of
+# Dec 6, 2026, 11:13 PM MT on the forty-eighth sheet: "the offer is cut in: the upper gate as on the page (the tone
+# and the bitten near edge); at the lower gate hue and saturation alone, its light as it is." None would make the
+# pieces as they were before it. PICK, none a number of the game, each value here and nowhere else (the upper
+# gate's are the forty-eighth sheet's, offer_threshold.py's PICK; 'iron_near' is the ruling's):
+#  - 'hue', 'sat', 'light': the share of the way from the threshold's own middle hue, saturation and light to
+#    those of the wall's stone beside the way (the two piers' faces), on every px of the threshold; each its own,
+#    and 'sat' past 1, for the shade that lies on the threshold greys and darkens it again on the way to the screen;
+#  - 'grain': what a px darker than the threshold's middle light keeps of that, times this (the walk's top keeps
+#    LOWER['top']['dark_kept'] of the face's; over 1 gives the flags their stains back);
+#  - 'iron_near': what the gate whose iron stands on its near edge (the lower gate, whose threshold lies behind the
+#    iron and under its shade) takes in place of the values above: 'light' 0 and 'grain' 1, so that no px of its
+#    threshold changes its light (the V of hsv below) and its hue and saturation alone move;
+#  - 'bite_px', 'bite_wide_px', 'wide_part', 'bite_share', 'inset_px', 'salt': the near edge broken, where it is
+#    seen (the upper gate; the lower gate's iron stands on it): two hashed waves along the edge, their knots
+#    'bite_wide_px' apart (the narrow one, the wide one), the wide one 'wide_part' of their sum; the share
+#    'bite_share' of the edge is bitten, at most 'bite_px' deep, none within 'inset_px' of a pier; in a bite lies
+#    the ground in the wall's own shade.
+WORN = {'hue': 1.0, 'sat': 1.6, 'light': 0.45, 'grain': 2.0, 'iron_near': {'light': 0.0, 'grain': 1.0},
+        'bite_px': 16, 'bite_wide_px': (9, 46), 'wide_part': 0.65, 'bite_share': 0.55, 'inset_px': 5, 'salt': 'walls-la1 threshold worn'}
+
+
+def toned_to(flags, wall, pick):
+    """The threshold's flags moved toward the wall's own stone (WORN): `wall` the piers' faces beside the way."""
+    f = flags.reshape(-1, 4)
+    h, s_, v = hsv(f[:, :3])
+    w = wall.reshape(-1, 4)
+    wh, ws_, wv = hsv(w[w[:, 3] >= SOLID][:, :3])
+    mine, theirs = classes(h, s_, v)[0], classes(wh, ws_, wv)[0]
+    assert mine.sum() > 100 and theirs.sum() > 100, (int(mine.sum()), int(theirs.sum()))
+    fm = [float(np.median(a[mine])) for a in (h, s_, v)]
+    wm = [float(np.median(a[theirs])) for a in (wh, ws_, wv)]
+    th, ts, tv = pick['hue'], pick['sat'], pick['light']     # how far toward the wall's stone, each of 0 (as it is) to 1 (the wall's middle); past 1 is past it
+    d = v - fm[2]
+    vv = (fm[2] + d * np.where(d < 0, pick['grain'], 1.0)) * (wm[2] / fm[2]) ** tv
+    out = f.copy()
+    out[:, :3] = np.clip(rgb_of((h + (wm[0] - fm[0]) * th) % 360.0, np.clip(s_ * (wm[1] / max(fm[1], 1e-3)) ** ts, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
+    am = [float(np.median(a[mine])) for a in hsv(out[:, :3])]      # read back from the made px, the same stones
+    return out.reshape(flags.shape), {'the_thresholds_middle_hue_sat_light': [round(x, 3) for x in fm], 'the_walls_stone_beside_the_way': [round(x, 3) for x in wm],
+                                      'the_thresholds_middle_after': [round(x, 3) for x in am], 'stone_px': [int(mine.sum()), int(theirs.sum())]}
+
+
+def bites_of(wide, pick):
+    """How deep the near edge is bitten at each column of the way (WORN): px of the take, 0 where it is whole.
+    Two hashed waves along the edge, straight from knot to knot (a chip's sides are straight, not round), the wide
+    one the stretches, the narrow one their teeth; the columns where their sum stands highest are bitten, the
+    share pick['bite_share'] of the edge, the highest the deepest."""
+    inset, (w0, w1), most = pick['inset_px'], pick['bite_wide_px'], pick['bite_px']
+    xs = np.arange(wide, dtype=np.float32)
+
+    def wave(period, key):
+        knots = np.asarray([share_of(pick['salt'], key, i) for i in range(int(wide / period) + 3)], np.float32)
+        at = xs / period + share_of(pick['salt'], key, 'at')
+        i = at.astype(int)
+        return knots[i] + (knots[i + 1] - knots[i]) * (at - i)
+
+    n = pick['wide_part'] * wave(w1, 'wide') + (1.0 - pick['wide_part']) * wave(w0, 'narrow')
+    q = float(np.quantile(n[inset:wide - inset], 1.0 - pick['bite_share']))
+    e = np.round(most * np.clip((n - q) / max(float(n[inset:wide - inset].max()) - q, 1e-6), 0.0, 1.0)).astype(int)
+    e[:inset] = 0; e[wide - inset:] = 0
+    on = e > 0
+    starts = np.nonzero(on & ~np.r_[False, on[:-1]])[0]
+    ends = np.nonzero(on & ~np.r_[on[1:], False])[0]
+    return e, [{'columns_px': [int(a), int(b) + 1], 'deep_px': int(e[a:b + 1].max())} for a, b in zip(starts, ends)]
+
+
+def flags_of(run, rows, moves, deep, pick):
+    """The flags of a top from the run's flags course (`rows`: its first row and the row after its last), laid as
+    the lower wall's walk is: a band for each of `moves`, each moved along the ring, one under another, brought to
+    `deep` rows in the take's own px, then made the flags of a top (as_top, the pick `pick`)."""
+    cap = run[rows[0]:rows[1]]
+    laid = np.concatenate([np.roll(cap, int(round(m * cap.shape[1])), axis=1) for m in moves], axis=0)
+    if laid.shape[0] != deep:
+        pre = premul(laid)
+        laid = unpremul(np.clip(np.stack([np.asarray(Image.fromarray(pre[..., c]).resize((laid.shape[1], deep), Image.LANCZOS)) for c in range(4)], axis=2), 0, 255))
+    return as_top(laid, pick)
+
+
+def way_through(base, flags, g, line_rgb, open_from, iron_far):
+    """The gate as a way through the wall, on `base` (the cast run with its bay and piers, before the iron; its
+    last row the wall's foot). `flags`: the threshold's flags over the gate's columns, as deep as the wall. The
+    threshold lies on the ground from the wall's far side to its foot; each pier shows the side that faces the way,
+    its foot running back from the pier's near corner to the far side; one soft shade lies on the threshold, deepest
+    at its far edge. The bay is clear from row `open_from` down to the threshold. `iron_far`: the iron hangs at the
+    far side between the piers' sides (the upper wall, seen from within); else in the near face over the gate's
+    whole width, the way seen through it (the lower wall, seen from without). Returns the run with its iron."""
+    p = WAY
+    out = base.copy()
+    hgt, deep = out.shape[0], flags.shape[0]
+    far = hgt - deep
+    x_l, x_r, j = g['x_l'], g['x_r'], p['jamb_px']
+    assert flags.shape[1] == x_r - x_l and (flags[..., 3] >= SOLID).all(), flags.shape
+    out[open_from:far, x_l:x_r] = 0
+    out[far:hgt, x_l:x_r] = flags
+    worn_is = None
+    if WORN is not None:
+        n_w, top_w = p['jamb_from_px'], max(g['low_top'], open_from)
+        here = WORN if iron_far else {**WORN, **WORN.get('iron_near', {})}
+        out[far:hgt, x_l:x_r], worn_is = toned_to(flags, np.concatenate([base[top_w:hgt, x_l - n_w:x_l], base[top_w:hgt, x_r:x_r + n_w]], axis=1), here)
+    out[far:hgt, x_l:x_r, 3] = 255
+    # THE ONE SOFT SHADE: from the far edge toward the viewer, leaning as the walls' shades do; the left pier's
+    # beside it; the near edge is the step down to the ground.
+    lean = SHADE['lean'] * deep
+    most = max(p['shade'], p['pier_shade'])
+    fall = np.clip(1.0 - (np.arange(hgt) - far) / (p['shade_reach'] * deep), 0.0, 1.0)
+    band = Image.new('L', (out.shape[1], hgt), 0)
+    ImageDraw.Draw(band).polygon([(x_l + j, far - 1), (x_r - j, far - 1), (x_r - j + lean, hgt), (x_l + j + lean, hgt)], fill=255)
+    band = np.asarray(band.filter(ImageFilter.GaussianBlur(p['shade_soft_px'])), np.float32) / 255.0 * fall[:, None] * p['shade']
+    wedge = Image.new('L', (out.shape[1], hgt), 0)
+    ImageDraw.Draw(wedge).polygon([(x_l, hgt), (x_l + j, far - 1), (x_l + j + lean, hgt)], fill=255)
+    wedge = np.asarray(wedge.filter(ImageFilter.GaussianBlur(p['shade_soft_px'])), np.float32) / 255.0 * p['pier_shade']
+    shade = np.maximum(band, wedge)
+    bites = None
+    if WORN is not None and iron_far:
+        # THE NEAR EDGE BROKEN: the step's dark follows the bites; what lies in a bite is laid after the shade.
+        bites, bitten = bites_of(x_r - x_l, WORN)
+        cols = np.arange(x_l, x_r)
+        for k in range(p['edge_px']): shade[hgt - 1 - bites - k, cols] = np.maximum(shade[hgt - 1 - bites - k, cols], p['edge_dark'] * (1.0 - k / p['edge_px']))
+        worn_is = {**worn_is, 'bites': bitten, 'columns_bitten_px': int((bites > 0).sum()), 'of_px': int(x_r - x_l), 'deepest_px': int(bites.max())}
+    else:
+        for k in range(p['edge_px']): shade[hgt - 1 - k] = np.maximum(shade[hgt - 1 - k], p['edge_dark'] * (1.0 - k / p['edge_px']))
+    shade[:far] = 0; shade[:, :x_l] = 0; shade[:, x_r:] = 0
+    rgb = np.asarray(SHADE['rgb'], np.float32)
+    bare = out[far:hgt, x_l:x_r, :3].astype(np.float32).sum(axis=2)
+    out[..., :3] = np.clip(out[..., :3] * (1.0 - shade[..., None]) + rgb * shade[..., None] + 0.5, 0, 255).astype(np.uint8)
+    if bites is not None:
+        # In a bite lies the ground in the wall's own shade (SHADE; under SOLID, so that no bitten px is the wall).
+        gone = (np.arange(hgt)[:, None] > hgt - 1 - bites[None, :])
+        part = out[:, x_l:x_r]
+        part[gone, :3] = SHADE['rgb']
+        part[gone, 3] = min(int(SHADE['alpha'] * 255 + 0.5), SOLID - 1)
+    # Read back from the made threshold (before the sides and the iron lie on it): how much of its light each px lost;
+    # the row that lost most and the row that lost least (the near edge's step left out); and, along the row at half
+    # its depth between the sides, how many stretches lost WAY_READ['stripe'] more than that row's middle (stripes).
+    lost = 1.0 - out[far:hgt, x_l:x_r, :3].astype(np.float32).sum(axis=2) / np.maximum(bare, 1.0)
+    by_row = lost[:deep - p['edge_px'], j:-j].mean(axis=1)
+    half = lost[deep // 2, j + int(lean) + 2 * p['shade_soft_px']:-j]          # past the left pier's own shade
+    over = half > np.median(half) + WAY_READ['stripe']
+    shade_is = {'deepest_row_src_px': int(far + by_row.argmax()), 'least_row_src_px': int(far + by_row.argmin()), 'lost_most': round(float(by_row.max()), 3), 'lost_least': round(float(by_row.min()), 3),
+                'stripes': int((over[1:] & ~over[:-1]).sum() + int(over[0]))}
+    # THE PIERS' SIDES that face the way: the pier's own nearest columns turned about (its courses turn the corner),
+    # drawn narrow, each column from the side's top to its foot; the foot runs back from the near corner to the far side.
+    top, n = max(g['low_top'], open_from), p['jamb_from_px']
+    sides = []
+    for side, a0, at in (('left', x_l - n, x_l), ('right', x_r, x_r - j)):
+        face = scaled(np.ascontiguousarray(base[top:hgt, a0:a0 + n][:, ::-1]), j, hgt - top)
+        tone = 1.0 - (p['jamb_left_shade'] if side == 'left' else p['jamb_right_shade'])
+        for i in range(j):
+            inward = i if side == 'left' else j - 1 - i               # 0 at the pier's near corner, j - 1 at the far side
+            foot = int(round(hgt - deep * (inward + 1) / float(j)))
+            head = top + int(round(p['jamb_top_px'] * (inward + 1) / float(j)))
+            at_rows = np.clip(((np.arange(head, foot) - head) * (hgt - top) / float(foot - head)).astype(int), 0, hgt - top - 1)
+            out[head:foot, at + i, :3] = np.clip(face[at_rows, i, :3] * tone + 0.5, 0, 255).astype(np.uint8)
+            out[head:foot, at + i, 3] = 255
+            out[foot - 2:foot, at + i, :3] = line_rgb
+            out[head:head + 2, at + i, :3] = line_rgb
+        sides.append({'side': side, 'columns_src_px': [int(at), int(at + j)], 'from_columns_src_px': [int(a0), int(a0 + n)]})
+    gi = {**g, 'x_l': x_l + j, 'x_r': x_r - j, 'sill_top': far + 1} if iron_far else {**g, 'sill_top': hgt - 1}
+    out, bars = gate_bars(out, gi)
+    return out, bars, {'threshold_rows_src_px': [int(far), int(hgt)], 'deep_src_px': int(deep), 'iron_columns_src_px': [int(gi['x_l']), int(gi['x_r'])], 'iron_foot_row_src_px': int(gi['sill_top']),
+                       'iron_at': 'the far side' if iron_far else 'the near face', 'open_rows_src_px': [int(open_from), int(far)], 'sides': sides, 'shade': shade_is,
+                       **({} if worn_is is None else {'worn': worn_is})}
+
+
+def upper_way(base, passes, g, row0, ledge_top, line_rgb):
+    """The upper gate as a way through (way_through): its threshold the passing wall's own flags course (the rows
+    from under the parapet's low course to the ledge's top line), laid and made a top as the lower wall's walk is
+    (LOWER['top']), as deep as that walk is; the iron at the wall's far side."""
+    cap_h = ledge_top - row0
+    deep = max(len(WAY['moves']) * cap_h, g['low_top'] + cap_h)                # as the lower wall's walk is deep
+    rows, topped = flags_of(passes, (row0 + 1, ledge_top + 1), WAY['moves'], deep, LOWER['top'])
+    out, bars, facts = way_through(base, rows[:, g['x_l']:g['x_r']], g, line_rgb, 0, True)
+    return out, {**bars, 'way': {**facts, 'pick': {k: (list(v) if isinstance(v, tuple) else v) for k, v in WAY.items()}, 'flags_rows_src_px': [int(row0 + 1), int(ledge_top + 1)], 'top': topped}}
+
+
+def face_as_run(made, passes, gate, row0, jamb_px):
+    """The face under the upper gate's piers is the run's own. `made`: the run with its bay and piers, cast and worn;
+    `passes`: the same run with no bay, cast by the same shares and worn by the same salt (the wall as it passes).
+    Under each pier, from `row0` (the course line under the merlon's block: the block stays whole) down to the foot,
+    a px takes the passing wall's colour wherever both stand there (both solid), up to `jamb_px` of the pier's own
+    columns at the iron. No alpha moves, so no outline and no top moves; nothing else of `made` changes: the cast
+    and the wear were read before this."""
+    out = made.copy()
+    for pier in gate['piers']:
+        to, end = pier['at_px']
+        c0, c1 = (to, end - jamb_px) if pier['side'] == 'left' else (to + jamb_px, end)
+        both = (passes[row0:, c0:c1, 3] >= SOLID) & (made[row0:, c0:c1, 3] >= SOLID)
+        out[row0:, c0:c1, :3] = np.where(both[..., None], passes[row0:, c0:c1, :3], made[row0:, c0:c1, :3])
+        pier['face_as_run'] = {'rows_src_px': [int(row0), int(made.shape[0])], 'columns_src_px': [int(c0), int(c1)],
+                               'px': int(both.sum()), 'px_kept_the_piers_own': int((made[row0:, c0:c1, 3] >= SOLID).sum() - both.sum())}
+    return out
+
+
+JOINT = {'beside_px': 40, 'near_px': 3, 'share': 0.75}   # how a dark upright joint is read back (joint_facts)
+
+def joint_facts(low, g0, g1, row0):
+    """Read back from the made lower run (the take's px): on the rows from `row0` (the parapet's low course) to the
+    foot, the mean light (the greatest channel) of each column within JOINT['near_px'] of each pier's outer side,
+    as a share of the middle light of the columns beside it (JOINT['beside_px'] to each side, the near ones left
+    out); a column under JOINT['share'] is a dark upright joint."""
+    light = low[row0:, :, :3].max(axis=2).mean(axis=0)
+    n, b = JOINT['near_px'], JOINT['beside_px']
+    out = {}
+    for name, c in (('left', g0), ('right', g1 - 1)):
+        beside = np.r_[light[c - b:c - n - 1], light[c + n + 2:c + b + 1]]
+        part = light[c - n:c + n + 1] / float(np.median(beside))
+        out[name] = {'least_share_of_the_light_beside': round(float(part.min()), 3), 'columns_px': int((part < JOINT['share']).sum())}
+    return {'rows_src_px': [int(row0), int(low.shape[0])], 'columns_px': out['left']['columns_px'] + out['right']['columns_px'], **out}
+
+
+def sill_facts(low, x_l, x_r, g0, g1, rows, line_rgb):
+    """Read back from the made lower run (the take's px, before the iron): over the walk's clear rows `rows` (under
+    the bound's line and its lip, over the parapet), the share of mossy px (the pick MOSS) in the gate's sill and in
+    the walk beside it, as many columns to the left of the left pier and to the right of the right one; and how
+    many columns at the bay's two ends are the wall's dark line over all of those rows."""
+    r0, r1 = rows
+    wide = x_r - x_l
+
+    def moss_share(c0, c1):
+        px = low[r0:r1, c0:c1, :3].reshape(-1, 3)
+        return round(float(classes(*hsv(px))[1].mean()), 4)
+
+    line = np.asarray(line_rgb).reshape(1, 1, 3)
+    ends = np.concatenate([np.arange(x_l - 2, x_l + 4), np.arange(x_r - 4, x_r + 2)])
+    dark = int((low[r0:r1][:, ends, :3] == line).all(axis=2).all(axis=0).sum())
+    return {'rows_src_px': [int(r0), int(r1)], 'moss_px_share': moss_share(x_l + 2, x_r - 2), 'walk_beside_moss_px_share': [moss_share(g0 - wide, g0), moss_share(g1, g1 + wide)], 'line_columns_px': dark}
+
 
 def as_top(rows, pick):
     """The pick LOWER['top'] on the walk's rows (the take's px): the flags of a face made the flags of a top."""
@@ -989,30 +1265,36 @@ def side_gate_iron(strip, g):
 
 def side_gate_shade(wall, g, k, stub_high, field_px, shade_rgb):
     """The shade of a side wall's gate on the scaled run `wall` (the run along y, x across the wall, the take's
-    px times `k`): thrown toward +x by SHADE['per_height'] of the leaves' height (SIDE_GATE['high'] of
-    `stub_high`, a stub's height in the run's px) and down the run by SHADE['lean'] of that. Returns the wall
-    with the shade on its sill and the shade's alpha on the `field_px` columns past the wall's last column."""
+    px times `k`): ONE SOFT SHADE (the lead's ruling of Dec 5, 2026, 1:06 AM MT), the leaves' own, thrown toward
+    +x by SHADE['per_height'] of the leaves' height (SIDE_GATE['high'] of `stub_high`, a stub's height in the
+    run's px) and down the run by SHADE['lean'] of that; deepest at the iron (WAY['shade']) and gone at its reach
+    (WAY['shade_reach'] of its depth), its edge soft by WAY['shade_soft_px']: the upper and the lower gate's own
+    picks. Returns the wall with the shade on its sill, the shade's alpha on the `field_px` columns past the
+    wall's last column, and what is read back from the made shade: `shade_stripes`, the runs ALONG THE RUN, on
+    the sill's column halfway from the iron to the sill's edge, that stand WAY_READ['stripe'] over that column's
+    median (a rung of the ladder was such a run; way_through reads the two other gates' shade so)."""
     hgt, wide = wall.shape[:2]
     kx = wide / g['rows_px'][1]
-    y0, y1 = g['x_l'] * k, g['x_r'] * k
+    y0, y1 = int(round(g['x_l'] * k)), int(round(g['x_r'] * k))
     xc = g['rail_row_px'] * kx + g['rail_px'] * kx / 2.0
     deep = SHADE['per_height'] * SIDE_GATE['high'] * stub_high
+    lean = SHADE['lean'] * deep
     mask = Image.new('L', (wide + field_px, hgt), 0)
-    d = ImageDraw.Draw(mask)
-    for yb in [y0, *[b * k for b in g['bars_px']], (y0 + y1) / 2.0, y1]:
-        d.line([(xc, yb), (xc + deep, yb + SHADE['lean'] * deep)], fill=255, width=SIDE_GATE['shade_px'])
-    for share in SIDE_GATE['rails']:
-        d.line([(xc + deep * share, y0 + SHADE['lean'] * deep * share), (xc + deep * share, y1 + SHADE['lean'] * deep * share)], fill=255, width=SIDE_GATE['shade_px'])
-    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255.0
-    m[:, :int(math.ceil(xc))] = 0
-    m[:int(math.ceil(y0)) + 2, :wide] = 0                                # on the wall it lies on the sill alone: a pier stands higher
-    m[int(y1) - 2:, :wide] = 0
-    a = SHADE['alpha'] * m
+    ImageDraw.Draw(mask).polygon([(xc, y0), (xc + deep, y0 + lean), (xc + deep, y1 + lean), (xc, y1)], fill=255)
+    fall = np.clip(1.0 - (np.arange(wide + field_px) - xc) / (WAY['shade_reach'] * deep), 0.0, 1.0)
+    a = np.asarray(mask.filter(ImageFilter.GaussianBlur(WAY['shade_soft_px'])), np.float32) / 255.0 * fall[None, :] * WAY['shade']
+    first = int(math.ceil(xc))
+    a[:, :first] = 0
+    a[:y0 + 2, :wide] = 0                                                # on the wall it lies on the sill alone: a pier stands higher
+    a[y1 - 2:, :wide] = 0
     out = wall.copy()
     on = (out[..., 3] >= SOLID)[..., None]
     aw = a[:, :wide, None]
     out[..., :3] = np.where(on, np.clip(out[..., :3] * (1.0 - aw) + np.array(shade_rgb, np.float32) * aw + 0.5, 0, 255), out[..., :3]).astype(np.uint8)
-    return out, a[:, wide:], {'shade_deep_px': round(deep, 1), 'shade_lean_px': round(SHADE['lean'] * deep, 1), 'shade_from_px': round(xc, 1), 'shade_lines': len(g['bars_px']) + 3 + len(SIDE_GATE['rails'])}
+    half = a[y0 + 2:y1 - 2, (first + 1 + wide) // 2]                     # along the run, halfway from the iron to the sill's edge
+    over = half > np.median(half) + WAY_READ['stripe']
+    return out, a[:, wide:], {'shade_deep_px': round(deep, 1), 'shade_lean_px': round(lean, 1), 'shade_from_px': round(xc, 1), 'shade_lines': 0,
+                              'shade_stripes': int((over[1:] & ~over[:-1]).sum() + int(over[0]))}
 
 
 # The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT
@@ -1037,6 +1319,73 @@ def cut_run(files, facts, name, axis, anchor, take):
         frames.append({'name': f'{name}_{k}', 'file': f'{name}_{k}.png', 'anchor': list(anchor), 'from': take})
     facts[name]['pieces'] = {'most_px': PIECE_MOST_PX, 'count': n, 'cuts_px': cuts}
     return frames
+
+
+# THE WALL AND ITS FOOT (the lead's ruling of Dec 4, 2026, 1:25 PM MT, on the floors' measure of 1:09 PM: "make.py
+# cuts each piece at its face line into WALL and FOOT ... the wall's painter then lays 0 px inside the ground's
+# bounds, opaque or shaded"). The scene lists a map's walls after the marks (kit/REQUESTS.md R99), so what a
+# wall's picture holds on the ground's side of its face line (its thrown shade, the spots of its lowest stones)
+# covered a mark there. Where the ground lies from a piece's anchor, by the piece's name; a piece not named here
+# has all of its picture past the face line (the lower wall's, the lower rail's, the lower towers', the river).
+FOOT = {'foot': '_foot', 'side': '_side'}
+# The river's tile under a Bridge's rail (rail.py, build): ground, neither flat on a wall's foot nor standing.
+RIVER_FRAME = 'river'
+GROUND_LIES = (('run_top_', 'below'), ('rail_top_', 'below'), ('run_left_', 'right'), ('run_right_', 'left'), ('corner_ul', 'below right'), ('corner_ur', 'below left'))
+
+
+def cut_at_face(files, frames, facts):
+    """Each piece named in GROUND_LIES cut on its face line (the anchor's row or column) into the WALL, which keeps
+    the piece's name, file and anchor, and its FOOT, a file and a frame <name>_foot from the same take whose
+    anchor lies on the same point. A corner's ground is a quarter: what of it lies under the face line beside
+    the ground (the side wall's own top) is a second piece of the wall, <name>_side. A corner's anchor may lie
+    mid px across: the wall's side piece ends on the whole px before it, the foot begins there. No px is
+    changed, none is dropped: the parts laid on one anchor are the piece as it was (`joined_equal`, read back
+    here). A part with no px of any alpha is not written. The frames are returned with each foot after its wall."""
+    out, feet = [], {}
+    for f in frames:
+        where = next((w for pre, w in GROUND_LIES if f['name'].startswith(pre)), None)
+        if where is None:
+            assert f['anchor'][1] == 0.0, f       # all of it past the face: a lower piece, or the river
+            out.append(f); continue
+        img = files[f['file']]
+        ax, ay = f['anchor']
+        assert ay == int(ay), f
+        ay = int(ay)
+        parts = []                                # (suffix, the part, where its upper left px lay in the piece)
+        if where == 'below':
+            wall, parts = img[:ay], [(FOOT['foot'], img[ay:], (0, ay))]
+        elif where == 'right':
+            assert ax == int(ax), f
+            wall, parts = img[:, :int(ax)], [(FOOT['foot'], img[:, int(ax):], (int(ax), 0))]
+        elif where == 'left':
+            assert ax == int(ax), f
+            # The wall's part begins at the anchor's column: its own anchor moves to its first column.
+            wall, parts = img[:, int(ax):], [(FOOT['foot'], img[:, :int(ax)], (0, 0))]
+        else:
+            c = math.floor(ax) if where == 'below right' else math.ceil(ax)
+            wall = img[:ay]
+            under = img[ay:]
+            parts = [(FOOT['side'], under[:, :c], (0, ay)), (FOOT['foot'], under[:, c:], (c, ay))] if where == 'below right' else [(FOOT['side'], under[:, c:], (c, ay)), (FOOT['foot'], under[:, :c], (0, ay))]
+        at = (int(ax), 0) if where == 'left' else (0, 0)
+        files[f['file']] = wall
+        out.append({**f, 'anchor': [float(ax - at[0]), float(f['anchor'][1] - at[1])]})
+        back = np.zeros_like(img)
+        back[at[1]:at[1] + wall.shape[0], at[0]:at[0] + wall.shape[1]] = wall
+        said = {'ground_lies': where, 'wall_px': [int(wall.shape[1]), int(wall.shape[0])]}
+        for suffix, part, (x, y) in parts:
+            back[y:y + part.shape[0], x:x + part.shape[1]] = part
+            key = suffix[1:] + '_px'
+            if not part[..., 3].any():
+                said[key] = [0, 0]; continue
+            files[f['name'] + suffix + '.png'] = part
+            out.append({'name': f['name'] + suffix, 'file': f['name'] + suffix + '.png', 'anchor': [float(ax - x), float(f['anchor'][1] - y)], 'from': f['from']})
+            said[key] = [int(part.shape[1]), int(part.shape[0])]
+        said['joined_equal'] = bool(np.array_equal(back, img))
+        assert said['joined_equal'], f
+        # What of the WALL's part now lies on the ground's side of the face: nothing, by the cut.
+        feet[f['name']] = said
+    facts['feet'] = feet
+    return out
 
 
 def build():
@@ -1100,7 +1449,21 @@ def build():
     top_of[gate['x_l']:gate['x_r']] = gate['sill_top']
     cast_top, la1_top = cast_both(bayed)
     cast_top = worn(cast_top, top_of, 'top')
-    cast_top, bars = gate_bars(cast_top, gate)
+    # The face under the piers is the run's own (GATE['jamb_px']; the lead's mail of Dec 4, 2026, 4:38 PM MT, on the
+    # still of gate G1 north in the game: the bay's dark line down each pier's outer side read as a seam of the wall).
+    # Laid after the cast and the wear are read, so no px of the run moves but under the two piers.
+    passes = settled(grown(*weathered(cast_both(broken, bayed)[0], top_of, 'top'), la1['moss']), la1, la1_spread)[0]
+    if OFFER is None:
+        cast_top = face_as_run(cast_top, passes, gate, breaches['rows_px']['low_course_foot'], GATE['jamb_px'])
+        cast_top, bars = upper_way(cast_top, passes, gate, breaches['rows_px']['low_course_foot'], breaches['rows_px']['ledge_top'], line_rgb)
+    else:
+        # An offer for a sheet (offer_gate.py): the same run with another gate, written to a folder under out/ alone.
+        cast_top, bars = OFFER({'made': cast_top, 'passes': passes, 'gate': gate, 'whole': whole, 'broken': broken, 'bayed': bayed, 'row0': breaches['rows_px']['low_course_foot'],
+                                'line_rgb': line_rgb, 'hi': hi, 'sill_rows': added[-1], 'ledge_top': breaches['rows_px']['ledge_top'], 'lines': [*first, *np.cumsum([first[-1], *added]).tolist()[1:]], 'ppl_t': ppl_t, 'top_of': top_of, 'cast': lambda rgba: cast_both(rgba, bayed)[0],
+                                'wear': lambda rgba, tops: settled(grown(*weathered(rgba, tops, 'top'), la1['moss']), la1, la1_spread)[0]})
+    # Read back from the made upper run, as the lower run's is (joint_facts), on the rows under the merlons' blocks:
+    # no dark upright joint under a pier's outer side.
+    gate['joint'] = joint_facts(cast_top, gate['piers'][0]['at_px'][0], gate['piers'][1]['at_px'][1], breaches['rows_px']['low_course_foot'])
     k = run_px / cast_top.shape[1]
     top = scaled(cast_top, run_px, int(round(cast_top.shape[0] * k)))
     hw = top.shape[0]
@@ -1352,20 +1715,43 @@ def build():
     cast_g = worn(cast_g, top_of_b, LOWER['wear_salt'])
     g0, g1 = gate_b['piers'][0]['at_px'][0], gate_b['piers'][1]['at_px'][1]
     x_lb, x_rb = gate_b['x_l'], gate_b['x_r']
+    low_run = low.copy()
     low[:, g0:g1] = as_lower(cast_g)[:, g0:g1]
     pg = LOWER['gate']
-    sill_b = flags_rows[:, x_lb:x_rb].copy()
+    # The face under the piers ('face_as_run'): the run's own stones from the parapet's low course down, where
+    # the run stands there as the bay's piece does (the same px solid), up to the bay's jamb line at the iron.
+    as_run = 0
+    if pg['face_as_run']:
+        for c0, c1 in ((g0, x_lb - pg['jamb_px']), (x_rb + pg['jamb_px'], g1)):
+            for cx in range(c0, c1):
+                if ((low_run[deep:, cx, 3] >= SOLID) == (low[deep:, cx, 3] >= SOLID)).all():
+                    low[deep:, cx] = low_run[deep:, cx]; as_run += 1
+    # The sill is the walk's own flags as the walk wears them (as_top: no mossier than the walk beside it), not the
+    # take's mossy ones (the lead's mail of Dec 4, 2026, 9:13 AM MT).
+    sill_b = (walk_rows if pg['sill_as_walk'] else flags_rows)[:, x_lb:x_rb].copy()
     sill_b[..., :3] = np.clip(sill_b[..., :3].astype(np.float32) * pg['sill_light'] + 0.5, 0, 255).astype(np.uint8)
     step = np.clip(1.0 - np.arange(x_rb - x_lb) / float(pg['step_px']), 0.0, 1.0)      # the left cut end's shade: the light comes from the upper left
     sill_b[..., :3] = np.clip(sill_b[..., :3] * (1.0 - pg['step_depth'] * step)[None, :, None] + 0.5, 0, 255).astype(np.uint8)
     low[:, x_lb:x_rb] = 0
     low[:deep, x_lb:x_rb] = sill_b
     low[gate_b['sill_top'] - 1:, x_lb:x_rb] = cast_g[gate_b['sill_top'] - 1:, x_lb:x_rb]
-    for rows_, cols_ in ((slice(0, 2), slice(x_lb, x_rb)), (slice(deep - 2, deep), slice(x_lb, x_rb)), (slice(0, deep), slice(x_lb, x_lb + 2)), (slice(0, deep), slice(x_rb - 2, x_rb))):
+    # The wall's dark line under the bound and over the iron's head; none upright across the walk at the bay's
+    # ends (the same mail): the left end keeps the step's shade alone, and the bound's lit lip runs through.
+    for rows_, cols_ in ((slice(0, 2), slice(x_lb, x_rb)), (slice(deep - 2, deep), slice(x_lb, x_rb))) + (() if pg['sill_as_walk'] else ((slice(0, deep), slice(x_lb, x_lb + 2)), (slice(0, deep), slice(x_rb - 2, x_rb)))):
         low[rows_, cols_, :3] = line_b; low[rows_, cols_, 3] = 255
+    if pg['sill_as_walk']:
+        lip = low[2:2 + LOWER['lip_px'], x_lb:x_rb, :3].astype(np.float32)
+        low[2:2 + LOWER['lip_px'], x_lb:x_rb, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
     assert low.shape[0] == cast_g.shape[0], (low.shape, cast_g.shape)       # the sill course's rows are the same rows in both layouts
-    low, bars_b = gate_bars(low, {**gate_b, 'low_top': deep})
+    sill_is = sill_facts(low, x_lb, x_rb, g0, g1, (2 + LOWER['lip_px'], deep - l0), line_b)
+    joint_is = joint_facts(low, g0, g1, deep)
+    # The way through (WAY): the sill course goes; in its place the threshold on the ground, the walk's own flags, seen
+    # through the iron under the walk that passes over the gate; a side of each pier; the iron in the near face.
+    low, bars_b, way_b = way_through(low, np.roll(walk_rows, int(round(WAY['low_move'] * walk_rows.shape[1])), axis=1)[:, x_lb:x_rb], {**gate_b, 'low_top': deep}, line_b, deep, False)
+    bars_b['way'] = way_b
     bars_b['sill_rows_px'] = [0, int(deep)]
+    bars_b['sill'] = sill_is
+    bars_b['joint'] = {**joint_is, 'columns_as_the_run_px': as_run, 'of_px': int((x_lb - g0) + (g1 - x_rb) - 2 * pg['jamb_px'])}
     lw = scaled(low, run_px, int(round(low.shape[0] * k)))
     hl = lw.shape[0]
     solid_b = lw[..., 3] >= SOLID
@@ -1411,11 +1797,31 @@ def build():
         lower_frames = []
     facts['shade'] = dict(SHADE)
     facts['settled'] = settles
+    # The Bridge's rail and the river's tile (rail.py: one take of the rail, the rest by script).
+    import rail
+    rail_files, rail_frames, facts['rail'] = rail.build(sys.modules[__name__], ppl, cast_both, la1, la1_spread, read_back, shade_rgb)
+    assert not set(rail_files) & set(files), sorted(set(rail_files) & set(files))
+    files.update(rail_files)
+    facts['originals'][rail.TAKE_RAIL] = facts['rail']['sha256']
+    # The wall of a boss's ring (ring.py: three takes, each piece cut by script; the lead's word of Dec 5, 2026,
+    # 4:59 AM MT). The pieces of a ring say neither flat nor stands: no solid of the scene wears them.
+    import ring as ring_wall
+    ring_files, ring_frames, facts['ring'] = ring_wall.build(sys.modules[__name__], ppl)
+    assert not set(ring_files) & set(files), sorted(set(ring_files) & set(files))
+    files.update(ring_files)
+    facts['originals'].update(facts['ring']['sha256'])
+    # The Battlement Gargoyle's fallen block (block.py: two takes, the chunk whole and cracked and its three heaps;
+    # the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's pack").
+    import block as fallen
+    block_files, block_frames, facts['block'] = fallen.build(sys.modules[__name__], ppl)
+    assert not set(block_files) & set(files), sorted(set(block_files) & set(files))
+    files.update(block_files)
+    facts['originals'].update(facts['block']['sha256'])
 
     part = {
         'part': 'walls-la1',
         'pack': json.load(open(os.path.join(HERE, '..', 'floor-la1', 'part.json')))['pack'],
-        'working': 'WORKING pictures made by script, not approved: the third sheet\'s look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead\'s order of 6:15 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.',
+        'working': 'WORKING pictures made by script, not approved: the third sheet\'s look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead\'s order of 6:15 AM MT). Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
         'size': {'px': run_px, 'setting': RUN_SETTING},
         'alpha': 'asis',
         'anchor': 'centre',
@@ -1426,12 +1832,26 @@ def build():
             {'name': 'corner_ul', 'file': 'corner_ul.png', 'anchor': anchor, 'from': TAKE_CORNER},
             {'name': 'corner_ur', 'file': 'corner_ur.png', 'anchor': anchor_r, 'from': TAKE_CORNER},
             *lower_frames,
+            *rail_frames,
         ],
     }
+    part['frames'] = cut_at_face(files, part['frames'], facts) + ring_frames + block_frames     # a ring's piece and a block's have no face line: they are cut nowhere
+    # THE TOP OF WHAT STANDS, BY COLUMN, and the word flat or stands (the lead's ruling of Dec 4, 2026, 3:53 PM MT;
+    # the scene's question of 3:55 PM, "the map's edge walls of R116 (the wall over its foot): the same list on
+    # the wall's frames", FLOORS' pick yes): a wall's and a rail's piece STANDS, with its list read on the piece
+    # as it is written (made_whole; this part's alpha goes into the pack as it is); the part of a piece cut off
+    # on the ground's side of its face line (cut_at_face) LIES FLAT; the river's tile is ground and says nothing.
+    part['stand'] = STAND
+    # A fallen block STANDS (its tops for the mark under it; the scene thins it over no body: its ruling of Dec 5,
+    # 2026, 9:14 AM MT by its own stamp, a raised solid with no spine); a heap of it LIES FLAT.
+    for f in part['frames']:
+        if any(f['name'].endswith(suffix) for suffix in FOOT.values()) or f['name'].startswith(fallen.GAME + 'heap'): f.update(FLAT)
+        elif f['name'] != RIVER_FRAME and not f['name'].startswith(ring_wall.GAME): f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l
-    out = {name: png(img) for name, img in files.items()}
+    facts['whole'] = {'from': WHOLE['from'], 'how': 'px of a piece with an alpha of `from` to 254 before, and after', 'px': {name: [int(((img[..., 3] >= WHOLE['from']) & (img[..., 3] < 255)).sum()), int(((made_whole(img)[..., 3] >= WHOLE['from']) & (made_whole(img)[..., 3] < 255)).sum())] for name, img in sorted(files.items())}}
+    out = {name: png(made_whole(img)) for name, img in files.items()}
     out['part.json'] = (json.dumps(part, indent=2) + '\n').encode()
     facts['made'] = {name: hashlib.sha256(b).hexdigest() for name, b in sorted(out.items())}
     out['make.json'] = (json.dumps(facts, indent=2) + '\n').encode()

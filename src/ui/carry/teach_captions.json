@@ -14,6 +14,8 @@
   "teach_first_hand",
   "teach_ride",
   "teach_ride_controller",
+  "teach_ride_mouse_hold",
+  "teach_ride_mouse_point",
   "teach_second_hand"
  ],
  "files": {
@@ -331,6 +333,30 @@
    "sha256": "a234a97b578224c7f05899ccccc528d83a1e1791c4c3812319e97c038b783652",
    "bytes": 15037,
    "notApproved": true
+  },
+  "teach_ride_mouse_hold_computer.json": {
+   "sha256": "cea3af67facb7f7bb474320974c38121c4dcf03286de60fb1fbe216946915d8d",
+   "bytes": 15719
+  },
+  "teach_ride_mouse_hold_computer_t125.json": {
+   "sha256": "2cbbc28579c60e9bcf82940bad7e4e811e1116000727bd01f7e583965097e07f",
+   "bytes": 15720
+  },
+  "teach_ride_mouse_hold_computer_t150.json": {
+   "sha256": "487ebb5ccca74189ad8f2ba110f713a8790aa6f0371485b53d555c5f48e90a54",
+   "bytes": 15722
+  },
+  "teach_ride_mouse_point_computer.json": {
+   "sha256": "1c23bf5748d9ba3874301c5131cd0ef9b37cdce5fc51f6f6e5e33e9903d2e97f",
+   "bytes": 15741
+  },
+  "teach_ride_mouse_point_computer_t125.json": {
+   "sha256": "f9837ae2c04d11104cce36bc387cc56b5b4087fab9ca2d3afe7a65c7e5e23e29",
+   "bytes": 15742
+  },
+  "teach_ride_mouse_point_computer_t150.json": {
+   "sha256": "136ad8ba2b7ac90b4a6033b871589561f59a433cd4871a9e5d13afdfeadbb857",
+   "bytes": 15744
   },
   "teach_ride_sideways_phone.json": {
    "sha256": "3eb1d364c3e01c15f57a03805908c622e194ec57837c546694b3ffa5ea76e3ee",

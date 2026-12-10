@@ -1,0 +1,328 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Castellan Vane, his death at play, from the last steps of the fight to nothing of him, a test ride with the knight kept alive, wide window, 100 and 300 percent, main bb9f84f1 - 3000x2768.jpg",
+ "bytes": 2765278,
+ "sha256": "0b0c1611e6bbbd31a77b903dcef9684a782e10be2695507d37fa0368d9a54b5b",
+ "main": "main bb9f84f1",
+ "tree": "ec9009a165a1b2961475c6c9dca826097f51c2c0",
+ "testRide": true,
+ "keptAlive": true,
+ "level": "LA1.10",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 66125,
+ "end": {
+  "route": "clear",
+  "tick": 65011,
+  "bankedGold": 1956,
+  "runLevel": 39,
+  "kills": 6831
+ },
+ "dying": {
+  "step": 65873,
+  "tick": 64759,
+  "card": "Castellan Vane",
+  "body": "enemy_la1_castellan_vane"
+ },
+ "kill": {
+  "step": 66053,
+  "tick": 64939
+ },
+ "deathKeys": 6,
+ "deathKeyTicks": 30,
+ "fallTicks": 60,
+ "clip": {
+  "from": 65860,
+  "to": 66118,
+  "pictures": 44,
+  "every": 6
+ },
+ "told": {
+  "frame": 10,
+  "x": 1290,
+  "y": 585,
+  "how": "read by eye in the frame"
+ },
+ "shift": [
+  {
+   "frame": 0,
+   "x": 1286,
+   "y": 725,
+   "peak": 0.062
+  },
+  {
+   "frame": 1,
+   "x": 1293,
+   "y": 706,
+   "peak": 0.139
+  },
+  {
+   "frame": 2,
+   "x": 1288,
+   "y": 690,
+   "peak": 0.055
+  },
+  {
+   "frame": 3,
+   "x": 1288,
+   "y": 672,
+   "peak": 0.366
+  },
+  {
+   "frame": 4,
+   "x": 1289,
+   "y": 653,
+   "peak": 0.642
+  },
+  {
+   "frame": 5,
+   "x": 1290,
+   "y": 635,
+   "peak": 0.461
+  },
+  {
+   "frame": 6,
+   "x": 1291,
+   "y": 617,
+   "peak": 0.09
+  },
+  {
+   "frame": 7,
+   "x": 1290,
+   "y": 600,
+   "peak": 0.675
+  },
+  {
+   "frame": 8,
+   "x": 1290,
+   "y": 586,
+   "peak": 0.601
+  },
+  {
+   "frame": 9,
+   "x": 1290,
+   "y": 572,
+   "peak": 0.618
+  },
+  {
+   "frame": 10,
+   "x": 1290,
+   "y": 585,
+   "peak": null
+  },
+  {
+   "frame": 11,
+   "x": 1290,
+   "y": 600,
+   "peak": 0.607
+  },
+  {
+   "frame": 12,
+   "x": 1290,
+   "y": 618,
+   "peak": 0.115
+  },
+  {
+   "frame": 13,
+   "x": 1290,
+   "y": 637,
+   "peak": 0.8
+  },
+  {
+   "frame": 14,
+   "x": 1290,
+   "y": 657,
+   "peak": 0.679
+  },
+  {
+   "frame": 15,
+   "x": 1290,
+   "y": 676,
+   "peak": 0.68
+  },
+  {
+   "frame": 16,
+   "x": 1290,
+   "y": 694,
+   "peak": 0.492
+  },
+  {
+   "frame": 17,
+   "x": 1290,
+   "y": 712,
+   "peak": 0.106
+  },
+  {
+   "frame": 18,
+   "x": 1290,
+   "y": 726,
+   "peak": 0.695
+  },
+  {
+   "frame": 19,
+   "x": 1290,
+   "y": 740,
+   "peak": 0.78
+  },
+  {
+   "frame": 20,
+   "x": 1290,
+   "y": 751,
+   "peak": 0.858
+  },
+  {
+   "frame": 21,
+   "x": 1290,
+   "y": 759,
+   "peak": 0.688
+  },
+  {
+   "frame": 22,
+   "x": 1290,
+   "y": 763,
+   "peak": 0.163
+  },
+  {
+   "frame": 23,
+   "x": 1290,
+   "y": 763,
+   "peak": 0.644
+  },
+  {
+   "frame": 24,
+   "x": 1290,
+   "y": 760,
+   "peak": 0.504
+  },
+  {
+   "frame": 25,
+   "x": 1290,
+   "y": 753,
+   "peak": 0.659
+  },
+  {
+   "frame": 26,
+   "x": 1290,
+   "y": 746,
+   "peak": 0.6
+  },
+  {
+   "frame": 27,
+   "x": 1290,
+   "y": 732,
+   "peak": 0.132
+  },
+  {
+   "frame": 28,
+   "x": 1290,
+   "y": 718,
+   "peak": 0.851
+  },
+  {
+   "frame": 29,
+   "x": 1290,
+   "y": 700,
+   "peak": 0.858
+  },
+  {
+   "frame": 30,
+   "x": 1290,
+   "y": 682,
+   "peak": 0.743
+  },
+  {
+   "frame": 31,
+   "x": 1290,
+   "y": 662,
+   "peak": 0.76
+  },
+  {
+   "frame": 32,
+   "x": 1290,
+   "y": 642,
+   "peak": 0.822
+  },
+  {
+   "frame": 33,
+   "x": 1289,
+   "y": 637,
+   "peak": 0.343
+  },
+  {
+   "frame": 34,
+   "x": 1286,
+   "y": 634,
+   "peak": 0.317
+  },
+  {
+   "frame": 35,
+   "x": 1281,
+   "y": 629,
+   "peak": 0.302
+  },
+  {
+   "frame": 36,
+   "x": 1274,
+   "y": 623,
+   "peak": 0.284
+  },
+  {
+   "frame": 37,
+   "x": 1265,
+   "y": 616,
+   "peak": 0.126
+  },
+  {
+   "frame": 38,
+   "x": 1255,
+   "y": 608,
+   "peak": 0.098
+  },
+  {
+   "frame": 39,
+   "x": 1244,
+   "y": 599,
+   "peak": 0.098
+  },
+  {
+   "frame": 40,
+   "x": 1232,
+   "y": 590,
+   "peak": 0.066
+  },
+  {
+   "frame": 41,
+   "x": 1219,
+   "y": 579,
+   "peak": 0.088
+  },
+  {
+   "frame": 42,
+   "x": 1206,
+   "y": 568,
+   "peak": 0.097
+  },
+  {
+   "frame": 43,
+   "x": 1194,
+   "y": 558,
+   "peak": 0.097
+  }
+ ],
+ "framesAt300": [
+  2,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  33,
+  35,
+  37,
+  39,
+  41
+ ],
+ "framesMadeOn": "da34ddb510ab70497f57fb1f62c77ceb4f33b6e3",
+ "factsSha256": "b92c69635050ef3422039e247ae35dfee370fe1823196cbf78c17e969d016a1d",
+ "viewSha256": "29fa9b1564aed7e215189b7c9fb799eed567efc77afc71e056b4a4a9aa250d42"
+}

@@ -1,0 +1,269 @@
+{
+ "note": "MADE BY assets-src/rider/flash-out-proof.py. The stills of my own rides (proof.mjs --states 90 --after 100 --limit 8000) on the tree before the 25 white shapes of the whole keys left the pack and on the tree with them out, compared pixel for pixel on the PNGs; and the common pack of both trees, read from pack.json.",
+ "before": "ff3d1c2e",
+ "stills": [
+  {
+   "still": "ipad-down.png",
+   "size": [
+    2048,
+    1536
+   ],
+   "differPx": 0,
+   "sha256Before": "d5fd6f8001776f45ab3f03fbb64d5783da8d404e76ba633435236c2c9c45b9f3",
+   "sha256Now": "d5fd6f8001776f45ab3f03fbb64d5783da8d404e76ba633435236c2c9c45b9f3"
+  },
+  {
+   "still": "ipad-gallop.png",
+   "size": [
+    2048,
+    1536
+   ],
+   "differPx": 0,
+   "sha256Before": "2d256cf3b5a3a7c970fbd1fdebdf2bdb7cf5e53c9ab1db9159c69b0c17fae730",
+   "sha256Now": "2d256cf3b5a3a7c970fbd1fdebdf2bdb7cf5e53c9ab1db9159c69b0c17fae730"
+  },
+  {
+   "still": "ipad-halt.png",
+   "size": [
+    2048,
+    1536
+   ],
+   "differPx": 0,
+   "sha256Before": "a2000c714e152c2c8fe65ef4362368aebb07ca0e5308e3f642baf19c4dc1af9c",
+   "sha256Now": "a2000c714e152c2c8fe65ef4362368aebb07ca0e5308e3f642baf19c4dc1af9c"
+  },
+  {
+   "still": "ipad-hit.png",
+   "size": [
+    2048,
+    1536
+   ],
+   "differPx": 0,
+   "sha256Before": "f92b056c514ec2fa5d17da845d204a5aba3449060f4baeef7c0d814230180ebe",
+   "sha256Now": "f92b056c514ec2fa5d17da845d204a5aba3449060f4baeef7c0d814230180ebe"
+  },
+  {
+   "still": "ipad-turn.png",
+   "size": [
+    2048,
+    1536
+   ],
+   "differPx": 0,
+   "sha256Before": "758b8333053a3419d182331e023ae860ab9cbc64a4bffd371217c29d2f3a3f70",
+   "sha256Now": "758b8333053a3419d182331e023ae860ab9cbc64a4bffd371217c29d2f3a3f70"
+  },
+  {
+   "still": "phoneSideways-down.png",
+   "size": [
+    2556,
+    1179
+   ],
+   "differPx": 0,
+   "sha256Before": "a4dd5f772c243694e1dd4a9e8a658861b393395a7e13db593fe0a61733e38c2c",
+   "sha256Now": "a4dd5f772c243694e1dd4a9e8a658861b393395a7e13db593fe0a61733e38c2c"
+  },
+  {
+   "still": "phoneSideways-gallop.png",
+   "size": [
+    2556,
+    1179
+   ],
+   "differPx": 0,
+   "sha256Before": "59d7059ca9b5fe9cf94b504e568744a2e50c3e7d55740bb0f72a4e5fb0ba5992",
+   "sha256Now": "59d7059ca9b5fe9cf94b504e568744a2e50c3e7d55740bb0f72a4e5fb0ba5992"
+  },
+  {
+   "still": "phoneSideways-halt.png",
+   "size": [
+    2556,
+    1179
+   ],
+   "differPx": 0,
+   "sha256Before": "fce6003f8c6d95001a3a567a6f4fd524472ba6ccfbde4cd6ef5749ea6a2b5859",
+   "sha256Now": "fce6003f8c6d95001a3a567a6f4fd524472ba6ccfbde4cd6ef5749ea6a2b5859"
+  },
+  {
+   "still": "phoneSideways-hit.png",
+   "size": [
+    2556,
+    1179
+   ],
+   "differPx": 0,
+   "sha256Before": "756f62a22648069f34467ad3459fb0c7ad5758a54486fc7367ff68ed209af615",
+   "sha256Now": "756f62a22648069f34467ad3459fb0c7ad5758a54486fc7367ff68ed209af615"
+  },
+  {
+   "still": "phoneSideways-turn.png",
+   "size": [
+    2556,
+    1179
+   ],
+   "differPx": 0,
+   "sha256Before": "a1ae3eb47eab9b915b883b9006682747e21d30698c88b75216ff1154568bc023",
+   "sha256Now": "a1ae3eb47eab9b915b883b9006682747e21d30698c88b75216ff1154568bc023"
+  },
+  {
+   "still": "phoneUpright-down.png",
+   "size": [
+    1179,
+    2556
+   ],
+   "differPx": 0,
+   "sha256Before": "d6adf4fd0a5a65181445d1eb95385027572aad246421812c4d4e1ce2988fce35",
+   "sha256Now": "d6adf4fd0a5a65181445d1eb95385027572aad246421812c4d4e1ce2988fce35"
+  },
+  {
+   "still": "phoneUpright-gallop.png",
+   "size": [
+    1179,
+    2556
+   ],
+   "differPx": 0,
+   "sha256Before": "d94f1acb2656754fb2916be2bac89f34639d400f18de5cf29169f35e9f96b0e6",
+   "sha256Now": "d94f1acb2656754fb2916be2bac89f34639d400f18de5cf29169f35e9f96b0e6"
+  },
+  {
+   "still": "phoneUpright-halt.png",
+   "size": [
+    1179,
+    2556
+   ],
+   "differPx": 0,
+   "sha256Before": "51e727a9d8300f73e9cdb824f578bf6ca17bae894d02d651688c8c1414969972",
+   "sha256Now": "51e727a9d8300f73e9cdb824f578bf6ca17bae894d02d651688c8c1414969972"
+  },
+  {
+   "still": "phoneUpright-hit.png",
+   "size": [
+    1179,
+    2556
+   ],
+   "differPx": 0,
+   "sha256Before": "6c73f6e1d61aef08161d784aa1204ea6296ea5f4b9d72c95fb49f0cf0528a41f",
+   "sha256Now": "6c73f6e1d61aef08161d784aa1204ea6296ea5f4b9d72c95fb49f0cf0528a41f"
+  },
+  {
+   "still": "phoneUpright-turn.png",
+   "size": [
+    1179,
+    2556
+   ],
+   "differPx": 0,
+   "sha256Before": "d86d7e21ae7babf89b066cbc96ab4ba359e1b62d9b1b3c230e055d9847448851",
+   "sha256Now": "d86d7e21ae7babf89b066cbc96ab4ba359e1b62d9b1b3c230e055d9847448851"
+  },
+  {
+   "still": "wide-down.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "differPx": 0,
+   "sha256Before": "3f61b6588e7b441c8017383c3f9a2ca3f13f926ca6598b5ade72e5a324fa11d5",
+   "sha256Now": "3f61b6588e7b441c8017383c3f9a2ca3f13f926ca6598b5ade72e5a324fa11d5"
+  },
+  {
+   "still": "wide-gallop.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "differPx": 0,
+   "sha256Before": "9b2f1d5356062c821bfc7e65b7619d7d9798b9c725f358cf5b3ac76dfc1e2969",
+   "sha256Now": "9b2f1d5356062c821bfc7e65b7619d7d9798b9c725f358cf5b3ac76dfc1e2969"
+  },
+  {
+   "still": "wide-halt.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "differPx": 0,
+   "sha256Before": "682e5e4a8b38fff8b62dbb467c1e7f4be9c38f1c692f82056e5e0fbc954cfd06",
+   "sha256Now": "682e5e4a8b38fff8b62dbb467c1e7f4be9c38f1c692f82056e5e0fbc954cfd06"
+  },
+  {
+   "still": "wide-hit.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "differPx": 0,
+   "sha256Before": "9ca350ad4e635657b99061aef4d29ecf39611e180500f45e78fa15e8c5f777bd",
+   "sha256Now": "9ca350ad4e635657b99061aef4d29ecf39611e180500f45e78fa15e8c5f777bd"
+  },
+  {
+   "still": "wide-turn.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "differPx": 0,
+   "sha256Before": "b80fa64fb819a5100afdde38febe9c6017ce7f392fcfda6de33ad7e6c85b2857",
+   "sha256Now": "b80fa64fb819a5100afdde38febe9c6017ce7f392fcfda6de33ad7e6c85b2857"
+  }
+ ],
+ "equal": 20,
+ "packBefore": {
+  "frames": 255,
+  "flashOfTheTwoParts": 55,
+  "sheets": [
+   {
+    "file": "common-0.webp",
+    "width": 4096,
+    "height": 1260,
+    "bytes": 3724334,
+    "loadedBytes": 20643840
+   }
+  ],
+  "flashNotTheFrosts": 25
+ },
+ "packNow": {
+  "frames": 230,
+  "flashOfTheTwoParts": 30,
+  "sheets": [
+   {
+    "file": "common-0.webp",
+    "width": 2048,
+    "height": 2000,
+    "bytes": 3671474,
+    "loadedBytes": 16384000
+   }
+  ],
+  "flashNotTheFrosts": 0
+ },
+ "steps": {
+  "wide": {
+   "replay": "replays/la1-1-none-seed-0.json",
+   "halt": 90,
+   "turn": 156,
+   "hit": 4686,
+   "gallop": 4726,
+   "down": 8192
+  },
+  "ipad": {
+   "replay": "replays/la1-1-none-seed-0.json",
+   "halt": 90,
+   "turn": 156,
+   "hit": 266,
+   "gallop": 306,
+   "down": 6658
+  },
+  "phoneUpright": {
+   "replay": "replays/la1-1-none-seed-0.json",
+   "halt": 90,
+   "turn": 156,
+   "hit": 561,
+   "gallop": 601,
+   "down": 6589
+  },
+  "phoneSideways": {
+   "replay": "replays/la1-1-none-seed-0.json",
+   "halt": 90,
+   "turn": 156,
+   "hit": 522,
+   "gallop": 562,
+   "down": 8485
+  }
+ }
+}

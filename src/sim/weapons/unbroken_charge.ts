@@ -6,7 +6,7 @@
 import { proseNumber } from '../../data/index';
 import type { AnyShape, Json } from '../contract/index';
 import {
-  animScale, beat, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
+  animScale, beat, byNearThenOld, cycle, dist, wayForward, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -28,6 +28,8 @@ function rideClock(f: Fire, couchFrom: number): number {
 
 function tick(f: Fire): void {
   const r = f.state.rider;
+  // The facing (frame.ts, wayForward): the lanes lie on the direction last ridden, not on one of two sides.
+  const way = wayForward(f.state);
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');
@@ -47,6 +49,26 @@ function tick(f: Fire): void {
       f.own['couchHeading'] = couch.heading;
     }
   }
+  // For the scene (the lead's mails of Dec 5, 2026, 5:46 AM, 6:08 AM and 6:50 AM MT, O1493; contract 3, W1,
+  // WeaponShape.phase, "'armed' while it waits"): while the Charge is couched, the lane the couched thrust will
+  // be, as it lies from the knight on this tick, a shape of its own from the tick the couch filled (the tick
+  // of the beat `couched`) to the tick the couch ends. No rule reads the shapes' list: no hit moves by it.
+  // PICK (WPN l.1099, "couched after f_unbroken_couch_s straight"; l.193): "couched" is the clock the beat
+  // `couched` tells, which a couched thrust starts again, not the shield's ride clock (rideClock): the shape
+  // is not said on the tick the couched thrust starts (its tell stands from that tick). To undo: read `ready`.
+  // PICK (src/sim/contract/types.ts, WeaponShape, "`until`: the last tick it is live"; the plan has no line):
+  // the couch's end is not known ahead, so `until` is the tick it is said on, as a shot in flight says it.
+  const couchedFrom = ownNumber(f.own, 'couchFrom', -1);
+  const couchTicks = f.ctx.ticks(row(f, 'couch_s'));
+  if (couchedFrom >= 0 && f.now - couchedFrom >= couchTicks) {
+    const since = couchedFrom + couchTicks;
+    const reach = sized(f, row(f, 'couch_length_L'));
+    show(
+      f, `couched@${since}`,
+      { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + way.x * reach, y1: r.pos.y + way.y * reach, r: sized(f, num('w_lance_lane_width_L')) / 2 },
+      { from: since, until: f.now, phase: 'armed' },
+    );
+  }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
   // PICK (WPN l.1099, "keeps from the Lance"): what the fusion's row does not set is the Lance's: its three
@@ -56,7 +78,7 @@ function tick(f: Fire): void {
   const scale = animScale(periodS(f, cooldown), times.end);
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
-  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * length, y1: r.pos.y, r: half };
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + way.x * length, y1: r.pos.y + way.y * length, r: half };
   const hitFrom = startAt + f.ctx.ticks(times.from * scale);
   if (f.now < hitFrom) {
     // The manager's BUILD-37, 9 (a), of Dec 3, 2026: "the fusion shows its wind-up as its parents do"
@@ -74,8 +96,8 @@ function tick(f: Fire): void {
     const taken = ownList<number>(f.own, 'hitIds');
     // For the scene (contract 3, W1): the lane while the thrust hits, from the knight to its end, as the Lance's.
     show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
-    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
-    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
+    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half)).sort(byNearThenOld(r.pos));
+    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + way.x * length, r.pos.y + way.y * length, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
     for (const e of inLane) {
       if (taken.length >= most) break;
@@ -137,4 +159,7 @@ function block(f: Fire): boolean {
   return true;
 }
 
-export const unbrokenCharge: WeaponDef = { id: 'unbroken_charge', key: 'unbroken', prefix: 'f', tick, block };
+export const unbrokenCharge: WeaponDef = {
+  id: 'unbroken_charge', key: 'unbroken', prefix: 'f', tick, block,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'mountSpeed'],
+};

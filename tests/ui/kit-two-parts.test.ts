@@ -1,0 +1,238 @@
+// THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load, after the sheets
+// builder's measure of 12:44 AM MT: 381 files and 39.8 megabytes before the Title, the kit's 220 pictures
+// 26,413,464 B of them, the Title's own about 15 files: "(1) the kit in two parts, yours"; "the app icon out of
+// the first part").
+// WHAT IS HELD HERE, on a made-up register with a loader that keeps count (src/ui/paint.ts `kitOf`, its fifth
+// word `behind`; src/ui/kit-register.ts `kinOf`):
+// - a kit made `behind` asks its loader for NO picture when it is made;
+// - `take` loads the pictures named, those alone, and settles when they have come or failed;
+// - `rest` loads every other picture of the window, the rows of a ride first, never more than `REST_AT_ONCE`
+//   on their way at once, and a picture taken meanwhile is asked for at once; `ready` settles when the rest has
+//   come, and `whole` says so;
+// - the menus told before the rest are answered when the rest has come, in the order told;
+// - `lacks` names what the kit neither holds nor has failed to load; `tally` counts the window's pictures;
+// - `asksOf` names the pictures a painting of a composed screen asks the kit for, by the painter itself;
+// - `kinOf` names, with a picture, the others its row reads and those of the row's states;
+// - a kit not made `behind` is as before: every picture is asked for when it is made.
+// The register and the pictures are made up; no number of the game and no word of it is typed here.
+import './fit/limit-files';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Item } from '../../src/ui/compose';
+import { addressOf, addressesOf, heldIn, kinOf, readRegister, type Hold, type Piece } from '../../src/ui/kit-register';
+import type { Kit, KitIo } from '../../src/ui/paint';
+import type { Rect } from '../../src/ui/window-rule';
+
+const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
+const fileOf = (name: string): string => `kit/${name}.webp`;
+const at = (name: string): string => addressOf(fileOf(name));
+const row = (name: string, more: Record<string, unknown> = {}): Record<string, unknown> => ({ file: fileOf(name), size: [8, 8], kind: 'piece', ...more });
+/** How many rows of each time the made-up register holds beside the named ones: enough that the rest is more than one gang. */
+const MANY = 12;
+const names = (word: string): string[] => Array.from({ length: MANY }, (_, i) => `${word}_${i}`);
+const ON = 'on';
+const RAW = {
+  version: 1,
+  fonts: {},
+  parts: {
+    // The first screen's own: a plate with a state of its own picture, and a track with its well's shape.
+    plate: row('plate', { hold: MENUS, states: { [ON]: 'plate_on' } }),
+    plate_on: row('plate_on', { hold: MENUS }),
+    track: row('track', { hold: MENUS, well: [1, 1, 1, 1], well_mask: fileOf('track.well') }),
+    ...Object.fromEntries(names(MENUS).map((name) => [name, row(name, { hold: MENUS })])),
+    ...Object.fromEntries(names(OVER).map((name) => [name, row(name, { hold: OVER })])),
+    ...Object.fromEntries(names(RUN).map((name) => [name, row(name, { hold: RUN })])),
+  },
+};
+const { register: MADE_UP, faults: FAULTS } = readRegister(RAW);
+const ALL = addressesOf(MADE_UP);
+const FIRST = [at('plate'), at('track')];
+const BOX: Rect = { x: 0, y: 0, width: 80, height: 40 };
+const item = (piece: Piece): Item => ({ kind: 'rect', rect: BOX, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece });
+type TwoParts = Kit & Required<Pick<Kit, 'take' | 'rest' | 'whole' | 'lacks' | 'tally'>>;
+
+describe('the kit in two parts', () => {
+  let pixi: typeof import('pixi.js');
+  let paint: typeof import('../../src/ui/paint');
+
+  beforeAll(async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    pixi = await import('pixi.js');
+    paint = await import('../../src/ui/paint');
+  });
+
+  const made = (): InstanceType<typeof pixi.Texture> => new pixi.Texture({ source: new pixi.TextureSource({ width: 8, height: 8 }) });
+  /** A loader whose pictures come when the test lets them: `asked` in the order asked, `let(address)` answers one, `all()` every one asked so far. */
+  const gate = (fails: readonly string[] = []) => {
+    const asked: string[] = [];
+    const open = new Map<string, () => void>();
+    const io: KitIo = {
+      load: (address) => { asked.push(address); return new Promise((come, fail) => { open.set(address, () => { open.delete(address); if (fails.includes(address)) fail(new Error(address)); else come(made()); }); }); },
+      unload: () => Promise.resolve(),
+    };
+    const turn = (): Promise<void> => new Promise((next) => setTimeout(next, 0));
+    return {
+      io, asked,
+      waiting: (): string[] => [...open.keys()],
+      let: async (address: string): Promise<void> => { open.get(address)?.(); await turn(); },
+      /** Lets everything through until nothing more is asked. */
+      all: async (): Promise<void> => { while (open.size > 0) { for (const go of [...open.values()]) go(); await turn(); } },
+      turn,
+    };
+  };
+  const behind = (io: KitIo): TwoParts => paint.kitOf(MADE_UP, io, paint.CARD_FREED_AT_RIDE, null, true) as TwoParts;
+  const settled = (promise: Promise<unknown>): (() => boolean) => { let done = false; void promise.then(() => { done = true; }, () => { done = true; }); return () => done; };
+
+  it('the made-up register reads without a fault, and holds more of each time than one gang of the rest', () => {
+    expect(FAULTS).toEqual([]);
+    expect(MANY).toBeGreaterThan(paint.REST_AT_ONCE);
+    expect(heldIn(MADE_UP, RUN).length).toBe(MANY);
+  });
+
+  it('a kit made behind asks its loader for no picture when it is made', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    await net.turn();
+    expect(net.asked).toEqual([]);
+    expect(kit.whole()).toBe(false);
+    expect(kit.tally()).toEqual({ asked: ALL.length, come: 0 });
+    expect(kit.lacks(FIRST)).toEqual(FIRST);
+  });
+
+  it('take loads the pictures named, those alone, and settles when they have come', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    const done = settled(kit.take(FIRST));
+    await net.turn();
+    expect([...net.asked].sort()).toEqual([...FIRST].sort());
+    expect(done()).toBe(false);
+    await net.let(FIRST[0]!);
+    expect(done()).toBe(false);
+    expect(kit.lacks(FIRST)).toEqual([FIRST[1]]);
+    await net.let(FIRST[1]!);
+    expect(done()).toBe(true);
+    expect(kit.lacks(FIRST)).toEqual([]);
+    expect(FIRST.every((address) => kit.texture(address) !== undefined)).toBe(true);
+    expect(net.asked.length).toBe(FIRST.length);
+    expect(kit.tally()).toEqual({ asked: ALL.length, come: FIRST.length });
+    expect(kit.whole()).toBe(false);
+  });
+
+  it('a picture taken twice, and one held, is asked of the loader once; one that is no picture of the register is not asked', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    void kit.take(FIRST);
+    void kit.take([FIRST[0]!, 'elsewhere/none.webp']);
+    await net.all();
+    await kit.take(FIRST);
+    expect([...net.asked].sort()).toEqual([...FIRST].sort());
+  });
+
+  it('a picture that fails settles the taking, is named in the faults and is not lacked: it is its stand-in', async () => {
+    const net = gate([FIRST[0]!]);
+    const kit = behind(net.io);
+    const done = settled(kit.take(FIRST));
+    await net.all();
+    expect(done()).toBe(true);
+    expect(kit.faults()).toEqual([FIRST[0]]);
+    expect(kit.texture(FIRST[0]!)).toBeUndefined();
+    expect(kit.lacks(FIRST)).toEqual([]);
+    expect(kit.tally().come).toBe(FIRST.length);
+  });
+
+  it('the rest loads every other picture, the rows of a ride first, never more than a gang at once', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    void kit.take(FIRST);
+    await net.all();
+    const whole = settled(kit.rest());
+    const ready = settled(kit.ready);
+    let most = 0;
+    for (let n = 0; net.waiting().length > 0 && n <= ALL.length; n++) {
+      most = Math.max(most, net.waiting().length);
+      expect(whole()).toBe(false);
+      await net.let(net.waiting()[0]!);
+    }
+    expect(most).toBe(paint.REST_AT_ONCE);
+    expect(whole()).toBe(true);
+    expect(ready()).toBe(true);
+    expect(kit.whole()).toBe(true);
+    expect([...net.asked].sort()).toEqual(ALL);
+    const rest = net.asked.slice(FIRST.length);
+    const rides = heldIn(MADE_UP, RUN);
+    expect(rest.slice(0, rides.length).sort()).toEqual(rides);
+    expect(kit.tally()).toEqual({ asked: ALL.length, come: ALL.length });
+    expect(kit.lacks(ALL)).toEqual([]);
+  });
+
+  it('a picture taken while the rest comes is asked for at once, over the gang', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    void kit.rest();
+    await net.turn();
+    expect(net.waiting().length).toBe(paint.REST_AT_ONCE);
+    const late = ALL.filter((address) => !net.asked.includes(address)).at(-1)!;
+    const done = settled(kit.take([late]));
+    await net.turn();
+    expect(net.waiting()).toContain(late);
+    await net.let(late);
+    expect(done()).toBe(true);
+    await net.all();
+    expect(kit.whole()).toBe(true);
+    expect(net.asked.filter((address) => address === late).length).toBe(1);
+  });
+
+  it('the rest told twice is one coming', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    expect(kit.rest()).toBe(kit.rest());
+    await net.all();
+    expect(net.asked.length).toBe(ALL.length);
+  });
+
+  it('the menus told before the rest are answered when the rest has come, and not before', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    const told = settled(kit.hold!(MENUS));
+    void kit.take(FIRST);
+    await net.all();
+    expect(told()).toBe(false);
+    void kit.rest();
+    await net.all();
+    await net.turn();
+    expect(told()).toBe(true);
+    expect(net.asked.length).toBe(ALL.length);
+  });
+
+  it('a kit not made behind asks for every picture when it is made, as before, and is whole when it is ready', async () => {
+    const net = gate();
+    const kit = paint.kitOf(MADE_UP, net.io) as TwoParts;
+    await net.turn();
+    expect([...net.asked].sort()).toEqual(ALL);
+    expect(kit.whole()).toBe(false);
+    await net.all();
+    await kit.ready;
+    expect(kit.whole()).toBe(true);
+    expect(kit.rest()).toBe(kit.ready);
+    expect(kit.tally()).toEqual({ asked: ALL.length, come: ALL.length });
+  });
+
+  it('asksOf names the pictures a painting of a screen asks the kit for, by the painter itself, and lays nothing on a stage', async () => {
+    const net = gate();
+    const kit = behind(net.io);
+    const screen = { items: [item({ part: 'plate', pt: 1 })], controls: [], scrolls: [] };
+    expect(paint.asksOf(kit, screen)).toEqual([at('plate')]);
+    expect(paint.asksOf(kit, { ...screen, items: [item({ part: 'plate', state: ON, pt: 1 })] })).toEqual([at('plate_on')]);
+    expect(paint.asksOf(kit, { ...screen, items: [] })).toEqual([]);
+    // Asking is no loading: the loader has heard nothing.
+    await net.turn();
+    expect(net.asked).toEqual([]);
+  });
+
+  it('kinOf names with a picture the others its row reads and those of the row\'s states', () => {
+    expect(kinOf(MADE_UP, [at('plate')])).toEqual([at('plate'), at('plate_on')].sort());
+    expect(kinOf(MADE_UP, [at('track')])).toEqual([at('track'), at('track.well')].sort());
+    expect(kinOf(MADE_UP, [at(`${RUN}_0`)])).toEqual([at(`${RUN}_0`)]);
+    expect(kinOf(MADE_UP, [])).toEqual([]);
+  });
+});

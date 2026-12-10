@@ -113,6 +113,22 @@ function place(win: WindowSpec, family: Family, scale: number, margin: Insets): 
   return { family, scale, pxPerUnit, widthPx: win.width, heightPx: win.height, safe, block, insetsPx };
 }
 
+/**
+ * A window laid as a family that is given, not chosen: the family's design box at the scale that holds it whole
+ * in the window (the computer's by its reference window, a touch family's by `touchScale`, the rule's own
+ * arithmetic for each). For a ride that keeps the family it has in a window turned, while the other family's
+ * layouts have not come (src/app/core.ts, O1392: "if they do not come the ride keeps the family it has").
+ */
+export function layoutWindowAs(win: WindowSpec, family: Family): WindowLayout {
+  const widthPt = win.width / win.deviceScale;
+  const heightPt = win.height / win.deviceScale;
+  if (family === 'computer') {
+    const ref = referenceSize('computer');
+    return place(win, 'computer', Math.min(widthPt / ref.width, heightPt / ref.height), { top: 0, right: 0, bottom: 0, left: 0 });
+  }
+  return place(win, family, touchScale(family, widthPt, heightPt, win.insets), ownMargin(family));
+}
+
 /** LR515 (c) and (d): the family a window gets, its scale, its safe box and its block. */
 export function layoutWindow(win: WindowSpec): WindowLayout {
   const widthPt = win.width / win.deviceScale;

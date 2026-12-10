@@ -52,6 +52,56 @@ function places(f: Fire): Vec[] {
   return out;
 }
 
+/**
+ * A MAP'S WALL AND A SNARE (the lead's ruling of Dec 6, 2026, 9:58 AM MT, the plan silent: "a snare's jaw
+ * past a wall laid at the face"; game-plan/BALANCE-weapons.md l.134 gives the places round the knight and no
+ * word of a wall): the place a snare is laid at, for the place the plan gives it. A place whose trigger
+ * circle would pass a wall's inner face (state.field.bounds, Contract 3 S3; a gate lies on its wall's face
+ * and is the wall here; an Open Field has no bounds) is laid at the face, the circle's rim on it, along each
+ * axis by itself; every other place is the plan's own. Found by the list of Dec 6 (work/reports/
+ * weapons_helper.md): with the knight at a wall the Maw's two jaws on the wall's side lay wholly past it,
+ * where no foe can come.
+ * PICK (the ruling names the face and not what of the snare lies at it): the trigger circle's rim
+ * (w_snares_trigger_radius_L, which no Area scales), as every body of the field stands its own radius off a
+ * face, so the whole waiting snare lies on the floor and a foe springs it from any side. To undo: hold the
+ * middle at the face (a radius of none).
+ * PICK (two places of one drop that pass the same face along one line, a rank's line straight behind a knight
+ * whose back is to the wall, come to one place at the face): they are laid there together. To undo: lay only
+ * the first of them.
+ *
+ * A LOCKED RING'S WALL AND A SNARE (the lead's ruling of Dec 6, 2026, 4:55 PM MT, the plan silent as above:
+ * "a jaw whose trigger circle would pass a LOCKED ring's wall is laid at the wall's inner face, the rim on
+ * it, toward the ring's middle; an unlocked or absent ring changes nothing"). Found by a probe of that day
+ * (work/reports/weapons_helper.md): with the knight at the ring's wall the Maw's jaws on the wall's side lay
+ * wholly past it, where no foe of the ground comes, and none sprang.
+ * PICK (the ruling, where l.134 gives the places): the same line as a map's wall, the trigger circle's rim
+ * on the wall, the place moved along its own line to the ring's middle. The wall is the one a push reads
+ * (frame.ts, ringLeaves): a ring that is locked, of a fight that is not dead; a gate of the ring lies on the
+ * wall and is the wall here. A map's wall is held first, then the ring's. To undo: take `inRing` out of `laid`.
+ */
+function laid(f: Fire, p: Vec): Vec {
+  const r = num('w_snares_trigger_radius_L');
+  const b = f.state.field.bounds;
+  if (!b) return inRing(f, p, r);
+  const held = (v: number, lo: number | null, hi: number | null): number => {
+    if (hi !== null && v > hi - r) return hi - r;
+    if (lo !== null && v < lo + r) return lo + r;
+    return v;
+  };
+  return inRing(f, { x: held(p.x, b.x0, b.x1), y: held(p.y, b.y0, b.y1) }, r);
+}
+
+/** The place `p` held `r` inside the wall of a locked ring, on its own line to the ring's middle (`laid`). */
+function inRing(f: Fire, p: Vec, r: number): Vec {
+  const fight = f.state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return p;
+  const ring = fight.ring;
+  const most = Math.max(0, ring.r - r);
+  const d = dist(p, ring);
+  if (d <= most) return p;
+  return { x: ring.x + ((p.x - ring.x) / d) * most, y: ring.y + ((p.y - ring.y) / d) * most };
+}
+
 /** One drop: the row's count of snares at their places, the oldest waiting ones gone past the cap. */
 export function drop(f: Fire, snares: Snare[]): void {
   const armAt = f.now + f.ctx.ticks(planWord('w_snares_armed_after_s'));
@@ -59,7 +109,7 @@ export function drop(f: Fire, snares: Snare[]): void {
   // PICK (BALANCE-weapons.md l.619 names the setting the armed life and no start): the life runs from the
   // tick the snare arms.
   const until = armAt + f.ctx.ticks(num('w_snares_armed_s') * f.d.durationMult);
-  for (const p of places(f)) {
+  for (const p of places(f).map((place) => laid(f, place))) {
     // "the oldest unsprung snare vanishes when a new one would pass this" (l.620).
     const waiting = snares.filter((s) => s.sprungAt < 0);
     if (waiting.length >= num('w_snares_max_alive')) {
@@ -185,4 +235,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
   return kept;
 }
 
-export const ironSnares: WeaponDef = { id: 'iron_snares', key: 'snares', prefix: 'w', tick };
+export const ironSnares: WeaponDef = {
+  id: 'iron_snares', key: 'snares', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'durationMult'],
+};

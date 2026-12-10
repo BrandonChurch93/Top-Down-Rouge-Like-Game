@@ -1,0 +1,573 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_paving.py",
+ "tree": "34e858b54002bdc30f0a152245a8497bb1342f55",
+ "the_stills_tree": "306b7a9ccaa21583d5b87ef2bd2438140f04e9ef",
+ "main": "main fe55e8f6",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_stills_made_by": {
+  "whole": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright,wide --toward 0,1 --share 0.5 --seconds 20 --view one --paving --offer out/work/floors/offer-pieces --packed",
+  "start": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright,wide --toward 0,1 --share 0.5 --seconds 20 --view data --paving --offer out/work/floors/offer-pieces --packed"
+ },
+ "the_cut": {
+  "made_by": "assets-src/floor-la1/offer_pieces.py",
+  "pick": {
+   "pieces": {
+    "paving_a": 4,
+    "paving_b": 4,
+    "paving_c": 4,
+    "paving_d": 3,
+    "paving_e": 3,
+    "paving_f": 3
+   },
+   "lum": 120,
+   "warm": 12,
+   "slab": 40,
+   "grow": 1
+  },
+  "groups": {
+   "paving_a": {
+    "file_px": [
+     215,
+     109
+    ],
+    "packed_px": [
+     206,
+     104
+    ],
+    "slabs": 25,
+    "pieces": 4,
+    "pieces_px": 26464,
+    "sha256": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d"
+   },
+   "paving_b": {
+    "file_px": [
+     219,
+     102
+    ],
+    "packed_px": [
+     211,
+     97
+    ],
+    "slabs": 20,
+    "pieces": 4,
+    "pieces_px": 16734,
+    "sha256": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa"
+   },
+   "paving_c": {
+    "file_px": [
+     242,
+     114
+    ],
+    "packed_px": [
+     234,
+     109
+    ],
+    "slabs": 20,
+    "pieces": 4,
+    "pieces_px": 17775,
+    "sha256": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987"
+   },
+   "paving_d": {
+    "file_px": [
+     177,
+     96
+    ],
+    "packed_px": [
+     169,
+     91
+    ],
+    "slabs": 16,
+    "pieces": 3,
+    "pieces_px": 17242,
+    "sha256": "f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d"
+   },
+   "paving_e": {
+    "file_px": [
+     145,
+     85
+    ],
+    "packed_px": [
+     138,
+     80
+    ],
+    "slabs": 9,
+    "pieces": 3,
+    "pieces_px": 14005,
+    "sha256": "f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba"
+   },
+   "paving_f": {
+    "file_px": [
+     156,
+     77
+    ],
+    "packed_px": [
+     149,
+     72
+    ],
+    "slabs": 5,
+    "pieces": 3,
+    "pieces_px": 10416,
+    "sha256": "cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488"
+   }
+  },
+  "groups_px": 104544,
+  "pieces_px": 102636
+ },
+ "la1_pack_memory_bytes": {
+  "the_games_files": 213255312,
+  "with_the_pieces_beside_the_groups": 213320848,
+  "more": 65536
+ },
+ "no_take_no_pack_no_file_of_the_game": true,
+ "views": {
+  "whole": {
+   "ipad": {
+    "window": "ipad",
+    "tick": 59,
+    "the_start_of_the_view": 1,
+    "px_a_L": 98.53,
+    "the_view_L": [
+     20.78,
+     15.59
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0555,
+      "places": 24,
+      "places_wholly_in_the_window": 16,
+      "outlines_among_them": 6,
+      "of_them_with_a_twin": 15,
+      "the_largest_place_L2": 1.49,
+      "the_middle_place_L2": 0.76,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 52,
+       "groups": 31,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1077,
+      "places": 11,
+      "places_wholly_in_the_window": 4,
+      "outlines_among_them": 4,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 9.81,
+      "the_middle_place_L2": 1.44,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 116,
+       "groups": 73,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0395,
+      "places": 25,
+      "places_wholly_in_the_window": 17,
+      "outlines_among_them": 15,
+      "of_them_with_a_twin": 4,
+      "the_largest_place_L2": 1.49,
+      "the_middle_place_L2": 0.4,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 66,
+       "groups": 9,
+       "pieces": 36
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 902614,
+     "today against yards, bare": 902614,
+     "today against pieces, whole": 83318,
+     "today against pieces, bare": 83318,
+     "yards against pieces, whole": 881856,
+     "yards against pieces, bare": 881856
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.0264,
+     "px_that_differ_by_more_than_16_of_255": 3.5e-05,
+     "the_greatest_step_of_255": 40
+    },
+    "the_least_px_of_slabs_of_a_way_in_the_panel_cut": 25134,
+    "the_panel_cut": [
+     0,
+     1140,
+     568,
+     1520
+    ]
+   },
+   "phoneUpright": {
+    "window": "phoneUpright",
+    "tick": 59,
+    "the_start_of_the_view": 1,
+    "px_a_L": 96.44,
+    "the_view_L": [
+     12.23,
+     26.5
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0468,
+      "places": 20,
+      "places_wholly_in_the_window": 16,
+      "outlines_among_them": 6,
+      "of_them_with_a_twin": 14,
+      "the_largest_place_L2": 1.45,
+      "the_middle_place_L2": 0.83,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 47,
+       "groups": 27,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1501,
+      "places": 12,
+      "places_wholly_in_the_window": 4,
+      "outlines_among_them": 4,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 12.45,
+      "the_middle_place_L2": 2.89,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 127,
+       "groups": 81,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0275,
+      "places": 19,
+      "places_wholly_in_the_window": 17,
+      "outlines_among_them": 15,
+      "of_them_with_a_twin": 4,
+      "the_largest_place_L2": 1.04,
+      "the_middle_place_L2": 0.41,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 56,
+       "groups": 6,
+       "pieces": 30
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 1100868,
+     "today against yards, bare": 1100868,
+     "today against pieces, whole": 82151,
+     "today against pieces, bare": 82151,
+     "yards against pieces, whole": 1084431,
+     "yards against pieces, bare": 1084431
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.02132,
+     "px_that_differ_by_more_than_16_of_255": 2.5e-05,
+     "the_greatest_step_of_255": 43
+    }
+   },
+   "wide": {
+    "window": "wide",
+    "tick": 59,
+    "the_start_of_the_view": 1,
+    "px_a_L": 80.0,
+    "the_view_L": [
+     24,
+     13.5
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0547,
+      "places": 23,
+      "places_wholly_in_the_window": 19,
+      "outlines_among_them": 6,
+      "of_them_with_a_twin": 17,
+      "the_largest_place_L2": 1.48,
+      "the_middle_place_L2": 0.76,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 53,
+       "groups": 32,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1032,
+      "places": 11,
+      "places_wholly_in_the_window": 5,
+      "outlines_among_them": 5,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 9.75,
+      "the_middle_place_L2": 1.34,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 109,
+       "groups": 71,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0397,
+      "places": 23,
+      "places_wholly_in_the_window": 19,
+      "outlines_among_them": 15,
+      "of_them_with_a_twin": 8,
+      "the_largest_place_L2": 1.48,
+      "the_middle_place_L2": 0.45,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 69,
+       "groups": 10,
+       "pieces": 38
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 577098,
+     "today against yards, bare": 577098,
+     "today against pieces, whole": 50137,
+     "today against pieces, bare": 50137,
+     "yards against pieces, whole": 564946,
+     "yards against pieces, bare": 564946
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.02717,
+     "px_that_differ_by_more_than_16_of_255": 3e-05,
+     "the_greatest_step_of_255": 47
+    }
+   }
+  },
+  "start": {
+   "ipad": {
+    "window": "ipad",
+    "tick": 59,
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 131.38,
+    "the_view_L": [
+     15.59,
+     11.69
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0527,
+      "places": 13,
+      "places_wholly_in_the_window": 10,
+      "outlines_among_them": 3,
+      "of_them_with_a_twin": 10,
+      "the_largest_place_L2": 1.03,
+      "the_middle_place_L2": 0.75,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 30,
+       "groups": 17,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1249,
+      "places": 4,
+      "places_wholly_in_the_window": 2,
+      "outlines_among_them": 2,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 9.47,
+      "the_middle_place_L2": 6.37,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 57,
+       "groups": 37,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0316,
+      "places": 13,
+      "places_wholly_in_the_window": 11,
+      "outlines_among_them": 10,
+      "of_them_with_a_twin": 2,
+      "the_largest_place_L2": 0.91,
+      "the_middle_place_L2": 0.35,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 36,
+       "groups": 6,
+       "pieces": 17
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 982972,
+     "today against yards, bare": 982972,
+     "today against pieces, whole": 92419,
+     "today against pieces, bare": 92419,
+     "yards against pieces, whole": 956849,
+     "yards against pieces, bare": 956849
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.02028,
+     "px_that_differ_by_more_than_16_of_255": 2.9e-05,
+     "the_greatest_step_of_255": 55
+    },
+    "the_least_px_of_slabs_of_a_way_in_the_panel_cut": 15631,
+    "the_panel_cut": [
+     284,
+     380,
+     852,
+     760
+    ]
+   },
+   "phoneUpright": {
+    "window": "phoneUpright",
+    "tick": 59,
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 128.59,
+    "the_view_L": [
+     9.17,
+     19.88
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0499,
+      "places": 15,
+      "places_wholly_in_the_window": 8,
+      "outlines_among_them": 5,
+      "of_them_with_a_twin": 5,
+      "the_largest_place_L2": 1.03,
+      "the_middle_place_L2": 0.56,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 30,
+       "groups": 17,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1093,
+      "places": 10,
+      "places_wholly_in_the_window": 1,
+      "outlines_among_them": 1,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 9.48,
+      "the_middle_place_L2": 0.8,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 92,
+       "groups": 56,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0305,
+      "places": 13,
+      "places_wholly_in_the_window": 8,
+      "outlines_among_them": 8,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 0.91,
+      "the_middle_place_L2": 0.45,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 35,
+       "groups": 4,
+       "pieces": 18
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 1007213,
+     "today against yards, bare": 1007213,
+     "today against pieces, whole": 88062,
+     "today against pieces, bare": 88062,
+     "yards against pieces, whole": 994069,
+     "yards against pieces, bare": 994069
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.02447,
+     "px_that_differ_by_more_than_16_of_255": 3.1e-05,
+     "the_greatest_step_of_255": 45
+    }
+   },
+   "wide": {
+    "window": "wide",
+    "tick": 59,
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 106.67,
+    "the_view_L": [
+     18,
+     10.12
+    ],
+    "todays_still_is_the_games_own_to_the_byte": true,
+    "ways": {
+     "today": {
+      "the_share_of_the_window_that_is_slabs": 0.0507,
+      "places": 14,
+      "places_wholly_in_the_window": 8,
+      "outlines_among_them": 3,
+      "of_them_with_a_twin": 8,
+      "the_largest_place_L2": 0.93,
+      "the_middle_place_L2": 0.69,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 31,
+       "groups": 18,
+       "pieces": 0
+      }
+     },
+     "yards": {
+      "the_share_of_the_window_that_is_slabs": 0.1206,
+      "places": 5,
+      "places_wholly_in_the_window": 1,
+      "outlines_among_them": 1,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 9.79,
+      "the_middle_place_L2": 1.58,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 51,
+       "groups": 34,
+       "pieces": 0
+      }
+     },
+     "pieces": {
+      "the_share_of_the_window_that_is_slabs": 0.0326,
+      "places": 14,
+      "places_wholly_in_the_window": 8,
+      "outlines_among_them": 8,
+      "of_them_with_a_twin": 0,
+      "the_largest_place_L2": 0.9,
+      "the_middle_place_L2": 0.34,
+      "pictures_laid_in_the_pavings_place": {
+       "pictures": 38,
+       "groups": 7,
+       "pieces": 18
+      }
+     }
+    },
+    "the_stills_differ_px": {
+     "today against yards, whole": 593982,
+     "today against yards, bare": 593982,
+     "today against pieces, whole": 57939,
+     "today against pieces, bare": 57939,
+     "yards against pieces, whole": 582368,
+     "yards against pieces, bare": 582368
+    },
+    "all_of_a_groups_pieces_against_the_group": {
+     "px_that_differ": 0.02442,
+     "px_that_differ_by_more_than_16_of_255": 1.9e-05,
+     "the_greatest_step_of_255": 53
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The paving groups' repeat, two ways to break it, yards by the lay alone and pieces cut by script, LA1.3, page 1 of 2, the whole field, the bodies as on main fe55e8f6 - 1788x4567.jpg",
+   "bytes": 2850307,
+   "quality": 92,
+   "size": [
+    1788,
+    4567
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The paving groups' repeat, two ways to break it, yards by the lay alone and pieces cut by script, LA1.3, page 2 of 2, the closer start, the bodies as on main fe55e8f6 - 1788x4892.jpg",
+   "bytes": 2981121,
+   "quality": 92,
+   "size": [
+    1788,
+    4892
+   ]
+  }
+ ],
+ "fault": "1. WAY A, TOO MUCH OF ONE THING, AND IT CHANGES WHAT THE FIELD IS: a yard is about as large as eight of today's groups and lies under the knight at the start; the slabs cover about twice today's share of the window, and the open ground between yards is emptier than today. It reads as a paved court breaking up, not as today's meadow with stones in it: a change of the land's look, not only a cure of a repeat. 2. WAY A, THE REPEAT MOVES INSIDE THE YARD: the six groups are whole, and in a yard the two long strips lie as slanted arms side by side and crossing; an eye that knows the strip finds it again and again in one yard. No two yards have one outline, but a yard's inside is still six stamps. 3. WAY A, WHERE GROUP LIES ON GROUP: a nearer group's slabs lie over a farther one's and cut their faces in places; at the still's own px a few half slabs show with no edge of their own. 4. WAY B, SPARSE AND CRUMBLY: about a third of today's slabs are gone and many lots are two to four slabs; on the phone they read as crumbs dropped on the grass more than as old paving. The pale worn earth under a lot was cut for the whole group and is now wider than the slabs on it. 5. WAY B, THE REPEAT IS LESS, NOT GONE: one group in four still lies whole, and there are 21 pieces: on the wide window at the whole field 8 of 19 lots still have a twin (17 of 19 today). On a long ride the eye may learn the pieces as it learned the groups; a still cannot say. 6. BOTH, UNKNOWN: no ride was looked at, only stills of one tick; the sideways phone is not shown; what way A's twofold count of pictures costs in frame time is not measured; a crowd over the paving is not shown (no enemy has come at this tick). 7. BOTH: the paving keeps today's cut and is softer than the knight on it at the closer start, as on the sheet of the denser lay; neither way cures that.",
+ "seen": "LOOKED AT by me at the still's own px: the iPad's three panels at 100 percent on both pages. As laid on the page (whole windows scaled down to the percent in their labels, the page's own px or three quarters of them): the iPad's, the upright phone's and the wide window's rows of both pages, the cut's diagram, each page whole. TODAY: once the eye has the long strip and the square lot it finds them all over the window, mirrored only; the measure says the same (on the iPad at the whole field 16 lots wholly in view show 6 outlines). WAY A: the twin count falls to none and the field gets a place to remember (a court by the start), but it is a heavier floor and inside a yard the strips still read as stamps. WAY B: the field keeps today's look and weight, the lots stop reading as copies at a glance, and it costs next to nothing; it is thinner, and its smallest lots are weak. MY READING, for the lead to rule: WAY B is the cure of the repeat; WAY A is a question of the Courtyard's look that the repeat did not ask. If B, I would lay a few more lots so the slabs cover what they cover today, and cut the worn earth to the pieces."
+}

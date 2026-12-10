@@ -1,0 +1,16 @@
+{
+ "head": "THE DESTRIER, THE RANKS OF THE FROST IN HIS OTHER STATES, the wide window 1920x1080, each pixel 3 times: facing left, under the gold after a rise, through the fall. The rank is said by the proof page: the scene does not tell it yet.",
+ "cols": {"0": "no frost", "1": "rank 1 (Frost Breath)", "2": "rank 2 (Rime Horns)", "3": "rank 3 (Winter Crown)"},
+ "shots": [
+  {"file": "strip/00120.png", "what": "FACING LEFT at the gallop, step 120 (STATED: by eye)."},
+  {"file": "strip/00128.png", "what": "THE GOLD AFTER A RISE on him, step 128, the rise said by the page at step 122 (STATED: by eye)."},
+  {"file": "fall/00000.png", "what": "THE FALL BY THE RULES, the tick of the end: all of him whitened."},
+  {"file": "fall/00008.png", "what": "THE FALL, 8 ticks after the end: the first rearing key."},
+  {"file": "fall/00016.png", "what": "THE FALL, 16 ticks after: the second rearing key, the lance falling across the head."},
+  {"file": "fall/00040.png", "what": "THE FALL, 40 ticks after."}
+ ],
+ "foot": [
+  "What it is: MY OWN RIDES of replays/la1-1-none-seed-0.json on this tree's rules, the same for every rank (a strip from step 120 with a rise said at step 122; the stick let go for good at step 300 and the ride run to its end by the rules). The script stops unless on every still each rank differs from the still without frost and from the rank under it, and unless all that differs lies in the cut shown.",
+  "What a fresh eye would fault, by the kinds of kit/FAULTS.md: nothing new in these states beyond the sheet of the three ranks. Facing left the frost is the mirrored frame and sits as facing right. Under the gold the frost stays blue-white and takes no light (it has no frame of the gold, a PICK of the cut); no fault is seen for it at this size. In the tick of the end the horns, the crown and the beard are in the white shape. PARTS PASS THROUGH EACH OTHER: 16 ticks after the end the falling lance lies across the head, over the horns and the crown, as it lies across the bare head."
+ ]
+}

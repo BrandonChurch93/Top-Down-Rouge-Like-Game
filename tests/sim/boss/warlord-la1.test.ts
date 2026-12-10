@@ -16,10 +16,10 @@ import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { PART_FORM, isPart, partName } from '../../../src/sim/boss/role';
 import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
-import { isBig, stepped } from '../../../src/sim/weapons/frame';
+import { isBig, killEffects, smites, stepped } from '../../../src/sim/weapons/frame';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { standardOwn, strikeTheStandard, STRIKE_THE_STANDARD_KEY } from '../../../src/sim/boss/warlord-la1';
-import { at, events, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { at, events, momentNamed, momentsSince, phaseLog, rideTo, roleFixture, standing, tick, tickSaid, timesSaid, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<WarlordKit>;
@@ -153,7 +153,7 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     }
   });
 
-  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15), and the weapons\' readers that sort by form read it as they read its boss', () => {
+  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15); the weapons\' reader of the big reads it as a thing and not as its boss: not big (the lead\'s ruling of Dec 5, 2026, 3:53 AM MT, O1229), and their reader of Smite reads it as a thing: no Smite (the lead\'s ruling of Dec 4, 2026, 4:28 PM MT)', () => {
     for (const strong of [false, true]) {
       const f = chief(strong);
       untilPhase(f, 'tell', 'call');
@@ -162,19 +162,73 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       expect(PART_FORM).toBe('part');
       expect(part.form).toBe('part');
       expect(events(f, 'enemySpawned')).toMatchObject([{ type: 'enemySpawned', id: part.id, form: 'part' }]);
-      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". The
-      // weapons' two readers a test can call say of it what they say of the Warchief (src/sim/weapons/frame.ts):
-      // big (Smite, the aim of the weapons that take the big first) and stepped (the kill effects by the
-      // steps of its health). A body of the boss's with the form of an event is neither.
+      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". NOT BIG.
+      // RULED by the lead, Dec 5, 2026, 3:53 AM MT (O1229): "a part that is a THING is NOT big: the big-first
+      // weapons and the flash's order read bodies (the plan's bosses, Giants and elites); a thing is aimed at
+      // only by a weapon's plain rule where it may be hit at all." The weapons' reader a test can call
+      // (src/sim/weapons/frame.ts, `isBig`) says big of the Warchief and not of the standard, with the state
+      // and without; the expect on the standard was `true` until the weapons' mend of that ruling and is moved
+      // with the rule by the weapons' builder on this file's owner's yes (J2, 4:01 AM MT). A body of the
+      // boss's with the form of an event is not big either.
+      // NO SMITE on it. RULED by the lead, Dec 4, 2026, 4:28 PM MT, for every part that is a thing
+      // (BALANCE-build.md l.89 "Elites, giants, bosses and lords all qualify. An ordinary helper does not
+      // inherit its caller's class"): "a part says for itself whether it takes Smite, and the default is
+      // NO". Until then this test read `big` as Smite's word too. The weapons' word for it is
+      // `smites(state, e)` (the weapons' builder's mail of 4:31 PM MT): true of the Warchief, false of the
+      // standard, with the state and without. Rot and Shock act on it as built; that is the weapons' own
+      // test (tests/sim/weapons/part_smite.test.ts, part_thing.test.ts), not read here.
+      // NOT stepped: the kill effects go by the steps of the BOSS's health (ENEMIES-bosses.md l.175), and
+      // the standard's bar is its own, no share of the Warchief's. RULED by the lead, Dec 4, 2026, 1:01 PM
+      // MT: "A PART PAYS NO KILL EFFECT BY A BAR OF ITS OWN". This expect was `true` until the weapons'
+      // mend of that ruling; moved with the rule, with the state and without.
       expect(isBig(f.body)).toBe(true);
       expect(stepped(f.body)).toBe(true);
-      expect(isBig(part)).toBe(true);
-      expect(stepped(part)).toBe(true);
+      expect(stepped(f.body, f.state)).toBe(true);
+      expect(isBig(part)).toBe(false);
+      expect(isBig(part, f.state)).toBe(false);
+      expect(stepped(part)).toBe(false);
+      expect(stepped(part, f.state)).toBe(false);
+      expect(smites(f.state, f.body)).toBe(true);
+      expect(smites(undefined, f.body)).toBe(true);
+      expect(smites(f.state, part)).toBe(false);
+      expect(smites(undefined, part)).toBe(false);
+      // Nothing is written where the part is made: the role says no word of Smite on it.
+      expect(Object.keys(part).filter((k) => /smite/i.test(k))).toEqual([]);
+      // The standard shares no bar: the fight names no body beside the Warchief's.
+      expect(f.fight.enemyIds).toBeUndefined();
       expect(isBig({ ...part, form: 'event' })).toBe(false);
       expect(stepped({ ...part, form: 'event' })).toBe(false);
       // It is still no body the mount stands against and no helper of a cap.
       expect(part.hpClass).toBe('');
       expect(part.form).not.toBe('helper');
+    }
+  });
+
+  it('the standard pays no kill effect by a bar of its own (the lead\'s ruling of Dec 4, 2026, 1:01 PM MT, on ENEMIES-bosses.md l.175: the effects of a kill go by the boss\'s health; the standard\'s does not come off the boss\'s bar): struck alone through one whole raise, in many hits or in one, the weapons\' count of kill effects is none', () => {
+    // RED FIRST on a scratch, before the weapons' mend (MEASURED Dec 4, 2026, 1:10 PM MT, on 8d7e6e2a's
+    // tree): one topple of the standard in one hit paid 25 by this count, as many as a whole boss.
+    for (const hits of [1, 7, 40]) {
+      const f = chief();
+      untilPhase(f, 'tell', 'call');
+      const part = standard(f);
+      const boss = f.body.hp;
+      expect(part.hp).toBe(full(f));
+      let paid = 0;
+      for (let k = 0; k < hits; k += 1) {
+        const before = part.hp;
+        part.hp = Math.max(0, before - full(f) / hits);
+        // The weapons' own count, read after the damage (src/sim/weapons/frame.ts, killEffects), with the
+        // state as the weapons call it and without: the standard is never killed, its body stands for
+        // the whole fight.
+        paid += killEffects(part, before, false, f.state) + killEffects(part, before, false);
+        tick(f);
+      }
+      part.hp = 0;
+      tick(f);
+      expect(own(f).toppled, `${hits} hits`).toBe(true);
+      // The boss's own bar never moved: no step of it was passed.
+      expect(f.body.hp).toBe(boss);
+      expect(paid, `${hits} hits: kill effects off the standard's own bar`).toBe(0);
     }
   });
 
@@ -288,6 +342,29 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     tick(f);
     expect(own(f).planted).toBe(true);
     expect(standard(f).targetable).toBe(true);
+  });
+});
+
+describe('Strike the Standard on a share the plan does not hold (the lead\'s order of Dec 4, 2026, 2:02 PM MT)', () => {
+  it.each<[string, (share: number) => number]>([
+    ['0', () => 0],
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('warchief.standard_topple_share of %s: no body of no health enters the field; the standard is no target, through a whole loop', (_name, of) => {
+    const f = chief();
+    renamed(f, 'warchief.standard_topple_share', of(n(f, 'warchief.standard_topple_share')));
+    let planted = 0;
+    while (own(f).loop < 1) {
+      tick(f);
+      if (own(f).planted) planted += 1;
+      for (const e of f.state.enemies) expect(e.maxHp > 0, `tick ${f.state.clock.tick}: a body of ${e.maxHp} health`).toBe(true);
+      expect(own(f).standard).toBe(-1);
+      expect(own(f).toppled).toBe(false);
+    }
+    // The banner itself was planted as the kit plants it: the role's loop goes on with no bar.
+    expect(planted).toBeGreaterThan(0);
+    expect(own(f).standardCaught).toBe(0);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
   });
 });
 
@@ -524,5 +601,51 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     expect(f.calls.xp).toHaveLength(0);
     expect(f.calls.chests).toHaveLength(0);
     expect(f.calls.placed).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The standard's moments (the contract's `bossBeat`; the lead's order of Dec 4, 2026, 8:58 PM MT). Each is
+// named by the plan's own words of its cue (game-plan/sound/cues.tsv); no cue's id is typed here.
+describe('Strike the Standard, its moments (LA1 l.149; game-plan/sound/cues.tsv, standard_topple and warchief_heave)', () => {
+  const TOPPLE = /standard_topple/;
+  const HEAVE = /warchief_heave/;
+
+  it('"it topples": said once, by the hit that empties the standard\'s bar, and by no hit short of it; "it heaves the pole upright": said once, on the tick the heave begins at the standard, and on no tick of its run there or of the heave', () => {
+    const f = chief();
+    const topple = momentNamed(f.body.body, TOPPLE);
+    const heave = momentNamed(f.body.body, HEAVE);
+    untilPhase(f, 'tell', 'call');
+    // A hit short of the bar.
+    strike(f, full(f) / [f, f].length);
+    expect(own(f).toppled).toBe(false);
+    expect(timesSaid(momentsSince(f, 0), topple)).toBe(0);
+    const from = f.ctx.events.length;
+    strike(f, full(f));
+    expect(own(f).toppled).toBe(true);
+    expect(timesSaid(momentsSince(f, from), topple)).toBe(1);
+    expect(timesSaid(momentsSince(f, 0), heave)).toBe(0);
+    // The run to the standard: nothing of either; the heave's first tick: the heave.
+    const ran = f.ctx.events.length;
+    until(f, () => {
+      if (own(f).phase === 'raise') return true;
+      expect(timesSaid(momentsSince(f, ran), heave)).toBe(0);
+      return false;
+    }, 'the heave');
+    expect(timesSaid(momentsSince(f, ran), heave)).toBe(1);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'warchief.raise_open_s')));
+    const raised = f.ctx.events.length;
+    until(f, () => own(f).phase !== 'raise', 'the heave ends');
+    expect(timesSaid(momentsSince(f, raised), heave)).toBe(0);
+    expect(timesSaid(momentsSince(f, from), topple)).toBe(1);
+    expect(tickSaid(f).filter((m) => m === topple || m === heave)).toEqual([]);
+  });
+
+  it('the role with no signature topples no standard: a whole loop says neither', () => {
+    const f = plain();
+    const topple = momentNamed(f.body.body, TOPPLE);
+    const heave = momentNamed(f.body.body, HEAVE);
+    until(f, () => own(f).loop >= 1, 'a loop');
+    expect(momentsSince(f, 0).filter((m) => m === topple || m === heave)).toEqual([]);
   });
 });

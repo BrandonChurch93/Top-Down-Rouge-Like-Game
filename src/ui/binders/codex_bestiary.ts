@@ -3,6 +3,7 @@
 // (game-plan/SCREENS-menus.md l.31, l.32, l.472, l.484; LR65). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { titleInRoom } from '../head-room';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { hasWords, nameOf } from '../words';
@@ -949,6 +950,8 @@ export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
  * the lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
  */
 export const bind: Binder = (elements, ctx) => {
+  // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
+  titleInRoom(elements);
   const entry = entryIn(elements);
   const given = viewIn<BestiaryView>(ctx);
   const opened = given?.opened ?? entry;

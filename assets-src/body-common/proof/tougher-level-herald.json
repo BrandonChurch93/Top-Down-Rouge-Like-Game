@@ -1,0 +1,100 @@
+{
+ "tree": "97c597042af8b99bacdc204622f61c71cc9c02bc, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "sources": {
+  "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f"
+ },
+ "seed": 20261202,
+ "stepHz": 60,
+ "tier2FromLevel": 6,
+ "window": "phoneUpright",
+ "width": 1179,
+ "height": 2556,
+ "capRow": "phone",
+ "within": 1500,
+ "after": 12,
+ "levels": {
+  "first": {
+   "level": "LA1.5",
+   "said": {
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "draws": 14,
+     "pictures": {
+      "none": 14
+     },
+     "parts": {
+      "body-common": 14,
+      "body-la1-warhorn-herald": 14
+     }
+    }
+   },
+   "stills": [
+    {
+     "look": "enemy_la1_warhorn_herald",
+     "form": "regular",
+     "id": 1445,
+     "tick": 35575,
+     "sha256": "f231f6439493655c3138e0752fc62be8073eff46b37eec09a867818139429be4",
+     "side": 185,
+     "radiusPx": 23.146006134968516,
+     "pxPerL": 96.44169222903548,
+     "file": "first-enemy_la1_warhorn_herald.png"
+    }
+   ]
+  },
+  "tougher": {
+   "level": "LA1.6",
+   "said": {
+    "enemy_la1_warhorn_herald": {
+     "first": "body-la1-warhorn-herald",
+     "further": "body-la1-warhorn-herald-tougher",
+     "draws": 14,
+     "pictures": {
+      "2": 14
+     },
+     "parts": {
+      "body-common": 14,
+      "body-la1-warhorn-herald-tougher": 14
+     }
+    }
+   },
+   "stills": [
+    {
+     "look": "enemy_la1_warhorn_herald",
+     "form": "regular",
+     "id": 1635,
+     "tick": 35666,
+     "sha256": "defe0f24d7e6c48ded8c8ff39340feeaa72c84fb8c0801485c57c3b789d54b80",
+     "side": 185,
+     "radiusPx": 23.146006134968516,
+     "pxPerL": 96.44169222903548,
+     "file": "tougher-enemy_la1_warhorn_herald.png"
+    }
+   ]
+  }
+ },
+ "stillsDiffer": {
+  "enemy_la1_warhorn_herald": 29444
+ },
+ "notMet": {},
+ "sheet": "Dusk Knight - The tougher form in the real level, a regular Warhorn Herald in the level before the tougher tier and in the first level of it, at 100 percent and enlarged, upright phone, main 6315bbcc - 1946x1056.jpg",
+ "seedsTried": [
+  {
+   "seed": 20261202,
+   "met": {
+    "LA1.6": {
+     "tick": 35666
+    },
+    "LA1.5": {
+     "tick": 35575
+    }
+   }
+  }
+ ],
+ "only": "enemy_la1_warhorn_herald",
+ "ride": "meet"
+}

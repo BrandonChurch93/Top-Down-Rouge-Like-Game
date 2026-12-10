@@ -1,0 +1,24 @@
+{
+  "icons": [
+    {
+      "src": "./assets/ui/icon/icon-maskable-512.png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/ui/icon/icon-maskable-192.png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/ui/icon/icon-any-512.png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/ui/icon/icon-any-192.png",
+      "sizes": "192x192",
+      "purpose": "any"
+    }
+  ]
+}

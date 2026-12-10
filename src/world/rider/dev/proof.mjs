@@ -6,7 +6,8 @@
 //     --still <step>                            the step of the stills, one a window of config/showcase.json
 //     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
 //     --out assets-src/rider/proof
-//     --scan <step>                             no picture: the steps of his hits and turns up to that step
+//     --scan <step> [--window <key>]            no picture: the steps of his hits and turns up to that step, in that window (default wide;
+//                                               a replay recorded in another window's shape rides another ride here: scan it in its own)
 //     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
 //     --stop <at>,<again> --from <step> --to <step>   no still: MY OWN RIDE WITH A STOP (the replay holds none): the stick let go at <at>, the
 //                                               replay's last steering before it given anew at <again>; a picture a step of the wide window
@@ -15,6 +16,9 @@
 //                                               at <halt step> (he stands), at the 3rd tick of his first turn after <after>, on the tick after his
 //                                               first hit after that, at a gallop some ticks on; then the stick is let go for good (letGo) and the
 //                                               ride runs to its end, <limit> steps at most: the picture of him down. Into out/work/rider/states/.
+//     --frost <rank>                            with any of the others: THE FROST BY THE PAGE'S HAND: his item made to say that rank of the frost in its
+//                                               `look` (level.ts; index.ts `frostRank`); the states then go to out/work/rider/states-frost<rank>/
+//                                               --tag <word> with --states or --death: into <folder>-<word>/ (a second base of packs beside the first)
 //     --hurt off                                with any of the others: no outline of the hurt (the flash as it was before rule 7 of addendum 012)
 //     --reduce on                               with any of the others: Reduce Motion on, as the app sets it (the scene told, the rules given
 //                                               the option with the first step's inputs): MY OWN RIDE, the replay's inputs with that option
@@ -38,13 +42,30 @@
 //                                               Revive: the stick let go for good at <step>; pictures under the revive prompt at those steps of
 //                                               the gate, the prompt answered Rise again, pictures over the rise's safety, and with --ages the
 //                                               death that follows and its fall; into out/work/rider/revive/
-//     --lord <level> --replay replays/la1-1-all-seed-0.json [--after 3] [--reduce on] [--flashing reduced]
+//     --lord <level> --replay replays/la1-1-all-seed-0.json [--after 3] [--reduce on] [--flashing reduced] [--window <key>] [--hurt off]
 //                                               no still: THE OUTLINE AFTER A LORD'S HIT, the wide window, MY OWN RIDE begun at that level's lord
 //                                               (riderLevel.lordStart), the stick never touched: a picture a tick of the safety that hit began,
-//                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on)
+//                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on;
+//                                               lord-<key>/ in another window; ...-plain/ with --hurt off: the sheet of assets-src/rider/lord-windows.py)
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
+//     --floor ... --place ... --gallop          each piece once more with his item made to say the whole riding speed by the page's hand (gallop-<i>.png)
+//     --floor ... --place ... --ways            each piece six times more, at the gallop by the page's hand, riding up, down and the four aslant, with the
+//                                               blade on the ground along the way, and the blade alone (level.ts, `pose`, `way`); for assets-src/rider/lance-turn-sheet.py
+//     --floor ... --place ... --sides           each piece twice more, at the gallop by the page's hand, looking right and looking left (level.ts, `pose`):
+//                                               right-<i>.png, left-<i>.png: HIS TWO PAINTED SIDES on one piece of the floor
+//     --wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1" [--window <key>] [--limit 600] [--ages 200] [--slow "s,s"] [--sweep <every>]
+//       (--slow: the stills of the Holy stage after the wing's too, assets-src/mount-destrier/holy-game.sh: both
+//        facings on one tick at each gait, and a stop step by step, his item made to have lost each share of its speed)
+//                                               no still into --out: THE NEAR WING DRAWN BY THE GAME (level.ts, `wing`, `cut`), my own ride stepped to <step>,
+//                                               the stick let go for good, then on a step at a time until every key of the gallop and of the halt was laid by the page's hand (`pose`):
+//                                               on each key and each piece of the floor his picture cut round him (--box, in L from his place) without the
+//                                               wing, with it at rest, and on the first tick of the first two parts of its beat (rig.json `wing`, the cue's
+//                                               length in the page's ticks); then looking left, in a hit and its outline by the page's hand, and through the
+//                                               fall. Into out/work/rider/wing[-<key>]/ with wing.json; for assets-src/mount-destrier/wing-game-proof.py
+//     --zoom <row>                              with any of the others: MY OWN RIDE WHOSE FIELD STARTS AT THAT ZOOM (a row of the setting
+//                                               `field_zoom_start_choices`; the start's own `fieldZoomStart`, kit/addenda/032): the closer view
 //     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
 //                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
 //                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
@@ -55,6 +76,13 @@
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
+//     --lance <step> [--limit 240] [--few] [--window <key>]   no still: THE LANCE'S POINT ON EVERY KEY HE RIDES AND ON BOTH SIDES, the wide window
+//                                               (or --window's), MY OWN RIDE: from <step> on, a step at a time, his item made to say the gallop,
+//                                               then the halt, looking right, then left, by the page's hand (level.ts, `pose`), he where the rules
+//                                               have him; a picture of each key and side when first laid, and of the same step with him laid off
+//                                               the picture (level.ts, `away`): the field without him. With each picture the point the painter's
+//                                               reader names for it (index.ts, `lanceAt`), in pixels. Into out/work/rider/lance[-<key>]/ for
+//                                               assets-src/rider/lance-measure.py. --few: one key of the gallop and one of the halt, both sides
 //     --pair <step>,<step> --cape edged|bare    no still: the wide window at those steps with that cape (src/world/rider/index.ts, CapeLook),
 //                                               into out/work/rider/pair/<cape>-<step>.png, for assets-src/rider/cape-pair.py
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
@@ -83,11 +111,13 @@ const stillStep = Number(a.still);
 const only = typeof a.window === 'string' ? a.window : 'wide';
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.wing === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
 // --gold "name=key:value,...;...": the looks of a sheet of the gold after a rise (level.ts, `gold`), by name
+// --ways: the six ways of the sheet of the lance that turns, by the steering's sides (the field's y grows down the screen)
+const WAYS = [['up', 0, -1], ['up-right', 1, -1], ['down-right', 1, 1], ['down', 0, 1], ['down-left', -1, 1], ['up-left', -1, -1]];
 const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   const [name, pairs] = one.split('=');
   const how = { look: {} };
@@ -100,7 +130,7 @@ const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
   return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : '', a.frost === undefined ? '' : `frost=${Number(a.frost)}`, a.zoom === undefined ? '' : `zoom=${Number(a.zoom)}`].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -139,6 +169,9 @@ try {
     const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
     if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
     if (a.scan !== undefined) {
+      // --window <key>: the scan in that window (default wide). A replay rides its own recorded ride only in a window of its
+      // own shape (level.ts, `load`): a phone's replay scanned in the wide window names the steps of another ride.
+      if (key !== only) { await context.close(); continue; }
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
       console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
@@ -146,7 +179,7 @@ try {
       break;
     }
     if (a.states !== undefined) {
-      const dir = 'out/work/rider/states';
+      const dir = (a.frost === undefined ? 'out/work/rider/states' : `out/work/rider/states-frost${Number(a.frost)}`) + (typeof a.tag === 'string' ? `-${a.tag}` : '');
       mkdirSync(at(dir), { recursive: true });
       const haltStep = Number(a.states), after = Number(a.after ?? 100), limit = Number(a.limit ?? 6000);
       const shots = {};
@@ -226,22 +259,24 @@ try {
     if (a.lord !== undefined) {
       // no still: the hurt's outline after a lord's hit, each tick of the safety that hit began and --after ticks more; then the
       // same after the next hit of another body, if one lands within the limit (the pictures never committed)
-      if (key !== 'wide') { await context.close(); continue; }
-      const dir = a.reduce === 'on' ? 'out/work/rider/lord-reduce' : 'out/work/rider/lord';
+      // --window <key>: in that window (O366: the lord's hit in the three other windows), into lord-<key>/; with --hurt off the
+      // same ride with no outline, into ...-plain/, for a sheet that proves the outline on the stills themselves
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/lord${key === 'wide' ? '' : `-${key}`}${a.reduce === 'on' ? '-reduce' : ''}${a.hurt === 'off' ? '-plain' : ''}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const limit = Number(a.limit ?? 8000), more = Number(a.after ?? 3);
-      const fact = { made: `node src/world/rider/dev/proof.mjs --lord ${a.lord} --replay ${replay}`, replay, ownRide: "the replay's start with the level changed and keptAlive on, none of its inputs; the fights before the lord's said done and the wave clock put one tick before the lord's time by hand, as tests/sim/boss/lords/ride-suite.ts begins its fight; the stick never touched", width, height, hz: loaded.hz, treeData: loaded.treeData, start: lordRide, reduce: a.reduce ?? null, flashing: a.flashing ?? null, hits: [] };
+      const fact = { made: `node src/world/rider/dev/proof.mjs --lord ${a.lord} --replay ${replay}${key === 'wide' ? '' : ` --window ${key}`}${a.reduce === 'on' ? ' --reduce on' : ''}${typeof a.flashing === 'string' ? ` --flashing ${a.flashing}` : ''}${a.hurt === 'off' ? ' --hurt off' : ''}`, window: key, hurt: a.hurt === 'off' ? 'off' : 'on', replay, ownRide: "the replay's start with the level changed and keptAlive on, none of its inputs; the fights before the lord's said done and the wave clock put one tick before the lord's time by hand, as tests/sim/boss/lords/ride-suite.ts begins its fight; the stick never touched", width, height, hz: loaded.hz, treeData: loaded.treeData, start: lordRide, reduce: a.reduce ?? null, flashing: a.flashing ?? null, hits: [] };
       for (const lord of [true, false]) {
         const hit = await page.evaluate(([l, n]) => window.riderLevel.toHitBy(l, n), [lord, limit]);
         if (!hit.found) { if (lord) throw new Error(`no hit of a lord's within the limit: ${JSON.stringify(hit)}`); fact.other = hit; break; }
         const life = hit.safetyUntil - hit.tick;
-        const row = { lord, ...hit, life, ticks: [], rider: null, hitsInside: null };
+        const row = { lord, ...hit, life, ticks: [], rider: null, riders: [], hitsInside: null };
         for (let t = 0; t <= life + more; t++) {
           if (t > 0) { const went = await page.evaluate(() => window.riderLevel.on(1)); if (went.tick !== hit.tick + t) throw new Error(`the world did not reach tick ${hit.tick + t} (an overlay stands: ${went.overlay})`); row.hitsInside = went.hits.filter((s) => s > hit.step); }
           const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, standIns: counts.standIns, url: window.riderLevel.png(0) }; });
           writeFileSync(at(`${dir}/${lord ? 'lord' : 'other'}-${String(t).padStart(3, '0')}.png`), pngBytes(got.url));
-          row.ticks.push(t); row.rider = got.rider; row.standIns = got.standIns;
+          row.ticks.push(t); row.rider = got.rider; row.riders.push(got.rider); row.standIns = got.standIns;
         }
         fact.hits.push(row);
         console.log(`proof: ${lord ? "a lord's hit" : "another body's hit"} at step ${hit.step}, tick ${hit.tick}: ${hit.attack} of ${hit.by}; safety until ${hit.safetyUntil} (${life} ticks); later hits inside the pictures at steps ${(row.hitsInside ?? []).join(', ') || 'none'}`);
@@ -365,7 +400,7 @@ try {
     if (a.death !== undefined) {
       // no still: the fall by the rules' own death (the pictures never committed)
       if (key !== only) { await context.close(); continue; }
-      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}`;
+      const dir = `out/work/rider/fall${key === 'wide' ? '' : `-${key}`}` + (a.death !== undefined && typeof a.tag === 'string' ? `-${a.tag}` : '');
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.death);
@@ -394,6 +429,179 @@ try {
       if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the death: ${errors.join(' | ')}`); }
       await context.close();
       break;
+    }
+    if (a.lance !== undefined) {
+      // no still: the lance's point on every key he rides and on both sides (see the head of this file). The rules are stepped and
+      // never touched; the keys and the sides are the page's hand in his item, and each picture's twin is the same step without him.
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/lance${only === 'wide' ? '' : `-${only}`}`;
+      mkdirSync(at(dir), { recursive: true });
+      const rig = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
+      const want = { gallop: a.few ? 1 : rig.gallop.length, halt: a.few ? 1 : rig.halt.length };
+      const limit = Number(a.limit ?? 240);
+      const seen = { gallop: new Set(), halt: new Set() };
+      const fact = { made: `node src/world/rider/dev/proof.mjs --lance ${a.lance}${a.few ? ' --few' : ''}${only === 'wide' ? '' : ` --window ${only}`}`, replay, ownRide: "the replay's inputs; the keys and the sides by the page's hand in his item", window: only, width, height, hz: loaded.hz, treeData: loaded.treeData, sameData: loaded.sameData, shots: [] };
+      for (let step = Number(a.lance); step < Number(a.lance) + limit && (seen.gallop.size < want.gallop || seen.halt.size < want.halt); step++) {
+        const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), step);
+        let bare = null;
+        for (const how of ['gallop', 'halt']) {
+          if (seen[how].size >= want[how]) continue;
+          await page.evaluate((h) => window.riderLevel.pose(h, 1), how);
+          const laid = (await page.evaluate(() => window.riderLevel.show(0))).lance;
+          if (laid === null || seen[how].has(laid.key) || !rig[how].includes(laid.key)) continue;
+          seen[how].add(laid.key);
+          if (bare === null) {
+            // the same step, he laid off the picture: the field as it is under him
+            await page.evaluate(() => window.riderLevel.away(2));
+            bare = `bare-${stood.step}.png`;
+            const got = await page.evaluate(() => window.riderLevel.png(0));
+            writeFileSync(at(`${dir}/${bare}`), pngBytes(got));
+            await page.evaluate(() => window.riderLevel.place(null, 0));
+          }
+          for (const facing of [1, -1]) {
+            await page.evaluate(([h, f]) => window.riderLevel.pose(h, f), [how, facing]);
+            const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, lance: counts.lance, url: window.riderLevel.png(0) }; });
+            const name = `${got.lance.key}-${facing > 0 ? 'right' : 'left'}.png`;
+            writeFileSync(at(`${dir}/${name}`), pngBytes(got.url));
+            fact.shots.push({ file: name, bare, step: stood.step, tick: stood.tick, enemies: stood.enemies, how, facing, key: got.lance.key, rider: got.rider, lance: got.lance });
+          }
+        }
+        await page.evaluate(() => window.riderLevel.pose(null, null));
+      }
+      writeFileSync(at(`${dir}/lance.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: the lance's point on ${seen.gallop.size} keys of the gallop and ${seen.halt.size} of the halt, both sides, from step ${a.lance}, in ${dir}`);
+      if (seen.gallop.size < want.gallop || seen.halt.size < want.halt) { failed = true; console.error(`proof: FAULT: not every key was laid within ${limit} steps`); }
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT on the lance's page: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
+    if (a.wing !== undefined) {
+      // no still into --out: THE NEAR WING DRAWN BY THE GAME, one window. See the head of this file.
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/wing${only === 'wide' ? '' : `-${only}`}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const rigWing = JSON.parse(readFileSync(at('src/world/rider/rig.json'), 'utf8'));
+      const stage = Number(a.holy), box = String(a.box).split(',').map(Number), limit = Number(a.limit ?? 600);
+      const places = String(a.place).split(';').map((q) => q.split(',').map(Number));
+      if (!Number.isInteger(stage) || box.length !== 4 || !box.every(Number.isFinite) || !places.every((q) => q.length === 2 && q.every(Number.isFinite))) throw new Error('--wing <step> --holy <stage> --place "dx,dy;dx,dy" --box "x0,y0,x1,y1"');
+      // the beat as the painter plays it: each part's first whole tick after the sweep, and the first tick after the cue
+      const cue = rigWing.wing.cueS * loaded.hz;
+      const beat = [];
+      let from = 0;
+      for (const [state, share] of rigWing.wing.beat) { beat.push({ state, since: Math.ceil(from) }); from += share * cue; }
+      const over = Math.ceil(from);
+      // what is cut on every key: no wing, the wing at rest, the first two parts of the beat
+      const STATES = [['none', null, null], [rigWing.wing.rest, stage, null], ...beat.slice(0, 2).map((b) => [b.state, stage, b.since])];
+      const keys = [...rigWing.gallop, ...rigWing.halt];
+      const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.wing));
+      // MY OWN RIDE: the stick let go for good at <step>, so that he and the view stand while the ticks run through the keys
+      await page.evaluate(([p, q]) => window.riderLevel.letGo(p, q), [stood.step, file.steps + 1]);
+      const start = await page.evaluate(() => window.riderLevel.where());
+      const shots = [];
+      const put = async (i) => {
+        const now = await page.evaluate(() => window.riderLevel.where());
+        await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [start.x + places[i][0] - now.x, start.y + places[i][1] - now.y]);
+      };
+      const cutOne = async (file, i, what, step, [name, holy, since], hit = null) => {
+        const got = await page.evaluate(([h, s, x, b]) => { window.riderLevel.wing(h, s, x); return window.riderLevel.cut(0, b); }, [holy, since, hit, box]);
+        writeFileSync(at(`${dir}/${file}.png`), pngBytes(got.url));
+        shots.push({ file: `${file}.png`, place: i, what, key: got.state, state: name, since, hit, step, x: got.x, y: got.y, w: got.w, h: got.h, pxPerL: got.pxPerL });
+        return got;
+      };
+      const seen = new Map();
+      let step = stood.step;
+      for (; seen.size < keys.length && step < stood.step + limit; step++) {
+        if (step > stood.step) await page.evaluate((s) => window.riderLevel.stepTo(s), step);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => { window.riderLevel.wing(null, null, null); window.riderLevel.pose(h, 1); }, how);
+          await put(0);
+          const state = await page.evaluate(() => window.riderLevel.show(0).pose.state);
+          if (seen.has(state) || !keys.includes(state)) continue;
+          seen.set(state, step);
+          for (const i of places.keys()) {
+            await put(i);
+            for (const st of STATES) await cutOne(`${i}-${state}-${st[0]}`, i, 'key', step, st);
+            // on the first key laid: the rest of the beat and the first tick after the cue, for the sheet's proof of the beat
+            if (seen.size === 1) {
+              for (const [n, b] of beat.slice(2).entries()) await cutOne(`${i}-${state}-beat${n + 2}-${b.state}`, i, 'beat', step, [b.state, stage, b.since]);
+              await cutOne(`${i}-${state}-over`, i, 'over', step, [rigWing.wing.rest, stage, over]);
+            }
+          }
+        }
+      }
+      if (seen.size < keys.length) throw new Error(`the keys laid within ${limit} steps: ${[...seen.keys()].join(', ')}`);
+      // looking left at the gallop and at the halt; then a hit and the hurt's outline by the page's hand, looking right at the gallop
+      for (const i of places.keys()) {
+        await put(i);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => window.riderLevel.pose(h, -1), how);
+          for (const st of STATES) await cutOne(`${i}-left-${how}-${st[0]}`, i, `left-${how}`, step, st);
+        }
+        await page.evaluate(() => window.riderLevel.pose('gallop', 1));
+        for (const hit of ['flash', 'hurt']) for (const st of [STATES[0], STATES[1], STATES[STATES.length - 1]]) await cutOne(`${i}-${hit}-${st[0]}`, i, hit, step, st, hit);
+      }
+      // --slow: both facings on this one tick at each gait, without the stage and with it; then THE STOP STEP BY STEP,
+      // his item made to have lost each share of the riding speed (the painter's own turn between the gaits), and the halt
+      const slow = a.slow === undefined ? [] : String(a.slow).split(',').map(Number);
+      if (!slow.every((v) => Number.isFinite(v) && v >= 0 && v < 1)) throw new Error('--slow "<share lost>,<share lost>": each from 0 to under 1');
+      if (slow.length) for (const i of places.keys()) {
+        await put(i);
+        for (const [side, facing] of [['right', 1], ['left', -1]]) for (const how of ['gallop', 'halt']) {
+          await page.evaluate(([h, f]) => window.riderLevel.pose(h, f), [how, facing]);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-side-${side}-${how}-${st[0]}`, i, `side-${side}-${how}`, step, st);
+        }
+        for (const [n, lost] of slow.entries()) {
+          await page.evaluate((l) => window.riderLevel.pose('gallop', 1, l), lost);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${n}-${st[0]}`, i, 'slow', step, st).then(async (g) => { shots[shots.length - 1].lost = lost; shots[shots.length - 1].slack = await page.evaluate(() => window.riderLevel.show(0).pose.slack); return g; });
+        }
+        await page.evaluate(() => window.riderLevel.pose('halt', 1));
+        for (const st of STATES.slice(0, 2)) await cutOne(`${i}-slow-${slow.length}-${st[0]}`, i, 'slow', step, st);
+      }
+      // --sweep <every>: THE SWEEP'S BEAT STEP BY STEP on this one tick, at each gait, looking right: his item made to
+      // say a sweep that many ticks ago (the item's own `sweepAt`, by the page's hand), at the stage asked. The ticks
+      // are read from the rig's beat: every <every>th from the sweep's tick to the first whole one after the beat's
+      // first share (the wing has opened), the last before its last share begins, every <every>th through that share
+      // (the wing closes) and the first after the cue
+      const every = a.sweep === undefined ? 0 : Number(a.sweep);
+      if (!Number.isInteger(every) || every < 0) throw new Error('--sweep <every>: a whole number of ticks');
+      const sweep = [];
+      if (every > 0) {
+        const opened = beat[1].since, closing = beat[beat.length - 1].since;
+        for (let t = 0; t < opened; t += every) sweep.push(t);
+        sweep.push(opened, closing - 1);
+        for (let t = closing; t < over; t += every) sweep.push(t);
+        sweep.push(over);
+      }
+      if (sweep.length) for (const i of places.keys()) {
+        await put(i);
+        for (const how of ['gallop', 'halt']) {
+          await page.evaluate((h) => window.riderLevel.pose(h, 1), how);
+          for (const since of sweep) await cutOne(`${i}-sweep-${how}-${since}`, i, `sweep-${how}`, step, [`since-${since}`, stage, since]);
+        }
+      }
+      // through the fall: the ages of the death moment by the page's hand until both rearing keys were laid
+      await page.evaluate(() => { window.riderLevel.wing(null, null, null); window.riderLevel.pose(null, null); });
+      const reared = new Set();
+      for (let age = 0; reared.size < rigWing.rear.length && age < Number(a.ages ?? 200); age++) {
+        await page.evaluate((n) => { window.riderLevel.wing(null, null, null); window.riderLevel.fall(n); }, age);
+        await put(0);
+        const state = await page.evaluate(() => window.riderLevel.show(0).pose.state);
+        if (reared.has(state) || !rigWing.rear.includes(state)) continue;
+        reared.add(state);
+        for (const i of places.keys()) {
+          await put(i);
+          for (const st of STATES.slice(0, 2)) await cutOne(`${i}-fall-${state}-${st[0]}`, i, 'fall', step, st).then((g) => { shots[shots.length - 1].age = age; return g; });
+        }
+      }
+      await page.evaluate(() => { window.riderLevel.fall(null); window.riderLevel.wing(null, null, null); window.riderLevel.place(null, 0); });
+      const fact = { made: `node src/world/rider/dev/proof.mjs ${process.argv.slice(2).join(' ')}`, window: w.name, key, width, height, replay, base: packBase, treeData: loaded.treeData, sameData: loaded.sameData, hz: loaded.hz,
+        step: stood.step, enemies: stood.enemies, lastStep: step, stage, box, places, slow, sweep, cueTicks: cue, beat, over, keys: Object.fromEntries(seen), reared: [...reared], asked, shots, errors, outside };
+      writeFileSync(at(`${dir}/wing.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: the wing in ${w.name}: ${shots.length} cuts on ${seen.size} keys and ${reared.size} of the fall, steps ${stood.step} to ${step}, in ${dir}`);
+      if (errors.length || outside.length || reared.size < rigWing.rear.length) { failed = true; console.error(`proof: FAULT in the wing of ${key}: ${errors.join(' | ')} ${[...reared].join(', ')}`); }
+      await context.close();
+      continue;
     }
     if (a.floor !== undefined) {
       // no still: THE AURA OVER TWO PIECES OF THE FLOOR, the wide window. The ride stepped to <step>; without --place one picture of
@@ -448,6 +656,36 @@ try {
         for (const [i, [dx, dy]] of places.entries()) {
           await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
           fact.plain.push(await shot(`plain-${i}`));
+          // --gallop: the same piece once more, his item made to say the whole riding speed by the page's hand (level.ts, `gallop`)
+          if (a.gallop) {
+            await page.evaluate(() => window.riderLevel.gallop(true));
+            (fact.gallop ??= []).push(await shot(`gallop-${i}`));
+            await page.evaluate(() => window.riderLevel.gallop(false));
+          }
+          // --sides: the same piece at the gallop, looking right and looking left by the page's hand (level.ts, `pose`)
+          if (a.sides) {
+            for (const [word, facing] of [['right', 1], ['left', -1]]) {
+              await page.evaluate((f) => window.riderLevel.pose('gallop', f), facing);
+              (fact[word] ??= []).push(await shot(`${word}-${i}`));
+            }
+            await page.evaluate(() => window.riderLevel.pose(null, null));
+          }
+          // --ways: the same piece at the gallop riding up, down and the four aslant by the page's hand (level.ts, `pose`,
+          // `way`): his picture on the side the way has (up and down: looking right) with the blade on the ground along the
+          // way (way-<word>-<i>), then the blade alone, his picture laid off the view (blade-<word>-<i>)
+          if (a.ways) {
+            for (const [word, sx, sy] of WAYS) {
+              const facing = sx < 0 ? -1 : 1, angle = Math.atan2(sy, sx);
+              await page.evaluate(([f, w, x, y]) => { window.riderLevel.pose('gallop', f); window.riderLevel.way(w, x, y); }, [facing, angle, dx, dy]);
+              const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, lance: counts.lance, pose: counts.pose, url: window.riderLevel.png(0) }; });
+              writeFileSync(at(`${dir}/way-${word}-${i}.png`), pngBytes(got.url));
+              ((fact.ways ??= [])[i] ??= {})[word] = { facing, angle, rider: got.rider, lance: got.lance, pose: got.pose };
+              await page.evaluate(() => window.riderLevel.away(3));
+              await shot(`blade-${word}-${i}`);
+              await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
+            }
+            await page.evaluate(() => { window.riderLevel.pose(null, null); window.riderLevel.way(null); });
+          }
         }
         await page.evaluate(() => window.riderLevel.place(null, 0));
         fact.rise = await page.evaluate(() => window.riderLevel.rise());
@@ -574,7 +812,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.lance === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.wing === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);

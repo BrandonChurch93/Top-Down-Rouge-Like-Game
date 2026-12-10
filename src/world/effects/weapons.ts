@@ -10,6 +10,7 @@
 // `left` below is set and read within one call).
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { EffectSettings, SettingsOf } from './steel';
+import { REACH_STATE } from './reach';
 
 // PICKS of the fit, every one a share: no length or time of the game stands here.
 export const AFTER = {
@@ -46,6 +47,10 @@ export interface ShapeFacts {
 export interface ShapePainters {
   greatsword(settings: SettingsOf): WorldPainter;
   lance(settings: SettingsOf): WorldPainter;
+  /** The Greatsword's reach, filled (reach.ts): for the item the scene lists on the ground with the state `reach`. It reads no setting. */
+  greatswordReach(): WorldPainter;
+  /** The Lance's held light, the pale band of its lane (reach.ts): under the thrust, live and kept. It reads no setting. */
+  lanceBand(): WorldPainter;
   sunder(settings: SettingsOf): WorldPainter;
   flail(settings: SettingsOf): WorldPainter;
   arrow(): WorldPainter;
@@ -56,10 +61,39 @@ export interface ShapePainters {
   bell(settings: SettingsOf): WorldPainter;
   censer(settings: SettingsOf): WorldPainter;
   curse(settings: SettingsOf): WorldPainter;
+  /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
+  unbrokenWave(settings: SettingsOf): WorldPainter;
+  /** The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. */
+  pyre(settings: SettingsOf): WorldPainter;
+  /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
+  stone(): WorldPainter;
+  /** The Cinder Hatchets' hatchet in flight (hatchets.ts): it reads what is left of its shape itself. */
+  hatchet(): WorldPainter;
+  /** The Rime Glaive in flight (glaive.ts): it reads what is left of its shape itself. */
+  glaive(): WorldPainter;
+  /** The Storm Falcons' dive, its strike and the Eagles' lightning (falcons.ts): it reads what is left of its shapes itself. */
+  falcon(settings: SettingsOf): WorldPainter;
+  /** The Saint's Ray's beam (ray.ts): it reads what is left of its shape itself. */
+  ray(settings: SettingsOf): WorldPainter;
+  /** The Iron Snares' trap, its snap and the Maw's bites and pull (snares.ts): it reads what is left of its shape itself. */
+  snare(settings: SettingsOf): WorldPainter;
+  /** The Plague Mire's pool and the Drowned Fen's surface, their welling and their bubbles (mire.ts): it reads what is left of its shape itself. */
+  mire(settings: SettingsOf): WorldPainter;
+  /** The Comet Flail (comet.ts): the ball's circle is the comet's; every other circle of the look goes to `blast`, the Fireball's own painters. */
+  comet(settings: SettingsOf, blast: WorldPainter): WorldPainter;
+  /** The Cathedral of Dawn's smoke (cathedral.ts): the look's circle at the knight. */
+  cathedralSmoke(settings: SettingsOf): WorldPainter;
+  /** The Cathedral of Dawn's star (cathedral.ts): a box a beam. */
+  cathedralStar(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
-export interface ShapeLine { look: string; painter: WorldPainter }
+/**
+ * A line of the register: the look's painter in every form, and, where a form is laid by a painter of its own
+ * (`forms`, by the rules' id of the form), that one for that form (the register finds a painter by its look and
+ * form before it finds the look's own: src/world/index.ts, lookFor).
+ */
+export interface ShapeLine { look: string; painter: WorldPainter; forms?: Readonly<Record<string, WorldPainter>> }
 
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -90,9 +124,27 @@ function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPaint
   };
 }
 
+/**
+ * The Greatsword's two items (the lead's ruling of Dec 6, 2026, 10:35 AM MT; the scene builder's mail of
+ * 10:37 AM MT): the scene lists the cut's sector as ever, over the bodies, and ONCE MORE on the ground under
+ * the marks with the state `reach` and every other number the same. The fill is laid for the second and the
+ * cut for the first, never both for one: a cut laid for the ground's item would lie under the bodies twice.
+ */
+function reachOr(fill: WorldPainter, cut: WorldPainter): WorldPainter {
+  return (item, sink): void => { (item.state === REACH_STATE ? fill : cut)(item, sink); };
+}
+
 /** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
 function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
+}
+
+/** The Cathedral of Dawn's two kinds of shape, each to its own painter: the circle the smoke, a box a beam (src/sim/weapons/cathedral_of_dawn.ts). */
+function cathedralOf(smoke: WorldPainter, beam: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'circle') smoke(item, sink);
+    else if (item.shape === 'box') beam(item, sink);
+  };
 }
 
 /** The phase of a shape that cannot hit yet (src/sim/contract/types.ts, WeaponShape.phase; the item's `state`). */
@@ -199,21 +251,97 @@ function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
   };
 }
 
+/**
+ * R88 (kit/REQUESTS.md; src/contracts/world.ts, WorldPainter.dimInMark; the lead's ruling of Dec 4, 2026, 4:46 AM
+ * MT: "the scene's sink holds a listed look's pictures at effect_in_mark_alpha inside the danger marks as painted
+ * (R87) and round a drawn missile, to the pixel ... you set it on the eight you paint ... Nothing of yours dims a
+ * whole picture"): the looks of the weapons, of those this folder paints, that the plan names as held down inside
+ * a mark (game-plan/BALANCE-weapons.md l.1208: "Greatsword (Crimson Oath circle), Knight's Lance (Sunderlance
+ * line and burst), Fireball, Pyre Nova, Frost Horn, Iron Bulwark, Thunder Bell, ... Censer, ..."): seven looks,
+ * eight pictures (the Lance's thrust and its Sunder burst are one look).
+ * AND THE PYRE NOVA, the same line's fourth name, since Dec 6, 2026 (pyre.ts): nine looks, ten pictures.
+ * AND THE UNBROKEN CHARGE (the same line: "The six fusions do the same"; the lead's ruling of Dec 5, 2026, 2:05 AM MT
+ * on the look's sheet, its Q4): its thrust and its wave, one look.
+ * PICK (the same line): the Greatsword is listed WHOLE, every cut and every form, where the plan's words in
+ * brackets name the Crimson Oath circle alone: a painter is named a look, in every form (index.ts), and a cut's
+ * arc across a mark is as bright a shape as the round. To undo: name the Greatsword's evolved form a painter of
+ * its own in index.ts and say the word on that one alone.
+ * AND THE RUNE STONES, which the plan's line does NOT name (it names eleven weapons and the six fusions): A WORKING
+ * PICK OF THE LEAD BEYOND THE PLAN'S LIST (his ruling of Dec 7, 2026, 1:13 AM MT, on the sheet of row O1895, the
+ * Bell, the Stones, the Horn and the Fireball beside a danger mark in the three palettes; the same line of the plan
+ * opens with the aim: "Enemy danger marks must stay readable over every weapon effect"). To undo: take the name out.
+ * THE STORM FALCONS ARE NOT IN THIS LIST (falcons.ts; the same line: "Storm Falcons (Storm Eagles' bolts)").
+ * PICK (Dec 9, 2026, on the game's stills of the look over main 988badfc, assets-src/fx-falcon/proof): the plan's
+ * words in brackets name the Eagles' bolts alone, and a base falcon held down over a mark is all but gone (SEEN on
+ * the stills: the bird fades to a ghost). So the base form's painter says nothing and the bird crosses a mark as
+ * it is; the EVOLVED form has a painter of its own that says the word (shapeLines, `forms`; FALCON_HELD_FORM), and
+ * since the scene knows a painter by look and form and dims all that it lays, the Eagles' bird, trace and strike
+ * are held down with their lightning. To hold the lightning alone down the scene would have to tell a painter's
+ * items apart (asked of the lead for kit/REQUESTS.md). To undo: take `forms` off the line.
+ * AND THE SAINT'S RAY, the same line's "Saint's Ray", since Dec 9, 2026 (ray.ts): WHOLE, both forms, as the plan's
+ * words name it with nothing in brackets.
+ * AND THE PLAGUE MIRE, the same line's "Plague Mire", since Dec 9, 2026 (mire.ts): WHOLE, both forms.
+ * AND THE COMET FLAIL, the second of the six fusions here, since Dec 9, 2026 (comet.ts): WHOLE, the comet and
+ * the fireball of each full circle.
+ * AND THE CATHEDRAL OF DAWN, the third, since the same day (cathedral.ts): WHOLE, the smoke and the star's beams
+ * (the smoke lies with the scene's ground looks, which the scene holds down inside a mark as they lie).
+ * OF THE PLAN'S LIST NOT HERE TODAY: three of the six fusions
+ * (Stormward Snares, Frostfire Maelstrom, The Wild Hunt): this folder names no line
+ * of the register for their looks yet (shapeLines, below), and the list holds only looks it paints; each joins on
+ * the day its painter is named.
+ */
+export const DIM_IN_MARK: readonly string[] = ['greatsword', 'knight_lance', 'fireball', 'pyre_nova', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'unbroken_charge', 'rune_stones', 'saints_ray', 'plague_mire', 'comet_flail', 'cathedral_of_dawn'];
+
+/**
+ * The form of the Storm Falcons whose painter says the word of a look held down inside a danger mark and near a
+ * drawn missile (game-plan/BALANCE-weapons.md l.1208: "Storm Falcons (Storm Eagles' bolts)"; the note above).
+ * The id of the form is the rules' (src/sim/contract/types.ts, Slot.form).
+ */
+export const FALCON_HELD_FORM = 'evolved';
+
+/** The Unbroken Charge's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const UNBROKEN_CHARGE = 'unbroken_charge';
+
+/** The Cathedral of Dawn's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const CATHEDRAL_OF_DAWN = 'cathedral_of_dawn';
+
+/** The Comet Flail's id of the data (the fusion's look; one of the six fusions of game-plan/BALANCE-weapons.md l.1208, so it is listed above). */
+export const COMET_FLAIL = 'comet_flail';
+
+/** The Unbroken Charge's two shapes, each to its painter: the thrust's capsule, the wave's circle; no other shape is drawn. */
+function chargeOf(thrust: WorldPainter, wave: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'capsule') thrust(item, sink);
+    else if (item.shape === 'circle') wave(item, sink);
+  };
+}
+
+/** The painter, saying the word of a listed look (WorldPainter.dimInMark). It lays what it laid: the scene's sink does the dimming. */
+export function listed(painter: WorldPainter): WorldPainter {
+  return Object.assign(painter, { dimInMark: true as const });
+}
+
 /** The lines of the register: every weapon of LA1.1 that lays a shape. */
 export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
-  return [
+  const lines: ShapeLine[] = [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
-    { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
+    // the same sector listed on the ground with the state `reach`: its fill, and no cut (reachOr)
+    // (the shape of its tell before the hit, the cut's whole sector in the phase `tell`, is not drawn as the cut: notTell)
+    { look: 'greatsword', painter: notTell(only('sector', reachOr(of.greatswordReach(), fading(settings, of.greatsword)))) },
     // a capsule a thrust; a circle the burst the evolved line ends in
     // (the shape of its wind-up is not drawn: notTell)
-    { look: 'knight_lance', painter: notTell(lanceOf(fading(settings, of.lance), of.sunder(settings), facts)) },
+    // the same capsule listed on the ground with the state `reach` (the scene builder's row of Dec 6, 2026, 1:15 PM MT, agent/scene-t54
+    // e4a4f23a: under the bodies and under the danger marks, every other word the first's): the pale band of its lane, held over the steps
+    // the scene keeps it (reach.ts), and no thrust; for the first item the thrust and no band (reachOr)
+    { look: 'knight_lance', painter: notTell(lanceOf(reachOr(of.lanceBand(), fading(settings, of.lance)), of.sunder(settings), facts)) },
     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
     // the arrow in flight, a capsule from where it was to where it is
     { look: 'longbow', painter: only('capsule', whileListed(arrowOf(of.arrow()))) },
     { look: 'fireball', painter: fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts) },
     // a sector at the knight, r the gust's length, for the hit window
-    { look: 'frost_horn', painter: only('sector', fading(settings, of.horn)) },
+    // (the shape of its tell before the hit, the cone in the phase `tell`, is not drawn as the gust: notTell)
+    { look: 'frost_horn', painter: notTell(only('sector', fading(settings, of.horn))) },
     // the wave after a block only: a circle at the knight whose r is the wave's front on this tick
     // (the shape of its wind-up, the whole circle the wave will reach, is not drawn: notTell)
     { look: 'iron_bulwark', painter: notTell(only('circle', fading(settings, of.bulwark))) },
@@ -223,5 +351,60 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'censer', painter: only('circle', whileListed(of.censer(settings))) },
     // a thread a strike, from where the curse leaves to the body struck, on the strike's one tick
     { look: 'blight_curse', painter: curseOf(of.curse(settings), facts) },
+    // THE PYRE NOVA (game-plan/BALANCE-weapons.md l.426: "A ring of flame grows from the knight and pushes."; the
+    // lead's order of Dec 6, 2026, 12:30 AM MT): a ring at the knight, its band the band that hits on this tick,
+    // for the ring's growth; then it goes out where it ended (pyre.ts). The rules lay no shape for its wind-up.
+    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings))) },
+    // THE RUNE STONES (game-plan/BALANCE-weapons.md l.703; the lead's order of Dec 6, 2026, 12:30 AM MT): a circle
+    // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
+    // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
+    { look: 'rune_stones', painter: only('circle', of.stone()) },
+    // THE CINDER HATCHETS (game-plan/BALANCE-weapons.md l.379; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a
+    // capsule a hatchet in flight, from where it was to where it is, for as long as the rules list it: the
+    // hatchet born at the saddle, its tongue and its sparks, over the shadow that is its hit (hatchets.ts). The
+    // evolved form's burst (a circle of one tick) is laid by no painter yet.
+    { look: 'cinder_hatchets', painter: only('capsule', of.hatchet()) },
+    // THE RIME GLAIVE (game-plan/BALANCE-weapons.md l.527; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a circle
+    // the glaive in flight, out and back, over the shadow that is its hit; its trace out and its chips back where
+    // the scene tells its way (glaive.ts).
+    { look: 'rime_glaive', painter: only('circle', of.glaive()) },
+    // THE STORM FALCONS (game-plan/BALANCE-weapons.md l.751; the lead's order of Dec 9, 2026, 3:57 AM MT): a circle
+    // a dive in flight, its strike at the foe, and, evolved, the lightning's circle of one tick (falcons.ts).
+    // (the dive's circle while the bird rises and the tell at the foe, both in the phase `tell`, are not drawn: notTell)
+    // The evolved form is laid by a painter of its own, the same look, that says the word of a look held down
+    // inside a danger mark (DIM_IN_MARK's note): two painters, since `listed` writes the word on the one it is given.
+    { look: 'storm_falcons', painter: notTell(only('circle', of.falcon(settings))), forms: { [FALCON_HELD_FORM]: listed(notTell(only('circle', of.falcon(settings)))) } },
+    // THE SAINT'S RAY (game-plan/BALANCE-weapons.md l.843; the lead's order of Dec 9, 2026, 3:57 AM MT): a box a
+    // beam from the knight, relaid every tick of its full circle; evolved, two boxes, two beams (ray.ts).
+    // (the beam where it will appear, a box in the phase `tell` through the wind-up, is not drawn: notTell)
+    { look: 'saints_ray', painter: notTell(only('box', of.ray(settings))) },
+    // THE IRON SNARES (game-plan/BALANCE-weapons.md l.603; the lead's order of Dec 9, 2026, 3:57 AM MT): a circle a
+    // snare, waiting (a tell until it arms, armed after) and sprung; evolved, the Maw of the Pit (snares.ts).
+    // PICK: NOT notTell. The circle in the phase `tell` is the trap as it lands, the weapon's own iron and no
+    // shape on the floor before a blow; the painter lays the trap on it. Not in the plan's list of what a danger
+    // mark holds down (l.1208); a ground effect, held under the plan's cap by its own painter (l.1211).
+    { look: 'iron_snares', painter: only('circle', of.snare(settings)) },
+    // THE PLAGUE MIRE (game-plan/BALANCE-weapons.md l.937; the lead's order of Dec 9, 2026, 3:57 AM MT; his ruling
+    // of 9:11 AM on the join): a circle a pool, a tell while it bubbles and live while it ticks; evolved, the
+    // Drowned Fen, growing with its age (mire.ts).
+    // PICK: NOT notTell. The plan's own words for the tell are a look (l.141: "A pool bubbles for 0.30 s (weapon
+    // colour, never enemy danger colour)"): the pool wells up and its bubbles swell. In the plan's list of what a
+    // danger mark holds down (l.1208, DIM_IN_MARK); a ground effect, under the plan's cap (l.1211).
+    { look: 'plague_mire', painter: only('circle', of.mire(settings)) },
+    // THE UNBROKEN CHARGE (the fusion of the Lance and the Bulwark; the mapper's row O961; the lead's rulings of
+    // Dec 5, 2026, 2:05 AM MT on the look's sheet): a capsule a thrust, THE LANCE'S OWN, untinted; a circle the
+    // wave, its front run out by the painter with the warm ring inside it (unbroken.ts); a wind-up lays nothing.
+    // The shield has no shape of the rules yet (the two seams asked of the scene by the lead on that day).
+    { look: UNBROKEN_CHARGE, painter: notTell(chargeOf(fading(settings, of.lance), of.unbrokenWave(settings))) },
+    // THE COMET FLAIL (the fusion of the Flail and the Fireball; game-plan/BALANCE-weapons.md l.1134; the lead's
+    // order of Dec 9, 2026, 3:57 AM MT): the ball's circle the comet on its chain with its tail (comet.ts); the
+    // circle of each fireball hurled THE FIREBALL'S OWN, laid as the look `fireball` lays it (fireballOf).
+    { look: COMET_FLAIL, painter: of.comet(settings, fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts)) },
+    // THE CATHEDRAL OF DAWN (the fusion of the Censer and the Saint's Ray; game-plan/BALANCE-weapons.md l.1126; the
+    // lead's order of Dec 9, 2026, 3:57 AM MT): the circle at the knight the smoke, for as long as the rules list it
+    // (smoke is where the rules say and nowhere after); a box a beam of the star, on its flash and for as long as
+    // the scene lists it on; the beams the next flash will be, in the phase `tell`, are not drawn (notTell).
+    { look: CATHEDRAL_OF_DAWN, painter: notTell(cathedralOf(whileListed(of.cathedralSmoke(settings)), of.cathedralStar(settings))) },
   ];
+  return lines.map((l) => (DIM_IN_MARK.includes(l.look) ? { ...l, painter: listed(l.painter) } : l));
 }

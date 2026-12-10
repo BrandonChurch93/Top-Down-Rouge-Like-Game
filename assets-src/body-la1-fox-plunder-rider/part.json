@@ -1,0 +1,654 @@
+{
+  "part": "body-la1-fox-plunder-rider",
+  "pack": "la1",
+  "size": {
+    "px": 521,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 521 px is the height of the Fox Plunder-Rider's approved body (EN5-3, passed-in/EN5-3-fox-plunder-rider-cut.png) from its lowest hoof to the top of the hoard, over which cut-keys.py lays the rider and the boar to find each layer's one factor."
+  },
+  "anchor": [
+    600,
+    900
+  ],
+  "frames": [
+    {
+      "name": "rider-rest-1",
+      "file": "keys/rider-rest-1.png",
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "rider-rest-2",
+      "file": "keys/rider-rest-2.png",
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "rider-caltrop-tell-1",
+      "file": "keys/rider-caltrop-tell-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "rider-caltrop-tell-2",
+      "file": "keys/rider-caltrop-tell-2.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "rider-caltrop-tell-3",
+      "file": "keys/rider-caltrop-tell-3.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "rider-caltrop-strike-1",
+      "file": "keys/rider-caltrop-strike-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "rider-caltrop-recovery-1",
+      "file": "keys/rider-caltrop-recovery-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "rider-knife-tell-1",
+      "file": "keys/rider-knife-tell-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "rider-knife-strike-1",
+      "file": "keys/rider-knife-strike-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "rider-knife-recovery-1",
+      "file": "keys/rider-knife-recovery-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "rider-caltrop-recovery-2",
+      "file": "keys/rider-caltrop-recovery-2.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "rider-caltrop-recovery-3",
+      "file": "keys/rider-caltrop-recovery-3.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "rider-knife-recovery-2",
+      "file": "keys/rider-knife-recovery-2.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "rider-knife-recovery-3",
+      "file": "keys/rider-knife-recovery-3.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "rider-knife-tell-2",
+      "file": "keys/rider-knife-tell-2.png",
+      "from": "original/t1_threeknives.png"
+    },
+    {
+      "name": "rider-knife-tell-3",
+      "file": "keys/rider-knife-tell-3.png",
+      "from": "original/t1_threeknives.png"
+    },
+    {
+      "name": "rider-ride-1",
+      "file": "keys/rider-ride-1.png",
+      "from": "original/t1_ride.png"
+    },
+    {
+      "name": "rider-ride-2",
+      "file": "keys/rider-ride-2.png",
+      "from": "original/t1_ride.png"
+    },
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "move-5",
+      "file": "keys/move-5.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "move-6",
+      "file": "keys/move-6.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "move-7",
+      "file": "keys/move-7.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "move-8",
+      "file": "keys/move-8.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "gore-tell-1",
+      "file": "keys/gore-tell-1.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "gore-tell-2",
+      "file": "keys/gore-tell-2.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "gore-tell-3",
+      "file": "keys/gore-tell-3.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "gore-strike-1",
+      "file": "keys/gore-strike-1.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "gore-strike-2",
+      "file": "keys/gore-strike-2.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "gore-recovery-1",
+      "file": "keys/gore-recovery-1.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "gore-recovery-2",
+      "file": "keys/gore-recovery-2.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "gore-recovery-3",
+      "file": "keys/gore-recovery-3.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "headoff-1",
+      "file": "keys/headoff-1.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "headoff-2",
+      "file": "keys/headoff-2.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "headoff-3",
+      "file": "keys/headoff-3.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "headoff-4",
+      "file": "keys/headoff-4.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "open-2",
+      "file": "keys/open-2.png",
+      "from": "original/t1_breath.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_breath.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "entry-4",
+      "file": "keys/entry-4.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "escape-1",
+      "file": "keys/escape-1.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "escape-2",
+      "file": "keys/escape-2.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "escape-3",
+      "file": "keys/escape-3.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "death-4",
+      "file": "keys/death-4.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-rider-rest-1",
+      "file": "edge/rider-rest-1.png",
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "edge-rider-rest-2",
+      "file": "edge/rider-rest-2.png",
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "edge-rider-caltrop-tell-1",
+      "file": "edge/rider-caltrop-tell-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "edge-rider-caltrop-tell-2",
+      "file": "edge/rider-caltrop-tell-2.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "edge-rider-caltrop-tell-3",
+      "file": "edge/rider-caltrop-tell-3.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "edge-rider-caltrop-strike-1",
+      "file": "edge/rider-caltrop-strike-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "edge-rider-caltrop-recovery-1",
+      "file": "edge/rider-caltrop-recovery-1.png",
+      "from": "original/t1_sack.png"
+    },
+    {
+      "name": "edge-rider-knife-tell-1",
+      "file": "edge/rider-knife-tell-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "edge-rider-knife-strike-1",
+      "file": "edge/rider-knife-strike-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "edge-rider-knife-recovery-1",
+      "file": "edge/rider-knife-recovery-1.png",
+      "from": "original/t1_knife.png"
+    },
+    {
+      "name": "edge-rider-caltrop-recovery-2",
+      "file": "edge/rider-caltrop-recovery-2.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "edge-rider-caltrop-recovery-3",
+      "file": "edge/rider-caltrop-recovery-3.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "edge-rider-knife-recovery-2",
+      "file": "edge/rider-knife-recovery-2.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "edge-rider-knife-recovery-3",
+      "file": "edge/rider-knife-recovery-3.png",
+      "from": "original/t1_recover.png"
+    },
+    {
+      "name": "edge-rider-knife-tell-2",
+      "file": "edge/rider-knife-tell-2.png",
+      "from": "original/t1_threeknives.png"
+    },
+    {
+      "name": "edge-rider-knife-tell-3",
+      "file": "edge/rider-knife-tell-3.png",
+      "from": "original/t1_threeknives.png"
+    },
+    {
+      "name": "edge-rider-ride-1",
+      "file": "edge/rider-ride-1.png",
+      "from": "original/t1_ride.png"
+    },
+    {
+      "name": "edge-rider-ride-2",
+      "file": "edge/rider-ride-2.png",
+      "from": "original/t1_ride.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "edge-move-5",
+      "file": "edge/move-5.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "edge-move-6",
+      "file": "edge/move-6.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "edge-move-7",
+      "file": "edge/move-7.png",
+      "from": "original/t1_boar.png"
+    },
+    {
+      "name": "edge-move-8",
+      "file": "edge/move-8.png",
+      "from": "original/t1_between.png"
+    },
+    {
+      "name": "edge-gore-tell-1",
+      "file": "edge/gore-tell-1.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "edge-gore-tell-2",
+      "file": "edge/gore-tell-2.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "edge-gore-tell-3",
+      "file": "edge/gore-tell-3.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "edge-gore-strike-1",
+      "file": "edge/gore-strike-1.png",
+      "from": "original/t1_gore.png"
+    },
+    {
+      "name": "edge-gore-strike-2",
+      "file": "edge/gore-strike-2.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "edge-gore-recovery-1",
+      "file": "edge/gore-recovery-1.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "edge-gore-recovery-2",
+      "file": "edge/gore-recovery-2.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "edge-gore-recovery-3",
+      "file": "edge/gore-recovery-3.png",
+      "from": "original/t1_gorehit.png"
+    },
+    {
+      "name": "edge-headoff-1",
+      "file": "edge/headoff-1.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "edge-headoff-2",
+      "file": "edge/headoff-2.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "edge-headoff-3",
+      "file": "edge/headoff-3.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "edge-headoff-4",
+      "file": "edge/headoff-4.png",
+      "from": "original/t1_shy.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_open.png"
+    },
+    {
+      "name": "edge-open-2",
+      "file": "edge/open-2.png",
+      "from": "original/t1_breath.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_breath.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "edge-entry-4",
+      "file": "edge/entry-4.png",
+      "from": "original/t1_enter.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "edge-escape-1",
+      "file": "edge/escape-1.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "edge-escape-2",
+      "file": "edge/escape-2.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "edge-escape-3",
+      "file": "edge/escape-3.png",
+      "from": "original/t1_flee.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-death-4",
+      "file": "edge/death-4.png",
+      "from": "original/t1_fall.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_fox_plunder_rider",
+      "form": "boss",
+      "sets": {
+        "rider-rest": [
+          "rider-rest-1",
+          "rider-rest-2"
+        ],
+        "rider-caltrop-tell": [
+          "rider-caltrop-tell-1",
+          "rider-caltrop-tell-2",
+          "rider-caltrop-tell-3"
+        ],
+        "rider-caltrop-strike": [
+          "rider-caltrop-strike-1"
+        ],
+        "rider-caltrop-recovery": [
+          "rider-caltrop-recovery-1",
+          "rider-caltrop-recovery-2",
+          "rider-caltrop-recovery-3"
+        ],
+        "rider-knife-tell": [
+          "rider-knife-tell-1",
+          "rider-knife-tell-2",
+          "rider-knife-tell-3"
+        ],
+        "rider-knife-strike": [
+          "rider-knife-strike-1"
+        ],
+        "rider-knife-recovery": [
+          "rider-knife-recovery-1",
+          "rider-knife-recovery-2",
+          "rider-knife-recovery-3"
+        ],
+        "rider-ride": [
+          "rider-ride-1",
+          "rider-ride-2"
+        ],
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4",
+          "move-5",
+          "move-6",
+          "move-7",
+          "move-8"
+        ],
+        "gore-tell": [
+          "gore-tell-1",
+          "gore-tell-2",
+          "gore-tell-3"
+        ],
+        "gore-strike": [
+          "gore-strike-1",
+          "gore-strike-2"
+        ],
+        "gore-recovery": [
+          "gore-recovery-1",
+          "gore-recovery-2",
+          "gore-recovery-3"
+        ],
+        "headoff": [
+          "headoff-1",
+          "headoff-2",
+          "headoff-3",
+          "headoff-4"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "open": [
+          "open-1",
+          "open-2"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3",
+          "entry-4"
+        ],
+        "escape": [
+          "escape-1",
+          "escape-2",
+          "escape-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3",
+          "death-4"
+        ]
+      }
+    }
+  ]
+}

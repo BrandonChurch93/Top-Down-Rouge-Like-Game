@@ -1,0 +1,197 @@
+{
+  "made": "python3 assets-src/walls-la1/proof10.py",
+  "tree": "6f30479618a1f1143fe5ad3309a1714ed9a5273f",
+  "tree_words": "a scratch union, local, never pushed: the walls' trial, the scene's fill, the contract and the floors' branch at 46f3ede935134c0e78a6af6d4e398f7ec2731a08; B is that tree with the one line of look.ts changed",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": {
+    "before": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,2 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 15 --own-view",
+    "built": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,2 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 15 --deck --own-view",
+    "probe": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,2 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 15 --deck --own-view"
+  },
+  "probe_diff": [
+    "-  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.6, cellHL: 1.25, share: 0.86, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },",
+    "+  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },"
+  ],
+  "rule": {
+    "pave_sat_under": 135,
+    "pave_light_over": 110,
+    "of": 255,
+    "space": "PIL's HSV"
+  },
+  "windows": {
+    "wide": {
+      "window_px": [
+        1920,
+        1080
+      ],
+      "px_per_L": 80.0,
+      "stand_in_slab_rows_px": [
+        0,
+        327
+      ],
+      "deck_rows_px": [
+        328,
+        1079
+      ],
+      "bounds_line_by_the_state_px": 327.5,
+      "deck_px": 1443840,
+      "deck_L_in_view": 9.4,
+      "tick": 260,
+      "rider": {
+        "x": 14.748883436647656,
+        "y": -8.849315775939974
+      },
+      "level": "LA1.5",
+      "seed": 20261202,
+      "view": {
+        "x": 15.010896347807266,
+        "y": -8.34375,
+        "w": 24,
+        "h": 13.5
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "stand_ins_sha256": "8e363b769da7ea5b6f4dfd52ae53b9626f1f78dbd2321dff65b1fce01576d59c",
+      "states": {
+        "before": {
+          "slab_top_px": 77262,
+          "share_of_the_deck": 0.0535,
+          "pictures": 211,
+          "standIns": 6,
+          "sha256": "f6efb6295d7ac78d5e0d78a6d4864c315f35ee0fca2795df45d4d57fcc38f6b3",
+          "px_that_differ_from_before": 0
+        },
+        "built": {
+          "slab_top_px": 207678,
+          "share_of_the_deck": 0.1438,
+          "pictures": 323,
+          "standIns": 6,
+          "sha256": "351c0aadc144446b7d768172b91cdb20793d198aca4aa3f980a63302480584fc",
+          "px_that_differ_from_before": 1117341
+        },
+        "probe": {
+          "slab_top_px": 412573,
+          "share_of_the_deck": 0.2857,
+          "pictures": 639,
+          "standIns": 6,
+          "sha256": "80d506a1ce30948a9c77920b00f91be1441d3911f3b8934f5725dafdb6624782",
+          "px_that_differ_from_before": 1414495
+        }
+      },
+      "px_that_differ_over_the_wall": [
+        0,
+        38621,
+        36651
+      ]
+    },
+    "phoneUpright": {
+      "window_px": [
+        1179,
+        2556
+      ],
+      "px_per_L": 96.44,
+      "stand_in_slab_rows_px": [
+        0,
+        718
+      ],
+      "deck_rows_px": [
+        719,
+        2555
+      ],
+      "bounds_line_by_the_state_px": 719.16,
+      "deck_px": 2165823,
+      "deck_L_in_view": 19.05,
+      "tick": 261,
+      "rider": {
+        "x": 14.79690216404945,
+        "y": -8.878129083100815
+      },
+      "level": "LA1.5",
+      "seed": 20261202,
+      "view": {
+        "x": 15.05890948592835,
+        "y": -5.205436997836099,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "bounds": {
+        "x0": null,
+        "y0": -11,
+        "x1": null,
+        "y1": 11
+      },
+      "stand_ins_sha256": "ab4584bbfcb71e71b4ac76a0f81fdc786494639fc6c032eb101bebc779eea3ab",
+      "states": {
+        "before": {
+          "slab_top_px": 127815,
+          "share_of_the_deck": 0.059,
+          "pictures": 196,
+          "standIns": 6,
+          "sha256": "eba1cc65de2fa34afc1095dbb06062d57449789da38132cb6b0f7a90f9bd1321",
+          "px_that_differ_from_before": 0
+        },
+        "built": {
+          "slab_top_px": 285380,
+          "share_of_the_deck": 0.1318,
+          "pictures": 316,
+          "standIns": 6,
+          "sha256": "f6338c7ebeb6f6a777991fbf88bcdc9bcdde66cbc0bddc0f88b7718d63f92dfd",
+          "px_that_differ_from_before": 1665855
+        },
+        "probe": {
+          "slab_top_px": 602837,
+          "share_of_the_deck": 0.2783,
+          "pictures": 642,
+          "standIns": 6,
+          "sha256": "8bb65b63555baf8ae6f885f6a0220a670c40d09b668352081c0649193c2e1703",
+          "px_that_differ_from_before": 2108565
+        }
+      },
+      "px_that_differ_over_the_wall": [
+        0,
+        40799,
+        30565
+      ]
+    }
+  },
+  "whole_stills": [
+    {
+      "file": "Dusk Knight - Bridge deck before, wide - 1920x1080.jpg",
+      "bytes": 744411
+    },
+    {
+      "file": "Dusk Knight - Bridge deck A, courses, wide - 1920x1080.jpg",
+      "bytes": 795139
+    },
+    {
+      "file": "Dusk Knight - Bridge deck B, probe, wide - 1920x1080.jpg",
+      "bytes": 858830
+    },
+    {
+      "file": "Dusk Knight - Bridge deck before, upright phone - 1179x2556.jpg",
+      "bytes": 942846
+    },
+    {
+      "file": "Dusk Knight - Bridge deck A, courses, upright phone - 1179x2556.jpg",
+      "bytes": 999046
+    },
+    {
+      "file": "Dusk Knight - Bridge deck B, probe, upright phone - 1179x2556.jpg",
+      "bytes": 1090799
+    }
+  ],
+  "sheet": {
+    "file": "Dusk Knight - land 1 eleventh sheet, the Bridge's deck - 2352x2668.jpg",
+    "bytes": 2008853,
+    "quality": 92,
+    "size": [
+      2352,
+      2668
+    ]
+  }
+}

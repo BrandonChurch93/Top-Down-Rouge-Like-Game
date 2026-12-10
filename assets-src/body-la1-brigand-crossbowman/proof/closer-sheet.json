@@ -1,0 +1,183 @@
+{
+ "part": "body-la1-brigand-crossbowman",
+ "ride": "out/work/bodies-q4/landed/crossbowman-ipad.json",
+ "replaySha256": "d89d4b2eace55f948dede1c2cd4918cee1f16e942aa067f4ed2b268ca0a7ce92",
+ "level": "LA1.2",
+ "window": "ipad",
+ "pxPerL": {
+  "game": 98.534446,
+  "closer": 131.379261
+ },
+ "frames": 23,
+ "loadedBytes": {
+  "game": 540672,
+  "closer": 909312
+ },
+ "rows": [
+  {
+   "kind": "quiet",
+   "step": 11147,
+   "worldTick": 10847,
+   "bodyId": 939,
+   "state": "move",
+   "game": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s11147-ipad-game.png",
+    "stillSha256": "f46d392ec614f020adc520bba74d9949d1689c39b0b78beb7ed09db4845f1a62",
+    "now": {
+     "step": 11147,
+     "tick": 10847,
+     "wave": 10847,
+     "minute": 3,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "e3f91a034167f09e"
+    }
+   },
+   "box": [
+    708,
+    1295,
+    890,
+    1488
+   ],
+   "viewPxPerL": 113.933,
+   "closer": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s11147-ipad-closer.png",
+    "stillSha256": "ac4d8ab653849ecd1777398dd583d4f0cf7bb017c89dccc0741fd3baaa52f054",
+    "now": {
+     "step": 11147,
+     "tick": 10847,
+     "wave": 10847,
+     "minute": 3,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "e3f91a034167f09e"
+    }
+   },
+   "differPxInTheCut": 3499,
+   "differPxInTheStill": 15832,
+   "drawnOverCut": {
+    "game": 1.156,
+    "closer": 0.867
+   }
+  },
+  {
+   "kind": "hit",
+   "step": 11207,
+   "worldTick": 10887,
+   "bodyId": 939,
+   "state": "tell",
+   "game": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s11207-ipad-game.png",
+    "stillSha256": "f85286adc0292ec5a05661679ac4603fadff8e38a572f735b40302b40e5e2188",
+    "now": {
+     "step": 11207,
+     "tick": 10887,
+     "wave": 10887,
+     "minute": 3,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "2e9a40e70604c16e"
+    }
+   },
+   "box": [
+    902,
+    972,
+    1084,
+    1165
+   ],
+   "viewPxPerL": 113.837,
+   "closer": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s11207-ipad-closer.png",
+    "stillSha256": "493dc874fb9b9ec23cf1b7aa9549736a196c0da56ea1a5b941b3d478879ea5f8",
+    "now": {
+     "step": 11207,
+     "tick": 10887,
+     "wave": 10887,
+     "minute": 3,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "2e9a40e70604c16e"
+    }
+   },
+   "differPxInTheCut": 1415,
+   "differPxInTheStill": 30402,
+   "drawnOverCut": {
+    "game": 1.155,
+    "closer": 0.866
+   }
+  },
+  {
+   "kind": "mark",
+   "step": 14808,
+   "worldTick": 14407,
+   "bodyId": 1350,
+   "state": "move",
+   "game": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s14808-ipad-game.png",
+    "stillSha256": "4e4ac6a889bf8945af6a341414130f6f7c56c94d6a3b84c704dea2840ccad311",
+    "now": {
+     "step": 14808,
+     "tick": 14407,
+     "wave": 14407,
+     "minute": 4,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "2e1002ac7bce178a"
+    }
+   },
+   "box": [
+    1397,
+    914,
+    1566,
+    1094
+   ],
+   "viewPxPerL": 106.102,
+   "closer": {
+    "still": "out/work/bodies-q4/closer/stills/crossbowman-ipad-s14808-ipad-closer.png",
+    "stillSha256": "a8f2b2addd286ef3e439003e2c75b587b508a914b166674cd4eb2512ba2d1ec8",
+    "now": {
+     "step": 14808,
+     "tick": 14407,
+     "wave": 14407,
+     "minute": 4,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "2e1002ac7bce178a"
+    }
+   },
+   "differPxInTheCut": 3869,
+   "differPxInTheStill": 56300,
+   "drawnOverCut": {
+    "game": 1.077,
+    "closer": 0.808
+   }
+  }
+ ],
+ "file": "Dusk Knight - Brigand Crossbowman, today beside the closer cut, the game's own stills at true size on the iPad at 100 and 300 percent - 1868x2415.jpg",
+ "bytes": 971493,
+ "sha256": "cbba68bf3ec61df08d9f4eab8eb7c8c1d05b70ae2dff50926b36ff284f77f854",
+ "sideL": 0.8,
+ "upL": 1.3,
+ "downL": 0.4,
+ "big": 3,
+ "quality": 92,
+ "head": "0f08284c"
+}

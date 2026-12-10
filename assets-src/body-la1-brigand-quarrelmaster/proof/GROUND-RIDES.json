@@ -1,0 +1,651 @@
+{
+ "made": "src/world/bodies/big/dev/ground-rides.py",
+ "look": "enemy_la1_brigand_quarrelmaster",
+ "counts": [
+  "out/work/giants/qm-ground.json",
+  "out/work/giants/qm-ground-walled.json",
+  "out/work/giants/qm-steps-walled.json"
+ ],
+ "sum": {
+  "rides": 9,
+  "ridesByMap": {
+   "Bridge": 1,
+   "Open Field": 7,
+   "Walled Courtyard": 1
+  },
+  "ridesWithASolidInsideTheRingsWall": 9,
+  "solidsInsideByClass": {
+   "medium": 5,
+   "long": 1,
+   "small": 3,
+   "pillar": 1
+  },
+  "ridesWithASolidWithinTheFeelers": 4,
+  "stepsASolidIsWithinTheFeelers": 3987,
+  "stepsItsEdgeIsOnOrInASolid": 0,
+  "ridesTheFieldWroteWallsOfTheMap": 2,
+  "steps": 52283,
+  "restSteps": 3654,
+  "restStood": 53,
+  "restHeld": 56,
+  "ridesWhoseRestStoodAndNotHeldIsKnown": 9,
+  "restStoodAndNotHeld": 0,
+  "flinchAlive": 0,
+  "deaths": 5,
+  "deathsWhoseHitstopNamesAFlinchKey": 3,
+  "deathsInsideAFreeze": 1
+ },
+ "rides": [
+  {
+   "ride": "out/work/giants/crank/la1-4-all-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 44718,
+   "share": 1,
+   "fromStep": 13041,
+   "toStep": 17656,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 4616,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "medium": 1
+    },
+    "leastClearGroundToASolidL": 1.5995,
+    "atStep": 14038,
+    "ofClass": "medium",
+    "stepsASolidIsWithinTheFeelers": 0,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 1290,
+    "strike": 1185,
+    "recovery": 718,
+    "rest": 373,
+    "beat": 270,
+    "opening": 720
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 1289,
+    "strike": 1065,
+    "recovery": 717,
+    "rest": 0,
+    "beat": 270,
+    "opening": 720
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "beat": 0,
+    "opening": 0
+   },
+   "restSteps": 373,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": {
+    "tick": 17396,
+    "theRulesClockAfterTheStep": 17396,
+    "lastHitTicksBefore": 18,
+    "insideAFreeze": false
+   },
+   "dying": {
+    "ticks": 8,
+    "flinch": 0,
+    "keys": {
+     "rest-3": 8
+    }
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/crank/la1-4-expected-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 24033,
+   "share": 1,
+   "fromStep": 12900,
+   "toStep": 24033,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 11134,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "medium": 1
+    },
+    "leastClearGroundToASolidL": 0.8904,
+    "atStep": 17955,
+    "ofClass": "long",
+    "stepsASolidIsWithinTheFeelers": 1616,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 3234,
+    "strike": 3134,
+    "recovery": 1704,
+    "rest": 692,
+    "opening": 1680,
+    "beat": 630
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 3234,
+    "strike": 2774,
+    "recovery": 1704,
+    "rest": 0,
+    "opening": 1680,
+    "beat": 630
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 692,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": null,
+   "dying": {
+    "ticks": 0,
+    "flinch": 0,
+    "keys": {}
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/crank/la1-4-none-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 24033,
+   "share": 1,
+   "fromStep": 12900,
+   "toStep": 24033,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 11134,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "medium": 1
+    },
+    "leastClearGroundToASolidL": 0.8904,
+    "atStep": 17955,
+    "ofClass": "long",
+    "stepsASolidIsWithinTheFeelers": 1616,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 3234,
+    "strike": 3134,
+    "recovery": 1704,
+    "rest": 692,
+    "opening": 1680,
+    "beat": 630
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 3234,
+    "strike": 2774,
+    "recovery": 1704,
+    "rest": 0,
+    "opening": 1680,
+    "beat": 630
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 692,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": null,
+   "dying": {
+    "ticks": 0,
+    "flinch": 0,
+    "keys": {}
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/crank-phone/la1-4-all-seed-20261202-phone-upright.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 43813,
+   "share": 1,
+   "fromStep": 13081,
+   "toStep": 17694,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 4614,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "long": 1
+    },
+    "leastClearGroundToASolidL": 1.1095,
+    "atStep": 14117,
+    "ofClass": "long",
+    "stepsASolidIsWithinTheFeelers": 201,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 1372,
+    "strike": 1209,
+    "recovery": 741,
+    "rest": 332,
+    "opening": 720,
+    "beat": 180
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 1372,
+    "strike": 1065,
+    "recovery": 741,
+    "rest": 0,
+    "opening": 720,
+    "beat": 180
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 332,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": {
+    "tick": 17394,
+    "theRulesClockAfterTheStep": 17394,
+    "lastHitTicksBefore": 0,
+    "insideAFreeze": false
+   },
+   "dying": {
+    "ticks": 8,
+    "flinch": 8,
+    "keys": {
+     "flinch-1": 8
+    }
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/crank-phone/la1-4-expected-seed-20261202-phone-upright.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 21047,
+   "share": 1,
+   "fromStep": 12900,
+   "toStep": 21047,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 8148,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "small": 1
+    },
+    "leastClearGroundToASolidL": 2.2637,
+    "atStep": 18041,
+    "ofClass": "medium",
+    "stepsASolidIsWithinTheFeelers": 0,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 2370,
+    "strike": 2322,
+    "recovery": 1203,
+    "rest": 543,
+    "opening": 1200,
+    "beat": 450
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 2370,
+    "strike": 2058,
+    "recovery": 1203,
+    "rest": 0,
+    "opening": 1200,
+    "beat": 450
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 543,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": null,
+   "dying": {
+    "ticks": 0,
+    "flinch": 0,
+    "keys": {}
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/crank-phone/la1-4-none-seed-20261202-phone-upright.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 21047,
+   "share": 1,
+   "fromStep": 12900,
+   "toStep": 21047,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 8148,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "small": 1
+    },
+    "leastClearGroundToASolidL": 2.2637,
+    "atStep": 18041,
+    "ofClass": "medium",
+    "stepsASolidIsWithinTheFeelers": 0,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 2370,
+    "strike": 2322,
+    "recovery": 1203,
+    "rest": 543,
+    "opening": 1200,
+    "beat": 450
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 2370,
+    "strike": 2058,
+    "recovery": 1203,
+    "rest": 0,
+    "opening": 1200,
+    "beat": 450
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 0,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 543,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": null,
+   "dying": {
+    "ticks": 0,
+    "flinch": 0,
+    "keys": {}
+   },
+   "restStoodAndNotHeld": 0
+  },
+  {
+   "ride": "out/work/giants/ground/la1-6-all-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 41988,
+   "share": 1,
+   "fromStep": 28318,
+   "toStep": 29821,
+   "ground": {
+    "map": "Walled Courtyard",
+    "theFieldWroteWallsOfTheMap": true,
+    "stepsAliveWithARing": 1504,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "pillar": 1
+    },
+    "leastClearGroundToASolidL": 0.9902,
+    "atStep": 28580,
+    "ofClass": "pillar",
+    "stepsASolidIsWithinTheFeelers": 554,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": 4.1165
+   },
+   "stepsByWord": {
+    "entry": 122,
+    "tell": 478,
+    "strike": 252,
+    "recovery": 258,
+    "rest": 140,
+    "opening": 142,
+    "beat": 112
+   },
+   "stoodByWord": {
+    "entry": 122,
+    "tell": 478,
+    "strike": 228,
+    "recovery": 258,
+    "rest": 22,
+    "opening": 142,
+    "beat": 112
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 0,
+    "rest": 23,
+    "opening": 23,
+    "beat": 23
+   },
+   "restSteps": 140,
+   "restStood": 22,
+   "restHeld": 23,
+   "flinchAlive": 0,
+   "died": {
+    "tick": 29135,
+    "theRulesClockAfterTheStep": 29135,
+    "lastHitTicksBefore": 0,
+    "insideAFreeze": false
+   },
+   "dying": {
+    "ticks": 8,
+    "flinch": 8,
+    "keys": {
+     "flinch-1": 8
+    }
+   },
+   "restStoodAndNotHeld": 0,
+   "restMovedWhileHeld": 1,
+   "blowsByWord": {
+    "entry": 7,
+    "tell": 59,
+    "recovery": 35,
+    "strike": 30,
+    "rest": 9,
+    "opening": 21,
+    "beat": 18
+   }
+  },
+  {
+   "ride": "out/work/giants/ground/la1-8-all-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 48978,
+   "share": 1,
+   "fromStep": 47376,
+   "toStep": 48905,
+   "ground": {
+    "map": "Bridge",
+    "theFieldWroteWallsOfTheMap": true,
+    "stepsAliveWithARing": 1530,
+    "solidsOfTheFootingInsideTheRingsWall": 1,
+    "byClass": {
+     "medium": 1
+    },
+    "leastClearGroundToASolidL": 5.7789,
+    "atStep": 47980,
+    "ofClass": "medium",
+    "stepsASolidIsWithinTheFeelers": 0,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": 7.559
+   },
+   "stepsByWord": {
+    "entry": 80,
+    "tell": 456,
+    "strike": 309,
+    "recovery": 280,
+    "rest": 195,
+    "opening": 120,
+    "beat": 90
+   },
+   "stoodByWord": {
+    "entry": 80,
+    "tell": 456,
+    "strike": 285,
+    "recovery": 280,
+    "rest": 31,
+    "opening": 120,
+    "beat": 90
+   },
+   "heldByWord": {
+    "entry": 43,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 23,
+    "rest": 33,
+    "opening": 0,
+    "beat": 0
+   },
+   "restSteps": 195,
+   "restStood": 31,
+   "restHeld": 33,
+   "flinchAlive": 0,
+   "died": {
+    "tick": 47894,
+    "theRulesClockAfterTheStep": 47894,
+    "lastHitTicksBefore": 0,
+    "insideAFreeze": true
+   },
+   "dying": {
+    "ticks": 8,
+    "flinch": 0,
+    "keys": {
+     "rest-1": 8
+    }
+   },
+   "restStoodAndNotHeld": 0,
+   "restMovedWhileHeld": 2,
+   "blowsByWord": {
+    "entry": 10,
+    "tell": 62,
+    "strike": 27,
+    "recovery": 43,
+    "rest": 25,
+    "opening": 22,
+    "beat": 14
+   }
+  },
+  {
+   "ride": "out/work/giants/ground/la1-2-all-seed-20261202-wide.json",
+   "level": null,
+   "seed": 20261202,
+   "rideSteps": 39966,
+   "share": 1,
+   "fromStep": 38439,
+   "toStep": 39893,
+   "ground": {
+    "map": "Open Field",
+    "theFieldWroteWallsOfTheMap": false,
+    "stepsAliveWithARing": 1455,
+    "solidsOfTheFootingInsideTheRingsWall": 2,
+    "byClass": {
+     "medium": 1,
+     "small": 1
+    },
+    "leastClearGroundToASolidL": 1.8407,
+    "atStep": 38439,
+    "ofClass": "medium",
+    "stepsASolidIsWithinTheFeelers": 0,
+    "stepsItsEdgeIsOnOrInASolid": 0,
+    "leastClearGroundToAWallOfTheMapL": null
+   },
+   "stepsByWord": {
+    "entry": 60,
+    "tell": 480,
+    "strike": 269,
+    "recovery": 262,
+    "rest": 144,
+    "opening": 240
+   },
+   "stoodByWord": {
+    "entry": 60,
+    "tell": 480,
+    "strike": 245,
+    "recovery": 262,
+    "rest": 0,
+    "opening": 240
+   },
+   "heldByWord": {
+    "entry": 0,
+    "tell": 0,
+    "strike": 0,
+    "recovery": 23,
+    "rest": 0,
+    "opening": 0
+   },
+   "restSteps": 144,
+   "restStood": 0,
+   "restHeld": 0,
+   "flinchAlive": 0,
+   "died": {
+    "tick": 39045,
+    "theRulesClockAfterTheStep": 39045,
+    "lastHitTicksBefore": 0,
+    "insideAFreeze": false
+   },
+   "dying": {
+    "ticks": 8,
+    "flinch": 8,
+    "keys": {
+     "flinch-1": 8
+    }
+   },
+   "restStoodAndNotHeld": 0
+  }
+ ]
+}

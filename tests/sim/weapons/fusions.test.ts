@@ -3,8 +3,8 @@
 // the wave, the block, the fireball of each circle. Every expected number is read from the data or from the
 // plan's check.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
-import { TURN } from '../../../src/sim/weapons/frame';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { PERCENT, TURN } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, checkTolerance, crowdReads, fusionRow, liftMarks, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { RiderHit } from '../../../src/sim/contract/index';
@@ -159,5 +159,102 @@ describe('Comet Flail against the plan\'s check (check_weapons.py)', () => {
     still(none, 0, reach + reach);
     run(none, none.ctx.ticks(period) * 2);
     expect(none.hits.length).toBe(0);
+  });
+
+  // THE QUIVER AND THE COMET FLAIL (the lead's ruling of Dec 6, 2026, 11:54 AM MT, from the plan:
+  // game-plan/BALANCE-weapons.md l.1239, "Comet Flail as Flail for the comet and Fireball for the blast";
+  // l.266, the Flail's Stats, "Projectile count does nothing (two balls stay two)"; l.358, the Fireball's
+  // Stats, "Projectile count as above"; l.346, w_fireball_quiver_rule, "before evolving, each Quiver extra
+  // throws one more ball at the next densest spot at `quiver_extra_hit_share`"). His words: "the comet takes
+  // nothing from the Quiver; the fireball hurled each full circle takes it by the Fireball's rule before
+  // evolving: each Quiver extra hurls one more ball at the next densest spot within the fusion's own reach,
+  // at quiver_extra_hit_share." That the before-evolving form holds is the lead's reading (the fusion hurls
+  // one ball and has no child blasts).
+  describe('and the Quiver', () => {
+    /** The time limit of a case here, in milliseconds: the test's own, no number of the game. */
+    const CASE_MS = 60_000;
+    const reach = settingNumber('aim_reach_densest_L');
+    const blast = settingNumber('f_comet_blast_damage');
+    const comet = settingNumber('f_comet_comet_damage');
+    /** Quiver at its first rank: `extra` balls more, each at the share of that rank. */
+    const quiver = (fx: WeaponFixture, extra: number): number => {
+      const share = settingNumbers('quiver_extra_hit_share')[0]! / PERCENT;
+      fx.state.build.derived.extraCount = extra;
+      fx.state.build.derived.more['quiverHitShare'] = share;
+      return share;
+    };
+    const of = (fx: WeaponFixture, id: number) => fx.hits.filter((h) => h.enemyId === id);
+    /** The blasts a body took at a share of the row's damage (Burn's ticks are hits too, and are none of these). */
+    const blasts = (fx: WeaponFixture, id: number, share: number) => of(fx, id).filter((h) => Math.abs(h.amount - blast * share) <= Number.EPSILON * blast * PERCENT);
+    const WHOLE = 1;
+    /** Two circles, and the second one's ball landed: the bound of a case's ride. */
+    const ride = (fx: WeaponFixture) => run(fx, fx.ctx.ticks(period) * 2 + fx.ctx.ticks(settingNumber('w_fireball_windup_s') + settingNumber('w_fireball_lob_s')) + 1);
+
+    it('each Quiver extra hurls one more ball at the next densest spot, at quiver_extra_hit_share', () => {
+      // Two foes off the chain and in reach, one before the knight's place and one behind it, each a group of
+      // one: the older is the densest spot's (the tie's rule), the other the next densest.
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const share = quiver(fx, 1);
+      const first = still(fx, 0, reach - grid);
+      const next = still(fx, 0, grid - reach);
+      ride(fx);
+      expect(blast * share).toBeLessThan(blast);
+      // The densest spot's foe takes each circle's ball whole and none at the share; the next one's takes as
+      // many balls, each at the share, and none whole.
+      expect(blasts(fx, first.id, WHOLE).length).toBeGreaterThan(0);
+      expect(blasts(fx, first.id, share)).toEqual([]);
+      expect(blasts(fx, next.id, share).length).toBe(blasts(fx, first.id, WHOLE).length);
+      expect(blasts(fx, next.id, WHOLE)).toEqual([]);
+      // Without the Quiver the one ball of a circle goes to the densest spot and the other foe takes none.
+      const bare = weaponFixture(ID, r.rank, r.form);
+      const one = still(bare, 0, reach - grid);
+      const other = still(bare, 0, grid - reach);
+      ride(bare);
+      expect(blasts(bare, one.id, WHOLE).length).toBe(blasts(fx, first.id, WHOLE).length);
+      expect(of(bare, other.id)).toEqual([]);
+    }, CASE_MS);
+
+    it('an extra\'s ball is hurled within the fusion\'s own reach and no further', () => {
+      // Rev 2 (the lead's word of Dec 6, 2026, 1:01 PM MT: "if you find a cut that hurls beyond the reach,
+      // show it red"). The search goes over the grid's square about the knight and passes by every spot
+      // further than the reach (frame.ts, densestSpot). So the beds are laid where that one line decides:
+      //   - the first foe past the reach on the knight's axis, where ONE spot of the search holds it and no
+      //     other: the spot at the reach itself (the spots beside that one are past the reach, and the foe is
+      //     outside the blast of every spot nearer the knight);
+      //   - the far foe on the corner spot of the square, which no spot within the reach holds.
+      // The circle's own ball goes to the first foe; the next densest spot of an extra would be the far
+      // foe's, and it is past the reach: the extra is not hurled. Without that line it is (shown red by its cut).
+      const radius = settingNumber('f_comet_blast_radius_L');
+      // The last spot of the search on the knight's axis, and the corner spot of its square.
+      const edge = Math.floor(reach / grid) * grid;
+      // How far past a spot a foe is held by it and by neither spot beside it: between these two bounds.
+      const beside = Math.sqrt(radius * radius - grid * grid);
+      const past = (radius + beside) / 2;
+      // The beds are what the lines above say, as the data stands: read, not taken on trust.
+      expect(past).toBeLessThanOrEqual(radius);
+      expect(Math.hypot(grid, past)).toBeGreaterThan(radius);
+      expect(grid + past).toBeGreaterThan(radius);
+      expect(Math.hypot(edge, edge) - reach).toBeGreaterThan(radius);
+      const fx = weaponFixture(ID, r.rank, r.form);
+      quiver(fx, 1);
+      const first = still(fx, 0, edge + past);
+      const far = still(fx, -edge, -edge);
+      ride(fx);
+      expect(blasts(fx, first.id, WHOLE).length).toBeGreaterThan(0);
+      expect(of(fx, far.id)).toEqual([]);
+    }, CASE_MS);
+
+    it('the comet takes nothing from the Quiver: one ball on the chain, the same hits with it and without', () => {
+      const hitsOf = (extra: number) => {
+        const fx = weaponFixture(ID, r.rank, r.form);
+        quiver(fx, extra);
+        group(fx, 1);
+        run(fx, fx.ctx.ticks(period) * settingNumber('rank_cap'), liftMarks);
+        return fx.hits.filter((h) => h.amount === comet).map((h) => h.tick);
+      };
+      const without = hitsOf(0);
+      expect(without.length).toBeGreaterThan(0);
+      expect(hitsOf(settingNumber('extra_projectile_cap'))).toEqual(without);
+    }, CASE_MS);
   });
 });

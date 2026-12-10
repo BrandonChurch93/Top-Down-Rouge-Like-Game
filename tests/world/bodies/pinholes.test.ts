@@ -13,8 +13,10 @@ import { BODY_TEST_LIMIT_MS } from './limit';
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-const BODIES = ['body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite'] as const;
+const BODIES = ['body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite', 'body-la1-ogre-knight'] as const;
 const lines = (JSON.parse(readFileSync(join(ROOT, 'src/world/bodies/plan-lines.json'), 'utf8')) as { values: Record<string, { value: number }> }).values;
+/** The standing pale line's strength, 0 to 1 (src/data/settings.json, `edge_ivory_strength`), which derive.py lays the ivory at. */
+const STRENGTH = Number((JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, { value: unknown }>)['edge_ivory_strength']!.value);
 /** The four ways derive.py looks for a narrow gap: along the row, the column and both diagonals, with the length of a step. */
 const WAYS: [number, number, number][] = [[1, 0, 1], [0, 1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2]];
 
@@ -71,8 +73,11 @@ describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (part
   const pxPerL = part.size.px / part.size.L;
   const level = (lines['edge_contour_alpha_pct']!.value / 100) * 255;
   const clearance = lines['edge_dark_L']!.value * pxPerL;
-  // how far into the paint the pair reaches from a contour: the dark edge's inner strip and the ivory, and a pixel of softness
-  const reach = (lines['edge_dark_inside_L']!.value + lines['edge_ivory_L']!.value) * pxPerL + 1;
+  // how far into the paint the pair reaches from a contour: the dark edge's inner strip, the ivory where the
+  // standing pale line is laid at all (its strength is the data's, 0 by the lead's ruling of Dec 4, 2026,
+  // 2:47 PM MT: with no pale line the dark strip alone reaches in), and a pixel of softness
+  const pale = STRENGTH > 0 ? lines['edge_ivory_L']!.value : 0;
+  const reach = (lines['edge_dark_inside_L']!.value + pale) * pxPerL + 1;
 
   it('lays no pair round a closed hole that lies wholly within the clearance (BALANCE-feel.md l.214)', () => {
     const keys = readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort();

@@ -1,0 +1,12 @@
+ FAIL  tests/ui/part-edges-size.test.ts > the table of the parts' edges is read from the pictures the register names > every part of the table holds the size the register gives its picture
+AssertionError: art.defeat.knight: the table says 410 x 141, the register 410 x 153: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "art.defeat.knight: the table says 410 x 141, the register 410 x 153",
++ ]
+
+ ❯ tests/ui/part-edges-size.test.ts:26:39

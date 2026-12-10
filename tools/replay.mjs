@@ -11,7 +11,7 @@
 import { relative } from 'node:path';
 import { args, at, mt, writeJson } from './lib.mjs';
 import {
-  checkFile, committedReplays, comparePlay, differenceWords, isRefusal, openRules, pictureRates, playFile, readReplay,
+  checkFile, committedReplays, comparePlay, differenceWords, isRefusal, knownWords, openRules, pictureRates, playFile, readReplay,
 } from './lib/replay-run.mjs';
 
 const a = args();
@@ -80,7 +80,16 @@ export function proveFile(rules, replay, options = {}) {
   return { pass, lines, steps: base.play.steps, tick: base.play.tick, hash: base.play.hash, end: base.play.end, checkpoints: base.checkpoints, byRate };
 }
 
+/**
+ * The command's words: the ones that take a value, and the ones that are said alone (a file named right
+ * after one of those is a file to play: the lines above). Every bare word is a file to play.
+ */
+export const WORDS = { fps: 'value', json: 'value', twice: 'alone', 'all-rates': 'alone' };
+
 async function main() {
+  // Here and not where the words are read above: tools/rates.mjs and the tests load this file for its
+  // exports, with words of their own. Before anything is played: a word that is not the command's is refused.
+  knownWords(a, WORDS, { tool: 'npm run replay', bare: Infinity, head: 'tools/replay.mjs' });
   const { rates, from } = ratesAsked();
   const files = a._.length ? a._ : committedReplays();
   // PICK (kit/05-ARCHITECTURE.md l.63 gives the command and not what it says with nothing to play): it fails,

@@ -1,0 +1,2553 @@
+{
+ "greatsword wide dark": {
+  "least_differing_px": 10530,
+  "equal_pairs": [
+   [
+    "dark",
+    12,
+    1,
+    "before",
+    "the build"
+   ],
+   [
+    "dark",
+    14,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 14129,
+     "the_fill_px": 21797,
+     "changed_px": 19157,
+     "outside_the_wedge_px": 37,
+     "radius_px": 213.57,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.002,
+     "half_angle_deg": 55.14,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      12.9,
+      18.15,
+      34.44
+     ],
+     "strength_on_the_floor_median": 0.3016,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": {
+      "stands_at": 0.318,
+      "greatest_step_a_px": 0.021,
+      "px_from_a_tenth_to_nine_tenths": 20,
+      "depths_read": 40
+     },
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": {
+      "stands_at": 0.315,
+      "greatest_step_a_px": 0.101,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 40
+     },
+     "the_ruled_trials_strength_on_the_floor_median": 0.2995,
+     "rise_on_the_floor_rgb": [
+      17.37,
+      24.7,
+      47.36
+     ],
+     "the_ruled_trials_rise_rgb": [
+      17.35,
+      24.67,
+      46.98
+     ],
+     "floor_px_read": 3694,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "4": {
+     "tick": 936,
+     "step": 937,
+     "stood": 1,
+     "listed": 1,
+     "the_cuts_paint_px": 32483,
+     "the_fill_px": 20912,
+     "changed_px": 18759,
+     "outside_the_wedge_px": 47,
+     "radius_px": 213.64,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.003,
+     "half_angle_deg": 55.17,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      9.06,
+      15.0,
+      31.33
+     ],
+     "strength_on_the_floor_median": 0.3128,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.317,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 14,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.315,
+      "greatest_step_a_px": 0.111,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.3116,
+     "rise_on_the_floor_rgb": [
+      7.76,
+      18.66,
+      52.67
+     ],
+     "the_ruled_trials_rise_rgb": [
+      7.57,
+      18.71,
+      52.31
+     ],
+     "floor_px_read": 2173,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "8": {
+     "tick": 936,
+     "step": 941,
+     "stood": 5,
+     "listed": 1,
+     "the_cuts_paint_px": 30617,
+     "the_fill_px": 22631,
+     "changed_px": 19135,
+     "outside_the_wedge_px": 51,
+     "radius_px": 213.8,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.17,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      10.56,
+      17.34,
+      35.7
+     ],
+     "strength_on_the_floor_median": 0.3128,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.319,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 15,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.318,
+      "greatest_step_a_px": 0.115,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.3116,
+     "rise_on_the_floor_rgb": [
+      10.12,
+      21.68,
+      52.56
+     ],
+     "the_ruled_trials_rise_rgb": [
+      10.11,
+      21.56,
+      52.21
+     ],
+     "floor_px_read": 2228,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "10": {
+     "tick": 936,
+     "step": 943,
+     "stood": 7,
+     "listed": 1,
+     "the_cuts_paint_px": 26605,
+     "the_fill_px": 21826,
+     "changed_px": 17947,
+     "outside_the_wedge_px": 48,
+     "radius_px": 213.75,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.16,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      3.79,
+      6.12,
+      12.18
+     ],
+     "strength_on_the_floor_median": 0.0935,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.1013,
+     "rise_on_the_floor_rgb": [
+      3.92,
+      7.54,
+      16.84
+     ],
+     "the_ruled_trials_rise_rgb": [
+      4.14,
+      7.89,
+      18.03
+     ],
+     "floor_px_read": 2693,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "12": {
+     "tick": 936,
+     "step": 945,
+     "stood": 9,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "14": {
+     "tick": 936,
+     "step": 947,
+     "stood": 11,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "today_is_the_first_sheets_today_byte_for_byte": 4
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Greatsword, before beside the build, the darkest floor, computer - main fe55e8f6 - 1263x3686.png",
+  "bytes": 2322291
+ },
+ "greatsword wide pale": {
+  "least_differing_px": 14769,
+  "equal_pairs": [
+   [
+    "pale",
+    14,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "pale": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 14070,
+     "the_fill_px": 26988,
+     "changed_px": 25114,
+     "outside_the_wedge_px": 84,
+     "radius_px": 213.84,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.005,
+     "half_angle_deg": 55.2,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      10.18,
+      21.69,
+      37.4
+     ],
+     "strength_on_the_floor_median": 0.3143,
+     "the_side_near_him": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.066,
+      "px_from_a_tenth_to_nine_tenths": 6,
+      "depths_read": 27
+     },
+     "the_side_far_out": null,
+     "the_rim": {
+      "stands_at": 0.321,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 22,
+      "depths_read": 40
+     },
+     "the_first_sheets_side_near_him": {
+      "stands_at": 0.311,
+      "greatest_step_a_px": 0.107,
+      "px_from_a_tenth_to_nine_tenths": 5,
+      "depths_read": 27
+     },
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": {
+      "stands_at": 0.316,
+      "greatest_step_a_px": 0.1,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 40
+     },
+     "the_ruled_trials_strength_on_the_floor_median": 0.3121,
+     "rise_on_the_floor_rgb": [
+      13.67,
+      29.27,
+      49.69
+     ],
+     "the_ruled_trials_rise_rgb": [
+      13.56,
+      28.69,
+      49.27
+     ],
+     "floor_px_read": 7249,
+     "bodies_middles_px": 1148,
+     "bodies_middles_changed_px": 47,
+     "bodies_middles_changed_by_the_ruled_trial_px": 47
+    },
+    "4": {
+     "tick": 937,
+     "step": 937,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 31751,
+     "the_fill_px": 22451,
+     "changed_px": 20852,
+     "outside_the_wedge_px": 46,
+     "radius_px": 213.79,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.13,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      8.12,
+      17.8,
+      30.58
+     ],
+     "strength_on_the_floor_median": 0.3128,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.32,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 16,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.316,
+      "greatest_step_a_px": 0.117,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.3114,
+     "rise_on_the_floor_rgb": [
+      13.67,
+      27.95,
+      48.77
+     ],
+     "the_ruled_trials_rise_rgb": [
+      13.67,
+      27.37,
+      48.44
+     ],
+     "floor_px_read": 2761,
+     "bodies_middles_px": 1148,
+     "bodies_middles_changed_px": 11,
+     "bodies_middles_changed_by_the_ruled_trial_px": 11
+    },
+    "8": {
+     "tick": 941,
+     "step": 941,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 30237,
+     "the_fill_px": 24662,
+     "changed_px": 21984,
+     "outside_the_wedge_px": 41,
+     "radius_px": 213.77,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.07,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      8.97,
+      19.62,
+      33.69
+     ],
+     "strength_on_the_floor_median": 0.3135,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.319,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 16,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.118,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.311,
+     "rise_on_the_floor_rgb": [
+      12.51,
+      27.5,
+      47.94
+     ],
+     "the_ruled_trials_rise_rgb": [
+      12.26,
+      26.86,
+      47.54
+     ],
+     "floor_px_read": 1874,
+     "bodies_middles_px": 1148,
+     "bodies_middles_changed_px": 78,
+     "bodies_middles_changed_by_the_ruled_trial_px": 77
+    },
+    "10": {
+     "tick": 943,
+     "step": 943,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 27946,
+     "the_fill_px": 23191,
+     "changed_px": 20292,
+     "outside_the_wedge_px": 29,
+     "radius_px": 213.68,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.003,
+     "half_angle_deg": 55.06,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      5.2,
+      11.23,
+      18.32
+     ],
+     "strength_on_the_floor_median": 0.1552,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.1749,
+     "rise_on_the_floor_rgb": [
+      7.01,
+      15.0,
+      24.14
+     ],
+     "the_ruled_trials_rise_rgb": [
+      7.12,
+      15.54,
+      26.74
+     ],
+     "floor_px_read": 1434,
+     "bodies_middles_px": 1148,
+     "bodies_middles_changed_px": 41,
+     "bodies_middles_changed_by_the_ruled_trial_px": 43
+    },
+    "12": {
+     "tick": 945,
+     "step": 945,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 21088,
+     "the_fill_px": 20401,
+     "changed_px": 17550,
+     "outside_the_wedge_px": 11,
+     "radius_px": 213.66,
+     "radius_wanted_px": 213.33,
+     "radius_offset_L": 0.003,
+     "half_angle_deg": 51.71,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      1.51,
+      3.19,
+      5.5
+     ],
+     "strength_on_the_floor_median": 0.0349,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "bodies_middles_px": 1148,
+     "bodies_middles_changed_px": 149,
+     "bodies_middles_changed_by_the_ruled_trial_px": null
+    },
+    "14": {
+     "tick": 947,
+     "step": 947,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "today_is_the_first_sheets_today_byte_for_byte": 4
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Greatsword, before beside the build, the palest floor, computer - main fe55e8f6 - 1272x3664.png",
+  "bytes": 2359028
+ },
+ "greatsword phoneUpright dark": {
+  "least_differing_px": 24356,
+  "equal_pairs": [
+   [
+    "dark",
+    12,
+    1,
+    "before",
+    "the build"
+   ],
+   [
+    "dark",
+    14,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 12764,
+     "the_fill_px": 32695,
+     "changed_px": 29555,
+     "outside_the_wedge_px": 100,
+     "radius_px": 257.21,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.0,
+     "half_angle_deg": 55.27,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      14.67,
+      18.02,
+      33.89
+     ],
+     "strength_on_the_floor_median": 0.175,
+     "the_side_near_him": {
+      "stands_at": 0.319,
+      "greatest_step_a_px": 0.044,
+      "px_from_a_tenth_to_nine_tenths": 9,
+      "depths_read": 27
+     },
+     "the_side_far_out": {
+      "stands_at": 0.319,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 43
+     },
+     "the_rim": {
+      "stands_at": 0.317,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 25,
+      "depths_read": 40
+     },
+     "the_first_sheets_side_near_him": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.118,
+      "px_from_a_tenth_to_nine_tenths": 6,
+      "depths_read": 27
+     },
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.118,
+      "px_from_a_tenth_to_nine_tenths": 12,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.103,
+      "px_from_a_tenth_to_nine_tenths": 21,
+      "depths_read": 40
+     },
+     "the_ruled_trials_strength_on_the_floor_median": 0.1739,
+     "rise_on_the_floor_rgb": [
+      15.72,
+      18.9,
+      35.74
+     ],
+     "the_ruled_trials_rise_rgb": [
+      15.69,
+      18.96,
+      35.3
+     ],
+     "floor_px_read": 5555,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "4": {
+     "tick": 936,
+     "step": 937,
+     "stood": 1,
+     "listed": 1,
+     "the_cuts_paint_px": 46999,
+     "the_fill_px": 33701,
+     "changed_px": 29899,
+     "outside_the_wedge_px": 93,
+     "radius_px": 257.17,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": -0.0,
+     "half_angle_deg": 55.25,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      9.36,
+      12.31,
+      23.96
+     ],
+     "strength_on_the_floor_median": 0.1104,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.274,
+      "greatest_step_a_px": 0.045,
+      "px_from_a_tenth_to_nine_tenths": 14,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.272,
+      "greatest_step_a_px": 0.115,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.1096,
+     "rise_on_the_floor_rgb": [
+      7.67,
+      12.81,
+      26.64
+     ],
+     "the_ruled_trials_rise_rgb": [
+      7.54,
+      12.75,
+      26.47
+     ],
+     "floor_px_read": 1955,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "8": {
+     "tick": 936,
+     "step": 941,
+     "stood": 5,
+     "listed": 1,
+     "the_cuts_paint_px": 44483,
+     "the_fill_px": 37427,
+     "changed_px": 32357,
+     "outside_the_wedge_px": 85,
+     "radius_px": 256.97,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": -0.002,
+     "half_angle_deg": 55.27,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      10.3,
+      13.43,
+      26.15
+     ],
+     "strength_on_the_floor_median": 0.1,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.313,
+      "greatest_step_a_px": 0.024,
+      "px_from_a_tenth_to_nine_tenths": 16,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.311,
+      "greatest_step_a_px": 0.119,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.1,
+     "rise_on_the_floor_rgb": [
+      8.5,
+      13.03,
+      26.15
+     ],
+     "the_ruled_trials_rise_rgb": [
+      8.37,
+      12.92,
+      25.93
+     ],
+     "floor_px_read": 2005,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "10": {
+     "tick": 936,
+     "step": 943,
+     "stood": 7,
+     "listed": 1,
+     "the_cuts_paint_px": 38493,
+     "the_fill_px": 35927,
+     "changed_px": 29153,
+     "outside_the_wedge_px": 72,
+     "radius_px": 256.99,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": -0.001,
+     "half_angle_deg": 55.26,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      3.94,
+      4.88,
+      9.34
+     ],
+     "strength_on_the_floor_median": 0.0408,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.042,
+     "rise_on_the_floor_rgb": [
+      4.44,
+      6.73,
+      12.55
+     ],
+     "the_ruled_trials_rise_rgb": [
+      4.48,
+      6.96,
+      13.46
+     ],
+     "floor_px_read": 1179,
+     "bodies_middles_px": 0,
+     "bodies_middles_changed_px": 0,
+     "bodies_middles_changed_by_the_ruled_trial_px": 0
+    },
+    "12": {
+     "tick": 936,
+     "step": 945,
+     "stood": 9,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "14": {
+     "tick": 936,
+     "step": 947,
+     "stood": 11,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "today_is_the_first_sheets_today_byte_for_byte": 4
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Greatsword, before beside the build, the darkest floor, upright phone - main fe55e8f6 - 1488x4716.jpg",
+  "bytes": 2584106
+ },
+ "greatsword phoneUpright pale": {
+  "least_differing_px": 17649,
+  "equal_pairs": [
+   [
+    "pale",
+    14,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "pale": {
+    "1": {
+     "tick": 934,
+     "step": 934,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 20449,
+     "the_fill_px": 34480,
+     "changed_px": 33279,
+     "outside_the_wedge_px": 59,
+     "radius_px": 257.74,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.1,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      9.64,
+      21.02,
+      36.25
+     ],
+     "strength_on_the_floor_median": 0.3143,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": {
+      "stands_at": 0.321,
+      "greatest_step_a_px": 0.021,
+      "px_from_a_tenth_to_nine_tenths": 27,
+      "depths_read": 40
+     },
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": {
+      "stands_at": 0.317,
+      "greatest_step_a_px": 0.103,
+      "px_from_a_tenth_to_nine_tenths": 20,
+      "depths_read": 40
+     },
+     "the_ruled_trials_strength_on_the_floor_median": 0.3121,
+     "rise_on_the_floor_rgb": [
+      13.08,
+      29.17,
+      50.04
+     ],
+     "the_ruled_trials_rise_rgb": [
+      13.09,
+      28.59,
+      49.61
+     ],
+     "floor_px_read": 9127,
+     "bodies_middles_px": 2105,
+     "bodies_middles_changed_px": 119,
+     "bodies_middles_changed_by_the_ruled_trial_px": 119
+    },
+    "4": {
+     "tick": 937,
+     "step": 937,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 45002,
+     "the_fill_px": 30510,
+     "changed_px": 28405,
+     "outside_the_wedge_px": 53,
+     "radius_px": 257.43,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.002,
+     "half_angle_deg": 55.12,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      7.71,
+      17.01,
+      29.02
+     ],
+     "strength_on_the_floor_median": 0.3128,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.315,
+      "greatest_step_a_px": 0.023,
+      "px_from_a_tenth_to_nine_tenths": 19,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.115,
+      "px_from_a_tenth_to_nine_tenths": 13,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.3107,
+     "rise_on_the_floor_rgb": [
+      12.78,
+      27.01,
+      48.54
+     ],
+     "the_ruled_trials_rise_rgb": [
+      12.82,
+      26.5,
+      48.21
+     ],
+     "floor_px_read": 2681,
+     "bodies_middles_px": 1684,
+     "bodies_middles_changed_px": 122,
+     "bodies_middles_changed_by_the_ruled_trial_px": 122
+    },
+    "8": {
+     "tick": 941,
+     "step": 941,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 43974,
+     "the_fill_px": 38215,
+     "changed_px": 35110,
+     "outside_the_wedge_px": 59,
+     "radius_px": 257.57,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.003,
+     "half_angle_deg": 55.13,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      8.82,
+      18.98,
+      32.17
+     ],
+     "strength_on_the_floor_median": 0.314,
+     "the_side_near_him": null,
+     "the_side_far_out": {
+      "stands_at": 0.317,
+      "greatest_step_a_px": 0.022,
+      "px_from_a_tenth_to_nine_tenths": 19,
+      "depths_read": 43
+     },
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": {
+      "stands_at": 0.314,
+      "greatest_step_a_px": 0.106,
+      "px_from_a_tenth_to_nine_tenths": 14,
+      "depths_read": 43
+     },
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.311,
+     "rise_on_the_floor_rgb": [
+      12.19,
+      27.92,
+      48.04
+     ],
+     "the_ruled_trials_rise_rgb": [
+      11.91,
+      27.24,
+      47.57
+     ],
+     "floor_px_read": 2303,
+     "bodies_middles_px": 2947,
+     "bodies_middles_changed_px": 389,
+     "bodies_middles_changed_by_the_ruled_trial_px": 391
+    },
+    "10": {
+     "tick": 943,
+     "step": 943,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 41747,
+     "the_fill_px": 36435,
+     "changed_px": 33001,
+     "outside_the_wedge_px": 59,
+     "radius_px": 257.65,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.004,
+     "half_angle_deg": 55.16,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      5.22,
+      10.86,
+      17.56
+     ],
+     "strength_on_the_floor_median": 0.1566,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "the_first_sheets_side_near_him": null,
+     "the_first_sheets_side_far_out": null,
+     "the_first_sheets_rim": null,
+     "the_ruled_trials_strength_on_the_floor_median": 0.1758,
+     "rise_on_the_floor_rgb": [
+      7.15,
+      15.55,
+      25.06
+     ],
+     "the_ruled_trials_rise_rgb": [
+      7.25,
+      16.24,
+      27.77
+     ],
+     "floor_px_read": 1755,
+     "bodies_middles_px": 2526,
+     "bodies_middles_changed_px": 155,
+     "bodies_middles_changed_by_the_ruled_trial_px": 162
+    },
+    "12": {
+     "tick": 945,
+     "step": 945,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 31265,
+     "the_fill_px": 31135,
+     "changed_px": 28129,
+     "outside_the_wedge_px": 26,
+     "radius_px": 257.6,
+     "radius_wanted_px": 257.18,
+     "radius_offset_L": 0.003,
+     "half_angle_deg": 51.72,
+     "half_angle_wanted_deg": 55.0,
+     "mean_rise_rgb": [
+      1.57,
+      3.23,
+      5.55
+     ],
+     "strength_on_the_floor_median": 0.0349,
+     "the_side_near_him": null,
+     "the_side_far_out": null,
+     "the_rim": null,
+     "bodies_middles_px": 2947,
+     "bodies_middles_changed_px": 46,
+     "bodies_middles_changed_by_the_ruled_trial_px": null
+    },
+    "14": {
+     "tick": 947,
+     "step": 947,
+     "stood": 0,
+     "listed": 1,
+     "the_cuts_paint_px": 0,
+     "the_fill_px": 0
+    },
+    "today_is_the_first_sheets_today_byte_for_byte": 4
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Greatsword, before beside the build, the palest floor, upright phone - main fe55e8f6 - 1488x4046.jpg",
+  "bytes": 2786629
+ },
+ "knight_lance wide dark": {
+  "least_differing_px": 15436,
+  "equal_pairs": [
+   [
+    "dark",
+    3,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.497,
+      9.05
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the game before",
+     "band_px": 0
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.427,
+      9.03
+     ],
+     "build_differs_from_none_px": 16120,
+     "read_against": "the game before",
+     "band_px": 15640,
+     "along_the_lane_L": [
+      0.008,
+      2.503
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 31.94,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": -0.001,
+     "band_middle_in_the_world_L": [
+      -2.571,
+      9.105
+     ],
+     "lane_px": [
+      965.9,
+      591.0,
+      731.23,
+      590.6
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": 0.005711526554219034,
+     "lane_listed_in_the_world_L": [
+      -1.366,
+      9.104,
+      -3.566,
+      9.1
+     ],
+     "strength_on_the_floor_median": 0.1321,
+     "floor_px_read": 41,
+     "the_side": {
+      "stands_at": 0.149,
+      "greatest_step_a_px": 0.047,
+      "px_from_a_tenth_to_nine_tenths": 9,
+      "depths_read": 30
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.491,
+      9.005
+     ],
+     "build_differs_from_none_px": 16250,
+     "read_against": "the game before",
+     "band_px": 16196,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.44,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": 0.004,
+     "band_middle_in_the_world_L": [
+      -0.134,
+      9.188
+     ],
+     "lane_px": [
+      961.82,
+      588.62,
+      1195.43,
+      610.86
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": 0.004777764702620729,
+     "lane_listed_in_the_world_L": [
+      -1.472,
+      9.055,
+      0.718,
+      9.263
+     ],
+     "strength_on_the_floor_median": 0.1392,
+     "floor_px_read": 59,
+     "the_side": {
+      "stands_at": 0.157,
+      "greatest_step_a_px": 0.02,
+      "px_from_a_tenth_to_nine_tenths": 11,
+      "depths_read": 30
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.49,
+      9.004
+     ],
+     "build_differs_from_none_px": 16506,
+     "read_against": "the game before",
+     "band_px": 16476,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.45,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": 0.004,
+     "band_middle_in_the_world_L": [
+      -0.029,
+      9.182
+     ],
+     "lane_px": [
+      971.72,
+      588.62,
+      1205.38,
+      610.29
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": 0.0023773607495912153,
+     "floor_shift_px_since_13": [
+      3,
+      -1,
+      7.51
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.379,
+      9.054,
+      0.811,
+      9.257
+     ],
+     "strength_on_the_floor_median": 0.1103,
+     "floor_px_read": 85,
+     "the_side": {
+      "stands_at": 0.118,
+      "greatest_step_a_px": 0.025,
+      "px_from_a_tenth_to_nine_tenths": 10,
+      "depths_read": 30
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.49,
+      9.004
+     ],
+     "build_differs_from_none_px": 16609,
+     "read_against": "the game before",
+     "band_px": 16609,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.41,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": 0.004,
+     "band_middle_in_the_world_L": [
+      -0.065,
+      9.123
+     ],
+     "lane_px": [
+      965.99,
+      582.14,
+      1199.63,
+      604.05
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": 0.003369452163293835,
+     "floor_shift_px_since_13": [
+      -3,
+      -7,
+      5.29
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.433,
+      8.993,
+      0.758,
+      9.198
+     ],
+     "strength_on_the_floor_median": 0.0857,
+     "floor_px_read": 2028,
+     "the_side": {
+      "stands_at": 0.1,
+      "greatest_step_a_px": 0.019,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 35
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.557,
+      8.997
+     ],
+     "build_differs_from_none_px": 15436,
+     "read_against": "the game before",
+     "band_px": 15436,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.46,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": 0.004,
+     "band_middle_in_the_world_L": [
+      -0.169,
+      9.12
+     ],
+     "lane_px": [
+      957.82,
+      582.77,
+      1191.61,
+      603.06
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": -0.003532275813160062,
+     "floor_shift_px_since_13": [
+      -11,
+      -6,
+      14.17
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.581,
+      8.991,
+      0.611,
+      9.182
+     ],
+     "strength_on_the_floor_median": 0.0524,
+     "floor_px_read": 2027,
+     "the_side": null
+    },
+    "19": {
+     "tick": 1010,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.49,
+      9.004
+     ],
+     "build_differs_from_none_px": 16695,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 16695,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.47,
+     "half_width_wanted_px": 32,
+     "half_width_offset_L": 0.004,
+     "band_middle_in_the_world_L": [
+      -0.043,
+      9.133
+     ],
+     "lane_px": [
+      969.66,
+      583.76,
+      1203.36,
+      604.99
+     ],
+     "px_per_L": 106.66666666666667,
+     "lane_angle_drawn": 0.0004902187225940074,
+     "floor_shift_px_since_13": [
+      1,
+      -5,
+      10.82
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.398,
+      9.008,
+      0.793,
+      9.207
+     ],
+     "strength_on_the_floor_median": 0.0293,
+     "floor_px_read": 2028,
+     "the_side": null
+    },
+    "20": {
+     "tick": 1011,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.557,
+      9.0
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    },
+    "22": {
+     "tick": 1013,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.557,
+      9.004
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    }
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Lance, before beside the build, the darkest floor, computer - main fe55e8f6 - 1380x3050.png",
+  "bytes": 2304810
+ },
+ "knight_lance wide pale": {
+  "least_differing_px": 15372,
+  "equal_pairs": [
+   [
+    "pale",
+    3,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "pale": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.771,
+      8.203
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the game before",
+     "band_px": 0
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.679,
+      8.168
+     ],
+     "build_differs_from_none_px": 16568,
+     "read_against": "the game before",
+     "band_px": 16050,
+     "along_the_lane_L": [
+      -0.004,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.49,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -0.53,
+      8.218
+     ],
+     "lane_px": [
+      967.7,
+      627.53,
+      1202.12,
+      618.76
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": 0.006624018962289532,
+     "lane_listed_in_the_world_L": [
+      -1.599,
+      8.257,
+      0.6,
+      8.174
+     ],
+     "strength_on_the_floor_median": 0.2103,
+     "floor_px_read": 30,
+     "the_side": {
+      "stands_at": 0.215,
+      "greatest_step_a_px": 0.019,
+      "px_from_a_tenth_to_nine_tenths": 14,
+      "depths_read": 30
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.746,
+      8.17
+     ],
+     "build_differs_from_none_px": 16354,
+     "read_against": "the game before",
+     "band_px": 16304,
+     "along_the_lane_L": [
+      0.007,
+      2.505
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.51,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -3.044,
+      8.258
+     ],
+     "lane_px": [
+      960.77,
+      624.13,
+      726.25,
+      629.4
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": 0.005541076223157768,
+     "lane_listed_in_the_world_L": [
+      -1.738,
+      8.225,
+      -3.937,
+      8.274
+     ],
+     "strength_on_the_floor_median": 0.155,
+     "floor_px_read": 56,
+     "the_side": {
+      "stands_at": 0.166,
+      "greatest_step_a_px": 0.023,
+      "px_from_a_tenth_to_nine_tenths": 12,
+      "depths_read": 30
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.746,
+      8.17
+     ],
+     "build_differs_from_none_px": 16605,
+     "read_against": "the game before",
+     "band_px": 16572,
+     "along_the_lane_L": [
+      0.004,
+      2.505
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.49,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -3.09,
+      8.25
+     ],
+     "lane_px": [
+      957.15,
+      623.29,
+      722.65,
+      629.21
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": 0.002757175780590995,
+     "floor_shift_px_since_13": [
+      3,
+      -1,
+      11.61
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.772,
+      8.217,
+      -3.971,
+      8.272
+     ],
+     "strength_on_the_floor_median": 0.135,
+     "floor_px_read": 84,
+     "the_side": {
+      "stands_at": 0.141,
+      "greatest_step_a_px": 0.019,
+      "px_from_a_tenth_to_nine_tenths": 13,
+      "depths_read": 31
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.746,
+      8.171
+     ],
+     "build_differs_from_none_px": 16631,
+     "read_against": "the game before",
+     "band_px": 16631,
+     "along_the_lane_L": [
+      0.005,
+      2.505
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.51,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -3.161,
+      8.177
+     ],
+     "lane_px": [
+      950.57,
+      615.63,
+      716.06,
+      621.28
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": 0.003907767005950247,
+     "floor_shift_px_since_13": [
+      -3,
+      -9,
+      8.59
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.834,
+      8.145,
+      -4.034,
+      8.198
+     ],
+     "strength_on_the_floor_median": 0.0798,
+     "floor_px_read": 2032,
+     "the_side": {
+      "stands_at": 0.102,
+      "greatest_step_a_px": 0.019,
+      "px_from_a_tenth_to_nine_tenths": 16,
+      "depths_read": 34
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.679,
+      8.167
+     ],
+     "build_differs_from_none_px": 15372,
+     "read_against": "the game before",
+     "band_px": 15372,
+     "along_the_lane_L": [
+      0.005,
+      2.504
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.51,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -3.104,
+      8.213
+     ],
+     "lane_px": [
+      957.86,
+      617.48,
+      723.41,
+      625.01
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": -0.00409660390165309,
+     "floor_shift_px_since_13": [
+      3,
+      -9,
+      19.1
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.694,
+      8.162,
+      -3.893,
+      8.233
+     ],
+     "strength_on_the_floor_median": 0.0488,
+     "floor_px_read": 2018,
+     "the_side": null
+    },
+    "19": {
+     "tick": 1010,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.746,
+      8.171
+     ],
+     "build_differs_from_none_px": 16647,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 16647,
+     "along_the_lane_L": [
+      0.005,
+      2.504
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 32.51,
+     "half_width_wanted_px": 31.99,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -3.119,
+      8.203
+     ],
+     "lane_px": [
+      954.99,
+      617.7,
+      720.51,
+      624.13
+     ],
+     "px_per_L": 106.62103706412854,
+     "lane_angle_drawn": 0.0005685376901090263,
+     "floor_shift_px_since_13": [
+      1,
+      -7,
+      15.37
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.793,
+      8.164,
+      -3.992,
+      8.224
+     ],
+     "strength_on_the_floor_median": 0.0286,
+     "floor_px_read": 2017,
+     "the_side": null
+    },
+    "20": {
+     "tick": 1011,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.706,
+      8.117
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    },
+    "22": {
+     "tick": 1013,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.708,
+      8.116
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    }
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Lance, before beside the build, the palest floor, computer - main fe55e8f6 - 1380x3002.png",
+  "bytes": 2493469
+ },
+ "knight_lance phoneUpright dark": {
+  "least_differing_px": 20723,
+  "equal_pairs": [
+   [
+    "dark",
+    3,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "dark": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.718,
+      8.956
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the game before",
+     "band_px": 0
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.664,
+      8.862
+     ],
+     "build_differs_from_none_px": 21431,
+     "read_against": "the game before",
+     "band_px": 20723,
+     "along_the_lane_L": [
+      -0.001,
+      2.5
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.26,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -0.617,
+      8.155
+     ],
+     "lane_px": [
+      599.9,
+      1212.7,
+      814.15,
+      1027.97
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": 0.006624018962289532,
+     "lane_listed_in_the_world_L": [
+      -1.576,
+      8.944,
+      0.09,
+      7.508
+     ],
+     "strength_on_the_floor_median": 0.0088,
+     "floor_px_read": 63,
+     "the_side": null
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.606,
+      8.823
+     ],
+     "build_differs_from_none_px": 23835,
+     "read_against": "the game before",
+     "band_px": 23762,
+     "along_the_lane_L": [
+      0.002,
+      2.502
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.21,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -2.844,
+      9.412
+     ],
+     "lane_px": [
+      590.45,
+      1209.75,
+      330.43,
+      1321.18
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": 0.005541076223157768,
+     "lane_listed_in_the_world_L": [
+      -1.591,
+      8.883,
+      -3.613,
+      9.749
+     ],
+     "strength_on_the_floor_median": 0.1128,
+     "floor_px_read": 121,
+     "the_side": null
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.606,
+      8.823
+     ],
+     "build_differs_from_none_px": 24190,
+     "read_against": "the game before",
+     "band_px": 24143,
+     "along_the_lane_L": [
+      0.002,
+      2.502
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.2,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -2.881,
+      9.438
+     ],
+     "lane_px": [
+      586.66,
+      1212.14,
+      326.95,
+      1324.29
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": 0.002757175780590995,
+     "floor_shift_px_since_13": [
+      4,
+      -1,
+      8.31
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.622,
+      8.902,
+      -3.641,
+      9.774
+     ],
+     "strength_on_the_floor_median": 0.0769,
+     "floor_px_read": 159,
+     "the_side": {
+      "stands_at": 0.105,
+      "greatest_step_a_px": 0.029,
+      "px_from_a_tenth_to_nine_tenths": 10,
+      "depths_read": 38
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.606,
+      8.823
+     ],
+     "build_differs_from_none_px": 24391,
+     "read_against": "the game before",
+     "band_px": 24391,
+     "along_the_lane_L": [
+      0.002,
+      2.502
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.23,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -2.951,
+      9.37
+     ],
+     "lane_px": [
+      579.07,
+      1202.81,
+      319.23,
+      1314.67
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": 0.003907767005950247,
+     "floor_shift_px_since_13": [
+      -3,
+      -10,
+      6.32
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.682,
+      8.831,
+      -3.703,
+      9.701
+     ],
+     "strength_on_the_floor_median": 0.0876,
+     "floor_px_read": 2944,
+     "the_side": null
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.546,
+      8.793
+     ],
+     "build_differs_from_none_px": 23105,
+     "read_against": "the game before",
+     "band_px": 23105,
+     "along_the_lane_L": [
+      0.002,
+      2.502
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.25,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -2.849,
+      9.345
+     ],
+     "lane_px": [
+      585.6,
+      1200.86,
+      326.66,
+      1314.79
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": -0.00409660390165309,
+     "floor_shift_px_since_13": [
+      5,
+      -12,
+      14.58
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.568,
+      8.784,
+      -3.581,
+      9.67
+     ],
+     "strength_on_the_floor_median": 0.0533,
+     "floor_px_read": 2950,
+     "the_side": null
+    },
+    "19": {
+     "tick": 1010,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.606,
+      8.823
+     ],
+     "build_differs_from_none_px": 24511,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 24511,
+     "along_the_lane_L": [
+      0.002,
+      2.502
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 39.25,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.005,
+     "band_middle_in_the_world_L": [
+      -2.895,
+      9.387
+     ],
+     "lane_px": [
+      583.96,
+      1205.19,
+      324.49,
+      1317.91
+     ],
+     "px_per_L": 128.5889229720473,
+     "lane_angle_drawn": 0.0005685376901090263,
+     "floor_shift_px_since_13": [
+      2,
+      -8,
+      11.63
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.645,
+      8.85,
+      -3.663,
+      9.727
+     ],
+     "strength_on_the_floor_median": 0.0294,
+     "floor_px_read": 2946,
+     "the_side": null
+    },
+    "20": {
+     "tick": 1011,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.546,
+      8.793
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    },
+    "22": {
+     "tick": 1013,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.546,
+      8.793
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    }
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Lance, before beside the build, the darkest floor, upright phone - main fe55e8f6 - 1446x4403.jpg",
+  "bytes": 2710472
+ },
+ "knight_lance phoneUpright pale": {
+  "least_differing_px": 23297,
+  "equal_pairs": [
+   [
+    "pale",
+    3,
+    1,
+    "before",
+    "the build"
+   ]
+  ],
+  "measures": {
+   "pale": {
+    "3": {
+     "tick": 994,
+     "listed": [
+      [
+       "tell",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.552,
+      7.991
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the game before",
+     "band_px": 0
+    },
+    "8": {
+     "tick": 999,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ],
+      [
+       "tell",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.489,
+      8.01
+     ],
+     "build_differs_from_none_px": 24399,
+     "read_against": "the game before",
+     "band_px": 23635,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.91,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.003,
+     "band_middle_in_the_world_L": [
+      -0.469,
+      8.326
+     ],
+     "lane_px": [
+      591.07,
+      1980.01,
+      861.35,
+      2063.54
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": 0.0023471238139050896,
+     "lane_listed_in_the_world_L": [
+      -1.468,
+      8.021,
+      0.634,
+      8.67
+     ],
+     "strength_on_the_floor_median": 0.2108,
+     "floor_px_read": 54,
+     "the_side": {
+      "stands_at": 0.215,
+      "greatest_step_a_px": 0.023,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 35
+     }
+    },
+    "13": {
+     "tick": 1004,
+     "listed": [
+      [
+       "live",
+       "by the rules"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.428,
+      8.038
+     ],
+     "build_differs_from_none_px": 24538,
+     "read_against": "the game before",
+     "band_px": 24464,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.84,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.002,
+     "band_middle_in_the_world_L": [
+      -0.365,
+      8.482
+     ],
+     "lane_px": [
+      588.32,
+      1981.52,
+      848.7,
+      2092.1
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": 0.0019633989624844926,
+     "lane_listed_in_the_world_L": [
+      -1.428,
+      8.032,
+      0.597,
+      8.892
+     ],
+     "strength_on_the_floor_median": 0.2115,
+     "floor_px_read": 77,
+     "the_side": {
+      "stands_at": 0.216,
+      "greatest_step_a_px": 0.018,
+      "px_from_a_tenth_to_nine_tenths": 17,
+      "depths_read": 35
+     }
+    },
+    "15": {
+     "tick": 1006,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.428,
+      8.038
+     ],
+     "build_differs_from_none_px": 24679,
+     "read_against": "the game before",
+     "band_px": 24637,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.87,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.002,
+     "band_middle_in_the_world_L": [
+      -0.272,
+      8.508
+     ],
+     "lane_px": [
+      598.42,
+      1984.43,
+      858.91,
+      2094.75
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": 0.0009769647355463921,
+     "floor_shift_px_since_13": [
+      2,
+      0,
+      5.62
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.351,
+      8.055,
+      0.675,
+      8.913
+     ],
+     "strength_on_the_floor_median": 0.1605,
+     "floor_px_read": 108,
+     "the_side": {
+      "stands_at": 0.17,
+      "greatest_step_a_px": 0.02,
+      "px_from_a_tenth_to_nine_tenths": 19,
+      "depths_read": 37
+     }
+    },
+    "17": {
+     "tick": 1008,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.428,
+      8.038
+     ],
+     "build_differs_from_none_px": 24659,
+     "read_against": "the game before",
+     "band_px": 24659,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.86,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.002,
+     "band_middle_in_the_world_L": [
+      -0.275,
+      8.492
+     ],
+     "lane_px": [
+      595.46,
+      1981.17,
+      855.9,
+      2091.6
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": 0.0013846598343203102,
+     "floor_shift_px_since_13": [
+      -1,
+      -4,
+      4.12
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.375,
+      8.03,
+      0.651,
+      8.888
+     ],
+     "strength_on_the_floor_median": 0.0947,
+     "floor_px_read": 2948,
+     "the_side": {
+      "stands_at": 0.102,
+      "greatest_step_a_px": 0.018,
+      "px_from_a_tenth_to_nine_tenths": 20,
+      "depths_read": 41
+     }
+    },
+    "18": {
+     "tick": 1009,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.489,
+      8.012
+     ],
+     "build_differs_from_none_px": 23297,
+     "read_against": "the game before",
+     "band_px": 23297,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.86,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.002,
+     "band_middle_in_the_world_L": [
+      -0.334,
+      8.527
+     ],
+     "lane_px": [
+      588.59,
+      1981.93,
+      849.34,
+      2091.62
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": -0.0014515714143401323,
+     "floor_shift_px_since_13": [
+      -10,
+      -3,
+      11.5
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.495,
+      8.035,
+      0.533,
+      8.889
+     ],
+     "strength_on_the_floor_median": 0.0588,
+     "floor_px_read": 2946,
+     "the_side": null
+    },
+    "19": {
+     "tick": 1010,
+     "listed": [
+      [
+       "live",
+       "kept"
+      ]
+     ],
+     "the_knight_in_the_world_L": [
+      -1.428,
+      8.038
+     ],
+     "build_differs_from_none_px": 24643,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 24643,
+     "along_the_lane_L": [
+      -0.005,
+      2.495
+     ],
+     "the_lane_along_L": [
+      0.0,
+      2.2
+     ],
+     "half_width_px": 38.84,
+     "half_width_wanted_px": 38.58,
+     "half_width_offset_L": 0.002,
+     "band_middle_in_the_world_L": [
+      -0.223,
+      8.51
+     ],
+     "lane_px": [
+      598.16,
+      1982.03,
+      858.73,
+      2092.15
+     ],
+     "px_per_L": 128.58173926709816,
+     "lane_angle_drawn": 0.00020145297879646393,
+     "floor_shift_px_since_13": [
+      1,
+      -3,
+      7.6
+     ],
+     "lane_listed_in_the_world_L": [
+      -1.354,
+      8.036,
+      0.672,
+      8.893
+     ],
+     "strength_on_the_floor_median": 0.0312,
+     "floor_px_read": 2946,
+     "the_side": null
+    },
+    "20": {
+     "tick": 1011,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.489,
+      8.012
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    },
+    "22": {
+     "tick": 1013,
+     "listed": [],
+     "the_knight_in_the_world_L": [
+      -1.474,
+      8.019
+     ],
+     "build_differs_from_none_px": 0,
+     "read_against": "the picture with no Lance paint",
+     "band_px": 0
+    }
+   }
+  },
+  "file": "Dusk Knight - Where his weapons strike, the build, Lance, before beside the build, the palest floor, upright phone - main fe55e8f6 - 1146x4236.jpg",
+  "bytes": 2357429
+ }
+}

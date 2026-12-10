@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.close_light.test.ts (3 tests | 2 failed) 11432ms
+   ❯ the close mark in a light ink for a dark box (3)
+     × the register holds the light copy: the dark mark's own picture, drawn in the ink of the kit's other light copies 13ms
+     ✓ where the dark mark is under the floor on a ground the layouts lay it on, the light ink is at the floor or over it 11411ms
+     × the register as it ships under public/ holds the same row 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.close_light.test.ts > the close mark in a light ink for a dark box > the register holds the light copy: the dark mark's own picture, drawn in the ink of the kit's other light copies
+AssertionError: icon.close.light: the register holds no such row: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.close_light.test.ts:62:63
+     60|     expect(dark, DARK).toBeDefined();
+     61|     expect(other?.ink_colour, INK_OF).toBeDefined();
+     62|     expect(light, `${LIGHT}: the register holds no such row`).toBeDefi…
+       |                                                               ^
+     63|     expect(light!.copy_of).toBe(DARK);
+     64|     expect(light!.file).toBe(dark!.file);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.close_light.test.ts > the close mark in a light ink for a dark box > the register as it ships under public/ holds the same row
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.close_light.test.ts:94:28
+     92|     const shipped = (JSON.parse(readFileSync(join(ROOT, 'public/assets…
+     93|     expect(shipped[LIGHT], `${LIGHT} (run pipeline/art/ui_kit.mjs)`).t…
+     94|     expect(shipped[LIGHT]).toBeDefined();
+       |                            ^
+     95|   });
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  21:39:38
+   Duration  14.09s (tests 82%, import 17%)
+

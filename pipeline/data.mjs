@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildData } from './lib/build.mjs';
 import { verifyData } from './lib/verify.mjs';
+import { setAnewLines } from './lib/addenda.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -55,13 +56,25 @@ console.log(`${config.name} data: the plan at commit ${built.manifest.planCommit
 console.log(`plan files read: ${c.planFilesRead}`);
 console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences, ${c.settingsFromProse} from the plan's words by a row of pipeline/settings.prose.tsv, ${c.settingsFromAddenda} from the kit's addenda by a row of pipeline/addenda.where.tsv: ${c.addendaRead.join(', ')})`);
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
+{
+  // a setting of an addendum that a newer addendum set anew: both lines, as they are written (pipeline/lib/addenda.mjs)
+  const read = (p) => (fs.existsSync(path.join(root, p)) ? fs.readFileSync(path.join(root, p), 'utf8') : null);
+  let said;
+  try { said = setAnewLines(c.addendaSetAnew, read); } catch (e) { console.error(`${config.name} data: FAILED: ${e.message}`); process.exit(1); }
+  console.log(`settings of an addendum that a newer addendum set anew: ${said.length}`);
+  for (const l of said) console.log(`  ${l}`);
+}
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
+console.log(`rows of pipeline/WORDS-OVERRIDES.tsv (the words of the plan a ruling changed): ${built.wordOverrideRows.length}`);
+for (const o of built.wordOverrideRows) console.log(`  ${o.key}: ${o.plan_file}:${o.plan_line} ${JSON.stringify(o.plan_words)} -> ${JSON.stringify(o.new_words)}, judged at ${JSON.stringify(o.fit.longest)}: ${o.fit.lines} of ${o.fit.roomLines} lines (${o.reason}; ${o.date}; ${o.who_asked})`);
+console.log(`lines of ${built.lawful.path} held (the values a setting may not take, by a ruling): ${built.lawful.rows}`);
+console.log(`lines of ${built.lawfulCards.path} held (the values a number of a kit card may not take, by a ruling): ${built.lawfulCards.rows}`);
 console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not parsed: ${c.settingsNotParsed}`);
 for (const n of built.notParsed.filter((x) => x.what === 'setting')) console.log(`  not parsed: ${n.name} (${n.file}:${n.line})${built.viewOfSetting[n.name] ? `; read as the view ${built.viewOfSetting[n.name]}` : ''}`);
 console.log(`not parsed, all kinds: ${c.notParsed} (each by name with its file and line in ${rel(path.join(dataDir, 'provenance/not-parsed.json'))})`);
 console.log(`settings that differ between two places of the plan: ${c.differInsideThePlan}`);
-console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
+console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files, ${c.stringsLaidAsPicks} laid as marked picks by pipeline/words.picks.tsv); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
 console.log(`sound events: ${c.soundCues}; music: ${c.music}`);
 console.log(`plan tables carried: ${c.planTables} (${c.planTableRows} rows); interface lists: ${c.uiFiles}`);
 console.log(`first run: ${c.firstRun.needs} needs under ${c.firstRun.sections} plan headings, ${c.firstRun.tables} tables, ${c.firstRun.settingsNamed} setting names; the level: ${c.firstRun.levelBodies} bodies, ${c.firstRun.levelFights} fights`);

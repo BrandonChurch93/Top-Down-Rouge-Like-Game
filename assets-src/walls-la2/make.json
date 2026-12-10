@@ -1,0 +1,1826 @@
+{
+ "made": "python3 assets-src/walls-la2/make.py",
+ "px_to_one_L": 98.53444594169613,
+ "picks": {
+  "SOLID_FROM": 240,
+  "ROW_ON": 0.02,
+  "FULL": 0.995,
+  "END_IN": 2,
+  "TOP_SHARE": 0.4,
+  "TOP_ROWS": 6,
+  "PX_AS_CUT": true,
+  "SIDE_DROP": {
+   "a": [
+    [
+     236,
+     450
+    ],
+    [
+     762,
+     842
+    ],
+    [
+     1186,
+     1486
+    ],
+    [
+     1825,
+     2032
+    ]
+   ],
+   "b": [
+    [
+     245,
+     455
+    ],
+    [
+     985,
+     1635
+    ]
+   ]
+  },
+  "RIGHT_DROP": {
+   "a": [
+    [
+     370,
+     558
+    ],
+    [
+     785,
+     970
+    ],
+    [
+     1405,
+     1540
+    ],
+    [
+     1785,
+     2045
+    ]
+   ],
+   "b": [
+    [
+     245,
+     395
+    ],
+    [
+     775,
+     880
+    ],
+    [
+     1255,
+     1450
+    ],
+    [
+     1655,
+     1860
+    ]
+   ]
+  },
+  "RIGHT_SHUT": {
+   "a": [
+    [
+     330,
+     370
+    ],
+    [
+     1060,
+     1110
+    ],
+    [
+     1225,
+     1405
+    ]
+   ],
+   "b": [
+    [
+     395,
+     525
+    ],
+    [
+     1095,
+     1255
+    ],
+    [
+     1535,
+     1655
+    ]
+   ]
+  },
+  "OWN_FROM": 62,
+  "OWN_OVER": 10,
+  "LIGHT_NEAR": 0.5,
+  "LIGHT_STEPS": 14,
+  "WAVE": 7,
+  "WAVE_KEEP": 6,
+  "BARE": 12,
+  "WAVE_SOFT": 14,
+  "WAVE_LONG": 56,
+  "WAVE_FULL": 50,
+  "GROW": 9,
+  "EDGE_SOFT": 25,
+  "STRAIGHT": 6,
+  "SHADE": 12,
+  "SHADE_BY": 0.8,
+  "OVER": 22,
+  "JOIN": 24,
+  "RAG": 0.8,
+  "SOFT": 2,
+  "NEAR": 2,
+  "BLOOM": 40,
+  "TWIN": 1000,
+  "BARK_NEAR": 2,
+  "BARK": {
+   "upper": [
+    [
+     520,
+     40,
+     620,
+     120
+    ],
+    [
+     360,
+     290,
+     410,
+     340
+    ],
+    [
+     320,
+     530,
+     380,
+     590
+    ],
+    [
+     1010,
+     560,
+     1090,
+     620
+    ]
+   ],
+   "side_left": [
+    [
+     100,
+     230,
+     170,
+     340
+    ],
+    [
+     110,
+     570,
+     170,
+     690
+    ],
+    [
+     480,
+     120,
+     550,
+     250
+    ],
+    [
+     490,
+     840,
+     590,
+     1080
+    ]
+   ],
+   "side_right": [
+    [
+     170,
+     255,
+     215,
+     335
+    ],
+    [
+     135,
+     1260,
+     220,
+     1400
+    ],
+    [
+     180,
+     1630,
+     255,
+     1760
+    ],
+    [
+     510,
+     1100,
+     590,
+     1240
+    ],
+    [
+     545,
+     620,
+     595,
+     720
+    ]
+   ]
+  }
+ },
+ "source": {
+  "file": "assets-src/walls-la2/original/rim_run_top_t1.png",
+  "sha256": "8af394bd4cccb07a9d0604c79ae13e77fea6ef33b6b60869229cdef477f4f785",
+  "px": [
+   2172,
+   724
+  ]
+ },
+ "turned": false,
+ "mirrored": false,
+ "columns_of_the_take": [
+  9,
+  2164
+ ],
+ "the_run": {
+  "depth_px": 116,
+  "depth_L": 1.1773,
+  "length_px": 2155,
+  "length_L": 21.8705
+ },
+ "the_dark": [
+  12,
+  19,
+  26
+ ],
+ "the_takes_own_dark": [
+  12,
+  19,
+  26
+ ],
+ "pieces": [
+  {
+   "name": "a",
+   "rows_of_the_take": [
+    29,
+    208
+   ],
+   "top": 30,
+   "line": 153,
+   "foot_to": 216,
+   "run": "run_top_a.png",
+   "foot": "run_top_a_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9954,
+   "the_runs_px_share_solid": 0.9999,
+   "foot_depth_px": 63,
+   "foot_depth_L": 0.6394,
+   "foot_solid_reach_L": 0.6394,
+   "foot_px_share_solid": 0.4308,
+   "sha256": {
+    "run_top_a.png": "fddda522b27d6042c9860b1029336586f54e8ad96dd7be566e141baca6f4cca6",
+    "run_top_a_foot.png": "dff32547a311c5537811c5e0ad80f1c8f6f10eb58c612165956c61925a8f8840"
+   }
+  },
+  {
+   "name": "b",
+   "rows_of_the_take": [
+    276,
+    445
+   ],
+   "top": 278,
+   "line": 396,
+   "foot_to": 453,
+   "run": "run_top_b.png",
+   "foot": "run_top_b_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9963,
+   "the_runs_px_share_solid": 1.0,
+   "foot_depth_px": 57,
+   "foot_depth_L": 0.5785,
+   "foot_solid_reach_L": 0.5785,
+   "foot_px_share_solid": 0.4097,
+   "sha256": {
+    "run_top_b.png": "70571cf6707e7d969621f5bc377bd8810d85633ca606db85eaf2a13f072ef960",
+    "run_top_b_foot.png": "6d8f97f5a83ebc2f3093ab17e81444c5dbab5c766af77d39936d249a0de54e8c"
+   }
+  },
+  {
+   "name": "c",
+   "rows_of_the_take": [
+    523,
+    692
+   ],
+   "top": 524,
+   "line": 640,
+   "foot_to": 700,
+   "run": "run_top_c.png",
+   "foot": "run_top_c_foot.png",
+   "the_runs_lowest_row_share_solid": 0.9972,
+   "the_runs_px_share_solid": 1.0,
+   "foot_depth_px": 60,
+   "foot_depth_L": 0.6089,
+   "foot_solid_reach_L": 0.5988,
+   "foot_px_share_solid": 0.4021,
+   "sha256": {
+    "run_top_c.png": "7dc078587cb46fb62cdf47d81c044cc415942a79c84b25eb2cf3f2104a6c5d29",
+    "run_top_c_foot.png": "3daf1520d68029d26b79144841afed25cdf2ac7b9296e024e0581df9dc99710d"
+   }
+  }
+ ],
+ "left": {
+  "source": {
+   "file": "assets-src/walls-la2/original/rim_run_left_t1.png",
+   "sha256": "060821dda16463392a2012774cf2d27e84c48675d37a02ecd6609985717e3303",
+   "px": [
+    724,
+    2172
+   ]
+  },
+  "turned": true,
+  "mirrored": false,
+  "columns_of_the_take": [
+   6,
+   2165
+  ],
+  "the_run": {
+   "depth_px": 106,
+   "depth_L": 1.0758,
+   "length_px": 2159,
+   "length_L": 21.9111
+  },
+  "the_dark": [
+   12,
+   19,
+   26
+  ],
+  "the_takes_own_dark": [
+   15,
+   23,
+   30
+  ],
+  "pieces": [
+   {
+    "name": "a",
+    "rows_of_the_take": [
+     37,
+     190
+    ],
+    "top": 41,
+    "line": 147,
+    "foot_to": 198,
+    "run": "run_left_a.png",
+    "foot": "run_left_a_foot.png",
+    "the_runs_lowest_row_share_solid": 1.0,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 51,
+    "foot_depth_L": 0.5176,
+    "foot_solid_reach_L": 0.4871,
+    "foot_px_share_solid": 0.4594,
+    "sha256": {
+     "run_left_a.png": "4753078874364725bae3b4141c2d5d2857212796ea72011a321d64455d523690",
+     "run_left_a_foot.png": "eacb122fa9ed74efd814b61863bb1b23cfb610811aa33b1b7bc1ad1fe722e2d5"
+    }
+   },
+   {
+    "name": "b",
+    "rows_of_the_take": [
+     254,
+     431
+    ],
+    "top": 259,
+    "line": 375,
+    "foot_to": 439,
+    "run": "run_left_b.png",
+    "foot": "run_left_b_foot.png",
+    "the_runs_lowest_row_share_solid": 0.9958,
+    "the_runs_px_share_solid": 0.9998,
+    "foot_depth_px": 64,
+    "foot_depth_L": 0.6495,
+    "foot_solid_reach_L": 0.5886,
+    "foot_px_share_solid": 0.457,
+    "sha256": {
+     "run_left_b.png": "2065c861546bdc2f9747a87a4deb9e6c0d177dc3753189437dd82366220bd226",
+     "run_left_b_foot.png": "3190dd02b03e33b1c43e50518a3139fff532f20bfaf964691737e6b35fbf81d4"
+    }
+   },
+   {
+    "name": "c",
+    "rows_of_the_take": [
+     489,
+     686
+    ],
+    "top": 492,
+    "line": 607,
+    "foot_to": 694,
+    "run": "run_left_c.png",
+    "foot": "run_left_c_foot.png",
+    "the_runs_lowest_row_share_solid": 0.9954,
+    "the_runs_px_share_solid": 0.9997,
+    "foot_depth_px": 87,
+    "foot_depth_L": 0.8829,
+    "foot_solid_reach_L": 0.8829,
+    "foot_px_share_solid": 0.4054,
+    "sha256": {
+     "run_left_c.png": "78171122450948f65b7e390bce06faa99a6fe1f9a1d1e5529c507578843df15d",
+     "run_left_c_foot.png": "9a16b281265cfea6ccd163770b983ee2aa07a32746dc314f6ab987c91009bf72"
+    }
+   }
+  ]
+ },
+ "side_left": {
+  "source": {
+   "file": "assets-src/walls-la2/original/rim_side_upright_t1.png",
+   "sha256": "dc1e28735cc84c86d411e4182ad18329fcfd59abeabcf558e3d8e6e40d60bef6",
+   "px": [
+    724,
+    2172
+   ]
+  },
+  "turned": true,
+  "mirrored": false,
+  "columns_of_the_take": [
+   2,
+   2170
+  ],
+  "the_run": {
+   "depth_px": 184,
+   "depth_L": 1.8674,
+   "length_px": 2168,
+   "length_L": 22.0025
+  },
+  "the_dark": [
+   12,
+   19,
+   26
+  ],
+  "the_takes_own_dark": [
+   8,
+   14,
+   18
+  ],
+  "pieces": [
+   {
+    "name": "a",
+    "rows_of_the_take": [
+     40,
+     274
+    ],
+    "top": 41,
+    "line": 225,
+    "foot_to": 263,
+    "run": "run_side_left_a.png",
+    "foot": "run_side_left_a_foot.png",
+    "the_leaves_laid": [
+     {
+      "rows_of_the_take": [
+       1186,
+       1486
+      ],
+      "laid_from_to": [
+       1186,
+       1360
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       980,
+       1154
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 62,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 11,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 4.1,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 171,
+        "with_it": 75
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 70,
+        "with_it": 57
+       }
+      },
+      "px_shaded": 2025,
+      "the_shade": [
+       14,
+       21,
+       24
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       1186,
+       1486
+      ],
+      "laid_from_to": [
+       1350,
+       1508
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       16,
+       174
+      ],
+      "the_feet_differ_at_the_joins_px": 2,
+      "violet_px_laid_with_them": 283,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 1,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.2,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 158,
+        "with_it": 46
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 50,
+        "with_it": 35
+       }
+      },
+      "px_shaded": 1740,
+      "the_shade": [
+       11,
+       18,
+       22
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       236,
+       450
+      ],
+      "laid_from_to": [
+       213,
+       450
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       464,
+       701
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 437,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -6,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.0,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 237,
+        "with_it": 45
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 116,
+        "with_it": 75
+       }
+      },
+      "px_shaded": 2321,
+      "the_shade": [
+       15,
+       22,
+       26
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       1825,
+       2032
+      ],
+      "laid_from_to": [
+       1818,
+       1953
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       110,
+       245
+      ],
+      "the_feet_differ_at_the_joins_px": 1,
+      "violet_px_laid_with_them": 55,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 3,
+      "rows_to_a_step": 2.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 98,
+        "with_it": 53
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 81,
+        "with_it": 33
+       }
+      },
+      "px_shaded": 1595,
+      "the_shade": [
+       15,
+       22,
+       25
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       1825,
+       2032
+      ],
+      "laid_from_to": [
+       1942,
+       2034
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       2045,
+       2137
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 27,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 11,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -6,
+       2
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "rows_to_a_step": 5.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 92,
+        "with_it": 81
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 51,
+        "with_it": 55
+       }
+      },
+      "px_shaded": 832,
+      "the_shade": [
+       19,
+       23,
+       24
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       762,
+       842
+      ],
+      "laid_from_to": [
+       753,
+       850
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       865,
+       962
+      ],
+      "the_feet_differ_at_the_joins_px": 16,
+      "violet_px_laid_with_them": 32,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 18,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -4,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "rows_to_a_step": 3.7,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 97,
+        "with_it": 50
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 32,
+        "with_it": 40
+       }
+      },
+      "px_shaded": 986,
+      "the_shade": [
+       17,
+       22,
+       27
+      ]
+     }
+    ],
+    "its_own_stretches": [
+     {
+      "rows_of_the_take": [
+       2,
+       213
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       8
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 56,
+       "after": 63
+      }
+     },
+     {
+      "rows_of_the_take": [
+       450,
+       753
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 116,
+       "after": 65
+      }
+     },
+     {
+      "rows_of_the_take": [
+       850,
+       1186
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       13
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 108,
+       "after": 49
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1508,
+       1818
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       12
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 59,
+       "after": 78
+      }
+     },
+     {
+      "rows_of_the_take": [
+       2034,
+       2170
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -3,
+       9
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 53,
+       "after": 41
+      }
+     }
+    ],
+    "longest_straight_stretch_of_the_whole_foots_outline_px": {
+     "as_the_take_gives_it": 121,
+     "as_cut": 78,
+     "share_of_its_rows_laid_or_waved": 1.0
+    },
+    "the_runs_lowest_row_share_solid": 1.0,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 38,
+    "foot_depth_L": 0.3857,
+    "foot_solid_reach_L": 0.3857,
+    "foot_px_share_solid": 0.514,
+    "sha256": {
+     "run_side_left_a.png": "c00bb293b3f15b6e620983b3b1967ceaacb9579a0ecfd45984a0295f49790907",
+     "run_side_left_a_foot.png": "a7700593b8663d7478b610ebc08e33fbd8bd015fbac7fbeeeea96821daa8cb55"
+    }
+   },
+   {
+    "name": "b",
+    "rows_of_the_take": [
+     422,
+     659
+    ],
+    "top": 424,
+    "line": 609,
+    "foot_to": 647,
+    "run": "run_side_left_b.png",
+    "foot": "run_side_left_b_foot.png",
+    "the_leaves_laid": [
+     {
+      "rows_of_the_take": [
+       985,
+       1635
+      ],
+      "laid_from_to": [
+       975,
+       1334
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       626,
+       985
+      ],
+      "the_feet_differ_at_the_joins_px": 8,
+      "violet_px_laid_with_them": 554,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 20,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -6,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 4.2,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 351,
+        "with_it": 42
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 92,
+        "with_it": 36
+       }
+      },
+      "px_shaded": 4291,
+      "the_shade": [
+       14,
+       19,
+       22
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       985,
+       1635
+      ],
+      "laid_from_to": [
+       1319,
+       1653
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       1652,
+       1986
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 38,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 47,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       13
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 334,
+        "with_it": 70
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 69,
+        "with_it": 76
+       }
+      },
+      "px_shaded": 4005,
+      "the_shade": [
+       15,
+       21,
+       23
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       245,
+       455
+      ],
+      "laid_from_to": [
+       222,
+       463
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       1565,
+       1806
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 71,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 37,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -2,
+       13
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.1,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 239,
+        "with_it": 42
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 46,
+        "with_it": 54
+       }
+      },
+      "px_shaded": 2854,
+      "the_shade": [
+       15,
+       20,
+       24
+      ]
+     }
+    ],
+    "its_own_stretches": [
+     {
+      "rows_of_the_take": [
+       2,
+       222
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -6,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 64,
+       "after": 64
+      }
+     },
+     {
+      "rows_of_the_take": [
+       463,
+       975
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -6,
+       11
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 131,
+       "after": 69
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1653,
+       2170
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       13
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 69,
+       "after": 77
+      }
+     }
+    ],
+    "longest_straight_stretch_of_the_whole_foots_outline_px": {
+     "as_the_take_gives_it": 131,
+     "as_cut": 77,
+     "share_of_its_rows_laid_or_waved": 1.0
+    },
+    "the_runs_lowest_row_share_solid": 1.0,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 38,
+    "foot_depth_L": 0.3857,
+    "foot_solid_reach_L": 0.3857,
+    "foot_px_share_solid": 0.4189,
+    "sha256": {
+     "run_side_left_b.png": "80bba4eb5f56a78ab64c45a33183e819495774e7c7b6879dbb922c1d6c4313e9",
+     "run_side_left_b_foot.png": "e0691d32bfb921b022d7c070d527f70d08b816ab89cb6514bb923643d5140fa7"
+    }
+   }
+  ],
+  "the_bark": {
+   "as_the_tool_gave_it": {
+    "the_upper_takes": {
+     "px": 18900,
+     "median": [
+      59.0,
+      56.0,
+      54.0
+     ],
+     "median_lightness": 57.1
+    },
+    "this_takes": {
+     "px": 48000,
+     "median": [
+      57.0,
+      57.0,
+      60.0
+     ],
+     "median_lightness": 57.5
+    }
+   },
+   "as_cut": {
+    "the_upper_runs": {
+     "px": 18900,
+     "median": [
+      46.0,
+      46.0,
+      46.0
+     ],
+     "median_lightness": 46.4
+    },
+    "this_before_the_figures": {
+     "px": 48000,
+     "median": [
+      52.0,
+      53.0,
+      56.0
+     ],
+     "median_lightness": 53.0
+    },
+    "this_after": {
+     "px": 48000,
+     "median": [
+      45.0,
+      46.0,
+      49.0
+     ],
+     "median_lightness": 46.1
+    }
+   },
+   "one_figure_on_every_px": 0.871,
+   "this_after_less_the_upper_runs_a_channel": [
+    -1.0,
+    0.0,
+    3.0
+   ],
+   "into_the_dark_over_this_share_of_the_depth": 0.6217,
+   "the_upper_runs_share": 0.4,
+   "lit_depth_L": {
+    "upper": 0.7064,
+    "this_before": 1.1204,
+    "this_after": 0.7064
+   }
+  }
+ },
+ "side_right": {
+  "source": {
+   "file": "assets-src/walls-la2/original/rim_side_right_t1.png",
+   "sha256": "957504f9c002682ad732d0a6edaa83c6060548e90f54309f641286f83a3702b9",
+   "px": [
+    724,
+    2172
+   ]
+  },
+  "turned": true,
+  "mirrored": true,
+  "columns_of_the_take": [
+   2,
+   2170
+  ],
+  "the_run": {
+   "depth_px": 192,
+   "depth_L": 1.9486,
+   "length_px": 2168,
+   "length_L": 22.0025
+  },
+  "the_dark": [
+   12,
+   19,
+   26
+  ],
+  "the_takes_own_dark": [
+   10,
+   16,
+   22
+  ],
+  "pieces": [
+   {
+    "name": "b",
+    "rows_of_the_take": [
+     48,
+     312
+    ],
+    "top": 49,
+    "line": 249,
+    "foot_to": 317,
+    "run": "run_side_right_b.png",
+    "foot": "run_side_right_b_foot.png",
+    "the_leaves_laid": [
+     {
+      "rows_of_the_take": [
+       1655,
+       1860
+      ],
+      "laid_from_to": [
+       1634,
+       1865
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       18,
+       249
+      ],
+      "the_feet_differ_at_the_joins_px": 6,
+      "violet_px_laid_with_them": 0,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -6,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.3,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 157,
+        "with_it": 46
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 34,
+        "with_it": 27
+       }
+      },
+      "px_shaded": 2804,
+      "the_shade": [
+       14,
+       20,
+       23
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       1255,
+       1450
+      ],
+      "laid_from_to": [
+       1240,
+       1450
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       11,
+       221
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 635,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 63,
+        "with_it": 49
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 51,
+        "with_it": 44
+       }
+      },
+      "px_shaded": 2234,
+      "the_shade": [
+       18,
+       22,
+       28
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       245,
+       395
+      ],
+      "laid_from_to": [
+       221,
+       407
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       559,
+       745
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 149,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.6,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 80,
+        "with_it": 53
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 41,
+        "with_it": 42
+       }
+      },
+      "px_shaded": 1812,
+      "the_shade": [
+       21,
+       26,
+       29
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       775,
+       880
+      ],
+      "laid_from_to": [
+       765,
+       851
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       1139,
+       1225
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 0,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -5,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "rows_to_a_step": 3.6,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 82,
+        "with_it": 34
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 38,
+        "with_it": 33
+       }
+      },
+      "px_shaded": 1073,
+      "the_shade": [
+       15,
+       20,
+       23
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       775,
+       880
+      ],
+      "laid_from_to": [
+       851,
+       880
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       2071,
+       2100
+      ],
+      "the_feet_differ_at_the_joins_px": 0,
+      "violet_px_laid_with_them": 0,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 1,
+      "the_wave_px": [
+       0,
+       3
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "rows_to_a_step": 4.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 29,
+        "with_it": 29
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 26,
+        "with_it": 25
+       }
+      },
+      "px_shaded": 361,
+      "the_shade": [
+       14,
+       19,
+       22
+      ]
+     }
+    ],
+    "its_own_stretches": [
+     {
+      "rows_of_the_take": [
+       2,
+       221
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 51,
+       "after": 44
+      }
+     },
+     {
+      "rows_of_the_take": [
+       525,
+       765
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       11
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 30,
+       "after": 43
+      }
+     },
+     {
+      "rows_of_the_take": [
+       880,
+       1095
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       12
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 45,
+       "after": 43
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1450,
+       1535
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -6,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 32,
+       "after": 33
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1865,
+       2170
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 3,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 61,
+       "after": 80
+      }
+     }
+    ],
+    "longest_straight_stretch_of_the_whole_foots_outline_px": {
+     "as_the_take_gives_it": 61,
+     "as_cut": 80,
+     "share_of_its_rows_laid_or_waved": 0.8109
+    },
+    "the_runs_lowest_row_share_solid": 1.0,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 68,
+    "foot_depth_L": 0.6901,
+    "foot_solid_reach_L": 0.6901,
+    "foot_px_share_solid": 0.5286,
+    "sha256": {
+     "run_side_right_b.png": "d327186f4e534a8d675fa5a4bb27d45882137b67678958e8325270326087efd2",
+     "run_side_right_b_foot.png": "e1b1318d907d05264a4f35089de294f253874b66f2cd32244afaae27326e2799"
+    }
+   },
+   {
+    "name": "a",
+    "rows_of_the_take": [
+     413,
+     676
+    ],
+    "top": 414,
+    "line": 606,
+    "foot_to": 674,
+    "run": "run_side_right_a.png",
+    "foot": "run_side_right_a_foot.png",
+    "the_leaves_laid": [
+     {
+      "rows_of_the_take": [
+       1785,
+       2045
+      ],
+      "laid_from_to": [
+       1762,
+       2046
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       1862,
+       2146
+      ],
+      "the_feet_differ_at_the_joins_px": 9,
+      "violet_px_laid_with_them": 640,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 141,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 3,
+      "rows_to_a_step": 2.8,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 245,
+        "with_it": 53
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 63,
+        "with_it": 75
+       }
+      },
+      "px_shaded": 3261,
+      "the_shade": [
+       16,
+       20,
+       25
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       370,
+       558
+      ],
+      "laid_from_to": [
+       346,
+       577
+      ],
+      "the_leaves_are_those_of": "a",
+      "of_its_rows": [
+       1540,
+       1771
+      ],
+      "the_feet_differ_at_the_joins_px": 10,
+      "violet_px_laid_with_them": 642,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 0,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 43,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.0,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 122,
+        "with_it": 45
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 39,
+        "with_it": 40
+       }
+      },
+      "px_shaded": 2901,
+      "the_shade": [
+       17,
+       22,
+       26
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       785,
+       970
+      ],
+      "laid_from_to": [
+       779,
+       994
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       551,
+       766
+      ],
+      "the_feet_differ_at_the_joins_px": 23,
+      "violet_px_laid_with_them": 313,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 21,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -6,
+       11
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "rows_to_a_step": 3.6,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 207,
+        "with_it": 51
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 30,
+        "with_it": 44
+       }
+      },
+      "px_shaded": 2307,
+      "the_shade": [
+       19,
+       23,
+       28
+      ]
+     },
+     {
+      "rows_of_the_take": [
+       1405,
+       1540
+      ],
+      "laid_from_to": [
+       1381,
+       1564
+      ],
+      "the_leaves_are_those_of": "b",
+      "of_its_rows": [
+       881,
+       1064
+      ],
+      "the_feet_differ_at_the_joins_px": 11,
+      "violet_px_laid_with_them": 0,
+      "laid_once_before": false,
+      "its_longest_stretch_with_next_to_no_foot_px": 18,
+      "px_cut_at_its_joins_so_that_the_foot_takes_no_square_step": 0,
+      "the_wave_px": [
+       -7,
+       13
+      ],
+      "steepest_step_of_the_wave_px_a_row": 4,
+      "rows_to_a_step": 2.9,
+      "longest_straight_edge_px": {
+       "where_the_leaves_begin": {
+        "without_the_wave": 114,
+        "with_it": 50
+       },
+       "where_they_end_on_the_ground": {
+        "without_the_wave": 34,
+        "with_it": 46
+       }
+      },
+      "px_shaded": 2018,
+      "the_shade": [
+       18,
+       23,
+       25
+      ]
+     }
+    ],
+    "its_own_stretches": [
+     {
+      "rows_of_the_take": [
+       2,
+       330
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       10
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 34,
+       "after": 29
+      }
+     },
+     {
+      "rows_of_the_take": [
+       577,
+       779
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 41,
+       "after": 41
+      }
+     },
+     {
+      "rows_of_the_take": [
+       994,
+       1060
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -4,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 26,
+       "after": 28
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1110,
+       1225
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -5,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 39,
+       "after": 33
+      }
+     },
+     {
+      "rows_of_the_take": [
+       1564,
+       1762
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -7,
+       7
+      ],
+      "steepest_step_of_the_wave_px_a_row": 2,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 30,
+       "after": 39
+      }
+     },
+     {
+      "rows_of_the_take": [
+       2046,
+       2170
+      ],
+      "waved": true,
+      "the_wave_px": [
+       -6,
+       6
+      ],
+      "steepest_step_of_the_wave_px_a_row": 1,
+      "longest_straight_stretch_of_its_outline_px": {
+       "before": 30,
+       "after": 36
+      }
+     }
+    ],
+    "longest_straight_stretch_of_the_whole_foots_outline_px": {
+     "as_the_take_gives_it": 69,
+     "as_cut": 75,
+     "share_of_its_rows_laid_or_waved": 0.8755
+    },
+    "the_runs_lowest_row_share_solid": 1.0,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 68,
+    "foot_depth_L": 0.6901,
+    "foot_solid_reach_L": 0.6901,
+    "foot_px_share_solid": 0.5084,
+    "sha256": {
+     "run_side_right_a.png": "08047fe918b6754fdc05b2f2d70024bf01c14c671c67b60c0df5142bbd9686e0",
+     "run_side_right_a_foot.png": "c48e983a3af98ce9fe38f29280b5a41c3ecf7e147770523e46cffd071ed6590f"
+    }
+   }
+  ],
+  "as_light_as_the_other_side": {
+   "the_other_sides_runs_as_cut": {
+    "px": 797824,
+    "mean_lightness": 34.25
+   },
+   "by_the_figure_of_its_bark": {
+    "one_figure": 0.7554,
+    "its_bark_as_cut": {
+     "px": 41450,
+     "median": [
+      46.0,
+      46.0,
+      49.0
+     ],
+     "median_lightness": 46.4
+    },
+    "its_runs_as_cut": {
+     "px": 832512,
+     "mean_lightness": 29.75
+    }
+   },
+   "its_runs_as_cut_now": {
+    "px": 832512,
+    "mean_lightness": 34.24
+   },
+   "one_figure_now": 0.8963,
+   "its_bark_as_cut_now_less_the_upper_runs_lightness": 8.4
+  },
+  "the_bark": {
+   "as_the_tool_gave_it": {
+    "the_upper_takes": {
+     "px": 18900,
+     "median": [
+      59.0,
+      56.0,
+      54.0
+     ],
+     "median_lightness": 57.1
+    },
+    "this_takes": {
+     "px": 41450,
+     "median": [
+      66.0,
+      65.0,
+      69.0
+     ],
+     "median_lightness": 65.6
+    }
+   },
+   "as_cut": {
+    "the_upper_runs": {
+     "px": 18900,
+     "median": [
+      46.0,
+      46.0,
+      46.0
+     ],
+     "median_lightness": 46.4
+    },
+    "this_before_the_figures": {
+     "px": 41450,
+     "median": [
+      61.0,
+      60.0,
+      64.0
+     ],
+     "median_lightness": 60.9
+    },
+    "this_after": {
+     "px": 41450,
+     "median": [
+      55.0,
+      54.0,
+      58.0
+     ],
+     "median_lightness": 54.8
+    }
+   },
+   "one_figure_on_every_px": 0.8963,
+   "this_after_less_the_upper_runs_a_channel": [
+    9.0,
+    8.0,
+    12.0
+   ],
+   "into_the_dark_over_this_share_of_the_depth": 0.6375,
+   "the_upper_runs_share": 0.4,
+   "lit_depth_L": {
+    "upper": 0.7064,
+    "this_before": 1.1691,
+    "this_after": 0.7064
+   }
+  }
+ }
+}

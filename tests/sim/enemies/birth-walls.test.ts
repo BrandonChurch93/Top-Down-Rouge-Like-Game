@@ -24,11 +24,17 @@ import type { Sim } from '../../../src/sim/loop/index';
 
 /** The time limit of a test of this file, in milliseconds: it steps the real loop; no number of the game. */
 const LIMIT_MS = 240_000;
+/** The time limit of the brood's measure, in milliseconds: every Splitter of the game on the real loop; no number of the game. */
+const BROOD_LIMIT_MS = 600_000;
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
 const ROUND = 1e-9;
 
 const RAISE = 'Raise, Summoner';
 const SPLIT = 'Split, Splitter on death';
+const BROOD = 'Backlog Brood, elite Splitter on death';
+/** The role whose death lays a brood, and the word its birth circles carry in Hazard.own.hand (src/sim/enemies/splitter.ts). */
+const SPLITTER = 'Splitter';
+const BIRTH = 'splitter.birth';
 /** A land whose roster holds a Summoner (ENEMIES-catalogue, LA2: the Coven Hexer), and its number. */
 const LAND = { code: 'LA2', number: 2, hexer: 'Coven Hexer' };
 const CUE = 'summoner.cue';
@@ -312,6 +318,78 @@ describe('a child is never born where the knight cannot come to it', () => {
       console.log(`MEASURED the farthest birth from its circle, a solid on ${each ? 'each told place' : 'the told place nearest the wall'}: ${farthest.toFixed(4)} L (${born} births, ${pulled} brought back from past the wall; the solid ${wide} L in radius, the child ${r} L, the field's clear ${grown - wide - r} L)`);
     }
   }, LIMIT_MS);
+
+  it('a brood\'s circle laid before a ring locks bears no child past the ring\'s wall or across it: a circle the wall cut off bears none, a circle inside bears its child (the mapper\'s row O1298, a measure pinned)', () => {
+    // Every Splitter of the game, regular and elite, dies by the line of a ring that is not yet there, the
+    // knight inside that line or outside it; the ring then locks, in the brood's tell. Made cases: the turns
+    // and the reaches are the script's, measured from the ring's radius and the card's offset.
+    const probe = simOf(false);
+    const offset = num(SPLIT, 'childOffset_L');
+    const reaches = [RING_R - offset, RING_R - offset / 2, RING_R, RING_R + offset / 2, RING_R + offset];
+    const wait = probe.ctx.ticks(num(SPLIT, 'tell_s')) + probe.ctx.ticks(num(SPLIT, 'rise_s')) + probe.ctx.ticks(num(BROOD, 'secondGap_s')) + probe.ctx.ticks(num(BROOD, 'secondTell_s')) + 1;
+    const sum = { bodies: 0, cases: 0, laid: 0, cut: 0, second: 0, secondCut: 0, born: 0, bornCut: 0, none: 0, nearest: Number.NEGATIVE_INFINITY };
+    for (const roster of probe.data.tables.rosters) {
+      for (const b of roster.bodies) {
+        const body = bodyId(probe.data, roster.code, b.name);
+        for (const form of ['regular', 'elite'] as const) {
+          if (bodyDef(probe.data, body, form).role !== SPLITTER) continue;
+          sum.bodies += 1;
+          for (const turn of TURNS) for (const reach of reaches) for (const inside of [true, false]) {
+            const sim = createSim({ ...firstRideStart(), level: levelId({ land: roster.number, level: 1 }) }, 1, 'computer', { ...stubModules(), enemies, field });
+            const c = { ...sim.state.rider.pos };
+            const out = (d: number): Vec => ({ x: c.x + d * Math.cos(turn), y: c.y + d * Math.sin(turn) });
+            if (!inside) stand(sim, out(reach + sim.state.view.w / 4));
+            const e = enemies.spawn(sim.state, sim.ctx, { body, form, pos: out(reach), hpMult: 1, hp: null, slot: -1 });
+            enemies.kill(sim.state, sim.ctx, e.id, null);
+            const circles = (): Hazard[] => sim.state.hazards.filter((h) => h.own['hand'] === BIRTH);
+            const first = circles();
+            if (first.length === 0) continue;
+            sum.cases += 1;
+            // The ring locks with the circles laid.
+            const ring = ringAt(sim, c);
+            const cut = (h: Hazard): boolean => h.shape.kind === 'circle' && past(ring, placeOf(h), h.shape.r) > ROUND;
+            const seen = new Map<number, boolean>(first.map((h) => [h.id, cut(h)]));
+            sum.laid += first.length;
+            sum.cut += first.filter(cut).length;
+            const kids = new Set<number>();
+            for (let i = 0; i < wait; i++) {
+              sim.step();
+              for (const h of circles()) {
+                if (seen.has(h.id)) continue;
+                seen.set(h.id, cut(h));
+                sum.second += 1;
+                if (cut(h)) sum.secondCut += 1;
+              }
+              for (const o of sim.state.enemies) {
+                if (o.gone || o.id === e.id || kids.has(o.id)) continue;
+                kids.add(o.id);
+                sum.born += 1;
+                const reachOf = past(ring, o.pos, o.radius);
+                sum.nearest = Math.max(sum.nearest, reachOf);
+                if (reachOf > ROUND) sum.bornCut += 1;
+                expect(reachOf, `${roster.code} ${b.name} ${form} at ${turn}, ${reach}`).toBeLessThanOrEqual(ROUND);
+              }
+            }
+            const cutOff = [...seen.values()].filter((x) => x).length;
+            sum.none += seen.size - kids.size;
+            // A circle the wall cut off bears none; every circle inside bears its child.
+            expect(kids.size, `${roster.code} ${b.name} ${form} at ${turn}, ${reach}`).toBe(seen.size - cutOff);
+          }
+        }
+      }
+    }
+    // No empty proof: circles were laid on both sides of the line, children were born, and a second group rose.
+    expect(sum.bodies).toBeGreaterThan(0);
+    expect(sum.cut).toBeGreaterThan(0);
+    expect(sum.laid - sum.cut).toBeGreaterThan(0);
+    expect(sum.born).toBeGreaterThan(0);
+    expect(sum.second).toBeGreaterThan(0);
+    // The second group is laid with the ring locked: none of its circles past the wall.
+    expect(sum.secondCut).toBe(0);
+    expect(sum.bornCut).toBe(0);
+    expect(sum.none).toBe(sum.cut);
+    console.log(`MEASURED a brood's circles laid before a ring locks: ${sum.bodies} Splitters (regular and elite), ${sum.cases} made deaths; ${sum.laid} first circles, ${sum.cut} of them past or across the wall's line; ${sum.second} second circles (laid with the ring locked), ${sum.secondCut} past; ${sum.born} children born, ${sum.bornCut} past or across the wall; ${sum.none} circles bore no child; the child nearest the wall ${(0 - sum.nearest).toFixed(4)} L inside it`);
+  }, BROOD_LIMIT_MS);
 
   it('past a map\'s wall, in it or across its line no child is born (the field\'s own answer of a free place, pinned here)', () => {
     const sim = simOf(true);

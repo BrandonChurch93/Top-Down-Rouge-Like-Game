@@ -1,12 +1,16 @@
 // The Skirmisher (game-plan/ENEMIES-behaviours.md l.236 to l.261): a body that keeps the FireBand, strafes in
 // it and shoots. Its cards here: Single Bolt (the regular), Fan Shot (the elite) and the Venom Toad's Acid
 // Glob and Puddle (l.263 to l.272: the Bolt's band, aim, cooldown and cap, and a pool where the glob stops).
-// The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
-// are not built: a body whose card they are plays the plain card of its form.
+// The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's start or end (l.537,
+// l.570, l.592) are no rule of this file: the hand asks them of the module (Host.aim, Host.ruleStart,
+// Host.ended) and plays the plain card of its form where the land has none.
 // A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
-// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); the ring
-// "clipped against solid terrain" (l.266); "A boss boundary cancels both"
-// (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
+// Of the pool: its ring is "clipped against solid terrain" (l.266) by the contract's key of the walls, and
+// "Recheck the safe route at that lock" (l.266) is the way out asked for the ring where the glob stopped
+// (poolsFollow); "A boss boundary cancels both" (l.269) is the warning's clearing (shotsCleared). "A regular
+// reveal teaches one pool before mixing it with other announced attacks" (l.272) is held of this hand's own
+// attacks alone: in a lesson the cap is one and a pool holds that place to its last live tick (heldByPools);
+// no rule of this hand holds another role's attack back. The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, firstHit, solidsOf, stopsShot } from '../contract/index';
@@ -99,7 +103,13 @@ function headingOf(e: Enemy): string {
  * the early lands and the later count from the land the card names.
  * PICK (ENEMIES-behaviours.md l.242, "in early lessons": the card names no time): the first lesson beat of
  * a role, the director's lessonUntil, as the Cut-in's lesson cap reads it today.
- * NOT BUILT: "when the safe gap remains" (l.242). "A visible free line" (l.242) is lineFree's, below.
+ * PICK (ENEMIES-behaviours.md l.242, "three from LA6 when the safe gap remains", names no measure of the
+ * gap): the safe gap is Keep a way out (l.39, "This rule applies even when a difficulty cap would allow
+ * another attack"), asked of the rider's way out with the bolt's own shapes when the start takes its place
+ * (takePlace with shotLaid, below), as every start's is: with none the start is held under the cap, and no
+ * second measure of a gap is made here (tests/sim/enemies/skirmisher-safe-gap.test.ts). To undo: a measure
+ * of its own, read here for the later cap.
+ * "A visible free line" (l.242) is lineFree's, below.
  */
 export function skirmisherCap(state: State): number {
   if (inLesson(state)) return num(REGULAR, 'capInLessons');
@@ -237,6 +247,11 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
+      // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the place the shot left its shooter,
+      // a point of its own written here once, and the way behind it, nought at the release (this tick's
+      // piece runs from the mouth).
+      mouth: { x: e.pos.x, y: e.pos.y },
+      flown: 0,
       // "Shooter death does not cancel a warned released glob" (l.269).
       // `by` and `rises` are for the word of its end: its shooter's body (a glob may outlive its Toad) and
       // the rises of the run at its release (a rise clears the shots in flight).
@@ -290,6 +305,16 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
       ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
       shape: pool,
       liveAt, endAt, once: true, raw: held.raw ?? 0,
+      // The word of lingering ground (the lead's rulings of Dec 5, 2026, 7:12 and 7:14 AM MT, "the maker
+      // of the hazard writes the word"; the contract's DANGER_MARK_KINDS, 'patch'): the pool's own disc,
+      // from the tick it is warned. No Hazard.group: it is its cast alone.
+      mark: { kind: 'patch', shape: { ...pool }, from: state.clock.tick },
+      // "Clipped against solid terrain" (l.266): the contract's key on a circle; its middle is where the
+      // glob stopped, clear of the wall that stopped it by the glob's own half width (openLen).
+      // PICK (ENEMIES-behaviours.md l.266 says "solid terrain" and names no class of a solid): the solids
+      // the contract's key is cut by, a map's wall and a gate as the wall (clip.ts, clipWalls), as the
+      // Sapper's blast. To undo: this one line, and another word of Hazard.clip when the contract holds one.
+      clip: 'walls',
       own: { hand: POOL, rule: DEPOSIT, stays: true },
     });
     restSite(state, ctx, { id: held.ownerId }, DEPOSIT, undefined, pool, endAt, ring.id);
@@ -379,6 +404,10 @@ export function shotsOver(state: State, ctx: Ctx): void {
 }
 
 export const skirmisher: Hand = {
+  // O297 (Hand.walks): the retreat and the strafe (l.238) are the body's walk between two shots; its boss's
+  // pause and sending take them.
+  walks: true,
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
   planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
 
@@ -387,6 +416,23 @@ export const skirmisher: Hand = {
 
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
+  },
+
+  // A shot is laid at its release and never in its tell (the Bolt line of a body that is no regular is a
+  // hazard that never hurts, startTell): a ray an entry, each the whole ground its shot crosses from the
+  // release to the end of its travel, as far as a wall or a standing ridge would let it fly now.
+  // PICK (the lead's working pick of Dec 7, 2026, 7:25 PM MT; ENEMIES-behaviours.md l.39, "check existing
+  // and new damage shapes ... with hazard start/end times", says nothing of a shape that flies): the whole
+  // ground of the flight for the whole of its time, the one reading shotLaid gives this hand's own Keep a
+  // way out; the piece the release lays is the first step of it and flies on. To undo: the first step's
+  // piece, as `release` lays it.
+  told(state: State, ctx: Ctx, e: Enemy) {
+    const k = keysOf(e);
+    if (k.st !== 'tell') return [];
+    const heading = headingOf(e);
+    const stops = shotStops(state);
+    const ticks = ctx.ticks(num(heading, 'shotTravel_s'));
+    return rayBearings(heading, { x: k.dx, y: k.dy }).map((dir) => ({ shape: rayShape(stops, e, heading, dir), ticks }));
   },
 
   /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
@@ -418,7 +464,7 @@ export const skirmisher: Hand = {
         h.own[END] = 'cast';
         continue;
       }
-      const { x1, y1, r } = h.shape;
+      const { x0, y0, x1, y1, r } = h.shape;
       const vx = h.own['vx'] as number;
       const vy = h.own['vy'] as number;
       // The share of this tick's step that is open: the whole of it, or as far as the first wall or ridge
@@ -429,6 +475,9 @@ export const skirmisher: Hand = {
       if (hit) h.own[STOPPED] = true;
       h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + vx * share, y1: y1 + vy * share, r };
       h.prev = { x: x1, y: y1 };
+      // T49, T51 (Hazard.flown): the way from the mouth to the first end of the piece laid on this tick, so
+      // the piece of the tick before is added now. The mouth is never moved.
+      h.flown = (h.flown ?? 0) + hypot(x1 - x0, y1 - y0);
     }
     poolsFollow(state, ctx, host);
   },
@@ -447,7 +496,7 @@ export const skirmisher: Hand = {
     } else if (k.st === 'recover' && over(state, e)) {
       k.st = 'move';
       // The cooldown runs from the recovery's end (l.254); the tougher tier's is the regular's alone (l.250).
-      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(e, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
     }
     if (k.st !== 'move') {
       e.vel = { x: 0, y: 0 };

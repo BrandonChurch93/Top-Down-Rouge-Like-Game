@@ -1,0 +1,922 @@
+{
+  "made": "python3 assets-src/walls-la1/proof18.py",
+  "windows": {
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 233,
+      "rider": {
+        "x": 0,
+        "y": -15.357333333333303
+      },
+      "view": {
+        "x": 0,
+        "y": -15.34375,
+        "w": 24,
+        "h": 13.5
+      },
+      "bodies": 11,
+      "pictures_drawn": 339,
+      "sha256": {
+        "now": "50507fc705652a86801cf1675db373ea1fe3de36dc42eefbbcb7081e8844245e",
+        "piers": "3a6bd8e42facb953f7f76785e5015b7b2cb7721fc69191365c5dbb3cb9a0fb96",
+        "way": "80eba254c17cbfd649ffec118fdfc4c4f921415cbf0b94291b0d6fdff353121f",
+        "both": "3e499f77abe5d98d4ce26262e3268ce355cde65cb9def0611373b6882e28b0b1"
+      },
+      "stills_made": {
+        "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet",
+        "piers": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-piers --packed",
+        "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-way --packed",
+        "both": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-both --packed"
+      },
+      "px_that_differ_by_pair": {
+        "now and piers": 13672,
+        "now and way": 19338,
+        "now and both": 32180,
+        "piers and way": 32132,
+        "piers and both": 19353,
+        "way and both": 14575
+      },
+      "against_as_it_is": {
+        "piers": {
+          "px": 13672,
+          "columns": [
+            824,
+            1114
+          ],
+          "rows": [
+            212,
+            381
+          ]
+        },
+        "way": {
+          "px": 19338,
+          "columns": [
+            878,
+            1063
+          ],
+          "rows": [
+            215,
+            379
+          ]
+        },
+        "both": {
+          "px": 32180,
+          "columns": [
+            824,
+            1114
+          ],
+          "rows": [
+            212,
+            381
+          ]
+        }
+      },
+      "box_of_all_that_differs": [
+        824,
+        212,
+        1115,
+        382
+      ],
+      "iron": {
+        "now": {
+          "columns": [
+            882,
+            1039
+          ],
+          "lowest_row": 309,
+          "rail_rows": [
+            307,
+            309
+          ]
+        },
+        "piers": {
+          "columns": [
+            882,
+            1039
+          ],
+          "lowest_row": 309,
+          "rail_rows": [
+            307,
+            309
+          ]
+        },
+        "way": {
+          "columns": [
+            886,
+            1033
+          ],
+          "lowest_row": 297,
+          "rail_rows": [
+            295,
+            297
+          ]
+        },
+        "both": {
+          "columns": [
+            886,
+            1033
+          ],
+          "lowest_row": 297,
+          "rail_rows": [
+            295,
+            297
+          ]
+        }
+      },
+      "iron_narrower_px": 10,
+      "iron_lowest_row_higher_px": 12,
+      "shown": {
+        "box": [
+          700,
+          159,
+          1220,
+          419
+        ],
+        "cut": [
+          871,
+          197,
+          1131,
+          373
+        ]
+      }
+    },
+    "phoneUpright": {
+      "size": [
+        1179,
+        2556
+      ],
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": -15.333333333333298
+      },
+      "view": {
+        "x": 0,
+        "y": -12.205436997836099,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "bodies": 11,
+      "pictures_drawn": 205,
+      "sha256": {
+        "now": "9f3f3574a15a2b094c0b648e040a3fc6d6bce35f25db21c97ea7b4cfa02d3d50",
+        "piers": "2f7dacb5357c72cdb02829371a18def26aefb7c12c190ca7deb14d1716438062",
+        "way": "108447f1d01428fb90e610266a1323203f89099094600ff38026bf80a70e472d",
+        "both": "c70e8770d116c3a6d82b73515c7688e2c3fb6138453b03e51033036d1f198db6"
+      },
+      "stills_made": {
+        "now": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet",
+        "piers": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-piers --packed",
+        "way": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-way --packed",
+        "both": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate --own-view --feet --offer out/work/floors/offer-both --packed"
+      },
+      "px_that_differ_by_pair": {
+        "now and piers": 19928,
+        "now and way": 28036,
+        "now and both": 46803,
+        "piers and way": 46741,
+        "piers and both": 28059,
+        "way and both": 21238
+      },
+      "against_as_it_is": {
+        "piers": {
+          "px": 19928,
+          "columns": [
+            425,
+            775
+          ],
+          "rows": [
+            583,
+            787
+          ]
+        },
+        "way": {
+          "px": 28036,
+          "columns": [
+            490,
+            714
+          ],
+          "rows": [
+            586,
+            784
+          ]
+        },
+        "both": {
+          "px": 46803,
+          "columns": [
+            425,
+            775
+          ],
+          "rows": [
+            583,
+            787
+          ]
+        }
+      },
+      "box_of_all_that_differs": [
+        425,
+        583,
+        776,
+        788
+      ],
+      "iron": {
+        "now": {
+          "columns": [
+            493,
+            684
+          ],
+          "lowest_row": 700,
+          "rail_rows": [
+            697,
+            700
+          ]
+        },
+        "piers": {
+          "columns": [
+            493,
+            684
+          ],
+          "lowest_row": 700,
+          "rail_rows": [
+            697,
+            700
+          ]
+        },
+        "way": {
+          "columns": [
+            500,
+            678
+          ],
+          "lowest_row": 686,
+          "rail_rows": [
+            684,
+            686
+          ]
+        },
+        "both": {
+          "columns": [
+            500,
+            678
+          ],
+          "lowest_row": 686,
+          "rail_rows": [
+            684,
+            686
+          ]
+        }
+      },
+      "iron_narrower_px": 13,
+      "iron_lowest_row_higher_px": 14,
+      "shown": {
+        "box": [
+          328,
+          550,
+          848,
+          810
+        ],
+        "cut": [
+          532,
+          588,
+          792,
+          764
+        ]
+      }
+    }
+  },
+  "tree": "c9e7f604102127e7390d8fb10a35a3dccb84bbfe",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "offers": {
+    "piers": {
+      "made": "python3 assets-src/walls-la1/offer_gate.py piers <folder>",
+      "pick": {
+        "piers": {
+          "blocks": 3,
+          "margin_px": 3,
+          "salt": "walls-la1 offer pier",
+          "light": 1.03,
+          "shade_px": 16,
+          "shade": 0.42
+        },
+        "way": {
+          "courses": 2,
+          "jamb_px": 12,
+          "jamb_from_px": 36,
+          "jamb_left_shade": 0.5,
+          "jamb_right_shade": 0.18,
+          "top": {
+            "paler": 1.1,
+            "sat": 0.8,
+            "dark_kept": 0.75,
+            "light_kept": 0.6,
+            "moss_kept": 0.0
+          },
+          "edge_px": 3,
+          "edge_dark": 0.45,
+          "far_shade_px": 9,
+          "far_shade": 0.4,
+          "bar_shade_px": 5,
+          "bar_shade": 0.42,
+          "pier_shade": 0.5
+        }
+      },
+      "offer": "piers",
+      "piers": [
+        {
+          "side": "left",
+          "columns_src_px": [
+            2803,
+            2907
+          ],
+          "pier_src_px": [
+            2791,
+            2907
+          ],
+          "top_from_src_px": [
+            673,
+            789
+          ],
+          "blocks": [
+            {
+              "merlon": 26,
+              "rows_src_px": [
+                65,
+                131
+              ]
+            },
+            {
+              "merlon": 9,
+              "rows_src_px": [
+                124,
+                190
+              ]
+            },
+            {
+              "merlon": 4,
+              "rows_src_px": [
+                183,
+                242
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "columns_src_px": [
+            3249,
+            3353
+          ],
+          "pier_src_px": [
+            3249,
+            3365
+          ],
+          "top_from_src_px": [
+            1300,
+            1416
+          ],
+          "blocks": [
+            {
+              "merlon": 19,
+              "rows_src_px": [
+                65,
+                131
+              ]
+            },
+            {
+              "merlon": 1,
+              "rows_src_px": [
+                124,
+                190
+              ]
+            },
+            {
+              "merlon": 12,
+              "rows_src_px": [
+                183,
+                242
+              ]
+            }
+          ]
+        }
+      ],
+      "joint_at_the_piers_outer_sides": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 0,
+        "left": {
+          "least_share_of_the_light_beside": 0.992,
+          "columns_px": 0
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.751,
+          "columns_px": 0
+        }
+      },
+      "joint_at_the_posts_outer_sides": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 11,
+        "left": {
+          "least_share_of_the_light_beside": 0.165,
+          "columns_px": 4
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.133,
+          "columns_px": 7
+        }
+      },
+      "part": {
+        "frames": 44,
+        "frames_added": 0,
+        "moved": {
+          "run_top_1": [
+            "top"
+          ],
+          "run_top_2": [
+            "top"
+          ]
+        },
+        "else_moved": []
+      },
+      "differ": {
+        "run_top.png": {
+          "size_px": [
+            3547,
+            211
+          ],
+          "px_that_differ": 21203,
+          "columns_px": [
+            1605,
+            1963
+          ],
+          "alpha_px_that_differ": 3323
+        },
+        "run_top_1.png": {
+          "size_px": [
+            887,
+            139
+          ],
+          "px_that_differ": 8962,
+          "columns_px": [
+            718,
+            790
+          ],
+          "alpha_px_that_differ": 350
+        },
+        "run_top_1_foot.png": {
+          "size_px": [
+            887,
+            72
+          ],
+          "px_that_differ": 1313,
+          "columns_px": [
+            726,
+            814
+          ],
+          "alpha_px_that_differ": 1313
+        },
+        "run_top_2.png": {
+          "size_px": [
+            886,
+            139
+          ],
+          "px_that_differ": 9631,
+          "columns_px": [
+            95,
+            169
+          ],
+          "alpha_px_that_differ": 363
+        },
+        "run_top_2_foot.png": {
+          "size_px": [
+            886,
+            72
+          ],
+          "px_that_differ": 1297,
+          "columns_px": [
+            99,
+            189
+          ],
+          "alpha_px_that_differ": 1297
+        }
+      },
+      "files_made": 52,
+      "files_that_differ_from_the_kept": {
+        "part.json": "57609f8c611734fbd4158c8e8a403485f065ac349653f945583d026632fea357",
+        "run_top.png": "3beee9d70d3f640f218ed44ad7364025241d769cc7b5b392d9ed9ac210b76587",
+        "run_top_1.png": "80a309e3c60446eb4f1ca4f8453bbca8fe5560b2db4a2298ae955bd2cc2123fd",
+        "run_top_1_foot.png": "09497ea0bebabc0cdfadc091f0886541f99aac570195ccbd6e0ac7b84534ccc7",
+        "run_top_2.png": "06785854ef9749e6b33fe56f8b0b6c74573d11359bb8aad33850039dfb8f3341",
+        "run_top_2_foot.png": "6762bfb665d1b74bdd9786a7f3890c1d2cf6244d198c5e46a8f6a10216974c09"
+      },
+      "part_json_moves": true
+    },
+    "way": {
+      "made": "python3 assets-src/walls-la1/offer_gate.py way <folder>",
+      "pick": {
+        "piers": {
+          "blocks": 3,
+          "margin_px": 3,
+          "salt": "walls-la1 offer pier",
+          "light": 1.03,
+          "shade_px": 16,
+          "shade": 0.42
+        },
+        "way": {
+          "courses": 2,
+          "jamb_px": 12,
+          "jamb_from_px": 36,
+          "jamb_left_shade": 0.5,
+          "jamb_right_shade": 0.18,
+          "top": {
+            "paler": 1.1,
+            "sat": 0.8,
+            "dark_kept": 0.75,
+            "light_kept": 0.6,
+            "moss_kept": 0.0
+          },
+          "edge_px": 3,
+          "edge_dark": 0.45,
+          "far_shade_px": 9,
+          "far_shade": 0.4,
+          "bar_shade_px": 5,
+          "bar_shade": 0.42,
+          "pier_shade": 0.5
+        }
+      },
+      "offer": "way",
+      "way": {
+        "threshold_rows_src_px": [
+          192,
+          242
+        ],
+        "deep_src_px": 50,
+        "iron_columns_src_px": [
+          2919,
+          3237
+        ],
+        "bar_shades": 11
+      },
+      "joint_at_the_piers_outer_sides": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 0,
+        "left": {
+          "least_share_of_the_light_beside": 1.014,
+          "columns_px": 0
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.87,
+          "columns_px": 0
+        }
+      },
+      "part": {
+        "frames": 44,
+        "frames_added": 0,
+        "moved": {
+          "run_top_1": [
+            "top"
+          ],
+          "run_top_2": [
+            "top"
+          ]
+        },
+        "else_moved": []
+      },
+      "differ": {
+        "run_top.png": {
+          "size_px": [
+            3547,
+            211
+          ],
+          "px_that_differ": 29243,
+          "columns_px": [
+            1672,
+            1900
+          ],
+          "alpha_px_that_differ": 22397
+        },
+        "run_top_1.png": {
+          "size_px": [
+            887,
+            139
+          ],
+          "px_that_differ": 10735,
+          "columns_px": [
+            785,
+            886
+          ],
+          "alpha_px_that_differ": 7276
+        },
+        "run_top_1_foot.png": {
+          "size_px": [
+            887,
+            72
+          ],
+          "px_that_differ": 3601,
+          "columns_px": [
+            788,
+            886
+          ],
+          "alpha_px_that_differ": 3601
+        },
+        "run_top_2.png": {
+          "size_px": [
+            886,
+            139
+          ],
+          "px_that_differ": 10689,
+          "columns_px": [
+            0,
+            100
+          ],
+          "alpha_px_that_differ": 7302
+        },
+        "run_top_2_foot.png": {
+          "size_px": [
+            886,
+            72
+          ],
+          "px_that_differ": 4218,
+          "columns_px": [
+            0,
+            126
+          ],
+          "alpha_px_that_differ": 4218
+        }
+      },
+      "files_made": 52,
+      "files_that_differ_from_the_kept": {
+        "part.json": "40af3e144030670eea315c916e57dda8257b27610ed555e1d28102dcf8b7b387",
+        "run_top.png": "0b403a7d23b72deeb6a60873012c7bd49b188a1b904adf1d2d2d82dd606de4f6",
+        "run_top_1.png": "343354cfd6f9751bb122ba424b8ab9415a4ea0af7e8df8a65531e864620a34ec",
+        "run_top_1_foot.png": "6e5bf8636b175ec3b9b9bb39082ecf4a080374b64a38ec975d3778179f771488",
+        "run_top_2.png": "6c069f3d3f466431c70ed3f009f46eca603ade41b77ebce1a675d73bcb21e7ba",
+        "run_top_2_foot.png": "3c492312a70c177c8738ac7c0710ac0e436616901ec6fd19bda0c5e4b07e93aa"
+      },
+      "part_json_moves": true
+    },
+    "both": {
+      "made": "python3 assets-src/walls-la1/offer_gate.py both <folder>",
+      "pick": {
+        "piers": {
+          "blocks": 3,
+          "margin_px": 3,
+          "salt": "walls-la1 offer pier",
+          "light": 1.03,
+          "shade_px": 16,
+          "shade": 0.42
+        },
+        "way": {
+          "courses": 2,
+          "jamb_px": 12,
+          "jamb_from_px": 36,
+          "jamb_left_shade": 0.5,
+          "jamb_right_shade": 0.18,
+          "top": {
+            "paler": 1.1,
+            "sat": 0.8,
+            "dark_kept": 0.75,
+            "light_kept": 0.6,
+            "moss_kept": 0.0
+          },
+          "edge_px": 3,
+          "edge_dark": 0.45,
+          "far_shade_px": 9,
+          "far_shade": 0.4,
+          "bar_shade_px": 5,
+          "bar_shade": 0.42,
+          "pier_shade": 0.5
+        }
+      },
+      "offer": "both",
+      "piers": [
+        {
+          "side": "left",
+          "columns_src_px": [
+            2803,
+            2907
+          ],
+          "pier_src_px": [
+            2791,
+            2907
+          ],
+          "top_from_src_px": [
+            673,
+            789
+          ],
+          "blocks": [
+            {
+              "merlon": 26,
+              "rows_src_px": [
+                65,
+                131
+              ]
+            },
+            {
+              "merlon": 9,
+              "rows_src_px": [
+                124,
+                190
+              ]
+            },
+            {
+              "merlon": 4,
+              "rows_src_px": [
+                183,
+                242
+              ]
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "columns_src_px": [
+            3249,
+            3353
+          ],
+          "pier_src_px": [
+            3249,
+            3365
+          ],
+          "top_from_src_px": [
+            1300,
+            1416
+          ],
+          "blocks": [
+            {
+              "merlon": 19,
+              "rows_src_px": [
+                65,
+                131
+              ]
+            },
+            {
+              "merlon": 1,
+              "rows_src_px": [
+                124,
+                190
+              ]
+            },
+            {
+              "merlon": 12,
+              "rows_src_px": [
+                183,
+                242
+              ]
+            }
+          ]
+        }
+      ],
+      "way": {
+        "threshold_rows_src_px": [
+          192,
+          242
+        ],
+        "deep_src_px": 50,
+        "iron_columns_src_px": [
+          2919,
+          3237
+        ],
+        "bar_shades": 11
+      },
+      "joint_at_the_piers_outer_sides": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 0,
+        "left": {
+          "least_share_of_the_light_beside": 0.992,
+          "columns_px": 0
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.751,
+          "columns_px": 0
+        }
+      },
+      "joint_at_the_posts_outer_sides": {
+        "rows_src_px": [
+          65,
+          242
+        ],
+        "columns_px": 11,
+        "left": {
+          "least_share_of_the_light_beside": 0.165,
+          "columns_px": 4
+        },
+        "right": {
+          "least_share_of_the_light_beside": 0.133,
+          "columns_px": 7
+        }
+      },
+      "part": {
+        "frames": 44,
+        "frames_added": 0,
+        "moved": {
+          "run_top_1": [
+            "top"
+          ],
+          "run_top_2": [
+            "top"
+          ]
+        },
+        "else_moved": []
+      },
+      "differ": {
+        "run_top.png": {
+          "size_px": [
+            3547,
+            211
+          ],
+          "px_that_differ": 49228,
+          "columns_px": [
+            1605,
+            1963
+          ],
+          "alpha_px_that_differ": 25466
+        },
+        "run_top_1.png": {
+          "size_px": [
+            887,
+            139
+          ],
+          "px_that_differ": 19225,
+          "columns_px": [
+            718,
+            886
+          ],
+          "alpha_px_that_differ": 7613
+        },
+        "run_top_1_foot.png": {
+          "size_px": [
+            887,
+            72
+          ],
+          "px_that_differ": 4793,
+          "columns_px": [
+            726,
+            886
+          ],
+          "alpha_px_that_differ": 4793
+        },
+        "run_top_2.png": {
+          "size_px": [
+            886,
+            139
+          ],
+          "px_that_differ": 19796,
+          "columns_px": [
+            0,
+            169
+          ],
+          "alpha_px_that_differ": 7646
+        },
+        "run_top_2_foot.png": {
+          "size_px": [
+            886,
+            72
+          ],
+          "px_that_differ": 5414,
+          "columns_px": [
+            0,
+            189
+          ],
+          "alpha_px_that_differ": 5414
+        }
+      },
+      "files_made": 52,
+      "files_that_differ_from_the_kept": {
+        "part.json": "e0c2f5649549570d1f7b998b069454cd2e914b6aa7b97ea84f6bb886215c846f",
+        "run_top.png": "e7415b201b01b214a86cdc5e7d950602f47f92224c81af579ead43629ec94e60",
+        "run_top_1.png": "ca3724a9dd663795f11dccfb711bfa3895af16b99ec1e934b9b92dab1c17ec7d",
+        "run_top_1_foot.png": "c0a286f9effbae934b05f027b42d56d5ab580aa3183d413b41a6e9ab2480641e",
+        "run_top_2.png": "2a65f2dd1133f4d543c564a338774c5a0df8df1fff5c4ec74d1494b141bf9271",
+        "run_top_2_foot.png": "1019a8f7a5ef00ef40603932934393210c2296f10c61cd5953ac751842f21e9d"
+      },
+      "part_json_moves": true
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - Two offers for the upper gate, the piers as posts and the gate as a way through - nineteenth sheet - 2378x3159.jpg",
+    "bytes": 2224638,
+    "quality": 92,
+    "size": [
+      2378,
+      3159
+    ]
+  }
+}

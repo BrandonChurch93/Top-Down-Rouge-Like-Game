@@ -1,0 +1,493 @@
+{
+ "sheet": "assets-src/rider/proof/Dusk Knight - Knight struck dead, the first eight pictures of the death moment under Flashing on, reduced and off, on the palest and the darkest floor of land 1, with Defeat, computer true size, the built page of main d76bc4f5 - 2482x3440.jpg",
+ "bytes": 2841490,
+ "sha256": "e818e267674355aab72dc3904c2d67369583c6c9eb1cef536898a147ae248198",
+ "share": 0,
+ "floorPicture": {
+  "step": 2,
+  "sha256": "9841717578c1b6b6b7315b89f3d48c3d6eef9805933fd6bdbad75ea6778c898b",
+  "pxPerL": 103.58926267514924
+ },
+ "rides": [
+  {
+   "name": "palest",
+   "replaySha256": "ea7d0119cd3d541a73641ccd24a142f7c248a95f095af96c63338f55f0a3f466",
+   "endStep": 4227,
+   "stoodL": {
+    "dx": -4.238071187457703,
+    "dy": 0.4714045207910317
+   },
+   "offPlaceL": 0.21,
+   "floor": {
+    "piece": 137.0,
+    "below": 8514,
+    "pieces": 8528,
+    "darkest": 117.2,
+    "palest": 137.6
+   },
+   "shapePx": 8699,
+   "shapeBox": [
+    845,
+    451,
+    1013,
+    600
+   ],
+   "cell": [
+    785,
+    368,
+    1073,
+    656
+   ],
+   "movedBox": [
+    840,
+    427,
+    1040,
+    612
+   ],
+   "floorSame": 0.413,
+   "whites": [
+    1,
+    2,
+    3
+   ],
+   "rows": [
+    {
+     "picture": 1,
+     "white": true,
+     "onOff": 11425,
+     "reducedOff": 10990,
+     "onReduced": 11401,
+     "whiteInShape": {
+      "on": 8699,
+      "reduced": 26,
+      "off": 0
+     },
+     "onOffBox": [
+      802,
+      450,
+      1016,
+      716
+     ]
+    },
+    {
+     "picture": 2,
+     "white": true,
+     "onOff": 11425,
+     "reducedOff": 10990,
+     "onReduced": 11401,
+     "whiteInShape": {
+      "on": 8699,
+      "reduced": 26,
+      "off": 0
+     },
+     "onOffBox": [
+      802,
+      450,
+      1016,
+      716
+     ]
+    },
+    {
+     "picture": 3,
+     "white": true,
+     "onOff": 11425,
+     "reducedOff": 10990,
+     "onReduced": 11401,
+     "whiteInShape": {
+      "on": 8699,
+      "reduced": 26,
+      "off": 0
+     },
+     "onOffBox": [
+      802,
+      450,
+      1016,
+      716
+     ]
+    },
+    {
+     "picture": 4,
+     "white": false,
+     "onOff": 0,
+     "reducedOff": 0,
+     "onReduced": 0,
+     "whiteInShape": {
+      "on": 8,
+      "reduced": 8,
+      "off": 8
+     },
+     "onOffBox": [
+      802,
+      664,
+      864,
+      716
+     ]
+    },
+    {
+     "picture": 5,
+     "white": false,
+     "onOff": 0,
+     "reducedOff": 0,
+     "onReduced": 0,
+     "whiteInShape": {
+      "on": 7,
+      "reduced": 7,
+      "off": 7
+     },
+     "onOffBox": [
+      802,
+      664,
+      864,
+      716
+     ]
+    },
+    {
+     "picture": 6,
+     "white": false,
+     "onOff": 0,
+     "reducedOff": 0,
+     "onReduced": 0,
+     "whiteInShape": {
+      "on": 6,
+      "reduced": 6,
+      "off": 6
+     },
+     "onOffBox": [
+      802,
+      664,
+      864,
+      716
+     ]
+    },
+    {
+     "picture": 7,
+     "white": false,
+     "onOff": 0,
+     "reducedOff": 0,
+     "onReduced": 0,
+     "whiteInShape": {
+      "on": 5,
+      "reduced": 5,
+      "off": 5
+     },
+     "onOffBox": [
+      802,
+      664,
+      864,
+      716
+     ]
+    },
+    {
+     "picture": 8,
+     "white": false,
+     "onOff": 0,
+     "reducedOff": 0,
+     "onReduced": 0,
+     "whiteInShape": {
+      "on": 6,
+      "reduced": 6,
+      "off": 6
+     },
+     "onOffBox": [
+      802,
+      664,
+      864,
+      716
+     ]
+    }
+   ],
+   "next": {
+    "on": [
+     0,
+     0,
+     16279,
+     15650,
+     17372,
+     16690,
+     16347
+    ],
+    "reduced": [
+     0,
+     0,
+     16263,
+     15650,
+     17372,
+     16690,
+     16347
+    ],
+    "off": [
+     0,
+     0,
+     16187,
+     15650,
+     17372,
+     16690,
+     16347
+    ]
+   },
+   "defeat": {
+    "calls": 107,
+    "restCalls": 120,
+    "screen": "defeat/defeat_standard",
+    "firstOnOff": 0,
+    "restOnOff": 0,
+    "firstRest": 0,
+    "fieldOnOff": 1883,
+    "fieldOnOffBox": [
+     802,
+     664,
+     864,
+     716
+    ],
+    "fieldWhiteInCell": {
+     "on": 10,
+     "off": 10
+    },
+    "lastOfMomentWhiteInCell": {
+     "on": 15,
+     "off": 15
+    }
+   }
+  },
+  {
+   "name": "darkest",
+   "replaySha256": "b244af6a5a039887bacc2abcc7ce0e33306803fb9efe2af84ee0c7cf70ff4001",
+   "endStep": 4095,
+   "stoodL": {
+    "dx": -5.969442037356173,
+    "dy": -1.6027753706895078
+   },
+   "offPlaceL": 0.194,
+   "floor": {
+    "piece": 117.8,
+    "below": 43,
+    "pieces": 8528,
+    "darkest": 117.2,
+    "palest": 137.6
+   },
+   "shapePx": 7846,
+   "shapeBox": [
+    858,
+    425,
+    1027,
+    553
+   ],
+   "cell": [
+    798,
+    321,
+    1086,
+    609
+   ],
+   "movedBox": [
+    853,
+    400,
+    1053,
+    585
+   ],
+   "floorSame": 0.437,
+   "whites": [
+    1,
+    2,
+    3
+   ],
+   "rows": [
+    {
+     "picture": 1,
+     "white": true,
+     "onOff": 11521,
+     "reducedOff": 11156,
+     "onReduced": 11463,
+     "whiteInShape": {
+      "on": 7846,
+      "reduced": 21,
+      "off": 0
+     },
+     "onOffBox": [
+      853,
+      424,
+      1032,
+      575
+     ]
+    },
+    {
+     "picture": 2,
+     "white": true,
+     "onOff": 11521,
+     "reducedOff": 11156,
+     "onReduced": 11463,
+     "whiteInShape": {
+      "on": 7846,
+      "reduced": 21,
+      "off": 0
+     },
+     "onOffBox": [
+      853,
+      424,
+      1032,
+      575
+     ]
+    },
+    {
+     "picture": 3,
+     "white": true,
+     "onOff": 11521,
+     "reducedOff": 11156,
+     "onReduced": 11463,
+     "whiteInShape": {
+      "on": 7846,
+      "reduced": 21,
+      "off": 0
+     },
+     "onOffBox": [
+      853,
+      424,
+      1032,
+      575
+     ]
+    },
+    {
+     "picture": 4,
+     "white": false,
+     "onOff": 1521,
+     "reducedOff": 1446,
+     "onReduced": 1428,
+     "whiteInShape": {
+      "on": 191,
+      "reduced": 6,
+      "off": 6
+     },
+     "onOffBox": [
+      938,
+      435,
+      998,
+      493
+     ]
+    },
+    {
+     "picture": 5,
+     "white": false,
+     "onOff": 1520,
+     "reducedOff": 1440,
+     "onReduced": 1425,
+     "whiteInShape": {
+      "on": 179,
+      "reduced": 4,
+      "off": 6
+     },
+     "onOffBox": [
+      938,
+      435,
+      990,
+      493
+     ]
+    },
+    {
+     "picture": 6,
+     "white": false,
+     "onOff": 1557,
+     "reducedOff": 1470,
+     "onReduced": 1462,
+     "whiteInShape": {
+      "on": 198,
+      "reduced": 2,
+      "off": 5
+     },
+     "onOffBox": [
+      938,
+      435,
+      991,
+      493
+     ]
+    },
+    {
+     "picture": 7,
+     "white": false,
+     "onOff": 1567,
+     "reducedOff": 1486,
+     "onReduced": 1482,
+     "whiteInShape": {
+      "on": 239,
+      "reduced": 3,
+      "off": 8
+     },
+     "onOffBox": [
+      938,
+      435,
+      993,
+      493
+     ]
+    },
+    {
+     "picture": 8,
+     "white": false,
+     "onOff": 1574,
+     "reducedOff": 1494,
+     "onReduced": 1486,
+     "whiteInShape": {
+      "on": 264,
+      "reduced": 7,
+      "off": 5
+     },
+     "onOffBox": [
+      938,
+      435,
+      997,
+      493
+     ]
+    }
+   ],
+   "next": {
+    "on": [
+     0,
+     0,
+     15072,
+     15176,
+     16980,
+     16243,
+     15874
+    ],
+    "reduced": [
+     0,
+     0,
+     14987,
+     15216,
+     17019,
+     16294,
+     15947
+    ],
+    "off": [
+     0,
+     0,
+     10955,
+     15201,
+     16999,
+     16284,
+     15940
+    ]
+   },
+   "defeat": {
+    "calls": 107,
+    "restCalls": 120,
+    "screen": "defeat/defeat_standard",
+    "firstOnOff": 0,
+    "restOnOff": 0,
+    "firstRest": 0,
+    "fieldOnOff": 2048,
+    "fieldOnOffBox": [
+     938,
+     435,
+     998,
+     493
+    ],
+    "fieldWhiteInCell": {
+     "on": 1173,
+     "off": 88
+    },
+    "lastOfMomentWhiteInCell": {
+     "on": 400,
+     "off": 89
+    }
+   }
+  }
+ ]
+}

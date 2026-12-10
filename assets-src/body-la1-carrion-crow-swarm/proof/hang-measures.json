@@ -1,0 +1,234 @@
+{
+ "main": "054cb0ea",
+ "level": "LA1.5",
+ "seed": 20261202,
+ "sheet": "Dusk Knight - Carrion Crow-Swarm the two hangs at play in its own level LA1.5, the same tick and cut (main 054cb0ea) - 1530x3075.jpg",
+ "hangs": [
+  "1 / 2",
+  "3 / 4"
+ ],
+ "judge": {
+  "1 / 2": {
+   "tree": "TREE: 0a8dd735e7ce8ef917f89a8dd159221eeec02873, no uncommitted file of src/ or assets-src/",
+   "gate": 2.0,
+   "underGate": [
+    "body-la1-carrion-crow-swarm.regular, sideways phone, the palest place of the cut a L larger (6.4 L): 1.95"
+   ],
+   "windows": {
+    "wide": {
+     "cuts": 6,
+     "lowestCut": 2.229140429065543,
+     "wholeFloor": 1.946076135250054,
+     "wholeFloorUnder": 2,
+     "places": 1132,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
+    },
+    "ipad": {
+     "cuts": 6,
+     "lowestCut": 2.316309471973961,
+     "wholeFloor": 1.9114750874634372,
+     "wholeFloorUnder": 3,
+     "places": 1140,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
+    },
+    "phoneUpright": {
+     "cuts": 6,
+     "lowestCut": 2.2238571158938965,
+     "wholeFloor": 1.9107037999528684,
+     "wholeFloorUnder": 4,
+     "places": 1088,
+     "touching": {
+      "places": 20,
+      "worst": 2.0581561105155872,
+      "under": 0
+     }
+    },
+    "phoneSideways": {
+     "cuts": 6,
+     "lowestCut": 1.9463984055553563,
+     "wholeFloor": 1.9360016372871491,
+     "wholeFloorUnder": 4,
+     "places": 1087,
+     "touching": {
+      "places": 22,
+      "worst": 2.1002080007091957,
+      "under": 0
+     }
+    }
+   }
+  },
+  "3 / 4": {
+   "tree": "TREE: 078e746858d25de9873182e0bcb3ff3746f2887d, no uncommitted file of src/ or assets-src/",
+   "gate": 2.0,
+   "underGate": [],
+   "windows": {
+    "wide": {
+     "cuts": 6,
+     "lowestCut": 2.3843393537706916,
+     "wholeFloor": 2.129819744165239,
+     "wholeFloorUnder": 0,
+     "places": 1085,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
+    },
+    "ipad": {
+     "cuts": 6,
+     "lowestCut": 2.6141656353885256,
+     "wholeFloor": 2.244032252524285,
+     "wholeFloorUnder": 0,
+     "places": 1140,
+     "touching": {
+      "places": 0,
+      "worst": null,
+      "under": 0
+     }
+    },
+    "phoneUpright": {
+     "cuts": 6,
+     "lowestCut": 2.4759806755188682,
+     "wholeFloor": 2.144305556407806,
+     "wholeFloorUnder": 0,
+     "places": 1089,
+     "touching": {
+      "places": 20,
+      "worst": 1.9716022253267957,
+      "under": 1
+     }
+    },
+    "phoneSideways": {
+     "cuts": 6,
+     "lowestCut": 2.6857183366721915,
+     "wholeFloor": 2.144229898437541,
+     "wholeFloorUnder": 0,
+     "places": 1087,
+     "touching": {
+      "places": 22,
+      "worst": 2.180289448985712,
+      "under": 0
+     }
+    }
+   }
+  }
+ },
+ "pairs": [
+  {
+   "what": "wide sweep 1, tick 7362, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    180,
+    234
+   ],
+   "differ": 10660,
+   "differSeen": 6430
+  },
+  {
+   "what": "wide sweep 1, tick 7362, at 300 percent, nearest pixel, round body 192: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    106,
+    106
+   ],
+   "differ": 5155,
+   "differSeen": 3003
+  },
+  {
+   "what": "wide sweep 2, tick 15195, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    298,
+    104
+   ],
+   "differ": 16459,
+   "differSeen": 12710
+  },
+  {
+   "what": "wide sweep 2, tick 15195, at 300 percent, nearest pixel, round body 418: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    106,
+    106
+   ],
+   "differ": 7774,
+   "differSeen": 5856
+  },
+  {
+   "what": "wide sweep 3, tick 20557, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    266,
+    180
+   ],
+   "differ": 20224,
+   "differSeen": 15738
+  },
+  {
+   "what": "wide sweep 3, tick 20557, at 300 percent, nearest pixel, round body 715: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    106,
+    106
+   ],
+   "differ": 9311,
+   "differSeen": 7188
+  },
+  {
+   "what": "phoneUpright sweep 1, tick 7406, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    282,
+    217
+   ],
+   "differ": 20898,
+   "differSeen": 16480
+  },
+  {
+   "what": "phoneUpright sweep 1, tick 7406, at 300 percent, nearest pixel, round body 250: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    127,
+    127
+   ],
+   "differ": 10718,
+   "differSeen": 8484
+  },
+  {
+   "what": "phoneUpright sweep 2, tick 15536, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    359,
+    217
+   ],
+   "differ": 28422,
+   "differSeen": 22538
+  },
+  {
+   "what": "phoneUpright sweep 2, tick 15536, at 300 percent, nearest pixel, round body 458: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    127,
+    127
+   ],
+   "differ": 9430,
+   "differSeen": 7351
+  },
+  {
+   "what": "phoneUpright sweep 3, tick 20796, at 100 percent: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    320,
+    217
+   ],
+   "differ": 23205,
+   "differSeen": 18691
+  },
+  {
+   "what": "phoneUpright sweep 3, tick 20796, at 300 percent, nearest pixel, round body 770: the hang 1 / 2 and the hang 3 / 4",
+   "px": [
+    127,
+    127
+   ],
+   "differ": 7919,
+   "differSeen": 6380
+  }
+ ]
+}

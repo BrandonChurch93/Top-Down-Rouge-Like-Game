@@ -1,0 +1,411 @@
+{
+ "main": "1fe21cdc",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "blastUnderSettings": [
+    {
+     "agoTicks": 0,
+     "strikeTicks": 9,
+     "lifeTicks": 45,
+     "ringRPx": 112,
+     "ringBoxPx": 232,
+     "stills": {
+      "on-b100": {
+       "unlikeRingsAlonePx": 30164,
+       "lightAddedMean": 21.51,
+       "darkAddedMean": 0.03,
+       "brightestPx": 255,
+       "brightestGainPx": 170
+      },
+      "reduced-b100": {
+       "unlikeRingsAlonePx": 30860,
+       "lightAddedMean": 2.22,
+       "darkAddedMean": 4.22,
+       "brightestPx": 201,
+       "brightestGainPx": 85
+      },
+      "off-b100": {
+       "unlikeRingsAlonePx": 6122,
+       "lightAddedMean": 0.05,
+       "darkAddedMean": 7.08,
+       "brightestPx": 201,
+       "brightestGainPx": 66
+      },
+      "on-b50": {
+       "unlikeRingsAlonePx": 30164,
+       "lightAddedMean": 12.89,
+       "darkAddedMean": 0.06,
+       "brightestPx": 253,
+       "brightestGainPx": 158
+      },
+      "on-b25": {
+       "unlikeRingsAlonePx": 30164,
+       "lightAddedMean": 6.45,
+       "darkAddedMean": 0.05,
+       "brightestPx": 201,
+       "brightestGainPx": 85
+      }
+     }
+    },
+    {
+     "agoTicks": 3,
+     "strikeTicks": 9,
+     "lifeTicks": 45,
+     "ringRPx": 112,
+     "ringBoxPx": 232,
+     "stills": {
+      "on-b100": {
+       "unlikeRingsAlonePx": 31432,
+       "lightAddedMean": 19.8,
+       "darkAddedMean": 0.08,
+       "brightestPx": 255,
+       "brightestGainPx": 170
+      },
+      "reduced-b100": {
+       "unlikeRingsAlonePx": 31336,
+       "lightAddedMean": 2.23,
+       "darkAddedMean": 2.43,
+       "brightestPx": 197,
+       "brightestGainPx": 100
+      },
+      "off-b100": {
+       "unlikeRingsAlonePx": 6608,
+       "lightAddedMean": 0.05,
+       "darkAddedMean": 6.27,
+       "brightestPx": 197,
+       "brightestGainPx": 77
+      },
+      "on-b50": {
+       "unlikeRingsAlonePx": 31407,
+       "lightAddedMean": 9.89,
+       "darkAddedMean": 0.1,
+       "brightestPx": 227,
+       "brightestGainPx": 135
+      },
+      "on-b25": {
+       "unlikeRingsAlonePx": 31384,
+       "lightAddedMean": 5.15,
+       "darkAddedMean": 0.07,
+       "brightestPx": 197,
+       "brightestGainPx": 66
+      }
+     }
+    }
+   ],
+   "casks": [
+    {
+     "ring": true,
+     "tellSpent": 0,
+     "kegPx": [
+      31.0,
+      35.0
+     ],
+     "kegFootOffPx": [
+      0.3,
+      0.0
+     ],
+     "barrelPx": [
+      115.0,
+      102.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -57.8,
+      "right": 57.2,
+      "top": -84.0,
+      "bottom": 18.0
+     },
+     "barrelRadiusOfTheRulesPx": 44,
+     "kegMeanRGB": [
+      109,
+      71,
+      51
+     ],
+     "barrelMeanRGB": [
+      143,
+      91,
+      47
+     ],
+     "kegOfBarrelBreadth": 0.27,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 134.4
+    },
+    {
+     "ring": true,
+     "tellSpent": 0.5,
+     "kegPx": [
+      31.0,
+      35.0
+     ],
+     "kegFootOffPx": [
+      0.3,
+      0.0
+     ],
+     "barrelPx": [
+      107.0,
+      102.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -57.8,
+      "right": 49.2,
+      "top": -84.0,
+      "bottom": 18.0
+     },
+     "barrelRadiusOfTheRulesPx": 44,
+     "kegMeanRGB": [
+      110,
+      70,
+      50
+     ],
+     "barrelMeanRGB": [
+      140,
+      88,
+      45
+     ],
+     "kegOfBarrelBreadth": 0.29,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 134.4
+    },
+    {
+     "ring": false,
+     "tellSpent": null,
+     "kegPx": [
+      31.0,
+      35.0
+     ],
+     "kegFootOffPx": [
+      0.3,
+      0.0
+     ],
+     "barrelPx": [
+      115.0,
+      102.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -57.8,
+      "right": 57.2,
+      "top": -84.0,
+      "bottom": 18.0
+     },
+     "barrelRadiusOfTheRulesPx": 44,
+     "kegMeanRGB": [
+      110,
+      75,
+      50
+     ],
+     "barrelMeanRGB": [
+      142,
+      91,
+      48
+     ],
+     "kegOfBarrelBreadth": 0.27,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 134.4
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "blastUnderSettings": [
+    {
+     "agoTicks": 0,
+     "strikeTicks": 9,
+     "lifeTicks": 45,
+     "ringRPx": 135.02,
+     "ringBoxPx": 278,
+     "stills": {
+      "on-b100": {
+       "unlikeRingsAlonePx": 43860,
+       "lightAddedMean": 21.86,
+       "darkAddedMean": 0.03,
+       "brightestPx": 255,
+       "brightestGainPx": 168
+      },
+      "reduced-b100": {
+       "unlikeRingsAlonePx": 44775,
+       "lightAddedMean": 2.28,
+       "darkAddedMean": 4.08,
+       "brightestPx": 193,
+       "brightestGainPx": 69
+      },
+      "off-b100": {
+       "unlikeRingsAlonePx": 8799,
+       "lightAddedMean": 0.05,
+       "darkAddedMean": 7.0,
+       "brightestPx": 193,
+       "brightestGainPx": 66
+      },
+      "on-b50": {
+       "unlikeRingsAlonePx": 43860,
+       "lightAddedMean": 13.1,
+       "darkAddedMean": 0.06,
+       "brightestPx": 253,
+       "brightestGainPx": 158
+      },
+      "on-b25": {
+       "unlikeRingsAlonePx": 43853,
+       "lightAddedMean": 6.53,
+       "darkAddedMean": 0.05,
+       "brightestPx": 195,
+       "brightestGainPx": 85
+      }
+     }
+    },
+    {
+     "agoTicks": 3,
+     "strikeTicks": 9,
+     "lifeTicks": 45,
+     "ringRPx": 135.02,
+     "ringBoxPx": 278,
+     "stills": {
+      "on-b100": {
+       "unlikeRingsAlonePx": 45646,
+       "lightAddedMean": 21.66,
+       "darkAddedMean": 0.09,
+       "brightestPx": 255,
+       "brightestGainPx": 243
+      },
+      "reduced-b100": {
+       "unlikeRingsAlonePx": 45510,
+       "lightAddedMean": 3.42,
+       "darkAddedMean": 2.18,
+       "brightestPx": 206,
+       "brightestGainPx": 151
+      },
+      "off-b100": {
+       "unlikeRingsAlonePx": 9612,
+       "lightAddedMean": 0.59,
+       "darkAddedMean": 5.43,
+       "brightestPx": 206,
+       "brightestGainPx": 127
+      },
+      "on-b50": {
+       "unlikeRingsAlonePx": 45617,
+       "lightAddedMean": 11.24,
+       "darkAddedMean": 0.1,
+       "brightestPx": 231,
+       "brightestGainPx": 192
+      },
+      "on-b25": {
+       "unlikeRingsAlonePx": 45577,
+       "lightAddedMean": 5.81,
+       "darkAddedMean": 0.07,
+       "brightestPx": 206,
+       "brightestGainPx": 111
+      }
+     }
+    }
+   ],
+   "casks": [
+    {
+     "ring": true,
+     "tellSpent": 0,
+     "kegPx": [
+      38.0,
+      42.0
+     ],
+     "kegFootOffPx": [
+      0.2,
+      0.0
+     ],
+     "barrelPx": [
+      139.0,
+      123.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -69.2,
+      "right": 69.8,
+      "top": -101.0,
+      "bottom": 22.0
+     },
+     "barrelRadiusOfTheRulesPx": 53.04,
+     "kegMeanRGB": [
+      109,
+      71,
+      50
+     ],
+     "barrelMeanRGB": [
+      142,
+      91,
+      48
+     ],
+     "kegOfBarrelBreadth": 0.27,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 188.6
+    },
+    {
+     "ring": true,
+     "tellSpent": 0.5,
+     "kegPx": [
+      38.0,
+      42.0
+     ],
+     "kegFootOffPx": [
+      0.2,
+      0.0
+     ],
+     "barrelPx": [
+      139.0,
+      123.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -69.2,
+      "right": 69.8,
+      "top": -101.0,
+      "bottom": 22.0
+     },
+     "barrelRadiusOfTheRulesPx": 53.04,
+     "kegMeanRGB": [
+      111,
+      70,
+      51
+     ],
+     "barrelMeanRGB": [
+      142,
+      91,
+      47
+     ],
+     "kegOfBarrelBreadth": 0.27,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 188.6
+    },
+    {
+     "ring": false,
+     "tellSpent": null,
+     "kegPx": [
+      38.0,
+      42.0
+     ],
+     "kegFootOffPx": [
+      0.2,
+      0.0
+     ],
+     "barrelPx": [
+      139.0,
+      123.0
+     ],
+     "barrelBoxAboutItsPlacePx": {
+      "left": -69.2,
+      "right": 69.8,
+      "top": -101.0,
+      "bottom": 22.0
+     },
+     "barrelRadiusOfTheRulesPx": 53.04,
+     "kegMeanRGB": [
+      108,
+      75,
+      51
+     ],
+     "barrelMeanRGB": [
+      141,
+      91,
+      47
+     ],
+     "kegOfBarrelBreadth": 0.27,
+     "kegOfBarrelHeight": 0.34,
+     "apartPx": 188.6
+    }
+   ]
+  }
+ }
+}

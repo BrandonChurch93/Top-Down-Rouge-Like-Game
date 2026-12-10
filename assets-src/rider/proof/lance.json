@@ -1,0 +1,1045 @@
+{
+ "note": "MADE BY assets-src/rider/lance-measure.py. The lance's point: on the knight's own key in px of the key at the cut's own size from his seat (the key's anchor; x ahead of him, y down the picture) and in L (px over px_per_L); on each key of the horse he rides, from the rider's place on the ground, for both sides; and read back from the game's own pictures in the four windows.",
+ "px_per_L": 924.75,
+ "front_cols": 4,
+ "key": {
+  "file": "keys/knight.png",
+  "pictureXY": [
+   1230,
+   360.0
+  ],
+  "anchor": [
+   276.0,
+   579.0
+  ],
+  "fromSeatPx": [
+   954.0,
+   -219.0
+  ],
+  "fromSeatL": [
+   1.0316,
+   -0.2368
+  ]
+ },
+ "keys": [
+  {
+   "key": "gallop-1",
+   "rise": 0.0,
+   "lean": 0.03,
+   "right": {
+    "fromRiderL": [
+     0.9343,
+     -0.9373
+    ],
+    "fromRiderPx": [
+     864.0,
+     -866.7
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9343,
+     -0.9373
+    ],
+    "fromRiderPx": [
+     -864.0,
+     -866.7
+    ]
+   }
+  },
+  {
+   "key": "gallop-2",
+   "rise": 0.0,
+   "lean": 0.06,
+   "right": {
+    "fromRiderL": [
+     0.94,
+     -0.906
+    ],
+    "fromRiderPx": [
+     869.3,
+     -837.8
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.94,
+     -0.906
+    ],
+    "fromRiderPx": [
+     -869.3,
+     -837.8
+    ]
+   }
+  },
+  {
+   "key": "gallop-3",
+   "rise": 0.03,
+   "lean": 0.1,
+   "right": {
+    "fromRiderL": [
+     0.9462,
+     -0.7992
+    ],
+    "fromRiderPx": [
+     875.0,
+     -739.1
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9462,
+     -0.7992
+    ],
+    "fromRiderPx": [
+     -875.0,
+     -739.1
+    ]
+   }
+  },
+  {
+   "key": "gallop-4",
+   "rise": 0.02,
+   "lean": 0.11,
+   "right": {
+    "fromRiderL": [
+     0.9475,
+     -0.8304
+    ],
+    "fromRiderPx": [
+     876.2,
+     -767.9
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9475,
+     -0.8304
+    ],
+    "fromRiderPx": [
+     -876.2,
+     -767.9
+    ]
+   }
+  },
+  {
+   "key": "gallop-5",
+   "rise": 0.01,
+   "lean": 0.08,
+   "right": {
+    "fromRiderL": [
+     0.9433,
+     -0.88
+    ],
+    "fromRiderPx": [
+     872.3,
+     -813.8
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9433,
+     -0.88
+    ],
+    "fromRiderPx": [
+     -872.3,
+     -813.8
+    ]
+   }
+  },
+  {
+   "key": "gallop-6",
+   "rise": 0.0,
+   "lean": 0.05,
+   "right": {
+    "fromRiderL": [
+     0.9382,
+     -0.9164
+    ],
+    "fromRiderPx": [
+     867.6,
+     -847.5
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9382,
+     -0.9164
+    ],
+    "fromRiderPx": [
+     -867.6,
+     -847.5
+    ]
+   }
+  },
+  {
+   "key": "halt-1",
+   "rise": 0,
+   "lean": 0,
+   "right": {
+    "fromRiderL": [
+     0.9277,
+     -0.992
+    ],
+    "fromRiderPx": [
+     857.9,
+     -917.4
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9277,
+     -0.992
+    ],
+    "fromRiderPx": [
+     -857.9,
+     -917.4
+    ]
+   }
+  },
+  {
+   "key": "halt-2",
+   "rise": 0,
+   "lean": 0,
+   "right": {
+    "fromRiderL": [
+     0.9277,
+     -0.9913
+    ],
+    "fromRiderPx": [
+     857.9,
+     -916.7
+    ]
+   },
+   "left": {
+    "fromRiderL": [
+     -0.9277,
+     -0.9913
+    ],
+    "fromRiderPx": [
+     -857.9,
+     -916.7
+    ]
+   }
+  }
+ ],
+ "clips": {
+  "gallop": {
+   "aheadL": [
+    0.9343,
+    0.9475
+   ],
+   "upL": [
+    0.7992,
+    0.9373
+   ],
+   "mostFromKeyToNextL": 0.107
+  },
+  "halt": {
+   "aheadL": [
+    0.9277,
+    0.9277
+   ],
+   "upL": [
+    0.9913,
+    0.992
+   ],
+   "mostFromKeyToNextL": 0.0007
+  }
+ },
+ "lane": {
+  "w_lance_lane_width_L": 0.6,
+  "pointOverTheLanesUpperEdgeL": [
+   0.4992,
+   0.692
+  ]
+ },
+ "muzzle": {
+  "gallop-1": {
+   "lanceAheadOfMuzzleL": 0.4285,
+   "lanceOverMuzzleL": 0.4332
+  },
+  "gallop-2": {
+   "lanceAheadOfMuzzleL": 0.4427,
+   "lanceOverMuzzleL": 0.3852
+  },
+  "gallop-3": {
+   "lanceAheadOfMuzzleL": 0.4239,
+   "lanceOverMuzzleL": 0.3749
+  },
+  "gallop-4": {
+   "lanceAheadOfMuzzleL": 0.4388,
+   "lanceOverMuzzleL": 0.3438
+  },
+  "gallop-5": {
+   "lanceAheadOfMuzzleL": 0.4196,
+   "lanceOverMuzzleL": 0.3221
+  },
+  "gallop-6": {
+   "lanceAheadOfMuzzleL": 0.4327,
+   "lanceOverMuzzleL": 0.3474
+  },
+  "halt-1": {
+   "lanceAheadOfMuzzleL": 0.4538,
+   "lanceOverMuzzleL": 0.3303
+  },
+  "halt-2": {
+   "lanceAheadOfMuzzleL": 0.45,
+   "lanceOverMuzzleL": 0.4171
+  }
+ },
+ "drawn": {
+  "apart": 24,
+  "drawn_cols": 2,
+  "near_px": 1.5,
+  "edge_dark_outside_max_L": 0.0104,
+  "pictures": 28,
+  "aheadPx": [
+   -0.72,
+   0.09
+  ],
+  "underPx": [
+   -0.27,
+   0.28
+  ],
+  "windows": {
+   "wide": {
+    "name": "wide screen",
+    "made": "node src/world/rider/dev/proof.mjs --lance 2",
+    "width": 1920,
+    "height": 1080,
+    "shots": [
+     {
+      "file": "gallop-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1034.75,
+       508.22
+      ],
+      "drawnPx": [
+       1034.5,
+       508.0
+      ],
+      "drawnAheadOfReaderPx": -0.25,
+      "drawnUnderReaderPx": -0.22,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7399,
+      "readerFromRiderL": [
+       0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "gallop-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       885.25,
+       508.22
+      ],
+      "drawnPx": [
+       885.5,
+       508.0
+      ],
+      "drawnAheadOfReaderPx": -0.25,
+      "drawnUnderReaderPx": -0.22,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7397,
+      "readerFromRiderL": [
+       -0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "halt-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1034.22,
+       503.84
+      ],
+      "drawnPx": [
+       1033.5,
+       504.0
+      ],
+      "drawnAheadOfReaderPx": -0.72,
+      "drawnUnderReaderPx": 0.16,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6590,
+      "readerFromRiderL": [
+       0.9277,
+       -0.992
+      ]
+     },
+     {
+      "file": "halt-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       885.78,
+       503.84
+      ],
+      "drawnPx": [
+       886.5,
+       504.0
+      ],
+      "drawnAheadOfReaderPx": -0.72,
+      "drawnUnderReaderPx": 0.16,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6583,
+      "readerFromRiderL": [
+       -0.9277,
+       -0.992
+      ]
+     },
+     {
+      "file": "gallop-2-right.png",
+      "bare": "bare-5.png",
+      "step": 5,
+      "tick": 5,
+      "key": "gallop-2",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1035.2,
+       510.72
+      ],
+      "drawnPx": [
+       1034.5,
+       511.0
+      ],
+      "drawnAheadOfReaderPx": -0.7,
+      "drawnUnderReaderPx": 0.28,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7382,
+      "readerFromRiderL": [
+       0.94,
+       -0.906
+      ]
+     },
+     {
+      "file": "gallop-2-left.png",
+      "bare": "bare-5.png",
+      "step": 5,
+      "tick": 5,
+      "key": "gallop-2",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       884.8,
+       510.72
+      ],
+      "drawnPx": [
+       885.5,
+       511.0
+      ],
+      "drawnAheadOfReaderPx": -0.7,
+      "drawnUnderReaderPx": 0.28,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7388,
+      "readerFromRiderL": [
+       -0.94,
+       -0.906
+      ]
+     },
+     {
+      "file": "gallop-3-right.png",
+      "bare": "bare-9.png",
+      "step": 9,
+      "tick": 9,
+      "key": "gallop-3",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1035.69,
+       519.26
+      ],
+      "drawnPx": [
+       1035.5,
+       519.0
+      ],
+      "drawnAheadOfReaderPx": -0.19,
+      "drawnUnderReaderPx": -0.26,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7503,
+      "readerFromRiderL": [
+       0.9462,
+       -0.7992
+      ]
+     },
+     {
+      "file": "gallop-3-left.png",
+      "bare": "bare-9.png",
+      "step": 9,
+      "tick": 9,
+      "key": "gallop-3",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       884.31,
+       519.26
+      ],
+      "drawnPx": [
+       884.5,
+       519.0
+      ],
+      "drawnAheadOfReaderPx": -0.19,
+      "drawnUnderReaderPx": -0.26,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7494,
+      "readerFromRiderL": [
+       -0.9462,
+       -0.7992
+      ]
+     },
+     {
+      "file": "gallop-4-right.png",
+      "bare": "bare-13.png",
+      "step": 13,
+      "tick": 13,
+      "key": "gallop-4",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1035.8,
+       516.77
+      ],
+      "drawnPx": [
+       1035.5,
+       516.5
+      ],
+      "drawnAheadOfReaderPx": -0.3,
+      "drawnUnderReaderPx": -0.27,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6999,
+      "readerFromRiderL": [
+       0.9475,
+       -0.8304
+      ]
+     },
+     {
+      "file": "gallop-4-left.png",
+      "bare": "bare-13.png",
+      "step": 13,
+      "tick": 13,
+      "key": "gallop-4",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       884.2,
+       516.77
+      ],
+      "drawnPx": [
+       884.5,
+       517.0
+      ],
+      "drawnAheadOfReaderPx": -0.3,
+      "drawnUnderReaderPx": 0.23,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6972,
+      "readerFromRiderL": [
+       -0.9475,
+       -0.8304
+      ]
+     },
+     {
+      "file": "gallop-5-right.png",
+      "bare": "bare-18.png",
+      "step": 18,
+      "tick": 18,
+      "key": "gallop-5",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1035.47,
+       512.8
+      ],
+      "drawnPx": [
+       1035.5,
+       513.0
+      ],
+      "drawnAheadOfReaderPx": 0.03,
+      "drawnUnderReaderPx": 0.2,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7097,
+      "readerFromRiderL": [
+       0.9433,
+       -0.88
+      ]
+     },
+     {
+      "file": "gallop-5-left.png",
+      "bare": "bare-18.png",
+      "step": 18,
+      "tick": 18,
+      "key": "gallop-5",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       884.53,
+       512.8
+      ],
+      "drawnPx": [
+       884.5,
+       513.0
+      ],
+      "drawnAheadOfReaderPx": 0.03,
+      "drawnUnderReaderPx": 0.2,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7111,
+      "readerFromRiderL": [
+       -0.9433,
+       -0.88
+      ]
+     },
+     {
+      "file": "halt-2-right.png",
+      "bare": "bare-20.png",
+      "step": 20,
+      "tick": 20,
+      "key": "halt-2",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1034.22,
+       503.9
+      ],
+      "drawnPx": [
+       1033.5,
+       504.0
+      ],
+      "drawnAheadOfReaderPx": -0.72,
+      "drawnUnderReaderPx": 0.1,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6384,
+      "readerFromRiderL": [
+       0.9277,
+       -0.9913
+      ]
+     },
+     {
+      "file": "halt-2-left.png",
+      "bare": "bare-20.png",
+      "step": 20,
+      "tick": 20,
+      "key": "halt-2",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       885.78,
+       503.9
+      ],
+      "drawnPx": [
+       886.5,
+       504.0
+      ],
+      "drawnAheadOfReaderPx": -0.72,
+      "drawnUnderReaderPx": 0.1,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 6390,
+      "readerFromRiderL": [
+       -0.9277,
+       -0.9913
+      ]
+     },
+     {
+      "file": "gallop-6-right.png",
+      "bare": "bare-22.png",
+      "step": 22,
+      "tick": 22,
+      "key": "gallop-6",
+      "side": "right",
+      "pxPerL": 80,
+      "readerPx": [
+       1035.06,
+       509.88
+      ],
+      "drawnPx": [
+       1034.5,
+       510.0
+      ],
+      "drawnAheadOfReaderPx": -0.56,
+      "drawnUnderReaderPx": 0.12,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7225,
+      "readerFromRiderL": [
+       0.9382,
+       -0.9164
+      ]
+     },
+     {
+      "file": "gallop-6-left.png",
+      "bare": "bare-22.png",
+      "step": 22,
+      "tick": 22,
+      "key": "gallop-6",
+      "side": "left",
+      "pxPerL": 80,
+      "readerPx": [
+       884.94,
+       509.88
+      ],
+      "drawnPx": [
+       885.5,
+       510.0
+      ],
+      "drawnAheadOfReaderPx": -0.56,
+      "drawnUnderReaderPx": 0.12,
+      "mostAheadPx": 2.33,
+      "pixelsOfHim": 7210,
+      "readerFromRiderL": [
+       -0.9382,
+       -0.9164
+      ]
+     }
+    ]
+   },
+   "ipad": {
+    "name": "iPad",
+    "made": "node src/world/rider/dev/proof.mjs --lance 2 --few --window ipad",
+    "width": 2048,
+    "height": 1536,
+    "shots": [
+     {
+      "file": "gallop-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "right",
+      "pxPerL": 98.534,
+      "readerPx": [
+       1116.06,
+       737.09
+      ],
+      "drawnPx": [
+       1115.5,
+       737.0
+      ],
+      "drawnAheadOfReaderPx": -0.56,
+      "drawnUnderReaderPx": -0.09,
+      "mostAheadPx": 2.52,
+      "pixelsOfHim": 11289,
+      "readerFromRiderL": [
+       0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "gallop-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "left",
+      "pxPerL": 98.534,
+      "readerPx": [
+       931.94,
+       737.09
+      ],
+      "drawnPx": [
+       932.5,
+       737.0
+      ],
+      "drawnAheadOfReaderPx": -0.56,
+      "drawnUnderReaderPx": -0.09,
+      "mostAheadPx": 2.52,
+      "pixelsOfHim": 11284,
+      "readerFromRiderL": [
+       -0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "halt-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "right",
+      "pxPerL": 98.534,
+      "readerPx": [
+       1115.41,
+       731.69
+      ],
+      "drawnPx": [
+       1115.5,
+       731.5
+      ],
+      "drawnAheadOfReaderPx": 0.09,
+      "drawnUnderReaderPx": -0.19,
+      "mostAheadPx": 2.52,
+      "pixelsOfHim": 9965,
+      "readerFromRiderL": [
+       0.9277,
+       -0.992
+      ]
+     },
+     {
+      "file": "halt-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "left",
+      "pxPerL": 98.534,
+      "readerPx": [
+       932.59,
+       731.69
+      ],
+      "drawnPx": [
+       932.5,
+       731.5
+      ],
+      "drawnAheadOfReaderPx": 0.09,
+      "drawnUnderReaderPx": -0.19,
+      "mostAheadPx": 2.52,
+      "pixelsOfHim": 9964,
+      "readerFromRiderL": [
+       -0.9277,
+       -0.992
+      ]
+     }
+    ]
+   },
+   "phoneUpright": {
+    "name": "upright phone",
+    "made": "node src/world/rider/dev/proof.mjs --lance 2 --few --window phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "shots": [
+     {
+      "file": "gallop-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "right",
+      "pxPerL": 96.442,
+      "readerPx": [
+       679.61,
+       1110.93
+      ],
+      "drawnPx": [
+       679.5,
+       1111.0
+      ],
+      "drawnAheadOfReaderPx": -0.11,
+      "drawnUnderReaderPx": 0.07,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 10771,
+      "readerFromRiderL": [
+       0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "gallop-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "left",
+      "pxPerL": 96.442,
+      "readerPx": [
+       499.39,
+       1110.93
+      ],
+      "drawnPx": [
+       499.5,
+       1111.0
+      ],
+      "drawnAheadOfReaderPx": -0.11,
+      "drawnUnderReaderPx": 0.07,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 10789,
+      "readerFromRiderL": [
+       -0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "halt-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "right",
+      "pxPerL": 96.442,
+      "readerPx": [
+       678.97,
+       1105.65
+      ],
+      "drawnPx": [
+       678.5,
+       1105.5
+      ],
+      "drawnAheadOfReaderPx": -0.47,
+      "drawnUnderReaderPx": -0.15,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 9561,
+      "readerFromRiderL": [
+       0.9277,
+       -0.992
+      ]
+     },
+     {
+      "file": "halt-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "left",
+      "pxPerL": 96.442,
+      "readerPx": [
+       500.03,
+       1105.65
+      ],
+      "drawnPx": [
+       500.5,
+       1105.5
+      ],
+      "drawnAheadOfReaderPx": -0.47,
+      "drawnUnderReaderPx": -0.15,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 9550,
+      "readerFromRiderL": [
+       -0.9277,
+       -0.992
+      ]
+     }
+    ]
+   },
+   "phoneSideways": {
+    "name": "sideways phone",
+    "made": "node src/world/rider/dev/proof.mjs --lance 2 --few --window phoneSideways",
+    "width": 2556,
+    "height": 1179,
+    "shots": [
+     {
+      "file": "gallop-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "right",
+      "pxPerL": 96.442,
+      "readerPx": [
+       1368.11,
+       546.27
+      ],
+      "drawnPx": [
+       1367.5,
+       546.0
+      ],
+      "drawnAheadOfReaderPx": -0.61,
+      "drawnUnderReaderPx": -0.27,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 10764,
+      "readerFromRiderL": [
+       0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "gallop-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "gallop-1",
+      "side": "left",
+      "pxPerL": 96.442,
+      "readerPx": [
+       1187.89,
+       546.27
+      ],
+      "drawnPx": [
+       1188.5,
+       546.5
+      ],
+      "drawnAheadOfReaderPx": -0.61,
+      "drawnUnderReaderPx": 0.23,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 10768,
+      "readerFromRiderL": [
+       -0.9343,
+       -0.9373
+      ]
+     },
+     {
+      "file": "halt-1-right.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "right",
+      "pxPerL": 96.442,
+      "readerPx": [
+       1367.47,
+       540.99
+      ],
+      "drawnPx": [
+       1367.5,
+       541.0
+      ],
+      "drawnAheadOfReaderPx": 0.03,
+      "drawnUnderReaderPx": 0.01,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 9557,
+      "readerFromRiderL": [
+       0.9277,
+       -0.992
+      ]
+     },
+     {
+      "file": "halt-1-left.png",
+      "bare": "bare-2.png",
+      "step": 2,
+      "tick": 2,
+      "key": "halt-1",
+      "side": "left",
+      "pxPerL": 96.442,
+      "readerPx": [
+       1188.53,
+       540.99
+      ],
+      "drawnPx": [
+       1188.5,
+       541.0
+      ],
+      "drawnAheadOfReaderPx": 0.03,
+      "drawnUnderReaderPx": 0.01,
+      "mostAheadPx": 2.5,
+      "pixelsOfHim": 9559,
+      "readerFromRiderL": [
+       -0.9277,
+       -0.992
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The knight, the lance's point on every key he rides and on both sides, read back from the game's pictures, four windows - 2126x2986.jpg",
+  "bytes": 1826583,
+  "quality": 92
+ }
+}

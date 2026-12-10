@@ -56,7 +56,7 @@ function line(f: RideFacts): string {
     ? `not toppled in ${s(f.fightFrom + f.fightTicks - b.from)} s, ${b.hits} hits, ${pct(b.dealt / b.full)} of the bar`
     : `toppled after ${s(b.toppled - b.from)} s, ${b.hits} hits`)).join('; ');
   const onPoint = f.hits.filter((h) => h.chiefOnPoint);
-  if (f.fightFrom < 0) return `${f.form}, ${f.level} fight ${f.fight + 1}, ${f.rider}, seed ${f.seed}: ${f.end} at ${f.endedAtS.toFixed(2)} s of the level's clock`;
+  if (f.fightFrom < 0) return `${f.form}, ${f.level} fight ${f.fight + 1}, ${f.rider}, seed ${f.seed}: ${f.end} at ${f.endedAtS.toFixed(2)} s of the level's clock; ${f.held}`;
   return `${f.form}, ${f.level} fight ${f.fight + 1}, ${f.rider}, seed ${f.seed}: ${f.end} after ${s(f.fightTicks)} s of fight; the Warchief at ${pct(f.chiefLeft)} (${f.chiefHits} hits on it, ${f.rises} rises); `
     + `carried ${f.carried.join(' + ')}; circles ${f.standardR} L the standard, ${f.chiefR} L the Warchief; bars [${bars}]; `
     + `hits on the standard ${f.hits.length} {${[...by].map(([w, c]) => `${w} ${c.hits}, ${c.alone} of them with no hit of it on the Warchief that tick`).join('; ')}}; `

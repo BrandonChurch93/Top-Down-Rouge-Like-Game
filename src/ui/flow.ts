@@ -1,10 +1,11 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
 import { enemyById } from '../sim/contract/index';
-import type { State } from '../sim/contract/index';
+import type { ChestOverlay, State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
-import { redrawDim, summaryForm } from './binders/chest';
+import { redrawDim, showMoment, summaryForm } from './binders/chest';
+import type { ShowAt, ShowPart } from './binders/chest';
 import { momentOf as evolutionReveal } from './binders/evolution';
 import { gotAwayMoment } from './binders/boss_bar';
 import { momentOf as foundBanner } from './binders/found_banner';
@@ -13,10 +14,15 @@ import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
+import type { ChestShowShares } from './chest-show-look';
 import type { LessonNow } from './binders/teach_captions';
 import { fightOf } from './binders/boss_warning';
+import { BUILT } from './binders/remap_keys';
 import { barKindOf, barMomentsOf } from './hud-top';
+import { KEPT_SCREEN, keptMoment } from './kept-notice';
+import { hasLayout } from './layouts';
 import type { RunUiFacts } from './run-moments';
+import { FAMILIES, textScales } from './window-rule';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -42,6 +48,18 @@ export interface RunUi {
    */
   revealLeft?: number;
   /**
+   * The chest's show (kit/addenda/030, rule 1: "The show is the app's ... The app counts the show in the steps
+   * of the page's loop, as it counts the reveal of a change"): the part of it that stands on this step, by the
+   * app's count (src/app/core.ts, on the show's own player, src/app/chest-show), with how many places have
+   * begun to lock and the share of the gold counted (src/ui/binders/chest.ts, `ShowAt`). The app's alone, in no
+   * save. Absent or null: no show stands, and a chest shows its stage as the rules have it. The part is the
+   * flow's to lay a file by; a binder asked with the share alone (its own tests) is given none.
+   * WHERE THE COUNT STANDS INSIDE THE MOMENT (the lead's order of Dec 6, 2026, 10:49 PM MT: "ui.chestShow gains
+   * the step inside the moment ..., read by the drawer"): the keys of src/ui/chest-show-look.ts `ChestShowShares`
+   * beside them (step, steps, place, count, sinceFlash, rays, steady), each the show's player's own word.
+   */
+  chestShow?: (ShowAt & { part?: ShowPart } & Partial<Omit<ChestShowShares, 'part'>>) | null;
+  /**
    * The found weapon this ride was the first to reveal (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The first
    * revealing run's results list `Weapon revealed: {weapon}`"), by its id. The app's alone: it is written where
    * the reveal flag is (src/app/core.ts). Absent on a ride that revealed nothing, or a weapon revealed before.
@@ -52,6 +70,9 @@ export interface RunUi {
 export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', controllerLost: false });
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
+
+/** The hand as it opens with tools to use and nothing held: the screen and moment of a level's first showing (`screenOf`), named for what is made ahead of it (src/app/game.ts `handAhead`). */
+export const HAND_STANDARD: { id: string; moment: string } = { id: 'level_up', moment: 'hand_standard' };
 
 /**
  * The screens of live play: the HUD, and each screen that is the HUD with a thing of its own over it. The
@@ -130,6 +151,82 @@ function standingBar(state: State): string {
   return first;
 }
 
+/**
+ * Every screen `runScreen` answers, by its id: what a run on hand can stand on by the rules' state. The app
+ * holds their layouts before a ride's first step (src/app/forms.ts, O1392). tests/app/forms.test.ts reads this
+ * file and holds the list equal to the ids `runScreen` names.
+ */
+export const RUN_SCREENS: readonly string[] = [
+  'hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules',
+  'level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion', 'revive_prompt',
+  'pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'controller_lost', 'victory', 'defeat',
+];
+
+/** The moving parts of the chest's show in the order they play (kit/addenda/030, rule 2); the calm frame stands by itself. */
+const SHOW_ORDER: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
+/** Per cent: a unit, not a number of the game (a Text size is its scale in per cent: src/ui/layouts.ts, `layoutPath`). */
+const PER_CENT = 100;
+/** Whether a moment of the chest is carried whole, by its name: asked on a show's every picture, read once. */
+const showCarried = new Map<string, boolean>();
+function carriedWhole(moment: string): boolean {
+  let whole = showCarried.get(moment);
+  if (whole === undefined) {
+    whole = FAMILIES.every((family) => textScales().every((scale) => hasLayout('chest', moment, family, scale * PER_CENT)));
+    showCarried.set(moment, whole);
+  }
+  return whole;
+}
+/**
+ * The file a part of the chest's show stands on: its own (`showMoment`).
+ * PICK (the page stops by name on a screen whose file is not carried, src/app/game.ts; `chest_lock_in` is out
+ * of the carry by the lead's ruling of Dec 6, 2026, 4:21 AM MT; kit/addenda/030, rule 2, names a file for every
+ * moment and says nothing of one that is not carried): a part whose file is not carried in every family at
+ * every Text size stands on the file of the nearest part before it that is, so each lock stands on the burst's
+ * file with the app's figure counting on it. The day the file is carried again this lays it, with no change
+ * here. Where no part before it is carried either, the part's own name goes to the page, which says it.
+ */
+function showFile(part: ShowPart, overlay: ChestOverlay): string {
+  const own = showMoment(part, overlay);
+  if (carriedWhole(own)) return own;
+  for (let i = SHOW_ORDER.indexOf(part) - 1; i >= 0; i--) {
+    const before = showMoment(SHOW_ORDER[i]!, overlay);
+    if (carriedWhole(before)) return before;
+  }
+  return own;
+}
+
+/** The screens of a run whose moments a live ride lays from the build's own files, where a shape holds one (`formMoment`). */
+const BUILT_FORMS: readonly string[] = ['banish_confirm'];
+/**
+ * THE FILE A LIVE RIDE LAYS A MOMENT FROM. The flow names the planning's moment (`banish_new`,
+ * `banish_carried`); the caps of the Banish prompt's two buttons are laid in the build's own files of those
+ * moments, not approved (the second screens helper's rev 85adbeb7: `<moment>_not_approved`, the planning's
+ * files beside them untouched; the lead's order of Dec 7, 2026, 9:45 PM MT: "the Banish panels caps binder over
+ * the landed pieces"). This names the build's file where the shape holds one at the Text size, the moment's own
+ * everywhere else, and for every other screen.
+ * PICK (game-plan/SCREENS-run.md l.1051: "Inside the Banish confirmation box, Back (`Escape`, controller `B`,
+ * Android Back ...) activates `Cancel`", which names the keys and no file; no line of the plan says which of
+ * two files of one moment a ride lays): the moment the flow names stays the planning's, so all that reads it
+ * (the ring, the lists' places, the tests of the flow) is untouched, and the page alone lays the built file,
+ * in a live ride (src/app/game.ts `refresh`); a screen opened from outside with its fixed state keeps the
+ * planning's file. Easiest to undo: the screen's name out of the list above.
+ */
+export function formMoment(id: string, moment: string, family: Parameters<typeof hasLayout>[2], textPct: number): string {
+  const built = `${moment}${BUILT}`;
+  return BUILT_FORMS.includes(id) && hasLayout(id, built, family, textPct) ? built : moment;
+}
+
+/**
+ * The lost-controller prompt stands over live play: the run not ended, the prompt up, and no screen of the
+ * rules nor a Pause under it (the moment `ctrl_lost_live` below; over a hand, a chest or a Pause it is
+ * `ctrl_lost_over_overlay`). The one word of it: `runScreen` names its moment by it, and the page tells the
+ * scene by it that its field is halted (src/app/world.ts `tellFieldHalted`; row O1734's sixth screen).
+ */
+export function lostOverLive(state: State, ui: Pick<RunUi, 'controllerLost'>): boolean {
+  const run = state.run;
+  return run.end === null && ui.controllerLost && run.overlay === null && run.pause === null;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -148,7 +245,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
-  if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
+  if (ui.controllerLost) return at('controller_lost', lostOverLive(state, ui) ? 'ctrl_lost_live' : 'ctrl_lost_over_overlay');
   if (run.pause !== null) {
     switch (run.pause.stage) {
       case 'leave': return at('leave_prompt');
@@ -173,10 +270,17 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     if (overlay.cards.some((c) => c.held)) return at('level_up', 'hand_held_card');
     const c = state.charges;
     if (c.reroll <= 0 && c.banish <= 0 && c.hold <= 0) return at('level_up', 'hand_tools_used_up');
-    return at('level_up', 'hand_standard');
+    return at(HAND_STANDARD.id, HAND_STANDARD.moment);
   }
   if (overlay !== null && overlay.kind === 'chest') {
-    // exact-rules D7: the reveal plays before the first decision; its one press is Skip.
+    // The chest's show (kit/addenda/030): while the app counts one, the composed file of the part that stands
+    // (rule 2's moments; src/ui/binders/chest.ts, `showMoment`). It stands over the rules' `reveal`, and over
+    // their `summary` on the part after Not now (rules 6 and 7: "the summary and its buttons are not laid while
+    // the show stands"); a choice has no show over it.
+    const part = ui.chestShow?.part;
+    if (part !== undefined && overlay.stage !== 'choice') return at('chest', showFile(part, overlay));
+    // exact-rules D7: the reveal plays before the first decision; its one press is Skip. With no word of the
+    // app (a state laid by a test, a page that counts nothing) it is the show's first moment.
     if (overlay.stage === 'reveal') return at('chest', 'chest_lands');
     if (overlay.stage === 'choice') {
       if (overlay.choices.length > 1) return at('evolve_fuse_choice', 'choice_two_changes');
@@ -219,6 +323,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   // of the safety after a revive, which is no notice): the safety stands first, as over the two notices below.
   const gotAway = gotAwayMoment(state, ui);
   if (gotAway !== null) return at('boss_bar', gotAway);
+  // What a Restart kept, at the Found banner's place and before it (SCREENS-run.md l.1100: "where the level
+  // also has a Found banner the kept line goes first (LR367)"; src/ui/kept-notice.ts).
+  const kept = keptMoment(state, ui);
+  if (kept !== null) return at(KEPT_SCREEN, kept);
   const found = foundBanner(state, ui);
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);

@@ -1,0 +1,67 @@
+{
+ "take": "original/t1_move.png",
+ "takeSha256": "a973f6a731d18289b85bbd7c76579cdd406d683aa6447f2a75fde8ff4227d0e3",
+ "stepHz": 60,
+ "gait": "Walk",
+ "keys": 4,
+ "posesPerS": 8,
+ "ticksAKey": [
+  8,
+  7,
+  8,
+  7
+ ],
+ "loopTicks": 30,
+ "factor": 0.14035087719298245,
+ "pxPerL": 80,
+ "heightsPx": [
+  56,
+  56,
+  54,
+  56
+ ],
+ "widthsPx": [
+  61,
+  54,
+  64,
+  52
+ ],
+ "soldierPx": [
+  56,
+  56,
+  54,
+  56
+ ],
+ "anchor": "weight",
+ "headFromColumnPx": {
+  "stance": [
+   4.678217821782177,
+   9.46925566343042,
+   5.140740740740739,
+   11.309210526315791
+  ],
+  "weight": [
+   4.6468902207213105,
+   4.46743337764088,
+   4.229699476533963,
+   4.867535750338792
+  ]
+ },
+ "mate": {
+  "body": "Boar Raider",
+  "rev": "067b3dac1851e296e473389541e1adfe6750e69b",
+  "gait": "Walk",
+  "keys": 4,
+  "posesPerS": 8
+ },
+ "sheet": "Dusk Knight - The Brigand Crossbowman, the walk of take 1 as a loop tick by tick at the game's size on land 1's floor beside the Boar Raider - 3074x1997.jpg",
+ "bytes": 2026631,
+ "quality": 92,
+ "film": {
+  "name": "Dusk Knight - The Brigand Crossbowman, the walk of take 1 as a loop, 3 s at the game's size and at 300 percent beside the Boar Raider - 758x306.mp4",
+  "bytes": 435668,
+  "frames": 180,
+  "differentPictures": 4,
+  "committed": false
+ }
+}

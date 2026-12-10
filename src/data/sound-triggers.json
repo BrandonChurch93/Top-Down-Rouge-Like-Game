@@ -52,17 +52,17 @@
       "eliteArrived.veteran": 1,
       "eliteReturned": 1,
       "eliteWithdrawn": 1,
-      "enemyBeat": 14,
+      "enemyBeat": 16,
       "enemyHit.body": 39,
       "enemyHit.crit": 1,
       "enemyHit.form": 1,
       "enemyHit.guarded": 2,
       "enemyHit.smite": 1,
       "enemyHit.weapon": 3,
-      "enemyKilled.body": 14,
+      "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 32,
+      "enemySpawned.body": 33,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2186,
+    "lines": 2187,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1685,12 +1685,16 @@
     ],
     "B137": [
       {
-        "key": "enemy_la3_bloodfen_mosquito_queen|Swoop|tell",
+        "key": "enemy_la3_bloodfen_mosquito_queen|Swoop|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la3_bloodfen_mosquito_queen|Cross Swoop|tell",
+        "key": "enemy_la3_bloodfen_mosquito_queen|Cross Swoop|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_bloodfen_mosquito_queen",
+        "trigger": "enemySpawned.body"
       }
     ],
     "B138": [
@@ -2205,7 +2209,7 @@
     ],
     "B221": [
       {
-        "key": "enemy_la5_avalanche_ettin|Quake Stomp|strike",
+        "key": "enemy_la5_avalanche_ettin|Two-Head Quarrel|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -8831,34 +8835,34 @@
     ],
     "E076": [
       {
-        "key": "enemy_la2_bramble_pod",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la2_bramble_pod|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la4_sand_wraith",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la4_sand_wraith|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la5_frost_revenant",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la5_frost_revenant|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la6_ember_husk",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la6_ember_husk|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la7_glamour_changeling",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la7_glamour_changeling|split",
+        "trigger": "enemyBeat"
       },
       {
-        "key": "enemy_la8_shattered_idol",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la8_shattered_idol|split",
+        "trigger": "enemyBeat"
       }
     ],
     "E077": [
       {
-        "key": "enemy_la3_leech_broodmother",
-        "trigger": "enemyKilled.body"
+        "key": "enemy_la3_leech_broodmother|split",
+        "trigger": "enemyBeat"
       }
     ],
     "E078": [
@@ -12093,26 +12097,6 @@
       "source": "rules"
     },
     {
-      "key": "beat",
-      "name": "runnerBeat",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "runnerEscaped",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "lordWarning",
-      "source": "contract3"
-    },
-    {
-      "key": "card",
-      "name": "lordRingLocked",
-      "source": "contract3"
-    },
-    {
       "event": "lordPhase",
       "key": "card|phase",
       "name": "lordPhase",
@@ -12123,11 +12107,6 @@
       "key": "card",
       "name": "lordKilled",
       "source": "rules"
-    },
-    {
-      "key": "body|moment",
-      "name": "bossBeatEnded",
-      "source": "contract3"
     },
     {
       "event": "weaponFired",

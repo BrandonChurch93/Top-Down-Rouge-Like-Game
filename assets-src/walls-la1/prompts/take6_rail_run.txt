@@ -1,0 +1,20 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds FOUR separate straight pieces of one and the same low, worn, unbroken stone RAIL: the parapet of an old stone bridge, seen steeply from above, from the bridge's deck. The four pieces lie one above the other like four lines of text, with clear transparent space between them. Each piece runs perfectly level across the WHOLE width of the picture and is cut off flat by the picture's left edge and by its right edge: no end caps, no towers, no buttresses, no gates, no doors, no arches, no gaps, no breaks, no collapsed parts.
+
+Each piece is the low rail of the first image (the game's own bridge rail, the stone band that runs across that screenshot between the grass and the water), in the same proportions, only much larger and sharper. From the bottom up:
+- a clean, perfectly straight and level foot line;
+- the inner face: four level courses of squared, pale warm grey-buff stone blocks in running bond, thin dark outlines, a few chipped or darker blocks, two or three small dark drain slots in the lowest course;
+- on top of it ONE continuous coping: a single row of long, rounded capstones seen from above, a little wider than the face and lit from above, worn, chipped here and there, with moss and lichen in its joints. The coping's far edge is a clean, straight, level line.
+It is a rail and not a castle wall: NO battlements, NO merlons, NO walkway on top, nothing above the coping.
+
+The UPPER THREE pieces are plain from end to end: face and coping and nothing else.
+The LOWEST piece is the same rail, and three short square stone POSTS stand in it, far apart from each other and away from the picture's edges: each post is as deep as the rail, a little wider than one long block, stands from the foot line up to a little above the coping and carries a flat square cap stone, like the posts of the rail in the first image. The three posts have the same size and differ in their chips and moss.
+
+Moss and lichen on some capstones, one or two short strands of ivy hanging a short way over the coping onto the face, never near the left or right edge of the picture.
+
+The four pieces have the same height, the same course heights and the same block sizes, but differ in their details: where the ivy hangs, which blocks are chipped, mossy or darker. They will be joined end to end into one long rail, so no piece has anything special at its ends.
+
+NOTHING at the foot and nothing behind: no grass, no ground, no flowers, no loose stones, no water, no cast shadow under the foot line. Everything that is not rail is fully transparent.
+
+Style: the game's approved land painting (second image), the same stone as its ruins and as the rail and posts of its small bridge, and the game's kept castle wall (third image: match its stone, its block sizes and its outlines, but NOT its battlements and NOT its walkway): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

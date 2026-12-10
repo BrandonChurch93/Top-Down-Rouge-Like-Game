@@ -7,7 +7,7 @@ import type { EnemyAct } from '../../../../src/sim/contract/index';
 import type { CardKeys } from '../../../../src/sim/enemies/frame';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { half, idByName, makeEliteBed, runOut, start, walkerOf } from './bed';
+import { atWindowItself, half, idByName, makeEliteBed, runOut, start, walkerOf } from './bed';
 import type { EliteBed } from './bed';
 
 /** The runs of the body's `act` over a card: each state with its card and its first tick, in order. */
@@ -77,7 +77,7 @@ describe('Enemy.act of a named elite (CONTRACT 3, E15)', () => {
 });
 
 describe('Enemy.act in the real module, on LA1.1', () => {
-  const probe = makeBed();
+  const probe = atWindowItself(makeBed());
   const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 
   // The elites of LA1 (game-plan/ENEMIES-elites.md l.32, l.64), each with a walking regular of its land beside
@@ -85,7 +85,7 @@ describe('Enemy.act in the real module, on LA1.1', () => {
   it.each(['Ironclad Captain', 'Houndmaster'])('%s: every card reads tell from the first tick a mark of it lies, and the module leaves the act as the hand wrote it', (name) => {
     const cards = all.filter((c) => c.elite === name);
     const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     expect(bed.state.meta.start.level).toBe('LA1.1');
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + far, y: rider.y });

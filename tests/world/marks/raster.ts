@@ -25,14 +25,31 @@ export function inPart(p: Part, x: number, y: number): boolean {
   const v = (dx * s + dy * c) / p.sy;
   const d = Math.hypot(u, v);
   switch (p.shape) {
-    case 'box': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
+    // The fading box lies as `box` does (src/contracts/world.ts, WorldShape).
+    case 'box': case 'fade': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
     case 'disc': case 'discBig': return d <= 1;
     case 'half': return u >= 0 && d <= 1;
     case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
+    // The unit lozenge (src/scenes/level/shapes.ts, `diamond`): 0.36 of its length each way at its middle.
+    case 'diamond': return Math.abs(u) / 0.36 + Math.abs(v) / 0.5 <= 1;
     case 'annulus': return d <= 1 && d >= p.p0;
     case 'sector': return d <= 1 && d >= p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0;
     default: throw new Error(`the test reads no shape "${p.shape}"`);
   }
+}
+
+/**
+ * How strong a part is at a place in it: its `alpha`, but for the fading box (src/contracts/world.ts,
+ * WorldShape, `fade`): "strength falls evenly from the part's `alpha` at its NEAR end (x = -1/2) to nothing
+ * at its FAR end (x = +1/2) ... a negative `sx` turns the fall about". 0 outside the part.
+ */
+export function strengthAt(p: Part, x: number, y: number): number {
+  if (!inPart(p, x, y)) return 0;
+  if (p.shape !== 'fade') return p.alpha;
+  const dx = x - p.x;
+  const dy = y - p.y;
+  const u = (dx * Math.cos(-p.rot) - dy * Math.sin(-p.rot)) / p.sx;
+  return p.alpha * Math.min(1, Math.max(0, 0.5 - u));
 }
 
 /**
@@ -51,10 +68,11 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
       const d2 = u * u + v * v;
       let inside: boolean;
       switch (p.shape) {
-        case 'box': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
+        case 'box': case 'fade': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
         case 'disc': case 'discBig': inside = d2 <= 1; break;
         case 'half': inside = u >= 0 && d2 <= 1; break;
         case 'tri': inside = u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u); break;
+        case 'diamond': inside = Math.abs(u) / 0.36 + Math.abs(v) / 0.5 <= 1; break;
         case 'annulus': inside = d2 <= 1 && d2 >= p.p0 * p.p0; break;
         case 'sector': inside = d2 <= 1 && d2 >= p.p1 * p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0; break;
         default: throw new Error(`the test reads no shape "${p.shape}"`);
@@ -63,6 +81,34 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
     }
     return n;
   };
+}
+
+/**
+ * Points round a part's rim: a disc's (an ellipse where its two sizes differ, turned as it is) or a box's
+ * (as long and as thick as its two sizes say). For a test that asks how far apart two things lie or how long
+ * and how broad a thing is, by the shapes as they are laid.
+ */
+export function outline(p: Part, n = 48): { x: number; y: number }[] {
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const out: { x: number; y: number }[] = [];
+  for (let k = 0; k < n; k++) {
+    let u: number;
+    let v: number;
+    if (p.shape === 'disc' || p.shape === 'discBig') {
+      const t = (k / n) * Math.PI * 2;
+      u = Math.cos(t) * p.sx;
+      v = Math.sin(t) * p.sy;
+    } else if (p.shape === 'box') {
+      // Round the four sides, a quarter of the points to a side.
+      const side = Math.floor((k * 4) / n);
+      const q = ((k * 4) / n - side) - 0.5;
+      u = (side === 0 ? q : side === 1 ? 0.5 : side === 2 ? -q : -0.5) * p.sx;
+      v = (side === 0 ? -0.5 : side === 1 ? q : side === 2 ? 0.5 : -q) * p.sy;
+    } else throw new Error(`the test reads no rim of "${p.shape}"`);
+    out.push({ x: p.x + u * c - v * s, y: p.y + u * s + v * c });
+  }
+  return out;
 }
 
 export function count(parts: readonly Part[], x: number, y: number): number {
@@ -109,4 +155,48 @@ export function* grid(card: Card, reach: number, step: number): Generator<[numbe
 
 export function item(kind: WorldItem['kind'], more: Partial<WorldItem>): WorldItem {
   return { kind, id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, look: '', form: '', t: 0, flags: 0, value: 0, facing: 1, ...more } as WorldItem;
+}
+
+/** A straight side of a part, end to end; an arc of a made sector (its rim, and its inner rim where it has one). */
+export interface Side { ax: number; ay: number; bx: number; by: number }
+export interface Arc { x: number; y: number; r: number; from: number; to: number }
+/** How near two ends are one end (L). */
+export const SAME_END = 1e-7;
+
+/** The straight sides of a `box`, a `tri` or a `sector`, and a sector's arcs as the circle's own. */
+export function sidesOf(p: Part): { sides: Side[]; arcs: Arc[] } {
+  if (p.shape === 'sector') {
+    const sides: Side[] = [];
+    for (const e of [p.rot - p.p0, p.rot + p.p0]) sides.push({ ax: p.x + Math.cos(e) * p.sx * p.p1, ay: p.y + Math.sin(e) * p.sx * p.p1, bx: p.x + Math.cos(e) * p.sx, by: p.y + Math.sin(e) * p.sx });
+    const arcs: Arc[] = [{ x: p.x, y: p.y, r: p.sx, from: p.rot - p.p0, to: p.rot + p.p0 }];
+    if (p.p1 > 0) arcs.push({ x: p.x, y: p.y, r: p.sx * p.p1, from: p.rot - p.p0, to: p.rot + p.p0 });
+    return { sides, arcs };
+  }
+  const unit = p.shape === 'box' ? [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] : p.shape === 'tri' ? [[0.5, 0], [-0.5, -0.5], [-0.5, 0.5]] : null;
+  if (unit === null) throw new Error(`the test reads no sides of "${p.shape}"`);
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const at = unit.map(([u, v]) => ({ x: p.x + u! * p.sx * c - v! * p.sy * s, y: p.y + u! * p.sx * s + v! * p.sy * c }));
+  return { sides: at.map((q, i) => { const o = at[(i + 1) % at.length]!; return { ax: q.x, ay: q.y, bx: o.x, by: o.y }; }), arcs: [] };
+}
+
+/**
+ * The part of two sides that lies on both, where they lie on one line and are NOT one side end for end: its
+ * two ends, or null. Two sides that only meet at a point give null.
+ */
+export function lapOf(s: Side, o: Side): Side | null {
+  const vx = s.bx - s.ax;
+  const vy = s.by - s.ay;
+  const len = Math.hypot(vx, vy);
+  if (!(len > SAME_END)) return null;
+  const off = (x: number, y: number): number => Math.abs((x - s.ax) * vy - (y - s.ay) * vx) / len;
+  if (off(o.ax, o.ay) > SAME_END || off(o.bx, o.by) > SAME_END) return null;
+  const k = (x: number, y: number): number => ((x - s.ax) * vx + (y - s.ay) * vy) / len;
+  const first = Math.min(k(o.ax, o.ay), k(o.bx, o.by));
+  const last = Math.max(k(o.ax, o.ay), k(o.bx, o.by));
+  const lo = Math.max(0, first);
+  const hi = Math.min(len, last);
+  if (hi - lo <= SAME_END * 10) return null;
+  if (Math.abs(first) <= SAME_END && Math.abs(last - len) <= SAME_END) return null;
+  return { ax: s.ax + (vx / len) * lo, ay: s.ay + (vy / len) * lo, bx: s.ax + (vx / len) * hi, by: s.ay + (vy / len) * hi };
 }

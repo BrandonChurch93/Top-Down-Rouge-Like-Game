@@ -1,0 +1,147 @@
+{
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedPx": {
+  "EN4-3": 120,
+  "EN9-3": 136
+ },
+ "cellPx": [
+  180,
+  180
+ ],
+ "formsDifferPx": 8935,
+ "keysPx": {
+  "entry-1": [
+   82,
+   114
+  ],
+  "dreadentry-1": [
+   95,
+   137
+  ],
+  "dreadentry-2": [
+   95,
+   139
+  ],
+  "dreadentry-3": [
+   90,
+   138
+  ],
+  "dreadentry-4": [
+   85,
+   135
+  ],
+  "barrel-tell-1": [
+   90,
+   136
+  ],
+  "barrel-tell-2": [
+   105,
+   94
+  ],
+  "barrel-tell-3": [
+   115,
+   125
+  ],
+  "barrel-tell-4": [
+   106,
+   127
+  ],
+  "fuse-2": [
+   53,
+   88
+  ],
+  "barrel-turn-1": [
+   97,
+   110
+  ],
+  "barrel-run-1": [
+   111,
+   99
+  ],
+  "barrel-run-2": [
+   91,
+   94
+  ],
+  "barrel-run-3": [
+   120,
+   98
+  ],
+  "barrel-run-4": [
+   92,
+   99
+  ],
+  "barrel-look-1": [
+   80,
+   105
+  ]
+ },
+ "barrelRightOfGroundPoint": {
+  "setPiece": {
+   "key": "fuse-2",
+   "px": 110,
+   "L": 0.397
+  },
+  "keys": {
+   "barrel-tell-2": {
+    "px": 101,
+    "L": 0.365,
+    "ofSetPiece": 0.918
+   },
+   "barrel-tell-3": {
+    "px": 117,
+    "L": 0.423,
+    "ofSetPiece": 1.064
+   },
+   "barrel-tell-4": {
+    "px": 117,
+    "L": 0.423,
+    "ofSetPiece": 1.064
+   }
+  }
+ },
+ "takes": {
+  "original/t1_barrelc.png": "8bc5de040ef9103ec8b1014d5561d375b17ecb79a0247281af21431bef326529",
+  "original/t1_barrelrun.png": "186dada5e9a4ad317fc85cf428924677894d8cdede5e133f668f70dd25ebf207",
+  "original/t1_dreadentry.png": "30cf31a6fc019487b9621765465d6c95710b3a7a6b712c0274f0206c56c73e3a",
+  "original/t2_barrela.png": "8930fec0739be03b64d3b3967a1e00b317b4bde5cca0be6fde29576e5271f665",
+  "original/t3_barrelb.png": "c1dc2a4ca0fd07c93ca2953ed4dcc2a919a8ad590c2c2b0b6dd683e9fdd8af24"
+ },
+ "still": {
+  "file": "out/work/giants/qmc/fight0-wide-off.png",
+  "sha256": "b0b679f54952dd8a326a4b9d60aa33deb832374b2e5779d81760323ce5a7dc8d",
+  "said": "the floor of the game's own wide still, level 4 of land 1, seed 20261202, tick 13060, made on this branch as it stood on main c2535c66 (by the commits' times)"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    1710,
+    220
+   ],
+   "luminance": 0.25494390378687565
+  },
+  "darkest": {
+   "atPx": [
+    1440,
+    490
+   ],
+   "luminance": 0.19845023004949533
+  }
+ },
+ "cutsSearched": 191,
+ "main": "main bb9f84f1",
+ "tree": "TREE: bc8ca632247866b40c184dd6ede04b00df96739f, with 1 uncommitted file(s) of src/ or assets-src/",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Work In Progress - Powder-Badger stronger form EN9-3, the look and the arrival, wide window, at the game size on the painted floor of land 1 of main bb9f84f1, 100 percent and 300 - 2210x2570.jpg",
+   "bytes": 1688871,
+   "sha256": "dc5687e367cf1cb325e4e5b89d3ecc0534449067d2206b2b43e21aba5dd000ee"
+  },
+  {
+   "file": "Dusk Knight - Work In Progress - Powder-Badger stronger form EN9-3, the Great Barrel, wide window, at the game size on the painted floor of land 1 of main bb9f84f1, 100 percent and 300 - 3310x3086.jpg",
+   "bytes": 2717315,
+   "sha256": "a86333df1f6e53ce293b7ae601a71b3e382a91171d7939b542f125d50ef5c839"
+  }
+ ]
+}

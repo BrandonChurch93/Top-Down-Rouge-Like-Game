@@ -1,0 +1,246 @@
+{
+  "note": "`asked` is written by hand; `rows` by `python3 assets-src/ui-kit/faces/make.py`, which measures the painted face of each asked plate on the picture the kit ships and holds this file to it (--check). Read by `node pipeline/art/ui_kit.mjs`, which lays `face` (and `air` as `face_air`) on the rows of the register. KIT 53.",
+  "asked": {
+    "plate.level": {
+      "point": true
+    },
+    "section.strip": {},
+    "section.strip.iron": {},
+    "section.strip.gold": {},
+    "tab": {
+      "air": 0.25
+    },
+    "tab.unselected": {
+      "air": 0.25
+    },
+    "tab.selected": {
+      "air": 0.25
+    },
+    "button.iron": {
+      "air": 0.25
+    },
+    "button.warn": {
+      "air": 0.25
+    },
+    "button.gold": {
+      "air": 0.25
+    },
+    "header.plate": {
+      "band": true
+    },
+    "plate.boss_name.tall": {},
+    "section.strip.iron.tall": {},
+    "section.strip.iron.tall.bare": {}
+  },
+  "rows": {
+    "plate.level": {
+      "file": "kit/plate.level.png",
+      "sha256": "43ecdb51652abc5629db90c1444e92a049b3f37f02d8a9c5d41bdb6b85160cb7",
+      "size": [
+        732,
+        104
+      ],
+      "face": [
+        13,
+        15,
+        36,
+        15
+      ],
+      "point": 18
+    },
+    "section.strip": {
+      "file": "kit/section.strip.iron.webp",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
+      "size": [
+        1896,
+        198
+      ],
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ]
+    },
+    "section.strip.iron": {
+      "file": "kit/section.strip.iron.webp",
+      "sha256": "39cf6be3157451552524ebe91ed22f3421937dd204a799b6121fee78a07dcd16",
+      "size": [
+        1896,
+        198
+      ],
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ]
+    },
+    "section.strip.gold": {
+      "file": "kit/section.strip.gold.png",
+      "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
+      "size": [
+        864,
+        108
+      ],
+      "face": [
+        60,
+        15,
+        60,
+        15
+      ]
+    },
+    "tab": {
+      "file": "kit/tab.unselected.png",
+      "sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "size": [
+        603,
+        172
+      ],
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "air": 0.25
+    },
+    "tab.unselected": {
+      "file": "kit/tab.unselected.png",
+      "sha256": "13c219601166b1b6f7496d88ed59c2fc773c2f216b0fa2e5f809518f14ca842f",
+      "size": [
+        603,
+        172
+      ],
+      "face": [
+        55,
+        27,
+        56,
+        29
+      ],
+      "air": 0.25
+    },
+    "tab.selected": {
+      "file": "kit/tab.selected.png",
+      "sha256": "9f9202583b73c33217c10e1e6762ac91a1d186406a351511426054ef39d707c0",
+      "size": [
+        608,
+        172
+      ],
+      "face": [
+        58,
+        28,
+        59,
+        29
+      ],
+      "air": 0.25
+    },
+    "button.iron": {
+      "file": "kit/button.iron.png",
+      "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
+      "size": [
+        1500,
+        156
+      ],
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "air": 0.25
+    },
+    "button.warn": {
+      "file": "kit/button.iron.png",
+      "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
+      "size": [
+        1500,
+        156
+      ],
+      "face": [
+        58,
+        14,
+        58,
+        19
+      ],
+      "air": 0.25
+    },
+    "button.gold": {
+      "file": "kit/button.gold.png",
+      "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "size": [
+        842,
+        300
+      ],
+      "face": [
+        85,
+        39,
+        85,
+        36
+      ],
+      "air": 0.25
+    },
+    "header.plate": {
+      "file": "kit/header.plate.png",
+      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "size": [
+        1390,
+        240
+      ],
+      "face": [
+        77,
+        34,
+        76,
+        35
+      ],
+      "band": [
+        77,
+        34,
+        1237,
+        171
+      ]
+    },
+    "plate.boss_name.tall": {
+      "file": "kit/plate.boss_name.tall.png",
+      "sha256": "40bc7239e94411fbbbd132644ba536fbeccbf8154be098db8b759d1c671dacca",
+      "size": [
+        1809,
+        195
+      ],
+      "face": [
+        75,
+        25,
+        75,
+        28
+      ]
+    },
+    "section.strip.iron.tall": {
+      "file": "kit/section.strip.iron.tall.webp",
+      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "size": [
+        1896,
+        230
+      ],
+      "face": [
+        97,
+        22,
+        97,
+        24
+      ]
+    },
+    "section.strip.iron.tall.bare": {
+      "file": "kit/section.strip.iron.tall.bare.webp",
+      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "size": [
+        1896,
+        230
+      ],
+      "face": [
+        49,
+        22,
+        49,
+        24
+      ]
+    }
+  }
+}

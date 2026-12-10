@@ -50,8 +50,12 @@ export type SinkholeOwn = {
   half: number;
   /** True once the rider reached the lip in this Smash's recovery. */
   reached: boolean;
-  /** The field's id of the disk while it stands, -1 with none, and the tick it ends. */
-  solid: number;
+  /**
+   * The field's id of the disk while it stands, absent with none (a barrier's id of the real field is
+   * under zero, src/sim/field/barriers.ts, nextId; so no number says none: the lead's ruling of Dec 7, 2026,
+   * 1:43 PM MT); and the tick it ends.
+   */
+  solid?: number;
   until: number;
 };
 
@@ -72,7 +76,7 @@ function wrap(a: number): number {
 
 /** Bellside Sinkhole, for the frame of the Breaker. */
 export function bellsideSinkhole(): BreakerSignature {
-  const none = (): SinkholeOwn => ({ shown: false, x: 0, y: 0, r: 0, lip: 0, half: 0, reached: false, solid: -1, until: 0 });
+  const none = (): SinkholeOwn => ({ shown: false, x: 0, y: 0, r: 0, lip: 0, half: 0, reached: false, until: 0 });
   return {
     land: 3,
     role: 'Breaker',
@@ -130,9 +134,12 @@ export function bellsideSinkhole(): BreakerSignature {
         // field lays it and takes it off (the contract's S1); a knight or a body that stands in it as it is
         // laid passes it until he is once clear (l.35 "no sudden hole at the rider's feet").
         own.until = state.clock.tick + ctx.ticks(ctx.data.number('colossus.sinkhole.life_s'));
-        own.solid = ctx.modules.field.raise?.(state, ctx, {
-          shape: solidCircle(own.x, own.y, own.r), until: own.until, owner: 'boss', ownerId: boss.id, passUntilClear: true,
-        }) ?? -1;
+        const laid = ctx.modules.field.raise?.(state, ctx, {
+          shape: solidCircle(own.x, own.y, own.r), until: own.until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'disk',
+        });
+        // A field that lays none holds no disk: the id is whatever number the field gave, of either sign.
+        if (laid === undefined) delete own.solid;
+        else own.solid = laid;
       },
       recovering(state, ctx, fight, _boss, now) {
         const own = sinkholeOwn(fight);
@@ -165,8 +172,8 @@ export function bellsideSinkhole(): BreakerSignature {
       // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the disk too.
       over(state, ctx, fight) {
         const own = sinkholeOwn(fight);
-        if (own.solid >= 0 && state.clock.tick < own.until) ctx.modules.field.lower?.(state, ctx, own.solid);
-        own.solid = -1;
+        if (own.solid !== undefined && state.clock.tick < own.until) ctx.modules.field.lower?.(state, ctx, own.solid);
+        delete own.solid;
         own.shown = false;
       },
     },

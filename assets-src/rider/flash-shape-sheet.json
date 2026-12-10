@@ -1,0 +1,23 @@
+{
+ "head": "THE KNIGHT AND THE DESTRIER, THE WHITE SHAPE OF A HIT MADE AT THE DRAW BESIDE THE STORED FRAME, in the game's own scene, each pixel 2 times. FLASH 1.",
+ "closeBy": 1,
+ "ways": {
+  "A": {"dir": "", "col": "A  MADE AT THE DRAW (the sink's shapeOf), the pack whole: the game as built"},
+  "B": {"dir": "-stored", "col": "B  THE STORED FRAMES (asked by the page), the pack whole: the game as it was"},
+  "C": {"dir": "-noflash", "col": "C  MADE AT THE DRAW, the 25 frames out of the pack's register"},
+  "D": {"dir": "-stored-noflash", "col": "D  THE STORED FRAMES asked, the 25 frames out: nothing to lay"}
+ },
+ "shots": [
+  {"base": "states", "file": "wide-hit.png", "what": "WIDE WINDOW 1920x1080, the tick after his first hit: the white shape and the hurt's outline."},
+  {"base": "states", "file": "ipad-hit.png", "what": "IPAD 2048x1536, the tick after his first hit."},
+  {"base": "states", "file": "phoneUpright-hit.png", "what": "UPRIGHT PHONE 1179x2556, the tick after his first hit."},
+  {"base": "states", "file": "phoneSideways-hit.png", "what": "SIDEWAYS PHONE 2556x1179, the tick after his first hit."},
+  {"base": "states", "file": "wide-down.png", "what": "WIDE WINDOW, the tick of the run's end by death: the fall's white shape."},
+  {"base": "states-frost3", "file": "wide-hit.png", "what": "WIDE WINDOW, the tick after his first hit, FROST RANK 3 said by the page (the scene does not tell it yet): the ice's white shape is a stored frame in all four, so in D the ice alone is whitened."}
+ ],
+ "foot": [
+  "What it is: MY OWN RIDES of replays/la1-1-none-seed-0.json on this tree's rules (trial/t43 af162fd8 with the contract's shapeOf 47764598), the same ride in all four columns of a row; `npm run art` of this tree. For C and D the 25 flash frames of whole keys (rider 9, mount-destrier 16) are taken out of the register of a COPY of the pack under out/, the picture file untouched; no pack of the game is changed and no frame has left one.",
+  "How it is proven: the script stops with NOT PROVEN unless, on every row, C differs from D (the made way draws the shape with no stored frame to read; the stored way then has nothing to lay), A is C pixel for pixel (the made way reads no stored frame of a whole key), A differs from B by no more than `closeBy` of 255 on any channel, and all that differs lies in the cut shown.",
+  "What a fresh eye would fault, by the kinds of kit/FAULTS.md: between A and B nothing; no eye tells them apart at any size shown (the numbers above each row). D is not a look of the game: it is the proof's control."
+ ]
+}

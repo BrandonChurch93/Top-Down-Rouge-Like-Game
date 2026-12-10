@@ -125,6 +125,10 @@ def frame(name, pack_alpha=True):
     key = (name, pack_alpha)
     if key not in _cache:
         im = np.asarray(Image.open(os.path.join(PART, name.split('/')[-1] + '.png')).convert('RGBA')).astype(np.float32)
+        # the part of the file the pack keeps (frames.json, `box`; make.py, kept_box): the game draws that, at the
+        # sides frames.json names for it, and so does this file
+        x0, y0, x1, y1 = FRAMES['frames'][name.split('/')[-1]]['box']
+        im = im[y0:y1, x0:x1].copy()
         if pack_alpha and name.split('/')[-1] != 'base':
             im[..., 3] = np.clip((im[..., 3] - 12.0) / (236.0 - 12.0), 0, 1) * 255.0
         _cache[key] = im

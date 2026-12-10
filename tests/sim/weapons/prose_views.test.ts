@@ -9,13 +9,13 @@ import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
-import { checkRows, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, forward, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
 import type { Landed, WeaponFixture } from './helper';
 
 /** A body at an angle off the knight's facing (degrees, either side), at a distance. */
 function aside(fx: WeaponFixture, away: number, deg: number): Enemy {
   const a = deg * DEG;
-  return still(fx, fx.state.rider.facing * Math.cos(a) * away, Math.sin(a) * away);
+  return still(fx, forward(fx).x * Math.cos(a) * away, Math.sin(a) * away);
 }
 
 const tickOf = (hits: Landed[], e: Enemy) => hits.filter((h) => h.enemyId === e.id).map((h) => h.tick);
@@ -44,13 +44,13 @@ describe('the Greatsword\'s cuts fall on the plan\'s own times (BALANCE-weapons.
     // The attack's end is the circle's own, and the cooldown is no shorter: the times are not scaled.
     expect(rowSetting('w_greatsword_cooldown_s', evolved)).toBeGreaterThanOrEqual(proseNumber('w_greatsword_cut3_end_s'));
     const fx = weaponFixture('greatsword', evolved.rank, evolved.form);
-    const behind = still(fx, -fx.state.rider.facing * reach(evolved), 0);
+    const behind = still(fx, -forward(fx).x * reach(evolved), 0);
     run(fx, to(fx) - 1);
     expect(tickOf(fx.hits, behind)[0]).toBe(from(fx));
-    const late = still(fx, -fx.state.rider.facing * reach(evolved), 0);
+    const late = still(fx, -forward(fx).x * reach(evolved), 0);
     run(fx, 1);
     expect(tickOf(fx.hits, late)[0]).toBe(to(fx) - 1);
-    const after = still(fx, -fx.state.rider.facing * reach(evolved), 0);
+    const after = still(fx, -forward(fx).x * reach(evolved), 0);
     run(fx, fx.ctx.ticks(rowSetting('w_greatsword_cooldown_s', evolved)) - to(fx));
     expect(tickOf(fx.hits, after)).toEqual([]);
   });
@@ -59,7 +59,7 @@ describe('the Greatsword\'s cuts fall on the plan\'s own times (BALANCE-weapons.
 describe('the lance\'s two attacks fall on the plan\'s own times (BALANCE-weapons.md l.125)', () => {
   const r = checkRows('knight_lance')[0]!;
   const cooldown = (fx: WeaponFixture) => fx.ctx.ticks(rowSetting('w_lance_cooldown_s', r));
-  const ahead = (fx: WeaponFixture) => still(fx, (fx.state.rider.facing * rowSetting('w_lance_jab_length_L', r)) / 2, 0);
+  const ahead = (fx: WeaponFixture) => still(fx, (forward(fx).x * rowSetting('w_lance_jab_length_L', r)) / 2, 0);
 
   it('the jab lands as its window opens: the row\'s wind-up, which is the plan\'s "hit from"', () => {
     const fx = weaponFixture('knight_lance', r.rank, r.form);
@@ -98,8 +98,8 @@ describe('Sunderlance: the far part of the line starts where the plan says (BALA
     const fx = weaponFixture('knight_lance', r.rank, r.form);
     const edge = proseNumber('w_lance_far_past_L_evolved');
     const step = settingNumber('enemy_fodder_body_radius_L');
-    const near = still(fx, fx.state.rider.facing * (edge - step), 0);
-    const far = still(fx, fx.state.rider.facing * (edge + step), 0);
+    const near = still(fx, forward(fx).x * (edge - step), 0);
+    const far = still(fx, forward(fx).x * (edge + step), 0);
     const cooldown = fx.ctx.ticks(rowSetting('w_lance_cooldown_s', r));
     run(fx, cooldown + cooldown, rideStraight);
     const couched = rowSetting('w_lance_couch_damage', r);

@@ -1,0 +1,1056 @@
+{
+ "state": "BUILT: 16 takes made, 33 keys cut of 33 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la7_giant_blackthorn_knight",
+ "name": "Giant Blackthorn Knight",
+ "land": 7,
+ "landName": "Gloaming Glade",
+ "giantOf": "Heavy",
+ "card": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "from": 231,
+  "to": 242,
+  "head": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 231,
+   "quote": "## Giant Blackthorn Knight (giant of the Heavy)"
+  }
+ },
+ "parent": {
+  "key": "EN32-5",
+  "name": "Giant Blackthorn Knight",
+  "where": "only",
+  "sheet": "references/drafts/round-5/clean/Rouge lite Game - Round 5 EN32-5 - Clean - 1228x1281.webp",
+  "blob": "05d687415f778a5fb959fbfdb0c0a4a1951c0bb3",
+  "seed": [
+   611,
+   610
+  ],
+  "box": [
+   28,
+   1,
+   1228,
+   1255
+  ],
+  "paintPx": 659642,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN32-5-blackthorn-knight-cut.png",
+   "w": 1200,
+   "h": 1254,
+   "bytes": 1773964,
+   "sha256": "9bbbae5a2f5df4a5c4d53f73295b9ccae72c79ba7e05fc22a35e5442395831fc"
+  },
+  "crop": {
+   "file": "passed-in/EN32-5-blackthorn-knight-crop.png",
+   "w": 1248,
+   "h": 1302,
+   "bytes": 1545770,
+   "sha256": "5c87fa5a4395e7494bbacb8a63defed3c72101755d54a7d96ede5d1c79aeee8f"
+  },
+  "working": {
+   "style": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+   "styleBlob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+   "styleIs": "the elites and giants of its first land",
+   "round": "Round 5",
+   "rule": {
+    "file": "kit/06-ASSETS.md",
+    "line": 309,
+    "quote": "Working: every picture of Rounds 5, 6 and 7"
+   },
+   "use": {
+    "file": "kit/06-ASSETS.md",
+    "line": 313,
+    "quote": "A working picture is what a part is built from"
+   }
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-blackthorn-knight-crop.png",
+  "of": "original/t2_look.png",
+  "ofSha256": "2cc95952762ecf3fb1c7e97a1f34cf656cf38b524fb4b0a2d19575aa1306667d",
+  "box": [
+   88,
+   15,
+   1053,
+   1231
+  ],
+  "w": 1013,
+  "h": 1264,
+  "bytes": 1207867,
+  "sha256": "f62fbb7b32258467e4654602c5053e80cb94530ac999046f38d94e8c8adff178",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Walk",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 234,
+   "quote": "Walks at the rider"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+   "line": 237,
+   "quote": "Opening pose (from behind only): it kneels behind the slab, glaive laid across its knees, visor down, the bark plate on its back split open in a seam of pale wood. Held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 621,
+   "quote": "shield or bark arm planted in the ground, leaning on it, sap steaming from the cracks"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "line": 234,
+  "quote": "Painted apart: the slab shield arm; the glaive arm; the vines (sway and ease)"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "line": 233,
+  "quote": "Picture: to be drawn"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "shove-tell",
+   "keys": [
+    "shove-tell-1",
+    "shove-tell-2",
+    "shove-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 240,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "shove-strike",
+   "keys": [
+    "shove-strike-1",
+    "shove-strike-2",
+    "shove-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 240,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "shove-recovery",
+   "keys": [
+    "shove-recovery-1",
+    "shove-recovery-2",
+    "shove-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 240,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "slam-tell",
+   "keys": [
+    "slam-tell-1",
+    "slam-tell-2",
+    "slam-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 241,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "slam-strike",
+   "keys": [
+    "slam-strike-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 241,
+    "quote": "Strike 1"
+   }
+  },
+  {
+   "clip": "slam-recovery",
+   "keys": [
+    "slam-recovery-1",
+    "slam-recovery-2",
+    "slam-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 241,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN32-5-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Blackthorn Knight's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the walk, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 234,
+     "quote": "a heavy walker on two legs, shield forward. Walks at the rider"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "three keys of the walk (near step, passing, far step); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). THE GAIT is the card's own word, \"Walks at the rider\"; its kind, the Heavy, is \"Heavy, Slow\" in the plan's behaviours (`game-plan/ENEMIES-behaviours.md` l.163): the card's word is taken, a PICK. The sway of the vines between the keys is small motion by code: the parts the card names as painted apart are not prepared as layers.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 235,
+     "quote": "Entry: 1, it pushes through the toadstool ring shield first; 2, plants the slab with a thud; 3, it raises the glaive upright"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 236,
+     "quote": "Rest: 1, shield up; 2, glaive butt on the moss; 3, the visor turns to the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sway of the vines and the trembling of the flowers between them are small motion by code. The moss is not painted: the glaive's butt rests on the ground line.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded: open from behind only",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 237,
+     "quote": "Opening pose (from behind only): it kneels behind the slab, glaive laid across its knees, visor down, the bark plate on its back split open in a seam of pale wood. Held and breathing"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the breath in and the breath out (\"Held and breathing\"). \"From behind only\" is the rule of the fight; the picture shows the open seam on the back, to the left, in the side view the game draws.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 238,
+     "quote": "Flinch: 1, the shield jolts; 2, a step back; 3, the shield back up"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shovetell",
+   "piece": "shove-tell",
+   "figures": 4,
+   "keys": [
+    "shove-tell-1",
+    "shove-tell-2",
+    "shove-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Shield Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 240,
+     "quote": "Tell 3: the slab drawn back to the chest; the shoulder dropped behind it; weight on the back foot (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shovestrike",
+   "piece": "shove-strike",
+   "figures": 4,
+   "keys": [
+    "shove-strike-1",
+    "shove-strike-2",
+    "shove-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Shield Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 240,
+     "quote": "Strike 3 (the behaviours file's 3/3/3 set): the stamp; the slab punched forward as the damage starts; the lean behind it without moving off the pivot"
+    }
+   ],
+   "pick": "three keys, the card's three poses (\"the behaviours file's 3/3/3 set\"); the cone is the mark's.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_shoverecovery",
+   "piece": "shove-recovery",
+   "figures": 4,
+   "keys": [
+    "shove-recovery-1",
+    "shove-recovery-2",
+    "shove-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Shield Shove",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 240,
+     "quote": "Recovery 3: the slab hangs low, its back briefly bare; drawn back; set"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamtell",
+   "piece": "slam-tell",
+   "figures": 4,
+   "keys": [
+    "slam-tell-1",
+    "slam-tell-2",
+    "slam-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Bulwark Slam",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 241,
+     "quote": "Tell 3: it raises the slab high with both arms, the glaive hooked on its back; holds it over its head; held, rising on its toes, vines straining"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamstrike",
+   "piece": "slam-strike",
+   "figures": 2,
+   "keys": [
+    "slam-strike-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of Bulwark Slam",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 241,
+     "quote": "Strike 1: the slab slams down as the band starts at 1 L"
+    }
+   ],
+   "pick": "one key, the card's one pose; the band is the mark's.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_slamrecovery",
+   "piece": "slam-recovery",
+   "figures": 4,
+   "keys": [
+    "slam-recovery-1",
+    "slam-recovery-2",
+    "slam-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Bulwark Slam: open from behind only",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 241,
+     "quote": "Recovery 3: kneeling behind the slab; it leans on it; it hauls it up, open from behind only (`open_bonus_giant`)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+     "line": 239,
+     "quote": "Death: 1, the glaive drops; 2, it sinks behind its shield; 3, the vines loosen and fall away; 4, it crumbles into bark chips and white petals, fading, the slab sinking into the moss"
+    }
+   ],
+   "pick": "three keys of the card's four poses: the fourth is \"it crumbles into bark chips and white petals, fading, the slab sinking into the moss\", the effects' chips and petals and the code's fade over the third key. The slab sinking by itself would need the slab as a layer of its own, which is not prepared.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last try lifted the glaive high over the head with its blade pointing forward, like the wind-up of a blow. The knight is AT REST and threatens nothing. The near arm is DOWN: its elbow hangs beside the ribs and its hand is closed round the lower end of the shaft in front of the near side of the chest, no higher than the collarbone. The shaft LIES ON the near shoulder like a soldier's shouldered pike and slopes up and BACK behind the head, toward the left of the picture, so that the barbed blade stands behind and above the back of the helm, pointing up and to the left, away from the shield. No hand is above the shoulder and the blade is not in front of the helm. Both boots stand whole inside the picture, with a clear empty margin under them and on every side."
+  },
+  {
+   "file": "t2_opening",
+   "piece": "opening",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the glaive laid across the thighs in figures 2 and 3 stands whole inside the picture, its blade's tip and its butt, with clear empty space between it and the picture's right edge and its left edge; set the three figures a little closer together if that is what it takes."
+  },
+  {
+   "file": "t3_opening",
+   "piece": "opening",
+   "take": 3,
+   "adds": "Mind this above all, since the last two tries got it wrong: the blade's tip of the glaive in figure 3 touched the picture's right edge. Draw all three figures a little smaller and set them closer together, so that an empty band at least as wide as the slab shield stays clear between the blade's tip in figure 3 and the picture's right edge, and the same between figure 1 and the picture's left edge."
+  }
+ ],
+ "built": {
+  "keys": 33,
+  "keyNames": [
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "shove-recovery-1",
+   "shove-recovery-2",
+   "shove-recovery-3",
+   "shove-strike-1",
+   "shove-strike-2",
+   "shove-strike-3",
+   "shove-tell-1",
+   "shove-tell-2",
+   "shove-tell-3",
+   "slam-recovery-1",
+   "slam-recovery-2",
+   "slam-recovery-3",
+   "slam-strike-1",
+   "slam-tell-1",
+   "slam-tell-2",
+   "slam-tell-3"
+  ],
+  "sheets": [
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_rest.png",
+   "original/t1_shoverecovery.png",
+   "original/t1_shovestrike.png",
+   "original/t1_shovetell.png",
+   "original/t1_slamrecovery.png",
+   "original/t1_slamstrike.png",
+   "original/t1_slamtell.png",
+   "original/t2_opening.png"
+  ],
+  "clips": {
+   "move": 3,
+   "entry": 3,
+   "rest": 3,
+   "flinch": 3,
+   "shove-tell": 3,
+   "shove-strike": 3,
+   "shove-recovery": 3,
+   "slam-tell": 3,
+   "slam-strike": 1,
+   "slam-recovery": 3,
+   "death": 3,
+   "open": 2
+  },
+  "reference": {
+   "file": "passed-in/look-giant-blackthorn-knight-crop.png",
+   "measure": "height",
+   "px": 652,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 4:40 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-5-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1683711,
+   "sha256": "0de12b41ed5e33694aed1dffc3c2d8cdbfc9824c00a7b4ed723c2b835ad479a3",
+   "kept": false,
+   "why": "NOT KEPT as the look from Dec 6, 2026, 4:52 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-5): its glaive is raised over the head with the blade forward, which reads as the wind-up of a blow and not as a body at rest, and the toe of its far boot touches the bottom edge of the canvas (MEASURED: 12 px of paint on the bottom row). The lead, Dec 6, 2026, 4:50 PM MT: a second take \"of the Knight (the glaive at rest)\". MEASURED: the tool gave 1254x1254; 4 islands of paint above alpha 24."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 6, 2026, 4:52 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN32-5-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1497236,
+   "sha256": "2cc95952762ecf3fb1c7e97a1f34cf656cf38b524fb4b0a2d19575aa1306667d",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the same knight in bronze bark-plate wound with flowering blackthorn vines, the closed bark visor under the thorn crest, the grey slab with ONE spiral held forward on the far arm. STATED, my eye: it is AT REST: the glaive lies on the near shoulder and slopes up and back behind the head, its one blade behind and above the helm, the near hand closed on the shaft in front of the chest, no hand above the shoulder; the shaft crosses the chest and neither leg nor boot; both boots stand whole; no vine lies across the face of the slab. MEASURED: the tool gave 1254x1254; 2 islands of paint above alpha 24, the largest holds the share 1.0 to five places; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1766472,
+   "sha256": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four, the glaive over the near shoulder and the slab on the far arm; three keys of a walk: the near boot forward, the two legs passing, a long stride with the back boot lifted. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2515169,
+   "sha256": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the three keys of the card: striding low with the slab ahead and the glaive drawn back high, bent over the slab planted on the ground line with the glaive point down, standing with the glaive upright and a hand on the planted slab. FAULT: the slab reads larger against the body in figures 3 and 4 than in the kept look. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 1774,
+   "h": 887,
+   "bytes": 2112779,
+   "sha256": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab raised before the chest, the glaive stood upright with its butt on the ground line, the helm turned toward the viewer. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1829683,
+   "sha256": "7a99c9c8136cd1da4bf1552301c42596c06b90a59da5023cc9e019a0a86d9793",
+   "kept": false,
+   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the kneeling pose behind the slab with the seam of pale wood at the back of the neck in both keys. FAULT: the blade of the glaive of figure 3 touches the right edge of the picture (my own count on the file: 21 pixels of the last column, rows 686 to 706). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 21 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2666869,
+   "sha256": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab knocked back against the shoulder, a step back with the knees bent, the slab raised high again. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovetell",
+   "piece": "shove-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_shovetell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1968583,
+   "sha256": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab drawn back to the chest, the shoulder dropped behind it, the weight sunk on the back leg with the front leg stretched out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shovestrike",
+   "piece": "shove-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_shovestrike",
+   "w": 1995,
+   "h": 788,
+   "bytes": 1727987,
+   "sha256": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the stamp with the near knee raised, the slab punched forward at the arms' length, the lean behind it on a long back leg. MEASURED: the tool gave 1995x788 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_shoverecovery",
+   "piece": "shove-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_shoverecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2002402,
+   "sha256": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the slab hung low at the knee, drawn back up, set as in the kept look. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamtell",
+   "piece": "slam-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_slamtell",
+   "w": 1774,
+   "h": 887,
+   "bytes": 2071886,
+   "sha256": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four, the glaive hooked behind the back with its blade over the far shoulder; the slab lifted with both arms, held flat over the head, held there risen on the toes. FAULT: the boots of figure 4 hang clear of the ground line, as in a small jump. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamstrike",
+   "piece": "slam-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_slamstrike",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1671211,
+   "sha256": "483a396c81950dcdffd5ad5c74c8258d7be257d76440ae714091ff2803645956",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in both, drawn larger than on the other sheets (the build scales a sheet by its first figure); the slab slammed upright on the ground line before the boots with the body bent double over it, the glaive on the back. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_slamrecovery",
+   "piece": "slam-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_slamrecovery",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1705124,
+   "sha256": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; kneeling behind the slab, one knee up and leaning on it, hauling it up with the back toward the left. MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:45 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 1920,
+   "h": 819,
+   "bytes": 1693756,
+   "sha256": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
+   "kept": true,
+   "why": "KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all four; the glaive dropped on the ground line, sunk on its knees behind the slab, slumped against the slab with the vines fallen in loops at its feet and the armour bare of flowers. The card's fourth pose (bark chips and petals, fading) is the effects', not painted. MEASURED: the tool gave 1920x819 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_opening",
+   "piece": "opening",
+   "take": 2,
+   "at": "Dec 6, 2026, 5:47 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1852345,
+   "sha256": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163",
+   "kept": true,
+   "why": "KEPT, with its fault named. STATED, my eye, the sheet seen whole at about half of its size: the same knight in all three; kneeling behind the upright slab with the far hand on its top edge, the glaive level across the thighs, the helm bowed, and the seam of pale wood plain at the back of the neck in BOTH keys, the second key sagged lower. FAULT: the tip of the glaive's blade of figure 3 touches the right edge of the picture (my own count on the file: 4 pixels of the last column). Kept over take 3, whose edges are clear but whose first key shows no seam: two keys of one breath with the seam in one alone would blink at play. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 5 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t3_opening",
+   "piece": "opening",
+   "take": 3,
+   "at": "Dec 6, 2026, 5:48 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-blackthorn-knight-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t3_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1400073,
+   "sha256": "d2a124499b8462b20e971c6673efcc94e8f630ca103d5b64f90816171885e509",
+   "kept": false,
+   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same kneeling pose, all three figures clear of every edge. FAULT: figure 2, the key of the breath in, shows no seam of pale wood on its back; figure 3 shows it; the seam would come and go between the two keys of one held pose. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "rest-1",
+  "rest-2",
+  "rest-3",
+  "shove-recovery-1",
+  "shove-recovery-2",
+  "shove-recovery-3",
+  "shove-strike-1",
+  "shove-strike-2",
+  "shove-strike-3",
+  "shove-tell-1",
+  "shove-tell-2",
+  "shove-tell-3",
+  "slam-recovery-1",
+  "slam-recovery-2",
+  "slam-recovery-3",
+  "slam-strike-1",
+  "slam-tell-1",
+  "slam-tell-2",
+  "slam-tell-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

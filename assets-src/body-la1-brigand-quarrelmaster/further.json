@@ -1,0 +1,223 @@
+{
+  "note": "MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json's own words. The game's packer reads part.json alone, so these are in no pack (the lead's ruling of Dec 5, 2026, 8:48 PM MT: nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.",
+  "part": "body-la1-brigand-quarrelmaster",
+  "frames": [
+    {
+      "name": "dreaddeath-1",
+      "file": "keys/dreaddeath-1.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "dreaddeath-2",
+      "file": "keys/dreaddeath-2.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "dreaddeath-3",
+      "file": "keys/dreaddeath-3.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "dreadopen-1",
+      "file": "keys/dreadopen-1.png",
+      "from": "original/t1_dread_open.png"
+    },
+    {
+      "name": "dreadopen-2",
+      "file": "keys/dreadopen-2.png",
+      "from": "original/t1_dread_open.png"
+    },
+    {
+      "name": "dreadbow-1",
+      "file": "layers/dreadbow.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbow-2",
+      "file": "layers/dreadbow-2.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbow-3",
+      "file": "layers/dreadbow-3.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbow-4",
+      "file": "layers/dreadbow-4.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-1",
+      "file": "layers/dreadbow-down-1.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-2",
+      "file": "layers/dreadbow-down-2.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-3",
+      "file": "layers/dreadbow-down-3.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "dreadbowdown-4",
+      "file": "layers/dreadbow-down-4.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreaddeath-1",
+      "file": "edge/dreaddeath-1.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "edge-dreaddeath-2",
+      "file": "edge/dreaddeath-2.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "edge-dreaddeath-3",
+      "file": "edge/dreaddeath-3.png",
+      "from": "original/t1_dread_death.png"
+    },
+    {
+      "name": "edge-dreadopen-1",
+      "file": "edge/dreadopen-1.png",
+      "from": "original/t1_dread_open.png"
+    },
+    {
+      "name": "edge-dreadopen-2",
+      "file": "edge/dreadopen-2.png",
+      "from": "original/t1_dread_open.png"
+    },
+    {
+      "name": "edge-dreadbow-1",
+      "file": "edge/dreadbow-1.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbow-2",
+      "file": "edge/dreadbow-2.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbow-3",
+      "file": "edge/dreadbow-3.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbow-4",
+      "file": "edge/dreadbow-4.png",
+      "from": "original/t3_dread_arms.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-1",
+      "file": "edge/dreadbowdown-1.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-2",
+      "file": "edge/dreadbowdown-2.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-3",
+      "file": "edge/dreadbowdown-3.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    },
+    {
+      "name": "edge-dreadbowdown-4",
+      "file": "edge/dreadbowdown-4.png",
+      "from": "original/t1_dread_aim_down.png",
+      "anchor": [
+        630.8,
+        485.5
+      ]
+    }
+  ],
+  "sets": {
+    "dreaddeath": [
+      "dreaddeath-1",
+      "dreaddeath-2",
+      "dreaddeath-3"
+    ],
+    "dreadopen": [
+      "dreadopen-1",
+      "dreadopen-2"
+    ],
+    "dreadbow": [
+      "dreadbow-1",
+      "dreadbow-2",
+      "dreadbow-3",
+      "dreadbow-4"
+    ],
+    "dreadbowdown": [
+      "dreadbowdown-1",
+      "dreadbowdown-2",
+      "dreadbowdown-3",
+      "dreadbowdown-4"
+    ]
+  }
+}

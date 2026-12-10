@@ -174,17 +174,24 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     const got = new RegExp(`^${esc(before)}(.+?)${esc(after)}$`).exec(p.words);
     assert.ok(got, name);
     const number = got[1];
+    // A line of pipeline/OVERRIDES.tsv may lay a new value over a number of the plan's words: the words then hold the
+    // plan's value of the line's record, as the plan writes it, and the data holds the line's new value.
+    const laid = p.overridden;
+    if (laid) { assert.equal(s.overridden, true, name); assert.equal(s.raw, laid.new_value, name); assert.equal(s.kind, 'number', name); assert.equal(s.value, Number(laid.new_value), name); }
+    const planRaw = laid ? laid.plan_value : s.raw;
+    const planValue = !laid ? s.value : inAWord ? { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[planRaw.toLowerCase()] : Number(planRaw.split(' ')[0].replace(/,/g, ''));
     if (pattern.includes('<any>')) others++;
     if (pattern.includes('<anycolour>')) otherColours++;
     if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
     else if (coded) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.wordInCodeMarks, true, name); assert.equal(p.words, '`' + name + ' = ' + number + '`', name); assert.ok(/^[a-z_]+$/.test(number), name); codeWords++; }
     else if (named) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.namedValue, number.toLowerCase(), name); assert.ok(Object.hasOwn(settings, p.namedValue), name); namedValues++; }
-    else if (inAWord) { assert.equal(s.value, { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[number.toLowerCase()], name); assert.equal(s.raw, number, name); inWords++; }
-    else assert.equal(s.value, Number(number.replace(/,/g, '')), name);
+    else if (inAWord) { assert.equal(planValue, { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[number.toLowerCase()], name); assert.equal(planRaw, number, name); inWords++; }
+    else assert.equal(planValue, Number(number.replace(/,/g, '')), name);
     if (!colour && !named && !coded) assert.equal(s.kind, 'number');
     assert.equal(s.parsed, true);
-    assert.ok(s.raw.startsWith(number), name);
-    if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`), name);
+    assert.ok(planRaw.startsWith(number), name);
+    // the unit stands after a space; the sign of a share in hundredths stands on the number ("8% height")
+    if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`) || (s.unitInValue === '%' && after.startsWith('%')), name);
     if (why.startsWith('PICK: ')) {
       assert.equal(p.nameIsAPick, why, name);
       // the plan itself names no such setting: no line of the plan holds the name in code marks
@@ -202,7 +209,16 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   const plan = byPath();
   const without = Object.fromEntries(Object.entries(settings).filter(([n]) => !fromProse.includes(n)));
   const read = (text, st = without, pl = plan) => readProseSettings(pl, planDir, st, { path: where, text });
-  assert.deepEqual(JSON.parse(JSON.stringify(read(whereTxt).values)), Object.fromEntries(fromProse.map((n) => [n, settings[n]])));
+  // The reader alone gives the plan's own values. Where a line of pipeline/OVERRIDES.tsv lays a new value over one,
+  // the reader's is the plan's value of that line's record and the data's is the line's new one.
+  const readAlone = JSON.parse(JSON.stringify(read(whereTxt).values));
+  assert.deepEqual(Object.keys(readAlone).sort(), [...fromProse].sort());
+  for (const n of fromProse) {
+    if (!settingsProv[n].overridden) { assert.deepEqual(readAlone[n], settings[n], n); continue; }
+    assert.equal(readAlone[n].raw, settingsProv[n].overridden.plan_value, n);
+    assert.equal(readAlone[n].overridden, undefined, n);
+    assert.notEqual(readAlone[n].raw, settings[n].raw, n);
+  }
   const [name, file, pattern, why] = rows[0];
   assert.throws(() => read(whereTxt, settings), (e) => e instanceof ProseSettingError && /is a setting already/.test(e.message));
   assert.throws(() => read(`${whereTxt}x_${name}\t${file}\t${pattern.replace('<n>', String(settings[name].value))}\t${why}\n`), (e) => e instanceof ProseSettingError);
@@ -232,6 +248,11 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', passed))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));
   assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', ''))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
   assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));  // a named value: figures where the row asks for a word of the plan, and a word with a capital that is no setting of the plan
+  // a share the plan writes in hundredths keeps its sign; a name that says percent itself keeps the bare number
+  const shares = rows.filter((r) => r[0].endsWith('_share') && r[2].includes('<n>%')), pcts = rows.filter((r) => r[0].endsWith('_pct') && r[2].includes('<n>%'));
+  assert.ok(shares.length > 0 && pcts.length > 0, 'a share in hundredths and a percent by name');
+  for (const r of shares) { assert.equal(settings[r[0]].unitInValue, '%', r[0]); assert.equal(settings[r[0]].raw, `${settings[r[0]].value}%`, r[0]); }
+  for (const r of pcts) { assert.equal(settings[r[0]].unitInValue, undefined, r[0]); assert.equal(settings[r[0]].raw, String(settings[r[0]].value), r[0]); }
   const named = rows.find((r) => r[2].includes('<k>'));
   assert.ok(named, 'a row with <k>');
   assert.equal(read(whereTxt).provenance[named[0]].namedValue, String(settings[named[0]].value).toLowerCase());

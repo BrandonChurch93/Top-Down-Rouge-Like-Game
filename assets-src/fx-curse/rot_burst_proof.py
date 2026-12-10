@@ -51,14 +51,14 @@ OUT, TREE = os.path.abspath(sys.argv[1]), sys.argv[2]
 REF = sys.argv[3] if len(sys.argv) > 3 else '/tmp/ref'
 EDGE = 1            # px: a picture laid at a place between pixels bleeds this far past its box
 MOMENTS = (1, 4, 8, 15)  # ticks after the death: the stills of a case (the burst lives 18 ticks, the ground look 6)
-SET_MOMENTS = (1, 8, 15)  # the stills of a settings case; the first alone is laid on the sheet
+SET_MOMENTS = MOMENTS  # the stills of a settings case; the first alone is laid on the sheet
 CUT = 180           # a cut's side at 100 percent
 WIDE, UP = 'replays/la1-1-none-seed-0.json', 'judged/la1-1-none-seed-20261202-phone-upright.json'
 CASES = (
-    ('wide-pale', 'WIDE 1920x1080, THE PALEST FLOOR', 'wide', WIDE, 23075),
-    ('wide-dark', 'WIDE 1920x1080, THE DARKEST FLOOR', 'wide', WIDE, 7262),
-    ('up-pale', 'UPRIGHT PHONE 1179x2556, THE PALEST FLOOR', 'phoneUpright', UP, 2140),
-    ('up-dark', 'UPRIGHT PHONE 1179x2556, THE DARKEST FLOOR OF A DEATH THAT STANDS ALONE', 'phoneUpright', UP, 14370),
+    ('wide-pale', 'WIDE 1920x1080, THE PALEST FLOOR OF A DEATH WITH NO OTHER DEATH NEAR IT', 'wide', WIDE, 17394),
+    ('wide-dark', 'WIDE 1920x1080, THE DARKEST FLOOR OF A DEATH WITH NO OTHER DEATH NEAR IT', 'wide', WIDE, 20780),
+    ('up-pale', 'UPRIGHT PHONE 1179x2556, THE PALEST FLOOR OF A DEATH WITH NO OTHER DEATH NEAR IT', 'phoneUpright', UP, 9795),
+    ('up-dark', 'UPRIGHT PHONE 1179x2556, THE DARKEST FLOOR OF A DEATH WITH NO OTHER DEATH NEAR IT', 'phoneUpright', UP, 14370),
 )
 SETTINGS = (('reduced', 'FLASHING REDUCED'), ('foff', 'FLASHING OFF'), ('b50', 'BRIGHTNESS 50'))
 LEGEND = 30
@@ -121,8 +121,8 @@ def cell(im, text, k=1):
 def main():
     rows = [row('DUSK KNIGHT: THE ROT\'S BURST AT A DEATH AS BUILT, BESIDE THE APPROVED FX5-6. The bright strike is the dying body\'s own look, inside its picture; the curls and the stain stay in the capped ground layer. A dev-page proof on the real rules.', size=40),
             row(f'THE TREE: {TREE}. THE RIDES as recorded: wide {WIDE} (80 px a L); upright phone {UP} (96.4 px a L). NO RIDE CARRIES THE BLIGHT LINE\'S THIRD STAGE: THE ROT IS STOOD IN BY THE DEV PAGE at every death of the ride '
-                f'(the circle the rules would lay about the fallen body, shown to the scene in a copy of the list; and the word on the death\'s burst that the scene will lay itself in its next rev). The painters, the layers, the bodies and the floor are the built game\'s. '
-                f'EACH CASE: four moments of one death, {MOMENTS[0]}, {MOMENTS[1]}, {MOMENTS[2]} and {MOMENTS[3]} ticks after it (the scene shows the burst for 18 ticks and the spread\'s circle, a shape of one tick, for 6), at 100 percent (the game\'s size) and the same cut at 200 percent (enlarged for the reader: not the game\'s size). '
+                f'(the circle the rules would lay about the fallen body, shown to the scene in a copy of the list). THE WORD ON THE DEATH\'S BURST IS THE SCENE\'S OWN on this tree, read by it from that circle (MEASURED: a still with the page laying no word equals the still on this sheet pixel for pixel; the still without the word is the page taking it off). The painters, the layers, the bodies and the floor are the built game\'s. '
+                f'EACH CASE: four moments of one death, {MOMENTS[0]}, {MOMENTS[1]}, {MOMENTS[2]} and {MOMENTS[3]} ticks after it (the scene shows the burst for 18 ticks and the spread\'s circle, a shape of one tick, for 6 after its own: R91, ruled, will list it as long as the burst), at 100 percent (the game\'s size) and the same cut at 200 percent (enlarged for the reader: not the game\'s size). '
                 f'MEASURED by this script on the stills: the burst is the pixels in which the still differs from the same still without the word (the curls and the stain alone). No picture is new: both pieces are the Blight Curse\'s strike (assets-src/fx-curse/, generated, gpt_image_2_6_flare) and the Censer\'s curls.', size=24)]
     refs = [Image.open(os.path.join(REF, f'FX5-6_m{i}.png')).convert('RGB') for i in (1, 2, 3)]
     rows.append(row('THE MEASURE OF THE LOOK: the approved FX5-6, the Blight death, moments 1, 2 and 3 (references/approved/, kit/06-ASSETS.md l.130 to l.132), scaled to fit: the bright moment on the body and at its feet in moments 1 and 2; what moment 3 leaves is a faint dark stain.',

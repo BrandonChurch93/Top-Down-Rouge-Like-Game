@@ -1,0 +1,2811 @@
+{
+ "main": "c2535c66",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "coin": {
+    "radiusPx": 19.2,
+    "acrossL": 0.0816,
+    "saidAcrossPx": 6.53,
+    "edgePx": 0.82,
+    "thrownBackPx": {
+     "7": -36.49,
+     "8": -44.79
+    },
+    "life": [
+     {
+      "id": 7,
+      "share": 0,
+      "saidMiddlePx": [
+       182.4,
+       304.92
+      ],
+      "saidPx": [
+       6.53,
+       6.17
+      ],
+      "drawnPx": [
+       8.0,
+       8.0
+      ],
+      "offPx": [
+       -0.4,
+       0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 46.08,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.1,
+      "saidMiddlePx": [
+       337.92,
+       311.75
+      ],
+      "saidPx": [
+       6.53,
+       2.93
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       0.08,
+       -0.25
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 40.2,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.2,
+      "saidMiddlePx": [
+       493.43,
+       330.34
+      ],
+      "saidPx": [
+       6.53,
+       5.38
+      ],
+      "drawnPx": [
+       8.0,
+       7.0
+      ],
+      "offPx": [
+       -0.43,
+       0.16
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 22.57,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.28,
+      "saidMiddlePx": [
+       650.48,
+       353.67
+      ],
+      "saidPx": [
+       6.53,
+       5.57
+      ],
+      "drawnPx": [
+       9.0,
+       7.0
+      ],
+      "offPx": [
+       0.02,
+       -0.17
+      ],
+      "breadthOffPx": 0.82,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.37,
+      "saidMiddlePx": [
+       810.99,
+       344.39
+      ],
+      "saidPx": [
+       6.53,
+       1.96
+      ],
+      "drawnPx": [
+       8.0,
+       3.0
+      ],
+      "offPx": [
+       0.01,
+       0.11
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 10.14,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.46,
+      "saidMiddlePx": [
+       971.51,
+       353.59
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       9.0,
+       5.0
+      ],
+      "offPx": [
+       -0.01,
+       -0.09
+      ],
+      "breadthOffPx": 0.82,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.6,
+      "saidMiddlePx": [
+       1134.71,
+       353.59
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       0.29,
+       -0.09
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.72,
+      "saidMiddlePx": [
+       1297.91,
+       353.59
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       0.09,
+       -0.09
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.86,
+      "saidMiddlePx": [
+       1461.11,
+       353.59
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       -0.11,
+       -0.09
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 0.5,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.95,
+      "saidMiddlePx": [
+       1624.31,
+       353.59
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       -0.31,
+       -0.09
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 0.18,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0,
+      "saidMiddlePx": [
+       182.4,
+       682.92
+      ],
+      "saidPx": [
+       6.53,
+       5.13
+      ],
+      "drawnPx": [
+       8.0,
+       6.0
+      ],
+      "offPx": [
+       -0.4,
+       0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 46.08,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.1,
+      "saidMiddlePx": [
+       335.55,
+       689.1
+      ],
+      "saidPx": [
+       6.53,
+       5.32
+      ],
+      "drawnPx": [
+       8.0,
+       7.0
+      ],
+      "offPx": [
+       0.45,
+       0.4
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 40.2,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.2,
+      "saidMiddlePx": [
+       488.69,
+       707.03
+      ],
+      "saidPx": [
+       6.53,
+       2.13
+      ],
+      "drawnPx": [
+       8.0,
+       4.0
+      ],
+      "offPx": [
+       0.31,
+       -0.03
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 22.57,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.28,
+      "saidMiddlePx": [
+       643.85,
+       729.84
+      ],
+      "saidPx": [
+       6.53,
+       6.38
+      ],
+      "drawnPx": [
+       8.0,
+       8.0
+      ],
+      "offPx": [
+       0.15,
+       0.16
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.37,
+      "saidMiddlePx": [
+       803.53,
+       719.97
+      ],
+      "saidPx": [
+       6.53,
+       3.81
+      ],
+      "drawnPx": [
+       8.0,
+       6.0
+      ],
+      "offPx": [
+       0.47,
+       0.03
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 10.14,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.46,
+      "saidMiddlePx": [
+       963.21,
+       728.58
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       -0.21,
+       -0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.6,
+      "saidMiddlePx": [
+       1126.41,
+       728.58
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       -0.41,
+       -0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.72,
+      "saidMiddlePx": [
+       1289.61,
+       728.58
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       0.39,
+       -0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.86,
+      "saidMiddlePx": [
+       1452.81,
+       728.58
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       0.19,
+       -0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 0.5,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.95,
+      "saidMiddlePx": [
+       1616.01,
+       728.58
+      ],
+      "saidPx": [
+       6.53,
+       3.59
+      ],
+      "drawnPx": [
+       8.0,
+       5.0
+      ],
+      "offPx": [
+       -0.01,
+       -0.08
+      ],
+      "breadthOffPx": -0.18,
+      "heightPx": 0,
+      "alpha": 0.18,
+      "lying": true
+     }
+    ]
+   },
+   "trails": {
+    "1": [
+     {
+      "wayDeg": 0.0,
+      "headPx": [
+       1680,
+       243
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -289.0,
+       -230.0,
+       -150.0,
+       -86.0
+      ],
+      "measured": [
+       {
+        "id": 101,
+        "share": 0.667,
+        "saidMiddlePx": [
+         1391.32,
+         245.81
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.32,
+         -0.31
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 102,
+        "share": 0.492,
+        "saidMiddlePx": [
+         1450.36,
+         236.72
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.36,
+         -0.22
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 103,
+        "share": 0.333,
+        "saidMiddlePx": [
+         1529.94,
+         230.71
+        ],
+        "saidPx": [
+         6.53,
+         5.55
+        ],
+        "drawnPx": [
+         8.0,
+         7.0
+        ],
+        "offPx": [
+         0.06,
+         -0.21
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 104,
+        "share": 0.159,
+        "saidMiddlePx": [
+         1593.64,
+         212.16
+        ],
+        "saidPx": [
+         6.53,
+         6.46
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         0.36,
+         -0.16
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 180.0,
+      "headPx": [
+       240,
+       486
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -286.0,
+       -215.0,
+       -154.0,
+       -81.0
+      ],
+      "measured": [
+       {
+        "id": 201,
+        "share": 0.667,
+        "saidMiddlePx": [
+         525.57,
+         483.36
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         0.43,
+         0.14
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 202,
+        "share": 0.492,
+        "saidMiddlePx": [
+         454.94,
+         483.86
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         0.06,
+         -0.36
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 203,
+        "share": 0.333,
+        "saidMiddlePx": [
+         393.91,
+         481.65
+        ],
+        "saidPx": [
+         6.53,
+         5.9
+        ],
+        "drawnPx": [
+         8.0,
+         7.0
+        ],
+        "offPx": [
+         0.09,
+         -0.15
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 204,
+        "share": 0.159,
+        "saidMiddlePx": [
+         320.54,
+         457.97
+        ],
+        "saidPx": [
+         6.53,
+         5.73
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         0.46,
+         0.03
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 135.0,
+      "headPx": [
+       768,
+       945
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -298.2,
+       -223.2,
+       -152.1,
+       -82.2
+      ],
+      "measured": [
+       {
+        "id": 301,
+        "share": 0.667,
+        "saidMiddlePx": [
+         981.35,
+         734.16
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.35,
+         0.34
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 302,
+        "share": 0.492,
+        "saidMiddlePx": [
+         932.11,
+         791.39
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.11,
+         0.11
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 303,
+        "share": 0.333,
+        "saidMiddlePx": [
+         872.37,
+         825.51
+        ],
+        "saidPx": [
+         6.53,
+         6.39
+        ],
+        "drawnPx": [
+         8.0,
+         7.0
+        ],
+        "offPx": [
+         -0.37,
+         -0.01
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 304,
+        "share": 0.159,
+        "saidMiddlePx": [
+         824.76,
+         854.7
+        ],
+        "saidPx": [
+         6.53,
+         2.95
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         0.24,
+         -0.2
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": -90.0,
+      "headPx": [
+       1344,
+       594
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -275.3,
+       -220.3,
+       -168.0,
+       -77.8
+      ],
+      "measured": [
+       {
+        "id": 401,
+        "share": 0.667,
+        "saidMiddlePx": [
+         1345.81,
+         867.5
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         0.19,
+         0.0
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 402,
+        "share": 0.492,
+        "saidMiddlePx": [
+         1343.01,
+         812.41
+        ],
+        "saidPx": [
+         6.53,
+         3.59
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.01,
+         0.09
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 403,
+        "share": 0.333,
+        "saidMiddlePx": [
+         1340.5,
+         753.64
+        ],
+        "saidPx": [
+         6.53,
+         5.17
+        ],
+        "drawnPx": [
+         9.0,
+         7.0
+        ],
+        "offPx": [
+         0.0,
+         -0.14
+        ],
+        "breadthOffPx": 0.82,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 404,
+        "share": 0.159,
+        "saidMiddlePx": [
+         1342.34,
+         640.54
+        ],
+        "saidPx": [
+         6.53,
+         4.28
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.34,
+         -0.04
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     }
+    ],
+    "0.5": [
+     {
+      "wayDeg": 0.0,
+      "headPx": [
+       1680,
+       243
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -161.0,
+       -86.0,
+       -10.0
+      ],
+      "measured": [
+       {
+        "id": 101,
+        "share": 0.333,
+        "saidMiddlePx": [
+         1519.12,
+         237.89
+        ],
+        "saidPx": [
+         6.53,
+         6.45
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         -0.12,
+         0.11
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 102,
+        "share": 0.159,
+        "saidMiddlePx": [
+         1594.42,
+         210.18
+        ],
+        "saidPx": [
+         6.53,
+         6.12
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         -0.42,
+         -0.18
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 103,
+        "share": 0,
+        "saidMiddlePx": [
+         1670.4,
+         196.92
+        ],
+        "saidPx": [
+         6.53,
+         6.52
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         -0.4,
+         0.08
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 46.08,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 180.0,
+      "headPx": [
+       240,
+       486
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -158.0,
+       -79.0,
+       -10.0
+      ],
+      "measured": [
+       {
+        "id": 201,
+        "share": 0.333,
+        "saidMiddlePx": [
+         398.21,
+         476.94
+        ],
+        "saidPx": [
+         6.53,
+         6.51
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         -0.21,
+         0.06
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 202,
+        "share": 0.159,
+        "saidMiddlePx": [
+         318.91,
+         454.61
+        ],
+        "saidPx": [
+         6.53,
+         5.06
+        ],
+        "drawnPx": [
+         8.0,
+         7.0
+        ],
+        "offPx": [
+         0.09,
+         -0.11
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 203,
+        "share": 0,
+        "saidMiddlePx": [
+         249.6,
+         439.92
+        ],
+        "saidPx": [
+         6.53,
+         6.15
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         0.4,
+         0.08
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 46.08,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 135.0,
+      "headPx": [
+       768,
+       945
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -169.0,
+       -83.2,
+       -9.8
+      ],
+      "measured": [
+       {
+        "id": 301,
+        "share": 0.333,
+        "saidMiddlePx": [
+         889.39,
+         818.27
+        ],
+        "saidPx": [
+         6.53,
+         3.77
+        ],
+        "drawnPx": [
+         8.0,
+         5.0
+        ],
+        "offPx": [
+         -0.39,
+         0.23
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 302,
+        "share": 0.159,
+        "saidMiddlePx": [
+         828.63,
+         857.34
+        ],
+        "saidPx": [
+         6.53,
+         4.66
+        ],
+        "drawnPx": [
+         8.0,
+         6.0
+        ],
+        "offPx": [
+         0.37,
+         -0.34
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 303,
+        "share": 0,
+        "saidMiddlePx": [
+         774.79,
+         892.13
+        ],
+        "saidPx": [
+         6.53,
+         4.14
+        ],
+        "drawnPx": [
+         8.0,
+         6.0
+        ],
+        "offPx": [
+         0.21,
+         -0.13
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 46.08,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": -90.0,
+      "headPx": [
+       1344,
+       594
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -149.5,
+       -81.3,
+       -9.6
+      ],
+      "measured": [
+       {
+        "id": 401,
+        "share": 0.333,
+        "saidMiddlePx": [
+         1345.31,
+         734.93
+        ],
+        "saidPx": [
+         6.53,
+         6.34
+        ],
+        "drawnPx": [
+         8.0,
+         8.0
+        ],
+        "offPx": [
+         -0.31,
+         0.07
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 8.45,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 402,
+        "share": 0.159,
+        "saidMiddlePx": [
+         1343.66,
+         644.03
+        ],
+        "saidPx": [
+         6.53,
+         3.72
+        ],
+        "drawnPx": [
+         8.0,
+         6.0
+        ],
+        "offPx": [
+         0.34,
+         -0.03
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 31.27,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 403,
+        "share": 0,
+        "saidMiddlePx": [
+         1344,
+         557.52
+        ],
+        "saidPx": [
+         6.53,
+         1.96
+        ],
+        "drawnPx": [
+         8.0,
+         3.0
+        ],
+        "offPx": [
+         0.0,
+         -0.02
+        ],
+        "breadthOffPx": -0.18,
+        "heightPx": 46.08,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     }
+    ]
+   },
+   "besideTheRulesCoin": [
+    {
+     "groundPx": [
+      528,
+      567
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      30.0,
+      19.0
+     ],
+     "strayCoinPx": [
+      8.0,
+      5.0
+     ],
+     "strayOfItsBreadth": 0.27,
+     "strayOffPx": [
+      0.3,
+      -0.35
+     ]
+    },
+    {
+     "groundPx": [
+      768,
+      567
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      30.0,
+      19.0
+     ],
+     "strayCoinPx": [
+      8.0,
+      5.0
+     ],
+     "strayOfItsBreadth": 0.27,
+     "strayOffPx": [
+      -0.09,
+      0.34
+     ]
+    },
+    {
+     "groundPx": [
+      1248,
+      567
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      30.0,
+      19.0
+     ],
+     "strayCoinPx": [
+      8.0,
+      5.0
+     ],
+     "strayOfItsBreadth": 0.27,
+     "strayOffPx": [
+      -0.43,
+      -0.16
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "coin": {
+    "radiusPx": 23.15,
+    "acrossL": 0.0816,
+    "saidAcrossPx": 7.87,
+    "edgePx": 0.99,
+    "thrownBackPx": {
+     "7": -44.0,
+     "8": -54.0
+    },
+    "life": [
+     {
+      "id": 7,
+      "share": 0,
+      "saidMiddlePx": [
+       371.6,
+       200.05
+      ],
+      "saidPx": [
+       7.87,
+       7.44
+      ],
+      "drawnPx": [
+       9.0,
+       10.0
+      ],
+      "offPx": [
+       -0.1,
+       -0.05
+      ],
+      "breadthOffPx": -0.86,
+      "heightPx": 55.55,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.1,
+      "saidMiddlePx": [
+       362.34,
+       425.54
+      ],
+      "saidPx": [
+       7.87,
+       3.54
+      ],
+      "drawnPx": [
+       10.0,
+       5.0
+      ],
+      "offPx": [
+       -0.34,
+       -0.04
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 48.46,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.2,
+      "saidMiddlePx": [
+       353.07,
+       665.21
+      ],
+      "saidPx": [
+       7.87,
+       6.49
+      ],
+      "drawnPx": [
+       10.0,
+       8.0
+      ],
+      "offPx": [
+       -0.07,
+       -0.21
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 27.21,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.28,
+      "saidMiddlePx": [
+       345.66,
+       910.6
+      ],
+      "saidPx": [
+       7.87,
+       6.72
+      ],
+      "drawnPx": [
+       10.0,
+       9.0
+      ],
+      "offPx": [
+       0.34,
+       -0.1
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.37,
+      "saidMiddlePx": [
+       342.42,
+       1116.67
+      ],
+      "saidPx": [
+       7.87,
+       2.36
+      ],
+      "drawnPx": [
+       9.0,
+       4.0
+      ],
+      "offPx": [
+       0.08,
+       0.33
+      ],
+      "breadthOffPx": -0.86,
+      "heightPx": 12.22,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 7,
+      "share": 0.46,
+      "saidMiddlePx": [
+       339.18,
+       1345.02
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       -0.18,
+       -0.02
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.6,
+      "saidMiddlePx": [
+       339.18,
+       1562.28
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       -0.18,
+       -0.28
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.72,
+      "saidMiddlePx": [
+       339.18,
+       1779.54
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       7.0
+      ],
+      "offPx": [
+       -0.18,
+       -0.04
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.86,
+      "saidMiddlePx": [
+       339.18,
+       1996.8
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       -0.18,
+       0.2
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 0.5,
+      "lying": true
+     },
+     {
+      "id": 7,
+      "share": 0.95,
+      "saidMiddlePx": [
+       339.18,
+       2214.06
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       -0.18,
+       -0.06
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 0.18,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0,
+      "saidMiddlePx": [
+       902.15,
+       200.05
+      ],
+      "saidPx": [
+       7.87,
+       6.18
+      ],
+      "drawnPx": [
+       10.0,
+       8.0
+      ],
+      "offPx": [
+       -0.15,
+       -0.05
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 55.55,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.1,
+      "saidMiddlePx": [
+       890.03,
+       424.76
+      ],
+      "saidPx": [
+       7.87,
+       6.41
+      ],
+      "drawnPx": [
+       10.0,
+       8.0
+      ],
+      "offPx": [
+       -0.03,
+       0.24
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 48.46,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.2,
+      "saidMiddlePx": [
+       877.91,
+       663.63
+      ],
+      "saidPx": [
+       7.87,
+       2.57
+      ],
+      "drawnPx": [
+       10.0,
+       5.0
+      ],
+      "offPx": [
+       0.09,
+       -0.13
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 27.21,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.28,
+      "saidMiddlePx": [
+       868.22,
+       908.39
+      ],
+      "saidPx": [
+       7.87,
+       7.7
+      ],
+      "drawnPx": [
+       10.0,
+       9.0
+      ],
+      "offPx": [
+       -0.22,
+       0.11
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.37,
+      "saidMiddlePx": [
+       863.97,
+       1113.76
+      ],
+      "saidPx": [
+       7.87,
+       4.6
+      ],
+      "drawnPx": [
+       10.0,
+       7.0
+      ],
+      "offPx": [
+       0.03,
+       -0.26
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 12.22,
+      "alpha": 1,
+      "lying": false
+     },
+     {
+      "id": 8,
+      "share": 0.46,
+      "saidMiddlePx": [
+       859.73,
+       1341.4
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       7.0
+      ],
+      "offPx": [
+       0.27,
+       0.1
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.6,
+      "saidMiddlePx": [
+       859.73,
+       1558.66
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       0.27,
+       0.34
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.72,
+      "saidMiddlePx": [
+       859.73,
+       1775.92
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       0.27,
+       0.08
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 1,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.86,
+      "saidMiddlePx": [
+       859.73,
+       1993.18
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       6.0
+      ],
+      "offPx": [
+       0.27,
+       -0.18
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 0.5,
+      "lying": true
+     },
+     {
+      "id": 8,
+      "share": 0.95,
+      "saidMiddlePx": [
+       859.73,
+       2210.44
+      ],
+      "saidPx": [
+       7.87,
+       4.33
+      ],
+      "drawnPx": [
+       10.0,
+       7.0
+      ],
+      "offPx": [
+       0.27,
+       0.06
+      ],
+      "breadthOffPx": 0.14,
+      "heightPx": 0,
+      "alpha": 0.18,
+      "lying": true
+     }
+    ]
+   },
+   "trails": {
+    "1": [
+     {
+      "wayDeg": 0.0,
+      "headPx": [
+       1002.15,
+       383.4
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -348.1,
+       -277.1,
+       -181.1,
+       -104.1
+      ],
+      "measured": [
+       {
+        "id": 101,
+        "share": 0.667,
+        "saidMiddlePx": [
+         654.14,
+         386.79
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         6.0
+        ],
+        "offPx": [
+         -0.14,
+         0.21
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 102,
+        "share": 0.492,
+        "saidMiddlePx": [
+         725.32,
+         375.82
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         6.0
+        ],
+        "offPx": [
+         -0.32,
+         0.18
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 103,
+        "share": 0.333,
+        "saidMiddlePx": [
+         821.25,
+         368.58
+        ],
+        "saidPx": [
+         7.87,
+         6.69
+        ],
+        "drawnPx": [
+         10.0,
+         9.0
+        ],
+        "offPx": [
+         -0.25,
+         -0.08
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 104,
+        "share": 0.159,
+        "saidMiddlePx": [
+         898.04,
+         346.22
+        ],
+        "saidPx": [
+         7.87,
+         7.78
+        ],
+        "drawnPx": [
+         10.0,
+         10.0
+        ],
+        "offPx": [
+         -0.04,
+         -0.22
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 180.0,
+      "headPx": [
+       176.85,
+       894.6
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -344.1,
+       -259.1,
+       -185.2,
+       -97.2
+      ],
+      "measured": [
+       {
+        "id": 201,
+        "share": 0.667,
+        "saidMiddlePx": [
+         521.12,
+         891.42
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         7.0
+        ],
+        "offPx": [
+         -0.12,
+         0.08
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 202,
+        "share": 0.492,
+        "saidMiddlePx": [
+         435.97,
+         892.02
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         6.0
+        ],
+        "offPx": [
+         0.03,
+         -0.02
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 203,
+        "share": 0.333,
+        "saidMiddlePx": [
+         362.39,
+         889.36
+        ],
+        "saidPx": [
+         7.87,
+         7.11
+        ],
+        "drawnPx": [
+         10.0,
+         9.0
+        ],
+        "offPx": [
+         -0.39,
+         0.14
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 204,
+        "share": 0.159,
+        "saidMiddlePx": [
+         273.95,
+         860.81
+        ],
+        "saidPx": [
+         7.87,
+         6.9
+        ],
+        "drawnPx": [
+         10.0,
+         9.0
+        ],
+        "offPx": [
+         0.05,
+         -0.31
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 135.0,
+      "headPx": [
+       412.65,
+       2236.5
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -360.4,
+       -269.5,
+       -183.6,
+       -98.7
+      ],
+      "measured": [
+       {
+        "id": 301,
+        "share": 0.667,
+        "saidMiddlePx": [
+         669.85,
+         1982.33
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         6.0
+        ],
+        "offPx": [
+         0.15,
+         -0.33
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 302,
+        "share": 0.492,
+        "saidMiddlePx": [
+         610.49,
+         2051.32
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         9.0,
+         6.0
+        ],
+        "offPx": [
+         0.01,
+         -0.32
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 303,
+        "share": 0.333,
+        "saidMiddlePx": [
+         538.47,
+         2092.45
+        ],
+        "saidPx": [
+         7.87,
+         7.7
+        ],
+        "drawnPx": [
+         9.0,
+         9.0
+        ],
+        "offPx": [
+         0.03,
+         0.05
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 304,
+        "share": 0.159,
+        "saidMiddlePx": [
+         481.08,
+         2127.64
+        ],
+        "saidPx": [
+         7.87,
+         3.55
+        ],
+        "drawnPx": [
+         10.0,
+         5.0
+        ],
+        "offPx": [
+         -0.08,
+         -0.14
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": -90.0,
+      "headPx": [
+       854.78,
+       1533.6
+      ],
+      "coins": 4,
+      "agesTicks": [
+       42,
+       31,
+       21,
+       10
+      ],
+      "alongHisWayPx": [
+       -331.6,
+       -265.6,
+       -202.6,
+       -93.6
+      ],
+      "measured": [
+       {
+        "id": 401,
+        "share": 0.667,
+        "saidMiddlePx": [
+         856.95,
+         1863.31
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         10.0,
+         6.0
+        ],
+        "offPx": [
+         0.05,
+         -0.31
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 402,
+        "share": 0.492,
+        "saidMiddlePx": [
+         853.58,
+         1796.9
+        ],
+        "saidPx": [
+         7.87,
+         4.33
+        ],
+        "drawnPx": [
+         9.0,
+         6.0
+        ],
+        "offPx": [
+         -0.08,
+         0.1
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 0,
+        "alpha": 1,
+        "lying": true
+       },
+       {
+        "id": 403,
+        "share": 0.333,
+        "saidMiddlePx": [
+         850.55,
+         1726.05
+        ],
+        "saidPx": [
+         7.87,
+         6.23
+        ],
+        "drawnPx": [
+         9.0,
+         8.0
+        ],
+        "offPx": [
+         -0.05,
+         -0.05
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 404,
+        "share": 0.159,
+        "saidMiddlePx": [
+         852.77,
+         1589.71
+        ],
+        "saidPx": [
+         7.87,
+         5.16
+        ],
+        "drawnPx": [
+         10.0,
+         7.0
+        ],
+        "offPx": [
+         0.23,
+         -0.21
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     }
+    ],
+    "0.5": [
+     {
+      "wayDeg": 0.0,
+      "headPx": [
+       1002.15,
+       383.4
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -194.1,
+       -103.1,
+       -11.6
+      ],
+      "measured": [
+       {
+        "id": 101,
+        "share": 0.333,
+        "saidMiddlePx": [
+         808.21,
+         377.23
+        ],
+        "saidPx": [
+         7.87,
+         7.77
+        ],
+        "drawnPx": [
+         10.0,
+         10.0
+        ],
+        "offPx": [
+         -0.21,
+         -0.23
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 102,
+        "share": 0.159,
+        "saidMiddlePx": [
+         898.99,
+         343.83
+        ],
+        "saidPx": [
+         7.87,
+         7.38
+        ],
+        "drawnPx": [
+         10.0,
+         9.0
+        ],
+        "offPx": [
+         0.01,
+         -0.33
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 103,
+        "share": 0,
+        "saidMiddlePx": [
+         990.58,
+         327.85
+        ],
+        "saidPx": [
+         7.87,
+         7.87
+        ],
+        "drawnPx": [
+         9.0,
+         10.0
+        ],
+        "offPx": [
+         -0.08,
+         0.15
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 55.55,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 180.0,
+      "headPx": [
+       176.85,
+       894.6
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -190.7,
+       -95.2,
+       -11.7
+      ],
+      "measured": [
+       {
+        "id": 201,
+        "share": 0.333,
+        "saidMiddlePx": [
+         367.58,
+         883.67
+        ],
+        "saidPx": [
+         7.87,
+         7.84
+        ],
+        "drawnPx": [
+         9.0,
+         10.0
+        ],
+        "offPx": [
+         -0.08,
+         0.33
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 202,
+        "share": 0.159,
+        "saidMiddlePx": [
+         271.98,
+         856.76
+        ],
+        "saidPx": [
+         7.87,
+         6.1
+        ],
+        "drawnPx": [
+         10.0,
+         8.0
+        ],
+        "offPx": [
+         0.02,
+         0.24
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 203,
+        "share": 0,
+        "saidMiddlePx": [
+         188.42,
+         839.05
+        ],
+        "saidPx": [
+         7.87,
+         7.41
+        ],
+        "drawnPx": [
+         9.0,
+         10.0
+        ],
+        "offPx": [
+         0.08,
+         -0.05
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 55.55,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": 135.0,
+      "headPx": [
+       412.65,
+       2236.5
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -204.5,
+       -99.8,
+       -11.9
+      ],
+      "measured": [
+       {
+        "id": 301,
+        "share": 0.333,
+        "saidMiddlePx": [
+         558.99,
+         2083.72
+        ],
+        "saidPx": [
+         7.87,
+         4.54
+        ],
+        "drawnPx": [
+         10.0,
+         7.0
+        ],
+        "offPx": [
+         0.01,
+         -0.22
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 302,
+        "share": 0.159,
+        "saidMiddlePx": [
+         485.74,
+         2130.82
+        ],
+        "saidPx": [
+         7.87,
+         5.61
+        ],
+        "drawnPx": [
+         10.0,
+         8.0
+        ],
+        "offPx": [
+         0.26,
+         0.18
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 303,
+        "share": 0,
+        "saidMiddlePx": [
+         420.83,
+         2172.77
+        ],
+        "saidPx": [
+         7.87,
+         4.99
+        ],
+        "drawnPx": [
+         10.0,
+         7.0
+        ],
+        "offPx": [
+         0.17,
+         -0.27
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 55.55,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     },
+     {
+      "wayDeg": -90.0,
+      "headPx": [
+       854.78,
+       1533.6
+      ],
+      "coins": 3,
+      "agesTicks": [
+       21,
+       10,
+       0
+      ],
+      "alongHisWayPx": [
+       -180.1,
+       -98.1,
+       -11.5
+      ],
+      "measured": [
+       {
+        "id": 401,
+        "share": 0.333,
+        "saidMiddlePx": [
+         856.35,
+         1703.49
+        ],
+        "saidPx": [
+         7.87,
+         7.64
+        ],
+        "drawnPx": [
+         10.0,
+         9.0
+        ],
+        "offPx": [
+         -0.35,
+         0.01
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 10.19,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 402,
+        "share": 0.159,
+        "saidMiddlePx": [
+         854.36,
+         1593.91
+        ],
+        "saidPx": [
+         7.87,
+         4.49
+        ],
+        "drawnPx": [
+         9.0,
+         6.0
+        ],
+        "offPx": [
+         0.14,
+         0.09
+        ],
+        "breadthOffPx": -0.86,
+        "heightPx": 37.7,
+        "alpha": 1,
+        "lying": false
+       },
+       {
+        "id": 403,
+        "share": 0,
+        "saidMiddlePx": [
+         854.78,
+         1489.62
+        ],
+        "saidPx": [
+         7.87,
+         2.36
+        ],
+        "drawnPx": [
+         10.0,
+         5.0
+        ],
+        "offPx": [
+         0.22,
+         -0.12
+        ],
+        "breadthOffPx": 0.14,
+        "heightPx": 55.55,
+        "alpha": 1,
+        "lying": false
+       }
+      ]
+     }
+    ]
+   },
+   "besideTheRulesCoin": [
+    {
+     "groundPx": [
+      294.75,
+      1431.36
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      36.0,
+      23.0
+     ],
+     "strayCoinPx": [
+      10.0,
+      6.0
+     ],
+     "strayOfItsBreadth": 0.28,
+     "strayOffPx": [
+      0.21,
+      0.09
+     ]
+    },
+    {
+     "groundPx": [
+      648.45,
+      1431.36
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      35.0,
+      23.0
+     ],
+     "strayCoinPx": [
+      10.0,
+      6.0
+     ],
+     "strayOfItsBreadth": 0.29,
+     "strayOffPx": [
+      0.04,
+      -0.32
+     ]
+    },
+    {
+     "groundPx": [
+      471.6,
+      1533.6
+     ],
+     "rulesCoinDrawn": true,
+     "rulesCoinPx": [
+      35.0,
+      24.0
+     ],
+     "strayCoinPx": [
+      10.0,
+      6.0
+     ],
+     "strayOfItsBreadth": 0.29,
+     "strayOffPx": [
+      0.3,
+      0.2
+     ]
+    }
+   ]
+  }
+ }
+}

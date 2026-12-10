@@ -7,21 +7,24 @@ import { LAND_STAND_INS } from './lands';
 
 export const STAND_IN = true as const;
 
+/** The word a fallback's line says in what ends it (FALLBACKS, below). */
+export const FALLBACK_WORD = 'FALLBACK';
+
 const PAINTED = 'the painted part of src/world/ (the quality team) swaps in at this kind\'s row of src/scenes/level/table.ts';
 
 /** The stand-ins of every level: each a line of this file. The floors of the lands after the first follow them (lands.ts). */
 const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
-  { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `the painted floor of LA1; ${PAINTED}` },
-  { id: 'level.rider', what: 'the knight on his mount: a pale mount seen from the side, 1 L from rump to muzzle: a long barrel, a rising neck with a mane, a head with an ear, a tail, four legs apart with hooves, a rider with a blue cape, a helm and a lance, each mass on a dark rim, over a white ground ring of separated dashes, facing left or right', endsWhen: `the painted knight and mount with their motion; ${PAINTED}` },
+  { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `${FALLBACK_WORD}: ended by the painted floor of LA1 (src/world/floors), which lays the ground of every level of the first land wherever its pack stands; this line is drawn only where that pack does not stand` },
+  { id: 'level.rider', what: 'the knight on his mount: a pale mount seen from the side, 1 L from rump to muzzle: a long barrel, a rising neck with a mane, a head with an ear, a tail, four legs apart with hooves, a rider with a blue cape, a helm and a lance, each mass on a dark rim, over a white ground ring of separated dashes, facing left or right', endsWhen: `${FALLBACK_WORD}: ended by the painted knight and mount of src/world/rider, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.enemy', what: 'each enemy body: one of five silhouettes by its role in the bestiary (upright with tusks, low with wings, round with a shield, wide with a club, a plain disc for roles of later lands), at the radius the rules give it, each mass on a dark rim so that two bodies side by side stay two, with a contact shadow; through a tell the rules write on a regular or an elite the body is drawn back along the locked aim off its shadow, a point in the colour of a warning growing ahead of it over the rider, and at the strike it is let go ahead of its place', endsWhen: `the painted body of each enemy; ${PAINTED}` },
   { id: 'level.enemy.form', what: 'the mark of a form under the body: a gold ring and three points for an elite, two rings and a banner for a named elite, an orange ring of six spikes for a giant, two violet rings of ten spikes for a boss (pale blue while it is open), a thin ring for a helper, a dashed ring for an event body', endsWhen: `the painted elite, giant and boss forms; ${PAINTED}` },
   { id: 'level.enemy.health', what: 'the health mark over an elite, a named elite, a giant and a boss: a dark bar with the share left', endsWhen: 'the painted health mark of the interface kit; the boss bar itself is the screens\' and is no part of this' },
   { id: 'level.enemy.flash', what: 'a body hit a moment ago, drawn white (its own colours a little thinner where the flashes are reduced, as if not hit where they are off); a slowed body\'s blue ring of separated dashes; a stunned body\'s dashed mark; a frozen body\'s pale block over it, in the stun mark\'s place; an untargetable body drawn faint; a gold carrier\'s dot', endsWhen: `the painted bodies (the hit flash and the faint untargetable body are the body's painter's, from WorldItem.flags), and a painter of each status mark: the kind \`status\`, the looks \`slowed\`, \`stunned\`, \`gold\` and \`frozen\`, one item a fact right after its body (kit/REQUESTS.md R62). A look with no painter is laid by this stand-in, over a painted body too; ${PAINTED}` },
   { id: 'level.elite.going', what: 'an elite going off at a boss\'s warning: his body and form mark with no health mark, standing a moment, then going straight to the nearest edge of the view, with two gold points ahead of him the way he goes; the rules have taken him off the field already and nothing can hit him. The same two gold points for an elite that comes on through an edge of the view (a first arrival, a re-entry from far behind, a return after a middle boss), the way he comes: just inside that edge while he is outside it, then ahead of his body until his arrival is done', endsWhen: `the painted elite withdrawal, its gold departure cue (the kind \`ring\`, the look \`going\`) and the gold cue of an arrival (the look \`coming\`); ${PAINTED}` },
-  { id: 'level.hazard', what: 'a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class', endsWhen: `the painted ground marks and strikes; ${PAINTED}` },
-  { id: 'level.warning', what: 'the warning of an event on the ground (a hazard that deals nothing): a pale lane with two edge lines and chevrons the way it runs (the stampede), a pale ring with its gap left open (the ring), a pale landing ring (the ambush, and each entry mark of a boss\'s call on the ring wall); the tell of a thing that will stand solid (a hazard whose effect is solid): the edge of its shape in separate pale pieces, no fill and no closed line; never in a hurt\'s colour', endsWhen: `the painted warning marks of the events; ${PAINTED}` },
-  { id: 'level.arena', what: 'the arena ring of a boss fight: in the warning the band alone at a third of its strength and no wall; locked, the band whole and the wall\'s line, which grows strong as the wall rises; the boss dead, the band alone, fading', endsWhen: `the painted arena ring; ${PAINTED}` },
-  { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `the painted shots; ${PAINTED}` },
+  { id: 'level.hazard', what: 'a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class', endsWhen: `${FALLBACK_WORD}: ended by the ground marks and strikes of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
+  { id: 'level.warning', what: 'the warning of an event on the ground (a hazard that deals nothing): a pale lane with two edge lines and chevrons the way it runs (the stampede), a pale ring with its gap left open (the ring), a pale landing ring (the ambush, and each entry mark of a boss\'s call on the ring wall); the tell of a thing that will stand solid (a hazard whose effect is solid): the edge of its shape in separate pale pieces, no fill and no closed line; never in a hurt\'s colour', endsWhen: `${FALLBACK_WORD}: ended by the warning marks of the events of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
+  { id: 'level.arena', what: 'the arena ring of a boss fight: in the warning the band alone at a third of its strength and no wall; locked, the band whole and the wall\'s line, which grows strong as the wall rises; the boss dead, the band alone, fading', endsWhen: `${FALLBACK_WORD}: ended by the arena ring of src/world/marks in every fight, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
+  { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `${FALLBACK_WORD}: ended by the painted shots of src/world/effects, which names a painter for every shot of every look, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.gem', what: 'experience gems: a diamond by tier (cyan small, violet middle, emerald large) on a dark edge', endsWhen: `the painted gems (PA3); ${PAINTED}` },
   { id: 'level.coin', what: 'loose gold: a coin, a pouch or a purse by the amount it holds', endsWhen: `the painted coin and pouch (PA4); ${PAINTED}` },
   { id: 'level.pickup', what: 'pickups: the Roast Haunch, the Rallying Horn, the Powder Keg and the Stillwater Phial, each a few shapes in a pale ring of separated dashes', endsWhen: `the painted pickups (PA4); ${PAINTED}` },
@@ -31,11 +34,11 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.solid.long', what: 'a Long solid prop (a ruined wall, a fallen log): a stone capsule along its spine to the depth the rules hold, with a dark line along its top. With it, drawn as one: the wall of a walled map (a Walled Courtyard, a Bridge), laid from state.field.bounds along each bound and outside its inner face, as deep as a window can show past the face (the depth of the top strip more on the top side, half the surplus where the window is larger than the map) and one such stretch more, whether or not the field lays the walls as solids (a wall of the field on such a map is not drawn a second time); and a solid of the class wall where the state holds no bounds; and a gate in a wall (a solid of the class gate): that wall with a dark opening on its middle, escape_gate_width_L along the wall and the solid\'s depth across, and pale bars across the opening', endsWhen: `the painted props of the land's prop sheet; ${PAINTED}` },
   { id: 'level.prop', what: 'breakable props: a crate with two boards (standard), a barrel with the haunch\'s mark (food)', endsWhen: `the painted breakables of LA1; ${PAINTED}` },
   { id: 'level.weapon.trace', what: 'a weapon\'s hit as the events give it: a short fading line from the rider\'s place to the hit, coloured by the weapon\'s slot. With it, the place a weapon hits as the rules\' list of shapes holds it (a circle, a lane, a sector, a ring, a box), in the same colour, where the weapons write that list: a shape that lies on the ground (a trail, a smoke) washed faint over its whole area, under the bodies; every other shape by a thin line along its edge alone, with no fill, over the bodies. The two stand for every weapon\'s swing, shot and area', endsWhen: `the painted weapon effects; ${PAINTED}` },
-  { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy; at a hit that took the Smite bonus (the look `smite`, kit/REQUESTS.md R76) the cross and an upright cross over it, pale gold', endsWhen: `the painted hit effects; ${PAINTED}` },
-  { id: 'level.guard.spark', what: 'a shield spark at a hit a guard halved: a small steel-blue upright cross in a ring of separated dashes, in place of the white cross and of the body\'s flash', endsWhen: `the painted shield spark; ${PAINTED}` },
-  { id: 'level.burst', what: 'a ring of separated dashes that opens and fades where an enemy died', endsWhen: `the painted death effects; ${PAINTED}` },
-  { id: 'level.ring', what: 'a thin ring of separated dashes that opens and fades at a pickup taken, a chest dropped, and round the rider when he is healed, revived (on the floor, under every body and under him) or earns a level (none at his hit: the hurt is drawn on the knight\'s own picture)', endsWhen: `the painted pickup, heal and level effects; ${PAINTED}` },
-  { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a big hit (a crit, a Smite hit, an evolved hit, a boss hit) larger and gold, the others smaller and light', endsWhen: 'the painted digits of the interface kit' },
+  { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy; at a hit that took the Smite bonus (the look `smite`, kit/REQUESTS.md R76) the cross and an upright cross over it, pale gold', endsWhen: `${FALLBACK_WORD}: ended by the painted hit effects of src/world/effects, laid at every hit wherever the shared pack stands; this line is drawn only where that pack does not stand` },
+  { id: 'level.guard.spark', what: 'a shield spark at a hit a guard halved: a small steel-blue upright cross in a ring of separated dashes, in place of the white cross and of the body\'s flash', endsWhen: `${FALLBACK_WORD}: ended by the painted shield spark of src/world/effects, laid at every halved hit wherever the shared pack stands; this line is drawn only where that pack does not stand` },
+  { id: 'level.burst', what: 'a ring of separated dashes that opens and fades where an enemy died', endsWhen: `${FALLBACK_WORD}: ended by the painted death effects of src/world/effects, laid for every body of every land wherever the shared pack stands; this line is drawn only where that pack does not stand` },
+  { id: 'level.ring', what: 'a thin ring of separated dashes that opens and fades at a pickup taken, a chest dropped, and round the rider when he is healed, revived (on the floor, under every body and under him) or earns a level (on the floor, under every mark and every body) (none at his hit: the hurt is drawn on the knight\'s own picture)', endsWhen: `${FALLBACK_WORD}: ended by the painted pickup, chest, heal, revive, level and dust effects of src/world/effects, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
+  { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a big hit (a crit, a Smite hit, an evolved hit, a boss hit) larger and gold, the others smaller and light', endsWhen: `${FALLBACK_WORD}: ended by the painted digits of the interface kit (src/world/marks, the field), laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
 ];
 
 /**
@@ -44,6 +47,59 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
  * this same order (pipeline/parts.mjs, sceneStandIns).
  */
 export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_EVERY_LEVEL, ...LAND_STAND_INS])();
+
+/**
+ * The stand-ins that are FALLBACKS, by id, a line an id for a reader of this file (the register's state
+ * `fallback`, pipeline/parts.mjs, STATES; the lead's row of Dec 6, 2026, 1:04 AM MT): a painter of src/world/
+ * lays every case such a line can be laid for wherever its pack stands, so no player sees the line but
+ * where that pack did not load, or on a page with no pack. Its words say FALLBACK_WORD in what ends it.
+ * A line is named here only where a test holds it (tests/scenes/level/fallbacks.test.ts: with the painter
+ * named as its pack names it, the stand-in lays no part and the id has left the scene's live list,
+ * table.ts, standInIdsLeft). The scene's live list was true already; this is the word for a reader of the
+ * file, who names no painter.
+ * THE LOOK SAMPLE (the lead's sc44 of Dec 9, 2026, 1:51 PM MT: "if it is painted already and the register
+ * lags, strike it from its stand-in list with the proof"; the effects' painter's ask of 1:56 PM; the lead's
+ * sc45 of 2:08 PM: "for the effects painters four as your FALLBACKS means them"; his sc46 of 2:26 PM: "nine
+ * rows", level.number and level.rider with them, by the look sample's keeper's measure of the page): the nine
+ * lines after the ground's. The effects' painters of src/world/effects, the rider's of src/world/rider and
+ * the field's digits of src/world/marks lay six of them in every level wherever the shared pack stands; the
+ * marks' painters lay three with no pack at all (FALLBACKS_NO_PACK, below). The same test holds them.
+ * "The word says who lays the part, not that its look is finished."
+ * THE SHOTS (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of src/world/effects/index.ts
+ * names a painter for every shot of every look; the keeper's lend of the register's row, 3:10 PM): level.shot
+ * with them, held by the same test.
+ */
+export const FALLBACKS: readonly string[] = [
+  'level.ground',
+  'level.rider',
+  'level.hazard',
+  'level.warning',
+  'level.arena',
+  'level.shot',
+  'level.weapon.spark',
+  'level.guard.spark',
+  'level.burst',
+  'level.ring',
+  'level.number',
+];
+
+/**
+ * The fallbacks whose painter asks NO PACK at all, by id, a line an id. THE LOOK SAMPLE (the marks' painter's
+ * ask of Dec 9, 2026, 2:05 PM MT and his proof, tests/world/marks/sample-standins.test.ts; the lead's sc45 of
+ * 2:08 PM and sc46 of 2:26 PM: "the tool wins"). The marks' painters are code alone and are named before any
+ * pack (src/world/marks, installMarks), so in the game these lines are laid nowhere; they are drawn only where
+ * no painter of the world is named, a test or a bare page. The register counts no line of the scene built
+ * (tests/tools/parts-rule.test.ts l.267 to l.270: no rule holds the kind), so they are fallbacks by its word,
+ * and named apart here. Held by tests/scenes/level/fallbacks.test.ts: with the marks' painters named and no
+ * pack held, the ids that leave the list of every land are these and no other.
+ * PICK (the form is the scene's, by the marks' painter's ask): a list of its own inside FALLBACKS. To undo:
+ * this list gone and its heading of STAND-INS.md; the three stay fallbacks.
+ */
+export const FALLBACKS_NO_PACK: readonly string[] = [
+  'level.hazard',
+  'level.warning',
+  'level.arena',
+];
 
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
 export function standInsMarkdown(): string {
@@ -57,6 +113,21 @@ export function standInsMarkdown(): string {
     '| id | what it stands for | what ends it |',
     '| --- | --- | --- |',
     ...STAND_INS.map((s) => `| \`${s.id}\` | ${s.what} | ${s.endsWhen} |`),
+    '',
+    '## Fallbacks',
+    '',
+    'A stand-in a painter of `src/world/` answers for wholly wherever its pack stands (`FALLBACKS` of `standins.ts`,',
+    'held by `tests/scenes/level/fallbacks.test.ts`): drawn only where that pack does not stand. For the register\'s state `fallback`.',
+    'The word says who lays the part, not that its look is finished.',
+    '',
+    ...FALLBACKS.map((id) => `- \`${id}\``),
+    '',
+    '## Fallbacks that ask no pack',
+    '',
+    'A fallback whose painter is code alone and is named before any pack (`FALLBACKS_NO_PACK` of `standins.ts`, held by the same test):',
+    'in the game it is laid nowhere, and it is drawn only where no painter of the world is named.',
+    '',
+    ...FALLBACKS_NO_PACK.map((id) => `- \`${id}\``),
     '',
   ];
   return lines.join('\n');

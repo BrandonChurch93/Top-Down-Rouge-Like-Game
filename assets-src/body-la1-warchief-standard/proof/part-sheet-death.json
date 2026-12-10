@@ -1,0 +1,182 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief's standard at play today, at his death, wide window, 100 and 300 percent, main 054cb0ea - 3000x2359.jpg",
+ "bytes": 2311788,
+ "sha256": "b7037749e918f3cf764dc160db29107d15ea0f1f0d6f49af9c7aad66b9d5f645",
+ "main": "main 054cb0ea",
+ "tree": "68a3c5a29353cff6ee383c1991bbee3065f3930b",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41549,
+ "end": {
+  "route": "clear",
+  "tick": 40559,
+  "bankedGold": 1307,
+  "runLevel": 35,
+  "kills": 4984
+ },
+ "kills": [
+  {
+   "step": 41477,
+   "tick": 40487,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 41462,
+  "to": 41543,
+  "pictures": 28,
+  "every": 3
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 41462,
+   "words": "opening; standard planted"
+  },
+  {
+   "frame": 1,
+   "step": 41465,
+   "words": "opening; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 41468,
+   "words": "opening; standard planted"
+  },
+  {
+   "frame": 3,
+   "step": 41471,
+   "words": "opening; standard planted"
+  },
+  {
+   "frame": 4,
+   "step": 41474,
+   "words": "opening; standard planted"
+  },
+  {
+   "frame": 5,
+   "step": 41477,
+   "words": "he is ended +0; NO STANDARD in the rules"
+  },
+  {
+   "frame": 6,
+   "step": 41480,
+   "words": "he is ended +3; NO STANDARD in the rules"
+  },
+  {
+   "frame": 7,
+   "step": 41483,
+   "words": "he is ended +6; NO STANDARD in the rules"
+  },
+  {
+   "frame": 8,
+   "step": 41486,
+   "words": "he is ended +9; NO STANDARD in the rules"
+  },
+  {
+   "frame": 9,
+   "step": 41489,
+   "words": "he is ended +12; NO STANDARD in the rules"
+  },
+  {
+   "frame": 10,
+   "step": 41492,
+   "words": "he is ended +15; NO STANDARD in the rules"
+  },
+  {
+   "frame": 11,
+   "step": 41495,
+   "words": "he is ended +18; NO STANDARD in the rules"
+  },
+  {
+   "frame": 12,
+   "step": 41498,
+   "words": "he is ended +21; NO STANDARD in the rules"
+  },
+  {
+   "frame": 13,
+   "step": 41501,
+   "words": "he is ended +24; NO STANDARD in the rules"
+  },
+  {
+   "frame": 14,
+   "step": 41504,
+   "words": "he is ended +27; NO STANDARD in the rules"
+  },
+  {
+   "frame": 15,
+   "step": 41507,
+   "words": "he is ended +30; NO STANDARD in the rules"
+  },
+  {
+   "frame": 16,
+   "step": 41510,
+   "words": "he is ended +33; NO STANDARD in the rules"
+  },
+  {
+   "frame": 17,
+   "step": 41513,
+   "words": "he is ended +36; NO STANDARD in the rules"
+  },
+  {
+   "frame": 18,
+   "step": 41516,
+   "words": "he is ended +39; NO STANDARD in the rules"
+  },
+  {
+   "frame": 19,
+   "step": 41519,
+   "words": "he is ended +42; NO STANDARD in the rules"
+  },
+  {
+   "frame": 20,
+   "step": 41522,
+   "words": "he is ended +45; NO STANDARD in the rules"
+  },
+  {
+   "frame": 21,
+   "step": 41525,
+   "words": "he is ended +48; NO STANDARD in the rules"
+  },
+  {
+   "frame": 22,
+   "step": 41528,
+   "words": "he is ended +51; NO STANDARD in the rules"
+  },
+  {
+   "frame": 23,
+   "step": 41531,
+   "words": "he is ended +54; NO STANDARD in the rules"
+  },
+  {
+   "frame": 24,
+   "step": 41534,
+   "words": "he is ended +57; NO STANDARD in the rules"
+  },
+  {
+   "frame": 25,
+   "step": 41537,
+   "words": "he is ended +60; NO STANDARD in the rules"
+  },
+  {
+   "frame": 26,
+   "step": 41540,
+   "words": "he is ended +63; NO STANDARD in the rules"
+  },
+  {
+   "frame": 27,
+   "step": 41543,
+   "words": "he is ended +66; NO STANDARD in the rules"
+  }
+ ],
+ "framesAt300": [
+  4,
+  5,
+  16
+ ],
+ "framesMadeOn": "68a3c5a29353cff6ee383c1991bbee3065f3930b",
+ "dirty": false,
+ "factsSha256": "1ccf94b40d101d365d054804b62e78f4f3ce18c63e51f19cbc9c6870f117ede2",
+ "viewSha256": "df1c76cae27081a8696067ae4313e4e884f7e9a7972217f3ba6de68cf30fa294"
+}

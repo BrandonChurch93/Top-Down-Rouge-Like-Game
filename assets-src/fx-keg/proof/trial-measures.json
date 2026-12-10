@@ -1,0 +1,1918 @@
+{
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the darkest floor, computer, 100 percent - main fe55e8f6 - 1732x3502.png",
+   "bytes": 2103722
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the darkest floor, computer, 300 percent - main fe55e8f6 - 2227x4194.png",
+   "bytes": 1088859
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the palest floor, computer, 100 percent - main fe55e8f6 - 1732x3502.png",
+   "bytes": 2329243
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the palest floor, computer, 300 percent - main fe55e8f6 - 2227x4194.png",
+   "bytes": 1206111
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the darkest floor, upright phone, 100 percent - main fe55e8f6 - 2042x3938.png",
+   "bytes": 2716572
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the darkest floor, upright phone, 300 percent - main fe55e8f6 - 2647x4786.png",
+   "bytes": 1352783
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the palest floor, upright phone, 100 percent - main fe55e8f6 - 2042x3938.jpg",
+   "bytes": 2906417
+  },
+  {
+   "sheet": "Dusk Knight - Dead Fuse the build beside the rim feathered, each puff twice and turning, the grit as specks, and all three, eight ticks, the palest floor, upright phone, 300 percent - main fe55e8f6 - 2647x4786.png",
+   "bytes": 1518349
+  }
+ ],
+ "main": "fe55e8f6",
+ "measures": {
+  "over": 24,
+  "flashOver": 60,
+  "rimPx": 3,
+  "deepPx": 8,
+  "marksTool": "dfb4cd032c414e489ea1160b3904f691dd47b6e6",
+  "featherPx": 12,
+  "trialCode": {
+   "b": "B (PICKS of the trial): each puff is laid twice. The second runs 1.5 ticks behind on its way out, is 1.35 times as large, lies a quarter turn off and turns the other way; both turn half a radian over the pop's life. The first's share of the pair's strength falls from 0.75 to 0.3 over the recovery, so the lump gives way to the larger, weaker one; the two together are never stronger than the build's one puff at that tick. The strength rises from nothing over the first 2 ticks, so the smoke comes up from under the flash.",
+   "c": "C (PICKS of the trial): no grit picture. Three to five specks a pop by its count (this pop: three), the code's own solid discs in the grit piece's own dark colour (65, 52, 43, MEASURED on assets-src/fx-steel/pieces/grit.png), each a disc of a radius 0.02 of the pop's radius (to 1.4 times that by the pop's count), lying as flat as the flash, drawn out along their way while they fly, with a small hop (0.07 of the radius), flying and fading by the build's own grit rule.",
+   "boundMeasured": "tests/world/effects/deadfuse.test.ts, 'no picture of it is drawn larger than its file', run on the trial all: passed"
+  },
+  "lone": {
+   "wide dark": {
+    "laidAtPx": [
+     1282.09,
+     813.79
+    ],
+    "radiusPx": 144,
+    "pxPerL": 106.66666666666667,
+    "floorLightnessInThePopsDisc": 118.86,
+    "cut100": [
+     1126,
+     658,
+     312
+    ],
+    "cut300": [
+     1260,
+     713,
+     137
+    ],
+    "ticks": {
+     "0": {
+      "build": {
+       "paintPx": 4084,
+       "patchesOfPaint": 14
+      },
+      "a": {
+       "paintPx": 3889,
+       "patchesOfPaint": 11
+      },
+      "b": {
+       "paintPx": 2916,
+       "patchesOfPaint": 1
+      },
+      "c": {
+       "paintPx": 4084,
+       "patchesOfPaint": 14
+      },
+      "all": {
+       "paintPx": 2916,
+       "patchesOfPaint": 1
+      }
+     },
+     "1": {
+      "build": {
+       "paintPx": 8132,
+       "patchesOfPaint": 71
+      },
+      "a": {
+       "paintPx": 7888,
+       "patchesOfPaint": 70
+      },
+      "b": {
+       "paintPx": 7849,
+       "patchesOfPaint": 89
+      },
+      "c": {
+       "paintPx": 7793,
+       "patchesOfPaint": 13
+      },
+      "all": {
+       "paintPx": 7102,
+       "patchesOfPaint": 19
+      }
+     },
+     "2": {
+      "build": {
+       "paintPx": 8431,
+       "patchesOfPaint": 160
+      },
+      "a": {
+       "paintPx": 7895,
+       "patchesOfPaint": 164
+      },
+      "b": {
+       "paintPx": 10890,
+       "patchesOfPaint": 145
+      },
+      "c": {
+       "paintPx": 7108,
+       "patchesOfPaint": 33
+      },
+      "all": {
+       "paintPx": 8681,
+       "patchesOfPaint": 30
+      }
+     },
+     "3": {
+      "build": {
+       "paintPx": 6160,
+       "patchesOfPaint": 168,
+       "darkerThanTheBareFloorInTheOuter3Px": 38.9,
+       "darker8PxOrDeeper": 33.2,
+       "rimOverInside": 1.171,
+       "steepestEdgesLevelsAPx": 30.9
+      },
+      "a": {
+       "paintPx": 5513,
+       "patchesOfPaint": 163,
+       "darkerThanTheBareFloorInTheOuter3Px": 24.2,
+       "darker8PxOrDeeper": 33.2,
+       "rimOverInside": 0.73,
+       "steepestEdgesLevelsAPx": 23.6
+      },
+      "b": {
+       "paintPx": 10772,
+       "patchesOfPaint": 182,
+       "darkerThanTheBareFloorInTheOuter3Px": 32.9,
+       "darker8PxOrDeeper": 33.0,
+       "rimOverInside": 0.998,
+       "steepestEdgesLevelsAPx": 22.9
+      },
+      "c": {
+       "paintPx": 4772,
+       "patchesOfPaint": 38,
+       "darkerThanTheBareFloorInTheOuter3Px": 36.4,
+       "darker8PxOrDeeper": 33.2,
+       "rimOverInside": 1.095,
+       "steepestEdgesLevelsAPx": 29.2
+      },
+      "all": {
+       "paintPx": 7754,
+       "patchesOfPaint": 46,
+       "darkerThanTheBareFloorInTheOuter3Px": 21.4,
+       "darker8PxOrDeeper": 32.3,
+       "rimOverInside": 0.664,
+       "steepestEdgesLevelsAPx": 15.8
+      }
+     },
+     "6": {
+      "build": {
+       "paintPx": 8747,
+       "patchesOfPaint": 178,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.1,
+       "darker8PxOrDeeper": 31.4,
+       "rimOverInside": 1.307,
+       "steepestEdgesLevelsAPx": 28.9
+      },
+      "a": {
+       "paintPx": 7783,
+       "patchesOfPaint": 182,
+       "darkerThanTheBareFloorInTheOuter3Px": 21.8,
+       "darker8PxOrDeeper": 31.4,
+       "rimOverInside": 0.695,
+       "steepestEdgesLevelsAPx": 19.1
+      },
+      "b": {
+       "paintPx": 14436,
+       "patchesOfPaint": 185,
+       "darkerThanTheBareFloorInTheOuter3Px": 34.3,
+       "darker8PxOrDeeper": 32.6,
+       "rimOverInside": 1.054,
+       "steepestEdgesLevelsAPx": 19.6
+      },
+      "c": {
+       "paintPx": 7356,
+       "patchesOfPaint": 33,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.1,
+       "darker8PxOrDeeper": 31.4,
+       "rimOverInside": 1.307,
+       "steepestEdgesLevelsAPx": 28.9
+      },
+      "all": {
+       "paintPx": 10426,
+       "patchesOfPaint": 52,
+       "darkerThanTheBareFloorInTheOuter3Px": 25.5,
+       "darker8PxOrDeeper": 32.5,
+       "rimOverInside": 0.784,
+       "steepestEdgesLevelsAPx": 14.5
+      }
+     },
+     "9": {
+      "build": {
+       "paintPx": 9031,
+       "patchesOfPaint": 174,
+       "darkerThanTheBareFloorInTheOuter3Px": 31.0,
+       "darker8PxOrDeeper": 25.3,
+       "rimOverInside": 1.225,
+       "steepestEdgesLevelsAPx": 22.8
+      },
+      "a": {
+       "paintPx": 7853,
+       "patchesOfPaint": 171,
+       "darkerThanTheBareFloorInTheOuter3Px": 16.4,
+       "darker8PxOrDeeper": 25.3,
+       "rimOverInside": 0.65,
+       "steepestEdgesLevelsAPx": 15.2
+      },
+      "b": {
+       "paintPx": 14316,
+       "patchesOfPaint": 190,
+       "darkerThanTheBareFloorInTheOuter3Px": 24.6,
+       "darker8PxOrDeeper": 26.6,
+       "rimOverInside": 0.925,
+       "steepestEdgesLevelsAPx": 14.9
+      },
+      "c": {
+       "paintPx": 7753,
+       "patchesOfPaint": 36,
+       "darkerThanTheBareFloorInTheOuter3Px": 31.0,
+       "darker8PxOrDeeper": 25.3,
+       "rimOverInside": 1.225,
+       "steepestEdgesLevelsAPx": 22.8
+      },
+      "all": {
+       "paintPx": 10032,
+       "patchesOfPaint": 60,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.1,
+       "darker8PxOrDeeper": 26.4,
+       "rimOverInside": 0.725,
+       "steepestEdgesLevelsAPx": 11.1
+      }
+     },
+     "13": {
+      "build": {
+       "paintPx": 8806,
+       "patchesOfPaint": 179,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.4,
+       "darker8PxOrDeeper": 19.6,
+       "rimOverInside": 0.99,
+       "steepestEdgesLevelsAPx": 15.6
+      },
+      "a": {
+       "paintPx": 7245,
+       "patchesOfPaint": 172,
+       "darkerThanTheBareFloorInTheOuter3Px": 11.9,
+       "darker8PxOrDeeper": 19.6,
+       "rimOverInside": 0.61,
+       "steepestEdgesLevelsAPx": 10.4
+      },
+      "b": {
+       "paintPx": 12301,
+       "patchesOfPaint": 261,
+       "darkerThanTheBareFloorInTheOuter3Px": 16.0,
+       "darker8PxOrDeeper": 20.3,
+       "rimOverInside": 0.788,
+       "steepestEdgesLevelsAPx": 9.3
+      },
+      "c": {
+       "paintPx": 8050,
+       "patchesOfPaint": 43,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.4,
+       "darker8PxOrDeeper": 19.6,
+       "rimOverInside": 0.989,
+       "steepestEdgesLevelsAPx": 15.6
+      },
+      "all": {
+       "paintPx": 8549,
+       "patchesOfPaint": 67,
+       "darkerThanTheBareFloorInTheOuter3Px": 13.2,
+       "darker8PxOrDeeper": 20.3,
+       "rimOverInside": 0.653,
+       "steepestEdgesLevelsAPx": 7.1
+      }
+     },
+     "16": {
+      "build": {
+       "paintPx": 7792,
+       "patchesOfPaint": 225
+      },
+      "a": {
+       "paintPx": 5864,
+       "patchesOfPaint": 216
+      },
+      "b": {
+       "paintPx": 8763,
+       "patchesOfPaint": 286
+      },
+      "c": {
+       "paintPx": 7383,
+       "patchesOfPaint": 67
+      },
+      "all": {
+       "paintPx": 6219,
+       "patchesOfPaint": 67
+      }
+     }
+    },
+    "leastPxThatDiffer": {
+     "0": [
+      1191,
+      945
+     ],
+     "1": [
+      1500,
+      977
+     ],
+     "2": [
+      1791,
+      911
+     ],
+     "3": [
+      2121,
+      843
+     ],
+     "6": [
+      2102,
+      500
+     ],
+     "9": [
+      2005,
+      486
+     ],
+     "13": [
+      1881,
+      463
+     ],
+     "16": [
+      1831,
+      447
+     ]
+    },
+    "flashMiddleOffTheLaidPlacePx": [
+     -0.02,
+     0.03
+    ],
+    "flashPx": 2916
+   },
+   "wide pale": {
+    "laidAtPx": [
+     1101.83,
+     166.32
+    ],
+    "radiusPx": 144,
+    "pxPerL": 106.66666666666667,
+    "floorLightnessInThePopsDisc": 143.97,
+    "cut100": [
+     946,
+     10,
+     312
+    ],
+    "cut300": [
+     1080,
+     66,
+     137
+    ],
+    "ticks": {
+     "0": {
+      "build": {
+       "paintPx": 4087,
+       "patchesOfPaint": 13
+      },
+      "a": {
+       "paintPx": 3943,
+       "patchesOfPaint": 12
+      },
+      "b": {
+       "paintPx": 2919,
+       "patchesOfPaint": 1
+      },
+      "c": {
+       "paintPx": 4087,
+       "patchesOfPaint": 13
+      },
+      "all": {
+       "paintPx": 2919,
+       "patchesOfPaint": 1
+      }
+     },
+     "1": {
+      "build": {
+       "paintPx": 8172,
+       "patchesOfPaint": 78
+      },
+      "a": {
+       "paintPx": 7938,
+       "patchesOfPaint": 80
+      },
+      "b": {
+       "paintPx": 7913,
+       "patchesOfPaint": 92
+      },
+      "c": {
+       "paintPx": 7812,
+       "patchesOfPaint": 14
+      },
+      "all": {
+       "paintPx": 7156,
+       "patchesOfPaint": 18
+      }
+     },
+     "2": {
+      "build": {
+       "paintPx": 8128,
+       "patchesOfPaint": 169
+      },
+      "a": {
+       "paintPx": 7676,
+       "patchesOfPaint": 168
+      },
+      "b": {
+       "paintPx": 10939,
+       "patchesOfPaint": 146
+      },
+      "c": {
+       "paintPx": 6738,
+       "patchesOfPaint": 37
+      },
+      "all": {
+       "paintPx": 8753,
+       "patchesOfPaint": 28
+      }
+     },
+     "3": {
+      "build": {
+       "paintPx": 6302,
+       "patchesOfPaint": 171,
+       "darkerThanTheBareFloorInTheOuter3Px": 48.3,
+       "darker8PxOrDeeper": 47.1,
+       "rimOverInside": 1.025,
+       "steepestEdgesLevelsAPx": 39.7
+      },
+      "a": {
+       "paintPx": 5773,
+       "patchesOfPaint": 181,
+       "darkerThanTheBareFloorInTheOuter3Px": 30.6,
+       "darker8PxOrDeeper": 47.1,
+       "rimOverInside": 0.65,
+       "steepestEdgesLevelsAPx": 30.8
+      },
+      "b": {
+       "paintPx": 11198,
+       "patchesOfPaint": 171,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.9,
+       "darker8PxOrDeeper": 46.8,
+       "rimOverInside": 0.896,
+       "steepestEdgesLevelsAPx": 29.9
+      },
+      "c": {
+       "paintPx": 4814,
+       "patchesOfPaint": 31,
+       "darkerThanTheBareFloorInTheOuter3Px": 44.9,
+       "darker8PxOrDeeper": 47.1,
+       "rimOverInside": 0.952,
+       "steepestEdgesLevelsAPx": 37.6
+      },
+      "all": {
+       "paintPx": 8360,
+       "patchesOfPaint": 34,
+       "darkerThanTheBareFloorInTheOuter3Px": 27.5,
+       "darker8PxOrDeeper": 45.6,
+       "rimOverInside": 0.603,
+       "steepestEdgesLevelsAPx": 20.8
+      }
+     },
+     "6": {
+      "build": {
+       "paintPx": 8943,
+       "patchesOfPaint": 173,
+       "darkerThanTheBareFloorInTheOuter3Px": 49.0,
+       "darker8PxOrDeeper": 48.5,
+       "rimOverInside": 1.011,
+       "steepestEdgesLevelsAPx": 36.4
+      },
+      "a": {
+       "paintPx": 8087,
+       "patchesOfPaint": 185,
+       "darkerThanTheBareFloorInTheOuter3Px": 26.6,
+       "darker8PxOrDeeper": 48.5,
+       "rimOverInside": 0.549,
+       "steepestEdgesLevelsAPx": 24.7
+      },
+      "b": {
+       "paintPx": 14974,
+       "patchesOfPaint": 169,
+       "darkerThanTheBareFloorInTheOuter3Px": 42.7,
+       "darker8PxOrDeeper": 49.2,
+       "rimOverInside": 0.869,
+       "steepestEdgesLevelsAPx": 24.7
+      },
+      "c": {
+       "paintPx": 7438,
+       "patchesOfPaint": 33,
+       "darkerThanTheBareFloorInTheOuter3Px": 49.0,
+       "darker8PxOrDeeper": 48.5,
+       "rimOverInside": 1.011,
+       "steepestEdgesLevelsAPx": 36.3
+      },
+      "all": {
+       "paintPx": 11256,
+       "patchesOfPaint": 44,
+       "darkerThanTheBareFloorInTheOuter3Px": 32.5,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.662,
+       "steepestEdgesLevelsAPx": 18.9
+      }
+     },
+     "9": {
+      "build": {
+       "paintPx": 9236,
+       "patchesOfPaint": 175,
+       "darkerThanTheBareFloorInTheOuter3Px": 38.4,
+       "darker8PxOrDeeper": 38.2,
+       "rimOverInside": 1.004,
+       "steepestEdgesLevelsAPx": 28.4
+      },
+      "a": {
+       "paintPx": 8222,
+       "patchesOfPaint": 185,
+       "darkerThanTheBareFloorInTheOuter3Px": 21.4,
+       "darker8PxOrDeeper": 38.2,
+       "rimOverInside": 0.56,
+       "steepestEdgesLevelsAPx": 19.4
+      },
+      "b": {
+       "paintPx": 15277,
+       "patchesOfPaint": 173,
+       "darkerThanTheBareFloorInTheOuter3Px": 32.1,
+       "darker8PxOrDeeper": 39.1,
+       "rimOverInside": 0.82,
+       "steepestEdgesLevelsAPx": 19.0
+      },
+      "c": {
+       "paintPx": 7827,
+       "patchesOfPaint": 34,
+       "darkerThanTheBareFloorInTheOuter3Px": 38.4,
+       "darker8PxOrDeeper": 38.2,
+       "rimOverInside": 1.004,
+       "steepestEdgesLevelsAPx": 28.4
+      },
+      "all": {
+       "paintPx": 11270,
+       "patchesOfPaint": 43,
+       "darkerThanTheBareFloorInTheOuter3Px": 25.6,
+       "darker8PxOrDeeper": 39.1,
+       "rimOverInside": 0.654,
+       "steepestEdgesLevelsAPx": 14.7
+      }
+     },
+     "13": {
+      "build": {
+       "paintPx": 9265,
+       "patchesOfPaint": 180,
+       "darkerThanTheBareFloorInTheOuter3Px": 26.6,
+       "darker8PxOrDeeper": 26.5,
+       "rimOverInside": 1.002,
+       "steepestEdgesLevelsAPx": 19.5
+      },
+      "a": {
+       "paintPx": 7955,
+       "patchesOfPaint": 183,
+       "darkerThanTheBareFloorInTheOuter3Px": 16.0,
+       "darker8PxOrDeeper": 26.5,
+       "rimOverInside": 0.604,
+       "steepestEdgesLevelsAPx": 13.1
+      },
+      "b": {
+       "paintPx": 15084,
+       "patchesOfPaint": 180,
+       "darkerThanTheBareFloorInTheOuter3Px": 21.5,
+       "darker8PxOrDeeper": 28.0,
+       "rimOverInside": 0.768,
+       "steepestEdgesLevelsAPx": 12.4
+      },
+      "c": {
+       "paintPx": 8242,
+       "patchesOfPaint": 38,
+       "darkerThanTheBareFloorInTheOuter3Px": 26.5,
+       "darker8PxOrDeeper": 26.5,
+       "rimOverInside": 1.001,
+       "steepestEdgesLevelsAPx": 19.4
+      },
+      "all": {
+       "paintPx": 10824,
+       "patchesOfPaint": 61,
+       "darkerThanTheBareFloorInTheOuter3Px": 17.9,
+       "darker8PxOrDeeper": 28.0,
+       "rimOverInside": 0.64,
+       "steepestEdgesLevelsAPx": 9.7
+      }
+     },
+     "16": {
+      "build": {
+       "paintPx": 8987,
+       "patchesOfPaint": 211,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.2,
+       "darker8PxOrDeeper": 20.8,
+       "rimOverInside": 0.923,
+       "steepestEdgesLevelsAPx": 13.5
+      },
+      "a": {
+       "paintPx": 7300,
+       "patchesOfPaint": 211,
+       "darkerThanTheBareFloorInTheOuter3Px": 12.9,
+       "darker8PxOrDeeper": 20.8,
+       "rimOverInside": 0.623,
+       "steepestEdgesLevelsAPx": 9.1
+      },
+      "b": {
+       "paintPx": 13611,
+       "patchesOfPaint": 250,
+       "darkerThanTheBareFloorInTheOuter3Px": 15.9,
+       "darker8PxOrDeeper": 20.8,
+       "rimOverInside": 0.766,
+       "steepestEdgesLevelsAPx": 8.5
+      },
+      "c": {
+       "paintPx": 8265,
+       "patchesOfPaint": 53,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.1,
+       "darker8PxOrDeeper": 20.8,
+       "rimOverInside": 0.921,
+       "steepestEdgesLevelsAPx": 13.5
+      },
+      "all": {
+       "paintPx": 9391,
+       "patchesOfPaint": 69,
+       "darkerThanTheBareFloorInTheOuter3Px": 13.6,
+       "darker8PxOrDeeper": 20.8,
+       "rimOverInside": 0.655,
+       "steepestEdgesLevelsAPx": 6.6
+      }
+     }
+    },
+    "leastPxThatDiffer": {
+     "0": [
+      1189,
+      932
+     ],
+     "1": [
+      1490,
+      978
+     ],
+     "2": [
+      1811,
+      964
+     ],
+     "3": [
+      2150,
+      872
+     ],
+     "6": [
+      2186,
+      529
+     ],
+     "9": [
+      2081,
+      500
+     ],
+     "13": [
+      1919,
+      470
+     ],
+     "16": [
+      1878,
+      463
+     ]
+    },
+    "flashMiddleOffTheLaidPlacePx": [
+     0.1,
+     0.0
+    ],
+    "flashPx": 2814
+   },
+   "phoneUpright dark": {
+    "laidAtPx": [
+     977.79,
+     1479.3
+    ],
+    "radiusPx": 173.6,
+    "pxPerL": 128.5889229720473,
+    "floorLightnessInThePopsDisc": 118.86,
+    "cut100": [
+     791,
+     1292,
+     374
+    ],
+    "cut300": [
+     952,
+     1358,
+     165
+    ],
+    "ticks": {
+     "0": {
+      "build": {
+       "paintPx": 5929,
+       "patchesOfPaint": 15
+      },
+      "a": {
+       "paintPx": 5648,
+       "patchesOfPaint": 14
+      },
+      "b": {
+       "paintPx": 4238,
+       "patchesOfPaint": 1
+      },
+      "c": {
+       "paintPx": 5929,
+       "patchesOfPaint": 15
+      },
+      "all": {
+       "paintPx": 4238,
+       "patchesOfPaint": 1
+      }
+     },
+     "1": {
+      "build": {
+       "paintPx": 11813,
+       "patchesOfPaint": 81
+      },
+      "a": {
+       "paintPx": 11494,
+       "patchesOfPaint": 81
+      },
+      "b": {
+       "paintPx": 11433,
+       "patchesOfPaint": 98
+      },
+      "c": {
+       "paintPx": 11312,
+       "patchesOfPaint": 16
+      },
+      "all": {
+       "paintPx": 10307,
+       "patchesOfPaint": 24
+      }
+     },
+     "2": {
+      "build": {
+       "paintPx": 12268,
+       "patchesOfPaint": 174
+      },
+      "a": {
+       "paintPx": 11495,
+       "patchesOfPaint": 179
+      },
+      "b": {
+       "paintPx": 15844,
+       "patchesOfPaint": 158
+      },
+      "c": {
+       "paintPx": 10344,
+       "patchesOfPaint": 32
+      },
+      "all": {
+       "paintPx": 12633,
+       "patchesOfPaint": 35
+      }
+     },
+     "3": {
+      "build": {
+       "paintPx": 8971,
+       "patchesOfPaint": 184,
+       "darkerThanTheBareFloorInTheOuter3Px": 39.0,
+       "darker8PxOrDeeper": 32.8,
+       "rimOverInside": 1.188,
+       "steepestEdgesLevelsAPx": 29.5
+      },
+      "a": {
+       "paintPx": 8051,
+       "patchesOfPaint": 180,
+       "darkerThanTheBareFloorInTheOuter3Px": 22.5,
+       "darker8PxOrDeeper": 32.8,
+       "rimOverInside": 0.685,
+       "steepestEdgesLevelsAPx": 21.6
+      },
+      "b": {
+       "paintPx": 15692,
+       "patchesOfPaint": 197,
+       "darkerThanTheBareFloorInTheOuter3Px": 32.9,
+       "darker8PxOrDeeper": 32.6,
+       "rimOverInside": 1.009,
+       "steepestEdgesLevelsAPx": 22.2
+      },
+      "c": {
+       "paintPx": 6938,
+       "patchesOfPaint": 40,
+       "darkerThanTheBareFloorInTheOuter3Px": 36.2,
+       "darker8PxOrDeeper": 32.8,
+       "rimOverInside": 1.104,
+       "steepestEdgesLevelsAPx": 28.1
+      },
+      "all": {
+       "paintPx": 11314,
+       "patchesOfPaint": 56,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.9,
+       "darker8PxOrDeeper": 31.8,
+       "rimOverInside": 0.627,
+       "steepestEdgesLevelsAPx": 14.2
+      }
+     },
+     "6": {
+      "build": {
+       "paintPx": 12739,
+       "patchesOfPaint": 195,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.0,
+       "darker8PxOrDeeper": 31.6,
+       "rimOverInside": 1.301,
+       "steepestEdgesLevelsAPx": 27.7
+      },
+      "a": {
+       "paintPx": 11294,
+       "patchesOfPaint": 199,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.0,
+       "darker8PxOrDeeper": 31.6,
+       "rimOverInside": 0.602,
+       "steepestEdgesLevelsAPx": 17.2
+      },
+      "b": {
+       "paintPx": 20981,
+       "patchesOfPaint": 199,
+       "darkerThanTheBareFloorInTheOuter3Px": 33.5,
+       "darker8PxOrDeeper": 32.7,
+       "rimOverInside": 1.024,
+       "steepestEdgesLevelsAPx": 18.3
+      },
+      "c": {
+       "paintPx": 10722,
+       "patchesOfPaint": 34,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.0,
+       "darker8PxOrDeeper": 31.6,
+       "rimOverInside": 1.301,
+       "steepestEdgesLevelsAPx": 27.7
+      },
+      "all": {
+       "paintPx": 15142,
+       "patchesOfPaint": 56,
+       "darkerThanTheBareFloorInTheOuter3Px": 24.1,
+       "darker8PxOrDeeper": 32.5,
+       "rimOverInside": 0.74,
+       "steepestEdgesLevelsAPx": 13.1
+      }
+     },
+     "9": {
+      "build": {
+       "paintPx": 13137,
+       "patchesOfPaint": 191,
+       "darkerThanTheBareFloorInTheOuter3Px": 31.0,
+       "darker8PxOrDeeper": 26.0,
+       "rimOverInside": 1.191,
+       "steepestEdgesLevelsAPx": 21.8
+      },
+      "a": {
+       "paintPx": 11396,
+       "patchesOfPaint": 192,
+       "darkerThanTheBareFloorInTheOuter3Px": 14.1,
+       "darker8PxOrDeeper": 26.0,
+       "rimOverInside": 0.542,
+       "steepestEdgesLevelsAPx": 13.5
+      },
+      "b": {
+       "paintPx": 20792,
+       "patchesOfPaint": 207,
+       "darkerThanTheBareFloorInTheOuter3Px": 23.9,
+       "darker8PxOrDeeper": 27.0,
+       "rimOverInside": 0.886,
+       "steepestEdgesLevelsAPx": 14.1
+      },
+      "c": {
+       "paintPx": 11289,
+       "patchesOfPaint": 35,
+       "darkerThanTheBareFloorInTheOuter3Px": 31.0,
+       "darker8PxOrDeeper": 26.0,
+       "rimOverInside": 1.191,
+       "steepestEdgesLevelsAPx": 21.8
+      },
+      "all": {
+       "paintPx": 14546,
+       "patchesOfPaint": 67,
+       "darkerThanTheBareFloorInTheOuter3Px": 18.3,
+       "darker8PxOrDeeper": 26.8,
+       "rimOverInside": 0.685,
+       "steepestEdgesLevelsAPx": 10.0
+      }
+     },
+     "13": {
+      "build": {
+       "paintPx": 12822,
+       "patchesOfPaint": 219,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.1,
+       "darker8PxOrDeeper": 20.6,
+       "rimOverInside": 0.928,
+       "steepestEdgesLevelsAPx": 14.8
+      },
+      "a": {
+       "paintPx": 10545,
+       "patchesOfPaint": 213,
+       "darkerThanTheBareFloorInTheOuter3Px": 10.5,
+       "darker8PxOrDeeper": 20.6,
+       "rimOverInside": 0.51,
+       "steepestEdgesLevelsAPx": 9.2
+      },
+      "b": {
+       "paintPx": 17902,
+       "patchesOfPaint": 312,
+       "darkerThanTheBareFloorInTheOuter3Px": 15.6,
+       "darker8PxOrDeeper": 20.7,
+       "rimOverInside": 0.753,
+       "steepestEdgesLevelsAPx": 8.7
+      },
+      "c": {
+       "paintPx": 11722,
+       "patchesOfPaint": 46,
+       "darkerThanTheBareFloorInTheOuter3Px": 19.1,
+       "darker8PxOrDeeper": 20.6,
+       "rimOverInside": 0.928,
+       "steepestEdgesLevelsAPx": 14.8
+      },
+      "all": {
+       "paintPx": 12433,
+       "patchesOfPaint": 72,
+       "darkerThanTheBareFloorInTheOuter3Px": 12.8,
+       "darker8PxOrDeeper": 20.7,
+       "rimOverInside": 0.618,
+       "steepestEdgesLevelsAPx": 6.4
+      }
+     },
+     "16": {
+      "build": {
+       "paintPx": 11309,
+       "patchesOfPaint": 284,
+       "darkerThanTheBareFloorInTheOuter3Px": 15.1,
+       "darker8PxOrDeeper": 16.7,
+       "rimOverInside": 0.901,
+       "steepestEdgesLevelsAPx": 10.2
+      },
+      "a": {
+       "paintPx": 8531,
+       "patchesOfPaint": 266,
+       "darkerThanTheBareFloorInTheOuter3Px": 10.4,
+       "darker8PxOrDeeper": 16.7,
+       "rimOverInside": 0.623,
+       "steepestEdgesLevelsAPx": 6.4
+      },
+      "b": {
+       "paintPx": 12670,
+       "patchesOfPaint": 363,
+       "darkerThanTheBareFloorInTheOuter3Px": 12.2,
+       "darker8PxOrDeeper": 15.4,
+       "rimOverInside": 0.791,
+       "steepestEdgesLevelsAPx": 5.8
+      },
+      "c": {
+       "paintPx": 10733,
+       "patchesOfPaint": 86,
+       "darkerThanTheBareFloorInTheOuter3Px": 15.1,
+       "darker8PxOrDeeper": 16.7,
+       "rimOverInside": 0.901,
+       "steepestEdgesLevelsAPx": 10.2
+      },
+      "all": {
+       "paintPx": 8997,
+       "patchesOfPaint": 67,
+       "darkerThanTheBareFloorInTheOuter3Px": 10.6,
+       "darker8PxOrDeeper": 15.4,
+       "rimOverInside": 0.685,
+       "steepestEdgesLevelsAPx": 4.2
+      }
+     }
+    },
+    "leastPxThatDiffer": {
+     "0": [
+      1720,
+      1343
+     ],
+     "1": [
+      2159,
+      1391
+     ],
+     "2": [
+      2584,
+      1329
+     ],
+     "3": [
+      3097,
+      1243
+     ],
+     "6": [
+      3051,
+      745
+     ],
+     "9": [
+      2908,
+      706
+     ],
+     "13": [
+      2716,
+      661
+     ],
+     "16": [
+      2652,
+      646
+     ]
+    },
+    "flashMiddleOffTheLaidPlacePx": [
+     0.01,
+     0.01
+    ],
+    "flashPx": 4238
+   },
+   "phoneUpright pale": {
+    "laidAtPx": [
+     760.47,
+     698.77
+    ],
+    "radiusPx": 173.6,
+    "pxPerL": 128.5889229720473,
+    "floorLightnessInThePopsDisc": 143.97,
+    "cut100": [
+     573,
+     512,
+     374
+    ],
+    "cut300": [
+     734,
+     577,
+     165
+    ],
+    "ticks": {
+     "0": {
+      "build": {
+       "paintPx": 5940,
+       "patchesOfPaint": 14
+      },
+      "a": {
+       "paintPx": 5731,
+       "patchesOfPaint": 14
+      },
+      "b": {
+       "paintPx": 4243,
+       "patchesOfPaint": 1
+      },
+      "c": {
+       "paintPx": 5940,
+       "patchesOfPaint": 14
+      },
+      "all": {
+       "paintPx": 4243,
+       "patchesOfPaint": 1
+      }
+     },
+     "1": {
+      "build": {
+       "paintPx": 11856,
+       "patchesOfPaint": 78
+      },
+      "a": {
+       "paintPx": 11545,
+       "patchesOfPaint": 79
+      },
+      "b": {
+       "paintPx": 11491,
+       "patchesOfPaint": 90
+      },
+      "c": {
+       "paintPx": 11351,
+       "patchesOfPaint": 15
+      },
+      "all": {
+       "paintPx": 10390,
+       "patchesOfPaint": 26
+      }
+     },
+     "2": {
+      "build": {
+       "paintPx": 11850,
+       "patchesOfPaint": 176
+      },
+      "a": {
+       "paintPx": 11193,
+       "patchesOfPaint": 182
+      },
+      "b": {
+       "paintPx": 15935,
+       "patchesOfPaint": 150
+      },
+      "c": {
+       "paintPx": 9815,
+       "patchesOfPaint": 39
+      },
+      "all": {
+       "paintPx": 12718,
+       "patchesOfPaint": 41
+      }
+     },
+     "3": {
+      "build": {
+       "paintPx": 9137,
+       "patchesOfPaint": 174,
+       "darkerThanTheBareFloorInTheOuter3Px": 47.3,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.962,
+       "steepestEdgesLevelsAPx": 38.3
+      },
+      "a": {
+       "paintPx": 8329,
+       "patchesOfPaint": 190,
+       "darkerThanTheBareFloorInTheOuter3Px": 27.6,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.562,
+       "steepestEdgesLevelsAPx": 28.1
+      },
+      "b": {
+       "paintPx": 16240,
+       "patchesOfPaint": 173,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.0,
+       "darker8PxOrDeeper": 47.2,
+       "rimOverInside": 0.868,
+       "steepestEdgesLevelsAPx": 28.2
+      },
+      "c": {
+       "paintPx": 7011,
+       "patchesOfPaint": 30,
+       "darkerThanTheBareFloorInTheOuter3Px": 43.9,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.893,
+       "steepestEdgesLevelsAPx": 36.2
+      },
+      "all": {
+       "paintPx": 12135,
+       "patchesOfPaint": 40,
+       "darkerThanTheBareFloorInTheOuter3Px": 25.6,
+       "darker8PxOrDeeper": 45.8,
+       "rimOverInside": 0.558,
+       "steepestEdgesLevelsAPx": 19.2
+      }
+     },
+     "6": {
+      "build": {
+       "paintPx": 13003,
+       "patchesOfPaint": 185,
+       "darkerThanTheBareFloorInTheOuter3Px": 48.2,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.983,
+       "steepestEdgesLevelsAPx": 34.9
+      },
+      "a": {
+       "paintPx": 11770,
+       "patchesOfPaint": 195,
+       "darkerThanTheBareFloorInTheOuter3Px": 22.9,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.466,
+       "steepestEdgesLevelsAPx": 22.1
+      },
+      "b": {
+       "paintPx": 21739,
+       "patchesOfPaint": 182,
+       "darkerThanTheBareFloorInTheOuter3Px": 41.7,
+       "darker8PxOrDeeper": 49.3,
+       "rimOverInside": 0.845,
+       "steepestEdgesLevelsAPx": 23.3
+      },
+      "c": {
+       "paintPx": 10807,
+       "patchesOfPaint": 32,
+       "darkerThanTheBareFloorInTheOuter3Px": 48.2,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.983,
+       "steepestEdgesLevelsAPx": 34.9
+      },
+      "all": {
+       "paintPx": 16379,
+       "patchesOfPaint": 51,
+       "darkerThanTheBareFloorInTheOuter3Px": 30.9,
+       "darker8PxOrDeeper": 49.1,
+       "rimOverInside": 0.63,
+       "steepestEdgesLevelsAPx": 17.1
+      }
+     },
+     "9": {
+      "build": {
+       "paintPx": 13439,
+       "patchesOfPaint": 197,
+       "darkerThanTheBareFloorInTheOuter3Px": 37.3,
+       "darker8PxOrDeeper": 39.2,
+       "rimOverInside": 0.952,
+       "steepestEdgesLevelsAPx": 27.1
+      },
+      "a": {
+       "paintPx": 11962,
+       "patchesOfPaint": 202,
+       "darkerThanTheBareFloorInTheOuter3Px": 18.8,
+       "darker8PxOrDeeper": 39.2,
+       "rimOverInside": 0.478,
+       "steepestEdgesLevelsAPx": 17.2
+      },
+      "b": {
+       "paintPx": 22229,
+       "patchesOfPaint": 186,
+       "darkerThanTheBareFloorInTheOuter3Px": 31.2,
+       "darker8PxOrDeeper": 39.9,
+       "rimOverInside": 0.783,
+       "steepestEdgesLevelsAPx": 17.8
+      },
+      "c": {
+       "paintPx": 11375,
+       "patchesOfPaint": 33,
+       "darkerThanTheBareFloorInTheOuter3Px": 37.3,
+       "darker8PxOrDeeper": 39.2,
+       "rimOverInside": 0.952,
+       "steepestEdgesLevelsAPx": 27.0
+      },
+      "all": {
+       "paintPx": 16352,
+       "patchesOfPaint": 41,
+       "darkerThanTheBareFloorInTheOuter3Px": 24.8,
+       "darker8PxOrDeeper": 39.8,
+       "rimOverInside": 0.625,
+       "steepestEdgesLevelsAPx": 13.0
+      }
+     },
+     "13": {
+      "build": {
+       "paintPx": 13468,
+       "patchesOfPaint": 199,
+       "darkerThanTheBareFloorInTheOuter3Px": 26.0,
+       "darker8PxOrDeeper": 28.6,
+       "rimOverInside": 0.911,
+       "steepestEdgesLevelsAPx": 18.5
+      },
+      "a": {
+       "paintPx": 11558,
+       "patchesOfPaint": 202,
+       "darkerThanTheBareFloorInTheOuter3Px": 14.4,
+       "darker8PxOrDeeper": 28.6,
+       "rimOverInside": 0.505,
+       "steepestEdgesLevelsAPx": 11.8
+      },
+      "b": {
+       "paintPx": 21925,
+       "patchesOfPaint": 205,
+       "darkerThanTheBareFloorInTheOuter3Px": 21.2,
+       "darker8PxOrDeeper": 28.5,
+       "rimOverInside": 0.745,
+       "steepestEdgesLevelsAPx": 11.5
+      },
+      "c": {
+       "paintPx": 11978,
+       "patchesOfPaint": 41,
+       "darkerThanTheBareFloorInTheOuter3Px": 26.0,
+       "darker8PxOrDeeper": 28.6,
+       "rimOverInside": 0.91,
+       "steepestEdgesLevelsAPx": 18.5
+      },
+      "all": {
+       "paintPx": 15779,
+       "patchesOfPaint": 66,
+       "darkerThanTheBareFloorInTheOuter3Px": 17.7,
+       "darker8PxOrDeeper": 28.4,
+       "rimOverInside": 0.622,
+       "steepestEdgesLevelsAPx": 8.7
+      }
+     },
+     "16": {
+      "build": {
+       "paintPx": 13046,
+       "patchesOfPaint": 228,
+       "darkerThanTheBareFloorInTheOuter3Px": 18.9,
+       "darker8PxOrDeeper": 21.2,
+       "rimOverInside": 0.891,
+       "steepestEdgesLevelsAPx": 13.0
+      },
+      "a": {
+       "paintPx": 10617,
+       "patchesOfPaint": 228,
+       "darkerThanTheBareFloorInTheOuter3Px": 12.2,
+       "darker8PxOrDeeper": 21.2,
+       "rimOverInside": 0.574,
+       "steepestEdgesLevelsAPx": 8.2
+      },
+      "b": {
+       "paintPx": 19779,
+       "patchesOfPaint": 280,
+       "darkerThanTheBareFloorInTheOuter3Px": 15.7,
+       "darker8PxOrDeeper": 20.5,
+       "rimOverInside": 0.766,
+       "steepestEdgesLevelsAPx": 7.8
+      },
+      "c": {
+       "paintPx": 11972,
+       "patchesOfPaint": 46,
+       "darkerThanTheBareFloorInTheOuter3Px": 18.9,
+       "darker8PxOrDeeper": 21.2,
+       "rimOverInside": 0.889,
+       "steepestEdgesLevelsAPx": 13.0
+      },
+      "all": {
+       "paintPx": 13674,
+       "patchesOfPaint": 76,
+       "darkerThanTheBareFloorInTheOuter3Px": 13.4,
+       "darker8PxOrDeeper": 20.5,
+       "rimOverInside": 0.654,
+       "steepestEdgesLevelsAPx": 5.9
+      }
+     }
+    },
+    "leastPxThatDiffer": {
+     "0": [
+      1724,
+      1352
+     ],
+     "1": [
+      2198,
+      1427
+     ],
+     "2": [
+      2629,
+      1385
+     ],
+     "3": [
+      3132,
+      1287
+     ],
+     "6": [
+      3244,
+      783
+     ],
+     "9": [
+      3063,
+      753
+     ],
+     "13": [
+      2806,
+      691
+     ],
+     "16": [
+      2733,
+      672
+     ]
+    },
+    "flashMiddleOffTheLaidPlacePx": [
+     0.07,
+     -0.0
+    ],
+    "flashPx": 4079
+   }
+  },
+  "heap": {
+   "wide": {
+    "tick": 6390,
+    "pops": 19,
+    "pxPerL": 90.80149788751523,
+    "standInAsDrawn": {
+     "middleOffPx": [
+      3.2,
+      -5.1
+     ],
+     "outerEdgeRadiusPx": 162.6
+    },
+    "states": {
+     "build": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 4660,
+       "read": 3808,
+       "share": 0.8171673819742489,
+       "run": 0.04721030042918455,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_build_w_heap/heap-wide-standin-t6390-on.png: 3808 of 4660 pairs read through at 3:1, 81.7% (at least 75.0%); the longest unread run 4.7% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 4660,
+       "least": 3,
+       "readWithNoHeap": 4660,
+       "readWithTheHeap": 3808,
+       "shareWithTheHeap": 0.8171673819742489,
+       "pairsUnderTheHeap": 1711,
+       "readUnderTheHeap": 927
+      },
+      "heapPx": 56503,
+      "darkEdge": {
+       "px": 4688,
+       "stillOfItsColourPx": 2551,
+       "underTheHeapPx": 1711,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 2621,
+       "stillOfItsColourPx": 1506,
+       "underTheHeapPx": 1089,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_build_w_heap/heap-wide-standin-t6390-on.png",
+        "sha256": "4583740c12e37014bb6bed2340b267a6613d0ab6fa5201c26783df6f30d2eee0"
+       },
+       "onBare": {
+        "file": "out/work/df_build_w_heap/heap-wide-standin-t6390-onBare.png",
+        "sha256": "bbb4f53e783bd1c25b54c39b6844810685951cf477ba4a58eb7e4e039544773d"
+       },
+       "off": {
+        "file": "out/work/df_build_w_heap/heap-wide-standin-t6390-off.png",
+        "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+       },
+       "offBare": {
+        "file": "out/work/df_build_w_heap/heap-wide-standin-t6390-offBare.png",
+        "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+       }
+      }
+     },
+     "a": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 4660,
+       "read": 3974,
+       "share": 0.8527896995708154,
+       "run": 0.04721030042918455,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_a_w_heap/heap-wide-standin-t6390-on.png: 3974 of 4660 pairs read through at 3:1, 85.3% (at least 75.0%); the longest unread run 4.7% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 4660,
+       "least": 3,
+       "readWithNoHeap": 4660,
+       "readWithTheHeap": 3974,
+       "shareWithTheHeap": 0.8527896995708154,
+       "pairsUnderTheHeap": 1506,
+       "readUnderTheHeap": 840
+      },
+      "heapPx": 51481,
+      "darkEdge": {
+       "px": 4688,
+       "stillOfItsColourPx": 2765,
+       "underTheHeapPx": 1506,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 2621,
+       "stillOfItsColourPx": 1578,
+       "underTheHeapPx": 967,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_a_w_heap/heap-wide-standin-t6390-on.png",
+        "sha256": "8db3be7aa49eede02db87fd1bd7e4c9a3f396dbcac95ceaf6f351e5b0a770fe9"
+       },
+       "onBare": {
+        "file": "out/work/df_a_w_heap/heap-wide-standin-t6390-onBare.png",
+        "sha256": "5049a233f685828505f7341fa87bd8fb1aa1339f73e57a71818b12357d70efce"
+       },
+       "off": {
+        "file": "out/work/df_a_w_heap/heap-wide-standin-t6390-off.png",
+        "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+       },
+       "offBare": {
+        "file": "out/work/df_a_w_heap/heap-wide-standin-t6390-offBare.png",
+        "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+       }
+      }
+     },
+     "b": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 4660,
+       "read": 3648,
+       "share": 0.7828326180257511,
+       "run": 0.07875536480686696,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_b_w_heap/heap-wide-standin-t6390-on.png: 3648 of 4660 pairs read through at 3:1, 78.3% (at least 75.0%); the longest unread run 7.9% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 4660,
+       "least": 3,
+       "readWithNoHeap": 4660,
+       "readWithTheHeap": 3648,
+       "shareWithTheHeap": 0.7828326180257511,
+       "pairsUnderTheHeap": 2234,
+       "readUnderTheHeap": 1277
+      },
+      "heapPx": 73721,
+      "darkEdge": {
+       "px": 4688,
+       "stillOfItsColourPx": 1599,
+       "underTheHeapPx": 2254,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 2621,
+       "stillOfItsColourPx": 953,
+       "underTheHeapPx": 1632,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_b_w_heap/heap-wide-standin-t6390-on.png",
+        "sha256": "e35704dc379b0cd102ccbf8a14d2253383147c7a5563fbca9db23181e5c5a462"
+       },
+       "onBare": {
+        "file": "out/work/df_b_w_heap/heap-wide-standin-t6390-onBare.png",
+        "sha256": "d3a5ac0fab87cf14a320a230ea058a3f705cf8550855845c38d2cdead48ba716"
+       },
+       "off": {
+        "file": "out/work/df_b_w_heap/heap-wide-standin-t6390-off.png",
+        "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+       },
+       "offBare": {
+        "file": "out/work/df_b_w_heap/heap-wide-standin-t6390-offBare.png",
+        "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+       }
+      }
+     },
+     "c": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 4660,
+       "read": 3808,
+       "share": 0.8171673819742489,
+       "run": 0.04721030042918455,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_c_w_heap/heap-wide-standin-t6390-on.png: 3808 of 4660 pairs read through at 3:1, 81.7% (at least 75.0%); the longest unread run 4.7% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 4660,
+       "least": 3,
+       "readWithNoHeap": 4660,
+       "readWithTheHeap": 3808,
+       "shareWithTheHeap": 0.8171673819742489,
+       "pairsUnderTheHeap": 1711,
+       "readUnderTheHeap": 927
+      },
+      "heapPx": 53247,
+      "darkEdge": {
+       "px": 4688,
+       "stillOfItsColourPx": 2551,
+       "underTheHeapPx": 1711,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 2621,
+       "stillOfItsColourPx": 1506,
+       "underTheHeapPx": 1089,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_c_w_heap/heap-wide-standin-t6390-on.png",
+        "sha256": "e21837ff8c51b70c7e48cd65c719658eae792be9f681417f4af88ad631e4c362"
+       },
+       "onBare": {
+        "file": "out/work/df_c_w_heap/heap-wide-standin-t6390-onBare.png",
+        "sha256": "b1ab10ed9bd6611a0b3cb1381b348434f584c7aa3dcd6cc0f25ad59a61c1dcfc"
+       },
+       "off": {
+        "file": "out/work/df_c_w_heap/heap-wide-standin-t6390-off.png",
+        "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+       },
+       "offBare": {
+        "file": "out/work/df_c_w_heap/heap-wide-standin-t6390-offBare.png",
+        "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+       }
+      }
+     },
+     "all": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 4660,
+       "read": 3849,
+       "share": 0.8259656652360515,
+       "run": 0.04721030042918455,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_all_w_heap/heap-wide-standin-t6390-on.png: 3849 of 4660 pairs read through at 3:1, 82.6% (at least 75.0%); the longest unread run 4.7% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 4660,
+       "least": 3,
+       "readWithNoHeap": 4660,
+       "readWithTheHeap": 3849,
+       "shareWithTheHeap": 0.8259656652360515,
+       "pairsUnderTheHeap": 1973,
+       "readUnderTheHeap": 1188
+      },
+      "heapPx": 63342,
+      "darkEdge": {
+       "px": 4688,
+       "stillOfItsColourPx": 1899,
+       "underTheHeapPx": 1990,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 2621,
+       "stillOfItsColourPx": 1031,
+       "underTheHeapPx": 1495,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_all_w_heap/heap-wide-standin-t6390-on.png",
+        "sha256": "443ff8a09323433a43418a90b17079ca1b627619b2fa8e814c5331e238605418"
+       },
+       "onBare": {
+        "file": "out/work/df_all_w_heap/heap-wide-standin-t6390-onBare.png",
+        "sha256": "8835b3ea4ba14706f086b90d8953f6b637fc0e2378e85c7a4e6b097142c44d41"
+       },
+       "off": {
+        "file": "out/work/df_all_w_heap/heap-wide-standin-t6390-off.png",
+        "sha256": "d2f5166da70228b0eeb329766899745d737b32e9f1d8aad07dc7c67d712e3f56"
+       },
+       "offBare": {
+        "file": "out/work/df_all_w_heap/heap-wide-standin-t6390-offBare.png",
+        "sha256": "e814e581afc33e6891942b5f226e9439872d15d844ff87bdf1fb983571d70299"
+       }
+      }
+     }
+    },
+    "leastPxThatDiffer": 14318
+   },
+   "phoneUpright": {
+    "tick": 7088,
+    "pops": 22,
+    "pxPerL": 111.04607610832743,
+    "standInAsDrawn": {
+     "middleOffPx": [
+      5.6,
+      4.4
+     ],
+     "outerEdgeRadiusPx": 198.7
+    },
+    "states": {
+     "build": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 6032,
+       "read": 4979,
+       "share": 0.8254310344827587,
+       "run": 0.05172413793103448,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_build_p_heap/heap-phoneUpright-standin-t7088-on.png: 4979 of 6032 pairs read through at 3:1, 82.5% (at least 75.0%); the longest unread run 5.2% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 6032,
+       "least": 3,
+       "readWithNoHeap": 6032,
+       "readWithTheHeap": 4979,
+       "shareWithTheHeap": 0.8254310344827587,
+       "pairsUnderTheHeap": 1966,
+       "readUnderTheHeap": 1042
+      },
+      "heapPx": 57692,
+      "darkEdge": {
+       "px": 6032,
+       "stillOfItsColourPx": 3569,
+       "underTheHeapPx": 1966,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 3189,
+       "stillOfItsColourPx": 1743,
+       "underTheHeapPx": 1420,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_build_p_heap/heap-phoneUpright-standin-t7088-on.png",
+        "sha256": "95a764e53c52ac29d09f4f9e5a226e42955e5c8f40e52314185108a46f86c717"
+       },
+       "onBare": {
+        "file": "out/work/df_build_p_heap/heap-phoneUpright-standin-t7088-onBare.png",
+        "sha256": "235e82011d31bc0198bdf726c73e1480ebaa72ec1d765eef9f0ea7900b6f1a5c"
+       },
+       "off": {
+        "file": "out/work/df_build_p_heap/heap-phoneUpright-standin-t7088-off.png",
+        "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+       },
+       "offBare": {
+        "file": "out/work/df_build_p_heap/heap-phoneUpright-standin-t7088-offBare.png",
+        "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+       }
+      }
+     },
+     "a": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 6032,
+       "read": 5421,
+       "share": 0.8987068965517241,
+       "run": 0.014257294429708222,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_a_p_heap/heap-phoneUpright-standin-t7088-on.png: 5421 of 6032 pairs read through at 3:1, 89.9% (at least 75.0%); the longest unread run 1.4% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 6032,
+       "least": 3,
+       "readWithNoHeap": 6032,
+       "readWithTheHeap": 5421,
+       "shareWithTheHeap": 0.8987068965517241,
+       "pairsUnderTheHeap": 1672,
+       "readUnderTheHeap": 1107
+      },
+      "heapPx": 53593,
+      "darkEdge": {
+       "px": 6032,
+       "stillOfItsColourPx": 3862,
+       "underTheHeapPx": 1672,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 3189,
+       "stillOfItsColourPx": 1819,
+       "underTheHeapPx": 1296,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_a_p_heap/heap-phoneUpright-standin-t7088-on.png",
+        "sha256": "d90e756a7bebed4cfac14d39d23a3686af6bbf5b94b3da510180bcfb493ac94c"
+       },
+       "onBare": {
+        "file": "out/work/df_a_p_heap/heap-phoneUpright-standin-t7088-onBare.png",
+        "sha256": "e57eb049d862d9bb5a51830c09e699ca2a2b43972f444d7d1bbb0eb945fbd1a8"
+       },
+       "off": {
+        "file": "out/work/df_a_p_heap/heap-phoneUpright-standin-t7088-off.png",
+        "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+       },
+       "offBare": {
+        "file": "out/work/df_a_p_heap/heap-phoneUpright-standin-t7088-offBare.png",
+        "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+       }
+      }
+     },
+     "b": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 6032,
+       "read": 4759,
+       "share": 0.7889588859416445,
+       "run": 0.04973474801061008,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_b_p_heap/heap-phoneUpright-standin-t7088-on.png: 4759 of 6032 pairs read through at 3:1, 78.9% (at least 75.0%); the longest unread run 5.0% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 6032,
+       "least": 3,
+       "readWithNoHeap": 6032,
+       "readWithTheHeap": 4759,
+       "shareWithTheHeap": 0.7889588859416445,
+       "pairsUnderTheHeap": 2743,
+       "readUnderTheHeap": 1540
+      },
+      "heapPx": 67902,
+      "darkEdge": {
+       "px": 6032,
+       "stillOfItsColourPx": 2540,
+       "underTheHeapPx": 2743,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 3189,
+       "stillOfItsColourPx": 1271,
+       "underTheHeapPx": 1893,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_b_p_heap/heap-phoneUpright-standin-t7088-on.png",
+        "sha256": "a99106580c67993433f241d35d38150cd4a9d37580538477c9e58ce86a0d7010"
+       },
+       "onBare": {
+        "file": "out/work/df_b_p_heap/heap-phoneUpright-standin-t7088-onBare.png",
+        "sha256": "c9508ca2624d2685a7dbdd87c2758fd0600aec65a31b4c1734834aae0a8bf6fc"
+       },
+       "off": {
+        "file": "out/work/df_b_p_heap/heap-phoneUpright-standin-t7088-off.png",
+        "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+       },
+       "offBare": {
+        "file": "out/work/df_b_p_heap/heap-phoneUpright-standin-t7088-offBare.png",
+        "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+       }
+      }
+     },
+     "c": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 6032,
+       "read": 4979,
+       "share": 0.8254310344827587,
+       "run": 0.05172413793103448,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_c_p_heap/heap-phoneUpright-standin-t7088-on.png: 4979 of 6032 pairs read through at 3:1, 82.5% (at least 75.0%); the longest unread run 5.2% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 6032,
+       "least": 3,
+       "readWithNoHeap": 6032,
+       "readWithTheHeap": 4979,
+       "shareWithTheHeap": 0.8254310344827587,
+       "pairsUnderTheHeap": 1966,
+       "readUnderTheHeap": 1042
+      },
+      "heapPx": 54734,
+      "darkEdge": {
+       "px": 6032,
+       "stillOfItsColourPx": 3569,
+       "underTheHeapPx": 1966,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 3189,
+       "stillOfItsColourPx": 1743,
+       "underTheHeapPx": 1420,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_c_p_heap/heap-phoneUpright-standin-t7088-on.png",
+        "sha256": "625d63173d0b45eb04d88b525315b7ec54638aeed4caccda8fd6f84b5e0506d9"
+       },
+       "onBare": {
+        "file": "out/work/df_c_p_heap/heap-phoneUpright-standin-t7088-onBare.png",
+        "sha256": "eb6e8a81bee0a9427e8d3c1d4158367fcc72a937f6c676702d0c65da4c48a33a"
+       },
+       "off": {
+        "file": "out/work/df_c_p_heap/heap-phoneUpright-standin-t7088-off.png",
+        "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+       },
+       "offBare": {
+        "file": "out/work/df_c_p_heap/heap-phoneUpright-standin-t7088-offBare.png",
+        "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+       }
+      }
+     },
+     "all": {
+      "readThrough": {
+       "passed": true,
+       "pairs": 6032,
+       "read": 5355,
+       "share": 0.8877652519893899,
+       "run": 0.034151193633952255,
+       "faults": []
+      },
+      "line": "read-through: PASS  /home/user/workspace/dusk-knight/out/work/df_all_p_heap/heap-phoneUpright-standin-t7088-on.png: 5355 of 6032 pairs read through at 3:1, 88.8% (at least 75.0%); the longest unread run 3.4% of the pairs (at most 25.0%)",
+      "theDevToolsCount": {
+       "pairs": 6032,
+       "least": 3,
+       "readWithNoHeap": 6032,
+       "readWithTheHeap": 5355,
+       "shareWithTheHeap": 0.8877652519893899,
+       "pairsUnderTheHeap": 2436,
+       "readUnderTheHeap": 1780
+      },
+      "heapPx": 58773,
+      "darkEdge": {
+       "px": 6032,
+       "stillOfItsColourPx": 2774,
+       "underTheHeapPx": 2436,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "paleEdge": {
+       "px": 3189,
+       "stillOfItsColourPx": 1306,
+       "underTheHeapPx": 1821,
+       "underTheHeapStillOfItsColourPx": 0
+      },
+      "files": {
+       "on": {
+        "file": "out/work/df_all_p_heap/heap-phoneUpright-standin-t7088-on.png",
+        "sha256": "f2e75cc57ff15297a975bdc8ebc467ec91ace457de2260e9ad20a02fe121601d"
+       },
+       "onBare": {
+        "file": "out/work/df_all_p_heap/heap-phoneUpright-standin-t7088-onBare.png",
+        "sha256": "53e0fb90005710953d42263768f75a04de26ab8b0f19916655473a7315f2cd50"
+       },
+       "off": {
+        "file": "out/work/df_all_p_heap/heap-phoneUpright-standin-t7088-off.png",
+        "sha256": "50d780af1b423cdd8573a8d7983fcd31847249a721bb359037e9ffa2da492335"
+       },
+       "offBare": {
+        "file": "out/work/df_all_p_heap/heap-phoneUpright-standin-t7088-offBare.png",
+        "sha256": "6b1c639eee59c2d41876acc5dba41b11f2df4bbb8115ddb6caebb489b527ddf5"
+       }
+      }
+     }
+    },
+    "leastPxThatDiffer": 16170
+   }
+  }
+ }
+}

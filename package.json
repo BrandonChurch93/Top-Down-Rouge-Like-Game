@@ -45,6 +45,7 @@
     "review": "node tools/review.mjs",
     "mathcheck": "node tools/mathcheck.mjs",
     "picks": "node tools/picks.mjs",
+    "skips": "node tools/skips.mjs",
     "parts": "node pipeline/parts.mjs",
     "walk": "node tools/walk.mjs",
     "view": "node tools/view.mjs"

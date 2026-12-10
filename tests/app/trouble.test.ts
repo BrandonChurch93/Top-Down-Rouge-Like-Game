@@ -18,7 +18,7 @@ import { BANNERS } from '../../src/ui/binders/g2/trouble';
 import { momentOf as mainMoment, READ_ONLY, SHUT_READ_ONLY, UNSAVED, viewOf as mainView } from '../../src/ui/binders/main_menu';
 import { GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
 import { HELD, momentOf as titleMoment, STORAGE } from '../../src/ui/binders/title';
-import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { composed, SEED, WINDOW_NAMES, windowOf, toDefeat } from './helpers';
 import { browser, shutDoor } from './stand-ins';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -199,8 +199,8 @@ describe('a page beside the one that writes (H6)', () => {
     const rides = b.saves.rides();
     a.core.act('run.pause.resume');
     a.core.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { a.core.act(id); a.core.step(); }
-    expect(a.core.state()!.run.end?.route).toBe('endRun');
+    toDefeat(a.core);
+    expect(a.core.state()!.run.end?.route).toBe('death');
     expect(a.core.act('run.result.retry')).toBe('none');
     await settled(a.saves);
     await settled(b.saves);

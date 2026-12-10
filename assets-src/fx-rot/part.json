@@ -1,0 +1,16 @@
+{
+  "part": "fx-rot",
+  "pack": "common",
+  "size": {
+    "px": 740,
+    "setting": "enemy_lord_body_radius_L",
+    "times": 4.26
+  },
+  "alpha": "asis",
+  "frames": [
+    { "name": "splash-burst", "anchor": [327, 153.5], "file": "pieces/splash-burst.png", "from": "original/t3_rot.png" },
+    { "name": "splash-whole", "anchor": [370, 210], "file": "pieces/splash-whole.png", "from": "original/t3_rot.png" },
+    { "name": "splash-sink", "anchor": [330.5, 79.5], "file": "pieces/splash-sink.png", "from": "original/t3_rot.png" },
+    { "name": "stain", "anchor": [87, 74.5], "file": "pieces/stain.png", "from": "original/t1_rot.png" }
+  ]
+}

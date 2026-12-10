@@ -1,0 +1,79 @@
+{
+  "part": "body-la1-castellan-vane-pikes",
+  "pack": "la1",
+  "size": {
+    "px": 324,
+    "L": 1.17,
+    "pick": "PICK, ruled YES by the lead (Dec 5, 2026, 8:29 AM MT: \"1.17 L, the mounted knight's helmet, a pick, marked, shown to Brandon\"): the standing clump from its ground line to its tallest tip is as high as the top of the mounted knight's helmet (not his plume) over his place, read by eye on the wide still with a ruler. The plan names no height for the row. It is the part's size (part.json, size.L). To undo: this number; the band's depth on the canvas follows it."
+  },
+  "anchor": [
+    91,
+    361
+  ],
+  "frames": [
+    {
+      "name": "rise-1",
+      "file": "keys/rise-1.png",
+      "from": "original/t1_look.png",
+      "lies": "stands"
+    },
+    {
+      "name": "rise-2",
+      "file": "keys/rise-2.png",
+      "from": "original/t1_look.png",
+      "lies": "stands"
+    },
+    {
+      "name": "rise-3",
+      "file": "keys/rise-3.png",
+      "from": "original/t1_look.png",
+      "lies": "stands"
+    },
+    {
+      "name": "stand-1",
+      "file": "keys/stand-1.png",
+      "from": "original/t1_look.png",
+      "lies": "stands"
+    },
+    {
+      "name": "band-1",
+      "file": "keys/band-1.png",
+      "from": "original/t1_band.png",
+      "lies": "flat"
+    },
+    {
+      "name": "band-2",
+      "file": "keys/band-2.png",
+      "from": "original/t1_band.png",
+      "lies": "flat"
+    },
+    {
+      "name": "band-3",
+      "file": "keys/band-3.png",
+      "from": "original/t1_band.png",
+      "lies": "flat"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "solid",
+      "look": "la1_castellan_vane_pikes",
+      "form": "*",
+      "sets": {
+        "rise": [
+          "rise-1",
+          "rise-2",
+          "rise-3"
+        ],
+        "stand": [
+          "stand-1"
+        ],
+        "band": [
+          "band-1",
+          "band-2",
+          "band-3"
+        ]
+      }
+    }
+  ]
+}

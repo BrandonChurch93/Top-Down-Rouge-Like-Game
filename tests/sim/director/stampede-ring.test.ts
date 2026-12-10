@@ -10,13 +10,23 @@
 // lands inside the view."
 // The windows and their top HUD shares are the plan's table of BALANCE-feel.md l.55; the times are the cells
 // of the row of l.114; every other number is a setting.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackSpeed, attackSpeedLS, planTable, proseNumber, settingNumber, settings } from '../../../src/data/index';
-import { viewOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, fieldZoomChoices, viewOf } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, State, Vec } from '../../../src/sim/contract/index';
 import { laneEntry } from '../../../src/sim/director/index';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop, at least
+ * 60,000 for one that reads a pack ...; none stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names for a ride: the lanes are ridden on the director's bed at every view of the data's choices. A limit of the clock only: no rule of the game reads it and no expect
+ * is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const PER_CENT = 100;
 const ROW = attackSpeed('Event Stampede');
@@ -59,9 +69,9 @@ function laid(bed: Bed): Enemy[] {
   });
 }
 
-/** A bed on a window, one step in, on which only the event `kind` is due, now. */
-function bedOn(w: Window, kind: 'stampede' | 'ring'): Bed {
-  const bed = makeBed({ start: { view: viewOf(w.aspect, undefined, w.share) } });
+/** A bed on a window, one step in, on which only the event `kind` is due, now. `zoom`: the zoom its field starts at; the data's setting when not given. */
+function bedOn(w: Window, kind: 'stampede' | 'ring', zoom?: number): Bed {
+  const bed = makeBed({ start: { view: viewOf(w.aspect, undefined, w.share), ...(zoom === undefined ? {} : { fieldZoomStart: zoom }) } });
   bed.steps(1);
   const own = ownOf(bed.state);
   // No other event before the level's end; this one on the next tick.
@@ -99,18 +109,30 @@ describe('the stampede: at the Sprint, from just off the screen where its lane e
 
   // The lane along the window's short axis, from each of its two ends. The heading of a lane that comes in by
   // the top is down the screen, the greater y.
-  const cases = WINDOWS.flatMap((w) => {
+  // The lane starts just off the screen, so the test is one about the view (the lead's rule of Dec 5, 2026,
+  // 7:55 PM MT, (i): "A test that is about the view reads the start from the data and reckons its figures
+  // from it; no figure of a view of 1 typed"): it is ridden at every row of `field_zoom_start_choices`, the
+  // view of 1 first, and the row of l.114, which the plan reckons at a view of 1 ("a centred full-speed
+  // scenario", l.107), is taken by the view's own zoom: the half axis times the zoom, and the row's time
+  // with its way at the Sprint (the time less the tell) times the zoom. At a view of 1 they are the row's.
+  const ZOOMS = [...fieldZoomChoices(makeBed().sim.data)].sort((a, b) => b - a);
+  it('the views the lane is ridden at are the data\'s rows, the view of 1 among them', () => {
+    expect(ZOOMS[0]).toBe(ZOOM_NONE);
+    expect(ZOOMS.length).toBeGreaterThan(1);
+  });
+  const cases = ZOOMS.flatMap((zoom) => WINDOWS.flatMap((w) => {
     const upright = w.aspect < 1;
     return [
-      { w, from: upright ? 'left' : 'top', angle: upright ? 0 : Math.PI / 2 },
-      { w, from: upright ? 'right' : 'bottom', angle: upright ? Math.PI : -Math.PI / 2 },
+      { w, zoom, from: upright ? 'left' : 'top', angle: upright ? 0 : Math.PI / 2 },
+      { w, zoom, from: upright ? 'right' : 'bottom', angle: upright ? Math.PI : -Math.PI / 2 },
     ];
-  });
+  }));
 
-  it.each(cases.map((c) => ({ ...c, name: c.w.name })))('$name, the lane from the $from: the head row stands where he stood no sooner than the row\'s time, later only by the margin, the radius and the top strip', ({ w, from, angle }) => {
-    const bed = bedOn(w, 'stampede');
+  it.each(cases.map((c) => ({ ...c, name: c.w.name })))('$name at a view of $zoom, the lane from the $from: the head row stands where he stood no sooner than the row\'s time, later only by the margin, the radius and the top strip', ({ w, zoom, from, angle }) => {
+    const bed = bedOn(w, 'stampede', zoom);
     const state = bed.state;
     const view = state.view;
+    expect(view.zoom).toBe(zoom);
     const hz = bed.sim.data.stepHz;
     const strip = view.base.hudTop * view.zoom;
     // The knight still at the HUD-clear centre (BALANCE-feel.md l.107: "rider at HUD-clear centre, zero camera lead").
@@ -165,9 +187,13 @@ describe('the stampede: at the Sprint, from just off the screen where its lane e
     const cell = cellOf(w);
     const clearHalf = from === 'left' || from === 'right' ? view.w / 2 : (view.h - strip) / 2;
     // The window of the test is the window of the row: its HUD-clear half axis is the heading's, as the plan rounds it.
-    expect(Math.abs(clearHalf - cell.halfL)).toBeLessThan(1 / PER_CENT);
+    expect(Math.abs(clearHalf - cell.halfL * zoom)).toBeLessThan(1 / PER_CENT);
     const seconds = (reached - warned) / hz;
-    expect(seconds).toBeGreaterThanOrEqual(cell.timeS);
+    // The row's time at this view: the row's own at a view of 1, to the letter; closer, the tell and the
+    // row's way at the Sprint taken by the zoom.
+    const rowTime = zoom === ZOOM_NONE ? cell.timeS : ROW.tell_s + (cell.timeS - ROW.tell_s) * zoom;
+    expect(seconds).toBeGreaterThanOrEqual(rowTime - (zoom === ZOOM_NONE ? 0 : 1 / PER_CENT));
+    if (w === WINDOWS[0]) console.log(`STAMPEDE at a view of ${zoom}, ${w.name}, from the ${from}: the head row where the knight stood ${seconds.toFixed(3)} s after the warning's start; the row of l.114 at a view of 1 says ${cell.timeS} s, the tell ${ROW.tell_s} s`);
     // And later only by what the spawn margin, the body's radius and the top strip (for a lane from the top)
     // add at the Sprint: to the whole tick it arrives in. (It runs from the tick it lands on.)
     const added = (MARGIN + r + (from === 'top' ? strip : 0)) / SPRINT;

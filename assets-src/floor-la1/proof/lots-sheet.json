@@ -1,0 +1,662 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_lots.py",
+ "tree": "cc4912d6854862da756b72d610fa4d81ca856687",
+ "the_stills_tree": "52ccc46cfc46665f72b64f87c7d6a35ab5a0cebd",
+ "main": "main 7e5612b0",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_stills_made_by": "node tests/world/floors/dev/courtyard-still.mjs --windows wide,ipad,phoneUpright,phoneSideways --toward 0,1 --share 0.5 --seconds 20 --view one --paving --packed",
+ "the_bounds": {
+  "least": 3,
+  "twins": 0.25
+ },
+ "the_cut": {
+  "made_by": "assets-src/floor-la1/pieces.py",
+  "pick": {
+   "pieces": {
+    "paving_a": 8,
+    "paving_b": 7,
+    "paving_c": 7,
+    "paving_d": 6,
+    "paving_e": 4,
+    "paving_f": 3
+   },
+   "lum": 120,
+   "warm": 12,
+   "slab": 40,
+   "full": 165,
+   "grow": 1,
+   "touch": 3,
+   "least": 4,
+   "alike": 0.8,
+   "cell_l": 2.3,
+   "shuffle": 977
+  },
+  "groups": {
+   "paving_a": {
+    "slabs": 15,
+    "pieces": 8
+   },
+   "paving_b": {
+    "slabs": 12,
+    "pieces": 7
+   },
+   "paving_c": {
+    "slabs": 14,
+    "pieces": 7
+   },
+   "paving_d": {
+    "slabs": 12,
+    "pieces": 6
+   },
+   "paving_e": {
+    "slabs": 6,
+    "pieces": 4
+   },
+   "paving_f": {
+    "slabs": 5,
+    "pieces": 3
+   }
+  },
+  "lots_in_the_row": 116,
+  "the_cells_step": [
+   2,
+   13
+  ]
+ },
+ "the_lay_over_every_place_of_the_test": {
+  "wide": {
+   "the_view_L": [
+    24,
+    13.5
+   ],
+   "places_looked_at": 1681,
+   "lots_wholly_in_view_mean": 29.87,
+   "the_least_slabs_of_a_lot_laid": 4,
+   "with_a_twin_of_all": 0,
+   "the_worst_place_share_with_a_twin": 0,
+   "the_courtyard_about_its_middle": {
+    "lots_wholly_in_view": 26,
+    "with_a_twin": 0,
+    "the_least_slabs": 4
+   }
+  },
+  "ipad": {
+   "the_view_L": [
+    20.785,
+    15.588
+   ],
+   "places_looked_at": 1681,
+   "lots_wholly_in_view_mean": 29.88,
+   "the_least_slabs_of_a_lot_laid": 4,
+   "with_a_twin_of_all": 0,
+   "the_worst_place_share_with_a_twin": 0,
+   "the_courtyard_about_its_middle": {
+    "lots_wholly_in_view": 21,
+    "with_a_twin": 0,
+    "the_least_slabs": 4
+   }
+  },
+  "phoneUpright": {
+   "the_view_L": [
+    12.225,
+    26.503
+   ],
+   "places_looked_at": 1681,
+   "lots_wholly_in_view_mean": 29.04,
+   "the_least_slabs_of_a_lot_laid": 4,
+   "with_a_twin_of_all": 0,
+   "the_worst_place_share_with_a_twin": 0,
+   "the_courtyard_about_its_middle": {
+    "lots_wholly_in_view": 26,
+    "with_a_twin": 0,
+    "the_least_slabs": 4
+   }
+  },
+  "phoneSideways": {
+   "the_view_L": [
+    26.503,
+    12.225
+   ],
+   "places_looked_at": 1681,
+   "lots_wholly_in_view_mean": 29.81,
+   "the_least_slabs_of_a_lot_laid": 4,
+   "with_a_twin_of_all": 0,
+   "the_worst_place_share_with_a_twin": 0,
+   "the_courtyard_about_its_middle": {
+    "lots_wholly_in_view": 27,
+    "with_a_twin": 0,
+    "the_least_slabs": 4
+   }
+  }
+ },
+ "windows": {
+  "wide": {
+   "window": "wide",
+   "tick": 59,
+   "the_start_of_the_view": 1,
+   "px_a_L": 80.0,
+   "the_view_L": [
+    24,
+    13.5
+   ],
+   "the_views_middle_L": [
+    0,
+    -4.64
+   ],
+   "px_that_differ": {
+    "the whole still against the bare field": 15974,
+    "the bare field against the same without its slabs": 125949
+   },
+   "left_out_for_the_slabs_px": {
+    "groups": 2,
+    "pieces": 139
+   },
+   "on_the_still": {
+    "the_share_of_the_window_that_is_slabs": 0.0561,
+    "places": 31,
+    "places_wholly_in_the_window": 24,
+    "outlines_among_them": 24,
+    "of_them_with_a_twin": 0,
+    "the_largest_place_L2": 1.16,
+    "the_middle_place_L2": 0.58
+   },
+   "by_the_lays_list_on_the_still": {
+    "lots_of_the_list_wholly_in_view": 25,
+    "different_lots_among_them": 25,
+    "of_them_with_a_twin": 0,
+    "the_least_slabs_of_one": 4,
+    "each_found_in_its_box_slab_px_against_painted_px": [
+     0.929,
+     1.067
+    ],
+    "slab_px_outside_every_lots_box_share": 0.0
+   },
+   "the_sheet_of_two_ways_on_the_same_ride_and_view": {
+    "today": {
+     "places_wholly_in_the_window": 19,
+     "outlines_among_them": 6,
+     "of_them_with_a_twin": 17,
+     "the_share_of_the_window_that_is_slabs": 0.0547
+    },
+    "pieces": {
+     "places_wholly_in_the_window": 19,
+     "outlines_among_them": 15,
+     "of_them_with_a_twin": 8,
+     "the_share_of_the_window_that_is_slabs": 0.0397
+    }
+   },
+   "the_panel_cut": [
+    430,
+    280,
+    1290,
+    840
+   ]
+  },
+  "ipad": {
+   "window": "ipad",
+   "tick": 59,
+   "the_start_of_the_view": 1,
+   "px_a_L": 98.53,
+   "the_view_L": [
+    20.78,
+    15.59
+   ],
+   "the_views_middle_L": [
+    0,
+    -4.73
+   ],
+   "px_that_differ": {
+    "the whole still against the bare field": 24124,
+    "the bare field against the same without its slabs": 183715
+   },
+   "left_out_for_the_slabs_px": {
+    "groups": 2,
+    "pieces": 143
+   },
+   "on_the_still": {
+    "the_share_of_the_window_that_is_slabs": 0.0542,
+    "places": 30,
+    "places_wholly_in_the_window": 22,
+    "outlines_among_them": 22,
+    "of_them_with_a_twin": 0,
+    "the_largest_place_L2": 1.14,
+    "the_middle_place_L2": 0.55
+   },
+   "by_the_lays_list_on_the_still": {
+    "lots_of_the_list_wholly_in_view": 22,
+    "different_lots_among_them": 22,
+    "of_them_with_a_twin": 0,
+    "the_least_slabs_of_one": 4,
+    "each_found_in_its_box_slab_px_against_painted_px": [
+     0.933,
+     1.06
+    ],
+    "slab_px_outside_every_lots_box_share": 0.0
+   },
+   "the_sheet_of_two_ways_on_the_same_ride_and_view": {
+    "today": {
+     "places_wholly_in_the_window": 16,
+     "outlines_among_them": 6,
+     "of_them_with_a_twin": 15,
+     "the_share_of_the_window_that_is_slabs": 0.0555
+    },
+    "pieces": {
+     "places_wholly_in_the_window": 17,
+     "outlines_among_them": 15,
+     "of_them_with_a_twin": 4,
+     "the_share_of_the_window_that_is_slabs": 0.0395
+    }
+   },
+   "the_panel_cut": [
+    430,
+    560,
+    1290,
+    1120
+   ]
+  },
+  "phoneSideways": {
+   "window": "phoneSideways",
+   "tick": 59,
+   "the_start_of_the_view": 1,
+   "px_a_L": 96.44,
+   "the_view_L": [
+    26.5,
+    12.23
+   ],
+   "the_views_middle_L": [
+    0,
+    -4.59
+   ],
+   "px_that_differ": {
+    "the whole still against the bare field": 23241,
+    "the bare field against the same without its slabs": 188692
+   },
+   "left_out_for_the_slabs_px": {
+    "groups": 2,
+    "pieces": 131
+   },
+   "on_the_still": {
+    "the_share_of_the_window_that_is_slabs": 0.0583,
+    "places": 30,
+    "places_wholly_in_the_window": 26,
+    "outlines_among_them": 26,
+    "of_them_with_a_twin": 0,
+    "the_largest_place_L2": 1.16,
+    "the_middle_place_L2": 0.62
+   },
+   "by_the_lays_list_on_the_still": {
+    "lots_of_the_list_wholly_in_view": 26,
+    "different_lots_among_them": 26,
+    "of_them_with_a_twin": 0,
+    "the_least_slabs_of_one": 4,
+    "each_found_in_its_box_slab_px_against_painted_px": [
+     0.933,
+     1.043
+    ],
+    "slab_px_outside_every_lots_box_share": 0.0
+   }
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "tick": 59,
+   "the_start_of_the_view": 1,
+   "px_a_L": 96.44,
+   "the_view_L": [
+    12.23,
+    26.5
+   ],
+   "the_views_middle_L": [
+    0,
+    -3.31
+   ],
+   "px_that_differ": {
+    "the whole still against the bare field": 0,
+    "the bare field against the same without its slabs": 197700
+   },
+   "left_out_for_the_slabs_px": {
+    "groups": 1,
+    "pieces": 147
+   },
+   "on_the_still": {
+    "the_share_of_the_window_that_is_slabs": 0.0615,
+    "places": 29,
+    "places_wholly_in_the_window": 25,
+    "outlines_among_them": 24,
+    "of_them_with_a_twin": 2,
+    "the_largest_place_L2": 1.22,
+    "the_middle_place_L2": 0.66
+   },
+   "by_the_lays_list_on_the_still": {
+    "lots_of_the_list_wholly_in_view": 25,
+    "different_lots_among_them": 25,
+    "of_them_with_a_twin": 0,
+    "the_least_slabs_of_one": 4,
+    "each_found_in_its_box_slab_px_against_painted_px": [
+     0.833,
+     1.08
+    ],
+    "slab_px_outside_every_lots_box_share": 0.0
+   },
+   "the_sheet_of_two_ways_on_the_same_ride_and_view": {
+    "today": {
+     "places_wholly_in_the_window": 16,
+     "outlines_among_them": 6,
+     "of_them_with_a_twin": 14,
+     "the_share_of_the_window_that_is_slabs": 0.0468
+    },
+    "pieces": {
+     "places_wholly_in_the_window": 17,
+     "outlines_among_them": 15,
+     "of_them_with_a_twin": 4,
+     "the_share_of_the_window_that_is_slabs": 0.0275
+    }
+   }
+  }
+ },
+ "strips": {
+  "wide": {
+   "made": "node tests/world/floors/dev/ride-strip.mjs --level LA1.3 --windows wide --view full --way 0,1 --seconds 9 --stills 6 --apart 1.5 --out out/work/floors/lots-strip-wide",
+   "level": "LA1.3",
+   "view": "full",
+   "stills": [
+    {
+     "file": "ride-LA1.3-wide-01.png",
+     "clock_s": 1.5,
+     "bodies_stated": 4,
+     "the_knight_L_stated": [
+      0,
+      5.87
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 3,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2239,
+      0.00464
+     ]
+    },
+    {
+     "file": "ride-LA1.3-wide-02.png",
+     "clock_s": 3,
+     "bodies_stated": 10,
+     "the_knight_L_stated": [
+      0,
+      11.86
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 7,
+     "bodies_standing_in_a_lots_box_stated": 1,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2294,
+      0.00623
+     ]
+    },
+    {
+     "file": "ride-LA1.3-wide-03.png",
+     "clock_s": 4.5,
+     "bodies_stated": 11,
+     "the_knight_L_stated": [
+      0,
+      17.64
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 10,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2321,
+      0.00587
+     ]
+    },
+    {
+     "file": "ride-LA1.3-wide-04.png",
+     "clock_s": 6,
+     "bodies_stated": 14,
+     "the_knight_L_stated": [
+      0,
+      17.64
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 13,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2321,
+      0.00621
+     ]
+    },
+    {
+     "file": "ride-LA1.3-wide-05.png",
+     "clock_s": 7.5,
+     "bodies_stated": 14,
+     "the_knight_L_stated": [
+      0,
+      17.64
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 14,
+     "bodies_standing_in_a_lots_box_stated": 5,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2293,
+      0.00734
+     ]
+    },
+    {
+     "file": "ride-LA1.3-wide-06.png",
+     "clock_s": 9,
+     "bodies_stated": 16,
+     "the_knight_L_stated": [
+      0,
+      17.64
+     ],
+     "the_view_L": [
+      24,
+      13.5
+     ],
+     "zoom": 1,
+     "bodies_in_view_stated": 15,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2328,
+      0.00685
+     ]
+    }
+   ],
+   "the_still_with_the_most_bodies_in_a_lots_box": "ride-LA1.3-wide-05.png",
+   "its_frame_px": [
+    430,
+    140,
+    1290,
+    700
+   ],
+   "bodies_in_that_frame_stated": 10,
+   "of_them_standing_in_a_lots_box_stated": 3
+  },
+  "ipad": {
+   "made": "node tests/world/floors/dev/ride-strip.mjs --level LA1.3 --windows ipad --view data --way 1,0 --seconds 9 --stills 6 --apart 1.5 --out out/work/floors/lots-strip-ipad",
+   "level": "LA1.3",
+   "view": "data",
+   "stills": [
+    {
+     "file": "ride-LA1.3-ipad-01.png",
+     "clock_s": 1.5,
+     "bodies_stated": 4,
+     "the_knight_L_stated": [
+      5.87,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 2,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2138,
+      0.00284
+     ]
+    },
+    {
+     "file": "ride-LA1.3-ipad-02.png",
+     "clock_s": 3,
+     "bodies_stated": 10,
+     "the_knight_L_stated": [
+      11.87,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 4,
+     "bodies_standing_in_a_lots_box_stated": 0,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2258,
+      0.00348
+     ]
+    },
+    {
+     "file": "ride-LA1.3-ipad-03.png",
+     "clock_s": 4.5,
+     "bodies_stated": 11,
+     "the_knight_L_stated": [
+      17.64,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 9,
+     "bodies_standing_in_a_lots_box_stated": 1,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2259,
+      0.00438
+     ]
+    },
+    {
+     "file": "ride-LA1.3-ipad-04.png",
+     "clock_s": 6,
+     "bodies_stated": 14,
+     "the_knight_L_stated": [
+      17.64,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 13,
+     "bodies_standing_in_a_lots_box_stated": 1,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2257,
+      0.00468
+     ]
+    },
+    {
+     "file": "ride-LA1.3-ipad-05.png",
+     "clock_s": 7.5,
+     "bodies_stated": 15,
+     "the_knight_L_stated": [
+      17.64,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 14,
+     "bodies_standing_in_a_lots_box_stated": 3,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.2235,
+      0.00395
+     ]
+    },
+    {
+     "file": "ride-LA1.3-ipad-06.png",
+     "clock_s": 9,
+     "bodies_stated": 14,
+     "the_knight_L_stated": [
+      17.64,
+      0
+     ],
+     "the_view_L": [
+      15.59,
+      11.69
+     ],
+     "zoom": 0.75,
+     "bodies_in_view_stated": 12,
+     "bodies_standing_in_a_lots_box_stated": 2,
+     "stone_px_share_in_the_lots_boxes_and_in_the_rest_of_the_field": [
+      0.22,
+      0.0042
+     ]
+    }
+   ],
+   "the_still_with_the_most_bodies_in_a_lots_box": "ride-LA1.3-ipad-05.png",
+   "its_frame_px": [
+    860,
+    700,
+    1720,
+    1260
+   ],
+   "bodies_in_that_frame_stated": 8,
+   "of_them_standing_in_a_lots_box_stated": 3
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The paving as lots of its pieces (way B) built in the game, LA1.3, page 1 of 3, the four windows at the whole field, the bodies as on main 7e5612b0 - 1794x4777.jpg",
+   "bytes": 2862348,
+   "quality": 92,
+   "size": [
+    1794,
+    4777
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The paving as lots of its pieces (way B) built in the game, LA1.3, page 2 of 3, a ride on the wide window, the whole field, the bodies as on main 7e5612b0 - 1798x4128.jpg",
+   "bytes": 2543525,
+   "quality": 92,
+   "size": [
+    1798,
+    4128
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The paving as lots of its pieces (way B) built in the game, LA1.3, page 3 of 3, a ride on the iPad, the closer start, the bodies as on main 7e5612b0 - 1803x3429.jpg",
+   "bytes": 2027122,
+   "quality": 92,
+   "size": [
+    1803,
+    3429
+   ]
+  }
+ ],
+ "fault": "(1) BLURRY WHERE IT SHOULD BE SHARP: the slabs and the worn earth are softer than the grass they lie in; the lots change nothing of it (fault 2 of the denser lay's sheet, open: it waits on the firmer takes or on the floor's things cut for the denser lay). (2) ONE THING READS AS ANOTHER: the smallest lots, four slabs and a few chips, read at the whole field as stepping stones or as a few stones left over, not as a paved place; where a lot is a column of slabs it reads as a path that leads nowhere. (3) VISIBLE SEAM OR EDGE: in some lots two of the pieces hang together only by a chip, so a strip of grass runs between two halves of one lot and a slab stands a little apart from its lot; a piece's outer side that was a joint inside its group is a straighter edge than a painted one. (4) EMPTY OR UNFINISHED AREA: the lots lie evenly over the field, one every two to three L, none large: there is no paved yard and no wide meadow without stone, so the field has no place the eye rests on (way A, which was not built, was the answer to that). (5) ONE THING READS AS ANOTHER, the repeat that is left: no lot of the row comes twice in a window, but two different lots of one group can be alike but for a small piece (the still's measure finds one such pair on the upright phone; the test counts a twin by the lot's number, not by its outline), and the lots of one group share its slabs, so the same large slab with the same crack stands in several lots of a window; and the worn earth under the lots is one picture, only smaller under a smaller lot. (6) DOES NOT MATCH THE APPROVED PICTURE: Brandon approved land 1 with the six groups; he has not seen the lots.",
+ "seen": "LOOKED AT BY ME at the stills' own px: the wide window's whole still in four quarters, the iPad's in four quarters, the middle third of the sideways phone's and the upper third of the upright phone's (its middle and lower thirds on the tree before main was merged, the floor's files the same); of the wide ride the stills at 1.5, 4.5 and 9 s at half their size and the frame of the crowd at 7.5 s at its own px before main was merged; the three pages whole after they were written. WHAT IS SEEN: the six outlines the eye counted are gone: every paved place in a window has its own outline, and by eye I found no two alike in any of the four windows. THE MEASURE FOUND ONE PAIR I DID NOT: on the upright phone two of the 25 places wholly in view are of one outline by the sheet's measure (two different lots of the row, of one group, that differ by a small piece); on the other three windows none. The lots read as what is left of an old paving, slabs with chips about them, most with worn earth under them. A crowd walks over them as over the groups before: the bodies stand on the slabs and on the earth with their own shadows, nothing passes through anything. MY WORD: the repeat that read as a repeat is broken; what a fresh eye would now fault first is the softness of the stone against the grass and the evenness of the spread, not a stamp."
+}

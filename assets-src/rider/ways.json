@@ -1,0 +1,24 @@
+{
+ "order": "The lead's order of Dec 6, 2026, 12:21 AM MT, on Brandon's words of Dec 5, 4:36 PM and 9:31 PM MT: THE KNIGHT RIDING AWAY (up) AND TOWARD (down) in his approved look, ONE take each and one gallop key each, at the game's size on the palest and the darkest floor of land 1, beside his two painted sides, at 100 and 300 percent, computer and upright phone at the closer view of three quarters. Working pictures, nothing cut into the pack.",
+ "zoomRow": 0.75,
+ "takes": {
+  "away": {
+   "file": "original/t5_away.png",
+   "sha256": "cb21d2052d5afe5b9ee70f63556d4889a798a54ce4c2e5555c1fd152ecc6f031",
+   "leftKnight": {"helmTopY": 218, "footY": 618},
+   "says": "riding away (up), a working picture"
+  },
+  "toward": {
+   "file": "original/t6_toward.png",
+   "sha256": "474b707a84648ee247d62f42b8ca45209ca02eb6e4aba5dc73726f15b996c233",
+   "leftKnight": {"helmTopY": 160, "footY": 622},
+   "says": "riding toward (down), a working picture"
+  }
+ },
+ "marks": "leftKnight: the painter's eye on the take's LEFT figure (the painted side again, a measure and not in use), in pixels of the take: the top of his helm under the plume and the under side of his foot. The take's right figure is laid so that this height is the painted knight's own (measured by the script on the rig as rigdraw.py lays it).",
+ "stated": {
+  "ledger": "the game's pictures stand at 294.0 of 300 megabytes (the lead's mail of Dec 6, 2026, 12:21 AM MT: MEASURED by the bodies' builder; not measured here)",
+  "ledgerMb": 294.0,
+  "lineMb": 300
+ }
+}

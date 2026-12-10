@@ -1,7 +1,7 @@
 // A hazard that is no danger mark is read from its effect too (the lead's order of Dec 3, 2026, 10:41 AM
 // MT; the manager's BUILD-30, point 2 (e) and (f); src/sim/contract/types.ts, H4 and H5: "a hazard with
 // `effect` never hurts ... and it is no danger mark"): whatever its raw says, it is listed on the row
-// `warning` and never on `hazard`, a boss's does not shake the picture, and the scene's own rider does not
+// `warning` and never on `hazard`, no boss's hazard shakes the picture by turning live, and the scene's own rider does not
 // flee it. One whose effect is solid has a look of its own and is drawn as
 // game-plan/ENEMIES-behaviours.md l.562 has it, with none of danger's shapes (LEAD-RULINGS.md l.377, LR290).
 // No hazard with an effect is listed under a danger look (the lead's ruling of Dec 3, 2026, 11:34 AM MT, on
@@ -44,7 +44,7 @@ function lay(b: Bed, shape: Shape, more: Partial<Hazard> = {}): Hazard {
 }
 function itemsOf(b: Bed, h: Hazard, alpha = 0): DrawItem[] {
   b.model.tick(b.state, []);
-  return copy(b.model.list(b.state, alpha)).filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
+  return copy(b.model.list(b.state, alpha)).filter((it) => it.id === h.id && it.line !== true && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
 }
 const partsOf = (it: DrawItem): Part[] => { const rec = recorder(); rowOf(it.kind).parts(it, rec.sink); return rec.parts; };
 /** The four shapes a hazard of the rules has, beside the knight, and a box (a reader of Hazard.shape takes AnyShape). */
@@ -226,7 +226,7 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     b.model.tick(b.state, []);
     const list = b.model.list(b.state, 0);
     const ids = new Set(all.map((h) => h.id));
-    const drawn = list.filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && ids.has(it.id));
+    const drawn = list.filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && it.line !== true && ids.has(it.id));
     expect(drawn.length).toBe(all.length);
     const neutral = drawn.filter((it) => it.look === WARNING_NEUTRAL);
     expect(neutral.map((it) => it.id)).toEqual([auraLast.id, auraFirst.id]);
@@ -246,8 +246,10 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     expect(firstBody).toBeGreaterThan(Math.max(...drawn.map((it) => list.indexOf(it))));
   });
 
-  it('shakes the picture for a boss\'s strike that hurts, and not for one with an effect, whatever its raw', () => {
-    const shaken = (more: Partial<Hazard>): number => {
+  it('a boss\'s strike that turns live does not shake the picture, one that hurts no more than one with an effect, whatever its raw; the hit on the knight does', () => {
+    // The lead's ruling of Dec 6, 2026, 9:55 PM MT (strike-shake.test.ts): the shake is of a HIT, never of a
+    // strike that turns live.
+    const shaken = (more: Partial<Hazard>, hit = false): number => {
       const b = bed();
       b.model.tick(b.state, []);
       const h = lay(b, shapesAt(b)[0]!, { owner: 'boss', class: 'Crushing', ...more });
@@ -255,12 +257,14 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
       b.model.tick(b.state, []);
       h.phase = 'live';
       b.state.clock.tick++;
-      b.model.tick(b.state, []);
+      b.model.tick(b.state, hit ? [{ type: 'riderHit', tick: b.state.clock.tick, class: h.class, raw: 1, taken: 1, attack: h.attack, from: -1 }] : []);
       // Between the tick before the strike and the strike's own.
       b.model.list(b.state, 0.5);
       return b.model.shake.amplitudeL;
     };
-    expect(shaken({ raw: 1 })).toBeGreaterThan(0);
+    expect(shaken({ raw: 1 })).toBe(0);
+    // RED CONTROL of the bed: the same strike landing on the knight shakes it.
+    expect(shaken({ raw: 1 }, true)).toBeGreaterThan(0);
     expect(shaken({ raw: 1, effect: SOLID })).toBe(0);
     expect(shaken({ raw: 1, effect: 'none' })).toBe(0);
     expect(shaken({ raw: 0 })).toBe(0);

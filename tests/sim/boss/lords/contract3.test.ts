@@ -160,21 +160,26 @@ describe('what a lord\'s fight says of itself (contract 3: B1 phase and phases, 
       expect(f.state.stats.lordKilled).toBeUndefined();
     });
 
-    it(`land ${land}: the stage stays 'fight' through a break and the death while the switch is off; the pose tells them`, () => {
-      // seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES and its words: the readers outside this folder read
-      // stage === 'fight' alone today. With the switch on this test turns round.
-      expect(LORD_WRITES_BREAK_AND_DYING_STAGES).toBe(false);
+    it(`land ${land}: the stage says 'break' through a break and 'dying' through the death, from the hit's own tick; 'fight' between them; the pose tells them too`, () => {
+      // seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES: on since LORD 36 (the readers outside this folder read the
+      // three stages of a fight that is on). Turned round from "the stage stays 'fight' while the switch is off".
+      expect(LORD_WRITES_BREAK_AND_DYING_STAGES).toBe(true);
       const f = lordFixture({ land });
       enter(f);
+      expect(f.state.boss).toMatchObject({ stage: 'fight' });
       toGate(f);
-      expect(f.state.boss).toMatchObject({ stage: 'fight', pose: 'break' });
+      expect(f.state.boss).toMatchObject({ stage: 'break', pose: 'break' });
       tick(f);
-      expect(f.state.boss).toMatchObject({ stage: 'fight', pose: 'break' });
+      expect(f.state.boss).toMatchObject({ stage: 'break', pose: 'break' });
+      // The break's end gives the stage back on the tick the pose leaves 'break'.
+      until(f, () => own(f).step !== 'break', 'the break ends');
+      expect(f.state.boss!.stage).toBe('fight');
       toPhase(f, kit(f).phases);
+      expect(f.state.boss!.stage).toBe('fight');
       toGate(f);
-      expect(f.state.boss).toMatchObject({ stage: 'fight', pose: 'dying' });
+      expect(f.state.boss).toMatchObject({ stage: 'dying', pose: 'dying' });
       tick(f);
-      expect(f.state.boss).toMatchObject({ stage: 'fight', pose: 'dying' });
+      expect(f.state.boss).toMatchObject({ stage: 'dying', pose: 'dying' });
     });
   }
 });

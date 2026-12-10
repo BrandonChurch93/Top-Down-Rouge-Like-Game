@@ -12,9 +12,9 @@ import type { SettingName } from '../../../../src/data/index';
 import type { DamageClass } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { idByName } from './bed';
+import { atWindowItself, idByName } from './bed';
 
-const probe = makeBed();
+const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const FACTOR = 'wave_dmg_land_mult';
 /** The first land of the plan, and the first whose factor is not one (the plan's land 4). */
@@ -26,7 +26,7 @@ const steps = (land: number, level: number): number => (1 + settingNumber('level
 function warned(elite: string, land: number, level: number): { cls: DamageClass; raw: number | undefined }[] {
   const cards = all.filter((c) => c.elite === elite);
   const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   bed.state.meta.level = { land, level };
   const rider = bed.state.rider.pos;
   const e = bed.put(idByName(elite).id, 'namedElite', { x: rider.x + far, y: rider.y });

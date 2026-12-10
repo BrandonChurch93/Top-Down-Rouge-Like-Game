@@ -1,0 +1,446 @@
+{
+ "note": "MADE BY assets-src/rider/outline-game.py. MEASURED on the stills themselves, a window, a floor, a pose: the pixels of the pair that differ, the box of them, the pixels of the cut that differ from the field's own picture, and on how many of the differing pixels the still with the pale line is the lighter and the nearer the line's colour.",
+ "windows": {
+  "wide screen": {
+   "width": 1920,
+   "height": 1080,
+   "step": 2,
+   "enemies": 0,
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "floors": {
+    "the palest place": {
+     "halt": {
+      "pxPerL": 80,
+      "at": [
+       496,
+       672.0
+      ],
+      "cut": [
+       396,
+       556,
+       636,
+       704
+      ],
+      "pixelsThatDiffer": 2333,
+      "boxOfThem": [
+       434,
+       563,
+       571,
+       678
+      ],
+      "pixelsOfTheCutNotTheFields": 7697,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 1996,
+      "ofThemItIsNearerThePaleLinesColour": 1995,
+      "floorLight": 137.8
+     },
+     "gallop": {
+      "pxPerL": 80,
+      "at": [
+       496,
+       672.0
+      ],
+      "cut": [
+       396,
+       556,
+       636,
+       704
+      ],
+      "pixelsThatDiffer": 2512,
+      "boxOfThem": [
+       424,
+       565,
+       572,
+       673
+      ],
+      "pixelsOfTheCutNotTheFields": 8699,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2174,
+      "ofThemItIsNearerThePaleLinesColour": 2176,
+      "floorLight": 137.8
+     }
+    },
+    "the darkest place": {
+     "halt": {
+      "pxPerL": 80,
+      "at": [
+       1024,
+       856.0
+      ],
+      "cut": [
+       924,
+       740,
+       1164,
+       888
+      ],
+      "pixelsThatDiffer": 2322,
+      "boxOfThem": [
+       962,
+       747,
+       1099,
+       862
+      ],
+      "pixelsOfTheCutNotTheFields": 7643,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 1996,
+      "ofThemItIsNearerThePaleLinesColour": 1991,
+      "floorLight": 116.2
+     },
+     "gallop": {
+      "pxPerL": 80,
+      "at": [
+       1024,
+       856.0
+      ],
+      "cut": [
+       924,
+       740,
+       1164,
+       888
+      ],
+      "pixelsThatDiffer": 2496,
+      "boxOfThem": [
+       952,
+       749,
+       1100,
+       857
+      ],
+      "pixelsOfTheCutNotTheFields": 8652,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2173,
+      "ofThemItIsNearerThePaleLinesColour": 2173,
+      "floorLight": 116.2
+     }
+    }
+   }
+  },
+  "iPad": {
+   "width": 2048,
+   "height": 1536,
+   "step": 2,
+   "enemies": 0,
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "floors": {
+    "the palest place": {
+     "halt": {
+      "pxPerL": 98.53,
+      "at": [
+       517.5,
+       933.9
+      ],
+      "cut": [
+       394,
+       791,
+       690,
+       973
+      ],
+      "pixelsThatDiffer": 3544,
+      "boxOfThem": [
+       441,
+       799,
+       610,
+       941
+      ],
+      "pixelsOfTheCutNotTheFields": 11673,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3156,
+      "ofThemItIsNearerThePaleLinesColour": 3161,
+      "floorLight": 137.8
+     },
+     "gallop": {
+      "pxPerL": 98.53,
+      "at": [
+       517.5,
+       933.9
+      ],
+      "cut": [
+       394,
+       791,
+       690,
+       973
+      ],
+      "pixelsThatDiffer": 3694,
+      "boxOfThem": [
+       428,
+       802,
+       611,
+       935
+      ],
+      "pixelsOfTheCutNotTheFields": 13155,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3149,
+      "ofThemItIsNearerThePaleLinesColour": 3148,
+      "floorLight": 137.8
+     }
+    },
+    "the darkest place": {
+     "halt": {
+      "pxPerL": 98.53,
+      "at": [
+       1558.1,
+       1157.6
+      ],
+      "cut": [
+       1435,
+       1015,
+       1730,
+       1197
+      ],
+      "pixelsThatDiffer": 3324,
+      "boxOfThem": [
+       1482,
+       1023,
+       1651,
+       1165
+      ],
+      "pixelsOfTheCutNotTheFields": 11562,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2842,
+      "ofThemItIsNearerThePaleLinesColour": 2838,
+      "floorLight": 116.2
+     },
+     "gallop": {
+      "pxPerL": 98.53,
+      "at": [
+       1558.1,
+       1157.6
+      ],
+      "cut": [
+       1435,
+       1015,
+       1730,
+       1197
+      ],
+      "pixelsThatDiffer": 3773,
+      "boxOfThem": [
+       1469,
+       1025,
+       1651,
+       1158
+      ],
+      "pixelsOfTheCutNotTheFields": 13120,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3423,
+      "ofThemItIsNearerThePaleLinesColour": 3420,
+      "floorLight": 116.2
+     }
+    }
+   }
+  },
+  "upright phone": {
+   "width": 1179,
+   "height": 2556,
+   "step": 2,
+   "enemies": 0,
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "floors": {
+    "the palest place": {
+     "halt": {
+      "pxPerL": 96.44,
+      "at": [
+       504.6,
+       281.3
+      ],
+      "cut": [
+       384,
+       141,
+       673,
+       320
+      ],
+      "pixelsThatDiffer": 3321,
+      "boxOfThem": [
+       430,
+       149,
+       595,
+       289
+      ],
+      "pixelsOfTheCutNotTheFields": 11129,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2891,
+      "ofThemItIsNearerThePaleLinesColour": 2891,
+      "floorLight": 137.6
+     },
+     "gallop": {
+      "pxPerL": 96.44,
+      "at": [
+       504.6,
+       281.3
+      ],
+      "cut": [
+       384,
+       141,
+       673,
+       320
+      ],
+      "pixelsThatDiffer": 3618,
+      "boxOfThem": [
+       417,
+       152,
+       596,
+       282
+      ],
+      "pixelsOfTheCutNotTheFields": 12625,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3167,
+      "ofThemItIsNearerThePaleLinesColour": 3175,
+      "floorLight": 137.6
+     }
+    },
+    "the darkest place": {
+     "halt": {
+      "pxPerL": 96.44,
+      "at": [
+       321.4,
+       264.9
+      ],
+      "cut": [
+       201,
+       125,
+       490,
+       303
+      ],
+      "pixelsThatDiffer": 3303,
+      "boxOfThem": [
+       247,
+       133,
+       412,
+       272
+      ],
+      "pixelsOfTheCutNotTheFields": 11091,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2898,
+      "ofThemItIsNearerThePaleLinesColour": 2904,
+      "floorLight": 110.4
+     },
+     "gallop": {
+      "pxPerL": 96.44,
+      "at": [
+       321.4,
+       264.9
+      ],
+      "cut": [
+       201,
+       125,
+       490,
+       303
+      ],
+      "pixelsThatDiffer": 3630,
+      "boxOfThem": [
+       234,
+       135,
+       413,
+       266
+      ],
+      "pixelsOfTheCutNotTheFields": 12576,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3208,
+      "ofThemItIsNearerThePaleLinesColour": 3210,
+      "floorLight": 110.4
+     }
+    }
+   }
+  },
+  "sideways phone": {
+   "width": 2556,
+   "height": 1179,
+   "step": 2,
+   "enemies": 0,
+   "treeData": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
+   "floors": {
+    "the palest place": {
+     "halt": {
+      "pxPerL": 96.44,
+      "at": [
+       785.2,
+       737.0
+      ],
+      "cut": [
+       665,
+       597,
+       954,
+       776
+      ],
+      "pixelsThatDiffer": 3319,
+      "boxOfThem": [
+       710,
+       605,
+       876,
+       744
+      ],
+      "pixelsOfTheCutNotTheFields": 11166,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2904,
+      "ofThemItIsNearerThePaleLinesColour": 2905,
+      "floorLight": 138.0
+     },
+     "gallop": {
+      "pxPerL": 96.44,
+      "at": [
+       785.2,
+       737.0
+      ],
+      "cut": [
+       665,
+       597,
+       954,
+       776
+      ],
+      "pixelsThatDiffer": 3597,
+      "boxOfThem": [
+       698,
+       606,
+       876,
+       738
+      ],
+      "pixelsOfTheCutNotTheFields": 12666,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3186,
+      "ofThemItIsNearerThePaleLinesColour": 3185,
+      "floorLight": 138.0
+     }
+    },
+    "the darkest place": {
+     "halt": {
+      "pxPerL": 96.44,
+      "at": [
+       1929.0,
+       744.7
+      ],
+      "cut": [
+       1808,
+       605,
+       2098,
+       783
+      ],
+      "pixelsThatDiffer": 3273,
+      "boxOfThem": [
+       1854,
+       613,
+       2020,
+       752
+      ],
+      "pixelsOfTheCutNotTheFields": 11141,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 2922,
+      "ofThemItIsNearerThePaleLinesColour": 2925,
+      "floorLight": 117.0
+     },
+     "gallop": {
+      "pxPerL": 96.44,
+      "at": [
+       1929.0,
+       744.7
+      ],
+      "cut": [
+       1808,
+       605,
+       2098,
+       783
+      ],
+      "pixelsThatDiffer": 3570,
+      "boxOfThem": [
+       1842,
+       615,
+       2020,
+       746
+      ],
+      "pixelsOfTheCutNotTheFields": 12557,
+      "ofThemTheStillWithThePaleLineIsTheLighter": 3146,
+      "ofThemItIsNearerThePaleLinesColour": 3145,
+      "floorLight": 117.0
+     }
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The knight in the game with the dark edge alone beside the same with the pale line, halt and gallop on the palest and the darkest place of land 1, four windows at 100 percent - 1484x2171.jpg",
+  "bytes": 1491629,
+  "jpegQuality": 92
+ }
+}

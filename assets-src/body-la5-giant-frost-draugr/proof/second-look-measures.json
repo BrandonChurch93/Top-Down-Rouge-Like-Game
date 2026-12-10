@@ -1,0 +1,138 @@
+{
+ "tree": "TREE: 352e356dd5f734e0156bc3aa41c2ab65e80948ac, no uncommitted file of src/ or assets-src/ (that tree stood untouched for its whole run: this sheet was built beside it from a copy of this folder as pushed in 69552d82f6c5658e09428bee7f2e7bd39338f0d3, with second-look.py)",
+ "approved": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+ "approvedSha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+ "pxPerL": 64.91815476190476,
+ "drawnLengthL": 1.85,
+ "looks": [
+  {
+   "name": "take 1, NOT kept",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la5-giant-frost-draugr/original/t1_look.png",
+   "take": 1,
+   "canvas": [
+    1145,
+    1374
+   ],
+   "outline": [
+    942,
+    1284
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  },
+  {
+   "name": "take 2, KEPT by the painter",
+   "model": "gpt_image_2_6_flare",
+   "file": "assets-src/body-la5-giant-frost-draugr/original/t2_look.png",
+   "take": 2,
+   "canvas": [
+    1254,
+    1254
+   ],
+   "outline": [
+    1187,
+    1195
+   ],
+   "paintOnEdge": {
+    "left": 0,
+    "right": 0,
+    "top": 0,
+    "bottom": 0
+   }
+  }
+ ],
+ "keysSheet": {
+  "file": "assets-src/body-la5-giant-frost-draugr/original/t1_rest.png",
+  "canvas": [
+   1774,
+   887
+  ]
+ },
+ "grounds": [
+  {
+   "ground": "open snow",
+   "patch": [
+    800,
+    270,
+    1370,
+    490
+   ],
+   "laidTimes": 1,
+   "asTaken": [
+    {
+     "p10": 2.64,
+     "middle": 4.6,
+     "contourPx": 602,
+     "differPx": 5377
+    },
+    {
+     "p10": 2.66,
+     "middle": 4.64,
+     "contourPx": 726,
+     "differPx": 5709
+    }
+   ],
+   "darkEdge": [
+    {
+     "p10": 3.29,
+     "middle": 6.05,
+     "contourPx": 560,
+     "differPx": 5711
+    },
+    {
+     "p10": 3.04,
+     "middle": 6.11,
+     "contourPx": 685,
+     "differPx": 6152
+    }
+   ],
+   "takesDifferPx": 23812
+  },
+  {
+   "ground": "the dark paving",
+   "patch": [
+    520,
+    390,
+    780,
+    610
+   ],
+   "laidTimes": 2,
+   "asTaken": [
+    {
+     "p10": 1.78,
+     "middle": 3.4,
+     "contourPx": 602,
+     "differPx": 5354
+    },
+    {
+     "p10": 1.89,
+     "middle": 3.36,
+     "contourPx": 726,
+     "differPx": 5647
+    }
+   ],
+   "darkEdge": [
+    {
+     "p10": 2.41,
+     "middle": 4.28,
+     "contourPx": 560,
+     "differPx": 5685
+    },
+    {
+     "p10": 2.25,
+     "middle": 4.05,
+     "contourPx": 685,
+     "differPx": 6072
+    }
+   ],
+   "takesDifferPx": 8097
+  }
+ ],
+ "sheet": "Dusk Knight - Work In Progress - Giant Frost Draugr, his first key sheet and the look taken again, take 1 beside take 2 - 1320x2746.jpg",
+ "bytes": 1143770
+}

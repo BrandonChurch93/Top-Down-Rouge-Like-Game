@@ -27,10 +27,17 @@
 // `hit` of `hazardEnded`: true where the mark was spent by a step that is not the lord's (the rider's step
 // spends a hazard that landed), which the frame finds at its next look, a tick after the hit (the rider's
 // step 10 runs after this module's step 6); false where the frame or the card ended it.
+// A MARK LAID TO BE SEEN TO ITS STRIKE'S END (the contract's Hazard.seen; frame.ts, seenToItsEnd): the rider's
+// rule spends it by the word and leaves it standing, so it is over when the strike ends it and not before:
+// its ONE end is said then, and as a hit where the word says its hit had landed (seenSpent, `landed`).
+// PICK (events.ts: "a hazard is over: a shot ended, hit or missed; a lasting thing is gone"; "the end of a
+// boss's lasting thing ends its loop of the sound"): the end waits for the strike's last tick, since the
+// blade is seen crossing until then; `riderHit` has said the blow on its own tick. To undo: say the end at
+// the hit and none at the strike's end, by a mark of its own in the frame's memory.
 // PICK (ENEMIES-lords.md l.43 "Clear every attack in flight and its mark" at a Rise again; the event has one `hit`):
 // at a Rise again's rest every mark ends as not hit, the one that felled him too: the rider's own step
 // spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
-import { wholeOf } from '../../contract/index';
+import { seenSpent, wholeOf } from '../../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../../contract/index';
 import type { AttackBeat } from '../../contract/index';
 import { cos, sin } from '../../../core/math';
@@ -43,6 +50,11 @@ export interface StoodMark {
   phase: 'tell' | 'live' | 'gone';
   /** True while the hazard's mark is a preview (types.ts, HazardMark.preview). */
   preview: boolean;
+  /**
+   * True where the hazard stands, seen and hurting no more (the contract's Hazard.seen, read by seenSpent):
+   * its one hit landed and it is seen to its strike's end. Absent says the same as false.
+   */
+  landed?: boolean;
 }
 
 /** The marks the two lists hold now. `nameOf` gives a card's name by its code (the name its hazards carry). */
@@ -50,7 +62,7 @@ export function marksOf(state: State, hazards: readonly number[], card: string, 
   const out: StoodMark[] = [];
   const look = (id: number, code: string): void => {
     const h = state.hazards.find((x) => x.id === id);
-    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase, preview: h?.mark?.preview === true });
+    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase, preview: h?.mark?.preview === true, landed: h !== undefined && seenSpent(h) });
   };
   for (const id of hazards) look(id, card);
   for (const m of held) look(m.id, m.card);
@@ -95,7 +107,7 @@ export function sayMarks(state: State, ctx: Ctx, body: { id: number; body: DataI
   for (const m of now) after.add(m.id);
   for (const m of was) {
     if (after.has(m.id)) continue;
-    ctx.emit({ type: 'hazardEnded', attack: m.attack, hit: !cancelled && m.phase === 'gone', id: body.id, body: body.body });
+    ctx.emit({ type: 'hazardEnded', attack: m.attack, hit: !cancelled && (m.phase === 'gone' || m.landed === true), id: body.id, body: body.body });
   }
   const say = (h: Hazard, beat: AttackBeat): void => {
     ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat, pos: placeOf(wholeOf(h.shape)) });

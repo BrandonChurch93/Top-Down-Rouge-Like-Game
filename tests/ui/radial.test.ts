@@ -116,7 +116,7 @@ describe('the words of a radial gradient (radialOf)', () => {
   });
 
   it('RED CONTROL: any other fill is no radial ground', () => {
-    for (const css of ['#102030', ink, `linear-gradient(90deg, ${none}, ${ink})`, `radial-gradient(ellipse farthest-side at 50% 100%, ${none} 58%, ${ink} 100%)`,
+    for (const css of ['#102030', ink, `linear-gradient(90deg, ${none}, ${ink})`, `radial-gradient(ellipse farthest-corner at 50% 100%, ${none} 58%, ${ink} 100%)`,
       `radial-gradient(closest-side, ${ink}, ${none}),radial-gradient(closest-side, ${ink}, ${none})`, `radial-gradient(closest-side, ${ink})`,
       `radial-gradient(closest-side, ${ink} 80%, ${none} 20%)`, `radial-gradient(closest-side, ${ink}, ${ink}, ${none})`]) expect(radialOf(css, box, units), css).toBeNull();
     expect(radialOf(`radial-gradient(closest-side, ${ink}, ${none})`, box, { width: 0, height: 0 })).toBeNull();

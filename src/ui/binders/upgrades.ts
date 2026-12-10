@@ -1,7 +1,8 @@
 // The binder of Upgrades (the forge): ten kinds of five ranks and three single purchases, the wallet, the row
 // picked with what it gives now and next, its price on BUY, and REFUND. A menu: no run is on hand (state is
-// null). The file's boxes stay the composer's: the app shows the moment momentOf names for the view (the
-// detail card is composed in four forms) and this binder says its words, ranks, prices and what is dead.
+// null). The file's boxes stay the composer's but for a price that stands under its pips (./g2/row-ink.ts,
+// `layStack`): the app shows the moment momentOf names for the view (the detail card is composed in four
+// forms) and this binder says its words, ranks, prices and what is dead.
 // See src/ui/bind.ts for a binder's shape.
 import { dataTableIds, dataTableNumber, pricePerRankWeights, settingNumber, strings } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -10,7 +11,9 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { hasWords } from '../words';
 import type { Step } from '../road';
+import { headed, layStack } from './g2/row-ink';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 
@@ -231,6 +234,8 @@ export function show(elements: LayoutElement[], view: ForgeView): void {
   const none = spent(view) === 0;
   setLive(find(elements, (el) => el.role === 'secondary' && el.text_key === REFUND), !none);
   for (const el of keyed(`${KEY}refund_none`)) { if (none) delete el.hidden; else el.hidden = true; }
+  // A price under its pips stands in the middle of the room the pips leave it (./g2/row-ink.ts): after the rows say what they hold.
+  layStack(elements);
 }
 const hidden = (el: LayoutElement): boolean | undefined => el.hidden;
 
@@ -243,7 +248,9 @@ export function newSaveView(): ForgeView {
   return { gold: null, ranks: {}, singles: [], selected: KINDS[0]?.id ?? '' };
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+const laid: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
+/** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
+export const bind: Binder = headed(walleted(laid));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

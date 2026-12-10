@@ -1,0 +1,173 @@
+{
+ "main": "5c604899",
+ "words": {
+  "line": 1.3,
+  "heels": 0.42
+ },
+ "windows": {
+  "wide": [
+   {
+    "tick": 21020,
+    "state": "tell",
+    "card": "Giant Hook, inherited giant Swarmer move",
+    "body": "enemy_la1_giant_boar_raider",
+    "form": "giant",
+    "groundPx": [
+     809.8,
+     318.3
+    ],
+    "radiusPx": 48,
+    "beforeUnlikeAfterPx": 8995,
+    "afterUnlikeRuledLookPx": 0,
+    "before": {
+     "changedPx": 7652,
+     "boxPx": [
+      141,
+      137
+     ],
+     "rimWantedPx": 124.8,
+     "middleOffGroundPx": [
+      -0.3,
+      0.2
+     ],
+     "boxOverHisCircle": 1.469
+    },
+    "after": {
+     "changedPx": 1343,
+     "boxPx": [
+      59,
+      57
+     ],
+     "rimWantedPx": 52.4,
+     "middleOffGroundPx": [
+      -0.3,
+      0.2
+     ],
+     "boxOverHisCircle": 0.615
+    }
+   },
+   {
+    "tick": 22680,
+    "state": "move",
+    "card": "",
+    "body": "enemy_la1_giant_boar_raider",
+    "form": "giant",
+    "groundPx": [
+     1116.5,
+     532.6
+    ],
+    "radiusPx": 48,
+    "beforeUnlikeAfterPx": 9006,
+    "afterUnlikeRuledLookPx": 0,
+    "before": {
+     "changedPx": 7659,
+     "boxPx": [
+      139,
+      138
+     ],
+     "rimWantedPx": 124.8,
+     "middleOffGroundPx": [
+      0.0,
+      0.4
+     ],
+     "boxOverHisCircle": 1.448
+    },
+    "after": {
+     "changedPx": 1347,
+     "boxPx": [
+      58,
+      58
+     ],
+     "rimWantedPx": 52.4,
+     "middleOffGroundPx": [
+      -0.5,
+      0.4
+     ],
+     "boxOverHisCircle": 0.604
+    }
+   }
+  ],
+  "phoneUpright": [
+   {
+    "tick": 21300,
+    "state": "tell",
+    "card": "G1",
+    "body": "enemy_la1_giant_boar_raider",
+    "form": "giant",
+    "groundPx": [
+     841.6,
+     670
+    ],
+    "radiusPx": 57.9,
+    "beforeUnlikeAfterPx": 12650,
+    "afterUnlikeRuledLookPx": 0,
+    "before": {
+     "changedPx": 10686,
+     "boxPx": [
+      168,
+      162
+     ],
+     "rimWantedPx": 150.5,
+     "middleOffGroundPx": [
+      0.4,
+      0.0
+     ],
+     "boxOverHisCircle": 1.451
+    },
+    "after": {
+     "changedPx": 1964,
+     "boxPx": [
+      70,
+      68
+     ],
+     "rimWantedPx": 63.2,
+     "middleOffGroundPx": [
+      0.4,
+      0.0
+     ],
+     "boxOverHisCircle": 0.604
+    }
+   },
+   {
+    "tick": 22680,
+    "state": "move",
+    "card": "",
+    "body": "enemy_la1_giant_boar_raider",
+    "form": "giant",
+    "groundPx": [
+     659.9,
+     1696.6
+    ],
+    "radiusPx": 57.9,
+    "beforeUnlikeAfterPx": 13092,
+    "afterUnlikeRuledLookPx": 0,
+    "before": {
+     "changedPx": 11124,
+     "boxPx": [
+      167,
+      170
+     ],
+     "rimWantedPx": 150.5,
+     "middleOffGroundPx": [
+      0.6,
+      -0.6
+     ],
+     "boxOverHisCircle": 1.442
+    },
+    "after": {
+     "changedPx": 1968,
+     "boxPx": [
+      70,
+      71
+     ],
+     "rimWantedPx": 63.2,
+     "middleOffGroundPx": [
+      0.1,
+      -0.1
+     ],
+     "boxOverHisCircle": 0.604
+    }
+   }
+  ]
+ }
+}

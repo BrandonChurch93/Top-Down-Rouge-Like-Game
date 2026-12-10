@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
-import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, mine, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
+import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, mine, readPart, sharpest, writeAll, closeView } from '../../../pipeline/art/pack.mjs';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { alphaBox, cleanAlpha, cutByAlpha, resize, shelves } from '../../../pipeline/art/lib/image.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
@@ -58,7 +58,7 @@ describe('npm run art', () => {
     expect(Object.keys(json.sources)).toContain('pipeline/art/test-part/test-body/turn.png');
   });
 
-  it('keeps every sheet at 4096 a side or under, every frame inside its sheet with its border', () => {
+  it('keeps every sheet at the largest side of the packer or under, every frame inside its sheet with its border', () => {
     for (const s of json.sheets) { expect(s.width).toBeLessThanOrEqual(MAX_SIDE); expect(s.height).toBeLessThanOrEqual(MAX_SIDE); }
     for (const [name, f] of Object.entries(json.frames) as [string, { sheet: number; x: number; y: number; w: number; h: number }][]) {
       const s = json.sheets[f.sheet];
@@ -100,6 +100,52 @@ describe('npm run art', () => {
     for (const [name, px] of all) expect((s.windows as Record<string, number>)[name]).toBeCloseTo(px, 9);
     expect(s.pxPerL).toBeCloseTo(Math.max(...all.map(([, px]) => px)), 9);
     expect(json.pxPerL).toBeCloseTo(s.pxPerL, 5);
+  });
+
+  it("says what the field's closest view asks of the pack, by field_zoom_start read by name (addendum 031, rule 15)", () => {
+    const cfg = JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8'));
+    const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8'));
+    const rule = { areaL2: settings.view_area_L2.value, minAspect: settings.view_min_aspect.value, maxAspect: settings.view_max_aspect.value };
+    const start = settings.field_zoom_start.value as number;
+    const whole = Math.max(...(settings.field_zoom_start_choices.value as number[])); // the view of today, where the rule is off
+    expect(start).toBeGreaterThan(0);
+    expect(start).toBeLessThanOrEqual(whole);
+    const cut = sharpest();
+    // the data's own start: every window shows its pixels for 1 L divided by it, and the sharpest one is drawn
+    // larger than cut by the view's own share and no more
+    const now = closeView();
+    expect(now.start).toBe(start);
+    expect(now.cut).toBe(cut.pxPerL);
+    for (const [name, w] of Object.entries(cfg.windows as Record<string, { width?: number; height?: number }>)) {
+      if (typeof w !== 'object' || !w.width) continue;
+      const px = visibleArea(w.width!, w.height!, rule).pxPerL / start;
+      expect(now.windows[name].pxPerL, name).toBeCloseTo(px, 9);
+      expect(now.windows[name].times, name).toBeCloseTo(px / cut.pxPerL, 9);
+    }
+    expect(now.most.name).toBe(cut.name);
+    expect(now.most.times).toBeCloseTo(whole / start, 9);
+    // PACK.md's table: each choice it names is this sum at that choice, to the two places it prints
+    const doc = readFileSync(join(ROOT, 'pipeline/art/PACK.md'), 'utf8');
+    const from = doc.indexOf('### The closer view');
+    expect(from).toBeGreaterThan(0);
+    const lines = doc.slice(from).split('\n');
+    const head = lines.findIndex((l) => l.startsWith('| Window | px a L at '));
+    expect(head).toBeGreaterThan(0);
+    const choices = [...lines[head].matchAll(/px a L at ([0-9.]+)/g)].map((m) => Number(m[1]));
+    expect(choices.length).toBeGreaterThanOrEqual(2);
+    const rows = [];
+    for (let i = head + 2; lines[i]?.startsWith('|'); i++) rows.push(lines[i].split('|').slice(1, -1).map((c) => c.trim()));
+    const names = Object.keys(cut.windows);
+    expect(rows).toHaveLength(names.length);
+    for (const row of rows) {
+      const name = names.find((n) => row[0].startsWith(`${n} `));
+      expect(name, row[0]).toBeDefined();
+      choices.forEach((c, k) => {
+        const at = closeView(ROOT, c).windows[name!];
+        expect(row[1 + 2 * k], `${name} at ${c}`).toBe(at.pxPerL.toFixed(2));
+        expect(row[2 + 2 * k], `${name} at ${c}`).toBe(at.times.toFixed(2));
+      });
+    }
   });
 });
 

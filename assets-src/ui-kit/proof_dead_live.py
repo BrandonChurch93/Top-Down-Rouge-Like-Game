@@ -35,6 +35,7 @@ STILLS, BARE = (os.path.join(ROOT, 'out', 'work', 'stills', d) for d in ('kit', 
 WINDOWS = {'wide': 'the wide window', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
 # the sheet's own: the share of the largest change that makes a pixel a word's, and px of the sheet
 WORDS_SHARE = 0.5
+WHAT = 'kit dead plate beside a live one at 100 percent in the four windows'
 PAD, GAP, LEAD = 28, 24, 30
 HEAVY, WEBP = 2_000_000, 92
 PAPER, INK, FAINT, RULE = (24, 24, 28), (236, 232, 220), (160, 160, 150), (70, 70, 76)
@@ -114,13 +115,29 @@ def line_of(m):
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    tree, pairs = sys.argv[1], [a.split('=') for a in sys.argv[2:]]
+    args = sys.argv[1:]
+    # `--what "<words>"` names the sheet's file after `Dusk Knight - ` (a sheet of some pairs alone, so that it does
+    # not take the name of the sheet of the three); with none, the name it always had.
+    what = WHAT
+    if args[0] == '--what':
+        what, args = args[1], args[2:]
+    tree, pairs = args[0], [a.split('=') for a in args[1:]]
     floors = json.load(open(os.path.join(ROOT, 'src', 'data', 'ui', 'rules.json')))['contrast']
     sizes = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows']
-    rows, numbers = [], {}
+    rows, numbers, proved = [], {}, []
     for window, said in WINDOWS.items():
         for live_spec, dead_spec in pairs:
             live, dead = button(live_spec, window, True), button(dead_spec, window, False)
+            # THE PROOF THAT THE TWO DIFFER, before a sheet sets them side by side: a dead cut that is pixel for
+            # pixel its live one is no pair, and no sheet is made of it.
+            if live['cut'].size == dead['cut'].size:
+                differ = int(np.any(np.asarray(live['cut']) != np.asarray(dead['cut']), axis=2).sum())
+                if differ == 0:
+                    raise SystemExit(f'{live_spec} = {dead_spec}, {window}: the dead cut is pixel for pixel the live one; no sheet')
+                dead['differ_px'] = differ
+            else:
+                dead['differ_px'] = None  # of two sizes: they differ by their size
+            proved.append((window, live_spec, dead_spec, dead['differ_px'], live['cut'].size, dead['cut'].size))
             rows.append((window, said, live, dead))
             numbers.setdefault(window, []).append({k: {x: v for x, v in m.items() if x != 'cut'} for k, m in (('live', live), ('dead', dead))})
     head = [
@@ -159,7 +176,7 @@ def main():
         draw.text((PAD, y), 'dead:  ' + line_of(d), font=SMALL, fill=INK); y += LEAD
         draw.text((PAD, y), f'dead against live:  plate L* {d["plate_L"] - l["plate_L"]:+.1f}, C* {d["plate_C"] - l["plate_C"]:+.1f}   words L* {d["words_L"] - l["words_L"]:+.1f}, C* {d["words_C"] - l["words_C"]:+.1f}'
                   f'   contrast {d["contrast"] / l["contrast"]:.2f} of the live one\'s', font=SMALL, fill=FAINT); y += LEAD + GAP
-    out = os.path.join(HERE, 'proof', f'Dusk Knight - kit dead plate beside a live one at 100 percent in the four windows - {sheet.width}x{sheet.height}.png')
+    out = os.path.join(HERE, 'proof', f'Dusk Knight - {what} - {sheet.width}x{sheet.height}.png')
     sheet.save(out, optimize=True)
     if os.path.getsize(out) > HEAVY:
         os.remove(out)
@@ -167,6 +184,8 @@ def main():
         sheet.save(out, 'WEBP', quality=WEBP, method=6)
     os.makedirs(os.path.join(ROOT, 'out', 'work'), exist_ok=True)
     json.dump(numbers, open(os.path.join(ROOT, 'out', 'work', 'dead_live.json'), 'w'), indent=1)
+    for window, live_spec, dead_spec, differ, ls, ds in proved:
+        print(f'PROVED {window}: {dead_spec} differs from {live_spec} in ' + (f'{differ} of {ls[0] * ls[1]} px' if differ is not None else f'its size, {ds[0]}x{ds[1]} against {ls[0]}x{ls[1]}'))
     print(out, os.path.getsize(out))
     for window, _, l, d in rows:
         print(f'{window:14} live {l["part"]:18} {line_of(l)}')

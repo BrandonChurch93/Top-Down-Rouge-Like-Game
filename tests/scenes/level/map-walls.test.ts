@@ -7,11 +7,12 @@
 // two walled shapes). Every expected number is read from the data or from the state; none is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { solidCapsule } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, solidCapsule } from '../../../src/sim/contract/index';
 import type { Bounds, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { isWallFoot } from '../../../src/scenes/level/wall-foot';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { rowOf } from '../../../src/scenes/level/table';
@@ -45,7 +46,8 @@ interface Laid { window?: string; share?: number; zoom?: number }
 
 /** The demo state with the legal ground given and the view put by its middle. */
 function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: number }, laid: Laid = {}): { state: State; walls: DrawItem[]; list: DrawItem[] } {
-  const dev = demoScene(aspectOf(laid.window ?? PHASE_1_WINDOWS[0]));
+  // The bed is laid at the window itself, by name; a test of a zoom lays its own over it (`laid.zoom`).
+  const dev = demoScene(aspectOf(laid.window ?? PHASE_1_WINDOWS[0]), undefined, ZOOM_NONE);
   const state = dev.state;
   if (bounds) state.field.bounds = bounds;
   else delete state.field.bounds;
@@ -65,7 +67,8 @@ function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: 
   const list = copy(model.list(state, 0));
   // No camera change: the view is the rules' as it was.
   expect(state.view).toEqual(view);
-  return { state, list, walls: list.filter((it) => it.kind === 'solid' && it.look === MAP_WALL) };
+  // The walls themselves: a wall's foot (wall-foot.ts, R116) is the same item listed once more, under the marks.
+  return { state, list, walls: list.filter((it) => it.kind === 'solid' && it.look === MAP_WALL && !isWallFoot(it)) };
 }
 /** The top strip of a view in L, at the zoom that stands (src/sim/rider/index.ts: base.hudTop times the zoom). */
 const stripOf = (v: State['view']): number => v.base.hudTop * v.zoom;
@@ -169,9 +172,15 @@ describe('the walls of a walled map, from the legal ground of the state (a stand
         const ids = walls.map((w) => w.id);
         expect(new Set(ids).size).toBe(ids.length);
         for (const so of state.field.solids ?? []) expect(ids).not.toContain(so.id);
-        // With the solids: after the ground, under every mark of a danger and every body.
-        const lastWall = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid');
-        for (const kind of ['warning', 'hazard', 'enemy', 'rider'] as const) {
+        // The map's edge (kit/REQUESTS.md R99; edge-order.test.ts): after the ground and every mark of a
+        // danger, which lie on the floor at its foot, and under every body.
+        // (A wall's foot is not the edge: wall-foot.ts, R116; its place is wall-foot.test.ts's.)
+        const firstWall = list.findIndex((it) => it.kind === 'solid' && !isWallFoot(it));
+        const lastWall = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid' && !isWallFoot(it));
+        for (const kind of ['warning', 'hazard'] as const) {
+          for (const it of list.filter((i) => i.kind === kind && i.line !== true)) expect(list.indexOf(it), kind).toBeLessThan(firstWall);
+        }
+        for (const kind of ['enemy', 'rider'] as const) {
           const first = list.findIndex((it) => it.kind === kind);
           if (first >= 0) expect(first).toBeGreaterThan(lastWall);
         }

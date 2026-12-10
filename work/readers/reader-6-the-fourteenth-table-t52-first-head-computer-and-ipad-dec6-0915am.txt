@@ -1,0 +1,59 @@
+READER 6, FOURTEENTH TABLE: T52's JOINED HEAD, computer and iPad. Clock read 9:15 AM MT, Dec 6, 2026. A reading; I changed nothing, committed nothing, pushed nothing.
+
+THE HEAD (MEASURED): fetched by its sha 797e71729274bd59c1f731250efa93e05b2f2d06; its tree is 810cb2678973854ca7ef8126934790d49d2be636, as you wrote. Checked out detached in my sparse clone (the ten lines stand; no gc, no repack), npm run build exit 0, the walk PASS: 125 stills, 63 computer and 62 iPad, 0 failed (hud, boss_bar, level_up, pause, chest, revive_prompt, post_revive, defeat, victory, teach_captions, title, boss_warning). No merge was mine to make: I read the head as it stands. git status: 0 lines. Tests: NOT RUN by me (not my order). Phones: not walked (reader 7's).
+
+A CORRECTION I OWE (my thirteenth table): "21 of 28" and "18 of 23" counted the chest's names (C25, P25) as faults on main. They were none: main draws them on the rule's line (computer) or 1 px over it (iPad). Right: 21 CLOSED of 27 faults on main (computer), 18 of 22 (iPad), and one fault MADE by the helper's side in each window. If the first figures went to Brandon, they were 1 too many in each window.
+
+1. THE COUNT ON THE JOINED HEAD (MEASURED)
+- Every CLOSED row stands: computer 21, iPad 18. The stills of hud (4), boss_bar (10), pause (2), defeat (3), victory (3), revive_prompt, post_revive and the lessons outside chest and hand are pixel-equal to the helper's e0731ec4 in both windows; the gold buttons, COLLECT, the counter, the Reroll row, the Skips and the pale pill read the same figures.
+- Level Up: the stills differ only along the cards' frames (rims repainted); no word moved (chip "Weapon": computer T1 B8, iPad T2 B10, the tail 2 clear, as before).
+- OPEN, computer: 8 = 6 of main's 27 (C19, C12, C11, C21, C30, C24) + 2 MADE since main (C25, further again; C26, newly read).
+- OPEN, iPad: 6 = 4 of main's 22 (P29, P12, P11, P30) + 2 MADE since main (P25, further again; P26, newly read).
+- So: computer 21 of 27 closed, 6 of main's open, 2 new; iPad 18 of 22 closed, 4 of main's open, 2 new. Nothing that was closed has opened.
+
+2. WHAT MOVED ON THIS HEAD: THE CHEST'S NAME PLATES, ALL DOWNWARD (MEASURED; window pixels; face = lit flat face by your 6:41 and 8:08 rulings)
+| Row | Still | main fe55e8f6 | helper e0731ec4 | joined 797e7172 | Reading |
+| C25 | chest_summary_no_redraw, names, computer | caps y480, base y509, tail y519: 2 clear | base y510, tail y520: 1 clear | caps y482, base y511, tail y521 = the face's last row: 0 clear | FAULT, 2 px under the rule's line, further by 1 px again |
+| P25 | the same, iPad | caps y688, base y719, tail y730: 3 clear | base y722, tail y733: 0 clear | caps y692, base y723, tail y734: 1 row PAST the face | FAULT, 3 px under the rule's line (base y720), further by 1 px again |
+| C26 | chest_overflow, names, computer | caps y474, base y503 | the same | caps y476, base y505: 2 px down | FAULT: a tail of this size (10 rows, STATED from C25's letters) ends at y515, past the face's last row (about y514); on main it had 1 clear |
+| P26 | chest_overflow, names, iPad (right name has the tail) | caps y716, base y747, tail y758 | caps y719, base y750, tail y761 | caps y720, base y751, tail y762 | FAULT: the face's last row within 4 of the light at the word's foot is y759 to y761 (light 34 to 35 at the foot, 30 at y759/y761 by two free strips), so the tail stands 1 to 3 rows past it; 4 px under main's line, which left 1 to 3 clear |
+| C30 | chest_peak_one, name, computer | - | caps y539, base y568: T0 B9 | caps y540, base y569: T1 B8 | 3.5 px high still; the plate is too low for a tail (kit's) |
+| P30 | the same, iPad | - | caps y781, base y822: T1 B13 | caps y783, base y824: T3 B11 | 4 px high still; kit's |
+The plates' rims are repainted; their faces have the same rows as before (summary computer y478..521, peak_one y539..577; iPad summary to y733, peak_one y780..835). CAUSE: UNKNOWN. STATED from the log only: between e0731ec4 and this head src/ui/binders/chest.ts, results.ts, compose.ts and press-taken.ts differ (commits 9c191b9ff "ONE CHEST, ONE SIZE", e5bad7387 "a chest is drawn through its whole showing", merges 780006fb2, d83779340).
+
+3. THE OTHER OPEN ROWS, pixel-equal to e0731ec4 (MEASURED)
+| C19 | level_up hand_standard, the counter "N of M", computer | T5 B10: 2.5 px high (D3: capitals in the middle) |
+| C12 | teach_ride, the lesson's words, computer | T13 B23: 5 px high; L40 R46: 3 px left |
+| P12 | the same, iPad | T13 B25: 6 px high; L38 R48: 5 px left |
+| C11 | bar_runner_escaping, "Escaping", computer | caps y223 on the face's first row (face y223..251), base y243, tail y250: 1 clear; 5 to 6 px above the other tags' line |
+| P11 | the same, iPad | caps y340 (face y341..389), base y375, tail y386; 9 px above the other tags' line (base y384/385) |
+| C21 | level_up, pale pill "Holy", computer | the tail on the face's last row (face y507..527): 0 clear |
+| C24 | level_up, Skip of two lines, computer | T1; the known row |
+| P29 | chest_war_chest, "+550", iPad | T21 B26: 2.5 px high |
+
+4. THE ESCAPING STRIP AND THE TEN PLATES: WHAT I SEE
+- The Escaping strip: NOT taller on the page. The ten boss_bar stills are pixel-equal to e0731ec4, and "Escaping" stands where main draws it, to the pixel (MEASURED: the same count of lit pixels in every row, both windows). Its face is y223..251 (29 rows) on the computer, y341..389 (49 rows) on the iPad, as before. The kit's words_tall on bar.escape.track is a figure in his register and no pixel yet (STATED from work/reports/kit_builder.md).
+- The plates too low: none that I read has one more row of face than before: the escape strip, the tag plate, the boss's name plate, the pale pill, the chest's name plate, the peak_one name plate. Only rims and frames were repainted (cards' frames in Level Up, the chest's name plates). His report says the order of the eight plates' faces is "NOT BEGUN in this head" (STATED), and the pixels agree. I read six of the plates, not ten: chip, pill.dark and stepper.plate hold words that already read inside the mark, and I did not measure their faces anew beyond the pixel-equality above.
+
+5. WHAT IS NEW AND NO PLATE (your 8:40 list). The stored rides are refused on this head, as you said (MEASURED: ReplayDataSetError, made on 7cfd53ae, here de035cc1). To see the field I rode LA1.1 anew with the riders' own command, rider none, seeds 0 and 1 (files under out/work/, which git ignores) and took 6 stills by the view tool. Side reading for the riders builder (MEASURED): both rides end as the stored lines say (clear at tick 40497 in 41266 steps; death at tick 12799 in 13039 steps), replay equal at 118 of 118 checkpoints.
+| Thing | Seen? | What I saw |
+| The knight's fall | SEEN, computer, only with the interface off (step 13039, the death's tick) | the knight lies beside his standing horse, lance on the ground. With the interface on, the Defeat panel covers the field's middle at that same step, so a player does not see him lie (the panel covers the middle in the iPad's still too). The ride's file ends at that tick: what comes after it no still of mine can hold (UNKNOWN). Only looked. |
+| The Captain's small bar | NOT SEEN | no still of mine holds a Captain; UNKNOWN |
+| The swept cone's mark (Gate Sweep, Banner Reversal) | NOT SEEN | Castellan Vane is not in LA1.1; the mark's own file says "NOTHING WRITES THE WORD YET: a dev lay hands it by hand" (STATED, src/world/marks/sweep.ts), so no ride can show it; UNKNOWN |
+| The Pike Wall's teeth | NOT SEEN | the same lord; UNKNOWN |
+| Land 1's grass at the start | SEEN, both windows (step 40) | tufted grass over the whole field with earth, paving, stones and flowers; no bare flat ground. "Denser" and "closer": UNKNOWN, I hold no earlier still of the field to lay beside it. Only looked. |
+| The bar under RIDE | NOT SEEN | the walk's title/first_ride_starting is another moment (the Title fading into the level): no pressed RIDE and no groove in it. The pressed RIDE with its bar stands only live, between the press and the field; I have no still of it. UNKNOWN. |
+
+FAULT LINES in kit/FAULTS.md's form (I write nothing in the repo; the crops are in my sheets):
+| # | View | Place | Kind | Grave | Crop | Seen on | State | Note |
+| R6-1 | Defeat in the real game, step 13039 of LA1.1 seed 1, computer and iPad | left of the Defeat panel: computer x0..502, y421..658; iPad x20 to about x330 (by eye), y698..851 | visible seam or edge | high (seen at once) | N2_defeat_art_box_computer / _ipad | 797e7172 | open | The walk's purple "Defeat art" box, which you ruled made-up, is in the real game a painted close picture of the fallen knight with its own ground, laid as a hard-edged rectangle on the field: its four edges show, its grass and scale are not the field's, the window's left edge cuts its horse on the computer, and it stops about 24 to 32 px short of the panel's rim (x526 to x535). MEASURED: edges by pixel difference. Whether it is new in this round: UNKNOWN. |
+| R6-2 | the same step, computer and iPad | the field's middle under the Defeat panel | no kind of rule 40 fits (a panel over the thing to be seen) | low, yours to weigh | N1_knights_fall | 797e7172 | open | the fallen knight is wholly under the panel; seen only with the interface off (computer still). Only looked. |
+| R6-3 | LA1.1 step 40, computer and iPad | right of the knight's feet, about x1022..1080 y575..593 on the computer | flat or plastic material | low | N5_start_knight | 797e7172 | open | a flat dark grey wedge with a pale rim beside the knight (his facing mark, I take it): the one flat shape in a painted field. Only looked; yours to weigh. |
+| R6-4 | walk, title/first_ride_starting, computer and iPad | the window's middle: computer x919..1000 y587..591, iPad x974..1072 y827..832 | empty or unfinished area | low | N6_first_ride_starting | 797e7172 | open | a red bar of 82 by 5 px (99 by 6 on the iPad) with no knight over it, on the dimmed Title; pixel-like the last trial's. The compose list names this still's field a stand-in (STATED), so it may be the still's and not the game's. |
+
+6. WHAT I DID BESIDE READING (so nothing is hidden)
+- Disk: 2.5 GB free (under your 3 GB line; said before the walk and before the stills).
+- The riders' command took my --out path as one under the repo and wrote one untracked file there (home/user/look/bots_j_table.md); I moved it out at once; git status is 0 lines again. Nothing tracked was touched.
+- The git grep that filled the disk at about 9:01 is in my 9:03 mail.
+
+FILES with this mail: this table; the open rows of the computer (8 crops, main over joined where the row moved); of the iPad (6 crops); the new things (5 crops).

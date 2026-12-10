@@ -4,10 +4,16 @@
 // riders' measure of it: nearly every hit was taken in a lane he had left in its tell and ridden back into
 // while the boss flew down it. Here the same four rides go to the end of that first fight, by the rider's own
 // `decide` in the order `playRun` keeps (bots/play.ts), and every hit of the fight is laid beside the lane its
-// strike was told by. The level's name and the seeds are the finding's own; no number of the game is typed.
+// strike was told by. The level's name and the seeds are the finding's own, but for the fourth seed (the PICK at
+// SEEDS); no number of the game is typed.
+//
+// The same four rides, read a second way (the lead's order of Dec 4, 2026, 8:04 AM MT, "why he stood 360
+// ticks", and his ruling of 8:56 AM MT): on every tick of that fight his goal (goalOf, with the strike steerOf
+// hands it) is laid beside the line the locked ring's wall holds him at. Each seed is ridden once and both
+// readings are taken from that one ride.
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
-import { wholeOf } from '../../src/sim/contract/index';
+import { thingOf, wholeOf } from '../../src/sim/contract/index';
 import type { AnyShape, LevelId } from '../../src/sim/contract/index';
 import * as hudTop from '../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../src/ui/window-rule';
@@ -16,15 +22,30 @@ import { CAP_ROW, levelFactsOf, startWindow, weaponIdsByName } from '../../bots/
 import type { HudStrip } from '../../bots/command';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { NO_END_WORDS, STEP_GUARD } from '../../bots/play';
-import { decide, makeMind, shapeDistance } from '../../bots/policy';
+import { decide, goalOf, makeMind, shapeDistance } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { buildText, data, modelText, read, systemsText } from './files';
 import { FIGHT_RIDE_MS, PACK_MS } from './limits';
 
 /** The level of the finding. */
 const LEVEL: LevelId = 'LA7.7';
-/** The seeds of the finding. */
-const SEEDS = [0, 1, 2, 3] as const;
+/**
+ * The seeds of the finding, but for its fourth.
+ * PICK (no line of the plan; the lead's rulings of Dec 6, 2026, 3:48 and 3:59 AM MT: "a seed whose premise
+ * holds, named with its measure; never a weakened expect", and taking out a red seed is never silent): the
+ * finding's seeds are 0 to 3. SEED 3 IS RED UNDER RULE 6 of addendum 036 (the enemies' hand-in 9a23aed0: the
+ * Pack Flanker's line and the director's heading ask the contract's one wayForward). MEASURED on that tree,
+ * Dec 6, 2026, 3:49:52 to 3:52:29 AM MT, with the expects of this file as they stand: seed 3 fails the two
+ * expects of the PREMISE, `expect(fight.flown).toBeGreaterThan(0)` and `expect(fight.locked).toBeGreaterThan(0)`,
+ * each "expected 0 to be greater than 0": no strike of the first fight flew and its ring never locked, since
+ * the fight never began (the enemies' probe, STATED: the rider of seed 3 dies at tick 9,160, run level 12,
+ * before the first boss's warning). The two expects of the RULE (`rodeBack` empty, `past` 0) had nothing to
+ * read on that seed. Seeds 4 to 10 pass all four expects on that tree (the same run), and seeds 3 to 10 pass
+ * them on main 06f459f6 (3:52:38 to 3:55:21 AM MT). Seed 4, the next, stands in the place of 3. Whether seed
+ * 3's fall is the rule's fault or the ride's luck is the enemies builder's to say; if the rule's, the seed
+ * goes back. To undo: 3 for 4.
+ */
+const SEEDS = [0, 1, 2, 4] as const;
 /** The fight of the finding: the level's first. */
 const FIGHT = 0;
 
@@ -62,12 +83,34 @@ interface Shown {
 
 const same = (a: AnyShape, b: AnyShape): boolean => JSON.stringify(a) === JSON.stringify(b);
 
+interface Fight {
+  rodeBack: { tick: number; attack: string; clear: number }[];
+  flown: number;
+  hits: number;
+  ended: string | null;
+  /** The ticks of the fight with its ring locked, and those of them on which his goal lay at or past the wall's line. */
+  locked: number;
+  past: number;
+}
+
+/** Each seed's ride, ridden once: both readings below are taken from it. */
+const rides = new Map<number, Fight>();
+const firstFight = (seed: number): Fight => {
+  let fight = rides.get(seed);
+  if (!fight) {
+    fight = rideFirstFight(seed);
+    rides.set(seed, fight);
+  }
+  return fight;
+};
+
 /**
  * The rider `all` with his own start on the level, in the commands' window, to the end of the level's first
  * fight (or his own end). Gives the hits of that fight by a strike he had reacted to and stood clear of when
- * its tell ended, and how many strikes of the fight flew elsewhere than they were told.
+ * its tell ended, how many strikes of the fight flew elsewhere than they were told, and on how many ticks of
+ * the locked ring his goal lay at or past the line its wall holds him at.
  */
-function firstFight(seed: number) {
+function rideFirstFight(seed: number): Fight {
   const { viewOfKind } = startWindow(simIndex, { read }, data, strip);
   const barView = barViewOf(hudTop, data, LEVEL, viewOfKind);
   const start = riderStart('all', { level: LEVEL, view: barView.start, modelWay: false, data });
@@ -80,12 +123,28 @@ function firstFight(seed: number) {
   const rodeBack: { tick: number; attack: string; clear: number }[] = [];
   let flown = 0;
   let hits = 0;
+  let locked = 0;
+  let past = 0;
   let warned = false;
   let ended: string | null = null;
   for (let steps = 0; state.run.end === null && ended === null; steps++) {
     if (steps >= guard) throw new Error(`Seed ${seed}: ${NO_END_WORDS} ${guard} calls of step()`);
     const told = tell?.(state) ?? null;
     const inputs = decide(state, mind);
+    // His goal on this tick beside the wall's line. goalOf turns the way he rides round a boss (mind.round)
+    // where it must; the reading puts it back, so the ride is the one he rides unread.
+    const ring = state.boss?.ring;
+    if (ring && ring.locked && state.boss!.fight === FIGHT) {
+      locked++;
+      const first = state.build.weapons[0];
+      const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
+      const round = mind.round;
+      const goal = goalOf(state, mind, strike);
+      mind.round = round;
+      const dx = goal ? goal.x - ring.x : 0;
+      const dy = goal ? goal.y - ring.y : 0;
+      if (goal && Math.sqrt(dx * dx + dy * dy) >= ring.r - mind.senses.bodyR) past++;
+    }
     // What he is shown before the step: each strike of a boss, its lane while it is told, and his own draw.
     const here = new Set(state.hazards.map((h) => h.id));
     for (const id of shown.keys()) if (!here.has(id)) shown.delete(id);
@@ -105,7 +164,8 @@ function firstFight(seed: number) {
         flown++;
       }
       if (h.phase === 'live') s.live = true;
-      s.reacted = mind.marks.get(h.id) ?? s.reacted;
+      // His draw is kept under the drawn thing (bots/policy.ts, see): a hazard that says no thing is its own.
+      s.reacted = mind.marks.get(thingOf(h)) ?? s.reacted;
     }
     const report = run.step(told === null ? inputs : [...inputs, told]);
     for (const h of state.hazards) {
@@ -123,7 +183,7 @@ function firstFight(seed: number) {
       }
     }
   }
-  return { rodeBack, flown, hits, ended, end: state.run.end };
+  return { rodeBack, flown, hits, ended, locked, past };
 }
 
 describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 AM MT)', () => {
@@ -137,5 +197,11 @@ describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 A
     // The fight is the finding's: strikes of it fly elsewhere than they were told (the body that swoops down its lane).
     expect(fight.flown).toBeGreaterThan(0);
     expect(fight.rodeBack).toEqual([]);
+  }, FIGHT_RIDE_MS);
+
+  it.each(SEEDS.map((seed) => [seed] as const))('seed %i: while the ring is locked his goal never lies at or past the line its wall holds him at', (seed) => {
+    const fight = firstFight(seed);
+    expect(fight.locked).toBeGreaterThan(0);
+    expect(fight.past).toBe(0);
   }, FIGHT_RIDE_MS);
 });

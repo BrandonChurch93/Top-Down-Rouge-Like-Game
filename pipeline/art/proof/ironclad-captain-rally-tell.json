@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain rally\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Shield-Wall Rally\" --to 760",
-  "tree": "9634bdbcba12e4f1cbdff00a028463afdecf741e",
-  "head": "9634bdbcba12e4f1cbdff00a028463afdecf741e",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -12,14 +12,14 @@
   "now": 6161.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 69,
+    "actsOfTheForm": 68,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
-    "steps": 44946,
+    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+    "steps": 45436,
     "checkpoints": {
       "passed": 17,
       "equal": 17,
-      "of": 112
+      "of": 117
     }
   },
   "door": {
@@ -106,15 +106,15 @@
     "checkpoints": {
       "passed": 17,
       "equal": 17,
-      "of": 112
+      "of": 117
     },
-    "bytes": 5310794,
-    "sha256": "6486eafd5cedc92572eed3054c3dc01985e13c794fa18a67d7357645a1d1bbc1",
+    "bytes": 5312348,
+    "sha256": "08903b8c5080d39848a011675b8619def9d4a6241aa56836f6a974a88a7a3218",
     "kept": false
   },
   "file": "pipeline/art/proof/Dusk Knight - Ironclad Captain rally in a tell beside one walking through the door, seed 20261202 tick 6161 - 1920x1080.png",
-  "bytes": 5256688,
-  "sha256": "1b6ad5ce9feef5c5e327f18a7518199bd550f5b0a3eaceb6f14065072c829dd0",
+  "bytes": 5256836,
+  "sha256": "e15210b2fcb52886f55a773a66430f46792fe36a045626829de45d04f866a09e",
   "outside": 0,
   "errors": [],
   "drawn": {

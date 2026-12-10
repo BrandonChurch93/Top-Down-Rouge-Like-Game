@@ -1,0 +1,2147 @@
+{
+ "made": "python3 tests/world/floors/wall_reach.py",
+ "tool": "npx vitest run -c tests/world/floors/dev/wall-reach.config.ts",
+ "pack": {
+  "pxPerL": 98.534446,
+  "sheets": [
+   "a1a568444bb1144eef8893a4f76525d86c5c80170b12b40f5cbc391adef072a9",
+   "7fd71def91c7518cb56cac2400843aa6575d51fb95208732fe27047056090db1",
+   "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8"
+  ]
+ },
+ "opaque_is_alpha": 255,
+ "windows": {
+  "wide": 80,
+  "ipad": 98.53444594169613,
+  "phoneUpright": 96.44169222903547,
+  "phoneSideways": 96.44169222903547
+ },
+ "maps": {
+  "Walled Courtyard": {
+   "ground_L": [
+    -18,
+    -18,
+    18,
+    18
+   ],
+   "counted": "the whole legal ground",
+   "sides": {
+    "y1": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 7117,
+       "opaque_reach_px": 64.0,
+       "opaque_reach_L": 0.8,
+       "any_px": 14949,
+       "any_reach_px": 66.0,
+       "any_reach_L": 0.825,
+       "opaque_px_by_frame": {
+        "flowers_violet": 1291,
+        "flowers_yellow": 1119,
+        "stones_a": 922,
+        "stones_b": 561,
+        "stones_c": 652,
+        "stones_d": 2572
+       },
+       "half_or_more_px": 11171,
+       "half_or_more_reach_px": 65.0,
+       "strongest_alpha_past_the_opaque_reach": 246,
+       "columns_or_rows_with_opaque_px": 530,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 10789,
+       "opaque_reach_px": 79.0,
+       "opaque_reach_L": 0.8018,
+       "any_px": 22826,
+       "any_reach_px": 81.0,
+       "any_reach_L": 0.822,
+       "opaque_px_by_frame": {
+        "flowers_violet": 1980,
+        "flowers_yellow": 1689,
+        "stones_a": 1389,
+        "stones_b": 843,
+        "stones_c": 994,
+        "stones_d": 3894
+       },
+       "half_or_more_px": 16988,
+       "half_or_more_reach_px": 80.0,
+       "strongest_alpha_past_the_opaque_reach": 250,
+       "columns_or_rows_with_opaque_px": 659,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 10337,
+       "opaque_reach_px": 78.0,
+       "opaque_reach_L": 0.8088,
+       "any_px": 21679,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 1901,
+        "flowers_yellow": 1588,
+        "stones_a": 1336,
+        "stones_b": 828,
+        "stones_c": 960,
+        "stones_d": 3724
+       },
+       "half_or_more_px": 16253,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 242,
+       "columns_or_rows_with_opaque_px": 645,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 10337,
+       "opaque_reach_px": 78.0,
+       "opaque_reach_L": 0.8088,
+       "any_px": 21679,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 1901,
+        "flowers_yellow": 1588,
+        "stones_a": 1336,
+        "stones_b": 828,
+        "stones_c": 960,
+        "stones_d": 3724
+       },
+       "half_or_more_px": 16253,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 242,
+       "columns_or_rows_with_opaque_px": 645,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     }
+    },
+    "y0": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 883,
+       "opaque_reach_px": 8.0,
+       "opaque_reach_L": 0.1,
+       "any_px": 142037,
+       "any_reach_px": 67.0,
+       "any_reach_L": 0.8375,
+       "opaque_px_by_frame": {
+        "run_top_0_foot": 150,
+        "run_top_1_foot": 272,
+        "run_top_2_foot": 202,
+        "run_top_3_foot": 259
+       },
+       "half_or_more_px": 33414,
+       "half_or_more_reach_px": 13.0,
+       "strongest_alpha_past_the_opaque_reach": 137,
+       "columns_or_rows_with_opaque_px": 319,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 1560,
+       "opaque_reach_px": 10.0,
+       "opaque_reach_L": 0.1015,
+       "any_px": 213768,
+       "any_reach_px": 82.0,
+       "any_reach_L": 0.8322,
+       "opaque_px_by_frame": {
+        "run_top_0_foot": 273,
+        "run_top_1_foot": 460,
+        "run_top_2_foot": 383,
+        "run_top_3_foot": 444
+       },
+       "half_or_more_px": 52204,
+       "half_or_more_reach_px": 17.0,
+       "strongest_alpha_past_the_opaque_reach": 134,
+       "columns_or_rows_with_opaque_px": 436,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 1222,
+       "opaque_reach_px": 9.0,
+       "opaque_reach_L": 0.0933,
+       "any_px": 205962,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "run_top_0_foot": 191,
+        "run_top_1_foot": 363,
+        "run_top_2_foot": 301,
+        "run_top_3_foot": 367
+       },
+       "half_or_more_px": 47723,
+       "half_or_more_reach_px": 16.0,
+       "strongest_alpha_past_the_opaque_reach": 230,
+       "columns_or_rows_with_opaque_px": 385,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 6,
+       "opaque_px": 1222,
+       "opaque_reach_px": 9.0,
+       "opaque_reach_L": 0.0933,
+       "any_px": 205962,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "run_top_0_foot": 191,
+        "run_top_1_foot": 363,
+        "run_top_2_foot": 301,
+        "run_top_3_foot": 367
+       },
+       "half_or_more_px": 47723,
+       "half_or_more_reach_px": 16.0,
+       "strongest_alpha_past_the_opaque_reach": 230,
+       "columns_or_rows_with_opaque_px": 385,
+       "of": 3472
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 6723,
+       "opaque_reach_px": 64.0,
+       "opaque_reach_L": 0.8,
+       "any_px": 12660,
+       "any_reach_px": 66.0,
+       "any_reach_L": 0.825,
+       "opaque_px_by_frame": {
+        "flowers_violet": 436,
+        "flowers_yellow": 366,
+        "stones_a": 1539,
+        "stones_b": 2212,
+        "stones_c": 1310,
+        "stones_d": 860
+       },
+       "half_or_more_px": 9686,
+       "half_or_more_reach_px": 65.0,
+       "strongest_alpha_past_the_opaque_reach": 251,
+       "columns_or_rows_with_opaque_px": 508,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 10196,
+       "opaque_reach_px": 79.0,
+       "opaque_reach_L": 0.8018,
+       "any_px": 19263,
+       "any_reach_px": 81.0,
+       "any_reach_L": 0.822,
+       "opaque_px_by_frame": {
+        "flowers_violet": 660,
+        "flowers_yellow": 563,
+        "stones_a": 2315,
+        "stones_b": 3372,
+        "stones_c": 1988,
+        "stones_d": 1298
+       },
+       "half_or_more_px": 14693,
+       "half_or_more_reach_px": 80.0,
+       "strongest_alpha_past_the_opaque_reach": 248,
+       "columns_or_rows_with_opaque_px": 627,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 9675,
+       "opaque_reach_px": 77.0,
+       "opaque_reach_L": 0.7984,
+       "any_px": 18353,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 610,
+        "flowers_yellow": 543,
+        "stones_a": 2154,
+        "stones_b": 3223,
+        "stones_c": 1906,
+        "stones_d": 1239
+       },
+       "half_or_more_px": 14065,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 613,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 14,
+       "opaque_px": 9675,
+       "opaque_reach_px": 77.0,
+       "opaque_reach_L": 0.7984,
+       "any_px": 18353,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 610,
+        "flowers_yellow": 543,
+        "stones_a": 2154,
+        "stones_b": 3223,
+        "stones_c": 1906,
+        "stones_d": 1239
+       },
+       "half_or_more_px": 14065,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 613,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 5,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 5,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 5,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 5,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     }
+    },
+    "x0": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 149297,
+       "any_reach_px": 57.0,
+       "any_reach_L": 0.7125,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 35690,
+       "half_or_more_reach_px": 23.0,
+       "strongest_alpha_past_the_opaque_reach": 191,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 225136,
+       "any_reach_px": 70.0,
+       "any_reach_L": 0.7104,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 55998,
+       "half_or_more_reach_px": 28.0,
+       "strongest_alpha_past_the_opaque_reach": 191,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 217036,
+       "any_reach_px": 69.0,
+       "any_reach_L": 0.7155,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 51798,
+       "half_or_more_reach_px": 28.0,
+       "strongest_alpha_past_the_opaque_reach": 191,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 217036,
+       "any_reach_px": 69.0,
+       "any_reach_L": 0.7155,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 51798,
+       "half_or_more_reach_px": 28.0,
+       "strongest_alpha_past_the_opaque_reach": 191,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 11,
+       "opaque_px": 6877,
+       "opaque_reach_px": 63.0,
+       "opaque_reach_L": 0.7875,
+       "any_px": 12523,
+       "any_reach_px": 64.0,
+       "any_reach_L": 0.8,
+       "opaque_px_by_frame": {
+        "flowers_yellow": 363,
+        "stones_a": 308,
+        "stones_b": 2781,
+        "stones_d": 3425
+       },
+       "half_or_more_px": 9582,
+       "half_or_more_reach_px": 64.0,
+       "strongest_alpha_past_the_opaque_reach": 197,
+       "columns_or_rows_with_opaque_px": 434,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 11,
+       "opaque_px": 10433,
+       "opaque_reach_px": 78.0,
+       "opaque_reach_L": 0.7916,
+       "any_px": 18935,
+       "any_reach_px": 79.0,
+       "any_reach_L": 0.8018,
+       "opaque_px_by_frame": {
+        "flowers_yellow": 563,
+        "stones_a": 463,
+        "stones_b": 4215,
+        "stones_d": 5192
+       },
+       "half_or_more_px": 14590,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 148,
+       "columns_or_rows_with_opaque_px": 539,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 11,
+       "opaque_px": 9963,
+       "opaque_reach_px": 76.0,
+       "opaque_reach_L": 0.788,
+       "any_px": 18215,
+       "any_reach_px": 78.0,
+       "any_reach_L": 0.8088,
+       "opaque_px_by_frame": {
+        "flowers_yellow": 513,
+        "stones_a": 456,
+        "stones_b": 4048,
+        "stones_d": 4946
+       },
+       "half_or_more_px": 13954,
+       "half_or_more_reach_px": 77.0,
+       "strongest_alpha_past_the_opaque_reach": 206,
+       "columns_or_rows_with_opaque_px": 527,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 11,
+       "opaque_px": 9963,
+       "opaque_reach_px": 76.0,
+       "opaque_reach_L": 0.788,
+       "any_px": 18215,
+       "any_reach_px": 78.0,
+       "any_reach_L": 0.8088,
+       "opaque_px_by_frame": {
+        "flowers_yellow": 513,
+        "stones_a": 456,
+        "stones_b": 4048,
+        "stones_d": 4946
+       },
+       "half_or_more_px": 13954,
+       "half_or_more_reach_px": 77.0,
+       "strongest_alpha_past_the_opaque_reach": 206,
+       "columns_or_rows_with_opaque_px": 527,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     }
+    },
+    "x1": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 17280,
+       "any_reach_px": 6.0,
+       "any_reach_L": 0.075,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 114,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 24829,
+       "any_reach_px": 7.0,
+       "any_reach_L": 0.071,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 114,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 24304,
+       "any_reach_px": 7.0,
+       "any_reach_L": 0.0726,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 114,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 24304,
+       "any_reach_px": 7.0,
+       "any_reach_L": 0.0726,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 114,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 7211,
+       "opaque_reach_px": 61.0,
+       "opaque_reach_L": 0.7625,
+       "any_px": 13968,
+       "any_reach_px": 64.0,
+       "any_reach_L": 0.8,
+       "opaque_px_by_frame": {
+        "flowers_violet": 429,
+        "flowers_yellow": 745,
+        "stones_a": 307,
+        "stones_b": 1670,
+        "stones_c": 654,
+        "stones_d": 3406
+       },
+       "half_or_more_px": 10582,
+       "half_or_more_reach_px": 63.0,
+       "strongest_alpha_past_the_opaque_reach": 248,
+       "columns_or_rows_with_opaque_px": 464,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 10964,
+       "opaque_reach_px": 75.0,
+       "opaque_reach_L": 0.7612,
+       "any_px": 21340,
+       "any_reach_px": 78.0,
+       "any_reach_L": 0.7916,
+       "opaque_px_by_frame": {
+        "flowers_violet": 660,
+        "flowers_yellow": 1126,
+        "stones_a": 463,
+        "stones_b": 2529,
+        "stones_c": 994,
+        "stones_d": 5192
+       },
+       "half_or_more_px": 16033,
+       "half_or_more_reach_px": 78.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 570,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 10544,
+       "opaque_reach_px": 74.0,
+       "opaque_reach_L": 0.7673,
+       "any_px": 20339,
+       "any_reach_px": 77.0,
+       "any_reach_L": 0.7984,
+       "opaque_px_by_frame": {
+        "flowers_violet": 622,
+        "flowers_yellow": 1111,
+        "stones_a": 450,
+        "stones_b": 2443,
+        "stones_c": 949,
+        "stones_d": 4969
+       },
+       "half_or_more_px": 15350,
+       "half_or_more_reach_px": 76.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 558,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 10544,
+       "opaque_reach_px": 74.0,
+       "opaque_reach_L": 0.7673,
+       "any_px": 20339,
+       "any_reach_px": 77.0,
+       "any_reach_L": 0.7984,
+       "opaque_px_by_frame": {
+        "flowers_violet": 622,
+        "flowers_yellow": 1111,
+        "stones_a": 450,
+        "stones_b": 2443,
+        "stones_c": 949,
+        "stones_d": 4969
+       },
+       "half_or_more_px": 15350,
+       "half_or_more_reach_px": 76.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 558,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2880
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3547
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 3472
+      }
+     }
+    }
+   },
+   "gates": {
+    "the lower wall's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    },
+    "the upper wall's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    },
+    "the left wall's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    },
+    "the right wall's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    }
+   },
+   "boxes": {
+    "lower: the wall's painter": {
+     "wide": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "upper: the wall's painter": {
+     "wide": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 19,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "left: the wall's painter": {
+     "wide": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "right: the wall's painter": {
+     "wide": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 7,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the lower wall's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the upper wall's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the left wall's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the right wall's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    }
+   }
+  },
+  "Bridge": {
+   "ground_L": [
+    -12,
+    -11,
+    12,
+    11
+   ],
+   "counted": "one spacing of the gates along x (24 L)",
+   "sides": {
+    "y1": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 10,
+       "opaque_px": 5582,
+       "opaque_reach_px": 64.0,
+       "opaque_reach_L": 0.8,
+       "any_px": 11063,
+       "any_reach_px": 66.0,
+       "any_reach_L": 0.825,
+       "opaque_px_by_frame": {
+        "flowers_violet": 434,
+        "flowers_yellow": 745,
+        "stones_a": 616,
+        "stones_b": 561,
+        "stones_c": 652,
+        "stones_d": 2574
+       },
+       "half_or_more_px": 8309,
+       "half_or_more_reach_px": 65.0,
+       "strongest_alpha_past_the_opaque_reach": 246,
+       "columns_or_rows_with_opaque_px": 388,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 10,
+       "opaque_px": 8443,
+       "opaque_reach_px": 79.0,
+       "opaque_reach_L": 0.8018,
+       "any_px": 16504,
+       "any_reach_px": 82.0,
+       "any_reach_L": 0.8322,
+       "opaque_px_by_frame": {
+        "flowers_violet": 660,
+        "flowers_yellow": 1126,
+        "stones_a": 926,
+        "stones_b": 843,
+        "stones_c": 994,
+        "stones_d": 3894
+       },
+       "half_or_more_px": 12639,
+       "half_or_more_reach_px": 81.0,
+       "strongest_alpha_past_the_opaque_reach": 254,
+       "columns_or_rows_with_opaque_px": 483,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 10,
+       "opaque_px": 8070,
+       "opaque_reach_px": 78.0,
+       "opaque_reach_L": 0.8088,
+       "any_px": 16072,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 612,
+        "flowers_yellow": 1095,
+        "stones_a": 886,
+        "stones_b": 778,
+        "stones_c": 947,
+        "stones_d": 3752
+       },
+       "half_or_more_px": 12103,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 240,
+       "columns_or_rows_with_opaque_px": 472,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 10,
+       "opaque_px": 8070,
+       "opaque_reach_px": 78.0,
+       "opaque_reach_L": 0.8088,
+       "any_px": 16072,
+       "any_reach_px": 80.0,
+       "any_reach_L": 0.8295,
+       "opaque_px_by_frame": {
+        "flowers_violet": 612,
+        "flowers_yellow": 1095,
+        "stones_a": 886,
+        "stones_b": 778,
+        "stones_c": 947,
+        "stones_d": 3752
+       },
+       "half_or_more_px": 12103,
+       "half_or_more_reach_px": 79.0,
+       "strongest_alpha_past_the_opaque_reach": 240,
+       "columns_or_rows_with_opaque_px": 472,
+       "of": 2315
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     }
+    },
+    "y0": {
+     "the foot's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 3,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 59994,
+       "any_reach_px": 40.0,
+       "any_reach_L": 0.5,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 14382,
+       "half_or_more_reach_px": 9.0,
+       "strongest_alpha_past_the_opaque_reach": 142,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 89878,
+       "any_reach_px": 49.0,
+       "any_reach_L": 0.4973,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 22391,
+       "half_or_more_reach_px": 12.0,
+       "strongest_alpha_past_the_opaque_reach": 143,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 87140,
+       "any_reach_px": 48.0,
+       "any_reach_L": 0.4977,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 19842,
+       "half_or_more_reach_px": 11.0,
+       "strongest_alpha_past_the_opaque_reach": 142,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 4,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 87140,
+       "any_reach_px": 48.0,
+       "any_reach_L": 0.4977,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 19842,
+       "half_or_more_reach_px": 11.0,
+       "strongest_alpha_past_the_opaque_reach": 142,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     },
+     "the foot's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 9,
+       "opaque_px": 4135,
+       "opaque_reach_px": 56.0,
+       "opaque_reach_L": 0.7,
+       "any_px": 8052,
+       "any_reach_px": 59.0,
+       "any_reach_L": 0.7375,
+       "opaque_px_by_frame": {
+        "flowers_violet": 436,
+        "flowers_yellow": 364,
+        "stones_a": 924,
+        "stones_b": 1101,
+        "stones_c": 1310
+       },
+       "half_or_more_px": 6134,
+       "half_or_more_reach_px": 58.0,
+       "strongest_alpha_past_the_opaque_reach": 252,
+       "columns_or_rows_with_opaque_px": 324,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 9,
+       "opaque_px": 6284,
+       "opaque_reach_px": 70.0,
+       "opaque_reach_L": 0.7104,
+       "any_px": 12275,
+       "any_reach_px": 72.0,
+       "any_reach_L": 0.7307,
+       "opaque_px_by_frame": {
+        "flowers_violet": 660,
+        "flowers_yellow": 561,
+        "stones_a": 1389,
+        "stones_b": 1686,
+        "stones_c": 1988
+       },
+       "half_or_more_px": 9318,
+       "half_or_more_reach_px": 71.0,
+       "strongest_alpha_past_the_opaque_reach": 195,
+       "columns_or_rows_with_opaque_px": 401,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 9,
+       "opaque_px": 5957,
+       "opaque_reach_px": 68.0,
+       "opaque_reach_L": 0.7051,
+       "any_px": 11665,
+       "any_reach_px": 71.0,
+       "any_reach_L": 0.7362,
+       "opaque_px_by_frame": {
+        "flowers_violet": 623,
+        "flowers_yellow": 520,
+        "stones_a": 1311,
+        "stones_b": 1595,
+        "stones_c": 1908
+       },
+       "half_or_more_px": 8898,
+       "half_or_more_reach_px": 69.0,
+       "strongest_alpha_past_the_opaque_reach": 226,
+       "columns_or_rows_with_opaque_px": 394,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 9,
+       "opaque_px": 5957,
+       "opaque_reach_px": 68.0,
+       "opaque_reach_L": 0.7051,
+       "any_px": 11665,
+       "any_reach_px": 71.0,
+       "any_reach_L": 0.7362,
+       "opaque_px_by_frame": {
+        "flowers_violet": 623,
+        "flowers_yellow": 520,
+        "stones_a": 1311,
+        "stones_b": 1595,
+        "stones_c": 1908
+       },
+       "half_or_more_px": 8898,
+       "half_or_more_reach_px": 69.0,
+       "strongest_alpha_past_the_opaque_reach": 226,
+       "columns_or_rows_with_opaque_px": 394,
+       "of": 2315
+      }
+     },
+     "the wall's painter: the wall's own pictures": {
+      "wide": {
+       "pictures_that_touch_the_ground": 11,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 12,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     },
+     "the wall's painter: the floor's small things": {
+      "wide": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 1920
+      },
+      "ipad": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2365
+      },
+      "phoneUpright": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      },
+      "phoneSideways": {
+       "pictures_that_touch_the_ground": 0,
+       "opaque_px": 0,
+       "opaque_reach_px": 0.0,
+       "opaque_reach_L": 0.0,
+       "any_px": 0,
+       "any_reach_px": 0.0,
+       "any_reach_L": 0.0,
+       "opaque_px_by_frame": {},
+       "half_or_more_px": 0,
+       "half_or_more_reach_px": 0.0,
+       "strongest_alpha_past_the_opaque_reach": 0,
+       "columns_or_rows_with_opaque_px": 0,
+       "of": 2315
+      }
+     }
+    }
+   },
+   "gates": {
+    "the lower rail's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    },
+    "the upper rail's gate": {
+     "wide": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "ipad": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneUpright": {
+      "opaque_px": 0,
+      "any_px": 0
+     },
+     "phoneSideways": {
+      "opaque_px": 0,
+      "any_px": 0
+     }
+    }
+   },
+   "boxes": {
+    "lower: the wall's painter": {
+     "wide": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "upper: the wall's painter": {
+     "wide": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 1,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the lower rail's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    },
+    "the upper rail's gate, coded: the gate's painter, no run in the pack": {
+     "wide": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "ipad": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneUpright": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     },
+     "phoneSideways": {
+      "boxes": 6,
+      "px_inside": 0,
+      "opaque_px_inside": 0,
+      "deepest_L": 0.0
+     }
+    }
+   }
+  }
+ }
+}

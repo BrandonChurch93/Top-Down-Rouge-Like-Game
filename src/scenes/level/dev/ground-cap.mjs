@@ -13,6 +13,8 @@
 //    The greatest is to be at or under the cap, read from the data, with no allowance: by the letter of the
 //    plan no pixel reads over it (the lead's order of Dec 3, 2026, 4:28 PM MT; before it one step of an
 //    8-bit channel was allowed, and the layer shown at the cap itself read one step over on some pixels).
+//    Where a listed smoke of the Censer is among the shapes the cap is the smoke's own, outside a mark
+//    (kit/addenda/022 and 049; dev.ts, loadGroundCap, `smoke`); what holds under it is dev/smoke-cap.mjs's.
 // 3. RED CONTROL: the same with the layer's cap switched off (view.ts, setGroundCapped: the looks laid
 //    plainly, as a view with no such layer lays them) is to read over the cap.
 // 4. --time: the time of a picture on the crowd of the cap row (dev.ts, load 'cap') with the same shapes,
@@ -65,7 +67,10 @@ try {
   const start = bots.riderStart(riderAsk, { level, view: ws.view, modelWay: false, data });
   start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), seed, ws.capRow, sim.buildModules(), { data, buildCommit: '' });
-  const mind = bots.makeMind({ data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
+  // The rider takes the fight's boss body as solid, as every rider the tables are made by (bots/policy.ts,
+  // RIDES_WITH; the riders' builder's line of Dec 7, 2026, 5:56 AM MT): this page needs him nowhere at her body.
+  // Before RIDERS-BB joins the name is absent and the spread lays nothing.
+  const mind = bots.makeMind({ ...bots.RIDES_WITH, data, seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(level, data).lord });
   const st = run.state;
   // A shape's middle and its reach, for "lie over each other": two whose middles are nearer than their reaches' sum.
   const round = (s) => (s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2, r: Math.hypot(s.x1 - s.x0, s.y1 - s.y0) / 2 + s.r }

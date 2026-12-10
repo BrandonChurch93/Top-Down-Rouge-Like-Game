@@ -1,4 +1,4 @@
-// node tests/doorways/stand-in-check.mjs
+// node tests/doorways/stand-in-check.mjs [--window=NAME] [trace]
 // The check of row O732 (the lead's rulings of Dec 3, 2026, 3:07 and 3:30 PM MT): "a stand-in a person can see
 // on Results, the death screen or the menu is a FAULT of the rev that lets the pictures go". The menus' pictures
 // (a pack's field `hold: "menus"`, read by the ledger) are let go when a land is loaded; the cure is ruled in two
@@ -19,7 +19,23 @@
 // for, the count of controls, the count of the menus' own textures, the count of the lands' own textures.
 // The proof holds when, in every window and after each ride:
 //   1. the menus' pictures were let go in the ride (else the check proves nothing, and says so in red);
-//   2. no file of the menus is asked of the server from the ride's beginning on;
+//   2. no file of the menus is asked of the server AGAIN from the ride's beginning on, and no picture of them
+//      is made in the ride once they are let go. MOVED twice by the lead's rulings of Dec 6, 2026 on the T53
+//      peak row. It was "no file of the menus is asked of the server from the ride's beginning on". A ride
+//      begun before the rest of the kit had come now leaves the menus' own rows unasked (src/ui/paint.ts
+//      `Kit.short`), and their BYTES are asked for, once each, in the ride (`Kit.bring`): 9:59 AM MT had them
+//      asked from the step the ride ends; 12:29 PM MT, after the measure of the way back, "the bytes alone
+//      from the first step of the ride, a gang of 6, no picture made, nothing to the card; line 2 of the
+//      stand-in check reads as you wrote it". So a file asked for the FIRST time is no fault, wherever in the
+//      ride it falls (how many, and where, is printed); one asked AGAIN is, as before; and a frame of the
+//      ride that holds a picture of the menus after the first frame that held none is a fault (the frames up
+//      to the press on the way back are read: from that press the menus are told, and their pictures made).
+//      And the asking does not wait for the ride's end: rows left of which every one is first asked for from
+//      the end on is a fault (the page of the 9:59 AM ruling; red on it, 67 of 67, in this check's run of
+//      12:26 PM MT on the build of e804329f).
+//      A ride LEFT BEFORE ITS FIRST STEP is held by the same words: this check's own ride is one wherever
+//      its Pause is pressed before the rules have stepped (the largest windows on a software card), and the
+//      line prints the steps the ride had taken when it was left.
 //   3. no painted frame whose composition is the menu's holds fewer of the menus' own textures than that menu
 //      holds when it stands (a stand-in a person can see);
 //   4. while the hold is waited for, the composition is the screen before's and no control can be pressed;
@@ -38,12 +54,17 @@
 //
 // Last line: `stand-in: PASS` or `stand-in: FAIL`; exit code 0 only on PASS. The rows are kept in
 // out/work/stand-in/check.json.
+// `--window=NAME` plays one window of the window rule alone (tests/doorways/window-asked.mjs). A name that is no
+// window's is a FAIL with a non-zero exit, said before the page is built or a browser opened: the check that
+// plays no window proves nothing and never ends PASS (the kit builder's finding of Dec 7, 2026, 4:59 PM MT;
+// tests/doorways/window-asked.test.ts).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
-import { heldTogether, ownSizes } from './held-together.mjs';
+import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { windowsAsked } from './window-asked.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
 // latency of each request, in ms (about a poor phone line; the stand-ins of O732 were measured on it).
@@ -59,24 +80,33 @@ const REST_MS = 250;
 // stands on the ride's lesson before the HUD, a ride may stand on a banner over it; Pause is theirs all).
 const LIVE = liveScreens();
 const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
+// The way back from the screen the ride ends on.
+const BACK = [['defeat', 'run.result.main_menu']];
 const ROADS = [
-  { in: [['title', 'menu.title.ride']], out: [...END, ['defeat', 'run.result.main_menu']], menu: 'main_menu' },
-  { in: [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ['defeat', 'run.result.main_menu']], menu: 'main_menu' },
+  { in: [['title', 'menu.title.ride']], out: [...END, ...BACK], menu: 'main_menu' },
+  { in: [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ...BACK], menu: 'main_menu' },
 ];
 // The frames of the menu that are looked at, at least, once it stands.
 const FRAMES_SEEN = 10;
+
+// The windows asked for, judged before anything is built or opened.
+const ASKED = windowsAsked(process.argv.slice(2), Object.entries(config().windows).filter(([, w]) => typeof w === 'object'));
+if (ASKED.fault !== null) {
+  console.log(`stand-in: FAIL  ${ASKED.fault}`);
+  console.log('stand-in: FAIL');
+  process.exit(1);
+}
 
 ensureBuilt();
 const site = await serveDist();
 const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`stand-in: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
-const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
+const windows = ASKED.windows;
 let patienceLeft = PATIENCE_MS;
 // With `trace` each step's time is told on the error stream (for the reading of a red; no line of the proof).
 const began = Date.now();
 const trace = process.argv.includes('trace') ? (word) => console.error(`  ${((Date.now() - began) / 1000).toFixed(1)} s  ${word}`) : () => {};
-const only = process.argv.find((a) => a.startsWith('--window='))?.slice('--window='.length) ?? null;
 const record = [];
 
 try {
@@ -85,14 +115,15 @@ try {
   const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
   const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
   say(menus.length > 0 && menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
-  // The lands' pictures: every group of the ledger that is neither the base nor the menus (a land's code).
-  const ofLand = (group) => group !== MENUS && group !== BASE;
+  // The lands' pictures: every group of the ledger named by a land's code (the groups of the words `over` and
+  // `asked` are no land's: their pictures can stand with the menus).
+  const ofLand = ofLands(landCodes());
   const lands = rows.filter((r) => ofLand(r.group));
   const landOwn = ownSizes(rows, ofLand);
   say(lands.length > 0 && landOwn.length > 0, `the ledger holds ${lands.length} pictures of the lands (${[...new Set(lands.map((r) => r.group))].join(', ') || 'none'}); ${landOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
-  for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows.filter(([n]) => only === null || n === only) : []) {
+  for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows : []) {
     const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
     await context.addInitScript(TALLY_SCRIPT);
     const page = await context.newPage();
@@ -106,7 +137,9 @@ try {
     // The files of the menus that are asked and not yet answered: a menu is not taken as standing while one is
     // on its way (a page that asks them again after a ride is then judged on all its frames until they are in).
     let onTheWay = 0;
-    page.on('request', (r) => { if (ofMenus(r.url())) { onTheWay += 1; asked.push({ phase, file: r.url().split('/').pop() }); } });
+    // `again`: the server was asked for this file before (the browser's cache is off: each asking is the page's own).
+    const askedOnce = new Set();
+    page.on('request', (r) => { if (ofMenus(r.url())) { onTheWay += 1; const path = new URL(r.url()).pathname; asked.push({ phase, file: r.url().split('/').pop(), again: askedOnce.has(path) }); askedOnce.add(path); } });
     const answered = (r) => { if (ofMenus(r.url())) onTheWay -= 1; };
     page.on('requestfinished', answered);
     page.on('requestfailed', answered);
@@ -133,6 +166,8 @@ try {
             menus: own.reduce((n, s) => n + (held[s] ?? 0), 0),
             land: ofLands.reduce((n, s) => n + (held[s] ?? 0), 0),
             ride: g.state() !== null,
+            // The rules' steps of the ride so far (line 2 says how many it had taken when it was left).
+            steps: g.state()?.clock?.tick ?? null,
           });
         } catch (e) {
           P.faults.push(`${Math.round(performance.now())} ms: ${String(e?.message ?? e)}`);
@@ -163,7 +198,8 @@ try {
     // A road is walked: each press waits until its screen is laid with the control on it. A screen further
     // down the road that is laid already is taken as reached (the ride pauses itself where the page's frames
     // come far apart, as they do in the largest windows on a software card), and the steps before it are left out.
-    const walk = async (road) => {
+    // `ends`: told before the last press of the ride's leaving is made (the step that takes it ends the run).
+    const walk = async (road, ends = null) => {
       const start = Date.now();
       for (let i = 0; i < road.length; i++) {
         // A step's screen is one name, or the names of several screens of which any one will do.
@@ -181,6 +217,7 @@ try {
           const laid = await page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
           if (!there) { lost.push(`${id} was never to be pressed on ${screen.join(' or ')}: ${laid} is laid`); return false; }
           if (later.some((f) => laid.startsWith(`${f}/`))) { trace(`${name}: ${laid} is laid already, ${id} is not pressed`); break; }
+          if (ends !== null && road[i] === END.at(-1)) ends();
           await mark(`press ${id}`);
           trace(`${name}: ${laid} is laid, press ${id}`);
           // A press that did nothing (the screen changed under it) is made again on the screen that is laid then.
@@ -219,8 +256,10 @@ try {
       const ride = n + 1;
       const MENU = road.menu;
       const from = await mark(`ride ${ride}`);
+      // What is asked of the server from here on is this ride's.
+      const askedFrom = asked.length;
       const rides = (await walk(road.in)) && (await until(() => (window.game.state() !== null ? 0 : 1)));
-      // From the ride's beginning on no file of the menus may be asked.
+      // From the ride's beginning on no file of the menus may be asked again.
       phase = `ride ${ride}`;
       // The pictures are let go in the kit's own time: the ride goes on until none of them is held.
       trace(`${name}: the ride is in hand`);
@@ -230,7 +269,8 @@ try {
       const landed = letGo && (await until(() => (window.game.world?.().painted === false ? 1 : 0)));
       await wire.send('Network.emulateNetworkConditions', { offline: false, latency: SLOW.latencyMs, downloadThroughput: SLOW.bytesASecond, uploadThroughput: SLOW.bytesASecond });
       trace(`${name}: let go ${letGo}, the land stands ${landed}; the network is slowed`);
-      const out = landed && (await walk(road.out));
+      // The ride's end (the last press of the leaving) is marked for the count of what was asked before and after it.
+      const out = landed && (await walk(road.out, () => { phase = `after ride ${ride}`; }));
       const back = out && (await stands(MENU)) && (await until(({ id, want }) => {
         const P = window.__standIn;
         const since = P.marks.at(-1).frame;
@@ -244,8 +284,23 @@ try {
       const inRide = seen.rows.filter((r) => r.ride);
       if (lost.length) say(false, `${name}, ride ${ride}: the road was not walked: ${lost.join('; ')}`);
       say(letGo && inRide.some((r) => r.menus === 0), `${name}, ride ${ride}: the menus' pictures are let go in the ride (${inRide.filter((r) => r.menus === 0).length} of ${inRide.length} frames of the ride hold none of them)`);
-      const again = asked.filter((a) => a.phase === phase);
-      say(again.length === 0, `${name}, ride ${ride}: no file of the menus is asked of the server from the ride's beginning on (${again.length} asked${again.length ? ': ' + [...new Set(again.map((a) => a.file))].slice(0, 4).join(', ') + ' ...' : ''}; ${asked.filter((a) => a.phase === 'the first load').length} at the page's first load)`);
+      // Line 2: of what was asked from the ride's first press on, none had been asked before; and once the
+      // ride held no picture of the menus, no frame of it up to the press on the way back holds one.
+      const since = asked.slice(askedFrom);
+      const again = since.filter((a) => a.again);
+      const first = since.filter((a) => !a.again);
+      const within = first.filter((a) => a.phase === `ride ${ride}`);
+      const fromEnd = first.filter((a) => a.phase === `after ride ${ride}`);
+      const named = (list) => (list.length ? ': ' + [...new Set(list.map((a) => a.file))].slice(0, 4).join(', ') + ' ...' : '');
+      const bare = inRide.findIndex((r) => r.menus === 0);
+      const made = bare < 0 ? [] : inRide.slice(bare).filter((r) => r.menus > 0 && (!lastPress || r.t < lastPress.t));
+      // The asking does not wait for the ride's end: rows left that are first asked for from the end on, with none asked in the ride, is the page of the 9:59 AM ruling.
+      const late = fromEnd.length > 0 && first.length === fromEnd.length;
+      // A RIDE LEFT BEFORE ITS FIRST STEP is a ride too (MEASURED Dec 6, 2026, 6:39 PM MT, the iPad window on the
+      // peak row merged over main d76bc4f5: Pause was pressed before the rules had stepped, the ride was ended
+      // from the Pause, and all 67 rows left were asked from its end on): the steps it had taken are printed.
+      const steps = inRide.at(-1)?.steps ?? null;
+      say(again.length === 0 && made.length === 0 && !late, `${name}, ride ${ride}: no file of the menus is asked of the server AGAIN from the ride's beginning on (${again.length} asked again${named(again)}; ${first.length} asked for the first time, the bytes of the rows the ride's beginning left: ${first.length - within.length - fromEnd.length} before the ride stood, ${within.length} in the ride, ${fromEnd.length} from its end on; ${asked.length - since.length} before the ride's first press; the ride was left after ${steps} of the rules' steps), and no picture of them is made in the ride once they are let go (${made.length} frames of the ride, after the first that held none and before the press on the way back, hold one${made.length ? `, the most ${Math.max(...made.map((r) => r.menus))}, laid ${[...new Set(made.map((r) => r.laid))].slice(0, 3).join(', ')}` : ''})${late ? '; THE BYTES WAITED FOR THE RIDE\'S END: none of the rows left was asked for before it' : ''}`);
       const last = seen.rows.at(-1);
       const full = back ? last.menus : 0;
       const menuFrames = after.filter((r) => String(r.laid).startsWith(`${MENU}/`));

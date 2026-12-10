@@ -1,0 +1,146 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 6, 2026, 4:40 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 6, 2026, 4:54 PM MT (it was kept as the first look and stands so on the sheet of 4:45 PM MT, beside the plan's painting EN32-4): the tip of its nose touches the right edge of the canvas (MEASURED: 29 px of paint on the right column), so the muzzle may be cut short there. The lead, Dec 6, 2026, 4:50 PM MT: \"a second take of the Hound (the nose off the edge)\". MEASURED: the tool gave 1272x1237 where 1:1 was asked; 1 island of paint above alpha 24."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 6, 2026, 4:52 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 bytes, and every pixel's alpha is 0: no paint at all. The file is kept as it came, as every take is. The same words were asked once more as take 3."
+ },
+ {
+  "file": "t3_look",
+  "piece": "look",
+  "take": 3,
+  "at": "Dec 6, 2026, 4:53 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys, asked in the words of take 2: the same lean hare-eared hound in ivory-bone fur with slate flanks and belly, amber eyes and the spiked birch-root collar with green leaves on it. STATED, my eye: it stands in the low stalk on all four paws, the ribs faint on the flank, both ears longer than the head and leaning back, the tail low and close behind the hind legs; the whole hound stands inside the picture with a clear margin on every side, the nose well off the right edge. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the same hound in all four, the collar and the long ears in each; three keys of a gallop: gathered with the legs under the body, stretched out with all four off the ground, landing on the fore paws with the hind legs drawn up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: three keys of a slow walk that differ only by the legs: one fore paw lifted, the legs passing, the opposite step. The difference between them is small. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: a long leap with the ears laid back; landed low on spread paws; sat upright on its haunches with the ears up and the head high. MEASURED: the tool gave 2073x758 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: crouched low with the ears up; the same with one ear turned back; the head lifted with the nose up and the ears laid back. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: two keys of one held pose, lying on its belly with the fore paws stretched out: the head up and the tongue out, then the head sunk onto the paws, the tongue still out. Three figures were asked and three stand. MEASURED: the tool gave 1931x814 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the head ducked with the ears laid flat; a skip back with the fore paws off the ground and the back arched; landed low with the ears up again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintell",
+  "piece": "cutin-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: dropped onto its fore legs with the haunches up; the back arched and the head low; flat to the ground with the ears laid back, held. MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: the spring off the hind legs; stretched out in the air with all four legs off the ground; landed low on the fore paws with the jaws open. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: braced on spread legs with the head turned back over the shoulder; upright with the ears straight up and the head high; then the look's stance again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_step",
+  "piece": "step",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: curled tight with the legs under the body and the ears back; a long flat leap; landed upright in the look's stance, the ears up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetell",
+  "piece": "pounce-tell",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: crouched low on bent legs; the back arched high with the head low; the same with the ears laid flat along the back, held. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: sprawled flat on its belly with the head on the ground; pushed up on the fore legs with the tongue out; standing with the head down. A FAULT of the last figure: the head hangs with both ears fallen forward over the muzzle, so the face is hidden behind two long ears; it reads as a shake of the head only beside the other two. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 6, 2026, 5:20 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT. STATED, my eye, the sheet seen whole at about two thirds of its size: a stagger with the tail up and the legs crossing; rolled on its back with the paws in the air; lying flat on its side, the ears along the ground. The card's dust is the effects' and not painted. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

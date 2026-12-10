@@ -2,7 +2,9 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
+import { isNeutralMarkKind } from '../../../../src/sim/contract/index';
 import { half, polar, prove } from './bed';
+import { summonPrintsSpots } from './looks';
 
 describe('Armillary Countess (ENEMIES-elites.md l.461)', () => {
   it('Fairy Ring Snare: a disk ahead of her and a circle a child inside it', () => {
@@ -20,6 +22,16 @@ describe('Armillary Countess (ENEMIES-elites.md l.461)', () => {
         for (const c of bed.children) expect(Math.hypot(c.pos.x - n('ahead_L'), c.pos.y)).toBeLessThanOrEqual(n('reach_L'));
       },
     });
+  });
+  // "Landing ring FX6-7, 1.20 s (constant per LR50), fixed 1.40 L radius with advancing inward crimson fill,
+  // plus one neutral broken spawn circle per clamped Redcap (1 to 3 circles, 0.35 L radius each)" (l.473). The
+  // lead's ruling of Dec 5, 2026, 5:55 AM MT: "The summons' circles carry the contract's 'spot'" (R71;
+  // ENEMIES-behaviours.md l.378; l.21). The ring that hurts is a danger mark and carries no neutral word.
+  it('Fairy Ring Snare: the circles inside her ring print the contract\'s neutral mark `spot`, one a Redcap told, and the ring that hurts prints no neutral word (l.473, l.21; R71)', () => {
+    const t = summonPrintsSpots('Fairy Ring Snare, Armillary Countess');
+    const harm = t.marks.filter((h) => h.effect === undefined);
+    expect(harm).toHaveLength(1);
+    expect(harm[0]!.mark === undefined || !isNeutralMarkKind(harm[0]!.mark.kind)).toBe(true);
   });
   it('Armillary Ring-Volley: four shots in two pairs round an open arch on the rider', () => {
     prove({

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, forward, liftMarks, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -36,7 +36,16 @@ const bossInReach = (r: CheckRow) => {
 
 const of = (fx: WeaponFixture, e: Enemy) => fx.hits.filter((h) => h.enemyId === e.id);
 /** A still body beside the knight, inside the falcons' circle, `side` L off the facing's line. */
-const close = (fx: WeaponFixture, side = 0, form: Enemy['form'] = 'regular') => still(fx, (fx.state.rider.facing * orbit) / 2, side, form);
+/**
+ * Where a body stands `far` L ahead of the knight on his way forward (helper.ts, `forward`: the direction last
+ * ridden, to the right at a run's start; GAME-PLAN-systems.md l.92) and `side` L across it: an offset from him.
+ * The side his picture shows (rider.facing) is not read: no weapon reads it.
+ */
+const off = (fx: WeaponFixture, far: number, side = 0): [number, number] => {
+  const way = forward(fx);
+  return [way.x * far - way.y * side, way.y * far + way.x * side];
+};
+const close = (fx: WeaponFixture, side = 0, form: Enemy['form'] = 'regular') => still(fx, ...off(fx, orbit / 2, side), form);
 /** The ticks on which a dive started: the weapon counts each as an attack. */
 function starts(fx: WeaponFixture, ticks: number, each?: () => void): number[] {
   const list: number[] = [];
@@ -84,7 +93,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
   for (const r of rows) {
     it(`${r.label}: holds with nothing in reach and dives on the first tick a foe is; the dive rises ${windup} s, flies, and strikes`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
-      const far = still(fx, fx.state.rider.facing * (reach + strike + strike), 0);
+      const far = still(fx, ...off(fx, reach + strike + strike));
       expect(starts(fx, fx.ctx.ticks(period(r))).length).toBe(0);
       expect(of(fx, far).length).toBe(0);
       const entered = fx.state.clock.tick;
@@ -129,7 +138,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
     it(`${r.label}: ${shocks(r) ? 'a dive lays a Shock charge and the next dive on that body spends it' : 'no Shock'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const foe = close(fx);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       expect(foe.status['shock'] !== undefined).toBe(shocks(r));
       // A dive's own lightning does not spend the dive's charge.
       expect(fx.hits.map((h) => h.amount)).toEqual(bolt(r) > 0 ? [damage(r), damage(r) * bolt(r)] : [damage(r)]);
@@ -144,7 +153,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
       const r = rows[0]!;
       const fx = weaponFixture(ID, r.rank, r.form);
       const ordinary = close(fx);
-      const big = still(fx, -fx.state.rider.facing * (reach / 2), 0, form);
+      const big = still(fx, ...off(fx, -(reach / 2)), form);
       big.hp = ordinary.hp / 2;
       run(fx, fx.ctx.ticks(period(r)) * rounds);
       expect(of(fx, big).length).toBe(rounds);
@@ -156,7 +165,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
     const r = rows[0]!;
     const fx = weaponFixture(ID, r.rank, r.form);
     const weak = close(fx);
-    const strong = still(fx, -fx.state.rider.facing * (reach / 2), 0);
+    const strong = still(fx, ...off(fx, -(reach / 2)));
     weak.hp = strong.hp / 2;
     run(fx, fx.ctx.ticks(period(r)) * rounds);
     expect(of(fx, strong).length).toBe(rounds);
@@ -165,7 +174,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
     // A tie of health goes to the nearer, though the farther is the older: the first dive (the next finds the
     // body just hit the weaker).
     const tie = weaponFixture(ID, r.rank, r.form);
-    const farther = still(tie, -tie.state.rider.facing * (reach / 2), 0);
+    const farther = still(tie, ...off(tie, -(reach / 2)));
     const nearer = close(tie);
     run(tie, tie.ctx.ticks(period(r)));
     expect(of(tie, nearer).length).toBe(1);
@@ -177,7 +186,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const strong = close(fx);
       // The other stands as near on the knight's other side, past the strike and the lightning of the first.
-      const other = still(fx, (-fx.state.rider.facing * orbit) / 2, 0);
+      const other = still(fx, ...off(fx, -orbit / 2));
       expect(orbit).toBeGreaterThan(boltRadius);
       other.hp = strong.hp / 2;
       run(fx, fx.ctx.ticks(period(r)) * rounds, liftMarks);
@@ -187,7 +196,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
 
       const withElite = weaponFixture(ID, r.rank, r.form);
       const elite = close(withElite, 0, 'elite');
-      const ordinary = still(withElite, (-withElite.state.rider.facing * orbit) / 2, 0);
+      const ordinary = still(withElite, ...off(withElite, -orbit / 2));
       run(withElite, withElite.ctx.ticks(period(r)) * rounds, liftMarks);
       expect(of(withElite, elite).filter((h) => h.amount === damage(r)).length).toBe(rounds * count(r));
       expect(of(withElite, ordinary).length).toBe(0);
@@ -197,7 +206,7 @@ describe('the Storm Falcons: the hold, the dives, the aim', () => {
   it('a dive follows a target that moves, and strikes where a target that is gone last stood', () => {
     for (const r of rows) {
       const moving = weaponFixture(ID, r.rank, r.form);
-      const runner = still(moving, moving.state.rider.facing * (reach / 2), 0);
+      const runner = still(moving, ...off(moving, reach / 2));
       const stood = runner.pos.y;
       while (moving.hits.length === 0 && moving.state.clock.tick < moving.ctx.ticks(period(r))) {
         runner.pos.y += moving.state.build.derived.mountSpeed * stepSeconds();

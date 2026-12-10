@@ -5,11 +5,11 @@
 // the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { ZOOM_NONE } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, setViewBase } from '../../../src/sim/contract/index';
 import type { Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
-import { checkRows, checkTolerance, crowdReads, rowSetting, run, settled, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, closerViews, crowdReads, dataView, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
 const ID = 'iron_bulwark';
@@ -123,10 +123,12 @@ describe('the Iron Bulwark: the wave', () => {
 
   it('Area scales the wave', () => {
     const r = rows[0]!;
-    const fx = weaponFixture(ID, r.rank, r.form);
+    // A test about the view: on the view the data starts a ride at (helper.ts, dataView).
+    const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: dataView() } });
     const area = settingNumber('area_mult_cap');
     fx.state.build.derived.areaMult = area;
-    const cap = Math.max(radius(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.w, fx.state.view.h));
+    // The window at 1.00x (shapes.ts, radial: state.view.base), not the rectangle shown.
+    const cap = Math.max(radius(r), settingNumber('area_local_short_side_share') * Math.min(fx.state.view.base.w, fx.state.view.base.h));
     const grown = Math.min(radius(r) * area, cap);
     expect(grown).toBeGreaterThan(radius(r));
     const far = still(fx, (radius(r) + grown) / 2, 0);
@@ -169,6 +171,42 @@ describe('the Iron Bulwark: the wave', () => {
     };
     expect(struck(zoom).length).toBe(struck(ZOOM_NONE).length);
   });
+
+  // The twin of the test above, at the other end: a ride that STARTS at a closer view (field_zoom_start_choices,
+  // the rows under the window itself). The rule reads the window at 1.00x, so the wave is as wide as on the
+  // window; a cap read from the rectangle shown would take Area's growth away.
+  it('the data holds a view closer than the window (the rows the twin below stands on)', () => {
+    expect(closerViews().length).toBeGreaterThan(0);
+  });
+
+  for (const z of closerViews()) {
+    it(`the wave does not shrink on a ride that starts at the closer view ${z}: the radial cap reads the window at 1.00x (state.view.base)`, () => {
+      const r = rows[0]!;
+      const area = settingNumber('area_mult_cap');
+      const share = settingNumber('area_local_short_side_share');
+      const fx = weaponFixture(ID, r.rank, r.form, { start: { fieldZoomStart: z } });
+      fx.state.build.derived.areaMult = area;
+      expect(fx.state.view.zoom).toBe(z);
+      // A window whose short side's share is the radius with all of Area's growth: the cap leaves it whole.
+      const side = (radius(r) * area) / share;
+      setViewBase(fx.state, side, side, fx.state.view.base.hudTop);
+      const base = fx.state.view.base;
+      // The rectangle shown, as the contract writes it at the view that stands.
+      expect(fx.state.view.w).toBe(base.w * z);
+      expect(fx.state.view.h).toBe(base.h * z);
+      const grown = Math.min(radius(r) * area, Math.max(radius(r), share * Math.min(base.w, base.h)));
+      const narrower = Math.min(radius(r) * area, Math.max(radius(r), share * Math.min(fx.state.view.w, fx.state.view.h)));
+      expect(grown).toBeCloseTo(radius(r) * area);
+      expect(narrower).toBeLessThan(grown);
+      // A foe inside the radius the rule gives, past the radius a cap read from the rectangle shown would give.
+      const reached = still(fx, (narrower + grown) / 2, 0);
+      const past = still(fx, grown + radius(r), 0);
+      run(fx, fx.ctx.ticks(pulse(r)));
+      const ids = direct(fx, r).map((h) => h.enemyId);
+      expect(ids).toEqual([reached.id]);
+      expect(ids).not.toContain(past.id);
+    });
+  }
 
   it('attack speed shortens the pulse', () => {
     const r = rows[0]!;

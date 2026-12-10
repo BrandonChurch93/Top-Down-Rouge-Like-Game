@@ -90,15 +90,503 @@
     "move": 4,
     "entry": 3,
     "rest": 3,
-    "open": 1,
     "flinch": 3,
+    "open": 1,
     "ram-tell": 3,
-    "ram-recovery": 3,
-    "breaker-recovery": 3,
-    "ram-strike": 3,
     "breaker-tell": 4,
     "breaker-strike": 2,
+    "breaker-recovery": 3,
+    "death": 3,
+    "ram-strike": 3,
+    "ram-recovery": 3
+   }
+  },
+  "body-la2-giant-briar-thrall": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_briar_thrall",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-tell": 4,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-tell": 4,
+    "cry-strike": 2,
+    "cry-recovery": 3,
     "death": 3
+   }
+  },
+  "body-la2-giant-dire-wolf": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_dire_wolf",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "cutin-tell": 4,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "pounce-tell": 4,
+    "pounce-strike": 3,
+    "pounce-travel": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la2-giant-barkskin-treant": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_barkskin_treant",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "shove-tell": 4,
+    "shove-strike": 3,
+    "shove-recovery": 3,
+    "slam-tell": 4,
+    "slam-recovery": 3,
+    "death": 3,
+    "slam-strike": 2
+   }
+  },
+  "body-la1-houndmaster": {
+   "pack": "la1",
+   "look": "enemy_la1_houndmaster",
+   "form": "namedElite",
+   "clips": {
+    "move": 6,
+    "idle": 3,
+    "arrival": 4,
+    "kennel-tell": 4,
+    "kennel-strike": 4,
+    "kennel-recovery": 3,
+    "lash-tell": 4,
+    "lash-strike": 4,
+    "lash-recovery": 3,
+    "hit": 3,
+    "death": 4
+   }
+  },
+  "body-la3-giant-bog-drowned": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_bog_drowned",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-tell": 4,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-tell": 4,
+    "cry-strike": 2,
+    "cry-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la3-giant-marsh-leech": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_marsh_leech",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "cutin-tell": 4,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "pounce-tell": 4,
+    "pounce-strike": 3,
+    "pounce-travel": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la3-giant-mire-troll": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_mire_troll",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "shove-tell": 4,
+    "shove-strike": 3,
+    "shove-recovery": 3,
+    "slam-tell": 4,
+    "slam-strike": 2,
+    "slam-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la4-giant-sand-skitterer": {
+   "pack": "la4",
+   "look": "enemy_la4_giant_sand_skitterer",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "flinch": 2,
+    "hook-tell": 3,
+    "hook-strike": 1,
+    "cry-tell": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3,
+    "death": 6,
+    "hook-recovery": 3
+   }
+  },
+  "body-la4-giant-jackal-raider": {
+   "pack": "la4",
+   "look": "enemy_la4_giant_jackal_raider",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "flinch": 2,
+    "cutin-tell": 3,
+    "cutin-strike": 2,
+    "cutin-recovery": 3,
+    "pounce-tell": 3,
+    "pounce-travel": 1,
+    "pounce-strike": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 6
+   }
+  },
+  "body-la4-giant-sandstone-golem": {
+   "pack": "la4",
+   "look": "enemy_la4_giant_sandstone_golem",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "rest": 2,
+    "open": 2,
+    "shove-tell": 3,
+    "shove-strike": 1,
+    "shove-recovery": 3,
+    "slam-tell": 3,
+    "slam-strike": 1,
+    "slam-recovery": 3,
+    "death": 6,
+    "entry": 3,
+    "flinch": 2
+   }
+  },
+  "body-la5-giant-frost-draugr": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_frost_draugr",
+   "form": "giant",
+   "clips": {
+    "rest": 2,
+    "move": 3,
+    "entry": 3,
+    "open": 2,
+    "flinch": 2,
+    "hook-tell": 3,
+    "hook-strike": 1,
+    "hook-recovery": 3,
+    "death": 3,
+    "cry-tell": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3
+   }
+  },
+  "body-la5-giant-snow-stalker": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_snow_stalker",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "cutin-tell": 3,
+    "cutin-strike": 2,
+    "pounce-tell": 3,
+    "pounce-travel": 1,
+    "pounce-strike": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3,
+    "flinch": 2,
+    "cutin-recovery": 3
+   }
+  },
+  "body-la5-giant-glacial-ram": {
+   "pack": "la5",
+   "look": "enemy_la5_giant_glacial_ram",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 2,
+    "open": 2,
+    "flinch": 2,
+    "ram-tell": 3,
+    "ram-strike": 2,
+    "breaker-tell": 4,
+    "breaker-strike": 2,
+    "breaker-recovery": 3,
+    "death": 3,
+    "ram-recovery": 3
+   }
+  },
+  "body-la1-brigand-quarrelmaster": {
+   "pack": "la1",
+   "look": "enemy_la1_brigand_quarrelmaster",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "flinch": 1,
+    "entry": 3,
+    "death": 3,
+    "open": 2,
+    "brace": 1,
+    "bow": 4,
+    "bowdown": 4,
+    "hood": 1,
+    "dreaddeath": 3,
+    "dreadopen": 2,
+    "dreadbow": 4,
+    "dreadbowdown": 4
+   }
+  },
+  "body-la1-powder-badger": {
+   "pack": "la1",
+   "look": "enemy_la1_powder_badger",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "open": 1,
+    "entry": 4,
+    "flinch": 3,
+    "death": 3,
+    "lob-tell": 3,
+    "lob-strike": 1,
+    "lob-rec": 2,
+    "hold": 3,
+    "roll-tell": 3,
+    "roll-strike": 1,
+    "watch": 1,
+    "clap": 1,
+    "soot": 1,
+    "ring-tell": 3,
+    "cough": 1,
+    "blast": 4,
+    "hunt": 3,
+    "dreadentry": 4,
+    "barrel-tell": 4,
+    "barrel-turn": 1,
+    "barrel-look": 1,
+    "barrel-run": 4
+   }
+  },
+  "body-la1-skull-banner-warchief": {
+   "pack": "la1",
+   "look": "enemy_la1_skull_banner_warchief",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "rest": 3,
+    "open": 1,
+    "entry": 4,
+    "flinch": 3,
+    "death": 3,
+    "call-tell": 3,
+    "call-strike": 1,
+    "call-rec": 3,
+    "lunge": 1,
+    "roar-tell": 3,
+    "roar-strike": 1,
+    "roar-rec": 3,
+    "heave": 2,
+    "reave-tell": 3,
+    "reave-strike": 1,
+    "reave-rec": 3,
+    "dreadentry": 4,
+    "muster-tell": 4,
+    "muster-strike": 1
+   }
+  },
+  "body-la1-warchief-standard": {
+   "pack": "la1",
+   "look": "enemy_la1_skull_banner_warchief",
+   "form": "part",
+   "clips": {
+    "stand": 3,
+    "lie": 1,
+    "dreadstand": 3,
+    "dreadlie": 1
+   }
+  },
+  "body-la1-fox-plunder-rider": {
+   "pack": "la1",
+   "look": "enemy_la1_fox_plunder_rider",
+   "form": "boss",
+   "clips": {
+    "rider-rest": 2,
+    "rider-caltrop-tell": 3,
+    "rider-caltrop-strike": 1,
+    "rider-caltrop-recovery": 3,
+    "rider-knife-tell": 3,
+    "rider-knife-strike": 1,
+    "rider-knife-recovery": 3,
+    "rider-ride": 2,
+    "move": 8,
+    "gore-tell": 3,
+    "gore-strike": 2,
+    "gore-recovery": 3,
+    "headoff": 4,
+    "flinch": 3,
+    "open": 2,
+    "entry": 4,
+    "escape": 3,
+    "death": 4
+   }
+  },
+  "body-la7-giant-redcap-cutthroat": {
+   "pack": "la7",
+   "look": "enemy_la7_giant_redcap_cutthroat",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-recovery": 3,
+    "cry-tell": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3,
+    "death": 3,
+    "hook-strike": 3,
+    "hook-tell": 3
+   }
+  },
+  "body-la7-giant-gloam-hound": {
+   "pack": "la7",
+   "look": "enemy_la7_giant_gloam_hound",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "cutin-tell": 3,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "step": 3,
+    "pounce-tell": 3,
+    "pounce-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la7-giant-blackthorn-knight": {
+   "pack": "la7",
+   "look": "enemy_la7_giant_blackthorn_knight",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 3,
+    "flinch": 3,
+    "shove-tell": 3,
+    "shove-strike": 3,
+    "shove-recovery": 3,
+    "slam-tell": 3,
+    "slam-strike": 1,
+    "slam-recovery": 3,
+    "death": 3,
+    "open": 2
+   }
+  },
+  "body-la8-giant-marble-acolyte": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_marble_acolyte",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-strike": 1,
+    "cry-recovery": 3,
+    "death": 3,
+    "cry-tell": 3,
+    "hook-tell": 3
+   }
+  },
+  "body-la8-giant-brazen-eye-wheel": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_brazen_eye_wheel",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "cutin-tell": 3,
+    "cutin-strike": 3,
+    "pounce-tell": 3,
+    "pounce-recovery": 3,
+    "death": 3,
+    "flinch": 3,
+    "cutin-recovery": 3
+   }
+  },
+  "body-la8-giant-dawn-lancer": {
+   "pack": "la8",
+   "look": "enemy_la8_giant_dawn_lancer",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "entry": 3,
+    "open": 2,
+    "ram-tell": 3,
+    "breaker-tell": 4,
+    "breaker-strike": 2,
+    "breaker-recovery": 3,
+    "death": 3,
+    "rest": 3,
+    "ram-strike": 3,
+    "ram-recovery": 3,
+    "flinch": 3
    }
   }
  }

@@ -1,16 +1,22 @@
 // What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
 import { readFileSync, readdirSync } from 'node:fs';
-import { each, find, kids, named } from '../../../src/ui/bind';
+import { count, each, find, kids, named } from '../../../src/ui/bind';
 import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
+import { layPointedRules } from '../../../src/ui/pointed-rule';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { compose } from '../../../src/ui/compose';
+import type { Composed } from '../../../src/ui/compose';
+type ComposeOptions = Parameters<typeof compose>[2];
+import { itemAddress, itemOf as itemArt } from '../../../src/ui/item-art';
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
+import type { Rect } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
 import { TIMES_OVER } from '../fit/patience';
 
@@ -63,6 +69,17 @@ export const said = (el: LayoutElement | null): string => (el === null ? '' : el
 export const plain = (text: string): number => Number(text.replace(/,/g, ''));
 /** The elements without the controls a binder names (no composed file names one). */
 export const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); for (const el of each(copy)) delete el.control; return copy; };
+/**
+ * A carried file's elements with their boxes as a binder that shows the forge leaves them: every box the
+ * composer's but that of a word under its row's pips, which stands in the middle of the room the pips leave it
+ * (src/ui/binders/g2/row-ink.ts `layStack`; tests/ui/binders/upgrades-stack.test.ts holds where). A copy; the file stays.
+ */
+/**
+ * A tree as carried, with every stand-in of the pointed rule laid as the kit's three parts (src/ui/pointed-rule.ts):
+ * what a binder that changes nothing else leaves of a file (tests/ui/binders/g2-pointed-rule.test.ts holds the rule itself).
+ */
+export const ruled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layPointedRules(copy); return copy; };
+export const stackLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layStack(copy); return copy; };
 const MEASURES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
 /** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
 export const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (MEASURES.has(k) ? undefined : v)));
@@ -107,13 +124,27 @@ export function storeOn(elements: LayoutElement[]): StoreView {
   };
 }
 
-/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
-export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+/** A file's elements composed in the window of its family, at the family's reference size. */
+export function composedOf(file: LayoutFile, elements: LayoutElement[] = file.elements, more: Partial<ComposeOptions> = {}): Composed {
   const ref = referenceSize(file.shape);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== FAMILIES[0], insets: referenceInsets(file.shape) };
-  const made = compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
-  return [...new Set(made.controls.filter((c) => c.enabled).map((c) => c.id))];
+  return compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, ...more });
 }
+/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
+export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+  return [...new Set(composedOf(file, elements).controls.filter((c) => c.enabled).map((c) => c.id))];
+}
+/** The schema's word for a picture drawn whole in its box (src/ui/layouts/SCHEMA.md l.95). */
+const WHOLE = 'contain';
+/** The file of the item an element is the whole picture of (src/ui/item-art.ts), or null: a picture of no item, or one cut. */
+export const artOn = (el: LayoutElement): string | null => {
+  const id = el.picture !== undefined && el.fit === WHOLE && el.crop === undefined ? itemArt(el.picture) : null;
+  return id === null ? null : itemAddress(id);
+};
+/** The files of the items' pictures the composer tells the painter for a file's elements, in their order. */
+export const artsTold = (file: LayoutFile, elements: LayoutElement[] = file.elements): string[] => composedOf(file, elements).items.flatMap((item) => (item.kind === 'rect' && item.art !== undefined ? [item.art.address] : []));
+/** Two boxes share ground; an edge met is none. */
+export const laps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 /** The live controls of a shown file that a reducer does not take and a DEAD list does not name. */
 export function unanswered(controls: readonly string[], press: (control: string) => unknown, dead: Readonly<Record<string, string>>): string[] {
   return controls.filter((id) => press(id) === null && dead[id] === undefined);
@@ -133,3 +164,53 @@ export function boundOf(bind: Binder, screen: string, of: Carried, view?: unknow
 }
 /** The value imports a source file names, as written. */
 export const importsOf = (path: string): string[] => [...readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8').matchAll(/^import (?!type )[^;]*? from '([^']+)';/gm)].map((m) => m[1]!);
+
+/**
+ * What a weapon's total reads in the results' list Damage by weapon (kit/addenda/040-a-weapons-total-written-short.md),
+ * from the digits of the whole number alone, by no division: the binder's arithmetic is not the tests'. The
+ * addendum's form, none of the game's: "three figures" (rules 2, 3), a letter for three digits, whole "under ten
+ * thousand" (rule 4: four digits), the sign "a full stop" (rule 5); the letters by their keys.
+ */
+export const TOTAL_FIGURES = 3;
+export const TOTAL_WHOLE_TO = 4;
+export const TOTAL_STOP = '.';
+export const TOTAL_SHORT_KEYS = ['run.result.damage_total_k', 'run.result.damage_total_m'] as const;
+export function totalReads(total: number): string {
+  const d = String(Math.round(total));
+  if (d.length <= TOTAL_WHOLE_TO) return count(total);
+  const unit = Math.floor((d.length - 1) / TOTAL_FIGURES);
+  const before = d.length - unit * TOTAL_FIGURES;
+  const n = before >= TOTAL_FIGURES ? d.slice(0, before) : `${d.slice(0, before)}${TOTAL_STOP}${d.slice(before, TOTAL_FIGURES)}`;
+  return words(TOTAL_SHORT_KEYS[unit - 1]!, { n });
+}
+
+/** The rule between two blocks of the level panel's rows, as the Land view's files name it. */
+export const PANEL_RULE = 'block rule';
+/**
+ * A pane of the level panel's rows with its rule rows closed (a copy): every rule shown stands at the foot of
+ * what is shown over it, and what is shown under it begins there. The height of a rule row and the window's
+ * own height are the plan's rules of the panel, laid by the binder for the level's own rows and held by
+ * tests/ui/binders/land_view-panel.test.ts; a test of the rows' own composition reads the rows without them.
+ * Rules with nothing shown between them (a block the level has not, not yet closed) close as one.
+ */
+export function rulesClosed<P extends LayoutElement>(pane: P): P {
+  const out = structuredClone(pane);
+  const [TOP, TALL] = [1, 3];
+  const all = kids(out).filter((k) => k.box !== undefined);
+  const topOf = (k: LayoutElement): number => k.box![TOP]!;
+  const footOf = (k: LayoutElement): number => k.box![TOP]! + k.box![TALL]!;
+  const move = (k: LayoutElement, to: number): void => { k.box = k.box!.map((n, i) => (i === TOP ? to : n)); };
+  const rows = (): LayoutElement[] => all.filter((k) => k.hidden !== true && k.name !== PANEL_RULE);
+  const done = new Set<LayoutElement>();
+  for (const rule of all.filter((k) => k.hidden !== true && k.name === PANEL_RULE).sort((a, b) => topOf(a) - topOf(b))) {
+    if (done.has(rule)) continue;
+    const over = Math.max(0, ...rows().filter((k) => topOf(k) < topOf(rule)).map(footOf));
+    const below = rows().filter((k) => topOf(k) > topOf(rule));
+    const under = below.length === 0 ? Math.max(over, footOf(rule)) : Math.min(...below.map(topOf));
+    for (const k of all) {
+      if (k.hidden !== true && k.name === PANEL_RULE && !done.has(k) && topOf(k) < under) { move(k, over); done.add(k); }
+      else if (!done.has(k) && topOf(k) >= under) move(k, topOf(k) + over - under);
+    }
+  }
+  return out;
+}

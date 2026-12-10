@@ -9,6 +9,7 @@ import { ROOT, DATA, OVERRIDES, CONFIG, tmpDir, writeFiles, loadData } from './h
 import { buildData, missingSources } from '../lib/build.mjs';
 import { verifyData } from '../lib/verify.mjs';
 import { OVERRIDES_HEADER, OverrideError } from '../lib/overrides.mjs';
+import { NUMBER_WORDS } from '../lib/views.mjs';
 
 const HEADER = OVERRIDES_HEADER.join('\t') + '\n';
 const REAL = fs.readFileSync(OVERRIDES, 'utf8'); // the real file, as it stands before these tests
@@ -26,8 +27,10 @@ function planOf(n) {
   const { overridden: _o, ...plain } = s;
   const raw = base.settingsProv[n].overridden.plan_value;
   assert.equal(s.kind, 'number', `${n}: the test undoes a line of the real file for a number only`);
-  assert.ok(Number.isFinite(Number(raw)), `${n}: the plan's value of the line's record reads as no number`);
-  return { ...plain, raw, value: Number(raw) };
+  // a setting read from the plan's words where the plan writes the number as a word: the word's number
+  const value = base.settingsProv[n].numberInAWord ? NUMBER_WORDS[raw.toLowerCase()] : Number(raw);
+  assert.ok(Number.isFinite(value), `${n}: the plan's value of the line's record reads as no number`);
+  return { ...plain, raw, value };
 }
 
 function withOverrides(lines) {
@@ -261,6 +264,59 @@ test('overrides: the build fails on a line for a number of the prose whose plan 
     assert.equal(r.status, 1);
     assert.match(r.stderr, fault);
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// A setting read from the plan's words (a row of pipeline/settings.prose.tsv) takes a line as a setting the plan
+// names does: the line's plan value is the value as the plan's words write it, in figures or in a word. No name
+// is typed here: the first such setting in figures and the first in a word that no line of the real file names.
+test('overrides: a line reaches a setting read from the plan\'s words, in figures and in a word, and fails when the plan\'s value has moved', () => {
+  const fromWords = Object.keys(base.settings).filter((n) => base.settingsProv[n].source === 'prose' && !realNames.has(n) && base.settings[n].kind === 'number' && !base.settings[n].unitInValue);
+  const inFigures = fromWords.find((n) => !base.settingsProv[n].numberInAWord && String(base.settings[n].value) === base.settings[n].raw);
+  const inAWord = fromWords.find((n) => base.settingsProv[n].numberInAWord);
+  assert.ok(inFigures && inAWord, 'a setting of the plan\'s words in figures and one in a word');
+  const next = (n) => String(base.settings[n].value + 1);
+  const lineOf = (n, over = {}) => [n, base.settingsProv[n].file, String(over.line ?? base.settingsProv[n].line), over.plan ?? base.settings[n].raw, next(n), 'a test of the overrides', '2026-12-04', 'the test'];
+  const { dir, file } = withOverrides([lineOf(inFigures), lineOf(inAWord)]);
+  const built = buildData(ROOT, { overridesFile: file });
+  for (const n of [inFigures, inAWord]) {
+    assert.equal(built.settings[n].raw, next(n), n);
+    assert.equal(built.settings[n].value, Number(next(n)), n);
+    assert.equal(built.settings[n].overridden, true, n);
+    const p = built.settingsProv[n], q = base.settingsProv[n];
+    assert.equal(p.overridden.plan_value, base.settings[n].raw, n);
+    assert.equal(p.overridden.new_value, next(n), n);
+    // the place and the plan's words stay the ones the setting was read from, and the words still hold the plan's value
+    assert.deepEqual([p.source, p.file, p.line, p.words], [q.source, q.file, q.line, q.words], n);
+    assert.ok(p.words.includes(base.settings[n].raw), n);
+  }
+  for (const n of Object.keys(base.settings)) if (n !== inFigures && n !== inAWord) assert.deepEqual(built.settings[n], planOf(n), n);
+  const out = path.join(dir, 'data');
+  writeFiles(out, built.files);
+  const v = verifyData(out, ROOT, file);
+  assert.deepEqual(v.differ, []);
+  assert.equal(v.overrideRows, 2);
+  // the same data against the real file: the two tried settings have no line there, and no line of the real file is in this data
+  assert.equal(verifyData(out, ROOT, OVERRIDES).differ.length, 2 + base.overrides.length);
+  // and the data as the plan alone gives it fails against the two lines, once a line
+  const plain = withOverrides([]);
+  const outPlain = path.join(plain.dir, 'data');
+  writeFiles(outPlain, buildData(ROOT, { overridesFile: plain.file }).files);
+  assert.deepEqual(verifyData(outPlain, ROOT, file).differ.map((d) => d.name).sort(), [inFigures, inAWord].sort());
+  fs.rmSync(plain.dir, { recursive: true, force: true });
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const line of [
+    lineOf(inAWord, { plan: base.settings[inAWord].raw + 'x' }),
+    lineOf(inAWord, { plan: String(base.settings[inAWord].value) }),
+    lineOf(inAWord, { line: base.settingsProv[inAWord].line + 1 }),
+    lineOf(inFigures, { plan: base.settings[inFigures].raw + '9' }),
+  ]) {
+    const t = withOverrides([line]);
+    assert.throws(() => buildData(ROOT, { overridesFile: t.file }), (e) => e instanceof OverrideError && /has moved/.test(e.message), line.join(' | '));
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline/data.mjs'), '--check', '--overrides', t.file], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /has moved/);
+    fs.rmSync(t.dir, { recursive: true, force: true });
   }
 });
 

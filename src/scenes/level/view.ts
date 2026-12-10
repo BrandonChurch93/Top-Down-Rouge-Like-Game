@@ -7,8 +7,8 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
-import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
+import { AlphaFilter, Container, DOMAdapter, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
+import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
@@ -18,11 +18,42 @@ import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
-import { frame as worldFrame } from '../../world/index';
-import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { frame as worldFrame, lookFor } from '../../world/index';
+import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
+import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
-import { inMark, shotClearL } from './in-mark';
+import { DIM_MODES, DIM_TURN, turnDim } from './dim';
+import type { DimMode } from './dim';
+import { hazardsOf, inMark, isThinningMark, markOutsetL, markOver, shotClearL } from './in-mark';
+import { FlatPicture, contextsTold } from './flat-picture';
+import { GroundCap, SMOKE_SHOWN, SMOKE_TURN } from './ground-cap';
+import { GrownBoxes, LaidBoxes } from './laid-box';
+import { StoodPictures, standsWhole } from './stood-cut';
+import { OwnMarks } from './own-marks';
+import type { OwnMark } from './own-marks';
+import type { LaidBox } from '../../contracts/world';
+
+/** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
+export const WARM_PICTURE = 'warm';
+/** The name of the scene's one pixel under a filter of the ground cap's class, shown before a ride's first step alone (LevelView, `warmCap`; R134). */
+export const WARM_CAP = 'warm cap';
+/** How far that picture lies clear of the canvas's first corner, in pixels of the canvas. A measure of the card, no number of the game. */
+const WARM_CLEAR_PX = 1;
+
+/**
+ * Whether the engine can be given a canvas here (its adapter's own door, which a filter's program is made
+ * through): true on every page; false in a test's node with no page, where the door throws. Nothing but
+ * that door's own failure is caught: a filter that cannot be made on a page still fails aloud.
+ */
+function canMakeACanvas(): boolean {
+  try {
+    DOMAdapter.get().createCanvas(WARM_CLEAR_PX, WARM_CLEAR_PX);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
@@ -33,10 +64,67 @@ import { inMark, shotClearL } from './in-mark';
  */
 export const GROUND_LAYER = 'ground looks';
 
+/**
+ * THE CENSER'S SMOKE OUTSIDE A MARK: A SECOND LAYER, A SECOND TEXTURE (kit/addenda/022 and 049; the lead's
+ * order of Dec 8, 2026, 11:17 AM MT, and its word of 11:31 AM MT on rules 2 and 4 of addendum 022, the way
+ * taken at 11:57 AM MT). The label of the smoke's own layer, in the tick's own picture.
+ *
+ * Where a LISTED look of the Censer stands (kinds.ts, isSmokeLook; its painter says the word of R88), its
+ * parts are laid in this layer, each at its strength over the smoke's most (kinds.ts, smokeAlphaMax), and the
+ * layer is drawn into a second texture of the scene's own (ground-cap.ts). In the picture's box, in this order:
+ *   the ground looks' layer between its two turns (drawn into its texture, as ever);
+ *   the smoke's first turn (its texture bound, cleared);
+ *   the picture of the ground looks' texture, drawn INTO the smoke's at the share groundUnderSmokeAt();
+ *   the smoke's layer, over it;
+ *   the smoke's second turn, and the picture of the smoke's texture, shown ONCE at smokeShownAt().
+ * So the other ground looks alone stand at or under `weapon_ground_alpha_max`, the smoke alone at or under
+ * `censer_smoke_alpha_max_outside_mark`, and the two together never over the smoke's setting (RULE 4 of
+ * addendum 022, which wants them no stronger than 0.55 together).
+ *
+ * INSIDE A MARK (RULE 2 of addendum 022; R88): the smoke is a run of the dim as every listed look. Its first
+ * laying, where the bit is not set, lies in this layer. Its second laying, where the bit is set, at the smoke's
+ * share of `effect_in_mark_alpha` (kinds.ts, smokeInMarkShare), lies in the GROUND LOOKS' layer with the
+ * others, each part at its strength over the ground looks' most. So inside a mark as painted every ground effect is in the one texture of the ground
+ * looks and nothing of the smoke's own layer lies there: together at or under `weapon_ground_alpha_max`, the
+ * smoke at or under the share of its setting (a part that asks over the setting is held to the setting before
+ * the share: the share of what it shows outside a mark). The bit is written from the picture's
+ * marks into each of the two textures' own stencil.
+ *
+ * WHAT KEEPS THE ONE CAP, as before this piece: a smoke whose painter does not say the word, and a smoke
+ * with no painter (nothing dims them inside a mark, so nothing shows them stronger outside one); every
+ * other ground look, in every place (rule 3 of addendum 049); the picture before a cut; a picture laid with
+ * the dim or the cap switched off (a dev page's two controls).
+ * PICK (the order names no order of the two): outside a mark the smoke lies OVER the other ground looks
+ * whatever the list's order of them. To undo: nothing short of a third texture.
+ * PICK (the picture before a cut, shown for `cut_fade_s` under Reduce motion and going out, is laid with no
+ * dim: lay's own pick): it keeps the one cap, the smoke in it at the ground looks' most. To undo: the
+ * `layer === this.world` of `smokes` in lay.
+ */
+export const SMOKE_LAYER = 'smoke of the Censer';
+
 /** True for an item of the list that is laid in the ground looks' layer. */
-function isGroundLook(it: DrawItem): boolean {
-  return it.kind === 'shape' && isGroundShape(it.look);
+/**
+ * Whether a list holds a danger mark, an event's warning that counts as one (row O2126) or a drawn enemy
+ * missile at all (in-mark.ts, inMark: what counts).
+ */
+function holdsMark(list: readonly DrawItem[]): boolean {
+  for (const it of list) if (isThinningMark(it) || it.kind === 'shot') return true;
+  return false;
 }
+
+function isGroundLook(it: DrawItem): boolean {
+  // But the light of the wing sweep, which is listed outside the cap (kinds.ts, DrawItem.noCap).
+  // By the look, or by the look and the kind of the shape (kinds.ts, SHAPES_ON_THE_GROUND: the Cathedral's smoke).
+  return it.kind === 'shape' && isGroundShape(it.look, it.shape) && it.noCap !== true;
+}
+
+/** True for an item of the list that is the Censer's smoke (kinds.ts, isSmokeLook): of the ground looks. */
+function isSmoke(it: DrawItem): boolean {
+  return isSmokeLook(it.look) && isGroundLook(it);
+}
+
+/** Where an item of the list is laid: the picture's own layer, the ground looks' layer, the smoke's own layer (SMOKE_LAYER). */
+type Where = 0 | 1 | 2;
 
 /**
  * Whether the ground looks' layer is shown once at the most (the game, always) or its parts are laid plainly
@@ -54,11 +142,92 @@ export function setGroundCapped(on: boolean): void {
   groundCapped = on;
 }
 
+/**
+ * Whether the listed weapons' pictures are held down inside a danger mark and round a drawn missile (dim.ts;
+ * kit/REQUESTS.md R88): the game's is true.
+ */
+let inMarkDim = true;
+
+/**
+ * For a dev page's and a test's red control (the picture with the dim off against the picture with it on):
+ * false lays every listed part once, whole, as before R88. Nothing of the game calls it.
+ */
+export function setInMarkDim(on: boolean): void {
+  inMarkDim = on;
+}
+
+/**
+ * Whether a thing of the list is a listed look (src/contracts/world.ts, WorldPainter.dimInMark; R88): its
+ * painter says the word. A stand-in (no painter) carries no word: whether it thins is the scene's rule
+ * (STAND_INS_THIN, below).
+ */
+export function isListed(it: DrawItem): boolean {
+  return lookFor(it.kind, it.look, it.form)?.dimInMark === true;
+}
+
+/**
+ * THE STAND-IN INSIDE A MARK (the keeper's row O2162; the lead's rulings of Dec 8, 2026, 9:43 PM and 11:51 PM
+ * MT, the second widening the first: "Every shape of a weapon that has no painter thins inside the paint of a
+ * danger mark and within the clear radius of a drawn missile, as a listed look does, the lines over the bodies
+ * too"; game-plan/BALANCE-weapons.md l.1208 names the weapons that "must hold their brightness down inside a
+ * mark" and all six fusions, weapons, not painters, and l.1210 the share): the scene's stand-in of a weapon's
+ * shape (table.ts, weaponShape) is laid twice about the dim's bit, as a listed painter's look is, in the layer
+ * where it lay: the fill of a ground look in the ground looks' layer, the line of every other shape in the
+ * picture's own, over the bodies. A look with a painter is ruled by its painter's word alone, as before.
+ * A WORKING PICK OF THE LEAD BEYOND THE PLAN'S LIST (the ruling of 9:43 PM, standing with the second: "no
+ * second list of names; a weapon outside the plan's list that has no painter thins too; a stand-in stands only
+ * until its painter is named, whose word then rules"): the plan's list is prose and the painters' list
+ * (src/world/effects/weapons.ts, DIM_IN_MARK) holds painted looks alone, so the scene could know the listed
+ * weapons by a second list of names only; it thins every stand-in of a weapon's shape, the unlisted ones with
+ * them. To undo the pick: one list read from one place, asked here in place of the constant.
+ * To undo the clause: false.
+ * NOT REACHED: the trace of a hit (the kind `trace`), which is no shape of a weapon.
+ */
+export const STAND_INS_THIN = true;
+
+/** Whether a thing of the list is laid twice about the dim's bit: a listed look, or the stand-in of a weapon's shape. */
+function thins(it: DrawItem): boolean {
+  const painter = lookFor(it.kind, it.look, it.form);
+  if (painter) return painter.dimInMark === true;
+  return STAND_INS_THIN && it.kind === 'shape';
+}
+
+/** The name of a dim turn's node: `DIM_TURN`, a space, and the turn's word (dim.ts, DIM_MODES). */
+const DIM_LABELS = Object.fromEntries(DIM_MODES.map((mode) => [mode, `${DIM_TURN} ${mode}`])) as Record<DimMode, string>;
+
+/** A turn of the dim at a place of the order (dim.ts): a node with no pixel of its own, before the place's shape. */
+interface DimTurn {
+  node: RenderContainer;
+  mode: DimMode;
+}
+
+/** A part of a run of listed parts as it was asked, kept to be laid a second time at the share (LevelView, endRun). */
+interface Kept {
+  /** 0: a shape (part). 1: a picture, or its shape in one colour (picture). 2: a piece of a picture (piece). */
+  how: 0 | 1 | 2;
+  name: string;
+  x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number;
+  p0: number; p1: number;
+  ax: number | undefined; ay: number | undefined; add: boolean; flat: boolean;
+  x0: number; y0: number; x1: number; y1: number;
+  /** Whether a painter laid it (onPainter): its second laying wears the flag of the `standins` view as its first did. */
+  painted: boolean;
+}
+
+/** What the dim did in the last picture laid, for a dev page's measure and a test: nothing of the game reads it. */
+export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
+
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
+/** The one row of the knight's own store of boxes (LaidBoxes asks an id of a row; he is one): a name, no number of the game. */
+const RIDER_ROW = 0;
 
-/** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
-const DYNAMIC_SHAPES_KEPT = 96;
+/**
+ * The most shapes made for their numbers kept before the view lets some go; past it the shapes the last
+ * picture did not ask for are let go, and the ones it asked for stand (the mapper's O1546). A size of the
+ * pool, no number of the game.
+ */
+export const DYNAMIC_SHAPES_KEPT = 96;
 const WHITE = 0xffffff;
 
 /**
@@ -117,7 +286,13 @@ interface Layer {
    * The picture of a place of the order, where a picture was ever laid there: it stands right after that
    * place's shape among the box's children, and only one of the two shows. Empty until a painter lays a picture.
    */
-  pics: (Sprite | undefined)[];
+  pics: (FlatPicture | undefined)[];
+  /** The dim's turn of a place of the order, where one ever stood there (dim.ts). Empty until a listed look meets a mark. */
+  dims: (DimTurn | undefined)[];
+  /** Whether the picture being laid has written the dim's bit into this layer's own stencil yet. */
+  dimWritten: boolean;
+  /** The texture of a place's own for a piece of a picture (piece): made at the place's first piece, no picture's memory of its own. */
+  cuts: (Texture | undefined)[];
   used: number;
   shown: number;
   /** How many of the parts shown are pictures. */
@@ -133,13 +308,30 @@ interface Layer {
   head?: Turn;
   /** Whether the picture being laid has opened its ground looks' layer yet. */
   grounded: boolean;
-  /** Of the ground looks' layer: its one filter, and whether it is on the layer now (groundCapped). */
+  /** The smoke's own layer of the tick's own picture (SMOKE_LAYER): made when the first listed smoke is laid. `own`: the scene's second texture. */
+  smoke?: Layer;
+  /** Whether the picture being laid has opened its smoke's layer yet. */
+  smoked: boolean;
+  /**
+   * Of the ground looks' layer of the tick's own picture: the scene's one texture it is drawn into and shown
+   * from (ground-cap.ts). Of the ground looks' layer of the picture before a cut alone: `cap`, the engine's
+   * filter, and whether it is on the layer now (groundCapped).
+   */
+  own?: GroundCap;
   cap?: AlphaFilter;
   capped?: boolean;
 }
 
+/** A picture's layer and the layers it holds: the ground looks', the smoke's. */
+function layersOf(own: Layer): Layer[] {
+  const out = [own];
+  if (own.ground) out.push(own.ground);
+  if (own.smoke) out.push(own.smoke);
+  return out;
+}
+
 function makeLayer(most = 0): Layer {
-  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], dims: [], dimWritten: false, cuts: [], used: 0, shown: 0, pictures: 0, most, grounded: false, smoked: false };
 }
 
 export class LevelView implements LevelScene {
@@ -154,22 +346,120 @@ export class LevelView implements LevelScene {
   private readonly model = new SceneModel();
   private readonly shapes: Record<StaticShape, GraphicsContext> = makeStaticShapes();
   private readonly dynamic = new Map<string, GraphicsContext>();
+  /** The made shapes the last picture asked for, by their key: the ones that stand when the others are let go. */
+  private readonly asked = new Set<string>();
   private width = 0;
   private height = 0;
   /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
   private endGate = -1;
+  /** The steps of the app's loop since the run's end, as the app tells them (setSinceEnd); null: not told. */
+  private toldSinceEnd: number | null = null;
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  /** How far up the screen a missile is drawn from its ground point: the round about it is about the drawn missile (kinds.ts, shotLiftL). */
+  private readonly shotLift = shotLiftL();
+  private readonly markOutset = markOutsetL();
+  /** The danger marks of the list being laid, for `sink.markOver`: gathered at a picture's first ask, once a picture. */
+  private readonly marksOfLaying: DrawItem[] = [];
+  private marksGathered = false;
+  private marksLaying(): readonly DrawItem[] {
+    if (!this.marksGathered) {
+      hazardsOf(this.laying, this.marksOfLaying);
+      this.marksGathered = true;
+    }
+    return this.marksOfLaying;
+  }
+  /**
+   * The boxes of the bodies' pictures (laid-box.ts; `sink.laidBox`, R123): of the tick's picture, and of the
+   * picture before a cut apart, so that the second never answers for the first. `laid`: of the one being laid.
+   */
+  private readonly laidWorld = new LaidBoxes();
+  private readonly laidGhost = new LaidBoxes();
+  private laid = this.laidWorld;
+  /**
+   * The boxes of the makers of standing marks, grown from picture to picture of the tick's own layer (laid-box.ts,
+   * GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1). The picture before a cut apart is laid
+   * once from one state (fade): it answers of itself alone.
+   */
+  private readonly grown = new GrownBoxes();
+  /** Whether the item being laid is a body (the kind `enemy`), and its id: its pictures are noted (noteLaid). */
+  private bodyLaying = false;
+  private bodyId = 0;
+  /**
+   * The box of the knight's own pictures (src/contracts/world.ts, WorldSink.riderBox; the lead's order of Dec
+   * 6, 2026, 10:03 PM MT: "a way to ask the knights laid box", for a mark's `edges`, which are "never over
+   * the rider", game-plan/ENEMIES-lords.md l.31): of the tick's picture, and of the picture before a cut
+   * apart, as the bodies' boxes are kept. A store of his own and no row of the bodies': his item's id is 0,
+   * which an enemy may carry too. `riderLaid`: of the one being laid. `riderLaying`: whether the item being
+   * laid is the knight's own (kinds.ts, isKnight: not the ring of his safety), so that its pictures are noted.
+   */
+  private readonly riderWorld = new LaidBoxes();
+  private readonly riderGhost = new LaidBoxes();
+  private riderLaid = this.riderWorld;
+  private riderLaying = false;
+  /**
+   * The boxes a mark's edges are left out of (src/contracts/world.ts, WorldSink.coverBox; the lead's ruling of
+   * Dec 7, 2026, 3:12 AM MT, row (a): "both lines left out of the box of EVERY body laid in the picture and of
+   * every health mark, so over a foe stands only what addendum 029 ruled"): one row for each item of the kind
+   * `enemy` or `health` that laid a picture, in the order laid, of the tick's picture and of the picture
+   * before a cut apart, as the bodies' boxes are kept. A store of its own beside `laid`: that one is asked by
+   * a body's id and holds no health mark, this one is walked by its rows; a body's picture is noted in both
+   * (four compares a picture). `coverLaying`: whether the item being laid is of the two kinds.
+   * PICK (the ruling names no kept box; the contract's sentence marks it as mine): this picture's box alone,
+   * of a mark's maker too; the grown box of a maker stays `laidBox`. To undo: answer `grown.of` for a row
+   * whose body is a maker.
+   */
+  private readonly coverWorld = new LaidBoxes();
+  private readonly coverGhost = new LaidBoxes();
+  private cover = this.coverWorld;
+  private coverLaying = false;
+  private coverId = 0;
+  /**
+   * What the standing solids laid at full strength (stood-cut.ts; the lead's ruling of Dec 5, 2026, 7:43 AM
+   * MT: "no line where a raised solid stands"): of the tick's picture, and of the picture before a cut apart,
+   * as the bodies' boxes are kept. `stood`: of the one being laid. `solidLaying`: whether the item being
+   * laid is such a solid, so that its pictures and its shapes are noted.
+   */
+  private readonly stoodWorld = new StoodPictures();
+  private readonly stoodGhost = new StoodPictures();
+  private stood = this.stoodWorld;
+  private solidLaying = false;
+  /**
+   * The cut's switch of this view: whether a mark's line is laid less what the standing solids laid
+   * (stood-cut.ts). ON, as ruled; for a dev page's still with and without the cut, and the cure's undo (rule
+   * 13: this one word). The game sets it nowhere.
+   */
+  lineCut = true;
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']>; riderBox: NonNullable<PictureSink['riderBox']>; coverBox: NonNullable<PictureSink['coverBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
-    picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
+    // The twelfth number, `cutFoot` (cutFootOf below; src/contracts/world.ts, WorldSink.picture): a call with
+    // eleven numbers is as it was.
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
+    },
+    // A frame's shape in one colour, made at the draw (table.ts, PictureSink.shapeOf; flat-picture.ts).
+    shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true),
+    // A piece of a picture that is cut at its foot (table.ts, layCut hands the picture's `cutFoot` on): of the
+    // box only what lies over the cut.
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, x0, y0, x1, y1);
+      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1);
+    },
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
+    markOver: (x0, y0, x1, y1) => markOver(this.marksLaying(), x0, y0, x1, y1, this.markOutset),
+    // Of the pictures laid so far in the picture that is being laid (kit/REQUESTS.md R123; laid-box.ts).
+    laidBox: (id) => this.boxOf(id),
+    // Of the knight's own pictures laid so far in the picture that is being laid (WorldSink.riderBox).
+    riderBox: () => this.riderLaid.of(RIDER_ROW),
+    // Of the pictures laid so far for each body and each health mark of the picture that is being laid (WorldSink.coverBox).
+    coverBox: (i) => this.cover.row(i),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -184,15 +474,79 @@ export class LevelView implements LevelScene {
   private item = -1;
   private washItem = -1;
   private marks = 0;
+  /** The number of the wash being laid, and the numbers of this picture's casts (washMark). */
+  private washNumber = 0;
+  private readonly castMarks = new Map<NonNullable<DrawItem['cast']>, number>();
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
 
+  /**
+   * NO WAIT INSIDE A RIDE (R134, the lead's order of Dec 5, 2026, 12:51 AM MT: "that program is made before
+   * the ride's first step (at the land's load: your choice of one flat picture drawn off the screen or the
+   * program made outright)"; its mail of 12:59 AM MT: the warm-up draws "one flat picture through the SAME
+   * path the game's sink uses (same program, same blend, same batch kind as shapeOf lays)").
+   * THE FAULT (MEASURED by the third helper on the built page of main f66c178e): the card makes the batch
+   * program of a shape in one colour (flat-picture.ts) when a batcher first draws by it, which was the first
+   * flat picture of a ride, a hit's flash: one picture of the ride stood 617 to 717 ms for it.
+   * THE WAY, of the two the order names: ONE FLAT PICTURE DRAWN OFF THE SCREEN. It is a picture of the
+   * scene's own kind with the word (FlatPicture, flat), drawn by the scene's own pipe into the batch the
+   * field's pictures lie in, as `shapeOf` lays one (laid over, whole strength), of the engine's own one
+   * white pixel (no texture of the scene's), a pixel clear of the canvas's first corner: on no pixel of it.
+   * It stands in every picture of the scene, so the batcher draws by the program with the word from the
+   * scene's first picture on: the land's first picture, which the app draws with no step and waits for
+   * (src/app/game.ts, loop; src/app/frame-clock.ts, onePicture), so the program is made before the ride's
+   * clock begins; and the pictures laid again after a lost drawing context are drawn by it at once, too.
+   * It is no part of the field: it is the scene's own child after the field and the picture before a cut,
+   * before the frame, and in no list of the model.
+   */
+  private readonly warm = new FlatPicture(Texture.WHITE);
+  /**
+   * THE SAME for the program of the engine's AlphaFilter, the cap of the ground looks of the PICTURE BEFORE A
+   * CUT alone since ground-cap.ts (groundOf, `cap`; the tick's own picture is drawn into the scene's own
+   * texture and shown by a picture of the batch, with no filter and no program of its own), which the
+   * card made at the first ground look of a ride (MEASURED on the built page of cc2187bb, the upright phone,
+   * the stored ride la1-1-all-seed-0: at step 699; dev/programs.mjs). One pixel of the engine's own white
+   * under a filter of the cap's class and the cap's own settings at strength none: the filter is run, by the
+   * cap's program, and what it lays is nothing (a filter whose picture lies outside the canvas is not run
+   * at all, so this one lies on the canvas's first pixel and changes it by nothing). It stands in the
+   * pictures drawn before a ride's first step alone (reset shows it, tick hides it): a filter is a pass of
+   * its own in every picture it stands in, so it is not left standing as the flat picture is.
+   * AFTER A LOST DRAWING CONTEXT (row O1452; it was "NOT CURED" here: the cap's program was made again at
+   * the next ground look of a picture before a cut, inside the ride): the card forgets the program with its
+   * context, and the engine tells the scene's pipe of every context made or made again (flat-picture.ts,
+   * contextsTold). Where the count grew since the last picture laid, the pixel is shown again, until the
+   * next step. The game holds its steps after a lost context until a press (src/app/game.ts, loop), so the
+   * pictures it draws meanwhile make the program before the ride goes on; a drive that is not told and
+   * steps on (the driven drive) has it made in the one picture of its next step.
+   */
+  private readonly warmCap = new Container();
+  /** The count of contexts the pipe was told of when the last picture was laid (contextsTold). */
+  private contextsSeen = contextsTold();
+  /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
+  private readonly groundCap = new GroundCap();
+  /** The second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). */
+  private readonly smokeCap = new GroundCap(SMOKE_TURN, SMOKE_SHOWN);
+
   constructor() {
     this.root.addChild(this.world.box);
     this.root.addChild(this.ghost.box);
-    this.root.addChild(this.frame);
     this.ghost.box.visible = false;
+    this.warm.label = WARM_PICTURE;
+    this.warm.flat = true;
+    // Its last corner a pixel short of the canvas's first: the whole of it lies outside.
+    this.warm.anchor.set(1, 1);
+    this.warm.position.set(-WARM_CLEAR_PX, -WARM_CLEAR_PX);
+    this.root.addChild(this.warm);
+    this.warmCap.label = WARM_CAP;
+    this.warmCap.addChild(new FlatPicture(Texture.WHITE));
+    // Where no canvas can be made (a test's node with no page: the engine makes a filter's program by asking
+    // a canvas of its adapter) nothing is ever drawn and there is nothing to warm: the box stands empty of
+    // a filter there, as the cap of the ground looks is made at a ground look alone.
+    if (canMakeACanvas()) this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
+    this.root.addChild(this.warmCap);
+    // The frame of a diagnostic view stays the scene's last child, over all.
+    this.root.addChild(this.frame);
   }
 
   /**
@@ -216,6 +570,8 @@ export class LevelView implements LevelScene {
     this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
+    // The model keeps a damage figure under the top interface by the same window (model.ts, setScreen; O893).
+    this.model.setScreen(widthPx / pxPerPt, heightPx / pxPerPt, fieldNumbersPt, pxPerPt);
     this.drawFrame();
   }
 
@@ -230,6 +586,29 @@ export class LevelView implements LevelScene {
    */
   setGuideArrows(on: boolean): void {
     this.model.setGuideArrows(on);
+  }
+
+  /**
+   * The player's Screen shake, as the setting writes it (model.ts, setScreenShake;
+   * game-plan/GAME-PLAN-settings.md l.35); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as Reduce motion is. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setScreenShake(pct: number | null): void {
+    this.model.setScreenShake(pct);
+  }
+
+  /**
+   * The player's Health bar under mount, as the setting writes it (model.ts, setMountHealthBar;
+   * game-plan/GAME-PLAN-settings.md l.32); null takes it back to the setting's start. Handed by the one who
+   * shows the scene, as the Damage numbers are. Not in the contract of the scene yet (asked of the contract's builder).
+   */
+  setMountHealthBar(on: boolean | null): void {
+    this.model.setMountHealthBar(on);
+  }
+
+  /** Whether the field shows the health bar under the mount (setMountHealthBar). */
+  fieldMountHealthBar(): boolean {
+    return this.model.mountHealthBar();
   }
 
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
@@ -281,8 +660,9 @@ export class LevelView implements LevelScene {
   /**
    * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, for the
    * painters of the danger marks (`sink.highlightAttacks`, `sink.markPalette`; kit/REQUESTS.md R30); null
-   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are. Not in the
-   * contract of the scene yet.
+   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are: the
+   * contract's two members (src/contracts/level-scene.ts, setHighlightAttacks and setMarkPalette; the lead's
+   * ruling of Dec 7, 2026, 12:28 AM MT). Both are the player's words and stand through reset().
    */
   setHighlightAttacks(on: boolean | null): void {
     if (on === null) delete this.sink.highlightAttacks;
@@ -307,13 +687,151 @@ export class LevelView implements LevelScene {
     else this.sink.flashing = word;
   }
 
+  /**
+   * The word of the player's Damage numbers (model.ts, setDamageNumbers; game-plan/GAME-PLAN-settings.md
+   * l.38): which hits get a number; null takes it back to the setting's start. A word that is none of the
+   * setting's three throws. Handed by the one who shows the scene, as the flashing is.
+   */
+  setDamageNumbers(word: string | null): void {
+    this.model.setDamageNumbers(word);
+  }
+
+  /**
+   * The steps of the app's loop since the step that ended the run, as the app counts them (the lead's order
+   * of Dec 6, 2026, 7:39 AM MT; agreed with the apps builder at 7:41 AM MT): 0 on the picture of the ending
+   * step itself, one more at each call of its loop that took no step of the rules, counting on under Defeat
+   * and Victory; null where it is not told (while a run lives, no run, a state handed in already ended).
+   * WHY: the app takes no step of the rules after the end (src/app/core.ts), so on the page the gate does
+   * not count on and a `sinceEnd` read from it never passed one tick: the knight's fall held its first
+   * picture through the death moment and under Defeat. Where a count is told, `sinceEnd` is that count with
+   * the loop's share (draw); where none is, the gate's as before (a ride the rules step past its end: the
+   * tools, a replay). Nothing of the state is read or written by it. A count under zero or not finite throws.
+   */
+  setSinceEnd(steps: number | null): void {
+    if (steps !== null && !(steps >= 0 && Number.isFinite(steps))) throw new Error(`setSinceEnd: the steps since the end are a number of zero or more, or null; got ${steps}.`);
+    this.toldSinceEnd = steps;
+    // The model's marks age by the same count after the end (model.ts, stoodFor): a body's flash, a spark, a number.
+    this.model.setSinceEnd(steps);
+  }
+
+  /**
+   * A screen of the app's own that halts the field stands (true) or stands no more (false): the
+   * lost-controller prompt over live play, which the state carries no word of (the lead's order of Dec 8,
+   * 2026, 10:09 AM MT, row O1734's sixth screen). The app tells it at the step the prompt opens and at the
+   * step it closes; the field's own numbers are gone at the call and none is listed while it stands, as
+   * under a screen of the rules (model.ts, setFieldHalted and numbersCut). Nothing of the state is read or
+   * written by it; the same word told again changes nothing; it stands through reset().
+   */
+  setFieldHalted(on: boolean): void {
+    this.model.setFieldHalted(on);
+  }
+
+  /** Whether a screen of the app's own that halts the field is told to stand (setFieldHalted): for a test of the app's that opens its prompt and reads it on the field. */
+  fieldHalted(): boolean {
+    return this.model.fieldHalted();
+  }
+
+  /** The word of the Damage numbers in force (setDamageNumbers; the setting's start where none was handed): for a test that sets it in Settings and reads it on the field. */
+  fieldDamageNumbers(): string {
+    return this.model.damageNumbers();
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
+    // A ride's first step is taken: the cap's program was made by the pictures before it (warmCap).
+    this.warmCap.visible = false;
     this.model.tick(state, events);
   }
 
   /** The signals for the sound since the last taking (prop-sounds.ts; src/contracts/level-scene.ts, takeSignals). */
   takeSignals(): PropSignal[] {
     return this.model.takeSignals();
+  }
+
+  /**
+   * The line's switch of this view (kinds.ts, MARK_LINE_LISTED, by which it starts; model.ts,
+   * SceneModel.markLine): whether a danger mark is listed a second time as its pale line (R123; addendum 029,
+   * rule 9). For a test and a dev page's measure with and without the line; the game sets it nowhere.
+   */
+  get markLine(): boolean {
+    return this.model.markLine;
+  }
+  set markLine(on: boolean) {
+    this.model.markLine = on;
+  }
+
+  /**
+   * The switch of the edges over the weapons' shapes of this view (kinds.ts, MARK_EDGES_LISTED, by which it
+   * starts; model.ts, SceneModel.markEdges): whether every danger mark that hurts is listed once more, after
+   * the last weapon's shape, as its two edge lines. For a test and a dev page's measure with and without the
+   * edges; the game sets it nowhere.
+   */
+  get markEdges(): boolean {
+    return this.model.markEdges;
+  }
+  set markEdges(on: boolean) {
+    this.model.markEdges = on;
+  }
+
+  /**
+   * Whether a mark's line is cut at a map's walls in this view (model.ts, SceneModel.lineWallCut, which starts
+   * on): for a test and a dev page's measure with and without the cut; the game sets it nowhere.
+   */
+  get lineWallCut(): boolean {
+    return this.model.lineWallCut;
+  }
+  set lineWallCut(on: boolean) {
+    this.model.lineWallCut = on;
+  }
+
+  /**
+   * The box on the ground, in L, about every picture the last draw() laid for the body with the id `id` (the
+   * id of its item of the kind enemy, a body's own id of the rules), in the tick's picture; null where it
+   * laid none for it (the body is gone, off the view, or a stand-in's shapes). What `sink.laidBox` answers a
+   * painter at the picture's end (kit/REQUESTS.md R123; laid-box.ts), kept until the next draw(): for the
+   * one who must know a body's picture as it was drawn (the lead's ruling of Dec 4, 2026, 6:56 PM MT, the
+   * giant's box: "it follows the picture's own width, read from the view's laidBox of R123"). The box is the
+   * view's own, written again at the next asking: read it, do not keep it.
+   */
+  laidBox(id: number): LaidBox | null {
+    return this.laidWorld.of(id);
+  }
+
+  /**
+   * The box on the ground, in L, about every picture the last draw() laid for the knight's own item, or null
+   * where it laid none for him (a stand-in's shapes, or he was not drawn). What `sink.riderBox` answers a
+   * painter at the picture's end (src/contracts/world.ts, WorldSink.riderBox), kept until the next draw():
+   * for the one who must know of a still where a mark's edges were left out (the marks' painter's ask of Dec
+   * 6, 2026, 11:54 PM MT). The box is the view's own, written again at the next asking: read it, do not keep it.
+   */
+  riderBox(): LaidBox | null {
+    return this.riderWorld.of(RIDER_ROW);
+  }
+
+  /**
+   * The box on the ground, in L, about the pictures the last draw() laid for ONE item of the kind `enemy` or
+   * `health`, the `i`-th of them counted from 0 in the order laid, in the tick's picture; null where `i` is
+   * no place of one (past the last, under 0, no whole number). What `sink.coverBox` answers a painter at the
+   * picture's end (src/contracts/world.ts, WorldSink.coverBox), kept until the next draw(): for the one who
+   * must know of a still where a mark's edges were left out. The box is the view's own, written again at the
+   * next asking: read it, do not keep it.
+   */
+  coverBox(i: number): LaidBox | null {
+    return this.coverWorld.row(i);
+  }
+
+  /**
+   * What `sink.laidBox` answers a painter (src/contracts/world.ts, WorldSink.laidBox): the box about every
+   * picture laid so far in this picture for the body; and for the MAKER of a mark that stands in this picture,
+   * once it has laid in it, the box about every picture laid for it since its mark first stood, at the body's
+   * place of this picture (laid-box.ts, GrownBoxes; the lead's ruling of Dec 4, 2026, 11:03 PM MT, point 1).
+   * A maker that has laid nothing in this picture has null, as every body has.
+   * PICK (the ruling names `laidBox` of the mark's painter; the view's own door above is read for a body's
+   * picture "as it was drawn", the lead's ruling of 6:56 PM MT on the giant's box): the view's own door keeps
+   * the box of the last picture alone, of a maker too. To undo: answer `this.grown.of(id)` first there as here.
+   */
+  private boxOf(id: number): LaidBox | null {
+    if (this.laid !== this.laidWorld) return this.laid.of(id);
+    return this.grown.of(id) ?? this.laid.of(id);
   }
 
   /**
@@ -324,10 +842,43 @@ export class LevelView implements LevelScene {
     return this.model.cuedBodies();
   }
 
+  /**
+   * The danger marks whose marker shows on the step of the last tick() (kit/addenda/041; model.ts,
+   * hiddenDangers; hidden-mark.ts): for the interface, which lays the marker at the HUD-safe edge. The list
+   * and its entries are the scene's own and are used again by its next tick: copy what you keep.
+   */
+  hiddenDangers(): readonly HiddenDanger[] {
+    return this.model.hiddenDangers();
+  }
+
+  /** Where the interface is drawn over the window, in shares of it, or null (model.ts, setDrawnOver; kit/addenda/041, rule 3). */
+  setDrawnOver(rects: readonly GroundRect[] | null): void {
+    this.model.setDrawnOver(rects);
+  }
+
+  /**
+   * Whether the scene still holds a picture of a body of this look and form (model.ts, held; the lead's
+   * ruling of Dec 5, 2026, 2:53 PM MT): for the one who lets a fight's sheets go, asked after tick() and
+   * before draw() of that tick. The picture before a cut (the ghost of fade) is the model's to say as well:
+   * it stands for the ticks of the model's cutFade and is dropped by the first draw() after them, before
+   * anything is rendered.
+   */
+  held(look: string, form: string): boolean {
+    return this.model.held(look, form);
+  }
+
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
-    // The shapes made for their numbers are dropped only while no picture before a cut holds them.
-    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
+    // A context made again since the last picture: the cap's program is gone with the old one (warmCap).
+    const contexts = contextsTold();
+    if (contexts !== this.contextsSeen) {
+      this.contextsSeen = contexts;
+      this.warmCap.visible = true;
+    }
+    // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
+    // the ones the last picture did not ask for.
+    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
+    this.asked.clear();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     // A world that stands is drawn at the end of its last tick, `now` with its bodies (model.ts, shareOf; the
     // lead's ruling of Dec 4, 2026, 12:44 AM MT).
@@ -350,7 +901,9 @@ export class LevelView implements LevelScene {
     } else {
       const at = endGateTick(state);
       if (at === undefined && this.endGate < 0) this.endGate = state.run.gateTick;
-      this.sink.sinceEnd = state.run.gateTick - (at ?? this.endGate) + alpha;
+      // The app's own count where it tells one (setSinceEnd: on the page the rules take no step after the
+      // end and the gate stands); else the gate's.
+      this.sink.sinceEnd = (this.toldSinceEnd ?? state.run.gateTick - (at ?? this.endGate)) + alpha;
     }
     // The run's cap row (kit/REQUESTS.md R77).
     // PICK (R77 names "the word of src/core/window.ts"; the scene is handed no window, only its size in
@@ -358,7 +911,11 @@ export class LevelView implements LevelScene {
     // its end (src/sim/contract/types.ts, CapRow), the same three words. To undo: a word handed by the app.
     this.sink.capRow = state.meta.capRow.name;
     this.fade(state, alpha);
-    this.lay(this.world, this.model.list(state, alpha));
+    const list = this.model.list(state, alpha);
+    this.lay(this.world, list);
+    // What ownMarks answers from: this picture's list, who laid its marks, and the container as it was set.
+    const box = this.world.box;
+    this.own.picture(state, list, box.scale.x, box.pivot.x, box.pivot.y, box.rotation, box.position.x, box.position.y);
   }
 
   /**
@@ -437,19 +994,92 @@ export class LevelView implements LevelScene {
     layer.gate = 0;
     layer.washed = false;
     layer.grounded = false;
+    layer.smoked = false;
     this.washItem = -1;
     this.marks = 0;
+    this.washNumber = 0;
+    if (this.castMarks.size > 0) this.castMarks.clear();
     this.laying = list;
+    this.marksGathered = false;
+    this.laid = layer === this.ghost ? this.laidGhost : this.laidWorld;
+    this.laid.reset();
+    this.riderLaid = layer === this.ghost ? this.riderGhost : this.riderWorld;
+    this.riderLaid.reset();
+    this.cover = layer === this.ghost ? this.coverGhost : this.coverWorld;
+    this.cover.reset();
+    this.stood = layer === this.ghost ? this.stoodGhost : this.stoodWorld;
+    this.stood.reset();
+    const grown = layer === this.ghost ? null : this.grown;
+    if (grown) grown.begin();
+    layer.dimWritten = false;
+    if (layer.ground) layer.ground.dimWritten = false;
+    if (layer.smoke) layer.smoke.dimWritten = false;
+    dimFacts.runs = 0; dimFacts.relaid = 0; dimFacts.stencilParts = 0; dimFacts.turns = 0;
+    // The dim (dim.ts; R88) is laid where the picture holds a mark or a missile at all.
+    // PICK (R88 names the picture; the picture before a cut, shown for the cross-fade's `cut_fade_s` under
+    // Reduce motion, is a second picture over it that goes out): the dim is laid in the tick's own picture
+    // alone; in the fading one the listed looks are whole. To undo: drop the layer's check.
+    const dims = inMarkDim && layer === this.world && holdsMark(list);
+    this.dimMarks = list;
+    // The smoke's own layer (SMOKE_LAYER) stands in the tick's own picture alone, with the cap and the dim on.
+    const smokes = groundCapped && inMarkDim && layer === this.world;
     for (let i = 0; i < list.length; i++) {
-      this.item = i;
       const it = list[i]!;
+      // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
+      const ground = isGroundLook(it);
+      const listed = dims && thins(it);
+      // A listed smoke of the Censer has its own layer (its painter says the word); every other ground look,
+      // and the smoke's stand-in, the ground looks' one.
+      const where: Where = !ground ? 0 : smokes && isSmoke(it) && isListed(it) ? 2 : 1;
+      if (this.run && (!listed || this.runWhere !== where)) this.endRun();
+      this.item = i;
+      this.bodyLaying = it.kind === 'enemy';
+      this.bodyId = it.id;
+      this.riderLaying = isKnight(it);
+      this.coverLaying = it.kind === 'enemy' || it.kind === 'health';
+      this.coverId = it.id;
+      this.solidLaying = standsWhole(it);
+      if (this.solidLaying) this.stood.begin();
+      // A mark with a maker stands in this picture: its maker's box is kept from picture to picture (GrownBoxes).
+      if (grown && it.kind === 'hazard' && it.maker !== undefined) grown.stands(it.maker);
       // The ground looks are laid in their one layer (R70), everything else in the picture's own.
-      if (isGroundLook(it)) this.into = this.groundOf(layer);
+      if (where === 2) this.into = this.smokeOf(layer);
+      else if (where === 1) this.into = this.groundOf(layer);
       else this.into = layer;
-      layItem(it, this.sink, this.onPainter);
+      if (listed && !this.run) this.beginRun(layer, where);
+      // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
+      layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
+      // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
+      if (grown && this.bodyLaying && grown.has(it.id)) {
+        const box = this.laid.of(it.id);
+        if (box) grown.grow(it.id, it.x, it.y, box);
+      }
+    }
+    if (this.run) this.endRun();
+    this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
+    this.solidLaying = false;
+    // After the last part of a layer that wrote the dim's bit, the bit is cleared.
+    if (layer.ground && layer.ground.dimWritten) {
+      this.into = layer.ground;
+      this.dimTurn('clear');
+    }
+    if (layer.smoke && layer.smoke.dimWritten) {
+      this.into = layer.smoke;
+      this.dimTurn('clear');
     }
     this.into = layer;
+    if (layer.dimWritten) this.dimTurn('clear');
+    this.dimMarks = NO_ITEMS;
+    if (layer === this.world) this.lastList = list;
+    if (grown) grown.end();
     this.laying = NO_ITEMS;
+    this.marksGathered = false;
+    this.bodyLaying = false;
+    this.laid = this.laidWorld;
+    this.riderLaid = this.riderWorld;
+    this.cover = this.coverWorld;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
@@ -461,6 +1091,41 @@ export class LevelView implements LevelScene {
       ground.shown = ground.used;
       if (!layer.grounded) ground.head!.node.visible = false;
       ground.box.visible = layer.grounded && ground.used > 0;
+      // The scene's one texture: sized to the layer's rectangle on the screen and aimed where a ground look
+      // stands in this picture; destroyed where none does (ground-cap.ts). Laid plainly (a dev page's
+      // control), the layer is drawn into the picture's own target and no texture stands.
+      // WHERE THE CAP FINDS NO RECTANGLE THE BOX IS NOT SHOWN (the keeper's row O2138; the lead's ruling of
+      // Dec 8, 2026, 4:11 PM MT): the layer lays no part on a pixel of the canvas (a kept look whose painter
+      // lays nothing past its end, a look off the view), so nothing of it could be seen; shown, it was drawn
+      // into the picture's OWN target under no cap, and its dim turns wrote and cleared the bit the picture
+      // had written for a listed look laid before it, so that every listed look after it stood whole inside
+      // a danger mark. To undo: show the box whatever the cap answers.
+      const own = ground.own;
+      if (own) {
+        if (ground.box.visible && groundCapped) {
+          if (!own.aim(ground.box, layer.box, this.root, this.width, this.height, groundShownAt())) ground.box.visible = false;
+        } else own.drop();
+      }
+    }
+    // The smoke's own layer and the scene's second texture (SMOKE_LAYER): sized to the smoke's rectangle and
+    // the ground looks' together, since the picture of the ground looks' texture is drawn into it, at the
+    // share that leaves the others at or under their own most; destroyed where no listed smoke stands.
+    const smoke = layer.smoke;
+    if (smoke) {
+      if (!layer.smoked) smoke.used = 0;
+      this.hide(smoke, smoke.used);
+      smoke.shown = smoke.used;
+      smoke.box.visible = layer.smoked && smoke.used > 0;
+      const own = smoke.own!;
+      const under = ground!.own!;
+      if (smoke.box.visible && groundCapped && own.aim(smoke.box, layer.box, this.root, this.width, this.height, smokeShownAt(), under.at)) {
+        if (under.at) under.shown.alpha = groundUnderSmokeAt();
+      } else {
+        own.drop();
+        // The smoke's box the same (row O2138, named to the lead on Dec 8, 2026, 5:27 PM MT): where its cap
+        // is asked and finds no rectangle it is not shown. MY PICK, with the ground looks' line; to undo: this line.
+        if (groundCapped) smoke.box.visible = false;
+      }
     }
     return k;
   }
@@ -479,15 +1144,18 @@ export class LevelView implements LevelScene {
       ground.box.label = GROUND_LAYER;
       // Shown at the cap's floor on a screen's channel, never at a strength a screen rounds up over it
       // (kinds.ts, groundShownAt). A part's own strength stays its share of the cap itself (`most`).
-      ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
+      // The tick's own picture: into the scene's one texture (ground-cap.ts), sized and aimed when the
+      // picture is laid (lay's end). The picture before a cut, drawn once into its own cache: the engine's filter.
+      if (layer === this.world) ground.own = this.groundCap;
+      else ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
     }
     if (layer.grounded) return ground;
     layer.grounded = true;
-    if (ground.capped !== groundCapped) {
+    if (ground.cap && ground.capped !== groundCapped) {
       ground.capped = groundCapped;
-      ground.box.filters = groundCapped ? [ground.cap!] : null;
+      ground.box.filters = groundCapped ? [ground.cap] : null;
     }
     ground.used = 0;
     ground.pictures = 0;
@@ -500,12 +1168,34 @@ export class LevelView implements LevelScene {
       layer.parts.push(g);
       this.addPart(layer, g);
     }
-    const next = layer.turns[at]?.node ?? g;
+    const next = layer.turns[at]?.node ?? layer.dims[at]?.node ?? g;
     const head = ground.head!;
-    if (box.children[box.getChildIndex(next) - 1] !== ground.box) {
-      if (ground.box.parent === box) box.removeChild(head.node, ground.box);
+    // In the picture's box, in this order: the head's turn, [the cap's turn that begins its texture], the
+    // layer's box, [the cap's turn that ends it, the picture that shows it], the shape of the next place.
+    // And where a smoke's layer was ever made (SMOKE_LAYER), about the picture that shows the ground looks'
+    // texture: the smoke's first turn before it; after it the smoke's layer, its second turn and its picture.
+    const own = ground.own;
+    const smoke = layer.smoke;
+    const over = smoke?.own;
+    if (box.children[box.getChildIndex(next) - 1] !== (over ? over.shown : own ? own.shown : ground.box)) {
+      if (ground.box.parent === box) {
+        box.removeChild(head.node, ground.box);
+        if (own) box.removeChild(own.begin, own.end, own.shown);
+        if (smoke && over && smoke.box.parent === box) box.removeChild(over.begin, smoke.box, over.end, over.shown);
+      }
       box.addChildAt(head.node, box.getChildIndex(next));
+      if (own) box.addChildAt(own.begin, box.getChildIndex(next));
       box.addChildAt(ground.box, box.getChildIndex(next));
+      if (own) {
+        box.addChildAt(own.end, box.getChildIndex(next));
+        if (smoke && over) box.addChildAt(over.begin, box.getChildIndex(next));
+        box.addChildAt(own.shown, box.getChildIndex(next));
+        if (smoke && over) {
+          box.addChildAt(smoke.box, box.getChildIndex(next));
+          box.addChildAt(over.end, box.getChildIndex(next));
+          box.addChildAt(over.shown, box.getChildIndex(next));
+        }
+      }
     }
     // The gate, where it stands open, is shut right before the layer, in the picture the wash is counted
     // in; the parts laid after the layer find it shut.
@@ -513,6 +1203,35 @@ export class LevelView implements LevelScene {
     head.node.visible = layer.gate !== 0;
     layer.gate = 0;
     return ground;
+  }
+
+  /**
+   * The smoke's own layer of the tick's own picture (SMOKE_LAYER), opened at the first listed smoke of the
+   * picture. It stands with the ground looks' layer, at that layer's place of the order (groundOf, which it
+   * opens where no ground look was laid before it), and is made once.
+   */
+  private smokeOf(layer: Layer): Layer {
+    const ground = this.groundOf(layer);
+    let smoke = layer.smoke;
+    if (!smoke) {
+      smoke = makeLayer(smokeAlphaMax());
+      smoke.box.label = SMOKE_LAYER;
+      smoke.own = this.smokeCap;
+      layer.smoke = smoke;
+      // About the picture that shows the ground looks' texture, which stands in the box since groundOf.
+      const box = layer.box;
+      const own = smoke.own;
+      const under = ground.own!.shown;
+      box.addChildAt(own.begin, box.getChildIndex(under));
+      box.addChildAt(smoke.box, box.getChildIndex(under) + 1);
+      box.addChildAt(own.end, box.getChildIndex(smoke.box) + 1);
+      box.addChildAt(own.shown, box.getChildIndex(own.end) + 1);
+    }
+    if (layer.smoked) return smoke;
+    layer.smoked = true;
+    smoke.used = 0;
+    smoke.pictures = 0;
+    return smoke;
   }
 
   /** Hides every part of a layer from a place of the order on, up to the last one shown. */
@@ -523,6 +1242,8 @@ export class LevelView implements LevelScene {
       if (pic) pic.visible = false;
       const turn = layer.turns[i];
       if (turn) turn.node.visible = false;
+      const dim = layer.dims[i];
+      if (dim) dim.node.visible = false;
     }
     if (from === 0 && layer.tail) layer.tail.node.visible = false;
     if (from === 0 && layer.ground) {
@@ -531,20 +1252,45 @@ export class LevelView implements LevelScene {
       layer.ground.pictures = 0;
       layer.ground.box.visible = false;
       layer.ground.head!.node.visible = false;
+      // No ground look stands: the scene's texture of them is destroyed (ground-cap.ts).
+      if (layer.ground.own) layer.ground.own.drop();
+    }
+    if (from === 0 && layer.smoke) {
+      this.hide(layer.smoke, 0);
+      layer.smoke.shown = 0;
+      layer.smoke.pictures = 0;
+      layer.smoke.box.visible = false;
+      layer.smoke.own!.drop();
     }
   }
 
   /**
    * The mark of the wash being laid: all the wash parts of one thing of the list are one wash, and each
    * thing with a wash has a number of its own in the picture, from 1 (src/contracts/world.ts, `wash`).
+   * THE PATCHES OF ONE CAST ARE ONE THING HERE (kinds.ts, DrawItem.cast; the marks' painter's ask of Dec 5,
+   * 2026, 8:50 AM MT, on the lead's word of 5:37 AM MT): the things of a picture that carry the SAME `cast`
+   * array, by identity, have ONE number, so that where two patches' washes lap the wash lies and counts
+   * once (wash.ts: "the parts of one mark's wash that lie over each other ... lay and count once") and a
+   * cast counts once against the cap. A thing with no cast has a number of its own, as before.
+   * STATED, not cured: the gate holds a pixel back by the mark that LAST laid there, so where another
+   * mark's wash is laid BETWEEN two patches of a cast in the list's order, on a pixel all three cover, the
+   * cast lies twice there. The model lists the marks by the tick they go live (model.ts, the marks' order):
+   * the patches of a cast that go live in one tick follow each other.
    */
   private washMark(): number {
     if (MARK_OVERLAP_PAINT !== 'stacked') throw new Error(`The scene has no rule for mark_overlap_paint "${MARK_OVERLAP_PAINT}"`);
     if (this.washItem !== this.item) {
       this.washItem = this.item;
-      this.marks++;
+      const cast = this.laying[this.item]?.cast;
+      const known = cast === undefined ? undefined : this.castMarks.get(cast);
+      if (known !== undefined) this.washNumber = known;
+      else {
+        this.marks++;
+        this.washNumber = this.marks;
+        if (cast !== undefined) this.castMarks.set(cast, this.marks);
+      }
     }
-    return this.marks;
+    return this.washNumber;
   }
 
   /** A node that turns the gate when the picture is drawn; hidden until a place needs it. */
@@ -568,7 +1314,8 @@ export class LevelView implements LevelScene {
     if (!turn) {
       turn = this.makeTurn();
       layer.turns[at] = turn;
-      layer.box.addChildAt(turn.node, layer.box.getChildIndex(g));
+      // Before the place's dim turn, where one stands there: the gate is shut before the dim turns.
+      layer.box.addChildAt(turn.node, layer.box.getChildIndex(layer.dims[at]?.node ?? g));
       if (!layer.tail) {
         layer.tail = this.makeTurn(true);
         layer.box.addChild(layer.tail.node);
@@ -616,9 +1363,17 @@ export class LevelView implements LevelScene {
 
   private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, mark: number): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
+    // A standing solid's shape (a stand-in's solid is shapes alone), for the cut of a mark's line (stood-cut.ts).
+    if (this.solidLaying) this.stood.shape(shape, x, y, sx, sy, rot, alpha);
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
     const layer = this.into;
+    if (this.run) {
+      // A listed look's part (dim.ts): kept as asked for its second laying; no wash is counted inside a run
+      // (the wash's count and the dim's test are one test of the card: a listed look is no danger mark).
+      mark = 0;
+      if (this.keeping) this.keep(0, shape, x, y, sx, sy, rot, colour, alpha, p0, p1, undefined, undefined, false, false, 0, 0, 0, 0);
+    }
     if (layer.most > 0) {
       // In the ground looks' layer: no wash, and the part's strength over the most the layer is shown at.
       mark = 0;
@@ -635,6 +1390,11 @@ export class LevelView implements LevelScene {
     if (mark !== layer.gate || layer.turns[layer.used]) this.gateAt(layer, layer.used, g, mark);
     const pic = layer.pics[layer.used];
     if (pic) pic.visible = false;
+    const dim = layer.dims[layer.used];
+    if (dim) dim.node.visible = false;
+    // A part laid for the dim's bit alone is no part of the layer's size (the ground looks' layer is drawn
+    // into a texture of the size of its parts).
+    g.measurable = !this.stencilling;
     layer.used++;
     g.position.set(x, y);
     g.scale.set(sx, sy);
@@ -643,6 +1403,237 @@ export class LevelView implements LevelScene {
     g.tint = this.diagnostic === 'standins' && !this.painting ? flagged(colour) : colour;
     g.alpha = alpha;
     g.visible = true;
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The dim of the listed looks inside a mark and round a missile (dim.ts; kit/REQUESTS.md R88)
+
+  /** The run of listed parts being laid (null: none), which layer it lies in, the picture's layer it is of, and whether its parts are being kept. */
+  private run: Kept[] | null = null;
+  private runWhere: Where = 0;
+  private runOwn: Layer = this.world;
+  private keeping = false;
+  /** The parts kept, pooled from picture to picture. */
+  private readonly keptPool: Kept[] = [];
+  private keptUsed = 0;
+  /** True while the marks are laid for the dim's bit alone. */
+  private stencilling = false;
+  /** The list whose marks and missiles the bit is written from: the one being laid. */
+  private dimMarks: readonly DrawItem[] = NO_ITEMS;
+  private readonly dimShare = listedInMarkShare();
+  /** The most of the Censer's smoke outside a mark (kinds.ts, smokeAlphaMax): what a smoke's part is held to before its share inside one (endRun). */
+  private readonly smokeMost = smokeAlphaMax();
+  /** The share a smoke's part is laid at inside a mark (kinds.ts, smokeInMarkShare). */
+  private readonly smokeShare = smokeInMarkShare();
+  /**
+   * What the marks are laid through for the bit: every shape a mark's painter (or its stand-in) lays, wash
+   * and edge alike, at full strength and in no colour that is seen (the colour is off); a part the painter
+   * lays at no strength is not laid. No picture: a mark's paint is shapes, and a picture's box is not its paint.
+   */
+  private stencilSink: PictureSink | null = null;
+  private stencilSinkNow(): PictureSink {
+    const lay = (shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, _colour: number, alpha: number, p0 = 0, p1 = 0): void => {
+      if (alpha > 0) this.part(shape, x, y, sx, sy, rot, WHITE, 1, p0, p1, 0);
+    };
+    const none = (): void => undefined;
+    const sink = this.stencilSink ?? ({ ...this.sink, add: lay, wash: lay, picture: none, shapeOf: none, part: none } as unknown as PictureSink);
+    this.stencilSink = sink;
+    // The picture's own measures and moment, as the picture's sink holds them now.
+    for (const key of Object.keys(sink)) if (!(key in this.sink)) delete (sink as unknown as Record<string, unknown>)[key];
+    Object.assign(sink, this.sink, { add: lay, wash: lay, picture: none, shapeOf: none, part: none });
+    return sink;
+  }
+
+  private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number): void {
+    let k = this.keptPool[this.keptUsed];
+    if (!k) {
+      k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1, painted: this.painting };
+      this.keptPool.push(k);
+    } else {
+      k.how = how; k.name = name; k.x = x; k.y = y; k.sx = sx; k.sy = sy; k.rot = rot; k.colour = colour; k.alpha = alpha;
+      k.p0 = p0; k.p1 = p1; k.ax = ax; k.ay = ay; k.add = add; k.flat = flat; k.x0 = x0; k.y0 = y0; k.x1 = x1; k.y1 = y1;
+      k.painted = this.painting;
+    }
+    this.keptUsed++;
+    this.run!.push(k);
+  }
+
+  /** A place of the order that holds no pixel and turns the dim when the picture is drawn. */
+  private dimTurn(mode: DimMode): void {
+    const layer = this.into;
+    const at = layer.used;
+    let g = layer.parts[at];
+    if (!g) {
+      g = new Graphics(this.shapes.disc);
+      layer.parts.push(g);
+      this.addPart(layer, g);
+    }
+    g.visible = false;
+    // The wash's gate, where it stands open, is shut before the dim turns: the two are one test of the card.
+    if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
+    const pic = layer.pics[at];
+    if (pic) pic.visible = false;
+    let d = layer.dims[at];
+    if (!d) {
+      const made: DimTurn = { node: new RenderContainer((renderer) => this.turnDimNow(renderer, made)), mode };
+      layer.dims[at] = made;
+      layer.box.addChildAt(made.node, layer.box.getChildIndex(g));
+      d = made;
+    }
+    d.mode = mode;
+    // The node's name says its turn (a test and a dev page read the order of a picture by it).
+    d.node.label = DIM_LABELS[mode];
+    d.node.visible = true;
+    layer.used++;
+    dimFacts.turns++;
+  }
+
+  /**
+   * Before the first listed thing of a run: where the layer's own stencil does not hold the bit of this
+   * picture yet, the marks and the missiles' rounds are laid for it; then the run's first laying begins.
+   * The ground looks' layer has a stencil of its own where it is drawn into its own texture (the cap's
+   * filter); where it is not (a dev page's control), the picture's own is written once more with the same.
+   */
+  private beginRun(own: Layer, where: Where): void {
+    this.writeBit(own, where !== 0);
+    this.dimTurn('out');
+    this.run = [];
+    this.runWhere = where;
+    this.runOwn = own;
+    this.keeping = true;
+    dimFacts.runs++;
+  }
+
+  /** The marks and the missiles' rounds laid for the dim's bit in the layer being laid into, where it does not hold the bit of this picture yet. */
+  private writeBit(own: Layer, ground: boolean): void {
+    const layer = this.into;
+    if (!layer.dimWritten) {
+      layer.dimWritten = true;
+      this.dimTurn('write');
+      const before = layer.used;
+      const body = this.bodyLaying;
+      const rider = this.riderLaying;
+      const cover = this.coverLaying;
+      const item = this.item;
+      this.bodyLaying = false;
+      this.riderLaying = false;
+      this.coverLaying = false;
+      this.stencilling = true;
+      const sink = this.stencilSinkNow();
+      const clear = this.shotClear;
+      for (const it of this.dimMarks) {
+        // A mark's second item (kinds.ts, DrawItem.line) is the mark the first already said, and an event's
+        // warning that counts is laid by its own painter as a mark is (in-mark.ts, isThinningMark; row O2126).
+        if (isThinningMark(it)) layItem(it, sink);
+        else if (it.kind === 'shot') this.part('discBig', it.x, it.y - this.shotLift, clear, clear, 0, WHITE, 1, 0, 0, 0);
+      }
+      this.stencilling = false;
+      this.bodyLaying = body;
+      this.riderLaying = rider;
+      this.coverLaying = cover;
+      this.item = item;
+      dimFacts.stencilParts += layer.used - before;
+      this.dimTurn('written');
+      // Where the ground looks' layer is drawn into the picture's own target, its clearing at the end is the picture's.
+      if (ground && !own.dimWritten && !groundCapped) own.dimWritten = true;
+    }
+  }
+
+  /** After the last listed thing of a run: the run laid a second time where the bit is set, at the share. */
+  private endRun(): void {
+    const run = this.run!;
+    this.keeping = false;
+    const body = this.bodyLaying;
+    const rider = this.riderLaying;
+    const cover = this.coverLaying;
+    this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
+    if (this.runWhere === 2) {
+      // The smoke (SMOKE_LAYER): its own layer holds its first laying alone. Its second, where the bit is
+      // set, lies in the ground looks' layer with the others, under their cap (rule 2 of addendum 022):
+      // the bit is written there where it is not yet, and the test is turned on there before it is turned.
+      this.dimTurn('off');
+      this.into = this.groundOf(this.runOwn);
+      this.writeBit(this.runOwn, true);
+      this.dimTurn('out');
+    }
+    this.dimTurn('in');
+    // The smoke's second laying is the share of what the smoke SHOWS outside a mark, and a part that asks
+    // over the smoke's most shows there at the most: so the share is taken of the lesser of the two, and
+    // it is the smoke's own (kinds.ts, smokeInMarkShare: R88's, brought down to a whole step of a channel).
+    // Inside a mark no part of the smoke stands over the share of its setting, whatever its painter asks.
+    const smoke = this.runWhere === 2;
+    const share = smoke ? this.smokeShare : this.dimShare;
+    const most = smoke ? this.smokeMost : 1;
+    // Each part is laid again as the one who laid it first: a painter's coded shape is no stand-in the
+    // second time either, and wears no flag in the `standins` view (row O2188).
+    const painting = this.painting;
+    for (const k of run) {
+      const alpha = Math.min(k.alpha, most) * share;
+      this.painting = k.painted;
+      if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.p0, k.p1, 0);
+      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat);
+      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
+    }
+    this.painting = painting;
+    dimFacts.relaid += run.length;
+    this.dimTurn('off');
+    this.bodyLaying = body;
+    this.riderLaying = rider;
+    this.coverLaying = cover;
+    this.run = null;
+  }
+
+  /**
+   * The dim turned, as the picture is drawn (dim.ts). Where a mask about the scene holds the stencil the bit
+   * is neither written nor read and the listed parts are drawn whole. After a turn that leaves the stencil's
+   * test off PixiJS forgets the comparison it last set, as after the wash's gate (turnGate).
+   */
+  private turnDimNow(renderer: Renderer, turn: DimTurn): void {
+    const pixi = renderer as WebGLRenderer;
+    const gl = pixi.gl;
+    if (!gl) return;
+    const targets = renderer.renderTarget;
+    // The buffer of the stencil, where the layer is drawn into a texture that has none yet.
+    if (turn.mode === 'write') targets.ensureDepthStencil();
+    const mode = (targets.getGpuRenderTarget(targets.renderTarget) as { stencilMode?: STENCIL_MODES }).stencilMode;
+    const held = mode !== undefined && mode !== STENCIL_MODES.DISABLED && mode !== STENCIL_MODES.NONE;
+    if (!turnDim(gl, turn.mode, held)) return;
+    pixi.stencil.resetState();
+    this.believed.data = pixi.state.stateId;
+    pixi.state.forceState(this.believed);
+  }
+
+  /** What ownMarks answers from (own-marks.ts): the last picture's marks and who laid them. */
+  private readonly own = new OwnMarks();
+
+  /**
+   * THE MARKS OF ONE BODY IN THE LAST PICTURE, AS PAINTED (ROW A of the lead's mail of Dec 6, 2026, 6:34 PM MT,
+   * for the apps builder's edge marker that gives way; own-marks.ts says the picks): for the id of a body
+   * (an enemy's or a boss's own id of the rules), every danger mark it laid that stood in the last draw(),
+   * each with the rules' id of its hazard, its `phase` (`tell` or `live`) and its own place `x`, `y` as the
+   * picture has it, in the canvas's pixels as resize() gave them (a fan's apex, a round mark's middle, a
+   * lane's first end; the shake counted). With a box of the canvas in the same pixels (two corners, either
+   * way round), `over` says of each whether the box touches THAT mark as painted (the mark's shape grown by
+   * the paint's outset, its cuts kept), never false where its paint lies under the box; with no box, false.
+   * An empty list: the body laid no mark that stands, or no picture was drawn yet. Read only: it changes
+   * nothing of a picture. The list and its entries are the scene's own, used again at the next asking and
+   * true until the next draw(): copy what you keep.
+   */
+  ownMarks(id: number, x0?: number, y0?: number, x1?: number, y1?: number): readonly OwnMark[] {
+    return this.own.of(id, this.markOutset, x0, y0, x1, y1);
+  }
+
+  /** The list of the last picture laid, kept for `inMarkOf` alone. */
+  private lastList: readonly DrawItem[] = NO_ITEMS;
+
+  /**
+   * What `sink.inMark` answered a painter of the last picture laid at a place of the ground, in L (in-mark.ts;
+   * R50, R87): for a dev page's measure of the dim against it (dev/dim-proof.mjs). Nothing of the game calls it.
+   */
+  inMarkOf(x: number, y: number): boolean {
+    return inMark(this.lastList, x, y, this.shotClear);
   }
 
   /** A new place's shape, last among the box's children but for the node that closes the gate after all. */
@@ -657,11 +1648,51 @@ export class LevelView implements LevelScene {
    * the children is the order the parts were laid in, whatever was a shape and whatever a picture the picture
    * before, and nothing is moved among the children from one picture to the next.
    */
-  private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean): void {
+  private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const texture = frameOf(name);
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    if (this.run && this.keeping) this.keep(1, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, flat, 0, 0, 0, 0);
+    const pic = this.sprite(texture, alpha, add, false);
+    // Its shape in one colour (`tint`), and not its picture: the frame's own texture and one word (flat-picture.ts).
+    pic.flat = flat;
+    const anchor = texture.defaultAnchor;
+    pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
+    if (this.bodyLaying || this.riderLaying || this.coverLaying || (this.solidLaying && !add)) {
+      // A body's picture, for `sink.laidBox` (R123): the stretch the frame holds of the picture (a trimmed
+      // frame's `trim`, as `piece` holds a piece to it), about the picture's place, mirrored where it is.
+      // A standing solid's, for the cut of a mark's line (stood-cut.ts): the same stretch.
+      const w = texture.orig.width;
+      const h = texture.orig.height;
+      const trim = texture.trim;
+      const kx = sx / w;
+      const ky = sy / h;
+      const px = pic.anchor.x * w;
+      const py = pic.anchor.y * h;
+      const u0 = trim ? trim.x : 0;
+      const v0 = trim ? trim.y : 0;
+      const u1 = trim ? trim.x + trim.width : w;
+      const v1 = trim ? trim.y + trim.height : h;
+      // A body's and a health mark's, for `sink.coverBox` (the boxes a mark's edges are left out of): the same stretch.
+      if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
+      else if (this.solidLaying && !add) this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    }
+    pic.position.set(x, y);
+    // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
+    pic.scale.set(sx / texture.width, sy / texture.height);
+    pic.rotation = rot;
+    pic.tint = tint;
+  }
+
+  /**
+   * The pooled Sprite of this place of the order, shown, at the strength `alpha` (held under the ground
+   * layer's most where that layer is being laid), laid over or added. `own`: it wears the place's own
+   * texture (a piece of a picture, `piece`), which the caller sets; else `texture`.
+   */
+  private sprite(texture: Texture, alpha: number, add: boolean, own: boolean): FlatPicture {
     const layer = this.into;
     // PICK (game-plan/BALANCE-weapons.md l.1211, "ground effects ... never draw above this opacity anywhere,
     // so a ground danger mark under them reads"; the plan says nothing of a picture that adds light): a
@@ -678,26 +1709,135 @@ export class LevelView implements LevelScene {
     }
     g.visible = false;
     if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
+    const dim = layer.dims[at];
+    if (dim) dim.node.visible = false;
+    let wears = texture;
+    if (own) {
+      let cut = layer.cuts[at];
+      if (!cut) {
+        cut = new Texture({ source: texture.source, frame: new Rectangle(0, 0, 1, 1), orig: new Rectangle(0, 0, 1, 1), dynamic: true });
+        layer.cuts[at] = cut;
+      }
+      wears = cut;
+    }
     let pic = layer.pics[at];
     if (!pic) {
-      pic = new Sprite(texture);
+      pic = new FlatPicture(wears);
       layer.pics[at] = pic;
       layer.box.addChildAt(pic, layer.box.getChildIndex(g) + 1);
-    } else if (pic.texture !== texture) {
-      pic.texture = texture;
+    } else if (pic.texture !== wears) {
+      pic.texture = wears;
     }
     layer.used++;
     layer.pictures++;
-    const anchor = texture.defaultAnchor;
-    pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
-    pic.position.set(x, y);
-    // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
-    pic.scale.set(sx / texture.width, sy / texture.height);
-    pic.rotation = rot;
-    pic.tint = tint;
     pic.alpha = alpha;
     pic.blendMode = add ? 'add' : 'normal';
     pic.visible = true;
+    return pic;
+  }
+
+  /**
+   * A picture less its foot (the contract's builder's sentence of Dec 5, 2026, src/contracts/world.ts,
+   * WorldSink.picture, `cutFoot`, on agent/contract-t48 461e781b; the lead's ruling of 9:15 AM MT): "the share
+   * of the whole frame's height that is NOT drawn, taken from the frame's own lower edge (its foot, in the
+   * frame's own space: before the mirror and before the turn ...). What is left is drawn exactly where it
+   * lies when the frame is drawn whole ... 1 or more: nothing is drawn." Laid as a piece (`piece`): the
+   * frame's rows from its top down to the cut, every column, so nothing is moved, scaled or stretched.
+   * A frame that lies turned in its sheet is laid whole, as a piece of it is ("more is seen, never less").
+   * A wrapper of the scene that hands a painter's call on (table.ts: a solid that gives way, a thing that
+   * thins) hands the number on with it; a solid that gives way with each of its pieces, whose box (x0, y0) to
+   * (x1, y1), of the picture's own frame, is then held to the rows that stay. No box: the whole frame.
+   */
+  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number, x0 = -Infinity, y0 = -Infinity, x1 = Infinity, y1 = Infinity): void {
+    if (cutFoot >= 1 || sx === 0 || sy === 0) return;
+    const texture = frameOf(name);
+    if (!texture || !(texture.height > 0)) return;
+    const h = texture.orig.height;
+    const py = (ay ?? texture.defaultAnchor?.y ?? 0.5) * h;
+    const ky = sy / h;
+    // The rows that stay, on the picture's own ground: from the frame's top to the cut (a mirrored picture runs the other way).
+    const top = y - py * ky;
+    const cut = y + (h * (1 - cutFoot) - py) * ky;
+    const from = Math.max(Math.min(top, cut), Math.min(y0, y1));
+    const to = Math.min(Math.max(top, cut), Math.max(y0, y1));
+    if (!(to > from)) return;
+    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, from, x1, to);
+  }
+
+  /**
+   * A piece of a picture (table.ts, PictureSink.part): what of the frame, laid as `picture` lays it, lies in
+   * the box from (x0, y0) to (x1, y1), in L, of the picture's own frame (the ground turned by `rot` about
+   * (x, y): the box's sides run along the picture's). A Sprite of this place of the order that wears
+   * the place's own texture: the frame's own source, and of it the stretch the box leaves. No picture is
+   * made and none is kept: the texture is a window on the sheet the frame lies in.
+   * Two pieces that meet at a bound meet in the picture too: each is drawn from the same pixels of the
+   * sheet, with its edge at the same place of the ground.
+   * A frame that lies turned in its sheet is laid whole (no pack of the game turns one today).
+   */
+  private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void {
+    if (sx === 0 || sy === 0 || alpha <= 0) return;
+    const texture = frameOf(name);
+    if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    if (texture.rotate !== 0) {
+      this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
+      return;
+    }
+    if (this.run && this.keeping) this.keep(2, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, false, x0, y0, x1, y1);
+    const anchor = texture.defaultAnchor;
+    const w = texture.orig.width;
+    const h = texture.orig.height;
+    // One pixel of the frame in L, across and down: negative where the picture is mirrored.
+    const kx = sx / w;
+    const ky = sy / h;
+    const px = (ax ?? anchor?.x ?? 0.5) * w;
+    const py = (ay ?? anchor?.y ?? 0.5) * h;
+    // The box in the frame's own pixels, from its top left; a mirrored picture runs the other way.
+    let u0 = px + (x0 - x) / kx;
+    let u1 = px + (x1 - x) / kx;
+    if (u0 > u1) { const t = u0; u0 = u1; u1 = t; }
+    let v0 = py + (y0 - y) / ky;
+    let v1 = py + (y1 - y) / ky;
+    if (v0 > v1) { const t = v0; v0 = v1; v1 = t; }
+    // Held to what the frame holds of the picture: a trimmed frame is the stretch `trim` of the whole.
+    const trim = texture.trim;
+    const tx = trim ? trim.x : 0;
+    const ty = trim ? trim.y : 0;
+    const tw = trim ? trim.width : w;
+    const th = trim ? trim.height : h;
+    if (u0 < tx) u0 = tx;
+    if (u1 > tx + tw) u1 = tx + tw;
+    if (v0 < ty) v0 = ty;
+    if (v1 > ty + th) v1 = ty + th;
+    if (!(u1 > u0) || !(v1 > v0)) return;
+    const pic = this.sprite(texture, alpha, add, true);
+    // A piece is of the picture itself: the place's own Sprite may have worn the word of a shape the picture before.
+    pic.flat = false;
+    const cut = pic.texture;
+    if (cut.source !== texture.source) cut.source = texture.source;
+    cut.frame.x = texture.frame.x + (u0 - tx);
+    cut.frame.y = texture.frame.y + (v0 - ty);
+    cut.frame.width = u1 - u0;
+    cut.frame.height = v1 - v0;
+    cut.orig.width = u1 - u0;
+    cut.orig.height = v1 - v0;
+    cut.update();
+    pic.anchor.set(0, 0);
+    // The piece's own corner about the picture's place, turned with the picture.
+    const ox = (u0 - px) * kx;
+    const oy = (v0 - py) * ky;
+    if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
+    if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
+    else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
+    else if (this.solidLaying && !add) this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    if (rot === 0) pic.position.set(x + ox, y + oy);
+    else {
+      const c = Math.cos(rot);
+      const sn = Math.sin(rot);
+      pic.position.set(x + ox * c - oy * sn, y + ox * sn + oy * c);
+    }
+    pic.scale.set(kx, ky);
+    pic.rotation = rot;
+    pic.tint = tint;
   }
 
   private dynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
@@ -707,14 +1847,25 @@ export class LevelView implements LevelScene {
       ctx = makeDynamicShape(shape, p0, p1);
       this.dynamic.set(key, ctx);
     }
+    this.asked.add(key);
     return ctx;
   }
 
-  /** Every part lets go of a shape made for its numbers, and those shapes are destroyed. */
-  private dropDynamicShapes(): void {
-    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
-    for (const ctx of this.dynamic.values()) ctx.destroy();
-    this.dynamic.clear();
+  /**
+   * The made shapes the last picture did not ask for are destroyed, and every part that still wears one (a
+   * part of the pool that picture did not show) lets go of it. A shape asked for in every picture is made
+   * once and stands (the mapper's O1546: before, all were let go at once and the standing ones made anew).
+   */
+  private dropUnaskedShapes(): void {
+    const gone = new Set<GraphicsContext>();
+    for (const [key, ctx] of this.dynamic) {
+      if (this.asked.has(key)) continue;
+      gone.add(ctx);
+      this.dynamic.delete(key);
+    }
+    if (gone.size === 0) return;
+    for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const g of layer.parts) if (gone.has(g.context)) g.context = this.shapes.disc;
+    for (const ctx of gone) ctx.destroy();
   }
 
   setDiagnostic(name: SceneDiagnostic): void {
@@ -736,36 +1887,66 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * The stand-ins the scene can still lay, true to what is drawn in the land in hand: an id leaves when
-   * every look of its kind that the land can show has a painter of src/world/ (table.ts, standInIdsLeft; the
-   * lead's ruling of Dec 3, 2026, 9:02 AM MT). Before the first level is listed there is no land in hand:
-   * then every land's. With nothing registered and no land: all of them.
+   * The stand-ins the scene can still lay, true to what is drawn in the level in hand: an id leaves when
+   * every look of its kind that the level can show has a painter of src/world/ (table.ts, standInIdsLeft; the
+   * lead's ruling of Dec 9, 2026, 3:57 AM MT, (1), which changes his words of Dec 3, 2026, 9:02 AM MT: the
+   * level in hand, where it was the land). Before the first level is listed there is no level in hand: then
+   * every land's. With nothing registered and no level: all of them. To undo: `landInHand()` here.
    */
   standIns(): readonly SceneStandIn[] {
-    const left = standInIdsLeft(this.model.landInHand() || undefined);
+    const left = standInIdsLeft(this.model.levelInHand() || undefined);
     return left.size === STAND_INS.length ? STAND_INS : STAND_INS.filter((s) => left.has(s.id));
   }
 
   reset(): void {
     this.model.reset();
+    this.warmCap.visible = true;
     this.endGate = -1;
     delete this.sink.sinceEnd;
     this.hide(this.world, 0);
     this.world.shown = 0;
     this.world.pictures = 0;
     if (this.ghostOf >= 0) this.dropGhost();
+    // A level's end: the makers' kept boxes are forgotten (laid-box.ts, GrownBoxes).
+    this.grown.clear();
+    // And the marks of the last picture (own-marks.ts): no picture stands.
+    this.own.reset();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
   counts(): { parts: number; pool: number; dynamicShapes: number; pictures: number } {
     const ground = this.world.ground;
-    return { parts: this.world.shown + (ground ? ground.shown : 0), pool: this.world.parts.length + (ground ? ground.parts.length : 0), dynamicShapes: this.dynamic.size, pictures: this.world.pictures + (ground ? ground.pictures : 0) };
+    const smoke = this.world.smoke;
+    return {
+      parts: this.world.shown + (ground ? ground.shown : 0) + (smoke ? smoke.shown : 0),
+      pool: this.world.parts.length + (ground ? ground.parts.length : 0) + (smoke ? smoke.parts.length : 0),
+      dynamicShapes: this.dynamic.size,
+      pictures: this.world.pictures + (ground ? ground.pictures : 0) + (smoke ? smoke.pictures : 0),
+    };
+  }
+
+  /**
+   * The texture the ground looks of the last picture laid are drawn into (ground-cap.ts): its rectangle on
+   * the screen and its sides in pixels, or null where none stands, and how many were made and destroyed
+   * since the scene was made. For a test and a dev page.
+   */
+  groundTexture(): { now: ReturnType<GroundCap['facts']>; made: number; gone: number } {
+    return { now: this.groundCap.facts(), made: this.groundCap.made, gone: this.groundCap.gone };
+  }
+
+  /** The same of the second texture, of the Censer's smoke outside a mark (SMOKE_LAYER). For a test and a dev page. */
+  smokeTexture(): { now: ReturnType<GroundCap['facts']>; made: number; gone: number } {
+    return { now: this.smokeCap.facts(), made: this.smokeCap.made, gone: this.smokeCap.gone };
   }
 
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.groundCap.drop();
+    this.smokeCap.drop();
     this.root.destroy({ children: true });
+    // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
+    for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const cut of layer.cuts) if (cut) cut.destroy(false);
     for (const ctx of Object.values(this.shapes)) ctx.destroy();
     for (const ctx of this.dynamic.values()) ctx.destroy();
     this.dynamic.clear();

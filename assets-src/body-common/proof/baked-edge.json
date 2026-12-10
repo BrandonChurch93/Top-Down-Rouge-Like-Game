@@ -1,0 +1,1940 @@
+{
+ "sheets": [
+  "Dusk Knight - Boar Raider, computer, palest floor, the dark edge two-layered beside baked at 100 and 300 percent (main 06f459f6) - 4706x2625.jpg",
+  "Dusk Knight - Boar Raider, computer, darkest floor, the dark edge two-layered beside baked at 100 and 300 percent (main 06f459f6) - 4706x2625.jpg",
+  "Dusk Knight - Boar Raider, upright phone, palest floor, the dark edge two-layered beside baked at 100 and 300 percent (main 06f459f6) - 5378x2979.jpg",
+  "Dusk Knight - Boar Raider, upright phone, darkest floor, the dark edge two-layered beside baked at 100 and 300 percent (main 06f459f6) - 5378x2979.jpg"
+ ],
+ "two": "f3dc091767c228d0998b8d19822b09e71eaf0b14, with these files not of that tree: ssets-src/body-common/proof/baked-ledger.json, assets-src/body-la1-boar-raider-elite/baked/arrival-1.png, assets-src/body-la1-boar-raider-elite/baked/arrival-2.png, assets-src/body-la1-boar-raider-elite/baked/arrival-3.png, assets-src/body-la1-boar-raider-elite/baked/arrival-4.png, assets-src/body-la1-boar-raider-elite/baked/death-1.png, assets-src/body-la1-boar-raider-elite/baked/death-2.png, assets-src/body-la1-boar-raider-elite/baked/death-3.png, assets-src/body-la1-boar-raider-elite/baked/death-4.png, assets-src/body-la1-boar-raider-elite/baked/hit-1.png, assets-src/body-la1-boar-raider-elite/baked/hit-2.png, assets-src/body-la1-boar-raider-elite/baked/hit-3.png, assets-src/body-la1-boar-raider-elite/baked/idle-1.png, assets-src/body-la1-boar-raider-elite/baked/idle-2.png, assets-src/body-la1-boar-raider-elite/baked/idle-3.png, assets-src/body-la1-boar-raider-elite/baked/move-1.png, assets-src/body-la1-boar-raider-elite/baked/move-2.png, assets-src/body-la1-boar-raider-elite/baked/move-3.png, assets-src/body-la1-boar-raider-elite/baked/move-4.png, assets-src/body-la1-boar-raider-elite/baked/move-5.png, assets-src/body-la1-boar-raider-elite/baked/move-6.png, assets-src/body-la1-boar-raider-elite/baked/recovery-1.png, assets-src/body-la1-boar-raider-elite/baked/recovery-2.png, assets-src/body-la1-boar-raider-elite/baked/recovery-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-1.png, assets-src/body-la1-boar-raider-elite/baked/strike-2.png, assets-src/body-la1-boar-raider-elite/baked/strike-3.png, assets-src/body-la1-boar-raider-elite/baked/strike-4.png, assets-src/body-la1-boar-raider-elite/baked/windup-1.png, assets-src/body-la1-boar-raider-elite/baked/windup-2.png, assets-src/body-la1-boar-raider-elite/baked/windup-3.png, assets-src/body-la1-boar-raider-elite/baked/windup-4.png, assets-src/body-la1-boar-raider-elite/marks.json, assets-src/body-la1-boar-raider-elite/part.json, assets-src/body-la1-boar-raider/baked/arrival-1.png, assets-src/body-la1-boar-raider/baked/arrival-2.png, assets-src/body-la1-boar-raider/baked/arrival-3.png, assets-src/body-la1-boar-raider/baked/death-1.png, assets-src/body-la1-boar-raider/baked/death-2.png, assets-src/body-la1-boar-raider/baked/death-3.png, assets-src/body-la1-boar-raider/baked/hit-1.png, assets-src/body-la1-boar-raider/baked/hit-2.png, assets-src/body-la1-boar-raider/baked/idle-1.png, assets-src/body-la1-boar-raider/baked/idle-2.png, assets-src/body-la1-boar-raider/baked/move-1.png, assets-src/body-la1-boar-raider/baked/move-2.png, assets-src/body-la1-boar-raider/baked/move-3.png, assets-src/body-la1-boar-raider/baked/move-4.png, assets-src/body-la1-boar-raider/baked/recovery-1.png, assets-src/body-la1-boar-raider/baked/recovery-2.png, assets-src/body-la1-boar-raider/baked/recovery-3.png, assets-src/body-la1-boar-raider/baked/strike-1.png, assets-src/body-la1-boar-raider/baked/strike-2.png, assets-src/body-la1-boar-raider/baked/strike-3.png, assets-src/body-la1-boar-raider/baked/windup-1.png, assets-src/body-la1-boar-raider/baked/windup-2.png, assets-src/body-la1-boar-raider/baked/windup-3.png, assets-src/body-la1-boar-raider/marks.json, assets-src/body-la1-boar-raider/part.json, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/arrival-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/death-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/hit-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/idle-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-5.png, assets-src/body-la1-brigand-crossbowman-elite/baked/move-6.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/recovery-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/strike-4.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-1.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-2.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-3.png, assets-src/body-la1-brigand-crossbowman-elite/baked/windup-4.png, assets-src/body-la1-brigand-crossbowman-elite/marks.json, assets-src/body-la1-brigand-crossbowman-elite/part.json, assets-src/body-la1-camp-looter/baked/arrival-1.png, assets-src/body-la1-camp-looter/baked/arrival-2.png, assets-src/body-la1-camp-looter/baked/arrival-3.png, assets-src/body-la1-camp-looter/baked/death-1.png, assets-src/body-la1-camp-looter/baked/death-2.png, assets-src/body-la1-camp-looter/baked/death-3.png, assets-src/body-la1-camp-looter/baked/hit-1.png, assets-src/body-la1-camp-looter/baked/hit-2.png, assets-src/body-la1-camp-looter/baked/idle-1.png, assets-src/body-la1-camp-looter/baked/idle-2.png, assets-src/body-la1-camp-looter/baked/move-1.png, assets-src/body-la1-camp-looter/baked/move-2.png, assets-src/body-la1-camp-looter/baked/move-3.png, assets-src/body-la1-camp-looter/baked/move-4.png, assets-src/body-la1-camp-looter/baked/recovery-1.png, assets-src/body-la1-camp-looter/baked/recovery-2.png, assets-src/body-la1-camp-looter/baked/recovery-3.png, assets-src/body-la1-camp-looter/baked/strike-1.png, assets-src/body-la1-camp-looter/baked/strike-2.png, assets-src/body-la1-camp-looter/baked/strike-3.png, assets-src/body-la1-camp-looter/baked/windup-1.png, assets-src/body-la1-camp-looter/baked/windup-2.png, assets-src/body-la1-camp-looter/baked/windup-3.png, assets-src/body-la1-camp-looter/marks.json, assets-src/body-la1-camp-looter/part.json, assets-src/body-la1-carrion-crow-swarm/baked/death-1.png, assets-src/body-la1-carrion-crow-swarm/baked/death-2.png, assets-src/body-la1-carrion-crow-swarm/baked/death-3.png, assets-src/body-la1-carrion-crow-swarm/baked/hit-1.png, assets-src/body-la1-carrion-crow-swarm/baked/hit-2.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-1.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-2.png, assets-src/body-la1-carrion-crow-swarm/baked/recovery-3.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-1.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-2.png, assets-src/body-la1-carrion-crow-swarm/baked/strike-3.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-1.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-2.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-3.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-4.png, assets-src/body-la1-carrion-crow-swarm/baked/windup-5.png, assets-src/body-la1-carrion-crow-swarm/marks.json, assets-src/body-la1-carrion-crow-swarm/part.json, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/arrival-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/death-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/hit-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/idle-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-5.png, assets-src/body-la1-gargoyle-hound-elite/baked/move-6.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/recovery-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/strike-4.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-1.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-2.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-3.png, assets-src/body-la1-gargoyle-hound-elite/baked/windup-4.png, assets-src/body-la1-gargoyle-hound-elite/marks.json, assets-src/body-la1-gargoyle-hound-elite/part.json, assets-src/body-la1-gargoyle-hound/baked/arrival-1.png, assets-src/body-la1-gargoyle-hound/baked/arrival-2.png, assets-src/body-la1-gargoyle-hound/baked/arrival-3.png, assets-src/body-la1-gargoyle-hound/baked/death-1.png, assets-src/body-la1-gargoyle-hound/baked/death-2.png, assets-src/body-la1-gargoyle-hound/baked/death-3.png, assets-src/body-la1-gargoyle-hound/baked/hit-1.png, assets-src/body-la1-gargoyle-hound/baked/hit-2.png, assets-src/body-la1-gargoyle-hound/baked/idle-1.png, assets-src/body-la1-gargoyle-hound/baked/idle-2.png, assets-src/body-la1-gargoyle-hound/baked/move-1.png, assets-src/body-la1-gargoyle-hound/baked/move-2.png, assets-src/body-la1-gargoyle-hound/baked/move-3.png, assets-src/body-la1-gargoyle-hound/baked/move-4.png, assets-src/body-la1-gargoyle-hound/baked/recovery-1.png, assets-src/body-la1-gargoyle-hound/baked/recovery-2.png, assets-src/body-la1-gargoyle-hound/baked/recovery-3.png, assets-src/body-la1-gargoyle-hound/baked/strike-1.png, assets-src/body-la1-gargoyle-hound/baked/strike-2.png, assets-src/body-la1-gargoyle-hound/baked/strike-3.png, assets-src/body-la1-gargoyle-hound/baked/windup-1.png, assets-src/body-la1-gargoyle-hound/baked/windup-2.png, assets-src/body-la1-gargoyle-hound/baked/windup-3.png, assets-src/body-la1-gargoyle-hound/marks.json, assets-src/body-la1-gargoyle-hound/part.json, assets-src/body-la1-ogre-knight-elite/baked/arrival-1.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-2.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-3.png, assets-src/body-la1-ogre-knight-elite/baked/arrival-4.png, assets-src/body-la1-ogre-knight-elite/baked/death-1.png, assets-src/body-la1-ogre-knight-elite/baked/death-2.png, assets-src/body-la1-ogre-knight-elite/baked/death-3.png, assets-src/body-la1-ogre-knight-elite/baked/death-4.png, assets-src/body-la1-ogre-knight-elite/baked/hit-1.png, assets-src/body-la1-ogre-knight-elite/baked/hit-2.png, assets-src/body-la1-ogre-knight-elite/baked/hit-3.png, assets-src/body-la1-ogre-knight-elite/baked/idle-1.png, assets-src/body-la1-ogre-knight-elite/baked/idle-2.png, assets-src/body-la1-ogre-knight-elite/baked/idle-3.png, assets-src/body-la1-ogre-knight-elite/baked/move-1.png, assets-src/body-la1-ogre-knight-elite/baked/move-2.png, assets-src/body-la1-ogre-knight-elite/baked/move-3.png, assets-src/body-la1-ogre-knight-elite/baked/move-4.png, assets-src/body-la1-ogre-knight-elite/baked/move-5.png, assets-src/body-la1-ogre-knight-elite/baked/move-6.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-1.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-2.png, assets-src/body-la1-ogre-knight-elite/baked/recovery-3.png, assets-src/body-la1-ogre-knight-elite/baked/strike-1.png, assets-src/body-la1-ogre-knight-elite/baked/strike-2.png, assets-src/body-la1-ogre-knight-elite/baked/strike-3.png, assets-src/body-la1-ogre-knight-elite/baked/strike-4.png, assets-src/body-la1-ogre-knight-elite/baked/windup-1.png, assets-src/body-la1-ogre-knight-elite/baked/windup-2.png, assets-src/body-la1-ogre-knight-elite/baked/windup-3.png, assets-src/body-la1-ogre-knight-elite/baked/windup-4.png, assets-src/body-la1-ogre-knight-elite/marks.json, assets-src/body-la1-ogre-knight-elite/part.json, assets-src/body-la1-ogre-knight/baked/arrival-1.png, assets-src/body-la1-ogre-knight/baked/arrival-2.png, assets-src/body-la1-ogre-knight/baked/arrival-3.png, assets-src/body-la1-ogre-knight/baked/death-1.png, assets-src/body-la1-ogre-knight/baked/death-2.png, assets-src/body-la1-ogre-knight/baked/death-3.png, assets-src/body-la1-ogre-knight/baked/death-4.png, assets-src/body-la1-ogre-knight/baked/hit-1.png, assets-src/body-la1-ogre-knight/baked/hit-2.png, assets-src/body-la1-ogre-knight/baked/hit-3.png, assets-src/body-la1-ogre-knight/baked/idle-1.png, assets-src/body-la1-ogre-knight/baked/idle-2.png, assets-src/body-la1-ogre-knight/baked/move-1.png, assets-src/body-la1-ogre-knight/baked/move-2.png, assets-src/body-la1-ogre-knight/baked/move-3.png, assets-src/body-la1-ogre-knight/baked/move-4.png, assets-src/body-la1-ogre-knight/baked/move-5.png, assets-src/body-la1-ogre-knight/baked/move-6.png, assets-src/body-la1-ogre-knight/baked/recovery-1.png, assets-src/body-la1-ogre-knight/baked/recovery-2.png, assets-src/body-la1-ogre-knight/baked/recovery-3.png, assets-src/body-la1-ogre-knight/baked/strike-1.png, assets-src/body-la1-ogre-knight/baked/strike-2.png, assets-src/body-la1-ogre-knight/baked/strike-3.png, assets-src/body-la1-ogre-knight/baked/windup-1.png, assets-src/body-la1-ogre-knight/baked/windup-2.png, assets-src/body-la1-ogre-knight/baked/windup-3.png, assets-src/body-la1-ogre-knight/marks.json, assets-src/body-la1-ogre-knight/part.json, assets-src/body-la1-rookery-gargoyle/baked/arrival-1.png, assets-src/body-la1-rookery-gargoyle/baked/arrival-2.png, assets-src/body-la1-rookery-gargoyle/baked/arrival-3.png, assets-src/body-la1-rookery-gargoyle/baked/death-1.png, assets-src/body-la1-rookery-gargoyle/baked/death-2.png, assets-src/body-la1-rookery-gargoyle/baked/death-3.png, assets-src/body-la1-rookery-gargoyle/baked/hit-1.png, assets-src/body-la1-rookery-gargoyle/baked/hit-2.png, assets-src/body-la1-rookery-gargoyle/baked/move-1.png, assets-src/body-la1-rookery-gargoyle/baked/move-2.png, assets-src/body-la1-rookery-gargoyle/baked/move-3.png, assets-src/body-la1-rookery-gargoyle/baked/move-4.png, assets-src/body-la1-rookery-gargoyle/baked/move-5.png, assets-src/body-la1-rookery-gargoyle/baked/move-6.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-1.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-2.png, assets-src/body-la1-rookery-gargoyle/baked/recovery-3.png, assets-src/body-la1-rookery-gargoyle/baked/strike-1.png, assets-src/body-la1-rookery-gargoyle/baked/strike-2.png, assets-src/body-la1-rookery-gargoyle/baked/strike-3.png, assets-src/body-la1-rookery-gargoyle/baked/windup-1.png, assets-src/body-la1-rookery-gargoyle/baked/windup-2.png, assets-src/body-la1-rookery-gargoyle/baked/windup-3.png, assets-src/body-la1-rookery-gargoyle/marks.json, assets-src/body-la1-rookery-gargoyle/part.json, assets-src/body-la1-siege-sapper/baked/arrival-1.png, assets-src/body-la1-siege-sapper/baked/arrival-2.png, assets-src/body-la1-siege-sapper/baked/arrival-3.png, assets-src/body-la1-siege-sapper/baked/death-1.png, assets-src/body-la1-siege-sapper/baked/death-2.png, assets-src/body-la1-siege-sapper/baked/death-3.png, assets-src/body-la1-siege-sapper/baked/hit-1.png, assets-src/body-la1-siege-sapper/baked/hit-2.png, assets-src/body-la1-siege-sapper/baked/idle-1.png, assets-src/body-la1-siege-sapper/baked/idle-2.png, assets-src/body-la1-siege-sapper/baked/move-1.png, assets-src/body-la1-siege-sapper/baked/move-2.png, assets-src/body-la1-siege-sapper/baked/move-3.png, assets-src/body-la1-siege-sapper/baked/move-4.png, assets-src/body-la1-siege-sapper/baked/windup-1.png, assets-src/body-la1-siege-sapper/baked/windup-2.png, assets-src/body-la1-siege-sapper/baked/windup-3.png, assets-src/body-la1-siege-sapper/marks.json, assets-src/body-la1-siege-sapper/part.json",
+ "baked": "f3dc091767c228d0998b8d19822b09e71eaf0b14, with these files not of that tree: ssets-src/body-common/proof/baked-ledger.json",
+ "main": "06f459f6",
+ "ledger": {
+  "two": {
+   "way": "two",
+   "tree": "f3dc091767c228d0998b8d19822b09e71eaf0b14",
+   "la1MB": 190.908,
+   "peak": {
+    "counts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+    "MB": 295.4,
+    "of": "of 300 MB"
+   },
+   "parts": {
+    "body-la1-boar-raider": {
+     "word": null,
+     "frames": 46,
+     "edgeFrames": 23,
+     "framesMB": 0.432,
+     "groupMB": 0.565,
+     "groupSheets": [
+      [
+       256,
+       552
+      ]
+     ]
+    },
+    "body-la1-boar-raider-elite": {
+     "word": null,
+     "frames": 171,
+     "edgeFrames": 31,
+     "framesMB": 6.84,
+     "groupMB": 7.897,
+     "groupSheets": [
+      [
+       2048,
+       964
+      ]
+     ]
+    },
+    "body-la1-brigand-crossbowman-elite": {
+     "word": null,
+     "frames": 62,
+     "edgeFrames": 31,
+     "framesMB": 3.682,
+     "groupMB": 4.768,
+     "groupSheets": [
+      [
+       1024,
+       1164
+      ]
+     ]
+    },
+    "body-la1-camp-looter": {
+     "word": null,
+     "frames": 46,
+     "edgeFrames": 23,
+     "framesMB": 0.675,
+     "groupMB": 0.885,
+     "groupSheets": [
+      [
+       1024,
+       216
+      ]
+     ]
+    },
+    "body-la1-carrion-crow-swarm": {
+     "word": null,
+     "frames": 32,
+     "edgeFrames": 16,
+     "framesMB": 0.314,
+     "groupMB": 0.412,
+     "groupSheets": [
+      [
+       64,
+       1608
+      ]
+     ]
+    },
+    "body-la1-gargoyle-hound": {
+     "word": null,
+     "frames": 46,
+     "edgeFrames": 23,
+     "framesMB": 0.468,
+     "groupMB": 0.68,
+     "groupSheets": [
+      [
+       512,
+       332
+      ]
+     ]
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "word": null,
+     "frames": 171,
+     "edgeFrames": 31,
+     "framesMB": 4.698,
+     "groupMB": 5.489,
+     "groupSheets": [
+      [
+       1024,
+       1340
+      ]
+     ]
+    },
+    "body-la1-ogre-knight": {
+     "word": null,
+     "frames": 54,
+     "edgeFrames": 27,
+     "framesMB": 2.308,
+     "groupMB": 3.031,
+     "groupSheets": [
+      [
+       1024,
+       740
+      ]
+     ]
+    },
+    "body-la1-ogre-knight-elite": {
+     "word": null,
+     "frames": 171,
+     "edgeFrames": 31,
+     "framesMB": 8.292,
+     "groupMB": 9.863,
+     "groupSheets": [
+      [
+       2048,
+       1204
+      ]
+     ]
+    },
+    "body-la1-rookery-gargoyle": {
+     "word": null,
+     "frames": 46,
+     "edgeFrames": 23,
+     "framesMB": 0.601,
+     "groupMB": 0.811,
+     "groupSheets": [
+      [
+       512,
+       396
+      ]
+     ]
+    },
+    "body-la1-siege-sapper": {
+     "word": null,
+     "frames": 34,
+     "edgeFrames": 17,
+     "framesMB": 0.487,
+     "groupMB": 0.61,
+     "groupSheets": [
+      [
+       128,
+       1192
+      ]
+     ]
+    }
+   }
+  },
+  "baked": {
+   "way": "baked",
+   "tree": "f3dc091767c228d0998b8d19822b09e71eaf0b14",
+   "la1MB": 179.665,
+   "peak": {
+    "counts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+    "MB": 286.4,
+    "of": "of 300 MB"
+   },
+   "parts": {
+    "body-la1-boar-raider": {
+     "word": "baked",
+     "frames": 23,
+     "edgeFrames": 0,
+     "framesMB": 0.224,
+     "groupMB": 0.299,
+     "groupSheets": [
+      [
+       256,
+       292
+      ]
+     ]
+    },
+    "body-la1-boar-raider-elite": {
+     "word": "baked",
+     "frames": 140,
+     "edgeFrames": 0,
+     "framesMB": 5.119,
+     "groupMB": 5.915,
+     "groupSheets": [
+      [
+       1024,
+       1444
+      ]
+     ]
+    },
+    "body-la1-brigand-crossbowman-elite": {
+     "word": "baked",
+     "frames": 31,
+     "edgeFrames": 0,
+     "framesMB": 1.873,
+     "groupMB": 2.515,
+     "groupSheets": [
+      [
+       512,
+       1228
+      ]
+     ]
+    },
+    "body-la1-camp-looter": {
+     "word": "baked",
+     "frames": 23,
+     "edgeFrames": 0,
+     "framesMB": 0.348,
+     "groupMB": 0.471,
+     "groupSheets": [
+      [
+       128,
+       920
+      ]
+     ]
+    },
+    "body-la1-carrion-crow-swarm": {
+     "word": "baked",
+     "frames": 16,
+     "edgeFrames": 0,
+     "framesMB": 0.163,
+     "groupMB": 0.21,
+     "groupSheets": [
+      [
+       64,
+       820
+      ]
+     ]
+    },
+    "body-la1-gargoyle-hound": {
+     "word": "baked",
+     "frames": 23,
+     "edgeFrames": 0,
+     "framesMB": 0.244,
+     "groupMB": 0.352,
+     "groupSheets": [
+      [
+       512,
+       172
+      ]
+     ]
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "word": "baked",
+     "frames": 140,
+     "edgeFrames": 0,
+     "framesMB": 3.528,
+     "groupMB": 4.112,
+     "groupSheets": [
+      [
+       512,
+       2008
+      ]
+     ]
+    },
+    "body-la1-ogre-knight": {
+     "word": "baked",
+     "frames": 27,
+     "edgeFrames": 0,
+     "framesMB": 1.176,
+     "groupMB": 1.606,
+     "groupSheets": [
+      [
+       256,
+       1568
+      ]
+     ]
+    },
+    "body-la1-ogre-knight-elite": {
+     "word": "baked",
+     "frames": 140,
+     "edgeFrames": 0,
+     "framesMB": 6.136,
+     "groupMB": 7.537,
+     "groupSheets": [
+      [
+       1024,
+       1840
+      ]
+     ]
+    },
+    "body-la1-rookery-gargoyle": {
+     "word": "baked",
+     "frames": 23,
+     "edgeFrames": 0,
+     "framesMB": 0.31,
+     "groupMB": 0.442,
+     "groupSheets": [
+      [
+       1024,
+       108
+      ]
+     ]
+    },
+    "body-la1-siege-sapper": {
+     "word": "baked",
+     "frames": 17,
+     "edgeFrames": 0,
+     "framesMB": 0.252,
+     "groupMB": 0.309,
+     "groupSheets": [
+      [
+       128,
+       604
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "pack": {
+  "two": {
+   "body-la1-boar-raider": {
+    "frames": 46,
+    "edgeFrames": 23,
+    "framesBytes": 432344,
+    "groupBytes": 565248
+   },
+   "body-la1-boar-raider-elite": {
+    "frames": 171,
+    "edgeFrames": 31,
+    "framesBytes": 6839956,
+    "groupBytes": 7897088
+   }
+  },
+  "baked": {
+   "body-la1-boar-raider": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "framesBytes": 224284,
+    "groupBytes": 299008
+   },
+   "body-la1-boar-raider-elite": {
+    "frames": 140,
+    "edgeFrames": 0,
+    "framesBytes": 5118688,
+    "groupBytes": 5914624
+   }
+  }
+ },
+ "pairs": [
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "standing",
+   "box": [
+    20,
+    19,
+    97,
+    107
+   ],
+   "px": 6776,
+   "dark": [
+    851,
+    32.6,
+    34.6
+   ],
+   "pxDiffer": 1973,
+   "pxOver15": 90,
+   "most": 41
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "standing",
+   "box": [
+    20,
+    19,
+    97,
+    107
+   ],
+   "px": 6776,
+   "dark": [
+    881,
+    32.4,
+    34.3
+   ],
+   "pxDiffer": 1941,
+   "pxOver15": 66,
+   "most": 33
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "walking",
+   "box": [
+    20,
+    17,
+    98,
+    107
+   ],
+   "px": 7020,
+   "dark": [
+    844,
+    31.9,
+    34.1
+   ],
+   "pxDiffer": 1853,
+   "pxOver15": 83,
+   "most": 42
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "walking",
+   "box": [
+    20,
+    17,
+    98,
+    107
+   ],
+   "px": 7020,
+   "dark": [
+    867,
+    31.9,
+    33.8
+   ],
+   "pxDiffer": 1846,
+   "pxOver15": 66,
+   "most": 31
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    16,
+    24,
+    97,
+    107
+   ],
+   "px": 6723,
+   "dark": [
+    26,
+    37.0,
+    228.5
+   ],
+   "pxDiffer": 1289,
+   "pxOver15": 634,
+   "most": 234
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    16,
+    24,
+    97,
+    107
+   ],
+   "px": 6723,
+   "dark": [
+    40,
+    39.7,
+    221.0
+   ],
+   "pxDiffer": 1288,
+   "pxOver15": 635,
+   "most": 234
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    16,
+    24,
+    97,
+    107
+   ],
+   "px": 6723,
+   "dark": [
+    67,
+    41.6,
+    101.4
+   ],
+   "pxDiffer": 2034,
+   "pxOver15": 508,
+   "most": 82
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    16,
+    24,
+    97,
+    107
+   ],
+   "px": 6723,
+   "dark": [
+    97,
+    42.2,
+    99.4
+   ],
+   "pxDiffer": 2046,
+   "pxOver15": 511,
+   "most": 82
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    18,
+    24,
+    97,
+    107
+   ],
+   "px": 6557,
+   "dark": [
+    858,
+    32.5,
+    34.2
+   ],
+   "pxDiffer": 1949,
+   "pxOver15": 53,
+   "most": 36
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    18,
+    24,
+    97,
+    107
+   ],
+   "px": 6557,
+   "dark": [
+    884,
+    32.3,
+    33.9
+   ],
+   "pxDiffer": 1910,
+   "pxOver15": 39,
+   "most": 36
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    20,
+    0,
+    97,
+    107
+   ],
+   "px": 8239,
+   "dark": [
+    88,
+    42.6,
+    77.6
+   ],
+   "pxDiffer": 3269,
+   "pxOver15": 1194,
+   "most": 117
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    20,
+    0,
+    97,
+    107
+   ],
+   "px": 8239,
+   "dark": [
+    101,
+    42.0,
+    76.8
+   ],
+   "pxDiffer": 3280,
+   "pxOver15": 1197,
+   "most": 141
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    106
+   ],
+   "px": 4611,
+   "dark": [
+    320,
+    41.4,
+    52.0
+   ],
+   "pxDiffer": 1310,
+   "pxOver15": 160,
+   "most": 44
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    106
+   ],
+   "px": 4611,
+   "dark": [
+    423,
+    40.3,
+    47.5
+   ],
+   "pxDiffer": 1276,
+   "pxOver15": 91,
+   "most": 30
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    106
+   ],
+   "px": 4611,
+   "dark": [
+    2,
+    46.2,
+    65.5
+   ],
+   "pxDiffer": 1204,
+   "pxOver15": 224,
+   "most": 47
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    106
+   ],
+   "px": 4611,
+   "dark": [
+    24,
+    47.1,
+    62.4
+   ],
+   "pxDiffer": 1201,
+   "pxOver15": 145,
+   "most": 30
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    105
+   ],
+   "px": 4524,
+   "dark": [
+    0,
+    null,
+    null
+   ],
+   "pxDiffer": 976,
+   "pxOver15": 105,
+   "most": 30
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    10,
+    53,
+    97,
+    105
+   ],
+   "px": 4524,
+   "dark": [
+    0,
+    null,
+    null
+   ],
+   "pxDiffer": 931,
+   "pxOver15": 25,
+   "most": 20
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "standing",
+   "box": [
+    76,
+    63,
+    210,
+    238
+   ],
+   "px": 23450,
+   "dark": [
+    4822,
+    28.9,
+    30.4
+   ],
+   "pxDiffer": 12503,
+   "pxOver15": 1393,
+   "most": 153
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "standing",
+   "box": [
+    76,
+    63,
+    210,
+    238
+   ],
+   "px": 23450,
+   "dark": [
+    4821,
+    28.9,
+    30.4
+   ],
+   "pxDiffer": 12405,
+   "pxOver15": 1333,
+   "most": 153
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "walking",
+   "box": [
+    83,
+    67,
+    228,
+    238
+   ],
+   "px": 24795,
+   "dark": [
+    5317,
+    28.2,
+    29.2
+   ],
+   "pxDiffer": 12309,
+   "pxOver15": 900,
+   "most": 103
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "walking",
+   "box": [
+    83,
+    67,
+    228,
+    238
+   ],
+   "px": 24795,
+   "dark": [
+    5340,
+    28.3,
+    29.3
+   ],
+   "pxDiffer": 12216,
+   "pxOver15": 848,
+   "most": 103
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    68,
+    43.3,
+    57.6
+   ],
+   "pxDiffer": 4630,
+   "pxOver15": 1979,
+   "most": 200
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    70,
+    43.1,
+    55.1
+   ],
+   "pxDiffer": 4567,
+   "pxOver15": 1940,
+   "most": 200
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    142,
+    44.6,
+    78.5
+   ],
+   "pxDiffer": 10528,
+   "pxOver15": 1746,
+   "most": 129
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    144,
+    44.4,
+    77.0
+   ],
+   "pxDiffer": 10465,
+   "pxOver15": 1710,
+   "most": 129
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    4182,
+    28.8,
+    29.9
+   ],
+   "pxDiffer": 10758,
+   "pxOver15": 686,
+   "most": 129
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    62,
+    82,
+    201,
+    238
+   ],
+   "px": 21684,
+   "dark": [
+    4184,
+    28.8,
+    29.9
+   ],
+   "pxDiffer": 10695,
+   "pxOver15": 649,
+   "most": 129
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    68,
+    2,
+    217,
+    250
+   ],
+   "px": 36952,
+   "dark": [
+    245,
+    42.6,
+    74.5
+   ],
+   "pxDiffer": 18728,
+   "pxOver15": 4474,
+   "most": 153
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    68,
+    2,
+    217,
+    250
+   ],
+   "px": 36952,
+   "dark": [
+    243,
+    42.4,
+    74.2
+   ],
+   "pxDiffer": 18734,
+   "pxOver15": 4489,
+   "most": 153
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    58,
+    133,
+    241,
+    238
+   ],
+   "px": 19215,
+   "dark": [
+    3602,
+    28.6,
+    29.7
+   ],
+   "pxDiffer": 9613,
+   "pxOver15": 351,
+   "most": 66
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    58,
+    133,
+    241,
+    238
+   ],
+   "px": 19215,
+   "dark": [
+    3605,
+    28.6,
+    29.7
+   ],
+   "pxDiffer": 9520,
+   "pxOver15": 298,
+   "most": 61
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    59,
+    134,
+    239,
+    238
+   ],
+   "px": 18720,
+   "dark": [
+    3300,
+    30.0,
+    31.7
+   ],
+   "pxDiffer": 8598,
+   "pxOver15": 181,
+   "most": 50
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    59,
+    134,
+    239,
+    238
+   ],
+   "px": 18720,
+   "dark": [
+    3394,
+    29.8,
+    31.3
+   ],
+   "pxDiffer": 8523,
+   "pxOver15": 163,
+   "most": 47
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    59,
+    134,
+    239,
+    237
+   ],
+   "px": 18540,
+   "dark": [
+    750,
+    42.6,
+    55.4
+   ],
+   "pxDiffer": 8273,
+   "pxOver15": 633,
+   "most": 43
+  },
+  {
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    59,
+    134,
+    239,
+    237
+   ],
+   "px": 18540,
+   "dark": [
+    1245,
+    42.0,
+    50.2
+   ],
+   "pxDiffer": 8156,
+   "pxOver15": 444,
+   "most": 34
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "standing",
+   "box": [
+    27,
+    25,
+    115,
+    127
+   ],
+   "px": 8976,
+   "dark": [
+    1264,
+    32.3,
+    34.3
+   ],
+   "pxDiffer": 2786,
+   "pxOver15": 114,
+   "most": 46
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "standing",
+   "box": [
+    27,
+    25,
+    115,
+    127
+   ],
+   "px": 8976,
+   "dark": [
+    1308,
+    32.2,
+    34.0
+   ],
+   "pxDiffer": 2747,
+   "pxOver15": 79,
+   "most": 39
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "walking",
+   "box": [
+    27,
+    23,
+    116,
+    127
+   ],
+   "px": 9256,
+   "dark": [
+    1241,
+    32.1,
+    34.1
+   ],
+   "pxDiffer": 2685,
+   "pxOver15": 115,
+   "most": 43
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "walking",
+   "box": [
+    27,
+    23,
+    116,
+    127
+   ],
+   "px": 9256,
+   "dark": [
+    1282,
+    32.1,
+    34.0
+   ],
+   "pxDiffer": 2679,
+   "pxOver15": 68,
+   "most": 35
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    22,
+    31,
+    115,
+    127
+   ],
+   "px": 8928,
+   "dark": [
+    43,
+    36.7,
+    221.7
+   ],
+   "pxDiffer": 1882,
+   "pxOver15": 913,
+   "most": 235
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    22,
+    31,
+    115,
+    127
+   ],
+   "px": 8928,
+   "dark": [
+    50,
+    37.5,
+    217.1
+   ],
+   "pxDiffer": 1884,
+   "pxOver15": 920,
+   "most": 235
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    22,
+    31,
+    115,
+    127
+   ],
+   "px": 8928,
+   "dark": [
+    120,
+    41.0,
+    99.9
+   ],
+   "pxDiffer": 2925,
+   "pxOver15": 733,
+   "most": 81
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    22,
+    31,
+    115,
+    127
+   ],
+   "px": 8928,
+   "dark": [
+    142,
+    41.5,
+    98.8
+   ],
+   "pxDiffer": 2927,
+   "pxOver15": 731,
+   "most": 81
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    23,
+    31,
+    115,
+    127
+   ],
+   "px": 8832,
+   "dark": [
+    1229,
+    31.9,
+    33.5
+   ],
+   "pxDiffer": 2804,
+   "pxOver15": 69,
+   "most": 42
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    23,
+    31,
+    115,
+    127
+   ],
+   "px": 8832,
+   "dark": [
+    1254,
+    31.8,
+    33.3
+   ],
+   "pxDiffer": 2770,
+   "pxOver15": 49,
+   "most": 30
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    27,
+    0,
+    115,
+    129
+   ],
+   "px": 11352,
+   "dark": [
+    127,
+    42.7,
+    77.0
+   ],
+   "pxDiffer": 4689,
+   "pxOver15": 1736,
+   "most": 122
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    27,
+    0,
+    115,
+    129
+   ],
+   "px": 11352,
+   "dark": [
+    142,
+    42.1,
+    76.1
+   ],
+   "pxDiffer": 4693,
+   "pxOver15": 1753,
+   "most": 135
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    126
+   ],
+   "px": 6060,
+   "dark": [
+    559,
+    40.5,
+    48.5
+   ],
+   "pxDiffer": 1937,
+   "pxOver15": 200,
+   "most": 38
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    126
+   ],
+   "px": 6060,
+   "dark": [
+    678,
+    40.4,
+    46.9
+   ],
+   "pxDiffer": 1913,
+   "pxOver15": 124,
+   "most": 27
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    126
+   ],
+   "px": 6060,
+   "dark": [
+    28,
+    47.2,
+    59.6
+   ],
+   "pxDiffer": 1790,
+   "pxOver15": 272,
+   "most": 37
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    126
+   ],
+   "px": 6060,
+   "dark": [
+    67,
+    47.0,
+    58.2
+   ],
+   "pxDiffer": 1796,
+   "pxOver15": 173,
+   "most": 31
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "palest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    125
+   ],
+   "px": 5959,
+   "dark": [
+    0,
+    null,
+    null
+   ],
+   "pxDiffer": 1469,
+   "pxOver15": 96,
+   "most": 25
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider",
+   "elite": false,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    14,
+    66,
+    115,
+    125
+   ],
+   "px": 5959,
+   "dark": [
+    0,
+    null,
+    null
+   ],
+   "pxDiffer": 1463,
+   "pxOver15": 22,
+   "most": 22
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "standing",
+   "box": [
+    94,
+    79,
+    250,
+    284
+   ],
+   "px": 31980,
+   "dark": [
+    6959,
+    28.6,
+    30.0
+   ],
+   "pxDiffer": 17764,
+   "pxOver15": 1972,
+   "most": 133
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "standing",
+   "box": [
+    94,
+    79,
+    250,
+    284
+   ],
+   "px": 31980,
+   "dark": [
+    6965,
+    28.6,
+    30.0
+   ],
+   "pxDiffer": 17606,
+   "pxOver15": 1873,
+   "most": 101
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "walking",
+   "box": [
+    103,
+    84,
+    272,
+    284
+   ],
+   "px": 33800,
+   "dark": [
+    7643,
+    28.0,
+    28.9
+   ],
+   "pxDiffer": 17337,
+   "pxOver15": 1264,
+   "most": 127
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "walking",
+   "box": [
+    103,
+    84,
+    272,
+    284
+   ],
+   "px": 33800,
+   "dark": [
+    7650,
+    28.0,
+    29.0
+   ],
+   "pxDiffer": 17233,
+   "pxOver15": 1235,
+   "most": 127
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    39,
+    39.4,
+    105.0
+   ],
+   "pxDiffer": 6421,
+   "pxOver15": 2895,
+   "most": 216
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing on",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    64,
+    40.8,
+    82.0
+   ],
+   "pxDiffer": 6314,
+   "pxOver15": 2850,
+   "most": 216
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    154,
+    43.8,
+    93.9
+   ],
+   "pxDiffer": 14958,
+   "pxOver15": 2502,
+   "most": 172
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing reduced",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    179,
+    43.7,
+    87.2
+   ],
+   "pxDiffer": 14846,
+   "pxOver15": 2455,
+   "most": 173
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    6012,
+    28.6,
+    29.7
+   ],
+   "pxDiffer": 15334,
+   "pxOver15": 971,
+   "most": 172
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "at a hit, flashing off",
+   "box": [
+    77,
+    101,
+    240,
+    284
+   ],
+   "px": 29829,
+   "dark": [
+    6037,
+    28.7,
+    29.7
+   ],
+   "pxDiffer": 15223,
+   "pxOver15": 928,
+   "most": 173
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "frozen",
+   "box": [
+    84,
+    4,
+    260,
+    299
+   ],
+   "px": 51920,
+   "dark": [
+    330,
+    43.9,
+    72.3
+   ],
+   "pxDiffer": 27085,
+   "pxOver15": 6598,
+   "most": 127
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "frozen",
+   "box": [
+    84,
+    4,
+    260,
+    299
+   ],
+   "px": 51920,
+   "dark": [
+    328,
+    43.9,
+    72.5
+   ],
+   "pxDiffer": 27131,
+   "pxOver15": 6607,
+   "most": 120
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    72,
+    163,
+    288,
+    284
+   ],
+   "px": 26136,
+   "dark": [
+    5194,
+    28.5,
+    29.6
+   ],
+   "pxDiffer": 13836,
+   "pxOver15": 489,
+   "most": 74
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 1 of 3",
+   "box": [
+    72,
+    163,
+    288,
+    284
+   ],
+   "px": 26136,
+   "dark": [
+    5196,
+    28.5,
+    29.6
+   ],
+   "pxDiffer": 13775,
+   "pxOver15": 460,
+   "most": 52
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    73,
+    164,
+    287,
+    284
+   ],
+   "px": 25680,
+   "dark": [
+    4788,
+    29.9,
+    31.5
+   ],
+   "pxDiffer": 12490,
+   "pxOver15": 257,
+   "most": 48
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 2 of 3",
+   "box": [
+    73,
+    164,
+    287,
+    284
+   ],
+   "px": 25680,
+   "dark": [
+    4895,
+    29.8,
+    31.3
+   ],
+   "pxDiffer": 12413,
+   "pxOver15": 251,
+   "most": 49
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "palest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    73,
+    164,
+    287,
+    284
+   ],
+   "px": 25680,
+   "dark": [
+    1080,
+    43.7,
+    56.5
+   ],
+   "pxDiffer": 12052,
+   "pxOver15": 870,
+   "most": 42
+  },
+  {
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "elite": true,
+   "floor": "darkest",
+   "moment": "the fade of its death, step 3 of 3",
+   "box": [
+    73,
+    164,
+    287,
+    284
+   ],
+   "px": 25680,
+   "dark": [
+    1788,
+    42.4,
+    50.4
+   ],
+   "pxDiffer": 11954,
+   "pxOver15": 683,
+   "most": 41
+  }
+ ],
+ "pairsTheSame": 0
+}

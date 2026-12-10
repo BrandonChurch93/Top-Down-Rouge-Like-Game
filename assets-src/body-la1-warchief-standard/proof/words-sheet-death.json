@@ -1,0 +1,199 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief's standard told the tick its boss died, falling with him, THE DEV PAGE HANDS THE WORD, no claim at play, wide window, 100 and 300 percent, main 054cb0ea - 3000x2761.jpg",
+ "bytes": 2863825,
+ "sha256": "b256995d68e190e523c57e90bcfbd55d228aeb2f7781ead7cfe5c699078ed43c",
+ "main": "main 054cb0ea",
+ "tree": "TREE: 1d137300b727677d9968064f01b462086dcb5790, no uncommitted file of src/ or assets-src/",
+ "claimAtPlay": false,
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41549,
+ "end": {
+  "route": "clear",
+  "tick": 40559,
+  "bankedGold": 1307,
+  "runLevel": 35,
+  "kills": 4984
+ },
+ "kills": [
+  {
+   "step": 41477,
+   "tick": 40487,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 41464,
+  "to": 41547,
+  "frames": 84,
+  "every": 3,
+  "moment": [
+   "opening",
+   "",
+   "0"
+  ],
+  "fight": 2,
+  "box": {
+   "w": 560,
+   "h": 340,
+   "left": 280,
+   "above": 250
+  }
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 41464,
+   "words": "frame 0, step 41464: opening; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 3,
+   "step": 41467,
+   "words": "frame 3, step 41467: opening; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 6,
+   "step": 41470,
+   "words": "frame 6, step 41470: opening; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 9,
+   "step": 41473,
+   "words": "frame 9, step 41473: opening; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 12,
+   "step": 41476,
+   "words": "frame 12, step 41476: opening; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 15,
+   "step": 41479,
+   "words": "frame 15, step 41479: he is ended +2; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 18,
+   "step": 41482,
+   "words": "frame 18, step 41482: he is ended +5; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 21,
+   "step": 41485,
+   "words": "frame 21, step 41485: he is ended +8; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 24,
+   "step": 41488,
+   "words": "frame 24, step 41488: he is ended +11; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 27,
+   "step": 41491,
+   "words": "frame 27, step 41491: he is ended +14; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 30,
+   "step": 41494,
+   "words": "frame 30, step 41494: he is ended +17; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 33,
+   "step": 41497,
+   "words": "frame 33, step 41497: he is ended +20; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 36,
+   "step": 41500,
+   "words": "frame 36, step 41500: he is ended +23; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 39,
+   "step": 41503,
+   "words": "frame 39, step 41503: he is ended +26; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 42,
+   "step": 41506,
+   "words": "frame 42, step 41506: he is ended +29; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 45,
+   "step": 41509,
+   "words": "frame 45, step 41509: he is ended +32; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 48,
+   "step": 41512,
+   "words": "frame 48, step 41512: he is ended +35; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 51,
+   "step": 41515,
+   "words": "frame 51, step 41515: he is ended +38; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 54,
+   "step": 41518,
+   "words": "frame 54, step 41518: he is ended +41; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 57,
+   "step": 41521,
+   "words": "frame 57, step 41521: he is ended +44; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 60,
+   "step": 41524,
+   "words": "frame 60, step 41524: he is ended +47; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 63,
+   "step": 41527,
+   "words": "frame 63, step 41527: he is ended +50; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 66,
+   "step": 41530,
+   "words": "frame 66, step 41530: he is ended +53; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 69,
+   "step": 41533,
+   "words": "frame 69, step 41533: he is ended +56; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 72,
+   "step": 41536,
+   "words": "frame 72, step 41536: he is ended +59; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 75,
+   "step": 41539,
+   "words": "frame 75, step 41539: he is ended +62; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 78,
+   "step": 41542,
+   "words": "frame 78, step 41542: he is ended +65; rules: no standard in the rules; HANDED: deadAt"
+  },
+  {
+   "frame": 81,
+   "step": 41545,
+   "words": "frame 81, step 41545: he is ended +68; rules: no standard in the rules; HANDED: deadAt"
+  }
+ ],
+ "framesAt300": [
+  12,
+  20,
+  38,
+  44,
+  52,
+  72
+ ],
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "pack": "public/assets",
+ "factsSha256": "1ccf94b40d101d365d054804b62e78f4f3ce18c63e51f19cbc9c6870f117ede2",
+ "stillFactsSha256": "5210757c00422080c5df6309cecc48cc041d536d68ff1be72c43d974a94413b2"
+}

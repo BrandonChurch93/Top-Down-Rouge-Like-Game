@@ -17,7 +17,7 @@ import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { COPY, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage } from '../../../../src/sim/enemies/glamour';
 import { makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { NEVER, idByName } from './bed';
+import { atWindowItself, idByName, NEVER } from './bed';
 
 /** The time limit of each test of this file, its own: a bed of the real enemies module is stepped. */
 const LIMIT_MS = 240_000;
@@ -28,7 +28,7 @@ const n = (key: string): number => eliteNumber(VAULT, key);
 
 /** A bed on the Huntsman's own land, at the level where the elites' veterans begin (past every lesson). */
 function bedAt(): Bed {
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   const land = Number(idByName(ELITE).land.replace(/\D/g, ''));
   bed.state.meta.level = { ...bed.state.meta.level, land, level: bed.data.number('elite_veteran_from_level') };
   return bed;
@@ -180,6 +180,59 @@ describe.runIf(NAMED)('the pair: the Huntsman carries the land\'s Fae Glamour (E
     expect(marks(bed, e)).toEqual([]);
     expect(e.ai['place']).toBeUndefined();
     expect(bag(bed, e).place).toBe(false);
+  }, LIMIT_MS);
+
+  // The walk (the land rules' owner's ask of Dec 4, 2026, 6:36 AM MT; ENEMIES-behaviours.md l.595: "test the
+  // fully formed copy's position first, rather than requiring the original feet to be in range"). His copy
+  // stands beside him, across his way, so on a straight walk at a rider who stands its point comes into the
+  // card's range after his feet do. The rule's side is its own test (../glamour.test.ts, "on a straight walk at
+  // a standing rider the rule waits ..."); here the pair, the module walking him and the hand asking: while
+  // the rule waits the hand begins no card and says he is free to walk on (Host.ruleStart 'wait').
+  it('on a straight walk at a rider who stands, the Spear-Vault ready all the way: while his feet are in range and his copy\'s point is not, no card begins, no place is taken and he walks on; on the first tick the point is in range he steps, and the Spear-Vault begins from where the copy stood', () => {
+    const bed = bedAt();
+    const rider = bed.state.rider.pos;
+    // Twice the card's range away: his grace and the copy's threading in are over before his feet are in range.
+    const e = bed.put(idByName(ELITE).id, 'namedElite', { x: rider.x + n('range_L') + n('range_L'), y: rider.y });
+    bag(bed, e).cds = bag(bed, e).cds.map((_, i) => (i === vaultOf(bed) ? bed.state.clock.tick : NEVER));
+    // A bound of the test, not of the game: his grace, the copy's threading in, and his walk across the range.
+    let guard = graceTicks(bed) + appearTicks(bed) + cards(bed).reduce((sum, c) => sum + c.cooldown, 0);
+    let waited = 0;
+    let was = gap(e.pos, rider);
+    while (glamourStage(e) !== 'step' && guard-- > 0) {
+      bed.step();
+      const h = copyOf(bed.state, e);
+      const now = gap(e.pos, rider);
+      // No card of his begins on the walk: not from his feet, in range or out of it.
+      expect(bag(bed, e).card, `tick ${bed.state.clock.tick}`).toBe(-1);
+      expect(marks(bed, e)).toEqual([]);
+      if (glamourStage(e) === 'step') break;
+      expect(e.ai['place'], 'no place is taken while the rule waits').toBeUndefined();
+      expect(steps(bed, e)).toEqual([]);
+      if (inRange(bed, e.pos)) {
+        // His feet are in range: the copy stands whole, its point is not in range yet, and he walks on nearer.
+        expect(h && formed(bed.state, h), 'his copy stands whole before his feet are in range').toBe(true);
+        expect(inRange(bed, centre(h!)), 'the rule waits for the point alone').toBe(false);
+        expect(now, 'he walks on').toBeLessThan(was);
+        expect(e.ai['st']).toBe('move');
+        waited += 1;
+      }
+      was = now;
+    }
+    expect(waited, 'ticks with his feet in range and the point not').toBeGreaterThan(0);
+    // The first tick the point is in range: the step, once, with the one place.
+    expect(glamourStage(e)).toBe('step');
+    const point = centre(copyOf(bed.state, e)!);
+    expect(inRange(bed, point)).toBe(true);
+    expect(steps(bed, e).length).toBe(1);
+    expect(e.ai['place']).toBeDefined();
+    bed.step(stepTicks(bed));
+    // He stands where the copy stood, and the Spear-Vault is told from there.
+    expect(gap(e.pos, point)).toBeCloseTo(0);
+    expect(bag(bed, e).card).toBe(vaultOf(bed));
+    expect(e.ai['st']).toBe('tell');
+    expect(bag(bed, e).lock!.ox).toBeCloseTo(point.x);
+    expect(bag(bed, e).lock!.oy).toBeCloseTo(point.y);
+    expect(steps(bed, e).length).toBe(1);
   }, LIMIT_MS);
 });
 

@@ -1,0 +1,19 @@
+{
+  "note": "Written by hand; held by `python3 assets-src/ui-kit/tall/make.py --check` (tall/ribbon.py). KIT 71: the tall chest ribbon `section.strip.iron.tall` (the lead, Dec 6, 2026, 10:17 AM MT: \"THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"lay the rows un-mirrored from another stretch of the same ribbon\"). Every number is a px of the kept ribbon as the kit ships it (`of`, a file of trim/trim.json), read on that picture: `high` the tall picture's height; `inside` the first column of the field clear of the side rim's shade, the same from both ends; `field` the first and the last row of the field clear of the rim's shade over it and under it; `sides` the first and the last row in which both sides stand straight; `ends` how far from each end the two halves are joined by a cut, and from where the middle must lie; `shade` what a stud's shade takes round the stud's box, toward the near end, over it, toward the middle, under it; `reach` how far past a stud toward the middle a piece laid over it or with it may reach; `far` how many columns nearer the middle the field laid over a stud stood; `shift` how many columns further on the field of the middle stood; `lap` how far the middle's two pieces lie over each other; `band` the first and the last row of the tall picture in which the middle must lie, more rows than are laid in, so that no px of the kept ribbon stands twice in a column of the upper and the lower half.",
+  "rows": {
+    "section.strip.iron.tall": {
+      "of": "kit/section.strip.iron.webp",
+      "high": 230,
+      "inside": 46,
+      "field": [44, 156],
+      "sides": [45, 158],
+      "ends": 60,
+      "shade": [6, 6, 14, 22],
+      "reach": 60,
+      "far": 400,
+      "shift": 700,
+      "lap": 60,
+      "band": [99, 131]
+    }
+  }
+}

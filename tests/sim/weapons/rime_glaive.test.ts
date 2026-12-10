@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { checkRows, checkTolerance, crowdReads, rowSetting, run, still, weaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, forward, rowSetting, run, runWhile, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 import type { Enemy } from '../../../src/sim/contract/index';
 
@@ -30,9 +30,18 @@ const bossInReach = (r: CheckRow) => {
   return Number(table.rows[rows.indexOf(r)]!['Boss in reach']!.raw);
 };
 
+/**
+ * Where a body stands `far` L ahead of the knight on his way forward (helper.ts, `forward`: the direction last
+ * ridden, to the right at a run's start; GAME-PLAN-systems.md l.92) and `side` L across it: an offset from him.
+ * The side his picture shows (rider.facing) is not read: no weapon reads it.
+ */
+const off = (fx: WeaponFixture, far: number, side = 0): [number, number] => {
+  const way = forward(fx);
+  return [way.x * far - way.y * side, way.y * far + way.x * side];
+};
 /** A still body on the facing, a share of the row's throw ahead (a share below 0 is behind), and `side` L to a side. */
 function ahead(fx: WeaponFixture, r: CheckRow, share: number, side = 0, form: Enemy['form'] = 'regular'): Enemy {
-  return still(fx, fx.state.rider.facing * reach(r) * share, side, form);
+  return still(fx, ...off(fx, reach(r) * share, side), form);
 }
 
 const of = (fx: WeaponFixture, e: Enemy) => fx.hits.filter((h) => h.enemyId === e.id);
@@ -47,7 +56,7 @@ function measure(r: CheckRow, n: number, form: Enemy['form'] = 'regular'): numbe
   const front = n - behind;
   // The front lane's bodies stand in the near half of the throw, so the nearest of all is in front.
   for (let i = 0; i < front; i++) ahead(fx, r, (i + 1) / (front + 1) / 2, 0, form);
-  if (behind > 0) still(fx, -fx.state.rider.facing * second * (1 / 2 + 1 / 4), 0, form);
+  if (behind > 0) still(fx, ...off(fx, -second * (1 / 2 + 1 / 4)), form);
   const span = fx.ctx.ticks(cooldown(r)) * settingNumber('rank_cap');
   run(fx, span);
   return fx.hits.reduce((s, h) => s + h.amount, 0) / (span * stepSeconds());
@@ -76,7 +85,7 @@ describe('the Rime Glaive: the throw, the two legs', () => {
   for (const r of rows) {
     it(`${r.label}: holds with nothing in reach; thrown at the end of the wind-up at the nearest; a lone foe takes the out pass and the back pass`, () => {
       const empty = weaponFixture(ID, r.rank, r.form);
-      const far = still(empty, empty.state.rider.facing * (settingNumber('aim_reach_nearest_L') + radius + radius), 0);
+      const far = still(empty, ...off(empty, settingNumber('aim_reach_nearest_L') + radius + radius));
       run(empty, empty.ctx.ticks(cooldown(r)));
       expect(of(empty, far).length).toBe(0);
       expect(empty.slot.own['glaives'] ?? []).toEqual([]);
@@ -118,7 +127,7 @@ describe('the Rime Glaive: the throw, the two legs', () => {
     it(`${r.label}: ${chills(r) ? 'every hit lays a stack of Chill' : 'no Chill'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const foe = ahead(fx, r, 1 / 2);
-      while (fx.hits.length === 0) run(fx, 1);
+      runWhile(fx, () => fx.hits.length === 0);
       const stacks = ((foe.status['chill'] as unknown[] | undefined) ?? []).length;
       expect(stacks).toBe(chills(r) ? fx.hits.length : 0);
     });
@@ -126,8 +135,8 @@ describe('the Rime Glaive: the throw, the two legs', () => {
     it(`${r.label}: a foe behind the knight is ${count(r) > 1 ? `hit by the second glaive inside its throw of ${second} L and not past it` : 'not hit'}`, () => {
       const fx = weaponFixture(ID, r.rank, r.form);
       const front = ahead(fx, r, 1 / 4);
-      const back = still(fx, -fx.state.rider.facing * second * (1 / 2), 0);
-      const farBack = still(fx, -fx.state.rider.facing * (second + (reach(r) - second) / 2 + radius), 0);
+      const back = still(fx, ...off(fx, -second * (1 / 2)));
+      const farBack = still(fx, ...off(fx, -(second + (reach(r) - second) / 2 + radius)));
       run(fx, fx.ctx.ticks(cooldown(r)));
       expect(of(fx, front).length).toBe(twice);
       expect(of(fx, back).length).toBe(count(r) > 1 ? twice : 0);

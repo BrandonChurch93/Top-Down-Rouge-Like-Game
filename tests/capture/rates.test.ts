@@ -2,11 +2,20 @@
 // run, played at the three speeds, ends with the same result"; machine check M4): the list read by name,
 // and one hand-made replay of the stub modules played at every rate the plan names.
 // Every expected number is read from the plan, from the data or from the run itself.
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { openRules, pictureRates } from '../../tools/lib/replay-run.mjs';
 import { proveFile, ratesOf } from '../../tools/replay.mjs';
 import { firstRideStart, stubModules } from '../../src/sim/contract/index';
 import type { InputBody, ReplayFile } from '../../src/sim/contract/index';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read files of the tree (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a
+ * test, none on the runner's own limit; the gate's red of Dec 6, 2026, 7:46 PM MT on walk-holds.test.ts,
+ * 10,943 ms in the whole run and 1,540 ms alone).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 type Rules = Awaited<ReturnType<typeof openRules>>;
 let rules: Rules;

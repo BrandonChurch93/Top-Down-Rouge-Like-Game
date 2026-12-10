@@ -127,3 +127,16 @@ sunarcher_mirror_offset_L_at_the_entry	boss-cards/LA4-scorched-wastes.md	sun-mir
 sunarcher_mirror_width_at_the_prop_footprints	BALANCE-feel.md	Two bronze sun-mirrors | <n> ×	setting:sunarcher.mirror_width_L
 sunarcher_mirror_thick_at_the_prop_footprints	BALANCE-feel.md	× <n> each, centres	setting:sunarcher.mirror_thick_L
 sunarcher_mirror_offset_at_the_prop_footprints	BALANCE-feel.md	each, centres <n> either side of arena centre	setting:sunarcher.mirror_offset_L
+flashes_max_per_s	GAME-PLAN-settings.md	avoid ><n> flashes/s over	
+touch_stick_chase_beyond_radii	BALANCE-feel.md	the anchor softly chases the thumb if dragged beyond `<n>x` radius	
+sound_effect_voices_max	SOUND.md	at most <n> effect voices beside the music and one ambience bed	
+sound_same_weapon_voices_max, sound_same_enemy_family_voices_max, sound_same_interface_voices_max	SOUND.md	of the same sound at once, at most <n> for a weapon, <n> for an enemy family, <n> for an interface sound	
+sound_hit_row_voices_max	SOUND.md	at most <n> voices for a hit row	
+sound_attack_once_window_s	SOUND.md	one play for an attack inside <n> s however many bodies it strikes	
+sound_cleared_fade_ms	SOUND.md	a tell sound whose attack is cleared fades out in about <n> ms and is not cut	
+sound_gem_ticks_per_s_max	SOUND.md	the gem tick is held to about <w> a second	
+sound_mount_effects_max	SOUND.md	About <w> mount effects sound at once	
+sound_skipped_fade_ms	SOUND.md	the sounds of the Moments skipped fade out in about <n> ms and are not cut	
+touch_ring_line_pt, touch_ring_line_pct, touch_ring_outer_line_pt, touch_ring_outer_line_pct, touch_ring_inside_pct, touch_ring_diameter_small_pt, touch_ring_diameter_medium_pt, touch_ring_diameter_large_pt	BALANCE-feel.md	A pale cream line <n> pt wide at about <n>% with a dark line <n> pt wide outside it at about <n>%, the inside black at <n>%; diameters <n>, <n> and <n> pt for `small`, `medium` and `large`	
+touch_knob_disc_pct, touch_knob_rim_pt, touch_knob_of_ring_pct, touch_knob_diameter_small_pt, touch_knob_diameter_medium_pt, touch_knob_diameter_large_pt	BALANCE-feel.md	a dark iron disc at about <n>% with a pale cream rim <n> pt wide, <n>% of the ring's diameter (<n>, <n> and <n> pt)	
+flanker_tougher_tier_lead_time_s	ENEMIES-behaviours.md	Tougher tier Light to Medium, lead time <n> s with the same cap	

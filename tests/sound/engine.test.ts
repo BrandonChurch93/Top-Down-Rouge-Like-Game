@@ -195,7 +195,13 @@ describe('a loop that already sounds', () => {
     expect(sources[0]!.loop).toBe(true);
     expect(sources[0]!.started).toBe(1);
     expect(sources[0]!.stopped).toBe(0);
-    expect(sources[0]!.to).toEqual([made[0]!.gains[1]]);
+    // The loop sounds through a volume of its own, which its ramp runs down (tests/sound/ramp.test.ts), into the effects'.
+    const own = made[0]!.gains.at(-1)!;
+    expect(made[0]!.gains.indexOf(own)).toBeGreaterThan(1);
+    expect(sources[0]!.to.length).toBe(1);
+    expect(sources[0]!.to[0]).toBe(own);
+    expect(own.to.length).toBe(1);
+    expect(own.to[0]).toBe(made[0]!.gains[1]);
     expect(sound.sounding(aLoop)).toBe(true);
   });
 
@@ -306,8 +312,25 @@ describe('the sound\'s folder', () => {
   it('reads no file, calls no address and names no window', () => {
     for (const name of files) {
       const text = code(name);
-      for (const word of ['fetch(', 'XMLHttpRequest', 'http://', 'https://', 'new Audio', 'decodeAudioData', 'window.', 'document.', 'elevenlabs', 'ElevenLabs', 'currentTime']) {
+      for (const word of ['fetch(', 'XMLHttpRequest', 'http://', 'https://', 'new Audio', 'decodeAudioData', 'window.', 'document.', 'elevenlabs', 'ElevenLabs']) {
         expect(text.includes(word), `${name}: ${word}`).toBe(false);
+      }
+    }
+  });
+
+  // Until SOUND 36 the word of the audio context's time stood in the list above: the engine read no time at all.
+  // HIS RULING (the lead's mail of Dec 5, 2026, 2:30 PM MT: "A loop ends by a ramp: YES"): a ramp ends at a time,
+  // and the one time the engine may read is the audio context's own (tests/sound/ramp.test.ts).
+  it('reads the audio context\'s own time in one place, the end of a ramp, and no other file of the sound names it', () => {
+    const TIME = 'currentTime';
+    for (const name of files) {
+      const lines = code(name).split('\n').filter((line) => line.includes(TIME));
+      if (name !== 'engine.ts') expect(lines, name).toEqual([]);
+      else {
+        // The face of the context names it; one line reads it.
+        const reads = lines.filter((line) => line.includes(`.${TIME}`));
+        expect(reads.length, lines.join('\n')).toBe(1);
+        expect(lines.length - reads.length, lines.join('\n')).toBe(1);
       }
     }
   });
@@ -317,7 +340,7 @@ describe('the sound\'s folder', () => {
   });
 
   it('counts with nothing of the app or the browser: the count, the signals and the pairing import only the data, the contract and each other', () => {
-    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'triggers.ts', 'ends.ts', 'match.ts', 'loops.ts', 'lines.ts']) {
+    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'elite.ts', 'low.ts', 'triggers.ts', 'ends.ts', 'match.ts', 'loops.ts', 'lines.ts']) {
       const from = [...code(name).matchAll(/from '([^']+)'/g)].map((m) => m[1]!);
       for (const path of from) expect(path.startsWith('./') || path === '../sim/contract/index' || path === '../data/index', `${name}: ${path}`).toBe(true);
     }

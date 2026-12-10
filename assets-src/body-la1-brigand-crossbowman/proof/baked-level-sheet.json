@@ -1,0 +1,263 @@
+{
+ "two": "the pack committed at 94c54840",
+ "baked": "the pack made of the bake, not yet committed",
+ "rows": [
+  {
+   "still": "crossbowman-ipad-s11202-ipad.png",
+   "body": "The Brigand Crossbowman",
+   "window": "the iPad",
+   "level": "LA1.2",
+   "step": 11202,
+   "replaySha256": "16e945721b2ba22be13960adf0a69d7ba1373f2f95181827bda2d795c8c38c74",
+   "pxPerL": 113.85,
+   "zoom": 0.8654861271206964,
+   "sha256": {
+    "two": "3d6dfb1c879dcdbb0fd23013593b5441b840ddda3070717cccc97f35eb939326",
+    "baked": "1d359704b9b642fde4d8e9a260dce2ee376e8d1bf87c457fbb1ca2da07716390"
+   },
+   "whole": {
+    "px": 3145728,
+    "differ": 15015,
+    "mean": 4.3,
+    "most": 46
+   },
+   "regions": 7,
+   "largestRegionL": [
+    0.85,
+    0.71
+   ],
+   "mostOfARegion": [
+    46,
+    45,
+    42,
+    42,
+    41,
+    37,
+    27
+   ],
+   "knightsBox": {
+    "box": [
+     899,
+     659,
+     1149,
+     858
+    ],
+    "px": 49750,
+    "differ": 0,
+    "mean": 0.0,
+    "most": 0
+   },
+   "bodysBox": {
+    "box": [
+     1701,
+     852,
+     1883,
+     1068
+    ],
+    "px": 39312,
+    "differ": 3091,
+    "mean": 3.96,
+    "most": 46
+   }
+  },
+  {
+   "still": "crossbowman-wide-s11241-wide.png",
+   "body": "The Brigand Crossbowman",
+   "window": "the wide window",
+   "level": "LA1.2",
+   "step": 11241,
+   "replaySha256": "4dc0c7604f1db91966ba43e7161fc21725352ada1cb7b1295549ea2aec34c4e0",
+   "pxPerL": 92.32,
+   "zoom": 0.8665681953125,
+   "sha256": {
+    "two": "a42315a04ec8161b7b8c4f0276995db2b908cb563b0192ed20d1f1b00a6168f1",
+    "baked": "4e670e2c3ba7885ce2173978aee5a318122c764fffa7afa0a71c14bed3024d71"
+   },
+   "whole": {
+    "px": 2073600,
+    "differ": 23673,
+    "mean": 4.86,
+    "most": 47
+   },
+   "regions": 12,
+   "largestRegionL": [
+    0.81,
+    1.29
+   ],
+   "mostOfARegion": [
+    47,
+    45,
+    43,
+    41,
+    41,
+    41,
+    39,
+    38,
+    38,
+    36,
+    35,
+    23
+   ],
+   "knightsBox": {
+    "box": [
+     858,
+     445,
+     1062,
+     606
+    ],
+    "px": 32844,
+    "differ": 0,
+    "mean": 0.0,
+    "most": 0
+   },
+   "bodysBox": {
+    "box": [
+     1635,
+     538,
+     1783,
+     713
+    ],
+    "px": 25900,
+    "differ": 2145,
+    "mean": 5.31,
+    "most": 41
+   }
+  },
+  {
+   "still": "herald-ipad-s3795-ipad.png",
+   "body": "The Warhorn Herald",
+   "window": "the iPad",
+   "level": "LA1.4",
+   "step": 3795,
+   "replaySha256": "62b3811c19a1c06d1886b31950496a0efe175d36d7b7f3ed0f6b88561cf5c5fa",
+   "pxPerL": 129.57,
+   "zoom": 0.7604623660091259,
+   "sha256": {
+    "two": "821721d473aefc1275c76b6d2cf7f0847edb7bf3b55bb89f746de060e9d82b43",
+    "baked": "69d890405bafad01fb4d37165c9d75ed0f2b591ec9e5f00dfae2de1f2c0f9240"
+   },
+   "whole": {
+    "px": 3145728,
+    "differ": 19431,
+    "mean": 5.41,
+    "most": 47
+   },
+   "regions": 6,
+   "largestRegionL": [
+    0.68,
+    1.0
+   ],
+   "mostOfARegion": [
+    47,
+    47,
+    46,
+    39,
+    27,
+    6
+   ],
+   "knightsBox": {
+    "box": [
+     881,
+     635,
+     1167,
+     862
+    ],
+    "px": 64922,
+    "differ": 0,
+    "mean": 0.0,
+    "most": 0
+   },
+   "bodysBox": {
+    "box": [
+     1367,
+     1179,
+     1575,
+     1425
+    ],
+    "px": 51168,
+    "differ": 6055,
+    "mean": 5.58,
+    "most": 47
+   }
+  },
+  {
+   "still": "herald-wide-s3975-wide.png",
+   "body": "The Warhorn Herald",
+   "window": "the wide window",
+   "level": "LA1.4",
+   "step": 3975,
+   "replaySha256": "4d36a03f278ce9a433249a311eacf3585e5ef611d11124e18db4df7e830c2151",
+   "pxPerL": 105.02,
+   "zoom": 0.7617684768281171,
+   "sha256": {
+    "two": "84e8e3e75de736983beaa1c3d8b77ba5a43cb0538b8506c474fd5ff260bf6428",
+    "baked": "e7c6e69177a3978aa129d5fb6df915c3a9ce2cd8a2ba8925375d01cffb7058cf"
+   },
+   "whole": {
+    "px": 2073600,
+    "differ": 37916,
+    "mean": 7.33,
+    "most": 229
+   },
+   "regions": 12,
+   "largestRegionL": [
+    1.12,
+    1.24
+   ],
+   "mostOfARegion": [
+    229,
+    53,
+    50,
+    49,
+    49,
+    42,
+    41,
+    41,
+    41,
+    37,
+    35,
+    35
+   ],
+   "knightsBox": {
+    "box": [
+     844,
+     426,
+     1076,
+     609
+    ],
+    "px": 42456,
+    "differ": 0,
+    "mean": 0.0,
+    "most": 0
+   },
+   "bodysBox": {
+    "box": [
+     1043,
+     507,
+     1211,
+     707
+    ],
+    "px": 33600,
+    "differ": 2477,
+    "mean": 44.53,
+    "most": 229
+   }
+  },
+  {
+   "theRegionOfTheMostDifferingPixelsOutsideTheNamedBodysCut": "the wide window, the ride of The Warhorn Herald, step 3975",
+   "box": [
+    1629,
+    854,
+    1797,
+    1054
+   ],
+   "px": 33600,
+   "differ": 7705,
+   "mean": 4.56,
+   "most": 41
+  }
+ ],
+ "sheet": "Dusk Knight - The Brigand Crossbowman and the Warhorn Herald, the dark edge baked into the key beside the two layers, the game's own stills of their levels, iPad and wide window at 100 and 300 percent - 3122x3769.jpg",
+ "bytes": 2882110,
+ "quality": 92
+}

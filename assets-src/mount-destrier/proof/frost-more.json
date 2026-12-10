@@ -1,0 +1,340 @@
+{
+ "ranks": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "differBy": 6,
+ "shots": [
+  {
+   "file": "strip/00120.png",
+   "what": "FACING LEFT at the gallop, step 120 (STATED: by eye).",
+   "cut": [
+    860,
+    454,
+    1010,
+    574
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 117,
+     "pixelsThatDifferFromTheRankUnder": 117,
+     "boxPx": [
+      11,
+      15
+     ],
+     "box": [
+      926,
+      511,
+      937,
+      526
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 231,
+     "pixelsThatDifferFromTheRankUnder": 224,
+     "boxPx": [
+      15,
+      33
+     ],
+     "box": [
+      925,
+      498,
+      940,
+      531
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 275,
+     "pixelsThatDifferFromTheRankUnder": 243,
+     "boxPx": [
+      20,
+      34
+     ],
+     "box": [
+      926,
+      497,
+      946,
+      531
+     ]
+    }
+   }
+  },
+  {
+   "file": "strip/00128.png",
+   "what": "THE GOLD AFTER A RISE on him, step 128, the rise said by the page at step 122 (STATED: by eye).",
+   "cut": [
+    860,
+    451,
+    1010,
+    571
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 103,
+     "pixelsThatDifferFromTheRankUnder": 103,
+     "boxPx": [
+      11,
+      14
+     ],
+     "box": [
+      925,
+      509,
+      936,
+      523
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 224,
+     "pixelsThatDifferFromTheRankUnder": 219,
+     "boxPx": [
+      14,
+      32
+     ],
+     "box": [
+      925,
+      496,
+      939,
+      528
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 256,
+     "pixelsThatDifferFromTheRankUnder": 211,
+     "boxPx": [
+      21,
+      33
+     ],
+     "box": [
+      925,
+      495,
+      946,
+      528
+     ]
+    }
+   }
+  },
+  {
+   "file": "fall/00000.png",
+   "what": "THE FALL BY THE RULES, the tick of the end: all of him whitened.",
+   "cut": [
+    882,
+    445,
+    1032,
+    565
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 36,
+     "pixelsThatDifferFromTheRankUnder": 36,
+     "boxPx": [
+      8,
+      13
+     ],
+     "box": [
+      962,
+      501,
+      970,
+      514
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 152,
+     "pixelsThatDifferFromTheRankUnder": 139,
+     "boxPx": [
+      27,
+      28
+     ],
+     "box": [
+      946,
+      491,
+      973,
+      519
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 182,
+     "pixelsThatDifferFromTheRankUnder": 145,
+     "boxPx": [
+      31,
+      27
+     ],
+     "box": [
+      942,
+      492,
+      973,
+      519
+     ]
+    }
+   }
+  },
+  {
+   "file": "fall/00008.png",
+   "what": "THE FALL, 8 ticks after the end: the first rearing key.",
+   "cut": [
+    882,
+    445,
+    1032,
+    565
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 124,
+     "pixelsThatDifferFromTheRankUnder": 124,
+     "boxPx": [
+      11,
+      14
+     ],
+     "box": [
+      959,
+      500,
+      970,
+      514
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 251,
+     "pixelsThatDifferFromTheRankUnder": 245,
+     "boxPx": [
+      27,
+      28
+     ],
+     "box": [
+      946,
+      491,
+      973,
+      519
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 309,
+     "pixelsThatDifferFromTheRankUnder": 269,
+     "boxPx": [
+      31,
+      27
+     ],
+     "box": [
+      942,
+      492,
+      973,
+      519
+     ]
+    }
+   }
+  },
+  {
+   "file": "fall/00016.png",
+   "what": "THE FALL, 16 ticks after: the second rearing key, the lance falling across the head.",
+   "cut": [
+    872,
+    419,
+    1022,
+    539
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 117,
+     "pixelsThatDifferFromTheRankUnder": 117,
+     "boxPx": [
+      14,
+      12
+     ],
+     "box": [
+      946,
+      474,
+      960,
+      486
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 174,
+     "pixelsThatDifferFromTheRankUnder": 168,
+     "boxPx": [
+      28,
+      17
+     ],
+     "box": [
+      935,
+      471,
+      963,
+      488
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 205,
+     "pixelsThatDifferFromTheRankUnder": 159,
+     "boxPx": [
+      31,
+      17
+     ],
+     "box": [
+      932,
+      471,
+      963,
+      488
+     ]
+    }
+   }
+  },
+  {
+   "file": "fall/00040.png",
+   "what": "THE FALL, 40 ticks after.",
+   "cut": [
+    870,
+    418,
+    1020,
+    538
+   ],
+   "ranks": {
+    "1": {
+     "pixelsThatDiffer": 108,
+     "pixelsThatDifferFromTheRankUnder": 108,
+     "boxPx": [
+      13,
+      11
+     ],
+     "box": [
+      946,
+      474,
+      959,
+      485
+     ]
+    },
+    "2": {
+     "pixelsThatDiffer": 214,
+     "pixelsThatDifferFromTheRankUnder": 213,
+     "boxPx": [
+      31,
+      16
+     ],
+     "box": [
+      932,
+      471,
+      963,
+      487
+     ]
+    },
+    "3": {
+     "pixelsThatDiffer": 275,
+     "pixelsThatDifferFromTheRankUnder": 229,
+     "boxPx": [
+      35,
+      17
+     ],
+     "box": [
+      928,
+      470,
+      963,
+      487
+     ]
+    }
+   }
+  }
+ ],
+ "sheet": {
+  "file": "proof/Dusk Knight - The Destrier, the ranks of the frost facing left, under the gold and through the fall, wide window at 300 percent - 1900x3074.jpg",
+  "bytes": 2362053,
+  "jpegQuality": 92
+ }
+}

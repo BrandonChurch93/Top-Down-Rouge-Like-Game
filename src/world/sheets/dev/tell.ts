@@ -123,7 +123,7 @@ const sheetsTell = {
    * earlier look where it walked whole in the window (`walkTick`): for a body that is one alone. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = '', marginRadii = 6, movingToo: readonly string[] = []): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = '', marginRadii = 6, movingToo: readonly string[] = []): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null; others: number[] } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
     // `marginRadii`: a body is whole in the window this many of its own radii from every side (a large body: fewer)
@@ -188,14 +188,17 @@ const sheetsTell = {
         const was = walkedAt.get(t.id)!;
         why.walker++;
         if (skip > 0) { skip--; last = t.stateSince ?? 0; continue; }
-        return { tick, now: got.now, teller: t, walker: was.seen, tellers: tellers.length, walkers: walkers.length, walkTick: was.tick };
+        return { tick, now: got.now, teller: t, walker: was.seen, tellers: tellers.length, walkers: walkers.length, walkTick: was.tick, others: [] as number[] };
       }
       const far = (w: Seen): number => Math.hypot((w.px ?? 0) - (t.px ?? 0), (w.py ?? 0) - (t.py ?? 0));
-      const w = walkers.filter((b) => far(b) > APART * (t.rPx ?? 0)).sort((a, b) => far(a) - far(b))[0];
+      const ws = walkers.filter((b) => far(b) > APART * (t.rPx ?? 0)).sort((a, b) => far(a) - far(b));
+      const w = ws[0];
       if (!w) continue;
       why.walker++;
       if (skip > 0) { skip--; last = t.stateSince ?? 0; continue; }
-      return { tick, now: got.now, teller: t, walker: w, tellers: tellers.length, walkers: walkers.length, walkTick: null };
+      // `others`: the other walkers far enough from the teller, the nearest first: tell.mjs measures on the still how
+      // much of each is seen and shows the one that shows most of itself (a walker under a crowd shows a third)
+      return { tick, now: got.now, teller: t, walker: w, tellers: tellers.length, walkers: walkers.length, walkTick: null, others: ws.slice(1).map((b) => b.id) };
     }
   },
 };

@@ -1,0 +1,69 @@
+{
+  "sheet": "Dusk Knight - Work In Progress - Land 1 bosses with the knight, the game itself in the wide window, 100 percent and 200 - 1920x2080.jpg",
+  "bytes": 1687666,
+  "sha256": "4dad5137970516f98b400667e9e34c99d85d24ddc73b337dffe8b33c68c9968c",
+  "main": "1fe21cdc332245c9fd7e1812825e96689e230025",
+  "tree": "the tree of f925f7363e70dfd029229ef1112e0104cbc1a214 (this branch with that main merged), no file of it changed",
+  "tool": "src/world/bodies/big/dev/still.mjs --fight 0 --moment rest::0.5 --beside ... --pack kept, then dev/family-sheet.py 960 250 960 500 2",
+  "still": {
+    "file": "out/work/giants/wc/fight0-wide-rules.png",
+    "sha256": "68aafda100e49e0187edf3a20aa4ab4199698d8ed75cfe0a7b362caccc83364c",
+    "window": "wide",
+    "width": 1920,
+    "height": 1080,
+    "step": 13152,
+    "tick": 12972,
+    "phase": "rest",
+    "pxPerL": 64.91815476190476,
+    "painter": "rules"
+  },
+  "ride": {
+    "file": "out/work/giants/fam/la1-8-none-seed-0-wide.json",
+    "sha256": "17b1de6556fb81df3f96fa237404a2930343bdefa640359a650585b5789c92be",
+    "said": "level LA1.8, rider none, seed 0, recorded on this tree by dev/window-moments.mjs and played again equal; 19310 steps"
+  },
+  "pack": {
+    "folder": "out/work/giants/wc/pack",
+    "said": "a private pack under out/, made of assets-src/ on the tree 2b93effa (it holds main 5c6048991dc6201c6fff1fdd63265e876e0c529c), entered whole. A pack made of this tree holds no frame of the Brigand Quarrelmaster (pipeline/art/held.json passes his part by in T47), and the door loads of a pack only the groups a level needs, so the Powder-Badger is not loaded on LA1.8: a still with such a pack showed neither."
+  },
+  "placedByTheRules": [
+    "the knight",
+    "enemy_la1_skull_banner_warchief (the fight of LA1.8, in his rest)",
+    "his standard (the part, by its own painter)",
+    "the two small bodies, the ring, the floor, the props, the top strip"
+  ],
+  "drawnBesideByThePage": [
+    {
+      "look": "enemy_la1_brigand_quarrelmaster",
+      "dxL": 4.7,
+      "dyL": 0,
+      "state": "rest"
+    },
+    {
+      "look": "enemy_la1_powder_badger",
+      "dxL": 7.4,
+      "dyL": 0,
+      "state": "rest"
+    },
+    {
+      "look": "enemy_la1_siege_breaker_ogre",
+      "dxL": 2.2,
+      "dyL": -4.4,
+      "state": "rest"
+    }
+  ],
+  "besideSaid": "each by its own painter through the sink the scene hands the Warchief, at the game size on the game floor; the rules place none of the three there, and they face as he faces",
+  "without": [
+    "the Battlement Gargoyle (no part in assets-src/)",
+    "the Fox of the Plunder Riders (no part in assets-src/ on this tree)"
+  ],
+  "part": {
+    "x": 960,
+    "y": 250,
+    "w": 960,
+    "h": 500,
+    "times": 2,
+    "colours": 127443
+  },
+  "made": "Dec 5, 2026, 11:23 AM MT"
+}

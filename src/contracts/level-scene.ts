@@ -60,6 +60,78 @@ export interface LevelScene {
    */
   setFlashing?(word: string | null): void;
   /**
+   * The word of the player's Damage numbers (game-plan/GAME-PLAN-settings.md l.38, `damage_numbers`: `off`,
+   * `big_hits`, `all`): which hits get a number, from the scene's next `tick()` on; a number in flight stays.
+   * `off` shows no hit's number; `big_hits` shows crits, Smite hits, evolved hits and boss hits only; `all`
+   * shows every hit. Called once before the first picture and again at each change, as `setFlashing` is;
+   * null, or never called, is the setting's start. A word that is none of the three throws. It is the
+   * player's word and stands through `reset()`. Its caller is the screens' app (src/app/), with the stored
+   * setting. Absent on a scene that reads no such word. (The scene's ask of Dec 5, 2026, 3:15 PM MT, in its
+   * words; the lead's yes of 3:13 PM MT.)
+   */
+  setDamageNumbers?(word: string | null): void;
+  /**
+   * The player's Screen shake as the setting writes it (game-plan/GAME-PLAN-settings.md l.35,
+   * `screen_shake_pct`: "Linearly scales camera shake caps in `BALANCE-feel.md`; forced to 0 under Reduce
+   * Motion"), from 0 to the setting's whole (the whole is the setting's start: the data carries no range,
+   * and the reading is the scene's own, marked in its file). Called once before the first picture and again
+   * at each change; null takes it back to the setting's start. It scales the move and the roll of each
+   * picture from the next; under Reduce motion the plan's own share stands whatever is handed. A value under
+   * 0, over the whole or no number throws. It is the player's word and stands through `reset()`. Its caller
+   * is the screens' app (src/app/), with the stored setting. Absent on a scene that reads no such word.
+   * (The scene's ask of Dec 5, 2026, 3:42 PM MT, in its words; the lead's ruling of 3:17 PM MT.)
+   */
+  setScreenShake?(pct: number | null): void;
+  /**
+   * The player's Effect brightness as the setting writes it (game-plan/GAME-PLAN-settings.md l.34,
+   * `vfx_brightness_pct`, in hundredths): the scene hands it to its painters (src/contracts/world.ts,
+   * `PictureSink.brightnessPct`) from its next picture on. Called once before the first picture and again at
+   * each change; null takes it back to the setting's start. A value under 0 throws. It is the
+   * player's word and stands through `reset()`. Its caller is the screens' app (src/app/), with the stored
+   * setting. Absent on a scene that reads no such word. (The scene's ask and the lead's ruling, as above.)
+   */
+  setBrightness?(pct: number | null): void;
+  /**
+   * The player's Blood, on or off (game-plan/GAME-PLAN-settings.md l.33, `blood_effects`): the scene hands it
+   * to its painters (src/contracts/world.ts, `PictureSink.blood`) from its next picture on. Called once
+   * before the first picture and again at each change; null takes it back to the setting's start. It is the
+   * player's word and stands through `reset()`. Its caller is the screens' app (src/app/), with the stored
+   * setting. Absent on a scene that reads no such word. (The scene's ask and the lead's ruling, as above.)
+   */
+  setBlood?(on: boolean | null): void;
+  /**
+   * The player's Health bar under mount, on or off (game-plan/GAME-PLAN-settings.md l.32,
+   * `show_mount_health_bar`: "Shows or hides the thin health bar under the mount during a run"): true, the
+   * scene lists the bar; false, none; from its next picture on. Called once before the first picture and
+   * again at each change; null takes it back to the setting's start. It is the player's word and stands
+   * through `reset()`. Its caller is the screens' app (src/app/), with the stored setting. Absent on a scene
+   * that reads no such word. (The scene's ask of Dec 5, 2026, 4:43 PM MT, in its words; the lead's ruling of
+   * 4:23 PM MT.)
+   */
+  setMountHealthBar?(on: boolean | null): void;
+  /**
+   * The player's Highlight enemy attacks, on or off (game-plan/GAME-PLAN-settings.md l.44,
+   * `highlight_enemy_attacks`): the scene hands it to its painters of the danger marks
+   * (src/contracts/world.ts, `highlightAttacks`) from its next picture on. Called once before the first
+   * picture and again at each change; null takes it back to the setting's start (the scene then says
+   * nothing and a painter reads the setting). It is the player's word and stands through `reset()`. Its
+   * caller is the screens' app (src/app/), with the stored setting. Absent on a scene that reads no such
+   * word. (The lead's ruling of Dec 7, 2026, 12:28 AM MT, on a fault the effects' painter named: the
+   * scene's member had no caller, so the setting moved nothing on the field; the member is the scene's
+   * builder's, in the form the app's builder asked at 12:29 AM MT.)
+   */
+  setHighlightAttacks?(on: boolean | null): void;
+  /**
+   * The word of the player's Danger mark colour (game-plan/GAME-PLAN-settings.md l.43,
+   * `danger_mark_palette`: `default`, `red_green`, `blue_yellow`), the stored choice's own value: the scene
+   * hands it to its painters of the danger marks (src/contracts/world.ts, `markPalette`) from its next
+   * picture on. Called once before the first picture and again at each change; null takes it back to the
+   * setting's start, as above. An empty word throws; whether a word is one of the setting's is its
+   * painter's to say. It is the player's word and stands through `reset()`. Its caller is the screens' app
+   * (src/app/), with the stored setting. Absent on a scene that reads no such word. (The same ruling.)
+   */
+  setMarkPalette?(word: string | null): void;
+  /**
    * The player's Guide arrows, on or off (game-plan/GAME-PLAN-settings.md l.39, `offscreen_arrows`: the edge
    * arrows for off-screen chests and elites; game-plan/GAME-PLAN-exact-rules.md l.236, J30; the manager's
    * BUILD-37, point 3 (f): the scene's own gold cues of an elite going off and coming on are the plan's elite
@@ -82,6 +154,20 @@ export interface LevelScene {
    * as before (the scene's ask, the lead's yes of Dec 4, 2026, 12:30 AM MT).
    */
   cuedBodies?(): readonly number[];
+  /**
+   * Whether the scene still holds a picture of a body of this look and form (the words its item of the kind
+   * `enemy` says: WorldItem.look, WorldItem.form): true while a living body of the last `tick()`'s state wears
+   * them, or while a dead body, a body kept at its own blast, an elite going off, a body leaving through a
+   * gate or a burst of them, or a number over one of them, is not yet spent in the scene's memory, or while
+   * the cross-fade of a cut still shows the picture before it. Said from the scene's memory as of its last `tick()`, not from its last
+   * picture: a body off the view counts. False before a first tick and after a `reset()`. Its reader is the
+   * one who lets a fight's sheets go (the sheets' door's caller): only where this is false for every look of
+   * that fight, and only after the scene's `tick()` and before its `draw()` of that tick, never between a
+   * `draw()` and the render. Absent on a scene that keeps no such memory: the caller then lets nothing go
+   * before the level's end. (The scene's ask of Dec 5, 2026, 2:53 PM MT, in its words, with its number of
+   * 3:08 PM MT: a damage number reads its body's painter at every picture; the lead's yes of 2:55 PM MT.)
+   */
+  held?(look: string, form: string): boolean;
   setDiagnostic(name: SceneDiagnostic): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];

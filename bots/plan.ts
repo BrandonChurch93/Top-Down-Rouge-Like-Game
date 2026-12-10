@@ -238,15 +238,27 @@ function lineOf(text: string, re: RegExp, file: string): { line: number; match: 
   throw new Error(`${file}: no line matches ${re}`);
 }
 
+/** What the model's column of a table says of a level the model prints no cell for. Words of the table, no number. */
+export const NO_CELL = 'no cell of the model for this level';
+
 /** The model's printed output, read for one level. */
 export interface ModelOutput {
-  cells: Record<RiderName, ModelCell>;
+  /**
+   * The model's row of each rider; null where the model prints no cell for the level.
+   * PICK (game-plan/BALANCE.md l.520 to l.522 name the model's cells and give no rule for a level without one; the lead's
+   * order of Dec 9, 2026, 1:51 PM MT asks a table of every level of a land): such a level is ridden and its
+   * table printed with the riders' rows whole, the model's column saying NO_CELL. Before, the reader threw and
+   * the command refused the level. To undo: throw here again where no rider has a row.
+   */
+  cells: Record<RiderName, ModelCell> | null;
+  /** The line of the header of the model's cells table: what a reading of a level with no cell cites. */
+  cellsLine: number;
   /** The dodge shares of the model's first lines, by kind. */
   dodge: Cited<{ contact: number; tell: number; boss: number; lord: number }>;
-  /** Rider level by minute (the median of all runs, an ended run counting as 0), expected rider. */
-  levelByMinute: Cited<number[]>;
-  /** Kills on the HUD at each whole minute from 1:00 (the median of clearing runs), expected rider. */
-  killsByMinute: Cited<number[]>;
+  /** Rider level by minute (the median of all runs, an ended run counting as 0), expected rider. Null where the model prints no cell. */
+  levelByMinute: Cited<number[]> | null;
+  /** Kills on the HUD at each whole minute from 1:00 (the median of clearing runs), expected rider. Null where the model prints no cell. */
+  killsByMinute: Cited<number[]> | null;
   /** The opening minute: the first card, and the bodies alive (least, median, most) at each clock in seconds. Null off land 1 level 1. */
   opening: Cited<{ seeds: number; firstCardS: number; firstCardLoS: number; firstCardHiS: number; alive: { atS: number; least: number; median: number; most: number }[] }> | null;
   /** The first chest of the same runs, in seconds. */
@@ -263,18 +275,25 @@ export function readModelOutput(text: string, level: LevelFacts): ModelOutput {
   const landCol = column(table, file, 'Land');
   const levelCol = column(table, file, 'Level');
   const riderCol = column(table, file, 'Rider');
-  const cells = {} as Record<RiderName, ModelCell>;
-  for (const rider of RIDER_NAMES) {
-    const row = table.rows.find((r) => Number(r.cells[landCol]) === level.land && Number(r.cells[levelCol]) === level.level && r.cells[riderCol] === rider);
-    if (!row) throw new Error(`${file}: the cells table has no row for land ${level.land}, level ${level.level}, rider ${rider}`);
-    cells[rider] = { rider, line: row.line, seeds: Number(seeds[1]), cells: Object.fromEntries(table.header.map((h, i) => [h, row.cells[i] ?? ''])) };
+  // A level the model prints no cell for has no row of any rider (ModelOutput.cells, the PICK there); a level
+  // with a row for one rider and none for another is a broken file and throws as before.
+  const ofLevel = table.rows.filter((r) => Number(r.cells[landCol]) === level.land && Number(r.cells[levelCol]) === level.level);
+  let cells: Record<RiderName, ModelCell> | null = null;
+  if (ofLevel.length > 0) {
+    cells = {} as Record<RiderName, ModelCell>;
+    for (const rider of RIDER_NAMES) {
+      const row = ofLevel.find((r) => r.cells[riderCol] === rider);
+      if (!row) throw new Error(`${file}: the cells table has no row for land ${level.land}, level ${level.level}, rider ${rider}`);
+      cells[rider] = { rider, line: row.line, seeds: Number(seeds[1]), cells: Object.fromEntries(table.header.map((h, i) => [h, row.cells[i] ?? ''])) };
+    }
   }
 
   const d = lineOf(text, /contact (\d+(?:\.\d+)?), tells (\d+(?:\.\d+)?), bosses (\d+(?:\.\d+)?), lords (\d+(?:\.\d+)?)/, file);
   const dodge = { value: { contact: Number(d.match[1]), tell: Number(d.match[2]), boss: Number(d.match[3]), lord: Number(d.match[4]) }, file, line: d.line };
 
   const cellName = `L${level.land} level ${level.level}`;
-  const byMinute = (first: string): Cited<number[]> => {
+  const byMinute = (first: string): Cited<number[]> | null => {
+    if (cells === null) return null;
     const t = tablesOf(text).find((x) => x.header[0] === 'Cell' && x.header[1] === first);
     const row = t?.rows.find((r) => r.cells[0] === cellName);
     if (!t || !row) throw new Error(`${file}: no by-minute table starting at ${first} holds the cell ${cellName}`);
@@ -295,7 +314,7 @@ export function readModelOutput(text: string, level: LevelFacts): ModelOutput {
     const c = /earliest (\d+:\d\d), median (\d+:\d\d), latest (\d+:\d\d)/.exec(chestLine);
     if (c) firstChest = { value: { earliestS: clock(c[1]!), medianS: clock(c[2]!), latestS: clock(c[3]!) }, file, line: o + 2 };
   }
-  return { cells, dodge, levelByMinute: byMinute('0:00'), killsByMinute: byMinute('1:00'), opening, firstChest };
+  return { cells, cellsLine: table.headerLine, dodge, levelByMinute: byMinute('0:00'), killsByMinute: byMinute('1:00'), opening, firstChest };
 }
 
 /** The column of the model's cells table that answers a measure. */
@@ -320,6 +339,7 @@ function cellOf(cell: ModelCell, start: string): string {
 /** The model's reading of a measure for a rider on the level. The opening minute's rows are the no-upgrades rider's and are given for all three. */
 export function modelReading(model: ModelOutput, measure: Measure, rider: RiderName, level: LevelFacts): ModelReading {
   const file = MODEL_OUTPUT_FILE;
+  if (model.cells === null) return { value: null, text: NO_CELL, seeds: null, file, line: model.cellsLine };
   const cell = model.cells[rider];
   if (measure === 'firstCardS') {
     if (!model.opening) return { value: null, text: 'not printed', seeds: null, file, line: cell.line };
@@ -340,7 +360,8 @@ export function modelReading(model: ModelOutput, measure: Measure, rider: RiderN
 }
 
 /** The gold the model prints for a rider on the level: banked on a clear and on a defeat (null where it prints a dash). */
-export function modelGold(model: ModelOutput, rider: RiderName): { clear: number | null; defeat: number | null; line: number; seeds: number } {
+export function modelGold(model: ModelOutput, rider: RiderName): { clear: number | null; defeat: number | null; line: number; seeds: number | null } {
+  if (model.cells === null) return { clear: null, defeat: null, line: model.cellsLine, seeds: null };
   const cell = model.cells[rider];
   return { clear: num(cellOf(cell, 'Gold on clear')), defeat: num(cellOf(cell, 'Gold on defeat')), line: cell.line, seeds: cell.seeds };
 }
@@ -435,6 +456,73 @@ export function readCardScore(modelText: string): Cited<CardScore> {
 export function readModelSeeds(modelText: string): Cited<{ seeds: number; from: number }> {
   const found = lineOf(modelText, /^def cell\(.*\bn=(\d+), seed0=(\d+)/, MODEL_FILE);
   return { value: { seeds: Number(found.match[1]), from: Number(found.match[2]) }, file: MODEL_FILE, line: found.line };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The expected rider's campaign: the order he buys ranks in, and how long a level is ridden again
+
+/**
+ * The order the model's expected rider buys his ranks in (balance_model.py, UPGRADE_BUY_ORDER: one rank of each
+ * kind in turn, `ranks_from_total`), as the data's ids of the kinds (the settings up_<kind>).
+ */
+export function readBuyOrder(modelText: string): Cited<string[]> {
+  const lines = modelText.split('\n');
+  const start = lines.findIndex((l) => /^UPGRADE_BUY_ORDER = \[/.test(l));
+  if (start < 0) throw new Error(`${MODEL_FILE}: no "UPGRADE_BUY_ORDER = ["`);
+  let end = start;
+  while (end < lines.length && !lines[end]!.includes(']')) end++;
+  const kinds = [...lines.slice(start, end + 1).join(' ').matchAll(/"(\w+)"/g)].map((m) => `up_${m[1]}`);
+  if (kinds.length === 0 || new Set(kinds).size !== kinds.length) throw new Error(`${MODEL_FILE} l.${start + 1}: the buy order names no kind, or one twice`);
+  return { value: kinds, file: MODEL_FILE, line: start + 1 };
+}
+
+/** The two bounds of the model's campaign (balance_model.py, `def campaign`). */
+export interface CampaignRule {
+  /** A level is ridden again while more than this share of the riders is still stuck on it. */
+  stuckShare: number;
+  /** And never more often than this. */
+  maxAttempts: number;
+}
+
+/** The bounds of the model's campaign: "while mass > S and k < max_attempts", and the max_attempts of its `def`. */
+export function readCampaignRule(modelText: string): Cited<CampaignRule> {
+  const def = lineOf(modelText, /^def campaign\(.*\bmax_attempts=(\d+)/, MODEL_FILE);
+  const loop = lineOf(modelText, /^\s+while mass > (\d+(?:\.\d+)?) and k < max_attempts:/, MODEL_FILE);
+  return { value: { stuckShare: Number(loop.match[1]), maxAttempts: Number(def.match[1]) }, file: MODEL_FILE, line: loop.line };
+}
+
+/** The model's campaign row of a land (balance_model_output.txt, "Campaign, expected rider"). */
+export interface ModelCampaign {
+  /** The seeds of each attempt of the model's campaign. */
+  seeds: number;
+  ranksOnArrival: number;
+  /** The first-attempt clear rate in %, by the header of its column: L1 and on, and Lord. */
+  firstAttemptPct: Record<string, number>;
+  goldByLandEnd: number;
+}
+
+/** The header of the lord's column in the model's campaign table. */
+export const MODEL_LORD_COLUMN = 'Lord';
+/** The header of a level's column in the model's campaign table: L<level>, and Lord for the lord's level. */
+export const modelLevelColumn = (level: LevelFacts): string => (level.lord ? MODEL_LORD_COLUMN : `L${level.level}`);
+
+/** The model's campaign row of a land, from an output of the model. */
+export function readModelCampaign(text: string, file: string, land: number): Cited<ModelCampaign> {
+  const table = tableWith(text, file, 'Land', 'Ranks on arrival', MODEL_LORD_COLUMN, 'Gold banked by land end');
+  const seeds = /(\d+) seeds per attempt/.exec(text.split('\n')[table.headerLine - 2] ?? '');
+  if (!seeds) throw new Error(`${file} l.${table.headerLine - 1}: the line above the campaign table names no seed count`);
+  const row = table.rows.find((r) => Number(r.cells[column(table, file, 'Land')]) === land);
+  if (!row) throw new Error(`${file} l.${table.headerLine}: the campaign table has no row for land ${land}`);
+  const whole = (name: string): number => {
+    const n = Number((row.cells[column(table, file, name)] ?? '').replace(/,/g, ''));
+    if (!Number.isFinite(n)) throw new Error(`${file} l.${row.line}: the cell "${name}" is no number`);
+    return n;
+  };
+  const firstAttemptPct: Record<string, number> = {};
+  table.header.forEach((h, i) => {
+    if (/^L\d+$/.test(h) || h === MODEL_LORD_COLUMN) firstAttemptPct[h] = Number(row.cells[i]);
+  });
+  return { value: { seeds: Number(seeds[1]), ranksOnArrival: whole('Ranks on arrival'), firstAttemptPct, goldByLandEnd: whole('Gold banked by land end') }, file, line: row.line };
 }
 
 // ---------------------------------------------------------------------------------------------------

@@ -6,18 +6,57 @@
 // Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
-import { ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import { drawnHeightL } from '../scenes/level/bodies';
+import { hudOverGround, setViewBase, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
 import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { layoutPath } from './layouts';
+import { heldLayout, layoutPath, layoutPathsOf, layoutsOf, loadLayoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
-import type { Pin, WindowLayout } from './window-rule';
+import type { Family, Pin, WindowLayout } from './window-rule';
 
-const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true });
+/**
+ * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the
+ * first load, (3): "the layouts of the top bars by family and text size (132 layouts, 1.02 megabytes; one
+ * window needs 11)"; MEASURED by the sheets builder on the built site at 12:44 AM MT: 132 files, 1,024,136 B,
+ * each asked for before the Title).
+ * Under Node (the riders, the capture, the tests: "Pure: no Pixi, no page", above) and on a page of the dev
+ * server (another builder's proof page) every file is here when this module is read, as before: `WHOLE`.
+ * In the built page none is: a file is read where the page holds it (src/ui/layouts.ts `heldLayout`), and the
+ * page holds the bars of its window's family at its Text size before a screen is laid (`holdBars`,
+ * `barsHeld`; src/app/game.ts), and every other before a ride's first step (`holdAllBars`), so that a Text size
+ * or a window changed inside a ride finds its bar as before. The two words of Vite are set when the page is
+ * built, and the lines of the files leave the built page with them.
+ */
+const WHOLE: boolean = import.meta.env.SSR || import.meta.env.DEV;
+const files: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true }) : {};
 const SCREEN = 'boss_bar';
+/** What the name of every moment of the boss's bar's screen that is a bar begins with (the pattern above). */
+const BAR_HEAD = 'bar_';
 /** The HUD's own composed layout of a live field, by family and Text size: where the slots stand through a whole run. */
-const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+const hudFiles: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true }) : {};
 const HUD: readonly [string, string] = ['hud', 'hud_wave'];
+/** A file of the top bars by its path: here from the first (`WHOLE`), or held by the page. */
+const barAt = (path: string): LayoutFile | undefined => files[path] ?? hudFiles[path] ?? heldLayout(path) ?? undefined;
+/** The paths of a window's own: every bar of the boss's bar's screen and the HUD's own layout, of the family at the Text size. */
+function barPaths(family: Family, textPct: number): string[] {
+  return layoutsOf([SCREEN, HUD[0]], family, textPct).filter(([id, moment]) => (id === SCREEN ? moment.startsWith(BAR_HEAD) : moment === HUD[1])).map(([id, moment]) => layoutPath(id, moment, family, textPct));
+}
+/** The paths of every family's at every Text size. */
+const everyBarPath = (): string[] => [...layoutPathsOf(SCREEN, BAR_HEAD), ...layoutPathsOf(HUD[0], `${HUD[1]}_`)];
+/** True where the top bars of a family at a Text size can be read: always under Node; in the built page when the page holds them. */
+export const barsHeld = (family: Family, textPct: number): boolean => WHOLE || barPaths(family, textPct).every((path) => heldLayout(path) !== null);
+/** The same of every family at every Text size. */
+export const allBarsHeld = (): boolean => WHOLE || everyBarPath().every((path) => heldLayout(path) !== null);
+/** The top bars of a family at a Text size are asked of the site and held; it fails where one did not come (asked again by the caller). */
+export function holdBars(family: Family, textPct: number): Promise<void> {
+  return WHOLE ? Promise.resolve() : Promise.all(barPaths(family, textPct).map((path) => loadLayoutPath(path))).then(() => undefined);
+}
+/** The same of every family at every Text size. */
+export function holdAllBars(): Promise<void> {
+  return WHOLE ? Promise.resolve() : Promise.all(everyBarPath().map((path) => loadLayoutPath(path))).then(() => undefined);
+}
+/** The HUD's own composed files of a live field that can be read: of every family and Text size under Node, those the page holds in the built page. */
+export const hudWaveFiles = (): LayoutFile[] => (WHOLE ? Object.values(hudFiles) : layoutPathsOf(HUD[0], `${HUD[1]}_`).flatMap((path) => heldLayout(path) ?? []));
 /**
  * The kinds of the boss's bar, by what the fight shows while its boss lives (the lead's ruling C of Dec 3,
  * 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows (the
@@ -62,7 +101,7 @@ const partOf = (el: LayoutElement): StripPart => (SLOT.test(el.name) ? 'slots' :
 
 /** A carried layout of the boss's bar: a moment for a family at a text size. */
 export function barMomentFile(lay: WindowLayout, textPct: number, moment: string): LayoutFile {
-  const file = files[layoutPath(SCREEN, moment, lay.family, textPct)];
+  const file = barAt(layoutPath(SCREEN, moment, lay.family, textPct));
   if (!file) throw new Error(`There is no layout "${SCREEN}/${moment}" for ${lay.family} at text size ${textPct}%.`);
   return file;
 }
@@ -87,6 +126,8 @@ export interface BarFight { card?: string; row: { lord?: boolean; strongerForm?:
 
 /** The piece of the Twins' composed bar that holds the boss's name, and the name it is drawn with. */
 const TWIN_NAME = 'boss name';
+/** The Twins' card once it was read (`twinCard`): the word is the same in every file of the moment, so it is read once. */
+let twin: string | undefined;
 /**
  * The card of the bosses that share one bar with the line `One health for both` (game-plan/SCREENS-run.md
  * l.976, game-plan/ENEMIES-bosses.md l.98: "Twin bosses (the Twin Forge-Wardens) share one bar").
@@ -97,10 +138,12 @@ const TWIN_NAME = 'boss name';
  * data when a card or a row says it.
  */
 export function twinCard(): string {
+  if (twin !== undefined) return twin;
   // Any file of the moment: every family and Text size is drawn for the same boss (tests/ui/bar-kinds.test.ts).
-  const path = Object.keys(files).find((p) => p.includes(`/${MOMENTS_OF.twin[0]}_`));
-  const name = (path === undefined ? undefined : files[path])?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
+  const path = layoutPathsOf(SCREEN, `${MOMENTS_OF.twin[0]}_`).find((p) => barAt(p) !== undefined);
+  const name = (path === undefined ? undefined : barAt(path))?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
   if (typeof name !== 'string' || name === '') throw new Error(`The layout "${SCREEN}/${MOMENTS_OF.twin[0]}" names no boss in its piece "${TWIN_NAME}".`);
+  twin = name;
   return name;
 }
 
@@ -180,13 +223,32 @@ export function barOwedNow(memo: BarMemo, state: State, data: SimData): BarKind 
 /**
  * The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. The HUD's parts
  * over the field go with it every time (R82: "the window is told whole: an input `view` without hudOver takes
- * the list away"); a view with none carries no such key.
+ * the list away"); a view with none carries no such key. The tray's foot likewise (R96: "an input without it
+ * takes the tray away").
  */
 export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
   const units = (n: number): number => Math.round(n * VIEW_UNITS_PER_L);
   const body: InputBody & { type: 'view' } = { type: 'view', w: units(view.w), h: units(view.h), hudTop: units(view.hudTop ?? 0) };
   if (view.hudOver !== undefined && view.hudOver.length > 0) body.hudOver = view.hudOver.map((r) => ({ part: r.part, x: units(r.x), y: units(r.y), w: units(r.w), h: units(r.h) }));
+  // R96: the tray's foot in the same unit, only where it still hangs lower than the strip's foot as sent.
+  if (view.hudTray !== undefined && units(view.hudTray) > body.hudTop!) body.hudTray = units(view.hudTray);
   return body;
+}
+
+/**
+ * A view's input laid on a state as the rules lay it at a step (src/sim/loop/sim.ts, the input `view`: the
+ * contract's own `setViewBase` from the input's whole thousandths of L). For the copy of a halted ride the page
+ * draws once under the Ride stopped plate (O2202; src/app/core.ts `stilled`): the state handed in is changed, so
+ * the caller hands a copy. The input's unit is named in this file alone (tests/ui/bar-view.test.ts).
+ */
+export function layView(state: State, body: InputBody & { type: 'view' }): void {
+  const inL = (n: number): number => n / VIEW_UNITS_PER_L;
+  setViewBase(
+    state, inL(body.w), inL(body.h), inL(body.hudTop ?? 0),
+    body.hudOver?.map((p) => ({ part: p.part, x: inL(p.x), y: inL(p.y), w: inL(p.w), h: inL(p.h) })),
+    body.hudTray === undefined ? undefined : inL(body.hudTray),
+    body.hudRow === undefined ? undefined : inL(body.hudRow),
+  );
 }
 
 /**
@@ -208,7 +270,7 @@ export type HudOverPart = keyof typeof HUD_OVER_PARTS;
  * undo: end the word of `weapons` at the slot's number.
  */
 export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
-  const file = hudFiles[layoutPath(HUD[0], HUD[1], lay.family, textPct)];
+  const file = barAt(layoutPath(HUD[0], HUD[1], lay.family, textPct));
   if (!file) throw new Error(`There is no layout "${HUD[0]}/${HUD[1]}" for ${lay.family} at text size ${textPct}%.`);
   const out: HudRect[] = [];
   for (const [part, word] of Object.entries(HUD_OVER_PARTS)) {
@@ -227,6 +289,43 @@ export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
   return out;
 }
 
+/**
+ * THE SLOTS OVER A BIG BODY (a fault of a ride, the lead's mail of Dec 5, 2026, 12:27 PM MT: "the boss is
+ * wholly hidden behind the weapon slots through the tell, strike and recovery of Knife Flick"; his ruling of
+ * 12:51 PM MT, a working pick that goes to Brandon, and of 3:01 PM MT, the share): a row of slots whose
+ * rectangle a big body's box meets is drawn at this share of its own strength, so that the body reads through
+ * it. The ONE number of the rule, and the one place to change it.
+ */
+export const UNDER_BODY_SHARE = 0.4;
+/**
+ * The steps of the page over which a row goes down to the share and comes back up.
+ * PICK (the ruling says "eased over a few steps of the page" and no count; no plan file names one): a tenth
+ * of a second of the rules' sixty steps, short enough that the body is never hidden for a beat and long
+ * enough that the row does not blink. Under Reduce motion there is no ease (the ruling). To undo: this number.
+ */
+export const UNDER_BODY_EASE_STEPS = 6;
+const HALF_OF = 2; // a box as wide as high about its middle: half its side
+
+/**
+ * The parts of the HUD over the field (hudOverGround) that a big body stands under now, in the order of their
+ * names. The bodies are the ruling's: a body of the form `boss` or `giant`, one of the class Lord, and the body
+ * the fight on hand names (a Runner's own), none that is gone. The body's box is the scene's own
+ * (src/scenes/level/model.ts `bodyBox`): as high as its class is drawn, as wide as high, its feet at its place.
+ */
+export function partsUnderBody(state: State): string[] {
+  const rows = hudOverGround(state);
+  if (rows.length === 0) return [];
+  const named = state.boss?.enemyId;
+  const met = new Set<string>();
+  for (const e of state.enemies) {
+    if (e.gone || !(e.form === 'boss' || e.form === 'giant' || e.hpClass === 'Lord' || e.id === named)) continue;
+    const high = drawnHeightL(e.radius);
+    const left = e.pos.x - high / HALF_OF, right = e.pos.x + high / HALF_OF, up = e.pos.y - high, down = e.pos.y;
+    for (const r of rows) if (left < r.x + r.w && right > r.x && up < r.y + r.h && down > r.y) met.add(r.part);
+  }
+  return [...met].sort();
+}
+
 /** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */
 export function hudOverOf(view: { w: number; h: number }, lay: WindowLayout, textPct: number): HudRect[] {
   const across = (px: number): number => (px / lay.widthPx) * view.w;
@@ -236,14 +335,18 @@ export function hudOverOf(view: { w: number; h: number }, lay: WindowLayout, tex
 
 /**
  * The whole view of a window at 1.00x as the rules are handed it, at a run's start and by every input `view`
- * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare) and the HUD's parts over
- * the field. One function for the app and for a ride under Node. A window with no such part has no key for
- * them (the start is hashed as it is handed).
+ * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare), the HUD's parts over
+ * the field and (R96) the foot of the tray they make. One function for the app and for a ride under Node. A
+ * window with no such part has no key for them (the start is hashed as it is handed).
  */
 export function windowView(win: WindowSpec, lay: WindowLayout, data: SimData, textPct: number, kind: BarKind = 'bar'): ViewSize {
   const view = viewOf(win.width / win.height, data, hudTopShare(lay, textPct, kind));
   const over = hudOverOf(view, lay, textPct);
   if (over.length > 0) view.hudOver = over;
+  // R96 (ViewSize.hudTray): the foot of the tray, the lowest foot of those parts, said only where it hangs
+  // lower than the strip's foot (the contract: absent is the one way to say none, never 0).
+  const tray = over.reduce((foot, r) => Math.max(foot, r.y + r.h), 0);
+  if (tray > (view.hudTop ?? 0)) view.hudTray = tray;
   return view;
 }
 

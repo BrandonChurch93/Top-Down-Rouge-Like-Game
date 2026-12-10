@@ -8,11 +8,12 @@
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addRot, aimable, animScale, beat, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
-  rowHas, send, show, stepped,
+  addRot, aimable, animScale, beat, bossSteps, cycle, flash, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
+  rowHas, send, stepped,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
+import { THREAD } from './shape_hits';
 
 /** One curse: a cast and its jumps, or a Pestilence burst and its jumps; one strike of LR78 with its own list. */
 interface Thread extends JsonObject {
@@ -52,7 +53,7 @@ const NO_WIDTH = 0;
  * data in `r`.
  */
 function thread(f: Fire, n: number, from: Vec, to: Vec): void {
-  show(f, `thread${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH }, { from: f.now, until: f.now });
+  flash(f, `${THREAD}${n}@${f.now}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
 }
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
@@ -140,7 +141,7 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
       // Its Rot time ran out before it died: cursed no more.
     } else if (e === undefined) {
       // It left the list with no record of the tick before: nothing to burst from.
-    } else if (stepped(e) && !e.gone) {
+    } else if (stepped(e, f.state) && !e.gone) {
       // A cursed boss bursts once for each whole boss_kill_proc_every_share of its full health it has lost
       // since the last look (the one count of frame.ts, bossSteps).
       const steps = bossSteps(e);
@@ -195,4 +196,7 @@ function tick(f: Fire): void {
   f.own['marks'] = marks as Json;
 }
 
-export const blightCurse: WeaponDef = { id: 'blight_curse', key: 'curse', prefix: 'w', tick };
+export const blightCurse: WeaponDef = {
+  id: 'blight_curse', key: 'curse', prefix: 'w', tick,
+  reads: ['damageMult', 'attackRateMult', 'critChancePct'],
+};

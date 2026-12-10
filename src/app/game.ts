@@ -2,55 +2,92 @@
 // screens, and the three devices. `clock`: the page's own loop steps the rules by the accumulator and draws.
 // `driven`: nothing moves and nothing is drawn until the caller asks.
 import config from 'virtual:showcase-config';
-import { Container } from 'pixi.js';
+import { Container, Graphics, RenderTexture, Sprite } from 'pixi.js';
 import type { ControlBox, CreateGame, Game, GameWindowAsk } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
+import { createWayBack } from './way-back';
+import type { WayBackDeed } from './way-back';
 import { noInsets } from '../core/window';
-import { levelId, optionOn } from '../sim/contract/index';
+import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
-import { LIVE_SCREENS } from '../ui/flow';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, barDrag, barTo, compose, onBar, takesPress } from '../ui/compose';
+import { KEY_CAPS } from '../ui/cap-lines';
+import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
-import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
+import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
+import { thinUnder } from '../ui/slots-thin';
 import type { BarKind } from '../ui/hud-top';
-import type { Composed, Scroll } from '../ui/compose';
-import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
+import type { Composed, Depth, Scroll } from '../ui/compose';
+import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { faultView } from '../ui/fault-plate';
+import { PLATE_FORM, plateView } from '../ui/land-refused';
+import { layoutWindow } from '../ui/window-rule';
+import { ringAt } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
-import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import type { Handed } from '../ui/paint';
+import { comingPictures } from '../ui/coming-pictures';
 import { iconWidth } from '../ui/beside';
-import { wellOf } from '../ui/kit-register';
+import { kinOf, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
-import type { Rect } from '../ui/window-rule';
+import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { createCore, SETTINGS } from './core';
+import { BACK, createCore, SETTINGS } from './core';
+import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PadReader } from './inputs/gamepad';
+import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { LiftChoice } from './lift-choice';
 import { frameClock, onePicture } from './frame-clock';
+import { aheadFile, createHandAhead } from './hand-ahead';
+import { restNow } from './rest-word';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
+import { underCatch } from './ride-fault';
+import type { ReviewDoor } from './review-door';
+import { withPaintings } from './title-art';
+import { DisplayDoors, valuesOf } from './display-doors';
+import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
+import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
+import type { Side } from './inputs/face';
+import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { TouchStick, stickZoneTop } from './inputs/touch';
-import { touchStickRadiusPt } from './open';
+import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
+import { stickDrawn, stickRest } from './stick-look';
+import { handShowFrame } from './hand-show';
+import { levelUpShow, levelUpShown } from './level-up-show';
+import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
+import { crossFade } from '../ui/cross-fade';
+import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
+import type { ChestShowLayers } from './chest-show-paint';
+import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
+import type { RunUiFacts } from '../ui/run-moments';
+import type { StickCircle } from './stick-look';
+import { TapWatch } from './inputs/tap';
 import { createLevelScene } from './scene';
 import { watchPageHidden } from './save/index';
 import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
-import { cuedOf, failedPacks, WorldBoot } from './world';
-import type { NamesCued, TakesFlashing, TakesGuideArrows, TakesQuality, WorldReport } from './world';
+import { ridePictures, startPictures } from './ride-list';
+import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
+import type { PressTaken, Tally } from '../ui/press-taken';
+import { cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import type { NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -64,11 +101,46 @@ export interface AppGame extends Game {
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
   /**
+   * The single pictures a screen asked for inside a ride that the kit neither held nor had on its way
+   * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
+   */
+  lateAsks(): string[];
+  /** What the kit did of the item pictures at the hands (src/ui/paint.ts `Kit.handed`): null where the kit tells none. For the page's measure. */
+  handed(): Handed | null;
+  /**
+   * THE KIT IN TWO PARTS, for the page check: whether the page's kit is made in two parts, whether it is whole,
+   * the pictures of the window's family and how many have come or failed, whether the first screen has stood, and
+   * whether the face of the words has come or failed.
+   */
+  kitParts(): { twoParts: boolean; whole: boolean; asked: number; come: number; first: boolean; faced: boolean };
+  /**
    * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
    * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
    * pictures (`world().holding`).
    */
   laid(): string | null;
+  /**
+   * The pieces of one part of the kit as they stand composed now, each with its place down the canvas and its
+   * strength (the panel's own frame of a results screen that rises: kit/addenda/043). A door for the checks
+   * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
+   */
+  drawn(part: string): { y: number; alpha: number }[];
+  /**
+   * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
+   * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
+   */
+  aheadLaid(): { step: number; clocked: boolean; hand: boolean }[];
+  /**
+   * The words of the screen as it stands composed now, text by text (those that are drawn at all). A door for the
+   * checks (tests/app/hand-worst-check.mjs: the tag a card shows): it reads what is laid and changes nothing.
+   */
+  shownTexts(): string[];
+  /**
+   * The key caps drawn on the controls of the screen laid, each by its control's id and the cap's part of the
+   * kit (src/ui/tail-plates.json `caps`: a key of the keyboard, a button of the controller). A door for the
+   * checks (tests/app/banish-panel-check.mjs): it changes nothing.
+   */
+  capsShown(): { on: string; part: string }[];
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
@@ -79,23 +151,78 @@ export interface AppGame extends Game {
   /** The setting Guide arrows, read and set (the scene is told at the next drawing). */
   guideArrows(): boolean;
   setGuideArrows(on: boolean): void;
+  /**
+   * The five display doors and the two of the danger marks (src/app/display-doors.ts), for a check on the built page: each setting with the
+   * member of the scene that takes it, what the scene took last (null where it has no such part), what the
+   * Settings hold now, and the values its row can take. A setting is set through `core.store.setSetting`; the
+   * scene is told at the next drawing.
+   */
+  displayDoors(): (DoorTold & { values: (string | number)[] })[];
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
+  /**
+   * THE LEVEL UP MOMENT'S PAINT AS IT STANDS, for a check on the built page: which of its five parts hold a
+   * light on this picture, where each of its four Containers is seated among what the screen's painter laid
+   * (its place on the painter's root, its holder's where it is cut to the words' letters, -1 where it is in no
+   * picture; `laid` is how many stand there), whether it lies straight on that root, under no mask, and the
+   * depths the composed screen names.
+   */
+  handShow(): { lights: Record<LevelUpPart, boolean>; seats: Record<keyof LevelUpShowLayers, number>; straight: Record<keyof LevelUpShowLayers, boolean>; laid: number; depths: Depth[] };
+  /**
+   * THE CHEST'S SHOW AS IT STANDS, for a check on the built page: whether a look is drawn on this picture, how
+   * many triangles each of its three lights holds and how many coins fly, how many of the painter's depths it
+   * moves, where each of its three Containers is seated on the painter's root (-1: in no picture), and the
+   * share of its own light the three are drawn at.
+   */
+  chestShow(): { shown: boolean; lights: { back: number; front: number; top: number }; coins: number; moves: number; seats: Record<keyof ChestShowLayers, number>; light: number };
+  /**
+   * THE ONE PICTURE OF THE FIELD ON THE WAY BACK FROM A RUN, for a check on the built page (src/app/way-back.ts):
+   * whether it is held on this picture, how many were taken and let go since the page began, and the bytes of
+   * the one held (its dots, four bytes a dot; 0 with none).
+   */
+  wayBack(): { held: boolean; taken: number; dropped: number; bytes: number };
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
   handLimitSteps(): number;
+  /**
+   * The touch stick as it stands, for a check on the built page: its radius in the canvas's px (the player's
+   * size of it), its middle (null with no finger on it) and the steer it reads.
+   */
+  stick(): { reachPx: number; middle: { x: number; y: number } | null; steer: { x: number; y: number }; drawn: StickCircle[] };
+  /**
+   * The mark of a press that waits for its land (src/ui/press-taken.ts), for a check on the built page: the
+   * control held down, the share its bar shows, the bar's track in the canvas's px and how wide its fill is
+   * drawn, and whether a piece stands in the kit's pressed state. Null where no marked press waits.
+   */
+  taken(): { control: string; share: number; bar: { x: number; y: number; width: number; height: number } | null; fill: number; pressed: boolean } | null;
+  /**
+   * The picture as it stands NOW, waiting for nothing (`draw` waits for every file on its way, so it cannot show
+   * a screen that stands only while files come): for a still of the mark on a driven page.
+   */
+  drawNow(): void;
   /**
    * For a check that rides a fight of each kind of the boss's bar (src/ui/hud-top.ts, `BarKind`): the first fight
    * of the plan's levels that shows the kind, in the data's order, as the level's id, the fight's place in the
    * level's list and the carried moments of the kind. A kind no level holds is absent.
    */
   barKindFights(): Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>>;
+  /**
+   * For a check that rides to a land's rule (src/ui/binders/land_rules.ts): each land that has a rule to tell,
+   * with its first level, the notice's moment, the key it is kept by once shown out, and the ticks of its stay.
+   */
+  ruleLands(): { land: number; level: string; moment: string; key: string; stay: number }[];
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
 
 const S_PER_MIN = 60;
+/** The bytes of a dot of a picture held by the card: red, green, blue and its light (the door `wayBack`). */
+const BYTES_A_DOT = 4;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
+/** The control of a card of the hand, by its place: the id a number key sends (src/app/inputs/intents.ts, `quick`). */
+const cardOf = (position: number): string => `card:${position}`;
+/** The controller's Confirm button among the presses that wait for their lift (`lifts`): no key's code is this word. */
+const PAD_CONFIRM = 'pad.confirm';
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -131,8 +258,12 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * The game with the save of the page behind it, where one is given: opened by the caller before this call
  * (src/app/main.ts; game-plan/GAME-PLAN-exact-rules.md l.141, I1). Without one the account and the settings
  * are held in memory, as `createGame` makes it for the capture's page and the tests.
+ * `dev.standIns`: the page rides on stand-ins on purpose (src/app/mode.ts `GameAsk.standIns`, R119 (d)); a
+ * press that starts a level then waits for no land.
+ * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
+ * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -141,13 +272,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
   const doors = createDoorways();
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
+  // The door to the layouts (src/app/forms.ts, O1392): what is asked for is waited for where a drawing waits (`pending`).
+  const forms = formsOf({ asked: (coming) => { pending.add(coming); void coming.finally(() => pending.delete(coming)); } });
+  const core = createCore({
+    window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
+    // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
+    forms: (family, textPct, now) => { if (now) void forms.hold(family, textPct, true); return forms.state(family, textPct); },
+    // THE LEVEL UP MOMENT (kit/addenda/037, rule 9: "The app counts the moment in the steps of the page's loop"):
+    // the page that runs by its own loop counts it. PICK (rule 9: "In capture mode a still is taken at a
+    // moment's end, so no stored still depends on a time"; no line names the driven page): a driven page (a
+    // still's, a film's) counts none, so a step its caller asks is a step of the rules and a hand stands at rest.
+    handMoment: !driven,
+    // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
+    // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
+    resultsRise: !driven,
+    ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
+  });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
   // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
   core.onExport = (code) => {
     const copy = navigator.clipboard?.writeText(code);
     if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
   };
+  // The one action of the plate of a loop that threw in a ride (O1168; BUILD-55 2 (b): "back to the Title. That
+  // Title is a fresh launch's: nothing of the thrown page's state is carried into it").
+  // PICK (no line names how the page comes to a fresh launch's Title): the page is loaded again, at its own
+  // address. Nothing of this page's memory outlives it; the save was halted at the throw and wrote nothing
+  // after it, and the launch opens it as any launch does. Undone by this one line.
+  core.onRelaunch = () => { window.location.reload(); };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
@@ -159,12 +311,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
   // The player's Guide arrows, for the scene's own gold cues of an elite going off and coming on (settings l.39).
   const tellArrows = (): void => world.guideArrows(scene as TakesGuideArrows, core.store.guideArrows());
+  // The five display doors (src/app/display-doors.ts): Damage numbers, Screen shake, Effect brightness, Blood
+  // and the Health bar under the mount, as the Settings store them; at boot before the first drawing and at
+  // each change, as the three above (the lead's order of Dec 5, 2026, 11:56 PM MT). With them, by the same
+  // teller, the two of the danger marks: the Danger mark palette and Highlight enemy attacks (the lead's row
+  // of Dec 7, 2026, 12:28 AM MT: "you hand the two to the scene as you hand the five").
+  const display = new DisplayDoors();
+  const tellDisplay = (): void => display.tell(scene as TakesDoors, (name) => core.store.setting(name));
   tellQuality();
   tellFlashing();
   tellArrows();
+  tellDisplay();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
-  const kit = committedKit();
+  // The kit hears the family of the page's window at its first use (src/ui/paint.ts `WindowTeller`; R132): it
+  // fetches the one Title painting of that family; `world.holds` tells it again where the family changes.
+  // THE KIT IN TWO PARTS (src/ui/paint.ts `Kit.take`; the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first
+  // load): on a page that goes by the clock the kit asks for nothing when it is made. The screen that stands is
+  // laid when the kit holds every picture a painting of it asks for (`kitHolds`, below), and the rest comes behind
+  // it. PICK (the ruling names the two parts and not which page): a driven page (a still's, a film's) keeps the
+  // kit whole before its `ready`, so "a still taken after it shows the kit as it will stay" holds as before.
+  const twoParts = !driven;
+  // `dev.itemsAtHand` (src/app/mode.ts `GameAsk.itemsAtHand`): the switch of the item pictures; unsaid, paint's own word.
+  const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true) : committedKit(() => core.layout().family, twoParts);
+  /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
+  const early = (): boolean => twoParts && kit.whole?.() === false;
+  // THE SHARED PACK (src/app/world.ts `WorldDoor.common`): a driven page asks for it at boot, as before the word;
+  // a page by the clock when its first screen stands (`kitHolds`).
+  if (driven) world.common();
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
   // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
   const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
@@ -172,27 +346,137 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const iconWide = (piece: Piece, h: number): number => iconWidth(kit.register, piece, h);
   const painter = new ScreenPainter(kit);
   const root = new Container();
-  root.addChild(scene.root, painter.root);
+  // The touch stick's ring and knob, drawn by code (src/app/stick-look.ts): over the field, under every screen.
+  const stickFace = new Graphics();
+  root.addChild(scene.root, stickFace, painter.root);
+  // THE WAY BACK FROM A RUN (src/app/way-back.ts; the lead's ruling of Dec 6, 2026, 5:42 PM MT): the one picture
+  // of the field the screen before stands over while the menu comes, under everything; `tendStill`.
+  const wayBack = createWayBack();
+  let fieldStill: { texture: RenderTexture; sprite: Sprite } | null = null;
+  const stills = { taken: 0, dropped: 0 };
+  // THE LEVEL UP MOMENT'S PAINT (kit/addenda/037, rule 11 and 17; kit/addenda/044, rule 7: the wiring is the
+  // app's): the effects painter's four Containers (src/app/level-up-show.ts), seated in the screen's picture
+  // at the depths the hand's binder names (src/ui/binders/level_up.ts `layPaint`). The one over the words is
+  // drawn on the words' own letters; the others lie straight on the painter's root, under no mask and no
+  // filter (his word of Dec 6, 2026, 1:45 PM MT: the sparks' blend needs the frame under it).
+  const handPaint: LevelUpShowLayers = { ring: new Container(), behindWords: new Container(), behindPip: new Container(), overWords: new Container() };
+  painter.guest(HAND_DEPTHS.ring, handPaint.ring);
+  painter.guest(HAND_DEPTHS.behindWords, handPaint.behindWords);
+  painter.guest(HAND_DEPTHS.behindPip, handPaint.behindPip);
+  painter.guest(HAND_DEPTHS.overWords, handPaint.overWords, HAND_DEPTHS.words);
+  // THE CHEST'S SHOW, DRAWN (kit/addenda/030; the lead's ruling of Dec 6, 2026, 10:49 PM MT: "YES, wire it"; the
+  // seam of src/app/chest-show-paint.ts): the app's three Containers of the look's lights and coins, seated at
+  // the depths the chest's binder names (under the heading and the items; over the items; the coins over the
+  // counter), straight on the painter's root. What moves of the painter's own is told it by `painter.move`.
+  const chestPaint: ChestShowLayers = chestShowLayers();
+  for (const name of Object.keys(chestPaint) as (keyof ChestShowLayers)[]) painter.guest(CHEST_SHOW_SEATS[name], chestPaint[name]);
+  /** The screen of the chest: the one screen the show is drawn on (src/ui/flow.ts). */
+  const CHEST_SCREEN = 'chest';
+  /** The calm frame of the show (src/app/chest-show/index.ts, its moment `calm`), and a light that is whole. */
+  const CALM_PART = 'calm', WHOLE_LIGHT = 1;
+  /** The composing's key of the plate of a loop that threw. */
+  const RIDE_STOPPED_KEY = 'ride stopped';
+  /** The screen of the hand: the one screen the moment's paint is drawn on (src/ui/flow.ts). */
+  const HAND_SCREEN = 'level_up';
   const focus = new Focus();
   const keys = new KeySteer();
   const pad = new PadReader();
-  const stick = new TouchStick(1);
-  const ring = { color: parsePaint(styles.focus_ring.gold)!.color, width: styles.focus_ring.gold_w };
+  // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
+  const stick = playerStick((name) => core.store.setting(name));
+  const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
-  const controlsNow = (): Composed['controls'] => (stale || composed === null ? [] : composed.controls);
+  /**
+   * A RESULTS SCREEN THAT STOOD RISING WHEN THE PAGE BEGAN TO WAIT IS LAID AT REST (O1928, the prober's side
+   * finding: "a press made while Defeat still rises freezes the half-risen panel for the way back"; the lead's
+   * ruling of Dec 6, 2026, 5:42 PM MT: "Defeat stands WHOLE over ONE picture of its field of the size of the
+   * canvas from the press until the menu is laid ... Victory goes the same way"; his order of Dec 8, 2:30 AM MT).
+   * A press is taken from the screen's first picture (kit/addenda/043, rule 7), and while the page waits it
+   * composes no more (`stale`): the shares of the last composing stood. `risen`: the screen composed last is a
+   * results screen whose rise was not whole; it lays the same screen with no rise (the binder's rest, rule 4:
+   * "no fact, the screen at rest"). Called at the first picture on which the page waits, once.
+   * `wholeFor`: the run whose results screen was laid at rest so: laid again (a land that did not load, the
+   * way back from its view), it stands at rest and never goes back ("never back and never past rest", rule 10).
+   * PICK (the ruling names the way back to the menu; the same freeze stands at every wait under a rising
+   * results screen, as while the land of a Retry or a Next is asked for): every wait lays it at rest. To undo:
+   * ask `core.state() === null` where `risen` is called.
+   */
+  /** The run's facts with no rise: the results screen's rest (src/ui/binders/results.ts `resultsRiseOf`: no word, the screen at rest). */
+  const atRest = <T extends object>(facts: T): T => ({ ...facts, resultsRise: null });
+  /** What the key of a results screen laid at rest ends in: the key of no screen's composing. */
+  const AT_REST = ' at rest';
+  let risen: (() => void) | null = null;
+  let wholeFor: unknown = null;
+  /**
+   * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98; kit/addenda/030, rule 10; `Core.fading`): the
+   * calm open-chest frame as it was composed for this window, kept while its fade is drawn. The screen composed
+   * during the fade is the decision it fades into; the picture shown is the two as one (src/ui/cross-fade.ts).
+   */
+  let calmFrame: { key: string; composed: Composed } | null = null;
+  /** The show's depths of the calm frame, kept among its fading items: a guest seated there stays seated. */
+  const CALM_KEEPS = Object.values(CHEST_SHOW_SEATS);
+  // While the frame fades nothing of the decision can be pressed: the rules do not hold it yet (their `reveal`).
+  const controlsNow = (): Composed['controls'] => (stale || composed === null || core.fading() !== null ? [] : composed.controls);
   let composedKey = '';
+  /** What the plate was last painted for (the window, the Text size, the kit's pictures, the device, what is still awaited). */
+  let plateFor = '';
   // The lists that scroll (LEAD-RULINGS.md LR363, LR377): how far each has been moved, in pixels, on the screen
   // that stands; a new screen starts each at its top. The finger or the wheel moves the list under it.
   let scrollAt: Record<string, number> = {};
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
   let scrollOf = '';
+  /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
+  let laidAs = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
+  /**
+   * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
+   * pointer. Null: none is.
+   */
+  let rest: number | null = null;
+  /**
+   * When that finger landed, by the page's clock (the lead's order of Dec 7, 2026, 3:22 AM MT: "the hold is
+   * counted by the clock of the page"), in the milliseconds the browser stamps its events and its pictures
+   * with (`restLanded`).
+   */
+  let restAt = 0;
+  /** The stamp of the newest picture of the loop (`loop`), in the same milliseconds. */
+  let pictureAt = 0;
+  /**
+   * The mouse pressed on a card of the open hand and not yet released (kit/addenda/037-level-up-is-a-moment.md
+   * l.112, rule 10: "A choice needs a press and a release on the same card"): its pointer, the card, the screen
+   * that stood. Null: none is.
+   */
+  let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
+  // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
+  // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
+  // focus at its press; a repeat chooses nothing; a key already down when the gate opens is no press until it
+  // has lifted and is pressed anew ... The same for a controller button"). The presses that wait: `liftCard`,
+  // `liftOf`, under.
+  const lifts = new LiftChoice();
+  /**
+   * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
+   * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
+   */
+  let answer: number | null = null;
+  /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
+  let fingerLast = false;
+  /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
+  const taps = new TapWatch();
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
+  /**
+   * The mouse, as last heard of on this page: where its pointer is (the canvas's own pixels; null until a mouse
+   * has moved or pressed here) and whether its left button is held on the field (pressed on no control and no
+   * list of the interface: such a press never steers, the lead's ruling of Dec 4, 2026, 9:56 AM MT, A 2).
+   */
+  const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
+  /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
+  let padAim: { x: number; y: number } | null = null;
+  let faceWas: Side | undefined;
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
@@ -203,6 +487,117 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
+  /**
+   * THE LAYOUTS OF THE TOP BARS BY FAMILY AND TEXT SIZE (src/ui/hud-top.ts `WHOLE`; the lead's ruling of Dec 6,
+   * 2026, 12:48 AM MT, (3)). The rules are told the window's view by a call that does not wait (src/app/core.ts
+   * `viewNow`: at the press that begins a ride, at a Text size or a window changed inside one), and the view is
+   * measured on the bars' layouts. So on a page by the clock:
+   * - no screen is laid, and so nothing pressed, until the bars of the window's family at the page's Text size
+   *   are held (`barsStand`, in `refresh`): they are the first part's, 11 files where all 132 were;
+   * - every other is asked for when the first screen stands, behind it with the rest of the kit (`kitHolds`),
+   *   and a ride's first step waits for them (`asksLand`), so inside a ride every bar is held, as before.
+   * A file that did not come is asked again on the forms' slowing clock (src/app/forms.ts `waitAfter`, PICK 1).
+   * A driven page holds every one before its `ready`, as it holds the kit whole.
+   * PICK (the ruling: "by family and text size"; it names no time for the others): the others come behind and
+   * are not left out, since the core tells the view of a Text size changed inside a ride at the change itself.
+   * To hold the window's own alone, that telling must wait for its layouts: a change of the core, a row of its own.
+   */
+  let barsComing = false;
+  let barsTries = 0;
+  let barsLeft = 0;
+  function barsStand(): boolean {
+    const family = core.layout().family;
+    const pct = core.store.textSizePct();
+    if (barsHeld(family, pct)) return true;
+    if (barsComing || barsLeft > 0) return false;
+    barsComing = true;
+    const coming = holdBars(family, pct).then(() => { barsTries = 0; }, () => { barsTries += 1; barsLeft = waitAfter(barsTries); }).then(() => { barsComing = false; });
+    pending.add(coming);
+    void coming.finally(() => pending.delete(coming));
+    return false;
+  }
+  /** Every bar of every family and Text size, asked for; true when they are held, false where one did not come (asked again at the next asking). */
+  const everyBar = (): Promise<boolean> => holdAllBars().then(() => true, () => false);
+  /**
+   * EVERY OTHER BAR IS ASKED FOR A PICTURE AFTER THE FIRST SCREEN (the lead's order of Dec 8, 2026, 3:31 AM MT:
+   * "of the layouts of the top bars 24 were asked for before the Title stood ... A player pays it before the
+   * Title"; his ruling of Dec 6, 2026, 12:48 AM MT, (3): one window needs its own). They were asked for in the
+   * task that laid the first screen, before that screen's picture was painted, beside the kit's rest. Now the
+   * first screen's laying owes them and the next picture the page paints asks: the Title is on the glass first.
+   * A ride's press asks for them itself and waits (`asksLand`), as before.
+   * PICK (the ruling says they come behind the first screen and names no moment): the picture after the one
+   * that laid it. To undo: ask in `kitHolds` again, where `barsOwed` is set.
+   */
+  let barsOwed = false;
+  if (driven) { const bars = everyBar(); pending.add(bars); void bars.finally(() => pending.delete(bars)); }
+  if (driven) Object.defineProperty(globalThis, '__composed', { configurable: true, get: () => composed }); // A door of the driven page alone (a still's, a check's): what is laid, read by tests/ui/words-middle-page-check.mjs.
+  /** The single pictures of the ride on hand (src/app/ride-list.ts), made where it begins: the pool is fixed at Ride. */
+  let rideList: string[] | null = null;
+  /**
+   * THE PRESS WAS TAKEN (src/ui/press-taken.ts; the lead's rulings of Dec 5, 2026, 8:37 and 8:39 PM MT: "a mark
+   * that the press was taken, in the kits language, from the first frame after the press until the field
+   * stands [...] no new screen"). `laidNow`: the screen as it was last laid, with the family it was laid for.
+   * `taken`: the press that is marked while its land is asked for: the screen it was pressed on, the level, the
+   * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
+   */
+  let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
+  const TAKEN_KEY = 'the press taken';
+
+  /**
+   * THE KIT IN TWO PARTS, the page's half. While the rest of the kit comes (`early`) a screen composed is laid
+   * only when the kit holds every picture a painting of it asks for (src/ui/paint.ts `asksOf`, `Kit.lacks`): no
+   * frame shows a stand-in of the kit (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732). What it lacks is
+   * taken ahead of the rest, with its kin (src/ui/kit-register.ts `kinOf`: a control's other states), and until
+   * it has come the picture before stays and nothing of it can be pressed, the look this page has for a screen
+   * that has not come. The first screen that stands so (the Title) begins the rest, tells the door of the
+   * shared pack, and is the page's `ready`.
+   * `lackingKey`: the composing whose pictures are on their way. `markStands`, `markOwed`: the same for the
+   * mark of a press taken (`layTaken`), by the mark's shape without its share.
+   * PICK (the ruling names the Title): every menu is laid so while the rest comes, not the Title alone: a
+   * player who opens Settings in the first seconds waits for the Settings' own pictures, not for the whole
+   * kit. Undone by asking `core.screen().id` here.
+   */
+  let lackingKey: string | null = null;
+  /**
+   * The screen moment held back until the widths' table has come, because its BINDER asked for the table while
+   * composing it (src/ui/own-words.ts `widthsOwed`): "family/id/moment/text size". Null where none is held.
+   */
+  let tableHolds: string | null = null;
+  const markStands = new Set<string>();
+  let markOwed: string | null = null;
+  let firstLaid = false;
+  let firstUp: () => void = () => undefined;
+  const firstStands = new Promise<void>((up) => { firstUp = up; });
+  /** What a composed screen lacks of the kit is taken; true where it lacks nothing. */
+  function takes(next: Composed, owed: () => void, come: () => void): boolean {
+    const lacks = kit.lacks?.(asksOf(kit, next)) ?? [];
+    // The face of the words is waited for with them (`Kit.faced`): no first frame in the stand-in face.
+    if ((lacks.length === 0 && (kit.faced?.() ?? true)) || kit.take === undefined) return true;
+    owed();
+    const coming = kit.take(kinOf(kit.register, lacks)).catch(() => undefined).then(come);
+    pending.add(coming);
+    void coming.finally(() => pending.delete(coming));
+    return false;
+  }
+  function kitHolds(next: Composed, key: string): boolean {
+    if (!early()) return true;
+    if (!takes(next, () => { lackingKey = key; }, () => { if (lackingKey === key) lackingKey = null; })) return false;
+    if (!firstLaid) {
+      firstLaid = true;
+      // THE LAND IS ASKED AS SOON AS THE TITLE STANDS (the lead's ruling of Dec 6, 2026, 6:58 AM MT: "beside the
+      // ride's rows of the kit and before the menus' rows. Which land: the one the save's Resume names, else
+      // land 1"): the door's warming (src/app/world.ts `warm`), before the kit is told to fetch its rest.
+      // PICK (the same ruling; game-plan/GAME-PLAN-exact-rules.md l.145, I3): Resume is on no road yet
+      // (src/app/core.ts `account`), so every save's land is land 1's first level, the level of a first ride.
+      world.warm(firstRideStart(core.data).level);
+      void kit.rest?.();
+      world.common();
+      barsOwed = true;
+      firstUp();
+    }
+    return true;
+  }
 
   // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
   // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
@@ -215,16 +610,154 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     scene.setReduceMotion(on);
     calmTold = on;
   };
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  // Every step of a ride is told to the door to the painted world: at a level's first the next level is fetched ahead (src/app/world.ts `stepped`).
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); world.stepped(); };
+  // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
+  // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
+  // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
+  /** The askings of a land so far: the last is the one whose answer the press that stands waits for. */
+  let landAsk = 0;
+  /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
+  let cutShort = false;
+  /** The ride that stands has taken its first step and the bytes of the menus' rows left were asked for (`Kit.bring`). */
+  let brought = false;
+  const asksLand = (level: string, control: string | null = null): void => {
+    // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
+    // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
+    const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
+    // With them every layout of the top bars (`barsStand`): on a page by the clock they come behind the first screen.
+    const formed = Promise.all([laidOut, everyBar()]).then(([layouts, bars]) => layouts && bars);
+    // THE RIDE'S OWN PICTURES ARE ASKED AT THE PRESS, BESIDE THE LAND (the lead's ruling of Dec 5, 2026, 9:10 PM
+    // MT, row (c): "the icons are asked at the press beside the land"; MEASURED by the sheets builder: they
+    // were asked only when the land stood, and the first step waited for them after it). The list is the one
+    // the ride is told when it begins (src/app/ride-list.ts `startPictures`), so the telling finds each come
+    // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
+    // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
+    // and refuses no ride).
+    const start = core.wantedStart();
+    const list = start === null ? [] : startPictures(start);
+    for (const address of list) kit.ask?.(address);
+    const pictured = kit.asked?.() ?? Promise.resolve();
+    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
+    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
+    // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
+    // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
+    // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
+    // tests/doorways/stand-in-check.mjs, the four windows, the first ride: 73 files of the menus asked from the
+    // ride's beginning on, and the menus' pictures held with the land's for 406 to 874 ms). The rest of a kit in
+    // two parts is asked when the first screen stands (`kitHolds`), a few files at once, and a press on RIDE can
+    // come before it has; the ride's telling to the kit stands in its queue behind the rest (src/ui/paint.ts
+    // `Kit.rest`), so a ride begun before the kit was whole held the menus until the rest had come. So the
+    // answer waits for the rest with the land: the ride begins on a whole kit, as it does from every menu after
+    // the first. `rest` told again is the same coming, and on a kit not in two parts it is the kit's `ready`.
+    // The wait is on the bar already (`takenParts`, the kit's line). A picture that failed has answered.
+    // PICK (the order names the wait, not its order; kit/03-METHOD.md l.184 names no order either): the land is
+    // asked when the rest has come, not beside it, so the whole kit as it stands before the menus' telling lets
+    // the ride's rows go and a land's sheets are not on their way into the card together. Where the kit is
+    // whole, as at every press after the first screens, the land is asked in the press's own step, as before.
+    // THE REST IS CUT SHORT FOR THE RIDE (the lead's YES of Dec 6, 2026, 8:13 AM MT: "a ride skipping the menus'
+    // rows"; src/ui/paint.ts `Kit.short`): the wait is for the rows a ride and the time over it hold, not for
+    // the menus' own, which the ride's telling would let go again; their BYTES alone are asked from the ride's
+    // first step on (`refresh`, `Kit.bring`). No picture of the menus is made from the ride's beginning on, no
+    // file of them is asked a second time, and no frame holds both.
+    const whole = twoParts && kit.whole?.() === false ? (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined) : null;
+    if (whole !== null) cutShort = true;
+    // The land is the press's until the layouts and the ride's pictures have answered too (src/app/world.ts
+    // `ask`, `beside`): a land that answers first is not let go by the pictures painted meanwhile (`paint`:
+    // no ride stands) and is entered once (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2)).
+    const beside = Promise.all([formed, pictured]);
+    const land = whole === null ? world.ask(level, beside) : whole.then(() => world.ask(level, beside));
+    // THE WAY BACK OUT OF THE WAIT (src/app/core.ts `act`; the lead's ruling of Dec 6, 2026, 7:23 AM MT: "Escape
+    // or the back control returning to the Title with the load going on behind"): what was asked for here goes
+    // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
+    // its own press alone (`landAsk`).
+    const mine = ++landAsk;
+    const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => { if (mine === landAsk) core.landAnswer(stands && held); });
+    pending.add(asked);
+    void asked.finally(() => pending.delete(asked));
+  };
+  if (dev.standIns !== true) core.onLandAsk = asksLand;
+  /**
+   * A TOOL'S PRESS THAT BEGINS A RIDE WHILE THE REST OF A KIT IN TWO PARTS COMES (`pressControl`; the lead's order
+   * of Dec 6, 2026, 5:32 AM MT; MEASURED 5:40 AM MT on the built page, the computer's window: the tool's door
+   * began the first ride 345 ms after the press with 9 of the kit's 224 pictures come, and 73 files of the
+   * menus were asked in the ride). The ride begins when the kit is whole; it waits for no land, as a tool's
+   * press waits for none (the pick at `pressControl`), so from there it goes as from every menu after.
+   */
+  const toolWaits = (): void => {
+    // The rest is cut short for the ride, as at a player's press (`asksLand`).
+    cutShort = true;
+    const whole = (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined).then(() => core.landAnswer(true));
+    pending.add(whole);
+    void whole.finally(() => pending.delete(whole));
+  };
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
-    world.holds(kit, 'run');
-    const entered = world.begin(core.state()!.meta.start.level);
+    // The kit is told the ride with its list of single pictures (src/app/ride-list.ts; the lead's ruling of Dec
+    // 4, 2026, 6:25 PM MT): they are waited for with the land, so no hand, chest or slot fetches one in the ride.
+    rideList = ridePictures(core.state()!);
+    const listed = world.holds(kit, 'run', rideList);
+    if (listed !== null) { pending.add(listed); void listed.finally(() => pending.delete(listed)); }
+    // The layouts the ride can show (O1392, point 1): held already where the press asked for them (`asksLand`);
+    // asked for here where a tool's door began the ride, and waited for before its first step by the clock.
+    ridePct = null;
+    keptFor = null;
+    void forms.hold(core.layout().family, core.store.textSizePct(), true);
+    formsOwed = forms.state(core.layout().family, core.store.textSizePct()) !== 'held';
+    // The ride's own state goes to the world's door with its level (the stages of a level, src/app/world.ts `begin`).
+    const entered = world.begin(core.state()!.meta.start.level, core.state());
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
   };
 
+  /**
+   * THE RIDE'S LAYOUTS (src/app/forms.ts, O1392). `formsOwed`: a ride has begun whose layouts are not all held
+   * yet: it takes no step by the clock until they are (as its land is waited for), and they are asked for again
+   * by their clock. `ridePct`: the Text size the ride's screens are laid at (src/app/forms.ts, PICK 2): the
+   * player's, once that size's layouts are held; a size changed inside a ride whose layouts have not come
+   * leaves the screens at the size they have. `keptFor`: the layout the ride was left with the family it had
+   * (the core's, O1392 point 2) and for which the window was given to the core again once its own family's
+   * layouts had come.
+   */
+  let formsOwed = false;
+  let ridePct: number | null = null;
+  let keptFor: ReturnType<Core['layout']> | null = null;
+  /** The Text size the screens are laid at: the player's; inside a ride the one whose layouts the ride holds. */
+  function textPct(): number {
+    const want = core.store.textSizePct();
+    if (core.state() === null) { ridePct = null; return want; }
+    if (ridePct === want) return want;
+    if (ridePct === null || forms.state(core.layout().family, want) === 'held') { ridePct = want; return want; }
+    void forms.hold(core.layout().family, want);
+    return ridePct;
+  }
+  /** Once a picture: the clocks of the files that did not come run, and what a ride still waits for is asked and read. */
+  function tendForms(): void {
+    forms.picture();
+    if (barsLeft > 0) barsLeft -= 1;
+    if (core.state() === null) { formsOwed = false; keptFor = null; return; }
+    const lay = core.layout();
+    if (formsOwed) {
+      if (forms.state(lay.family, textPct()) === 'held') formsOwed = false;
+      else void forms.hold(lay.family, textPct());
+    }
+    // The ride keeps the family it had in a window of another (the core's, where the other's layouts did not
+    // come): they are asked for by their clock, and when they are held the window is given to the core again,
+    // which lays it after its rest as any change of the window (LR515 (h)).
+    const own = layoutWindow(core.window()).family;
+    if (own === lay.family || keptFor === lay || core.halted()) return;
+    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
+  }
+
+  /**
+   * The layout the stage and the scene were fitted to. In a ride the core holds a window's change through its
+   * rest (LR515 (h)) and lays it steps later (src/app/core.ts `setWindow`, `applyWindow`): the stage is fitted
+   * again where the layout that stands is another than the one fitted (`paint`). Found Dec 5, 2026, 3:13 AM MT
+   * (tests/app/page-check.mjs, the case `turn`: a phone turned inside a ride kept the old canvas).
+   */
+  let fittedFor: ReturnType<Core['layout']> | null = null;
   function fit(): void {
     const win = core.window();
     if (stage) stage.renderer.resize(win.width, win.height);
@@ -234,15 +767,97 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     canvas.style.height = `${win.height * k}px`;
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
     const lay = core.layout();
+    fittedFor = lay;
     // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
     // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
     scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
-    const radius = touchStickRadiusPt() * lay.scale;
-    stick.setReach(radius * win.deviceScale);
+    stick.fit(lay.scale * win.deviceScale);
+  }
+
+  /** The form of the two plates (the kit's recovery panel) for the window's family and the Text size, when it has come; asked for when it has not. */
+  function plateForm(): LayoutFile | null {
+    return forms.get(PLATE_FORM.id, PLATE_FORM.moment, core.layout().family, textPct());
+  }
+
+  /**
+   * The plate of a loop that threw in a ride (O1168; the manager's BUILD-55, point 2 (b): "a plain plate of the
+   * game's own kit over the stilled picture"): laid from the kit's recovery panel alone (src/ui/fault-plate.ts),
+   * and nothing of the screen that stood when the loop threw (src/ui/fault-plate.ts, PICK 6). Nothing of the ride is bound here, and no rule of the game is read:
+   * the road that threw is not walked again.
+   */
+  function layPlate(): void {
+    const lay = core.layout();
+    const pct = textPct();
+    const file = plateForm();
+    // The form has not come (it is asked for where a ride begins, below): the stilled field stands alone, and nothing can be pressed.
+    if (file === null) { stale = true; composed = null; return; }
+    stale = false;
+    const key = JSON.stringify([RIDE_STOPPED_KEY, lay, pct]);
+    if (key === composedKey) return;
+    composedKey = key;
+    composed = compose(faultView(file), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // The head's width was asked of the widths' table before it had come: the plate is laid again when it has.
+    const late = widthsOwed();
+    if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
+  }
+
+  /**
+   * The files the marked press waits for, a part a line: the ride's layouts with the widths' table, the land,
+   * and the ride's own pictures asked at the press (one that failed has answered: it is the kit's stand-in and
+   * holds no ride).
+   */
+  function takenParts(at: NonNullable<typeof taken>): Tally[] {
+    const failed = new Set(kit.faults());
+    // THE KIT IN TWO PARTS: the ride begins when the kit is whole (its telling stands behind the rest), so what
+    // of the kit had not come at the press is a part of the wait. Nothing where the kit was whole at the press.
+    const whole = kit.tally?.() ?? { asked: 0, come: 0 };
+    return [
+      forms.tally(core.layout().family, core.store.textSizePct()),
+      world.landParts(at.level),
+      { asked: at.list.length, come: at.list.filter((address) => kit.texture(address) !== undefined || failed.has(address)).length },
+      { asked: whole.asked - at.kit, come: whole.come - at.kit },
+    ];
+  }
+  /**
+   * The screen the marked press stood on, laid again with the mark: nothing else of it moves, and nothing of it
+   * can be pressed (`stale` stays true). Laid anew only when the share shown has moved.
+   * PICK (the rulings name no turn of the window while the land comes): a window turned to another family ends
+   * the mark, and the picture before stays as it did before the mark was built (the file laid is the old family's).
+   */
+  function layTaken(): void {
+    if (taken === null) return;
+    const lay = core.layout();
+    if (lay.family !== taken.family) { taken = null; return; }
+    const share = taken.mark.count(takenParts(taken));
+    const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
+    if (key === composedKey) return;
+    const view = takenView(taken.on, taken.mark.control, share);
+    if (view === null) return;
+    // THE KIT IN TWO PARTS (`kitHolds`): the mark is laid when the kit holds its pictures (the control's held-down
+    // state, the bar); until then the screen pressed stays as it stood. Asked once a shape of the mark.
+    const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
+    if (early() && markOwed === shape) return;
+    const next = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    if (early() && !markStands.has(shape)) {
+      if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; })) return;
+      markStands.add(shape);
+    }
+    composedKey = key;
+    composed = next;
+  }
+
+  /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
+  function refresh(): void {
+    if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
+    layScreen();
+    if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
   }
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
-  function refresh(): void {
+  function layScreen(): void {
+    // The land has answered (the ride begins, or the view of a land that did not load stands): the mark is over.
+    if (taken !== null && !core.asking()) taken = null;
+    if (core.halted()) { layPlate(); return; }
     // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
     // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
     // none of the kit's stand-ins; "the menu's first frame waits with the loading look"). The page says it by
@@ -251,37 +866,78 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
     // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
     // it can be pressed. No new form is drawn.
-    if (core.state() === null) {
-      const coming = world.holds(kit, 'menus');
-      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
-      if (world.holding()) { stale = true; return; }
-    }
-    const screen = core.screen();
+    // A ride is on hand: a screen of the time over it (the register's own list: Defeat, Victory, the screens
+    // behind a pause) is laid only when the pictures of that time have come, the same way (the lead's order of
+    // Dec 4, 2026, 12:57 PM MT: such a screen "asks the loader for its pictures and shows its first frame only
+    // when they are there"); back on a screen of the ride the kit is told the ride again, with its list, and
+    // nothing is waited for (the ride's pictures never went).
+    const riding = core.state();
+    // THE REST CUT SHORT (`asksLand`, `Kit.short`). The asking is answered: with no ride (the way back out of the
+    // wait, or a land that did not load) the rows left are asked for again, and until they have come a menu is
+    // laid on what it takes (`kitHolds`), as on the first screens. With a ride they stay left until it ends.
+    if (cutShort && !core.asking()) { cutShort = false; if (riding === null) void kit.rest?.(); }
+    // THE BYTES OF THE ROWS LEFT, FROM THE RIDE'S FIRST STEP (the lead's ruling of Dec 6, 2026, 12:29 PM MT:
+    // "the bytes alone from the first step of the ride, a gang of 6, no picture made, nothing to the card"; his
+    // ruling of 9:59 AM MT had them asked from the step the ride ends, and on the slow line of the measure
+    // (tests/doorways/ride-first-measure.mjs; the figures in work/reports/sandbox_prober.md, round T53) the
+    // way back from the result screen then waited longer than his bound). Asked once a ride; no picture is
+    // made, so the ride holds no more on the card, and the way back finds the bytes kept.
+    // A RIDE LEFT BEFORE ITS FIRST STEP (MEASURED Dec 6, 2026, 6:39 PM MT, tests/doorways/stand-in-check.mjs on
+    // this block merged over main d76bc4f5: Pause pressed before the rules had stepped, the run ended from the
+    // Pause; hung on the first step, the asking never came in the ride, every row left was asked from its end on
+    // and the way back waited as under the 9:59 AM ruling). PICK (the 12:29 PM ruling says "from the first step
+    // of the ride" and names no ride that takes none): they are asked for from the first picture on which the
+    // ride may step, its land entered (`world.entering`, the loop's own condition for a step), or at its end
+    // where it ends before that. Easiest to undo: the step's count in the place of the two.
+    if (riding === null) brought = false;
+    else if (!brought && (!world.entering() || riding.run.end !== null)) { brought = true; void kit.bring?.(); }
+    if (riding === null) rideList = null;
+    // A ride is on hand: the form of the plate that stands if its loop throws is asked for now, so that the
+    // plate waits on no file after a fault (O1168). Nothing waits for it here.
+    else plateForm();
+    const time = timeOf(kit.register, riding !== null, core.screen().id);
+    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family) : world.holds(kit, time, undefined, core.layout().family);
+    if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+    // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
+    // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
+    if (world.holding() && !(early() && time === 'menus')) { stale = true; return; }
+    // THE TOP BARS' LAYOUTS (`barsStand`): no screen is laid before the bars of this window are held.
+    if (twoParts && core.state() === null && !barsStand()) { stale = true; return; }
+    // The land of a level pressed is asked for (R119): the picture that stands stays and nothing of it can be
+    // pressed, the look this page has for a screen that has not come (the PICK above).
+    // A press that is marked shows that it was taken (`layTaken`): the same screen, its control held down and the
+    // bar under it, from this first laying after the press; still nothing of it can be pressed.
+    if (core.asking()) { stale = true; layTaken(); return; }
+    // The view of a land that did not load is a screen of its own (R119, the second ruling of Dec 4, 2026,
+    // 6:16 PM MT: "the form's own floor, nothing of the screen before drawn under it, no dim layer"): it is laid
+    // from the kit's recovery panel alone (src/ui/land-refused.ts), and no layout is carried under its own name.
+    const plated = core.refused() !== null;
+    const real = core.screen();
     const lay = core.layout();
-    const pct = core.store.textSizePct();
+    const pct = textPct();
+    // THE CALM FRAME'S FADE: once the frame is laid for this window, the screen composed is the decision it
+    // fades into, from the state and the app's word the core gives for it (`Core.fading`); the frame is kept,
+    // and `showScreen` draws the two as one picture. A frame not laid yet (its file or its pictures on their
+    // way, a window that changed) is laid first: the fade is drawn from the picture after.
+    const fade = plated ? null : core.fading();
+    const calmKey = JSON.stringify([real, lay, pct]);
+    const framed = !plated && real.id === CHEST_SCREEN && core.ui().chestShow?.part === CALM_PART;
+    if (!framed) calmFrame = null;
+    const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
+    const screen = fades ? fade.screen : real;
     const moment = screen.moment ?? screen.id;
-    if (!hasLayout(screen.id, moment, lay.family, pct)) throw new Error(`The screen "${screen.id}/${moment}" has no layout for ${lay.family} at ${pct}%.`);
-    const file = loadedLayout(screen.id, moment, lay.family, pct);
-    if (file === null) {
-      const load = loadLayout(screen.id, moment, lay.family, pct);
-      pending.add(load);
-      void load.finally(() => pending.delete(load));
-      // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
-      stale = true;
-      return;
-    }
+    // A live ride's moment is laid from the build's own file where the flow says so (src/ui/flow.ts `formMoment`:
+    // the Banish prompt's, which holds the caps of its two buttons); a screen opened with its fixed state from the planning's.
+    const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
+    if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
+    // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
+    const file = forms.get(source.id, source.moment, lay.family, pct);
+    // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
+    if (file === null) { stale = true; return; }
     stale = false;
-    const state = core.fixed() ? null : core.state();
+    const state = fades ? fade.state : core.fixed() ? null : core.state();
     // A composed file another takes from: asked for when it is first needed, used when it has come.
-    const borrow = (id: string, from: string, textPct: number): LayoutFile | null => {
-      const held = loadedLayout(id, from, lay.family, textPct);
-      if (held === null) {
-        const load = loadLayout(id, from, lay.family, textPct);
-        pending.add(load);
-        void load.finally(() => pending.delete(load));
-      }
-      return held;
-    };
+    const borrow = (id: string, from: string, atPct: number): LayoutFile | null => forms.get(id, from, lay.family, atPct);
     // The chest's summary takes Redraw and the overflow's note from the files that hold them (src/ui/chest-extras.ts);
     // until they have come the screen is not laid, as a screen whose own layout has not come.
     const whole = screen.id === 'chest' ? chestFile(file, state, (from, textScale) => borrow(screen.id, from, pctOf(textScale))) : file;
@@ -295,15 +951,46 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (held === null) owed = true;
       return held;
     };
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
+    // is the composer's (below), or another screen's, and is not this binder's.
+    const owedBefore = widthsOwed() !== null;
+    // The caps of the Banish prompt's buttons are said by the device and the ring as they stand at this laying.
+    tellPromptCaps();
+    // The results screen of a run that was laid at rest in a wait stands at rest (`wholeFor`); the screen a calm
+    // frame fades into is laid from the facts the core gives for it (`fades`).
+    const told = fades ? fade.ui : core.ui();
+    const facts = state !== null && state === wholeFor ? atRest(told) : told;
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    // The Title's painting and its rider (R132; src/app/title-art.ts): laid where the kit's register holds their
+    // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
+    // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
+    // before the review door reads the screen.
+    if (!plated && riding === null) laid = withPaintings(laid, cut);
+    // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
+    // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
+    if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
+    // THE BINDER'S ASKING ALONE HOLDS A SCREEN (the lead's ruling of Dec 6, 2026, 10:52 AM MT, (b)): the table is
+    // owed too when the COMPOSER asked for it at a composing before (src/ui/compose.ts measures one-line words by
+    // it; below: "the words stand wrapped as before, and the screen is composed again when the table has come").
+    // That asking holds nothing: a screen that is laid keeps its controls, and the first screen of a visit is
+    // painted when its own pictures have come, whether the chunk has come or not.
+    // PICK (no line of the plan tells the two askings apart; src/ui/own-words.ts tells one `owed` for both): a
+    // binder's asking is one that was not owed before the binder was called. A screen whose binder measures,
+    // opened while the composer's asking is still on its way, is laid as composed and again when the table comes.
     const table = widthsOwed();
-    if (table !== null) { pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
+    const waits = `${lay.family}/${source.id}/${source.moment}/${pct}`;
+    if (table !== null && (!owedBefore || tableHolds === waits)) { tableHolds = waits; pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
+    tableHolds = null;
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
+      // A row of slots a big body stands under is thinned so the body reads through it (src/ui/slots-thin.ts
+      // `thinUnder`; the lead's ruling of Dec 5, 2026, 12:51 PM MT), before the border's markers are laid: they keep their strength.
+      const thin = thinUnder(laid.elements, core.slotsUnder(), screen.id);
+      if (thin !== laid.elements) laid = { ...laid, elements: thin };
       const formFile = (source: { id: string; moment: string }): LayoutFile | null => borrow(source.id, source.moment, pct);
       // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
       const arrows = core.store.guideArrows();
@@ -328,14 +1015,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cuedOf(scene as NamesCued)));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
+      const cued = cuedOf(scene as NamesCued);
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
-    if (stands !== scrollOf) {
+    // The view of a land that did not load holds no list and moves none: after its BACK the screen the press
+    // came from stands as it stood, each list where it was.
+    if (!plated && stands !== scrollOf) {
       // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
       // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
       // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
@@ -347,10 +1038,40 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       drag = null;
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
-    const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
+    const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
+    // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
+    if (lackingKey === key) { stale = true; return; }
+    const next = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    if (!kitHolds(next, key)) { stale = true; return; }
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    composed = next;
+    // The calm frame as laid for this window: kept for its fade.
+    if (framed && !fades) calmFrame = { key: calmKey, composed: next };
+    laidAs = scrollOf;
+    laidNow = { laid, family: lay.family };
+    // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
+    risen = null;
+    if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
+      const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
+      risen = () => {
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        if (review !== null) rest = review.lay(rest, screen, sibling);
+        composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+        // The key of no screen: the screen that comes is composed as any other.
+        composedKey = `${key}${AT_REST}`;
+        laidNow = { laid: rest, family: lay.family };
+        wholeFor = state;
+      };
+    }
+    // The mark of a press on this screen (src/ui/press-taken.ts `MARKED`: the Title's RIDE) is asked for ahead
+    // while the rest comes: the first press of a new player finds its bar and its held-down state come.
+    if (early() && !plated) {
+      for (const control of MARKED) {
+        const view = takenView(laid, control, 0);
+        if (view !== null) takes(compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut }), () => undefined, () => undefined);
+      }
+    }
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
@@ -380,18 +1101,175 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
   }
 
+  /**
+   * The plate of a loop that threw, painted over the stilled picture: the ride's scene as it was last drawn
+   * (it is not drawn again: the rules' state is not read; but once in a window laid under the plate, from the
+   * core's copy: row O2202, below) and the plate.
+   * PICK (BUILD-55 2 (b) names no case where the stilled picture itself cannot be drawn again, as where the
+   * throw came from the painting): a second throw here is told in the console as the first was, and the plate
+   * is painted alone, without the scene; a third is told and nothing more is tried.
+   * The one action is reached with or without the picture (the keys, the controller and the pointer read the
+   * plate's control from what was composed, not from what was painted).
+   */
+  function paintPlate(): void {
+    if (!stage) return;
+    try {
+      // Row O2202 (the lead's order of Dec 9, 2026, 2:35 AM MT): a window laid while the plate stands is never
+      // told to the rules (no step is taken), so the scene, sized to it (`fit`), held the picture of the view
+      // before. ONE drawing of the stilled ride with the view of the window as it stands (the core's `stilled`,
+      // a copy: the ride's own state is not read here and not touched), once a window laid, at the share of a
+      // step the field was last drawn at. A throw of it is the catch's: the field is hidden and the plate stands.
+      if (scene.root.visible && drawnFor !== null && drawnFor.lay !== core.layout()) {
+        const still = core.stilled();
+        drawnFor = { lay: core.layout(), alpha: drawnFor.alpha };
+        if (still !== null) scene.draw(still, drawnFor.alpha);
+      }
+      refresh();
+      showScreen();
+    } catch (fault) {
+      console.error(fault);
+      if (!scene.root.visible) return;
+      scene.root.visible = false;
+      composedKey = '';
+      try { refresh(); showScreen(); } catch (again) { console.error(again); }
+    }
+  }
+
+  /** The window the field was last drawn in, and the share of a step it was drawn at (`paintPlate`); null before a field is drawn. */
+  let drawnFor: { lay: ReturnType<Core['layout']>; alpha: number } | null = null;
+  /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
+  let wholeBefore = false;
   function paint(alpha: number): void {
     if (!stage) return;
+    if (barsOwed) { barsOwed = false; void everyBar(); }
+    if (core.halted()) { paintPlate(); return; }
+    // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
+    if (fittedFor !== null && fittedFor !== core.layout()) fit();
+    tendForms();
     refresh();
     const state = core.state();
-    // The run was left: its land's pictures are freed.
+    // The way back from a run: the field's one picture is taken BEFORE the land is let go (it is drawn from
+    // the land's pictures), and let go at the first picture of the menu.
+    tendStill(wayBack.next({ riding: state !== null, entering: world.entering(), waits: stale }));
+    // The run was left: its land's pictures are freed (not those of a land asked for at a press: world.end).
     if (state === null) world.end();
     tellQuality();
     tellFlashing();
     tellArrows();
-    const shown = state !== null && !world.entering();
+    tellDisplay();
+    // The steps since the run's end, for the knight's fall (the lead's ruling of Dec 6, 2026, 7:39 AM MT;
+    // src/app/core.ts `sinceEnd`): told before each drawing; null while the run lives or none stands.
+    tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
+    // The lost-controller prompt over live play halts the field (O1734, the sixth screen; src/app/world.ts
+    // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
+    tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
+    // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
+    const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
+    // ONCE A PICTURE OF A RIDE, after its steps and before the scene is drawn: the world's door is tended with
+    // the page's word that the standing screen rests (src/app/rest-word.ts; src/app/world.ts `tend`: the sheets
+    // it gives back go to the card in this picture). A picture the field is not shown in rests nothing.
+    const rest = shown ? restNow(state, { ui: core.ui() }, wholeBefore) : null;
+    wholeBefore = rest !== null && rest.whole;
+    if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(state, alpha);
+    if (shown) drawnFor = { lay: core.layout(), alpha };
+    showScreen();
+  }
+
+  /**
+   * THE ONE PICTURE OF THE FIELD ON THE WAY BACK FROM A RUN (src/app/way-back.ts says when; the lead's ruling of
+   * Dec 6, 2026, 5:42 PM MT: "ONE picture of its field of the size of the canvas from the press until the menu
+   * is laid; the land is let go as today; the picture is let go when the menu is laid").
+   * Taken: the field as it was last drawn (the run is gone and is not drawn again), with no screen and no stick
+   * over it, into one texture of the canvas's size, laid under everything. Let go: the texture is destroyed.
+   * While held it fills the canvas, whatever the window has become.
+   */
+  function tendStill(deed: WayBackDeed): void {
+    if (!stage) return;
+    const r = stage.renderer;
+    if (deed === 'take' && fieldStill === null) {
+      const texture = RenderTexture.create({ width: r.screen.width, height: r.screen.height, resolution: r.resolution });
+      const was = { scene: scene.root.visible, stick: stickFace.visible, screen: painter.root.visible };
+      try {
+        scene.root.visible = true;
+        stickFace.visible = false;
+        painter.root.visible = false;
+        r.render({ container: root, target: texture });
+      } finally {
+        scene.root.visible = was.scene;
+        stickFace.visible = was.stick;
+        painter.root.visible = was.screen;
+      }
+      const sprite = new Sprite(texture);
+      root.addChildAt(sprite, 0);
+      fieldStill = { texture, sprite };
+      stills.taken += 1;
+    }
+    if (deed === 'drop') dropStill();
+    if (fieldStill !== null) fieldStill.sprite.setSize(r.screen.width, r.screen.height);
+  }
+  /** The picture of the field let go: off the card, its texture and the texture's bytes destroyed. */
+  function dropStill(): void {
+    if (fieldStill === null) return;
+    root.removeChild(fieldStill.sprite);
+    fieldStill.sprite.destroy();
+    fieldStill.texture.destroy(true);
+    fieldStill = null;
+    stills.dropped += 1;
+  }
+
+  /**
+   * THE HAND'S WORDS AND GROUNDS, MADE BEFORE THE HAND (O1894; the row of the hand's first picture,
+   * tests/doorways/hand-paint.mjs: "what a hand needs of such is made before the ride's clock begins (the
+   * land's first picture, which the plan's line leaves out)"; game-plan/BALANCE-feel.md l.412, a stall is a
+   * frame's whole length). In a ride that is on, the hand's file as carried (its standard moment, bound to no
+   * hand: the words of every hand, the titles, the tools, the keys, and its fading grounds) is laid ahead by
+   * the painter and drawn once (src/ui/paint.ts `ScreenPainter.ahead`), at the picture the rule names
+   * (src/app/hand-ahead.ts: after the file has come and the window has stood for a picture; again when the
+   * window, the Text size or the face changes); and let go when no ride is on. What a hand's own cards say is made when the hand opens, as before.
+   * PICKS (the plan names no moment for it but the row's "the land's first picture"): (1) the standard moment's
+   * file stands for every moment of the hand (they share the words kept); (2) a window that is being dragged
+   * makes nothing ahead until it has stood for one picture; (3) a screen opened with a fixed state (a door of
+   * the review) and a ride that has ended make nothing ahead.
+   */
+  const aheadRule = createHandAhead();
+  /** Every making, for the door of the same name. */
+  const aheadLaid: { step: number; clocked: boolean; hand: boolean }[] = [];
+  /**
+   * This picture took a frame from the ride's clock: the rules are stepped in it (said by the loop at each
+   * picture, by its `step` or its `idle`). A driven page has no clock: its steps are made by `advance`, between
+   * its pictures, and none of its pictures makes one; there this stays false.
+   */
+  let clocked = false;
+  function handAhead(): void {
+    const state = core.state();
+    const lay = core.layout();
+    const pct = textPct();
+    // What the picture about to be shown is, told to the rule (src/app/hand-ahead.ts): it says what is done.
+    const told = { ride: state !== null && state.run.end === null && !core.fixed(), lay, pct, face: kit.face(), clocked, hand: core.screen().id === HAND_SCREEN };
+    const deed = aheadRule.next(told);
+    if (deed === 'drop') { painter.ahead(null); return; }
+    if (deed !== 'make') return;
+    if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
+    // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
+    const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
+    if (file === null) return;
+    // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
+    // a control's own word and a card's rank words stay.
+    const ahead = compose(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
+    if (widthsOwed() !== null) return;
+    aheadRule.made(told);
+    aheadLaid.push({ step: state!.clock.tick, clocked: told.clocked, hand: told.hand });
+    painter.ahead(ahead, () => stage!.renderer.render(root));
+  }
+
+  /** The composed screen and the ring of the keys' focus, drawn on the card. */
+  function showScreen(): void {
+    if (!stage) return;
+    // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
+    focus.sees(core.screen());
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
@@ -406,8 +1284,57 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
         on = composed!.controls.find((c) => c.id === id && c.enabled);
       }
     }
-    painter.show(composed, on?.drawn ?? null, ring, on?.over);
+    // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
+    const ring = on === undefined ? null : ringAt(on.drawn, core.layout().pxPerUnit);
+    // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
+    // guests, and its moves to the painter before the screen is shown; none off the chest: the three stand empty.
+    // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
+    // lights go with it. (A decision whose file has not come leaves the frame standing: the two are then one.)
+    const fade = stale ? null : core.fading();
+    const picture = fade !== null && calmFrame !== null && composed !== null ? crossFade(calmFrame.composed, composed, fade.share, CALM_KEEPS) : composed;
+    const shares = stale || picture === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
+    painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: picture!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
+    // What every hand shows is made before the first (`handAhead`); before the kit is told what is coming: the telling stands straight before the showing (tests/ui/hand-switch.test.ts).
+    handAhead();
+    // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
+    { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
+    painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
+    const state = core.state();
+    levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
+      composed, state, moment: (core.ui() as RunUiFacts).handMoment, window: core.layout(), flashing: core.flashing(),
+      reduceMotion: state !== null ? optionOn(state, core.data, 'reduceMotion') : core.options().reduceMotion,
+    }));
+    showStick();
     stage.renderer.render(root);
+  }
+
+  /** The stick as it is drawn now (LR338; src/app/stick-look.ts): nothing off the ride, nothing floating with no finger on it. */
+  function stickNow(): StickCircle[] {
+    const win = core.window();
+    const pxPerPt = core.layout().scale * win.deviceScale;
+    // With no finger on it the stick is as large as the player's row says now: the ring at rest is that size.
+    if (stick.pointer === null) stick.fit(pxPerPt);
+    return stickDrawn({
+      riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
+      middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
+    });
+  }
+  /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
+  let stickShown: StickCircle[] = [];
+  let stickHeld = JSON.stringify(stickShown);
+  function showStick(): void {
+    const circles = stickNow();
+    const word = JSON.stringify(circles);
+    if (word === stickHeld) return;
+    stickHeld = word;
+    stickShown = circles;
+    stickFace.clear();
+    for (const c of circles) {
+      stickFace.circle(c.x, c.y, c.r);
+      if (c.fill !== undefined) stickFace.fill({ color: c.fill.color, alpha: c.fill.alpha });
+      if (c.line !== undefined) stickFace.stroke({ color: c.line.color, alpha: c.line.alpha, width: c.line.width });
+    }
   }
 
   function ground(): KeyGround {
@@ -419,6 +1346,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     refresh();
     takeIntent(core, focus, controlsNow(), i);
   }
+  /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
+  function handKey(): string {
+    const overlay = core.state()?.run.overlay ?? null;
+    return `${screenKey()}/${overlay !== null && overlay.kind === 'hand' ? overlay.handNo : ''}`;
+  }
+  /**
+   * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
+   * the mouse's own asking); else null, and the press is taken at once as it was: a tool, a button of a menu,
+   * and a card before the hand takes presses, which the rules refuse (037 l.110). So a key that went down
+   * before the gate opened is kept nowhere, and its lift chooses nothing.
+   * PICK (the ruling names "the card that had the focus at its press"; a number key names its card itself,
+   * game-plan/GAME-PLAN-settings.md l.276 to l.295): a number key held waits on the card of its number, and
+   * the focus stays where it was.
+   */
+  function liftCard(i: Intent): { id: string; name: string } | null {
+    if (i.kind !== 'confirm' && i.kind !== 'quick') return null;
+    refresh();
+    const all = controlsNow();
+    const id = i.kind === 'confirm' ? focus.peek(core.screen(), all) : cardOf(i.position);
+    const on = all.find((c) => c.id === id && c.enabled && !c.unseen);
+    return on !== undefined && onHandCard(on) ? on : null;
+  }
+  /**
+   * The key or the button lifted: the card it was pressed on is chosen, where the same hand still stands and
+   * still takes a press on that card. Every other press that waited is dropped: one choice a hand.
+   */
+  function liftOf(source: string): void {
+    if (!lifts.holds(source)) return;
+    refresh();
+    const id = lifts.lift(source, handKey());
+    if (id === null || !core.pressed()) return;
+    const on = controlsNow().find((c) => c.id === id && c.enabled && !c.unseen);
+    if (on === undefined || !onHandCard(on)) return;
+    lifts.clear();
+    focus.press(core.screen(), on.id);
+    core.act(on.id);
+  }
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
@@ -427,15 +1391,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
+      padAim = null;
+      lifts.drop(PAD_CONFIRM);
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
+    padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
+    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) {
+      // The Confirm button on a card of the open hand waits for its lift (`lifts`, above).
+      const card = liftCard(i);
+      if (card !== null) lifts.press(PAD_CONFIRM, card.id, handKey()); else intent(i);
+    }
+    if (lifts.holds(PAD_CONFIRM) && found.buttons[PAD.a]?.pressed !== true) liftOf(PAD_CONFIRM);
   }
 
   function steerFromKeys(): void {
@@ -451,10 +1423,107 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     core.steer(s.x, s.y);
   }
 
-  function stepOnce(): void {
+  /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
+  const mouseSteers = (): boolean => String(core.store.setting(MOUSE_MODE)) === MOUSE_STEER;
+  const mouseHolds = (): boolean => String(core.store.setting(MOUSE_HOLD)) === flagWords()[0];
+  /**
+   * The mouse that steers (game-plan/BALANCE-feel.md l.282): with Mouse control set to Steer the knight rides
+   * toward the pointer, by the pointer's place on the ground at this step and his own (rider.pos); with Hold
+   * click to steer, only while the left button is held on the field. It goes in as the input `steer`, as a
+   * stick's (src/app/inputs/mouse.ts). The mouse is the device from a press of it until a key or a controller
+   * steers (game-plan/SCREENS-run.md l.889: "pressing a movement key turns it to the caps and a mouse press
+   * turns it back"); a finger on the stick is the touch's.
+   */
+  function steerFromMouse(): void {
+    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return;
+    const hold = mouseHolds();
+    // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
+    core.setRideDevice(hold ? 'mouse_hold' : 'mouse_point');
+    const state = core.state();
+    const riding = state !== null && ground() === 'ride' && (!hold || mouse.held);
+    const s = riding ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
+    core.steer(s.x, s.y);
+  }
+
+  /**
+   * The facing side of one step (R101, the input `face`; GAME-PLAN-systems.md l.93, D4): the pointer's side of
+   * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
+   * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is out of the
+   * window, which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
+   * rules step no world there, and the side is made anew at the ride's next step.
+   */
+  function tellFace(): void {
+    const state = core.state();
+    if (state === null || ground() !== 'ride') return;
+    const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
+    const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
+    const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
+    faceWas = faceTold({ stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas });
+    core.face(faceWas);
+  }
+
+  /** The devices' steering of one step, in one order for both drives. */
+  function steerAll(): void {
     pollPad();
     steerFromKeys();
     steerFromTouch();
+    steerFromMouse();
+    tellFace();
+  }
+
+  /**
+   * THE FOCUS ON THE OPEN HAND, TOLD TO THE CORE (kit/addenda/037, rule 4: "the detail strip, wherever a card or
+   * a tool has the focus of a mouse, keys or a controller, on every shape"; `Core.handFocus`). Read off the
+   * controls as last laid, before the steps of each picture (the page's loop) and before each step asked
+   * of a driven page, while a hand stands open: the core lets the fact go itself when the hand closes.
+   * PICK (rule 4 names the mouse's focus and not how it is told from the keys'): the keys' and the
+   * controller's focus is the one the ring stands on, while they were the last device, as the ring is drawn;
+   * the mouse's is the control under its pointer, a dimmed tool too (rule 5), while a pointer was the last
+   * device and the pointer heard last was the mouse's. A finger has no focus: its detail is its rest.
+   */
+  function tellHandFocus(): void {
+    const open = core.state()?.run.overlay ?? null;
+    if (open === null || open.kind !== 'hand' || composed === null) return;
+    const list = controlsNow();
+    let on: Composed['controls'][number] | undefined;
+    if (lastDevice !== 'pointer') {
+      const id = focus.peek(core.screen(), list);
+      on = id === null ? undefined : list.find((c) => c.id === id);
+    } else if (!fingerLast && mouse.at !== null && !mouse.out) {
+      const p = mouse.at;
+      // The inner control wins where two lie over each other, as under a press (`controlAt`).
+      for (let i = list.length - 1; i >= 0 && on === undefined; i--) {
+        const c = list[i]!;
+        if (!c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) on = c;
+      }
+    }
+    core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  }
+
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS, said to the core at each laying of a screen (`Core.promptCaps`;
+   * the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap of Back always, BANISH the cap of the confirm
+   * key only in focus"; "by the finger no cap is drawn"). The keys and a controller, while they were the last
+   * device: their own caps, and the control the ring stands on (as the ring is drawn: `focus.peek`). A finger:
+   * none.
+   * PICK (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard (`Enter`/`Space` on focused
+   * button), or controller `A` confirms"; the ruling names the keys, the controller and the finger, and not the
+   * mouse): under a mouse the keyboard's cap of Back stands on CANCEL, since Esc acts there whatever leads, and
+   * no cap of the confirm, since a mouse has no ring for Enter to act on. Easiest to undo: null on that line.
+   * PICK (no line says what a page shows that has heard no device at all: a page driven by its doors, a still):
+   * a window of touch as under a finger, any other as under a mouse.
+   */
+  function tellPromptCaps(): void {
+    const open = core.state()?.run.overlay ?? null;
+    if (open === null || open.kind !== 'hand' || open.banishAsk === null) { core.promptCaps(null); return; }
+    if (lastDevice !== 'pointer') { core.promptCaps({ by: lastDevice, on: composed === null ? null : focus.peek(core.screen(), controlsNow()) }); return; }
+    const finger = fingerLast || (mouse.at === null && core.window().touch);
+    core.promptCaps(finger ? null : { by: 'keys', on: null });
+  }
+
+  function stepOnce(): void {
+    steerAll();
+    tellHandFocus();
     core.step();
   }
 
@@ -472,40 +1541,127 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const held = keys.press(e.code);
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey);
-    if (i !== null) intent(i);
+    // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
+    const card = i === null ? null : liftCard(i);
+    if (card !== null) lifts.press(e.code, card.id, handKey());
+    else if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
     steerFromKeys();
   };
-  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); };
+  const onKeyUp = (e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); };
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
-  function controlAt(p: { x: number; y: number }): Composed['controls'][number] | null {
+  /** The screen that stands, as one word: a press held back acts only on the screen it was made on. */
+  const screenKey = (): string => { const on = core.screen(); return `${on.id}/${on.moment}`; };
+  /**
+   * The control under a point. `dimmed`: one that takes no press counts too, for the finger that rests on a
+   * dimmed tool of the open hand (kit/addenda/037, rule 5: "A tool with no charge left and a tool that cannot
+   * act keep today's dimmed states, their reason on demand").
+   */
+  function controlAt(p: { x: number; y: number }, dimmed = false): Composed['controls'][number] | null {
     refresh();
     const list = controlsNow();
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
-      if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
+      if ((c.enabled || dimmed) && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
     }
     return null;
   }
+  /** True where the point lies on the way back the marked screen shows while its land is asked for (`layTaken`). */
+  function waitBackAt(p: { x: number; y: number }): boolean {
+    refresh();
+    if (taken === null || !core.asking() || composed === null) return false;
+    return composed.controls.some((c) => c.id === BACK && c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height);
+  }
+  /** True where the control is a card of a hand that takes a press, by the core's own fact of the focus (`Core.handFocus`). */
+  const onHandCard = (control: { id: string; name: string }): boolean => {
+    core.handFocus(control);
+    const on = core.ui().handFocus ?? null;
+    return on !== null && 'card' in on;
+  };
+  /** True while the Banish prompt stands over the open hand (the rules' own word, `banishAsk`). */
+  const prompted = (): boolean => {
+    const overlay = core.state()?.run.overlay ?? null;
+    return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
+  };
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
-    // it back", said of the mouse that steers; the mouse does not steer here yet): a pointer pressed in a window
-    // of touch is the touch; in a window with none it is a mouse that steers nothing, and the device stays.
+    // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
+    // with none it is a mouse, which is the ride's device only while Mouse control is Steer (steerFromMouse tells
+    // it at the next step); with Mouse control off it steers nothing, and the device stays.
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
+    const byMouse = e.pointerType === 'mouse';
+    fingerLast = !byMouse;
+    if (byMouse) { mouse.at = p; mouse.out = false; }
+    // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
+    if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
+    // THE WAY BACK OF THE WAIT, by a finger or the mouse (src/ui/press-taken.ts `TAKEN_BACK`): the arrow laid
+    // where the cog stood is the one thing of the marked screen that takes a press, and only while its land is
+    // asked for. The keys' focus is given nothing there, so a second Enter in the wait still takes nothing.
+    if (waitBackAt(p)) { core.act(BACK); e.preventDefault(); return; }
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
     const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
-    if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
+    const along = hit !== null && hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined;
+    // A finger on a control inside a list that scrolls does not act at the press: it may be the start of a drag
+    // of the list (the lead's ruling of Dec 5, 2026, 4:14 AM MT; src/app/inputs/tap.ts). The press waits for
+    // the lift; the list is the finger's once it leaves its landing. With a mouse, and on a control of no list or
+    // of a list that is whole in its window, the press acts here as it did.
+    // A FINGER ON A CARD OR A TOOL OF THE OPEN HAND does not act at the press either (kit/addenda/037, rule 4:
+    // "the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`, on every shape.
+    // A long press never chooses, and lifting the finger closes the sheet"): the core counts the rest, and the
+    // lift says whether it was a tap, which acts then, or a read, which chooses nothing. The mouse, the keys
+    // and the controller press as they did: their detail is the focus's (rule 4: "Computer: when a card has focus").
+    // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
+    const under = byMouse || bar ? null : hit ?? controlAt(p, true);
+    if (under !== null && core.handRest({ id: under.id, name: under.name })) {
+      taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
+      rest = e.pointerId;
+      restAt = restLanded(e.timeStamp);
+      e.preventDefault();
+      return;
+    }
+    // A FINGER ON A BUTTON OF THE BANISH PROMPT answers at its lift, as a card is chosen (reader 6's table 27:
+    // "CANCEL and BANISH both answer at the finger down", ruled a fault by the lead, Dec 6, 2026, 9:25 PM MT;
+    // kit/addenda/037-level-up-is-a-moment.md l.112 says it of a card: "a press and a release on the same card").
+    // The lift answers where the finger stayed on its landing, on the button pressed.
+    // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
+    // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
+    if (!byMouse && hit !== null && prompted()) {
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      answer = e.pointerId;
+      e.preventDefault();
+      return;
+    }
+    const within = hit === null || byMouse || hit.list === undefined ? undefined : composed?.scrolls.find((sc) => sc.name === hit.list);
+    if (hit !== null && within !== undefined && keptUnder(within).over > 0) {
+      taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
+      // The window dragged is the one under the finger, as where the finger lands beside the control.
+      drag = { pointer: e.pointerId, name: (list ?? within).name, x: p.x, y: p.y, bar: false };
+      e.preventDefault();
+      return;
+    }
+    // THE MOUSE ON A CARD OF THE OPEN HAND chooses at its release on the same card, not at the press
+    // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
+    // card"; the lead's ruling of Dec 6, 2026, 6:59 PM MT). The card is told by the core's own fact of the focus
+    // (`Core.handFocus`: a card of a hand that takes a press, and nothing else). A tool under the mouse acts at
+    // the press as it did (l.75: "They work as they do today"), and so does a card before the hand takes presses,
+    // which the rules refuse (l.110).
+    if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
+      pick = { pointer: e.pointerId, id: hit.id, screen: screenKey(), along };
+      e.preventDefault();
+      return;
+    }
+    if (hit !== null) { focus.press(core.screen(), hit.id); core.act(hit.id, along); e.preventDefault(); return; }
     if (list !== null) {
       if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
       drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
@@ -513,14 +1669,54 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       return;
     }
     const win = core.window();
+    // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
+    if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-      stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
+      // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
+      stick.fit(core.layout().scale * win.deviceScale);
+      stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
       core.steer(0, 0);
     }
   };
+  /**
+   * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
+   * clock (milliseconds since the page began), so the rest is the picture's stamp less the landing's.
+   * PICK (the order names "the clock of the page" and no stamp; no clock of the machine is read in
+   * src/): a landing whose stamp is older than the newest picture's (a browser that stamps events otherwise, a
+   * made-up event with none) is taken as landed at that picture, so its rest is counted at most one picture
+   * long; a stamp from another clock altogether (far ahead) gives a rest under nothing, and the count in steps
+   * stands as before (src/app/core.ts `restStep`). Easiest to undo: these three words.
+   */
+  /** The milliseconds of a second: a unit, no number of the game. */
+  const MS_A_SECOND = 1000;
+  const restLanded = (stamp: number): number => Math.max(stamp, pictureAt);
+  const restedS = (stamp: number): number | undefined => (stamp >= restAt ? (stamp - restAt) / MS_A_SECOND : undefined);
+  const tellRest = (stamp: number): void => {
+    if (rest === null) return;
+    const rested = restedS(stamp);
+    if (rested !== undefined) core.handRested(rested);
+  };
   const onPointerMove = (e: PointerEvent): void => {
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
+    if (rest === e.pointerId) {
+      // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
+      // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
+      // chooses nothing at its lift; the rest is still counted and the sheet stands until the lift, which alone
+      // closes it as the rule says.
+      const p = toCanvas(e);
+      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      return;
+    }
+    if (answer === e.pointerId) {
+      // A finger that leaves its landing on a button of the prompt answers nothing at its lift (as on a card).
+      const p = toCanvas(e);
+      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      return;
+    }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
+      // A finger still inside the stick's dead zone of its landing on a control has not begun to drag: nothing moves.
+      if (taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy))) return;
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
       // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
       if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
@@ -533,6 +1729,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     stick.move(p.x, p.y);
     steerFromTouch();
   };
+  /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
+  const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
@@ -541,7 +1739,54 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
-    if (drag !== null && drag.pointer === e.pointerId) { drag = null; return; }
+    if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
+    if (pick !== null && pick.pointer === e.pointerId) {
+      // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
+      // then; released elsewhere, or taken away by the browser (pointercancel), it chooses nothing.
+      const was = pick;
+      pick = null;
+      if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.screen === screenKey()) {
+        const hit = controlAt(toCanvas(e));
+        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); core.act(hit.id, was.along); }
+      }
+      return;
+    }
+    if (rest === e.pointerId) {
+      rest = null;
+      // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
+      // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
+      // does a finger that left its landing or a touch the browser took away (pointercancel).
+      const how = core.handLift(restedS(e.timeStamp));
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
+    if (answer === e.pointerId) {
+      answer = null;
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
+    if (drag !== null && drag.pointer === e.pointerId) {
+      drag = null;
+      // The finger lifted where it landed: a tap. The control under the landing acts now, if it is still the one
+      // pressed on the screen that stood then; a touch the browser took away (pointercancel) picks nothing.
+      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
+      taps.drop();
+      if (tap !== null && core.pressed() && tap.screen === screenKey()) {
+        const hit = controlAt(tap);
+        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); core.act(hit.id, tap.along); }
+      }
+      return;
+    }
     if (stick.pointer !== e.pointerId) return;
     stick.end();
     core.steer(0, 0);
@@ -551,6 +1796,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     keys.clear();
     if (stick.pointer !== null) stick.end();
     drag = null;
+    taps.drop();
+    pick = null;
+    lifts.clear();
+    answer = null;
+    if (rest !== null) { rest = null; core.handLift(); }
+    mouse.held = false;
     core.steer(0, 0);
   };
   /**
@@ -578,6 +1829,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   function loop(t: number): void {
     if (dead) return;
+    pictureAt = t;
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
@@ -586,19 +1838,70 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // laid on the card, the programs made) lies in that picture, before the ride's clock begins.
     // The player's frame cap (game-plan/GAME-PLAN-settings.md l.42): a frame of the display the pace leaves out
     // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
-    if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
-      // The controller is read once per step; the accumulator says how many steps this picture runs.
-      step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
-      idle: pollPad,
-      paint,
-      wait: () => { if (stage) finish(stage); },
+    // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
+    // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
+    const ran = underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+      // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
+      // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
+      // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
+      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && !formsOwed && !core.holding(), {
+        // The controller is read once per step; the accumulator says how many steps this picture runs.
+        // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
+        step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
+        idle: () => { clocked = false; pollPad(); },
+        // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
+        paint: (alpha) => { paint(alpha); world.pictured(); },
+        wait: () => { if (stage) finish(stage); },
+      });
     });
-    raf = requestAnimationFrame(loop);
+    if (ran) raf = requestAnimationFrame(loop);
   }
+
+  /** A ride stands and has not ended: a throw of the loop is one "in a ride" (BUILD-55, point 2). */
+  const riding = (): boolean => { const state = core.state(); return state !== null && state.run.end === null; };
+
+  /**
+   * The loop threw in a ride: the page is halted (core.halt: nothing steps, nothing is written), the held
+   * input goes, what was laid goes (nothing of it stands under the plate), and the plate is painted.
+   */
+  function rideStopped(): void {
+    core.halt();
+    if (!core.halted()) return;
+    letGo();
+    composed = null;
+    composedKey = '';
+    plateFor = '';
+    plateWatch();
+    raf = requestAnimationFrame(plateLoop);
+  }
+
+  /**
+   * Under the plate, in the place of the loop that stopped: `plateLoop`, a frame of the display a call. It
+   * steps nothing and draws no picture of the ride.
+   * PICK (BUILD-55 2 (b): the one action is "reached by every input the game takes"; a page is told of a
+   * controller's button by reading the controller, which the loop did): the controller is read here for the
+   * plate's action alone; and the plate is painted again only where what it was painted for has changed (the
+   * window, the Text size, a picture of the kit or a file that has come, the device that leads: the ring of
+   * the focus). Undone by not asking `plateLoop`: the plate then takes the keys and the pointer alone, painted
+   * once.
+   */
+  function plateWatch(): void {
+    try {
+      pollPad();
+      const now = JSON.stringify([core.layout(), textPct(), kit.stamp(), lastDevice, pending.size, composedKey === '']);
+      if (now !== plateFor) { plateFor = now; paintPlate(); }
+    } catch (fault) { console.error(fault); }
+  }
+  const plateLoop = (): void => { if (dead) return; plateWatch(); raf = requestAnimationFrame(plateLoop); };
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
     stage = await createStage(canvas, win.width, win.height);
+    // Each sheet of a land on the card before its first step (src/app/world.ts `card`); the played game tells the
+    // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
+    // stay, and a recording is the same whether or not its card was lost).
+    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven);
+    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
     // saved as for a page out of sight, and nothing steps until a press after the context is back
@@ -606,7 +1909,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // press; its caller steps it, and a recording must be the same whether or not its card lost the context.
     if (!driven) {
       stage.context.onChange((event) => {
-        if (event !== 'lost') { core.contextBack(); return; }
+        // THE CARD IS BACK (the lead's order of Dec 7, 2026, 2:29 AM MT): the door loads the land's sheets again
+        // from their files, they are sent and told anew (src/app/world.ts `back`), and only then does the core's
+        // hold of the lost context end: a press before that answer is no fresh press (Resume is held), and the
+        // world is not drawn until it (`world.returning`, in `paint`). A return a newer loss overtook ends nothing.
+        // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
+        // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
+        // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
+        if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
+        world.lost();
         letGo();
         const paused = core.contextLost();
         if (paused !== null) void keep(paused.state, paused.why);
@@ -614,7 +1925,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     }
     fit();
     refresh();
-    await Promise.all([...pending, kit.ready]);
+    // THE KIT IN TWO PARTS: a page by the clock does not wait for the kit here; its loop lays the first screen
+    // when its own pictures have come, and `ready` waits for that below.
+    if (!twoParts) await Promise.all([...pending, kit.ready]);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -623,6 +1936,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
@@ -632,7 +1946,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     paint(0);
+    // THE DRIVEN PAGE IS READY WHEN WHAT ITS FIRST PAINT ASKED HAS COME (the lead's ruling of Dec 6, 2026,
+    // 10:52 AM MT, (a)): the first composing asks the widths' table (src/ui/compose.ts), after the list waited
+    // for above was taken. The screen is laid again with it, so a still taken at `ready` holds the words as they
+    // are measured, and a press made at `ready` finds its control.
+    while (!twoParts && pending.size > 0) { await Promise.all([...pending]); paint(0); }
     if (!driven) raf = requestAnimationFrame(loop);
+    // The page is ready when its first screen stands (`kitHolds`), or the kit is whole, whichever is first.
+    if (twoParts) await Promise.race([firstStands, kit.ready]);
   })();
 
   const game: AppGame = {
@@ -679,6 +2000,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     setFlashing(word) { core.store.setSetting('flashing', word); },
     guideArrows: () => core.store.guideArrows(),
     setGuideArrows(on) { core.store.setGuideArrows(on); },
+    displayDoors: () => display.report((name) => core.store.setting(name)).map((door) => ({ ...door, values: valuesOf(door.setting) })),
     reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),
@@ -689,8 +2011,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
         ...failedPacks(world.report()),
+        { id: 'app.land-parts', what: 'While a land is asked for after RIDE, the bar under RIDE counts the land as one part, come when its door answers: it stands, then jumps, where the land\'s own files would fill it evenly (src/app/world.ts `WorldBoot.landParts`).', endsWhen: 'The door of the lands names its count (`WorldDoor.coming`); no edit of the app then.' },
         ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
@@ -699,9 +2022,42 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
-    laid: () => (composed === null ? null : scrollOf),
+    lateAsks: () => [...(kit.late?.() ?? [])],
+    handed: () => kit.handed?.() ?? null,
+    kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
+    laid: () => (composed === null ? null : laidAs),
+    aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
+    shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
+    drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
+    capsShown() {
+      refresh();
+      if (composed === null) return [];
+      const list = controlsNow();
+      return composed.items.flatMap((item) => {
+        if (item.kind === 'text' || item.piece === undefined || item.alpha <= 0 || !KEY_CAPS.some((cap) => item.piece!.part.startsWith(cap))) return [];
+        const [x, y] = [item.rect.x + item.rect.width / 2, item.rect.y + item.rect.height / 2];
+        // The inner control wins where two lie over each other, as under a press (`controlAt`).
+        const on = [...list].reverse().find((c) => !c.unseen && x >= c.drawn.x && y >= c.drawn.y && x < c.drawn.x + c.drawn.width && y < c.drawn.y + c.drawn.height);
+        return on === undefined ? [] : [{ on: on.id, part: item.piece.part }];
+      });
+    },
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    stick: () => ({ reachPx: stick.reach(), middle: stick.middle(), steer: stick.steer(), drawn: stickShown }),
+    taken() {
+      refresh();
+      if (taken === null || composed === null) return null;
+      const pieces = composed.items.flatMap((item) => (item.kind !== 'text' && item.piece !== undefined ? [{ piece: item.piece, rect: item.rect }] : []));
+      const track = pieces.find((item) => item.piece.part === SLIDER_TRACK);
+      const fill = pieces.filter((item) => item.piece.part === SLIDER_FILL).reduce((sum, item) => sum + item.rect.width, 0);
+      return { control: taken.mark.control, share: taken.mark.share(), bar: track === undefined ? null : { ...track.rect }, fill, pressed: pieces.some((item) => item.piece.state === PRESSED) };
+    },
+    drawNow() { paint(0); if (stage) finish(stage); },
+    ruleLands() {
+      return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
+        land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),
+      }));
+    },
     barKindFights() {
       const out: Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>> = {};
       for (const land of core.data.tables.levels) for (const row of land.levels) {
@@ -713,8 +2069,42 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       }
       return out;
     },
-    pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
+    // PICK (R119 says "the press that starts a level"; src/app/core.ts, the picks there): a tool's press is a
+    // tool's door, as `startRun` is. It waits for no land, so the ride stands when the call returns, as every
+    // check that presses and reads at once has it; the plate's own two controls are pressed as a player's.
+    pressControl(id) {
+      refresh();
+      if (!core.pressed()) return false;
+      const ask = core.onLandAsk;
+      // While the rest of a kit in two parts comes the ride such a press begins stands when the kit is whole,
+      // not when the call returns (`toolWaits`); a driven page's kit is never in two parts.
+      if (core.refused() === null) core.onLandAsk = early() ? toolWaits : null;
+      try { return core.act(id) !== 'none'; } finally { core.onLandAsk = ask; }
+    },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
+    wayBack: () => ({ held: fieldStill !== null, ...stills, bytes: fieldStill === null ? 0 : fieldStill.texture.source.pixelWidth * fieldStill.texture.source.pixelHeight * BYTES_A_DOT }),
+    handShow() {
+      const shown = levelUpShown(handPaint);
+      const lights = Object.fromEntries((Object.keys(shown) as LevelUpPart[]).map((part) => [part, shown[part] !== null])) as Record<LevelUpPart, boolean>;
+      const seat = (layer: Container): number => (layer.parent === null ? -1 : layer.parent === painter.root ? painter.root.getChildIndex(layer) : layer.parent.parent === painter.root ? painter.root.getChildIndex(layer.parent) : -1);
+      const names = Object.keys(handPaint) as (keyof LevelUpShowLayers)[];
+      const each = <T>(of: (layer: Container) => T): Record<keyof LevelUpShowLayers, T> => Object.fromEntries(names.map((name) => [name, of(handPaint[name])])) as Record<keyof LevelUpShowLayers, T>;
+      return { lights, seats: each(seat), straight: each((layer) => layer.parent === painter.root), laid: painter.root.children.length, depths: (composed?.depths ?? []).map((d) => ({ ...d, rect: { ...d.rect } })) };
+    },
+    chestShow() {
+      const look = chestShowShown(chestPaint);
+      const names = Object.keys(chestPaint) as (keyof ChestShowLayers)[];
+      const corners = 3; // a triangle's
+      const count = (list: { indices: number[] } | undefined): number => (list === undefined ? 0 : list.indices.length / corners);
+      return {
+        shown: look !== null,
+        lights: { back: count(look?.back), front: count(look?.front), top: count(look?.top) },
+        coins: look?.coins.length ?? 0,
+        moves: look?.moves.length ?? 0,
+        seats: Object.fromEntries(names.map((name) => [name, chestPaint[name].parent === painter.root ? painter.root.getChildIndex(chestPaint[name]) : -1])) as Record<keyof ChestShowLayers, number>,
+        light: chestPaint.under.alpha,
+      };
+    },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
@@ -726,13 +2116,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
       stopWatch?.();
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
+      dropStill();
       scene.destroy();
       painter.destroy();
+      // The paint's four Containers are the app's: let go after the painter has taken them out of its picture.
+      for (const layer of Object.values(handPaint)) layer.destroy({ children: true });
+      for (const layer of Object.values(chestPaint)) layer.destroy({ children: true });
       stage?.renderer.destroy();
     },
   };

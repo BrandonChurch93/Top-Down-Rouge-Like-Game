@@ -3,9 +3,9 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
-import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
+import { NOT_HELD_WHYS, addHazard, carryBack, carryOf, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround, wayForward } from '../contract/index';
+import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, SimData, State, Vec } from '../contract/index';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, landBodyOfRole, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, roleOfBody, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
@@ -16,9 +16,12 @@ import type { RingAsk, RingPlan } from './ring';
 import { ruleActing } from './rule-met';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
+import { shownNow, tierOfArrival } from './tier';
+import type { TierBook } from './tier';
 
 export * from './plan-of-level';
 export * from './file';
+export * from './tier';
 export { eliteSlotBodies, lessonBeatS, mapShapes, stampedeLaneWidthL, walledLevel } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
@@ -53,9 +56,12 @@ interface Pending extends JsonObject {
   vh: number;
 }
 
-/** What an elite left with, beside its health (ENEMIES-bosses.md l.71): its timers, and where it stood in the view. */
+/**
+ * What an elite left with, beside its health (ENEMIES-bosses.md l.71): where it stood in the view, and the
+ * words of its bag the contract names as carried (CARRY_WORDS: its timers, a land rule's note), each where
+ * its bag held one, as carryOf read them and carryBack hands them back.
+ */
 interface Kept extends JsonObject {
-  left: JsonObject['x'];
   rx: number;
   ry: number;
 }
@@ -159,6 +165,12 @@ interface Own {
   fileBook?: FileBook;
   /** True once the land's rule was met on this run and `landRuleMet` said (./rule-met.ts); absent before. */
   ruleMet?: true;
+  /**
+   * The tougher tier's book of the level (./tier.ts, TierBook): the roles whose tougher form was shown and
+   * the tick the beat of the last first showing ends (`tier_first_beat_s`). Absent until the level's first
+   * tougher arrival of a role of the waves, so on every level under the tier's first.
+   */
+  tier?: TierBook;
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -206,17 +218,11 @@ function promised(state: State): number {
  * The births the casts under way have promised (the manager's BUILD-53, point 10, as the lead told it on Dec
  * 4, 2026, 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as
  * taken from the tell on)"): a place under the cap for each circle a cast has laid, from its tell to its
- * births. A stand-in (the contract holds no word of a promise, asked as R97; the director imports nothing of
- * the enemies' folder): the count is read in the casters' own bags, where the enemies' Host.promise writes
- * the places, x then y, under `births`; a caster that is gone promises none.
+ * births. The count is the contract's word (R97, EnemiesModule.promisedBirths: "The director reads this word
+ * and no bag of a body's `ai`"; "absent is 0": a module that summons nothing holds no word).
  */
-function promisedBirths(state: State): number {
-  let n = 0;
-  for (const e of state.enemies) {
-    const at = e.gone ? undefined : e.ai['births'];
-    if (Array.isArray(at)) n += at.length / 2;
-  }
-  return n;
+function promisedBirths(state: State, ctx: Ctx): number {
+  return ctx.modules.enemies.promisedBirths?.(state) ?? 0;
 }
 
 /**
@@ -224,8 +230,8 @@ function promisedBirths(state: State): number {
  * 017, rule 1: the cap "is of the bodies the director lays"), over those a running warning has promised and
  * over the births a cast has promised.
  */
-function eventRoom(state: State): number {
-  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state));
+function eventRoom(state: State, ctx: Ctx): number {
+  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state) - promisedBirths(state, ctx));
 }
 
 /**
@@ -234,14 +240,24 @@ function eventRoom(state: State): number {
  * the lower: no event is larger than what the event's cap holds over the ordinary one. Nor in the room a cast
  * has promised its births (BUILD-53, point 10 (b); promisedBirths): the count they stop at is lower by those.
  */
-function arrivalsCap(state: State): number {
-  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state);
+function arrivalsCap(state: State, ctx: Ctx): number {
+  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state)) - promisedBirths(state, ctx);
 }
 
-/** The rider's heading: where he rides, or where he faces when he stands still. */
+/**
+ * The rider's heading: where he rides, or the way forward when he stands still (BALANCE.md l.338, "the 120
+ * degree arc ahead of where the knight is riding"; GAME-PLAN-systems.md l.92, "Facing is the last direction
+ * ridden; he keeps it while standing still"; addendum 036, rule 6).
+ * PICK (addendum 036, rule 6 names the reader and leaves the reading to its owner; the lead took this one on
+ * Dec 5, 2026, 10:57 PM MT): a rider who moves gives his velocity as before; one who stands gives the way
+ * forward, the contract's one function of it (rider.dir, or what is told while a side is told).
+ * To undo: the last lines back to `state.rider.facing > 0 ? 0 : Math.PI`.
+ */
 function heading(state: State): number {
   const v = state.rider.vel;
-  return v.x !== 0 || v.y !== 0 ? atan2(v.y, v.x) : state.rider.facing > 0 ? 0 : Math.PI;
+  if (v.x !== 0 || v.y !== 0) return atan2(v.y, v.x);
+  const way = wayForward(state);
+  return atan2(way.y, way.x);
 }
 
 /**
@@ -320,12 +336,46 @@ function freeAt(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
  * nearest free place is not taken here, because it may lie nearer the screen than the place asked. A flier's
  * place is read as a ground body's: the director reads bodies by their data ids and not whether they fly.
  * With none free on the way the last is given, and enemies.spawn puts the body clear.
+ * R126 (the lead's ruling of Dec 4, 2026, 7:56 PM MT: "R126 is the exact cut of the march"): a point whose
+ * centre is past a wall, on a way that does not lead back across that wall, is never free and neither is any
+ * point after it, for the field holds a thing inside the walls (pastWalls); the field is not asked there and
+ * the march is walked to its end by the same sums, so the place given is the place given before, to the last
+ * bit (tests/sim/director/march.test.ts holds the plain march as the judge). MEASURED Dec 4, 2026, on LA1.3
+ * at the top wall: 647 asks of the field a waiting step before, 66 after; no place, draw or tick moved.
  */
 export function freeOutward(state: State, ctx: Ctx, place: Vec, radius: number, ux: number, uy: number): Vec {
   let at = place;
   const steps = radius > 0 ? Math.ceil(solidsReach(ctx.data) / radius) : 0;
-  for (let i = 0; i < steps && !freeAt(state, ctx, at, radius); i++) at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  // A field with no word of free places calls every place free (freeAt): nothing is cut there.
+  const held = ctx.modules.field.freePlace !== undefined;
+  for (let i = 0; i < steps; i++) {
+    if (held && pastWalls(state, at, ux, uy)) {
+      let x = at.x;
+      let y = at.y;
+      for (; i < steps; i++) {
+        x = x + ux * radius;
+        y = y + uy * radius;
+      }
+      return { x, y };
+    }
+    if (freeAt(state, ctx, at, radius)) break;
+    at = { x: at.x + ux * radius, y: at.y + uy * radius };
+  }
   return at;
+}
+
+/**
+ * True when a place's centre is past a wall of the level and the way (ux, uy) does not lead back across that
+ * wall: every place further along the way is past it too. The field gives no such place back unmoved, whatever
+ * the thing's radius (the contract's Field.bounds: "The camera's clamp, the director's spawn points, the
+ * ring's slide and freePlace read it"; the field holds a thing inside the walls before it looks at a solid),
+ * so freeAt is false there without the asking. A way with no wall (a null edge) and an Open Field hold nobody.
+ */
+function pastWalls(state: State, at: Vec, ux: number, uy: number): boolean {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return false;
+  return (b.x0 !== null && at.x < b.x0 && ux <= 0) || (b.x1 !== null && at.x > b.x1 && ux >= 0)
+    || (b.y0 !== null && at.y < b.y0 && uy <= 0) || (b.y1 !== null && at.y > b.y1 && uy >= 0);
 }
 
 /** The point where a ray from the view's centre crosses the view's rectangle grown by `out` on every side. */
@@ -613,6 +663,81 @@ export function eventBody(kind: (typeof EVENT_KINDS)[number], taught: WaveBody[]
   return light ?? medium ?? first;
 }
 
+/** What brings a body to a level (levelBodies), in the order the causes are asked. */
+export const LEVEL_BODY_CAUSES = ['wave', 'elite', 'event', 'gold', 'raise', 'split'] as const;
+export type LevelBodyCause = (typeof LEVEL_BODY_CAUSES)[number];
+
+/** A body a level can bear: the catalogue's id and the form it is born in, what brings it, and the body that bears it. */
+export interface LevelBody {
+  body: DataId;
+  form: EnemyForm;
+  /** The first of the causes that brings it: the waves, an elite slot, an event, the gold runner, a Summoner's raise, a Splitter's Split. */
+  by: LevelBodyCause;
+  /** For a raise and a split, the body that bears it; null else. */
+  of: DataId | null;
+}
+
+/** The role that raises, the role it raises, and the role that splits (ENEMIES-behaviours.md l.366, l.340). */
+const RAISER_ROLE = 'Summoner';
+const RAISED_ROLE = 'Swarmer';
+const SPLITTER_ROLE = 'Splitter';
+/** The forms whose body plays its role's own cards (the enemies' tierOf): a named elite plays its own. */
+const ROLE_FORMS: readonly EnemyForm[] = ['regular', 'event', 'helper', 'elite'];
+
+/**
+ * Every body a level can bear, with what those bear in turn (the lead's order O1421 of Dec 5, 2026; the
+ * shape settled with the sheets' builder, 7:08 AM MT): each (body, form) once, in a fixed order, by the data
+ * alone, before a State is. What this module sends: the taught bodies of the waves, the elite slots, the
+ * events' bodies by every outcome of their draw (the sweep's flock in the stampede's place where the level
+ * has met it), the gold runner. What those bear, followed to its end: a Summoner's raise is the swarm body
+ * of its land (l.366, "local Fodder swarm bodies"), a Splitter's children are its own body (l.340), each
+ * born as a regular (the enemies' spawnChild).
+ * NOT HELD: the level's boss, giant or lord, their helpers and what their cards bear (levels.json's fights
+ * and the boss's folders), what a named elite's card bears (the elites' folder: a summon's child, a planted
+ * part), and a land rule's own. A body the level's cap or its clock never lets in is held all the same: the
+ * word says what can come, not what does.
+ * PICK (O1421 names "every body a level can bear" and no reading of a body one cause brings in two forms or
+ * two causes bring in one): the key is (body, form), and `by` is the first cause in the order above. To undo:
+ * `add`.
+ */
+export function levelBodies(data: SimData, level: LevelData): LevelBody[] {
+  const out: LevelBody[] = [];
+  const add = (body: DataId, form: EnemyForm, by: LevelBodyCause, of: DataId | null): void => {
+    if (!out.some((b) => b.body === body && b.form === form)) out.push({ body, form, by, of });
+  };
+  const taught = taughtBodies(data, level);
+  for (const b of taught) add(b.id, 'regular', 'wave', null);
+  for (const slot of eliteSlots(data, level)) add(slot.body, slot.form, 'elite', null);
+  const sweep = sweepBody(data, level);
+  if (sweep !== null) add(sweep.id, 'event', 'event', null);
+  if (taught.length > 0) {
+    for (const kind of EVENT_KINDS) {
+      // The stampede's turn is the sweep's on a level that has met the flock (runEvents).
+      if (kind === 'stampede' && sweep !== null) continue;
+      // Every outcome of the kind's draw: the draw names its own count.
+      let outcomes = 1;
+      for (let k = 0; k < outcomes; k++) {
+        const body = eventBody(kind, taught, (n) => {
+          if (n > outcomes) outcomes = n;
+          return k < n ? k : n - 1;
+        });
+        add(body.id, 'event', 'event', null);
+      }
+    }
+  }
+  const runner = goldRunner(data, level);
+  if (runner !== null && taught.some((b) => b.id === runner.id)) add(runner.id, 'regular', 'gold', null);
+  const raised = landBodyOfRole(data, level, RAISED_ROLE);
+  for (let i = 0; i < out.length; i++) {
+    const { body, form } = out[i]!;
+    if (!ROLE_FORMS.includes(form)) continue;
+    const role = roleOfBody(data, level, body);
+    if (role === RAISER_ROLE && raised !== null) add(raised, 'regular', 'raise', body);
+    if (role === SPLITTER_ROLE) add(body, 'regular', 'split', body);
+  }
+  return out;
+}
+
 /**
  * The ring's mark, in view (BALANCE-feel.md l.105: an attack that comes from off the screen paints "its
  * lane/line danger mark for the full tell duration"; a mark where the bodies land, past the view's corner,
@@ -831,13 +956,26 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
   const mult = hpMult ?? hpGrowth(ctx.data, levelOf(state, ctx), waveS(state, ctx));
   // The way a body rides in from its edge (contract 3, E1, SpawnRequest.heading): a stampede's, a sweep's.
   const way = heading ? { heading: { x: heading.x, y: heading.y } } : {};
-  return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way });
+  // The tougher tier by the clock (./tier.ts): what this arrival is on this tick, asked before the body is
+  // born. Every body the director asks for passes here, so every one is asked; a form that holds no tier
+  // (an elite that returns, for one) is answered plain there.
+  const own = ownOf(state);
+  const level = levelOf(state, ctx);
+  const tier = tierOfArrival(state, ctx, level, body, form, own.tier ?? null, state.clock.tick < own.lessonUntil);
+  // The word of the body (the contract's SpawnRequest.tougher: "Who asks writes it ...; the enemies read it at
+  // the spawn and copy it to Enemy.tougher"): asked here and never written on the body by this module; a
+  // plain asking leaves the word out (l.643, l.645: a body keeps the tier it came with).
+  const word = tier === 'plain' ? {} : { tougher: true as const };
+  const e = ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way, ...word });
+  // The first showing of a role's tougher form on this level: the role noted, the beat begun (the pick 8).
+  if (tier === 'first') own.tier = shownNow(state, ctx, level, body, own.tier ?? null);
+  return e;
 }
 
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
 function makeRoom(state: State, ctx: Ctx): void {
   const all = bodies(state);
-  if (all.length < arrivalsCap(state)) return;
+  if (all.length < arrivalsCap(state, ctx)) return;
   const ordinary = all.filter((e) => e.form === 'regular');
   const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
@@ -856,7 +994,12 @@ function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
   makeRoom(state, ctx);
   const e = request(state, ctx, def.body, def.form, place, slot);
   ownOf(state).elites.push({ id: e.id, slot });
-  ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot });
+  // The veteran's word (events.ts, Contract 3, V5: "`veteran` is true when the elites' data names this one
+  // the veteran; absent else"; ENEMIES-elites.md l.24, "Starting on Level 6 of each land, named elites
+  // appear in veteran trim"): a named body of the slots on a level of its land from the data's
+  // `elite_veteran_from_level` on, the level the elites' own hand reads its cards by. No key at all else.
+  const veteran = def.form === 'namedElite' && level.level >= ctx.data.number('elite_veteran_from_level');
+  ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot, ...(veteran ? { veteran } : {}) });
   return true;
 }
 
@@ -969,6 +1112,20 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
   }
 }
 
+/**
+ * True on a step from which no later step is left before the level's end: an event told now puts the next
+ * tick the gap is over (BALANCE.md l.330, "no two within ev_min_gap_s") inside the clear seconds before the
+ * warning of the level's last boss ("none in ev_boss_clear_s before a boss warning"), or past it. Only the
+ * last boss's window is asked: after an earlier fight the wave clock runs on and a time that waited comes.
+ * The second of that next tick is reckoned as runEvents will reckon it then, from the wave clock's ticks.
+ */
+function lastStep(state: State, ctx: Ctx, level: LevelData): boolean {
+  const end = level.fights.find((f) => f.last);
+  if (!end) return false;
+  const then = (state.clock.wave + ctx.ticks(ctx.data.number('ev_min_gap_s'))) / ctx.data.stepHz;
+  return end.atS - then <= ctx.data.number('ev_boss_clear_s');
+}
+
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
 function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const own = ownOf(state);
@@ -988,8 +1145,30 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
   // safe tick (ENEMIES-behaviours.md l.648) and holds no other event back.
   const sweep = sweepBody(data, level);
-  const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
-  let told = false;
+  // PICK (BALANCE.md l.321 to l.332 give each kind its first time and its period, the gold runner his times,
+  // `ev_min_gap_s` and `ev_boss_clear_s`, and no order among events that wait on the gap; work/OWED.md O1946;
+  // the lead's yes of Dec 8, 2026, 12:30 AM MT): of the kinds due on a tick the first that may start is told,
+  // in the order of EVENT_KINDS (stampede, ring, ambush), and the gold runner is sent only on a tick none of
+  // the three is told (below). So a kind that came due after a runner's time goes before him where both wait
+  // on one gap. To undo: order the due kinds and the runner by the time each came due (own.next and
+  // goldTimesS), first due first.
+  // The one place the order turns (the lead's ruling of Dec 8, 2026, 1:05 AM MT: "the runner goes before the
+  // kinds on the one step from which no later gap-over step is left before the clear window that would take
+  // him away; the lord level by the same rule; everywhere else the order by kind stands"; BALANCE.md l.328
+  // gives the runner named times, l.325 to l.327 give a kind a first time and a period: "A kind that slips
+  // by one gap loses nothing; a runner that never comes is a named thing of the plan not given").
+  // PICK (the ruling names the step and not what a runner with no place on it does): the order is the
+  // mirror of the one above. On the last step (lastStep, below) the runner is asked first; where he comes,
+  // no kind is told on that step; where he does not (none is owed, the one before him is on the field, or
+  // he has no place inside walls on this tick), the kinds are asked as ever, and he is not asked a second
+  // time on the tick. To undo: hold the kinds back on a last step for as long as a runner is owed.
+  const last = gapOver && !bossNear && lastStep(state, ctx, level);
+  let told = last && sendGold(state, ctx, level);
+  if (told) {
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
+  }
+  const due = gapOver && !bossNear && !told ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
@@ -1011,7 +1190,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     // PICK (the same ruling: "Whether a part too small to read as its event waits instead is the enemies'
     // agent's marked pick"; BALANCE.md l.325 to l.327 give each event its size and no least part of it): a
     // part of one body or more is told. To undo: ask `room < least` here, with the least a kind reads by.
-    const room = eventRoom(state);
+    const room = eventRoom(state, ctx);
     if (room === 0) {
       noteNoRoom(state, kind);
       continue;
@@ -1046,7 +1225,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     told = true;
     break;
   }
-  if (!told && gapOver && !bossNear && sendGold(state, ctx, level)) {
+  if (!told && !last && gapOver && !bossNear && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
@@ -1082,15 +1261,21 @@ function alive(state: State, id: number): boolean {
 /**
  * What stands on the field on this tick, as far as the rows ask (./plan-of-level.ts, LiveNow): a lesson's
  * beat and whether it is an event-only lesson's; the gold runner; an event in play, as the sweep counts it
- * (formSweep: a warning that runs, or a body it brought); the row's last quiet seconds.
+ * (formSweep: a warning that runs, or a body it brought); the event-only flock (ENEMIES-behaviours.md l.649,
+ * "while active"); the row's last quiet seconds.
+ * PICK (l.649, "while active", names no start and no end of the flock's time): from the step its bodies form
+ * outside an edge (its own hand marks the lane from then) to the step the last of them is off the field. To
+ * undo: one line here.
  */
 export function liveNow(state: State, ctx: Ctx, level: LevelData): LiveNow {
   const own = ownOf(state);
+  const brought = bodies(state).filter((e) => e.form === 'event');
   return {
     lessonBeat: state.clock.tick < own.lessonUntil,
     eventLesson: own.eventBeatUntil !== undefined && state.clock.tick < own.eventBeatUntil,
     gold: own.gold !== undefined && own.gold.id >= 0 && alive(state, own.gold.id),
-    scripted: own.pending.length > 0 || bodies(state).some((e) => e.form === 'event'),
+    scripted: own.pending.length > 0 || brought.length > 0,
+    flock: brought.some((e) => e.role === SWEEP_ROLE),
     quiet: quietAt(level, waveS(state, ctx)),
   };
 }
@@ -1162,7 +1347,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   }
   // The flock forms at once, so it is told by the part that is born; with room for none it waits unsaid in
   // its window (BUILD-47 (b); eventRoom).
-  const room = eventRoom(state);
+  const room = eventRoom(state, ctx);
   if (room === 0) return 'noRoom';
   const size = Math.min(own.sweepDue.size, room);
   if (size === 0) return 'wait';
@@ -1449,7 +1634,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
     const slot = plan.slots[at]!;
-    if (count >= arrivalsCap(state)) {
+    if (count >= arrivalsCap(state, ctx)) {
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
@@ -1469,7 +1654,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       // spawns by themselves"; l.523, "do not increase the wave population"). Whether a file marches is the
       // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
       // branch.
-      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state) - count));
+      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state, ctx) - count));
       if (born === 0) {
         // No legal place inside the walls on this tick (BALANCE-feel.md l.398, "or defers"): the arrival is
         // kept and asked again on the next tick, as below.
@@ -1603,12 +1788,10 @@ export const director: DirectorModule = {
         own.kept.shift();
         makeRoom(state, ctx);
         const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
-        // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
-        // bag, as the enemies wrote them; the director does not read them.
-        if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
-        // And the note a land rule kept on its carrier (the enemies' LandRule.keep), where there is one.
-        const note = kept?.['note'];
-        if (note !== undefined) e.ai['note'] = note;
+        // SpawnRequest holds no timers: what the body left with (its timers, and the note a land rule kept on
+        // its carrier, the enemies' LandRule.keep) is handed back into its own bag by the contract's word
+        // (carryBack), as the enemies wrote it; the director does not read it.
+        if (kept) carryBack(e, kept);
         own.elites.push({ id: e.id, slot: held.slot });
         own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
         ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
@@ -1650,12 +1833,10 @@ export const director: DirectorModule = {
       const rx = e.pos.x - state.view.x;
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');
-      // The enemies leave the timers of a withdrawn body in its own bag (`left`): kept as they are.
-      const kept: Kept = { left: e.ai['left'], rx, ry };
-      // The note of a land rule's (the enemies' own word, `note` in the bag): kept as it is, where there is one.
-      const note = e.ai['note'];
-      if (note !== undefined) kept['note'] = note;
-      own.kept.push(kept);
+      // What the enemies leave in the bag of a withdrawn body for the one that holds it (its timers, and a
+      // land rule's note where there is one), by the contract's word (carryOf): kept as it is, beside the
+      // place it left at.
+      own.kept.push({ ...carryOf(e), rx, ry });
     }
     own.elites = [];
     dropPending(state);

@@ -1,5 +1,517 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 8:07 AM MT, Dec 7: ONE SHA FOR THE ROUND AFTER T56: 6597d102 on agent/signs-b-b319 (main c1274b26 merged; O1851, the Slag-Vent Slam's plus inside a locked ring); the whole gate on 6315bbcc, FAIL (3 red of 40)
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. MANIFEST not moved (src/data/MANIFEST.json equals main c1274b26's, by `git diff --quiet`).
+
+### 1. The head handed in
+
+- THE HEAD MEASURED: 6597d102d623cd0ede8542a0da9535771ce37941 = the join f03ba4f3 + main c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (T56, fetched by its full sha at 5,989 MB free; `git merge --no-ff`, 8f7a0048, no conflict, no line typed by me) + three commits of O1851 (dd500a38 red, 2bce3136 red, 6597d102 the cure). Main read by ls-remote at 7:18 AM: c1274b26.
+- THE JOIN OF THE LURE BOLTS IS IN MAIN ALREADY: 119aa86f (my two lines of src/sim/boss/marksman-la7.ts) is an ancestor of c1274b26 (`git merge-base --is-ancestor`); the merge 8f7a0048 differs from main c1274b26 by this file alone. Nothing of the join is left to hand in.
+- O1851 (the lead's ruling of Dec 6, 9:00 PM MT; the mapper's row; LA6-ashen-citadel.md l.76, ENEMIES-bosses.md l.127), in my two files only: src/sim/boss/bombardier-la6.ts (80 lines more, 6 fewer) and tests/sim/boss/bombardier-la6.test.ts (248 lines more). No path of the roles' builder is touched.
+- WHAT IT DOES: with the ring locked the Slam waits (`before`: a stand of no opening, asked again each tick) while the Hammer Warden stands farther from the ring's middle than r less the card's away (bombardierKit(...).ring.awayL); `twin` walks him toward the middle at Walk, whole strides, and holds him there through the Cannon Warden's own walk in (O1807) too; the Cannon Warden stands, not open; the loop's order stands. The state's one new field (`inward`, the ticks left) is left out where nobody is drawn in.
+- TWO PICKS, written at the seam: (a) the wait is the ticks of a walk across the whole ring at Walk (the role's own PICK of O1807), a tick a Freeze holds him is none of them (LR67); (b) the ticks used and he still too far out: the Slam is left out, `{ skip: true }`, and the loop goes on (ENEMIES-bosses.md l.145 "the boss takes its rest instead"). The role's O1807 ends in the Keg Lob; the seam for that, `{ plain: true }`, is built by J2 on his c2046953 (f2973803, STATED by him 7:30 AM), not landed: I take it up when a main holds it.
+- RED FIRST: dd500a38 (7 tests, 5 red, 2 hold what the cure may not move); 2bce3136 (two clauses more, and my own test's fault mended: the wait's loop ticked twice a round): 7 failed, 36 passed of 43 with the cure taken out; with it 43 passed. Before the cure the farthest ring's middle lay 7.17 L from the middle of a ring of 6 L against the knight at the wall, across (J2's figure, measured again here); after it 5.98 L, and he stands 3.47 to 3.50 L out when it is told (the ruling's length 3.5 L).
+- ON 6597d102, niced (nice -n 15), one at a time, nothing beside (7:21:30 to 7:35:43 AM for these four; the replay after them, alone too): `npx tsc --noEmit` exit 0; tests/sim/boss whole: 290 files (286 passed, 4 skipped), 4,863 tests: 4,814 passed, 0 failed, 37 skipped, 12 todo, exit 0, 648 s; the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 74 files passed, 1,213 tests: 1,210 passed, 3 expected fail, exit 0; `npm run build` exit 0; `npm run replay` (node tools/replay.mjs --twice --all-rates; it plays replays/ and then judged/, 17 files, and says its exit only after the last): the 6 of replays/ each PASS (every checkpoint and the end equal, twice, and at 30, 60 and 120 pictures a second; the last of them, replays/la7-5-all-seed-0.json, 130 of 130 checkpoints, end hash 036950abec3e6110, printed by 8:06 AM); the 11 of judged/ were still playing when this was written: NOT WAITED FOR. Its end goes into my next entry; a red of it is mailed at once.
+- THE STORED RIDES: none moves. None of the 17 is of land 6, by each file's own `start.level` (replays/: LA1.1 four, LA1.5 one, LA7.5 one; judged/: LA1.1 six, LA1.5 four, LA1.10 one), and the cure is reached only in the Citadel's Bombardier (the signature's `land: 6`). MEASURED for the 6 of replays/ (above); reasoned, NOT MEASURED, for the 11 of judged/ until the replay ends. I stored no ride.
+- NOT RUN: the whole npm test, the bots, the levels, the deep rides, the walk, the page checks, the determinism tool.
+- NOT MEASURED: whether the `continue` of J2's bombardier-ring-wall.test.ts for the Citadel can go with this cure (his file; one file's run, due after the replay's end so that nothing rides beside it; J2 hears it in one line).
+- The head that is pushed is this entry's commit on top of 6597d102: it differs from it by this file alone.
+
+### 2. A red met on the way, not of this head: tests/sim/boss/warlord-la7-ride.test.ts on J2's e7a0a574
+
+- MEASURED alone: green (8 passed) on 82bb6099, 6e282735, 19c34f6c, c58c1da5, dfcf63b2; red (1 failed, 7 passed: "the stronger form, seed 20261202 ... no step of his goes deeper", line 179, expected 1 to be 0) on e7a0a574 and on my first O1851 branch over it. Cause, by a probe not committed: tick 3988, the control rider stands on the Herald's rim (0.96 L) and the Herald strides 0.03 L at him as it leaves `back` of `reave`; the test counted the body's stride as a step of his.
+- KNOWN AND CURED BEFORE I MET IT (STATED by J2, 7:30 AM): the lead ruled at 5:49 AM that SIGNS A mends ride(); his 85ef0b75 is under J2's c2046953. I build no mend. Green on 6597d102 (in the folder's run above), which holds no e7a0a574.
+
+### 3. The whole gate of Phase 2 on main 6315bbcc (T54): FAIL
+
+- THE HEAD: 6315bbcc97e4cf4e9a13a6d21c09ab17534590d8, origin/main by ls-remote when the gate was prepared (prep.log); main moved to 82bb6099 (T55) at 12:53 AM while it rode, and it rode on to its end by the lead's word.
+- TIMES: prepared and launched 8:22:55 PM Dec 6; the build, the walk and the lands proof to 8:49:12 PM; the gate's own part 8:49:12 PM to 6:39:12 AM Dec 7 (9 h 50 min; 10 h 16 min in all). Alone, niced at 5 (my fault: the rule is 15; gate.sh says 15 now), the environment whole, GIT_NO_LAZY_FETCH=1 for the whole run, nothing fetched by hand.
+- THE LAST LINE: "FAIL (3 red of 40 lines); fail: M13, JUDGED; not built: none; not green: none; not measured on this host: M1; ... not due: M12.15". By kind: 36 PASS, 2 FAIL, 1 NOT MEASURED ON THIS HOST, 1 NOT DUE.
+- M1 NOT MEASURED ON THIS HOST: npm test exit 0 in 6,518.0 s, "Test Files 1876 passed | 6 skipped (1882)", "Tests 30630 passed | 35 expected fail | 143 skipped | 16 todo (30824)", 0 failed; 2 of the skipped (tests/ui/carry.test.ts) say this host could not ride them: research/round7/compose/layouts/ is not checked out here.
+- M13 FAIL: "npm run packs exit code 1": "[plugin boot-list] Error: boot-list: the build has 2 entries; the list is made for one page". The cure is the sheets builder's 2c3ef03d (STATED by the lead, 4:56 AM).
+- JUDGED FAIL: "1 fault: 1 view set in part: screens-menus.clip (level, second)". The capture builder's (STATED by the lead).
+- THE LONG STEPS, in minutes: LEVELS 139.5, npm test 108.6, PROGRAMS 104.1, M4 80.7, M5 62.1, DEEP 33.5, HELD 27.7, M12.8 26.1. No option of the gate rides one line alone.
+- DISK: 6,591 MB free at the start, 1,808 MB at the lowest (above the 1,500 MB line), 6,437 MB after out/work and dist were removed, 6,002 MB after the checkout of 82bb6099 (my mail of 6:44 AM said "6,4xx MB": these are the two figures). Memory available at the lowest: 2,735 MB.
+- THE RECORDS: /tmp/g/t54-6315bbcc/ on this machine (run.log, gate.log, phase-2.json, phase-2.log, phase-2-tests.json, the git trace, packs.json, play.json, levels.json, held.json, walk.json, disk.txt, mem.txt); phase-2.json, phase-2.log, gate.log, run.log, packs.json and the launch words went to the tools builder at the end; the capture builder's play record of 6315bbcc (sha256 2fc0c25a…, dist 945 files) was the one read by PLAY.
+- BEFORE IT, the gate on d76bc4f5 (T53): launched 5:01:13 PM Dec 6, STOPPED BY HAND at 8:21:44 PM by the lead's order of 8:19 PM (the gate on 6315bbcc at once). Lines printed by then: M1 FAIL (npm test exit 1 in 6,422.4 s, 1 failed: tests/capture/walk-holds.test.ts, "what a layout file holds of a list's place and of the focus ...", "Test timed out in 5000ms" after 10,943 ms: a time limit alone, the capture builder's file; on 6315bbcc the same test passed in 1,608 ms), DEEP PASS, M2 PASS, M3 PASS; M4 was running. It closes nothing.
+- FOR THE NEXT GATE (the lead's orders of 11:25 PM and 6:41 AM): prep.sh adds the sparse line /research/round7/compose/layouts/ with GIT_NO_LAZY_FETCH=1 and says the free disk before and after; gate.sh nices at 15; no gate before the lead names a head, and not before M13 and JUDGED are green alone on it.
+- FREE DISK when this was written: 5,206 MB.
+
+## 4:58 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS OVER THE MAIN OF T53: a88ea86c on agent/signs-b-b319 (442b45e2 + main d76bc4f5 merged), measured again
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE HEAD MEASURED: a88ea86c536fe00ffb089970b9810ef1209c4dbb = 442b45e28f225ba32156d6ab806bd038f5685411 (the entry below) + main d76bc4f5fa369c3bba11f42389b0def180772ee1 (T53, fetched by its full sha, `git merge`, no conflict, no line typed by me). Main read again by ls-remote just before this entry: d76bc4f5fa369c3bba11f42389b0def180772ee1.
+- ON a88ea86c, niced (nice -n 15), one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss whole (4:48:15 to 4:55:52 PM): 277 files (273 passed, 4 skipped), 4,706 tests: 4,658 passed, 0 failed, 37 skipped, 11 todo, exit 0; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways: 67 files, 1,133 tests: 1,130 passed, 3 expected fail (hand-paint, another owner's), 0 failed, exit 0; `npm run build` exit 0; status 0 lines after.
+- NOT RUN: the whole npm test, the replays, the bots, the levels, the deep rides, the walk, the page checks.
+- WHY BEFORE THE GATE: the whole gate on d76bc4f5 holds this tree for about nine hours and runs alone; the merge of main into the join could not be measured beside it, and the cut of T54 is at about 5:45 PM. The gate starts right after this entry, about 12 minutes later than it could have: my decision.
+- STILL OPEN AND NOT MINE (STATED by J2, 2:25 PM): the scene's row, the contract's clause, the riders' ride of her fight.
+- The head that is pushed is this entry's commit on top of a88ea86c: it differs from it by this file alone.
+
+## 2:35 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS, ONE HEAD FOR T54: 52435b3d on agent/signs-b-b319 (J2's green 4047cadb + my agent/signs-b 94fb8c5e)
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE HEAD MEASURED: 52435b3d504ffa87515e05dde2a984b7b94ad3dc. Two merges and no line typed by me: cf9de74e = my 119aa86f + J2's 4047cadbd736603bd21c1a42092ef0e96e7e0e82 (fetched by its full sha; it holds his T54 head ab543e55, J2b's d40a3d1a, my 119aa86f, his cure b8ef3d3d and his test ca0de0f7); 52435b3d = that + agent/signs-b 94fb8c5e (the T53 hand-in 8b1c1cbe and the one report history). Against 4047cadb the tree differs in 3 files, all mine and all of 94fb8c5e: src/sim/boss/warlord-la6.ts (comment words), tests/sim/boss/warlord-la6.test.ts, this report.
+- THE JOIN ITSELF is two lines of mine in src/sim/boss/marksman-la7.ts (119aa86f: the import of lureLines and `lines: lureLines` in followHerThrough's seams), red first at 7e0136bf. J2's role files are untouched by me.
+- MAIN IN IT: 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52), read by ls-remote just before this entry.
+- ON 52435b3d, niced (nice -n 15), one at a time, nothing beside: `npx tsc --noEmit` exit 0; tests/sim/boss whole (2:25:23 to 2:32:34 PM): 277 files (273 passed, 4 skipped), 4,705 tests: 4,657 passed, 0 failed, 37 skipped, 11 todo, exit 0 (J2's count on ca0de0f7 was 4,656 passed, 12 todo: the one more passed and one less todo is my warlord-la6 test of 6620c329); the red of 1:1x PM (marksman-shot-mouth clause 3) is green by J2's cure of his reader; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways: 66 files, 1,102 passed, 3 expected fail (hand-paint, another owner's), 0 failed, exit 0; `npm run build` exit 0; status 0 lines after.
+- NOT RUN: the whole npm test, the replays, the bots, the levels, the deep rides, the walk, the page checks. J2 runs the quick list, npm run replay and the build on 4047cadb (STATED, his mail of 2:25 PM).
+- NOT MINE AND STILL OPEN (STATED by J2): the scene's row (2533cafe), the contract builder's clause (1a9e8d12), the riders' ride of her fight. The join rides only with them, by the lead's word of 12:29 PM.
+- The head that is pushed is this entry's commit on top of 52435b3d: it differs from it by this file alone.
+
+## 1:43 PM MT, Dec 6: THE NEW STORE: a blobless .git in the same tree, proven on 8b1c1cbe; the old store removed (the lead, 1:27 and 1:36 PM)
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN. No file of the repo was changed by this: status 0 lines before and after, the index's tree equals HEAD's tree (b9f87481e276bfc5416cbb5faf25fe0e9c86d57d, by `git write-tree --missing-ok`).
+
+- WHY: the gate used 4,299 MB at its worst on 06f459f6 and 4.3 GB was free before the next main's fetch: no room. The old store held every blob it had ever met.
+- BEFORE THE OLD ONE WENT: status 0; no stash; every local commit no remote held was pushed under a name ending in -kept (8 names, 16 commits: agent/signs-b-union-t37-kept, -union-t38-kept, -union-t39-kept, -union-main-kept, -cloud-kept, -reflog-3e737008-kept, -reflog-00cb7fd5-kept, -reflog-faa59a94-kept); one commit that could not be pushed (eac113cc, a merge with no trailer) is kept as a bundle. The old config, config.worktree, info/, the list of refs and the reflog were copied out.
+- THE THREE THINGS BEFORE THE rm (1:36 PM): `git bundle verify` of the bundle from the new store, exit 0; the bundle, the config, the refs and the reflog stand in two places the rm could not touch, /tmp/g/oldgit/ and /home/user/signs-b-kept/ (sha256 compared, equal); the rm named /home/user/workspace/dusk-knight.git.old by its full path and nothing else, exit 0.
+- THE NEW STORE: `git init` in the old tree; promisor remote with the filter blob:none; sparse, no cone, the same 12 lines; gc.auto 0, maintenance.auto false; history fetched by full sha (8b1c1cbe and 119aa86f: 11,097 commits, every tree, not shallow); the index copied from the old store (18,624 files written out, 53,928 not). Then the blobs by name in one call: 17,521 blobs (the paths the gate's preparing names on HEAD, SCHEMA.md of 540d55cd, every file of the sparse list, src and tests of 119aa86f), exit 0, 1 min 42 s.
+- FREE SPACE: 4,290 MB before the rm; 12,076 MB after it; 7,280 MB after the fetch; 7,269 MB after the proof; 7244 MB now. The new .git is 4834 MB.
+- THE PROOF ON 8b1c1cbe4b12ba429502879ecd4fa0e00e36b4fc, with GIT_NO_LAZY_FETCH=1: 0 of the 17,521 named blobs missing; all 18,624 files of the tree hashed again (`git hash-object`) and compared with the index, 0 differ; status 0 lines; no tmp_pack file; `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss/warlord-la6.test.ts tests/app/save`: 10 files, 246 passed, 0 failed.
+- WHAT THE GATE READS FROM GIT (found by replaying the 178 different reads by name of the T50 gate's own trace, phase-2-git-trace.jsonl, on the new store): 12 reads were of blobs the new store lacked (research/round7/compose/STAND-INS.md and 11 pictures of references/drafts and research/motion-test, which the plan's check scripts read by `git show HEAD:`). They are no file of the sparse list; the gate's own first minutes hold them by name (holdForRides of tools/gate.mjs). I called that function once, with nothing of tools/ edited (/tmp/g/hold-now.mjs): exit 0 in 4.5 s, and the replay then differs in 6 reads only, all 6 of the tools' tests' own temporary repos (a.txt, other/big.bin and the like), none of this clone.
+- NOT PROVEN HERE: the fetch of the text files not checked out for M15's search (the gate's first minutes do it by the host's listing; the tools builder's measure of Dec 6 is 20,182 blobs, 96 MB, STATED). It runs at the gate's start, before the build.
+- MY FAULTS, said plainly: (1) my forecast of 3 GB for the needed blobs was wrong, they are 4,797 MB; (2) so the first fetch, made beside the old store, died for space at 4,501 MB with 0 MB free for under a minute. I removed only .git/objects/pack/tmp_pack_* of my own clone and said it to the lead.
+- ONE MEND OF MY OWN SCRIPT (/tmp/g/prep.sh, not of the repo): a fetch by a full sha moves no name, and the riders' words read `merge-base HEAD origin/main`; the script now sets refs/remotes/origin/main to the named sha when ls-remote says main is that sha.
+- FORECAST FOR THE GATE (STATED): about 7.2 GB free at the launch less about 0.5 GB for the next main's blobs; the lowest about 2.4 to 2.9 GB. The line of 1.0 GB stands.
+
+## 1:24 PM MT, Dec 6: T53 HAND-IN OF SIGNS B: 6620c329 on agent/signs-b, one test (warlord-la6, the todo of l.135), main 7e5612b0 merged
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+- THE WORK: 6620c32927a70465185ac9d1941ac2a2d8d8cc0e. The todo "never triggers Cinder Fall when any called guard dies" (game-plan/boss-cards/LA6-ashen-citadel.md l.135) of tests/sim/boss/warlord-la6.test.ts is a test now, in the real loop (`createSim` with `buildModules()`, land 6's fight of the Warlord stepped to as signs-la1-loop.test.ts steps to its fights, the bed's first seed). Test only; in src/sim/boss/warlord-la6.ts the words of the WAITS list alone (no code line).
+- WHAT IT SAW: his own Call to Arms called 4 guards (Ash Thrall, Hellhound, Obsidian Knight, Ash Thrall, by their ids): 4 of 4 of form `helper`, 0 of 4 carry the land's rule, 2 of 4 are bodies whose death plays Cinder Fall as a regular (the Hellhound, the Obsidian Knight). Each killed by the enemies' own kill (`ctx.modules.enemies.kill`): 4 of 4 died, 0 pulses after each, 0 pulses of a guard through the pulse's whole tell and strike after. The twin (a regular of the Hellhound's body, put where that guard fell, killed the same way): carries the rule, 1 pulse, its own.
+- RED SEEN (a test of standing behaviour has no red commit): with the enemies' rule opened to helpers in my working tree (src/sim/enemies/landrule.ts, `carries`, one word; not committed, restored and compared byte for byte) the test is red, 1 failed, 30 passed. The enemies' file is not mine and is not touched in the commit.
+- MAIN MERGED: 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52) by git merge (fb55cdf4); origin/main read again by ls-remote just before this entry: still 7e5612b0.
+- ON 6620c329, niced, nothing beside: `npx tsc --noEmit` exit 0; my folders and the quick list (tests/sim/boss/skylord-la*, warlord-la*, breaker-la*, marksman-la7*, signs-*; tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 95 of 95 files passed, 1,886 tests: 1,882 passed, 3 expected fail (tests/doorways/hand-paint.test.ts, another owner's `it.fails` rows), 1 todo (skylord-la7 l.359, the picture's), 0 failed, 75.6 s, exit 0; `npm run build` exit 0; tree clean after.
+- NOT RUN: the whole npm test (the lead's rule of 3:31 AM), the bots, the levels, the deep rides, the replays, the walk, the page checks.
+- The time limit of the new test is named (RIDE_MS, 240,000 ms, the real loop's); it ran in 0.14 s here.
+- NOT IN THIS HEAD: the join of the Lure Bolts (agent/signs-b-b319 119aa86f, the entry below): T54 at the earliest by the lead's word.
+
+## 1:19 PM MT, Dec 6: THE JOIN OF THE LURE BOLTS IS MADE (119aa86f, NOT a hand-in: one test of the roles' builder is red by it); what of the 40 lines only the whole gate sees
+
+Every count is MEASURED on this machine unless it says STATED or UNKNOWN.
+
+### 1. The join (J2's ask of 12:10 PM, the lead's word of 12:20 PM: T54 at the earliest)
+
+- THE HEAD: 119aa86f9002a0214235d7f15499fb7f73093cc8 on agent/signs-b-b319 (pushed). In it: main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee (T52) by git merge (c5feef6a, through agent/signs-b fb55cdf4), the roles' builder's 90bbd25788737b397cd9a2db404f9553bfa9e00b by git merge (b9c44b75, 0 conflicts), then two commits of mine.
+- RED FIRST, 7e0136bf: one test for the one clause, tests/sim/boss/marksman-la7.test.ts, "the land's row M2 (l.76): her signature's seams answer the role's `lines` by the Lure Bolts' maker itself" (`followHerThrough().seams.lines` is `lureLines`). On 7e0136bf: 1 failed ("expected undefined to be [Function lureLines]"), 45 passed.
+- THE MEND, 119aa86f: in src/sim/boss/marksman-la7.ts the import of `lureLines` from './marksman-la7-lure' and `lines: lureLines,` in the seams of `followHerThrough()`. The signature answered no `lines` before, so nothing is chained. No file of the roles' builder edited.
+- ON 119aa86f: `npx tsc --noEmit` exit 0; tests/sim/boss, the whole folder, niced, nothing beside it (425 s): 267 files, 1 failed, 264 passed, 2 skipped; 4,549 tests, 1 failed, 4,513 passed, 23 skipped, 12 todo. tests/sim/boss/marksman-la7.test.ts: 46 passed. tests/app/save, tests/page, tests/core/context.test.ts: 12 files, 257 passed. `npm run build` exit 0. Tree clean after.
+- THE ONE RED, the roles' builder's own test, not mended by me: tests/sim/boss/marksman-shot-mouth.test.ts, "3. in every land and form with the built signatures: bolts flew, each held to the same on every tick, and no hazard of the fight strays": "AssertionError: a bolt's flown, burst, tick 1 of 2: expected 0.6949599800649666 to be close to 0.5212199850487258". Green on 7e0136bf (3 passed), red on 119aa86f: the join is its cause. Its reader takes each entry of the bag's shots as a straight bolt of its own; a piece of a bent bolt says the whole bolt's flown (marksman.ts l.553). Mailed to him word for word at 1:18 PM; his test, his mend, on his tree with this sha merged; I merge his answer and hand ONE head.
+- NOT RUN on 119aa86f: the whole npm test, the bots, the levels, the deep rides, the replays, the walk, the page checks. The committed replays (4 of replays/, 10 of judged/) are all of land 1 by their names: none plays the Courtier (read, not played).
+- WHAT THE JOIN CHANGES IN PLAY: from this head the Lantern Courtier's Tracking Burst in land 7 is three bent bolts, each several hazards (the pieces), where it was three straight lines. Every ride of land 7 that meets her may move (the riders' ride of her fight and the scene builder's word are the lead's two conditions; neither is mine).
+
+### 2. Which of the gate's 40 lines a round's trial does NOT run (the lead's ask of 1:07 PM)
+
+Taking a trial as the build, tsc and the whole npm test on the round's head (STATED, the lead's mails; I have read no script of a trial). Read from the lines' own words in phase-2.json of the gate on 06f459f6.
+
+- A trial sees these whole (their proof is tests of npm test and nothing else): M7, M8, M11, M12.3, M12.4, M12.5, M12.9, M12.10, M12.11, M12.13, M12.17, and of M1 the build and npm test themselves.
+- A trial sees HALF of these (the tests, not the program run beside them): M9 (the gate also counts the enemies' hands and the marks laid in pieces), M12.7 (lost-context-check.mjs on the built site), M12.8 (picture-memory-check.mjs and stand-in-check.mjs in the headless browser, PICTURE-MEMORY.tsv), M12.12 (hidden-page-check.mjs), M12.16 (touch-wordings.mjs), M13 (1 test of 29; the other 28 are of the proof build, npm run packs), and of M1 the 172 hashes of the approved pictures and the clean tree.
+- ONLY THE GATE SEES THESE (21 lines; I wrote 26 in the first writing of this entry and in my mail of 1:19 PM, a count typed and not counted, my fault; the sum is 11 whole + 7 half + 21 + 1 not due = 40): DEEP (the sound's deep rides, 19 min), M2 (parts --check), M3 (npm run data and the plan's check scripts), M4 (the replays twice at 30, 60, 120), M5 (bots --check, 60 rides of LA1.1), M6 (the caps of bodies), M10 (the cues fired across the rides), M12.1 and M12.2 (hostcheck: no outside address, the size under 200 MB), M12.6 (it is M4), M12.14 (the icon's picture), M15 (file sizes, keys and passwords), LEVELS (80 levels ridden), HELD (64 rides), WALK (182 screens and windows), PLAY (the play record of the build), LANDS (8 lands ridden whole on the built page), JUDGED, MARKS, FLOOR, PROGRAMS (no program made inside a ride, 85 min). M12.15 is NOT DUE.
+- So a round whose trial is green can still be red at the gate in: anything the built PAGE does (WALK, PLAY, LANDS, PROGRAMS, the five page checks of M12), anything a whole RIDE does beyond the tests' rides (LEVELS, HELD, M5, M6, M10, DEEP), the replays' ends (M4), and the data, parts and marks books (M2, M3, MARKS, JUDGED, FLOOR, M15).
+
+### 3. Next
+
+- The todo row of tests/sim/boss/warlord-la6.test.ts ("never triggers Cinder Fall when any called guard dies", l.135): the enemies' rule stands now (landrule.ts, `carries`: a helper carries no rule); a test on the real loop, test only.
+- Free of running work from 5:00 PM for the gate on the main T53 makes (the lead's order of 1:07 PM); the capture builder is asked for the play record at the landing.
+
+## 1:06 PM MT, Dec 6: TWO WHOLE GATES TO THEIR END, BOTH PASS (0 red of 40 lines): main bb9f84f1 (T49) and main 06f459f6 (T50); the saves' field for G landed in T50
+
+Every count below is MEASURED on this machine (4 cores, 7,957 MB of memory, no graphics card, one disk of 25,189 MB of its own, Chromium alone) unless it says STATED or UNKNOWN. One clone, blobless and sparse, detached and clean on the named sha; node_modules by npm ci; the blobs fetched before and proven with GIT_NO_LAZY_FETCH=1, which stayed set for each run; gc.auto 0 (and maintenance.auto false since 10:13 AM, Dec 6). No file of the tree was mended by me in a run. The launch words were the same both times: `export GIT_NO_LAZY_FETCH=1` (nothing else exported, the environment whole), then `nice -n 5 npm run build`, `nice -n 5 node tools/walk.mjs`, `nice -n 5 node tools/playproof.mjs --lands`, `nice -n 5 npm run gate -- --phase 2 --play-record /tmp/g/play.json`.
+
+### 1. THE GATE ON main 06f459f606e86668a4520d2e1f8d8023a53359e4 (T50's landing, tree 39d414a0), by the lead's order of 3:59 AM
+
+- Before it: 0 status lines before and after npm ci (exit 0); 16,659 blobs named, 0 missing; 17,804 files of the sparse list, 0 not on disk; Python 3.14.8, uharfbuzz 0.57.0, fontTools 4.69.1; the gh command read the host (exit 0); free disk 5,566 MB after 280 MB of my own old temp files were thrown away.
+- Hours (Dec 6): launched 4:11:27 AM; build to 4:11:47 AM (exit 0); walk to 4:23:10 AM (exit 0, 1,117 stills, 0 failed); lands to 4:35:34 AM (exit 0, 8 of 8); the gate's own command 4:35:34 AM to 1:03:59 PM MT (8 h 28 min 25 s), EXIT 0. Tree clean before and after, HEAD the same.
+- THE LAST LINE: "PASS (0 red of 40 lines); fail: none; not built: none; not green: none; pass: M1, DEEP, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12.1 to M12.14, M12.16, M12.17, M13, M15, LEVELS, HELD, WALK, PLAY, LANDS, JUDGED, MARKS, FLOOR, PROGRAMS; not due: M12.15 ... 39 lines ridden or read by the gate itself, 1 held by a record made elsewhere (PLAY by play)" (shortened here in the list of M12 alone; word for word in my mail of 1:04 PM and in the gate's log).
+- The lines' own figures: M1 npm test exit 0 in 4,768.1 s, "26410 tests passed" (the tests' record: 1,578 files, 26,553 tests, 26,427 passed, 0 failed, 111 pending, 15 todo); DEEP the sound's 1,135.7 s (10 of 10) and the lords' 828.5 s (63 passed, 0 failed, 14 not run); M3 35.3 s, settings read 1306, 208 of 208; M4 10 committed replays, the same end at 30, 60, 120; M5 60 rides, 60 reached an end (58 clear, 2 death), 60 of 60 replays exact, data dda77d72c031; LEVELS 80 of 80; HELD 64 of 64; WALK 182 of 182; PLAY 12 of 12; LANDS 8 of 8; MARKS 991 pictures read, 813 of 813 blocks whole, 333 of 333 shipped files traced; FLOOR 3 of 3; PROGRAMS `--window=all` exit 0 in 5,070.3 s.
+- PLAY read the capture builder's record of this build (came 4:19 AM, laid 4:20 AM, before the gate's own command began): 68,721 B, sha256 44c4c33aff10ddf6e1be3dc08e5bf068072b0a0784a71a4422531556cd4572be; its dist sum equal to my fresh build's by tools/lib/dist-sum.mjs (3,734 files, 140,013,261 B, sha256 6596bbf371f4fafd8bfa4296f8f17b4bbfbb676cc376c7f9f63d9c44dfe666eb).
+- The git reads line: "no blob was read by name that the first minutes did not hold (4082 blobs)". The first minutes name 16 files the code names by path that this sparse clone did not write out; the one blob of them I do not hold, research/round7/compose/KNOWN.tsv, is read by no test and no step (tools/lib/git-hold.mjs l.414). Nothing was fetched in the run.
+- Alone the whole way but for seconds of reads niced 19 (word searches for the lead and the data builder, one dist sum, one git config). Lowest free disk 1,267 MB (one reading; else 1,314 MB or more; the lead's line for this run was 1.0 GB); lowest memory available 4,071 MB.
+- A hiccup of the machine at 4:20 AM: one shell command of mine was ended from outside (exit 143) and a watcher was lost; the gate's processes were not touched; the copy of the play record was made again and proven by its hash.
+- Records kept outside the tree (/tmp/g/t50-06f459f6/): phase-2.json 29,775 B, sha256 060ceb752eea04983bd6c948434ec523deae1e282320d74a130f401a00c4c1af; phase-2.log 6,530,598 B, sha256 fdeb36be07bc1f117373583cabe2ce788f369e97679037e94c48d9f6e8695614. Both and the play record sent to the tools builder at the end with the launch words (the whole-length side of his proof of the gate by records). Nothing of out/work is committed.
+
+### 2. THE GATE ON main bb9f84f150ca31cc1bc0f703a460adb27c46fc08 (T49's landing, tree 97fc3d10), by the lead's order of 7:33 PM, Dec 5
+
+- Before it: 0 status lines; npm ci exit 0; 15,516 blobs named, 0 missing; 16,655 files of the sparse list, 0 not on disk; free disk 6,213 MB.
+- Hours: launched 7:36:56 PM Dec 5; build to 7:37:13 PM; walk to 7:47:55 PM (1,117 stills, 0 failed); lands to 8:00:40 PM (8 of 8); the gate's own command 8:00:40 PM to 4:09:43 AM MT Dec 6 (8 h 9 min 3 s), EXIT 0. Tree clean before and after.
+- THE LAST LINE: "PASS (0 red of 40 lines)", the same list as above, M12.15 not due.
+- Against the gate on 1fe21cdc (2 red): MARKS now PASS (914 pictures read, 736 of 736 blocks whole, 326 of 326 traced); PROGRAMS now PASS (`--window=all` exit 0, 5,080.9 s; the iPad is ridden now, hence 85 min where it took 32). M1 npm test exit 0 in 4,254.4 s, "23494 tests passed"; PLAY 12 of 12 on the capture's record of that build (67,662 B, sha256 536ebb8c4aea46dde91ac42f4aaeb66c8303498dcad8b7965f55fa4da3a08958; dist 3,727 files, 137,089,225 B, equal).
+- A NOTE of that gate, not a line: 2 git reads off its list, HEAD:research/round7/compose/art/art_index.json and blob a014e721 (research/round7/compose/compose.py), both by npm test, both in the clone. My first minutes name both paths since; the gate on 06f459f6 reads none off the list.
+- Lowest free disk 1,967 MB; lowest memory available 3,857 MB. Records kept (/tmp/g/t49-bb9f84f1/): phase-2.json 30,220 B, sha256 9173645c0e1f00a7b9a1ec2b13fae20da0ed654c02c58ec83e76be598324755a; phase-2.log 6,146,477 B, sha256 f947b084164a14d30a3216b09aee7e9a3b0a9067f7ba2d7006c3f22e246e0ef6; sent to the tools builder at 4:10 AM.
+
+### 3. MINE THAT LANDED IN T50 (main 06f459f6)
+
+- aa43ba98 (breaker-la6: the crack's Graze spaced by `lingering_ground_every_s`; whole npm test alone 5:54:38 to 6:56:58 PM Dec 5 on main c2535c66: 1,374 files, 22,366 passed, 0 failed) and O1130, the field for G: `retry(): Promise<Retried>`, `Retried = { saved: true } | { saved: false; why: RetryWhy }`, `RetryWhy = 'shut' | 'moved' | 'held'` in src/app/save/saves.ts; red first 53434003 (tests/app/save/retry-why.test.ts), mend c66e9686 (tsc 0; retry-why 11 of 11; the saves' folder and quick list 248 passed).
+- NOT MEASURED BY ME on the head that landed: my whole run of c66e9686 (began 7:01:42 PM Dec 5) was ended by hand at 7:35:48 PM for the gate and thrown away. The lead took 698240cf (c66e9686 with main 054cb0ea merged by git merge-tree in the object store, no working tree touched, 0 conflicts, NOTHING run on it by me) on the trial's run at 10:14 PM; the trial and the four quarters were green (the lead's landing mail of 3:29 AM) and the gate of section 1 is the whole measure after the fact.
+
+### 4. TWO FAULTS OF MINE IN THESE HOURS
+
+- Two mails to the tools builder carried an hour I had typed and not read from the clock: the one headed 4:12 AM (sent between 4:10 and 4:11 AM; said to him at 4:12 AM) and the one headed 1:05 PM (sent in the minute of 1:04 PM). No count in either depends on it.
+
+### 5. LENGTHS FOR THE NEXT RUNNER (this machine, T50's main)
+
+- npm test 79 min; the deep rides 33 min; PROGRAMS 85 min (the gate's own seconds). Read from the minutes at which I saw a step begin, so STATED to a few minutes: M4 about 54 min; the levels' ride and HELD together 2 h 18 min; M5 and M6 to FLOOR together about 1 h 36 min. Whole: 8 h 28 min after 24 min of build, walk and lands.
+- The walk's stills take 3.75 GB and the run about 0.4 GB more; the clone's packs grow by about 0.9 GB a landing (7.3 GB of .git now, gc off by order). With 5.57 GB free at the start the worst minute stood at 1.27 GB: the next gate needs disk freed first or it ends under 1 GB.
+
+### 6. NEXT
+
+- The join of the Lure Bolts' arc for J2 (src/sim/boss/marksman-la7.ts: `lines: lureLines`), red first, on agent/signs-b-b319 with his 90bbd257 merged; T54 at the earliest by the lead's word of 12:19 PM (it waits on a ride of the Courtier's fight and on the scene builder's word).
+- Then warlord-la6's todo row (a test only), warlord-la8.ts taken back after J2's child; O1360 waits on the lead's word.
+
+## 5:53 PM MT, Dec 5: THE CLOSING GATE OF PHASE 2, ridden three times (a rehearsal, a gate ended by hand, a gate to its end); none closes the phase
+
+Every count below is MEASURED on this machine (4 cores, 7,957 MB of memory, no graphics card, one disk of 25,189 MB of its own, Chromium alone) unless it says STATED or UNKNOWN. One clone, blobless and sparse, detached and clean on the named sha; node_modules by npm ci; the blobs fetched before and proven with GIT_NO_LAZY_FETCH=1, which stayed set for each run. No file of the tree was mended by me in a run; no rev of mine is in this entry beside two merges of main.
+
+### 1. THE GATE TO ITS END, on main 1fe21cdc332245c9fd7e1812825e96689e230025 (T47's landing, tree 95ec2ed7)
+
+- Before it: 0 status lines; npm ci exit 0; 13,207 blobs named, 0 missing; 14,261 files of the sparse list, 0 not on disk; free disk 7,745 MB; Python 3.14.8, uharfbuzz 0.57.0, fontTools 4.69.1; `npm run data` exit 0 (203 of 203); `tests/tools/git-hold.test.ts` under the word 11 of 11 passed; the gh command read the host (exit 0).
+- Launch words: `export GIT_NO_LAZY_FETCH=1` (nothing else exported, the environment whole), then one after the other `nice -n 5 npm run build`, `nice -n 5 node tools/walk.mjs`, `nice -n 5 node tools/playproof.mjs --lands`, `nice -n 5 npm run gate -- --phase 2 --play-record /tmp/g/play.json` (the capture's record of twelve, 67,565 B, sha256 64fba991c181a33f666a9529da3aad76dd005779fb7a790d392a665eb70ed304).
+- Hours: build 9:58:46 AM (exit 0, 3,683 files, 119,913,290 B, as the record's); walk done 10:11:39 AM (exit 0, 1,117 stills, 0 failed); lands done 10:27:39 AM (exit 0, 8 of 8); the gate's own command 10:27:39 AM to 5:50:16 PM MT (7 h 22 min 37 s), EXIT 1.
+- Alone the whole way. Lowest free disk 3,563 MB; lowest memory available 4,285 MB (one reading each 15 s). The full disk of 10:08 to 10:10 AM that another builder named was not this machine's: no dip, 0 lines of ENOSPC.
+- THE LAST LINE: "FAIL (2 red of 40 lines); fail: MARKS, PROGRAMS; not built: none; not green: none; pass: M1, DEEP, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12.1 to M12.14, M12.16, M12.17, M13, M15, LEVELS, HELD, WALK, PLAY, LANDS, JUDGED, FLOOR; not due: M12.15" (shortened here in the list of M12 alone; word for word in my mail of 5:51 PM and in the gate's log).
+- The lines' own figures: M1 npm test exit 0 in 3,832.3 s, "21068 tests passed" (the tests' record holds 21,180 tests, 21,074 passed, 0 failed, 90 pending, 16 todo: a difference of 6 I did not chase; told to the tools builder); DEEP the sound's 1,308.8 s (7 of 7) and the lords' 784.5 s (63 passed, 0 failed, 14 not run); M3 34.7 s, 203 of 203; M4 9 replays, the same end at 30, 60, 120; the levels' ride 320 rides, 4 side by side, about 1:02 PM to 3:26 PM (2 h 24 min), 80 of 80 levels; HELD 64 of 64; M5 60 rides, 60 of 60 replays exact; M9 211 passed; M10 1,131 of 1,356 cues fired; M13 28 of 28 and 1; M15 the host's listing read (68,189 files), 0 keys found; WALK 182 of 182; PLAY 12 of 12; LANDS 8 of 8; FLOOR 3 of 3; PROGRAMS 1,901.1 s.
+- RED 1, MARKS (known before the gate reached it, by my proof of 9:58 AM; mailed to the lead and the kit's builder at 9:59 AM): `npm run marks` exit 1, 4 faults of two files, assets-src/ui-kit/original/redraw/icon.stepper.png and plate.level.plate_h145.png, each "a kept original with no block and no line that says why" and each again as an original of shipped files (ASSETS.md l.720, l.721 on that main). Owner: the kit's builder; his cure rode T48 (STATED by the lead).
+- RED 2, PROGRAMS: one line of the guard, "programs: FAIL  ipad: its small copy of 240 by 180 is of the family sideways_phone, the window of ipad: nothing was ridden". The other three windows each PASS on the whole ride (39,019 of 39,019 steps: wide 651 s, phoneUpright 633 s, phoneSideways 614 s; 8 programs before the first step; the console 0 lines). My reading, STATED: the guard's default small copy of the iPad falls in the phone's family; no program was made in a ride. Owner: the third screens helper (the guard) with the tools builder (the gate's words carry no --side); both mailed 5:52 PM.
+- A NOTE of the gate, not a line: one blob read by name that its list of the first minutes does not hold, a014e7210122e8c5e56dff3b9df29787f8adf28a = research/round7/compose/compose.py ("git cat-file by npm test --repo", 1 call). It was in this clone, so nothing was red by it. Owner: the gate's builder.
+- Records kept outside the tree (/tmp/g/t47-1fe21cdc/): phase-2.json 30,825 B, sha256 7e64fa85e1ec7c50d9b58710b427c67bc9fa792bae240655d5adc3b4ee43fbc1; phase-2.log 5,879,548 B, sha256 aaf2c7acf85167fae7000e0332d8cf9a8f8aa2502c3f0c80ea71001dd931369a. Both sent to the tools builder at 5:52 PM with the launch words. Nothing of out/work is committed.
+
+### 2. THE GATE ENDED BY HAND, on main 5c6048991dc6201c6fff1fdd63265e876e0c529c (T46's landing)
+
+- Started 6:05:05 AM MT; ended by me at 9:56:41 AM on the lead's order of 9:54 AM (one clone, one tree, 4 cores: this machine cannot carry two gates). It closes nothing.
+- Printed: M1 FAIL; M2 PASS; M3 PASS (34.4 s, 203 of 203); M4 PASS (9 replays). The levels' ride was 1 h 49 min 50 s in; nothing printed after M4. Lowest disk 4,463 MB, lowest memory available 4,301 MB.
+- M1 FAIL: npm test exit 1 in 3,194.0 s; 20,446 tests, 20,341 passed, 9 failed, all nine in tests/tools/git-hold.test.ts at its l.70 (`git checkout --quiet` of the test's own small clone under GIT_NO_LAZY_FETCH=1). THE TWO RIDES of that one file on 5c604899, alone, 9:56 AM: WITH the word 9 failed, 1 passed; WITHOUT it 10 passed. So the cause is the word in the test's own environment, MEASURED. The cure is the tools builder's 932856b5 (the test alone), in T47; on 1fe21cdc the file under the word is 11 of 11.
+- MY FAULT IN THE LAUNCH: I started that gate with `env -i` (an emptied environment) as my reading of the lead's "a fresh shell". The gh command's access to the host lives in the environment, so the gate's first minutes said "the host's listing of the tree, for M15: NOT READ" (mailed 6:54 AM; the lead: go on). Asked of me by the lead at 6:55 AM, by reading only, on 1fe21cdc: NO line of tools/gate.mjs makes a fresh shell; every child it starts takes the gate's own environment (`{ ...process.env, ... }` at l.361, l.371, l.529, l.1030, l.1102). No file of kit/, work/, tools/, bots/ or package.json holds the words "fresh shell" or "env -i" (rg, 0 hits). So the gate's own launch words tell no runner to empty the environment: the emptying was mine alone, and there is no row for the tools builder in it. The gate of section 1 was launched with the environment whole.
+
+### 3. THE REHEARSAL, on main 739c642a (2:46 AM to 6:03 AM MT)
+
+- The pre-steps green; M1 PASS (npm test 2,675.1 s, 19,677 passed); M2 PASS; M3 FAIL by one blob the clone did not hold, research/round7/compose/SCHEMA.md (read by `git show 540d55cd:` at pipeline/lib/build.mjs l.309); fetched by name, then exit 0. Mailed to the lead and the tools builder; the gate's first minutes now name and hold such blobs (T46, tools/lib/git-hold.mjs).
+- The later lines by a harness of my own outside the tree: M6 94 s; M7's `git archive` red by the clone (cured in T46), the python check by hand exit 0 and equal to work/gate/m7-check_text_real_output.txt; M12's eight commands exit 0 (picture-memory-check 859.7 s); M13 56 of 56 packs; M15 the gh listing read; JUDGED 6 views; HELD 64 of 64 in 1,422.9 s; the levels' ride cut at 62 min 40 s. Lowest memory available 4,607 MB.
+
+### 4. WHAT A RUNNER OF THE NEXT GATE SHOULD KNOW (measured lengths on this machine)
+
+- npm test about 64 min; the deep rides about 35 min; M4 about 54 min; the levels' ride 2 h 24 min; HELD about 27 min; M5 about 60 min; M6 to FLOOR about 25 min; PROGRAMS about 32 min. Whole: about 7 h 25 min after 29 min of build, walk and lands.
+- The walk's stills take 3.4 GB; with 7.7 GB free at the start the worst minute stood at 3.56 GB.
+- `npm run marks` and the guard of the programs are not in npm test: a trial that runs npm test alone does not see their red (the lead's ruling of 10:01 AM: marks rides the trial from T48 on).
+
+### 5. MINE, NOT DONE IN THESE HOURS (the machine was the gate's)
+
+- breaker-la6 (the crack's Graze spaced by `lingering_ground_every_s`): 4d30ea5f on agent/signs-b-b319, tsc 0 and its focused files green at 84985b16; NO whole run yet, NOT handed in. Next.
+- O1130 (the Retry save's answer says why): my pick mailed to G at 4:52 AM, `{ saved: true } | { saved: false; why: 'shut' | 'moved' | 'held' }` in src/app/save/saves.ts; NOT BUILT. After breaker-la6.
+- warlord-la6's todo row (tests/sim/boss/warlord-la6.test.ts): NOT BUILT. J2 holds src/sim/boss/warlord-la8.ts for one child of T48 (my yes of 9:31 AM).
+
+## 1:57 AM MT, Dec 5: HAND-IN, B319: the stronger Moth's eyes blink at key 3 of Lost in the Dust (branch agent/signs-b-b319)
+
+THE BRANCH: agent/signs-b-b319 = agent/signs-b ec652f2b + J2's agent/boss-2 by two merges (23015719, the code the whole run stood on; then 058b9cc9, J2's rev TAKEN for T46 by the lead's word of 1:43 AM, which adds J2's report alone over 23015719: CHECKED by git diff --stat, one file, work/reports/boss_roles_builder.md). It holds main f66c178e. HELD, not mine: J2's 058b9cc9 (with SOUND 30 fde4f47d in it). The lead's yes to the branch of its own: his mail of 1:11 AM, point 4.
+
+### What was built (two commits of mine: aaa0bfde RED, 8d7daac5 the mend)
+
+- The row: J2's of 11:52 PM (B319, moth_eyes_blink, fourth place "Lost in the Dust key 3", game-plan/boss-cards/LA7-gloaming-glade.md l.141 and l.143; the cue's row in src/data/sound.json).
+- src/sim/boss/skylord-la7.ts, the seam `tick`: on the tick key 3 of the search begins it calls the role's one call `skylordBlink(ctx, fight, body)` (skylord.ts, J2's), which says the moment for the stronger form alone. No cue id is typed in my file (beats.test.ts: a moment is named at one place of the folder).
+- PICK, marked in the code at the call (l.127 to l.139): l.141 numbers the search's four key poses and names no time of any; l.138 gives the whole search `deathshead.lost_open_s`; the role's stand holds no tick of a key (STATED by J2). So the keys share the open stand evenly: key k begins when k - 1 shares have run, on a whole tick, rounded down, from the tick the stand opened. With today's data: 2.0 s, key 3 of 4, so 1.0 s after it lands. To undo: the one branch.
+- No number typed: which key (3) and how many (4) are read from the sound list's own rows by the signature's name (`keyAfter`: "... Lost in the Dust key 3" and "the end of the Lost in the Dust window (key 4)"), as J2's entryKeyOf reads an entry key.
+
+### MEASURED
+
+- RED first, on aaa0bfde (the test alone, the code as J2's 23015719 has it): tests/sim/boss/skylord-la7.test.ts 3 failed, 36 passed, 1 todo: "said once in the search, on the tick key 3 begins", "not said in the search before key 3 begins", "said again in the next loop's search"; each `expected [] to deeply equal [ 286 ]`. Green from the start: the data asks for the cue and names key 3 and key 4; the plain form never says it; a search broken off before key 3 says none.
+- The mend, 8d7daac5: that file 39 passed, 1 todo; tsc --noEmit exit 0.
+- Controls on 8d7daac5 (one change each, the file restored after), each RED: the share of key 4 in key 3's place: 3 failed; the call taken out: 3 failed; `>=` in place of `===` at the tick (said through the search and while it comes down): 4 failed.
+- THE WHOLE RUN, alone on this machine (nothing beside it; no browser, no other vitest), niced 15, on 8d7daac50d3d81e2ac9f9882c5aa5696b84621af, 1:14:38 to 1:56:27 AM MT: `npm test` exit 0; 1,157 of 1,157 test files passed; 18,559 tests passed, 6 expected fail, 78 skipped, 18 todo, 0 failed; vitest's own time 2,500.75 s.
+- The sound's owed list: not moved by me; the whole run is green with it as J2's rev left it.
+- NOT RUN: npm run build, hostcheck, the page checks (no file of the page moved). NOT MEASURED after the second merge beyond tsc and the one test file: it adds J2's report alone.
+
+### Also in this hour
+
+- THE CLOSING GATE (the lead's order of 1:08 AM): my clone is made ready for it, not a whole clone (the files of main are 10.9 GB, the disk 25 GB). Freed: two old worktrees (agent/saves, cards-only; clean, on the remote), four Phase 0 clones, 959 MB of a broken fetch's leavings in .git/objects/pack. Free: 7.1 GB. The tools' steps and its answers (uharfbuzz 0.57.0; the gate reads no file of another commit; no stop word, kill after M3; one more path for M7, research/round7/compose/list/check_text_real_output.txt) are in its mails of 1:14 and 1:20 AM.
+- A NEW ROW, J2's of 1:48 AM, mine, NOT BUILT: src/sim/boss/breaker-la6.ts, the crack's Graze is spaced by the rider's own safety alone, not by `lingering_ground_every_s` (LA6 l.28); role.ts exports `lingering`. Next after the rehearsal's time allows a whole run.
+
+## 12:31 AM MT, Dec 5: O511, WEBKIT 27.2 NOW COVERED on this machine (a measure, no rev of the check or of src)
+
+MEASURED on agent/signs-b 626a4d7e78586d63170accb27b1c31d572bf71e5 (its tests/app/save/page-check.mjs is b83ad571's, byte for byte; this report is the commit after it and moves no other file), alone on this machine.
+
+- How it starts, with NO change of the system (no apt, as ordered at 12:20 AM): playwright-core's WebKit 27.2 (its build 2388, the WPE MiniBrowser) in the machine's cache; the 50 packages of libraries it wants downloaded as files and unpacked into a folder of their own (/home/user/.cache/wk-libs, 245 MB, outside the tree); 118 links to them laid in the browser's own sys/lib in the cache (its wrapper drops any LD_LIBRARY_PATH given to it); Mesa's software drawing named by the environment (__EGL_VENDOR_LIBRARY_DIRS, LIBGL_DRIVERS_PATH, GBM_BACKENDS_PATH into that folder, LIBGL_ALWAYS_SOFTWARE=1) and PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1. The machine's own Mesa, libdrm, libgbm and LLVM are untouched. First try failed twice before it started: libevent not found (the wrapper), then "Could not create EGL display" (the vendor file).
+- `SAVE_CHECK_BROWSER=webkit node tests/app/save/page-check.mjs` (12:25:28 to 12:31 AM MT): ALL PASS, 39 of 39 lines, exit 0. 9a: 0 LATE of 120 takings (the old tabs' wallet changes: 1,197 answered true, 120 false; 0 takings in which the old tab had written nothing). 9b: 0 LATE of 52 takings; silent through the whole taking, the old tab's change answered true in 0 of 26. Take over from a tab that never replies waited 4.01 s. No taking was said and made again. The line "NOTHING IS LOST THIS WAY" printed (as in Firefox: rule 4's window is not opened).
+- A first run with --takings=21 (12:20:32 to 12:25:18 AM MT): ALL PASS, 39 of 39 lines, 0 LATE of 21 and of 52.
+- Memory through the 120 run, sampled each 10 s (33 samples): the RSS of all the browser's processes summed 2,522 MB at most, the biggest one 309 MB. No kill by the kernel. (Firefox's growth of 9a is not seen here.)
+- NOT RUN in WebKit: the three controls (they were red in Firefox, on the same file), any other page check, vitest (no file moved since the 12:14 AM measure).
+- WHAT THIS IS NOT, said plainly: it is the WPE build of WebKit on Linux, headless, drawn in software; it is not a real Safari on a Mac or a phone. A frozen tab of a phone and a person's own Safari stay a row for Brandon's play review. STATED, not measured: that Safari's navigator.locks behaves as this build's.
+- Disk: 2.5 GB free of 25 GB; no new tree made.
+
+## 12:19 AM MT, Dec 5: HAND-IN, O511: TAKE OVER IN A SECOND BROWSER (Firefox 159.0), measured; no fault of the save found; WebKit NOT COVERED
+
+HAND-IN: agent/signs-b b83ad571941b897cb57bcd20ef1b263287aa0da2 (the measured sha; this report is the commit after it and moves no other file). It holds main f66c178ee9f7fc7c641195aee51167059aedc21a (the landed t44) by a merge. Over that main, ONE path and this report: tests/app/save/page-check.mjs. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What was done
+
+- The second browser: playwright-core's own Firefox 159.0 (its build 1572), put into the machine's cache by hand (`npx playwright-core install firefox`, 113.5 MiB). Nothing of it is in the tree; the check downloads nothing.
+- tests/app/save/page-check.mjs: `SAVE_CHECK_BROWSER=firefox` (or `=webkit`) names the engine that drives the check. With no word it is Chromium through tools/browser.mjs, as before, line for line.
+- NO RED REV, said plainly: no fault of the save was found in Firefox, so no rev of src exists. The red is the three controls below, run in Firefox.
+
+### MEASURED on b83ad571, alone on this machine, 11:57:05 PM to 12:18:13 AM MT
+
+- tsc --noEmit: exit 0.
+- The check in Chromium 159.0.8154.6 (11:57:12 PM to 12:03:45 AM): ALL PASS, 39 of 39 lines, 500 takings in 9a, 0 LATE.
+- The check in Firefox 159.0 (12:03:45 to 12:09:55 AM): ALL PASS, 39 of 39 lines; 120 takings in 9a, 0 LATE; 52 takings in 9b, 0 LATE. Take over from a tab that never replies waited 4.01 s (Chromium 4.02 s; two counts of take_over_reply_s 2 s), took the claim, wrote a new token; the old tab, awake, wrote nothing and read "elsewhere".
+- Controls in Firefox (each one line of src/app/save/claim.ts changed, the file restored after), each RED:
+  C1 the claim is not taken from a silent tab (no `steal`): the Take over waited 6.02 s, line FAIL.
+  C2 the guard at the write answers yes without asking the browser: "the guard at the write" FAIL.
+  C3 (the check's own new branch) the silence shorter than the taking: 12 takings said and made again, then the line FAIL, as written.
+  One control did NOT bite and is named: `holds` stripped of its comparison of the two holders alone stayed green (28 lines, to the run's limit): by the time the browser has answered the page twice, the page has been told of the taking. The comparison is not proved needed by this check in Firefox.
+- tests/app/save, tests/core, tests/page, tests/sim/boss/skylord-la6-ride.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 14 of 14 files, 322 tests passed, 0 failed, 23.15 s, exit 0 (12:14:56 AM start).
+- NO WHOLE RUN: no file of src moved. NOT RUN: npm run build, hostcheck (the check builds its own small page).
+- Disk: 2.6 GB free of 25 GB. No new tree was made. Freed before the browser came: the npm cache and the node_modules of four old clones of Phase 0 (verify, verify-lead, final-clone, verify-approved; each clean and on origin/agent/scaffold).
+
+### All the Firefox runs of the night (17 that passed section 8; the file moved between them)
+
+- Sections 1 to 8 (the save across page loads, two tabs, Take over, J20, the silent tab, the guard, the hiding): 26 of 26 lines PASS in each of 17 runs, 0 FAIL in any.
+- 9a: 0 LATE of 2,685 takings (3 runs of 500, 9 of 120, 5 of 21).
+- 9b: 0 LATE of 52 takings in each of the 14 runs that reached its end.
+
+### What Firefox does differently (MEASURED), and what the check now says for it
+
+1. RULE 4'S WINDOW DOES NOT OPEN. A tab that falls silent with a wallet change under way, silent through the whole taking: in Chromium its change is answered true and lost whole in 16 of 26 takings (turns 5 to 12; addendum 021, rule 4, as known). In Firefox, 0 of 26, in every run: each change is refused when the tab runs again. Nothing is lost that way there. The old line asked for at least one such taking (Chromium's ground) and was red in Firefox for that alone; for another engine with none the check now says "NOTHING IS LOST THIS WAY" and holds that all were refused. For Chromium the line is unchanged.
+2. THE BROWSER'S MAIN PROCESS GROWS THROUGH 9a: 1,930 MB at 120 takings, falling back after; the save's pages stand at 106 to 162 MB each (sampled every 5 s by process). At 500 takings the system's out-of-memory killer ended Firefox at 6,923 MB (10:34:45 PM MT), in 9b; a run before it fell on a page that did not load in 30 s. Why it grows is UNKNOWN (pages opened and closed by the count; not the save's page, by its processes). PICK: another engine makes 120 takings where none is asked (`OTHER_ENGINE_TAKINGS`); `--takings=500` asks the whole. Chromium's default stays 500.
+3. ONE TAKING IN 26 MAY OUTLAST THE SILENCE. In 2 of 5 runs at that state of the file, one taking of the silence through, among the first after 9a, took longer than the old tab's 5 s of silence, so no silence through was measured in it; in the one caught with its row the guard held all the same (answered false, the taker's wallet, the launch offered it). Why the taker was slow is UNKNOWN. PICK: in another engine such a taking is said in a MEASURE line with its time and made again, three times at the most; then it stands and the line is red. In Chromium nothing is made again. In the four runs on the final file it did not happen (0 made again); control C3 runs the branch.
+4. No protocol minimises a window: the page is put away instead (the check's own second way, as it was).
+
+### NOT COVERED, said plainly
+
+- WebKit (Safari's engine). playwright's WebKit 27.2 (build 2388) is in the cache and does not start: the machine lacks 12 libraries (libgtk-4-1, libgstreamer-gl1.0-0, libsoup-3.0-0 and nine more). Installing them by apt would bring 42 packages and UPGRADE 8 of the machine's graphics stack (Mesa, libdrm, libgbm, LLVM), the stack the pictures of the proofs are drawn on. PICK: not installed. Next: the libraries unpacked into a folder of their own beside the browser (no change of the system), tried once; if it does not start so, it stays NOT COVERED on this machine.
+- A phone's frozen tab; a Firefox or Safari a person uses (this is playwright's patched Firefox, headless); the other page checks (hidden-page-check, frozen-tab-check: Chromium's own protocol; old-build-check, context-page-check: not run in Firefox).
+
+### Beside it
+
+- The lead's sweep of 10:32 PM MT (a standing white or pale line round a body): no hit in my files (src/app/save, src/core/context.ts, index.html, tests/page, my signature files: sim alone, no drawing).
+- J2's row of 11:52 PM MT (B319 at Lost in the Dust key 3, skylord-la7.ts): taken as mine; J2 asked for the export of `blink`; my pick for the tick is in my mail to J2 (the four keys share `deathshead.lost_open_s` evenly). NOT BUILT yet.
+
+## 9:55 PM MT, Dec 4: HAND-IN, O860: A WEAPON OF THE KNIGHT'S REACHES THE HOT SLAB IN THE GAME AS PLAYED (a test alone; the slab's code already stands on main)
+
+HAND-IN: agent/signs-b 8a92da38cd80c7f07b7fc180779a214b7dd6ead7 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 by the merge 289d579a. Over 289d579a (TAKEN for T44): ONE new file, tests/sim/boss/skylord-la6-ride.test.ts. No file of src moved. src/data/MANIFEST.json NOT moved.
+
+### What O860 asked, and what stood
+
+- The mapper's row: "the hot slab reads the role's landed target; not built in a line I read". MEASURED: it IS built and is on main since b2451e1960ee0bfa6021aa253f094c497a8a4165 (mine, about 12:17 AM MT Dec 4; an ancestor of e72159e3): src/sim/boss/skylord-la6.ts l.119 to l.139, `landed` answers `{ target: { radiusL: block.r } }`; the role lays the part (BLOCK_PART, src/sim/boss/skylord.ts l.1140, J2's). The data names all six numbers (`ember_wyrm.slab_break_hits`, `slab_shard_width_L`, `slab_shard_length_L`, `shard_tell_s`, `slab_vent_range_L`, `slab_vent_open_s`). The fixture tests stand in tests/sim/boss/skylord-la6.test.ts l.358 to l.420.
+- What stood NOT RUN: a weapon of the knight reaching the slab in a game that is played (the fixture tells its hits by the test's own hand). That is what this rev measures.
+- NO RED REV EXISTS FOR IT, said plainly: the new test was green at its first whole form (16 of 16, 9:46:50 PM MT); no fault of the game was found, so there was nothing to mend. Its red is the six controls below.
+
+### The test: tests/sim/boss/skylord-la6-ride.test.ts (16 tests; time limit named, REAL_RIDE_MS 240,000)
+
+The real loop with every real module (createSim, buildModules); the level is the data's first whose fight is the Skylord's in land 6, in each form (fightOf); seeds BED_SEEDS. The rider `AtTheSlab` does what the card's "Can do" says (game-plan/boss-cards/LA6-ashen-citadel.md l.107, l.108): he rides in along the slab's diagonal to a corner and his weapons strike as the game has them strike. Per form and seed, four tests:
+- a weapon reaches the slab: at least three slabs broken, each at exactly `ember_wyrm.slab_break_hits` hits and at none before; the cue of the break (B590) once on that tick; its target gone; the block off the floor; no stray cue; a lying slab never holds the count.
+- the smoke: where the cue of the updraft (B261) is said, the slab broke on that tick, the Wyrm within `ember_wyrm.slab_vent_range_L`, open for `ember_wyrm.slab_vent_open_s`; no stray cue.
+- "Step cleanly between the four cardinal Slab Shard Bolt lines, then rush up": he stands on a corner and no Slab Shard hits him there.
+- the other rider (the bed's own, who seeks no slab) breaks fewer in as many ticks.
+No number of the game is typed: every count and length is read by its name.
+
+### Measured (tree = 8a92da38, alone on this machine, nothing beside)
+
+- tsc --noEmit: exit 0 (9:49:21 PM MT start).
+- Focused run (tests/sim/boss whole, tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts): 223 of 223 files passed; 4,143 tests passed, 10 skipped, 10 todo, 0 failed; 298.31 s; exit 0 (9:49:34 to 9:54:37 PM MT).
+- NO WHOLE RUN: no file of src moved since the whole run my last src rev stands on. NOT RUN: npm run build (nothing the site carries moved).
+- The six controls (each a one-line change of src/sim/boss/skylord-la6.ts, the file restored after; 9:47:02 to 9:49:01 PM MT), MEASURED:
+  S1 `landed` answers no target: 16 of 16 red.
+  S2 one hit more is needed: 7 red.
+  S3 the break is not said: 4 red.
+  S5 the smoke opens for another named time: 4 red.
+  S6 one hit fewer breaks it: 4 red.
+  S4 the smoke reaches at any range: 16 of 16 GREEN, so THIS TEST DOES NOT HOLD THE RANGE: in these four rides every slab broken under a hovering Wyrm lay within the range. The range is held by the fixture (skylord-la6.test.ts l.259 to l.271, one step beyond the range gives no smoke). The ride's line that reads the range stays as a statement, not as a guard.
+- A long measure, once, by a hook since removed (4 rides of 36,000 ticks; src as main e72159e3): 141 slabs lay as targets, 140 broke, 0 broke at another count than the named one; 25 smokes; Slab Shard hits on the knight 4 in 144,000 ticks, each on his way across a line as it fired, 0 on a corner (4,621 ticks stood on a corner). Status ticks (bleed, mutation steel) reach the target between swings and are counted as no hit (BUILD-57 point 4): three swings of the greatsword break it.
+- Disk: 2.5 GB free of 25 GB (below the 3 GB asked after a new tree: no new tree was made).
+
+### NOT measured
+
+- Any weapon but the start's greatsword and what a first ride holds; a human's hands on the stick; a film.
+- DV46 moves the data set in T44: the rides' counts may move with it. The asserts read names, not counts, and the two that count ("at least three", "fewer than the seeker") have room; NOT run on DV46's data.
+
+### Not mine: one line for its owner
+
+The sound's two owed lines `B261 bossBeat enemy_la6_ember_wyrm|B261` and `...|B590` (tests/sound/owed.json; rows O821, O223) want an acted ride in tests/sound/acts.ts: owner S1 (/root/core_math_builder). The slab has a body now and what such a ride needs is exported: `hotSlabOwn`, `HOT_SLAB_KEY`, `SLAB_SHARD` (skylord-la6.ts); `BLOCK_PART`, `skylordOwn` (skylord.ts); `partName` (role.ts). I add and move no sender, so SOUND_OWED_WRITE was not run.
+
+### favicon.ico: shipped, unnamed, and NOT at a root (the lead's ruling (3) of 9:45 PM MT, with one correction)
+
+`favicon.ico` stays shipped and stays unnamed, by the lead's ruling: the plan lists it (game-plan/SCREENS-menus.md l.441, a proposal of the plan) and the page's three icon lines name the PNGs. This is no fault. ONE CORRECTION to the sentence as ruled, MEASURED on the built site: the file stands at `assets/ui/icon/favicon.ico` and nowhere else (`find dist -name 'favicon*'`: favicon-16.png, favicon-32.png, favicon.ico, all three in dist/assets/ui/icon/); there is NONE at the site's root. A browser that asks a host's root for `/favicon.ico` would therefore NOT find it, where the game stands at a root or not. It asks so only of a page that names no icon (STATED, the browsers' rule; not measured), and this page names two. PICK: nothing built; a copy at public/favicon.ico is one file if the lead wants the root answered.
+
+### Tip b08b3115 (the report of O882)
+
+It moves the report alone and need not be listed by itself: it rides under this hand-in.
+
+## 9:32 PM MT, Dec 4: HAND-IN, order O882: THE APP'S ICON IS ON ITS ROAD (the page names the kit's pictures; a web manifest of icons alone)
+
+HAND-IN: agent/signs-b 289d579ad1ef684d3f2f30ac24add476a02cd601 (the measured sha; this report is the commit after it and moves no other file). It holds main e72159e37b65f10ae78241cfa8d759b338da1fe3 (the landed t43) by a merge. Over that main, 3 paths and this report: index.html, public/manifest.webmanifest (new), tests/page/icon.test.ts (new). src/data/MANIFEST.json NOT moved. No picture of the kit repainted or moved: the eight files of public/assets/ui/icon/ are byte for byte the kit's (the test holds each against assets-src/ui-kit/icon/icon.json by sha256).
+
+### What was built
+
+- index.html l.8 to l.14: the empty icon (`href="data:,"`) is gone; in its place, three lines the plan asks and one for the manifest: `rel="icon" sizes="32x32" href="./assets/ui/icon/favicon-32.png"`, `rel="icon" sizes="16x16" href="./assets/ui/icon/favicon-16.png"`, `rel="apple-touch-icon" sizes="180x180" href="./assets/ui/icon/apple-touch-icon.png"`, `rel="manifest" href="./manifest.webmanifest"`. No `type` attribute (the plan names none). MEASURED: the build keeps each `./assets/...` path as typed (a path that starts at the root is rewritten by the build; I typed the form it writes).
+- public/manifest.webmanifest: `icons` alone, four entries in the plan's order (maskable 512, maskable 192, any 512, any 192), each with `src`, `sizes`, `purpose` and no more. Written by the test's own tool (`PAGE_ICON_WRITE=1 npx vitest run tests/page`), never by hand: sizes and purposes are read from the plan's section, file names from the kit's record.
+- tests/page/icon.test.ts (10 tests, a new folder of mine; time limits named: 60,000 ms for a read, 240,000 ms for the one that bundles): reads what is asked from game-plan/SCREENS-menus.md `### UI9-4: chosen app icon` and which file is which from assets-src/ui-kit/icon/icon.json; bundles the site once into out/work/page-icon/<pid> (removed after) and holds: the source page has exactly the plan's icon lines and no empty icon; every path relative; each file is the kit's picture of the size its line and name say, byte for byte; the built page keeps the lines; the files stand in the built site at their sizes (PNG header read); hostcheck's own readers (loadedPaths, checkSite) find no fault on the built site; the manifest in the built site equals the carried one; the carried one equals what the plan and the record derive; keys `icons` only; entry keys `src`, `sizes`, `purpose`; each purpose and size once; none combined as `any maskable`.
+
+### PICK: a web manifest, yes, of `icons` and nothing more (the order's point 2)
+
+The lines built to, quoted:
+- game-plan/SCREENS-menus.md l.441: "Web app manifest (`manifest.webmanifest`) and browser tabs: separate `purpose` `maskable` (`512x512` and `192x192` opaque `sRGB` PNG, zero transparent pixels, centered 40 percent radius safe circle) and `purpose` `any` (`512x512` and `192x192` `sRGB` PNG) entries, never combined on one entry as `any maskable` ... plus `32x32` and `16x16` PNG favicons and `favicon.ico`".
+- game-plan/SCREENS-menus.md l.438: "plus `180x180` `apple-touch-icon.png` for Safari home-screen bookmarks (PROPOSAL)".
+- game-plan/LEAD-RULINGS.md l.216 (LR159): "separate `purpose` `maskable` and `purpose` `any` web app manifest PNG entries at `512x512` and `192x192` (never combined as `any maskable`, and opaque with zero transparent pixels); `180x180` `apple-touch-icon.png`; and `32x32` and `16x16` PNG favicons plus `favicon.ico`. `SCREENS-menus.md` (`### UI9-4: chosen app icon`) owns this export list".
+- game-plan/STORES.md is SILENT on a web manifest. Its one icon line is l.181 (section 4, seam 14, M12.14): "The icon exists at 1024 px square with no transparency. ... Proved by: the file."
+
+Why yes: the plan names the file (`manifest.webmanifest`) and its entries; an entry of a manifest that does not exist is no entry. WHERE THE PLAN IS SILENT, the field is LEFT OUT: name, short_name, start_url, display, theme_color, background_color, orientation, scope, id, and `type` on an entry. A browser will therefore not offer an install from this manifest (STATED from the browsers' own rule that an install asks a name and a start address; NOT measured); it serves as the list of home-screen pictures and no more. TO UNDO, if the plan is read as silent: the manifest line of index.html, public/manifest.webmanifest, the last describe block of the test and its one built-manifest test.
+
+`favicon.ico` ships at assets/ui/icon/favicon.ico (the kit's) but the page does NOT name it: the order names the 32 and 16 pixel cuts, and a browser asks `/favicon.ico` at a site's root only when the page names no icon. Say the word and it is one line more.
+
+### Measured, all on 289d579ad, alone on this machine (nothing beside), 9:29:31 to 9:31:53 PM MT
+
+- RED first, MEASURED: f9410be38 (the test alone, the page still with the empty icon): 10 of 10 tests failed, 9:17 PM MT. Green on the next rev (fa2d127d6) and on the hand-in.
+- tsc --noEmit: exit 0 (9:29:31 PM start).
+- My folders and the quick list (tests/page, tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts, and beside them tests/app/store-seams.test.ts, tests/scenes/level/standins.test.ts, tests/tools, tests/doorways): 42 of 42 files passed, 747 tests passed, 1 skipped, 0 failed, 55.02 s, exit 0 (9:29:40 PM start).
+- npm run build: exit 0 (9:30:40 PM start): dist/ holds 3,658 files, 119,267,429 bytes; paths in dist/index.html that are not relative: 0; outside addresses: 0.
+- npm run hostcheck -- --no-build: exit 0: "hostcheck: paths the site loads: 3722 checked, 0 not relative or not in the site"; "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- THE GATE'S READER OF M12.14 (the order's point 3), by the reader's own code alone (ledgerPictures and pictureOf of tools/gate.mjs; readM12, seamsLedger, storeSeams of tools/lib/gate2.mjs), its line: "M12.14 PASS: seam 14 (game-plan/STORES.md l.181: "The icon exists at 1024 px square with no transparency"): proof the picture assets-src/ui-kit/icon/store/app-icon-1024.png: 1024 by 1024 px (the plan's line asks 1024 px square), no alpha channel and no clear colour, 0 pixels that are not opaque, colour space sRGB (the chunk sRGB) ...; the plan asks: the file." SAID PLAINLY: the reader's four words are PASS, FAIL, NOT BUILT and NOT DUE (tools/lib/gate2.mjs l.6); it reads PASS, which is its word for built, and it read PASS on main before my rev too: seam 14 is proved by the 1024 px file, which the kit made, not by the routing. The whole gate was NOT RUN.
+- A real browser (Chromium 159.0.8154.6, headless, dist/ served on this machine): each of the three lines answers 200 and decodes at its named size (32, 16, 180); the manifest answers 200 with keys `icons`; its four pictures answer 200 and decode at 512, 192, 512, 192; answers that are not 200: 0; console errors and warnings: 0; 361 answers.
+- npm run marks: exit 0, "marks: PASS  645 pictures read of this tree (645 named by a row of ASSETS.md, 0 with no row)". The picture ledger (--check): "picture-ledger: PASS".
+- CONTROLS, MEASURED on fa2d127d6 (same three paths, the base one main earlier), 9:18:40 to 9:20:32 PM MT, each a fault put in, the test run, the fault put back; each RED: I1 a path from the root (3 failed); I2 the 32 line names the 16 file (2); I3 a file the kit never made (3, the host check among them); I4 the empty icon kept beside (1); I5 the home-screen line gone (6); I6 the manifest gains a name (2); I7 "any maskable" on one entry (3); I8 an entry gains a type (2); I9 no manifest line (2); I10 a manifest picture gone from public/ (1); I11 the home-screen file replaced by the 32 px bytes (2). NOT run again on the hand-in sha (the three paths are byte-equal there).
+
+### NOT measured, and what stands open
+
+- NOT MEASURED: an iPhone's home screen; any installed browser's own reading of the manifest (headless Chromium did not fetch the manifest by itself; I fetched it); whether a browser offers an install (STATED above: it should not).
+- The whole npm test was NOT RUN: no file outside my folders moved (index.html is the scaffold's; public/manifest.webmanifest and tests/page/ are new and mine), as the order allows.
+- The stored rides: STATED not moved (no path of src/, bots/, replays/, judged/ touched), not measured.
+- Opaqueness and the safe circle of the pictures are held by the kit's own tests, not by mine; mine holds sizes and bytes.
+- kit/PROGRESS.md l.598 (Decision 15: the empty icon, "When the game has an icon of its own it takes this line's place") is now overtaken; kit/ is not mine to edit.
+- Other pages of the tree that keep an empty icon (working pages, not the game's page) were not touched.
+- Disk after the build: 2.5 GB free.
+
+## 3:49 PM MT, Dec 4: HAND-IN for the round after: DELETE SAVE BROUGHT A DELETED PROFILE BACK after a taking whose removals failed; found by running what stood NOT RUN, mended red first
+
+HAND-IN: agent/signs-b 3e5dd274e7fad6e368d6922a40432b94cca83d52 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It holds origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529). Over that head, 3 paths: src/app/save/saves.ts, tests/app/save/delete.test.ts (new), tests/app/save/page-check.mjs. The trailer once on each of my 7 commits over the head.
+
+### What it is
+
+The open line of my mails since 10:03 AM: "NOT RUN: a holder-before's name that a taking failed to remove; Delete does not look for it". DECISION (mine; what, why, where): run it, because GAME-PLAN-settings.md l.70 says Delete "clears local profile, active run and receipts" and a save that comes back after a Delete is the one thing a Delete must not do. It was a fault.
+
+- THE FAULT, MEASURED (RED rev f4d5e8dd, tests/app/save/delete.test.ts, 3 of 4 failed): a page holds the claim with a wallet and a ride; a second page takes over while the store answers no removal (the taking swallows that, by its own comment: "A removal that fails leaves a name no page reads; the next taking removes it"); the second page's Delete save answers saved; the NEXT LAUNCH says local "loaded" with the wallet of the holder before. Cause, STATED from saves.ts: Delete cleared this page's own name and the plain name only; a launch whose holder's name holds no account looks for the account under the name of a holder before (addendum 021, rule 7, `accountBefore`), and found the one the taking could not remove. A page that reads beside the deleter showed that wallet too, and its Take over brought it.
+- HOW LIKELY, STATED and not measured in a browser: it needs a removal that fails while writes go through, in a page that lives on (a page cut in mid-taking is healed by the next taking, MEASURED by the older test (e)). A browser's storage does not fail a removal on asking; I know no way to make Chromium do it. So the fault is real in the code and rare in play.
+- THE MEND, 031283c7, src/app/save/saves.ts: the taking's step 4 is now a function, `sweep` (the names of the holders before this page and of them only: a lesser count, or the old build's name of a ride; never this page's own names, never the plain name of the account), and `deleteAll` calls it. PICK in the code (settings l.70 with addendum 021 rule 7): the sweep comes FIRST, while the wiped account still stands under this page's name, so that a removal that fails at the Delete itself leaves "not saved" and a launch that finds the wiped account, not the one before it. The taking does what it did (the same filter, the same order).
+- THE FIVE TESTS (each with the named limit of 240,000 ms): the launch after Delete is a first launch; Delete leaves no name of an account or a ride under whatever holder, the device's settings stay; a page that reads beside the deleter shows a first launch and its Take over brings a new profile; a removal that fails at the Delete itself (not saved, the next launch wallet 0, and that launch removes the name left); on a store that cannot list its keys the launch after Delete is a first launch.
+- SAID PLAINLY: the last of these was GREEN on the red rev (a store that cannot list its keys never finds a name of a holder before), and the fourth was added with the mend, not in the red rev. Both have a control below that makes them red. No expect of an older test was moved.
+- CONTROLS, MEASURED on the mend's files before the merge with 19c2c122, 2:46:15 to 2:49:22 PM MT, tsc 0 under each, tests/app/save run whole under each, each put back: D1 Delete does not sweep: 4 failed (delete.test.ts); D2 the sweep after the own name and the plain name are cleared: 1 failed (the fourth test); D3 the sweep leaves the rides: 2 of delete.test.ts and at least 9 of hiding.test.ts and tabs.test.ts; D4 the sweep leaves the accounts: 4 of delete.test.ts and at least 9 others; D5 the taking gives the sweep no known keys: 2 failed (the fifth test and rule 5's own in hiding.test.ts); D6 the sweep takes this page's own count too: 2 failed (hiding.test.ts).
+- IN A REAL BROWSER: page-check line 11 (90c7d594, 3e5dd274): the check reads the records the first tab kept under its name, lets a second tab take over (MEASURED: the names go), writes those very records back under the first tab's name, as a removal that failed leaves them, then Delete save in the second tab and a launch. THE LIMIT, STATED: the case is laid by the check; the browser was not made to fail a removal. RED CONTROL, MEASURED with D1 in the tree, 2:58:25 to 3:05:06 PM MT: exit 1, 1 FAILED, line 11: 4 names left, the launch says local "loaded"; put back.
+
+### What was measured on 3e5dd274, each alone on the machine
+
+- WHOLE RUN: 3:05:36 to 3:41:29 PM MT, exit 0, 1,048 of 1,048 test files, 16,573 tests passed, 6 expected fail, 78 skipped, 15 todo, 0 failed, 2,141.23 s (log /tmp/whole-V.log, not committed). No red file.
+- tsc exit 0 (on b5c823ba, the commit before; 3e5dd274 changes one line of words in page-check.mjs, which tsc does not read). Quick list on the mend before the merge: 12 of 12 files, 296 passed; NOT run again alone after the merge: the whole run holds every file of it.
+- THE OLDER-BUILD CHECK, Chromium: 3:41:43 to 3:41:59 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN.
+- THE PAGE CHECK, Chromium: 3:42:05 to 3:48:54 PM MT, exit 0, ALL PASS, 39 judged lines, 0 FAIL; 9a 0 LATE of 500, 9b 0 LATE of 52; line 11: 4 records laid, 0 names left after Delete, the launch says local "new", wallet 0.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/, replays/ or judged/ differs from the head). NOT MEASURED by a replay.
+
+### NOT DONE, NOT RUN
+
+- Main moved to c6df503f while the run went (6 files of kit/ and work/: addenda 026 and 028, BUILD-57B, BUILD-58). NOT merged: the lead's mail of 2:56 PM asks for 19c2c122 by a merge.
+- A one-writer page (a browser with no locks or no channel) does not sweep at Delete: it holds no token, and its launch never looks under a holder's name. STATED from the code, no test of it.
+- Delete save pressed in an OLDER build's page: nothing built (the manager, BUILD-55).
+- halt()'s comments still name BUILD-55 point 2 and not addendum 024, which says the same; not changed.
+- The boss roles' builder's mail of 3:46 PM (the roles write Enemy.pose): MEASURED by search, no test of mine and no card of mine reads Enemy.pose; nothing to do.
+- Other browsers than Chromium: NOT COVERED (O511).
+
+## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
+
+HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
+
+- WHY A SECOND WHOLE RUN: main 204ce03a adds 28 files, all under kit/ and work/ (MEASURED: 0 paths outside them differ between 79bb0625 and dbc364e5); but tests read kit/ (tests/data/addenda-settings.test.ts and others), so the union was run whole and not taken on trust.
+- WHOLE RUN, MEASURED on dbc364e5, ALONE on the machine (nothing beside it): 12:50:03 to 1:23:05 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 1,972.50 s (log /tmp/whole-U.log, not committed). The same counts as on 79bb0625.
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, the same 5 of 17 by name as on 79bb0625 and as on the head 0592589f alone without a commit of mine (the control of the section below). The riders' file, named by the lead at 11:58 AM; not touched, not mended.
+- MEASURED on dbc364e5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- THE TWO BROWSER CHECKS were run on 79bb0625 (the section below: 16 judged PASS, 6 SEEN; ALL PASS, 38 judged lines) and NOT again on dbc364e5: its src/ and tests/ are 79bb0625's letter for letter.
+- WHAT DIFFERS FROM THE HEAD outside kit/ and work/, MEASURED (6 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts.
+- A STORED RIDE: STATED not moved; NOT MEASURED by a replay.
+- ADDENDUM 024 (on main since 12:16 PM MT), READ: its rule 1 is the line halt() was built to ("From the throw on, that page changes no record of the ride and none of the account"). The code's comments name the manager's BUILD-55 point 2, not the addendum; not changed in this rev (a handed sha holds no unmeasured change). Its UNKNOWN "What the page must still do after a throw to let go of its claim" was answered in my mail of 10:03 AM: it says its count and lets go, no step and no checkpoint; built in halt and tested (Take over from a halted page).
+- origin/trial/t40 exists (fe8a4e1b); no mail names it to me, so it is NOT merged.
+
+## 12:49 PM MT, Dec 4: HAND-IN for the next trial, on the larger trial's head 0592589f: the A7 cure and halt(); ONE RED FILE in the whole run, the head's own
+
+HAND-IN: agent/signs-b 79bb0625425898f0fd52fb75e20a762be5feb582 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 59ab3797 (the A7 cure and halt() on main c4e49921, whole run green there, the section below) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, as the lead's mail of 11:58 AM asks. Merge, no rebase, no force; no conflict; the trailer once. It takes 4414d8c7's place.
+
+- WHOLE RUN, MEASURED on 79bb0625, ALONE on the machine (nothing beside it): 11:59:27 AM to 12:33:27 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 2,029.81 s (log /tmp/whole-T.log, not committed).
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, 5 of 17 failed (the level told is a lord's; wide, ipad, phoneUpright, phoneSideways: the app tells the rules the same views). It is the riders' file and the red the lead's mail of 11:58 AM names on the head; I touched nothing of it.
+- CONTROL, MEASURED: the same file alone on the head 0592589f itself, with no commit of mine (detached, the same node_modules), 12:33:54 to 12:41:04 PM MT: exit 1, the SAME 5 of 17 failed, by name, 12 passed. So the red is the head's, not this rev's. Every other file of the whole run: green.
+- MEASURED on 79bb0625, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- IN A REAL BROWSER (Chromium), MEASURED on 79bb0625, each alone: the older-build check 12:41:33 to 12:41:49 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN; the page check 12:41:54 to 12:48:42 PM MT, exit 0, ALL PASS, 38 judged lines, 0 FAIL, 9a 0 LATE of 500, 9b 0 LATE of 52, section 10 (halt) three lines PASS.
+- WHAT DIFFERS FROM THE HEAD, MEASURED (7 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts; this report.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from the head). NOT MEASURED by a replay. No test of mine reads replays/ or judged/.
+- NOT RUN on this union: halt's 12 controls (red on main c4e49921's union at 10:35 AM, the section below), the A7 cure's three controls and the red revs (the old main); other browsers than Chromium.
+- NOT DONE BY THIS REV, as before: no page of the game calls halt until the screens' half lands on a union with it.
+
+## 11:12 AM MT, Dec 4: HAND-IN for the round after the larger trial: the A7 cure and halt() on main c4e49921, WHOLE RUN green
+
+HAND-IN: agent/signs-b 4414d8c7efbc6aa025c68f62eb802cdc516ae8ea (the measured tree; this report is the commit after it and moves no file of src/ or tests/). It is cd604b83 (the A7 cure 5ac5aebf, the older-build check's line E 51924cc1, halt() cd604b83, each red first) merged with the larger trial's final b5f7fa64, so with main c4e49921194f085fe13acf34129f40f56903ac34, and the report commit of the section below. What each rev is and how it was made red first is in the section below (points 3 and 5).
+
+- WHOLE RUN, MEASURED on 4414d8c7, ALONE on the machine (nothing beside it; no other test, build or browser of mine): 10:38:24 to 11:04:56 AM MT, exit 0, 887 of 887 test files, 13,292 tests passed, 6 expected fail, 52 skipped, 13 todo, 0 failed, 1,584.04 s (log /tmp/whole-S.log, not committed).
+- Beside the lead's own whole run of this main (886 files; 13,259 passed, 6 expected fail, 51 skipped, 13 todo): one file more (tests/app/save/halt.test.ts), 33 tests more passed, ONE MORE SKIPPED. Which test is the one more skipped is UNKNOWN (not looked for); MEASURED by search: no test of tests/app/save or tests/core holds a skip. The 52 stood in each of my whole runs on the old main too.
+- MEASURED on 4414d8c7's tree (as 31279be5, the same src/ and tests/), alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed; the 12 controls of halt red (10:35:35 to 10:37:58 AM MT; the counts are in the section below).
+- THE OLDER-BUILD CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:17 to 11:05:31 AM MT: exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN. The older page is main 5a9039bf's save, the build before addendum 021, as before.
+- THE PAGE CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:36 to 11:12:12 AM MT: exit 0, ALL PASS, 38 judged lines, 0 FAIL; 9a 0 LATE of 500 takings, 9b 0 LATE of 52; section 10 (halt): the halted page put away wrote nothing and the launch is offered the last good checkpoint; Take over from a halted page 0.01 s.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main c4e49921; the paths that differ are src/app/save/claim.ts and saves.ts, 10 files of tests/app/save, tests/core/context.test.ts and this report). NOT MEASURED by a replay.
+- NOT RUN on this union: the three controls of the A7 cure and the red revs themselves (measured this morning on their own files, the old main). hidden-page-check NOT RUN. Other browsers than Chromium NOT COVERED (O511).
+- WHAT IT DOES NOT DO, said plainly: no file of src/app/core.ts, game.ts or main.ts is touched, so no page of the game calls halt until the screens' half (the catch, the call, the plate, no step in `away()` and in the `asked` listener) lands on a union with this sha. Until then the fault of the 8:58 AM section stands on the play copy.
+
+## 10:35 AM MT, Dec 4: THE FINAL FOR THE LARGER TRIAL (b5f7fa64); and, for the round after it, the A7 cure and halt() (BUILD-55), each red first
+
+### 1. The larger trial's final (the lead's mail of 10:30 AM, point 4)
+
+FINAL FULL SHA: b5f7fa647b18b561a496043ab2dc8f16ac8cbfdc = a3a4e906 (d769ecfe, three report commits, and 60fc2602's one new file tests/app/save/old-build-check.mjs) merged with main c4e49921194f085fe13acf34129f40f56903ac34. Merge, no rebase, no force; the trailer once. It is an ancestor of the branch's tip; it is taken by its sha, not by the tip.
+
+- MEASURED on b5f7fa64, alone on the machine: tsc exit 0; quick list exit 0, 10 of 10 files, 282 tests passed, 0 failed (10:32:46 to 10:33:08 AM MT). No conflict in the merge.
+- MEASURED: 12 paths differ from main: src/app/save/claim.ts, saves.ts; tests/app/save/account.test.ts, export-code.test.ts, hiding.test.ts, old-build-check.mjs, page-check.mjs, saves.test.ts, tabs.test.ts, web.ts; tests/core/context.test.ts; this report. 30 of 30 commits of c4e49921..b5f7fa64 hold the trailer once.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main). NOT MEASURED by a replay.
+- WHOLE RUN on b5f7fa64: NONE (not asked). The whole run owed to the 8:58 AM section, MEASURED on a3a4e906 on the OLD main 5a9039bf, alone: 8:59:42 to 9:26:59 AM MT, exit 0, 881 of 881 files, 13,234 tests passed, 6 expected fail, 52 skipped, 12 todo, 0 failed, 1,627.06 s.
+- THROWN AWAY, said plainly: a whole run of cd604b83 on the old main, begun 10:19:04 AM, killed by me at 10:32:19 AM to merge the landed main. It counts for nothing.
+
+### 2. What sits above the final, NOT in the larger trial (ruled 9:01 and 9:56 AM: after it)
+
+History above a3a4e906: 2e2ec63e (RED, A7) → 5ac5aebf (A7 cure) → 51924cc1 (older-build check, line E) → 8a0f101f (RED, halt) → 03810b88 (RED, a sixth test) → cd604b83 (halt built) → 31279be5 (cd604b83 merged with b5f7fa64, so with main c4e49921) → this report.
+
+- MEASURED on 31279be5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 tests passed. WHOLE RUN on the union with this main: in the section above this one (green, on 4414d8c7).
+
+### 3. The A7 cure (ruled YES by the lead, 9:01 AM): a new page that reads beside an older page holding the claim
+
+The fault (8:58 AM section, A7): the new page showed a first-launch face (no ride, wallet 0) while the store held an account, because a reader read the account under the holder's name and an older build's holder writes none there.
+
+- RED FIRST, 2e2ec63e: three tests in tests/app/save/hiding.test.ts (describe "addendum 021, rule 7"): the reader beside an older holder shows the wallet and the ride and writes nothing; the same with a taking cut short; what it showed is what Take over brings. MEASURED: 3 failed.
+- THE CURE, 5ac5aebf, src/app/save/saves.ts: `accountShown(holder)`: where the holder's name holds no account (and the holder is not this page and not the plain name) the reader shows `accountBefore(holder, takingCount(holder))`, the very choice a taking would make; nothing is written. `takingCount` is the one sum the taking itself (`seize`) now uses, so the two cannot part. PICK in the code: addendum 021 rule 1 with the lead's ruling of 9:01 AM.
+- AN EXPECT OF MY OWN NEW TEST SET RIGHT, said plainly: in the red rev the first test's last expect read that the door's changed keys were none; it was never reached there (the test failed above it). The reader writes the store's probe key as every launch does, so in 5ac5aebf the expect is "no key but the probe's". No expect of an older test was moved.
+- CONTROLS, MEASURED, each put back after: C1 (the old reading back) 3 red; C2 (the first name with a token taken instead of the taking's choice) 1 red; C3 (the count taken as 0) 3 red. These three and the red revs' counts (3; 5; 6) were measured this morning on their own files; no log of them is kept and they are NOT run again on the union.
+- MEASURED on 5ac5aebf: tsc 0; quick list 10 of 10 files, 285 passed; WHOLE RUN alone on the OLD main: 9:33:43 to 10:01:09 AM MT, exit 0, 881 of 881 files, 13,237 passed, 6 expected fail, 52 skipped, 12 todo, 1,637.92 s. The older-build check: 15 judged PASS (A7 now judged), 0 FAIL, 6 SEEN.
+
+### 4. BUILD-55, the three lines asked of me (mailed 10:03 AM; the lead: read, they go to the manager as written)
+
+1. What a page whose loop has thrown must still do to let go of its claim: asked by another page it says its count and releases, with NO step of the rules and NO checkpoint. STATED from src/app/core.ts l.1209 to 1213: today the `asked` listener steps and checkpoints, a second door of the same fault besides the leaving (l.1151 to 1163).
+2. The test in words, for when Resume is on its road (its file is the screens'): throw in a ride; launch; Resume; throw again; launch; Abandon from the Title's offer; the ride is gone, the account stands, nothing holds the player.
+3. After the new build's own Delete no record under an older build's name is left that a later launch would bring over: MEASURED, line E of the older-build check (51924cc1): after Delete no account name and no ride name stands; a new launch, an older launch and a new launch again are all first launch, wallet 0. NOT RUN and said so: a name of a holder-before that a taking FAILED to remove; Delete does not look for it.
+
+### 5. halt() (BUILD-55 point 2: "From the throw on, that page changes no record of the ride and none of the account")
+
+THE SPLIT, agreed with the screens' agent (its mail of 10:04 AM): `saves.halt()` and its tests are mine; the catch in the loop, the call of halt in it, the plate, and that `away()` and the `asked` listener step nothing after the fault are the screens'. It builds its half on a union with my sha.
+
+- RED FIRST: 8a0f101f (halt a stub that does nothing, tests/app/save/halt.test.ts with five tests) MEASURED 5 failed; 03810b88 (a sixth test, Take over from a halted page) MEASURED 6 failed.
+- THE BUILD, cd604b83, src/app/save/saves.ts: `halt(): void` in `Saves`; one flag; `refuses()` (reads only, or halted) guards every door that hands the store something: changeAccount, setSetting (the account's and the device's), beginRun, checkpoint, leave, discardRun, settle, confirmImport, deleteAll, reset, retry. The answers are the ones a page that reads only gives (saved false). Asked by another page, a halted page says its count and lets go; the listener's checkpoint is refused, so the taker is offered the last good checkpoint.
+- PICK 1 (in the code, l.687): BUILD-55 names "the throw" and no write that was on its way at it; a write handed to the store BEFORE the call is finished, nothing handed after it is begun. Why: a write half given leaves a record no build may read.
+- PICK 2: the device's settings are refused too, though the manager's line names the ride and the account. Why: the lead's line of 9:56 AM, "NOTHING IS WRITTEN AFTER THE FAULT".
+- A LINE TAKEN OUT because no test stood on it: a first draft made the hand-over skip its last commit when halted. Nothing handed after the call can be pending, so the line did nothing a test could see; it is gone and `handOver` is as it was.
+- THE SIX TESTS (each with a named limit of 240,000 ms): the ride's doors; the account's doors; the device's setting; a halted page that leaves and the next launch is offered the last good checkpoint; a write handed before the call is finished; Take over from a halted page (no wait, the last good checkpoint).
+- CONTROLS, MEASURED AGAIN on 31279be5's files (the union with main c4e49921), 10:35:35 to 10:37:58 AM MT, tsc 0 under each: 12 of 12 red, each put back after (git status clean but for this report): K1 halt does nothing, 6 failed of 6; K2 to K12 each one door set back to "reads only" alone: changeAccount 1 failed, setSetting 1, beginRun 1, checkpoint 3, leave 2, discardRun 1, settle 1, confirmImport 1, deleteAll 1, reset 1, retry 1. The same 12 were red on cd604b83's files before its commit.
+- THE PAGE CHECK, a real browser (tests/app/save/page-check.mjs, new section 10, three judged lines; tests/app/save/page/entry.ts gives the page `halt`): MEASURED on cd604b83's files, alone, 10:11:17 to 10:18:07 AM MT: exit 0, ALL PASS, 38 judged lines; 9a 0 LATE of 500, 9b 0 LATE of 52. Section 10: without halt the page put away writes the thrown state (the difference is seen); a halted page put away writes nothing and the launch is offered the last good checkpoint; Take over from a halted page in 0.01 s.
+- MEASURED on cd604b83: tsc 0; quick list 11 of 11 files, 291 passed. The older-build check on 51924cc1's files: 16 judged PASS, 0 FAIL, 6 SEEN.
+- ONE THING THE SCREENS' AGENT MEASURED (9:58 AM, its words): after a throw on a MENU a press still reached the app and beginRun wrote a ride's record. halt covers beginRun (K4).
+
+### 6. NOT BUILT, NOT RUN
+
+- Nothing of src/app/core.ts, game.ts or main.ts is touched: until the screens' half lands, NO page of the game calls halt, and the fault of the 8:58 AM section (the leaving writes the thrown state over the last good checkpoint) STANDS on the play copy.
+- (C) Delete save pressed in an older build's page: nothing built (the manager, BUILD-55).
+- NOT RUN: a holder-before's name that a taking failed to remove, against Delete; the older-build check and the page check on the union with main c4e49921 (they run after the whole run, alone); other browsers than Chromium (O511).
+- The time-limit of tests/world/kit/ui_kit.icon.test.ts is KNOWN (the lead) and not chased.
+
 ## 8:58 AM MT, Dec 4: BUILD-53 POINT 12, the older build's page beside the new one, RUN in a real browser; and 7 (f), the loop that throws in a ride
 
 Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `tests/app/save/old-build-check.mjs`; no file of src/ moved; this report is the commit after it). The trial's sha d769ecfe stands as taken: its src/ and tests/ are this rev's but for the new file.
@@ -9,7 +521,7 @@ Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `test
 `node tests/app/save/old-build-check.mjs [--old=<commit>]`, about 1 minute. Two pages of one origin on the browser's own storage, locks and channel, in tabs of one profile: the NEW page (tests/app/save/page/ on this tree's src/app/save) and the OLDER page (the same page of main 5a9039bf on that commit's own src/app/save, the build before addendum 021; MEASURED: `git diff 1cc3c75c 5a9039bf -- src/app/save` is empty). The older commit's files are written by `git show` into out/work/old-build/ (never committed). A PASS or FAIL line is judged; a SEEN line is what a page showed, written down and not judged. The command refuses an `--old` whose saves.ts holds addendum 021.
 
 - MEASURED on 60fc2602, Chromium 159.0.8154.6, alone on the machine: exit 0, ALL PASS, 14 judged lines PASS, 0 FAIL, 7 SEEN. Twice before on the same files uncommitted over 103d1066: the same.
-- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: see the last line of this section.
+- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: none; the whole run of a3a4e906 (this file with the report over it) is in point 1 of the section above.
 - RED CONTROL, MEASURED: with rule 7's record at the plain name left out (`move()` of saves.ts made to return at once), the check ends with 5 FAILED (A2, A6, A8, B1, D): the older page then writes a wallet of its own and a ride over the new build's, and the new page's ride is lost. saves.ts was put back (git status clean but for the new file).
 - THE LIMIT, STATED: of the older commit only the save and the check's page are taken; the rules and the data both pages ride on are this tree's. It is not the older build's whole game page. One browser (Chromium); O511 (other browsers) stays NOT COVERED.
 

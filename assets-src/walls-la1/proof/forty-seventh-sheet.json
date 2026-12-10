@@ -1,0 +1,1748 @@
+{
+ "made": "python3 assets-src/walls-la1/proof47.py",
+ "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+ "main": "054cb0eab64119687111e5304adfd9751b198574",
+ "the_datas_start_of_the_view": 1,
+ "levels": {
+  "LA1.4": {
+   "made_by": "node tests/world/floors/dev/block-game-still.mjs --level 4 --raise --after 0,18,36 --windows wide,phoneUpright --out out/work/floors/o1671/la1-4",
+   "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+   "windows": {
+    "wide": {
+     "px_to_one_L": 64.918,
+     "the_views_zoom": 1.2323209169054443,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": 5.708596056566293,
+      "y": 3.6728733786029557,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 44528,
+      "landed": 44168
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-4/wide-t44168.png",
+       "drawn_at_tick": 44169,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.109,
+       "best_shift_px": [
+        11,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-4/wide-t44186.png",
+       "drawn_at_tick": 44187,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.594,
+       "best_shift_px": [
+        -1,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-4/wide-t44204.png",
+       "drawn_at_tick": 44205,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.972,
+       "best_shift_px": [
+        0,
+        -1
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.701,
+        "1.0": 0.972,
+        "1.15": 0.613
+       },
+       "the_blocks_columns": [
+        1168,
+        1232
+       ],
+       "the_block_drawn_across_L": 1.0,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    },
+    "phoneUpright": {
+     "px_to_one_L": 96.442,
+     "the_views_zoom": 1,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": 3.242668460238882,
+      "y": 3.114502243981603,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 44340,
+      "landed": 43980
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-4/phoneUpright-t43980.png",
+       "drawn_at_tick": 43981,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.096,
+       "best_shift_px": [
+        10,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.04,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-4/phoneUpright-t43998.png",
+       "drawn_at_tick": 43999,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.409,
+       "best_shift_px": [
+        0,
+        -1
+       ],
+       "the_boss_from_the_place_L": 0.85,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-4/phoneUpright-t44016.png",
+       "drawn_at_tick": 44017,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 1.0,
+       "best_shift_px": [
+        1,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.669,
+        "1.0": 1.0,
+        "1.15": 0.601
+       },
+       "the_blocks_columns": [
+        425,
+        521
+       ],
+       "the_block_drawn_across_L": 1.01,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    }
+   }
+  },
+  "LA1.5": {
+   "made_by": "node tests/world/floors/dev/block-game-still.mjs --level 5 --raise --after 0,18,36 --windows wide,phoneUpright --packed --out out/work/floors/o1671/la1-5",
+   "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+   "windows": {
+    "wide": {
+     "px_to_one_L": 64.918,
+     "the_views_zoom": 1.2323209169054443,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": -1.913056359040765,
+      "y": -2.6119663145391088,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 30019,
+      "landed": 29659
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-5/wide-t29659.png",
+       "drawn_at_tick": 29660,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.085,
+       "best_shift_px": [
+        -2,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-5/wide-t29677.png",
+       "drawn_at_tick": 29678,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.568,
+       "best_shift_px": [
+        -1,
+        1
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-5/wide-t29695.png",
+       "drawn_at_tick": 29696,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.996,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.702,
+        "1.0": 0.996,
+        "1.15": 0.613
+       },
+       "the_blocks_columns": [
+        687,
+        751
+       ],
+       "the_block_drawn_across_L": 1.0,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    },
+    "phoneUpright": {
+     "px_to_one_L": 96.442,
+     "the_views_zoom": 1,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": -3.4191749299432743,
+      "y": -2.7653422515101718,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 30223,
+      "landed": 29863
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-5/phoneUpright-t29863.png",
+       "drawn_at_tick": 29864,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.099,
+       "best_shift_px": [
+        -14,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-5/phoneUpright-t29881.png",
+       "drawn_at_tick": 29882,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.559,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-5/phoneUpright-t29899.png",
+       "drawn_at_tick": 29900,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.664,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.1,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK, PARTLY COVERED",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.486,
+        "1.0": 0.664,
+        "1.15": 0.42
+       },
+       "the_blocks_columns": [
+        611,
+        707
+       ],
+       "the_block_drawn_across_L": 1.01,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    }
+   }
+  },
+  "LA1.7": {
+   "made_by": "node tests/world/floors/dev/block-game-still.mjs --level 7 --raise --after 0,18,36 --windows wide,phoneUpright --packed --out out/work/floors/o1671/la1-7",
+   "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+   "windows": {
+    "wide": {
+     "px_to_one_L": 64.918,
+     "the_views_zoom": 1.2323209169054443,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 13281,
+      "landed": 12921
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-7/wide-t12921.png",
+       "drawn_at_tick": 12922,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.111,
+       "best_shift_px": [
+        -5,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-7/wide-t12939.png",
+       "drawn_at_tick": 12940,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.587,
+       "best_shift_px": [
+        1,
+        -1
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-7/wide-t12957.png",
+       "drawn_at_tick": 12958,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.971,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.696,
+        "1.0": 0.971,
+        "1.15": 0.61
+       },
+       "the_blocks_columns": [
+        1168,
+        1232
+       ],
+       "the_block_drawn_across_L": 1.0,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    },
+    "phoneUpright": {
+     "px_to_one_L": 96.442,
+     "the_views_zoom": 1,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": 3.7075086707457037,
+      "y": 1.09794834462125,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 13281,
+      "landed": 12921
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-7/phoneUpright-t12921.png",
+       "drawn_at_tick": 12922,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.082,
+       "best_shift_px": [
+        13,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-7/phoneUpright-t12939.png",
+       "drawn_at_tick": 12940,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.606,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK, PARTLY COVERED",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.454,
+        "1.0": 0.606,
+        "1.15": 0.371
+       },
+       "the_blocks_columns": [
+        467,
+        563
+       ],
+       "the_block_drawn_across_L": 1.01,
+       "the_rules_solid_across_L": 1.0
+      },
+      {
+       "file": "out/work/floors/o1671/la1-7/phoneUpright-t12957.png",
+       "drawn_at_tick": 12958,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.966,
+       "best_shift_px": [
+        0,
+        0
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.675,
+        "1.0": 0.966,
+        "1.15": 0.602
+       },
+       "the_blocks_columns": [
+        427,
+        523
+       ],
+       "the_block_drawn_across_L": 1.01,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    }
+   }
+  },
+  "LA1.9": {
+   "made_by": "node tests/world/floors/dev/block-game-still.mjs --level 9 --raise --after 0,18,36 --windows wide,phoneUpright --packed --out out/work/floors/o1671/la1-9",
+   "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+   "windows": {
+    "wide": {
+     "px_to_one_L": 64.918,
+     "the_views_zoom": 1.2323209169054443,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": 3.5919081899422536,
+      "y": 2.1381219433578456,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 32290,
+      "landed": 31930
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-9/wide-t31930.png",
+       "drawn_at_tick": 31931,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.129,
+       "best_shift_px": [
+        9,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-9/wide-t31948.png",
+       "drawn_at_tick": 31949,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.578,
+       "best_shift_px": [
+        2,
+        -2
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-9/wide-t31966.png",
+       "drawn_at_tick": 31967,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.895,
+       "best_shift_px": [
+        0,
+        1
+       ],
+       "the_boss_from_the_place_L": 1.34,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK, PARTLY COVERED",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.685,
+        "1.0": 0.895,
+        "1.15": 0.539
+       },
+       "the_blocks_columns": [
+        1180,
+        1244
+       ],
+       "the_block_drawn_across_L": 1.0,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    },
+    "phoneUpright": {
+     "px_to_one_L": 96.442,
+     "the_views_zoom": 1,
+     "the_fight": "Battlement Gargoyle fight",
+     "the_block_by_the_rules": {
+      "id": 0,
+      "x": -3.655520127318547,
+      "y": 0.14666264822886355,
+      "r": 0.5,
+      "lanedAt": -1,
+      "until": 31902,
+      "landed": 31542
+     },
+     "stills": [
+      {
+       "file": "out/work/floors/o1671/la1-9/phoneUpright-t31542.png",
+       "drawn_at_tick": 31543,
+       "ticks_since_the_raise": 0,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.062,
+       "best_shift_px": [
+        14,
+        14
+       ],
+       "the_boss_from_the_place_L": 0.05,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-9/phoneUpright-t31560.png",
+       "drawn_at_tick": 31561,
+       "ticks_since_the_raise": 18,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.548,
+       "best_shift_px": [
+        -2,
+        -1
+       ],
+       "the_boss_from_the_place_L": 1.01,
+       "the_boss_stands_on_the_place_by_the_rules": true,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "COVERED"
+      },
+      {
+       "file": "out/work/floors/o1671/la1-9/phoneUpright-t31578.png",
+       "drawn_at_tick": 31579,
+       "ticks_since_the_raise": 36,
+       "the_rules_hold_the_block": true,
+       "the_frames_solid_px_the_still_matches_share": 0.997,
+       "best_shift_px": [
+        1,
+        1
+       ],
+       "the_boss_from_the_place_L": 1.53,
+       "the_boss_stands_on_the_place_by_the_rules": false,
+       "the_scenes_stand_ins": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.weapon.trace"
+       ],
+       "read": "THE WHOLE BLOCK",
+       "the_share_with_the_frame_smaller_own_larger": {
+        "0.85": 0.668,
+        "1.0": 0.997,
+        "1.15": 0.588
+       },
+       "the_blocks_columns": [
+        656,
+        752
+       ],
+       "the_block_drawn_across_L": 1.01,
+       "the_rules_solid_across_L": 1.0
+      }
+     ],
+     "no_two_panels_equal": 3
+    }
+   }
+  },
+  "LA1.10": {
+   "made_by": "node tests/world/floors/dev/raised-still.mjs --packed --windows wide,phoneUpright --out out/work/floors/o1671/la1-10",
+   "tree": "133e3ad16ca534c2f5d3d797132df22182bb9645",
+   "windows": {
+    "wide": {
+     "px_per_L": 64,
+     "level": "LA1.10",
+     "seed": 20261202,
+     "kept_alive": true,
+     "first_seen_tick": 83151,
+     "its_end_tick": 83218,
+     "life_ticks": 67,
+     "the_rules_rows": [
+      {
+       "id": -1,
+       "x": -4.775000856448866,
+       "y": -9.840480628736618,
+       "hx": -3.0749999999999997,
+       "hy": 0,
+       "r": 0.4,
+       "until": 83218,
+       "passing": []
+      },
+      {
+       "id": -2,
+       "x": 4.274999143551133,
+       "y": -9.840480628736618,
+       "hx": 3.0749999999999997,
+       "hy": 0,
+       "r": 0.4,
+       "until": 83218,
+       "passing": []
+      }
+     ],
+     "the_ring": {
+      "x": -0.25000085644886655,
+      "y": -9.840480628736618,
+      "r": 8
+     },
+     "the_fight": {
+      "rise+0": "Castellan Vane fight, phase 2, V3 strike",
+      "stands": "Castellan Vane fight, phase 2, V3 recovery",
+      "end": "Castellan Vane fight, phase 2, V3 rest"
+     },
+     "a_painter_for_solid_barrier_named_by_the_game": true,
+     "stand_ins_of_the_scene": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.weapon.trace"
+     ],
+     "stills": {
+      "rise+0": {
+       "drawn_at_tick": 83152,
+       "ticks_since_it_came": 1,
+       "ticks_to_its_end": 66,
+       "the_rules_hold_rows": 2,
+       "dark_px": 10263,
+       "the_windows_shake_px": [
+        [
+         -6,
+         -2
+        ],
+        [
+         -6,
+         -1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.211,
+       "lowest_px_under_the_spine_L": 0.07,
+       "band_strip_differs_from_the_floor": 18.805
+      },
+      "rise+1": {
+       "drawn_at_tick": 83153,
+       "ticks_since_it_came": 2,
+       "ticks_to_its_end": 65,
+       "the_rules_hold_rows": 2,
+       "dark_px": 15635,
+       "the_windows_shake_px": [
+        [
+         4,
+         -2
+        ],
+        [
+         4,
+         -4
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.383,
+       "lowest_px_under_the_spine_L": 0.414,
+       "band_strip_differs_from_the_floor": 35.748
+      },
+      "rise+3": {
+       "drawn_at_tick": 83155,
+       "ticks_since_it_came": 4,
+       "ticks_to_its_end": 63,
+       "the_rules_hold_rows": 2,
+       "dark_px": 30830,
+       "the_windows_shake_px": [
+        [
+         -3,
+         5
+        ],
+        [
+         -3,
+         1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.493,
+       "lowest_px_under_the_spine_L": 0.445,
+       "band_strip_differs_from_the_floor": 51.333
+      },
+      "rise+4": {
+       "drawn_at_tick": 83156,
+       "ticks_since_it_came": 5,
+       "ticks_to_its_end": 62,
+       "the_rules_hold_rows": 2,
+       "dark_px": 30978,
+       "the_windows_shake_px": [
+        [
+         1,
+         -7
+        ],
+        [
+         1,
+         -9
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.493,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.639
+      },
+      "rise+6": {
+       "drawn_at_tick": 83158,
+       "ticks_since_it_came": 7,
+       "ticks_to_its_end": 60,
+       "the_rules_hold_rows": 2,
+       "dark_px": 37965,
+       "the_windows_shake_px": [
+        [
+         -2,
+         -7
+        ],
+        [
+         -2,
+         -5
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.445,
+       "band_strip_differs_from_the_floor": 51.423
+      },
+      "rise+7": {
+       "drawn_at_tick": 83159,
+       "ticks_since_it_came": 8,
+       "ticks_to_its_end": 59,
+       "the_rules_hold_rows": 2,
+       "dark_px": 37673,
+       "the_windows_shake_px": [
+        [
+         -7,
+         -5
+        ],
+        [
+         -7,
+         -2
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.445,
+       "band_strip_differs_from_the_floor": 51.438
+      },
+      "rise+9": {
+       "drawn_at_tick": 83161,
+       "ticks_since_it_came": 10,
+       "ticks_to_its_end": 57,
+       "the_rules_hold_rows": 2,
+       "dark_px": 45667,
+       "the_windows_shake_px": [
+        [
+         -2,
+         0
+        ],
+        [
+         -2,
+         1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.055,
+       "lowest_px_under_the_spine_L": 0.414,
+       "band_strip_differs_from_the_floor": 51.478
+      },
+      "rise+12": {
+       "drawn_at_tick": 83164,
+       "ticks_since_it_came": 13,
+       "ticks_to_its_end": 54,
+       "the_rules_hold_rows": 2,
+       "dark_px": 45854,
+       "the_windows_shake_px": [
+        [
+         2,
+         -3
+        ],
+        [
+         2,
+         -2
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.055,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.57
+      },
+      "stands": {
+       "drawn_at_tick": 83185,
+       "ticks_since_it_came": 34,
+       "ticks_to_its_end": 33,
+       "the_rules_hold_rows": 2,
+       "dark_px": 45773,
+       "the_windows_shake_px": [
+        [
+         -1,
+         -1
+        ],
+        [
+         -1,
+         -1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.04,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.843
+      },
+      "end-10": {
+       "drawn_at_tick": 83209,
+       "ticks_since_it_came": 58,
+       "ticks_to_its_end": 9,
+       "the_rules_hold_rows": 2,
+       "dark_px": 37490,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.475
+      },
+      "end-9": {
+       "drawn_at_tick": 83210,
+       "ticks_since_it_came": 59,
+       "ticks_to_its_end": 8,
+       "the_rules_hold_rows": 2,
+       "dark_px": 37492,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.475
+      },
+      "end-7": {
+       "drawn_at_tick": 83212,
+       "ticks_since_it_came": 61,
+       "ticks_to_its_end": 6,
+       "the_rules_hold_rows": 2,
+       "dark_px": 30923,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.493,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.475
+      },
+      "end-6": {
+       "drawn_at_tick": 83213,
+       "ticks_since_it_came": 62,
+       "ticks_to_its_end": 5,
+       "the_rules_hold_rows": 2,
+       "dark_px": 30924,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.493,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.475
+      },
+      "end-4": {
+       "drawn_at_tick": 83215,
+       "ticks_since_it_came": 64,
+       "ticks_to_its_end": 3,
+       "the_rules_hold_rows": 2,
+       "dark_px": 24797,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.415,
+       "lowest_px_under_the_spine_L": 0.429,
+       "band_strip_differs_from_the_floor": 51.475
+      },
+      "end-3": {
+       "drawn_at_tick": 83216,
+       "ticks_since_it_came": 65,
+       "ticks_to_its_end": 2,
+       "the_rules_hold_rows": 2,
+       "dark_px": 15424,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.383,
+       "lowest_px_under_the_spine_L": 0.414,
+       "band_strip_differs_from_the_floor": 35.653
+      },
+      "end-2": {
+       "drawn_at_tick": 83217,
+       "ticks_since_it_came": 66,
+       "ticks_to_its_end": 1,
+       "the_rules_hold_rows": 2,
+       "dark_px": 10156,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.211,
+       "lowest_px_under_the_spine_L": 0.07,
+       "band_strip_differs_from_the_floor": 18.558
+      },
+      "end-1": {
+       "drawn_at_tick": 83218,
+       "ticks_since_it_came": 67,
+       "ticks_to_its_end": 0,
+       "the_rules_hold_rows": 2,
+       "dark_px": 4791,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "band_strip_differs_from_the_floor": 0.0
+      },
+      "end": {
+       "drawn_at_tick": 83219,
+       "ticks_since_it_came": 68,
+       "ticks_to_its_end": -1,
+       "the_rules_hold_rows": 0,
+       "dark_px": 4789,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "band_strip_differs_from_the_floor": 0.0
+      }
+     },
+     "no_two_stills_equal": 18,
+     "place": {
+      "left_row_inner_end_px": 894,
+      "by_the_rules_px": 892.8,
+      "right_row_inner_end_px": 1025,
+      "by_the_rules_right_px": 1027.2,
+      "clear_way_between_the_rows_L": 2.047,
+      "the_rules_gap_L": 2.1,
+      "the_window_cuts_the_rows": false,
+      "left_row_outer_end_by_the_rules_px": 448.0,
+      "right_row_outer_end_by_the_rules_px": 1472.0,
+      "the_rings_rim_px": [
+       448.0,
+       1472.0
+      ],
+      "dark_columns_from_to_px": [
+       423,
+       1498
+      ]
+     },
+     "the_parts_keys": {
+      "stand_key_topmost_px_over_its_anchor_L": 1.166,
+      "band_key_lowest_px_under_its_anchor_L": 0.43,
+      "band_key_topmost_px_over_its_anchor_L": 0.437,
+      "px_a_L": 276.92,
+      "rise_keys_topmost_px_over_the_anchor_L": [
+       0.26,
+       0.596,
+       0.852
+      ]
+     },
+     "size": {
+      "highest_dark_line_over_the_spine_L": 1.04,
+      "lowest_px_under_the_spine_L": 0.429,
+      "the_solids_radius_L": 0.4
+     }
+    },
+    "phoneUpright": {
+     "px_per_L": 96.442,
+     "level": "LA1.10",
+     "seed": 20261202,
+     "kept_alive": true,
+     "first_seen_tick": 72369,
+     "its_end_tick": 72436,
+     "life_ticks": 67,
+     "the_rules_rows": [
+      {
+       "id": -1,
+       "x": -5.965113969211963,
+       "y": -9.942108697974263,
+       "hx": -3.0749999999999993,
+       "hy": 0,
+       "r": 0.4,
+       "until": 72436,
+       "passing": []
+      },
+      {
+       "id": -2,
+       "x": 3.084886030788037,
+       "y": -9.942108697974263,
+       "hx": 3.075,
+       "hy": 0,
+       "r": 0.4,
+       "until": 72436,
+       "passing": []
+      }
+     ],
+     "the_ring": {
+      "x": -1.440113969211963,
+      "y": -9.942108697974263,
+      "r": 8
+     },
+     "the_fight": {
+      "rise+0": "Castellan Vane fight, phase 2, V3 strike",
+      "stands": "Castellan Vane fight, phase 2, V3 recovery",
+      "end": "Castellan Vane fight, phase 2, V3 rest"
+     },
+     "a_painter_for_solid_barrier_named_by_the_game": true,
+     "stand_ins_of_the_scene": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.weapon.trace"
+     ],
+     "stills": {
+      "rise+0": {
+       "drawn_at_tick": 72370,
+       "ticks_since_it_came": 1,
+       "ticks_to_its_end": 66,
+       "the_rules_hold_rows": 2,
+       "dark_px": 8985,
+       "the_windows_shake_px": [
+        [
+         -9,
+         -3
+        ],
+        [
+         -9,
+         -8
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.215,
+       "lowest_px_under_the_spine_L": 0.086,
+       "band_strip_differs_from_the_floor": 19.41
+      },
+      "rise+1": {
+       "drawn_at_tick": 72371,
+       "ticks_since_it_came": 2,
+       "ticks_to_its_end": 65,
+       "the_rules_hold_rows": 2,
+       "dark_px": 17416,
+       "the_windows_shake_px": [
+        [
+         -7,
+         -9
+        ],
+        [
+         -7,
+         -7
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.381,
+       "lowest_px_under_the_spine_L": 0.418,
+       "band_strip_differs_from_the_floor": 36.388
+      },
+      "rise+3": {
+       "drawn_at_tick": 72373,
+       "ticks_since_it_came": 4,
+       "ticks_to_its_end": 63,
+       "the_rules_hold_rows": 2,
+       "dark_px": 43163,
+       "the_windows_shake_px": [
+        [
+         1,
+         0
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.495,
+       "lowest_px_under_the_spine_L": 0.439,
+       "band_strip_differs_from_the_floor": 52.382
+      },
+      "rise+4": {
+       "drawn_at_tick": 72374,
+       "ticks_since_it_came": 5,
+       "ticks_to_its_end": 62,
+       "the_rules_hold_rows": 2,
+       "dark_px": 43197,
+       "the_windows_shake_px": [
+        [
+         -10,
+         -14
+        ],
+        [
+         -10,
+         -8
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.495,
+       "lowest_px_under_the_spine_L": 0.439,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "rise+6": {
+       "drawn_at_tick": 72376,
+       "ticks_since_it_came": 7,
+       "ticks_to_its_end": 60,
+       "the_rules_hold_rows": 2,
+       "dark_px": 54164,
+       "the_windows_shake_px": [
+        [
+         -4,
+         12
+        ],
+        [
+         -4,
+         8
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.549
+      },
+      "rise+7": {
+       "drawn_at_tick": 72377,
+       "ticks_since_it_came": 8,
+       "ticks_to_its_end": 59,
+       "the_rules_hold_rows": 2,
+       "dark_px": 54417,
+       "the_windows_shake_px": [
+        [
+         10,
+         -8
+        ],
+        [
+         10,
+         -8
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.754,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.392
+      },
+      "rise+9": {
+       "drawn_at_tick": 72379,
+       "ticks_since_it_came": 10,
+       "ticks_to_its_end": 57,
+       "the_rules_hold_rows": 2,
+       "dark_px": 67616,
+       "the_windows_shake_px": [
+        [
+         -8,
+         -1
+        ],
+        [
+         -8,
+         1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.044,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.389
+      },
+      "rise+12": {
+       "drawn_at_tick": 72382,
+       "ticks_since_it_came": 13,
+       "ticks_to_its_end": 54,
+       "the_rules_hold_rows": 2,
+       "dark_px": 67958,
+       "the_windows_shake_px": [
+        [
+         -3,
+         -2
+        ],
+        [
+         -3,
+         1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.055,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.466
+      },
+      "stands": {
+       "drawn_at_tick": 72403,
+       "ticks_since_it_came": 34,
+       "ticks_to_its_end": 33,
+       "the_rules_hold_rows": 2,
+       "dark_px": 68016,
+       "the_windows_shake_px": [
+        [
+         -1,
+         1
+        ],
+        [
+         -1,
+         1
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 1.044,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.435
+      },
+      "end-10": {
+       "drawn_at_tick": 72427,
+       "ticks_since_it_came": 58,
+       "ticks_to_its_end": 9,
+       "the_rules_hold_rows": 2,
+       "dark_px": 54771,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "end-9": {
+       "drawn_at_tick": 72428,
+       "ticks_since_it_came": 59,
+       "ticks_to_its_end": 8,
+       "the_rules_hold_rows": 2,
+       "dark_px": 54774,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.743,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "end-7": {
+       "drawn_at_tick": 72430,
+       "ticks_since_it_came": 61,
+       "ticks_to_its_end": 6,
+       "the_rules_hold_rows": 2,
+       "dark_px": 43085,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.526,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "end-6": {
+       "drawn_at_tick": 72431,
+       "ticks_since_it_came": 62,
+       "ticks_to_its_end": 5,
+       "the_rules_hold_rows": 2,
+       "dark_px": 43080,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.526,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "end-4": {
+       "drawn_at_tick": 72433,
+       "ticks_since_it_came": 64,
+       "ticks_to_its_end": 3,
+       "the_rules_hold_rows": 2,
+       "dark_px": 33434,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.422,
+       "lowest_px_under_the_spine_L": 0.428,
+       "band_strip_differs_from_the_floor": 52.461
+      },
+      "end-3": {
+       "drawn_at_tick": 72434,
+       "ticks_since_it_came": 65,
+       "ticks_to_its_end": 2,
+       "the_rules_hold_rows": 2,
+       "dark_px": 17523,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.401,
+       "lowest_px_under_the_spine_L": 0.407,
+       "band_strip_differs_from_the_floor": 36.397
+      },
+      "end-2": {
+       "drawn_at_tick": 72435,
+       "ticks_since_it_came": 66,
+       "ticks_to_its_end": 1,
+       "the_rules_hold_rows": 2,
+       "dark_px": 9097,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "highest_dark_line_over_the_spine_L": 0.204,
+       "lowest_px_under_the_spine_L": 0.076,
+       "band_strip_differs_from_the_floor": 18.952
+      },
+      "end-1": {
+       "drawn_at_tick": 72436,
+       "ticks_since_it_came": 67,
+       "ticks_to_its_end": 0,
+       "the_rules_hold_rows": 2,
+       "dark_px": 81,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "band_strip_differs_from_the_floor": 0.0
+      },
+      "end": {
+       "drawn_at_tick": 72437,
+       "ticks_since_it_came": 68,
+       "ticks_to_its_end": -1,
+       "the_rules_hold_rows": 0,
+       "dark_px": 81,
+       "the_windows_shake_px": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "band_strip_differs_from_the_floor": 0.0
+      }
+     },
+     "no_two_stills_equal": 18,
+     "place": {
+      "left_row_inner_end_px": 492,
+      "by_the_rules_px": 488.2,
+      "right_row_inner_end_px": 687,
+      "by_the_rules_right_px": 690.8,
+      "clear_way_between_the_rows_L": 2.022,
+      "the_rules_gap_L": 2.1,
+      "the_window_cuts_the_rows": true
+     },
+     "the_parts_keys": {
+      "stand_key_topmost_px_over_its_anchor_L": 1.166,
+      "band_key_lowest_px_under_its_anchor_L": 0.43,
+      "band_key_topmost_px_over_its_anchor_L": 0.437,
+      "px_a_L": 276.92,
+      "rise_keys_topmost_px_over_the_anchor_L": [
+       0.26,
+       0.596,
+       0.852
+      ]
+     },
+     "size": {
+      "highest_dark_line_over_the_spine_L": 1.044,
+      "lowest_px_under_the_spine_L": 0.428,
+      "the_solids_radius_L": 0.4
+     }
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - LA1.4 at the tick its barrier is raised, the fallen block, wide, the game's own painter, main 054cb0ea - forty-seventh sheet, page 1 of 10 - 1976x3194.jpg",
+   "bytes": 2185170,
+   "quality": 92,
+   "size": [
+    1976,
+    3194
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.4 at the tick its barrier is raised, the fallen block, upright phone, the game's own painter, main 054cb0ea - forty-seventh sheet, page 2 of 10 - 1974x4695.jpg",
+   "bytes": 2344112,
+   "quality": 92,
+   "size": [
+    1974,
+    4695
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.5 at the tick its barrier is raised, the fallen block, wide, the game's own painter, main 054cb0ea - forty-seventh sheet, page 3 of 10 - 1976x3194.jpg",
+   "bytes": 2214035,
+   "quality": 92,
+   "size": [
+    1976,
+    3194
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.5 at the tick its barrier is raised, the fallen block, upright phone, the game's own painter, main 054cb0ea - forty-seventh sheet, page 4 of 10 - 1974x4695.jpg",
+   "bytes": 2455197,
+   "quality": 92,
+   "size": [
+    1974,
+    4695
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.7 at the tick its barrier is raised, the fallen block, wide, the game's own painter, main 054cb0ea - forty-seventh sheet, page 5 of 10 - 1976x3194.jpg",
+   "bytes": 2172733,
+   "quality": 92,
+   "size": [
+    1976,
+    3194
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.7 at the tick its barrier is raised, the fallen block, upright phone, the game's own painter, main 054cb0ea - forty-seventh sheet, page 6 of 10 - 1974x4720.jpg",
+   "bytes": 2283161,
+   "quality": 92,
+   "size": [
+    1974,
+    4720
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.9 at the tick its barrier is raised, the fallen block, wide, the game's own painter, main 054cb0ea - forty-seventh sheet, page 7 of 10 - 1976x3219.jpg",
+   "bytes": 2205237,
+   "quality": 92,
+   "size": [
+    1976,
+    3219
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.9 at the tick its barrier is raised, the fallen block, upright phone, the game's own painter, main 054cb0ea - forty-seventh sheet, page 8 of 10 - 1974x4695.jpg",
+   "bytes": 2310479,
+   "quality": 92,
+   "size": [
+    1974,
+    4695
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.10 at the tick its barrier is raised, Vane's pike row, wide, the game's own painter, main 054cb0ea - forty-seventh sheet, page 9 of 10 - 1976x2932.jpg",
+   "bytes": 2033307,
+   "quality": 92,
+   "size": [
+    1976,
+    2932
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - LA1.10 at the tick its barrier is raised, Vane's pike row, upright phone, the game's own painter, main 054cb0ea - forty-seventh sheet, page 10 of 10 - 1974x4622.jpg",
+   "bytes": 2344225,
+   "quality": 92,
+   "size": [
+    1974,
+    4622
+   ]
+  }
+ ],
+ "fault": "(1) AT THE TICK OF THE RAISE NO BLOCK IS SEEN, in all eight stills of LA1.4, LA1.5, LA1.7 and LA1.9: the Gargoyle stands on the place and covers it whole; 18 ticks later the block shows half from under him, 36 ticks later it lies whole beside him. No fall is seen, no dust, no landing: the block is simply there once he steps off (parts pass through each other; flicker or pop). Known since the thirty-seventh sheet; the cure ruled is the Gargoyle's own picture lifting the block (the bodies' builder's), not the block's. (2) THE GARGOYLE IS A STAND-IN: a flat blue disc with a black rim in a purple spiked ring with a pale arrowhead (empty or unfinished area; one thing reads as another). (3) PROPS STAND IN THE RING'S WALL: crates, a barrel and a chest lie on the ring's line and the stakes run through or behind them: LA1.4 wide (left, lower left, bottom), LA1.9 wide (bottom), LA1.10 wide (left) (parts pass through each other). (4) LA1.10, wide: Castellan Vane is one flat white shape at the raise's tick (a hit's flash): it reads as a paper cut-out (flat or plastic material). (5) THE PIKE ROW AT ITS FIRST TICK is a faint grey wash with points a hand high: on the grass it reads as a smear before it reads as a fence (one thing reads as another); six ticks later it reads. (6) The pale scrolls of dust about the horse are as large as the horse and outlined: they read as stand-in shapes (the effects'; not mine). (7) The block's stone is painted soft and the knight beside it has a hard dark outline: two hands in one picture (does not match).",
+ "seen": "THE BLOCK LEVELS: the knight rides at the Battlement Gargoyle inside the stake ring; the Gargoyle's disc stands where the rules have just raised the block; in the 300 percent panels the disc covers the place at the raise, a part of the block shows from under the disc 18 ticks later, and 36 ticks later the block lies whole on the floor, a low heap of squared grey stones with moss, a dark foot under it, about as wide as the knight's horse is long. THE PIKE ROW: two dark rows across the ring with a way between them, under the lord and the knight; at the raise a thin line of points on a faint band; six ticks later black pikes on a grey stone band; standing, as high as the knight.",
+ "the_stills_tree": "133e3ad16ca534c2f5d3d797132df22182bb9645"
+}

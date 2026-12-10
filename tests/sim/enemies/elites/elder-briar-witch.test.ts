@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, prove } from './bed';
+import { summonPrintsSpots } from './looks';
 
 describe('Elder Briar Witch (ENEMIES-elites.md l.130)', () => {
   it('Crossed Hex-Wands: two shots that cross on the rider, one Hit between them', () => {
@@ -34,5 +35,11 @@ describe('Elder Briar Witch (ENEMIES-elites.md l.130)', () => {
         expect(seen.laid.every((l) => l.form === 'mark')).toBe(true);
       },
     });
+  });
+  // "No red danger mark. One neutral broken spawn circle per clamped thrall (1 to 3 circles, radius 0.35 L),
+  // twisting inward with dry root lines for 1.15 s" (l.152). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
+  // "The summons' circles carry the contract's 'spot'" (R71; ENEMIES-behaviours.md l.378; l.21).
+  it('Briar Ring Call: every circle of its tell prints the contract\'s neutral mark `spot`, one a thrall told, from the tell\'s first tick to its last (l.152, l.21; R71)', () => {
+    summonPrintsSpots('Briar Ring Call, Elder Briar Witch');
   });
 });

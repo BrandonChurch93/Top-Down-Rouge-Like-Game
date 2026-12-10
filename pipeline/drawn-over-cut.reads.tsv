@@ -1,0 +1,32 @@
+what	how	of	reads	why
+area	setting	view_area_L2		the ground a window shows at 1.00 (game-plan/BALANCE-feel.md, section 1, The screen in L): every window shows this much
+min_aspect	setting	view_min_aspect		the narrowest shape the rule holds a window to (the same section)
+max_aspect	setting	view_max_aspect		the widest shape the rule holds a window to (the same section)
+zoom_start	setting	field_zoom_start		kit/addenda/035: the value the field's view starts a level at
+hold_s	setting	field_zoom_hold_s		kit/addenda/031: the clock's floor keeps the start value this long
+full_share	setting	field_zoom_full_share		kit/addenda/031: the clock's floor is 1.00 at this share of the level's length
+crowd_lo	setting	field_zoom_crowd_lo		kit/addenda/031: this many live enemies in the base rectangle or fewer ask the start value
+crowd_hi	setting	field_zoom_crowd_hi		kit/addenda/031: this many or more ask 1.00
+rate_per_s	setting	field_zoom_rate_per_s		kit/addenda/031: the field's value moves no faster than this
+view_width	pin	src/core/window.ts	let widthL = Math.sqrt(rule.areaL2 * clamped);	the window rule: the width in L of the area at the held aspect
+view_px	pin	src/core/window.ts	return { widthL, heightL, pxPerL: width / widthL };	the window rule: px to one L at 1.00 are the window's width over its width in L
+zoom_shown	pin	src/sim/contract/state.ts	return { x: 0, y: 0, w: view.w * zoom, h: view.h * zoom, zoom, base: baseOf(	the rectangle shown is the base's sides times the zoom: px to one L at a zoom are those at 1.00 over the zoom
+zoom_step	pin	src/sim/rider/field-zoom.ts	return start + (ZOOM_NONE - start) * (share * share * (3 - (share + share)));	the smooth step from the start value to 1.00
+zoom_full	pin	src/sim/rider/field-zoom.ts	const full = data.number(FULL_SHARE) * data.level(state.meta.start.level).lengthS;	the floor is whole at the share of the level's own length
+zoom_floor	pin	src/sim/rider/field-zoom.ts	const floor = widened(start, shareOf(state.clock.wave * step, hold, full));	the clock's floor rides the wave clock from the hold to the full
+zoom_crowd	pin	src/sim/rider/field-zoom.ts	const crowded = widened(start, shareOf(crowd, data.number(CROWD_LO), data.number(CROWD_HI)));	the crowd's ask: the same step between the two counts
+zoom_wider	pin	src/sim/rider/field-zoom.ts	const to = Math.max(floor, crowded);	the field goes toward the wider of the two
+zoom_ring	pin	kit/addenda/033-a-ring-ends-the-close-view.md	On the first tick of the warning of a level's first ring fight	a ring ends the close view: from the warning of the level's first ring fight the field's value is 1.00
+clock_parks	pin	game-plan/ENEMIES-bosses.md	The waves stop spawning at the first frame of the warning, and the level clock parks.	the warning begins where the level's clock stands at the fight's time, and the clock parks there
+hud_points	pin	kit/addenda/031-the-fields-view-starts-closer.md	The HUD, the edge markers and every size set in points keep their device pixels at every zoom	what is laid in points is the same at every zoom of the field
+further_from	setting	tier2_from_level		the level a land's regulars take their tougher picture from
+clear_before	setting	elite_clear_before_boss_s		no elite comes this many seconds before a fight: a slot that falls due then waits for the fight to end
+elite_times	view	eliteTimes		the second of the level's clock each elite slot falls due, by the level's number (the view of src/data/views.json of the setting it names)
+ring_alike	pin	kit/addenda/033-a-ring-ends-the-close-view.md	a giant's, a boss's and a lord's ring alike	every fight of a level is a ring fight: a giant, a boss, a lord and what belongs to them stand in a ring alone, and the first of them ends the close view
+slot_due	pin	src/sim/loop/sim.ts	if (at === wave) due.elites.push(slot);	an elite slot falls due on the tick the level's clock stands at its time, and no sooner
+slot_clear	pin	src/sim/director/plan-of-level.ts	return level.fights.some((f) => waveS > f.atS - before && waveS < f.atS + after);	the clear time about a fight: a slot due inside it does not arrive there
+slot_letters	pin	game-plan/ENEMIES-behaviours.md	| Level | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 |	the plan's table of the letter of each elite slot by the level (Body per clock slot); the script finds the made table by this line's own cells
+slot_bodies	pin	game-plan/ENEMIES-behaviours.md	| Land | E1, named | E2, named | A, Swarmer | B, Flanker | C, Heavy Shieldbearer | D, Skirmisher |	the plan's table of the body of each letter by the land; found by this line's own cells
+roster_met	pin	src/sim/director/plan-of-level.ts	if (!role || !hpClass || met === undefined || met > level.level) continue;	a regular is in a level's waves from the level its roster row first meets it
+further_picture	pin	src/world/sheets/levels.ts	const regular = at.level >= settingNumber(TOUGHER_FROM) ? TOUGHER : FIRST;	from the level of the tougher tier a regular is shown in its further picture where the pack holds one
+queue_stands	pin	src/sim/director/index.ts	During a boss warning and a fight the spawn queue stands	nothing new comes by the waves in a warning or a fight

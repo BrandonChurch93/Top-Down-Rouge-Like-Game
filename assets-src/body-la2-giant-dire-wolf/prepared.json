@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 17 takes made, 42 keys cut of 42 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la2_giant_dire_wolf",
  "name": "Giant Dire Wolf",
  "land": 2,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-dire-wolf-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "ee2bba72f23f07673bd2628661618f3ba139decc7a1258478f1ced28f38d5d1e",
+  "box": [
+   40,
+   84,
+   1495,
+   928
+  ],
+  "w": 1503,
+  "h": 892,
+  "bytes": 1348586,
+  "sha256": "12bd5a6d62f41e044e7b724580878855026036849e7c4a3ea02b3a8530018acc",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Run",
   "rest": "Walk",
@@ -174,7 +196,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the run, the card's gait",
@@ -202,7 +224,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the walk it rests at",
@@ -230,7 +252,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -257,7 +279,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -283,7 +305,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -310,7 +332,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -336,7 +358,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its first two keys",
@@ -361,7 +383,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its last two keys",
@@ -387,7 +409,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Cut-in",
@@ -424,7 +446,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Cut-in",
@@ -449,7 +471,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its first two keys",
@@ -474,7 +496,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its last two keys",
@@ -500,7 +522,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the three impacts of Pounce Chain",
@@ -525,7 +547,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the travel of a lunge of Pounce Chain and the crouch between two",
@@ -552,7 +574,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Pounce Chain",
@@ -579,7 +601,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -596,6 +618,95 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 42,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-strike-3",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "cutin-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-crouch-1",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-strike-2",
+   "pounce-strike-3",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "pounce-tell-4",
+   "pounce-travel-1",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintella.png",
+   "original/t1_cutintellb.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetella.png",
+   "original/t1_pouncetellb.png",
+   "original/t1_pouncetravel.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "cutin-tell": 4,
+   "cutin-strike": 3,
+   "cutin-recovery": 3,
+   "pounce-tell": 4,
+   "pounce-strike": 3,
+   "pounce-travel": 1,
+   "pounce-crouch": 1,
+   "pounce-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-dire-wolf-crop.png",
+   "measure": "width",
+   "px": 535,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -620,6 +731,374 @@
    "sha256": "ee2bba72f23f07673bd2628661618f3ba139decc7a1258478f1ced28f38d5d1e",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with finer fur; it differs least from its regular of the three, the build no heavier. MEASURED: the tool gave 1536x1024 where 1:1 was asked; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:32 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1045717,
+   "sha256": "625e26025e76f917a64f7c1e2bf3201c73d3ea1b4cff1611ee5e71e2edd688fa",
+   "kept": true,
+   "why": "KEPT: four figures apart, the look's own pose first, then the run's three keys (gathered, stretched, landing) at one scale, the head held low. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1061979,
+   "sha256": "f2ab038a82ccd5e94a8210d3d38f7399257dacd6aa628f2f4e93e8b783102db2",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the walk it rests at; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1057323,
+   "sha256": "161636f1c6a1bfc896f6b79ebb8d60bc4788407de49e9f5a6d5a5ecc2d0268f0",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1205842,
+   "sha256": "43d034e401ea2089f416c97f21c9f84d9a565e1e2eafbdcd16ec8c33c4a301bb",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:41 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1960456,
+   "sha256": "abab802de61dbbd7e5391e48132a650f7895fe93329639b97ab3a779a3070605",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The two winded keys sit, the tongue out. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2055,
+   "h": 765,
+   "bytes": 1111159,
+   "sha256": "a96a39539f19c10ffc1819ae882ffab3688c0f3f987bfec7e2af94ee1e89a117",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: 1 px of clear canvas right of the last figure, no solid pixel on the edge. MEASURED: the tool gave 2055x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintella",
+   "piece": "cutin-tell-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintella",
+   "w": 2138,
+   "h": 736,
+   "bytes": 1272838,
+   "sha256": "d77860ae980ae44da720ad8b1897d754565b15f421548e79c280e4142704d7c7",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2138x736 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintellb",
+   "piece": "cutin-tell-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintellb",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1223655,
+   "sha256": "8d792436a26be945b71e7a896e7617e8d24b53d5801b87bc6dae02e484560f1e",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1011977,
+   "sha256": "9fe043fb94d9185f3e74fe191108d4351586bf39aa49e16b21724ba229c60f1b",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1108907,
+   "sha256": "f5255c647fd71b40e43b5fc425f2d21a0e6eb61f530a29ad5ea50c240d41daf3",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetella",
+   "piece": "pounce-tell-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetella",
+   "w": 2138,
+   "h": 736,
+   "bytes": 1393527,
+   "sha256": "1a20a33614c581aa70d47c3641e61b2092f61183335b12557250a4ea816e4704",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2138x736 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetellb",
+   "piece": "pounce-tell-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetellb",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1783130,
+   "sha256": "f43530dee70672fbce3f51625d5fc5cad27ad17c168d5a29e7f2b8db95ba14ba",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2141,
+   "h": 734,
+   "bytes": 1062124,
+   "sha256": "a9a7ced5c95ceea3fdbaea0576c154086fe073d75b049684e38a467e7259f60b",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the three impacts of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2141x734 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetravel",
+   "piece": "pounce-travel",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetravel",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1078097,
+   "sha256": "5b9cec346e1c95d54754a56d850fe98fbe4a91fd349fdb2fe98fe228aeace9d9",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the travel of a lunge of Pounce Chain and the crouch between two; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2079x756 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1136117,
+   "sha256": "70907313371d41104cc79cf7561cc564c462d59b342be80dfbe3264cb47c57ef",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:42 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1173899,
+   "sha256": "301258504baf98eb929740261eaeabbd0ed333ee4040f3fcf70a1c4e7aea4a3f",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
@@ -667,5 +1146,5 @@
   "rest-3"
  ],
  "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
- "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 }

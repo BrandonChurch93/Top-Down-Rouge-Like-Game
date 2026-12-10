@@ -163,6 +163,98 @@ test('sound triggers: a cue of a fall with a beat row fires, after the lines of 
   }
 });
 
+test('sound triggers: a cue with an atBeat row fires at that beat of each body the plan\'s map names, in the place of their fall; without the row, at the falls; the reader stops by name when the row no longer reads so', () => {
+  // Mapper's row O1548 and the sound owner's lines of Dec 5, 2026, 11:17 AM MT: a body that dies and does not
+  // split (a child; a brood over the cap) tells no beat, and its split is not to be heard.
+  const r = run();
+  const join = r.value.join;
+  const rows = whereRows.filter((w) => w.cells[0] === 'atBeat');
+  assert.ok(rows.length > 0, 'the where file has no atBeat row');
+  const head = mapText.split('\n')[0].split('\t');
+  const col = (name) => head.indexOf(name);
+  const mapRows = mapText.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  const whereLinesOf = whereText.split('\n');
+  for (const row of rows) {
+    const [, id, name, trigger, beat] = row.cells;
+    assert.equal(name, sound.cues[id].name);
+    assert.ok(made.triggers.some((t) => t.name === trigger), id);
+    assert.ok(beat.length > 0, id);
+    assert.deepEqual(prov.cues[id].whereLines, [row.line]);
+    const members = mapRows.filter((c) => c[col('kind')] === 'member' && c[col('cue_ids')].split(/[;,]/).map((s) => s.trim()).includes(id));
+    assert.ok(members.length > 0, id);
+    assert.equal(made.cues[id].length, members.length, id);
+    assert.equal(prov.cues[id].mapLines.length, members.length, id);
+    for (const p of made.cues[id]) assert.equal(p.trigger, trigger, id);
+    // without the row: the same bodies in the same order, each at its fall and at no beat
+    const without = whereLinesOf.filter((l, i) => i !== row.line - 1).join('\n');
+    const falls = clone(run({ where: without }).value.cues[id]);
+    assert.equal(falls.length, members.length, id);
+    assert.equal(new Set(falls.map((p) => p.trigger)).size, 1, id);
+    assert.notEqual(falls[0].trigger, trigger, id);
+    for (const p of falls) assert.ok(!p.key.includes(join), id);
+    assert.deepEqual(made.cues[id].map((p) => p.key), falls.map((p) => `${p.key}${join}${beat}`));
+    // a beat row for the same cue beside it: one of the two, named
+    const twice = `${whereText.replace(/\n*$/, '')}\nbeat\t${id}\t${name}\t${trigger}\t${beat}\n`;
+    assert.throws(() => run({ where: twice }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /an atBeat row and a beat row/.test(e.message));
+    // two atBeat rows for one cue: named
+    const two = `${whereText.replace(/\n*$/, '')}\n${whereLinesOf[row.line - 1]}\n`;
+    assert.throws(() => run({ where: two }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /atBeat row/.test(e.message));
+    // a row of another trigger of the list than a body's beat: named
+    const otherTrigger = made.triggers.find((t) => t.name !== trigger && t.name !== falls[0].trigger).name;
+    const other = whereLinesOf.map((l, i) => (i === row.line - 1 ? [row.cells[0], id, name, otherTrigger, beat].join('\t') : l)).join('\n');
+    assert.throws(() => run({ where: other }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /atBeat row is of/.test(e.message));
+  }
+  // a row for a cue whose rule reads no such row: named, never dropped without a word
+  const taken = new Set(rows.map((w) => w.cells[1]));
+  const loneId = sound.cueOrder.find((id) => !taken.has(id) && prov.cues[id].whereLines === undefined);
+  const lone = `${whereText.replace(/\n*$/, '')}\natBeat\t${loneId}\t${sound.cues[loneId].name}\t${rows[0].cells[3]}\t${rows[0].cells[4]}\n`;
+  assert.throws(() => run({ where: lone }), (e) => e instanceof SoundTriggerError && e.message.includes(loneId) && /reads no atBeat row/.test(e.message));
+});
+
+test('sound triggers: a boss cue with a signatureBeat row fires at that beat of the signature of its own card, in the place of the attack its words name; the reader stops by name when the row no longer reads so', () => {
+  // The sound owner's finding and line of Dec 5, 2026 (1:09 PM MT): the cue of the ice chunks' landing "not the
+  // landing of the stomp itself" (game-plan/sound/cues.tsv) hung on the stomp's own strike; the rules lay a
+  // chunk's ring under the name of the card's signature, whose block of the card lays it.
+  const r = run();
+  const join = r.value.join;
+  const signatures = loadData('views.json').bossSignatures.bosses;
+  const rows = whereRows.filter((w) => w.cells[0] === 'signatureBeat');
+  assert.ok(rows.length > 0, 'the where file has no signatureBeat row');
+  const whereLinesOf = whereText.split('\n');
+  const end = whereText.replace(/\n*$/, '');
+  for (const row of rows) {
+    const [, id, name, trigger, beat] = row.cells;
+    assert.equal(name, sound.cues[id].name);
+    assert.ok(beat.length > 0, id);
+    assert.deepEqual(prov.cues[id].whereLines, [row.line]);
+    assert.equal(made.cues[id].length, 1, id);
+    assert.equal(made.cues[id][0].trigger, trigger, id);
+    const [body, attack, said, ...rest] = made.cues[id][0].key.split(join);
+    assert.equal(rest.length, 0, id);
+    assert.ok(body in signatures, `${id}: ${body} has a signature in the view bossSignatures`);
+    assert.equal(attack, signatures[body].name, id);
+    assert.equal(said, beat, id);
+    // the cue's own name opens with the name the view shows for that body
+    assert.ok(name.startsWith(signatures[body].shown), id);
+    // without the row: the same body, another attack than the signature
+    const without = whereLinesOf.filter((l, i) => i !== row.line - 1).join('\n');
+    const before = clone(run({ where: without }).value.cues[id]);
+    assert.ok(before.length > 0, id);
+    for (const p of before) { assert.equal(p.key.split(join)[0], body, id); assert.notEqual(p.key.split(join)[1], attack, id); }
+    // two rows of one cue: named
+    assert.throws(() => run({ where: `${end}\n${whereLinesOf[row.line - 1]}\n` }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /signatureBeat rows/.test(e.message));
+    // a row of another trigger than an attack's beat: named
+    const otherTrigger = made.triggers.find((t) => t.name !== trigger).name;
+    const other = whereLinesOf.map((l, i) => (i === row.line - 1 ? [row.cells[0], id, name, otherTrigger, beat].join('\t') : l)).join('\n');
+    assert.throws(() => run({ where: other }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /signatureBeat row is of/.test(e.message));
+  }
+  // a row for a cue no card of a boss names: named, never dropped without a word
+  const taken = new Set(rows.map((w) => w.cells[1]));
+  const loneId = sound.cueOrder.find((id) => !taken.has(id) && sound.cues[id].group !== sound.cues[rows[0].cells[1]].group && prov.cues[id].whereLines === undefined);
+  const lone = `${end}\nsignatureBeat\t${loneId}\t${sound.cues[loneId].name}\t${rows[0].cells[3]}\t${rows[0].cells[4]}\n`;
+  assert.throws(() => run({ where: lone }), (e) => e instanceof SoundTriggerError && e.message.includes(loneId) && /reads no signatureBeat row/.test(e.message));
+});
+
 test('sound triggers: a named elite\'s own moment fires at the same beat of each body the map lays as a member of the cue, after the elite, in the map\'s order', () => {
   const r = run();
   const join = r.value.join;
@@ -282,4 +374,62 @@ test('sound triggers: a signature named first, before a bracket that holds a kit
   }
   // "only when" with no signature's name after it does not move the row
   for (const id of only.filter((id) => !signed.includes(id))) assert.doesNotMatch(prov.cues[id].how, /only when a signature/, id);
+});
+
+test('sound triggers: a boss loop with a fromEntry row starts at the row\'s beat of each attack its words name and then at the body\'s entry, in that order; without the row, at the tells; the reader stops by name when the row no longer reads so', () => {
+  // The sound owner's line of Dec 6, 2026 (4:36 PM MT), by the lead's word of 1:04 PM MT ("the three start lines to
+  // the data builder as his row"): the plan's words are "tell of <attacks>: the flight loop from entry on; the cut is
+  // the moment the loop stops, at the lock of the ... tell" (game-plan/sound/cues.tsv). A lane locks on the first
+  // tick of its tell, so a start at the tell undid the cut on its own tick. The loop runs from the body's entry and
+  // comes back at a later beat of the same attacks, which the row names (the sound owner's PICK with the lead's yes:
+  // the plan names the cut and no return).
+  const r = run();
+  const join = r.value.join;
+  const rows = whereRows.filter((w) => w.cells[0] === 'fromEntry');
+  assert.ok(rows.length > 0, 'the where file has no fromEntry row');
+  const whereLinesOf = whereText.split('\n');
+  const end = whereText.replace(/\n*$/, '');
+  for (const row of rows) {
+    const [, id, name, trigger, beat] = row.cells;
+    assert.equal(name, sound.cues[id].name);
+    assert.ok(beat.length > 0, id);
+    assert.match(sound.cues[id].plays_when, /\bfrom entry on\b/, id);
+    assert.deepEqual(prov.cues[id].whereLines, [row.line]);
+    const lines = made.cues[id];
+    assert.deepEqual(clone(r.value.cues[id]), lines, id);
+    // without the row: the tells of the same attacks of the same body, and no entry
+    const without = whereLinesOf.filter((l, i) => i !== row.line - 1).join('\n');
+    const before = clone(run({ where: without }).value.cues[id]);
+    assert.ok(before.length > 0, id);
+    for (const p of before) assert.equal(p.trigger, trigger, id);
+    const body = before[0].key.split(join)[0];
+    // with it: the row's beat of each of those attacks in their order, then the body's entry, last
+    assert.equal(lines.length, before.length + 1, id);
+    before.forEach((p, i) => {
+      const [b, attack, said, ...rest] = p.key.split(join);
+      assert.equal(rest.length, 0, id);
+      assert.equal(b, body, id);
+      assert.notEqual(said, beat, id);
+      assert.deepEqual(lines[i], { key: [body, attack, beat].join(join), trigger }, id);
+    });
+    const last = lines[lines.length - 1];
+    assert.equal(last.key, body, id);
+    assert.notEqual(last.trigger, trigger, id);
+    assert.ok(made.triggers.some((t) => t.name === last.trigger && t.event === 'enemySpawned'), `${id}: ${last.trigger} is the entry of a body`);
+    // two rows of one cue, a row of another trigger, a row that names no beat: each named
+    assert.throws(() => run({ where: `${end}\n${whereLinesOf[row.line - 1]}\n` }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /fromEntry rows/.test(e.message));
+    const otherTrigger = made.triggers.find((t) => t.name !== trigger).name;
+    const put = (cells) => whereLinesOf.map((l, i) => (i === row.line - 1 ? cells.join('\t') : l)).join('\n');
+    assert.throws(() => run({ where: put([row.cells[0], id, name, otherTrigger, beat]) }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /fromEntry row is of/.test(e.message));
+    assert.throws(() => run({ where: put([row.cells[0], id, name, trigger, '']) }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /fromEntry row names no beat/.test(e.message));
+    // the plan's words no longer say "from entry on": named, and the tells do not come back without a word
+    const cues = clone(sound.cues); cues[id].plays_when = cues[id].plays_when.replace(/from entry on/, 'from the first tell on');
+    assert.throws(() => run({ cues }), (e) => e instanceof SoundTriggerError && e.message.includes(id) && /from entry on/.test(e.message));
+    console.log(`sound triggers: ${id} (${name}) from the entry on: ${lines.map((p) => `${p.trigger} ${p.key}`).join('; ')}`);
+  }
+  // a row for a cue whose rule reads none: named, never dropped without a word
+  const taken = new Set(rows.map((w) => w.cells[1]));
+  const loneId = sound.cueOrder.find((id) => !taken.has(id) && sound.cues[id].group !== sound.cues[rows[0].cells[1]].group && prov.cues[id].whereLines === undefined);
+  const lone = `${end}\nfromEntry\t${loneId}\t${sound.cues[loneId].name}\t${rows[0].cells[3]}\t${rows[0].cells[4]}\n`;
+  assert.throws(() => run({ where: lone }), (e) => e instanceof SoundTriggerError && e.message.includes(loneId) && /reads no fromEntry row/.test(e.message));
 });

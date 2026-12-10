@@ -14,7 +14,10 @@ import type { ForgeView } from './upgrades';
 import type { Deed, Step } from '../road';
 import type { Kept } from './g2/account';
 import { DEED, INTO } from './g2/deeds';
+import { cleared } from './g2/prompt-clear';
+import { headed, priced } from './g2/row-ink';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['buy_confirm'] as const;
 
@@ -156,10 +159,12 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
   return { over, gold: null, mount: start.loadout.mount, starter: start.loadout.starter, thing: first?.id ?? start.loadout.starter };
 }
 
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const given = viewIn<BuyView>(ctx), over = overOn(elements);
   show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
 };
+/** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row and the price set by their ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
+export const bind: Binder = cleared(priced(headed(walleted(laid))));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

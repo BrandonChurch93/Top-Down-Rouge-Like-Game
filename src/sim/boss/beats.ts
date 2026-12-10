@@ -109,6 +109,29 @@ const MOMENTS: ReadonlySet<string> = /* @__PURE__ */ (() => {
   return out;
 })();
 
+/**
+ * The bodies, cards and beats the data pairs under `attackBeat`, as the data joins them (body, the kit's own
+ * name of the card, the beat): the lines that start a cue and the lines that end a loop.
+ */
+const BEATS: ReadonlySet<string> = /* @__PURE__ */ (() => {
+  const out = new Set<string>();
+  for (const lines of Object.values(soundTriggers.cues)) for (const l of lines) if (l.trigger === 'attackBeat') out.add(l.key);
+  for (const lines of Object.values(soundEnds.ends)) for (const l of lines) if (l.trigger === 'attackBeat') out.add(l.key);
+  return out;
+})();
+
+/**
+ * Whether the data keys a line to this beat of this card for this body: by the body or by every body, by
+ * the card or by every card (the data's word for any in a part of a key). `attack` is the kit's own name of
+ * the card, as Hazard.attack carries it.
+ */
+export function keyedBeat(body: DataId, attack: string, beat: AttackBeat): boolean {
+  for (const who of [body, SOUND_KEY_ANY]) {
+    for (const what of [attack, SOUND_KEY_ANY]) if (BEATS.has(who + SOUND_KEY_JOIN + what + SOUND_KEY_JOIN + beat)) return true;
+  }
+  return false;
+}
+
 /** The kit's own name of a card by its code; '' where the code is no kit card's (a giant's inherited move: the frame names it). */
 export function kitNameOf(code: string): string {
   return (kitCards as Record<string, { name: string } | undefined>)[code]?.name ?? '';
@@ -142,6 +165,18 @@ export function sayBeat(ctx: Ctx, body: { id: number; body: DataId }, attack: st
 }
 
 /**
+ * A beat that is sent only where a cue needs it (events.ts l.14: "'lock' and 'end' are sent only by a card
+ * whose cue needs them"): said as sayBeat says it where the data keys a line to this body, card and beat
+ * (keyedBeat), and not at all where it does not. Says whether it was sent. The ONE place a role's file asks
+ * the data for a beat of its own; the beats of a hazard the looking says are not said here.
+ */
+export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attack: string, cls: DamageClass | 'none', beat: AttackBeat, pos: Vec, liveAt?: Tick): boolean {
+  if (!keyedBeat(body.body, attack, beat)) return false;
+  sayBeat(ctx, body, attack, cls, beat, pos, liveAt);
+  return true;
+}
+
+/**
  * A moment of the boss that no attack's beat carries. Each word is a cue's id of the plan's sound list (or
  * the short name the data keys the moment by); it is sent where the data pairs it with this body, or with
  * every body, and nowhere else. A cue is named at ONE place of the folder (beats.test.ts holds it).
@@ -154,31 +189,81 @@ export function sayMoment(ctx: Ctx, body: { id: number; body: DataId }, ...momen
 }
 
 /**
+ * The loose chain worn on a body (game-plan/sound/cues.tsv, B429, the family chain_body: "the body coils,
+ * steps or flies"; game-plan/SOUND.md l.1947: the Ogre's chain rattle, the Gargoyle Hound's chain clatter,
+ * the Iron Juggernaut's waist chain, the Ember Wyrm's collar chains). The family's bodies are played by
+ * more than one file (the frame plays a Breaker's and a giant's, skylord-la6.ts the Ember Wyrm's), so the
+ * moment is named here, at one place, and each file calls this where its body coils, steps or flies (the
+ * lead's ruling of Dec 4, 2026, 8:58 PM MT). Said for a body the data keys the cue to, for no other.
+ */
+export function sayChain(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, 'B429');
+}
+
+/**
+ * The word of Hazard.own by which a file says that a hazard is a further piece of ONE mark it laid as
+ * several hazards (a bent line laid as straight capsules: the Lantern Courtier's Lure Bolts,
+ * game-plan/boss-cards/LA7-gloaming-glade.md l.76, "the 0.25 L Bolt line drawn as an arc"): its value is the
+ * id of the mark's first hazard, which carries no word. The file that lays the pieces writes it
+ * (`own: { [PIECE_OF]: first.id }`); the look below reads it, and nothing else of the rules does.
+ */
+export const PIECE_OF = 'pieceOf';
+
+/** The mark a hazard belongs to: the one its word names (PIECE_OF), its own where it carries no number there. */
+function markOf(h: Hazard): number {
+  const of = h.own[PIECE_OF];
+  return typeof of === 'number' ? of : h.id;
+}
+
+/**
  * The look at the marks: what changed since the last one is said, and the memory is set to what stands.
- * `silent` are hazards that are pieces of another's mark (the Quake's band, laid as pieces until a hazard's
- * shape may hold a hole): they say nothing of their own. `hit` is what `hazardEnded` says of a mark found
- * gone at this look.
+ * `silent` are hazards that are pieces of another's mark and say nothing of their own. The frame names
+ * none (index.ts, sayFight: the Quake's band was laid as pieces until a hazard's shape might hold a hole, and
+ * is one hazard now). `hit` is what `hazardEnded` says of a mark found gone at this look.
+ *
+ * A mark laid as several hazards (PIECE_OF) is ONE mark here: it stands while any of its hazards stands, it
+ * is live from the look that finds the first of them live, and its beats are said under the first of its
+ * hazards that stands (the state's list is in id order). So it says one tell, one strike and one end.
+ * PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.76; src/sim/contract/events.ts, hazardEnded: "a lasting
+ * thing is gone"): the end is said when the LAST piece is gone, not the first, since the plan names no
+ * moment for it and a loop ended while a piece still hurts would end early. To undo: end it with its first
+ * hazard, by leaving a piece out of `stands` below.
  */
 export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly number[], hit: boolean): void {
   const who = mem.who;
   if (who === null) return;
+  const before = new Map<number, StoodMark>();
+  for (const m of mem.marks) before.set(m.id, m);
   const now: StoodMark[] = [];
+  const marks = new Map<number, StoodMark>();
   const stands = new Map<number, Hazard>();
   for (const h of state.hazards) {
     if (h.owner !== 'boss' || h.phase === 'spent' || silent.includes(h.id)) continue;
-    stands.set(h.id, h);
-    now.push({ id: h.id, attack: h.attack, phase: h.phase, preview: h.mark?.preview === true });
+    const id = markOf(h);
+    const mark = marks.get(id);
+    if (mark) {
+      // A further piece of a mark that stands: it can only make the mark live.
+      if (h.phase === 'live') mark.phase = 'live';
+      continue;
+    }
+    // A mark whose first hazard is gone stays live, if it was, while a further piece stands, though that piece
+    // be in its tell: the mark's strike is said once. A hazard that is its own mark reads as it always did.
+    const was = id === h.id ? undefined : before.get(id);
+    const stood: StoodMark = { id, attack: h.attack, phase: was?.phase === 'live' ? 'live' : h.phase, preview: h.mark?.preview === true };
+    stands.set(id, h);
+    marks.set(id, stood);
+    now.push(stood);
   }
   if (now.length === 0 && mem.marks.length === 0) return;
-  const before = new Map<number, StoodMark>();
   for (const m of mem.marks) {
-    before.set(m.id, m);
     if (!stands.has(m.id)) ctx.emit({ type: 'hazardEnded', attack: m.attack, hit, id: who.id, body: who.body });
   }
   const say = (h: Hazard, beat: AttackBeat): void => {
     const cls = classOf(h);
     mem.last = { attack: h.attack, class: cls };
     ctx.emit({
+      // The mark's place, for the sound: the shape is read WHOLE, by name (the contract's 3C, wholeOf; row
+      // O1849). A place is asked, not whether a spot of it hurts: a band with a hole sounds from its middle.
       type: 'attackBeat', id: who.id, hazard: h.id, body: who.body, attack: h.attack, class: cls, beat, pos: placeOf(wholeOf(h.shape)),
       // "On a 'tell' whose sender knows it" (events.ts): the hazard holds the tick its strike goes live.
       ...(beat === 'tell' || beat === 'preview' ? { liveAt: h.liveAt } : {}),

@@ -49,19 +49,22 @@ from PIL import Image
 w, h, q, m = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 im = Image.frombytes('RGBA', (w, h), sys.stdin.buffer.read()).convert('RGB')
 buf = io.BytesIO()
-im.save(buf, 'WEBP', quality=q, method=6)
+im.save(buf, 'WEBP', quality=q, method=m)
 sys.stdout.buffer.write(buf.getvalue())
 `;
 
+/** The writer's method for an opaque lossy file: its slowest and smallest (libwebp, 0 to 6). */
+const LOSSY_METHOD = 6;
+
 /**
  * An opaque picture as a lossy WebP of a quality from 1 to 100: for a floor whose bytes rule (PACK.md, the
- * measure: a fifth of the lossless bytes at 90, the colour off by 5 of 255 in the mean). Never for a frame
+ * measure: 4.2 times smaller than lossless at 90, the colour off by 5 of 255 in the mean). Never for a frame
  * with alpha: the measure shows the colour at an edge washed out.
  */
 export function encodeWebpLossy(img, quality) {
   const enc = webpEncoder();
   if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
-  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality), String(method)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
+  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality), String(LOSSY_METHOD)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
   return r.stdout;
 }
@@ -93,4 +96,28 @@ export function encodeWebpAlpha(img, quality, method) {
   const r = spawnSync('python3', ['-c', LOSSY_ALPHA, String(img.width), String(img.height), String(quality), String(method)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
   return r.stdout;
+}
+
+const READ = `
+import sys, io
+from PIL import Image
+im = Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGBA')
+sys.stdout.buffer.write(('%d %d\\n' % im.size).encode())
+sys.stdout.buffer.write(im.tobytes())
+`;
+
+/**
+ * The bytes of a WebP file to `{ width, height, data }` (RGBA, 8 bit), through the same Pillow that writes
+ * them: for a test that holds the pixels of a sheet as it ships (tests/world/sheets/status-marks.test.ts).
+ */
+export function decodeWebp(bytes) {
+  const enc = webpEncoder();
+  if (!enc.ok) throw new Error(`no WebP reader: ${enc.why}`);
+  const r = spawnSync('python3', ['-c', READ], { input: bytes, maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(`the WebP reader failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
+  const end = r.stdout.indexOf(10);
+  const [width, height] = r.stdout.subarray(0, end).toString().split(' ').map(Number);
+  const data = new Uint8Array(r.stdout.subarray(end + 1));
+  if (data.length !== width * height * 4) throw new Error('the WebP reader gave a picture of another size than it said');
+  return { width, height, data };
 }

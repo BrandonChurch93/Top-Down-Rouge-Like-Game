@@ -7,6 +7,7 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection). At a gate he stands
 // where it caught him ("sinks him to his hips; he rises dragging it", l.211).
 import { atan2, cos, hypot, sin } from '../../../core/math';
+import { wholeOf } from '../../contract/index';
 import type { BoxShape, Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
 import { answerable, endHazards, frontFoot, laid, lay, layLane, moment, printLane, spend } from './frame';
@@ -69,7 +70,14 @@ function bogGates(code: string, heading: string): LordCard {
       const dir = causewayAxes(c)[0]!;
       c.own.mem['gap'] = dir;
       // "Show the complete path between radii 5.5 L and 2.0 L."
-      lay(c, this, gapped(c.fight.ring!, inner, outer, dir, gap), strikeAt, of);
+      const h = lay(c, this, gapped(c.fight.ring!, inner, outer, dir, gap), strikeAt, of);
+      // The path is PRINTED, whole, from this tick to the wall's last live tick (l.28 "Marks never track after
+      // lock"; l.31 "Marks that outlast the wind-up remain as an active outline until the last damaging
+      // frame"; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the strike rewrites the hazard's own shape into
+      // the travelling wall, and a hazard with no printed footprint is drawn from the shape that hurts, so the
+      // told path left the ground the tick the wall rose (LORD 59, MEASURED). The word is the contract's of a
+      // fan whose front travels inside it (T53, DANGER_MARK_KINDS): the path is a sector, the wedge left out.
+      h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
       return of;
     },
     strike(c, t, of) {
@@ -327,7 +335,11 @@ function tollReturns(code: string, heading: string): LordCard {
       for (const dir of [...axes, axes[0]!]) {
         endHazards(c);
         c.own.mem['notch'] = dir;
-        lay(c, this, whole(c, dir), strikeAt, of);
+        // The zone is PRINTED, whole, from this tick to the crest's last live tick, as B2's path is (l.28,
+        // l.31; the lead's ruling of Dec 6, 2026, 10:16 AM MT): the wake out and the crest back are the front
+        // that hurts inside it, the drop between them a warning again (the strike below).
+        const h = lay(c, this, whole(c, dir), strikeAt, of);
+        h.mark = { kind: 'cone.front', shape: { ...wholeOf(h.shape) }, from: c.state.clock.tick };
         if (answerable(c, this)) break;
       }
       return of;

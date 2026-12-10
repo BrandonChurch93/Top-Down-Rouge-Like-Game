@@ -1,0 +1,140 @@
+{
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approved": {
+  "EN5-2": {
+   "bodyPx": 120,
+   "wholePx": 184
+  },
+  "EN10-2": {
+   "bodyPx": 120,
+   "wholePx": 222
+  }
+ },
+ "cellPx": {
+  "look": [
+   240,
+   330
+  ],
+  "arrival": [
+   240,
+   330
+  ],
+  "muster": [
+   288,
+   330
+  ],
+  "standard": [
+   240,
+   330
+  ]
+ },
+ "formsDifferPx": 17437,
+ "keysPx": {
+  "entry-1": [
+   102,
+   238
+  ],
+  "dreadentry-1": [
+   87,
+   293
+  ],
+  "dreadentry-2": [
+   132,
+   273
+  ],
+  "dreadentry-3": [
+   124,
+   219
+  ],
+  "dreadentry-4": [
+   101,
+   223
+  ],
+  "muster-tell-1": [
+   101,
+   233
+  ],
+  "muster-tell-2": [
+   128,
+   197
+  ],
+  "muster-tell-3": [
+   140,
+   198
+  ],
+  "muster-tell-4": [
+   254,
+   114
+  ],
+  "muster-strike-1": [
+   256,
+   118
+  ],
+  "stand-1": [
+   53,
+   171
+  ],
+  "dreadstand-1": [
+   65,
+   207
+  ],
+  "dreadstand-2": [
+   64,
+   207
+  ],
+  "dreadstand-3": [
+   71,
+   207
+  ],
+  "dreadlie-1": [
+   149,
+   43
+  ]
+ },
+ "takes": {
+  "body-la1-skull-banner-warchief/original/t1_mustera.png": "a928fe28c009d71b19b80ff4eb85ffd8eb5ef31a863fbbcbdef31ef63b123486",
+  "body-la1-skull-banner-warchief/original/t1_musterb.png": "620c44f92c0609a3975f281982162a9de7d92b31502e27f9f23ee45a61f827c1",
+  "body-la1-skull-banner-warchief/original/t2_dreadentry.png": "07f4f35ff8a33f369efde7c82c06bbda3d2cfd25007648e0592188c0c59b3f57",
+  "body-la1-skull-banner-warchief/original/t2_musterc.png": "89bfac464e80166abff7f01b2890542ea86e82bea57a4734ce2ea9c31f2e8c59",
+  "body-la1-skull-banner-warchief/original/t2_musterd.png": "fdd00b7a2519ae45179c6ba41fed80c86e26cb799892b454e4be01636ac865e2",
+  "body-la1-warchief-standard/original/t2_dreadstandard.png": "5ddde993aa8b31cf77af2b3eea2e304be51198074f4b509bc0b9300ac487f4b1"
+ },
+ "still": {
+  "file": "out/work/giants/qmc/fight0-wide-off.png",
+  "sha256": "b0b679f54952dd8a326a4b9d60aa33deb832374b2e5779d81760323ce5a7dc8d",
+  "said": "the floor of the game's own wide still, level 4 of land 1, seed 20261202, tick 13060, made on this branch as it stood on main c2535c66 (by the commits' times)"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    1476,
+    436
+   ],
+   "luminance": 0.21653769023200212
+  },
+  "darkest": {
+   "atPx": [
+    1394,
+    354
+   ],
+   "luminance": 0.20953640576902238
+  }
+ },
+ "cutsSearched": 3,
+ "main": "main c2535c66",
+ "tree": "TREE: 0ba7d36898f1ace4031845eb706409a543b15ae1, with 81 uncommitted file(s) of src/ or assets-src/",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Work In Progress - Skull-Banner Warchief stronger form EN10-2, the look and the arrival, wide window, at the game size on the painted floor of land 1 of main c2535c66, 100 percent and 200 - 1970x3291.jpg",
+   "bytes": 2068425,
+   "sha256": "9f8161b86271442ad38a759ffb41669f7f616ab82f08dde77f024c79a1845f32"
+  },
+  {
+   "file": "Dusk Knight - Work In Progress - Skull-Banner Warchief stronger form EN10-2, the Muster Line and the standard, wide window, at the game size on the painted floor of land 1 of main c2535c66, 100 percent and 200 - 2940x3639.jpg",
+   "bytes": 2940125,
+   "sha256": "cfb669ef5ee4b7ba9d8cbf2c13e6c90e116d9a6532a0efb52e6508013d671d3b"
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "main": "739c642a",
+ "tree": "The tree of the floor's stills: main 739c642a with the bodies' and the knight's branches of this night merged over it (822105f3).",
+ "lordRow": {
+  "table": "L233",
+  "line": "game-plan/BALANCE-feel.md l.242",
+  "drawnLengthL": 2.2,
+  "cardHeightL": 1.68,
+  "cardFullL": 2.58
+ },
+ "bodyPx": 609,
+ "approvedFullPx": 750,
+ "windows": {
+  "wide": {
+   "pxPerL": 80.0,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "computer",
+   "figures": [
+    {
+     "who": "giant",
+     "key": "rest-1",
+     "drawnPx": [
+      111,
+      149
+     ],
+     "factor": 0.30579
+    },
+    {
+     "who": "card",
+     "key": "p1-open-1",
+     "drawnPx": [
+      72,
+      166
+     ],
+     "factor": 0.22069
+    },
+    {
+     "who": "class",
+     "key": "p1-open-1",
+     "drawnPx": [
+      94,
+      217
+     ],
+     "factor": 0.289
+    },
+    {
+     "who": "giant",
+     "key": "rest-2",
+     "drawnPx": [
+      121,
+      161
+     ],
+     "factor": 0.30579
+    },
+    {
+     "who": "card",
+     "key": "p2-rest-1",
+     "drawnPx": [
+      86,
+      179
+     ],
+     "factor": 0.22069
+    },
+    {
+     "who": "card",
+     "key": "p3-rest-1",
+     "drawnPx": [
+      79,
+      139
+     ],
+     "factor": 0.22069
+    },
+    {
+     "who": "class",
+     "key": "p2-rest-1",
+     "drawnPx": [
+      113,
+      234
+     ],
+     "factor": 0.289
+    },
+    {
+     "who": "class",
+     "key": "p3-rest-1",
+     "drawnPx": [
+      103,
+      182
+     ],
+     "factor": 0.289
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.442,
+   "step": 59,
+   "seed": 0,
+   "level": "LA1.4",
+   "capRow": "phone",
+   "figures": [
+    {
+     "who": "giant",
+     "key": "rest-1",
+     "drawnPx": [
+      134,
+      180
+     ],
+     "factor": 0.36863
+    },
+    {
+     "who": "card",
+     "key": "p1-open-1",
+     "drawnPx": [
+      86,
+      200
+     ],
+     "factor": 0.26605
+    },
+    {
+     "who": "class",
+     "key": "p1-open-1",
+     "drawnPx": [
+      113,
+      261
+     ],
+     "factor": 0.34839
+    },
+    {
+     "who": "giant",
+     "key": "rest-2",
+     "drawnPx": [
+      146,
+      195
+     ],
+     "factor": 0.36863
+    },
+    {
+     "who": "card",
+     "key": "p2-rest-1",
+     "drawnPx": [
+      104,
+      215
+     ],
+     "factor": 0.26605
+    },
+    {
+     "who": "card",
+     "key": "p3-rest-1",
+     "drawnPx": [
+      95,
+      168
+     ],
+     "factor": 0.26605
+    },
+    {
+     "who": "class",
+     "key": "p2-rest-1",
+     "drawnPx": [
+      136,
+      282
+     ],
+     "factor": 0.34839
+    },
+    {
+     "who": "class",
+     "key": "p3-rest-1",
+     "drawnPx": [
+      124,
+      220
+     ],
+     "factor": 0.34839
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane at the two sizes beside the knight and the Giant Boar Raider on main 739c642a - 2209x1161.jpg",
+  "bytes": 893771
+ }
+}

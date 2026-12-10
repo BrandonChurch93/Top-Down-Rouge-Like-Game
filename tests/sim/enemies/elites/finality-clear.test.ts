@@ -17,7 +17,7 @@ import type { RemoveHow } from '../../../../src/sim/contract/modules';
 import { eliteCards, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName } from './bed';
+import { atWindowItself, idByName } from './bed';
 
 /** The time limit of each test of this file, its own: a bed of the real enemies module is stepped. */
 const LIMIT_MS = 240_000;
@@ -28,15 +28,25 @@ const RUSH = 'Twin-Blade Rush, Dread Champion';
 const HOWS: readonly RemoveHow[] = ['clearedOnScreen', 'silent', 'withdrawn', 'faded'];
 
 const veteran = (): Bed => {
-  const bed = makeBed();
+  const bed = atWindowItself(makeBed());
   bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('elite_veteran_from_level') };
   return bed;
 };
 const cards = (bed: Bed) => eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, true).filter((c) => c.elite === NAME);
 const death = (bed: Bed) => cards(bed).find((c) => c.death !== null)!.death!;
 const rings = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['stays'] === true && h.phase !== 'spent');
-/** The i-th of a row of places far from the rider, the rings of which stand clear of one another. */
-const far = (bed: Bed, i: number) => ({ x: bed.state.rider.pos.x + eliteNumber(RUSH, 'range_L') * (i + 2), y: bed.state.rider.pos.y });
+/**
+ * The i-th of a column of places far from the rider, the rings of which stand clear of one another and each
+ * whole in the window: two of his rush's ranges ahead of the rider, the first level with him and each two
+ * after it a range farther up and down the column. (They stood in a row away from him, all but the first
+ * past the window's side: a ring the window does not show whole is skipped now, ENEMIES-behaviours.md l.37,
+ * the mapper's row O925, ./cards-window.test.ts.)
+ */
+const far = (bed: Bed, i: number) => {
+  const range = eliteNumber(RUSH, 'range_L');
+  const steps = Math.ceil(i / 2);
+  return { x: bed.state.rider.pos.x + range + range, y: bed.state.rider.pos.y + (i % 2 === 1 ? steps : -steps) * range };
+};
 const put = (bed: Bed, i: number): Enemy => bed.put(idByName(NAME).id, 'namedElite', far(bed, i));
 /** He is in the tell of a card of his, its place held. */
 const inTell = (bed: Bed): Enemy => {
@@ -82,7 +92,7 @@ describe('Ashen Finality is skipped when a Level 6 Dread Champion leaves without
   }, LIMIT_MS);
 
   it('a plain Champion (below the veterans\' level) shows none by any way, the kill among them', () => {
-    const bed = makeBed();
+    const bed = atWindowItself(makeBed());
     expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
     HOWS.forEach((how, i) => bed.modules.enemies.remove(bed.state, bed.ctx, put(bed, i).id, how));
     bed.modules.enemies.kill(bed.state, bed.ctx, put(bed, HOWS.length).id, null);

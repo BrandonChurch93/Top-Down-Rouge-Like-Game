@@ -1,0 +1,193 @@
+{
+ "sheet": "original/t1_look.png",
+ "work": {
+  "width": 400,
+  "height": 1100,
+  "footX": 200,
+  "footY": 800
+ },
+ "groundY": 762,
+ "keys": {
+  "rise-1": {
+   "factor": 1.0775,
+   "box": [
+    19,
+    288,
+    169,
+    384
+   ],
+   "highPx": 73,
+   "underPx": 23,
+   "widePx": 150,
+   "sheet": "original/t1_look.png"
+  },
+  "rise-2": {
+   "factor": 1.0338,
+   "box": [
+    19,
+    196,
+    163,
+    383
+   ],
+   "highPx": 165,
+   "underPx": 22,
+   "widePx": 144,
+   "sheet": "original/t1_look.png"
+  },
+  "rise-3": {
+   "factor": 0.9935,
+   "box": [
+    20,
+    124,
+    162,
+    382
+   ],
+   "highPx": 237,
+   "underPx": 21,
+   "widePx": 142,
+   "sheet": "original/t1_look.png"
+  },
+  "stand-1": {
+   "factor": 1.0,
+   "barOffWork": {
+    "left": {
+     "wasPx": 137,
+     "isPx": 149
+    },
+    "right": {
+     "wasPx": 140,
+     "isPx": 149
+    },
+    "rows": [
+     527,
+     562
+    ],
+    "halfPitchPx": 143.44,
+    "overPx": 6
+   },
+   "box": [
+    20,
+    37,
+    163,
+    382
+   ],
+   "highPx": 324,
+   "underPx": 21,
+   "widePx": 143,
+   "sheet": "original/t1_look.png"
+  }
+ },
+ "band": {
+  "sheet": "original/t1_band.png",
+  "scale": 1.2787,
+  "bodyPx": [
+   257.0,
+   468.0
+  ],
+  "footprintL": 0.8,
+  "footprintWorkPx": 491.6,
+  "keys": {
+   "band-1": {
+    "rear": [
+     60,
+     341
+    ],
+    "front": [
+     1051,
+     1322
+    ],
+    "dearest": 4578.8,
+    "box": [
+     10,
+     239,
+     173,
+     481
+    ],
+    "highPx": 122,
+    "underPx": 120,
+    "widePx": 163,
+    "sheet": "original/t1_band.png",
+    "overPx": [
+     16,
+     17
+    ]
+   },
+   "band-2": {
+    "rear": [
+     395,
+     667
+    ],
+    "front": [
+     1380,
+     1651
+    ],
+    "dearest": 2601.0,
+    "box": [
+     10,
+     241,
+     170,
+     478
+    ],
+    "highPx": 120,
+    "underPx": 117,
+    "widePx": 160,
+    "sheet": "original/t1_band.png",
+    "overPx": [
+     16,
+     14
+    ]
+   },
+   "band-3": {
+    "rear": [
+     723,
+     1000
+    ],
+    "front": [
+     1712,
+     1987
+    ],
+    "dearest": 2055.1,
+    "box": [
+     11,
+     245,
+     172,
+     481
+    ],
+    "highPx": 116,
+    "underPx": 120,
+    "widePx": 161,
+    "sheet": "original/t1_band.png",
+    "overPx": [
+     15,
+     16
+    ]
+   }
+  },
+  "footprintPx": 221.5
+ },
+ "canvas": {
+  "width": 187,
+  "height": 502,
+  "footX": 91,
+  "footY": 361
+ },
+ "share": 0.45063,
+ "pad": [
+  2,
+  1,
+  13,
+  13
+ ],
+ "footOffPx": [
+  0.026,
+  0.049
+ ],
+ "reference": {
+  "heightPx": 324,
+  "measuredPx": 324,
+  "pxPerL": 276.82,
+  "say": "the standing clump from its ground line to its tallest tip, on the canvas: Vane's px a L times the row's height (keys.json, `height`)"
+ },
+ "clumpPitchPx": 129.27,
+ "clumpPitchSay": "five times the pitch of the standing clump's pikes: clumps laid this far apart stand as one even row"
+}

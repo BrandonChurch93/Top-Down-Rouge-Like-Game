@@ -1,25 +1,64 @@
+/** A group's sum: `bytes` is what the peak counts of it; a land counted by its heaviest level holds that `level` and its `whole` beside. */
+export interface GroupSum { group: string; files: number; bytes: number; whole?: number; level?: string }
+/** A land counted by its heaviest level: the level, the bytes counted, the land's whole. */
+export interface LandLevel { land: string; level: string; bytes: number; whole: number }
 export interface PlanLine { line: number; sideMax: number; dangerMb: number; dangerBytes: number }
-export interface PictureRow { group: string; file: string; width: number | null; height: number | null; bytes: number | null; hold?: string | null; kept?: number }
-export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: { group: string; files: number; bytes: number }[]; keptBytes: number; peakBytes: number; peakWith: string | null; peakLand: string | null; faults: string[] }
+export interface PictureRow { group: string; file: string; width: number | null; height: number | null; bytes: number | null; hold?: string | null; kept?: number; window?: unknown }
+export interface BrowsersOwn { file: string; by: string }
+export interface LeftOut { file: string; width: number | null; height: number | null; bytes: number | null; by: string }
+export interface PageRow { windows: Record<string, { shown: number; ride: number }>; shown: { window: string; bytes: number }; ride: { window: string; bytes: number } }
+export interface PlayedWindow { beside: number; at: string; canvas: { width: number; height: number } }
+export interface PlayedRow { windows: Record<string, PlayedWindow>; heaviest: { window: string; bytes: number; at: string } | null }
+/** The pictures of one window alone: the window counted (the heaviest) and each named window's own rows and peak. */
+export interface WindowsCounted { counted: string; of: { window: string; files: number; bytes: number; peakBytes: number }[] }
+export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: GroupSum[]; keptBytes: number; page: PageRow | null; pageBytes: number; peakBytes: number; peakWith: string | null; peakLand: string | null; peakWords: string; windows?: WindowsCounted | null; levels?: LandLevel[] | null; faults: string[]; leftOut?: LeftOut[]; forecasts?: import('./picture-forecast.mjs').LandForecast[]; played?: PlayedRow | null }
 export const LEDGER: string;
 export const SHIPS: string;
 export const PLAN: string;
 export const BASE: string;
 export const MENUS: string;
 export const RUN: string;
+export const OVER: string;
+export const ASKED: string;
+export const KEPT: string[];
 export const HOLD_FIELD: string;
 export const HOLDS: string[];
 export const PACK_FILE: string;
+export const PAGE_RECORD: string;
+export const PAGE_STATES: string[];
+export function pageRow(record: unknown): PageRow;
+export function readPageRow(file?: string): PageRow | null;
+export function pageRecordText(windows: Record<string, { shown: number; ride: number }>, played?: Record<string, PlayedWindow> | null): string;
+export const PLAYED: 'played';
+export const PLAYED_STATE: 'beside';
+export const TRIPWIRE: { readonly window: string; readonly mb: number; readonly bytes: number };
+export function playedRow(record: unknown): PlayedRow | null;
+export function readPlayedRow(file?: string): PlayedRow | null;
+export function playedJudged(m: { groups: GroupSum[]; played?: PlayedRow | null }, codes?: string[]): { window: string; of: PlayedWindow | null; land: GroupSum | null; bytes: number | null; tripBytes: number; faults: string[] };
 export const CHANNELS: string[];
 export const PICTURE_ENDINGS: string[];
 export const TALLY_SCRIPT: string;
+export const CLOCK_DOOR: string;
 export function planLine(text?: string): PlanLine;
 export function landCodes(): string[];
 export function pictureSize(bytes: Uint8Array): { width: number; height: number } | null;
 export function pictureFiles(dir: string): string[];
 export function groupOf(path: string, codes: string[], hold?: string | null): string;
 export function holdsOf(dir: string, read?: (path: string) => Uint8Array): Map<string, string>;
-export function measure(ask?: { dir?: string; plan?: PlanLine; codes?: string[]; read?: (path: string) => Uint8Array; holds?: Map<string, string> }): PictureMeasure;
-export function sum(rows: PictureRow[], plan?: PlanLine, codes?: string[]): PictureMeasure;
+export function measure(ask?: { dir?: string; plan?: PlanLine; codes?: string[]; read?: (path: string) => Uint8Array; holds?: Map<string, string>; windows?: Map<string, unknown>; families?: string[] | null; forecasts?: import('./picture-forecast.mjs').LandForecast[]; page?: PageRow | null; played?: PlayedRow | null; own?: BrowsersOwn[]; levels?: Map<string, import('./level-table.mjs').HeaviestLevel> | null }): PictureMeasure & { leftOut: LeftOut[] };
+export function sum(rows: PictureRow[], plan?: PlanLine, codes?: string[], page?: PageRow | null, families?: string[] | null, levels?: Map<string, import('./level-table.mjs').HeaviestLevel> | null): PictureMeasure;
+export function treeLevels(codes?: string[]): Map<string, import('./level-table.mjs').HeaviestLevel> | null;
+export const WINDOW_FIELD: string;
+export const RULES: string;
+export const OTHER_WINDOW: string;
+export const WINDOW_WHY: string;
+export function familiesOf(): string[];
+export function windowsOf(dir: string, read?: (path: string) => Uint8Array): Map<string, unknown>;
 export function mb(bytes: number): string;
+export const PAGE_GRAIN_BYTES: number;
 export function ledgerText(m: PictureMeasure): string;
+export const LEFT_OUT: string;
+export const LEFT_OUT_WHY: string;
+export const PAGE: string;
+export const HEAD_OWN: string[];
+export function browsersOwn(ask?: { root?: string; page?: string; manifestOf?: (href: string) => string | null }): BrowsersOwn[];

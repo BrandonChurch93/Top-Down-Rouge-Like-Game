@@ -11,7 +11,7 @@ import type { Enemy, Fixture } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { planWord } from '../../../src/sim/weapons/plan_words';
-import { checkTolerance, crowdReads, fusionRow, liftMarks, rideStraight, run, still, weaponFixture } from './helper';
+import { checkTolerance, crowdReads, forward, fusionRow, liftMarks, rideStraight, run, still, weaponFixture } from './helper';
 import type { Landed, WeaponFixture } from './helper';
 
 const ID = 'stormward_snares';
@@ -51,7 +51,7 @@ const jumpGap = (fx: Fixture) => fx.ctx.ticks(proseNumber('bell_chain_jump_gap_s
 const snares = (fx: WeaponFixture) => (fx.slot.own['snares'] ?? []) as { x: number; y: number; sprungAt: number }[];
 const bolts = (fx: WeaponFixture) => (fx.slot.own['bolts'] ?? []) as { x: number; y: number }[];
 /** The place of snare `i` of a drop, as an offset from the knight at the drop. */
-const behind = (fx: Fixture, i: number) => -(first + i * gap) * fx.state.rider.facing;
+const behind = (fx: Fixture, i: number) => -(first + i * gap) * forward(fx).x;
 const same = (a: number, b: number) => Math.abs(a - b) <= Number.EPSILON * Math.max(a, b) * PERCENT;
 /** One Bleed tick of the snaps of a cooldown: how far a flow counted unbroken may stand from ticks (iron_snares.test.ts). */
 const bleedTick = (count * settingNumber('status_bleed_dps_share') * snap * settingNumber('status_dot_tick_s')) / cooldown;
@@ -78,7 +78,7 @@ function followed(n: number, form: Enemy['form'], keep: (kind: Kind) => boolean)
   const speed = fx.state.build.derived.mountSpeed;
   const back = first + (count - 1) * gap + trigger + speed * (settingNumber('w_snares_windup_s') + planWord('w_snares_armed_after_s')) * (1 + 1);
   expect(back / speed).toBeLessThan(settingNumber('w_snares_armed_s'));
-  for (let i = 0; i < n; i++) still(fx, -back * fx.state.rider.facing, 0, form);
+  for (let i = 0; i < n; i++) still(fx, -back * forward(fx).x, 0, form);
   const each = (f: Fixture) => {
     rideStraight(f);
     liftMarks(f);
@@ -108,7 +108,7 @@ describe('Stormward Snares against the plan\'s check (check_weapons.py)', () => 
   it('on a lone body every bolt draws its unused jumps as returns, and no jump', () => {
     const fx = storm();
     const speed = fx.state.build.derived.mountSpeed;
-    still(fx, -(first + count * gap + speed * cooldown) * fx.state.rider.facing, 0);
+    still(fx, -(first + count * gap + speed * cooldown) * forward(fx).x, 0);
     run(fx, fx.ctx.ticks(cooldown) * settingNumber('rank_cap'), (f) => {
       rideStraight(f);
       liftMarks(f);

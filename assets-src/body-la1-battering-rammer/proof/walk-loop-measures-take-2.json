@@ -1,0 +1,92 @@
+{
+ "take": "original/t2_move.png",
+ "takeSha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f",
+ "tree": "TREE: a580848d4e844fb7dfa0f5ea5956dbc3584d33f6, with 5 uncommitted file(s) of src/ or assets-src/",
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339,
+  "pxPerL": 64.91815476190476,
+  "floorAtPx": [
+   754,
+   701
+  ],
+  "cellPx": [
+   177,
+   116
+  ]
+ },
+ "stepHz": 60,
+ "walk": {
+  "body": "Battering Rammer",
+  "gait": "Walk",
+  "keys": 6,
+  "posesPerS": 10,
+  "ticksAKey": 6,
+  "loopTicks": 36,
+  "drawnL": 1.05,
+  "factor": 0.19872904518950438,
+  "keysPx": [
+   [
+    56,
+    70
+   ],
+   [
+    46,
+    71
+   ],
+   [
+    42,
+    71
+   ],
+   [
+    54,
+    70
+   ],
+   [
+    51,
+    70
+   ],
+   [
+    44,
+    70
+   ]
+  ],
+  "heightsPx": [
+   70,
+   71,
+   71,
+   70,
+   70,
+   70
+  ],
+  "betweenLowestAndTallestPx": 1,
+  "tallestOverPlanLength": 1.0416045845272206
+ },
+ "mate": {
+  "body": "Boar Raider",
+  "gait": "Walk",
+  "keys": 4,
+  "posesPerS": 8,
+  "L": 0.55,
+  "from": "origin/agent/world-bodies 977a6dbb3d9523aab1e7bbe315b131df78482982, assets-src/body-la1-boar-raider/",
+  "sha256": {
+   "move-1.png": "fa0999de1266ca644df748390b4514593e7e7d68cbad36c18152d1fbcee34a0e",
+   "move-2.png": "7e922c84142aaba3d7fb5ddf6fc1f6d9a45e45e212357d7255125922f66fd620",
+   "move-3.png": "4d7e6ddffcc20932175235398e671a3fc516657143610b72454edbb8c18172e4",
+   "move-4.png": "930f59e19963a4a941aab1407235fb93eb9e30c8ea57d719d6592b5dcb949e4a"
+  }
+ },
+ "sheet": "Dusk Knight - Work In Progress - Battering Rammer walk take 2 as a loop tick by tick at the game size on land 1's painted floor beside the Boar Raider - 2202x1199.jpg",
+ "bytes": 917464,
+ "clip": {
+  "name": "Dusk Knight - Work In Progress - Battering Rammer walk take 2 loop 3 s at the game size beside the Boar Raider - 726x360.mp4",
+  "bytes": 497249,
+  "sha256": "0619df3a6c46e34642353d9c551a756080c3a3bcc3baf6dd2d10d35c88b32b14",
+  "seconds": 3,
+  "frames": 180,
+  "differentPictures": 24,
+  "committed": false
+ }
+}

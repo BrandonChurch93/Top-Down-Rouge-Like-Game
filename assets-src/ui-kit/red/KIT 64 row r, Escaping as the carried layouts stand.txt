@@ -1,0 +1,10 @@
+RED, written before any cure: Dec 6, 2026, 7:24:37 AM MT; main 06f459f6; node tests/world/kit/lay_measure.mjs --from <the stills of the moment as it stands>, row (r) alone
+(r) Text 100: DOES NOT HOLD: the gate clock's word "Escaping" within its strip's lit flat face (the lead's row of 6:41 AM)
+    FAULT boss_bar/bar_runner_escaping wide: letters y221..251, the lit flat face y223..251 (29 rows): 2 rows of the letters over the face's top, 0 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping ipad: letters y340..388, the lit flat face y341..389 (49 rows): 1 rows of the letters over the face's top, 1 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping phoneUpright: letters y539..584, the lit flat face y544..587 (44 rows): 5 rows of the letters over the face's top, 3 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping phoneSideways: letters y305..350, the lit flat face y310..350 (41 rows): 5 rows of the letters over the face's top, 0 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping wide: letters y221..251, the lit flat face y223..251 (29 rows): 2 rows of the letters over the face's top, 0 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping ipad: letters y340..388, the lit flat face y341..389 (49 rows): 1 rows of the letters over the face's top, 1 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping phoneUpright: letters y539..584, the lit flat face y544..587 (44 rows): 5 rows of the letters over the face's top, 3 rows clear under the tail, 2 asked of each
+    FAULT boss_bar/bar_runner_escaping phoneSideways: letters y305..350, the lit flat face y310..350 (41 rows): 5 rows of the letters over the face's top, 0 rows clear under the tail, 2 asked of each

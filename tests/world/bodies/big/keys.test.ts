@@ -1,10 +1,13 @@
 // The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/,
 // assets-src/body-la1-ironclad-captain/, assets-src/body-la1-giant-gargoyle-hound/,
-// assets-src/body-la1-giant-battering-rammer/): what the pack is handed is whole,
+// assets-src/body-la1-giant-battering-rammer/, and land 2's three giants, assets-src/body-la2-giant-briar-thrall/,
+// assets-src/body-la2-giant-dire-wolf/, assets-src/body-la2-giant-barkskin-treant/, and land 3's three,
+// assets-src/body-la3-giant-bog-drowned/, -marsh-leech/, -mire-troll/): what the pack is handed is whole,
 // comes from the tool's untouched files, and is sized by the plan and not by a typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { wholePart } from '../../../../src/world/bodies/big/whole-part.mjs';
 import { describe, expect, it } from 'vitest';
 import { planTable } from '../../../../src/data/plan-tables';
 import { drawnLengthL } from '../../../../src/world/bodies/plan';
@@ -15,12 +18,30 @@ import keptLines from '../../../../src/world/bodies/big/plan-lines.json';
 
 /** Each body: its part, its look, its form, its class in the plan's table of drawn lengths, and what is derived of each key beside the key. */
 const BODIES = [
-  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-', 'flash-'] },
+  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-'] },
   // a named elite wears the elite rim outside its outline pair (LR70, LR175)
-  { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'flash-', 'rim-'] },
-  { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
-  { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'rim-'] },
+  { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Briar Thrall', part: 'body-la2-giant-briar-thrall', look: 'enemy_la2_giant_briar_thrall', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Dire Wolf', part: 'body-la2-giant-dire-wolf', look: 'enemy_la2_giant_dire_wolf', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Barkskin Treant', part: 'body-la2-giant-barkskin-treant', look: 'enemy_la2_giant_barkskin_treant', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Bog Drowned', part: 'body-la3-giant-bog-drowned', look: 'enemy_la3_giant_bog_drowned', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Marsh Leech', part: 'body-la3-giant-marsh-leech', look: 'enemy_la3_giant_marsh_leech', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Mire Troll', part: 'body-la3-giant-mire-troll', look: 'enemy_la3_giant_mire_troll', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Sand Skitterer', part: 'body-la4-giant-sand-skitterer', look: 'enemy_la4_giant_sand_skitterer', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Jackal Raider', part: 'body-la4-giant-jackal-raider', look: 'enemy_la4_giant_jackal_raider', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Sandstone Golem', part: 'body-la4-giant-sandstone-golem', look: 'enemy_la4_giant_sandstone_golem', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Frost Draugr', part: 'body-la5-giant-frost-draugr', look: 'enemy_la5_giant_frost_draugr', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Snow Stalker', part: 'body-la5-giant-snow-stalker', look: 'enemy_la5_giant_snow_stalker', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Glacial Ram', part: 'body-la5-giant-glacial-ram', look: 'enemy_la5_giant_glacial_ram', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Redcap Cutthroat', part: 'body-la7-giant-redcap-cutthroat', look: 'enemy_la7_giant_redcap_cutthroat', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Gloam Hound', part: 'body-la7-giant-gloam-hound', look: 'enemy_la7_giant_gloam_hound', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Blackthorn Knight', part: 'body-la7-giant-blackthorn-knight', look: 'enemy_la7_giant_blackthorn_knight', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Marble Acolyte', part: 'body-la8-giant-marble-acolyte', look: 'enemy_la8_giant_marble_acolyte', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Brazen Eye-Wheel', part: 'body-la8-giant-brazen-eye-wheel', look: 'enemy_la8_giant_brazen_eye_wheel', form: 'giant', className: 'Giant', over: ['edge-'] },
+  { name: 'Giant Dawn Lancer', part: 'body-la8-giant-dawn-lancer', look: 'enemy_la8_giant_dawn_lancer', form: 'giant', className: 'Giant', over: ['edge-'] },
 ] as const;
 
 interface Part {
@@ -28,14 +49,16 @@ interface Part {
   pack: string;
   size: { px: number; L: number; pick: string };
   anchor: [number, number];
-  frames: { name: string; file: string }[];
+  frames: { name: string; file: string; canvas?: string; anchor?: [number, number] }[];
   looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
 }
+interface Canvas { width: number; height: number; footX: number; footY: number }
 interface Index {
-  canvas: { width: number; height: number; footX: number; footY: number };
+  canvas: Canvas;
   /** A part cut by src/world/bodies/big/dev/build.py: the approved painting's cut and the side of it that stands for the drawn length. */
   reference?: { file: string; measure: string; px: number };
-  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
+  /** `canvas`: a key that stands on a larger canvas of its own (a clip whose paint the part's canvas would cut). */
+  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number; canvas?: Canvas }>;
 }
 interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]>; ground?: Record<string, number> }
 /** The plan of a part cut by src/world/bodies/big/dev/build.py (prepared.json): the sheets its keys are cut from. */
@@ -57,7 +80,7 @@ const FILE_MS = 60_000;
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
   const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
-  const part = read<Part>('part.json');
+  const part = wholePart(B.part) as Part;
   const index = read<Index>('keys/index.json');
   // A part cut by hand holds keys.json; a part cut by build.py says the same in prepared.json and keys/index.json.
   const spec: Spec = existsSync(join(PART, 'keys.json'))
@@ -68,7 +91,7 @@ for (const B of BODIES) {
       };
 
   describe(`the ${B.name}'s keys`, () => {
-    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair, its flash and, for an elite, its rim', () => {
+    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair and, for an elite, its rim; no frame is a key\'s white shape (flash.test.ts)', () => {
       const names = part.frames.map((f) => f.name);
       expect(new Set(names).size).toBe(names.length);
       for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
@@ -118,11 +141,16 @@ for (const B of BODIES) {
       expect(part.size.pick).toContain('tests/world/bodies/big/keys.test.ts');
     });
 
-    it('stands every key on one canvas and one foot point, none cut by the canvas', () => {
-      const { width, height, footX, footY } = index.canvas;
-      expect(part.anchor).toEqual([footX, footY]);
-      expect(footY).toBeLessThan(height);
+    it('stands every key on one canvas and one foot point (a key of a clip with a canvas of its own on that one, its frames saying its foot), none cut by the canvas', () => {
+      expect(part.anchor).toEqual([index.canvas.footX, index.canvas.footY]);
+      expect(index.canvas.footY).toBeLessThan(index.canvas.height);
       for (const [name, key] of Object.entries(index.keys)) {
+        const { width, height, footX, footY } = key.canvas ?? index.canvas;
+        expect(footY, name).toBeLessThan(height);
+        // the key's frame and its edge hang by the foot of the canvas they stand on
+        const hung = part.frames.filter((f) => f.name === name || f.name === `edge-${name}`);
+        expect(hung.length, name).toBeGreaterThan(0);
+        for (const f of hung) expect(f.canvas !== undefined && f.anchor !== undefined ? f.anchor : part.anchor, f.name).toEqual([footX, footY]);
         const [x, y, w, h] = key.box;
         expect(x, name).toBeGreaterThan(0);
         expect(y, name).toBeGreaterThan(0);

@@ -1,0 +1,281 @@
+{
+ "linePct": 0.1,
+ "keys": {
+  "move-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-3": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-4": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "idle-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "idle-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "hit-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "hit-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "arrival-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "arrival-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "arrival-3": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "windup-1": {
+   "before": {
+    "px": 20,
+    "share": 0.029268863782707957
+   },
+   "after": {
+    "px": 20,
+    "share": 0.029268863782707957
+   },
+   "changed": [],
+   "passes": true
+  },
+  "windup-2": {
+   "before": {
+    "px": 11,
+    "share": 0.01437157042069506
+   },
+   "after": {
+    "px": 11,
+    "share": 0.01437157042069506
+   },
+   "changed": [],
+   "passes": true
+  },
+  "windup-3": {
+   "before": {
+    "px": 4,
+    "share": 0.005287508261731659
+   },
+   "after": {
+    "px": 4,
+    "share": 0.005287508261731659
+   },
+   "changed": [],
+   "passes": true
+  },
+  "strike-1": {
+   "before": {
+    "px": 9,
+    "share": 0.012783546155703592
+   },
+   "after": {
+    "px": 9,
+    "share": 0.012783546155703592
+   },
+   "changed": [],
+   "passes": true
+  },
+  "strike-2": {
+   "before": {
+    "px": 11,
+    "share": 0.0160422348291502
+   },
+   "after": {
+    "px": 11,
+    "share": 0.0160422348291502
+   },
+   "changed": [],
+   "passes": true
+  },
+  "strike-3": {
+   "before": {
+    "px": 2,
+    "share": 0.003070121576814442
+   },
+   "after": {
+    "px": 2,
+    "share": 0.003070121576814442
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-3": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-1": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-2": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-3": {
+   "before": {
+    "px": 0,
+    "share": 0.0
+   },
+   "after": {
+    "px": 0,
+    "share": 0.0
+   },
+   "changed": [],
+   "passes": true
+  }
+ }
+}

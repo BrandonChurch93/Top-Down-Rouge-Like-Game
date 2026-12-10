@@ -1,0 +1,117 @@
+READER 6, TABLE 26. The lead's order of 6:12 PM MT Dec 6. Same build of the head e962ba75 (trial/t54), nothing changed,
+committed or pushed; the page at its plain address, played by its own loop.
+Every figure is MEASURED unless marked READ (STATED), LOOKED or UNKNOWN.
+
+HOW IT WAS DONE
+ - Upright phone: 393 x 852, one device pixel to the point (one third of true size), a real touch (touchStart, touchEnd
+   of the browser). At this size the page drew about 12 pictures a second here; at twice the size (table 25) only 4.
+ - Computer: 1280 x 720 (two thirds of true size), the browser's mouse. About 5 pictures a second here.
+ - THE CLOCK is the page's own (performance.now), read by a small reader I put beside the page after it stood ready. It
+   calls only the page's reading calls (screen, controls, info) every 16 ms and inside the pointerdown and pointerup
+   events after the page's own handler; it sets nothing. "+n ms" is counted from the pointerdown as the page received it.
+   A choice is read as: the hand's controls fall from three cards and four tools to the chosen card alone.
+ - Pictures are the browser's own record of each picture the page showed.
+ - Rides: pr1 (touch: three cards, Reroll), pr2 (touch: Hold, Banish), pm1 (pointer: card, Reroll, Hold, Banish),
+   pm2 (pointer: card again, with the pointer first parked in a corner). Logs /home/user/look/ride_pr1.log, ride_pr2.log,
+   ride_pm1.log, ride_pm2.log.
+
+(a) WHEN IN A PRESS A CARD IS CHOSEN (upright phone, touch, the first card, pressed 0.9 s after the tools stood)
+
+   asked    finger down as the     the choice read    the ride on again    the lift
+            page received it       (card alone)       (screen hud)
+   0.3 s    443 ms                 +201 ms            by +443 ms           +443 ms: nothing more happens
+   1.0 s    1,075 ms               +127 ms            +327 ms              +1,075 ms: nothing
+   3.0 s    3,028 ms               +190 ms            +461 ms              +3,028 ms: nothing
+
+   ANSWER: AT THE FINGER DOWN. In all three the choice shows in the second picture the page draws after the down
+   (0.13 to 0.20 s here), before any lift; it is not at a time after the down and not at the lift. The length of the
+   press changes nothing. No sheet, no caption, nothing opens. Picture A.
+   READ (STATED): src/app/game.ts line 1132, in the page's pointerdown: a control that is in no scrolling list acts at
+   the press itself ("core.act(hit.id, along)"); the same line serves finger and mouse.
+   CORRECTION OF MY TABLE 25: the "1.6 to 1.9 s after the finger went down" there was the slowness of my browser at
+   twice the size (4 pictures a second, the touch reaching the page late), not a wait of the game. The before for the
+   apps builder is: chosen at the down, shown within two pictures. I have not sent this to him; yours to pass.
+   LOOKED, the 3 s press: the ride goes on under the finger for 2.6 s; the finger lies above the stick's ground and
+   steers nothing, the rider stands and is struck (health 48 at the hand, 33 in the last picture before the lift).
+
+(b) A TOOL PRESSED ONCE AND HELD 2 SECONDS (upright phone, touch; then the same by the computer's pointer)
+   LOOKED first: on this head the tools are four oblong plates with a count ("Reroll 1", "Hold 1", "Banish 1", "Skip
+   +1 XP"), two by two on the phone, in one row with a key cap and a caption each on the computer; none is round.
+
+   tool     at the down                                            while held 2 s    at the lift            chosen
+   Reroll   +110 ms: Reroll goes off, its count 1 -> 0; the three  nothing more      +2,209 ms: nothing     nothing
+            cards are other cards (LOOKED). Nothing opens.
+   Hold     in the down itself (read inside the event): the hand   nothing more      +2,114 ms: nothing     nothing
+            is "Choose a card to hold. / Save an item for the
+            next hand."; the Hold plate reads "Cancel"; Reroll,
+            Banish, Skip are dimmed and off; a small round mark stands
+            on each card's picture.
+   Banish   in the down itself: "Choose a card to banish. /        nothing more      +2,119 ms: nothing     nothing
+            Remove an item for this run. You still choose.";
+            the Banish plate reads "Cancel"; the others off.
+
+   What a tap did after (not ordered, seen in passing): after Hold, a tap on the first card put the tag "Held" on it and
+   Hold to 0, the hand whole again; a second tap chose it. After Banish, a tap on the first card opened the panel
+   "BANISH?" (CANCEL, BANISH); BANISH gave the hand back with a new first card and Banish 0.
+   By the computer's pointer, held 2 s (ride pm1): the same three: Reroll off at +124 ms; Hold and Banish change the
+   hand inside the down; the lift (+2,004, +2,012, +2,005 ms) does nothing; nothing is chosen.
+   NOT SEEN: a caption or a sheet over a held tool. A second Reroll by holding could not show: the count was 1.
+   Pictures B, C, D.
+
+(c) THE COMPUTER'S POINTER HELD ON A CARD 2 SECONDS
+   Resting, no button, 2 s (pm2; the pointer first 1.5 s in the window's corner, then moved onto the first card):
+     nothing. The pictures with the pointer in the corner and after 2 s on the card are the same (no pixel differs by
+     more than 24 of 255 in the browser's JPEG record; the arrow itself is not in the page's pictures). No light on the
+     card, no sheet, no caption.
+   Button down and held 2 s on the first card:
+     ride    choice read    the ride on again    button up
+     pm1     +376 ms        +907 ms              +2,003 ms: nothing more
+     pm2     +570 ms        +1,101 ms            +2,006 ms: nothing more
+     ANSWER: chosen AT THE BUTTON DOWN (second picture after it; the page drew 5 a second here, hence the larger
+     figures than on the phone); the lift does nothing; nothing opens. Picture G.
+
+B1. NEW, FOR YOUR RULING (seen in passing on both shapes, not ordered): WITH THE PANEL "BANISH?" UP, THE HAND BEHIND IT
+    IS NOT THE PLAYER'S HAND.
+    Upright (pr2, picture E): before the panel the hand is Censer / Iron Bulwark / Longbow, Reroll 1, Skip +1 XP, two
+    weapons in the strip. With the panel up: the third card is "Sharpens every weapon you carry. Damage +8%" (Evolves
+    Greatsword or Spiked Flail), Reroll 2, Skip +18 XP, and a third picture stands further right in the strip. The
+    panel's words say "Remove Censer from choices for this run." and the small picture beside them is a grey bar
+    (the same as on that third card), not the Censer.
+    Computer (pm1, picture F): before: Knight's Lance / Fireball / Thunder Bell, Reroll 0, Skip +4 XP, three pictures in
+    the strip. With the panel up: the third card is "Whetstone", the strip shows two and one further right, Reroll 2,
+    Skip +18 XP. The panel's picture is a lance, as its words ("Keep Knight's Lance, ...").
+    After BANISH the true hand is back. The panel dims the hand, so the eye meets it only if it looks; it is there.
+    READ (STATED): src/ui/binders/level_up.ts, bindBanish (from line 648): it binds the top strip, the panel's words and
+    ONE card (the first card element) from the game; the other cards, the strip of the build, the tools' counts and the
+    Skip's XP are left as the screen file's own sample. This is not one of the made-up rows you ruled out at 2:00 AM
+    (dashes, Pause, the purple box); I name it and call it nothing.
+
+(d) THE TREASURE SHOW ON A PLAYED PAGE, FROM THE DROP OF THE CHEST TO COLLECT: UNKNOWN. NOT REACHED.
+    No chest dropped in any ride, so no word of the show was seen and none measured.
+    What was tried on this head, computer, pointer and keys, 1280 x 720 (my rider is a script that steers by the page's
+    readings; its weakness, no word about the game):
+      ride   how the cards were taken                 Defeat at tick (clock)   the first elite (718 health, comes at 1:30)
+      pm1    the first card                           6,569 (about 1:49)       322 left
+      pm2    the first card, a wider ring             6,190 (about 1:43)       673 left
+      pm3    by kind (new weapons, ranks, the heart)  6,899 (about 1:55)       301 left
+      pm4    by kind, the heart first                 7,277 (about 2:01)       250 left (the nearest)
+      pm5    as pm4, no standing after a hand         7,016 (about 1:57)       295 left
+    The field held no chest at any reading before that elite; it has to die for the first one, and my rider dies 13
+    to 31 seconds after it comes, with 250 to 673 of its 718 left. With the seven rides of table 24 (head bb603347)
+    that is twelve hunts without a chest.
+    The driven stills of the show stand measured in my earlier tables; only the played page is missing.
+    A WAY TO IT, yours to rule: a ride of the capture's builder that is steered to a chest on the page's own loop, or a
+    hand of the owner's; I cannot reach it by this script in the time.
+
+STILL UNKNOWN: (d) above; a tailed boss name on a ride's bar; the hand on the iPad and the sideways phone under a held
+finger (not ordered; the handler is the same line).
+
+PICTURES
+ A  upright, touch: the finger on the first card 0.3 s, 1.0 s, 3.0 s: six or seven pictures each, at the played size
+ B  upright, touch: Reroll held 2 s
+ C  upright, touch: Hold held 2 s, then the tap that holds a card
+ D  upright, touch: Banish held 2 s, then a card, the panel BANISH?, the hand after
+ E  upright: the hand before the panel and behind it (x1.6): row B1
+ F  computer: the same, at the played size: row B1
+ G  computer: the pointer in the corner, resting 2 s on the card, the button down, the ride under the held button (half
+    of the played size)

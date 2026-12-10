@@ -1,0 +1,375 @@
+{
+ "made": "python3 assets-src/walls-la2/proof_third.py",
+ "tree": "66b6eb9cfa3f99f7e299d76aa5531f2b446fa970",
+ "main_in_it": "06f459f606e86668a4520d2e1f8d8023a53359e4",
+ "model": "gpt_image_2_6_sunburst",
+ "take": {
+  "file": "assets-src/walls-la2/original/rim_run_left_t1.png",
+  "sha256": "060821dda16463392a2012774cf2d27e84c48675d37a02ecd6609985717e3303",
+  "px": [
+   724,
+   2172
+  ],
+  "mode": "RGBA",
+  "bytes": 2892279
+ },
+ "prompt": {
+  "file": "assets-src/walls-la2/prompts/take3_run_left.txt",
+  "sha256": "356579f69d4127fec48ee15d227efd1bac02d09556fb727e330405c3cf8c2819"
+ },
+ "the_cut": {
+  "made": "python3 assets-src/walls-la2/make.py",
+  "px_to_one_L": 98.53444594169613,
+  "picks": {
+   "SOLID_FROM": 240,
+   "ROW_ON": 0.02,
+   "FULL": 0.995,
+   "END_IN": 2,
+   "TOP_SHARE": 0.4,
+   "TOP_ROWS": 6,
+   "PX_AS_CUT": true
+  },
+  "source": {
+   "file": "assets-src/walls-la2/original/rim_run_top_t1.png",
+   "sha256": "8af394bd4cccb07a9d0604c79ae13e77fea6ef33b6b60869229cdef477f4f785",
+   "px": [
+    2172,
+    724
+   ]
+  },
+  "turned": false,
+  "columns_of_the_take": [
+   9,
+   2164
+  ],
+  "the_run": {
+   "depth_px": 116,
+   "depth_L": 1.1773,
+   "length_px": 2155,
+   "length_L": 21.8705
+  },
+  "the_dark": [
+   12,
+   19,
+   26
+  ],
+  "the_takes_own_dark": [
+   12,
+   19,
+   26
+  ],
+  "pieces": [
+   {
+    "name": "a",
+    "rows_of_the_take": [
+     29,
+     208
+    ],
+    "top": 30,
+    "line": 153,
+    "foot_to": 216,
+    "run": "run_top_a.png",
+    "foot": "run_top_a_foot.png",
+    "the_runs_lowest_row_share_solid": 0.9954,
+    "the_runs_px_share_solid": 0.9999,
+    "foot_depth_px": 63,
+    "foot_depth_L": 0.6394,
+    "foot_solid_reach_L": 0.6394,
+    "foot_px_share_solid": 0.4308,
+    "sha256": {
+     "run_top_a.png": "fddda522b27d6042c9860b1029336586f54e8ad96dd7be566e141baca6f4cca6",
+     "run_top_a_foot.png": "dff32547a311c5537811c5e0ad80f1c8f6f10eb58c612165956c61925a8f8840"
+    }
+   },
+   {
+    "name": "b",
+    "rows_of_the_take": [
+     276,
+     445
+    ],
+    "top": 278,
+    "line": 396,
+    "foot_to": 453,
+    "run": "run_top_b.png",
+    "foot": "run_top_b_foot.png",
+    "the_runs_lowest_row_share_solid": 0.9963,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 57,
+    "foot_depth_L": 0.5785,
+    "foot_solid_reach_L": 0.5785,
+    "foot_px_share_solid": 0.4097,
+    "sha256": {
+     "run_top_b.png": "70571cf6707e7d969621f5bc377bd8810d85633ca606db85eaf2a13f072ef960",
+     "run_top_b_foot.png": "6d8f97f5a83ebc2f3093ab17e81444c5dbab5c766af77d39936d249a0de54e8c"
+    }
+   },
+   {
+    "name": "c",
+    "rows_of_the_take": [
+     523,
+     692
+    ],
+    "top": 524,
+    "line": 640,
+    "foot_to": 700,
+    "run": "run_top_c.png",
+    "foot": "run_top_c_foot.png",
+    "the_runs_lowest_row_share_solid": 0.9972,
+    "the_runs_px_share_solid": 1.0,
+    "foot_depth_px": 60,
+    "foot_depth_L": 0.6089,
+    "foot_solid_reach_L": 0.5988,
+    "foot_px_share_solid": 0.4021,
+    "sha256": {
+     "run_top_c.png": "7dc078587cb46fb62cdf47d81c044cc415942a79c84b25eb2cf3f2104a6c5d29",
+     "run_top_c_foot.png": "3daf1520d68029d26b79144841afed25cdf2ac7b9296e024e0581df9dc99710d"
+    }
+   }
+  ],
+  "left": {
+   "source": {
+    "file": "assets-src/walls-la2/original/rim_run_left_t1.png",
+    "sha256": "060821dda16463392a2012774cf2d27e84c48675d37a02ecd6609985717e3303",
+    "px": [
+     724,
+     2172
+    ]
+   },
+   "turned": true,
+   "columns_of_the_take": [
+    6,
+    2165
+   ],
+   "the_run": {
+    "depth_px": 106,
+    "depth_L": 1.0758,
+    "length_px": 2159,
+    "length_L": 21.9111
+   },
+   "the_dark": [
+    12,
+    19,
+    26
+   ],
+   "the_takes_own_dark": [
+    15,
+    23,
+    30
+   ],
+   "pieces": [
+    {
+     "name": "a",
+     "rows_of_the_take": [
+      37,
+      190
+     ],
+     "top": 41,
+     "line": 147,
+     "foot_to": 198,
+     "run": "run_left_a.png",
+     "foot": "run_left_a_foot.png",
+     "the_runs_lowest_row_share_solid": 1.0,
+     "the_runs_px_share_solid": 1.0,
+     "foot_depth_px": 51,
+     "foot_depth_L": 0.5176,
+     "foot_solid_reach_L": 0.4871,
+     "foot_px_share_solid": 0.4594,
+     "sha256": {
+      "run_left_a.png": "4753078874364725bae3b4141c2d5d2857212796ea72011a321d64455d523690",
+      "run_left_a_foot.png": "eacb122fa9ed74efd814b61863bb1b23cfb610811aa33b1b7bc1ad1fe722e2d5"
+     }
+    },
+    {
+     "name": "b",
+     "rows_of_the_take": [
+      254,
+      431
+     ],
+     "top": 259,
+     "line": 375,
+     "foot_to": 439,
+     "run": "run_left_b.png",
+     "foot": "run_left_b_foot.png",
+     "the_runs_lowest_row_share_solid": 0.9958,
+     "the_runs_px_share_solid": 0.9998,
+     "foot_depth_px": 64,
+     "foot_depth_L": 0.6495,
+     "foot_solid_reach_L": 0.5886,
+     "foot_px_share_solid": 0.457,
+     "sha256": {
+      "run_left_b.png": "2065c861546bdc2f9747a87a4deb9e6c0d177dc3753189437dd82366220bd226",
+      "run_left_b_foot.png": "3190dd02b03e33b1c43e50518a3139fff532f20bfaf964691737e6b35fbf81d4"
+     }
+    },
+    {
+     "name": "c",
+     "rows_of_the_take": [
+      489,
+      686
+     ],
+     "top": 492,
+     "line": 607,
+     "foot_to": 694,
+     "run": "run_left_c.png",
+     "foot": "run_left_c_foot.png",
+     "the_runs_lowest_row_share_solid": 0.9954,
+     "the_runs_px_share_solid": 0.9997,
+     "foot_depth_px": 87,
+     "foot_depth_L": 0.8829,
+     "foot_solid_reach_L": 0.8829,
+     "foot_px_share_solid": 0.4054,
+     "sha256": {
+      "run_left_c.png": "78171122450948f65b7e390bce06faa99a6fe1f9a1d1e5529c507578843df15d",
+      "run_left_c_foot.png": "9a16b281265cfea6ccd163770b983ee2aa07a32746dc314f6ab987c91009bf72"
+     }
+    }
+   ]
+  }
+ },
+ "the_datas_start_of_the_view": 0.75,
+ "camera_wall_overscan_L": 1.5,
+ "read_on_the_stills": {
+  "wide": {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the upper left corner",
+   "px_to_one_L": 106.667,
+   "the_tests_row": {
+    "shape": "Walled Courtyard",
+    "window": "Computer 16:9",
+    "start": 0.75,
+    "at": "the upper left corner",
+    "ground": 0.6709,
+    "clear": 0.7623,
+    "strip": 1.215,
+    "w": 18,
+    "h": 10.125,
+    "up": 2.715,
+    "down": 0,
+    "left": 1.5,
+    "right": 0
+   },
+   "the_left_lines_column_asked": 160,
+   "the_left_lines_column_read": 160,
+   "the_first_column_that_shows_ground_with_the_runs_laid": 160,
+   "the_upper_lines_row_asked": 290,
+   "the_upper_lines_row_read": 290,
+   "the_first_row_that_shows_ground_with_the_runs_laid": 290,
+   "the_left_runs_outer_column_asked": 45,
+   "the_leftmost_column_that_differs_from_the_dark_alone": 47,
+   "the_left_runs_depth_L": 1.0758,
+   "the_left_foots_rightmost_column_read": 237,
+   "the_left_foots_reach_read_L": 0.722,
+   "the_grounds_share_of_the_window_read_on_the_still": 0.6705,
+   "the_grounds_share_by_the_test": 0.6709,
+   "share_of_px_that_differ_from_the_still_without_the_rim": 0.373,
+   "the_knight_at_px": [
+    198.4,
+    328.4
+   ],
+   "a_join_of_the_left_run_lies_under_the_knight_L": 6.0,
+   "the_piece_that_ends_at_it": "b"
+  },
+  "phoneUpright": {
+   "window": [
+    1179,
+    2556
+   ],
+   "at": "the left wall",
+   "px_to_one_L": 128.589,
+   "the_tests_row": {
+    "shape": "Walled Courtyard",
+    "window": "Upright phone 9:19.5",
+    "start": 0.75,
+    "at": "the left wall",
+    "ground": 0.8364,
+    "clear": 0.8364,
+    "strip": 3.1804,
+    "w": 9.1688,
+    "h": 19.8773,
+    "up": 0,
+    "down": 0,
+    "left": 1.5,
+    "right": 0
+   },
+   "the_left_lines_column_asked": 193,
+   "the_left_lines_column_read": 193,
+   "the_first_column_that_shows_ground_with_the_runs_laid": 193,
+   "the_upper_lines_row_asked": 0,
+   "the_upper_lines_row_read": 0,
+   "the_first_row_that_shows_ground_with_the_runs_laid": 0,
+   "the_left_runs_outer_column_asked": 55,
+   "the_leftmost_column_that_differs_from_the_dark_alone": 58,
+   "the_left_runs_depth_L": 1.0758,
+   "the_left_foots_rightmost_column_read": 307,
+   "the_left_foots_reach_read_L": 0.887,
+   "the_grounds_share_of_the_window_read_on_the_still": 0.8363,
+   "the_grounds_share_by_the_test": 0.8364,
+   "share_of_px_that_differ_from_the_still_without_the_rim": 0.214,
+   "the_knight_at_px": [
+    239.3,
+    1278.0
+   ],
+   "a_join_of_the_left_run_lies_under_the_knight_L": 12.0,
+   "the_piece_that_ends_at_it": "c"
+  }
+ },
+ "picks": {
+  "STILLS": [
+   [
+    "wide",
+    "Computer 16:9",
+    "the upper left corner",
+    6.0,
+    1
+   ],
+   [
+    "phoneUpright",
+    "Upright phone 9:19.5",
+    "the left wall",
+    12.0,
+    2
+   ]
+  ],
+  "ORDER": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   2
+  ],
+  "BODIES_AT": [
+   [
+    1.5,
+    1.7
+   ],
+   [
+    1.25,
+    0.2
+   ]
+  ],
+  "PHONE_ROWS": 1100,
+  "PHONE_UP_L": 2.2,
+  "NEAR_PX": 2,
+  "SHUT_L": 0.1,
+  "OTHER_BED": [
+   255,
+   0,
+   255
+  ]
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the rim of trees and roots, third sheet, the left run laid by script as a mock, the bodies as on main 06f459f6 - 2897x3472.jpg",
+   "bytes": 2735821,
+   "quality": 92,
+   "size": [
+    2897,
+    3472
+   ]
+  }
+ ]
+}

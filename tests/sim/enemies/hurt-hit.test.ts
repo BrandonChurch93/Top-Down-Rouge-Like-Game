@@ -6,7 +6,7 @@
 // lands. What such a death pays stays as it was (index.ts, fall: no kill is told, no credit).
 // The module is the real one (./driver.ts); every number is the data's or the state's.
 import { describe, expect, it } from 'vitest';
-import type { Enemy, SimEvent } from '../../../src/sim/contract/index';
+import type { Enemy, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { classOf, num } from '../../../src/sim/enemies/reads';
@@ -98,7 +98,9 @@ describe('Host.hurt tells the hit it lands (contract 3, H13)', () => {
     for (let i = live.ctx.ticks(live.data.number('arrival_grace_s')) + live.ctx.ticks(num(LIT, 'tell_s')) + 1; i >= 0 && !sapper.gone; i--) live.step();
     expect(sapper.gone).toBe(true);
     const after = told(live, from);
-    expect(hitsOf(after, near.id)).toEqual([{ type: 'enemyHit', id: near.id, weapon: null, amount: raw, crit: false, pos: { x: near.pos.x, y: near.pos.y }, source: 'enemy' }]);
+    // R113: the blow came from the blast's middle, where the Sapper stood as it went off.
+    const middle: Vec = { x: sapper.pos.x, y: sapper.pos.y };
+    expect(hitsOf(after, near.id)).toEqual([{ type: 'enemyHit', id: near.id, weapon: null, amount: raw, crit: false, pos: { x: near.pos.x, y: near.pos.y }, source: 'enemy', from: middle }]);
     expect(hitsOf(after, sapper.id)).toEqual([]);
 
     // The Dead Fuse.
@@ -113,6 +115,32 @@ describe('Host.hurt tells the hit it lands (contract 3, H13)', () => {
     const where = { x: beside.pos.x, y: beside.pos.y };
     enemies.kill(dead.state, dead.ctx, killed.id, dead.state.meta.start.loadout.starter);
     const next = told(dead, start);
-    expect(hitsOf(next, beside.id)).toEqual([{ type: 'enemyHit', id: beside.id, weapon: null, amount: deadRaw, crit: false, pos: where, source: 'enemy' }]);
+    // R113: the Dead Fuse's middle is the place the Sapper died at.
+    expect(hitsOf(next, beside.id)).toEqual([{ type: 'enemyHit', id: beside.id, weapon: null, amount: deadRaw, crit: false, pos: where, source: 'enemy', from: { x: killed.pos.x, y: killed.pos.y } }]);
+  });
+});
+
+describe('Host.hurt names the place the blow came from (R113; src/sim/contract/events.ts, enemyHit.from)', () => {
+  it('the blast\'s middle where the strike has one, else the hurting body\'s place, each a place of the event\'s own; with neither, no place is named', { timeout: RIDE_LIMIT_MS }, () => {
+    const bed = makeBed();
+    const e = far(bed, 'Ogre-Knight');
+    const by = far(bed, 'Boar Raider', e.radius + e.radius + e.radius);
+    const host = hostOf(bed.state, bed.ctx);
+    const cls = classOf(DEAD);
+    expect(e.hp).toBeGreaterThan(host.raw(cls) * (1 + 1 + 1));
+    // A middle that is neither body's place.
+    const middle: Vec = { x: (e.pos.x + by.pos.x) / 2, y: (e.pos.y + by.pos.y) / 2 };
+    const from = told(bed, 0).length;
+    host.hurt(e, cls, by);
+    host.hurt(e, cls, null, middle);
+    host.hurt(e, cls, by, middle);
+    host.hurt(e, cls, null);
+    const hits = hitsOf(told(bed, from), e.id);
+    expect(hits.map((h) => h.from)).toEqual([{ x: by.pos.x, y: by.pos.y }, middle, middle, undefined]);
+    expect(hits.map((h) => 'from' in h)).toEqual([true, true, true, false]);
+    // Never the asker's object, nor the body's own: a later move of either moves no event.
+    expect(hits[0]!.from).not.toBe(by.pos);
+    expect(hits[1]!.from).not.toBe(middle);
+    expect(hits[1 + 1]!.from).not.toBe(middle);
   });
 });

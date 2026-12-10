@@ -1,0 +1,523 @@
+{
+ "main": "5c604899",
+ "windows": {
+  "wide": {
+   "tick": 22680,
+   "markPaintOutsetL": 0.47,
+   "pxPerL": 80,
+   "ringL": 1.4,
+   "ringRPx": 112,
+   "tellTicks": 60,
+   "strikeTicks": 9,
+   "gapTicks": 24,
+   "kegL": [
+    0.7425,
+    0.543889
+   ],
+   "kegPx": [
+    59.4,
+    43.51
+   ],
+   "lobs": [
+    {
+     "share": 0.9,
+     "ringPx": [
+      960,
+      604
+     ],
+     "ringPaintedRadiusPx": 149,
+     "ringWantedRadiusPx": 149.6,
+     "kegSaidPx": [
+      932,
+      517.09
+     ],
+     "kegChangedPx": 1661,
+     "kegBoxPx": [
+      37,
+      79
+     ],
+     "kegMiddleOffSaidPx": [
+      0.5,
+      3.4
+     ],
+     "heightPx": 74.11,
+     "shadowChangedPx": 1574,
+     "shadowBoxPx": [
+      64,
+      32
+     ],
+     "shadowMiddleOffRingPx": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "share": 0.5,
+     "ringPx": [
+      616,
+      828
+     ],
+     "ringPaintedRadiusPx": 149,
+     "ringWantedRadiusPx": 149.6,
+     "kegSaidPx": [
+      648,
+      424.8
+     ],
+     "kegChangedPx": 3052,
+     "kegBoxPx": [
+      90,
+      107
+     ],
+     "kegMiddleOffSaidPx": [
+      18.0,
+      -10.3
+     ],
+     "heightPx": 227.2,
+     "shadowChangedPx": 768,
+     "shadowBoxPx": [
+      44,
+      22
+     ],
+     "shadowMiddleOffRingPx": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "share": 0.1,
+     "ringPx": [
+      896,
+      940
+     ],
+     "ringPaintedRadiusPx": 149,
+     "ringWantedRadiusPx": 149.6,
+     "kegSaidPx": [
+      701.6,
+      371.49
+     ],
+     "kegChangedPx": 2070,
+     "kegBoxPx": [
+      98,
+      81
+     ],
+     "kegMiddleOffSaidPx": [
+      -6.6,
+      14.0
+     ],
+     "heightPx": 150.91,
+     "shadowChangedPx": 240,
+     "shadowBoxPx": [
+      24,
+      12
+     ],
+     "shadowMiddleOffRingPx": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "blasts": [
+    {
+     "agoTicks": 3,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      960,
+      604
+     ],
+     "changedPx": 31792,
+     "boxPx": [
+      341,
+      338
+     ],
+     "boxOfRing": [
+      1.52,
+      1.51
+     ],
+     "middleOffRingPx": [
+      -76.5,
+      77.0
+     ]
+    },
+    {
+     "agoTicks": 18,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      616,
+      828
+     ],
+     "changedPx": 49569,
+     "boxPx": [
+      351,
+      328
+     ],
+     "boxOfRing": [
+      1.57,
+      1.46
+     ],
+     "middleOffRingPx": [
+      70.5,
+      29.0
+     ]
+    },
+    {
+     "agoTicks": 34,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      896,
+      940
+     ],
+     "changedPx": 59147,
+     "boxPx": [
+      386,
+      322
+     ],
+     "boxOfRing": [
+      1.72,
+      1.44
+     ],
+     "middleOffRingPx": [
+      -54.0,
+      -59.0
+     ]
+    }
+   ],
+   "rolls": [
+    {
+     "way": 0,
+     "rolledL": 0.5,
+     "groundPx": [
+      592,
+      540
+     ],
+     "changedPx": 3824,
+     "boxPx": [
+      100,
+      70
+     ],
+     "middleOffGroundPx": [
+      -16.0,
+      -16.0
+     ]
+    },
+    {
+     "way": 0,
+     "rolledL": 1.5,
+     "groundPx": [
+      928,
+      540
+     ],
+     "changedPx": 3817,
+     "boxPx": [
+      100,
+      70
+     ],
+     "middleOffGroundPx": [
+      -16.0,
+      -16.0
+     ]
+    },
+    {
+     "way": 1.571,
+     "rolledL": 0.5,
+     "groundPx": [
+      1024,
+      828
+     ],
+     "changedPx": 3647,
+     "boxPx": [
+      69,
+      83
+     ],
+     "middleOffGroundPx": [
+      -0.5,
+      -24.5
+     ]
+    },
+    {
+     "way": -0.785,
+     "rolledL": 1.5,
+     "groundPx": [
+      592,
+      908
+     ],
+     "changedPx": 4663,
+     "boxPx": [
+      100,
+      120
+     ],
+     "middleOffGroundPx": [
+      -16.0,
+      5.0
+     ]
+    }
+   ],
+   "shadowGrowsPx": [
+    24,
+    44,
+    64
+   ]
+  },
+  "phoneUpright": {
+   "tick": 22680,
+   "markPaintOutsetL": 0.47,
+   "pxPerL": 96.44169222903548,
+   "ringL": 1.4,
+   "ringRPx": 135.02,
+   "tellTicks": 60,
+   "strikeTicks": 9,
+   "gapTicks": 24,
+   "kegL": [
+    0.7425,
+    0.543889
+   ],
+   "kegPx": [
+    71.61,
+    52.45
+   ],
+   "lobs": [
+    {
+     "share": 0.9,
+     "ringPx": [
+      782.38,
+      1818.07
+     ],
+     "ringPaintedRadiusPx": 180,
+     "ringWantedRadiusPx": 180.3,
+     "kegSaidPx": [
+      748.63,
+      1713.3
+     ],
+     "kegChangedPx": 2415,
+     "kegBoxPx": [
+      45,
+      96
+     ],
+     "kegMiddleOffSaidPx": [
+      0.9,
+      3.7
+     ],
+     "heightPx": 89.34,
+     "shadowChangedPx": 2282,
+     "shadowBoxPx": [
+      77,
+      38
+     ],
+     "shadowMiddleOffRingPx": [
+      0.1,
+      -0.1
+     ]
+    },
+    {
+     "share": 0.5,
+     "ringPx": [
+      367.68,
+      2088.11
+     ],
+     "ringPaintedRadiusPx": 180,
+     "ringWantedRadiusPx": 180.3,
+     "kegSaidPx": [
+      406.26,
+      1602.04
+     ],
+     "kegChangedPx": 4468,
+     "kegBoxPx": [
+      109,
+      129
+     ],
+     "kegMiddleOffSaidPx": [
+      21.2,
+      -12.5
+     ],
+     "heightPx": 273.89,
+     "shadowChangedPx": 1110,
+     "shadowBoxPx": [
+      53,
+      26
+     ],
+     "shadowMiddleOffRingPx": [
+      -0.2,
+      -0.1
+     ]
+    },
+    {
+     "share": 0.1,
+     "ringPx": [
+      705.23,
+      2223.13
+     ],
+     "ringPaintedRadiusPx": 180,
+     "ringWantedRadiusPx": 180.3,
+     "kegSaidPx": [
+      470.88,
+      1537.78
+     ],
+     "kegChangedPx": 3031,
+     "kegBoxPx": [
+      118,
+      97
+     ],
+     "kegMiddleOffSaidPx": [
+      -7.9,
+      17.7
+     ],
+     "heightPx": 181.93,
+     "shadowChangedPx": 361,
+     "shadowBoxPx": [
+      30,
+      15
+     ],
+     "shadowMiddleOffRingPx": [
+      -0.2,
+      0.4
+     ]
+    }
+   ],
+   "blasts": [
+    {
+     "agoTicks": 3,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      782.38,
+      1818.07
+     ],
+     "changedPx": 46226,
+     "boxPx": [
+      411,
+      408
+     ],
+     "boxOfRing": [
+      1.52,
+      1.51
+     ],
+     "middleOffRingPx": [
+      -91.9,
+      92.9
+     ]
+    },
+    {
+     "agoTicks": 18,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      367.68,
+      2088.11
+     ],
+     "changedPx": 71923,
+     "boxPx": [
+      423,
+      396
+     ],
+     "boxOfRing": [
+      1.57,
+      1.47
+     ],
+     "middleOffRingPx": [
+      84.8,
+      34.9
+     ]
+    },
+    {
+     "agoTicks": 34,
+     "lifeTicks": 45,
+     "strikeTicks": 9,
+     "ringPx": [
+      705.23,
+      2223.13
+     ],
+     "changedPx": 85311,
+     "boxPx": [
+      464,
+      389
+     ],
+     "boxOfRing": [
+      1.72,
+      1.44
+     ],
+     "middleOffRingPx": [
+      -65.2,
+      -70.6
+     ]
+    }
+   ],
+   "rolls": [
+    {
+     "way": 0,
+     "rolledL": 0.5,
+     "groundPx": [
+      338.75,
+      1740.92
+     ],
+     "changedPx": 5572,
+     "boxPx": [
+      121,
+      85
+     ],
+     "middleOffGroundPx": [
+      -19.2,
+      -19.4
+     ]
+    },
+    {
+     "way": 0,
+     "rolledL": 1.5,
+     "groundPx": [
+      743.81,
+      1740.92
+     ],
+     "changedPx": 5498,
+     "boxPx": [
+      120,
+      85
+     ],
+     "middleOffGroundPx": [
+      -18.8,
+      -19.4
+     ]
+    },
+    {
+     "way": 1.571,
+     "rolledL": 0.5,
+     "groundPx": [
+      859.54,
+      2088.11
+     ],
+     "changedPx": 5264,
+     "boxPx": [
+      84,
+      100
+     ],
+     "middleOffGroundPx": [
+      -0.5,
+      -29.1
+     ]
+    },
+    {
+     "way": -0.785,
+     "rolledL": 1.5,
+     "groundPx": [
+      338.75,
+      2184.55
+     ],
+     "changedPx": 6852,
+     "boxPx": [
+      121,
+      144
+     ],
+     "middleOffGroundPx": [
+      -19.2,
+      6.4
+     ]
+    }
+   ],
+   "shadowGrowsPx": [
+    30,
+    53,
+    77
+   ]
+  }
+ }
+}

@@ -15,8 +15,8 @@
 // field's own clean-up of its barriers (src/sim/field/barriers.ts, the real ones). No number of the game is
 // typed: each is the card's own, read by its key, or a setting read by its name.
 import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
-import type { Barrier, BossFight, BossStage, Hazard, Vec } from '../../../../src/sim/contract/index';
+import { BARRIER_WHATS, addHazard } from '../../../../src/sim/contract/index';
+import type { Barrier, BarrierAsk, BossFight, BossStage, Ctx, Hazard, State, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { restSite, ruleCap, ruleInPlay, siteFree } from '../../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
@@ -57,6 +57,8 @@ interface Ride {
   /** R74's watch (tests/sim/integration/solid-to-be.ts): every fault of every tick. */
   faults: string[];
   facts: SolidFacts;
+  /** Each ask of a barrier the hand made of the field, as it was made. */
+  asks: BarrierAsk[];
 }
 
 /** A bed, the rider in the card's range ahead on x. */
@@ -74,12 +76,15 @@ function bedFor(heading: string): EliteBed {
  */
 function ride(bed: EliteBed, heading: string, o: { each?: (r: Ride) => void; until?: (r: Ride) => boolean; raise?: 'none'; from?: Vec } = {}): Ride {
   const n = num(heading);
-  const out: Ride = { seen: [], liveTicks: 0, crestTicks: 0, orphans: 0, crest: null, crestAt: -1, faults: [], facts: newSolidFacts() };
+  const out: Ride = { seen: [], liveTicks: 0, crestTicks: 0, orphans: 0, crest: null, crestAt: -1, faults: [], facts: newSolidFacts(), asks: [] };
   const watch = newSolidWatch();
   const field = bed.ctx.modules.field as Field;
   const was: Field = { raise: field.raise, lower: field.lower };
   if (o.raise === 'none') delete field.raise;
-  else field.raise = raiseBarrier;
+  else field.raise = (state: State, ctx: Ctx, ask: BarrierAsk): number => {
+    out.asks.push({ ...ask });
+    return raiseBarrier(state, ctx, ask);
+  };
   field.lower = (_s: unknown, _c: unknown, id: number): boolean => lowerBarrier(bed.state, id);
   const read = (): void => {
     barriersStep(bed.state, bed.ctx);
@@ -164,6 +169,11 @@ for (const heading of [LANCE, TOSS]) {
       expect(crest.until).toBe(mark.endAt);
       expect(crest.ownerId).toBe(bed.e.id);
       expect(crest.stopsShots).toBe(true);
+      // What it is, said by its maker in the ask (the contract's T49 word, types.ts BARRIER_WHATS: "'ridge' (the
+      // Sand Ridge: enemies/ridges.ts, elites/play.ts)"; modules.ts BarrierAsk.what, "the field copies it onto
+      // the barrier"): one ask, of a ridge.
+      expect(out.asks.map((a) => a.what)).toEqual(['ridge']);
+      expect((BARRIER_WHATS as readonly string[]).includes('ridge')).toBe(true);
       // One footprint: the mark's capsule and the crest's are the same ends and the same depth.
       if (mark.h.shape.kind !== 'capsule' || crest.shape.kind !== 'capsule') throw new Error('a ridge is a capsule');
       const ends = [{ x: crest.shape.x - crest.shape.hx, y: crest.shape.y - crest.shape.hy }, { x: crest.shape.x + crest.shape.hx, y: crest.shape.y + crest.shape.hy }];

@@ -21,6 +21,9 @@
 //      `stats.firstSteerTick` when NO_TICK, `shapes` when empty, and `field.barriers` when absent or empty
 //      are hashed as if they were not there. Each is hashed whole when it is anything else, so a run in
 //      which no owner has written one hashes as it did before contract 3.
+//  10. The last direction ridden (`rider.dir`, T50) is not hashed while it is the start's, right (1, 0): it
+//      is hashed as if it were not there, and whole when it is any other pair, so a run whose rider turns
+//      it nowhere hashes as it did before the word.
 // The hash is 16 hexadecimal digits. It is no secret hash: it tells two states apart, nothing more.
 import { mix32 } from '../../core/rng';
 import { NO_TICK, ZOOM_NONE } from './state';
@@ -98,7 +101,9 @@ function walk(h: Hasher, value: unknown, path: string): void {
 function viewHashed(view: State['view']): Record<string, unknown> {
   const base = view.base;
   // R82: a base that carries the HUD's parts over the field says something; the key is absent where there is none.
-  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0 && base.hudOver === undefined);
+  // R96: so does a base that carries the tray's foot.
+  // O592: and one that carries the row's foot (it stands only over a strip, so never beside a hudTop of 0).
+  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0 && base.hudOver === undefined && base.hudTray === undefined && base.hudRow === undefined);
   return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
 }
 
@@ -123,6 +128,20 @@ function fieldHashed(field: State['field']): Record<string, unknown> {
 }
 
 /**
+ * Rule 10 (T50, Rider.dir of types.ts): the last direction ridden is left out while it is the start's,
+ * right (1, 0) (rule 5 does the rest), and hashed as it stands once the rider's step has turned it.
+ * PICK (the lead's mail of Dec 5, 2026, 10:05 PM MT says "It moves every hash; the rides are recorded
+ * anew in T50 anyway", and game-plan/GAME-PLAN-systems.md l.92 says nothing of a hash): as rule 9, the
+ * word is made in makeState so that no reader meets an absent one, and hashed only once it says another
+ * way than the start's, so that the word alone moves no hash and the hashes move in the one rev that
+ * writes it, the rider's. Two states that differ in this pair alone still hash apart: a pair at (1, 0)
+ * is the one value left out. To undo: hash the rider as it stands.
+ */
+function dirAtStart(dir: State['rider']['dir'] | undefined): boolean {
+  return dir === undefined || (dir.x === 1 && dir.y === 0);
+}
+
+/**
  * Rule 9: the parts of the state that contract 3 widened, as they are hashed. A field at rest is left out
  * (rule 5 does the rest).
  * PICK (the lead's order of Dec 3, 2026, 2:08 AM MT, "src/data/MANIFEST.json moved in t21: a replay
@@ -134,7 +153,8 @@ const REST: { [K in keyof State]?: (part: State[K]) => unknown } = {
   view: viewHashed,
   field: fieldHashed,
   run: (run) => ({ ...run, extraTryUsed: run.extraTryUsed ? true : undefined }),
-  rider: (rider) => ({ ...rider, reviveSafetyUntil: rider.reviveSafetyUntil === 0 ? undefined : rider.reviveSafetyUntil }),
+  // Rule 10 beside rule 9: the last direction ridden is left out while it stands at the start's (1, 0).
+  rider: (rider) => ({ ...rider, reviveSafetyUntil: rider.reviveSafetyUntil === 0 ? undefined : rider.reviveSafetyUntil, dir: dirAtStart(rider.dir) ? undefined : rider.dir }),
   build: (build) => ({ ...build, own: nothingGiven(build.own) ? undefined : build.own }),
   stats: (stats) => ({ ...stats, rises: stats.rises === 0 ? undefined : stats.rises, firstSteerTick: stats.firstSteerTick === NO_TICK ? undefined : stats.firstSteerTick }),
 };

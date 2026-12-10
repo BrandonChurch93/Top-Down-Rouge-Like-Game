@@ -1,0 +1,589 @@
+{
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "built (vite build, target es2022, minified), served from out/work/marks/cost-t45/site",
+ "picturesTimedAWay": 120,
+ "turn": 10,
+ "line": "the game's own: the scene lists the second item, the view answers laidBox",
+ "marks": "live",
+ "pack": "free",
+ "windows": {
+  "wide": {
+   "width": 1920,
+   "height": 1080,
+   "cap": "cap_computer",
+   "lays": {
+    "dense": {
+     "bodies": 300,
+     "marks": 1,
+     "marksWithAMaker": 1,
+     "pxPerL": 80,
+     "drawsAPicture": {
+      "none": 3,
+      "line": 3,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 7176,
+      "line": 7518,
+      "more": 342
+     },
+     "proof": {
+      "noneSha256": "c9f9c2e1223e10a788e92a1e901a4afc6e18e78342d086897a77d0725529ccc2",
+      "lineSha256": "45a686a13652d29f710c216bb85e0e91fe4d0b06c199e852771de8c13a85f3dd",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 1
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.798,
+      "none": {
+       "pictures": 120,
+       "median": 255.555,
+       "ninetyFifth": 279.415,
+       "worst": 307.406,
+       "drawAloneMedian": 1.056
+      },
+      "line": {
+       "pictures": 120,
+       "median": 255.602,
+       "ninetyFifth": 290.325,
+       "worst": 357.042,
+       "drawAloneMedian": 1.069
+      },
+      "lineLessNone": {
+       "median": 0.047,
+       "ninetyFifth": 10.91,
+       "drawAloneMedian": 0.013
+      }
+     }
+    },
+    "every": {
+     "bodies": 300,
+     "marks": 300,
+     "marksWithAMaker": 300,
+     "pxPerL": 80,
+     "drawsAPicture": {
+      "none": 601,
+      "line": 601,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 260130,
+      "line": 353730,
+      "more": 93600
+     },
+     "proof": {
+      "noneSha256": "5d2fce6330a6cc359eadf6408494077bdc7a5908b96283616a648ba500362dcb",
+      "lineSha256": "cb956c0d3a1bb4f300506de1cf386ecac89c4825996f491048d969470c2dbe2a",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 300
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.793,
+      "none": {
+       "pictures": 120,
+       "median": 461.451,
+       "ninetyFifth": 493.345,
+       "worst": 517.333,
+       "drawAloneMedian": 3.193
+      },
+      "line": {
+       "pictures": 120,
+       "median": 490.867,
+       "ninetyFifth": 533.73,
+       "worst": 556.94,
+       "drawAloneMedian": 6.922
+      },
+      "lineLessNone": {
+       "median": 29.416,
+       "ninetyFifth": 40.385,
+       "drawAloneMedian": 3.729
+      }
+     }
+    },
+    "pair": {
+     "bodies": 24,
+     "marks": 2,
+     "marksWithAMaker": 0,
+     "pxPerL": 80,
+     "drawsAPicture": {
+      "none": 5,
+      "line": 5,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 5766,
+      "line": 7230,
+      "more": 1464
+     },
+     "proof": {
+      "noneSha256": "af95242ae7096aef30ca7c424539bd7c7613695ff2d09750828862c8d388927c",
+      "lineSha256": "2ba31f8c00b75277d95f8f2cf26049872a8eda805be29d7b60e95fafd9250e7b",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 2
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.938,
+      "none": {
+       "pictures": 120,
+       "median": 236.331,
+       "ninetyFifth": 268.716,
+       "worst": 300.048,
+       "drawAloneMedian": 0.471
+      },
+      "line": {
+       "pictures": 120,
+       "median": 235.045,
+       "ninetyFifth": 309.393,
+       "worst": 359.422,
+       "drawAloneMedian": 0.384
+      },
+      "lineLessNone": {
+       "median": -1.286,
+       "ninetyFifth": 40.677,
+       "drawAloneMedian": -0.087
+      }
+     }
+    }
+   },
+   "errors": [],
+   "outside": []
+  },
+  "ipad": {
+   "width": 2048,
+   "height": 1536,
+   "cap": "cap_ipad",
+   "lays": {
+    "dense": {
+     "bodies": 220,
+     "marks": 1,
+     "marksWithAMaker": 1,
+     "pxPerL": 98.534,
+     "drawsAPicture": {
+      "none": 3,
+      "line": 3,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 5694,
+      "line": 6036,
+      "more": 342
+     },
+     "proof": {
+      "noneSha256": "fbdf000f94dc0a9bfcb8110fba794a02e642a7a605b7852330a0e0e2d3477e67",
+      "lineSha256": "d35655d0cd6e587f168941bdd3e4b0cf6b00536114c59b7a2b8b8f5f57a4b9db",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 1
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.823,
+      "none": {
+       "pictures": 120,
+       "median": 376.67,
+       "ninetyFifth": 403.231,
+       "worst": 447.996,
+       "drawAloneMedian": 0.91
+      },
+      "line": {
+       "pictures": 120,
+       "median": 377.575,
+       "ninetyFifth": 409.619,
+       "worst": 452.857,
+       "drawAloneMedian": 1.084
+      },
+      "lineLessNone": {
+       "median": 0.905,
+       "ninetyFifth": 6.388,
+       "drawAloneMedian": 0.174
+      }
+     }
+    },
+    "every": {
+     "bodies": 220,
+     "marks": 220,
+     "marksWithAMaker": 220,
+     "pxPerL": 98.534,
+     "drawsAPicture": {
+      "none": 441,
+      "line": 441,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 190968,
+      "line": 259608,
+      "more": 68640
+     },
+     "proof": {
+      "noneSha256": "49a27a89957ef40e57a6b54aab7ee5abe28cb8f74ebc2d521c32a60ea3d56c30",
+      "lineSha256": "c335f91708e3e64da1b40d322f1a0a89d31b092c391ee250a298783d4cfdec06",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 220
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.758,
+      "none": {
+       "pictures": 120,
+       "median": 589.492,
+       "ninetyFifth": 640.601,
+       "worst": 703.948,
+       "drawAloneMedian": 2.671
+      },
+      "line": {
+       "pictures": 120,
+       "median": 617.785,
+       "ninetyFifth": 673.872,
+       "worst": 726.616,
+       "drawAloneMedian": 5.48
+      },
+      "lineLessNone": {
+       "median": 28.293,
+       "ninetyFifth": 33.271,
+       "drawAloneMedian": 2.809
+      }
+     }
+    },
+    "pair": {
+     "bodies": 24,
+     "marks": 2,
+     "marksWithAMaker": 0,
+     "pxPerL": 98.534,
+     "drawsAPicture": {
+      "none": 5,
+      "line": 5,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 5724,
+      "line": 7188,
+      "more": 1464
+     },
+     "proof": {
+      "noneSha256": "daab58ee81f8980bd55618ea6152ead2f9057bf4e8d6998c99953efc10548515",
+      "lineSha256": "6899c3428fe240e7926b7965be7c6183ac2fa6d7b8b8e27adbedfa42cb4d3bb1",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 2
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.931,
+      "none": {
+       "pictures": 120,
+       "median": 371.078,
+       "ninetyFifth": 409.033,
+       "worst": 434.468,
+       "drawAloneMedian": 0.364
+      },
+      "line": {
+       "pictures": 120,
+       "median": 368.46,
+       "ninetyFifth": 412.071,
+       "worst": 450.511,
+       "drawAloneMedian": 0.447
+      },
+      "lineLessNone": {
+       "median": -2.618,
+       "ninetyFifth": 3.038,
+       "drawAloneMedian": 0.083
+      }
+     }
+    }
+   },
+   "errors": [],
+   "outside": []
+  },
+  "phoneUpright": {
+   "width": 1179,
+   "height": 2556,
+   "cap": "cap_phone",
+   "lays": {
+    "dense": {
+     "bodies": 150,
+     "marks": 1,
+     "marksWithAMaker": 1,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 3,
+      "line": 3,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 4434,
+      "line": 4776,
+      "more": 342
+     },
+     "proof": {
+      "noneSha256": "aa517db628bdc3cb9923301ac7b141757a19a9b5c4ff6cb6d5d1f984bb3a4d14",
+      "lineSha256": "8235e2c0d2b2a0f2f34ebc0fd0475f2e272e533c64746d3b43ff673ef0d1eed0",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 1
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.951,
+      "none": {
+       "pictures": 120,
+       "median": 357.188,
+       "ninetyFifth": 386.351,
+       "worst": 458.659,
+       "drawAloneMedian": 0.711
+      },
+      "line": {
+       "pictures": 120,
+       "median": 352.286,
+       "ninetyFifth": 386.12,
+       "worst": 434.449,
+       "drawAloneMedian": 0.936
+      },
+      "lineLessNone": {
+       "median": -4.902,
+       "ninetyFifth": -0.231,
+       "drawAloneMedian": 0.225
+      }
+     }
+    },
+    "every": {
+     "bodies": 150,
+     "marks": 150,
+     "marksWithAMaker": 150,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 301,
+      "line": 301,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 130488,
+      "line": 177288,
+      "more": 46800
+     },
+     "proof": {
+      "noneSha256": "53dd1028d6e7498b064b1b28b8246517e249fd48f2cb237aa58bc399bf2a9d77",
+      "lineSha256": "e6e435e87e373bdaec6ccf1af3988eb6efffd89dbfc4d3db29804e073f084a57",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 150
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.76,
+      "none": {
+       "pictures": 120,
+       "median": 492.67,
+       "ninetyFifth": 539.42,
+       "worst": 592.445,
+       "drawAloneMedian": 1.899
+      },
+      "line": {
+       "pictures": 120,
+       "median": 507.362,
+       "ninetyFifth": 551.275,
+       "worst": 592.182,
+       "drawAloneMedian": 3.723
+      },
+      "lineLessNone": {
+       "median": 14.692,
+       "ninetyFifth": 11.855,
+       "drawAloneMedian": 1.824
+      }
+     }
+    },
+    "pair": {
+     "bodies": 24,
+     "marks": 2,
+     "marksWithAMaker": 0,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 5,
+      "line": 5,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 5724,
+      "line": 7188,
+      "more": 1464
+     },
+     "proof": {
+      "noneSha256": "39231a89e33326d7ea4967620fd7a42053b194074438950f9f0753a34995bd66",
+      "lineSha256": "6c31a57ad393b9018c3be69dfd0dc3f5a52d3fede120dc3afa1c5770e22b02cc",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 2
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.868,
+      "none": {
+       "pictures": 120,
+       "median": 343.523,
+       "ninetyFifth": 380.272,
+       "worst": 421.799,
+       "drawAloneMedian": 0.28
+      },
+      "line": {
+       "pictures": 120,
+       "median": 344.448,
+       "ninetyFifth": 371.508,
+       "worst": 412.368,
+       "drawAloneMedian": 0.28
+      },
+      "lineLessNone": {
+       "median": 0.925,
+       "ninetyFifth": -8.764,
+       "drawAloneMedian": 0
+      }
+     }
+    }
+   },
+   "errors": [],
+   "outside": []
+  },
+  "phoneSideways": {
+   "width": 2556,
+   "height": 1179,
+   "cap": "cap_phone",
+   "lays": {
+    "dense": {
+     "bodies": 150,
+     "marks": 1,
+     "marksWithAMaker": 1,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 3,
+      "line": 3,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 4476,
+      "line": 4818,
+      "more": 342
+     },
+     "proof": {
+      "noneSha256": "c0f782a1a46b590b02768bfff7cf4272d333affbae098b8db45c0a5020407a1d",
+      "lineSha256": "54cf66aa5d3a9f91f24d0e9fe363d1a699f9ad847b161d204c9e1574f2be6efd",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 1
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.892,
+      "none": {
+       "pictures": 120,
+       "median": 340.144,
+       "ninetyFifth": 370.281,
+       "worst": 403.499,
+       "drawAloneMedian": 0.797
+      },
+      "line": {
+       "pictures": 120,
+       "median": 342.573,
+       "ninetyFifth": 381.596,
+       "worst": 420.377,
+       "drawAloneMedian": 0.925
+      },
+      "lineLessNone": {
+       "median": 2.429,
+       "ninetyFifth": 11.315,
+       "drawAloneMedian": 0.128
+      }
+     }
+    },
+    "every": {
+     "bodies": 150,
+     "marks": 150,
+     "marksWithAMaker": 150,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 301,
+      "line": 301,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 130530,
+      "line": 177330,
+      "more": 46800
+     },
+     "proof": {
+      "noneSha256": "7fb8f8127a138e1568fa0e532a907a5e1e76b296529b09554927002ee5a2f4f5",
+      "lineSha256": "81e09a466a30c23a63cd660eb83df2b5a074e5c824a7ccceff1728b7c05ff87b",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 150
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.717,
+      "none": {
+       "pictures": 120,
+       "median": 477.926,
+       "ninetyFifth": 514.495,
+       "worst": 529.123,
+       "drawAloneMedian": 1.955
+      },
+      "line": {
+       "pictures": 120,
+       "median": 496.122,
+       "ninetyFifth": 530.704,
+       "worst": 542.145,
+       "drawAloneMedian": 3.593
+      },
+      "lineLessNone": {
+       "median": 18.196,
+       "ninetyFifth": 16.209,
+       "drawAloneMedian": 1.638
+      }
+     }
+    },
+    "pair": {
+     "bodies": 24,
+     "marks": 2,
+     "marksWithAMaker": 0,
+     "pxPerL": 96.442,
+     "drawsAPicture": {
+      "none": 5,
+      "line": 5,
+      "more": 0
+     },
+     "indicesAPicture": {
+      "none": 5766,
+      "line": 7230,
+      "more": 1464
+     },
+     "proof": {
+      "noneSha256": "20d21da82af1f936db61cdcf787cbf230964ca09d0df574a677e691475e164a1",
+      "lineSha256": "b4dade33c9440bb8bed50423ec6564c82811f8833974dc521476a31e217155c0",
+      "differ": true,
+      "rimsLaidAPictureByTheStandIn": 0,
+      "secondItemsSeenAPictureWithNoLine": 2
+     },
+     "timeMs": {
+      "aCallIntoThePage": 0.87,
+      "none": {
+       "pictures": 120,
+       "median": 334.853,
+       "ninetyFifth": 363.156,
+       "worst": 411.022,
+       "drawAloneMedian": 0.231
+      },
+      "line": {
+       "pictures": 120,
+       "median": 335.296,
+       "ninetyFifth": 363.487,
+       "worst": 412.378,
+       "drawAloneMedian": 0.239
+      },
+      "lineLessNone": {
+       "median": 0.443,
+       "ninetyFifth": 0.331,
+       "drawAloneMedian": 0.008
+      }
+     }
+    }
+   },
+   "errors": [],
+   "outside": []
+  }
+ },
+ "failed": false
+}

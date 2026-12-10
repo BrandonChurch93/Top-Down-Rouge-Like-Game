@@ -175,7 +175,8 @@ export function lordSuite(k: LordCase): void {
 
       const death = f.ctx.ticks(deathS!);
       ticks(f, death - 1);
-      expect(f.state.boss!.stage).toBe('fight');
+      // seam.ts, LORD_WRITES_BREAK_AND_DYING_STAGES (on since LORD 36): his death is its own stage to its last tick.
+      expect(f.state.boss!.stage).toBe('dying');
       tick(f);
       expect(f.state.boss!.stage).toBe('dead');
       expect(f.state.clock.held).toBe('cleared');

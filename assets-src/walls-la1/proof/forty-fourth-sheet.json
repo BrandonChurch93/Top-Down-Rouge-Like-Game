@@ -1,0 +1,547 @@
+{
+ "made": "python3 assets-src/walls-la1/proof44.py",
+ "tree": "7c031df60effe9b61d765bc7e000b70dd8336798",
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "mine": "933cd5e9404758184356b76675dcde7704af2a90",
+ "scene": "9a11eaa043413c7d50381f1fa7e5379c153f8b9d",
+ "windows": {
+  "ipad": {
+   "boss": {
+    "level": "LA1.3",
+    "the_fight": "Siege-Breaker Ogre fight",
+    "px_per_L": 90.774,
+    "stills": 23,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6
+    },
+    "the_fight_ended_at_tick": 14881,
+    "how_it_ended_by_the_rules_own_list": "killed",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 172950,
+     "px_per_L": 90.774,
+     "the_mean_of_the_px_greatest_difference_of_255": 63.5,
+     "from_the_rings_line_L": [
+      0.08,
+      1.27
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 171385,
+      "px_per_L": 90.774,
+      "the_mean_of_the_px_greatest_difference_of_255": 62.8,
+      "from_the_rings_line_L": [
+       0.04,
+       1.27
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 160548,
+      "px_per_L": 90.865,
+      "the_mean_of_the_px_greatest_difference_of_255": 57.5,
+      "from_the_rings_line_L": [
+       0.04,
+       1.28
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 136074,
+      "px_per_L": 91.123,
+      "the_mean_of_the_px_greatest_difference_of_255": 50.9,
+      "from_the_rings_line_L": [
+       0.02,
+       1.3
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 98205,
+      "px_per_L": 91.523,
+      "the_mean_of_the_px_greatest_difference_of_255": 42.3,
+      "from_the_rings_line_L": [
+       0.03,
+       1.04
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 98028,
+      "px_per_L": 92.045,
+      "the_mean_of_the_px_greatest_difference_of_255": 39.5,
+      "from_the_rings_line_L": [
+       0.03,
+       1.04
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 98460,
+      "px_per_L": 92.666,
+      "the_mean_of_the_px_greatest_difference_of_255": 30.6,
+      "from_the_rings_line_L": [
+       0.02,
+       1.04
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 98373,
+      "px_per_L": 93.362,
+      "the_mean_of_the_px_greatest_difference_of_255": 21.8,
+      "from_the_rings_line_L": [
+       0.02,
+       1.03
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 97943,
+      "px_per_L": 94.11,
+      "the_mean_of_the_px_greatest_difference_of_255": 11.4,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 94.883
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 95.013
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 98.127
+     }
+    },
+    "the_panels_place": {
+     "x": 0.3483415585890903,
+     "y": 5.9898796447474405,
+     "the_knight_from_the_rings_middle_L": 5.64
+    },
+    "the_tripled_panels_place": {
+     "x": -2.198995936546715,
+     "y": 5.58250990783277,
+     "along_the_rings_line_from_the_panels_place_L": 2.6
+    }
+   },
+   "runner": {
+    "level": "LA1.6",
+    "the_fight": "Fox Plunder-Rider fight",
+    "px_per_L": 78.828,
+    "stills": 24,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 9
+    },
+    "the_fight_ended_at_tick": 14858,
+    "how_it_ended_by_the_rules_own_list": "got away",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 122760,
+     "px_per_L": 78.828,
+     "the_mean_of_the_px_greatest_difference_of_255": 59.0,
+     "from_the_rings_line_L": [
+      0.08,
+      1.51
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 121779,
+      "px_per_L": 78.828,
+      "the_mean_of_the_px_greatest_difference_of_255": 61.7,
+      "from_the_rings_line_L": [
+       0.08,
+       1.61
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 114013,
+      "px_per_L": 79.029,
+      "the_mean_of_the_px_greatest_difference_of_255": 57.2,
+      "from_the_rings_line_L": [
+       0.02,
+       1.61
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 100976,
+      "px_per_L": 79.601,
+      "the_mean_of_the_px_greatest_difference_of_255": 51.2,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 82140,
+      "px_per_L": 80.502,
+      "the_mean_of_the_px_greatest_difference_of_255": 46.6,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 81295,
+      "px_per_L": 81.693,
+      "the_mean_of_the_px_greatest_difference_of_255": 44.3,
+      "from_the_rings_line_L": [
+       0.02,
+       1.61
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 82025,
+      "px_per_L": 83.138,
+      "the_mean_of_the_px_greatest_difference_of_255": 34.8,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 81967,
+      "px_per_L": 84.797,
+      "the_mean_of_the_px_greatest_difference_of_255": 24.4,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 82220,
+      "px_per_L": 86.625,
+      "the_mean_of_the_px_greatest_difference_of_255": 12.4,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 88.569
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 88.9
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 97.352
+     }
+    },
+    "one_tick_before_the_end": {
+     "px_that_differ_from_the_bare_still": 123238,
+     "px_per_L": 78.828,
+     "the_mean_of_the_px_greatest_difference_of_255": 62.2,
+     "from_the_rings_line_L": [
+      0.08,
+      1.62
+     ]
+    },
+    "the_panels_place": {
+     "x": -0.8046501482571793,
+     "y": 8.963957727416483,
+     "the_knight_from_the_rings_middle_L": 7.73
+    },
+    "the_tripled_panels_place": {
+     "x": -3.3250242713214377,
+     "y": 8.363265725488061,
+     "along_the_rings_line_from_the_panels_place_L": 2.6
+    }
+   }
+  },
+  "phoneSideways": {
+   "boss": {
+    "level": "LA1.3",
+    "the_fight": "Siege-Breaker Ogre fight",
+    "px_per_L": 77.153,
+    "stills": 23,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 6
+    },
+    "the_fight_ended_at_tick": 14730,
+    "how_it_ended_by_the_rules_own_list": "killed",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 98407,
+     "px_per_L": 77.153,
+     "the_mean_of_the_px_greatest_difference_of_255": 63.0,
+     "from_the_rings_line_L": [
+      0.08,
+      1.28
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 123580,
+      "px_per_L": 77.153,
+      "the_mean_of_the_px_greatest_difference_of_255": 62.8,
+      "from_the_rings_line_L": [
+       0.05,
+       1.28
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 115683,
+      "px_per_L": 77.35,
+      "the_mean_of_the_px_greatest_difference_of_255": 57.4,
+      "from_the_rings_line_L": [
+       0.03,
+       1.28
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 98295,
+      "px_per_L": 77.911,
+      "the_mean_of_the_px_greatest_difference_of_255": 51.2,
+      "from_the_rings_line_L": [
+       0.03,
+       1.29
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 72643,
+      "px_per_L": 78.792,
+      "the_mean_of_the_px_greatest_difference_of_255": 43.4,
+      "from_the_rings_line_L": [
+       0.03,
+       1.02
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 74159,
+      "px_per_L": 79.958,
+      "the_mean_of_the_px_greatest_difference_of_255": 40.6,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 75903,
+      "px_per_L": 81.373,
+      "the_mean_of_the_px_greatest_difference_of_255": 31.4,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 70636,
+      "px_per_L": 82.996,
+      "the_mean_of_the_px_greatest_difference_of_255": 22.5,
+      "from_the_rings_line_L": [
+       0.03,
+       1.04
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 64699,
+      "px_per_L": 84.785,
+      "the_mean_of_the_px_greatest_difference_of_255": 11.6,
+      "from_the_rings_line_L": [
+       0.03,
+       1.03
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 86.688
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 87.012
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 95.284
+     }
+    },
+    "the_panels_place": {
+     "x": -0.5633908047756102,
+     "y": 5.973490671382545,
+     "the_knight_from_the_rings_middle_L": 5.64
+    },
+    "the_tripled_panels_place": {
+     "x": -3.0195762075032233,
+     "y": 5.184800818457779,
+     "along_the_rings_line_from_the_panels_place_L": 2.6
+    }
+   },
+   "runner": {
+    "level": "LA1.6",
+    "the_fight": "Fox Plunder-Rider fight",
+    "px_per_L": 77.153,
+    "stills": 24,
+    "the_ring_as_the_rules_held_it": {
+     "x": 0,
+     "y": 0,
+     "r": 9
+    },
+    "the_fight_ended_at_tick": 14858,
+    "how_it_ended_by_the_rules_own_list": "got away",
+    "the_bands_fade_ticks": 48,
+    "the_wall_standing": {
+     "px_that_differ_from_the_bare_still": 108355,
+     "px_per_L": 77.153,
+     "the_mean_of_the_px_greatest_difference_of_255": 58.9,
+     "from_the_rings_line_L": [
+      0.09,
+      1.51
+     ]
+    },
+    "after_the_fights_end": {
+     "+0": {
+      "px_that_differ_from_the_bare_still": 102569,
+      "px_per_L": 77.153,
+      "the_mean_of_the_px_greatest_difference_of_255": 62.6,
+      "from_the_rings_line_L": [
+       0.09,
+       1.62
+      ]
+     },
+     "+6": {
+      "px_that_differ_from_the_bare_still": 96162,
+      "px_per_L": 77.35,
+      "the_mean_of_the_px_greatest_difference_of_255": 58.0,
+      "from_the_rings_line_L": [
+       0.03,
+       1.6
+      ]
+     },
+     "+12": {
+      "px_that_differ_from_the_bare_still": 84481,
+      "px_per_L": 77.911,
+      "the_mean_of_the_px_greatest_difference_of_255": 51.6,
+      "from_the_rings_line_L": [
+       0.02,
+       1.61
+      ]
+     },
+     "+18": {
+      "px_that_differ_from_the_bare_still": 69434,
+      "px_per_L": 78.792,
+      "the_mean_of_the_px_greatest_difference_of_255": 46.5,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+24": {
+      "px_that_differ_from_the_bare_still": 69340,
+      "px_per_L": 79.958,
+      "the_mean_of_the_px_greatest_difference_of_255": 43.9,
+      "from_the_rings_line_L": [
+       0.02,
+       1.61
+      ]
+     },
+     "+30": {
+      "px_that_differ_from_the_bare_still": 69829,
+      "px_per_L": 81.373,
+      "the_mean_of_the_px_greatest_difference_of_255": 34.6,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+36": {
+      "px_that_differ_from_the_bare_still": 71091,
+      "px_per_L": 82.996,
+      "the_mean_of_the_px_greatest_difference_of_255": 24.2,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+42": {
+      "px_that_differ_from_the_bare_still": 71487,
+      "px_per_L": 84.785,
+      "the_mean_of_the_px_greatest_difference_of_255": 12.2,
+      "from_the_rings_line_L": [
+       0.01,
+       1.61
+      ]
+     },
+     "+48": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 86.688
+     },
+     "+49": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 87.012
+     },
+     "+78": {
+      "px_that_differ_from_the_bare_still": 0,
+      "px_per_L": 95.284
+     }
+    },
+    "one_tick_before_the_end": {
+     "px_that_differ_from_the_bare_still": 103222,
+     "px_per_L": 77.153,
+     "the_mean_of_the_px_greatest_difference_of_255": 63.3,
+     "from_the_rings_line_L": [
+      0.08,
+      1.61
+     ]
+    },
+    "the_panels_place": {
+     "x": -0.8642277782292156,
+     "y": 8.95841003456177,
+     "the_knight_from_the_rings_middle_L": 7.83
+    },
+    "the_tripled_panels_place": {
+     "x": -3.3805525969755554,
+     "y": 8.34097501129705,
+     "along_the_rings_line_from_the_panels_place_L": 2.6
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end in the iPad and the sideways phone, laid by the game, main c2535c66 with the scene's T50 branch - forty-fourth sheet, page 1 of 4 - 3093x2882.jpg",
+   "bytes": 2541411,
+   "quality": 92,
+   "size": [
+    3093,
+    2882
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end in the iPad and the sideways phone, laid by the game, main c2535c66 with the scene's T50 branch - forty-fourth sheet, page 2 of 4 - 2768x2506.jpg",
+   "bytes": 1598023,
+   "quality": 92,
+   "size": [
+    2768,
+    2506
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end in the iPad and the sideways phone, laid by the game, main c2535c66 with the scene's T50 branch - forty-fourth sheet, page 3 of 4 - 2774x1873.jpg",
+   "bytes": 1354824,
+   "quality": 92,
+   "size": [
+    2774,
+    1873
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The ring's wall at a fight's end in the iPad and the sideways phone, laid by the game, main c2535c66 with the scene's T50 branch - forty-fourth sheet, page 4 of 4 - 2710x2467.jpg",
+   "bytes": 1582160,
+   "quality": 92,
+   "size": [
+    2710,
+    2467
+   ]
+  }
+ ],
+ "fault": "1 (does not match the approved picture): in both windows, as in the wide and the upright ones (the forty-third sheet), THE GATE'S TWO TOWERS THIN UPRIGHT while the stakes beside them lie broken (the Runner's pages, end+18 to end+42). 2 (visible seam or edge): THE BANNER COMES DOWN WITH A LEVEL CUT at its foot (end+6, end+12; the 300 percent panels), and the stakes break with no lean. Both stand on the Phase 3 look list by the lead's word of 7:19 PM, Dec 5; nothing is built on them here. 3 (one thing reads as another): from end+6 THE RED LANE OF THE GAME'S MARKS lies over the strip by the wall and tints what is left of it: the scene's row, named. 4 (parts pass through each other): at the boss's death THE KNIGHT'S HORSE IS DRAWN ACROSS THE OGRE'S BODY: the bodies', no line of mine. 5 (empty or unfinished area): NO GEM IS SEEN ON THE RING'S LINE AT THE BOSS'S DEATH in these stills (the forty-first sheet's fault 2, a Phase 3 look row); at the Runner's escape the gems lie on the line. 6 (flicker or pop): NOT LOOKED AT IN MOTION: the stills stand six ticks apart, and a pop between two of them would not be seen here. 7: THE STILLS ARE OF THE OLD MAIN c2535c66, not of the main bb9f84f1 that landed at 7:31 PM, Dec 5. ",
+ "seen": "SEEN ON THE STILLS AT THEIR FULL SIZE, the four pages: in the iPad and in the sideways phone the ring's wall does what it does in the wide and the upright windows (the forty-first and forty-third sheets). It stands whole at the end's tick (end+0); the stakes break from end+6 to end+18, the banners come down, and what is left thins to the bare floor: at end+48 the still is equal to the bare one px for px (MEASURED). The boss's page: the Ogre stands, falls and lies, a painted body. The Runner's page: the Runner is a stand-in one tick before the end and is gone at end+0; the gate stands open at the lower arc, its towers thin upright. No part of the wall is cut by the window's edge in a way the other windows do not show. NOT SEEN: the wall in motion. "
+}

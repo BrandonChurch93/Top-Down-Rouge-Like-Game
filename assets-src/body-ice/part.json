@@ -1,0 +1,77 @@
+{
+  "part": "body-ice",
+  "pack": "common",
+  "size": {
+    "px": 381,
+    "L": 2.7528,
+    "pick": "The pieces are laid by shares of a held body's own box (src/world/bodies/ice.ts, GLASS), so the size says the largest a piece is drawn: the tallest cluster's 381 px on the take stand for the cluster behind a Giant, the drawn length of game-plan/BALANCE-feel.md l.240 (Giant) times the ice's box over the body's (1 + 2 x ICE.pad) times the cluster's share of that box (ICE.shaft + ICE.point). Written by cut-pieces.py from the data and ice.ts by name; tests/world/bodies/glass.test.ts holds it to the same sum."
+  },
+  "alpha": "asis",
+  "from": "original/t2_ice.png",
+  "frames": [
+    {
+      "name": "cluster-1",
+      "file": "pieces/cluster-1.png",
+      "anchor": [
+        135.0,
+        381
+      ]
+    },
+    {
+      "name": "cluster-2",
+      "file": "pieces/cluster-2.png",
+      "anchor": [
+        117.5,
+        314
+      ]
+    },
+    {
+      "name": "cluster-3",
+      "file": "pieces/cluster-3.png",
+      "anchor": [
+        115.0,
+        211
+      ]
+    },
+    {
+      "name": "row",
+      "file": "pieces/row.png",
+      "anchor": [
+        113.5,
+        174
+      ]
+    },
+    {
+      "name": "pane-1",
+      "file": "pieces/pane-1.png",
+      "anchor": [
+        58.0,
+        293
+      ]
+    },
+    {
+      "name": "pane-2",
+      "file": "pieces/pane-2.png",
+      "anchor": [
+        45.5,
+        226
+      ]
+    },
+    {
+      "name": "heap",
+      "file": "pieces/heap.png",
+      "anchor": [
+        114.5,
+        101
+      ]
+    },
+    {
+      "name": "chunk",
+      "file": "pieces/chunk.png",
+      "anchor": [
+        64.5,
+        95
+      ]
+    }
+  ]
+}

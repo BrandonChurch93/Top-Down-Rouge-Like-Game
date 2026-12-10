@@ -1,0 +1,3446 @@
+{
+ "pack": "la7",
+ "packer": 1,
+ "format": "webp",
+ "pxPerL": 98.534446,
+ "sheets": [
+  {
+   "file": "la7-0.webp",
+   "width": 1264,
+   "height": 1224,
+   "bytes": 1158508,
+   "sha256": "cf1b34dc15e8932d9429542c242ebbb968716a055620c86885c250ab269eedf1",
+   "group": "body-la7-giant-blackthorn-knight"
+  },
+  {
+   "file": "la7-1.webp",
+   "width": 992,
+   "height": 1720,
+   "bytes": 1317192,
+   "sha256": "81c43a9b25aa44c7729e4536e9d21132ab37041ff8bb8da741502a1e8a143129",
+   "group": "body-la7-giant-gloam-hound"
+  },
+  {
+   "file": "la7-2.webp",
+   "width": 1532,
+   "height": 1240,
+   "bytes": 1494684,
+   "sha256": "49207cb9076327f1b0ff2b674b8e93bce68008a9ce0535070127b18c5518ff44",
+   "group": "body-la7-giant-redcap-cutthroat"
+  }
+ ],
+ "parts": {
+  "body-la7-giant-blackthorn-knight": {
+   "sizeL": 1.85,
+   "pxPerL": 98.534446
+  },
+  "body-la7-giant-gloam-hound": {
+   "sizeL": 1.85,
+   "pxPerL": 98.534446
+  },
+  "body-la7-giant-redcap-cutthroat": {
+   "sizeL": 1.85,
+   "pxPerL": 98.534446
+  }
+ },
+ "frames": {
+  "body-la7-giant-blackthorn-knight/death-1": {
+   "sheet": 0,
+   "x": 741,
+   "y": 928,
+   "w": 121,
+   "h": 165,
+   "wL": 1.228604,
+   "hL": 1.671242,
+   "ax": 0.498845,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/death-2": {
+   "sheet": 0,
+   "x": 1124,
+   "y": 1082,
+   "w": 121,
+   "h": 128,
+   "wL": 1.228604,
+   "hL": 1.296702,
+   "ax": 0.498845,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/death-3": {
+   "sheet": 0,
+   "x": 378,
+   "y": 582,
+   "w": 119,
+   "h": 110,
+   "wL": 1.203067,
+   "hL": 1.11227,
+   "ax": 0.556604,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-death-1": {
+   "sheet": 0,
+   "x": 914,
+   "y": 871,
+   "w": 123,
+   "h": 167,
+   "wL": 1.248466,
+   "hL": 1.691104,
+   "ax": 0.5,
+   "ay": 0.993289,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-death-2": {
+   "sheet": 0,
+   "x": 999,
+   "y": 1082,
+   "w": 123,
+   "h": 129,
+   "wL": 1.248466,
+   "hL": 1.313727,
+   "ax": 0.497727,
+   "ay": 0.993521,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-death-3": {
+   "sheet": 0,
+   "x": 256,
+   "y": 736,
+   "w": 120,
+   "h": 111,
+   "wL": 1.220092,
+   "hL": 1.129294,
+   "ax": 0.555814,
+   "ay": 0.992462,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-entry-1": {
+   "sheet": 0,
+   "x": 318,
+   "y": 1,
+   "w": 150,
+   "h": 180,
+   "wL": 1.520859,
+   "hL": 1.830138,
+   "ax": 0.369403,
+   "ay": 0.995349,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-entry-2": {
+   "sheet": 0,
+   "x": 378,
+   "y": 707,
+   "w": 144,
+   "h": 154,
+   "wL": 1.461273,
+   "hL": 1.560583,
+   "ax": 0.499029,
+   "ay": 0.994545,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-entry-3": {
+   "sheet": 0,
+   "x": 470,
+   "y": 1,
+   "w": 109,
+   "h": 218,
+   "wL": 1.109433,
+   "hL": 2.21319,
+   "ax": 0.501279,
+   "ay": 0.996154,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-flinch-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 549,
+   "w": 138,
+   "h": 164,
+   "wL": 1.396012,
+   "hL": 1.665567,
+   "ax": 0.654472,
+   "ay": 0.993186,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-flinch-2": {
+   "sheet": 0,
+   "x": 509,
+   "y": 558,
+   "w": 155,
+   "h": 147,
+   "wL": 1.569095,
+   "hL": 1.495322,
+   "ax": 0.585895,
+   "ay": 0.994307,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-flinch-3": {
+   "sheet": 0,
+   "x": 385,
+   "y": 399,
+   "w": 122,
+   "h": 181,
+   "wL": 1.234279,
+   "hL": 1.832975,
+   "ax": 0.567816,
+   "ay": 0.995356,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-move-1": {
+   "sheet": 0,
+   "x": 261,
+   "y": 365,
+   "w": 122,
+   "h": 183,
+   "wL": 1.239954,
+   "hL": 1.852837,
+   "ax": 0.503432,
+   "ay": 0.995406,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-move-2": {
+   "sheet": 0,
+   "x": 261,
+   "y": 550,
+   "w": 115,
+   "h": 184,
+   "wL": 1.169018,
+   "hL": 1.867025,
+   "ax": 0.504854,
+   "ay": 0.995441,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-move-3": {
+   "sheet": 0,
+   "x": 695,
+   "y": 373,
+   "w": 120,
+   "h": 185,
+   "wL": 1.217255,
+   "hL": 1.881212,
+   "ax": 0.589744,
+   "ay": 0.993967,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-open-1": {
+   "sheet": 0,
+   "x": 864,
+   "y": 1040,
+   "w": 133,
+   "h": 143,
+   "wL": 1.347776,
+   "hL": 1.447086,
+   "ax": 0.475789,
+   "ay": 0.994118,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-open-2": {
+   "sheet": 0,
+   "x": 451,
+   "y": 1042,
+   "w": 132,
+   "h": 126,
+   "wL": 1.336426,
+   "hL": 1.27684,
+   "ax": 0.430998,
+   "ay": 0.993333,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-rest-1": {
+   "sheet": 0,
+   "x": 247,
+   "y": 1021,
+   "w": 108,
+   "h": 177,
+   "wL": 1.098083,
+   "hL": 1.793252,
+   "ax": 0.609819,
+   "ay": 0.995253,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-rest-2": {
+   "sheet": 0,
+   "x": 645,
+   "y": 895,
+   "w": 94,
+   "h": 194,
+   "wL": 0.950537,
+   "hL": 1.969172,
+   "ax": 0.525373,
+   "ay": 0.994236,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-rest-3": {
+   "sheet": 0,
+   "x": 806,
+   "y": 741,
+   "w": 106,
+   "h": 185,
+   "wL": 1.072546,
+   "hL": 1.872699,
+   "ax": 0.611111,
+   "ay": 0.995455,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-recovery-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1,
+   "w": 157,
+   "h": 178,
+   "wL": 1.597469,
+   "hL": 1.804601,
+   "ax": 0.566607,
+   "ay": 0.995283,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-recovery-2": {
+   "sheet": 0,
+   "x": 425,
+   "y": 221,
+   "w": 132,
+   "h": 176,
+   "wL": 1.336426,
+   "hL": 1.781902,
+   "ax": 0.564756,
+   "ay": 0.995223,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-recovery-3": {
+   "sheet": 0,
+   "x": 998,
+   "y": 172,
+   "w": 134,
+   "h": 182,
+   "wL": 1.359126,
+   "hL": 1.85,
+   "ax": 0.638831,
+   "ay": 0.993865,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-strike-1": {
+   "sheet": 0,
+   "x": 160,
+   "y": 179,
+   "w": 129,
+   "h": 183,
+   "wL": 1.313727,
+   "hL": 1.855675,
+   "ax": 0.444924,
+   "ay": 0.995413,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-strike-2": {
+   "sheet": 0,
+   "x": 581,
+   "y": 1,
+   "w": 156,
+   "h": 171,
+   "wL": 1.580445,
+   "hL": 1.736503,
+   "ax": 0.456014,
+   "ay": 0.993464,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-strike-3": {
+   "sheet": 0,
+   "x": 1,
+   "y": 715,
+   "w": 138,
+   "h": 158,
+   "wL": 1.404525,
+   "hL": 1.603144,
+   "ax": 0.418182,
+   "ay": 0.99469,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-tell-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 181,
+   "w": 129,
+   "h": 183,
+   "wL": 1.308052,
+   "hL": 1.855675,
+   "ax": 0.694143,
+   "ay": 0.993884,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-tell-2": {
+   "sheet": 0,
+   "x": 1,
+   "y": 875,
+   "w": 119,
+   "h": 171,
+   "wL": 1.208742,
+   "hL": 1.73934,
+   "ax": 0.532864,
+   "ay": 0.993475,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-shove-tell-3": {
+   "sheet": 0,
+   "x": 1069,
+   "y": 724,
+   "w": 124,
+   "h": 171,
+   "wL": 1.259816,
+   "hL": 1.733666,
+   "ax": 0.5,
+   "ay": 0.993453,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-recovery-1": {
+   "sheet": 0,
+   "x": 1153,
+   "y": 574,
+   "w": 107,
+   "h": 138,
+   "wL": 1.083896,
+   "hL": 1.396012,
+   "ax": 0.534031,
+   "ay": 0.993902,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-recovery-2": {
+   "sheet": 0,
+   "x": 1153,
+   "y": 1,
+   "w": 108,
+   "h": 152,
+   "wL": 1.10092,
+   "hL": 1.543558,
+   "ax": 0.507732,
+   "ay": 0.992647,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-recovery-3": {
+   "sheet": 0,
+   "x": 559,
+   "y": 378,
+   "w": 126,
+   "h": 178,
+   "wL": 1.279678,
+   "hL": 1.801764,
+   "ax": 0.456763,
+   "ay": 0.993701,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-strike-1": {
+   "sheet": 0,
+   "x": 394,
+   "y": 863,
+   "w": 125,
+   "h": 166,
+   "wL": 1.271166,
+   "hL": 1.679755,
+   "ax": 0.5,
+   "ay": 0.994932,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-tell-1": {
+   "sheet": 0,
+   "x": 1134,
+   "y": 172,
+   "w": 124,
+   "h": 191,
+   "wL": 1.254141,
+   "hL": 1.93796,
+   "ax": 0.613122,
+   "ay": 0.994143,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-tell-2": {
+   "sheet": 0,
+   "x": 581,
+   "y": 174,
+   "w": 112,
+   "h": 202,
+   "wL": 1.137807,
+   "hL": 2.04862,
+   "ax": 0.608479,
+   "ay": 0.99446,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/edge-slam-tell-3": {
+   "sheet": 0,
+   "x": 930,
+   "y": 356,
+   "w": 99,
+   "h": 209,
+   "wL": 1.00161,
+   "hL": 2.119555,
+   "ax": 0.495751,
+   "ay": 0.995984,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/entry-1": {
+   "sheet": 0,
+   "x": 739,
+   "y": 1,
+   "w": 148,
+   "h": 179,
+   "wL": 1.500997,
+   "hL": 1.813113,
+   "ax": 0.36673,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/entry-2": {
+   "sheet": 0,
+   "x": 662,
+   "y": 741,
+   "w": 142,
+   "h": 152,
+   "wL": 1.444248,
+   "hL": 1.543558,
+   "ax": 0.499018,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/entry-3": {
+   "sheet": 0,
+   "x": 889,
+   "y": 1,
+   "w": 107,
+   "h": 216,
+   "wL": 1.089571,
+   "hL": 2.193328,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/flinch-1": {
+   "sheet": 0,
+   "x": 524,
+   "y": 707,
+   "w": 136,
+   "h": 162,
+   "wL": 1.378988,
+   "hL": 1.642868,
+   "ax": 0.656379,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/flinch-2": {
+   "sheet": 0,
+   "x": 914,
+   "y": 724,
+   "w": 153,
+   "h": 145,
+   "wL": 1.549233,
+   "hL": 1.47546,
+   "ax": 0.587912,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/flinch-3": {
+   "sheet": 0,
+   "x": 792,
+   "y": 560,
+   "w": 120,
+   "h": 179,
+   "wL": 1.217255,
+   "hL": 1.815951,
+   "ax": 0.568765,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/move-1": {
+   "sheet": 0,
+   "x": 1031,
+   "y": 541,
+   "w": 120,
+   "h": 181,
+   "wL": 1.220092,
+   "hL": 1.835813,
+   "ax": 0.502326,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/move-2": {
+   "sheet": 0,
+   "x": 141,
+   "y": 732,
+   "w": 113,
+   "h": 182,
+   "wL": 1.149156,
+   "hL": 1.85,
+   "ax": 0.503704,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/move-3": {
+   "sheet": 0,
+   "x": 141,
+   "y": 547,
+   "w": 118,
+   "h": 183,
+   "wL": 1.20023,
+   "hL": 1.858512,
+   "ax": 0.591017,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/open-1": {
+   "sheet": 0,
+   "x": 109,
+   "y": 1082,
+   "w": 131,
+   "h": 141,
+   "wL": 1.327914,
+   "hL": 1.427224,
+   "ax": 0.474359,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/open-2": {
+   "sheet": 0,
+   "x": 585,
+   "y": 1091,
+   "w": 130,
+   "h": 124,
+   "wL": 1.316564,
+   "hL": 1.256979,
+   "ax": 0.431034,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/rest-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 1048,
+   "w": 106,
+   "h": 175,
+   "wL": 1.078221,
+   "hL": 1.77339,
+   "ax": 0.613158,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/rest-2": {
+   "sheet": 0,
+   "x": 357,
+   "y": 1031,
+   "w": 92,
+   "h": 192,
+   "wL": 0.930675,
+   "hL": 1.94931,
+   "ax": 0.52439,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/rest-3": {
+   "sheet": 0,
+   "x": 1039,
+   "y": 897,
+   "w": 104,
+   "h": 183,
+   "wL": 1.052684,
+   "hL": 1.852837,
+   "ax": 0.614555,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-recovery-1": {
+   "sheet": 0,
+   "x": 160,
+   "y": 1,
+   "w": 156,
+   "h": 176,
+   "wL": 1.580445,
+   "hL": 1.787577,
+   "ax": 0.567325,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-recovery-2": {
+   "sheet": 0,
+   "x": 1031,
+   "y": 365,
+   "w": 130,
+   "h": 174,
+   "wL": 1.316564,
+   "hL": 1.76204,
+   "ax": 0.564655,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-recovery-3": {
+   "sheet": 0,
+   "x": 291,
+   "y": 183,
+   "w": 132,
+   "h": 180,
+   "wL": 1.336426,
+   "hL": 1.827301,
+   "ax": 0.641189,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-strike-1": {
+   "sheet": 0,
+   "x": 132,
+   "y": 364,
+   "w": 127,
+   "h": 181,
+   "wL": 1.293865,
+   "hL": 1.835813,
+   "ax": 0.445175,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-strike-2": {
+   "sheet": 0,
+   "x": 998,
+   "y": 1,
+   "w": 153,
+   "h": 169,
+   "wL": 1.557745,
+   "hL": 1.716641,
+   "ax": 0.455373,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-strike-3": {
+   "sheet": 0,
+   "x": 256,
+   "y": 863,
+   "w": 136,
+   "h": 156,
+   "wL": 1.381825,
+   "hL": 1.58612,
+   "ax": 0.416838,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-tell-1": {
+   "sheet": 0,
+   "x": 1,
+   "y": 366,
+   "w": 127,
+   "h": 181,
+   "wL": 1.285353,
+   "hL": 1.832975,
+   "ax": 0.697572,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-tell-2": {
+   "sheet": 0,
+   "x": 1145,
+   "y": 897,
+   "w": 117,
+   "h": 169,
+   "wL": 1.18888,
+   "hL": 1.716641,
+   "ax": 0.534606,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/shove-tell-3": {
+   "sheet": 0,
+   "x": 521,
+   "y": 871,
+   "w": 122,
+   "h": 169,
+   "wL": 1.239954,
+   "hL": 1.713804,
+   "ax": 0.498856,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-recovery-1": {
+   "sheet": 0,
+   "x": 817,
+   "y": 421,
+   "w": 105,
+   "h": 136,
+   "wL": 1.061196,
+   "hL": 1.378988,
+   "ax": 0.534759,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-recovery-2": {
+   "sheet": 0,
+   "x": 914,
+   "y": 567,
+   "w": 107,
+   "h": 150,
+   "wL": 1.083896,
+   "hL": 1.520859,
+   "ax": 0.507853,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-recovery-3": {
+   "sheet": 0,
+   "x": 666,
+   "y": 560,
+   "w": 124,
+   "h": 176,
+   "wL": 1.259816,
+   "hL": 1.781902,
+   "ax": 0.454955,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-strike-1": {
+   "sheet": 0,
+   "x": 122,
+   "y": 916,
+   "w": 123,
+   "h": 164,
+   "wL": 1.251304,
+   "hL": 1.659893,
+   "ax": 0.498866,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-tell-1": {
+   "sheet": 0,
+   "x": 695,
+   "y": 182,
+   "w": 121,
+   "h": 189,
+   "wL": 1.231442,
+   "hL": 1.918098,
+   "ax": 0.615207,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-tell-2": {
+   "sheet": 0,
+   "x": 818,
+   "y": 219,
+   "w": 110,
+   "h": 200,
+   "wL": 1.117945,
+   "hL": 2.028758,
+   "ax": 0.611675,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-blackthorn-knight/slam-tell-3": {
+   "sheet": 0,
+   "x": 1163,
+   "y": 365,
+   "w": 97,
+   "h": 207,
+   "wL": 0.984586,
+   "hL": 2.102531,
+   "ax": 0.495677,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-recovery-1": {
+   "sheet": 1,
+   "x": 362,
+   "y": 594,
+   "w": 156,
+   "h": 149,
+   "wL": 1.579852,
+   "hL": 1.51146,
+   "ax": 0.558442,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-recovery-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 387,
+   "w": 127,
+   "h": 189,
+   "wL": 1.292606,
+   "hL": 1.914972,
+   "ax": 0.507937,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-recovery-3": {
+   "sheet": 1,
+   "x": 330,
+   "y": 745,
+   "w": 163,
+   "h": 134,
+   "wL": 1.651664,
+   "hL": 1.357579,
+   "ax": 0.52381,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-strike-1": {
+   "sheet": 1,
+   "x": 482,
+   "y": 461,
+   "w": 180,
+   "h": 131,
+   "wL": 1.826063,
+   "hL": 1.326802,
+   "ax": 0.541199,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-strike-2": {
+   "sheet": 1,
+   "x": 130,
+   "y": 571,
+   "w": 230,
+   "h": 103,
+   "wL": 2.332163,
+   "hL": 1.042976,
+   "ax": 0.543988,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-strike-3": {
+   "sheet": 1,
+   "x": 145,
+   "y": 1355,
+   "w": 163,
+   "h": 105,
+   "wL": 1.655083,
+   "hL": 1.063494,
+   "ax": 0.491736,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-tell-1": {
+   "sheet": 1,
+   "x": 511,
+   "y": 1023,
+   "w": 194,
+   "h": 103,
+   "wL": 1.973105,
+   "hL": 1.049815,
+   "ax": 0.440208,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-tell-2": {
+   "sheet": 1,
+   "x": 793,
+   "y": 1255,
+   "w": 158,
+   "h": 116,
+   "wL": 1.607209,
+   "hL": 1.17634,
+   "ax": 0.455319,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/cutin-tell-3": {
+   "sheet": 1,
+   "x": 310,
+   "y": 1456,
+   "w": 174,
+   "h": 96,
+   "wL": 1.76793,
+   "hL": 0.971165,
+   "ax": 0.471954,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/death-1": {
+   "sheet": 1,
+   "x": 313,
+   "y": 427,
+   "w": 167,
+   "h": 142,
+   "wL": 1.692699,
+   "hL": 1.436229,
+   "ax": 0.507071,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/death-2": {
+   "sheet": 1,
+   "x": 157,
+   "y": 1462,
+   "w": 151,
+   "h": 107,
+   "wL": 1.528558,
+   "hL": 1.084011,
+   "ax": 0.467562,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/death-3": {
+   "sheet": 1,
+   "x": 423,
+   "y": 1667,
+   "w": 194,
+   "h": 50,
+   "wL": 1.973105,
+   "hL": 0.509519,
+   "ax": 0.488735,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-recovery-1": {
+   "sheet": 1,
+   "x": 832,
+   "y": 472,
+   "w": 157,
+   "h": 150,
+   "wL": 1.59695,
+   "hL": 1.525139,
+   "ax": 0.558887,
+   "ay": 0.995516,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-recovery-2": {
+   "sheet": 1,
+   "x": 579,
+   "y": 269,
+   "w": 129,
+   "h": 190,
+   "wL": 1.309704,
+   "hL": 1.928651,
+   "ax": 0.509138,
+   "ay": 0.996454,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-recovery-3": {
+   "sheet": 1,
+   "x": 1,
+   "y": 676,
+   "w": 164,
+   "h": 135,
+   "wL": 1.665342,
+   "hL": 1.371257,
+   "ax": 0.523614,
+   "ay": 0.995012,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-strike-1": {
+   "sheet": 1,
+   "x": 130,
+   "y": 426,
+   "w": 181,
+   "h": 132,
+   "wL": 1.839741,
+   "hL": 1.3439,
+   "ax": 0.540892,
+   "ay": 0.994911,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-strike-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 281,
+   "w": 231,
+   "h": 104,
+   "wL": 2.342421,
+   "hL": 1.056654,
+   "ax": 0.543066,
+   "ay": 0.993528,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-strike-3": {
+   "sheet": 1,
+   "x": 530,
+   "y": 1265,
+   "w": 164,
+   "h": 106,
+   "wL": 1.665342,
+   "hL": 1.077172,
+   "ax": 0.49076,
+   "ay": 0.993651,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-tell-1": {
+   "sheet": 1,
+   "x": 313,
+   "y": 1017,
+   "w": 196,
+   "h": 104,
+   "wL": 1.990203,
+   "hL": 1.060074,
+   "ax": 0.439863,
+   "ay": 0.993548,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-tell-2": {
+   "sheet": 1,
+   "x": 793,
+   "y": 1136,
+   "w": 160,
+   "h": 117,
+   "wL": 1.620887,
+   "hL": 1.190018,
+   "ax": 0.455696,
+   "ay": 0.994253,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-cutin-tell-3": {
+   "sheet": 1,
+   "x": 310,
+   "y": 1357,
+   "w": 176,
+   "h": 97,
+   "wL": 1.785028,
+   "hL": 0.984843,
+   "ax": 0.471264,
+   "ay": 0.993056,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-death-1": {
+   "sheet": 1,
+   "x": 234,
+   "y": 281,
+   "w": 168,
+   "h": 143,
+   "wL": 1.706377,
+   "hL": 1.449908,
+   "ax": 0.507014,
+   "ay": 0.995283,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-death-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 955,
+   "w": 152,
+   "h": 108,
+   "wL": 1.542237,
+   "hL": 1.097689,
+   "ax": 0.467849,
+   "ay": 0.993769,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-death-3": {
+   "sheet": 1,
+   "x": 793,
+   "y": 1665,
+   "w": 196,
+   "h": 52,
+   "wL": 1.990203,
+   "hL": 0.523198,
+   "ax": 0.487973,
+   "ay": 0.986928,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-entry-1": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1,
+   "w": 231,
+   "h": 129,
+   "wL": 2.345841,
+   "hL": 1.309704,
+   "ax": 0.534985,
+   "ay": 0.994778,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-entry-2": {
+   "sheet": 1,
+   "x": 707,
+   "y": 1023,
+   "w": 180,
+   "h": 111,
+   "wL": 1.829482,
+   "hL": 1.128466,
+   "ax": 0.491589,
+   "ay": 0.990909,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-entry-3": {
+   "sheet": 1,
+   "x": 870,
+   "y": 269,
+   "w": 121,
+   "h": 201,
+   "wL": 1.231054,
+   "hL": 2.044917,
+   "ax": 0.547222,
+   "ay": 0.996656,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-flinch-1": {
+   "sheet": 1,
+   "x": 336,
+   "y": 1123,
+   "w": 151,
+   "h": 128,
+   "wL": 1.535397,
+   "hL": 1.299445,
+   "ax": 0.443207,
+   "ay": 0.994737,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-flinch-2": {
+   "sheet": 1,
+   "x": 685,
+   "y": 627,
+   "w": 144,
+   "h": 122,
+   "wL": 1.456747,
+   "hL": 1.241312,
+   "ax": 0.495305,
+   "ay": 0.991736,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-flinch-3": {
+   "sheet": 1,
+   "x": 156,
+   "y": 815,
+   "w": 172,
+   "h": 124,
+   "wL": 1.743993,
+   "hL": 1.25841,
+   "ax": 0.539216,
+   "ay": 0.994565,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-move-1": {
+   "sheet": 1,
+   "x": 805,
+   "y": 1373,
+   "w": 157,
+   "h": 107,
+   "wL": 1.590111,
+   "hL": 1.09085,
+   "ax": 0.47957,
+   "ay": 0.99373,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-move-2": {
+   "sheet": 1,
+   "x": 650,
+   "y": 151,
+   "w": 229,
+   "h": 116,
+   "wL": 2.321904,
+   "hL": 1.172921,
+   "ax": 0.547865,
+   "ay": 0.994169,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-move-3": {
+   "sheet": 1,
+   "x": 182,
+   "y": 1123,
+   "w": 152,
+   "h": 129,
+   "wL": 1.542237,
+   "hL": 1.306285,
+   "ax": 0.501109,
+   "ay": 0.994764,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-open-1": {
+   "sheet": 1,
+   "x": 156,
+   "y": 1254,
+   "w": 186,
+   "h": 99,
+   "wL": 1.887616,
+   "hL": 1.00878,
+   "ax": 0.541667,
+   "ay": 0.99322,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-open-2": {
+   "sheet": 1,
+   "x": 462,
+   "y": 1591,
+   "w": 173,
+   "h": 74,
+   "wL": 1.757671,
+   "hL": 0.748891,
+   "ax": 0.501946,
+   "ay": 0.990868,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pace-1": {
+   "sheet": 1,
+   "x": 465,
+   "y": 1,
+   "w": 183,
+   "h": 150,
+   "wL": 1.860259,
+   "hL": 1.518299,
+   "ax": 0.542279,
+   "ay": 0.995495,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pace-2": {
+   "sheet": 1,
+   "x": 520,
+   "y": 594,
+   "w": 163,
+   "h": 138,
+   "wL": 1.651664,
+   "hL": 1.402033,
+   "ax": 0.490683,
+   "ay": 0.995122,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pace-3": {
+   "sheet": 1,
+   "x": 650,
+   "y": 1,
+   "w": 183,
+   "h": 148,
+   "wL": 1.860259,
+   "hL": 1.501201,
+   "ax": 0.53125,
+   "ay": 0.995444,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-recovery-1": {
+   "sheet": 1,
+   "x": 793,
+   "y": 1590,
+   "w": 190,
+   "h": 73,
+   "wL": 1.93207,
+   "hL": 0.745471,
+   "ax": 0.483186,
+   "ay": 0.990826,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-recovery-2": {
+   "sheet": 1,
+   "x": 835,
+   "y": 1,
+   "w": 153,
+   "h": 148,
+   "wL": 1.555915,
+   "hL": 1.504621,
+   "ax": 0.525275,
+   "ay": 0.993182,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-recovery-3": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1188,
+   "w": 153,
+   "h": 122,
+   "wL": 1.549076,
+   "hL": 1.241312,
+   "ax": 0.503311,
+   "ay": 0.99449,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-tell-1": {
+   "sheet": 1,
+   "x": 676,
+   "y": 773,
+   "w": 173,
+   "h": 124,
+   "wL": 1.754251,
+   "hL": 1.25841,
+   "ax": 0.512671,
+   "ay": 0.994565,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-tell-2": {
+   "sheet": 1,
+   "x": 520,
+   "y": 734,
+   "w": 154,
+   "h": 142,
+   "wL": 1.566174,
+   "hL": 1.436229,
+   "ax": 0.491266,
+   "ay": 0.992857,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-pounce-tell-3": {
+   "sheet": 1,
+   "x": 330,
+   "y": 881,
+   "w": 156,
+   "h": 134,
+   "wL": 1.586691,
+   "hL": 1.364418,
+   "ax": 0.489224,
+   "ay": 0.992481,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-rest-1": {
+   "sheet": 1,
+   "x": 488,
+   "y": 1373,
+   "w": 157,
+   "h": 108,
+   "wL": 1.59353,
+   "hL": 1.097689,
+   "ax": 0.493562,
+   "ay": 0.993769,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-rest-2": {
+   "sheet": 1,
+   "x": 647,
+   "y": 1373,
+   "w": 156,
+   "h": 108,
+   "wL": 1.579852,
+   "hL": 1.101109,
+   "ax": 0.497835,
+   "ay": 0.993789,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-rest-3": {
+   "sheet": 1,
+   "x": 643,
+   "y": 1483,
+   "w": 149,
+   "h": 103,
+   "wL": 1.51146,
+   "hL": 1.046396,
+   "ax": 0.497738,
+   "ay": 0.996732,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-step-1": {
+   "sheet": 1,
+   "x": 1,
+   "y": 578,
+   "w": 120,
+   "h": 92,
+   "wL": 1.217375,
+   "hL": 0.936969,
+   "ax": 0.474719,
+   "ay": 0.989051,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-step-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1571,
+   "w": 229,
+   "h": 70,
+   "wL": 2.325323,
+   "hL": 0.714695,
+   "ax": 0.538235,
+   "ay": 0.990431,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/edge-step-3": {
+   "sheet": 1,
+   "x": 418,
+   "y": 269,
+   "w": 159,
+   "h": 156,
+   "wL": 1.617468,
+   "hL": 1.583272,
+   "ax": 0.513742,
+   "ay": 0.99568,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/entry-1": {
+   "sheet": 1,
+   "x": 234,
+   "y": 1,
+   "w": 229,
+   "h": 128,
+   "wL": 2.328743,
+   "hL": 1.296026,
+   "ax": 0.535977,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/entry-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1076,
+   "w": 179,
+   "h": 110,
+   "wL": 1.815804,
+   "hL": 1.111368,
+   "ax": 0.491525,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/entry-3": {
+   "sheet": 1,
+   "x": 710,
+   "y": 425,
+   "w": 120,
+   "h": 200,
+   "wL": 1.217375,
+   "hL": 2.031238,
+   "ax": 0.547753,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/flinch-1": {
+   "sheet": 1,
+   "x": 489,
+   "y": 1128,
+   "w": 150,
+   "h": 127,
+   "wL": 1.518299,
+   "hL": 1.285767,
+   "ax": 0.443694,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/flinch-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1312,
+   "w": 142,
+   "h": 121,
+   "wL": 1.439649,
+   "hL": 1.224214,
+   "ax": 0.496437,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/flinch-3": {
+   "sheet": 1,
+   "x": 495,
+   "y": 878,
+   "w": 170,
+   "h": 123,
+   "wL": 1.730314,
+   "hL": 1.244732,
+   "ax": 0.541502,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/move-1": {
+   "sheet": 1,
+   "x": 805,
+   "y": 1482,
+   "w": 155,
+   "h": 106,
+   "wL": 1.573013,
+   "hL": 1.077172,
+   "ax": 0.478261,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/move-2": {
+   "sheet": 1,
+   "x": 418,
+   "y": 153,
+   "w": 228,
+   "h": 114,
+   "wL": 2.311645,
+   "hL": 1.159242,
+   "ax": 0.548817,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/move-3": {
+   "sheet": 1,
+   "x": 641,
+   "y": 1136,
+   "w": 150,
+   "h": 127,
+   "wL": 1.525139,
+   "hL": 1.292606,
+   "ax": 0.502242,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/open-1": {
+   "sheet": 1,
+   "x": 344,
+   "y": 1257,
+   "w": 184,
+   "h": 98,
+   "wL": 1.870518,
+   "hL": 0.995102,
+   "ax": 0.542962,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/open-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1643,
+   "w": 172,
+   "h": 72,
+   "wL": 1.740573,
+   "hL": 0.731793,
+   "ax": 0.502947,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pace-1": {
+   "sheet": 1,
+   "x": 234,
+   "y": 131,
+   "w": 182,
+   "h": 148,
+   "wL": 1.84658,
+   "hL": 1.504621,
+   "ax": 0.542593,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pace-2": {
+   "sheet": 1,
+   "x": 167,
+   "y": 676,
+   "w": 161,
+   "h": 137,
+   "wL": 1.634566,
+   "hL": 1.388355,
+   "ax": 0.491632,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pace-3": {
+   "sheet": 1,
+   "x": 1,
+   "y": 132,
+   "w": 181,
+   "h": 147,
+   "wL": 1.839741,
+   "hL": 1.487523,
+   "ax": 0.531599,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-recovery-1": {
+   "sheet": 1,
+   "x": 232,
+   "y": 1642,
+   "w": 189,
+   "h": 72,
+   "wL": 1.914972,
+   "hL": 0.731793,
+   "ax": 0.482143,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-recovery-2": {
+   "sheet": 1,
+   "x": 832,
+   "y": 624,
+   "w": 152,
+   "h": 147,
+   "wL": 1.538817,
+   "hL": 1.487523,
+   "ax": 0.526667,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-recovery-3": {
+   "sheet": 1,
+   "x": 840,
+   "y": 899,
+   "w": 151,
+   "h": 121,
+   "wL": 1.535397,
+   "hL": 1.227634,
+   "ax": 0.503341,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-tell-1": {
+   "sheet": 1,
+   "x": 667,
+   "y": 899,
+   "w": 171,
+   "h": 122,
+   "wL": 1.737153,
+   "hL": 1.241312,
+   "ax": 0.51378,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-tell-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 813,
+   "w": 153,
+   "h": 140,
+   "wL": 1.549076,
+   "hL": 1.419131,
+   "ax": 0.492274,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/pounce-tell-3": {
+   "sheet": 1,
+   "x": 156,
+   "y": 941,
+   "w": 155,
+   "h": 133,
+   "wL": 1.573013,
+   "hL": 1.34732,
+   "ax": 0.48913,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/rest-1": {
+   "sheet": 1,
+   "x": 486,
+   "y": 1483,
+   "w": 155,
+   "h": 106,
+   "wL": 1.576433,
+   "hL": 1.080591,
+   "ax": 0.492408,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/rest-2": {
+   "sheet": 1,
+   "x": 1,
+   "y": 1462,
+   "w": 154,
+   "h": 107,
+   "wL": 1.562754,
+   "hL": 1.087431,
+   "ax": 0.496718,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/rest-3": {
+   "sheet": 1,
+   "x": 643,
+   "y": 1588,
+   "w": 148,
+   "h": 102,
+   "wL": 1.497782,
+   "hL": 1.032717,
+   "ax": 0.497717,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/step-1": {
+   "sheet": 1,
+   "x": 851,
+   "y": 773,
+   "w": 119,
+   "h": 91,
+   "wL": 1.203697,
+   "hL": 0.919871,
+   "ax": 0.474432,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/step-2": {
+   "sheet": 1,
+   "x": 232,
+   "y": 1571,
+   "w": 228,
+   "h": 69,
+   "wL": 2.315065,
+   "hL": 0.697597,
+   "ax": 0.539143,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-gloam-hound/step-3": {
+   "sheet": 1,
+   "x": 710,
+   "y": 269,
+   "w": 158,
+   "h": 154,
+   "wL": 1.60037,
+   "hL": 1.566174,
+   "ax": 0.514957,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-gloam-hound/original/t1_step.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-recovery-1": {
+   "sheet": 2,
+   "x": 450,
+   "y": 1,
+   "w": 135,
+   "h": 198,
+   "wL": 1.365314,
+   "hL": 2.010424,
+   "ax": 0.2175,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-recovery-2": {
+   "sheet": 2,
+   "x": 1216,
+   "y": 1,
+   "w": 137,
+   "h": 189,
+   "wL": 1.385793,
+   "hL": 1.921679,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-recovery-3": {
+   "sheet": 2,
+   "x": 1200,
+   "y": 746,
+   "w": 155,
+   "h": 175,
+   "wL": 1.573524,
+   "hL": 1.771494,
+   "ax": 0.420824,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-strike-1": {
+   "sheet": 2,
+   "x": 157,
+   "y": 1,
+   "w": 153,
+   "h": 207,
+   "wL": 1.549631,
+   "hL": 2.102583,
+   "ax": 0.488987,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crystrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-tell-1": {
+   "sheet": 2,
+   "x": 729,
+   "y": 1,
+   "w": 138,
+   "h": 196,
+   "wL": 1.396033,
+   "hL": 1.986531,
+   "ax": 0.498778,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-tell-2": {
+   "sheet": 2,
+   "x": 1357,
+   "y": 747,
+   "w": 145,
+   "h": 172,
+   "wL": 1.474539,
+   "hL": 1.744188,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/cry-tell-3": {
+   "sheet": 2,
+   "x": 1009,
+   "y": 192,
+   "w": 204,
+   "h": 187,
+   "wL": 2.071863,
+   "hL": 1.901199,
+   "ax": 0.630972,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/death-1": {
+   "sheet": 2,
+   "x": 772,
+   "y": 567,
+   "w": 143,
+   "h": 178,
+   "wL": 1.447232,
+   "hL": 1.805627,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/death-2": {
+   "sheet": 2,
+   "x": 1300,
+   "y": 1082,
+   "w": 149,
+   "h": 140,
+   "wL": 1.512085,
+   "hL": 1.419926,
+   "ax": 0.437923,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/death-3": {
+   "sheet": 2,
+   "x": 183,
+   "y": 1083,
+   "w": 178,
+   "h": 88,
+   "wL": 1.805627,
+   "hL": 0.89428,
+   "ax": 0.412098,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-recovery-1": {
+   "sheet": 2,
+   "x": 312,
+   "y": 1,
+   "w": 136,
+   "h": 200,
+   "wL": 1.378967,
+   "hL": 2.027491,
+   "ax": 0.220297,
+   "ay": 0.996633,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-recovery-2": {
+   "sheet": 2,
+   "x": 869,
+   "y": 1,
+   "w": 138,
+   "h": 191,
+   "wL": 1.399446,
+   "hL": 1.938745,
+   "ax": 0.5,
+   "ay": 0.994718,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-recovery-3": {
+   "sheet": 2,
+   "x": 580,
+   "y": 571,
+   "w": 157,
+   "h": 176,
+   "wL": 1.594004,
+   "hL": 1.788561,
+   "ax": 0.421842,
+   "ay": 0.994275,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-strike-1": {
+   "sheet": 2,
+   "x": 1,
+   "y": 1,
+   "w": 154,
+   "h": 209,
+   "wL": 1.566697,
+   "hL": 2.123063,
+   "ax": 0.490196,
+   "ay": 0.995177,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crystrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-tell-1": {
+   "sheet": 2,
+   "x": 587,
+   "y": 1,
+   "w": 140,
+   "h": 197,
+   "wL": 1.416513,
+   "hL": 2.003598,
+   "ax": 0.498795,
+   "ay": 0.994889,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-tell-2": {
+   "sheet": 2,
+   "x": 164,
+   "y": 581,
+   "w": 147,
+   "h": 174,
+   "wL": 1.488192,
+   "hL": 1.761255,
+   "ax": 0.5,
+   "ay": 0.996124,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-cry-tell-3": {
+   "sheet": 2,
+   "x": 1009,
+   "y": 1,
+   "w": 205,
+   "h": 189,
+   "wL": 2.085517,
+   "hL": 1.914852,
+   "ax": 0.630115,
+   "ay": 0.996435,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-death-1": {
+   "sheet": 2,
+   "x": 1,
+   "y": 399,
+   "w": 144,
+   "h": 180,
+   "wL": 1.460886,
+   "hL": 1.822694,
+   "ax": 0.5,
+   "ay": 0.996255,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-death-2": {
+   "sheet": 2,
+   "x": 1148,
+   "y": 1082,
+   "w": 150,
+   "h": 141,
+   "wL": 1.525738,
+   "hL": 1.433579,
+   "ax": 0.438479,
+   "ay": 0.995238,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-death-3": {
+   "sheet": 2,
+   "x": 1,
+   "y": 1083,
+   "w": 180,
+   "h": 89,
+   "wL": 1.822694,
+   "hL": 0.907934,
+   "ax": 0.413858,
+   "ay": 0.992481,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-entry-1": {
+   "sheet": 2,
+   "x": 418,
+   "y": 1078,
+   "w": 177,
+   "h": 156,
+   "wL": 1.798801,
+   "hL": 1.583764,
+   "ax": 0.354839,
+   "ay": 0.993534,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-entry-2": {
+   "sheet": 2,
+   "x": 577,
+   "y": 916,
+   "w": 148,
+   "h": 159,
+   "wL": 1.501845,
+   "hL": 1.617897,
+   "ax": 0.479545,
+   "ay": 0.995781,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-entry-3": {
+   "sheet": 2,
+   "x": 151,
+   "y": 398,
+   "w": 161,
+   "h": 181,
+   "wL": 1.634963,
+   "hL": 1.836347,
+   "ax": 0.402923,
+   "ay": 0.996283,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-flinch-1": {
+   "sheet": 2,
+   "x": 304,
+   "y": 210,
+   "w": 143,
+   "h": 185,
+   "wL": 1.450646,
+   "hL": 1.873893,
+   "ax": 0.531765,
+   "ay": 0.994536,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-flinch-2": {
+   "sheet": 2,
+   "x": 314,
+   "y": 397,
+   "w": 132,
+   "h": 180,
+   "wL": 1.338007,
+   "hL": 1.826107,
+   "ax": 0.563776,
+   "ay": 0.996262,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-flinch-3": {
+   "sheet": 2,
+   "x": 927,
+   "y": 921,
+   "w": 164,
+   "h": 159,
+   "wL": 1.669096,
+   "hL": 1.617897,
+   "ax": 0.456033,
+   "ay": 0.995781,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-recovery-1": {
+   "sheet": 2,
+   "x": 1,
+   "y": 922,
+   "w": 131,
+   "h": 159,
+   "wL": 1.327768,
+   "hL": 1.617897,
+   "ax": 0.421594,
+   "ay": 0.993671,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-recovery-2": {
+   "sheet": 2,
+   "x": 1215,
+   "y": 192,
+   "w": 131,
+   "h": 183,
+   "wL": 1.327768,
+   "hL": 1.86024,
+   "ax": 0.362468,
+   "ay": 0.99633,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-recovery-3": {
+   "sheet": 2,
+   "x": 593,
+   "y": 749,
+   "w": 129,
+   "h": 165,
+   "wL": 1.314114,
+   "hL": 1.675923,
+   "ax": 0.467532,
+   "ay": 0.99389,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-strike-1": {
+   "sheet": 2,
+   "x": 1355,
+   "y": 1,
+   "w": 167,
+   "h": 188,
+   "wL": 1.699815,
+   "hL": 1.908026,
+   "ax": 0.417671,
+   "ay": 0.996422,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-strike-2": {
+   "sheet": 2,
+   "x": 1200,
+   "y": 567,
+   "w": 162,
+   "h": 177,
+   "wL": 1.648616,
+   "hL": 1.795387,
+   "ax": 0.432712,
+   "ay": 0.994297,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-strike-3": {
+   "sheet": 2,
+   "x": 450,
+   "y": 201,
+   "w": 150,
+   "h": 186,
+   "wL": 1.518911,
+   "hL": 1.890959,
+   "ax": 0.447191,
+   "ay": 0.99639,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-tell-1": {
+   "sheet": 2,
+   "x": 917,
+   "y": 567,
+   "w": 139,
+   "h": 177,
+   "wL": 1.406273,
+   "hL": 1.798801,
+   "ax": 0.538835,
+   "ay": 0.994307,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-tell-2": {
+   "sheet": 2,
+   "x": 739,
+   "y": 747,
+   "w": 186,
+   "h": 173,
+   "wL": 1.884133,
+   "hL": 1.757841,
+   "ax": 0.440217,
+   "ay": 0.996117,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-hook-tell-3": {
+   "sheet": 2,
+   "x": 775,
+   "y": 1082,
+   "w": 185,
+   "h": 148,
+   "wL": 1.877306,
+   "hL": 1.498432,
+   "ax": 0.447273,
+   "ay": 0.995444,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-move-1": {
+   "sheet": 2,
+   "x": 896,
+   "y": 381,
+   "w": 170,
+   "h": 184,
+   "wL": 1.723708,
+   "hL": 1.87048,
+   "ax": 0.39604,
+   "ay": 0.994526,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-move-2": {
+   "sheet": 2,
+   "x": 157,
+   "y": 210,
+   "w": 145,
+   "h": 186,
+   "wL": 1.474539,
+   "hL": 1.884133,
+   "ax": 0.328704,
+   "ay": 0.994565,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-move-3": {
+   "sheet": 2,
+   "x": 1355,
+   "y": 191,
+   "w": 157,
+   "h": 187,
+   "wL": 1.594004,
+   "hL": 1.894373,
+   "ax": 0.411135,
+   "ay": 0.996396,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-open-1": {
+   "sheet": 2,
+   "x": 453,
+   "y": 749,
+   "w": 138,
+   "h": 165,
+   "wL": 1.40286,
+   "hL": 1.675923,
+   "ax": 0.498783,
+   "ay": 0.995927,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-open-2": {
+   "sheet": 2,
+   "x": 1357,
+   "y": 921,
+   "w": 136,
+   "h": 159,
+   "wL": 1.378967,
+   "hL": 1.61107,
+   "ax": 0.5,
+   "ay": 0.995763,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-rest-1": {
+   "sheet": 2,
+   "x": 602,
+   "y": 200,
+   "w": 117,
+   "h": 159,
+   "wL": 1.191236,
+   "hL": 1.617897,
+   "ax": 0.501433,
+   "ay": 0.993671,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-rest-2": {
+   "sheet": 2,
+   "x": 453,
+   "y": 573,
+   "w": 124,
+   "h": 157,
+   "wL": 1.259502,
+   "hL": 1.594004,
+   "ax": 0.476965,
+   "ay": 0.995717,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/edge-rest-3": {
+   "sheet": 2,
+   "x": 1,
+   "y": 758,
+   "w": 145,
+   "h": 162,
+   "wL": 1.467712,
+   "hL": 1.64179,
+   "ax": 0.444186,
+   "ay": 0.995842,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/entry-1": {
+   "sheet": 2,
+   "x": 597,
+   "y": 1082,
+   "w": 176,
+   "h": 154,
+   "wL": 1.785148,
+   "hL": 1.566697,
+   "ax": 0.353728,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/entry-2": {
+   "sheet": 2,
+   "x": 134,
+   "y": 923,
+   "w": 146,
+   "h": 158,
+   "wL": 1.481365,
+   "hL": 1.604244,
+   "ax": 0.479263,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/entry-3": {
+   "sheet": 2,
+   "x": 1372,
+   "y": 566,
+   "w": 159,
+   "h": 179,
+   "wL": 1.617897,
+   "hL": 1.81928,
+   "ax": 0.400844,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/flinch-1": {
+   "sheet": 2,
+   "x": 1068,
+   "y": 381,
+   "w": 141,
+   "h": 183,
+   "wL": 1.430166,
+   "hL": 1.853413,
+   "ax": 0.53222,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/flinch-2": {
+   "sheet": 2,
+   "x": 1068,
+   "y": 566,
+   "w": 130,
+   "h": 179,
+   "wL": 1.317528,
+   "hL": 1.812454,
+   "ax": 0.564767,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/flinch-3": {
+   "sheet": 2,
+   "x": 727,
+   "y": 922,
+   "w": 163,
+   "h": 158,
+   "wL": 1.65203,
+   "hL": 1.60083,
+   "ax": 0.454545,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-recovery-1": {
+   "sheet": 2,
+   "x": 1093,
+   "y": 923,
+   "w": 129,
+   "h": 157,
+   "wL": 1.314114,
+   "hL": 1.597417,
+   "ax": 0.420779,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-recovery-2": {
+   "sheet": 2,
+   "x": 449,
+   "y": 389,
+   "w": 129,
+   "h": 182,
+   "wL": 1.307288,
+   "hL": 1.846587,
+   "ax": 0.360313,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-recovery-3": {
+   "sheet": 2,
+   "x": 303,
+   "y": 757,
+   "w": 127,
+   "h": 163,
+   "wL": 1.293635,
+   "hL": 1.655443,
+   "ax": 0.467018,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-strike-1": {
+   "sheet": 2,
+   "x": 729,
+   "y": 199,
+   "w": 165,
+   "h": 186,
+   "wL": 1.679336,
+   "hL": 1.890959,
+   "ax": 0.416667,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-strike-2": {
+   "sheet": 2,
+   "x": 1,
+   "y": 581,
+   "w": 161,
+   "h": 175,
+   "wL": 1.63155,
+   "hL": 1.774908,
+   "ax": 0.430962,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-strike-3": {
+   "sheet": 2,
+   "x": 1,
+   "y": 212,
+   "w": 148,
+   "h": 185,
+   "wL": 1.501845,
+   "hL": 1.873893,
+   "ax": 0.445455,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-tell-1": {
+   "sheet": 2,
+   "x": 314,
+   "y": 579,
+   "w": 137,
+   "h": 176,
+   "wL": 1.39262,
+   "hL": 1.781734,
+   "ax": 0.539216,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-tell-2": {
+   "sheet": 2,
+   "x": 927,
+   "y": 747,
+   "w": 184,
+   "h": 172,
+   "wL": 1.87048,
+   "hL": 1.740775,
+   "ax": 0.439781,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/hook-tell-3": {
+   "sheet": 2,
+   "x": 962,
+   "y": 1082,
+   "w": 184,
+   "h": 146,
+   "wL": 1.863653,
+   "hL": 1.481365,
+   "ax": 0.446886,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/move-1": {
+   "sheet": 2,
+   "x": 602,
+   "y": 387,
+   "w": 168,
+   "h": 182,
+   "wL": 1.706642,
+   "hL": 1.85,
+   "ax": 0.396,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/move-2": {
+   "sheet": 2,
+   "x": 1372,
+   "y": 380,
+   "w": 144,
+   "h": 184,
+   "wL": 1.460886,
+   "hL": 1.863653,
+   "ax": 0.327103,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/move-3": {
+   "sheet": 2,
+   "x": 1215,
+   "y": 380,
+   "w": 155,
+   "h": 185,
+   "wL": 1.576937,
+   "hL": 1.877306,
+   "ax": 0.411255,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/open-1": {
+   "sheet": 2,
+   "x": 164,
+   "y": 757,
+   "w": 137,
+   "h": 164,
+   "wL": 1.385793,
+   "hL": 1.662269,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/open-2": {
+   "sheet": 2,
+   "x": 282,
+   "y": 923,
+   "w": 134,
+   "h": 157,
+   "wL": 1.3619,
+   "hL": 1.594004,
+   "ax": 0.501253,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/rest-1": {
+   "sheet": 2,
+   "x": 772,
+   "y": 387,
+   "w": 116,
+   "h": 158,
+   "wL": 1.17417,
+   "hL": 1.60083,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/rest-2": {
+   "sheet": 2,
+   "x": 1224,
+   "y": 923,
+   "w": 122,
+   "h": 156,
+   "wL": 1.242435,
+   "hL": 1.580351,
+   "ax": 0.478022,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  },
+  "body-la7-giant-redcap-cutthroat/rest-3": {
+   "sheet": 2,
+   "x": 432,
+   "y": 916,
+   "w": 143,
+   "h": 160,
+   "wL": 1.450646,
+   "hL": 1.624723,
+   "ax": 0.442353,
+   "ay": 1,
+   "from": [
+    "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png"
+   ]
+  }
+ },
+ "looks": [
+  {
+   "kind": "enemy",
+   "look": "enemy_la7_giant_blackthorn_knight",
+   "form": "giant",
+   "part": "body-la7-giant-blackthorn-knight",
+   "sets": {
+    "move": [
+     "body-la7-giant-blackthorn-knight/move-1",
+     "body-la7-giant-blackthorn-knight/move-2",
+     "body-la7-giant-blackthorn-knight/move-3"
+    ],
+    "entry": [
+     "body-la7-giant-blackthorn-knight/entry-1",
+     "body-la7-giant-blackthorn-knight/entry-2",
+     "body-la7-giant-blackthorn-knight/entry-3"
+    ],
+    "rest": [
+     "body-la7-giant-blackthorn-knight/rest-1",
+     "body-la7-giant-blackthorn-knight/rest-2",
+     "body-la7-giant-blackthorn-knight/rest-3"
+    ],
+    "flinch": [
+     "body-la7-giant-blackthorn-knight/flinch-1",
+     "body-la7-giant-blackthorn-knight/flinch-2",
+     "body-la7-giant-blackthorn-knight/flinch-3"
+    ],
+    "shove-tell": [
+     "body-la7-giant-blackthorn-knight/shove-tell-1",
+     "body-la7-giant-blackthorn-knight/shove-tell-2",
+     "body-la7-giant-blackthorn-knight/shove-tell-3"
+    ],
+    "shove-strike": [
+     "body-la7-giant-blackthorn-knight/shove-strike-1",
+     "body-la7-giant-blackthorn-knight/shove-strike-2",
+     "body-la7-giant-blackthorn-knight/shove-strike-3"
+    ],
+    "shove-recovery": [
+     "body-la7-giant-blackthorn-knight/shove-recovery-1",
+     "body-la7-giant-blackthorn-knight/shove-recovery-2",
+     "body-la7-giant-blackthorn-knight/shove-recovery-3"
+    ],
+    "slam-tell": [
+     "body-la7-giant-blackthorn-knight/slam-tell-1",
+     "body-la7-giant-blackthorn-knight/slam-tell-2",
+     "body-la7-giant-blackthorn-knight/slam-tell-3"
+    ],
+    "slam-strike": [
+     "body-la7-giant-blackthorn-knight/slam-strike-1"
+    ],
+    "slam-recovery": [
+     "body-la7-giant-blackthorn-knight/slam-recovery-1",
+     "body-la7-giant-blackthorn-knight/slam-recovery-2",
+     "body-la7-giant-blackthorn-knight/slam-recovery-3"
+    ],
+    "death": [
+     "body-la7-giant-blackthorn-knight/death-1",
+     "body-la7-giant-blackthorn-knight/death-2",
+     "body-la7-giant-blackthorn-knight/death-3"
+    ],
+    "open": [
+     "body-la7-giant-blackthorn-knight/open-1",
+     "body-la7-giant-blackthorn-knight/open-2"
+    ]
+   }
+  },
+  {
+   "kind": "enemy",
+   "look": "enemy_la7_giant_gloam_hound",
+   "form": "giant",
+   "part": "body-la7-giant-gloam-hound",
+   "sets": {
+    "move": [
+     "body-la7-giant-gloam-hound/move-1",
+     "body-la7-giant-gloam-hound/move-2",
+     "body-la7-giant-gloam-hound/move-3"
+    ],
+    "pace": [
+     "body-la7-giant-gloam-hound/pace-1",
+     "body-la7-giant-gloam-hound/pace-2",
+     "body-la7-giant-gloam-hound/pace-3"
+    ],
+    "entry": [
+     "body-la7-giant-gloam-hound/entry-1",
+     "body-la7-giant-gloam-hound/entry-2",
+     "body-la7-giant-gloam-hound/entry-3"
+    ],
+    "rest": [
+     "body-la7-giant-gloam-hound/rest-1",
+     "body-la7-giant-gloam-hound/rest-2",
+     "body-la7-giant-gloam-hound/rest-3"
+    ],
+    "open": [
+     "body-la7-giant-gloam-hound/open-1",
+     "body-la7-giant-gloam-hound/open-2"
+    ],
+    "flinch": [
+     "body-la7-giant-gloam-hound/flinch-1",
+     "body-la7-giant-gloam-hound/flinch-2",
+     "body-la7-giant-gloam-hound/flinch-3"
+    ],
+    "cutin-tell": [
+     "body-la7-giant-gloam-hound/cutin-tell-1",
+     "body-la7-giant-gloam-hound/cutin-tell-2",
+     "body-la7-giant-gloam-hound/cutin-tell-3"
+    ],
+    "cutin-strike": [
+     "body-la7-giant-gloam-hound/cutin-strike-1",
+     "body-la7-giant-gloam-hound/cutin-strike-2",
+     "body-la7-giant-gloam-hound/cutin-strike-3"
+    ],
+    "cutin-recovery": [
+     "body-la7-giant-gloam-hound/cutin-recovery-1",
+     "body-la7-giant-gloam-hound/cutin-recovery-2",
+     "body-la7-giant-gloam-hound/cutin-recovery-3"
+    ],
+    "step": [
+     "body-la7-giant-gloam-hound/step-1",
+     "body-la7-giant-gloam-hound/step-2",
+     "body-la7-giant-gloam-hound/step-3"
+    ],
+    "pounce-tell": [
+     "body-la7-giant-gloam-hound/pounce-tell-1",
+     "body-la7-giant-gloam-hound/pounce-tell-2",
+     "body-la7-giant-gloam-hound/pounce-tell-3"
+    ],
+    "pounce-recovery": [
+     "body-la7-giant-gloam-hound/pounce-recovery-1",
+     "body-la7-giant-gloam-hound/pounce-recovery-2",
+     "body-la7-giant-gloam-hound/pounce-recovery-3"
+    ],
+    "death": [
+     "body-la7-giant-gloam-hound/death-1",
+     "body-la7-giant-gloam-hound/death-2",
+     "body-la7-giant-gloam-hound/death-3"
+    ]
+   }
+  },
+  {
+   "kind": "enemy",
+   "look": "enemy_la7_giant_redcap_cutthroat",
+   "form": "giant",
+   "part": "body-la7-giant-redcap-cutthroat",
+   "sets": {
+    "move": [
+     "body-la7-giant-redcap-cutthroat/move-1",
+     "body-la7-giant-redcap-cutthroat/move-2",
+     "body-la7-giant-redcap-cutthroat/move-3"
+    ],
+    "entry": [
+     "body-la7-giant-redcap-cutthroat/entry-1",
+     "body-la7-giant-redcap-cutthroat/entry-2",
+     "body-la7-giant-redcap-cutthroat/entry-3"
+    ],
+    "rest": [
+     "body-la7-giant-redcap-cutthroat/rest-1",
+     "body-la7-giant-redcap-cutthroat/rest-2",
+     "body-la7-giant-redcap-cutthroat/rest-3"
+    ],
+    "open": [
+     "body-la7-giant-redcap-cutthroat/open-1",
+     "body-la7-giant-redcap-cutthroat/open-2"
+    ],
+    "flinch": [
+     "body-la7-giant-redcap-cutthroat/flinch-1",
+     "body-la7-giant-redcap-cutthroat/flinch-2",
+     "body-la7-giant-redcap-cutthroat/flinch-3"
+    ],
+    "hook-recovery": [
+     "body-la7-giant-redcap-cutthroat/hook-recovery-1",
+     "body-la7-giant-redcap-cutthroat/hook-recovery-2",
+     "body-la7-giant-redcap-cutthroat/hook-recovery-3"
+    ],
+    "cry-tell": [
+     "body-la7-giant-redcap-cutthroat/cry-tell-1",
+     "body-la7-giant-redcap-cutthroat/cry-tell-2",
+     "body-la7-giant-redcap-cutthroat/cry-tell-3"
+    ],
+    "cry-strike": [
+     "body-la7-giant-redcap-cutthroat/cry-strike-1"
+    ],
+    "cry-recovery": [
+     "body-la7-giant-redcap-cutthroat/cry-recovery-1",
+     "body-la7-giant-redcap-cutthroat/cry-recovery-2",
+     "body-la7-giant-redcap-cutthroat/cry-recovery-3"
+    ],
+    "death": [
+     "body-la7-giant-redcap-cutthroat/death-1",
+     "body-la7-giant-redcap-cutthroat/death-2",
+     "body-la7-giant-redcap-cutthroat/death-3"
+    ],
+    "hook-strike": [
+     "body-la7-giant-redcap-cutthroat/hook-strike-1",
+     "body-la7-giant-redcap-cutthroat/hook-strike-2",
+     "body-la7-giant-redcap-cutthroat/hook-strike-3"
+    ],
+    "hook-tell": [
+     "body-la7-giant-redcap-cutthroat/hook-tell-1",
+     "body-la7-giant-redcap-cutthroat/hook-tell-2",
+     "body-la7-giant-redcap-cutthroat/hook-tell-3"
+    ]
+   }
+  }
+ ],
+ "sources": {
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-1.png": "6ca98f48f53c761467d008abb47ed5a7c7e1790a066064358a2184ec03b015c5",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-2.png": "2ebb25d6f2a23c00835e55cfa1635f2076dfbc3fb496448ace0aa52ec11180bb",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/death-3.png": "8aa4fb3b536c5f56515cc89bb8e7c7bff1177626dabde95be2d28faa24537ccf",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-1.png": "09f4f6b28012647e8455f51c2a027fa2082dfc740cbf9c8f939568ef4288a0b1",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-2.png": "73a763d597f8632b0bdda08e46a2a9d613b311ebaf4810dce3be1ba0649c09a8",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/entry-3.png": "39fe4e0accd57f8213fd9903b714a2b021e65d0b9183bf6a881f8a309c7b223d",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-1.png": "62cc0c8fba9aa4bd610734286846b49cc00dcce97d0a22e69b7ad7793ea1b5e0",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-2.png": "652a2cabf4960bda87dc9507cdb4de4c5660f3a2bdace0deb894945109d1bff0",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/flinch-3.png": "2168eae4a4c9e1c90c65db23e08420ba54644331a5d2d6378fda8db9de5d936b",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-1.png": "589ab21e8f15ee9ed98e4bffe356592625e8a5af81509bd8ddf12166523fced7",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-2.png": "d89e09a48b572859d8aa6a7d2872f463873199191f1882f0b18631da5660186a",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/move-3.png": "37abd7fdebc0c69bffcfd743e6749201a3ff78c4dec59c81cffb9cc9aa8ddc4e",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/open-1.png": "601d07c36aad5b7a1cd6363a8e110df387f3e5533f989bfee75b983d59e9c15b",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/open-2.png": "f67ce2269c9961795abf3b35b97b3124713f95eed177721146468a83ce476047",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-1.png": "c0078daaf111592862a92673117617de403264b75065a2b2f5d0af52c6ab092b",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-2.png": "56371cbcef6f5e6c6c8cdcdc83d4d21217b2f68646b37a8e70634796b4db1f0c",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/rest-3.png": "85074971ab66a4a3c587a221171c0751c6af397fd87d1d8f4b3ace89cd171bd8",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-1.png": "2c724a8e279d25bdc23e9f6565c78b0782afc0df02ccb463c5fad8512df37d0c",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-2.png": "cb3af33fb5f206f1259b108337d449c09d75f81de335096266b62af738b1825a",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-recovery-3.png": "6c1b02c6e52166fcfd847b82204ea54b48655647beb395108e76025b7883d7fe",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-1.png": "972dce64d6c0ae802527d3fcac4385617e92b1b248eef9378555cbd405cba464",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-2.png": "a6a0237f56b72149299f3994f44c7876339fa7e80188d29b0a2458fa67f29277",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-strike-3.png": "89fbd2e9cf978a62a85fc24f0c7b1dfa2821cb33698ee20a91dfff4a0fe68b7f",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-1.png": "2b4e9f9a21bfb0651ad6b081344f9684bb97f58d7f97d688ff3dcfce39ce6842",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-2.png": "e253265431cac878291a29c2cd6d1936641bc995510f3dbd86bef1fd60e02325",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/shove-tell-3.png": "c6928de57fc5007b179fdbe17d38ace9c05342e779a3e6cba1af0c0b021ca48e",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-1.png": "2d06f6c1ad9b70c4db29b6f78da7e40855711ca74b211409fe6638b788c28a03",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-2.png": "25a1d46df384d251ebc59d72aabe792eec99cebdb31e8920b06d5f39a21cdb13",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-recovery-3.png": "81c76ef359b3ec12e9692e07ee3c00feb611b3f0647bfd562cbe160614451dac",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-strike-1.png": "0a23c09c15be7584a86e829f9ea4219d42448af618b2a20cecc8f75ff68ab972",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-1.png": "3a094dff659995565833802c4b948d8c25ac7b247b33a2143466cc2214bfc625",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-2.png": "a91a3c99de86e962f3602c16c01c43246284ed0e82d51ebced3de8317d682dbb",
+  "assets-src/body-la7-giant-blackthorn-knight/edge/slam-tell-3.png": "3b9a9a734f77151d07edea0792932151a220900f71441c638861f48982344219",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-1.png": "32ab672653162371e218f1c9dc440d4103db688d7bff36ab27ab34999fe0d516",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-2.png": "90a4650946537422784f35a129d2d618789a156409b917500e69b89b8e1d210e",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/death-3.png": "6a74747380922a04bdf3c2647162f99747fa4fc8f384f4cab71ca9022e156ee7",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-1.png": "019dc91524f01d493c2bf29e875934b1209d10c96d60664c0ba62c6d414b025a",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-2.png": "69ccc64311f5196d07be5e5303c6babbb5025333485f541cf64542760716353d",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/entry-3.png": "37f18f201667039979496c0b7d3db544c91cf0b7e95a3a232e74b22e6392b278",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-1.png": "77215e6b819a5aa0681cbcb716b58b3b165f8db067e09be76cdd0d2242c5acda",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-2.png": "ad2d7a58f1fa77e1390bd55c9a629164215abb4790f3161e8b38c18ac737e3e0",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/flinch-3.png": "02d8ecea309672dddcc9a96f6fdf01df231a3a838c807fde92db4aef943bfa98",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-1.png": "31ce77921e5b9478cc68ae160a964945408245ad1d06180f4bcf00f84fe52841",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-2.png": "fd24c1ee4b34a239808dd7d824a3eab9a9f75c0db568d829f20631c563b3d9ff",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/move-3.png": "787ef2731e20962f06261392fc5347b48a94660972dabb9a4091457d618f3779",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/open-1.png": "ebd217aab083fcb96e8d1030d63e89b12dbc6cc9270dd1d88e73934964100d29",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/open-2.png": "fcfd98619ce47c18696f94a872ecb9629cff82188a06fdea93dda4e44068afd4",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-1.png": "e70b7634e115dedd8f125394dcd8d79b294a4b6cc1e1be6247162b78204eaf5d",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-2.png": "e4bc96209bc3d791cd7bb03914f9862ebb12619f4c83f74d84793bebbfbdd638",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/rest-3.png": "cc469ae759c0125ecc706b4344885418120b917b79b593ca45746d5263a2400e",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-1.png": "774d51410e503def90d4d704e057ef1a1dd6e8e7b30271ed2468a8c66a2d3d68",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-2.png": "bd3d610fc0de71f6cd045c3b31daba25ddd37db2da70a4563592f0865c1a0661",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-recovery-3.png": "ca4ad710b92dc41e06a10b739743cdbcd2388e0aebc40e93f23e1b3dd57a8a97",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-1.png": "1fca35730ddc1f998d2ee65ec2b3f76822ae093d80e0fe8948a9abff4a110a4d",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-2.png": "c4ce7670a6ff8dc4b403f37205f918418096db01dbc8ae07bd5ecaf84579de46",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-strike-3.png": "dca3f3803d0a9793d0f05b2b312194a6634d0accc90f0adb8b15ef67678c0aa4",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-1.png": "1a28f9a3650c7732c4b09af395d01389d3a0ead01f7b7c1c455fb256f6892283",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-2.png": "5c85e41cab72c18ceed16af818ccea72b8dbd973bb039c831212c5687d732025",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/shove-tell-3.png": "27e998cf36f29e3b67b4dd245bd1ddaa2ec7e0ff4c2d46f4223cfd2d450d890e",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-1.png": "f97df59434f9828251577799ef0625b9c60a6daba6e56a0bb40641d06f35b597",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-2.png": "a3ff5228a4202cd163d075914272e66b3a06e7bb5e0bb2b69d106309be111af8",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-recovery-3.png": "81b036df477db1b9367b2d526319fa5c17cd79756deadc6f19bc331086f9c350",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-strike-1.png": "fd7d40c27a6ffd877718f225204cd0761a1ab410097f748ce21fdfb03e9324ad",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-1.png": "b5a9ddc4c0d2945978ca0ee170408a0e1733e90bff2f3bbde13c22a29141cb65",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-2.png": "b5adc8a22bbd2375b2dd88877c64a8a2d7f057dfa390e5cf9a9a9a991ef576e3",
+  "assets-src/body-la7-giant-blackthorn-knight/keys/slam-tell-3.png": "c8add968eec51269804a22e07f5cbf91aaff48982bdfca5df445f69d22a8bc53",
+  "assets-src/body-la7-giant-blackthorn-knight/part.json": "a9276de2a30a23733d85fd4800dc49dfcdd79ca44801958c45d923a1add9f490",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-1.png": "d5757acd7044e6270442cde1b647eaed533865a935142ff1d5c027020ae9d65a",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-2.png": "446ae5564f633270e02cf22fd150d025d133417b74743db731f0beec2c45566f",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-recovery-3.png": "de32630345a5d8e188574279a566800a4f1f07a42063cb68731bb200dbb72a1f",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-1.png": "b0b3302c5e23e143ba42ba02c0a471f6193eb97a3db89bd354ef34b66b6687c1",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-2.png": "19a374246f264b8210637e1f29d5cdb9d3a3f31afe7af692a41d3a2c06bd7fdf",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-strike-3.png": "52bbe4038047af8ac59fd853e7d98981eb384327e550f5da189d5d4fa17efa47",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-1.png": "9aa2e12695dd09c06c23030977ae01a54dbd38186d9f463f65e43a0f27cade95",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-2.png": "8d14aa384865fdd63448624eee0e98936e6137ec5a2f6005e81bab43d138c96a",
+  "assets-src/body-la7-giant-gloam-hound/edge/cutin-tell-3.png": "cc57c13790b5fbc810edeb5c9ea0d00370c7a4b42e34f359e15e9822550e5acb",
+  "assets-src/body-la7-giant-gloam-hound/edge/death-1.png": "a74a73faca571a4011ffc5da35b978967774c95b9964500e2e4c013c43dce855",
+  "assets-src/body-la7-giant-gloam-hound/edge/death-2.png": "e46b638bab7d54c81eda2423892b426e20cdd309db86a02e30ff683e929aab41",
+  "assets-src/body-la7-giant-gloam-hound/edge/death-3.png": "efdc2a5953758a821353951656e9b2a5f85f5e211a24e54fafb07b659bbdee25",
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-1.png": "16bd36eaa45c0971f03b97e7093c15eca616f19cab81e3b4910611a229c1c0bc",
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-2.png": "351658fdd5a0ebec613f1e20a7aa5dd131f40c7d92364f0eb1c7c2c75b16ae3d",
+  "assets-src/body-la7-giant-gloam-hound/edge/entry-3.png": "687c64a590288f89ddcd614f0fc70dbd0065a2a201d89675c75a195a83a26538",
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-1.png": "ba03c2e974a7339533d24d6ebbaa419016f4c833252e8babda945ecd0cd5284f",
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-2.png": "1fd34ca6eb8335a38751595781b80b74fe1b70780868d92c07de84bc86dce376",
+  "assets-src/body-la7-giant-gloam-hound/edge/flinch-3.png": "0c5f4b85172a15b83d8ee9893607519efe14ac7aede79fc8e2bac59b7c71c121",
+  "assets-src/body-la7-giant-gloam-hound/edge/move-1.png": "d93359e03837b0780a7f49e9c1df33fd69907deddfe03f2e7c56d6e91e6e299b",
+  "assets-src/body-la7-giant-gloam-hound/edge/move-2.png": "47b6cc52fc71c72a5aef198bf06cf27cb1c30949d3890c10e44e28e457bdf77a",
+  "assets-src/body-la7-giant-gloam-hound/edge/move-3.png": "ff6e6beaf14bbd77931311108f85e917147adbaa1fac3661fcbcb2a4d247ce59",
+  "assets-src/body-la7-giant-gloam-hound/edge/open-1.png": "e3ce3a347df01b21924095e297c0b47ba751a5b555d9abf78a96a9958a58cd9d",
+  "assets-src/body-la7-giant-gloam-hound/edge/open-2.png": "2979bb562bf97ce400b8c370eb52df815a8c63d145c1b1a5e74bf6f1075ed67c",
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-1.png": "95acd19d9a0bbca0798c044a2c446694f83c892a64f34f798cb801f4eb9aacef",
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-2.png": "fed762fc3aa0dfda777993a22571d688579195712343e4a5b0e9bef12d1670f5",
+  "assets-src/body-la7-giant-gloam-hound/edge/pace-3.png": "94537e4245a20e07094e98b3c31c040181f35baeb6ef959dd78912a4b5a54a5d",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-1.png": "bd27735e2bda47d154fd549d4f4085e3aed1a466e0d13907a2b0a666eb3769f0",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-2.png": "8a4d09a37b6bee9451153016a3d87fc606d9eaffb342d352d03c53828992fd28",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-recovery-3.png": "781daa939153cd0b4c973801e9d6b93fec97b19b7e65941c45c8953dbb13484f",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-1.png": "d9b6ac4a66684a0e45c022508c84e5bf8c13117abbc174d47122a9ad5f25cb05",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-2.png": "b48f0bb19343e3e743255c64ed2a0787ed2603d72b6deea9d223a4c8378c46e3",
+  "assets-src/body-la7-giant-gloam-hound/edge/pounce-tell-3.png": "7d82f201b5d451d180d846f822c2e56dbb75cc782b421d4f476c7b3875910b82",
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-1.png": "dd956af59b1412369ae7e6fb7307ed0ab85baf6ff01760bfe335afcb80d065fb",
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-2.png": "b0fb86df4383d48b1b02a93b5b1f4ed21a294db3505682b187b64f3a3efab395",
+  "assets-src/body-la7-giant-gloam-hound/edge/rest-3.png": "8cfae1bfe7034c3e4d9ad48e45d51c971082ccf2ab51e5e9a1ce688098d2d671",
+  "assets-src/body-la7-giant-gloam-hound/edge/step-1.png": "ddee4bf94f1ab91c3a07d45a2f886bdac3145eb64f70d33080d70f2fa9471fb2",
+  "assets-src/body-la7-giant-gloam-hound/edge/step-2.png": "6a94c575d5324d9258a984c96f3823d70a6deab98537fde0f900324290505d88",
+  "assets-src/body-la7-giant-gloam-hound/edge/step-3.png": "b79325ba3502deea0aa0ad2ed61dc634579d630d1338f2a14ba66cb18d32b9a6",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-1.png": "3ada0c3f5ebb71ff8c637b6f1b4245bf60d55867e31fa4dc40b3a727dadaa60a",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-2.png": "ce46b822fbeaccdc7899146d0f018f2d6fdaefb6e899e012758d2dd27203d5d2",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-recovery-3.png": "bd044346b02f50e93f8a9f8e51f73abbed5a588917fcf238c3ca289484368389",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-1.png": "24bc221a859f158a49f62cf2ece6773f6ac264308f0169c1ebed630a9a7b5dd0",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-2.png": "3c19cd024f1c04b8d1148bd375dd9bd232f89833463ed4f23edc7f45bfb1ae33",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-strike-3.png": "40833c0cbe4a3ce7d9529aaee24ba69af550ab3b37c8e0afc326dfb679c52b50",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-1.png": "f096ede2a56a361c560803fbb430c763884af8fa2dae5cee8b674e79e2792ed0",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-2.png": "7acfb0a9b7ba325873d87d480a9a317001175c10b79ee0320126fd0a6de4b267",
+  "assets-src/body-la7-giant-gloam-hound/keys/cutin-tell-3.png": "db2adfec80f2f226d37c9faeeb2104df6d14ee6c56172ecffc98e0a5423d7747",
+  "assets-src/body-la7-giant-gloam-hound/keys/death-1.png": "a5ab3e65ef959a1005b9028ef50b5afdbe9fb91cd8754379cccbc61bf561960f",
+  "assets-src/body-la7-giant-gloam-hound/keys/death-2.png": "61a0b00d20a5ed5ccf9f34fea8e090034a5fb3f8f158b1602c865aff25706ab5",
+  "assets-src/body-la7-giant-gloam-hound/keys/death-3.png": "2b96d123671a17334a163de4ec896eb53ea627b45b9a32a9f71e6c4843572c83",
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-1.png": "cb2147d6d5958b2fc7c562ff1313cfd2a2f76766e360566837f56f0c5714bd24",
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-2.png": "fc1b2042a960abaafcbdef44ac53243cb0ee071a899858c4956b0485bb236162",
+  "assets-src/body-la7-giant-gloam-hound/keys/entry-3.png": "ce95f4438413a772988151cbd9a44f24d2c1087a385fcf1b133b1b9fb3bc7b16",
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-1.png": "29a714fa073e1094f2797bfafbe8af8aed92b7fe13add12d055763719286887e",
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-2.png": "26780c4ddd5e22aaf53eaf2c91405d28e95a929452cb449481484eb5c8bc8403",
+  "assets-src/body-la7-giant-gloam-hound/keys/flinch-3.png": "08de5d06896807c7f9472ede0ced7cc81eeee8dc8c159aca263e1ae249235f82",
+  "assets-src/body-la7-giant-gloam-hound/keys/move-1.png": "a6910afa6d7c5e58df8d240ed763499b36e54814f773f871cb9cb647e6a8211b",
+  "assets-src/body-la7-giant-gloam-hound/keys/move-2.png": "40ce76d9d40702c6368d558c4f7afd70bbc7a1cf2719516865aaedccc5d1a07f",
+  "assets-src/body-la7-giant-gloam-hound/keys/move-3.png": "82cd1621c7e48fa1d6c9b043662e7ba7dd86654f71c8f338b34bb667cbe17bd6",
+  "assets-src/body-la7-giant-gloam-hound/keys/open-1.png": "45ebf75a4f6cf4b7da39bbe5966ac5eea6f4b1363bc2f54e3a43e59c641d0f5a",
+  "assets-src/body-la7-giant-gloam-hound/keys/open-2.png": "483faf16bf2055995a43f8bde9a94a684cf52bb7e3b13e7941138409037b99f7",
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-1.png": "7b659a5462b0c19769616bcaac20026a294282d7c61990100d1ad293a4a7f798",
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-2.png": "0560d89cda1b1f462b0d32e5a4b72838bfb7fd962e036af84073ca306c17a7c7",
+  "assets-src/body-la7-giant-gloam-hound/keys/pace-3.png": "e7f9449631a2c9ab3ec09b11caa0e6ae2abd43dd8bdf8026e3adcfe2aca5783f",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-1.png": "5ea56f8ea0e170a59afe7d41aca29008e19f390a932a291bc1138136be298221",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-2.png": "c9503c7fe92f6d46f7c7d6174b0dc9d88e3d5813f94ef0fbe47ae96c02f8f402",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-recovery-3.png": "f1a72828a1f9703b3ca10e559e86c0e6e5ca0e5472c3dd8583d6014c3a8dffba",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-1.png": "66c3f3b77d52bb46369fac7bf1a6b1c4f096c39c80b0a2f81e1fee296fcf40e1",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-2.png": "0af65e5b26db68aea86904ad328bbe66c43d5f3404ff56ef368858f7cef27619",
+  "assets-src/body-la7-giant-gloam-hound/keys/pounce-tell-3.png": "0a43655473e51080efcdd5bfadabee32748045247e544cdb47aa006c41343eea",
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-1.png": "37cd6dc284f2bb49cc1c0748cb973bf6205d718f6534445b612a2bdb12ef580c",
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-2.png": "47310b6d5bebd7ed8e0832d1c21687245eaf420a7c4fe227963343fac8a01a33",
+  "assets-src/body-la7-giant-gloam-hound/keys/rest-3.png": "46909b586a7f415ad2b36574c5e493ba791de82f4587a316b265d98a82cebb05",
+  "assets-src/body-la7-giant-gloam-hound/keys/step-1.png": "6d4c2f11cd450b687ccd56b1d45a2e406f80f7afb4ccfe3d9c636091ea17d213",
+  "assets-src/body-la7-giant-gloam-hound/keys/step-2.png": "4795b8d09f78168152200b171e3022e0e066af7e6ad681a3fb73ed045cb73e95",
+  "assets-src/body-la7-giant-gloam-hound/keys/step-3.png": "0911add4dae85e70df57b40e23f6f68135861ff73e3ea87727c7e234b6f389bf",
+  "assets-src/body-la7-giant-gloam-hound/part.json": "b6fd5ddc757171aa28ba2416decee7cf2695a545cea723a737b895169c311731",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-1.png": "618428a3623ffdc19e4ca22ad27b8dc15b5cffac8270f2d692a1a9b5f475baab",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-2.png": "f220a25cd169465bf359029b81ebbbd91a77ce5f51f4fc35d033dfa106f3b57c",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-recovery-3.png": "4291c44066131fd8b22725f43cf422397c4ec07f6afebfe2452ddf9390ea9184",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-strike-1.png": "8b24c7ab3ed9c708bf9031e31645c7d344e2f7b5d6dcd080900d183a885463a2",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-tell-1.png": "79c24ac8b24787915f913c3a6b61324847f6eabe41700412d0520be96ec0c213",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-tell-2.png": "43cea6d1e0405549eeb1bf0a0aa69293278e804dbbb79986969b713fe705872e",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/cry-tell-3.png": "4364215a661a25ac2cc7beb0bc975ed35af7cd779c2defa48fc727856ff1b0a5",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/death-1.png": "36b950e67f438b6fe6ed61b1829c2bfdb7a509d82765c0f9b313de06afac4480",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/death-2.png": "a4e166f130f49db568cc82fc339e7016a7209487c5d751472e26874c7b766028",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/death-3.png": "c542f7961000062d8284ede97441a7d2678b54c71f34f097a3b514a7ead8caa5",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/entry-1.png": "573085fff5bc5b0830c1818b1463eb23fcd4fba437d259f018fe61b9ce0fc912",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/entry-2.png": "ef7cbb06558df2f6606498ed43bfd85a56a419f2ba46cbc3b0af267749b8c98f",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/entry-3.png": "b2302fd2a49ec9534dc132a7c08083211ff745bc3a5b9ca4f95c870c34b7bca7",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/flinch-1.png": "8c7b851997c7fd5f817ce7a03dbc212410fa719541f5685a29857bf44c86c099",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/flinch-2.png": "d450c9a2b7dd06a330c3d53edc6c5b8b4838052dd6761dcd78e8db27a571505f",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/flinch-3.png": "32defe23fed9202fc7897b87404429c39fcbd6bbca421adf49b2fd0e6058e03b",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-recovery-1.png": "72772fd9db1cae8f75f8e5d22d5378d2861b944323362ba6b37539f4118893ae",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-recovery-2.png": "8cbb581eb8f8da6235da178f99238451340d47604b105ae4d780c668761d71bd",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-recovery-3.png": "cfc8c62a777a430e6aef42ed35b39ebccfd8ab23b69515e1659b6bdeac278fdc",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-strike-1.png": "b402c8fa35123f18dd82040e3facdd99c7f85b92f8c6d909af98ea4d2fd23eb1",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-strike-2.png": "8058ec0107e7fd9f40cee6e512d138a86f725338ce76f388bd7563b94ee5604a",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-strike-3.png": "49daeaf900c4ba3ee910c3223070213cca0b87c801bdbb5c54c17c1f3b0315fd",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-tell-1.png": "db1b141bc168503948797abe842ddae2f928f5191e2076dba64952e9d5b4f920",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-tell-2.png": "720eadb13bf041e3d4a5783e39bd1f026b31700807ebbed15c2380e09e22649e",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/hook-tell-3.png": "f0f16b93c4cafdc3bb733e1f7187e3daf0c1198c6df5ef06f4e7cfdafbb93303",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/move-1.png": "44942cbf13b21c29ba40dd938540a38b67811f5255255018c12cad67b6d53bc9",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/move-2.png": "49785220b1f417acada4a325737dae5e879c478cef6b69b36f4818399e37c7e2",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/move-3.png": "9ccbef1fdbba25d7d10865fadaa461710435c4c3a36069c95011dfd70ee28a25",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/open-1.png": "7595a4eeb33c4498e9068977f2affada6e4425f7da8a530d30a36b9c8feffc24",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/open-2.png": "e66b636598d173c5c0885e8bb04af74e966363f6f908f8d29e0de529ebcd5bbc",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/rest-1.png": "1b6c58c72a3e0be666d9d2e50ce43402b8ef65d1541416fa64c080d8261dd3ce",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/rest-2.png": "e816713a35f10de550b5455f6cc0d38346e09714bca7acada6043da3daaba2e8",
+  "assets-src/body-la7-giant-redcap-cutthroat/edge/rest-3.png": "7ad01ea67d61dd5126cce873fd89f68f6185e8bb2f9496ebae6e7f82e61f43a3",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-recovery-1.png": "f73f58f14870fe06da1c0e0d77178390614a53733c6756b0d2e5e450cfa1609b",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-recovery-2.png": "63db2ec5808d462aed9ec08b671dfd9d66d689f60ff20d763e6793cf03cff71b",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-recovery-3.png": "c10230fa434a367daa0d4d4b46a818a4b243b033a3134fd426cafdad873afec1",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-strike-1.png": "b56101980b993102ff76a34bb56cf61c8c1e0f2210c8a552d60e16712ecddde1",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-tell-1.png": "299e1324d698e473e63d4b6a45f347edfdfae0246c7fab2ebcae722b995d920e",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-tell-2.png": "d23919e034f833bf30d429915088cd980a0037a0604135a3d676877dd8834378",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/cry-tell-3.png": "09890023a24cf8503cea81cdf16d8f7aad117619b7cf17a9ba608aa091edae56",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/death-1.png": "29c4707d1fe4c37326d67ab4c822207c708ba93e581e6024b87bd8fd5992dd6f",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/death-2.png": "de323336fbc8cee521aa09ee6f5405598b9fecab20e0b7c772e3e6792c0c35a5",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/death-3.png": "5922fdab325ee0f33b7f84d66fe54c6840c227c76f230213e5de06a2ec119f69",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/entry-1.png": "002148b7c311c74cdd9417f093e1fae7679dfeabded56e1ebf6696493c73b629",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/entry-2.png": "b9e59d696f86226e513180ce5978856f3d2db530c3d607e9ae89efed81b7783e",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/entry-3.png": "b76617afb642f244653f251950592be9a5dd14a622afb31dd1e8f44bd41d6951",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/flinch-1.png": "85eb44b565ad79b8af46da3ce8f764a0a274b5b7614c4353e4c0b1b819ef9a2a",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/flinch-2.png": "2c2a95ad3a74ecf5c210d3f7b43cebb04c8f77ce02e84c64efa93327b871828d",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/flinch-3.png": "ae7903879dfdacbf6371daa18cf1f5cdb93e48e603ea93aac82da590ad94451f",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-recovery-1.png": "270352442c712b2634abc372d54a812867c6ac960937596ea8a4b1a6d5cca168",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-recovery-2.png": "60124460ceb497f14d29a9e874af8dc0e881c66c02fa584c8e5a82e77853fea1",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-recovery-3.png": "617f6e61d5c60554294c91bcfa0f9cf4d9e3492e5559872fbcb28dc74e30f23e",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-strike-1.png": "e0e0c1db2eef9f7d1de6a01ba50849db07d99a44ccd451c81dc3208c38ea878c",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-strike-2.png": "7803428a5edee1078b81d1d11f7a3796ae8d717a01601019a24ac91b3527e01b",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-strike-3.png": "7c270eadeb3dbd4c2730c689bf7e282b538b7a54b0dab5723b8e5c48e0ee9c48",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-tell-1.png": "3fef8829f6e99d0b9a85a98567faee166a3a0e23e4df4985a4fb3f01c16ae574",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-tell-2.png": "1f2f5d4762fc1a73559bf82ee05754792c92f0117040281a14a1e9cfc5e1566e",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/hook-tell-3.png": "3b276bb34c5f57955bf25987a6beb45eb94e1815fe13aa27eca39bab496af633",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/move-1.png": "45c24f6d2848cce6489c76c18293ff57c0cd0b64640c2b53486ec4b2a73e0e0d",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/move-2.png": "69f0ceb18c9c5a0b269880cd4071f1c0e8ddd4c12ad9dd8455a7da8518d0b7c7",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/move-3.png": "49d29eadb29005ea1c299d81356f78022f081fd1d96c77817b39badab4e7097e",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/open-1.png": "b3da04c164cc6105813c101ee09e6fb605cae61be72691e784b2bf1c89fdd8f4",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/open-2.png": "23ac612789264b94c18251c570096cf6deec97a6e2da0945ad234a42991c0d63",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-1.png": "1030ae191ebc7aee57337dc964524d41d42b20f0eb6aeac106928cbe8e641f30",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-2.png": "4d942217a9bf029b02d567054900c8d6f536f68794298e0e658ba542722a8c04",
+  "assets-src/body-la7-giant-redcap-cutthroat/keys/rest-3.png": "13941d24fbf3b5b499c161ea955a73603f3b3354ef449ec78dc03b889b7ac177",
+  "assets-src/body-la7-giant-redcap-cutthroat/part.json": "4b1d8bf0aacdfbe13bcdfe9e3b7de3c665ffccc95b44f99cabdd8a4a536cc8af"
+ },
+ "originals": {
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_death.png": "1ece88ad9c9da44b422230224be47dae5dd35ccddea813c6c80de6b5d9a3644f",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_entry.png": "4e594e608c227f109d0c91cd652883e7f745206bba70e318cdf19bf346cfdefc",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_flinch.png": "2db6c29be9f91812fcaa45f100fd2b2f0dcbbf4b342193b0a75bf5e8ea958489",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_move.png": "20405ed5badd8af0836eaa27acfb3bb09e46a766143e276832d3dbf2132019f0",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_rest.png": "1238a85b17302cef6fcd92717ec1c916a75401bf248e7d0a333bbdda2a23b189",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_shoverecovery.png": "e35084d49a9c21951c6714373d273a083a23997dee733afd6ddd009948397d21",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovestrike.png": "a222d05c45b4135b5624c552b71c08cf7946d1c2eb9201a8f7e57eb2ea8074c8",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_shovetell.png": "63f1a0c4101716f96c0bf7dc6e5b222c4c14ff668428e5816fcf5225f153476c",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamrecovery.png": "5429abb01d8b2c661c565d436bf5c71da3537f310de3a5531d31783f33b3e20d",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamstrike.png": "483a396c81950dcdffd5ad5c74c8258d7be257d76440ae714091ff2803645956",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t1_slamtell.png": "3617630db35ba8bafbea3bafe294cca75aa9a334fee40957a86e6d500df91651",
+  "assets-src/body-la7-giant-blackthorn-knight/original/t2_opening.png": "644dc38e1773743635786ed0d770fb1879a3b0bf9fbb33af79bfcabd8426c163",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_cutinrecovery.png": "d7be0e2a69303b63f320b8b99a11e45e143d8bf1e1385e2aa2b816420f13f6da",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_cutinstrike.png": "343e7b236b97b824a237c04e9a3ef096124e2eaf3761c7ca8e34adb7ca4385bc",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_cutintell.png": "8636151b397dea9173b0f9128aa793556656549b3ce0c84f1798ab7ed7effc50",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_death.png": "84b47c57cab6c67722d7fe0a33d6a2bc1e7dc0d5a0044225a8adcb8467f2787a",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_entry.png": "41972210a24b0aaaf0a5c2b5733959a8f47a188fa438de667277e04b4fec3d8c",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_flinch.png": "f5cd8aa63af9d934e380ec5810ed6a0799713aba048122f40dec4bcbdcb3b4de",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_move.png": "6fdd2d2ded1515382957a1b7dfee65a1cfcb3b34e52ec40a2909eb3f13e28485",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_opening.png": "7395a20111bc4cf6b62b6e132f80f3e1f5523d8e63df37c214fcc30b25afb69a",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_pace.png": "e68ee7a283f6b00bf2ef26573ce974628052d1acb3e02baab23fead54ef8636a",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_pouncerecovery.png": "571e801d2494bf6e299b1a93408e52ecc54c1697bbad78c54e0c9257e6bb04d4",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_pouncetell.png": "aaec03874ad430e3772b09a2b6e4bcb2383a990166f2963560ee5ec2ff362f0d",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_rest.png": "bce829ad0dcea2c9b7ae8b4c0f672893b97778853eda8709fb74ce3c2659bcd3",
+  "assets-src/body-la7-giant-gloam-hound/original/t1_step.png": "70b794845cba29a32f895152351a3e686674135d66b2e59860f85280227ce0e4",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_cryrecovery.png": "bf9639cd870fee2bb3bf5181ceaff32ca847b9986e47f09fbae02f1251983f9a",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crystrike.png": "7f475b17a914ee786c190f4dd3069c1917b6aa5e11cd264855a6c796719d2897",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_crytell.png": "d426d6eb299973b960fcf4d08e9baa0a6f49f21addbddde9375c526be38ae7cc",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_death.png": "eae8e22ee366621ab2f433610ab171ee42344b1d41cc956d5b797fb24947c900",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_entry.png": "fb8c49699ac8faeadbd88ef8065388540a5b5621202e2422ee8cf82c56b5f255",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_flinch.png": "a57d89d341a5cbeebab64114cdfd14cd06cce7195cbe977c67b0d7b2036ab35d",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookrecovery.png": "79969acdb7da8322114535cdc04d657f1335558b2513a15f29880d93f817c659",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_hookstrike.png": "21c100fccfa08b5d30c6ae1ed92987703850b8b88dc695693d9e2e9ba0914832",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_move.png": "63b406ab699f372561aaa12d25bf58f4243356a9b093eae62373f96ccacead45",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_opening.png": "b789edfad8043aa417c221db8fc1b854395f299049442a9abbe2743305e35069",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t1_rest.png": "7c18e4356cd8b4d79d73f3fe0f6fea5ff28209edd19172d858fbf050052783cf",
+  "assets-src/body-la7-giant-redcap-cutthroat/original/t2_hooktell.png": "b693342ceff08388b579bfe092748a5e0f10195c7545d88e24c65dc6b7b03555"
+ },
+ "groups": {
+  "body-la7-giant-blackthorn-knight": {
+   "parts": [
+    "body-la7-giant-blackthorn-knight"
+   ],
+   "sheets": [
+    0
+   ],
+   "memoryBytes": 6188544
+  },
+  "body-la7-giant-gloam-hound": {
+   "parts": [
+    "body-la7-giant-gloam-hound"
+   ],
+   "sheets": [
+    1
+   ],
+   "memoryBytes": 6824960
+  },
+  "body-la7-giant-redcap-cutthroat": {
+   "parts": [
+    "body-la7-giant-redcap-cutthroat"
+   ],
+   "sheets": [
+    2
+   ],
+   "memoryBytes": 7598720
+  }
+ },
+ "memoryBytes": 20612224
+}

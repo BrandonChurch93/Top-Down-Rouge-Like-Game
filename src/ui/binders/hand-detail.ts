@@ -1,0 +1,518 @@
+// The detail on demand of the Level Up hand, its drawing (kit/addenda/037-level-up-is-a-moment.md, rule 4:
+// "Everything else a card says today stands on demand and nowhere else: `New` or `Rank {from} to {to}`, every
+// stat line, the element, the mount's line, the evolve line, a tool's dimmed reason. On demand is: the detail
+// strip [...]; and the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`, on
+// every shape. A long press never chooses, and lifting the finger closes the sheet"; point 13 of the planning's
+// mail: how the sheet is drawn is the build's). The lead's order of Dec 6, 2026, 12:16 PM MT: "the sheet drawn
+// from the fact ui.handDetail (the index of the card or the tool, or null), in your binder; he [the apps
+// builder] keeps the rest of the finger and the fact."
+//
+// The file draws and works out no rule: what a pick tells comes by the rules' own door (src/sim/cards/told.ts,
+// `cardTold`), a card's lines from the plan's (src/ui/card-lines.ts), every word by its key. It types no size:
+// each line of a sheet is set as the bound card sets its own line of that kind (the card's own pieces are the
+// patterns), and takes the room its words need by the face's own widths (src/ui/own-words.ts, `needOf`).
+import { cardTold, toolTold } from '../../sim/cards/told';
+import type { CardTold, ToolTold, ToolWord } from '../../sim/cards/told';
+import type { HandCard, HandOverlay, State } from '../../sim/contract/index';
+import { factsOf } from '../../sim/weapons/recipes';
+import { kids } from '../bind';
+import type { BindContext, Binder } from '../bind';
+import { bodyLines, partnerLine } from '../card-lines';
+import type { Line } from '../card-lines';
+import type { LayoutElement } from '../layouts';
+import { LINE_HEIGHT, needOf } from '../own-words';
+import { inkAir, kitInset } from '../sheet-inset';
+import { hasWords } from '../words';
+
+/**
+ * The fact the app gives of a finger at rest (the apps builder's word of Dec 6, 2026, 12:47 PM MT): `card` is
+ * the card's visible position, the same count as the moment's `chosen`; `tool` is the control's own id as the
+ * layout names it; null where no finger rests long enough or none is down.
+ */
+export type HandDetail = { card: number } | { tool: string } | null;
+
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+type Box = [number, number, number, number];
+const HALVES = 2;
+/** The names a hand's file gives its cards and its tools (src/ui/binders/level_up.ts, `isCard`; the files' `kind`). */
+const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ') && el.hidden !== true;
+const isTool = (el: LayoutElement): boolean => el.kind === 'tool' && el.hidden !== true;
+const TOOL = 'tool ';
+/** The words of the stage card (game-plan/GAME-PLAN-text.md l.985 on) and of a card's rank and element. */
+const STAGE_WORD = 'card.mutation.stage';
+const stageName = (id: string): string => `card.mutation.${id}.name`;
+const stageLine = (id: string): string => `card.mutation.${id}.line`;
+const RANK_NEW = 'run.card.rank_new';
+const RANK_CHANGE = 'run.card.rank_change';
+const ELEMENT_KEY = 'card.element.';
+/** What a tool does (game-plan/GAME-PLAN-text.md, the hand's tools). */
+const helpOf = (tool: string): string => `run.card.help_${tool}`;
+/**
+ * WHY A TOOL STANDS DIM, IN THE PLAN'S WORDS. The reason is the rules' (src/sim/cards/told.ts, `toolTold`); the
+ * line of each is the lead's mapping of Dec 6, 2026, 1:47 PM MT: "used to run.card.tool_dim_used; noItem to
+ * run.card.tool_dim_hold, _banish or _skip by the tool; fixed to run.card.tool_dim_reroll; held to the words of
+ * _used". A tool that is ready has no line.
+ * PICK D23 (the mapping names no line of Reroll's on a hand of fallbacks alone; game-plan/GAME-PLAN-text.md gives
+ * Reroll the one dim line run.card.tool_dim_reroll, and the door's own word of it, told.ts: "both words take the
+ * same line of the screen"): Reroll's noItem takes the line of its own name, as the other three tools' does.
+ */
+const dimOf = (tool: string): string => `run.card.tool_dim_${tool}`;
+const USED = 'run.card.tool_dim_used';
+const REASON: Record<ToolWord, (tool: string) => string | null> = {
+  ready: () => null,
+  used: () => USED,
+  noItem: dimOf,
+  fixed: () => dimOf('reroll'),
+  held: () => USED,
+};
+/** The kit's plate of a caption on demand, set as the menus' own are (src/ui/layouts/main_menu, `tooltip words`: `small`, two lines). */
+const CAPTION = { part: 'tooltip', style: 'small', lines: 2 } as const;
+/** A sheet stands to be read: it is no control, so a long press "never chooses". */
+const READ = 'read';
+
+/** The pieces of a bound card a sheet's lines are set by (src/ui/binders/level_up.ts, `cardParts`: the same names). */
+function patternsOf(card: LayoutElement): { name?: LayoutElement; rank?: LayoutElement; kind?: LayoutElement; stat?: LayoutElement; rule?: LayoutElement; pad: number } {
+  const all = kids(card);
+  const shown = all.filter((el) => el.hidden !== true);
+  const insets = all.filter((el) => el.box !== undefined && el.box[X]! > 0 && !el.name.startsWith('badge ')).map((el) => el.box![X]!);
+  return {
+    name: all.find((el) => / name$/.test(el.name)),
+    rank: all.find((el) => / rank words$/.test(el.name)),
+    kind: shown.find((el) => / kind$/.test(el.name) && el.text_key?.startsWith(ELEMENT_KEY) === true),
+    stat: shown.find((el) => / (stat \d+|description)$/.test(el.name)) ?? all.find((el) => / (stat \d+|description)$/.test(el.name)),
+    rule: all.find((el) => / rule$/.test(el.name) && el.fill !== undefined && el.box !== undefined && el.box[W]! > el.box[H]!),
+    // The card's own air: the least any piece of it stands in from its left edge.
+    pad: insets.length === 0 ? 0 : Math.min(...insets),
+  };
+}
+
+/** The box about every piece a file lays: the page. */
+function pageOf(elements: readonly LayoutElement[]): Box {
+  const boxes = elements.filter((el) => el.box !== undefined).map((el) => el.box as Box);
+  const [left, top] = [Math.min(...boxes.map((b) => b[X])), Math.min(...boxes.map((b) => b[Y]))];
+  return [left, top, Math.max(...boxes.map((b) => b[X] + b[W])) - left, Math.max(...boxes.map((b) => b[Y] + b[H])) - top];
+}
+/** A place kept inside a room: as near `at` as the room allows. */
+const kept = (at: number, size: number, from: number, room: number): number => Math.max(from, Math.min(at, from + room - size));
+
+/** Less than this of a unit is the same place (the files write three decimals at the most). */
+const HAIR = 1e-3;
+/** A thing of the hand a sheet may hide whole and may not cut: across, and from its top to its foot. */
+interface Span { left: number; right: number; top: number; foot: number; line?: boolean }
+const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
+const says = (el: LayoutElement): boolean => (el.text ?? '') !== '' || el.text_key !== undefined || el.name_id !== undefined;
+const holds = (outer: Box, inner: Box): boolean =>
+  outer[X] <= inner[X] + HAIR && outer[Y] <= inner[Y] + HAIR && outer[X] + outer[W] >= inner[X] + inner[W] - HAIR && outer[Y] + outer[H] >= inner[Y] + inner[H] - HAIR;
+const spanOf = (el: LayoutElement, x = 0, y = 0, up = 0): Span => {
+  const b = el.box as Box;
+  return { left: x + b[X], right: x + b[X] + b[W], top: y + b[Y] + up, foot: y + b[Y] + b[H] };
+};
+/** A card with its tags: they stand over its top edge. */
+const cardSpan = (card: LayoutElement): Span => spanOf(card, 0, 0, Math.min(0, ...kids(card).filter(shown).map((el) => el.box![Y]!)));
+/** Every line of words a thing holds, where the page shows it. */
+const wordsIn = (el: LayoutElement, x: number, y: number): Span[] => [
+  ...(says(el) ? [spanOf(el, x, y)] : []),
+  ...kids(el).filter(shown).flatMap((k) => wordsIn(k, x + el.box![X]!, y + el.box![Y]!)),
+];
+
+/**
+ * What the hand lays where a sheet over `card` may come: every other card with its tags, every tool, every
+ * group that is no ground of the card (the strip of the build), each whole; and every line of words of
+ * anything else (`line`: the title, the figures of the ride), which is not of the choice and is never hidden.
+ * What lies under the layer that dims the page (the last bare thing as large as the page) is not read: the
+ * field and what stands on it.
+ */
+function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, page: Box): Span[] {
+  let from = 0;
+  elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
+  return elements.slice(from).filter((el) => el !== card && shown(el)).flatMap((el) => {
+    if (isCard(el)) return [cardSpan(el)];
+    if (isTool(el) || (kids(el).some(shown) && !holds(el.box as Box, card.box as Box))) return [spanOf(el)];
+    return wordsIn(el, 0, 0).map((t) => ({ ...t, line: true }));
+  });
+}
+
+/**
+ * Where a sheet rests (the lead's fault (3) of Dec 6, 2026, 1:23 PM MT: "the sheet ends on a border of a card
+ * or between two cards, never through a line of words"). It begins at `top` or higher, ends at `foot` or lower
+ * (its card is whole under it), holds `need` of lines, stays on the page, and neither its top nor its foot
+ * cuts a thing; it hides whole only what is of the choice (a card, a tool, the strip of the build), never a
+ * `line` of anything else. Where the sheet as it is laid first (begun at its card, as tall as its lines) does
+ * so, it stands. PICK D7 (the lead's words name both a border and a place between two cards, and no line says
+ * which): else of every such rest the SHORTEST stands, so the least is hidden and the least of the sheet is
+ * bare; of two as short, the one nearest its card's top.
+ */
+function rest(top: number, foot: number, need: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+  const [pageTop, pageFoot] = [page[Y], page[Y] + page[H]];
+  const cut = (edge: number): boolean => things.some((t) => t.top + HAIR < edge && edge < t.foot - HAIR);
+  const hides = (from: number, to: number): boolean => things.some((t) => t.line === true && t.top < to - HAIR && from < t.foot - HAIR);
+  const rests = (from: number, to: number): boolean => !cut(from) && !cut(to) && !hides(from, to);
+  const tall = Math.max(need, foot - top);
+  const first = kept(top, tall, pageTop, page[H]);
+  if (rests(first, first + tall)) return { y: first, tall };
+  const edges = [pageTop, pageFoot, ...things.flatMap((t) => [t.top, t.foot])];
+  const tops = [top, ...edges].filter((t) => t <= top + HAIR);
+  const feet = [foot, ...edges].filter((f) => f >= foot - HAIR);
+  const pairs = [
+    ...tops.map((t): [number, number] => [t, Math.max(foot, t + need)]),
+    ...feet.map((f): [number, number] => [Math.min(top, f - need), f]),
+    ...tops.flatMap((t) => feet.map((f): [number, number] => [t, f])),
+  ].filter(([t, f]) => f - t >= need - HAIR && t >= pageTop - HAIR && f <= pageFoot + HAIR && rests(t, f));
+  if (pairs.length === 0) return { y: first, tall };
+  const [y, end] = pairs.reduce((best, pair) => {
+    const less = pair[1] - pair[0] - (best[1] - best[0]);
+    return less < -HAIR || (less <= HAIR && pair[0] > best[0]) ? pair : best;
+  });
+  return { y, tall: end - y };
+}
+
+/**
+ * What the hand lays where a tool's plate may come: every other tool, whole, and every row of words and every
+ * small picture of anything else (a card's, the strip's, the title's, the ride's figures; `rowsIn`). Under the layer that dims the page
+ * nothing is read, as for a sheet.
+ */
+function thingsUnderPlate(elements: readonly LayoutElement[], tool: LayoutElement, page: Box, file: BindContext['file']): Span[] {
+  let from = 0;
+  elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
+  return elements.slice(from).filter((el) => el !== tool && shown(el)).flatMap((el) => (isTool(el) ? [spanOf(el)] : rowsIn(el, 0, 0, file, tool.box![H]!)));
+}
+/**
+ * What a thing shows that an edge may not cut, where the page shows it. Its rows of words: an element that says
+ * something takes the rows its words need in its width (src/ui/own-words.ts, `needOf`), the rows together where
+ * the composer sets them in its box (src/ui/compose.ts: at its top, at its foot, else in its middle), each as
+ * high as its letters: the leading between two rows is air, and an edge may stand in it. Where the rows are not
+ * sure, the element's whole box stands for its words: words beside an icon (the painter breaks them in the
+ * room the icon leaves), words that ask more than their box (the painter sets them smaller), and every word
+ * before the table of widths has come. A small picture (a pip, a picture beside a line), whole: one no taller
+ * than `tall`, a tool's height.
+ */
+function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file'], tall: number): Span[] {
+  const own: Span[] = [];
+  const whole = spanOf(el, x, y);
+  if (says(el)) {
+    const need = el.icon === undefined ? needOf(el, file) : null;
+    if (need === null || need.lines < 1 || need.height > whole.foot - whole.top + HAIR) own.push(whole);
+    else {
+      const air = whole.foot - whole.top - need.height;
+      const first = whole.top + (el.valign === 'top' ? 0 : el.valign === 'bottom' ? air : air / HALVES);
+      const high = need.height / need.lines;
+      const lead = Math.max(0, high - high / (el.line_height ?? LINE_HEIGHT)) / HALVES;
+      for (let n = 0; n < need.lines; n++) own.push({ left: whole.left, right: whole.right, top: first + n * high + lead, foot: first + (n + 1) * high - lead });
+    }
+  } else if (kids(el).filter(shown).length === 0 && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + HAIR) own.push(whole);
+  return [...own, ...kids(el).filter(shown).flatMap((k) => rowsIn(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
+}
+
+/**
+ * Where a tool's plate rests (the lead's ruling of Dec 6, 2026, 2:16 PM MT: "it rests as the sheet does, its
+ * top on a border of a line of the card above"). Laid, it ends at `foot` (over its tool's top edge) and holds
+ * `need`: its words, `words` high, and the air about them, `air` on a side; a line of them is `line` high. It
+ * may give: its foot stands where it was laid or on a border of a thing up to a line over that; its top where
+ * its lines ask, or on a border up to its words' height over that or half the air of a side under it; never off
+ * the page. Of those places it takes the one whose top and foot cut the fewest things (none, where one cuts
+ * none); of places that cut as little, the foot nearest its tool, then the top nearest where its lines ask it.
+ * PICK D8 (the ruling names the top; the foot cuts a row too where the plate is wider than its tool and lies
+ * over what stands beside it): the foot rests too, and only upward: under it the finger rests on the tool.
+ * PICK D9 (a sheet hides no line but the choice's; over the first tool of a column stand the title and the
+ * ride's figures): a plate may hide a whole row of anything.
+ * PICK D10 (the ruling names no bound; a plate over two cards, whose rows stand at different heights, or over
+ * a column of tools, finds its nearest rest that cuts nothing far off: measured, more than twice its height, or
+ * more than two tools from its own): its foot gives by a line of its words at the most, so it stays by its
+ * tool; its top by the height of its words at the most, so its air is never more than its words; within that
+ * it cuts as little as it may.
+ * PICK D11 (the same ruling; a plate that would cut a thing by a hair grew over whole rows to clear it): the
+ * plate may stand tighter about its words by half the air of a side, never more.
+ */
+function restOver(foot: number, need: number, line: number, words: number, air: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+  const pageTop = page[Y];
+  const cuts = (edge: number): number => things.filter((t) => t.top + HAIR < edge && edge < t.foot - HAIR).length;
+  const edges = [pageTop, ...things.flatMap((t) => [t.top, t.foot])];
+  const places = [foot, ...edges].filter((f) => f <= foot + HAIR && f >= foot - line - HAIR)
+    .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / HALVES + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f), off: Math.abs(t - (f - need)) })));
+  if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need };
+  const better = (a: typeof places[number], b: typeof places[number]): boolean => {
+    if (b.cut !== a.cut) return b.cut < a.cut;
+    if (Math.abs(b.f - a.f) > HAIR) return b.f > a.f;
+    if (Math.abs(b.off - a.off) > HAIR) return b.off < a.off;
+    return b.t < a.t - HAIR;
+  };
+  const best = places.reduce((a, b) => (better(a, b) ? b : a));
+  return { y: best.t, tall: best.f - best.t };
+}
+
+/** One line of a sheet: a pattern's copy with its own words, laid at the sheet's left. */
+function lineOf(pattern: LayoutElement, name: string, line: Line | null): LayoutElement {
+  const made = structuredClone(pattern);
+  made.name = name;
+  delete made.hidden;
+  delete made.children;
+  if (line !== null) { delete made.text; delete made.name_id; made.text_key = line.key; made.vars = line.vars; }
+  return made;
+}
+
+/**
+ * Stack lines in a sheet `wide` across with `pad` of air about them: each takes the lines its words need in
+ * that width, groups stand half the air apart (`gap`, where it is told: a sheet whose `pad` is the kit's inset
+ * keeps its card's own air between its groups). Returns the sheet's height, and whether a line took more lines
+ * than its pattern is set for. `as` (the sheet over a card): every line is set so, and a plate about a word
+ * stands so in the room; where it is not told a line set in the middle is set from the left, as before.
+ */
+function stack(groups: LayoutElement[][], wide: number, pad: number, file: BindContext['file'], gap: number = pad / HALVES, as?: 'left' | 'center'): { height: number; over: boolean } {
+  const inner = wide - pad * HALVES;
+  let y = pad;
+  let over = false;
+  groups.filter((group) => group.length > 0).forEach((group, n) => {
+    if (n > 0) y += gap;
+    for (const el of group) {
+      const own = el.box as Box;
+      // A piece that says nothing (a rule) and a plate about its word (the element's) keep their own height; a plate its width too.
+      const wordless = el.text === undefined && el.text_key === undefined && el.name_id === undefined;
+      const plated = el.part !== undefined;
+      el.box = [pad, y, plated ? Math.min(own[W], inner) : inner, own[H]];
+      if (plated && as === 'center') el.box[X] = pad + (inner - el.box[W]) / HALVES;
+      if (!wordless && !plated) {
+        const may = el.lines ?? 1;
+        const need = needOf(el, file);
+        // PICK D4 (src/ui/own-words.ts, `widthsOwed`: "what was laid then stands as composed, and is laid again
+        // when this ends"): before the table of widths has come a line stands in the lines its pattern is set for.
+        const lines = need?.lines ?? may;
+        if (lines > may) over = true;
+        el.lines = lines;
+        el.box[H] = need?.height ?? own[H] * lines;
+        if (as !== undefined) el.align = as;
+        else if (el.align === undefined || el.align === 'center') el.align = 'left';
+      }
+      y += el.box[H];
+    }
+  });
+  return { height: y + pad, over };
+}
+
+/** The pieces of a bound card a detail's lines are set by. */
+type Patterns = ReturnType<typeof patternsOf>;
+
+/**
+ * What a card says on demand, in groups, each line a copy of `text` or of the card's own piece of that kind:
+ * what it is; every stat line; the stage card; the evolve line. `name` begins every line's name.
+ * `whole` (the sheet, which hides its card): the card's name stands first, the stage card under a rule of the
+ * card's own, and a line whose kind the card lays no piece for is not said (as the sheet stood before the strip).
+ * Not `whole` (the strip, beside its card): the card's name is not said again, no rule is laid, and `New` or
+ * the rank and the element are set as `text` where the card lays no piece of theirs (rule 4 of 037 has them on
+ * demand, and the card's face of 037 holds neither).
+ */
+function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, told: CardTold, land: number, whole: boolean): LayoutElement[][] {
+  const fallback = c.kind === 'heal' || c.kind === 'gold';
+  const element = c.kind === 'weapon' && c.item !== null ? factsOf(c.item)?.element : undefined;
+  // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
+  const stage = told.mount === null || !hasWords(stageName(told.mount.id)) ? undefined : told.mount.id;
+  const partner = partnerLine(c.kind, c.item);
+  const rank = p.rank ?? (whole ? undefined : text);
+  const kind = p.kind ?? (whole ? undefined : text);
+  return [
+    // What it is: its name as the card shows it, `New` or its rank, its element.
+    [
+      ...(p.name === undefined || !whole ? [] : [lineOf(p.name, `${name} name`, null)]),
+      ...(rank === undefined || fallback ? [] : [lineOf(rank, `${name} rank`, c.isNew ? { key: RANK_NEW, vars: {} } : { key: RANK_CHANGE, vars: { from: c.rank - 1, to: c.rank } })]),
+      ...(kind === undefined || element === undefined ? [] : [lineOf(kind, `${name} element`, { key: `${ELEMENT_KEY}${element.toLowerCase()}`, vars: {} })]),
+    ],
+    // Every stat line of the pick (src/ui/card-lines.ts: the plan's own lines of this rank).
+    bodyLines(c.kind, c.item, c.rank, land).map((line, i) => lineOf(text, `${name} line ${i + 1}`, line)),
+    // THE STAGE CARD, WHOLE (the lead's ruling of Dec 6, 2026, 12:19 PM MT; game-plan/GAME-PLAN-text.md l.981:
+    // "the stage name and one line [...], never a health number (LR56). The stage word sits above the name"):
+    // under a rule of the card's own, the stage word, the stage's name, its one line.
+    // PICK D3 (the same ruling: "on the face of the card the gold band of the mount keeps run.card.mutation_line"):
+    // the detail does not say `Your mount gains {stage}.` again: the stage card names the stage.
+    stage === undefined || told.mount === null ? [] : [
+      ...(p.rule === undefined || !whole ? [] : [lineOf(p.rule, `${name} stage rule`, null)]),
+      lineOf(text, `${name} stage word`, { key: STAGE_WORD, vars: { n: told.mount.stage } }),
+      lineOf(p.name === undefined ? text : { ...text, style: p.name.style }, `${name} stage name`, { key: stageName(stage), vars: {} }),
+      lineOf(text, `${name} stage line`, { key: stageLine(stage), vars: {} }),
+    ],
+    // The evolve line, where the plan gives the item one.
+    partner === null ? [] : [lineOf(text, `${name} evolve line`, partner)],
+  ];
+}
+
+/** The sheet over a card: everything the card says, set as the card sets it. */
+function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): LayoutElement | null {
+  if (card.box === undefined) return null;
+  const p = patternsOf(card);
+  const text = p.stat ?? p.rank ?? p.name;
+  if (text === undefined) return null;
+  const name = `detail ${card.name}`;
+  const groups = (): LayoutElement[][] => saysOf(p, text, name, c, told, land, true);
+  // PICK D2 (rule 4, "the sheet over the card"; point 17 of the planning's mail, "the full text opens over it"):
+  // the sheet is as wide as its card and each line takes the lines its words need in it; it begins where the
+  // card does with its tags (so no half of a tag shows over it) and is as tall as its lines, never shorter than
+  // the card (so no line of the card shows under it); it stays on the page, its top and its foot on borders
+  // of what the hand lays (`rest`).
+  // THE SHEET IS SET AS THE CARD IT EXPLAINS (the lead's ruling of Dec 7, 2026, 3:22 AM MT on the sixth reader's
+  // table 28, row 3g: "its lines in the middle side to side, the inset of the kit on all four sides, and the face
+  // hugs its words top to bottom (where the face is fixed, the block stands in the middle top to bottom). If you
+  // hold that a sheet set from the left reads better on the phone, say why in one line and build that: then the
+  // inset of the kit stands on the left and the top alike").
+  // PICK D8 (the same ruling): "as the card" is read off the card's own name. Where the card sets its name in
+  // the middle (the computer, the iPad) every line of the sheet stands in the middle; where the card sets it
+  // from the left (the phones, the iPad's rows at the largest Text size: the card's words stand right of its
+  // picture and begin on one edge) the sheet's lines begin on one edge too: a stat line broken over two lines
+  // reads down one edge, and the sheet stands over a card whose words the eye has just read from that edge.
+  const wide = card.box[W]!;
+  const lines = groups();
+  const inset = kitInset(card, file);
+  const laid = stack(lines, wide, inset, file, p.pad / HALVES, p.name?.align === 'left' ? 'left' : 'center');
+  // BY INK, as a reader measures: the capitals of the first line and the baseline of the last stand at the inset,
+  // so the air a line's box holds over its capitals and under its baseline is no part of the sheet's height.
+  const flat = lines.flat();
+  const air = flat.length === 0 ? { over: 0, under: 0 } : { over: inkAir(flat[0]!, file).over, under: inkAir(flat[flat.length - 1]!, file).under };
+  const need = Math.ceil((laid.height - air.over - air.under) * HALVES - HAIR) / HALVES;
+  const page = pageOf(elements);
+  const x = kept(card.box[X]!, wide, page[X], page[W]);
+  const top = card.box[Y]! + Math.min(0, ...kids(card).filter((el) => el.hidden !== true && el.box !== undefined).map((el) => el.box![Y]!));
+  // Never shorter than its card (no line of the card shows under the sheet), and at rest on borders (`rest`).
+  const about = thingsAbout(elements, card, page).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
+  const { y, tall } = rest(top, card.box[Y]! + card.box[H]!, need, page, about);
+  // Where the face is fixed taller than its words ask (never shorter than its card; at rest on a border), the
+  // block stands in the middle top to bottom: as much face over the first capitals as under the last baseline.
+  const down = (tall - laid.height + air.under - air.over) / HALVES;
+  for (const el of flat) el.box![Y]! += down;
+  const sheet: LayoutElement = { name, box: [x, y, wide, tall], role: READ, children: flat };
+  if (card.part !== undefined) sheet.part = card.part;
+  if (card.slice_pt !== undefined) sheet.slice_pt = card.slice_pt;
+  return sheet;
+}
+
+/** The plate over a tool: what the tool does and, where the rules' door tells a reason, why it stands dim. */
+function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file'], told: ToolTold): LayoutElement | null {
+  if (tool.box === undefined) return null;
+  const word = tool.name.startsWith(TOOL) ? tool.name.slice(TOOL.length) : tool.name;
+  if (!hasWords(helpOf(word))) return null;
+  // The words are set as a card's own lines are (their size, and whether they grow with the Text size), in the kit's caption.
+  const card = elements.find(isCard);
+  const p = card === undefined ? undefined : patternsOf(card);
+  const text = p?.stat ?? p?.rank ?? p?.name;
+  if (p === undefined || text?.box === undefined) return null;
+  const name = `detail ${tool.name}`;
+  const line = (at: string, key: string): LayoutElement => {
+    const made: LayoutElement = { name: `${name} ${at}`, box: [...text.box!] as Box, style: CAPTION.style, lines: CAPTION.lines, text_key: key };
+    if (text.size !== undefined) made.size = text.size;
+    if (text.scales !== undefined) made.scales = text.scales;
+    return made;
+  };
+  // Rule 5 of 037: "A tool with no charge left and a tool that cannot act keep today's dimmed states, their
+  // reason on demand". The reason is read, not worked out: what the door tells of this tool, in the plan's line
+  // of it (`REASON`). A name the door does not know has no reason. (PICK D5, the spent charge's reason read off
+  // the tool's own dim, ends here: the door says it.)
+  const why: ToolWord | undefined = Object.hasOwn(told, word) ? told[word as keyof ToolTold] : undefined;
+  const reason = why === undefined ? null : REASON[why](word);
+  const groups = (): LayoutElement[][] => [[line('help', helpOf(word))], reason === null || !hasWords(reason) ? [] : [line('reason', reason)]];
+  // PICK D6 (point 20 of the planning's mail, "Phone: a long press shows the caption"): the caption stands over
+  // the tool's top edge, clear of the finger, about the tool's middle; as wide as the tool where its words hold
+  // in a caption's two lines, else wider by the card's air at a time, never wider than the page.
+  const page = pageOf(elements);
+  let wide = Math.min(tool.box[W]!, page[W]);
+  let lines = groups();
+  let laid = stack(lines, wide, p.pad, file);
+  while (laid.over && wide < page[W] && p.pad > 0) { wide = Math.min(page[W], wide + p.pad); lines = groups(); laid = stack(lines, wide, p.pad, file); }
+  for (const el of lines.flat()) el.align = 'center';
+  const x = kept(tool.box[X]! + (tool.box[W]! - wide) / HALVES, wide, page[X], page[W]);
+  // At rest on borders of what lies under it (`restOver`); where it grew for that, its words stand together in its middle.
+  const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
+  const first = lines.flat()[0]!;
+  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
+  for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (tall - laid.height) / HALVES;
+  return { name, box: [x, y, wide, tall], part: CAPTION.part, role: READ, children: lines.flat() };
+}
+
+/**
+ * Draw the detail on demand on a bound hand: the sheet over the card, or the plate over the tool, the fact
+ * names; laid last, over everything the hand holds. Returns what was laid, or null where the fact is null or
+ * not said, no hand is open, or the file lays no such card or tool: then nothing is changed.
+ * One line calls it from the hand's binder, after the hand is bound: `handDetail(elements, ctx, ui.handDetail)`.
+ */
+export function handDetail(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, detail: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold, tools: (state: State, hand: HandOverlay) => ToolTold = toolTold): LayoutElement | null {
+  const { state, file } = ctx;
+  const overlay = state?.run.overlay ?? null;
+  if (detail === null || detail === undefined || state === null || overlay === null || overlay.kind !== 'hand') return null;
+  let made: LayoutElement | null = null;
+  if ('card' in detail) {
+    const card = elements.filter(isCard)[detail.card];
+    const c = overlay.cards[detail.card];
+    if (card !== undefined && c !== undefined) made = cardSheet(elements, card, c, tell(state, c), state.meta.level.land, file);
+  } else {
+    const tool = elements.filter(isTool).find((el) => el.name === detail.tool || el.name === `${TOOL}${detail.tool}` || el.control === detail.tool);
+    if (tool !== undefined) made = toolPlate(elements, tool, file, tools(state, overlay));
+  }
+  if (made !== null) elements.push(made);
+  return made;
+}
+
+/** The name a hand's file gives the room of the detail strip, as it names its `build strip` (the apps builder's word of Dec 6, 2026, 6:40 PM MT: "build on `detail strip`"). */
+const STRIP = 'detail strip';
+
+/**
+ * The strip of a card: what the card says on demand (`saysOf`), in the file's room.
+ * PICK D27 (rule 4 names what stands on demand and not how the strip lays it; addendum 038 l.35 gives the room,
+ * "detail strip 640 by 42", wide and low): the groups stand side by side as columns of one width, the card's
+ * own air about each: what it is; every stat line; the stage card and the evolve line. The name is not said
+ * again: the card stands beside its strip.
+ * PICK D28 (no line says what a strip does whose lines ask more than its room): it keeps the room's top, its
+ * left and its width, and is as high as its tallest column asks, never lower than the room.
+ * A line is set as the file sets a line of the strip where its room holds one, else as the card sets its own.
+ */
+function cardStrip(room: LayoutElement, card: LayoutElement, c: HandCard, told: CardTold, land: number, file: BindContext['file']): boolean {
+  if (room.box === undefined) return false;
+  const p = patternsOf(card);
+  const text = kids(room).find((el) => says(el) && el.box !== undefined) ?? p.stat ?? p.rank ?? p.name;
+  if (text?.box === undefined) return false;
+  const columns = ((groups: LayoutElement[][]): LayoutElement[][] => [groups[0]!, groups[1]!, [...groups[2]!, ...groups[3]!]])(saysOf(p, text, STRIP, c, told, land, false)).filter((column) => column.length > 0);
+  if (columns.length === 0) return false;
+  const wide = (room.box[W]! - p.pad * (columns.length + 1)) / columns.length;
+  let tall = room.box[H]!;
+  columns.forEach((column, n) => {
+    tall = Math.max(tall, stack([column], wide + p.pad * HALVES, p.pad, file).height);
+    for (const el of column) el.box![X]! += n * (wide + p.pad);
+  });
+  room.box = [room.box[X]!, room.box[Y]!, room.box[W]!, tall];
+  room.children = columns.flat();
+  return true;
+}
+
+/**
+ * Draw the detail strip on a bound hand, from the fact of what has the focus of a mouse, keys or a controller
+ * (rule 4 of 037: "the detail strip, wherever a card or a tool has the focus"; the app's fact `ui.handFocus`,
+ * in the kinds of `handDetail`). The lead's ruling of Dec 6, 2026, 6:38 PM MT: "the place of the strip is read
+ * from an element the file names for it; where a file names none, no strip is drawn; for a tool the focus
+ * draws the plate over the top edge of the tool."
+ * - A file that names no room (`detail strip`, at its top): nothing is drawn and nothing changed; null.
+ * - A card in focus: the room is drawn with the card's lines (`cardStrip`) and returned.
+ *   PICK D29 (rule 8 of 037: "With keys or a controller on a phone, the detail strip stands where the hint line
+ *   stands"; addendum 038, rule 7, the same of the iPad): where the strip is drawn, a bare line of words the
+ *   file lays inside its room is hidden; with no focus that line stays and the room is not drawn.
+ * - A tool in focus: the room is not drawn; the plate over the tool is laid last, as a finger at rest lays it
+ *   (`handDetail`), and returned.
+ * - No focus, no hand open, a card or a tool the file does not lay: the room is not drawn; null.
+ * One line calls it from the hand's binder, after the hand is bound: `handStrip(elements, ctx, ui.handFocus)`.
+ */
+export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'state' | 'file'>, focus: HandDetail | undefined, tell: (state: State, card: HandCard) => CardTold = cardTold, tools: (state: State, hand: HandOverlay) => ToolTold = toolTold): LayoutElement | null {
+  const room = elements.find((el) => el.name === STRIP);
+  if (room === undefined) return null;
+  room.hidden = true;
+  const { state, file } = ctx;
+  const overlay = state?.run.overlay ?? null;
+  if (focus === null || focus === undefined || state === null || overlay === null || overlay.kind !== 'hand') return null;
+  if (!('card' in focus)) return handDetail(elements, ctx, focus, tell, tools);
+  const card = elements.filter(isCard)[focus.card];
+  const c = overlay.cards[focus.card];
+  const laid = room.box === undefined ? undefined : [...room.box] as Box;
+  if (card === undefined || c === undefined || laid === undefined || !cardStrip(room, card, c, tell(state, c), state.meta.level.land, file)) return null;
+  delete room.hidden;
+  for (const el of elements) if (el !== room && shown(el) && says(el) && el.part === undefined && el.control === undefined && holds(laid, el.box as Box)) el.hidden = true;
+  return room;
+}
+
+/**
+ * This file binds no screen. Every file of src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts),
+ * so it says so in a binder's own words: no screen, and nothing bound.
+ */
+export const screens = [] as const;
+export const bind: Binder = () => {};

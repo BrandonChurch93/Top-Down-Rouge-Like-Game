@@ -1,0 +1,75 @@
+{
+  "sheet": "Dusk Knight - Work In Progress - Land 1 bosses with the knight, the game itself in the upright phone window, 100 percent and 200, main 054cb0ea - 2779x2556.jpg",
+  "bytes": 2151044,
+  "sha256": "a1be8899239edb54fbf962e7964bac111b43b7aa5d0a702719c7dbe0ea1f73f3",
+  "main": "054cb0eab64119687111e5304adfd9751b198574",
+  "tree": "this branch at 53213eafc34a0ae714af9d2a7e052f9ab098e116 (it holds that main) with dev/dev.ts, dev/still.mjs and dev/family-sheet.py as this commit holds them; no file of the game changed",
+  "tool": "src/world/bodies/big/dev/still.mjs --replay <the ride> --fight 2 --moment rest::0.85 --windows phoneUpright --beside enemy_la1_siege_breaker_ogre:-6.0:-3.7,enemy_la1_brigand_quarrelmaster:-2.6:-3.7,enemy_la1_powder_badger:-6.0:4.0,enemy_la1_fox_plunder_rider:-2.6:4.0 --pack kept, then dev/family-sheet.py <still> 140 1030 800 1020 2 <folder> <what> beside",
+  "still": {
+    "file": "out/work/giants/famp/fight2-phoneUpright-rules.png",
+    "sha256": "ccdecfb50881c47393e221a64d6a42782adc092a9c5dc1cbe062cb2412ff774f",
+    "window": "phoneUpright",
+    "width": 1179,
+    "height": 2556,
+    "step": 41044,
+    "tick": 40034,
+    "phase": "rest",
+    "pxPerL": "96.44 as the tool printed it",
+    "painter": "rules"
+  },
+  "ride": {
+    "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+    "sha256": "f19b417852a4d0c69e3f9a9f27419c8283c2169259d8c95f8c37c91391a2cbad",
+    "said": "level LA1.6, rider all, seed 20261202, recorded in the upright phone's own shape by dev/part-ride.mjs --window phoneUpright on the tree of c46db3c3; 41986 steps"
+  },
+  "pack": {
+    "folder": "out/work/giants/famp/pack",
+    "said": "a private pack under out/, made by dev/pack-passed.mjs with body-la1-fox-plunder-rider and body-la1-powder-badger let in (both wait whole in pipeline/art/held.json; no committed pack holds them). The door loads of a pack only the groups a level's bodies lie in: the page's besideEnter() asked it for the four beside by name (before it, the Siege-Breaker Ogre and the Powder-Badger were drawn as nothing on LA1.6)."
+  },
+  "placedByTheRules": [
+    "the knight",
+    "enemy_la1_skull_banner_warchief (the fight of this ride, in his rest)",
+    "his standard (the part, by its own painter)",
+    "the small bodies, the ring, the floor, the props, the weapons' effects, the top strip"
+  ],
+  "drawnBesideByThePage": [
+    {
+      "look": "enemy_la1_siege_breaker_ogre",
+      "dxL": -6.0,
+      "dyL": -3.7,
+      "state": "rest"
+    },
+    {
+      "look": "enemy_la1_brigand_quarrelmaster",
+      "dxL": -2.6,
+      "dyL": -3.7,
+      "state": "rest"
+    },
+    {
+      "look": "enemy_la1_powder_badger",
+      "dxL": -6.0,
+      "dyL": 4.0,
+      "state": "rest"
+    },
+    {
+      "look": "enemy_la1_fox_plunder_rider",
+      "dxL": -2.6,
+      "dyL": 4.0,
+      "state": "rest"
+    }
+  ],
+  "besideSaid": "each by its own painter through the sink the scene hands the Warchief, at the game size on the game floor; the rules place none of the four there, and they face as he faces",
+  "without": [
+    "the Battlement Gargoyle (no part in assets-src/)"
+  ],
+  "part": {
+    "x": 140,
+    "y": 1030,
+    "w": 800,
+    "h": 1020,
+    "times": 2,
+    "colours": 230396,
+    "placed": "to the right of the window (the tool's word beside); black below it"
+  },
+  "made": "Dec 6, 2026, 3:31 AM MT"
+}

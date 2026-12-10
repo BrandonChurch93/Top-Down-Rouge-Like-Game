@@ -1,0 +1,153 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_slabs.py",
+ "tree": "5c188bf375f4c2ccc28ce899cb25f234abc31e8d",
+ "the_stills_tree": "fe3fda252b73ca16f7f3513d31d52350c159e5e9",
+ "main": "main 06f459f6",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_stills_made_by": "node tests/world/floors/dev/courtyard-still.mjs --windows ipad,phoneUpright --crowd closer --before",
+ "the_slabs_stone": {
+  "read_from": [
+   "paving_a.png",
+   "paving_b.png",
+   "paving_c.png",
+   "paving_d.png",
+   "paving_e.png",
+   "paving_f.png"
+  ],
+  "at_least_as_light_as": 131.67,
+  "at_least_as_blue_as": 96.0,
+  "a_slabs_face_is_at_least_L2": 0.02
+ },
+ "windows": {
+  "ipad": {
+   "tick": 2892,
+   "clock_s": 48.2,
+   "the_view": {
+    "x": -5.303236274745641,
+    "y": -11.942293262779831,
+    "w": 16.18709658410564,
+    "h": 12.140322438079231
+   },
+   "px_a_L": 126.52,
+   "the_foot_the_state_gives_px": [
+    746.1,
+    1330.0
+   ],
+   "the_pillar_as_drawn_box": [
+    666,
+    1166,
+    829,
+    1371
+   ],
+   "the_pillar_as_drawn_high_px": 206,
+   "the_pillar_as_drawn_high_L": 1.628,
+   "its_middle_beside_the_foot_px": 1.4,
+   "the_whole_stills_differ_px": 5504,
+   "the_bare_fields_differ_px": 9831,
+   "what_went_box": [
+    708,
+    1168,
+    907,
+    1266
+   ],
+   "what_went_nearest_the_foot_px": 76.9,
+   "what_went_nearest_the_foot_L": 0.608,
+   "a_slabs_face_is_at_least_px": 320.1,
+   "the_slabs_stone_within_the_bound_before_px": 4525,
+   "its_largest_patch_before_px": 1085,
+   "the_slabs_stone_within_the_bound_after_px": 716,
+   "its_largest_patch_after_px": 89,
+   "stills": {
+    "after": {
+     "file": "out/work/floors/slabs/courtyard-ipad-crowd-closer-through-the-door.png",
+     "sha256": "ab41fc53c8b5f7af27abaf22634952a42da07742ade3aaeda071b2657a13a407"
+    },
+    "after_bare": {
+     "file": "out/work/floors/slabs/courtyard-ipad-crowd-closer-part-bare.png",
+     "sha256": "cf699950a12b14e0eb7c403a78767d2feec03b1eefaff75a60806afc0e426088"
+    },
+    "before": {
+     "file": "out/work/floors/slabs/courtyard-ipad-crowd-closer-before-whole.png",
+     "sha256": "65c8270474b463178c14f6818449c04afebe078f9dddd7e7c32125721ee50f47"
+    },
+    "before_bare": {
+     "file": "out/work/floors/slabs/courtyard-ipad-crowd-closer-before-bare.png",
+     "sha256": "1eed6df839a6664a16f1fee05f08d5570e1abd0041055f8b0b692a3939ae0b1d"
+    }
+   },
+   "enemies": 36
+  },
+  "phoneUpright": {
+   "tick": 2515,
+   "clock_s": 41.92,
+   "the_view": {
+    "x": -5.555831358622929,
+    "y": -9.421719397453964,
+    "w": 9.29756872488402,
+    "h": 20.15656120509207
+   },
+   "px_a_L": 126.81,
+   "the_foot_the_state_gives_px": [
+    343.0,
+    1521.7
+   ],
+   "the_pillar_as_drawn_box": [
+    263,
+    1358,
+    426,
+    1563
+   ],
+   "the_pillar_as_drawn_high_px": 206,
+   "the_pillar_as_drawn_high_L": 1.625,
+   "its_middle_beside_the_foot_px": 1.5,
+   "the_whole_stills_differ_px": 4955,
+   "the_bare_fields_differ_px": 9874,
+   "what_went_box": [
+    305,
+    1359,
+    504,
+    1458
+   ],
+   "what_went_nearest_the_foot_px": 76.6,
+   "what_went_nearest_the_foot_L": 0.604,
+   "a_slabs_face_is_at_least_px": 321.6,
+   "the_slabs_stone_within_the_bound_before_px": 4428,
+   "its_largest_patch_before_px": 1083,
+   "the_slabs_stone_within_the_bound_after_px": 612,
+   "its_largest_patch_after_px": 46,
+   "stills": {
+    "after": {
+     "file": "out/work/floors/slabs/courtyard-phoneUpright-crowd-closer-through-the-door.png",
+     "sha256": "c59d3d7af564126c1aaeb832b36b5db704cf224c5247e6edcb67345c4b9b2c2d"
+    },
+    "after_bare": {
+     "file": "out/work/floors/slabs/courtyard-phoneUpright-crowd-closer-part-bare.png",
+     "sha256": "38fdf7081fff9dba668774e8dc8ea95dcb58ea8126c841669c6982daceaa2af6"
+    },
+    "before": {
+     "file": "out/work/floors/slabs/courtyard-phoneUpright-crowd-closer-before-whole.png",
+     "sha256": "a14b8526535ba9e2b38ad9ebda8fc512cd767520b5660f4671a5a184ce4f482c"
+    },
+    "before_bare": {
+     "file": "out/work/floors/slabs/courtyard-phoneUpright-crowd-closer-before-bare.png",
+     "sha256": "cf3e732a13c8d4777c7df45273e1ad98343a0cb0597f4fc2d3a65066b7410583"
+    }
+   },
+   "enemies": 30
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - No loose paving by the foot of a pillar, before and after, LA1.3 at the closer view, the iPad and the upright phone, main 06f459f6 - 1538x3979.jpg",
+   "bytes": 1956035,
+   "quality": 92,
+   "size": [
+    1538,
+    3979
+   ]
+  }
+ ],
+ "fault": "1. THE PILLAR NOW STANDS ON BARE MEADOW (the thing's ground): with the slabs gone nothing of stone lies by its foot but its own plinth, and it reads as set down on the grass more than as what is left of a paved court. 2. A GROUP STAYS BEYOND THE BOUND (upper left of every panel; three L from this foot by the lay's own sum, STATED, a probe of mine no test holds): an eye that read the near slabs as a fallen piece may read a group that stays so too, and by the same probe a group stays a little outside the bound at two pillars no still shows (pillar 3: 1.67 L, in front of it; pillar 6: 1.75 L; their bound 1.64 L). The bound is the pillar's own height, by the ruling. 3. THE WORN EARTH under a group goes with it (three patches of the six): by the pillars the ground is a little greener than elsewhere. 4. NOT SHOWN: the four other pillars that lose a group (1, 3, 5, 6); the test holds all eight, no still shows them. 5. NOT MINE, ruled Dec 6, 5:20 AM MT: the crowd as one dark mass and the outline's weight. 6. THE GROUND'S SOFTNESS at this view (the pack drawn larger than cut): ruled to wait on the megabytes.",
+ "seen": "In both windows the five slabs that lay behind the pillar's shaft to its right, half an L from its foot, are gone, and grass and worn earth lie there. The pillar, its plinth, the flowers at its foot and every body are the same px before and after: the whole stills differ only where the bare fields differ. The group at the upper left of each panel lies beyond the bound and stays. LOOKED AT AT THEIR OWN PX: both whole stills of both windows about the pillar (600 by 400 px each), the iPad's two bare fields (600 by 530 px); the page whole at about nine tenths of its size."
+}

@@ -1,0 +1,22 @@
+{
+  "part": "fx-glaive",
+  "pack": "common",
+  "size": {
+    "px": 246.87,
+    "setting": "w_glaive_radius_L",
+    "closer": "field_zoom_start"
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "flight",
+      "anchor": [
+        194.0,
+        191.0
+      ],
+      "file": "pieces/flight.png",
+      "from": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+    }
+  ]
+}

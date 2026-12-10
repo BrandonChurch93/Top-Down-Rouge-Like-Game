@@ -1,0 +1,1242 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_earth.py",
+ "tree": "bd6f9e58c1c147d4a4836d8c70ff56f651852708",
+ "the_stills_tree": "d6540d8e924dea8adeef3ee539f08a41acd91006",
+ "main": "the bodies as on main 7e5612b0",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_offers": {
+  "7": {
+   "folder": "out/work/floors/earth7",
+   "pack": "out/work/floors/earth7-pack",
+   "files": [
+    "base.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_earth.py <the earth's take or -> <the base's take> <folder>",
+   "part": "floor-la1",
+   "offer": "earth",
+   "take": "floor_base_t11.png",
+   "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+   "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "overlap_px": 160,
+   "earth_take": null,
+   "earth_in_use": "floor_earth_t7.png",
+   "earth_in_use_sha256": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
+   "wear": {},
+   "frames_added": 0
+  },
+  "8": {
+   "folder": "out/work/floors/earth8",
+   "pack": "out/work/floors/earth8-pack",
+   "files": [
+    "base.png",
+    "wear_a.png",
+    "wear_b.png",
+    "wear_c.png",
+    "wear_d.png",
+    "wear_e.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_earth.py <the earth's take or -> <the base's take> <folder>",
+   "part": "floor-la1",
+   "offer": "earth",
+   "take": "floor_base_t11.png",
+   "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+   "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "overlap_px": 160,
+   "earth_take": "floor_earth_t8.png",
+   "earth_in_use": "floor_earth_t7.png",
+   "earth_in_use_sha256": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
+   "wear": {
+    "wear_a": {
+     "sha256": "b106004559fdd3ae1de0cd80d10313ccab3f6fa20f04a7bd23a8b1677aa8267e",
+     "px": [
+      985,
+      335
+     ]
+    },
+    "wear_b": {
+     "sha256": "888cb5cc507c9c0bf91b47b3e1071a2ea41bb329c25220101daaa1fc2501be9a",
+     "px": [
+      690,
+      296
+     ]
+    },
+    "wear_c": {
+     "sha256": "0fd1294300f0e1dd2b7e52d8490f9c3b9d95b6cec7c7c2b6de24608bd4b038d3",
+     "px": [
+      591,
+      414
+     ]
+    },
+    "wear_d": {
+     "sha256": "7c9cedb194e7f2bbddbc89d68b6b8fe6d2aa97fc2ddde105b7315d89b4fc7647",
+     "px": [
+      394,
+      296
+     ]
+    },
+    "wear_e": {
+     "sha256": "b3961f09ad6fd649f4680067357e59f836d51c1e3bda4a4eaa7d530d4b92aff2",
+     "px": [
+      256,
+      197
+     ]
+    }
+   },
+   "frames_added": 0,
+   "earth_take_sha256": "74a0d38bc69143e6c4f8235d666e7f7c1eed4ee31c3c1f3c54dfa2878b5b77e9",
+   "earth_take_px": [
+    1254,
+    1254
+   ],
+   "earth_mean_rgb": [
+    203.9,
+    152.1,
+    75.5
+   ],
+   "earth_in_use_mean_rgb": [
+    204.4,
+    150.5,
+    78.2
+   ]
+  },
+  "9": {
+   "folder": "out/work/floors/earth9",
+   "pack": "out/work/floors/earth9-pack",
+   "files": [
+    "base.png",
+    "wear_a.png",
+    "wear_b.png",
+    "wear_c.png",
+    "wear_d.png",
+    "wear_e.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_earth.py <the earth's take or -> <the base's take> <folder>",
+   "part": "floor-la1",
+   "offer": "earth",
+   "take": "floor_base_t11.png",
+   "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+   "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "overlap_px": 160,
+   "earth_take": "floor_earth_t9.png",
+   "earth_in_use": "floor_earth_t7.png",
+   "earth_in_use_sha256": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
+   "wear": {
+    "wear_a": {
+     "sha256": "875ea798a8589849b91ed7d3ad3f11f740d1cf398c1e75c77534701c004e4958",
+     "px": [
+      985,
+      335
+     ]
+    },
+    "wear_b": {
+     "sha256": "9a24104921fe7cfe12251ab09b64a331a7513dd44d6384299b0fef1ed2312687",
+     "px": [
+      690,
+      296
+     ]
+    },
+    "wear_c": {
+     "sha256": "db8390585cd95ba9fbdf18d0999016e386d97927c43bae42eb65983495df7686",
+     "px": [
+      591,
+      414
+     ]
+    },
+    "wear_d": {
+     "sha256": "14655eb6adac6e7a2329a9246732be941da0a4a66d1fca9e9da1644f8d24c41c",
+     "px": [
+      394,
+      296
+     ]
+    },
+    "wear_e": {
+     "sha256": "743c3b645b46038126c5a079ac297a42bb9db758cac28935a409dcf3d9f6c3f0",
+     "px": [
+      256,
+      197
+     ]
+    }
+   },
+   "frames_added": 0,
+   "earth_take_sha256": "6487f857894c2da3969713e9893fd9f71afec69bffdf8dd2a05e327e19dd6479",
+   "earth_take_px": [
+    1254,
+    1254
+   ],
+   "earth_mean_rgb": [
+    202.9,
+    151.5,
+    73.7
+   ],
+   "earth_in_use_mean_rgb": [
+    204.4,
+    150.5,
+    78.2
+   ]
+  },
+  "10": {
+   "folder": "out/work/floors/earth10",
+   "pack": "out/work/floors/earth10-pack",
+   "files": [
+    "base.png",
+    "wear_a.png",
+    "wear_b.png",
+    "wear_c.png",
+    "wear_d.png",
+    "wear_e.png"
+   ],
+   "made": "python3 assets-src/floor-la1/offer_earth.py <the earth's take or -> <the base's take> <folder>",
+   "part": "floor-la1",
+   "offer": "earth",
+   "take": "floor_base_t11.png",
+   "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+   "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+   "base_px": [
+    1094,
+    1094
+   ],
+   "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+   "overlap_px": 160,
+   "earth_take": "floor_earth_t10.png",
+   "earth_in_use": "floor_earth_t7.png",
+   "earth_in_use_sha256": "713ca6ff30834a5b8a2dd41539d1e4521b322ee893ca0e626ea89a3e1d22b87c",
+   "wear": {
+    "wear_a": {
+     "sha256": "511cbf7bdd67f0a0742ce16350597b744b5ec4747555e2381e5393670e56115e",
+     "px": [
+      985,
+      335
+     ]
+    },
+    "wear_b": {
+     "sha256": "a7cd6dc1795242c9ff61ccf49f4e54b26048b74f16a1e4d8f2b0c561d01641d4",
+     "px": [
+      690,
+      296
+     ]
+    },
+    "wear_c": {
+     "sha256": "01578f1dc41e25234b1b085b4de5ae3d844a3758d12526681391b10fe83a8710",
+     "px": [
+      591,
+      414
+     ]
+    },
+    "wear_d": {
+     "sha256": "888f4621d139ee0153a2cfdc46c18137820157c643b7bd35a8147b66b7903cc9",
+     "px": [
+      394,
+      296
+     ]
+    },
+    "wear_e": {
+     "sha256": "2a95261ed36ccf46e55d49b2c5a0d0cc4c44496f2e07acad22a6666d789d268c",
+     "px": [
+      256,
+      197
+     ]
+    }
+   },
+   "frames_added": 0,
+   "earth_take_sha256": "f945104eed6b62227d6a20d272c31ade212b7d006e9f931a668bcd4b504bc083",
+   "earth_take_px": [
+    1254,
+    1254
+   ],
+   "earth_mean_rgb": [
+    206.6,
+    154.1,
+    76.6
+   ],
+   "earth_in_use_mean_rgb": [
+    204.4,
+    150.5,
+    78.2
+   ]
+  }
+ },
+ "my_pick": 8,
+ "the_lays_word_of_quality": "high",
+ "nothing_packed_no_file_of_the_game": true,
+ "views": {
+  "data": {
+   "ipad": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.322903732061257,
+     "w": 15.588457268119896,
+     "h": 11.691342951089922
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 131.38,
+    "the_tiles_side_L": 8.327036999999999,
+    "the_tiles_side_measured_on_the_bare_field_px": 1094.0,
+    "measured_along": "x",
+    "the_lays_side_times_the_stills_px_a_L": 1094.0,
+    "the_wear_as_drawn_lies_px_from_where_the_facts_view_puts_it": [
+     0.0,
+     -4.5
+    ],
+    "that_is_L": [
+     0.0,
+     -0.0343
+    ],
+    "a_frame_of_the_wear_is_laid_this_much_wider_and_higher_than_the_packs_frame_at_most": {
+     "wear_a": [
+      1.0103,
+      1.006
+     ],
+     "wear_d": [
+      1.0341,
+      1.0068
+     ],
+     "wear_c": [
+      1.0172,
+      1.0049
+     ],
+     "wear_e": [
+      1.0159,
+      1.0103
+     ],
+     "wear_b": [
+      1.0681,
+      1.0102
+     ]
+    },
+    "pictures_of_the_wear_the_lay_lays_in_the_views_box": 50,
+    "share_of_the_window_under_the_wear_so_laid": 0.528,
+    "the_box_of_the_plainest_grass": [
+     0,
+     494,
+     286,
+     684
+    ],
+    "the_knight_on_the_still_px": [
+     1024.0,
+     836.7
+    ],
+    "takes": {
+     "7": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.03,
+      "far_from_the_tile_in_use": 12.33,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 4.19
+     },
+     "8": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.03,
+      "far_from_the_tile_in_use": 12.33,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 4.21,
+      "the_whole_stills_differ_from_todays_px": 1316632,
+      "the_bare_fields_differ_from_todays_px": 1325673,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 0.53,
+       "9": 3.58,
+       "10": 3.33
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.986,
+       "9": 0.58,
+       "10": 0.585
+      },
+      "with_nothing_laid_it_would_lie": 3.4
+     },
+     "9": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.03,
+      "far_from_the_tile_in_use": 12.33,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 4.18,
+      "the_whole_stills_differ_from_todays_px": 1350136,
+      "the_bare_fields_differ_from_todays_px": 1359382,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.49,
+       "9": 0.55,
+       "10": 3.84
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.581,
+       "9": 0.987,
+       "10": 0.538
+      },
+      "with_nothing_laid_it_would_lie": 4.03
+     },
+     "10": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.03,
+      "far_from_the_tile_in_use": 12.33,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 4.19,
+      "the_whole_stills_differ_from_todays_px": 1330169,
+      "the_bare_fields_differ_from_todays_px": 1339199,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.3,
+       "9": 3.89,
+       "10": 0.53
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.585,
+       "9": 0.538,
+       "10": 0.987
+      },
+      "with_nothing_laid_it_would_lie": 3.62
+     }
+    },
+    "stills": {
+     "take 7 whole": {
+      "file": "out/work/floors/earth7-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "93ee100d6725bfce4aa02bb041c560d19edad38ee476ffe695820e9aac9e46bf"
+     },
+     "take 7 bare": {
+      "file": "out/work/floors/earth7-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "07e70bc0bf5a11206610c7ca51a2c6c5a0b30654261239bf182813fa1c5d2d96"
+     },
+     "take 8 whole": {
+      "file": "out/work/floors/earth8-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "6920549cd98a781dc0509ae20778e28b578546c2a5f9927f7316d46913fc5d61"
+     },
+     "take 8 bare": {
+      "file": "out/work/floors/earth8-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "1d2c22154ebd7fa3d22e0ee8d387555ee76ee3369f01fb06973379bef4f06cf9"
+     },
+     "take 9 whole": {
+      "file": "out/work/floors/earth9-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "de3843896105ef279334b2b9d7aa3901486c0ae636e4250d0c9b0239ba43083f"
+     },
+     "take 9 bare": {
+      "file": "out/work/floors/earth9-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "7274fdcb6b05fb587e1bb3b348dde707b1061eb949f1b7b2dcbaf156d39feab2"
+     },
+     "take 10 whole": {
+      "file": "out/work/floors/earth10-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "6bc58042108749bf08ec1ab259097acf71fee1879d55fd92b008a11a6ec70bea"
+     },
+     "take 10 bare": {
+      "file": "out/work/floors/earth10-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "befb337eaa4ca0603ba9b5e487a23592438e69b6393105aec5abb8aeac4be4cb"
+     }
+    },
+    "three": {
+     "box": [
+      338,
+      910,
+      624,
+      1100
+     ],
+     "shares_paving_earth_grass": [
+      0.173,
+      0.218,
+      0.609
+     ]
+    },
+    "full": {
+     "box": [
+      182,
+      1326,
+      468,
+      1516
+     ],
+     "shares_paving_earth_grass": [
+      0.005,
+      0.718,
+      0.277
+     ]
+    }
+   },
+   "phoneUpright": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -3.258931153670189,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 128.59,
+    "the_tiles_side_L": 8.327036999999999,
+    "the_tiles_side_measured_on_the_bare_field_px": 1071.0,
+    "measured_along": "y",
+    "the_lays_side_times_the_stills_px_a_L": 1070.76,
+    "the_wear_as_drawn_lies_px_from_where_the_facts_view_puts_it": [
+     0.0,
+     -4.25
+    ],
+    "that_is_L": [
+     0.0,
+     -0.0331
+    ],
+    "a_frame_of_the_wear_is_laid_this_much_wider_and_higher_than_the_packs_frame_at_most": {
+     "wear_d": [
+      1.0341,
+      1.0068
+     ],
+     "wear_b": [
+      1.0681,
+      1.0102
+     ],
+     "wear_a": [
+      1.0103,
+      1.006
+     ],
+     "wear_c": [
+      1.0172,
+      1.0049
+     ],
+     "wear_e": [
+      1.0159,
+      1.0103
+     ]
+    },
+    "pictures_of_the_wear_the_lay_lays_in_the_views_box": 55,
+    "share_of_the_window_under_the_wear_so_laid": 0.538,
+    "the_box_of_the_plainest_grass": [
+     806,
+     624,
+     1092,
+     814
+    ],
+    "the_knight_on_the_still_px": [
+     589.5,
+     1208.4
+    ],
+    "takes": {
+     "7": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.73,
+      "far_from_the_tile_in_use": 11.35,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 3.91
+     },
+     "8": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.73,
+      "far_from_the_tile_in_use": 11.35,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 3.86,
+      "the_whole_stills_differ_from_todays_px": 1292402,
+      "the_bare_fields_differ_from_todays_px": 1292402,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 0.44,
+       "9": 3.65,
+       "10": 3.37
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.991,
+       "9": 0.575,
+       "10": 0.58
+      },
+      "with_nothing_laid_it_would_lie": 3.42
+     },
+     "9": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.73,
+      "far_from_the_tile_in_use": 11.35,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 3.87,
+      "the_whole_stills_differ_from_todays_px": 1327593,
+      "the_bare_fields_differ_from_todays_px": 1327593,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.56,
+       "9": 0.45,
+       "10": 3.92
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.576,
+       "9": 0.991,
+       "10": 0.535
+      },
+      "with_nothing_laid_it_would_lie": 4.11
+     },
+     "10": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.73,
+      "far_from_the_tile_in_use": 11.35,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 3.86,
+      "the_whole_stills_differ_from_todays_px": 1305292,
+      "the_bare_fields_differ_from_todays_px": 1305292,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.34,
+       "9": 3.97,
+       "10": 0.45
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.581,
+       "9": 0.536,
+       "10": 0.991
+      },
+      "with_nothing_laid_it_would_lie": 3.65
+     }
+    },
+    "stills": {
+     "take 7 whole": {
+      "file": "out/work/floors/earth7-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "ff38d65ca9c6fdffd76cf0b7c3ddc2674daf876fa4514629c56a2d1b385c39c0"
+     },
+     "take 7 bare": {
+      "file": "out/work/floors/earth7-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "ff38d65ca9c6fdffd76cf0b7c3ddc2674daf876fa4514629c56a2d1b385c39c0"
+     },
+     "take 8 whole": {
+      "file": "out/work/floors/earth8-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "b6af6f43aa52fb3119307b59d8a61b3009e0bef3d2ffa86dc6cf510addac9754"
+     },
+     "take 8 bare": {
+      "file": "out/work/floors/earth8-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "b6af6f43aa52fb3119307b59d8a61b3009e0bef3d2ffa86dc6cf510addac9754"
+     },
+     "take 9 whole": {
+      "file": "out/work/floors/earth9-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "01b43862d8571e6630fa0c19b3f2d4743638bacccab957498f9114abac27ef54"
+     },
+     "take 9 bare": {
+      "file": "out/work/floors/earth9-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "01b43862d8571e6630fa0c19b3f2d4743638bacccab957498f9114abac27ef54"
+     },
+     "take 10 whole": {
+      "file": "out/work/floors/earth10-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "1893328a286f153cc1a8530ccf2b0bc9602a6629f543ccfe426745a821ae18c4"
+     },
+     "take 10 bare": {
+      "file": "out/work/floors/earth10-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "1893328a286f153cc1a8530ccf2b0bc9602a6629f543ccfe426745a821ae18c4"
+     }
+    },
+    "three": {
+     "box": [
+      390,
+      26,
+      676,
+      216
+     ],
+     "shares_paving_earth_grass": [
+      0.194,
+      0.587,
+      0.218
+     ]
+    },
+    "full": {
+     "box": [
+      676,
+      26,
+      962,
+      216
+     ],
+     "shares_paving_earth_grass": [
+      0.004,
+      0.847,
+      0.148
+     ]
+    }
+   },
+   "wide": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.26025001401766,
+     "w": 18,
+     "h": 10.125
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 106.67,
+    "the_tiles_side_L": 8.327036999999999,
+    "the_tiles_side_measured_on_the_bare_field_px": 888.0,
+    "measured_along": "x",
+    "the_lays_side_times_the_stills_px_a_L": 888.22,
+    "the_wear_as_drawn_lies_px_from_where_the_facts_view_puts_it": [
+     0.0,
+     -3.5
+    ],
+    "that_is_L": [
+     0.0,
+     -0.0328
+    ],
+    "a_frame_of_the_wear_is_laid_this_much_wider_and_higher_than_the_packs_frame_at_most": {
+     "wear_a": [
+      1.0103,
+      1.006
+     ],
+     "wear_d": [
+      1.0341,
+      1.0068
+     ],
+     "wear_c": [
+      1.0172,
+      1.0049
+     ],
+     "wear_e": [
+      1.0159,
+      1.0103
+     ],
+     "wear_b": [
+      1.0681,
+      1.0102
+     ]
+    },
+    "pictures_of_the_wear_the_lay_lays_in_the_views_box": 53,
+    "share_of_the_window_under_the_wear_so_laid": 0.541,
+    "the_box_of_the_plainest_grass": [
+     130,
+     312,
+     416,
+     502
+    ],
+    "the_knight_on_the_still_px": [
+     960.0,
+     589.1
+    ],
+    "takes": {
+     "7": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.23,
+      "far_from_the_tile_in_use": 11.29,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.63
+     },
+     "8": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.23,
+      "far_from_the_tile_in_use": 11.29,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.65,
+      "the_whole_stills_differ_from_todays_px": 892903,
+      "the_bare_fields_differ_from_todays_px": 901040,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 0.47,
+       "9": 3.54,
+       "10": 3.25
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.988,
+       "9": 0.574,
+       "10": 0.589
+      },
+      "with_nothing_laid_it_would_lie": 3.35
+     },
+     "9": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.23,
+      "far_from_the_tile_in_use": 11.29,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.64,
+      "the_whole_stills_differ_from_todays_px": 916642,
+      "the_bare_fields_differ_from_todays_px": 925056,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.45,
+       "9": 0.48,
+       "10": 3.75
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.575,
+       "9": 0.989,
+       "10": 0.537
+      },
+      "with_nothing_laid_it_would_lie": 3.96
+     },
+     "10": {
+      "the_grass_far_from_take_11s_tile_laid_there": 1.23,
+      "far_from_the_tile_in_use": 11.29,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.61,
+      "the_whole_stills_differ_from_todays_px": 901840,
+      "the_bare_fields_differ_from_todays_px": 910082,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.21,
+       "9": 3.81,
+       "10": 0.47
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.59,
+       "9": 0.536,
+       "10": 0.989
+      },
+      "with_nothing_laid_it_would_lie": 3.54
+     }
+    },
+    "stills": {
+     "take 7 whole": {
+      "file": "out/work/floors/earth7-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "cce4a4203b543128de622ed1d4c09f7c98704a1f9f4029c764e723e6869e1a46"
+     },
+     "take 7 bare": {
+      "file": "out/work/floors/earth7-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "3bf14e01b3eaeb0e8249d192cca3986ba9b33e2f2d698dbe9ef0cd9166a095f6"
+     },
+     "take 8 whole": {
+      "file": "out/work/floors/earth8-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "f5073ce5c0a8862372ef8273eb721a15f9105f9c072f189f73154b6d59e66adb"
+     },
+     "take 8 bare": {
+      "file": "out/work/floors/earth8-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "bb9e32b88dbd60dd032b52577a481d389da5c2adbbca765c88f72ff9a50ea8e8"
+     },
+     "take 9 whole": {
+      "file": "out/work/floors/earth9-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "bba0258b9904e3228495546d5cc0ff5f582910334d5aae2db41c9fef223a5030"
+     },
+     "take 9 bare": {
+      "file": "out/work/floors/earth9-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "6d1e5482b87dbad201548fcd2439f27357addad20c52ee1351f5a89aa4eea59d"
+     },
+     "take 10 whole": {
+      "file": "out/work/floors/earth10-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "1b22b14680242d7ff8f4f5a31803f39619b71b5fcfe75da709edbc31fd752072"
+     },
+     "take 10 bare": {
+      "file": "out/work/floors/earth10-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "72d1fea4704db55c393d77a20243f4873770111e3a7c94d4554d31a07e833dca"
+     }
+    },
+    "three": {
+     "box": [
+      390,
+      650,
+      676,
+      840
+     ],
+     "shares_paving_earth_grass": [
+      0.147,
+      0.176,
+      0.677
+     ]
+    },
+    "full": {
+     "box": [
+      1378,
+      598,
+      1664,
+      788
+     ],
+     "shares_paving_earth_grass": [
+      0.051,
+      0.681,
+      0.268
+     ]
+    }
+   }
+  },
+  "one": {
+   "ipad": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.727431885322541,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "the_start_of_the_view": 1,
+    "px_a_L": 98.53,
+    "the_tiles_side_L": 8.327036999999999,
+    "the_tiles_side_measured_on_the_bare_field_px": 820.5,
+    "measured_along": "x",
+    "the_lays_side_times_the_stills_px_a_L": 820.5,
+    "the_wear_as_drawn_lies_px_from_where_the_facts_view_puts_it": [
+     0.0,
+     -3.25
+    ],
+    "that_is_L": [
+     0.0,
+     -0.033
+    ],
+    "a_frame_of_the_wear_is_laid_this_much_wider_and_higher_than_the_packs_frame_at_most": {
+     "wear_b": [
+      1.0681,
+      1.0102
+     ],
+     "wear_a": [
+      1.0103,
+      1.006
+     ],
+     "wear_d": [
+      1.0341,
+      1.0068
+     ],
+     "wear_c": [
+      1.0172,
+      1.0049
+     ],
+     "wear_e": [
+      1.0159,
+      1.0103
+     ]
+    },
+    "pictures_of_the_wear_the_lay_lays_in_the_views_box": 75,
+    "share_of_the_window_under_the_wear_so_laid": 0.538,
+    "the_box_of_the_plainest_grass": [
+     1430,
+     1274,
+     1716,
+     1464
+    ],
+    "the_knight_on_the_still_px": [
+     1024.0,
+     859.4
+    ],
+    "takes": {
+     "7": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.83,
+      "far_from_the_tile_in_use": 10.76,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.28
+     },
+     "8": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.83,
+      "far_from_the_tile_in_use": 10.76,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.3,
+      "the_whole_stills_differ_from_todays_px": 1358580,
+      "the_bare_fields_differ_from_todays_px": 1365573,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 0.45,
+       "9": 3.55,
+       "10": 3.3
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.99,
+       "9": 0.578,
+       "10": 0.586
+      },
+      "with_nothing_laid_it_would_lie": 3.38
+     },
+     "9": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.83,
+      "far_from_the_tile_in_use": 10.76,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.26,
+      "the_whole_stills_differ_from_todays_px": 1394716,
+      "the_bare_fields_differ_from_todays_px": 1401909,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.47,
+       "9": 0.46,
+       "10": 3.78
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.579,
+       "9": 0.99,
+       "10": 0.542
+      },
+      "with_nothing_laid_it_would_lie": 4.0
+     },
+     "10": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.83,
+      "far_from_the_tile_in_use": 10.76,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.29,
+      "the_whole_stills_differ_from_todays_px": 1372408,
+      "the_bare_fields_differ_from_todays_px": 1379432,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.27,
+       "9": 3.83,
+       "10": 0.45
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.587,
+       "9": 0.542,
+       "10": 0.99
+      },
+      "with_nothing_laid_it_would_lie": 3.59
+     }
+    },
+    "stills": {
+     "take 7 whole": {
+      "file": "out/work/floors/earth7-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "8348eec7f8c93a129d87f34bc4381fbde1517f331cff56ac8ddd8750d9484653"
+     },
+     "take 7 bare": {
+      "file": "out/work/floors/earth7-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "e3ab781b5feb0a4efd0b5d4570c9b0bbfac01c47aed3645e527bb9bd2961bf90"
+     },
+     "take 8 whole": {
+      "file": "out/work/floors/earth8-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "b64eee76d0fb0f782bade25c4d13a54520fa2dea8ecc6f876025736c2cdce495"
+     },
+     "take 8 bare": {
+      "file": "out/work/floors/earth8-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "ff23dda0d9d08eace1d2d777a32553c9aecb22ca1b8d1ea1be7d3383615eac18"
+     },
+     "take 9 whole": {
+      "file": "out/work/floors/earth9-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "34a72fd8325513b600c5a161717f52601411ac09d4a86b2bc2f0ba9e9272dac8"
+     },
+     "take 9 bare": {
+      "file": "out/work/floors/earth9-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "b84aa08c1bbaf4d489ed960a2a5b08ae4517c56298d0717b9dcf224a9980a161"
+     },
+     "take 10 whole": {
+      "file": "out/work/floors/earth10-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "a0ccf43266499e1f5a10c70968cf1c64449d0d0e0617870cd558a553a825b6f8"
+     },
+     "take 10 bare": {
+      "file": "out/work/floors/earth10-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "6d0a8a236cb9b535d9f6f8cb1214c145625abff3f7fcb69ebb6b845d3bf292d5"
+     }
+    },
+    "three": {
+     "box": [
+      442,
+      1300,
+      728,
+      1490
+     ],
+     "shares_paving_earth_grass": [
+      0.158,
+      0.523,
+      0.319
+     ]
+    },
+    "full": {
+     "box": [
+      338,
+      1222,
+      624,
+      1412
+     ],
+     "shares_paving_earth_grass": [
+      0.008,
+      0.724,
+      0.268
+     ]
+    }
+   },
+   "phoneUpright": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -3.3088017808011143,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "the_start_of_the_view": 1,
+    "px_a_L": 96.44,
+    "the_tiles_side_L": 8.327036999999999,
+    "the_tiles_side_measured_on_the_bare_field_px": 803.0,
+    "measured_along": "y",
+    "the_lays_side_times_the_stills_px_a_L": 803.07,
+    "the_wear_as_drawn_lies_px_from_where_the_facts_view_puts_it": [
+     0.0,
+     -3.25
+    ],
+    "that_is_L": [
+     0.0,
+     -0.0337
+    ],
+    "a_frame_of_the_wear_is_laid_this_much_wider_and_higher_than_the_packs_frame_at_most": {
+     "wear_e": [
+      1.0159,
+      1.0103
+     ],
+     "wear_c": [
+      1.0172,
+      1.0049
+     ],
+     "wear_a": [
+      1.0103,
+      1.006
+     ],
+     "wear_d": [
+      1.0341,
+      1.0068
+     ],
+     "wear_b": [
+      1.0681,
+      1.0102
+     ]
+    },
+    "pictures_of_the_wear_the_lay_lays_in_the_views_box": 87,
+    "share_of_the_window_under_the_wear_so_laid": 0.549,
+    "the_box_of_the_plainest_grass": [
+     0,
+     364,
+     286,
+     554
+    ],
+    "the_knight_on_the_still_px": [
+     589.5,
+     1230.6
+    ],
+    "takes": {
+     "7": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.59,
+      "far_from_the_tile_in_use": 11.09,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.31
+     },
+     "8": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.59,
+      "far_from_the_tile_in_use": 11.09,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.27,
+      "the_whole_stills_differ_from_todays_px": 1334194,
+      "the_bare_fields_differ_from_todays_px": 1334194,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 0.45,
+       "9": 3.63,
+       "10": 3.37
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.99,
+       "9": 0.578,
+       "10": 0.581
+      },
+      "with_nothing_laid_it_would_lie": 3.44
+     },
+     "9": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.59,
+      "far_from_the_tile_in_use": 11.09,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.26,
+      "the_whole_stills_differ_from_todays_px": 1369283,
+      "the_bare_fields_differ_from_todays_px": 1369283,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.55,
+       "9": 0.46,
+       "10": 3.88
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.579,
+       "9": 0.99,
+       "10": 0.542
+      },
+      "with_nothing_laid_it_would_lie": 4.1
+     },
+     "10": {
+      "the_grass_far_from_take_11s_tile_laid_there": 0.59,
+      "far_from_the_tile_in_use": 11.09,
+      "mean_step_between_neighbours_in_the_box_of_the_fullest_earth": 5.3,
+      "the_whole_stills_differ_from_todays_px": 1346802,
+      "the_bare_fields_differ_from_todays_px": 1346802,
+      "share_of_those_under_the_wear_as_the_lay_lays_it": 1.0,
+      "what_it_differs_by_lies_this_far_from_each_takes_frames_so_laid": {
+       "8": 3.35,
+       "9": 3.93,
+       "10": 0.45
+      },
+      "and_goes_with_each_takes_frames_so_laid_this_much": {
+       "8": 0.581,
+       "9": 0.541,
+       "10": 0.99
+      },
+      "with_nothing_laid_it_would_lie": 3.66
+     }
+    },
+    "stills": {
+     "take 7 whole": {
+      "file": "out/work/floors/earth7-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "0312ecac3b325ea5723596b8311acf72653454ebb370ba383aa18a8da352914e"
+     },
+     "take 7 bare": {
+      "file": "out/work/floors/earth7-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "0312ecac3b325ea5723596b8311acf72653454ebb370ba383aa18a8da352914e"
+     },
+     "take 8 whole": {
+      "file": "out/work/floors/earth8-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "05a625ccc5483162112d3d78656806e5fe8198a92764f7cf283abe15c4393c05"
+     },
+     "take 8 bare": {
+      "file": "out/work/floors/earth8-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "05a625ccc5483162112d3d78656806e5fe8198a92764f7cf283abe15c4393c05"
+     },
+     "take 9 whole": {
+      "file": "out/work/floors/earth9-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "96fcb33fd10990282405a0c270be30f35920c070342d7a95593463f21e66c2cb"
+     },
+     "take 9 bare": {
+      "file": "out/work/floors/earth9-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "96fcb33fd10990282405a0c270be30f35920c070342d7a95593463f21e66c2cb"
+     },
+     "take 10 whole": {
+      "file": "out/work/floors/earth10-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "f8b26c1732f5b4f03cd6b0c7c64349425a0a326cf31021bdfc6e72359499bee9"
+     },
+     "take 10 bare": {
+      "file": "out/work/floors/earth10-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "f8b26c1732f5b4f03cd6b0c7c64349425a0a326cf31021bdfc6e72359499bee9"
+     }
+    },
+    "three": {
+     "box": [
+      0,
+      1664,
+      286,
+      1854
+     ],
+     "shares_paving_earth_grass": [
+      0.154,
+      0.525,
+      0.321
+     ]
+    },
+    "full": {
+     "box": [
+      650,
+      312,
+      936,
+      502
+     ],
+     "shares_paving_earth_grass": [
+      0.007,
+      0.771,
+      0.222
+     ]
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The worn earth painted firmer, three takes beside today's, each lying in take 11 of the grass at 8.33 L, LA1.3, page 1 of 5, the iPad, the closer start, the bodies as on main 7e5612b0 - 1790x4379.jpg",
+   "bytes": 2374467,
+   "quality": 92,
+   "size": [
+    1790,
+    4379
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth painted firmer, three takes beside today's, each lying in take 11 of the grass at 8.33 L, LA1.3, page 2 of 5, the iPad, the full view, the bodies as on main 7e5612b0 - 1790x4379.jpg",
+   "bytes": 2499277,
+   "quality": 92,
+   "size": [
+    1790,
+    4379
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth painted firmer, three takes beside today's, each lying in take 11 of the grass at 8.33 L, LA1.3, page 3 of 5, the upright phone, the closer start, the bodies as on main 7e5612b0 - 1790x4539.jpg",
+   "bytes": 2430550,
+   "quality": 92,
+   "size": [
+    1790,
+    4539
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth painted firmer, three takes beside today's, each lying in take 11 of the grass at 8.33 L, LA1.3, page 4 of 5, the upright phone, the full view, the bodies as on main 7e5612b0 - 1790x4539.jpg",
+   "bytes": 2630302,
+   "quality": 92,
+   "size": [
+    1790,
+    4539
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth painted firmer, three takes beside today's, each lying in take 11 of the grass at 8.33 L, LA1.3, page 5 of 5, the computer, the closer start, the whole window, the bodies as on main 7e5612b0 - 1790x4543.jpg",
+   "bytes": 2993804,
+   "quality": 92,
+   "size": [
+    1790,
+    4543
+   ]
+  }
+ ],
+ "fault": "(1) NO GAIN AT THE SIZE PLAYED: at 100 percent, in both views, on the iPad and on the upright phone, the three takes are hardly told from today's earth; the wear lies thin and broken over the grass (most 0.7 of it shows), so the firmer paint does little where the player sees it. A fresh eye would ask what the new take earns. (2) ONE THING READS AS ANOTHER, at 300 percent: the takes' earth is of flat, hard-edged dabs that can read as camouflage cloth rather than trodden earth, most in take 10 (the lightest and flattest); take 9's dark hollows read as dirt spots or small holes. (3) THE PEBBLES are many, of one size and evenly strewn in all three takes (a pattern, not a scatter); a light-topped pebble beside the paving can read as a crumb of a slab. (4) DOES NOT MATCH: the tufts painted into the takes' earth are greener and cooler than take 11's blades around them. (5) BLURRY WHERE IT SHOULD BE SHARP: the wear's edge against the grass is soft in all four (the recipe's alpha, not the take). (6) STRETCHED SURFACE, small, in today's game as here: the wear's frames are drawn up to 6.8 percent wider than painted (the pack trims, the lay stretches; see below). (7) On the computer's whole window the worn earth reads as one broad mottle in all four: the lay's, not the take's. (8) THE PAGE: a 300 percent panel is the still's px laid three by three, blocky; no player sees it so.",
+ "seen": "LOOKED AT, at their own px: each of the three takes whole (1254 by 1254); of the first run of these pages, every panel of pages 1 to 5, each page read in pieces at the page's own px; after the headings and the legend were mended (the run before this one, which differs from it in this paragraph alone; the panels are of the same stills by the same lines): page 1's head and legend whole, and a heading with its panels on pages 1, 3 and 5. AT 100 PERCENT the four earths read nearly alike on both devices and in both views: the same patches, the same warm tan; the takes' pebbles read a little clearer (a light top, a dark side), most in take 9. AT 300 PERCENT the takes differ: TAKE 8, MY PICK, has dabs of two or three tans with firm edges and pebbles that sit in the earth, and neither spots nor glare; TAKE 9 is the busiest, its hollows darker; TAKE 10 is the lightest and flattest. Today's earth (take 7) is the softest: its tans run into each other. The mean step between neighbours does NOT tell the takes apart (within a few hundredths of 255 of each other in each box): the firmness is of the edges' shape, not of their count. MY PICK TAKE 8, if a firmer earth rides with take 11 at all; the honest word is that the gain is small at the size played and shows when the player comes closer than the game lets him."
+}

@@ -1,0 +1,445 @@
+{
+  "made": "python3 assets-src/walls-la1/proof13.py",
+  "tree": "df1c1e35e5e0d56cc5894383e8939470f203af62",
+  "tree_words": "agent/world-floors, over the trial's head 0592589f; the code of the gates, before this sheet's own commit",
+  "tool": "npx vitest run -c tests/world/floors/dev/ring-gate.config.ts",
+  "ringL": 9,
+  "bandL": 0.4,
+  "look": {
+    "widthName": "runner_ring_gate_width_L",
+    "widthL": 2.7,
+    "post": {
+      "alongL": 0.36,
+      "overL": 0.14,
+      "rimL": 0.035,
+      "coreShare": 0.5
+    },
+    "sill": {
+      "overL": 0.06,
+      "open": 11117460,
+      "openAlpha": 0.9
+    },
+    "bars": {
+      "count": 7,
+      "share": 0.3,
+      "railL": 0.07
+    },
+    "leaf": {
+      "share": 0.86,
+      "turn": 1.25,
+      "thickL": 0.18,
+      "coreShare": 0.4
+    }
+  },
+  "boss": {
+    "drawnL": 1.85,
+    "bodyL": 0.6,
+    "hurtL": 0.8
+  },
+  "sweepL": {
+    "small": 0.35,
+    "medium": 0.42,
+    "long": 1.32
+  },
+  "floors": {
+    "palest": {
+      "land": "LA5",
+      "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "place": [
+        0.5,
+        0.38
+      ],
+      "luminance": 0.4385250110894028,
+      "mean": [
+        163,
+        175,
+        197
+      ],
+      "cuts": {
+        "wide": {
+          "px": 80.0,
+          "box": [
+            728,
+            235,
+            1192,
+            587
+          ],
+          "moved_px": [
+            0,
+            0
+          ]
+        },
+        "phoneUpright": {
+          "px": 96.442,
+          "box": [
+            878,
+            283,
+            1437,
+            707
+          ],
+          "moved_px": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "darkest": {
+      "land": "LA2",
+      "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "place": [
+        0.34,
+        0.52
+      ],
+      "luminance": 0.0700402989750984,
+      "mean": [
+        71,
+        70,
+        72
+      ],
+      "cuts": {
+        "wide": {
+          "px": 80.0,
+          "box": [
+            421,
+            386,
+            885,
+            738
+          ],
+          "moved_px": [
+            0,
+            0
+          ]
+        },
+        "phoneUpright": {
+          "px": 96.442,
+          "box": [
+            508,
+            466,
+            1067,
+            890
+          ],
+          "moved_px": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "procedure": {
+    "tool": "research/round6/tools/mount_proof.py",
+    "lines": {
+      "SCALE": 24,
+      "POSITIONS": 45,
+      "patch": 242,
+      "width": 238
+    },
+    "pxPerL": 96.4,
+    "patch": [
+      176,
+      124
+    ],
+    "places": 9,
+    "pictureWidthL": 24.0
+  },
+  "runner": {
+    "from": "references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png",
+    "box": [
+      1120,
+      330,
+      1672,
+      870
+    ],
+    "cut_px": [
+      540,
+      519
+    ]
+  },
+  "pick": {
+    "NEAR_PX": 1.5,
+    "TONE": 14,
+    "CLEAR": 128,
+    "MIN_PART": 60
+  },
+  "measured": {
+    "palest, wide": {
+      "top": {
+        "barred_and_unbarred_px_that_differ": 11134,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 10570,
+          "unbarred": 14048
+        },
+        "clear_way_px": 216,
+        "clear_way_by_the_pick_px": 216.0,
+        "row_px": 165,
+        "posts_inner_faces_px": [
+          124,
+          340
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.0,
+          "drawn_px": 148,
+          "by_the_plan_px": 148.0,
+          "columns": [
+            158,
+            305
+          ],
+          "free_left_px": 34,
+          "free_right_px": 34
+        }
+      },
+      "bottom": {
+        "barred_and_unbarred_px_that_differ": 11134,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 10570,
+          "unbarred": 14048
+        },
+        "clear_way_px": 216,
+        "clear_way_by_the_pick_px": 216.0,
+        "row_px": 186,
+        "posts_inner_faces_px": [
+          124,
+          340
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.42,
+          "drawn_px": 148,
+          "by_the_plan_px": 148.0,
+          "columns": [
+            192,
+            339
+          ],
+          "free_left_px": 68,
+          "free_right_px": 0
+        }
+      }
+    },
+    "palest, phoneUpright": {
+      "top": {
+        "barred_and_unbarred_px_that_differ": 16123,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 15273,
+          "unbarred": 20353
+        },
+        "clear_way_px": 261,
+        "clear_way_by_the_pick_px": 260.39,
+        "row_px": 199,
+        "posts_inner_faces_px": [
+          149,
+          410
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.0,
+          "drawn_px": 178,
+          "by_the_plan_px": 178.42,
+          "columns": [
+            191,
+            368
+          ],
+          "free_left_px": 42,
+          "free_right_px": 41
+        }
+      },
+      "bottom": {
+        "barred_and_unbarred_px_that_differ": 16149,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 15246,
+          "unbarred": 20368
+        },
+        "clear_way_px": 261,
+        "clear_way_by_the_pick_px": 260.39,
+        "row_px": 224,
+        "posts_inner_faces_px": [
+          149,
+          410
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.42,
+          "drawn_px": 178,
+          "by_the_plan_px": 178.42,
+          "columns": [
+            231,
+            408
+          ],
+          "free_left_px": 82,
+          "free_right_px": 1
+        }
+      }
+    },
+    "darkest, wide": {
+      "top": {
+        "barred_and_unbarred_px_that_differ": 11134,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 10570,
+          "unbarred": 14048
+        },
+        "clear_way_px": 216,
+        "clear_way_by_the_pick_px": 216.0,
+        "row_px": 165,
+        "posts_inner_faces_px": [
+          124,
+          340
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.0,
+          "drawn_px": 148,
+          "by_the_plan_px": 148.0,
+          "columns": [
+            158,
+            305
+          ],
+          "free_left_px": 34,
+          "free_right_px": 34
+        }
+      },
+      "bottom": {
+        "barred_and_unbarred_px_that_differ": 11133,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 10569,
+          "unbarred": 14047
+        },
+        "clear_way_px": 216,
+        "clear_way_by_the_pick_px": 216.0,
+        "row_px": 186,
+        "posts_inner_faces_px": [
+          124,
+          340
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.42,
+          "drawn_px": 148,
+          "by_the_plan_px": 148.0,
+          "columns": [
+            192,
+            339
+          ],
+          "free_left_px": 68,
+          "free_right_px": 0
+        }
+      }
+    },
+    "darkest, phoneUpright": {
+      "top": {
+        "barred_and_unbarred_px_that_differ": 16123,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 15273,
+          "unbarred": 20353
+        },
+        "clear_way_px": 261,
+        "clear_way_by_the_pick_px": 260.39,
+        "row_px": 199,
+        "posts_inner_faces_px": [
+          149,
+          410
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.0,
+          "drawn_px": 178,
+          "by_the_plan_px": 178.42,
+          "columns": [
+            191,
+            368
+          ],
+          "free_left_px": 42,
+          "free_right_px": 41
+        }
+      },
+      "bottom": {
+        "barred_and_unbarred_px_that_differ": 16147,
+        "gates_px_that_differ_from_the_ring_alone": {
+          "barred": 15245,
+          "unbarred": 20366
+        },
+        "clear_way_px": 261,
+        "clear_way_by_the_pick_px": 260.39,
+        "row_px": 224,
+        "posts_inner_faces_px": [
+          149,
+          410
+        ],
+        "bars_counted": {
+          "barred": 7,
+          "unbarred": 0
+        },
+        "runner": {
+          "to_the_side_L": 0.42,
+          "drawn_px": 178,
+          "by_the_plan_px": 178.42,
+          "columns": [
+            231,
+            408
+          ],
+          "free_left_px": 82,
+          "free_right_px": 1
+        }
+      }
+    }
+  },
+  "whole": {
+    "px": 28,
+    "size": [
+      599,
+      599
+    ],
+    "palest": {
+      "file": "whole-top",
+      "shown_px_per_L": 28.0,
+      "unbarred": "top"
+    },
+    "darkest": {
+      "file": "whole-bottom",
+      "shown_px_per_L": 28.0,
+      "unbarred": "bottom"
+    }
+  },
+  "holds": {
+    "body_whole_L": {
+      "small": 1.9,
+      "medium": 2.04,
+      "long": 3.84
+    },
+    "picture_whole_L": {
+      "small": 2.55,
+      "medium": 2.69,
+      "long": 4.49
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - Working - Ring's gates - fourteenth sheet - 2104x4265.jpg",
+    "bytes": 2558180,
+    "quality": 92,
+    "size": [
+      2104,
+      4265
+    ]
+  }
+}

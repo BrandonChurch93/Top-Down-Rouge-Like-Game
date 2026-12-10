@@ -4,6 +4,10 @@ same scale, on a dark ground; the ground line and the anchor's column are drawn 
 is seen. Writes proof/Dusk Knight - Work In Progress - <name> every cut key beside the approved painting ... .jpg
 
   python3 src/world/bodies/big/dev/keys-sheet.py assets-src/body-la1-giant-gargoyle-hound [share of the size, 0.5]
+                                                 [words for the file's name, as "keys of the branch on main aad6367d"]
+
+A sheet that shows a body of the game names the main it was made from (the lead's word of Dec 4, 2026, 10:32 PM MT):
+the third word is laid into the file's name before its size.
 
 Nothing is repainted: the keys are pasted as they are cut, scaled by one factor for the sheet (named in the file)."""
 import json, os, sys
@@ -12,10 +16,13 @@ from PIL import Image, ImageDraw
 
 GROUND = (58, 60, 68)
 
+REF = 'the approved painting'   # what the first cell of every row is: said in the cell and in the file's name
+
 
 def main():
     folder = sys.argv[1]
     share = float(sys.argv[2]) if len(sys.argv) > 2 else 0.5
+    made = ', ' + sys.argv[3] if len(sys.argv) > 3 else ''
     plan = json.load(open(os.path.join(folder, 'prepared.json'), encoding='utf8'))
     part = json.load(open(os.path.join(folder, 'part.json'), encoding='utf8'))
     index = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))
@@ -29,7 +36,16 @@ def main():
     cols = max(len(k) for k in sets.values()) + 1
     sheet = Image.new('RGB', (cols * cw, len(sets) * ch), GROUND)
     draw = ImageDraw.Draw(sheet)
-    ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
+    global REF
+    REF = 'the approved painting' if plan['drawn'] else 'the kept look, a working picture,'
+    if plan['drawn']:
+        ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
+    else:
+        # the kept look, cut by its alpha off the tool's canvas and brought to the size the keys were scaled to
+        box, r = plan['look']['box'], json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference']
+        ref = Image.open(os.path.join(folder, plan['look']['of'])).convert('RGBA').crop(tuple(box))
+        f = r['px'] / (ref.width if r['measure'] == 'width' else ref.height)
+        ref = ref.resize((max(1, round(ref.width * f)), max(1, round(ref.height * f))), Image.LANCZOS)
     for r, (clip, keys) in enumerate(sets.items()):
         cells = [None] + keys
         for c, key in enumerate(cells):
@@ -44,13 +60,13 @@ def main():
             draw.line([(ox, gy), (ox + cw - 1, gy)], fill=(96, 100, 112))
             draw.line([(gx, gy - 6), (gx, gy + 6)], fill=(150, 156, 170))
             sheet.paste(cell, (ox, oy), cell)
-            draw.text((ox + 6, oy + 4), 'the approved painting' if key is None else key, fill=(210, 214, 224))
+            draw.text((ox + 6, oy + 4), REF if key is None else key, fill=(210, 214, 224))
     os.makedirs(os.path.join(folder, 'proof'), exist_ok=True)
     for old in os.listdir(os.path.join(folder, 'proof')):
-        if ' every cut key beside the approved painting ' in old:
+        if ' every cut key beside the ' in old:
             os.remove(os.path.join(folder, 'proof', old))
-    name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside the approved painting at {round(share * 100)} percent "
-            f"of the painting's size - {sheet.width}x{sheet.height}.jpg")
+    name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside {REF} at {round(share * 100)} percent "
+            f"of the painting's size{made} - {sheet.width}x{sheet.height}.jpg")
     sheet.save(os.path.join(folder, 'proof', name), quality=92)
     print(name, os.path.getsize(os.path.join(folder, 'proof', name)))
 

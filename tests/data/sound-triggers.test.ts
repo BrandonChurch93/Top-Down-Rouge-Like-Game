@@ -1,7 +1,9 @@
 // What fires each sound cue, as code reads it. Every expected value is read from the made data or its
 // provenance; none is typed here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 import views from '../../src/data/views.json';
 
@@ -28,6 +30,18 @@ describe('the sound triggers', () => {
     }
     expect(soundTriggers.counts.lines).toBe(lines);
     for (const t of soundTriggers.triggers) expect(prov.triggers[t.name]!.file).toBe(prov.where);
+  }, READS_MADE_DATA_MS);
+
+  it('lists no trigger that waits: each is named by a line that starts a cue or by an end of a loop, and each says who tells it (O1324)', () => {
+    // The lead's ruling of Dec 4, 2026, 11:03 PM MT (said by the mapper, row O1324): the word of the contract
+    // not yet written leaves the data. A trigger no line names is told by no one: it is a row that waits.
+    const named = new Set<string>();
+    for (const lines of Object.values(soundTriggers.cues)) for (const l of lines) named.add(l.trigger);
+    for (const lines of Object.values(soundEnds.ends)) for (const l of lines) named.add(l.trigger);
+    expect(soundTriggers.triggers.map((t) => t.name as string).filter((name) => !named.has(name))).toEqual([]);
+    // who tells a trigger is who tells some line of a cue: the counts by source are of the lines, part by part
+    const tellers = new Set(Object.keys(soundTriggers.counts.bySource).flatMap((s) => s.split('+')));
+    for (const t of soundTriggers.triggers) expect(tellers.has(t.source), `${t.name}: ${t.source}`).toBe(true);
   }, READS_MADE_DATA_MS);
 
   it('throws on a cue or a trigger the data does not hold, and says which cues are keyed by their own words', () => {
@@ -101,6 +115,117 @@ describe('the sound triggers', () => {
       expect(beats.length, id).toBeLessThan(falls.length);
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(falls.length);
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('starts the cue of a body that splits at the beat of its split and at no fall, and the elite card played at a death carries those lines (O1548)', () => {
+    // Mapper's row O1548, the sound owner's lines of Dec 5, 2026, 11:17 AM MT: a body that dies and does not
+    // split tells no beat. The cues are the ones an atBeat row of the where file names; no id, body or beat is typed here.
+    const whereLines = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n');
+    const rows = whereLines.map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => r.cells[0] === 'atBeat');
+    expect(rows.length).toBeGreaterThan(0);
+    const fall = soundTrigger('enemyKilled.body').name;
+    const atBeat = new Set<string>();
+    for (const row of rows) {
+      const [, id, name, trigger, beat] = row.cells as [string, string, string, string, string];
+      atBeat.add(id);
+      expect(String((soundCues as Record<string, Record<string, string | number | null>>)[id]!['name']), id).toBe(name);
+      const lines = soundTriggerLines(id);
+      expect(lines.length, id).toBeGreaterThan(0);
+      expect(lines.length, id).toBe(prov.cues[id]!.mapLines!.length);
+      expect(prov.cues[id]!.whereLines, id).toEqual([row.line]);
+      for (const l of lines) {
+        expect(l.trigger, id).toBe(trigger);
+        expect(l.trigger, id).not.toBe(fall);
+        const parts = l.key.split(SOUND_KEY_JOIN);
+        expect(parts.length, id).toBe(2);
+        expect(parts[1], id).toBe(beat);
+        expect(parts[0]!.length, id).toBeGreaterThan(0);
+      }
+      expect(new Set(lines.map((l) => l.key)).size, id).toBe(lines.length);
+    }
+    // the elite card played at a death: its cues are among these, with these lines and their trigger
+    const view = views.eliteMoveSounds;
+    let carried = 0;
+    for (const card of view.onDeath.order) {
+      const d = view.onDeath.cards[card as keyof typeof view.onDeath.cards]!;
+      for (const [cue, lines] of Object.entries(d.cues)) {
+        expect(atBeat.has(cue), `${card}: ${cue}`).toBe(true);
+        expect(lines, cue).toEqual(soundTriggerLines(cue));
+        for (const l of lines) expect(l.trigger, cue).toBe(d.trigger);
+        carried++;
+      }
+    }
+    expect(carried).toBe(atBeat.size);
+  }, READS_MADE_DATA_MS);
+
+  it('starts a boss cue that a signatureBeat row names at that beat of the signature of its own card, in one line', () => {
+    // The sound owner's line of Dec 5, 2026, 1:09 PM MT (the ice chunks' landing, "not the landing of the stomp
+    // itself"): the cues are the ones a signatureBeat row of the where file names; no id, body, attack or beat is typed here.
+    const whereLines = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n');
+    const rows = whereLines.map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => r.cells[0] === 'signatureBeat');
+    expect(rows.length).toBeGreaterThan(0);
+    const signatures = views.bossSignatures.bosses as unknown as Record<string, { name: string; shown: string }>;
+    for (const row of rows) {
+      const [, id, name, trigger, beat] = row.cells as [string, string, string, string, string];
+      expect(String((soundCues as Record<string, Record<string, string | number | null>>)[id]!['name']), id).toBe(name);
+      const lines = soundTriggerLines(id);
+      expect(lines.length, id).toBe(1);
+      expect(lines[0]!.trigger, id).toBe(trigger);
+      const parts = lines[0]!.key.split(SOUND_KEY_JOIN);
+      expect(parts.length, id).toBe(3);
+      const signature = signatures[parts[0]!];
+      expect(signature, `${id}: ${parts[0]}`).toBeDefined();
+      expect(parts[1], id).toBe(signature!.name);
+      expect(parts[2], id).toBe(beat);
+      expect(name.startsWith(signature!.shown), id).toBe(true);
+      expect(prov.cues[id]!.whereLines, id).toEqual([row.line]);
+    }
+  }, READS_MADE_DATA_MS);
+
+  it('starts a boss loop that a fromEntry row names at the row\'s beat of each attack its words name and then, last, at the entry of its body', () => {
+    // The sound owner's line of Dec 6, 2026, 4:36 PM MT, by the lead's word of 1:04 PM MT (the Mosquito Queen's wing
+    // buzz: "the flight loop from entry on; the cut is the moment the loop stops, at the lock of the ... tell"): the
+    // cues are the ones a fromEntry row of the where file names; no id, body, attack or beat is typed here. The
+    // return at the row's beat is the sound owner's pick with the lead's yes: the plan names the cut and no return.
+    const whereLines = readFileSync(join(process.cwd(), prov.where), 'utf8').split('\n');
+    const rows = whereLines.map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r) => r.cells[0] === 'fromEntry');
+    expect(rows.length).toBeGreaterThan(0);
+    const cue = soundCues as unknown as Record<string, { name: string; plays_when: string }>;
+    for (const row of rows) {
+      const [, id, name, trigger, beat] = row.cells as [string, string, string, string, string];
+      expect(cue[id]!.name, id).toBe(name);
+      expect(cue[id]!.plays_when, id).toMatch(/\bfrom entry on\b/);
+      expect(prov.cues[id]!.whereLines, id).toEqual([row.line]);
+      const lines = soundTriggerLines(id);
+      expect(lines.length, id).toBeGreaterThan(1);
+      const last = lines[lines.length - 1]!;
+      const entry = soundTrigger(last.trigger) as unknown as { event?: string; key: string };
+      expect(entry.event, id).toBe('enemySpawned');
+      expect(entry.key, id).toBe('body');
+      const body = last.key;
+      expect(body.includes(SOUND_KEY_JOIN), id).toBe(false);
+      const attacks: string[] = [];
+      for (const l of lines.slice(0, -1)) {
+        expect(l.trigger, id).toBe(trigger);
+        const parts = l.key.split(SOUND_KEY_JOIN);
+        expect(parts.length, id).toBe(3);
+        expect(parts[0], id).toBe(body);
+        expect(parts[2], id).toBe(beat);
+        expect(parts[1]!.length, id).toBeGreaterThan(0);
+        attacks.push(parts[1]!);
+      }
+      expect(new Set(attacks).size, id).toBe(attacks.length);
+      // no start of the loop stands on a beat that ends it: each attack's end is another beat than the row's
+      const ends = (soundEnds.ends as unknown as Record<string, { trigger: string; key: string }[]>)[id]!;
+      expect(ends, id).toBeDefined();
+      const starts = new Set(lines.map((l) => `${l.trigger} ${l.key}`));
+      for (const e of ends) expect(starts.has(`${e.trigger} ${e.key}`), `${id}: ${e.trigger} ${e.key}`).toBe(false);
+      for (const a of attacks) {
+        const cut = ends.filter((e) => e.trigger === trigger && e.key.split(SOUND_KEY_JOIN)[0] === body && e.key.split(SOUND_KEY_JOIN)[1] === a);
+        expect(cut.length, `${id}: ${a}`).toBe(1);
+        expect(cut[0]!.key.split(SOUND_KEY_JOIN)[2], `${id}: ${a}`).not.toBe(beat);
+      }
     }
   }, READS_MADE_DATA_MS);
 

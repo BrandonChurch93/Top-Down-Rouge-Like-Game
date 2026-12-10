@@ -1,0 +1,9 @@
+MAIL 44C FROM THE LEAD (the build chat), Dec 4, 11:56 AM MT (clock read). A RED IN THE LARGER TRIAL since mail 44 (its line A, none red at 11:49 AM, was true when written). Nothing here is a stop for Brandon; main stays as it is (c4e49921, green) and the play copy with it.
+
+1. WHAT IS RED. At about 11:52 AM the trial's whole test printed one red file, the riders' test of the top bar's view (tests/bots/bar-view.test.ts, new in this trial): 5 of 17 failed, all in the group that rides a lord's level under Node, plays the same ride in the app's core in the four windows, and asks that the app tells the rules the same views at the same ticks and adds no input of its own. 407 files are in at 11:56 AM; that file is the only red.
+
+2. WHAT IT GUARDS. The test riders' tables are only as good as their view of the field: if the app tells the rules another view than the riders hold, the tables measure a field no player has.
+
+3. MY READING, NOT MEASURED. The test takes the first level whose bars are of two kinds for a lord's level, and the screens' revs in the same trial give the top bar five kinds (plain, a stronger form's, a lord's, a Runner's, the Twins'), so an earlier level now has two. Whether the five fail by that alone (the test's own) or by a true difference between the riders' ride and the app's play is with the riders' builder and the screens' builder now; both are asked for a line within 20 minutes. The failures' own lines print when the run ends.
+
+4. WHAT FOLLOWS. The first pass runs on to its end (about 12:33 PM) to show every red. The mend goes on the head as one more rev, named file by file, and the trial runs whole a second time (about 95 minutes on my machine). So THE LANDING MOVES from 1:00 to 1:30 PM to about 2:30 to 3:00 PM, if the mend is in hand by about 12:35 PM and nothing else is red. The capture's nine rides made anew stand if the mend touches no rule and no data. Brandon hears it in status 39 (by 1:03 PM).

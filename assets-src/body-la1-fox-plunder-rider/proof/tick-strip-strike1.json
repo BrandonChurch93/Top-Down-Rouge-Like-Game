@@ -1,0 +1,58 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Fox Plunder-Rider at play, strike1, wide window, tick by tick at 100 percent - 2132x3162.jpg",
+ "bytes": 2827349,
+ "main": "1fe21cdc332245c9fd7e1812825e96689e230025",
+ "clip": {
+  "clip": "out/work/giants/foxc/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 72,
+  "perSecond": 60,
+  "fromStep": 14063,
+  "painter": "rules",
+  "interface": false,
+  "phases": [
+   {
+    "frame": 0,
+    "now": "tell R2"
+   },
+   {
+    "frame": 2,
+    "now": "strike R2"
+   },
+   {
+    "frame": 17,
+    "now": "recovery R2"
+   },
+   {
+    "frame": 41,
+    "now": "rest "
+   }
+  ],
+  "stepsTheRulesStood": 0,
+  "box": {
+   "w": 1200,
+   "h": 800,
+   "left": 600,
+   "above": 440
+  }
+ },
+ "frames": [
+  1,
+  17
+ ],
+ "cell": [
+  0,
+  20,
+  700,
+  470
+ ],
+ "replay": "out/work/giants/fox-seed-20261202/la1-6-none-seed-20261202-wide.json",
+ "moment": [
+  "strike",
+  "R2",
+  "0"
+ ],
+ "factsSha256": "6138963daa6ce1910b0e46197bd958a5f7fcf26c78d384921cc182c551511540"
+}

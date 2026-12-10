@@ -1,0 +1,5173 @@
+{
+ "tree": "TREE: 6837f9809c28006ca8af1b56d23b00c535555c27, no uncommitted file of src/ or assets-src/",
+ "marksTree": "9fb27d73daf41dfd905553d980b1def70b98d200",
+ "check": 3.0,
+ "rows": [
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 19775,
+    "held_px": 36311,
+    "times": 1.84,
+    "between": 33486,
+    "asBuilt": 62.1,
+    "asBuiltPixelForPixel": 20491,
+    "thinned": 16.3,
+    "noMark": 21.6,
+    "keptUnderIce": 18.6,
+    "keptOverAll": 69.8
+   },
+   "code": {
+    "free_px": 19775,
+    "held_px": 36282,
+    "times": 1.83,
+    "between": 33486,
+    "asBuilt": 62.2,
+    "asBuiltPixelForPixel": 20521,
+    "thinned": 16.2,
+    "noMark": 21.6,
+    "keptUnderIce": 18.7,
+    "keptOverAll": 70.3,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       94,
+       155,
+       135
+      ],
+      "free": 1312,
+      "held": 764,
+      "underNothing": 666
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       94,
+       239,
+       135
+      ],
+      "free": 1230,
+      "held": 771,
+      "underNothing": 685
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       94,
+       328,
+       135
+      ],
+      "free": 1312,
+      "held": 764,
+      "underNothing": 662
+     },
+     {
+      "kind": "beside",
+      "box": [
+       166,
+       161,
+       196,
+       203
+      ],
+      "free": 1260,
+      "held": 802,
+      "underNothing": 709
+     },
+     {
+      "kind": "beside",
+      "box": [
+       252,
+       161,
+       285,
+       203
+      ],
+      "free": 105,
+      "held": 94,
+      "underNothing": 48
+     },
+     {
+      "kind": "beside",
+      "box": [
+       339,
+       162,
+       369,
+       203
+      ],
+      "free": 1230,
+      "held": 761,
+      "underNothing": 670
+     },
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       229,
+       155,
+       270
+      ],
+      "free": 1312,
+      "held": 799,
+      "underNothing": 687
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       228,
+       239,
+       270
+      ],
+      "free": 1221,
+      "held": 754,
+      "underNothing": 670
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       228,
+       328,
+       270
+      ],
+      "free": 1344,
+      "held": 802,
+      "underNothing": 697
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       135,
+       425,
+       160
+      ],
+      "free": 7615,
+      "held": 7360,
+      "underNothing": 6894
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       203,
+       425,
+       227
+      ],
+      "free": 6149,
+      "held": 5931,
+      "underNothing": 5587
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.5823170731707317,
+    "edge": {
+     "px": 555,
+     "underNothing": 411,
+     "underIceTold": 99,
+     "underIceLost": 45
+    }
+   },
+   "built": {
+    "free_px": 19775,
+    "held_px": 24576,
+    "times": 1.24,
+    "between": 33486,
+    "asBuilt": 86.7,
+    "asBuiltPixelForPixel": 27867,
+    "thinned": 11.6,
+    "noMark": 1.8,
+    "keptUnderIce": 43.0,
+    "keptOverAll": 92.3,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       94,
+       155,
+       135
+      ],
+      "free": 1312,
+      "held": 1303,
+      "underNothing": 1162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       94,
+       239,
+       135
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1230
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       94,
+       328,
+       135
+      ],
+      "free": 1312,
+      "held": 1302,
+      "underNothing": 1160
+     },
+     {
+      "kind": "beside",
+      "box": [
+       166,
+       161,
+       196,
+       203
+      ],
+      "free": 1260,
+      "held": 1260,
+      "underNothing": 1158
+     },
+     {
+      "kind": "beside",
+      "box": [
+       252,
+       161,
+       285,
+       203
+      ],
+      "free": 105,
+      "held": 102,
+      "underNothing": 95
+     },
+     {
+      "kind": "beside",
+      "box": [
+       339,
+       162,
+       369,
+       203
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1133
+     },
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       229,
+       155,
+       270
+      ],
+      "free": 1312,
+      "held": 1304,
+      "underNothing": 1164
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       228,
+       239,
+       270
+      ],
+      "free": 1221,
+      "held": 1221,
+      "underNothing": 1221
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       228,
+       328,
+       270
+      ],
+      "free": 1344,
+      "held": 1335,
+      "underNothing": 1190
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       135,
+       425,
+       160
+      ],
+      "free": 7615,
+      "held": 7615,
+      "underNothing": 7285
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       203,
+       425,
+       227
+      ],
+      "free": 6149,
+      "held": 6149,
+      "underNothing": 5937
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9714285714285714,
+    "edge": {
+     "px": 555,
+     "underNothing": 498,
+     "underIceTold": 52,
+     "underIceLost": 5
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 19808,
+    "held_px": 36292,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.8,
+    "asBuiltPixelForPixel": 16834,
+    "thinned": 16.5,
+    "noMark": 18.7,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.2
+   },
+   "code": {
+    "free_px": 19808,
+    "held_px": 36236,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.9,
+    "asBuiltPixelForPixel": 16849,
+    "thinned": 16.3,
+    "noMark": 18.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.6,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       244,
+       135
+      ],
+      "free": 131,
+      "held": 47,
+      "underNothing": 47
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       330,
+       135
+      ],
+      "free": 1312,
+      "held": 812,
+      "underNothing": 690
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       200,
+       203
+      ],
+      "free": 1207,
+      "held": 750,
+      "underNothing": 650
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       287,
+       203
+      ],
+      "free": 1344,
+      "held": 844,
+      "underNothing": 721
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       373,
+       203
+      ],
+      "free": 1170,
+      "held": 714,
+      "underNothing": 623
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       157,
+       270
+      ],
+      "free": 1230,
+      "held": 743,
+      "underNothing": 655
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       244,
+       270
+      ],
+      "free": 1302,
+      "held": 830,
+      "underNothing": 724
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       330,
+       270
+      ],
+      "free": 85,
+      "held": 74,
+      "underNothing": 62
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       135,
+       427,
+       161
+      ],
+      "free": 5855,
+      "held": 5615,
+      "underNothing": 5148
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       203,
+       427,
+       228
+      ],
+      "free": 6109,
+      "held": 5881,
+      "underNothing": 5432
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.35877862595419846,
+    "edge": {
+     "px": 428,
+     "underNothing": 278,
+     "underIceTold": 68,
+     "underIceLost": 82
+    }
+   },
+   "built": {
+    "free_px": 19808,
+    "held_px": 24111,
+    "times": 1.22,
+    "between": 26369,
+    "asBuilt": 89.4,
+    "asBuiltPixelForPixel": 22697,
+    "thinned": 9.6,
+    "noMark": 1.0,
+    "keptUnderIce": 43.8,
+    "keptOverAll": 93.0,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       244,
+       135
+      ],
+      "free": 131,
+      "held": 131,
+      "underNothing": 111
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       330,
+       135
+      ],
+      "free": 1312,
+      "held": 1306,
+      "underNothing": 1296
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       200,
+       203
+      ],
+      "free": 1207,
+      "held": 1207,
+      "underNothing": 1207
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       287,
+       203
+      ],
+      "free": 1344,
+      "held": 1335,
+      "underNothing": 1191
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       373,
+       203
+      ],
+      "free": 1170,
+      "held": 1170,
+      "underNothing": 1170
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       157,
+       270
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1230
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       244,
+       270
+      ],
+      "free": 1302,
+      "held": 1302,
+      "underNothing": 1183
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       330,
+       270
+      ],
+      "free": 85,
+      "held": 85,
+      "underNothing": 84
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       135,
+       427,
+       161
+      ],
+      "free": 5855,
+      "held": 5855,
+      "underNothing": 5599
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       203,
+       427,
+       228
+      ],
+      "free": 6109,
+      "held": 6109,
+      "underNothing": 5737
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9933035714285714,
+    "edge": {
+     "px": 428,
+     "underNothing": 367,
+     "underIceTold": 56,
+     "underIceLost": 5
+    }
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 17650,
+    "held_px": 35817,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20317,
+    "thinned": 16.6,
+    "noMark": 23.4,
+    "keptUnderIce": 17.0,
+    "keptOverAll": 66.8
+   },
+   "code": {
+    "free_px": 17650,
+    "held_px": 35789,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20356,
+    "thinned": 16.6,
+    "noMark": 23.3,
+    "keptUnderIce": 17.0,
+    "keptOverAll": 67.0,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       94,
+       155,
+       134
+      ],
+      "free": 1360,
+      "held": 779,
+      "underNothing": 645
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       94,
+       239,
+       134
+      ],
+      "free": 1320,
+      "held": 818,
+      "underNothing": 680
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       94,
+       328,
+       134
+      ],
+      "free": 1360,
+      "held": 780,
+      "underNothing": 642
+     },
+     {
+      "kind": "beside",
+      "box": [
+       163,
+       161,
+       196,
+       202
+      ],
+      "free": 1353,
+      "held": 847,
+      "underNothing": 703
+     },
+     {
+      "kind": "beside",
+      "box": [
+       251,
+       161,
+       285,
+       202
+      ],
+      "free": 105,
+      "held": 93,
+      "underNothing": 48
+     },
+     {
+      "kind": "beside",
+      "box": [
+       336,
+       162,
+       369,
+       202
+      ],
+      "free": 1320,
+      "held": 806,
+      "underNothing": 662
+     },
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       229,
+       155,
+       269
+      ],
+      "free": 1360,
+      "held": 822,
+      "underNothing": 673
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       228,
+       239,
+       269
+      ],
+      "free": 1314,
+      "held": 802,
+      "underNothing": 665
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       228,
+       328,
+       269
+      ],
+      "free": 1394,
+      "held": 817,
+      "underNothing": 677
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       134,
+       424,
+       160
+      ],
+      "free": 7918,
+      "held": 7639,
+      "underNothing": 7173
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       202,
+       424,
+       227
+      ],
+      "free": 6395,
+      "held": 6161,
+      "underNothing": 5817
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.5727941176470588,
+    "edge": {
+     "px": 574,
+     "underNothing": 412,
+     "underIceTold": 101,
+     "underIceLost": 61
+    }
+   },
+   "built": {
+    "free_px": 17650,
+    "held_px": 23867,
+    "times": 1.35,
+    "between": 34948,
+    "asBuilt": 84.0,
+    "asBuiltPixelForPixel": 27587,
+    "thinned": 13.4,
+    "noMark": 2.6,
+    "keptUnderIce": 40.7,
+    "keptOverAll": 90.4,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       94,
+       155,
+       134
+      ],
+      "free": 1360,
+      "held": 1351,
+      "underNothing": 1162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       94,
+       239,
+       134
+      ],
+      "free": 1320,
+      "held": 1316,
+      "underNothing": 1310
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       94,
+       328,
+       134
+      ],
+      "free": 1360,
+      "held": 1352,
+      "underNothing": 1160
+     },
+     {
+      "kind": "beside",
+      "box": [
+       163,
+       161,
+       196,
+       202
+      ],
+      "free": 1353,
+      "held": 1348,
+      "underNothing": 1179
+     },
+     {
+      "kind": "beside",
+      "box": [
+       251,
+       161,
+       285,
+       202
+      ],
+      "free": 105,
+      "held": 102,
+      "underNothing": 94
+     },
+     {
+      "kind": "beside",
+      "box": [
+       336,
+       162,
+       369,
+       202
+      ],
+      "free": 1320,
+      "held": 1317,
+      "underNothing": 1149
+     },
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       229,
+       155,
+       269
+      ],
+      "free": 1360,
+      "held": 1352,
+      "underNothing": 1161
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       228,
+       239,
+       269
+      ],
+      "free": 1314,
+      "held": 1311,
+      "underNothing": 1304
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       228,
+       328,
+       269
+      ],
+      "free": 1394,
+      "held": 1386,
+      "underNothing": 1194
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       134,
+       424,
+       160
+      ],
+      "free": 7918,
+      "held": 7918,
+      "underNothing": 7560
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       202,
+       424,
+       227
+      ],
+      "free": 6395,
+      "held": 6395,
+      "underNothing": 6171
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9714285714285714,
+    "edge": {
+     "px": 574,
+     "underNothing": 503,
+     "underIceTold": 58,
+     "underIceLost": 13
+    }
+   },
+   "checkOff": 0.09999999999999787
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 17646,
+    "held_px": 35806,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16737,
+    "thinned": 16.7,
+    "noMark": 20.4,
+    "keptUnderIce": 18.1,
+    "keptOverAll": 68.9
+   },
+   "code": {
+    "free_px": 17646,
+    "held_px": 35753,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16742,
+    "thinned": 16.6,
+    "noMark": 20.5,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 68.9,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       247,
+       134
+      ],
+      "free": 149,
+      "held": 34,
+      "underNothing": 34
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       331,
+       134
+      ],
+      "free": 1320,
+      "held": 817,
+      "underNothing": 678
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       203,
+       202
+      ],
+      "free": 1297,
+      "held": 783,
+      "underNothing": 644
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       288,
+       202
+      ],
+      "free": 1353,
+      "held": 841,
+      "underNothing": 702
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       376,
+       202
+      ],
+      "free": 1248,
+      "held": 751,
+      "underNothing": 619
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       159,
+       269
+      ],
+      "free": 1280,
+      "held": 751,
+      "underNothing": 636
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       247,
+       269
+      ],
+      "free": 1394,
+      "held": 868,
+      "underNothing": 720
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       331,
+       269
+      ],
+      "free": 85,
+      "held": 74,
+      "underNothing": 62
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       134,
+       427,
+       161
+      ],
+      "free": 6058,
+      "held": 5804,
+      "underNothing": 5337
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       202,
+       427,
+       228
+      ],
+      "free": 6353,
+      "held": 6112,
+      "underNothing": 5663
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.22818791946308725,
+    "edge": {
+     "px": 442,
+     "underNothing": 276,
+     "underIceTold": 69,
+     "underIceLost": 97
+    }
+   },
+   "built": {
+    "free_px": 17646,
+    "held_px": 23393,
+    "times": 1.33,
+    "between": 27419,
+    "asBuilt": 87.1,
+    "asBuiltPixelForPixel": 22537,
+    "thinned": 11.2,
+    "noMark": 1.7,
+    "keptUnderIce": 41.3,
+    "keptOverAll": 91.6,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       247,
+       134
+      ],
+      "free": 149,
+      "held": 149,
+      "underNothing": 98
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       331,
+       134
+      ],
+      "free": 1320,
+      "held": 1314,
+      "underNothing": 1304
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       203,
+       202
+      ],
+      "free": 1297,
+      "held": 1297,
+      "underNothing": 1292
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       288,
+       202
+      ],
+      "free": 1353,
+      "held": 1345,
+      "underNothing": 1176
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       376,
+       202
+      ],
+      "free": 1248,
+      "held": 1245,
+      "underNothing": 1243
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       159,
+       269
+      ],
+      "free": 1280,
+      "held": 1280,
+      "underNothing": 1280
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       247,
+       269
+      ],
+      "free": 1394,
+      "held": 1389,
+      "underNothing": 1194
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       331,
+       269
+      ],
+      "free": 85,
+      "held": 85,
+      "underNothing": 84
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       134,
+       427,
+       161
+      ],
+      "free": 6058,
+      "held": 6058,
+      "underNothing": 5785
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       202,
+       427,
+       228
+      ],
+      "free": 6353,
+      "held": 6353,
+      "underNothing": 5959
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9940872135994088,
+    "edge": {
+     "px": 442,
+     "underNothing": 370,
+     "underIceTold": 59,
+     "underIceLost": 13
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 19775,
+    "held_px": 36311,
+    "times": 1.84,
+    "between": 33486,
+    "asBuilt": 62.1,
+    "asBuiltPixelForPixel": 20482,
+    "thinned": 16.5,
+    "noMark": 21.4,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 69.4
+   },
+   "code": {
+    "free_px": 19775,
+    "held_px": 36282,
+    "times": 1.83,
+    "between": 33486,
+    "asBuilt": 62.2,
+    "asBuiltPixelForPixel": 20512,
+    "thinned": 16.4,
+    "noMark": 21.3,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 69.5,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       94,
+       155,
+       135
+      ],
+      "free": 1312,
+      "held": 767,
+      "underNothing": 666
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       94,
+       239,
+       135
+      ],
+      "free": 1230,
+      "held": 771,
+      "underNothing": 685
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       94,
+       328,
+       135
+      ],
+      "free": 1312,
+      "held": 767,
+      "underNothing": 662
+     },
+     {
+      "kind": "beside",
+      "box": [
+       166,
+       161,
+       196,
+       203
+      ],
+      "free": 1260,
+      "held": 802,
+      "underNothing": 709
+     },
+     {
+      "kind": "beside",
+      "box": [
+       252,
+       161,
+       285,
+       203
+      ],
+      "free": 105,
+      "held": 94,
+      "underNothing": 48
+     },
+     {
+      "kind": "beside",
+      "box": [
+       339,
+       162,
+       369,
+       203
+      ],
+      "free": 1230,
+      "held": 761,
+      "underNothing": 670
+     },
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       229,
+       155,
+       270
+      ],
+      "free": 1312,
+      "held": 801,
+      "underNothing": 687
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       228,
+       239,
+       270
+      ],
+      "free": 1221,
+      "held": 754,
+      "underNothing": 670
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       228,
+       328,
+       270
+      ],
+      "free": 1344,
+      "held": 802,
+      "underNothing": 697
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       135,
+       425,
+       160
+      ],
+      "free": 7615,
+      "held": 7360,
+      "underNothing": 6894
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       203,
+       425,
+       227
+      ],
+      "free": 6149,
+      "held": 5931,
+      "underNothing": 5587
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.5846036585365854,
+    "edge": {
+     "px": 555,
+     "underNothing": 411,
+     "underIceTold": 99,
+     "underIceLost": 45
+    }
+   },
+   "built": {
+    "free_px": 19775,
+    "held_px": 24576,
+    "times": 1.24,
+    "between": 33486,
+    "asBuilt": 86.7,
+    "asBuiltPixelForPixel": 27804,
+    "thinned": 11.7,
+    "noMark": 1.6,
+    "keptUnderIce": 42.3,
+    "keptOverAll": 92.3,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       94,
+       155,
+       135
+      ],
+      "free": 1312,
+      "held": 1305,
+      "underNothing": 1162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       94,
+       239,
+       135
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1230
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       94,
+       328,
+       135
+      ],
+      "free": 1312,
+      "held": 1304,
+      "underNothing": 1160
+     },
+     {
+      "kind": "beside",
+      "box": [
+       166,
+       161,
+       196,
+       203
+      ],
+      "free": 1260,
+      "held": 1260,
+      "underNothing": 1158
+     },
+     {
+      "kind": "beside",
+      "box": [
+       252,
+       161,
+       285,
+       203
+      ],
+      "free": 105,
+      "held": 102,
+      "underNothing": 95
+     },
+     {
+      "kind": "beside",
+      "box": [
+       339,
+       162,
+       369,
+       203
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1133
+     },
+     {
+      "kind": "beside",
+      "box": [
+       123,
+       229,
+       155,
+       270
+      ],
+      "free": 1312,
+      "held": 1305,
+      "underNothing": 1164
+     },
+     {
+      "kind": "beside",
+      "box": [
+       209,
+       228,
+       239,
+       270
+      ],
+      "free": 1221,
+      "held": 1221,
+      "underNothing": 1221
+     },
+     {
+      "kind": "beside",
+      "box": [
+       296,
+       228,
+       328,
+       270
+      ],
+      "free": 1344,
+      "held": 1335,
+      "underNothing": 1190
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       135,
+       425,
+       160
+      ],
+      "free": 7615,
+      "held": 7615,
+      "underNothing": 7285
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       203,
+       425,
+       227
+      ],
+      "free": 6149,
+      "held": 6149,
+      "underNothing": 5937
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9714285714285714,
+    "edge": {
+     "px": 555,
+     "underNothing": 498,
+     "underIceTold": 52,
+     "underIceLost": 5
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 19808,
+    "held_px": 36292,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.8,
+    "asBuiltPixelForPixel": 16831,
+    "thinned": 16.6,
+    "noMark": 18.6,
+    "keptUnderIce": 18.9,
+    "keptOverAll": 71.3
+   },
+   "code": {
+    "free_px": 19808,
+    "held_px": 36236,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.9,
+    "asBuiltPixelForPixel": 16847,
+    "thinned": 16.4,
+    "noMark": 18.7,
+    "keptUnderIce": 18.9,
+    "keptOverAll": 71.5,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       244,
+       135
+      ],
+      "free": 131,
+      "held": 47,
+      "underNothing": 47
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       330,
+       135
+      ],
+      "free": 1312,
+      "held": 814,
+      "underNothing": 690
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       200,
+       203
+      ],
+      "free": 1207,
+      "held": 750,
+      "underNothing": 650
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       287,
+       203
+      ],
+      "free": 1344,
+      "held": 847,
+      "underNothing": 721
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       373,
+       203
+      ],
+      "free": 1170,
+      "held": 714,
+      "underNothing": 623
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       157,
+       270
+      ],
+      "free": 1230,
+      "held": 743,
+      "underNothing": 655
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       244,
+       270
+      ],
+      "free": 1302,
+      "held": 830,
+      "underNothing": 724
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       330,
+       270
+      ],
+      "free": 85,
+      "held": 74,
+      "underNothing": 62
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       135,
+       427,
+       161
+      ],
+      "free": 5855,
+      "held": 5615,
+      "underNothing": 5148
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       203,
+       427,
+       228
+      ],
+      "free": 6109,
+      "held": 5881,
+      "underNothing": 5432
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.35877862595419846,
+    "edge": {
+     "px": 428,
+     "underNothing": 278,
+     "underIceTold": 68,
+     "underIceLost": 82
+    }
+   },
+   "built": {
+    "free_px": 19808,
+    "held_px": 24111,
+    "times": 1.22,
+    "between": 26369,
+    "asBuilt": 89.4,
+    "asBuiltPixelForPixel": 22657,
+    "thinned": 9.7,
+    "noMark": 0.9,
+    "keptUnderIce": 44.2,
+    "keptOverAll": 93.7,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       244,
+       135
+      ],
+      "free": 131,
+      "held": 131,
+      "underNothing": 111
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       330,
+       135
+      ],
+      "free": 1312,
+      "held": 1306,
+      "underNothing": 1296
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       200,
+       203
+      ],
+      "free": 1207,
+      "held": 1207,
+      "underNothing": 1207
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       287,
+       203
+      ],
+      "free": 1344,
+      "held": 1339,
+      "underNothing": 1191
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       373,
+       203
+      ],
+      "free": 1170,
+      "held": 1170,
+      "underNothing": 1170
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       157,
+       270
+      ],
+      "free": 1230,
+      "held": 1230,
+      "underNothing": 1230
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       244,
+       270
+      ],
+      "free": 1302,
+      "held": 1302,
+      "underNothing": 1183
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       330,
+       270
+      ],
+      "free": 85,
+      "held": 85,
+      "underNothing": 84
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       135,
+       427,
+       161
+      ],
+      "free": 5855,
+      "held": 5855,
+      "underNothing": 5599
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       71,
+       203,
+       427,
+       228
+      ],
+      "free": 6109,
+      "held": 6109,
+      "underNothing": 5737
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9954268292682927,
+    "edge": {
+     "px": 428,
+     "underNothing": 367,
+     "underIceTold": 56,
+     "underIceLost": 5
+    }
+   },
+   "checkOff": 0.20000000000000284
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 17650,
+    "held_px": 35817,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20304,
+    "thinned": 16.8,
+    "noMark": 23.2,
+    "keptUnderIce": 16.6,
+    "keptOverAll": 66.7
+   },
+   "code": {
+    "free_px": 17650,
+    "held_px": 35789,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20341,
+    "thinned": 16.7,
+    "noMark": 23.1,
+    "keptUnderIce": 16.7,
+    "keptOverAll": 66.8,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       94,
+       155,
+       134
+      ],
+      "free": 1360,
+      "held": 782,
+      "underNothing": 645
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       94,
+       239,
+       134
+      ],
+      "free": 1320,
+      "held": 818,
+      "underNothing": 680
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       94,
+       328,
+       134
+      ],
+      "free": 1360,
+      "held": 782,
+      "underNothing": 642
+     },
+     {
+      "kind": "beside",
+      "box": [
+       163,
+       161,
+       196,
+       202
+      ],
+      "free": 1353,
+      "held": 847,
+      "underNothing": 703
+     },
+     {
+      "kind": "beside",
+      "box": [
+       251,
+       161,
+       285,
+       202
+      ],
+      "free": 105,
+      "held": 93,
+      "underNothing": 48
+     },
+     {
+      "kind": "beside",
+      "box": [
+       336,
+       162,
+       369,
+       202
+      ],
+      "free": 1320,
+      "held": 806,
+      "underNothing": 662
+     },
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       229,
+       155,
+       269
+      ],
+      "free": 1360,
+      "held": 823,
+      "underNothing": 673
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       228,
+       239,
+       269
+      ],
+      "free": 1314,
+      "held": 802,
+      "underNothing": 665
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       228,
+       328,
+       269
+      ],
+      "free": 1394,
+      "held": 817,
+      "underNothing": 677
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       134,
+       424,
+       160
+      ],
+      "free": 7918,
+      "held": 7639,
+      "underNothing": 7173
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       202,
+       424,
+       227
+      ],
+      "free": 6395,
+      "held": 6161,
+      "underNothing": 5817
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.575,
+    "edge": {
+     "px": 574,
+     "underNothing": 412,
+     "underIceTold": 101,
+     "underIceLost": 61
+    }
+   },
+   "built": {
+    "free_px": 17650,
+    "held_px": 23867,
+    "times": 1.35,
+    "between": 34948,
+    "asBuilt": 84.0,
+    "asBuiltPixelForPixel": 27546,
+    "thinned": 13.5,
+    "noMark": 2.5,
+    "keptUnderIce": 40.3,
+    "keptOverAll": 90.2,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       94,
+       155,
+       134
+      ],
+      "free": 1360,
+      "held": 1354,
+      "underNothing": 1162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       94,
+       239,
+       134
+      ],
+      "free": 1320,
+      "held": 1316,
+      "underNothing": 1310
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       94,
+       328,
+       134
+      ],
+      "free": 1360,
+      "held": 1352,
+      "underNothing": 1160
+     },
+     {
+      "kind": "beside",
+      "box": [
+       163,
+       161,
+       196,
+       202
+      ],
+      "free": 1353,
+      "held": 1349,
+      "underNothing": 1179
+     },
+     {
+      "kind": "beside",
+      "box": [
+       251,
+       161,
+       285,
+       202
+      ],
+      "free": 105,
+      "held": 102,
+      "underNothing": 94
+     },
+     {
+      "kind": "beside",
+      "box": [
+       336,
+       162,
+       369,
+       202
+      ],
+      "free": 1320,
+      "held": 1317,
+      "underNothing": 1149
+     },
+     {
+      "kind": "beside",
+      "box": [
+       121,
+       229,
+       155,
+       269
+      ],
+      "free": 1360,
+      "held": 1353,
+      "underNothing": 1161
+     },
+     {
+      "kind": "beside",
+      "box": [
+       206,
+       228,
+       239,
+       269
+      ],
+      "free": 1314,
+      "held": 1311,
+      "underNothing": 1304
+     },
+     {
+      "kind": "beside",
+      "box": [
+       294,
+       228,
+       328,
+       269
+      ],
+      "free": 1394,
+      "held": 1385,
+      "underNothing": 1194
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       134,
+       424,
+       160
+      ],
+      "free": 7918,
+      "held": 7918,
+      "underNothing": 7560
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       66,
+       202,
+       424,
+       227
+      ],
+      "free": 6395,
+      "held": 6395,
+      "underNothing": 6171
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9714285714285714,
+    "edge": {
+     "px": 574,
+     "underNothing": 503,
+     "underIceTold": 58,
+     "underIceLost": 13
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 17646,
+    "held_px": 35806,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16730,
+    "thinned": 16.8,
+    "noMark": 20.3,
+    "keptUnderIce": 18.4,
+    "keptOverAll": 69.6
+   },
+   "code": {
+    "free_px": 17646,
+    "held_px": 35753,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16734,
+    "thinned": 16.6,
+    "noMark": 20.4,
+    "keptUnderIce": 18.3,
+    "keptOverAll": 69.7,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       247,
+       134
+      ],
+      "free": 149,
+      "held": 34,
+      "underNothing": 34
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       331,
+       134
+      ],
+      "free": 1320,
+      "held": 818,
+      "underNothing": 678
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       203,
+       202
+      ],
+      "free": 1297,
+      "held": 783,
+      "underNothing": 644
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       288,
+       202
+      ],
+      "free": 1353,
+      "held": 842,
+      "underNothing": 702
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       376,
+       202
+      ],
+      "free": 1248,
+      "held": 752,
+      "underNothing": 619
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       159,
+       269
+      ],
+      "free": 1280,
+      "held": 751,
+      "underNothing": 636
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       247,
+       269
+      ],
+      "free": 1394,
+      "held": 866,
+      "underNothing": 720
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       331,
+       269
+      ],
+      "free": 85,
+      "held": 74,
+      "underNothing": 62
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       134,
+       427,
+       161
+      ],
+      "free": 6058,
+      "held": 5804,
+      "underNothing": 5337
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       202,
+       427,
+       228
+      ],
+      "free": 6353,
+      "held": 6112,
+      "underNothing": 5663
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.22818791946308725,
+    "edge": {
+     "px": 442,
+     "underNothing": 276,
+     "underIceTold": 69,
+     "underIceLost": 97
+    }
+   },
+   "built": {
+    "free_px": 17646,
+    "held_px": 23393,
+    "times": 1.33,
+    "between": 27419,
+    "asBuilt": 87.1,
+    "asBuiltPixelForPixel": 22507,
+    "thinned": 11.2,
+    "noMark": 1.7,
+    "keptUnderIce": 42.5,
+    "keptOverAll": 92.4,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       94,
+       247,
+       134
+      ],
+      "free": 149,
+      "held": 149,
+      "underNothing": 98
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       94,
+       331,
+       134
+      ],
+      "free": 1320,
+      "held": 1316,
+      "underNothing": 1304
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       162,
+       203,
+       202
+      ],
+      "free": 1297,
+      "held": 1297,
+      "underNothing": 1292
+     },
+     {
+      "kind": "beside",
+      "box": [
+       255,
+       161,
+       288,
+       202
+      ],
+      "free": 1353,
+      "held": 1348,
+      "underNothing": 1176
+     },
+     {
+      "kind": "beside",
+      "box": [
+       343,
+       161,
+       376,
+       202
+      ],
+      "free": 1248,
+      "held": 1246,
+      "underNothing": 1243
+     },
+     {
+      "kind": "beside",
+      "box": [
+       127,
+       229,
+       159,
+       269
+      ],
+      "free": 1280,
+      "held": 1280,
+      "underNothing": 1280
+     },
+     {
+      "kind": "beside",
+      "box": [
+       213,
+       228,
+       247,
+       269
+      ],
+      "free": 1394,
+      "held": 1389,
+      "underNothing": 1194
+     },
+     {
+      "kind": "beside",
+      "box": [
+       298,
+       228,
+       331,
+       269
+      ],
+      "free": 85,
+      "held": 85,
+      "underNothing": 84
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       134,
+       427,
+       161
+      ],
+      "free": 6058,
+      "held": 6058,
+      "underNothing": 5785
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       72,
+       202,
+       427,
+       228
+      ],
+      "free": 6353,
+      "held": 6353,
+      "underNothing": 5959
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9963045084996305,
+    "edge": {
+     "px": 442,
+     "underNothing": 370,
+     "underIceTold": 59,
+     "underIceLost": 13
+    }
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 28733,
+    "held_px": 52106,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30420,
+    "thinned": 16.6,
+    "noMark": 19.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.6
+   },
+   "code": {
+    "free_px": 28733,
+    "held_px": 52082,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30429,
+    "thinned": 16.6,
+    "noMark": 19.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.7,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       91,
+       159,
+       141
+      ],
+      "free": 1950,
+      "held": 1183,
+      "underNothing": 1022
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 2050,
+      "held": 1442,
+      "underNothing": 1323
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       369,
+       141
+      ],
+      "free": 1800,
+      "held": 1131,
+      "underNothing": 1001
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       172,
+       208,
+       222
+      ],
+      "free": 1800,
+      "held": 1178,
+      "underNothing": 1040
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 191,
+      "held": 173,
+      "underNothing": 130
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       421,
+       222
+      ],
+      "free": 1911,
+      "held": 1211,
+      "underNothing": 1013
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       254,
+       159,
+       303
+      ],
+      "free": 1911,
+      "held": 1197,
+      "underNothing": 1023
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       253,
+       265,
+       303
+      ],
+      "free": 1964,
+      "held": 1354,
+      "underNothing": 1236
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       369,
+       303
+      ],
+      "free": 1800,
+      "held": 1135,
+      "underNothing": 1002
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       489,
+       171
+      ],
+      "free": 11014,
+      "held": 10725,
+      "underNothing": 10039
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       489,
+       252
+      ],
+      "free": 9266,
+      "held": 8988,
+      "underNothing": 8381
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.6066666666666667,
+    "edge": {
+     "px": 659,
+     "underNothing": 462,
+     "underIceTold": 115,
+     "underIceLost": 82
+    }
+   },
+   "built": {
+    "free_px": 28733,
+    "held_px": 35662,
+    "times": 1.24,
+    "between": 48550,
+    "asBuilt": 87.5,
+    "asBuiltPixelForPixel": 40815,
+    "thinned": 10.7,
+    "noMark": 1.8,
+    "keptUnderIce": 42.0,
+    "keptOverAll": 93.0,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       91,
+       159,
+       141
+      ],
+      "free": 1950,
+      "held": 1932,
+      "underNothing": 1719
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 2050,
+      "held": 2050,
+      "underNothing": 1991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       369,
+       141
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1800
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       172,
+       208,
+       222
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1661
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 191,
+      "held": 191,
+      "underNothing": 190
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       421,
+       222
+      ],
+      "free": 1911,
+      "held": 1901,
+      "underNothing": 1885
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       254,
+       159,
+       303
+      ],
+      "free": 1911,
+      "held": 1895,
+      "underNothing": 1674
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       253,
+       265,
+       303
+      ],
+      "free": 1964,
+      "held": 1964,
+      "underNothing": 1905
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       369,
+       303
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1800
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       489,
+       171
+      ],
+      "free": 11014,
+      "held": 11014,
+      "underNothing": 10526
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       489,
+       252
+      ],
+      "free": 9266,
+      "held": 9266,
+      "underNothing": 8931
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9907692307692307,
+    "edge": {
+     "px": 659,
+     "underNothing": 613,
+     "underIceTold": 46,
+     "underIceLost": 0
+    }
+   },
+   "checkOff": 0.0
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 28723,
+    "held_px": 51998,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25317,
+    "thinned": 16.3,
+    "noMark": 17.2,
+    "keptUnderIce": 20.3,
+    "keptOverAll": 71.4
+   },
+   "code": {
+    "free_px": 28723,
+    "held_px": 51979,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25313,
+    "thinned": 16.2,
+    "noMark": 17.3,
+    "keptUnderIce": 20.2,
+    "keptOverAll": 71.5,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 190,
+      "held": 77,
+      "underNothing": 77
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       369,
+       141
+      ],
+      "free": 1911,
+      "held": 1213,
+      "underNothing": 1017
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       173,
+       211,
+       222
+      ],
+      "free": 1839,
+      "held": 1134,
+      "underNothing": 956
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 2050,
+      "held": 1448,
+      "underNothing": 1330
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       421,
+       222
+      ],
+      "free": 1684,
+      "held": 1063,
+      "underNothing": 932
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       255,
+       156,
+       303
+      ],
+      "free": 1728,
+      "held": 1052,
+      "underNothing": 926
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       254,
+       265,
+       303
+      ],
+      "free": 2009,
+      "held": 1409,
+      "underNothing": 1290
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       369,
+       303
+      ],
+      "free": 130,
+      "held": 114,
+      "underNothing": 95
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       486,
+       172
+      ],
+      "free": 8413,
+      "held": 8131,
+      "underNothing": 7470
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       486,
+       253
+      ],
+      "free": 9132,
+      "held": 8837,
+      "underNothing": 8175
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.4052631578947368,
+    "edge": {
+     "px": 522,
+     "underNothing": 349,
+     "underIceTold": 75,
+     "underIceLost": 98
+    }
+   },
+   "built": {
+    "free_px": 28723,
+    "held_px": 35051,
+    "times": 1.22,
+    "between": 38567,
+    "asBuilt": 88.8,
+    "asBuiltPixelForPixel": 33019,
+    "thinned": 10.2,
+    "noMark": 1.0,
+    "keptUnderIce": 43.0,
+    "keptOverAll": 92.4,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 190,
+      "held": 190,
+      "underNothing": 162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       369,
+       141
+      ],
+      "free": 1911,
+      "held": 1899,
+      "underNothing": 1883
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       173,
+       211,
+       222
+      ],
+      "free": 1839,
+      "held": 1826,
+      "underNothing": 1612
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 2050,
+      "held": 2050,
+      "underNothing": 1991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       421,
+       222
+      ],
+      "free": 1684,
+      "held": 1684,
+      "underNothing": 1684
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       255,
+       156,
+       303
+      ],
+      "free": 1728,
+      "held": 1728,
+      "underNothing": 1587
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       254,
+       265,
+       303
+      ],
+      "free": 2009,
+      "held": 2009,
+      "underNothing": 1950
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       369,
+       303
+      ],
+      "free": 130,
+      "held": 130,
+      "underNothing": 129
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       486,
+       172
+      ],
+      "free": 8413,
+      "held": 8413,
+      "underNothing": 8053
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       486,
+       253
+      ],
+      "free": 9132,
+      "held": 9132,
+      "underNothing": 8602
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9929309407286568,
+    "edge": {
+     "px": 522,
+     "underNothing": 445,
+     "underIceTold": 66,
+     "underIceLost": 11
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 25627,
+    "held_px": 51393,
+    "times": 2.01,
+    "between": 50738,
+    "asBuilt": 61.5,
+    "asBuiltPixelForPixel": 30225,
+    "thinned": 16.9,
+    "noMark": 21.7,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 68.4
+   },
+   "code": {
+    "free_px": 25627,
+    "held_px": 51372,
+    "times": 2.0,
+    "between": 50738,
+    "asBuilt": 61.4,
+    "asBuiltPixelForPixel": 30233,
+    "thinned": 16.9,
+    "noMark": 21.7,
+    "keptUnderIce": 17.9,
+    "keptOverAll": 68.2,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       91,
+       159,
+       140
+      ],
+      "free": 2009,
+      "held": 1206,
+      "underNothing": 997
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       91,
+       266,
+       140
+      ],
+      "free": 2205,
+      "held": 1523,
+      "underNothing": 1321
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       372,
+       140
+      ],
+      "free": 1911,
+      "held": 1172,
+      "underNothing": 991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       169,
+       172,
+       208,
+       221
+      ],
+      "free": 1911,
+      "held": 1239,
+      "underNothing": 1035
+     },
+     {
+      "kind": "beside",
+      "box": [
+       275,
+       172,
+       320,
+       221
+      ],
+      "free": 305,
+      "held": 242,
+      "underNothing": 149
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       423,
+       221
+      ],
+      "free": 1968,
+      "held": 1232,
+      "underNothing": 999
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       254,
+       159,
+       302
+      ],
+      "free": 1968,
+      "held": 1226,
+      "underNothing": 1006
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       253,
+       266,
+       302
+      ],
+      "free": 2112,
+      "held": 1430,
+      "underNothing": 1227
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       372,
+       302
+      ],
+      "free": 1911,
+      "held": 1173,
+      "underNothing": 989
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       489,
+       171
+      ],
+      "free": 11379,
+      "held": 11072,
+      "underNothing": 10386
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       489,
+       252
+      ],
+      "free": 9564,
+      "held": 9265,
+      "underNothing": 8658
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.600298656047785,
+    "edge": {
+     "px": 685,
+     "underNothing": 464,
+     "underIceTold": 123,
+     "underIceLost": 98
+    }
+   },
+   "built": {
+    "free_px": 25627,
+    "held_px": 34725,
+    "times": 1.36,
+    "between": 50738,
+    "asBuilt": 84.9,
+    "asBuiltPixelForPixel": 40531,
+    "thinned": 12.5,
+    "noMark": 2.7,
+    "keptUnderIce": 40.1,
+    "keptOverAll": 90.9,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       91,
+       159,
+       140
+      ],
+      "free": 2009,
+      "held": 1996,
+      "underNothing": 1714
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       91,
+       266,
+       140
+      ],
+      "free": 2205,
+      "held": 2203,
+      "underNothing": 2107
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       372,
+       140
+      ],
+      "free": 1911,
+      "held": 1909,
+      "underNothing": 1905
+     },
+     {
+      "kind": "beside",
+      "box": [
+       169,
+       172,
+       208,
+       221
+      ],
+      "free": 1911,
+      "held": 1909,
+      "underNothing": 1679
+     },
+     {
+      "kind": "beside",
+      "box": [
+       275,
+       172,
+       320,
+       221
+      ],
+      "free": 305,
+      "held": 300,
+      "underNothing": 253
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       423,
+       221
+      ],
+      "free": 1968,
+      "held": 1960,
+      "underNothing": 1941
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       254,
+       159,
+       302
+      ],
+      "free": 1968,
+      "held": 1955,
+      "underNothing": 1673
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       253,
+       266,
+       302
+      ],
+      "free": 2112,
+      "held": 2110,
+      "underNothing": 2014
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       372,
+       302
+      ],
+      "free": 1911,
+      "held": 1909,
+      "underNothing": 1905
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       489,
+       171
+      ],
+      "free": 11379,
+      "held": 11379,
+      "underNothing": 10858
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       489,
+       252
+      ],
+      "free": 9564,
+      "held": 9564,
+      "underNothing": 9195
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9836065573770492,
+    "edge": {
+     "px": 685,
+     "underNothing": 619,
+     "underIceTold": 60,
+     "underIceLost": 6
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 25599,
+    "held_px": 51321,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.5,
+    "asBuiltPixelForPixel": 25221,
+    "thinned": 16.6,
+    "noMark": 18.9,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 70.0
+   },
+   "code": {
+    "free_px": 25599,
+    "held_px": 51315,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.4,
+    "asBuiltPixelForPixel": 25206,
+    "thinned": 16.6,
+    "noMark": 19.0,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 70.0,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       91,
+       268,
+       140
+      ],
+      "free": 212,
+      "held": 64,
+      "underNothing": 64
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       371,
+       140
+      ],
+      "free": 1968,
+      "held": 1238,
+      "underNothing": 1005
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       173,
+       211,
+       221
+      ],
+      "free": 1876,
+      "held": 1151,
+      "underNothing": 930
+     },
+     {
+      "kind": "beside",
+      "box": [
+       273,
+       172,
+       318,
+       221
+      ],
+      "free": 2205,
+      "held": 1527,
+      "underNothing": 1329
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       425,
+       221
+      ],
+      "free": 1815,
+      "held": 1130,
+      "underNothing": 931
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       255,
+       156,
+       302
+      ],
+      "free": 1786,
+      "held": 1071,
+      "underNothing": 901
+     },
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       254,
+       268,
+       302
+      ],
+      "free": 2208,
+      "held": 1507,
+      "underNothing": 1292
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       371,
+       302
+      ],
+      "free": 130,
+      "held": 114,
+      "underNothing": 95
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       486,
+       172
+      ],
+      "free": 8658,
+      "held": 8364,
+      "underNothing": 7703
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       486,
+       253
+      ],
+      "free": 9426,
+      "held": 9109,
+      "underNothing": 8447
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.3018867924528302,
+    "edge": {
+     "px": 537,
+     "underNothing": 352,
+     "underIceTold": 74,
+     "underIceLost": 111
+    }
+   },
+   "built": {
+    "free_px": 25599,
+    "held_px": 33988,
+    "times": 1.33,
+    "between": 40226,
+    "asBuilt": 86.4,
+    "asBuiltPixelForPixel": 32882,
+    "thinned": 11.8,
+    "noMark": 1.7,
+    "keptUnderIce": 41.8,
+    "keptOverAll": 90.6,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       91,
+       268,
+       140
+      ],
+      "free": 212,
+      "held": 212,
+      "underNothing": 148
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       371,
+       140
+      ],
+      "free": 1968,
+      "held": 1956,
+      "underNothing": 1942
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       173,
+       211,
+       221
+      ],
+      "free": 1876,
+      "held": 1866,
+      "underNothing": 1581
+     },
+     {
+      "kind": "beside",
+      "box": [
+       273,
+       172,
+       318,
+       221
+      ],
+      "free": 2205,
+      "held": 2201,
+      "underNothing": 2108
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       425,
+       221
+      ],
+      "free": 1815,
+      "held": 1808,
+      "underNothing": 1801
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       255,
+       156,
+       302
+      ],
+      "free": 1786,
+      "held": 1786,
+      "underNothing": 1583
+     },
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       254,
+       268,
+       302
+      ],
+      "free": 2208,
+      "held": 2204,
+      "underNothing": 2062
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       371,
+       302
+      ],
+      "free": 130,
+      "held": 130,
+      "underNothing": 129
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       486,
+       172
+      ],
+      "free": 8658,
+      "held": 8658,
+      "underNothing": 8273
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       486,
+       253
+      ],
+      "free": 9426,
+      "held": 9426,
+      "underNothing": 8859
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9939024390243902,
+    "edge": {
+     "px": 537,
+     "underNothing": 453,
+     "underIceTold": 65,
+     "underIceLost": 19
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 28733,
+    "held_px": 52106,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30412,
+    "thinned": 16.8,
+    "noMark": 19.6,
+    "keptUnderIce": 19.0,
+    "keptOverAll": 70.7
+   },
+   "code": {
+    "free_px": 28733,
+    "held_px": 52082,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30420,
+    "thinned": 16.8,
+    "noMark": 19.6,
+    "keptUnderIce": 19.1,
+    "keptOverAll": 70.7,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       91,
+       159,
+       141
+      ],
+      "free": 1950,
+      "held": 1187,
+      "underNothing": 1022
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 2050,
+      "held": 1442,
+      "underNothing": 1323
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       369,
+       141
+      ],
+      "free": 1800,
+      "held": 1131,
+      "underNothing": 1001
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       172,
+       208,
+       222
+      ],
+      "free": 1800,
+      "held": 1178,
+      "underNothing": 1040
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 191,
+      "held": 173,
+      "underNothing": 130
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       421,
+       222
+      ],
+      "free": 1911,
+      "held": 1211,
+      "underNothing": 1013
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       254,
+       159,
+       303
+      ],
+      "free": 1911,
+      "held": 1199,
+      "underNothing": 1023
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       253,
+       265,
+       303
+      ],
+      "free": 1964,
+      "held": 1354,
+      "underNothing": 1236
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       369,
+       303
+      ],
+      "free": 1800,
+      "held": 1135,
+      "underNothing": 1002
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       489,
+       171
+      ],
+      "free": 11014,
+      "held": 10725,
+      "underNothing": 10039
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       489,
+       252
+      ],
+      "free": 9266,
+      "held": 8988,
+      "underNothing": 8381
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.6087179487179487,
+    "edge": {
+     "px": 659,
+     "underNothing": 462,
+     "underIceTold": 115,
+     "underIceLost": 82
+    }
+   },
+   "built": {
+    "free_px": 28733,
+    "held_px": 35662,
+    "times": 1.24,
+    "between": 48550,
+    "asBuilt": 87.5,
+    "asBuiltPixelForPixel": 40723,
+    "thinned": 10.9,
+    "noMark": 1.6,
+    "keptUnderIce": 41.9,
+    "keptOverAll": 92.6,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       91,
+       159,
+       141
+      ],
+      "free": 1950,
+      "held": 1938,
+      "underNothing": 1719
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 2050,
+      "held": 2050,
+      "underNothing": 1991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       369,
+       141
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1800
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       172,
+       208,
+       222
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1661
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 191,
+      "held": 191,
+      "underNothing": 190
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       421,
+       222
+      ],
+      "free": 1911,
+      "held": 1901,
+      "underNothing": 1885
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       254,
+       159,
+       303
+      ],
+      "free": 1911,
+      "held": 1899,
+      "underNothing": 1674
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       253,
+       265,
+       303
+      ],
+      "free": 1964,
+      "held": 1964,
+      "underNothing": 1905
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       369,
+       303
+      ],
+      "free": 1800,
+      "held": 1800,
+      "underNothing": 1800
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       489,
+       171
+      ],
+      "free": 11014,
+      "held": 11014,
+      "underNothing": 10526
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       489,
+       252
+      ],
+      "free": 9266,
+      "held": 9266,
+      "underNothing": 8931
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9937205651491365,
+    "edge": {
+     "px": 659,
+     "underNothing": 613,
+     "underIceTold": 46,
+     "underIceLost": 0
+    }
+   },
+   "checkOff": 0.0
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 28723,
+    "held_px": 51998,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25314,
+    "thinned": 16.3,
+    "noMark": 17.1,
+    "keptUnderIce": 19.8,
+    "keptOverAll": 72.7
+   },
+   "code": {
+    "free_px": 28723,
+    "held_px": 51979,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25313,
+    "thinned": 16.3,
+    "noMark": 17.3,
+    "keptUnderIce": 19.7,
+    "keptOverAll": 72.9,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 190,
+      "held": 77,
+      "underNothing": 77
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       369,
+       141
+      ],
+      "free": 1911,
+      "held": 1216,
+      "underNothing": 1017
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       173,
+       211,
+       222
+      ],
+      "free": 1839,
+      "held": 1134,
+      "underNothing": 956
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 2050,
+      "held": 1448,
+      "underNothing": 1330
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       421,
+       222
+      ],
+      "free": 1684,
+      "held": 1063,
+      "underNothing": 932
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       255,
+       156,
+       303
+      ],
+      "free": 1728,
+      "held": 1052,
+      "underNothing": 926
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       254,
+       265,
+       303
+      ],
+      "free": 2009,
+      "held": 1409,
+      "underNothing": 1290
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       369,
+       303
+      ],
+      "free": 130,
+      "held": 114,
+      "underNothing": 95
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       486,
+       172
+      ],
+      "free": 8413,
+      "held": 8131,
+      "underNothing": 7470
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       486,
+       253
+      ],
+      "free": 9132,
+      "held": 8837,
+      "underNothing": 8175
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.4052631578947368,
+    "edge": {
+     "px": 522,
+     "underNothing": 349,
+     "underIceTold": 75,
+     "underIceLost": 98
+    }
+   },
+   "built": {
+    "free_px": 28723,
+    "held_px": 35051,
+    "times": 1.22,
+    "between": 38567,
+    "asBuilt": 88.8,
+    "asBuiltPixelForPixel": 32962,
+    "thinned": 10.2,
+    "noMark": 0.9,
+    "keptUnderIce": 43.7,
+    "keptOverAll": 93.4,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       91,
+       265,
+       141
+      ],
+      "free": 190,
+      "held": 190,
+      "underNothing": 162
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       369,
+       141
+      ],
+      "free": 1911,
+      "held": 1902,
+      "underNothing": 1883
+     },
+     {
+      "kind": "beside",
+      "box": [
+       172,
+       173,
+       211,
+       222
+      ],
+      "free": 1839,
+      "held": 1827,
+      "underNothing": 1612
+     },
+     {
+      "kind": "beside",
+      "box": [
+       276,
+       172,
+       317,
+       222
+      ],
+      "free": 2050,
+      "held": 2050,
+      "underNothing": 1991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       421,
+       222
+      ],
+      "free": 1684,
+      "held": 1684,
+      "underNothing": 1684
+     },
+     {
+      "kind": "beside",
+      "box": [
+       120,
+       255,
+       156,
+       303
+      ],
+      "free": 1728,
+      "held": 1728,
+      "underNothing": 1587
+     },
+     {
+      "kind": "beside",
+      "box": [
+       224,
+       254,
+       265,
+       303
+      ],
+      "free": 2009,
+      "held": 2009,
+      "underNothing": 1950
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       369,
+       303
+      ],
+      "free": 130,
+      "held": 130,
+      "underNothing": 129
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       141,
+       486,
+       172
+      ],
+      "free": 8413,
+      "held": 8413,
+      "underNothing": 8053
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       222,
+       486,
+       253
+      ],
+      "free": 9132,
+      "held": 9132,
+      "underNothing": 8602
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9934747145187602,
+    "edge": {
+     "px": 522,
+     "underNothing": 445,
+     "underIceTold": 66,
+     "underIceLost": 11
+    }
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 25627,
+    "held_px": 51393,
+    "times": 2.01,
+    "between": 50738,
+    "asBuilt": 61.5,
+    "asBuiltPixelForPixel": 30207,
+    "thinned": 17.0,
+    "noMark": 21.5,
+    "keptUnderIce": 17.8,
+    "keptOverAll": 68.4
+   },
+   "code": {
+    "free_px": 25627,
+    "held_px": 51372,
+    "times": 2.0,
+    "between": 50738,
+    "asBuilt": 61.4,
+    "asBuiltPixelForPixel": 30213,
+    "thinned": 17.1,
+    "noMark": 21.5,
+    "keptUnderIce": 17.8,
+    "keptOverAll": 68.3,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       91,
+       159,
+       140
+      ],
+      "free": 2009,
+      "held": 1208,
+      "underNothing": 997
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       91,
+       266,
+       140
+      ],
+      "free": 2205,
+      "held": 1523,
+      "underNothing": 1321
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       372,
+       140
+      ],
+      "free": 1911,
+      "held": 1173,
+      "underNothing": 991
+     },
+     {
+      "kind": "beside",
+      "box": [
+       169,
+       172,
+       208,
+       221
+      ],
+      "free": 1911,
+      "held": 1239,
+      "underNothing": 1035
+     },
+     {
+      "kind": "beside",
+      "box": [
+       275,
+       172,
+       320,
+       221
+      ],
+      "free": 305,
+      "held": 242,
+      "underNothing": 149
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       423,
+       221
+      ],
+      "free": 1968,
+      "held": 1232,
+      "underNothing": 999
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       254,
+       159,
+       302
+      ],
+      "free": 1968,
+      "held": 1228,
+      "underNothing": 1006
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       253,
+       266,
+       302
+      ],
+      "free": 2112,
+      "held": 1430,
+      "underNothing": 1227
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       372,
+       302
+      ],
+      "free": 1911,
+      "held": 1174,
+      "underNothing": 989
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       489,
+       171
+      ],
+      "free": 11379,
+      "held": 11072,
+      "underNothing": 10386
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       489,
+       252
+      ],
+      "free": 9564,
+      "held": 9265,
+      "underNothing": 8658
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.6012941762070682,
+    "edge": {
+     "px": 685,
+     "underNothing": 464,
+     "underIceTold": 123,
+     "underIceLost": 98
+    }
+   },
+   "built": {
+    "free_px": 25627,
+    "held_px": 34725,
+    "times": 1.36,
+    "between": 50738,
+    "asBuilt": 84.9,
+    "asBuiltPixelForPixel": 40469,
+    "thinned": 12.6,
+    "noMark": 2.6,
+    "keptUnderIce": 40.1,
+    "keptOverAll": 90.5,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       91,
+       159,
+       140
+      ],
+      "free": 2009,
+      "held": 1999,
+      "underNothing": 1714
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       91,
+       266,
+       140
+      ],
+      "free": 2205,
+      "held": 2203,
+      "underNothing": 2107
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       91,
+       372,
+       140
+      ],
+      "free": 1911,
+      "held": 1910,
+      "underNothing": 1905
+     },
+     {
+      "kind": "beside",
+      "box": [
+       169,
+       172,
+       208,
+       221
+      ],
+      "free": 1911,
+      "held": 1909,
+      "underNothing": 1679
+     },
+     {
+      "kind": "beside",
+      "box": [
+       275,
+       172,
+       320,
+       221
+      ],
+      "free": 305,
+      "held": 300,
+      "underNothing": 253
+     },
+     {
+      "kind": "beside",
+      "box": [
+       382,
+       173,
+       423,
+       221
+      ],
+      "free": 1968,
+      "held": 1960,
+      "underNothing": 1941
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       254,
+       159,
+       302
+      ],
+      "free": 1968,
+      "held": 1956,
+      "underNothing": 1673
+     },
+     {
+      "kind": "beside",
+      "box": [
+       221,
+       253,
+       266,
+       302
+      ],
+      "free": 2112,
+      "held": 2110,
+      "underNothing": 2014
+     },
+     {
+      "kind": "beside",
+      "box": [
+       333,
+       253,
+       372,
+       302
+      ],
+      "free": 1911,
+      "held": 1910,
+      "underNothing": 1905
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       489,
+       171
+      ],
+      "free": 11379,
+      "held": 11379,
+      "underNothing": 10858
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       489,
+       252
+      ],
+      "free": 9564,
+      "held": 9564,
+      "underNothing": 9195
+     }
+    ],
+    "gapsShowingFree": 11,
+    "gapsShowingHeld": 11,
+    "leastKept": 0.9836065573770492,
+    "edge": {
+     "px": 685,
+     "underNothing": 619,
+     "underIceTold": 60,
+     "underIceLost": 6
+    }
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 25599,
+    "held_px": 51321,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.5,
+    "asBuiltPixelForPixel": 25220,
+    "thinned": 16.7,
+    "noMark": 18.9,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 71.0
+   },
+   "code": {
+    "free_px": 25599,
+    "held_px": 51315,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.4,
+    "asBuiltPixelForPixel": 25207,
+    "thinned": 16.6,
+    "noMark": 19.0,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 71.1,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       91,
+       268,
+       140
+      ],
+      "free": 212,
+      "held": 64,
+      "underNothing": 64
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       371,
+       140
+      ],
+      "free": 1968,
+      "held": 1240,
+      "underNothing": 1005
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       173,
+       211,
+       221
+      ],
+      "free": 1876,
+      "held": 1149,
+      "underNothing": 930
+     },
+     {
+      "kind": "beside",
+      "box": [
+       273,
+       172,
+       318,
+       221
+      ],
+      "free": 2205,
+      "held": 1530,
+      "underNothing": 1329
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       425,
+       221
+      ],
+      "free": 1815,
+      "held": 1130,
+      "underNothing": 931
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       255,
+       156,
+       302
+      ],
+      "free": 1786,
+      "held": 1071,
+      "underNothing": 901
+     },
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       254,
+       268,
+       302
+      ],
+      "free": 2208,
+      "held": 1507,
+      "underNothing": 1292
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       371,
+       302
+      ],
+      "free": 130,
+      "held": 114,
+      "underNothing": 95
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       486,
+       172
+      ],
+      "free": 8658,
+      "held": 8364,
+      "underNothing": 7703
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       486,
+       253
+      ],
+      "free": 9426,
+      "held": 9109,
+      "underNothing": 8447
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.3018867924528302,
+    "edge": {
+     "px": 537,
+     "underNothing": 352,
+     "underIceTold": 74,
+     "underIceLost": 111
+    }
+   },
+   "built": {
+    "free_px": 25599,
+    "held_px": 33988,
+    "times": 1.33,
+    "between": 40226,
+    "asBuilt": 86.4,
+    "asBuiltPixelForPixel": 32825,
+    "thinned": 11.9,
+    "noMark": 1.7,
+    "keptUnderIce": 42.7,
+    "keptOverAll": 91.8,
+    "gaps": [
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       91,
+       268,
+       140
+      ],
+      "free": 212,
+      "held": 212,
+      "underNothing": 148
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       92,
+       371,
+       140
+      ],
+      "free": 1968,
+      "held": 1959,
+      "underNothing": 1942
+     },
+     {
+      "kind": "beside",
+      "box": [
+       170,
+       173,
+       211,
+       221
+      ],
+      "free": 1876,
+      "held": 1866,
+      "underNothing": 1581
+     },
+     {
+      "kind": "beside",
+      "box": [
+       273,
+       172,
+       318,
+       221
+      ],
+      "free": 2205,
+      "held": 2202,
+      "underNothing": 2108
+     },
+     {
+      "kind": "beside",
+      "box": [
+       385,
+       172,
+       425,
+       221
+      ],
+      "free": 1815,
+      "held": 1810,
+      "underNothing": 1801
+     },
+     {
+      "kind": "beside",
+      "box": [
+       118,
+       255,
+       156,
+       302
+      ],
+      "free": 1786,
+      "held": 1786,
+      "underNothing": 1583
+     },
+     {
+      "kind": "beside",
+      "box": [
+       222,
+       254,
+       268,
+       302
+      ],
+      "free": 2208,
+      "held": 2204,
+      "underNothing": 2062
+     },
+     {
+      "kind": "beside",
+      "box": [
+       330,
+       253,
+       371,
+       302
+      ],
+      "free": 130,
+      "held": 130,
+      "underNothing": 129
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       140,
+       486,
+       172
+      ],
+      "free": 8658,
+      "held": 8658,
+      "underNothing": 8273
+     },
+     {
+      "kind": "between rows",
+      "box": [
+       52,
+       221,
+       486,
+       253
+      ],
+      "free": 9426,
+      "held": 9426,
+      "underNothing": 8859
+     }
+    ],
+    "gapsShowingFree": 10,
+    "gapsShowingHeld": 10,
+    "leastKept": 0.9946695095948828,
+    "edge": {
+     "px": 537,
+     "underNothing": 453,
+     "underIceTold": 65,
+     "underIceLost": 19
+    }
+   },
+   "checkOff": 0.10000000000000142
+  }
+ ],
+ "checkWorst": 0.20000000000000284,
+ "spans": {
+  "marksOwn": {
+   "asBuilt": [
+    60.1,
+    66.5
+   ],
+   "thinned": [
+    16.3,
+    17.0
+   ],
+   "noMark": [
+    17.1,
+    23.4
+   ],
+   "times": [
+    1.81,
+    2.03
+   ],
+   "keptOverAll": [
+    66.7,
+    72.7
+   ]
+  },
+  "code": {
+   "asBuilt": [
+    60.1,
+    66.5
+   ],
+   "thinned": [
+    16.2,
+    17.1
+   ],
+   "noMark": [
+    17.3,
+    23.3
+   ],
+   "times": [
+    1.81,
+    2.03
+   ],
+   "keptOverAll": [
+    66.8,
+    72.9
+   ]
+  },
+  "built": {
+   "asBuilt": [
+    84.0,
+    89.4
+   ],
+   "thinned": [
+    9.6,
+    13.5
+   ],
+   "noMark": [
+    0.9,
+    2.7
+   ],
+   "times": [
+    1.22,
+    1.36
+   ],
+   "keptOverAll": [
+    90.2,
+    93.7
+   ]
+  }
+ },
+ "tests": {
+  "code": {
+   "gapsShowingFree": 168,
+   "gapsShowingHeld": 168,
+   "leastKeptOf100": 22.818791946308725,
+   "edge": {
+    "px": 8804,
+    "underNothing": 6008,
+    "underIceTold": 1448,
+    "underIceLost": 1348
+   }
+  },
+  "built": {
+   "gapsShowingFree": 168,
+   "gapsShowingHeld": 168,
+   "leastKeptOf100": 97.14285714285714,
+   "edge": {
+    "px": 8804,
+    "underNothing": 7736,
+    "underIceTold": 924,
+    "underIceLost": 144
+   }
+  }
+ },
+ "pairs": 12
+}

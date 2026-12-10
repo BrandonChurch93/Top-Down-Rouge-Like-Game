@@ -14,8 +14,11 @@
 //
 // Named by the data since DV15 (main d8ad8b5b): `runner.burst_s` (l.541 "it bursts to Sprint for 1.0 s") and
 // `runner.helpers_at_s` (l.546 "let loose at 15 s").
-// WAITS FOR THE DATA AGENT: the name of the coins the stronger form's cart spills in a land other than the
-// Keep (CART_COINS below).
+// Named by the data since DV47 (main 739c642a): what the stronger form's cart spills as it thumps down, land
+// by land (the view `runnerStrongerSpill`; `runnerKit`, the cart).
+// Named by the data for every land (src/data/settings.json on main 739c642a holds the eight): the time out of
+// reach, `<runner>.unreachable_max_s`, read by the Runner's word of the view `runnerLand` (`runnerKit`).
+// The names once asked for here are all held; nothing of this role waits for a name.
 //
 // ON CONTRACT 3:
 // - The two gates in the ring wall and the gate that unbars: `fight.ring.gates` (B6 (b)), written by this
@@ -37,37 +40,38 @@
 // - Lingering ground's one shared clock (l.158 "touching any number of patches of the same attack is one
 //   Graze at most once a second, on one shared clock"): the caltrops of one spill are hazards that stay
 //   (`once` false), one group, landing again at most once in lingering_ground_every_s (role.ts, lingering).
+// - A wall its land's signature makes of a Caltrop Spill (RunnerSeams.spill; boss-cards/LA2-blackwood-weald.md
+//   l.168 "solid to both riders while live"): each ring is a barrier of the field (S1, field.raise) from the
+//   tick its tell ends to its time (`raiseWall`); the bag's `solids` keeps where each stands and the field's id.
+// RULED, no wait:
+// - A gate of the ring that lies beyond a map's wall, or under a solid. A ring that lies whole on its map
+//   has no such gate (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a
+//   wall only where the ring was locked across it, and the ring's place off the walls is the frame's
+//   (kit/addenda/007, rule 5). The lead's ruling of Dec 4, 2026, 10:11 PM MT (`toGate`, below): where the
+//   gate farthest from the knight is shut so and the other is not, the other unbars; where both are shut
+//   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
+//   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
+//   Bridge's gates go left and right, is not open under that ruling.
 // WAITS:
-// - A gate of the ring that lies beyond a map's wall. A ring that lies whole on its map has no such gate
-//   (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a wall only where
-//   the ring was locked across it, and the ring's place off the walls is the frame's (kit/addenda/007, rule
-//   5). There the Runner rides to the nearest place inside the wall to its gate and is through there, as at
-//   a gate a prop stands on (role.ts, freeSpot). Whether a Bridge's gates, which face its walls at every
-//   lock, go left and right is asked of the manager.
+// - The weapon point of the body card (l.153): the data names none; the knives leave the edge of its body
+//   (`startFlick`) and the cart is hitched at its back edge (`startCart`).
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
+import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
-import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
 
 /** The helpers, by the roster's word for their behaviour (l.546 "the land's Pack Flankers"; l.105). */
 const HELPER = 'Pack Flanker';
-
-/**
- * The setting that names the coins the stronger form's cart spills as it thumps down (card R4, Recovery,
- * l.593 "spilling extra coins"), by land: the land's own card names it (LA1-borderland-keep.md l.181,
- * `fox.cart_thump.coins`). A name of the data, no number. WAITS: the cards of the other lands name theirs,
- * and the data gives no one way to find it; a land with no name here spills no extra coins.
- */
-const CART_COINS: Record<number, SettingName> = { 1: 'fox.cart_thump.coins' };
 
 export type RunnerAttack = 'caltrop' | 'flick' | 'gore' | 'cart';
 
@@ -117,15 +121,13 @@ export interface RunnerKit extends RoleKit {
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
   /**
-   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63). Null where the
-   * land's card names no such setting: there the Runner is always hittable.
-   * PICK (boss-cards/LA2-wild-hunt-forest.md l.172 and boss-cards/LA3-rotwood-marsh.md l.173: "unreachable
-   * time is zero (LR63)", with no setting's name, where the other lands' cards write
-   * `<runner>.unreachable_max_s` = 0): a card with no such name gives no time out of reach, and no number
-   * is typed for it. Asked of the data agent by SIGNS A (`hart.unreachable_max_s`); when the names land they
-   * are read as every other land's.
+   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63): the land's own
+   * `<runner>.unreachable_max_s`, where `<runner>` is the word the data's view runnerLand gives for the
+   * land's Runner. Every land has one: the two cards that write no name of it in their own words
+   * (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173, "unreachable time is
+   * zero (LR63)") are named by the data all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`).
    */
-  unreachableMaxS: number | null;
+  unreachableMaxS: number;
   helperCap: number;
   helper: string;
   /** The live seconds of the fight at which the helpers are let loose. */
@@ -135,7 +137,7 @@ export interface RunnerKit extends RoleKit {
   caltrop: Card & { class: DamageClass; withinL: number; count: number; radiusL: number; spacingL: number; lifeS: number };
   flick: Card & { class: DamageClass; withinL: number; count: number; fan: number; wideL: number; strikeS: number };
   gore: Card & { class: DamageClass; withinL: number; wideL: number; longL: number; travelS: number; leadingL: number };
-  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; coins: number };
+  cart: Card & { class: DamageClass; withinL: number; reachL: number; halfAngle: number; strikeS: number; pouches: number; coins: number };
 }
 
 const cache = new WeakMap<SimData, Map<number, RunnerKit>>();
@@ -145,6 +147,52 @@ function ofLandCardOrNull(data: SimData, land: number, ending: string): number |
   const card = (bossCards[`LA${land}`] ?? []).find((c) => c.role === 'Runner');
   const name = card?.settings.find((s) => s.endsWith(ending));
   return name === undefined ? null : data.number(name);
+}
+
+/**
+ * T49: the contract's word for a disc of the wall (types.ts, BARRIER_WHATS: "'bramble', the Bramble Cutoff of
+ * the Runner's land (boss-cards/LA2-blackwood-weald.md l.166 to l.168)").
+ * PICK (LA2-blackwood-weald.md l.168 "they are solid to both riders while live" is the one wall a card of
+ * the plan makes of a Caltrop Spill, and the seam's answer of today names no word): a wall whose signature
+ * names none is a bramble. To undo: the signature says the word in its answer (RunnerSeams.spill, `what`)
+ * and the role says none of its own.
+ */
+const WALL_WHAT: BarrierWhat = 'bramble';
+
+/**
+ * The wall of a Caltrop Spill its land's signature made neutral (RunnerSeams.spill; the bag's `solids`) is a
+ * solid of the field from the tick its tell ends to its time (boss-cards/LA2-blackwood-weald.md l.168 "The
+ * linked discs are R1's five rings ... they are solid to both riders while live, for `hart.bramble.life_s`"):
+ * each ring a barrier, which blocks and never hurts and stops no shot (the same line: "No damage, slow or
+ * contact pull"). Raised once, on the first tick at or past the ring's `from`; the bag keeps the field's id. The field
+ * takes it off at its `until`; a rest the frame orders takes it off at once (`rest`). Whoever stands on a ring
+ * at the raise passes it until he is once clear of it (the barrier's `passUntilClear`): kit/addenda/008, no
+ * body is pinned and a role shoves nobody; the card lets no disc be laid under the knight when the tell
+ * starts, and he may have ridden onto one in the tell.
+ * A wall whose Runner dies before that time goes with it on that step (`died`, `lowerWall`;
+ * ENEMIES-bosses.md l.161 "When a boss dies, everything it made is cleared at once"; the lead's ruling of
+ * Dec 7, 2026, 5:18 PM MT: "At the death of the Runner the wall goes at once").
+ * A wall whose Runner is through its gate before that time goes on the step the ring breaks (the tick it is
+ * through, `toGate`): the lead's ruling of the same mail, his own and of no line of the plan (l.543 names
+ * the helpers, the ring and the coins at an escape and no wall): "the wall goes at the step the ring
+ * breaks, as the helpers fade there by line 111; the spilled coins stay".
+ */
+function raiseWall(state: State, ctx: Ctx, body: Enemy, own: RunnerOwn): void {
+  const tick = state.clock.tick;
+  for (const r of own.solids) {
+    if (r.solid !== undefined || tick < r.from || tick >= r.until) continue;
+    const id = ctx.modules.field.raise?.(state, ctx, { shape: { kind: 'circle', x: r.x, y: r.y, r: r.r }, until: r.until, owner: 'boss', ownerId: body.id, passUntilClear: true, what: r.what ?? WALL_WHAT });
+    if (id !== undefined) r.solid = id;
+  }
+}
+
+/**
+ * The wall is taken off the field on this tick, every ring of it that was raised, and the bag keeps none: a
+ * ring whose tell has not ended is never raised.
+ */
+function lowerWall(state: State, ctx: Ctx, own: RunnerOwn): void {
+  for (const r of own.solids) if (r.solid !== undefined) ctx.modules.field.lower?.(state, ctx, r.solid);
+  own.solids = [];
 }
 
 function ofLandCard(data: SimData, land: number, ending: string): number {
@@ -162,19 +210,132 @@ export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
 }
 
+
+/**
+ * The poses a Runner says beside its phase (role.ts, LoopOwn.pose), for its body's painter: three stretches
+ * that share a phase's word with another and are drawn otherwise (the giants painter's line of Dec 5, 2026,
+ * 11:41 AM MT for kit/REQUESTS.md, on the Fox Plunder-Rider: "`gored` for the opening that follows Wheel and
+ * Gore, `shied` for a shy's opening, `spilled` for the rest that follows Caltrop Spill"). The phase's word,
+ * its ticks and the open flag stay as they were; no rule reads a pose.
+ * PICK (the line names the three stretches and no case beside them): the word is said only where that very
+ * stretch runs. An opening that follows a Knife Flick played in the gore's place, a rest that a signature's
+ * beat takes, and every other rest and opening say none, and the phase is the pose there as before.
+ */
+const POSES = { gored: 'gored', shied: 'shied', spilled: 'spilled' } as const;
+/** The phase the bag holds now, read anew: what a call made of it since the phase was last asked. */
+const phaseNow = (own: { phase: RunnerPhase }): RunnerPhase => own.phase;
+/** The phase each pose is said in: the word leaves with it. */
+const POSE_PHASE: Record<string, RunnerPhase> = { [POSES.gored]: 'opening', [POSES.shied]: 'opening', [POSES.spilled]: 'rest' };
+
+// The moments of every Runner that no attack's beat carries (beats.ts, sayMoment): the words the data's sound
+// triggers key them by, each named here once.
+/** The escape bar comes to a whole second left, in its last seconds. */
+const LAST = 'lastSeconds';
+/** A Sprint burst begins. */
+const SPRINT = 'sprint';
+/** The Gold-Thief's own sound of its Sprint (LA4), on the same tick. */
+const SPRINT_HISS = 'B196';
+/** A fifth of its health is lost and its chest spills. */
+const COINS = 'coins';
+/** The escape bar is empty: the gate unbars and the bar says Escaping. */
+const GATE = 'gate';
+/** The Toadback Smuggler's throat pulse (LA3): a rest or an opening begins. */
+const THROAT = 'B150';
+/** The Smuggler's box chain (LA3): the stronger form's added attack begins. */
+const BOX_CHAIN = 'B153';
+/** The Smuggler's pouches drop behind it (LA3): a coin event that pays. */
+const POUCHES = 'B559';
+/** The Gold-Thief's pouch and coins drop behind it (LA4): a coin event that pays. */
+const PURSE = 'B660';
+/** The Gold-Thief passes the gate (LA4). */
+const THROUGH = 'B201';
+/** The seconds of the bar's end in which it ticks: the count word of the cue's own name ("last five seconds"), read from the data. */
+const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, /last (\w+) seconds/))();
+
+/**
+ * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
+ * the very places the Runner's own state holds as its gate.
+ */
+export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+  return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
+}
+
+/** The place a body of radius `r` stands on when it touches the ring's wall at a gate's point: the point drawn in by `r`. */
+function gateStand(ring: Ring, r: number, gate: Vec): Vec {
+  const out = ring.r - r;
+  return { x: ring.x + ((gate.x - ring.x) / ring.r) * out, y: ring.y + ((gate.y - ring.y) / ring.r) * out };
+}
+
+/**
+ * Where a Runner of radius `r` passes the ring's wall at a gate (l.542, l.543): the place its ride for the
+ * gate heads for and is through on. `gate` is the gate's point on the wall (`runnerGatePoints`); `from`,
+ * where the body stands: a place that body cannot come to is passed over for the nearest it can.
+ * On a ground with no prop and no wall of a map it is the gate's point drawn in by `r`; else the nearest
+ * free place to that which the body can come to (role.ts, `rideGoal`, `freeSpot`, `reachOf`). The ride
+ * itself heads for this place by the same reckoning (`rideToward` calls `rideGoal`), so a lock that keeps
+ * this place on the gate's own keeps the gate open.
+ * PICK (work/manager/BUILD-57.md l.10 "A RUNNER'S RING IS NOT LOCKED WHERE A SOLID MAKES THE RUNNER LEAVE
+ * OUTSIDE THE DRAWN GAP OF A GATE" names no place the Runner stands on when the lock asks): with no `from`
+ * the body is taken to stand at the ring's middle, on the nearest free place to it, so the word is of a
+ * Runner on the ring's open ground. MEASURED before it (tests/sim/boss/runner-gap-hunt.test.ts, ABOUT THE
+ * GATE, red first): with no `from` a place that is clear was taken for one the Runner can come to, the
+ * lock took a gate for open in the room over the middle of a long prop along the wall, and the Runner
+ * passed the wall beside the prop, outside the gap. To undo: hand `from` on to rideGoal as it comes.
+ */
+export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
+  return rideGoal(g, ring, r, gateStand(ring, r, gate), from ?? rideGoal(g, ring, r, { x: ring.x, y: ring.y }));
+}
+
+/**
+ * Is a gate of a Runner's ring shut to a body of radius `r`: true where the place the Runner passes the
+ * wall at there (`runnerLeaves`, as the ring's lock asks it: of a Runner on the ring's open ground) is not
+ * the gate's own place, its point on the wall drawn in by the body. So a gate is shut where it lies beyond
+ * a wall of the map, where a solid stands on its place, and where a room no way leads into holds its place.
+ * PICK (the lead's ruling of Dec 4, 2026, 10:11 PM MT on ENEMIES-bosses.md l.542 names "beyond a wall of
+ * the map, or a solid stands on its place" and no width of the gap a gate is drawn with; the frame's
+ * stand-in, index.ts ringGates, takes half the gap for the Runner's own body radius): a gate is shut where
+ * the Runner would pass the wall anywhere but on the gate's own place, the same reading as the lock's with
+ * that stand-in. To undo: hand the room the drawn gap leaves the body in here, once the data names the width.
+ */
+export function runnerGateShut(g: Footing, ring: Ring, r: number, gate: Vec): boolean {
+  return !samePlace(runnerLeaves(g, ring, r, gate), gateStand(ring, r, gate));
+}
+
 /**
  * The contract's words of a Runner's fight, as they stand after this tick: the ring's two gates, the one it
  * rides for open (B6 (b)), and the ticks left before it leaves (B5, `escapeLeft`).
  */
 function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: number } | null; lived: number }, escapeS: number): void {
-  const ring = fight.ring;
-  if (ring) {
-    const open = own.gate === null ? null : own.gate.y < ring.y ? 'top' : 'bottom';
-    const gates = runnerGates(open);
-    const now = ring.gates;
-    if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
-  }
+  sayGates(fight, own.gate);
   fight.escapeLeft = Math.max(0, ctx.ticks(escapeS) - own.lived);
+}
+
+/**
+ * The ring's two gates as they stand now (B6 (b)): both barred, or the one it rides for open. Said on the
+ * tick its body stands in the ring too, which is the tick of the lock (`begin`): the wall that rises is the
+ * wall of l.540, "drawn as barred gaps", so its gaps are its own from its first tick and not from the first
+ * tick of the loop (the lead's row of Dec 5, 2026, 1:19 PM MT; tests/sim/boss/runner-gates-from-lock.test.ts).
+ */
+function sayGates(fight: BossFight, gate: { x: number; y: number } | null): void {
+  const ring = fight.ring;
+  if (!ring) return;
+  const open = gate === null ? null : gate.y < ring.y ? 'top' : 'bottom';
+  const gates = runnerGates(open);
+  const now = ring.gates;
+  if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
+}
+
+/**
+ * The whole parts of its health a Runner has lost, of `parts` in all, no fewer than `from`: the count the
+ * spill's turns reach one by one (`lost * parts >= k * whole`), found at once. The floor of the quotient,
+ * set right by the turns' own test where the division rounds the other way.
+ */
+function partsLost(from: number, lost: number, parts: number, whole: number): number {
+  const near = Math.min(parts, Math.floor((lost * parts) / whole));
+  let k = Number.isFinite(near) ? Math.max(from, near) : from;
+  if (k > from && !(lost * parts >= k * whole)) k -= 1;
+  if (k < parts && lost * parts >= (k + 1) * whole) k += 1;
+  return k;
 }
 
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
@@ -189,7 +350,11 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
   const rest = data.numbers('boss_rest_by_land_s')[land - 1];
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
   const ride = data.number('knight_ride_speed_L_s');
-  const cartCoins = CART_COINS[land];
+  // What the stronger form's cart spills as it thumps down (card R4, Recovery, l.593 "spilling extra coins"),
+  // by the land's own card: the data's view names the settings (LA1-borderland-keep.md l.181,
+  // `fox.cart_thump.coins`; LA2-blackwood-weald.md l.172 "Shrine Swing recovery uses the same spill", the
+  // kit health spill's pouches and coins both). Names of the data, no number; a word the card leaves out is none.
+  const cartSpill = runnerStrongerSpill(`LA${land}`).settings;
   const kit: RunnerKit = {
     entryS: proseNumber('boss_entry_s'),
     bodyR: data.number('enemy_boss_body_radius_L'),
@@ -203,7 +368,7 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     burstEveryS: data.number('runner.burst_every_s'),
     burstS: data.number('runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: ofLandCardOrNull(data, land, '.unreachable_max_s'),
+    unreachableMaxS: data.number(`${runnerLand(`LA${land}`).runner}.unreachable_max_s` as SettingName),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
     helpersAtS: data.number('runner.helpers_at_s'),
@@ -266,7 +431,8 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       // "Cone of 120 degrees" (l.590).
       halfAngle: rad(kitNumber('R4', 'Tell', 'cone_deg')) / 2,
       strikeS: kitCardDurationS('R4', 'Strike'),
-      coins: cartCoins === undefined ? 0 : data.number(cartCoins),
+      pouches: cartSpill.pouches === undefined ? 0 : data.number(cartSpill.pouches),
+      coins: cartSpill.coins === undefined ? 0 : data.number(cartSpill.coins),
     },
   };
   byLand.set(land, kit);
@@ -277,8 +443,13 @@ export type RunnerOwn = LoopOwn & BeatsOwn & {
   phase: RunnerPhase;
   /** A RunnerAttack, the name of a signature's beat under way, or ''. */
   attack: string;
-  /** The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which. */
-  solids: { x: number; y: number; r: number; from: Tick; until: Tick }[];
+  /**
+   * The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which.
+   * `solid` is the field's id of the barrier that makes the ring a solid (field.raise of CONTRACT 3), from
+   * the tick it is raised; absent before that tick and where the field has no such call. `what` is the
+   * word its signature's answer named (RunnerSeams.spill); absent where it named none.
+   */
+  solids: { x: number; y: number; r: number; from: Tick; until: Tick; solid?: number; what?: BarrierWhat }[];
   /** True while it rides on open because its signature says it tips (RunnerSeams.tips). */
   tipped: boolean;
   /** True in a fight of the stronger form: the loop has the Cart Fishtail. */
@@ -366,10 +537,12 @@ export interface RunnerSeams extends BeatSeams {
   /**
    * A Caltrop Spill locks its rings (`tellS` is the tell they would have). An answer makes them neutral:
    * the role lays no hazard for them and no way-out check is run; from the tell's end they stand for
-   * `solidS` seconds in the bag's `solids`.
-   * WAITS FOR CONTRACT 3: only the field writes solids, so these stop nobody yet (as the Skylord's blocks).
+   * `solidS` seconds in the bag's `solids`, and for that time each is a barrier of the field (`raiseWall`):
+   * solid to the rider, to the Runner and to every body on the ground. `what` is the contract's word for
+   * what the wall is (T49, BARRIER_WHATS), said in the ask of each disc's raise; an answer that names none
+   * leaves the role's own word (`WALL_WHAT`).
    */
-  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number } | null;
+  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number; what?: BarrierWhat } | null;
   /** How long a Caltrop Spill's patches lie in this land, in seconds; null for the kit's. */
   patchLifeS?(state: State, ctx: Ctx, fight: BossFight): number | null;
   /**
@@ -444,6 +617,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   }
 
   function phase(state: State, ctx: Ctx, own: RunnerOwn, name: RunnerPhase, seconds: number): void {
+    // A phase that begins says no pose of its own: the one who began it says one after this, where it has one.
+    delete own.pose;
     own.phase = name;
     own.from = state.clock.tick;
     own.until = state.clock.tick + ctx.ticks(seconds);
@@ -477,6 +652,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   // -------------------------------------------------------------------------------------------------
   // The gold
 
+  /** True when a coin event of so many pouches and coins spills a thing: it holds one, and the cap has room for it whole (spill's PICK). */
+  function spillPays(kit: RunnerKit, own: RunnerOwn, pouches: number, coins: number): boolean {
+    const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
+    return !(pouches + coins <= 0 || own.spilt + gold > kit.spill.capGold);
+  }
+
   /**
    * One coin event: so many pouches and coins fall behind it (l.545; LR91). All the coins one Runner fight
    * spills are capped by runner.trail_gold_cap; "a coin event past the cap spills nothing" (l.545). The gold
@@ -490,8 +671,13 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const own = runnerOwn(fight);
     const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
     const things = pouches + coins;
-    if (things <= 0 || own.spilt + gold > kit.spill.capGold) return;
+    if (!spillPays(kit, own, pouches, coins)) return;
     own.spilt += gold;
+    // The land's own sound of a coin event that pays (game-plan/sound/cues.tsv): the Smuggler's "each fifth of
+    // health lost (and the R4 recovery): two pouches drop behind it, no coins", the Gold-Thief's "each fifth
+    // of health lost: one pouch and five coins drop behind it (also the five coins of the collapse and of the
+    // sledge thump)". Every coin event of a Runner is paid here, so each is said here once.
+    sayMoment(ctx, body, POUCHES, PURSE);
     const back = own.head + TAU / 2;
     for (let k = 0; k < things; k++) {
       const u = unitOf(back + ((k + 1 / 2) / things - 1 / 2) * (TAU / 2));
@@ -537,7 +723,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.aim = own.head;
       const from = tell(state, ctx, own, 'caltrop', tellS);
       const until = from + ctx.ticks(neutral.solidS);
-      for (const ring of rings) own.solids.push({ x: ring.x, y: ring.y, r: ring.r, from, until });
+      for (const ring of rings) own.solids.push({ x: ring.x, y: ring.y, r: ring.r, from, until, ...(neutral.what === undefined ? {} : { what: neutral.what }) });
       return;
     }
     // The way-out check (LR29; l.144): the rings lock together and are checked as one mark.
@@ -563,6 +749,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * first line to its last, and the middle of the fan is on the rider.
    * PICK (l.153 "a shot leaves from the weapon point the body card names (... the hand)"; the body card's
    * point WAITS for the data): the knives leave the edge of its body on the line to the rider.
+   * PICK (card R2, l.565 to l.573, names no stand and no run of the boar; R1 says "inside the run", l.557,
+   * R3 "plants its forefeet", l.579, and the opening pose stops it by name; l.541 "always away from the
+   * rider", l.571 "while keeping up the chase"): the boar runs on through the Knife Flick's tell and strike
+   * while the fox twists round in the saddle (`act` stands it for the Wheel and Gore alone). The lines stay
+   * where they locked (l.152), so the knives leave the locked root and not the place the Fox has run to: the
+   * lead's ruling of Dec 5, 2026, 12:39 PM MT, which made this reading his PICK and keeps the look open.
    */
   function startFlick(state: State, ctx: Ctx, fight: BossFight, body: Enemy, failed: () => void): void {
     const kit = kitFor(state, ctx);
@@ -610,6 +802,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     own.attack = '';
     if (bt.joint(state, ctx, fight, body, 'rest')) return;
     phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+    throat(ctx, body);
+  }
+
+  /**
+   * The Toadback Smuggler's throat pulse (game-plan/sound/cues.tsv: "the rest (`front toes tap with throat
+   * pulse`) and the opening (`throat pumps`)"; LA3-blighted-mire.md l.155, l.156). Named here once.
+   * PICK (the cue's row names no tick of the rest or of the opening): the tick each begins, once.
+   */
+  function throat(ctx: Ctx, body: Enemy): void {
+    sayMoment(ctx, body, THROAT);
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -629,7 +831,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     go(state, ctx, fight, body, next, instead) {
       const own = runnerOwn(fight);
       // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
-      if (own.leaving) return toGate(state, ctx, fight);
+      if (own.leaving) return toGate(state, ctx, fight, body);
       switch (next) {
         case 'run':
           return beginStep(state, ctx, fight, body, Math.max(0, own.step));
@@ -792,6 +994,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     own.aim = dir + 0;
     const liveAt = tell(state, ctx, own, 'cart', tellS);
+    // PICK (game-plan/sound/cues.tsv, the Smuggler's box chain, "Dread (stronger) form only: added attack R4",
+    // names no tick of the attack; LA3-blighted-mire.md l.167, its tell "chains stretch broad behind chest"):
+    // the tick the tell begins.
+    sayMoment(ctx, body, BOX_CHAIN);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark,
       liveAt, endAt: liveAt + Math.max(1, ctx.ticks(c.strikeS)), once: false, raw: frame.raw(state, ctx, c.class), own: {},
@@ -849,17 +1055,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const own = runnerOwn(fight);
     own.attack = '';
     // "No opening while it is running for the gate" (l.550).
-    if (own.leaving) return toGate(state, ctx, fight);
+    if (own.leaving) return toGate(state, ctx, fight, body);
     if (bt.joint(state, ctx, fight, body, 'opening')) return;
     phase(state, ctx, own, 'opening', kitFor(state, ctx).openingS);
     setOpen(state, ctx, fight, true, own.until);
+    throat(ctx, body);
   }
 
   /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.550). */
   function after(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
     own.attack = '';
-    if (own.leaving) return toGate(state, ctx, fight);
+    if (own.leaving) return toGate(state, ctx, fight, body);
     if (own.step + 1 >= orderOf(own).length) return open(state, ctx, fight, body);
     restNow(state, ctx, fight, body);
   }
@@ -869,16 +1076,30 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * unbars ... and the Runner rides for it". The gates stand at the top and the bottom of the ring (LR277).
    * PICK (l.550 "No opening while it is running for the gate" names no end of an opening under way when the
    * time runs out): the opening closes at once and it rides.
+   * PICK (l.542 "The gate farthest from the knight unbars, an edge marker points to it, and the Runner rides
+   * for it" names no gate that lies beyond a wall of the map or under a solid; the lead's ruling of Dec 4,
+   * 2026, 10:11 PM MT: "where the gate farthest from the knight lies beyond a wall of the map, or a solid
+   * stands on its place (the Bridges 77), THE OTHER GATE UNBARS, the edge marker points to it and the Runner
+   * rides for it ... a body gone at a wall where no gap is drawn reads as a fault of the game, and that
+   * weighs more than the longest last chance"): where the farthest gate is shut on this tick's ground
+   * (`runnerGateShut`) and the other is not, the other unbars; `ring.gates` says the one that did
+   * (`sayFight`). Where both are shut the farthest unbars, as l.542 has it, and the ride ends on the nearest
+   * free place to it. To undo: the one line that takes `other`.
    */
-  function toGate(state: State, ctx: Ctx, fight: BossFight): void {
+  function toGate(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
+    // The gate unbars once a fight: its moment is said on that tick (GATE).
+    if (own.gate === null) sayMoment(ctx, body, GATE);
     const ring = fight.ring!;
     const tick = state.clock.tick;
     const rider = state.rider.pos;
     // The top of the screen is where y is least.
-    const top = { x: ring.x, y: ring.y - ring.r };
-    const bottom = { x: ring.x, y: ring.y + ring.r };
-    own.gate = dist(bottom, rider) > dist(top, rider) ? bottom : top;
+    const { top, bottom } = runnerGatePoints(ring);
+    const farthest = dist(bottom, rider) > dist(top, rider) ? bottom : top;
+    const other = farthest === bottom ? top : bottom;
+    const footing = footingOf(state);
+    const r = kitFor(state, ctx).bodyR;
+    own.gate = runnerGateShut(footing, ring, r, farthest) && !runnerGateShut(footing, ring, r, other) ? other : farthest;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
     own.phase = 'gate';
@@ -900,12 +1121,21 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           case 'caltrop': {
             // "the caltrops land in the rings and stay ... Recovery: none; the run goes on" (l.558, l.559): the
             // patches lie on their own clock and what follows the attack follows at once.
+            let landed = false;
             for (const id of own.hazards) {
               const h = state.hazards.find((x) => x.id === id);
-              if (h) own.patches.push({ id, until: h.endAt });
+              if (!h) continue;
+              own.patches.push({ id, until: h.endAt });
+              landed = true;
             }
             own.hazards = [];
-            return after(state, ctx, fight, body);
+            // The family's cue of the caltrops (role.ts, sayCaltrops): "the patch is thrown and lands"
+            // (game-plan/sound/cues.tsv), on the tick "the caltrops land in the rings" (l.558).
+            if (landed) sayCaltrops(ctx, body);
+            after(state, ctx, fight, body);
+            // The rest that follows a Caltrop Spill (POSES): where a rest it is, and no beat of a signature.
+            if (phaseNow(own) === 'rest') own.pose = POSES.spilled;
+            return;
           }
           case 'flick':
             return phase(state, ctx, own, 'strike', kit.flick.strikeS);
@@ -927,11 +1157,14 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         if (own.attack === 'flick') return phase(state, ctx, own, 'recovery', kit.flick.recoveryS);
         if (own.attack === 'cart') {
           // "then thumps down, spilling extra coins (counted in runner.trail_gold_cap)" (l.593).
-          spill(state, ctx, fight, body, 0, kit.cart.coins);
+          spill(state, ctx, fight, body, kit.cart.pouches, kit.cart.coins);
           return phase(state, ctx, own, 'recovery', kit.cart.recoveryS);
         }
         // Wheel and Gore: "Recovery: the opening" (l.581).
-        return open(state, ctx, fight, body);
+        open(state, ctx, fight, body);
+        // The opening that follows a Wheel and Gore (POSES): where an opening it is.
+        if (phaseNow(own) === 'opening') own.pose = POSES.gored;
+        return;
       case 'recovery':
         return after(state, ctx, fight, body);
       case 'rest':
@@ -993,6 +1226,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     own.shied = true;
     own.attack = '';
     phase(state, ctx, own, 'opening', openS);
+    own.pose = POSES.shied;
     setOpen(state, ctx, fight, true, own.until);
     spill(state, ctx, fight, body, 0, coins);
   }
@@ -1026,7 +1260,21 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const before = Math.max(0, (tick - own.from) / Math.max(1, own.until - own.from));
       own.knives.forEach((l, k) => {
         const hazard = state.hazards.find((h) => h.id === own.hazards[k]);
-        if (!hazard || hazard.phase === 'spent' || l.length <= 0) return;
+        if (!hazard || hazard.phase === 'spent') return;
+        // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the knife's mouth, the place it left
+        // the Runner, is its line's first point (`startFlick`), written once, on the tick of the release, as
+        // a point of the hazard's own; and the way behind it, nought at the release and a tick's step more on
+        // each tick it is laid again. A knife a hit has spent is laid no more and keeps both as they stood.
+        // PICK (src/sim/contract/types.ts l.1129 to 1131, "nought at the release, and its maker adds each
+        // tick's step on the tick it lays the shot again", does not say whether a tick's own step is behind
+        // the shot on that tick; game-plan/ENEMIES-bosses.md l.156, "a shot covers its whole line in the
+        // card's strike time"): `flown` is the way to the near end of this tick's piece, where the knife
+        // stood as the tick began, so on the strike's last tick it is the line less the last step. The
+        // contract's builder's word of Dec 6, 2026, 1:41 AM MT: it stands. To undo: `share` in the place of
+        // `before`, the far end.
+        hazard.mouth ??= { x: l.x0 + 0, y: l.y0 + 0 };
+        hazard.flown = l.length * before + 0;
+        if (l.length <= 0) return;
         // Nothing of it hurts behind the line's start or beyond its end (BUILD-36; role.ts, flownPart).
         hazard.shape = flownPart(l, kit.flick.wideL, l.length * before, l.length * Math.min(1, share));
       });
@@ -1035,32 +1283,51 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // named by the data since DV15), on its way to the gate too (l.542 "with its usual Sprint bursts").
     own.sinceBurst += 1;
     if (own.burstLeft > 0) own.burstLeft -= 1;
+    let bursts = false;
     if (own.sinceBurst >= ctx.ticks(kit.burstEveryS)) {
       own.sinceBurst = 0;
       own.burstLeft = ctx.ticks(kit.burstS);
+      bursts = true;
     }
     // Its gait; a slow of the weapons slows it (LR67).
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
+    /**
+     * The burst's moment (game-plan/sound/cues.tsv, "every 5.0 s it bursts to Sprint for 1.0 s, kicking up
+     * dust"; the Gold-Thief's own, "release or travel of Sprint"), on the tick a burst begins.
+     * PICK (l.541 names no burst of a Runner that a land's signature holds to a gait of its own): it is said
+     * only where the body rides the burst at Sprint on this tick; a burst whose time passes under another
+     * gait (RunnerSeams.pace, `own.pace`) kicks up no dust and says nothing.
+     */
+    if (bursts && (pace ?? null) === null) sayMoment(ctx, body, SPRINT, SPRINT_HISS);
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
-      // It rides for the gate (l.542) and is through it when its body stands at the wall there.
+      // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
+      // prop leaves it no room there, at the nearest free place to its gate that it can come to (role.ts,
+      // freeSpot, nearestFree, reachOf; tests/sim/boss/runner-gate-prop.test.ts).
       /**
        * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
        * names no rule of the steering): it rounds the block as every ground body does (ENEMIES-behaviours.md
        * l.25: along the block's own edge, on its nearer free side, until its way to the gate opens), and
        * where the ring's wall shuts that side it takes the other. The other reading, a ride along the ring's
        * wall to the gate, is not built: a prop may stand way_out_clear_L from that wall, which is less than
-       * the boar is wide.
+       * the boar is wide. It keeps to the block's edge itself (rideToward, `hug`): MEASURED in THE FINE
+       * SWEEP of tests/sim/boss/runner-gate-prop.test.ts, a feeler's length off a long prop the ring's wall
+       * held it on the prop's open side, it took that side for shut and stood for ever on the other.
        */
-      const out = ring.r - body.radius;
-      const at = { x: ring.x + ((own.gate.x - ring.x) / ring.r) * out, y: ring.y + ((own.gate.y - ring.y) / ring.r) * out };
+      const at = gateStand(ring, body.radius, own.gate);
       const stood = { x: body.pos.x, y: body.pos.y };
       const footing = footingOf(state);
       const straight = angleTo(stood, at, own.head);
-      const through = rideToward(footing, ring, body, at, stride, own.round);
+      const through = rideToward(footing, ring, body, at, stride, own.round, true);
       // It heads the way it rode: straight for the gate where no prop is about.
       own.head = (footing.solids.length === 0 ? straight : angleTo(stood, body.pos, straight)) + 0;
       if (through) {
+        // "the escape: third key pose, as it passes the gate" (game-plan/sound/cues.tsv, the Gold-Thief's gate
+        // escape; LA4-scorched-wastes.md l.193 "3, darts through the gate"): the tick it is through.
+        sayMoment(ctx, body, THROUGH);
+        // The wall its spill left goes on the step the ring breaks (`raiseWall`, the lead's ruling); the
+        // frame breaks the ring on this step, on the word below (index.ts, gotAway).
+        lowerWall(state, ctx, own);
         own.escaped = true;
         own.phase = 'gone';
         own.from = tick;
@@ -1146,6 +1413,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         landing: null,
         ...beatsOwn(),
       });
+      // The wall rises with its two gates in it: both barred, from the tick of the lock.
+      sayGates(fight, null);
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
@@ -1168,11 +1437,25 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           own.patches = own.patches.filter((p) => tick < p.until);
         }
         if (own.solids.some((r) => tick >= r.until)) own.solids = own.solids.filter((r) => tick < r.until);
+        raiseWall(state, ctx, body, own);
         landingClock(state, own);
         if (own.phase === 'gone') return;
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
+        const lived = own.lived;
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
         if (!own.leaving && own.lived >= ctx.ticks(kit.escapeS)) own.leaving = true;
+        /**
+         * The escape bar's last seconds (game-plan/sound/cues.tsv, "Runner: escape bar, last five seconds,
+         * one tick": "one tick each time the bar's clock steps, faster as the bar empties"; SOUND.md l.169
+         * "the escape bar's tick is played by the bar's clock, one tick a step").
+         * PICK (the cue's row and SOUND.md l.169 name no length of a step of the bar's clock): a step is a
+         * whole second of the bar's own time (`runner.escape_s` is told in seconds, l.542), so the moment is
+         * said on the tick the bar comes to each whole second left, from the count of seconds the cue's
+         * name holds down to one; on a tick the bar stands (LR63) nothing is said. "faster as the bar
+         * empties" names no rate: not built (a test marked todo holds its place).
+         */
+        const left = ctx.ticks(kit.escapeS) - own.lived;
+        if (own.lived > lived && left > 0 && left <= LAST_SECONDS * ctx.data.stepHz && left % ctx.data.stepHz === 0) sayMoment(ctx, body, LAST);
         // The helpers (l.546), at runner.helpers_at_s (named by the data since DV15).
         if (!own.helped && !own.leaving && own.lived >= ctx.ticks(kit.helpersAtS)) {
           own.helped = true;
@@ -1184,7 +1467,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
-        if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight);
+        if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight, body);
         // The land's signature may make it shy while it flees with no attack under way. "It never takes
         // away a tell" (l.674): an attack under way is played out first.
         if (!own.leaving && (own.phase === 'run' || own.phase === 'rest')) {
@@ -1205,6 +1488,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         }
         act(state, ctx, fight, body);
       });
+      // A pose ends with the phase it was said in, however that phase ended (the ride for the gate, a beat).
+      if (own.pose !== undefined && own.phase !== POSE_PHASE[own.pose]) delete own.pose;
       sayFight(ctx, fight, own, kit.escapeS);
     },
 
@@ -1220,7 +1505,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.patches = [];
-      own.solids = [];
+      // The wall goes with the marks: its barriers are taken off the field on this tick (`raiseWall`).
+      lowerWall(state, ctx, own);
       own.knives = [];
       own.tipped = false;
       own.landing = null;
@@ -1238,22 +1524,66 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     /**
+     * The Runner dies: the wall its spill left goes with it on this step (ENEMIES-bosses.md l.161 "When a
+     * boss dies, everything it made is cleared at once"; the lead's ruling of Dec 7, 2026, 5:18 PM MT). Its
+     * marks are the frame's to spend (index.ts, clearMade), and the coins it spilled stay where they lie.
+     */
+    died(state, ctx, fight) {
+      lowerWall(state, ctx, runnerOwn(fight));
+    },
+
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
+    /**
      * The gold spill (l.545): "each time it loses a fifth of its health its chest spills a spray of coins
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
      * as whole parts of its health, so that no rounding of the share loses one.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
       if (body.id !== fight.enemyId) return;
       const parts = Math.round(1 / kit.spill.share);
       const lost = body.maxHp - body.hp;
-      while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
-        own.spills += 1;
-        spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+      /**
+       * THE COUNT ENDS BY ITS OWN BOUND, whatever the data says of the share (the lead's order of Dec 4,
+       * 2026, 2:02 PM MT: a share of 0 gave parts without end, and this loop never ended on the first hit).
+       * A turn of it is one spill that pays: the cap has room for it whole and it adds gold. The first
+       * part that pays nothing, or adds none, ends it, and the parts lost beyond it are counted at once
+       * (partsLost), as the turns one by one counted them: past the cap "a coin event ... spills nothing"
+       * (l.545), and the gold spilled never falls. So one hit takes no more turns than the cap holds
+       * spills, and one.
+       * PICK (l.545 "each time it loses a fifth of its health" names a share that makes a whole count of
+       * parts; none is named for a share of nothing or of no number): such a share makes no part, and
+       * nothing spills by it.
+       */
+      if (Number.isFinite(parts)) {
+        while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
+          const had = own.spilt;
+          if (!spillPays(kit, own, kit.spill.pouches, kit.spill.coins)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+          own.spills += 1;
+          spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
+          if (!(own.spilt > had)) {
+            own.spills = partsLost(own.spills, lost, parts, body.maxHp);
+            break;
+          }
+          /**
+           * The spill's moment (game-plan/sound/cues.tsv, the family coin_spill: "the Runner loses a fifth
+           * of its health"; "A spray of coins spills from a chest onto hard ground"), once a spill.
+           * PICK (l.545 "past the cap a coin event ... spills nothing" names no sound of a fifth lost past
+           * the cap): the moment is the spill's, said for a fifth whose spill paid and for no other.
+           */
+          sayMoment(ctx, body, COINS);
+        }
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
-      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
+      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { caltrop: 'R1', flick: 'R2', gore: 'R3', cart: 'R4' });
 }

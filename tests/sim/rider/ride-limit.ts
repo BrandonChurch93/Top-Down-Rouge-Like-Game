@@ -12,3 +12,9 @@ export const RIDE_LIMIT_MS = LIMIT_S * MS_PER_S;
 // stands on vitest's own 5,000"). The test machine's time alone, as above.
 const TEST_LIMIT_S = 60;
 export const TEST_LIMIT_MS = TEST_LIMIT_S * MS_PER_S;
+
+// The time limit of a test that rides a WHOLE level with the bed's rider (tests/sim/rider/field-zoom-level.ts;
+// MEASURED Dec 5, 2026: 78 s a ride with one other run beside it on the two cores). The test machine's
+// time alone, as above; a loaded whole run has several times that.
+const LEVEL_LIMIT_S = 900;
+export const LEVEL_LIMIT_MS = LEVEL_LIMIT_S * MS_PER_S;

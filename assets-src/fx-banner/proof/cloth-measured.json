@@ -1,0 +1,303 @@
+{
+ "word": "clothPale",
+ "game": 0.6,
+ "warmBone": {
+  "said": "mix(rgb(settingWord('veteran_ring_light_rgb')), rgb(settingWord('elite_rim_gold_rgb')), 1 / 3)",
+  "share": 0.3333333333333333,
+  "rgb": [
+   234,
+   211,
+   169
+  ]
+ },
+ "boneWhite": [
+  242,
+  235,
+  221
+ ],
+ "gold": [
+  217,
+  164,
+  65
+ ],
+ "order": [
+  "bone",
+  "half",
+  "deep",
+  "gold"
+ ],
+ "windows": {
+  "wide": {
+   "ownPennantPx": 0,
+   "tick": 17850,
+   "pxPerL": 80,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "main": "054cb0ea",
+   "leastPixelsDifferingOfAnyTwo": 140,
+   "values": {
+    "game": {
+     "paintPx": 976,
+     "palePx": 145,
+     "worn": 6,
+     "box": [
+      1049,
+      205,
+      1300,
+      416
+     ],
+     "cloth": [
+      239,
+      225,
+      200
+     ],
+     "clothPx": 124,
+     "clothPale": 0.6,
+     "asked": [
+      239,
+      225,
+      200
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.135
+    },
+    "bone": {
+     "paintPx": 976,
+     "palePx": 145,
+     "worn": 6,
+     "box": [
+      1049,
+      205,
+      1300,
+      416
+     ],
+     "cloth": [
+      234,
+      211,
+      169
+     ],
+     "clothPx": 124,
+     "clothPale": 0,
+     "asked": [
+      234,
+      211,
+      169
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.334
+    },
+    "half": {
+     "paintPx": 976,
+     "palePx": 145,
+     "worn": 6,
+     "box": [
+      1049,
+      205,
+      1300,
+      416
+     ],
+     "cloth": [
+      230,
+      199,
+      143
+     ],
+     "clothPx": 124,
+     "clothPale": -0.5,
+     "asked": [
+      230,
+      199,
+      143
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.501
+    },
+    "deep": {
+     "paintPx": 976,
+     "palePx": 9,
+     "worn": 6,
+     "box": [
+      1049,
+      205,
+      1300,
+      416
+     ],
+     "cloth": [
+      226,
+      187,
+      117
+     ],
+     "clothPx": 124,
+     "clothPale": -1,
+     "asked": [
+      226,
+      187,
+      117
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.668
+    },
+    "gold": {
+     "paintPx": 976,
+     "palePx": 5,
+     "worn": 6,
+     "box": [
+      1049,
+      205,
+      1300,
+      416
+     ],
+     "cloth": [
+      218,
+      163,
+      65
+     ],
+     "clothPx": 124,
+     "clothPale": -2,
+     "asked": [
+      218,
+      163,
+      65
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 1.002
+    }
+   }
+  },
+  "phoneUpright": {
+   "ownPennantPx": 68,
+   "tick": 7200,
+   "pxPerL": 96.44169222903548,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "main": "054cb0ea",
+   "leastPixelsDifferingOfAnyTwo": 311,
+   "values": {
+    "game": {
+     "paintPx": 737,
+     "palePx": 109,
+     "worn": 6,
+     "box": [
+      718,
+      1021,
+      814,
+      1112
+     ],
+     "cloth": [
+      239,
+      225,
+      200
+     ],
+     "clothPx": 109,
+     "clothPale": 0.6,
+     "asked": [
+      239,
+      225,
+      200
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.135
+    },
+    "bone": {
+     "paintPx": 918,
+     "palePx": 290,
+     "worn": 6,
+     "box": [
+      718,
+      982,
+      966,
+      1136
+     ],
+     "cloth": [
+      234,
+      211,
+      169
+     ],
+     "clothPx": 284,
+     "clothPale": 0,
+     "asked": [
+      234,
+      211,
+      169
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.334
+    },
+    "half": {
+     "paintPx": 918,
+     "palePx": 289,
+     "worn": 6,
+     "box": [
+      718,
+      982,
+      966,
+      1136
+     ],
+     "cloth": [
+      230,
+      199,
+      143
+     ],
+     "clothPx": 284,
+     "clothPale": -0.5,
+     "asked": [
+      230,
+      199,
+      143
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.501
+    },
+    "deep": {
+     "paintPx": 918,
+     "palePx": 0,
+     "worn": 6,
+     "box": [
+      718,
+      982,
+      966,
+      1136
+     ],
+     "cloth": [
+      226,
+      187,
+      117
+     ],
+     "clothPx": 285,
+     "clothPale": -1,
+     "asked": [
+      226,
+      187,
+      117
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 0.668
+    },
+    "gold": {
+     "paintPx": 922,
+     "palePx": 0,
+     "worn": 6,
+     "box": [
+      718,
+      982,
+      966,
+      1136
+     ],
+     "cloth": [
+      218,
+      163,
+      65
+     ],
+     "clothPx": 285,
+     "clothPale": -2,
+     "asked": [
+      218,
+      163,
+      65
+     ],
+     "readBackOff": 0.0,
+     "towardGold": 1.002
+    }
+   }
+  }
+ }
+}

@@ -3,6 +3,7 @@ import viewsJson from './views.json';
 import type { SettingName } from './settings';
 import type { TextKey } from './text';
 import type { RelicId } from './relics';
+import type { SoundTriggerLine, SoundTriggerName } from './sound-triggers';
 
 // The views: values the settings hold only as text, or that stand in the plan's prose, each in a typed shape.
 // The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
@@ -67,8 +68,10 @@ export type ProseValueName =
   | "flanker_lead_cap_L"
   | "flanker_lead_time_s"
   | "flanker_side_offset_L"
+  | "flanker_tougher_tier_lead_time_s"
   | "flash_hit_pulse_s"
   | "flash_vignette_pulse_max_per_s"
+  | "flashes_max_per_s"
   | "front_surround_min_px"
   | "giant_cut_in_from_L"
   | "giant_cut_in_to_L"
@@ -127,6 +130,16 @@ export type ProseValueName =
   | "reduce_motion_screen_shake_pct"
   | "rune_stone_jump_gap_s"
   | "skip_credit_least_xp"
+  | "sound_attack_once_window_s"
+  | "sound_cleared_fade_ms"
+  | "sound_effect_voices_max"
+  | "sound_gem_ticks_per_s_max"
+  | "sound_hit_row_voices_max"
+  | "sound_mount_effects_max"
+  | "sound_same_enemy_family_voices_max"
+  | "sound_same_interface_voices_max"
+  | "sound_same_weapon_voices_max"
+  | "sound_skipped_fade_ms"
   | "stampede_lane_wide_L"
   | "status_icon_L"
   | "sunarcher_mirror_offset_L_at_the_entry"
@@ -145,6 +158,21 @@ export type ProseValueName =
   | "tell_last_key_curve_x2"
   | "tell_last_key_curve_y1"
   | "tell_last_key_curve_y2"
+  | "touch_knob_diameter_large_pt"
+  | "touch_knob_diameter_medium_pt"
+  | "touch_knob_diameter_small_pt"
+  | "touch_knob_disc_pct"
+  | "touch_knob_of_ring_pct"
+  | "touch_knob_rim_pt"
+  | "touch_ring_diameter_large_pt"
+  | "touch_ring_diameter_medium_pt"
+  | "touch_ring_diameter_small_pt"
+  | "touch_ring_inside_pct"
+  | "touch_ring_line_pct"
+  | "touch_ring_line_pt"
+  | "touch_ring_outer_line_pct"
+  | "touch_ring_outer_line_pt"
+  | "touch_stick_chase_beyond_radii"
   | "travelling_band_thick_L"
   | "w_bell_chain_jump_later_s"
   | "w_bulwark_wave_from_L"
@@ -181,6 +209,25 @@ export type TouchStickSizeWord =
   | "large"
   | "medium"
   | "small";
+/** The words of the setting views.hitFlashMostPerS.ofSetting, as its own row of the plan gives them in code marks. */
+export type FlashingWord =
+  | "off"
+  | "on"
+  | "reduced";
+/** The most times one body begins a flash in a second, by the word of the player's flashing (file, line and how each was read stand in provenance/views.json under hitFlashMostPerS). perS: a number of the plan's words, or 0 where the plan's own words say the word removes every flash. */
+export interface HitFlashMostPerS { ofSetting: SettingName; order: FlashingWord[]; perS: Record<FlashingWord, number> }
+/** The gaits of a regular's walk, as the cell of views.regularMovePoseRate writes them after its rates. */
+export type MoveGait =
+  | "Run"
+  | "Slow"
+  | "Sprint"
+  | "Walk";
+/** The poses a second of a regular's walk, by its gait: the plan's own name (name; no setting of the data) in code marks in a cell of its table of clips (file, line and how it was read stand in provenance/views.json under regularMovePoseRate). */
+export interface RegularMovePoseRate { name: string; unit: string; row: string; column: string; order: MoveGait[]; perS: Record<MoveGait, number> }
+/** The name of a land's rule as a key of the text, by the land's code: what fills the blank views.landRuleNames.blank (file, line and how it was read stand in provenance/views.json under landRuleNames). */
+export interface LandRuleName { land: string; number: number; key: TextKey }
+/** The run of keys the row of a blank gives in the plan's table of blanks (run, as written), a key a land; without: the lands of the plan the run leaves out, which have no rule to name. */
+export interface LandRuleNames { blank: string; run: string; order: string[]; byLand: Record<string, LandRuleName>; without: string[] }
 /** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
 export type TouchStickAcross =
   | "left"
@@ -253,7 +300,8 @@ export type EnemyAttackMeasure =
   | "recovery_s"
   | "secondFanTurn_deg"
   | "strike_s"
-  | "tell_s";
+  | "tell_s"
+  | "tougher_cooldown_s";
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 /** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
 export type EliteAttackCard =
@@ -435,6 +483,7 @@ export type BehaviourAttackMeasure =
   | "boxLength_L"
   | "boxWidth_L"
   | "broodCap"
+  | "burstWithin_L"
   | "cap"
   | "capInLessons"
   | "capLater"
@@ -533,12 +582,20 @@ export type InheritedAttackMeasure =
 export interface InheritedAttack { heading: InheritedAttackCard; file: string; numbers: Partial<Record<InheritedAttackMeasure, number>>; strikeClass: string | null }
 /** A land rule's own card (a card of the behaviours) whose numbers the view reads by the keys of pipeline/landrule-numbers.where.tsv. */
 export type LandRuleAttackCard =
-  | "Briar Snags, LA2 Swarmer, Skirmisher and Splitter";
+  | "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"
+  | "Fae Glamour, LA7 Flanker, Skirmisher and Splitter"
+  | "Geometric Formation, LA8 Swarmer, Skirmisher and Charger";
 /** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
 export type LandRuleAttackMeasure =
+  | "appear_s"
+  | "clearance_L"
   | "diameter_L"
+  | "dissolve_s"
   | "live_s"
+  | "offset_L"
   | "recovery_s"
+  | "release_L"
+  | "step_s"
   | "tell_s";
 export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
@@ -573,6 +630,8 @@ export interface RoleCaps { lessonRegularRoles: number; ordinaryBlockRoles: numb
 export interface CardOverride { body: string; land: string; shown: string; attack: string; kitCard: string; name: string; value: { raw: string; kind: 'number'; value: number; unitInValue?: string } | { raw: string; kind: 'word'; value: string }; isSetting: boolean; inPlaceOfSetting: boolean }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
+/** What the stronger Runner's own card spills as it recovers: the names of the settings (a spill's word each); same when it is the kit health spill, the Runner's event when the card names a spill of its own. */
+export interface RunnerStrongerSpill { same: boolean; event?: string; attack?: string; settings: { pouches?: SettingName; coins?: SettingName } }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
@@ -685,6 +744,34 @@ export type RosterChildBody =
   | "Shattered Idol";
 /** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
 export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A roster body that raises bodies by the card Raise (views.rosterRaises). */
+export type RosterRaiseBody =
+  | "Coven Hexer"
+  | "Dread Herald"
+  | "Gate Prelate"
+  | "Mirage Priest"
+  | "Ring-Weaver";
+/** What a land's Summoner raises in one cast: the swarm body of its own land (raised), how many (count; named when it is the count the card gives where the roster names it) and the words of its own roster line. */
+export interface RosterRaise { land: number; body: RosterRaiseBody; raised: string; count: number; named: boolean; words: string }
+/** A card of an elite form of a regular's move, by its heading in the plan (views.eliteMoveSounds). */
+export type EliteMoveCard =
+  | "Backlog Brood, elite Splitter on death"
+  | "Braced Shove, elite Heavy Shieldbearer"
+  | "Crossing Pair, elite Pack Flanker"
+  | "Deep Fuse, elite Sapper"
+  | "Double Break, elite Burrower"
+  | "Echo Dive, elite Flier"
+  | "Elite Shell Snap, elite Splitter"
+  | "Fairy-ring Rank Raise, LA7 elite Summoner"
+  | "Fan Shot, elite Skirmisher"
+  | "Marching Rally, elite War Banner"
+  | "Raking Pair, elite Swarmer"
+  | "Rank Raise, elite Summoner"
+  | "Turnback Ram, elite Telegraphed Charger";
+/** An elite card's sound: its attack, its behaviour, the card and the attack of the regular's move it is the form of, whether a line of the sound triggers names its attack already (ownSound: it adds a sound of its own), and how many lines of the regular's it takes. */
+export interface EliteMoveSound { attack: string; behaviour: string; regular: string; regularAttack: string; ownSound: boolean; lines: number }
+/** The sound of an elite card played at its body's death: the regular's card, the trigger of a death, the cues of the regular's move with the lines that start them at a death (the key names the body alone; the form is the signal's), and the plan's words of the card's sound. */
+export interface EliteMoveDeathSound { regular: string; trigger: SoundTriggerName; cues: Record<string, SoundTriggerLine[]>; words: string }
 /** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
 export type LandRuleTargetName =
   | "Briar Snags"
@@ -779,10 +866,14 @@ export interface Views {
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
+  runnerStrongerSpill: { card: string; field: string; order: string[]; byLand: Record<string, RunnerStrongerSpill> };
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
   touchStickPlace: TouchStickPlace;
+  hitFlashMostPerS: HitFlashMostPerS;
+  regularMovePoseRate: RegularMovePoseRate;
+  landRuleNames: LandRuleNames;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -794,6 +885,9 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  rosterRaises: { order: RosterRaiseBody[]; bodies: Record<RosterRaiseBody, RosterRaise> };
+  /** The sound of an elite form's move: the rate the regular's sound is played at (game-plan/SOUND.md, section 5.3) and, by cue, the lines that start it at that rate; the lines of the sound triggers stay as they are. */
+  eliteMoveSounds: { rate: number; trigger: SoundTriggerName; order: EliteMoveCard[]; cards: Record<EliteMoveCard, EliteMoveSound>; cues: Record<string, SoundTriggerLine[]>; onDeath: { order: EliteMoveCard[]; cards: Partial<Record<EliteMoveCard, EliteMoveDeathSound>> }; counts: { cards: number; cardsWithLines: number; ownSounds: number; giantCards: number; cues: number; lines: number; onDeathCards: number } };
   /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
   lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
@@ -876,6 +970,25 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
 }
+/** The most times one body begins a flash in a second under a word of the setting views.hitFlashMostPerS.ofSetting (the player's flashing): 0 under a word that removes every flash. Throws on a word the setting does not have. */
+export function hitFlashMostPerS(word: FlashingWord): number {
+  const n = views.hitFlashMostPerS.perS[word];
+  if (n === undefined) throw new Error('the plan names no word ' + word + ' of the setting ' + views.hitFlashMostPerS.ofSetting);
+  return n;
+}
+/** The poses a second of a regular's walk at a gait: the plan's views.regularMovePoseRate.name. Throws on a gait the plan's cell does not name. */
+export function regularMovePoseRatePerS(gait: MoveGait): number {
+  const n = (views.regularMovePoseRate.perS as Record<string, number | undefined>)[gait];
+  if (n === undefined) throw new Error('the plan names no pose rate of a walk at the gait ' + gait + ' (' + views.regularMovePoseRate.name + ')');
+  return n;
+}
+/** The text key of the name of a land's rule, by the land's code (LA1 to LA8): what fills the blank views.landRuleNames.blank. null for a land the plan's run of keys leaves out (it has no rule to name). Throws for a code that is no land of the plan. */
+export function landRuleNameKey(land: string): TextKey | null {
+  const e = (views.landRuleNames.byLand as Record<string, LandRuleName | undefined>)[land];
+  if (e !== undefined) return e.key;
+  if (views.landRuleNames.without.includes(land)) return null;
+  throw new Error('the plan holds no land ' + land);
+}
 /** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
 export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {
   const a = views.touchStickPlace.across[family];
@@ -934,12 +1047,16 @@ export function pickWord(name: string): string {
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   return e.value;
 }
-/** The number of a pick that is a number the plan lends, by its name (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides). Throws for a name the picks do not hold and for a pick that is a word. */
+/** The number of a pick that is a number, by its name: one the plan lends (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides) or one laid by an order, the figures of its own row (chest_reward_weapon_laid_on_side_ratio_min). Throws for a name the picks do not hold and for a pick that is a word. */
 export function pickNumber(name: string): number {
   const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   if (typeof e.number !== 'number') throw new Error('the pick ' + name + ' is a word and no number');
   return e.number;
+}
+/** The name of a kind of upgrade or of a starter as it stands inside a sentence: in mixed case, from the name the data holds (game-plan/GAME-PLAN-text.md line 79, the row `{upgrade}`: "It stands inside a sentence, so it is filled with the name in mixed case"). Word by word, the first letter a capital, the others small; an apostrophe is kept. It reads no data file. */
+export function nameInSentence(name: string): string {
+  return name.split(' ').map((word) => word.slice(0, 1).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
 }
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {
@@ -956,6 +1073,12 @@ export function singleCharge(id: string): SingleCharge {
 /** What the Runner of a land spills and how long it can be out of reach, by the land's code (LA1 to LA8). Throws for a land the plan holds no Runner of. */
 export function runnerLand(land: string): RunnerLand {
   const e = (views.runnerLands.byLand as Record<string, RunnerLand | undefined>)[land];
+  if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
+  return e;
+}
+/** What the stronger Runner's own card spills as it recovers, by the land's code (LA1 to LA8): the names of the settings, no number. Throws for a land the plan holds no Runner of. */
+export function runnerStrongerSpill(land: string): RunnerStrongerSpill {
+  const e = (views.runnerStrongerSpill.byLand as Record<string, RunnerStrongerSpill | undefined>)[land];
   if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
   return e;
 }
@@ -1132,6 +1255,22 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
 /** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
 export function rosterChild(body: string): RosterChild | null {
   return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** What a roster Summoner raises in one cast, by the body's name as the rosters write it: the swarm body of its land and how many, as its own roster line names them; null for a body that raises none by the card Raise. */
+export function rosterRaise(body: string): RosterRaise | null {
+  return (views.rosterRaises.bodies as Record<string, RosterRaise | undefined>)[body] ?? null;
+}
+/** The lines that start a cue at the rate of an elite form's move (views.eliteMoveSounds.rate): each a line of a regular's move with the elite card's attack in its place; none for a cue of no such move. */
+export function eliteMoveSoundLines(cue: string): SoundTriggerLine[] {
+  return (views.eliteMoveSounds.cues as Record<string, SoundTriggerLine[] | undefined>)[cue] ?? [];
+}
+/** The lines that start a cue at the death of a body whose elite card is played at its death (views.eliteMoveSounds.onDeath): the regular's own lines of the death's trigger; at the rate when the body that died is of the elite form; none for a cue of no such move. */
+export function eliteMoveDeathLines(cue: string): SoundTriggerLine[] {
+  for (const card of views.eliteMoveSounds.onDeath.order) {
+    const lines = (views.eliteMoveSounds.onDeath.cards[card]?.cues as Record<string, SoundTriggerLine[] | undefined> | undefined)?.[cue];
+    if (lines) return lines;
+  }
+  return [];
 }
 /** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
 export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {

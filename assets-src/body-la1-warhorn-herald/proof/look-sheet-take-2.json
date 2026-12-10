@@ -1,0 +1,208 @@
+{
+ "sheet": "Dusk Knight - The Warhorn Herald, first sheet of take 2, the walk with the horn low at the game's size on land 1's floor beside the approved figure and the Boar Raider - 2400x3879.jpg",
+ "bytes": 2755508,
+ "quality": 88,
+ "sheetFactor": 0.8171557562076749,
+ "gameFactor": 0.17237569060773483,
+ "L": 0.78,
+ "pxPerL": 80,
+ "lengthPx": 362,
+ "figures": [
+  {
+   "name": "approved EN2-1",
+   "w": 384,
+   "h": 458,
+   "soldier": 362,
+   "over": 96,
+   "feetRow": null,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 13,
+    "body": 75251,
+    "share": 0.0172755179333165
+   }
+  },
+  {
+   "name": "cal",
+   "w": 333,
+   "h": 434,
+   "soldier": 362,
+   "over": 72,
+   "feetRow": 632,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 0,
+    "body": 65716,
+    "share": 0.0
+   }
+  },
+  {
+   "name": "move-1 near step",
+   "w": 365,
+   "h": 428,
+   "soldier": 364,
+   "over": 64,
+   "feetRow": 631,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 0,
+    "body": 61151,
+    "share": 0.0
+   }
+  },
+  {
+   "name": "move-2 rise",
+   "w": 289,
+   "h": 436,
+   "soldier": 367,
+   "over": 69,
+   "feetRow": 633,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 0,
+    "body": 54249,
+    "share": 0.0
+   }
+  },
+  {
+   "name": "move-3 far step",
+   "w": 305,
+   "h": 428,
+   "soldier": 364,
+   "over": 64,
+   "feetRow": 631,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 0,
+    "body": 56320,
+    "share": 0.0
+   }
+  },
+  {
+   "name": "move-4 drop",
+   "w": 318,
+   "h": 435,
+   "soldier": 368,
+   "over": 67,
+   "feetRow": 632,
+   "danger": {
+    "box": null,
+    "inside": 0,
+    "outside": 0,
+    "body": 52596,
+    "share": 0.0
+   }
+  }
+ ],
+ "readBack": [
+  [
+   "palest",
+   "Boar Raider",
+   44,
+   44
+  ],
+  [
+   "palest",
+   "approved EN2-1",
+   79,
+   79
+  ],
+  [
+   "palest",
+   "move-1",
+   74,
+   74
+  ],
+  [
+   "palest",
+   "move-2",
+   75,
+   75
+  ],
+  [
+   "palest",
+   "move-3",
+   74,
+   74
+  ],
+  [
+   "palest",
+   "move-4",
+   75,
+   75
+  ],
+  [
+   "darkest",
+   "Boar Raider",
+   44,
+   44
+  ],
+  [
+   "darkest",
+   "approved EN2-1",
+   79,
+   79
+  ],
+  [
+   "darkest",
+   "move-1",
+   74,
+   74
+  ],
+  [
+   "darkest",
+   "move-2",
+   75,
+   75
+  ],
+  [
+   "darkest",
+   "move-3",
+   74,
+   74
+  ],
+  [
+   "darkest",
+   "move-4",
+   75,
+   75
+  ]
+ ],
+ "takeBoxes": [
+  [
+   17,
+   101,
+   424,
+   632
+  ],
+  [
+   403,
+   107,
+   850,
+   631
+  ],
+  [
+   898,
+   100,
+   1252,
+   633
+  ],
+  [
+   1332,
+   107,
+   1705,
+   631
+  ],
+  [
+   1716,
+   100,
+   2105,
+   632
+  ]
+ ]
+}

@@ -1,0 +1,451 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la2-giant-barkskin-treant/keys/move-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/move-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/move-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/move-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/move-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/move-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/move-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/move-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/move-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/move-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/move-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/move-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_move.png",
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/entry-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/entry-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/entry-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/entry-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/entry-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/entry-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/entry-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/entry-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/entry-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_entry.png",
+   "sha256": "c058ad9cad499cba320de043a5082690e497422cd3573f1333df10e591ae3688"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/rest-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/rest-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/rest-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/rest-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/rest-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/rest-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/rest-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/rest-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/rest-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_rest.png",
+   "sha256": "f0a0180ca6558ba72f00b5fd5e9f417e30df923187d75ba7edcae522904a034f"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/open-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/open-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/open-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/open-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/open-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/open-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_opening.png",
+   "sha256": "28461873f1e0d099d8383ebed8a6b6d8aa4e4be563eace36c514af2ae4dca9be"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_flinch.png",
+   "sha256": "b3857777e87cd34bff0c655007f88c4a783df8c1c5bc23b16c62049b3c9de0ca"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovetell.png",
+   "sha256": "37b5214158ae078b5b081b5591e331bcc4e6bb154eab37bf2fea48c7475abe21"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-strike-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-strike-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-strike-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shovestrike.png",
+   "sha256": "dfdee22a45938059e190817953f3c65a70712e9fc1346a8fab2f1958cb347cd7"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/shove-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/shove-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/shove-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_shoverecovery.png",
+   "sha256": "07248e67b436dce45e0bdee8f6e18a330ab4df4f6ff92665d7afab95706c3eb3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-tell-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-tell-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-tell-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-tell-4.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamtell.png",
+   "sha256": "d170fd44747ade2f732ac40ded09a275c4d904342338e818167cbb16f151fe82"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_slamrecovery.png",
+   "sha256": "c81895d300233f00b0d469c69e3a76a87f36b91d4de2121a46de05e4679074ee"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/death-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/death-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/death-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/death-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/death-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/death-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/death-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/death-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/death-3.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png",
+   "sha256": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-strike-1.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/keys/slam-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/edge/slam-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  },
+  "assets-src/body-la2-giant-barkskin-treant/flash/slam-strike-2.png": {
+   "original": "assets-src/body-la2-giant-barkskin-treant/original/t5_slamstrike.png",
+   "sha256": "25083a44023521ce7110bca82669b74413d83bfe261d108da44e929b245fc62e"
+  }
+ }
+}

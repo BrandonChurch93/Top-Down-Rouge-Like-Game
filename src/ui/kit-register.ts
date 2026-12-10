@@ -6,7 +6,7 @@
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
 import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
-import type { Rect } from './window-rule';
+import { FAMILIES, type Family, type Rect } from './window-rule';
 
 /** How far in from each edge of the picture a cut lies, in the picture's pixels. */
 export interface Sides { left: number; top: number; right: number; bottom: number }
@@ -28,6 +28,35 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  * `turned` (SCHEMA.md l.459): the picture is an upright strip (the scroll bar) and is read lying down, its top at
  * the left; `size` is the file's own, as every row's, and `caps`, `slice` and `bleed` are of the picture as read.
  */
+/**
+ * Where a seat is drawn (`KitPart.seat`), every number the kit's own. `on`: the plates it stands on, by part;
+ * `icons`: the icons it is for, by part. BOTH must hold: the planning's notes name a seat for those icons on
+ * those plates and no other (the same plates carry other icons on Pause, Level up, the Store and the confirms).
+ * The lengths are shares of the plate's drawn height: `across`, the socket's width; `in`, its middle from the
+ * plate's left end; `rule_in`, the middle of the upright rule after it; `rule_tall` and `rule_thick`, the rule's
+ * height and thickness; `gap`, the least clear room between the rule and the word. `icon`: how wide or high the
+ * icon is drawn in the socket at its largest, a share of the socket's width. `rule_fill`: the rule's paint as a
+ * layout writes a fill (a colour, or a gradient of the forms src/ui/compose.ts `washOf` reads).
+ */
+export interface SeatWord {
+  on: string[]; icons: string[]; across: number; in: number; icon: number; rule_in: number; rule_tall: number; rule_thick: number; rule_fill: string; gap: number;
+  /** KIT 41: the seat's least width as a share of the plate's drawn WIDTH: the seat grows by it (src/ui/seat.ts `growOf`). A row without it never grows. */
+  across_least?: number;
+  /** KIT 41: a paint laid under the rule, and how wide, as a share of the plate's height (grown as the seat is). The two go together; a row without them has no edge. */
+  rule_edge?: string;
+  rule_edge_thick?: number;
+}
+
+/**
+ * THE WORDS' ROOMS ON A PLATE (`KitPart.words`; the lead's order of Dec 5, 2026, 7:55 PM MT, the two-line warning
+ * plate: the kit "names its rooms in the record"). Every number is the kit's own, in px of the row's picture.
+ * `lines`: how many lines of the name the plate holds. `name` and `kind`: the room of the name's lines and of the
+ * kind word's line, px IN from the picture's left, top, right and bottom (as `well` is), so they hold at any
+ * run. `studs`: the boxes of the studs' ink, [x, y, width, height]; a stud of the picture's right half keeps its
+ * place from the right end. `taller`: the row of the same plate made for one line more.
+ */
+export interface PlateWords { lines: number; name: [number, number, number, number]; kind: [number, number, number, number]; studs: [number, number, number, number][]; taller?: string }
+
 export interface KitPart {
   file: string;
   size: [number, number];
@@ -42,6 +71,13 @@ export interface KitPart {
   inner_shadow_pt?: number;
   /** How far a frame's band reaches in from its edge, in pt as drawn at its `slice_pt`: one number, or one a side (the record's key, research/round7/compose/dk/widgets.py l.2568, `ROW_BAND_PT`). No row of the committed register names it yet. */
   band_pt?: number | number[];
+  /**
+   * KIT 32 (pipeline/art/ui_kit.mjs, `TRIM`): the row's picture was made smaller once, to the largest size any
+   * window draws it at. `size` and every px of the row (`slice`, `caps`, `well` and the rest) are then of the made
+   * file, which is what the painter lays; `from` is the size of the picture as cut and `before` holds the px the
+   * row gave on it. The numbers in pt (`slice_pt`, `band_pt`) are of the drawing and do not move.
+   */
+  trimmed?: { from?: [number, number]; before?: { slice?: Sides; caps?: [number, number]; well?: [number, number, number, number] } };
   floor_fill?: string;
   px_per_pt?: number;
   middle?: string;
@@ -55,6 +91,32 @@ export interface KitPart {
    * only inside it. Without it a fill lies in the well's box (`well`).
    */
   well_mask?: string;
+  /**
+   * THE RIMS (row O1446, "the dark row along a fill"; kit/REQUESTS.md, Q8's ask of Dec 5, 2026): a fill laid over
+   * its track and shown inside the well's shape leaves a dark row along its edge. A track with room for it has
+   * three words more. `rim`: the track with its well cut clear, a picture of the track's size, laid as the track
+   * is laid. `well_under`: the well's shape grown beneath the rim; a NARROW picture (the track's two ends px for
+   * px and the middle's columns between), so it is laid in the track's slices and never whole on the box.
+   * `under`: how many px of the track's picture a fill's box grows by toward the well's walls. Where a row holds
+   * the three the painter draws the fill in the grown box and the rim over it, both inside the grown shape, and
+   * `well_mask` is not read (`rimmedOf`). A row without the three is drawn by `well_mask` as before.
+   */
+  rim?: string;
+  well_under?: string;
+  under?: number;
+  /**
+   * THE SEAT (the lead's ruling of Dec 5, 2026, 8:58 AM MT; the kit's part `button.seat`): the row of a round
+   * socket a button's icon stands in says here where it is drawn; the painter draws it (src/ui/seat.ts).
+   */
+  seat?: SeatWord;
+  /** THE WORDS' ROOMS of a plate that holds a name and its kind word (`PlateWords`). */
+  words?: PlateWords;
+  /**
+   * A plate's inner edges (the slicing record's `clear_from`, research/round7/compose/SCHEMA.md l.541: "where the
+   * art of the plate's two ends stops in the rows its content stands in"): how far in from the picture's left
+   * and from its right, in the picture's pixels. Read by `clearOf`.
+   */
+  clear_from?: [number, number];
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
@@ -67,9 +129,19 @@ export interface KitPart {
   ink_colour?: string;
   /**
    * When the picture is held in memory (KIT 7, the kit's painter's mail of Dec 3, 2026, 12:31 PM MT): "menus"
-   * is a picture no screen of a ride draws, let go while a ride runs; "run", any other word and none stay.
+   * is a picture no screen of a ride draws, let go while a ride runs; "over" one that only screens over a land
+   * draw when its ride neither goes nor stands still, let go while it does (`Hold`); "run", any other word and
+   * none stay.
    */
   hold?: string;
+  /**
+   * THE ROW'S WORD OF ITS WINDOW (`WINDOW_KEY`; the lead's ruling of Dec 4, 2026, 11:30 PM MT: "a row of the
+   * kit's register may carry the word of a window's family ... such a row is fetched and decoded in that family
+   * alone; a row without the word is as today"): a family of the window rule (src/ui/window-rule.ts `FAMILIES`),
+   * or a list of them where windows share a painting. A loader told its window's family neither fetches nor
+   * decodes a row of another family (`addressesOf`, `heldIn`). The layout of a family names its own row, as before.
+   */
+  window?: Family | readonly Family[];
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -130,7 +202,20 @@ export type ByCode = Ramp | Dashed | Glyph;
  * `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter).
  * `by_code` are the parts with no picture that the record draws by code, by the layout's name of the part.
  */
-export interface KitRegister { version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode> }
+export interface KitRegister {
+  version: number; originals?: Record<string, string>; fonts: { display?: KitFace }; parts: Record<string, KitPart>; by_code?: Record<string, ByCode>;
+  /** The screens that ask the time over a ride (`asksOver`), by their ids: the kit's builder's list, written by its tool (pipeline/art/ui_kit.mjs `asksOver`). */
+  over_screens?: readonly string[];
+}
+
+/** The key of a row's word of its window (`KitPart.window`). */
+export const WINDOW_KEY = 'window';
+const isFamily = (v: unknown): v is Family => (FAMILIES as readonly unknown[]).includes(v);
+/** Whether a row's word of its window is one the window rule knows: a family, or a list of families with one at least. */
+const isWindowWord = (v: unknown): v is Family | readonly Family[] => isFamily(v) || (Array.isArray(v) && v.length > 0 && v.every(isFamily));
+/** Whether a row is a window's: every row where no family is told, a row without the word in every family, a row with the word in its own alone. */
+const inWindow = (row: KitPart, family: Family | null | undefined): boolean =>
+  family === null || family === undefined || row.window === undefined || (typeof row.window === 'string' ? row.window === family : row.window.includes(family));
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -155,6 +240,16 @@ const isPair = (v: unknown): v is [number, number] => Array.isArray(v) && v.leng
 const isSides = (v: unknown): v is Sides => isObject(v) && isSize(v.left) && isSize(v.top) && isSize(v.right) && isSize(v.bottom);
 const isFile = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && !v.includes(':') && !v.startsWith('/') && !v.includes('..');
 
+/**
+ * A frame's slice in px of its picture AS CUT: the one the row says it had before the kit made its picture
+ * smaller (`trimmed.before`), else the row's own. What a measure made on the cut picture is held to (the band of
+ * tests/ui/binders/codex_band.json); the painter lays the made file and reads the row's own `slice`.
+ */
+export function sliceAsCut(row: KitPart): Sides | undefined {
+  const was = row.trimmed?.before?.slice;
+  return isSides(was) ? was : row.slice;
+}
+
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
   if (!isObject(row)) return 'is no row';
@@ -172,10 +267,30 @@ function faultOf(row: unknown): string | null {
   if (row.states !== undefined && !(isObject(row.states) && Object.values(row.states).every((s) => typeof s === 'string'))) return 'gives states that are no names';
   if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
   if (row.well_mask !== undefined && !isFile(row.well_mask)) return 'names a well shape that is no file of the pack';
+  if (row.rim !== undefined && !isFile(row.rim)) return 'names a rim that is no file of the pack';
+  if (row.well_under !== undefined && !isFile(row.well_under)) return 'names a grown well shape that is no file of the pack';
+  if (row.under !== undefined && !isSize(row.under)) return 'gives an `under` that is no length in px';
   if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
   if (row.ink !== undefined && typeof row.ink !== 'boolean') return 'is in an ink by a word that is no yes or no';
   if (row.ink === true && !isHex(row.ink_colour)) return 'is drawn in one ink and gives no ink_colour of the form #RRGGBB';
   return null;
+}
+
+const SEAT_FAULT = 'gives a `seat` that is not well made (the plates it stands on, the icons it is for, its seven lengths, its rule\'s paint): the seat is not read, the row is';
+/** The lengths of a seat that may be nothing (a place, a room) and those that may not (a size). */
+const SEAT_PLACES = ['in', 'rule_in', 'gap'] as const;
+const SEAT_SIZES = ['across', 'icon', 'rule_tall', 'rule_thick'] as const;
+const SEAT_MORE = ['across_least', 'rule_edge_thick'] as const;
+function isSeat(v: unknown): v is SeatWord {
+  if (!isObject(v)) return false;
+  const names = (list: unknown): boolean => Array.isArray(list) && list.length > 0 && list.every((part) => typeof part === 'string' && part.length > 0);
+  if (!names(v.on) || !names(v.icons)) return false;
+  if (typeof v.rule_fill !== 'string' || v.rule_fill.length === 0) return false;
+  if (!SEAT_PLACES.every((word) => isSize(v[word])) || !SEAT_SIZES.every((word) => isSize(v[word]) && v[word] > 0)) return false;
+  // KIT 41: the three words more may each be lacking; given, each is well made, and the edge's two go together.
+  if (!SEAT_MORE.every((word) => v[word] === undefined || (isSize(v[word]) && v[word] > 0))) return false;
+  if (v.rule_edge !== undefined && (typeof v.rule_edge !== 'string' || v.rule_edge.length === 0)) return false;
+  return (v.rule_edge === undefined) === (v.rule_edge_thick === undefined);
 }
 
 const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
@@ -216,6 +331,17 @@ function codeFaultOf(row: unknown): string | null {
   return 'is drawn by code in no kind this painter draws (ramp, dashed, glyph)';
 }
 
+const WORDS_FAULT = 'gives `words` that are not well made (the lines it holds, the name\'s room, the kind word\'s room, its studs\' boxes): the rooms are not read, the row is';
+const isFour = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === FOUR_SIDES && v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0);
+/** The four sides of a room, the four numbers of a box: a count of a shape, no number of the game. */
+const FOUR_SIDES = 4;
+function isPlateWords(v: unknown): v is PlateWords {
+  if (!isObject(v)) return false;
+  return typeof v.lines === 'number' && Number.isInteger(v.lines) && v.lines >= 1 && isFour(v.name) && isFour(v.kind)
+    && Array.isArray(v.studs) && v.studs.every((stud) => isFour(stud) && stud[2] > 0 && stud[3] > 0)
+    && (v.taller === undefined || (typeof v.taller === 'string' && v.taller.length > 0));
+}
+
 /** The register of a file's content; a row that cannot be drawn is left out and said. */
 export function readRegister(raw: unknown): { register: KitRegister; faults: string[] } {
   if (!isObject(raw)) return { register: NO_KIT, faults: raw === undefined ? [] : ['the register is no object'] };
@@ -223,11 +349,23 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   const parts: Record<string, KitPart> = {};
   for (const [name, row] of Object.entries(isObject(raw.parts) ? raw.parts : {})) {
     const fault = faultOf(row);
-    if (fault === null) parts[name] = row as KitPart;
-    else faults.push(`${name} ${fault}`);
+    if (fault !== null) { faults.push(`${name} ${fault}`); continue; }
+    // A row is never lost for a word the painter cannot read: a `seat` it cannot lay by (ill made, or a word of
+    // another kind under that name) and a word of its window that is no family of the window rule are each said
+    // and left unread, and the row is drawn as it is without them (in every window, never bare).
+    const read = { ...(row as Record<string, unknown>) };
+    const said = faults.length;
+    if (read.seat !== undefined && !isSeat(read.seat)) { delete read.seat; faults.push(`${name} ${SEAT_FAULT}`); }
+    if (read.words !== undefined && !isPlateWords(read.words)) { delete read.words; faults.push(`${name} ${WORDS_FAULT}`); }
+    if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
+      delete read[WINDOW_KEY];
+      faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
+    }
+    parts[name] = faults.length === said ? (row as KitPart) : (read as unknown as KitPart);
   }
   for (const [name, row] of Object.entries(parts)) {
     for (const [state, to] of Object.entries(row.states ?? {})) if (parts[to] === undefined) faults.push(`${name} names ${to} for ${state}, which is no part of the register`);
+    if (row.words?.taller !== undefined && parts[row.words.taller]?.words === undefined) faults.push(`${name} names ${row.words.taller} for one line more, which is no part of the register with rooms of its own`);
   }
   const face = isObject(raw.fonts) ? raw.fonts.display : undefined;
   const fonts: KitRegister['fonts'] = {};
@@ -240,7 +378,9 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     if (fault === null) byCode[name] = row as ByCode;
     else faults.push(`${name} ${fault}`);
   }
-  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}) }, faults };
+  // The screens that ask the time over a ride: a list of names, or none (a list that is no list of names is no fault of a part and names no screen).
+  const over = Array.isArray(raw.over_screens) && raw.over_screens.every((id) => typeof id === 'string' && id.length > 0) ? (raw.over_screens as string[]) : undefined;
+  return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts, ...(Object.keys(byCode).length > 0 ? { by_code: byCode } : {}), ...(over !== undefined ? { over_screens: [...over] } : {}) }, faults };
 }
 
 // Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.
@@ -538,17 +678,139 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
 }
 
 /**
+ * What a part leaves clear across, in the units of the rect it is drawn in (src/ui/strip-words.ts `Clear`; the
+ * lead's rule of Dec 5, 2026, 10:01 PM MT: a word of the run's top strip stands centred in "the room the plate
+ * leaves between its own inner edges"). A plate whose row names its inner edges (`clear_from`): how far in from
+ * the rect's left and from its right its art stops, at the scale the plate is drawn at (the scale of its
+ * height, as `plateRooms` lays a room). A piece (a seal, an icon): a piece, which has no room across of its own.
+ * Null for a part the register does not hold, a plate whose row names no inner edges, and every other kind.
+ */
+export function clearOf(register: KitRegister, piece: Piece | undefined, rect: Rect): { kind: 'plate'; left: number; right: number } | { kind: 'piece' } | null {
+  if (piece === undefined) return null;
+  const row = rowOf(register, piece)?.row;
+  if (row === undefined) return null;
+  if (row.kind === 'piece') return { kind: 'piece' };
+  const laid = lay(register, piece, rect);
+  const edges = row.clear_from;
+  if (row.kind !== 'plate' || laid.kind !== 'slices' || !Array.isArray(edges) || edges.length !== [rect.x, rect.width].length || !edges.every((v) => typeof v === 'number' && v >= 0)) return null;
+  const s = laid.scale;
+  return { kind: 'plate', left: laid.x - rect.x + edges[0] * s, right: rect.x + rect.width - (laid.x + laid.width * s) + edges[1] * s };
+}
+
+/**
+ * The rooms of a plate's words as drawn, in the units of the rect given: the name's lines, the kind word's line
+ * and the studs' ink; and the plate made for one line more: its part, and how tall it stands at the scale this
+ * one is drawn at (so its ends and its studs are the size of this one's).
+ */
+export interface PlateRooms { lines: number; name: Rect; kind: Rect; studs: Rect[]; taller: { part: string; height: number } | null }
+
+/**
+ * Where a plate that holds a name and its kind word keeps them, in the rect it is drawn in (`KitPart.words`), or
+ * null where its row names no rooms, the part is not in the register or is not drawn as a plate by its picture.
+ * A plate is drawn at the scale of its height with its ends at their painted shape (`lay`): a room given in
+ * from the picture's sides is laid in from the drawn picture's sides at that scale (as `wellOf` lays a well),
+ * and a stud of the picture's right half keeps its distance from the right end.
+ */
+export function plateRooms(register: KitRegister, piece: Piece | undefined, rect: Rect): PlateRooms | null {
+  if (piece === undefined) return null;
+  const row = rowOf(register, piece)?.row;
+  const laid = lay(register, piece, rect);
+  if (row?.words === undefined || laid.kind !== 'slices') return null;
+  const s = laid.scale;
+  const [w, h] = row.size;
+  const [width, height] = [laid.width * s, laid.height * s];
+  const room = ([left, top, right, bottom]: [number, number, number, number]): Rect => ({ x: laid.x + left * s, y: laid.y + top * s, width: width - (left + right) * s, height: height - (top + bottom) * s });
+  const stud = ([x, y, wide, tall]: [number, number, number, number]): Rect => ({ x: x + wide / 2 > w / 2 ? laid.x + width - (w - x) * s : laid.x + x * s, y: laid.y + y * s, width: wide * s, height: tall * s });
+  const tall = row.words.taller !== undefined ? register.parts[row.words.taller] : undefined;
+  const bleed = (part: KitPart): number => (part.bleed?.top ?? 0) + (part.bleed?.bottom ?? 0);
+  return {
+    lines: row.words.lines, name: room(row.words.name), kind: room(row.words.kind), studs: row.words.studs.map(stud),
+    taller: tall !== undefined && row.words.taller !== undefined ? { part: row.words.taller, height: (tall.size[1] - bleed(tall)) * (rect.height / (h - bleed(row))) } : null,
+  };
+}
+
+/**
+ * The three words of a track with a rim (`KitPart.rim`), or null where the row does not hold all three: such a
+ * row is drawn by its `well_mask` as before.
+ */
+export function rimmedOf(row: KitPart | undefined): { rim: string; shape: string; under: number } | null {
+  if (row === undefined || row.rim === undefined || row.well_under === undefined || row.under === undefined) return null;
+  return { rim: row.rim, shape: row.well_under, under: row.under };
+}
+
+/** The pictures a row is drawn by, as files of the pack: its own, and its rim and grown shape, or else its well's shape. */
+function filesOf(row: KitPart): string[] {
+  const rimmed = rimmedOf(row);
+  if (rimmed !== null) return [row.file, rimmed.rim, rimmed.shape];
+  return row.well_mask !== undefined ? [row.file, row.well_mask] : [row.file];
+}
+
+/**
  * The shape of a track's well as the painter lays it over the track drawn in `rect`: the track's own laying with
- * the well shape's picture in place of the track's, or null where the register gives the track no shape.
+ * the well shape's picture in place of the track's, or null where the register gives the track no shape. A track
+ * with a rim (`rimmedOf`) is given its grown shape, a narrow picture the track's slices lay as wide as the track.
  */
 export function wellShape(register: KitRegister, piece: Piece | undefined, rect: Rect): Exclude<Laid, { kind: 'stand_in' | 'tiles' }> | null {
   if (piece === undefined) return null;
-  const mask = rowOf(register, piece)?.row.well_mask;
+  const row = rowOf(register, piece)?.row;
+  const mask = rimmedOf(row)?.shape ?? row?.well_mask;
   const laid = lay(register, piece, rect);
   if (mask === undefined || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
   // The shape is laid as the track is laid and in its own colours: white where the well is, whatever the track's ink.
   const { ink: _ink, ...shape } = laid;
   return { ...shape, address: addressOf(mask) };
+}
+
+/**
+ * The rim of a track as the painter lays it over a fill (`KitPart.rim`): the track's own laying in `rect` with
+ * the rim's picture in place of the track's, or null where the row holds no rim.
+ */
+export function rimOf(register: KitRegister, piece: Piece | undefined, rect: Rect): Exclude<Laid, { kind: 'stand_in' | 'tiles' }> | null {
+  if (piece === undefined) return null;
+  const rimmed = rimmedOf(rowOf(register, piece)?.row);
+  const laid = lay(register, piece, rect);
+  if (rimmed === null || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
+  const { ink: _ink, ...rim } = laid;
+  return { ...rim, address: addressOf(rimmed.rim) };
+}
+
+/**
+ * How near the well's side a side of a fill stands to lie on the well's wall, in px of the screen. The composer
+ * gives a fill the well's own box and cuts its far end by its share (src/ui/compose.ts), so a side on the wall
+ * is the well's side to the bit; the room is for the sums of a box's two numbers. A fineness of the drawing, no
+ * number of the game.
+ */
+export const ON_WALL_PX = 1 / 1024;
+
+/**
+ * A fill under its track's rim (`KitPart.rim`; Q8's ask, points 3 and 4). `rect`: the fill's box `fill` grown by
+ * `under` px of the track, at the scale the track is laid at in `track`, on every side that lies on the well's
+ * wall, and on no side that stands off it (a bar's moving end along its run). `span`: the part of the track's
+ * laid picture the rim is drawn in: as far as the picture reaches at the sides on the wall, and no farther than
+ * the fill at a side off it, so the rim and the fill end at the one place and beyond it the track stands alone.
+ * Null where the track has no rim, is not laid by a picture, or the fill is empty (the track alone).
+ */
+export function fillUnder(register: KitRegister, piece: Piece | undefined, track: Rect, fill: Rect): { rect: Rect; span: Rect } | null {
+  if (piece === undefined || !(fill.width > 0) || !(fill.height > 0)) return null;
+  const row = rowOf(register, piece)?.row;
+  const rimmed = rimmedOf(row);
+  const laid = lay(register, piece, track);
+  if (rimmed === null || row === undefined || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
+  const scale = laid.kind === 'slices' ? laid.scale : laid.width / (row.turned === true ? row.size[1] : row.size[0]);
+  const outer: Rect = laid.kind === 'slices' ? { x: laid.x, y: laid.y, width: laid.width * scale, height: laid.height * scale } : { x: laid.x, y: laid.y, width: laid.width, height: laid.height };
+  const well = wellOf(register, piece, track);
+  const by = rimmed.under * scale;
+  const on = (a: number, b: number): boolean => Math.abs(a - b) <= ON_WALL_PX;
+  // Each side of the fill: on the well's wall or off it.
+  const left = on(fill.x, well.x), top = on(fill.y, well.y);
+  const right = on(fill.x + fill.width, well.x + well.width), bottom = on(fill.y + fill.height, well.y + well.height);
+  const x0 = fill.x - (left ? by : 0), y0 = fill.y - (top ? by : 0);
+  const x1 = fill.x + fill.width + (right ? by : 0), y1 = fill.y + fill.height + (bottom ? by : 0);
+  const sx0 = left ? outer.x : fill.x, sy0 = top ? outer.y : fill.y;
+  const sx1 = right ? outer.x + outer.width : fill.x + fill.width, sy1 = bottom ? outer.y + outer.height : fill.y + fill.height;
+  // A side to side on the wall is the picture's own length, to the bit: the painter knows a whole rim by it.
+  const span: Rect = { x: sx0, y: sy0, width: left && right ? outer.width : sx1 - sx0, height: top && bottom ? outer.height : sy1 - sy0 };
+  return { rect: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, span };
 }
 
 /** The matrix that gives every pixel of a picture the ink `#RRGGBB` and keeps its own alpha: four rows of five (red, green, blue, alpha; the fifth is added). */
@@ -557,25 +819,70 @@ export function inkMatrix(ink: string): number[] {
   return [0, 0, 0, 0, r!, 0, 0, 0, 0, g!, 0, 0, 0, 0, b!, 0, 0, 0, 1, 0];
 }
 
-/** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
-export function addressesOf(register: KitRegister): string[] {
-  return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
+/**
+ * Every address the register's pictures are loaded from, each once: a part's picture and, where it has them, its
+ * rim and its grown shape, or else its well's shape (`filesOf`). Told a window's `family`, the rows of another
+ * family are left out (`KitPart.window`); by address: a picture that a row of this window reads too is named.
+ */
+export function addressesOf(register: KitRegister, family?: Family | null): string[] {
+  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
 }
 
-/** The two times of the pictures' holding: a ride, and everything outside one. */
-export type Hold = 'run' | 'menus';
-/** The word of a row whose picture is let go while a ride runs. */
-const MENUS_ONLY: Hold = 'menus';
+/**
+ * THE KIN OF PICTURES (the kit in two parts, src/ui/paint.ts `Kit.take`): with each address named, every other
+ * picture the rows that read it are drawn by (a rim, a grown shape, a well's shape: `filesOf`), and the pictures
+ * of the rows those rows name for their states (`KitPart.states`: a control held down has its own). Sorted, each
+ * once; an address no row reads is given back as it is. So a screen whose pictures are asked ahead of the rest
+ * has its controls' other states with them, and a press on it waits for none.
+ */
+export function kinOf(register: KitRegister, addresses: readonly string[]): string[] {
+  const out = new Set(addresses);
+  const named = new Set(addresses);
+  for (const row of Object.values(register.parts)) {
+    const files = filesOf(row).map((file) => addressOf(file));
+    if (!files.some((address) => named.has(address))) continue;
+    for (const address of files) out.add(address);
+    for (const to of Object.values(row.states ?? {})) {
+      const other = register.parts[to];
+      if (other !== undefined) for (const file of filesOf(other)) out.add(addressOf(file));
+    }
+  }
+  return [...out].sort();
+}
 
 /**
- * The addresses held at a time, sorted: outside a ride every picture of the register; in a ride every picture
- * but those that only rows of hold "menus" read (a picture a row of another hold reads too stays: a copy of it).
+ * The three times of the pictures' holding (the word `hold` of a register's row; the packs' builder's word of
+ * Dec 4, 2026, 1:16 PM MT, with the kit's builder's): `run`, a ride that goes or stands still; `over`, a screen
+ * over a land whose ride neither goes nor stands still (a ride that is over, a screen behind its pause);
+ * `menus`, everything outside a ride.
  */
-export function heldIn(register: KitRegister, word: Hold): string[] {
-  const all = addressesOf(register);
-  if (word === MENUS_ONLY) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => row.hold !== MENUS_ONLY).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+export type Hold = 'run' | 'over' | 'menus';
+/**
+ * The words of the rows whose pictures are let go at a time, the stronger word first: a ride lets go the
+ * pictures of `menus` and of `over`, the time over a ride those of `menus`, the menus none. A row with no word
+ * or with another word is a ride's (`run`).
+ */
+const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: ['menus'], menus: [] };
+
+/**
+ * The addresses held at a time, sorted: every picture of the register but those that only rows of a word the
+ * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
+ * shape).
+ */
+export function heldIn(register: KitRegister, word: Hold, family?: Family | null): string[] {
+  const all = addressesOf(register, family);
+  const goes = LET_GO[word];
+  if (goes.length === 0) return all;
+  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
   return all.filter((address) => stays.has(address));
+}
+
+/**
+ * Whether a screen asks the time over a ride: before its first frame the pictures of the word `over` are loaded
+ * and awaited (`Kit.hold`). The list is the register's own (`over_screens`); no screen is named here.
+ */
+export function asksOver(register: KitRegister, screen: string): boolean {
+  return register.over_screens?.includes(screen) ?? false;
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */

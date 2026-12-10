@@ -1,0 +1,187 @@
+// THE ROW OF STATUS MARKS UNDER A BOSS'S BAR (the keeper's row O2008; game-plan/GAME-PLAN-systems.md l.182,
+// "under a boss's bar"; the lead's ruling of Dec 8, 2026, 3:31 AM MT). The lay is column C of MARKS 151 (the
+// marks painter's way `level`, src/world/marks/dev/status-bar.ts of 65f2dd3893ec21a5118f0c215414fa97adcdc8ad):
+// the first mark's left edge on the bar's left end, one length between the rooms of two neighbours, the tops
+// level, the order of the contract, the row grown from the left end with no kept places and no strip behind
+// it, every place on whole pixels. Chill's pips are drawn by code: blue, as many as its stacks.
+// Pure: no Pixi, no page. Every length here is in device pixels of the window; `rowElements` turns a laid row
+// into elements of a layout. What reads a run's state and a bar's file is src/ui/status-row-bar.ts.
+import { settingNumber } from '../data/index';
+import type { ShownStatus } from '../sim/contract/index';
+import { COMMITTED } from './kit-register';
+import type { KitRegister } from './kit-register';
+import type { LayoutElement } from './layouts';
+import { pinnedRect } from './window-rule';
+import type { Family, Pin, Rect, WindowLayout } from './window-rule';
+
+/** The five statuses that have a mark, in the order of the contract (src/sim/contract/types.ts, SHOWN_STATUSES): the row's order. */
+export const ROW_KINDS = ['bleed', 'burn', 'chill', 'rot', 'shock'] as const satisfies readonly ShownStatus[];
+export type RowKind = (typeof ROW_KINDS)[number];
+/** The part of the kit that is a status's mark (KIT 117, the kit builder's names). */
+export const partOfKind = (kind: RowKind): string => `icon.status.${kind}`;
+/** The one mark that carries pips, and the setting its most is read from (one fewer than the stacks at which a foe Freezes). */
+export const PIP_KIND: RowKind = 'chill';
+const FREEZE_AT = 'status_chill_stacks_to_freeze';
+/** The plan's size of a chip of the HUD (game-plan/BALANCE-feel.md l.162), by name. */
+const CHIP = 'hud_status_chip_pt';
+
+/**
+ * THE SIZE OF A MARK'S CHIP, ONE NUMBER IN ONE PLACE FOR EACH WINDOW (the lead's ruling of Dec 8, 2026, 3:44 AM
+ * MT: "The row is built at the number of the PLAN in every window ... the size is ONE number in ONE place for
+ * each window, and 24 on the computer must be a change of that one line"): in the units of the family's layout
+ * (pt on the touch families, px on the computer), the plan's number in every family. The room and every mark
+ * follow this line; the top strip does not grow by the row (O2008C).
+ */
+const CHIP_UNITS: Record<Family, () => number> = {
+  computer: () => settingNumber(CHIP), // THE ONE LINE of the computer: 24 there is a change of this line and of no other
+  ipad: () => settingNumber(CHIP),
+  upright_phone: () => settingNumber(CHIP),
+  sideways_phone: () => settingNumber(CHIP),
+};
+export const chipUnits = (family: Family): number => CHIP_UNITS[family]();
+/** The chip in whole device pixels of a window. */
+export const chipPx = (lay: WindowLayout): number => Math.round(chipUnits(lay.family) * lay.pxPerUnit);
+
+/**
+ * PICKS OF THE LOOK, each a share of the chip or a colour, and each the marks painter's own, said again here
+ * and held to his by tests/ui/status-row.test.ts (src/world/marks/status.ts: STATUS_MARK.gap, .rim and
+ * .outline, STATUS_PIP.r and .blue; the blue pip is the working pip by the lead's ruling of Dec 7, 2026, 10:36
+ * PM MT). Said again and not read from there: that module reads the register of the painted world, and this
+ * one is read by the rule of the top strip (src/ui/hud-top.ts: "Pure: no Pixi, no page"), which the rides of
+ * the rules read. `gap`: the room under the foot the row stands under, and what the even gap is reckoned
+ * from. `pip`: the radius of a pip's blue middle. `rim`: the breadth of its dark outline.
+ */
+export const ROW_LOOK = { gap: 0.1, pip: 0.07, rim: 0.06, blue: '#0b8bda', outline: '#010101' } as const;
+const HALF = 2; // a round's radius of its breadth
+
+/** The shape of a mark's picture: its breadth and height in its own pixels. */
+export type MarkShapes = Partial<Record<RowKind, readonly [number, number]>>;
+/** The shapes of the five as the register holds them: a part's own picture, its bleed not counted. A part the register does not hold has none. */
+export function shapesOf(register: KitRegister = COMMITTED): MarkShapes {
+  const out: MarkShapes = {};
+  for (const kind of ROW_KINDS) {
+    const row = register.parts[partOfKind(kind)];
+    if (row === undefined) continue;
+    const [w, h] = row.size;
+    const wide = w - (row.bleed?.left ?? 0) - (row.bleed?.right ?? 0);
+    const high = h - (row.bleed?.top ?? 0) - (row.bleed?.bottom ?? 0);
+    if (wide > 0 && high > 0) out[kind] = [wide, high];
+  }
+  return out;
+}
+
+export interface Size { w: number; h: number }
+/**
+ * What is drawn of each mark at a chip of `chip` pixels, in whole pixels.
+ * PICK (the painter fits each picture into the painted box of its mark by code, `statusPictureBox` of
+ * src/world/marks/status.ts, which this module may not read, see ROW_LOOK; his boxes are the five pictures at
+ * one scale to within two hundredths of a chip, the tallest as high as the chip: STATED in his mail of Dec 8,
+ * 2026, 3:33 AM MT, and held within a pixel by the test once the register holds the five): the five at ONE
+ * scale, the longest side of any of them as long as the chip. A mark whose part the register does not hold is
+ * a square of the chip (the plain stand-in face stands there: the honest sign that a piece is missing).
+ */
+export function markSizes(chip: number, shapes: MarkShapes = shapesOf()): Record<RowKind, Size> {
+  const longest = Math.max(0, ...ROW_KINDS.flatMap((kind) => shapes[kind] ?? []));
+  const out = {} as Record<RowKind, Size>;
+  for (const kind of ROW_KINDS) {
+    const shape = shapes[kind];
+    out[kind] = shape === undefined || !(longest > 0) ? { w: chip, h: chip } : { w: Math.max(1, Math.round((shape[0] * chip) / longest)), h: Math.max(1, Math.round((shape[1] * chip) / longest)) };
+  }
+  return out;
+}
+
+/** The most pips the mark that carries them may show: one fewer than the stacks at which a foe Freezes. */
+export const pipMost = (): number => Math.max(0, Math.floor(settingNumber(FREEZE_AT)) - 1);
+/** How many pips a mark shows for so many stacks: none on a mark that carries none; on the one that does, its whole stacks, at least one while it shows and never more than the most. */
+export function pipCount(kind: RowKind, stacks: number | undefined): number {
+  if (kind !== PIP_KIND) return 0;
+  return Math.min(pipMost(), Math.max(1, Math.floor(stacks ?? 1)));
+}
+/** A pip at a chip: the breadth of its blue middle and of its outline each way, in whole pixels (so the two are rounds about one middle). */
+export function pipSize(chip: number): { middle: number; rim: number; whole: number } {
+  const middle = Math.max(1, Math.round(ROW_LOOK.pip * HALF * chip));
+  const rim = Math.max(1, Math.round(ROW_LOOK.rim * chip));
+  return { middle, rim, whole: middle + rim * HALF };
+}
+
+/**
+ * THE ONE LENGTH BETWEEN THE ROOMS OF TWO NEIGHBOURS (MARKS 151, `barEvenGap`): the least room a row of chips,
+ * a chip and the gap from middle to middle, leaves between two different marks of the five, so what it leaves
+ * between the two broadest; in whole pixels and never under one.
+ */
+export function evenGap(chip: number, sizes: Record<RowKind, Size>): number {
+  const [first = chip, second = chip] = ROW_KINDS.map((kind) => sizes[kind].w).sort((a, b) => b - a);
+  return Math.max(1, Math.round(chip * (1 + ROW_LOOK.gap) - (first + second) / HALF));
+}
+
+/** How far under the foot it stands under the row's top lies, and its foot (the room of a chip): whole pixels. */
+export const rowTopPx = (footPx: number, chip: number): number => Math.round(footPx + ROW_LOOK.gap * chip);
+export const rowFootPx = (footPx: number, chip: number): number => rowTopPx(footPx, chip) + chip;
+
+export interface Pip { x: number; y: number; whole: number; rim: number }
+export interface Mark { kind: RowKind; x: number; y: number; w: number; h: number; pips: Pip[] }
+export interface Row { marks: Mark[]; room: { x: number; y: number; w: number; h: number } }
+/** The stacks of a body's statuses by the status's word, as who knows them hands them. */
+export type Stacks = Partial<Record<string, number>>;
+
+/**
+ * The row laid: `left` the bar's left end, `foot` the foot it stands under, both in device pixels of the window;
+ * `shown` the statuses the body shows (any order, any other word passed over). Each mark stands with its top
+ * on the row's top; the first with its left edge on the bar's left end (rounded to the pixel), each next one
+ * the even gap after the one before. A mark's room is its own breadth whatever its stacks: the pips stand in
+ * its lower corners, the first at the left, the most spread evenly to the right.
+ * `room` is the room of all five, whether or not a mark shows.
+ */
+export function layRow(left: number, foot: number, chip: number, shown: readonly string[], stacks: Stacks = {}, shapes: MarkShapes = shapesOf()): Row {
+  const sizes = markSizes(chip, shapes);
+  const gap = evenGap(chip, sizes);
+  const x0 = Math.round(left);
+  const y = rowTopPx(foot, chip);
+  const most = pipMost();
+  const pip = pipSize(chip);
+  const marks: Mark[] = [];
+  let x = x0;
+  for (const kind of ROW_KINDS) {
+    if (!shown.includes(kind)) continue;
+    const { w, h } = sizes[kind];
+    const pips: Pip[] = [];
+    const count = pipCount(kind, stacks[kind]);
+    for (let i = 0; i < count; i++) pips.push({ x: x + (most > 1 ? Math.round(((w - pip.whole) * i) / (most - 1)) : 0), y: y + h - pip.whole, whole: pip.whole, rim: pip.rim });
+    marks.push({ kind, x, y, w, h, pips });
+    x += w + gap;
+  }
+  const wide = ROW_KINDS.reduce((sum, kind) => sum + sizes[kind].w, 0) + gap * (ROW_KINDS.length - 1);
+  return { marks, room: { x: x0, y, w: wide, h: chip } };
+}
+
+/** The box of a layout whose place in the window, by its pin, is `px` (the window rule turned about: a box's place is its own offset times the scale from its anchor). */
+export function boxAt(lay: WindowLayout, px: { x: number; y: number; w: number; h: number }, pin: Pin): [number, number, number, number] {
+  const k = lay.pxPerUnit;
+  const width = px.w / k;
+  const height = px.h / k;
+  const at: Rect = pinnedRect(lay, { x: 0, y: 0, width, height }, pin);
+  return [(px.x - at.x) / k, (px.y - at.y) / k, width, height];
+}
+
+/** The names of the row's elements: the room of five, a mark, a pip's outline and its middle. */
+export const ROOM_NAME = 'boss status row';
+export const markName = (kind: RowKind): string => `boss status ${kind}`;
+export const pipName = (kind: RowKind, n: number, middle: boolean): string => `boss status ${kind} pip ${n}${middle ? '' : ' rim'}`;
+
+/**
+ * A laid row as elements of a layout, pinned as the bar is: first the room of five, ONE element that draws
+ * nothing (no fill, no part, no word) and holds the room whether or not a mark shows, so that what is laid
+ * clear of the HUD stays clear of the row (src/ui/edge-marker.ts, clearOfHud); then each mark by its part in
+ * the box of what is drawn of it; then a pip's dark round and its blue round over it.
+ */
+export function rowElements(row: Row, lay: WindowLayout, pin: Pin): LayoutElement[] {
+  const out: LayoutElement[] = [{ name: ROOM_NAME, box: boxAt(lay, row.room, pin), pin }];
+  for (const m of row.marks) out.push({ name: markName(m.kind), part: partOfKind(m.kind), box: boxAt(lay, m, pin), pin });
+  for (const m of row.marks) {
+    m.pips.forEach((p, i) => {
+      out.push({ name: pipName(m.kind, i + 1, false), shape: 'ellipse', fill: ROW_LOOK.outline, box: boxAt(lay, { x: p.x, y: p.y, w: p.whole, h: p.whole }, pin), pin });
+      out.push({ name: pipName(m.kind, i + 1, true), shape: 'ellipse', fill: ROW_LOOK.blue, box: boxAt(lay, { x: p.x + p.rim, y: p.y + p.rim, w: p.whole - p.rim * HALF, h: p.whole - p.rim * HALF }, pin), pin });
+    });
+  }
+  return out;
+}

@@ -1,0 +1,87 @@
+KIT 88, the red before the cure. Read off the machine's clock: 3:33 PM MT, Dec 6, 2026. On agent/world-kit-defeat: KIT 85 2a0f5ba315cdc480996a641a164d5f3fa2b1ed9d with the second helper's bf9cd81f4ecd313bb42a1e6c697038fe8843ec9c merged (0a1626bf8); holds main 7e5612b0fc7f53c9d56addfdd78797b7e3e184ee.
+The command: npx vitest run tests/world/kit/ui_kit.defeat_look.test.ts tests/world/kit/ui_kit.test.ts -t 'look of Defeat|Defeat art'
+(the rows of tests the pattern skips are left out of this file; lines are cut at 600 letters)
+
+exit 1
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.defeat_look.test.ts (3 tests | 2 failed) 125ms
+   ❯ the look of Defeat (3)
+     ✓ the two blacks are two: each a black of the styles by its name, Defeat's the stronger 2ms
+     × in the four windows Defeat lays ONE black over its ended field, the styles' `dim_layer`; Victory keeps its own, `dim_layer_victory` 69ms
+     × on the upright phone the lying knight is moved down until his foot stands on the panel's frame: in every carried file that asks him his box ends at the panel's top, as broad and as high as the file has it; composed, his picture ends at the panel's top or above it, lies under the window's top and within the panel's breadth, and is laid before the panel, so the crest stands over him 52ms
+ ❯ tests/world/kit/ui_kit.test.ts (29 tests | 1 failed | 28 skipped) 4841ms
+   ❯ the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause (29)
+     × holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name 4838ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.defeat_look.test.ts > the look of Defeat > in the four windows Defeat lays ONE black over its ended field, the styles' `dim_layer`; Victory keeps its own, `dim_layer_victory`
+AssertionError: wide: Defeat's black, the strength of `dim_layer`: expected 0.5 to be 0.6 // Object.is equality
+
+- Expected
++ Received
+
+- 0.6
++ 0.5
+
+ ❯ tests/world/kit/ui_kit.defeat_look.test.ts:91:87
+     89|       const [mine, theirs] = [laid(whole[0]), laid(won[0])] as { color…
+     90|       expect(theirs!.alpha, `${window}: Victory's black, the strength …
+     91|       expect(mine!.alpha, `${window}: Defeat's black, the strength of …
+       |                                                                                       ^
+     92|       expect(mine!.color, `${window}: Defeat's black is the colour of …
+     93|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.defeat_look.test.ts > the look of Defeat > on the upright phone the lying knight is moved down until his foot stands on the panel's frame: in every carried file that asks him his box ends at the panel's top, as broad and as high as the file has it; composed, his picture ends at the panel's top or above it, lies under the window's top and within the panel's breadth, and is laid before the panel, so the crest stands over him
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "defeat_boss_ring_upright_phone.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_boss_ring_upright_phone_t125.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_boss_ring_upright_phone_t150.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_standard_upright_phone.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_standard_upright_phone_t125.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_standard_upright_phone_t150.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_weapon_revealed_upright_phone.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_weapon_revealed_upright_phone_t125.json: the knight's box ends at 148.5, the panel begins at 179.5",
++   "defeat_weapon_revealed_upright_phone_t150.json: the knight's box ends at 148.5, the panel begins at 179.5",
++ ]
+
+ ❯ tests/world/kit/ui_kit.defeat_look.test.ts:127:20
+    125|     }
+    126|     expect(files).toBeGreaterThan(0);
+    127|     expect(faults).toEqual([]);
+       |                    ^
+    128|   });
+    129| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name
+AssertionError: art.defeat.knight: points of the outline at or over a side of the box: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ tests/world/kit/ui_kit.test.ts:705:206
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 1 passed | 28 skipped (32)
+   Start at  22:33:14
+   Duration  9.60s (import 44%, tests 43%, transform 12%)
+

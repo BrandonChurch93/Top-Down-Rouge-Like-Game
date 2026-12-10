@@ -1,0 +1,36 @@
+KIT 70. THE RED OF THE TALL NAME PLATE'S face_inset, BEFORE THE CURE. Written Dec 6, 2026, 10:06 AM MT.
+MEASURED: npx vitest run tests/world/kit/ui_kit.face_inset.test.ts on agent/world-kit 715a3a0d with the new test alone added: 1 failed, 6 passed (7).
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.face_inset.test.ts (7 tests | 1 failed) 9720ms
+   ❯ the flat face of a plate up and down, the word face_inset (KIT 65) (7)
+     ✓ the kit names the table, and it asks the eight plates of the order, each a plate of the register 7ms
+     × asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate's 9ms
+     ✓ measured each on the very bytes the kit ships, and the register's row says what the table says 8ms
+     ✓ the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says 1712ms
+     ✓ a table whose inset stands elsewhere than the picture's face fails the same reading 1600ms
+     ✓ refuses to ship a picture whose inset was measured at another size, and still gives the measure its pictures 4377ms
+     ✓ lays no inset in a build given other pictures than the kit ships 2002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.face_inset.test.ts > the flat face of a plate up and down, the word face_inset (KIT 65) > asks the tall name plate of a boss as well, and at one width its flat face is higher than the short plate's
+AssertionError: expected [ 'chip', 'chip.selected', …(31) ] to include 'plate.boss_name.tall'
+ ❯ tests/world/kit/ui_kit.face_inset.test.ts:149:26
+    147|   it('asks the tall name plate of a boss as well, and at one width its…
+    148|     expect(table).toBeDefined();
+    149|     expect(table!.asked).toContain(TALL_NAME_PLATE);
+       |                          ^
+    150|     // The flat face's rows as a share of the picture's width: what a …
+    151|     const share = (name: string): number => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  17:05:53
+   Duration  12.80s (tests 77%, import 22%, transform 1%)
+

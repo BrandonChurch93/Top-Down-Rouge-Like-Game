@@ -57,7 +57,9 @@ describe('which pictures are held (heldIn)', () => {
     const held = heldIn(COMMITTED, RUN);
     const words = Object.values(raw.parts ?? {}).filter((part) => part.hold !== undefined).length;
     console.log(`hold: the committed register has ${Object.keys(raw.parts ?? {}).length} rows, ${words} with a word; ${all.length} pictures, ${all.length - held.length} let go in a ride`);
-    for (const part of Object.values(COMMITTED.parts)) if (part.hold !== MENUS) expect(held).toContain(addressOf(part.file));
+    // A row a ride lets go has one of the two words (`menus`, and since Dec 4, 2026 `over`: tests/ui/paint-over.test.ts); every other row's picture stays.
+    for (const part of Object.values(COMMITTED.parts)) if (part.hold === undefined || part.hold === RUN) expect(held).toContain(addressOf(part.file));
+    for (const address of all.filter((one) => !held.includes(one))) expect(Object.values(COMMITTED.parts).filter((part) => addressOf(part.file) === address || (part.well_mask !== undefined && addressOf(part.well_mask) === address)).every((part) => part.hold !== undefined && part.hold !== RUN), address).toBe(true);
     if (words === 0) expect(held).toEqual(all);
   });
 });

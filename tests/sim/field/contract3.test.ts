@@ -160,6 +160,8 @@ describe('propBroken and itemDropped (Contract 3, R7; SOUND.md P013, P014)', () 
       }
       laid += 1;
       told += events;
+      // The loop is bounded by the plan's own cap of loose food: it fails by name and never hangs.
+      expect(laid, 'the food laid before one is refused').toBeLessThanOrEqual(settingNumber('food_field_cap'));
     }
     expect(laid).toBeGreaterThan(0);
     expect(told).toBe(laid);

@@ -3,9 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { classesOf, classOf, marked, num } from '../../../src/sim/enemies/reads';
+import { classesOf, classOf, markTougher, marked, num } from '../../../src/sim/enemies/reads';
 import { blastRadius, deadRadius, sapper } from '../../../src/sim/enemies/sapper';
-import { makeHandBed } from './handbed';
+import { NEUTRAL_MARK_KINDS } from '../../../src/sim/contract/index';
+import { RIDE_LIMIT_MS, makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
 const LIT = 'Lit Fuse, Sapper';
@@ -110,9 +111,9 @@ describe('Lit Fuse, Sapper', () => {
     expect(armedOf(num(LIT, 'capLaterFromLand'), apart / 2)).toBe(num(LIT, 'cap'));
   });
 
-  it('takes the tougher tier\'s radius, and its ring leaves with a body that is removed before the blast', () => {
+  it('a tougher body takes the tougher tier\'s radius, and its ring leaves with a body that is removed before the blast', () => {
     const { bed, e } = bedWith('regular', num(LIT, 'range_L'));
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(e);
     expect(blastRadius(bed.state, bed.ctx, e)).toBe(num(LIT, 'tougher_radius_L'));
     bed.step();
     expect(bed.hazardsOf(e)[0]!.shape).toMatchObject({ r: num(LIT, 'tougher_radius_L') });
@@ -221,13 +222,36 @@ describe('Dead Fuse', () => {
     expect(state.hazards).toEqual([]);
   });
 
-  it('takes the elite\'s radius for an elite and the tougher tier\'s for a regular', () => {
+  it('names its neutral mark a spark, on the pop of a direct kill and on a link\'s wait (l.303; the contract\'s R71, HazardMark.kind)', { timeout: RIDE_LIMIT_MS }, () => {
+    const SPARK = NEUTRAL_MARK_KINDS.find((k) => k === 'spark')!;
+    const bed = makeHandBed([sapper]);
+    const { state } = bed;
+    const far = num(LIT, 'range_L') + num(LIT, 'radius_L');
+    bed.rider({ x: -far - far, y: 0 });
+    // Two in a row: the second in reach of the first one's pop, and weak enough to die by it.
+    const row = [0, 1].map((i) => bed.put(LAND, BODY, 'regular', { x: 0, y: i * num(DEAD, 'radius_L') }));
+    row[1]!.hp = bed.data.number('hp_fodder') / 2;
+    bed.step();
+    const t0 = state.clock.tick;
+    bed.kill(row[0]!);
+    for (const s of row) {
+      const pops = bed.hazardsOf(s).filter((h) => h.phase !== 'spent');
+      expect(pops.length).toBe(1);
+      // The rule of the neutral words (types.ts l.859): only on a hazard that has an effect.
+      expect(pops[0]!.effect).toBe('none');
+      expect(pops[0]!.mark).toEqual({ kind: SPARK, shape: { ...pops[0]!.shape }, from: t0 });
+    }
+  });
+
+  it('takes the elite\'s radius for an elite and the tougher tier\'s for a tougher regular', () => {
     const { bed, e } = bedWith('elite', num(DEEP, 'range_L'));
     expect(deadRadius(bed.state, bed.ctx, e)).toBe(num(DEAD, 'eliteRadius_L'));
     const regular = bed.put(LAND, BODY, 'regular', { x: 0, y: 0 });
     expect(deadRadius(bed.state, bed.ctx, regular)).toBe(num(DEAD, 'radius_L'));
-    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    markTougher(regular);
     expect(deadRadius(bed.state, bed.ctx, regular)).toBe(num(DEAD, 'tougher_radius_L'));
+    // An elite holds no tier: the word on its body changes nothing of it.
+    markTougher(e);
     expect(deadRadius(bed.state, bed.ctx, e)).toBe(num(DEAD, 'eliteRadius_L'));
   });
 });

@@ -221,3 +221,31 @@ export function differenceWords(check) {
 export function isRefusal(error) {
   return error instanceof Error && (error.name === 'ReplayDataSetError' || error.name === 'ReplayFormatError');
 }
+
+/**
+ * The words of a command line, refused where the command does not know them: a word that is not its own, a
+ * bare word (one with no `--` before it) more than it takes, a word that takes a value and has none, a word
+ * said alone that was given one. Why: a word a command did not know was once nothing said, so `--help` of the
+ * walk walked every screen (seen Dec 5, 2026, 9:33 AM MT), and a mistyped `--trial` of the judged list's
+ * setter would have written the repo's own files. Called before the command does anything.
+ * @param {{ _?: string[], [word: string]: unknown }} a the words as tools/lib.mjs reads them (args)
+ * @param {Record<string, 'value' | 'alone' | 'either'>} words the command's words: one that takes a value
+ *   after it, one said alone, one that may be either
+ * @param {{ tool: string, bare?: number, head?: string }} said how the command is named in the refusal ("The
+ *   walk"), how many bare words it takes (none unless said) and the file whose head tells its words
+ */
+export function knownWords(a, words, { tool, bare = 0, head }) {
+  const list = Object.keys(words).map((w) => `--${w}`).join(', ');
+  const given = a._ ?? [];
+  if (given.length > bare) {
+    throw new Error(`${tool} takes ${bare === 0 ? 'no word' : `${bare} word${bare === 1 ? '' : 's'}`} without -- before it${bare === 0 ? '' : ' at most'}: "${given.join('", "')}". Its words: ${list}.`);
+  }
+  for (const [word, value] of Object.entries(a)) {
+    if (word === '_') continue;
+    const kind = words[word];
+    if (kind === undefined) throw new Error(`${tool} has no word --${word}. Its words: ${list}.`);
+    if (kind === 'value' && typeof value !== 'string') throw new Error(`--${word} takes a value after it${head ? ` (see the head of ${head})` : ''}, and none was given.`);
+    if (kind === 'alone' && value !== true) throw new Error(`--${word} takes no value, and "${value}" was given.`);
+  }
+  return a;
+}

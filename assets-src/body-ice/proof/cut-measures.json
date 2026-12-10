@@ -1,0 +1,396 @@
+{
+ "tree": "TREE: cc556090245b85eab59d4411ad213e931e5a6bce, no uncommitted file of src/ or assets-src/",
+ "take": {
+  "file": "assets-src/body-ice/original/t2_ice.png",
+  "sha256": "770cdf53e950b273dd0acd7cb276863899315c22cf6334a23b18e3e5673c426b"
+ },
+ "part": {
+  "frames": [
+   "cluster-1",
+   "cluster-2",
+   "cluster-3",
+   "row",
+   "pane-1",
+   "pane-2",
+   "heap",
+   "chunk"
+  ],
+  "size": {
+   "px": 381,
+   "L": 2.7528,
+   "pick": "The pieces are laid by shares of a held body's own box (src/world/bodies/ice.ts, GLASS), so the size says the largest a piece is drawn: the tallest cluster's 381 px on the take stand for the cluster behind a Giant, the drawn length of game-plan/BALANCE-feel.md l.240 (Giant) times the ice's box over the body's (1 + 2 x ICE.pad) times the cluster's share of that box (ICE.shaft + ICE.point). Written by cut-pieces.py from the data and ice.ts by name; tests/world/bodies/glass.test.ts holds it to the same sum."
+  }
+ },
+ "memory": {
+  "with": 15269888,
+  "without": 14385152,
+  "added": 884736,
+  "sheetsWith": [
+   [
+    2048,
+    1864
+   ]
+  ],
+  "sheetsWithout": [
+   [
+    2048,
+    1756
+   ]
+  ]
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 2454,
+       "mean": 16.520851623547465,
+       "p95": 42.71716755713925
+      },
+      "built": {
+       "pixels": 8949,
+       "mean": 35.13798296257217,
+       "p95": 52.500339386677545
+      },
+      "glass": {
+       "pixels": 10898,
+       "mean": 35.22908159948863,
+       "p95": 52.55248669690656
+      },
+      "code": {
+       "pixels": 13138,
+       "mean": 43.57281279641769,
+       "p95": 72.21399821651039
+      },
+      "wash": {
+       "pixels": 5785,
+       "mean": 35.48304232253086,
+       "p95": 50.40996202214838
+      },
+      "piecesAlone": {
+       "pixels": 4216,
+       "mean": 26.13837477353088,
+       "p95": 47.24691633238382
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      1458,
+      108
+     ],
+     "luminance": 0.26378395418455125
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 2450,
+       "mean": 17.953865257671865,
+       "p95": 46.47925909936491
+      },
+      "built": {
+       "pixels": 8977,
+       "mean": 35.3589252501776,
+       "p95": 52.8931347992004
+      },
+      "glass": {
+       "pixels": 10941,
+       "mean": 35.601332718085985,
+       "p95": 52.726744155211705
+      },
+      "code": {
+       "pixels": 13145,
+       "mean": 44.46756273936436,
+       "p95": 73.65691093749892
+      },
+      "wash": {
+       "pixels": 5785,
+       "mean": 35.483041891924664,
+       "p95": 50.40996202214838
+      },
+      "piecesAlone": {
+       "pixels": 4244,
+       "mean": 26.665092595440402,
+       "p95": 47.41607173301769
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      1188,
+      648
+     ],
+     "luminance": 0.19026222694780193
+    }
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3382,
+       "mean": 14.516707352106181,
+       "p95": 39.581837121865235
+      },
+      "built": {
+       "pixels": 13650,
+       "mean": 35.274704487808435,
+       "p95": 52.957290257874256
+      },
+      "glass": {
+       "pixels": 16635,
+       "mean": 35.34764662297677,
+       "p95": 52.71963952833497
+      },
+      "code": {
+       "pixels": 19939,
+       "mean": 43.57668769194445,
+       "p95": 71.17326349908569
+      },
+      "wash": {
+       "pixels": 8680,
+       "mean": 35.92611141993472,
+       "p95": 50.39786973231764
+      },
+      "piecesAlone": {
+       "pixels": 6523,
+       "mean": 26.251928689948823,
+       "p95": 46.08499446021258
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      330,
+      660
+     ],
+     "luminance": 0.26159376729249034
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3370,
+       "mean": 15.523364839245,
+       "p95": 40.00428761691131
+      },
+      "built": {
+       "pixels": 13692,
+       "mean": 35.53537063293703,
+       "p95": 53.66129287414442
+      },
+      "glass": {
+       "pixels": 16707,
+       "mean": 35.69204011991263,
+       "p95": 53.18482401220667
+      },
+      "code": {
+       "pixels": 19954,
+       "mean": 44.26131112843128,
+       "p95": 72.45458774578745
+      },
+      "wash": {
+       "pixels": 8680,
+       "mean": 35.926111079875795,
+       "p95": 50.39786973231764
+      },
+      "piecesAlone": {
+       "pixels": 6565,
+       "mean": 26.853341788954367,
+       "p95": 47.65141536797743
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      1386,
+      660
+     ],
+     "luminance": 0.1917971739823297
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3293,
+       "mean": 12.965920080892634,
+       "p95": 38.587885148783045
+      },
+      "built": {
+       "pixels": 13045,
+       "mean": 35.49117497437617,
+       "p95": 52.87556396515263
+      },
+      "glass": {
+       "pixels": 15910,
+       "mean": 35.68353167332861,
+       "p95": 52.459888275582706
+      },
+      "code": {
+       "pixels": 19082,
+       "mean": 44.563826635164695,
+       "p95": 72.71345138414684
+      },
+      "wash": {
+       "pixels": 8323,
+       "mean": 35.73970070634371,
+       "p95": 50.38367919895233
+      },
+      "piecesAlone": {
+       "pixels": 6235,
+       "mean": 26.786925029103223,
+       "p95": 47.044835243688375
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      260,
+      65
+     ],
+     "luminance": 0.2639785800913521
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3341,
+       "mean": 15.527832456183038,
+       "p95": 39.61408471399344
+      },
+      "built": {
+       "pixels": 13078,
+       "mean": 35.48149056094822,
+       "p95": 53.60162881111187
+      },
+      "glass": {
+       "pixels": 15943,
+       "mean": 35.785832885326734,
+       "p95": 52.80306323511998
+      },
+      "code": {
+       "pixels": 19087,
+       "mean": 44.24343731298707,
+       "p95": 71.98927555402435
+      },
+      "wash": {
+       "pixels": 8323,
+       "mean": 35.739700599905156,
+       "p95": 50.38367919895233
+      },
+      "piecesAlone": {
+       "pixels": 6268,
+       "mean": 26.81256215709283,
+       "p95": 47.82190827589721
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      455,
+      1495
+     ],
+     "luminance": 0.19155925621748082
+    }
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "floors": {
+    "palest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3328,
+       "mean": 14.826865567887943,
+       "p95": 38.69039286869822
+      },
+      "built": {
+       "pixels": 13024,
+       "mean": 35.30892204218519,
+       "p95": 52.80119035123013
+      },
+      "glass": {
+       "pixels": 15875,
+       "mean": 35.32772518634263,
+       "p95": 52.753943352735966
+      },
+      "code": {
+       "pixels": 19075,
+       "mean": 43.52189644030899,
+       "p95": 71.73443571369756
+      },
+      "wash": {
+       "pixels": 8323,
+       "mean": 35.739700670221374,
+       "p95": 50.38367919895233
+      },
+      "piecesAlone": {
+       "pixels": 6214,
+       "mean": 26.37554006712236,
+       "p95": 47.11165702145482
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      1885,
+      65
+     ],
+     "luminance": 0.26353076302324463
+    },
+    "darkest": {
+     "loudness": {
+      "rim": {
+       "pixels": 3363,
+       "mean": 15.215354088761297,
+       "p95": 38.37652776274438
+      },
+      "built": {
+       "pixels": 13070,
+       "mean": 35.504083284854474,
+       "p95": 53.24971128887652
+      },
+      "glass": {
+       "pixels": 15941,
+       "mean": 35.81039582173636,
+       "p95": 52.816483162389524
+      },
+      "code": {
+       "pixels": 19085,
+       "mean": 44.6025138071504,
+       "p95": 73.45151036207652
+      },
+      "wash": {
+       "pixels": 8323,
+       "mean": 35.73970069924949,
+       "p95": 50.38367919895233
+      },
+      "piecesAlone": {
+       "pixels": 6260,
+       "mean": 26.848653953799065,
+       "p95": 47.00644968948093
+      },
+      "quieterThanCode": true,
+      "piecesNotLouderThanRim": false
+     },
+     "placePx": [
+      1625,
+      520
+     ],
+     "luminance": 0.19536096600281058
+    }
+   }
+  }
+ },
+ "pairs": 200
+}

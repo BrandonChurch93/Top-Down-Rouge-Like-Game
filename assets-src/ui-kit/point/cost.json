@@ -1,0 +1,8 @@
+{
+ "note": "KIT 106, AN OFFER ON A SHEET, NOTHING CUT IN: what the offer would cost if it were cut in. STATED: typed by the maker from what the kit's own steps printed while the offer stood in the plate's place on the working tree over 3ffa3741 (Dec 7, 2026, between 12:43 and 12:55 PM MT: the bind, the take, the trim, the faces, the pack, the base's table, the third screens helper's tests/ui/fit/part-edges.py), after which every file was taken back to 3ffa3741; the steps' printed lines were not written to a file, and no test holds these figures. The picture as it would ship was kept outside the repo, not committed: `shipped.sha256`. Read by assets-src/ui-kit/proof_boss_plate_point.py, which holds the bytes loaded to the size (width times height times 4) and reads every figure of KIT 105 from the tree itself.",
+ "shipped": {"size": [1674, 147], "bytes": 197324, "sha256": "1004095ff3751dcc5a38855045a5f2bd7365f98377b04899f65a863ad9bc295d", "scale": 0.9187, "widest_draw": "1290 x 2796, boss_bar/bar_giant_upright_phone"},
+ "register": {"caps": [102, 102], "run": 1470, "clear_from": [100, 100]},
+ "part_edges": {"size": [1674, 147], "paint": [12, 0, 12, 0], "face": [95, 13, 96, 13], "flat": [16, 15], "flat_ends": [95, 96]},
+ "base_loaded": 60791388,
+ "pack": {"files": 244, "bytes": 31667039}
+}

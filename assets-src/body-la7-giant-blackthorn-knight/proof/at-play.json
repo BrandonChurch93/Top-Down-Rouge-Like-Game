@@ -1,0 +1,215 @@
+{
+ "body": "Giant Blackthorn Knight",
+ "tree": "the game's code of bd602b0d over main d84a114e, a giant capped",
+ "sheets": [
+  {
+   "file": "Dusk Knight - Giant Blackthorn Knight at play, the game's code of bd602b0d over main d84a114e, a giant capped, wide and upright phone, level LA7.4, 100 and 300 percent - 2856x2118.jpg",
+   "bytes": 838782,
+   "sha256": "f039f0870c16b55df20be3b1b76bfa0f57609f4a4cbf8ea5216bcfef206939d3"
+  }
+ ],
+ "windows": [
+  {
+   "window": "wide",
+   "level": "LA7.4",
+   "seed": "0",
+   "tree": "f80ba4ab0fc93a0225b41c59a423bd287a0e1138",
+   "rides": [
+    "e3820835b1cc"
+   ],
+   "boxes": [
+    [
+     602,
+     562,
+     759,
+     738
+    ],
+    [
+     531,
+     505,
+     688,
+     681
+    ],
+    [
+     531,
+     505,
+     688,
+     681
+    ],
+    [
+     531,
+     505,
+     688,
+     681
+    ],
+    [
+     570,
+     557,
+     727,
+     733
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 12952,
+     "differ": 567,
+     "of": 27632
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing off",
+     "step": 12952,
+     "differ": 5638,
+     "of": 27632
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit, Flashing off",
+     "step": 12952,
+     "differ": 5637,
+     "of": 27632
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Blackthorn Knight giant tell",
+     "file": "la7-4-none-seed-0-wide-s13087-wide.png",
+     "sha256": "6f41fabd1e86",
+     "step": 13087,
+     "said": "Giant Blackthorn Knight: tell of shove, loop 0 step 0, 85 percent through (tell from tick 12891 to 12957); time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing on",
+     "file": "la7-4-none-seed-0-wide-s12952-wide.png",
+     "sha256": "f64694eae36c",
+     "step": 12952,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing reduced",
+     "file": "la7-4-none-seed-0-wide-s12952-wide-flashing-reduced.png",
+     "sha256": "a1f0d6937b9f",
+     "step": 12952,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing off",
+     "file": "la7-4-none-seed-0-wide-s12952-wide-flashing-off.png",
+     "sha256": "b758663a9078",
+     "step": 12952,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12812); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase entry; time 0 of 4: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant flinch, Flashing off",
+     "file": "la7-4-none-seed-0-wide-s13008-wide-flashing-off.png",
+     "sha256": "0f24826e3f6e",
+     "step": 13008,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12868); its hit before stands 56 ticks back, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3219.728 left; the fight's phase approach; time 0 of 1: the first time it is whole inside the view under the top strip and the knight not over it; the strip 3.196 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    64.918,
+    64.918,
+    64.918,
+    64.918,
+    64.918
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "level": "LA7.4",
+   "seed": "0",
+   "tree": "f80ba4ab0fc93a0225b41c59a423bd287a0e1138",
+   "rides": [
+    "e004934d0da0"
+   ],
+   "boxes": [
+    [
+     362,
+     907,
+     595,
+     1168
+    ],
+    [
+     117,
+     1163,
+     350,
+     1424
+    ],
+    [
+     117,
+     1163,
+     350,
+     1424
+    ],
+    [
+     117,
+     1163,
+     350,
+     1424
+    ]
+   ],
+   "pairs": [
+    {
+     "a": "hit, Flashing on",
+     "b": "hit, Flashing reduced",
+     "step": 13036,
+     "differ": 1245,
+     "of": 60813
+    },
+    {
+     "a": "hit, Flashing on",
+     "b": "hit and flinch, Flashing off",
+     "step": 13036,
+     "differ": 10197,
+     "of": 60813
+    },
+    {
+     "a": "hit, Flashing reduced",
+     "b": "hit and flinch, Flashing off",
+     "step": 13036,
+     "differ": 10189,
+     "of": 60813
+    }
+   ],
+   "stills": [
+    {
+     "moment": "Blackthorn Knight giant tell",
+     "file": "la7-4-none-seed-0-phone-upright-s13119-phoneUpright.png",
+     "sha256": "7ddeafda6fe7",
+     "step": 13119,
+     "said": "Giant Blackthorn Knight: tell of shove, loop 0 step 0, 85 percent through (tell from tick 12923 to 12989); time 0 of 3: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing on",
+     "file": "la7-4-none-seed-0-phone-upright-s13036-phoneUpright.png",
+     "sha256": "1040526120e4",
+     "step": 13036,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12896); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase approach; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing reduced",
+     "file": "la7-4-none-seed-0-phone-upright-s13036-phoneUpright-flashing-reduced.png",
+     "sha256": "264ab157ee17",
+     "step": 13036,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12896); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase approach; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    },
+    {
+     "moment": "Blackthorn Knight giant hit, Flashing off",
+     "file": "la7-4-none-seed-0-phone-upright-s13036-phoneUpright-flashing-off.png",
+     "sha256": "f4940572edf6",
+     "step": 13036,
+     "said": "Giant Blackthorn Knight: the rules sent enemyHit of it, not guarded, at this step (world tick 12896); its first hit, the flash and the rest between two are 23 ticks; 16.2 of its health taken, 3235.928 left; the fight's phase approach; time 0 of 6: the first time it is whole inside the view under the top strip and the knight not over it; the strip 5.957 L of the view at that step"
+    }
+   ],
+   "pxPerL": [
+    96.442,
+    96.442,
+    96.442,
+    96.442
+   ]
+  }
+ ]
+}

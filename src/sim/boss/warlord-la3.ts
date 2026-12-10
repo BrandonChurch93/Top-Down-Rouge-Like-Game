@@ -41,10 +41,14 @@
 // place is inside the approach circle of line 141 and the open sign shows." Built as his ruling, read by
 // its name (`clapper`, `rung`).
 //
+// The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
+// l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag. Since
+// OWED O297 the role writes it on each living guard (warlord.ts, its head): the bank as `Enemy.goTo`, the
+// touch that deals nothing as `Enemy.harmlessUntil`, the attacks held as `Enemy.holdAttackUntil`. The walk
+// is the enemies' own on that word (`sentTo`, src/sim/enemies/index.ts, pursue) and the touch is passed
+// over by the rider's hits (`harmlessAt`, src/sim/rider/index.ts). Nothing of it waits here.
+//
 // WAITS:
-// - The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
-//   l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag;
-//   nothing is written on a guard yet (the role's own WAITS, warlord.ts: CONTRACT 3 and after).
 // - "if the clapper cannot be reached during the window from a clear route" (l.142): the contract measures
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
@@ -203,6 +207,9 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
        * the approach circle of line 141 and the open sign shows": his place is his middle, and the open sign
        * shows while the window is open.
        * PICK (rule 2 "inside the approach circle" does not say whose the circle's own line is): the line is inside.
+       * BUILD-57 point 4 (a), "A TICK IS DAMAGE AND NEVER A HIT" (F2, F3): a tick of a status the weapon laid
+       * is no hit of l.142. The role does not ask this seam for one (role.ts, `isTick`; warlord.ts, `hit`),
+       * so nothing is read of the hit's kind here: what is asked is a weapon's own hit, and only where he stands.
        */
       rung(state, ctx, fight, body) {
         const own = clapperOwn(fight);

@@ -1,0 +1,322 @@
+{
+ "tree": "TREE: 99f48ef6bc426ce96a10dcb8ca9b8000a6b461e5, no uncommitted file of src/ or assets-src/",
+ "level": "LA1.4",
+ "seed": 20261202,
+ "stepHz": 60,
+ "browser": "159.0.8154.6",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "phases": [
+    {
+     "phase": "perch",
+     "from": 43110,
+     "until": 43230,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      116,
+      117,
+      118,
+      119,
+      120
+     ]
+    },
+    {
+     "phase": "tell swoop",
+     "from": 43416,
+     "until": 43500,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      41,
+      42,
+      43,
+      56,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+     ]
+    },
+    {
+     "phase": "strike swoop",
+     "from": 43500,
+     "until": 43565,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      13,
+      19,
+      25,
+      31,
+      37,
+      43,
+      49,
+      55,
+      61,
+      65
+     ]
+    },
+    {
+     "phase": "perch",
+     "from": 43565,
+     "until": 43655,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      86,
+      87,
+      88,
+      89,
+      90
+     ]
+    },
+    {
+     "phase": "opening",
+     "from": 43751,
+     "until": 43871,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      116,
+      117,
+      118,
+      119,
+      120
+     ]
+    },
+    {
+     "phase": "tell drop",
+     "from": 43871,
+     "until": 43931,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      13,
+      16,
+      19
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "phases": [
+    {
+     "phase": "perch",
+     "from": 43650,
+     "until": 43770,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      116,
+      117,
+      118,
+      119,
+      120
+     ]
+    },
+    {
+     "phase": "tell swoop",
+     "from": 43956,
+     "until": 44040,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      41,
+      42,
+      43,
+      56,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+     ]
+    },
+    {
+     "phase": "strike swoop",
+     "from": 44040,
+     "until": 44074,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      13,
+      19,
+      25,
+      31,
+      34
+     ]
+    },
+    {
+     "phase": "perch",
+     "from": 44074,
+     "until": 44164,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      86,
+      87,
+      88,
+      89,
+      90
+     ]
+    },
+    {
+     "phase": "opening",
+     "from": 44265,
+     "until": 44385,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      116,
+      117,
+      118,
+      119,
+      120
+     ]
+    },
+    {
+     "phase": "tell drop",
+     "from": 44385,
+     "until": 44445,
+     "steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      13,
+      16,
+      19
+     ]
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 1 of 9, the Swoop's wind-up and the dive step by step, wide at 100 percent - 3902x2568.jpg",
+   "bytes": 2532576
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 2 of 9, the Swoop's wind-up and the dive step by step, wide at 100 percent - 3902x2938.jpg",
+   "bytes": 2641789
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 3 of 9, the perch, the opening and the step after, their first and last steps, wide at 100 percent - 2790x2180.jpg",
+   "bytes": 2309421
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 4 of 9, the perch, the opening and the step after, their first and last steps, wide at 100 percent - 2790x1106.jpg",
+   "bytes": 1150702
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 5 of 9, the Swoop's wind-up and the dive step by step, upright phone at 100 percent - 3640x1803.jpg",
+   "bytes": 2181030
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 6 of 9, the Swoop's wind-up and the dive step by step, upright phone at 100 percent - 3640x3051.jpg",
+   "bytes": 2886494
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 7 of 9, the Swoop's wind-up and the dive step by step, upright phone at 100 percent - 3640x2002.jpg",
+   "bytes": 1652287
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 8 of 9, the perch, the opening and the step after, their first and last steps, upright phone at 100 percent - 3310x2545.jpg",
+   "bytes": 2889191
+  },
+  {
+   "sheet": "Dusk Knight - Battlement Gargoyle step by step in his own level LA1.4 on land 1's painted floor (main c2535c66), part 9 of 9, the perch, the opening and the step after, their first and last steps, upright phone at 100 percent - 3310x1297.jpg",
+   "bytes": 1411474
+  }
+ ]
+}

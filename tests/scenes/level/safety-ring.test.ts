@@ -105,7 +105,7 @@ describe('the ring of the knight\'s safety, one item more on the floor', () => {
         const grounded = list.filter((it) => it.kind === 'shape' && isGroundShape(it.look));
         expect(grounded.length).toBeGreaterThan(0);
         for (const it of grounded) expect(list.indexOf(it)).toBeLessThan(at);
-        for (const kind of UNDER) for (const it of list.filter((i) => i.kind === kind)) expect(list.indexOf(it), kind).toBeLessThan(at);
+        for (const kind of UNDER) for (const it of list.filter((i) => i.kind === kind && i.line !== true)) expect(list.indexOf(it), kind).toBeLessThan(at);
         for (const kind of OVER) for (const it of list.filter((i) => i.kind === kind)) expect(list.indexOf(it), kind).toBeGreaterThan(at);
         expect(list.some((it) => it.kind === 'enemy')).toBe(true);
         expect(list.some((it) => it.kind === 'gem')).toBe(true);

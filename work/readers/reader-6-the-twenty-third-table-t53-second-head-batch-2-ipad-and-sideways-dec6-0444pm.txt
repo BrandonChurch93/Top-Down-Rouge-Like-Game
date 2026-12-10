@@ -1,0 +1,70 @@
+READER 6, TABLE 23, 4:44 PM MT Dec 6 (clock read at sending). Second head bb6033471442e706363891b0ad43d649b8ea8364, its built
+page; nothing changed, committed or pushed. Your order of 4:12 PM: batch 2 (18 other screens) on the iPad and the sideways phone.
+Walk: PASS, 318 stills, 0 failed: iPad 160 stills (149 distinct), sideways phone 158 (146 distinct).
+Screens: main_menu, resume_panel, world_map, loadout, upgrades, store, stable, outfitter, buy_confirm, refund_confirm,
+codex_achievements, codex_armoury, codex_bestiary, land_rules, save_notices, delete_save, import_save, remap_keys.
+How read: every distinct still LOOKED at on sheets (iPad at one third, sideways at one quarter); what the eye took was then
+MEASURED at true size, or it is listed as LOOKED. Only M1 to M3 carry figures.
+Against landed main: NOT compared on these two windows (I hold no landed stills of them): UNKNOWN whether new. Where the same
+thing stands on the computer I say whether the computer's pixels are as landed 7e5612b0 (my compare of table 22).
+
+MEASURED (candidates; none is ruled)
+M1  OUTFITTER, the word plate under the knight (it holds EQUIP, or "Buy this look in the Store.", both in its middle): the
+    pill "Equipped" stands flush RIGHT in it (moment tab_horse_cloth). Face = between the plate's thin gold lines.
+    window     face x          pill x          gap left / right   pill's middle against the face's
+    computer   x49..825        x599..806       550 / 19           265.5 RIGHT
+    iPad       x50..868        x565..841       515 / 27           244.0 RIGHT
+    sideways   x1240..2374     x2035..2347     795 / 27           384.0 RIGHT
+    upright    UNKNOWN (its stills were dropped for disk before this was seen)
+    The same pill in the STABLE stands in the middle: iPad face x1012..1997, pill x1384..1625, 0.0, exact.
+    Computer: as landed (the pill is not among the pieces that differ from 7e5612b0). Up and down not measured.
+M2  STORE, one row of cells, the names at TWO heights: a cell with "OWNED" under its name and a cell with a price under
+    its name. Top of the name's capitals, moment tab_dyes ("Original Colours" OWNED beside "Steel dye" 250):
+    computer y528 / y513 (15 higher with a price); iPad y757 / y743 (14); sideways y748 / y733 (15).
+    LOOKED: the same on the other tabs where an owned and a priced cell stand side by side (Weapons: Greatsword beside
+    Knight's Lance). Computer: as landed. For your ruling whether "one baseline in a row" holds for a row of cells.
+M3  iPad, OUTFITTER, the fold of the list cuts the last row's names through their letters (your rule of 8:50 AM):
+    Dyes (tab_dyes, grid_scrolled): "Gilded finish", "Blackened finish": ink rows y1430..1447 show, 18 rows of a line that is
+      35 rows whole (a whole line above: y1256..1290); the list's lower line is y1453..1454.
+    Armour (owned_equip, locked_look, look_turned, locked_look_lord): "Old Legion" is cut the same way, top of its capitals
+      y1430; beside it in the same row "Winged Helm" stands whole with the top of its capitals at y1410 (20 higher).
+      CORRECTION of my own draft figure: I had read "Old Legion" as whole (y1410..1444); that reading was of "Winged Helm".
+      Why the two names of that one row stand at two heights: UNKNOWN (not read in the code).
+    Sideways phone: LOOKED, the Outfitter there is a grid of cells and I saw no name cut by its fold. Not measured.
+
+LOOKED ONLY (seen with the eye on the sheets or a crop; no figure)
+L1  RESUME RUN panel over the menu: its wax seal stands on the dimmed title DUSK KNIGHT, the letters showing either side
+    (iPad: focus_resume, boss_note; sideways: focus_resume, tile_name), and on the sideways phone the panel's corner covers
+    part of the dimmed title and of the gold pill. The same kind as the seal over the dimmed strip (the apps builder row).
+L2  BESTIARY, the row of land chips is cut through a word at its right end: "Scorch" (iPad), "Scorched W" (sideways), every
+    moment of the screen. It scrolls sideways. Yours to rule under 8:50 AM.
+L3  Sideways, resume_panel tile_name: the tip "Greatsword" lies on the end of the words "Borderland Keep" under the picture
+    box and on the relic beneath it (crop s_resume_tip.png).
+L4  Dark empty squares, kept in the table as ordered (2:00 AM (d)): the Bestiary's cells and its picture box; the square at
+    the left of each name of the iPad Outfitter list and the sideways Outfitter cells; the Store's cells on every tab but
+    Weapons; the Resume picture box (menu tile and panel) and an empty small square at the top right corner of the RESUME RUN
+    panel; the flags of the world map; the Stable's tiles; the reward boxes of the Achievements.
+    Not counted (stand-ins, made-up): purple TURNED / ART boxes, the purple Stable picture box, the purple Upgrades ground,
+    pink "ART OWED: forge art, 792 x 256 px" on the iPad Upgrades, the dash in the gold pill of world_map fully_open.
+L5  Other things the eye noted, none measured:
+    - one plate on two lines beside one-line neighbours: Codex Armoury chip "Evolved / Forms" (both windows); Store tabs
+      "CARD / FRAMES", "HORSE / CLOTH" (sideways); Stable label "HORSE / CLOTH" (iPad stepper moment); iPad Loadout save_a
+      "Knight's / Plate" where focus_ride_out has it on one line; world map side plate "FROSTPEAK / PASS";
+    - main_menu saved and second_tab (both windows): the title DUSK KNIGHT stands up beside the gold pill, with no seal
+      and off the middle, where the other menu moments have it in the middle under the seal;
+    - sideways Stable: the MUTATION PREVIEW panel shows its header alone above the action plate (the column scrolls).
+L6  Titles, tabs, buttons, prices, key caps and the lines of the dialogs: the eye took none as off the middle of its plate
+    at these scales. NOT measured one by one: UNKNOWN in figures, and a 2 to 4 px fault would not show at these scales.
+
+UNKNOWN
+  - whether M1 to M3 and L1 to L3 are on main on the iPad and the sideways phone; M1 and M2 on the upright phone;
+  - Text 125 / 150 on these 18 screens; app_icon and kit_swatch (not walked); a live ride; a tailed boss name on a ride's
+    bar (no still shows one); the tests (not run by me).
+
+DISK: 2924 MB free (read at 4:44 PM). Dropped to stay over 2.5 GB: the landed computer stills of the other screens
+(land/wide, all but its 8 stills of evolution and fusion; the compare is kept in files), and batch 2's upright phone stills
+(159 stills, 634 MB). The fetch of the new main will be under 4 GB free: said here before it, as ruled 12:32 PM.
+
+FILES: i_out_fold.png (M3 Dyes, true size); i_armour_fold.png (M3 Armour, true size); look1.png (L2 chips; M1 pill on
+iPad, computer, sideways); store_dyes_ws.png (M2, computer over sideways); resume_seal.png (L1, iPad left, sideways right);
+s_resume_tip.png (L3, halved); chips3.png (L2).

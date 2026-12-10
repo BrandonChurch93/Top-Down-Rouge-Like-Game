@@ -26,7 +26,7 @@ export type RiderItemForm = '' | 'safetyRing';
 
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
-  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'status' | 'swing' | 'health' | 'rider'
+  | 'ground' | 'solid' | 'prop' | 'arena' | 'arenaWall' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'status' | 'swing' | 'health' | 'rider'
   | 'shot' | 'shape' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
 /**
@@ -36,6 +36,13 @@ export type WorldKind =
 export interface WorldFlags {
   /** A body hit a moment ago. */
   readonly flash: 1;
+  /**
+   * A body held: by a stun, or by a Freeze. On a DEAD body's item (kit/REQUESTS.md R105, the bodies'
+   * builder's ask; the lead's mails of Dec 4, 2026, 9:28 AM, 11:07 AM and 1:09 PM MT): kept where the body
+   * showed 'frozen' (src/sim/contract/types.ts, Enemy.shown) at the last tick the scene saw it alive, so
+   * that its painter plays the death in ice; a body that died free, one whose Freeze ended before its last
+   * living tick, and one a plain stun held carry no such bit when dead.
+   */
   readonly stunned: 2;
   readonly slowed: 4;
   readonly untargetable: 8;
@@ -50,7 +57,13 @@ export interface WorldFlags {
   readonly down: 256;
   /** A big hit, on a damage number. */
   readonly big: 512;
-  /** An elite going off at a boss's warning. */
+  /**
+   * An elite going off at a boss's warning. O1082 (the scene's builder's words of Dec 5, 2026, 6:06 AM MT,
+   * written as sent; lent by the lead, 6:15 AM MT): also on a body the rules took off the field through a
+   * gate (the beat `escape` of enemyBeat): the scene lists it on from where it stood, straight out, with
+   * `angle` the way it goes, `speed` its speed, and `t` the share of its way that is spent; the scene thins
+   * it by that share itself, a painter draws it whole.
+   */
   readonly leaving: 1024;
   /**
    * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
@@ -96,7 +109,18 @@ export interface WorldItem {
   readonly size: number;
   /**
    * The inner radius of a ring or a sector; the half length of the rider's mount; half the length of a
-   * hazard's square lane (see `mark`).
+   * hazard's square lane (see `mark`). On a ring of the look `stoneBounce` (see `look`) and on a flown circle
+   * (see `shape`) it says whether `angle` tells a way, and is read before it.
+   * On a circle of the kinds hazard and warning whose printed mark is `aura` (see `mark`; T53, the lead's
+   * ruling of Dec 6, 2026, 9:58 AM MT and his row of 10:11 AM MT, on the Captain's Rally, whose rim began
+   * under his bar; worded with the marks' painter, 10:16 AM MT, and the scene's builder, 10:22 AM MT): the
+   * radius, in L from the item's `x`, `y`, that the whole of the aura's line stands outside when it begins:
+   * no paint of the aura lies within it at the tell's first step, and it is the line's INNER edge that
+   * stands on it, not the rim's outer side. The scene writes it (the far corner of the bar of the body the
+   * aura stands about, and its gap) and nothing of the line's breadth, which is the painter's alone: the
+   * painter begins the rim at this and his line's breadth, or where it began before the word if that is
+   * farther out, never past `size`. Never more than `size`. 0: not told, and a painter begins the rim where
+   * it began before the word. On every other circle of the two kinds it stays 0.
    */
   readonly size2: number;
   /**
@@ -104,32 +128,69 @@ export interface WorldItem {
    * square lane (see `mark`). spark and burst: `angle` is the direction of
    * the blow, the way it went from the one who dealt it to the place it landed (0 to the right, a quarter
    * turn down the screen), so that what flies off flies on that way.
+   * enemy: the aim of the body's act (src/sim/contract/types.ts, EnemyAct.dir), in radians as
+   * atan2(dir.y, dir.x) on the state's ground: 0 to the right of the screen, a quarter turn down it, in
+   * (-pi, pi]; not mirrored by `facing`. It stands in every state of an act: for a boss of a role the
+   * fight's frame writes the way on every tick from its bag's aim, so at rest and walking it is the last
+   * aim. 0 where the body has no act or its way has no length: an aim straight to the right and no aim
+   * read the same.
    */
   readonly angle: number;
   readonly arc: number;
-  /** 1: it looks to the right; -1: to the left. */
+  /**
+   * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
+   * the body's turn, not a side.
+   */
   readonly facing: 1 | -1;
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
    * `<shape>.<class>` (`circle.Heavy`). warning: the shape of an event's mark (circle, capsule, sector, ring),
    * or `entry` for an entry mark of a boss's call, where one of the called comes in (kit/REQUESTS.md R27). gem: its tier. coin: coin, pouch, purse. pickup:
-   * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
+   * food, horn, keg, phial. prop: standard, food. solid: its size class, or `barrier` for a raised solid
+   * (see `lanedAt`). ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
    * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
-   * (as enemy). rider, arena, chest, shot, trace, number: ''.
+   * (as enemy). rider, arena, arenaWall, chest, shot, trace, number: ''.
    * ring, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's warning, an
    * item of its own for as long as his body is listed with `leaving`, among the scene's own marks (over the
    * bodies, the knight, the shots and the weapons' shapes): `id` the elite's, `form` his form (elite,
    * namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he goes,
    * `facing` his, `t` the share of his going that is spent (0 at the tick he was taken off, towards 1 at the
    * warning's end), `flags` 0. The scene lays nothing of the cue over a painted body.
+   * ring, the look `stoneBounce` (T52; the effects' painter's line (A) of Dec 6, 2026, 3:04 AM MT, by the
+   * lead's ruling of 3:02 AM MT): the mark of a stone that bounced, an item of its own laid at the `pos` of
+   * a `weaponFired` of the weapon `rune_stones` whose beat is `bounce` (src/sim/contract/events.ts), `x`,
+   * `y` that place, listed for the scene's life of a spark from that tick: `stateSince` the bounce's tick.
+   * `angle` the stone's NEW way, in radians as atan2(dy, dx) on the state's ground (0 to the right, a
+   * quarter turn down the screen), where the scene can reckon it: `size2` 1 where `angle` is told, `size2`
+   * 0 and `angle` 0 where it is not. So a painter reads `size2` before `angle`: a way straight to the
+   * right and no way told read the same in `angle`.
+   * ring, the look `shuffleDust` (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's
+   * rulings of 5:57 AM and 6:47 AM MT): the dust of one shuffle step of the Ogre
+   * (game-plan/boss-cards/LA1-borderland-keep.md l.37), an item of its own for each event `bossBeat` of
+   * the rules whose moment is the step's cue `B016` (src/sim/boss/breaker-la1.ts), listed from that tick
+   * for the length of that cue in the data's sound list and then dropped; UNDER the danger marks and under
+   * the bodies, over the floor. `x`, `y` the body's ground point on the step's tick, never moved after;
+   * `size` his radius; `angle` his bearing to the rider on that tick, in radians as atan2(dy, dx) on the
+   * state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+   * player sees it), -1 the other way, and no side he looks to; `stateSince` the step's tick; `t` the
+   * share of its life gone; `flags` 0, with Reduce motion on too, and the same item under every word of
+   * Flashing (the cloud is whole: paint, no light). Each step its own item with its own `id`: more than
+   * one may lie at once. The sign is the scene's reckoning from the state's places of the tick and of the
+   * tick before (the event tells none); tests/scenes/level/shuffle-dust.test.ts holds it against the
+   * rules' own count on a real ride.
    */
   readonly look: string;
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
-   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
-   * (elite, boss, war). health: the form of the body it is the mark of. rider: a word of RiderItemForm, ''
-   * on the knight's own item and `safetyRing` on the ring of his safety. Else '' or a damage class.
+   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead; arenaWall: as the
+   * `arena` item of the same picture (see `gates`). chest: its source
+   * (elite, boss, war). health: the form of the body it is the mark of. status: the form of the body it
+   * stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the ice of a frozen body, which says ''
+   * while the bodies' painter names its ice for that form alone. rider: a word of RiderItemForm, ''
+   * on the knight's own item and `safetyRing` on the ring of his safety. solid, the look `barrier`: '',
+   * `foot` or `falling` (see `lanedAt`). Else '' or a damage class.
+   * burst, the look `keg_lob`: '' on the keg in the air, `shadow` on its shadow under the bodies (kegs.ts).
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
@@ -141,16 +202,31 @@ export interface WorldItem {
    * over the body (R12), `size` the body's radius, `value` the share of its health left (0 to 1), `id`,
    * `look` and `form` the body's, and of `flags` the body's `untargetable` alone. None is listed for a dead
    * body nor for an elite going off.
+   * On a status whose `look` is a row of status marks (the body's words of bleed, burn, chill, rot, shock
+   * in that order with one space between; src/scenes/level/status-row.ts, the lead's order of Dec 8, 2026,
+   * 8:57 AM MT): `x` is the body's, `y` the top the row's foot stands over (the top of its health mark as
+   * the picture lists it, else the one top of the body as it walks and stands), `size` the body's radius,
+   * `value` the stacks of Chill that stand (0 where the look holds no chill), `form` the body's form and of
+   * `flags` its `untargetable` alone; it is listed after every health mark and only where a painter answers
+   * the look, and none is listed while the Revive prompt is up (the rules' overlay of the kind `revive`; the
+   * lead's ruling of Dec 8, 2026, 10:53 AM MT).
    */
   readonly value: number;
   /** Bits of `WorldFlags`. */
   readonly flags: number;
   /**
    * The moment of a body (kind enemy), so that a painter can pick its key by the rules' ticks and keep no
-   * memory. Each is absent where the scene does not know it, and on every other kind but the rider (below).
+   * memory. Each is absent where the scene does not know it, and on every other kind but the rider (below)
+   * and, for `since` alone, the warning of a fight's neutral ground (the last paragraph here).
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
+   * `flinchAt`: on a body of the form `boss` (a boss and a lord), the tick of the hit that began its flinch
+   * in course, a tick as `hitAt` is: a flinch is in course on the ticks of `boss_flinch_s` from that tick,
+   * that tick the first; a hit on one of them moves `hitAt` and not `flinchAt`; the first hit after them
+   * begins the next; once the flinch has run out it stays that tick until then. Absent where the body was
+   * never hit and on every other form. A dead body's item keeps it as it keeps `hitAt`. (The lead's ruling of
+   * Dec 9, 2026, 12:24 PM MT; the scene builder's sentence; the plan: game-plan/ENEMIES-bosses.md l.228.)
    * `deadAt`: the tick it died. A body with a `deadAt` is a dead one: the scene lists it, where a painter
    * answers for it, at the place it died for the longest death of the plan's clip table
    * (game-plan/ENEMIES-behaviours.md, the table `Clip`, the row `Death`), with the look, form, facing, `since`
@@ -164,11 +240,29 @@ export interface WorldItem {
    * change before that one, absent where there was none and wherever `since` is absent: the facing before
    * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
    * can start where that flip stood. On every other kind it is absent.
+   * `sweepAt` (the lead's row of Dec 7, 2026, 5:29 AM MT; the knight's painter's name): the tick of his last
+   * sweep of the Wings of Light, a tick as `hitAt` is: the tick of the last rules' event `weaponFired` whose
+   * weapon is `mutation_holy` on a tick on which the rules list a box of that look begun on that tick (the
+   * line fires at the Radiant Glory's flash too, which lays circles and is no sweep); absent before the
+   * first; earlier by the gate's ticks the world has stood since it, as its light's ticks are (see `shape`),
+   * so that `sink.now` less it is the sweep's age on the scene's clock. Told under every word of Flashing. On
+   * every other kind it too is absent.
+   * On a warning whose `look` is the kind of a fight's neutral ground (src/sim/contract/types.ts,
+   * FightGround.kind, 'seam' the first; the mapper's row O1835), listed one a ground in the fight's order
+   * under every danger mark and only where a painter is named for that look by a line of its own: `id` is
+   * the ground's, `shape` the word of its geometry with the fields as on the kind shape (circle `x`, `y`,
+   * `size`; capsule `x`, `y` and `x2`, `y2` its two ends in the rules' order, `size` its radius, nought a
+   * line; ring `size` the outer radius and `size2` the inner; sector as the ring with `angle` its way and
+   * `arc` its half angle), `since`, `until`, `state` and `stateSince` the ground's own in ticks of the rules
+   * (absent where the ground says none), `value` its side (1 or -1 by the ends' order, 0 where none is
+   * told), of `flags` Reduce motion's bit alone, and no `form` and no `t`.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
+  readonly sweepAt?: number | undefined;
+  readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
@@ -196,6 +290,52 @@ export interface WorldItem {
    */
   readonly brokenAt?: number | undefined;
   /**
+   * A RAISED SOLID (kind solid, look `barrier`: a barrier of the field, src/sim/contract/types.ts, Barrier;
+   * the scene's builder's sentence of Dec 5, 2026, 11:42 AM MT, written as sent; its rows of 11:39 AM MT on
+   * the lead's yes of 11:19 AM MT to the floors' builder and its ruling of 9:29 AM MT, (5)). Always: `id`
+   * the barrier's (the falling one: its hazard's), `x`, `y` its middle, `size` its radius, `x2`, `y2` its
+   * half spine (0, 0: round). It is listed as FOUR things, told apart by `form`, `state` and `brokenAt`:
+   * (A) STANDING: `form` '', among the bodies by its ground anchor; it gives way as a standing solid.
+   * `until` Barrier.until, always. `since` the tick it was raised (Barrier.from where the field writes it;
+   * until then the tick the scene saw it come, absent where it did not). `state` 'passing' while
+   * Barrier.passing holds the knight, with `hole` a square about his drawn place (`x`, `y` and `x2`, `y2`
+   * his place, `size` and `size2` his radius, `angle` 0); after he left: no `state`, `stateSince` the tick
+   * he left and `hole` as it last stood, until the barrier ends; all three absent where he never passed it.
+   * `brokenAt` absent, `t` 0.
+   * (B) ITS FOOT: the same item once more with `form` 'foot', after the ground and before every danger
+   * mark, ONLY where a painter answers for (solid, barrier, foot) that is not the look's own. The words of
+   * (A).
+   * (C) GONE: `form` '', flat under every mark and body, ONLY where a painter answers for the look, for a
+   * named time of the scene's from the tick it went. `brokenAt` that tick, `t` the share of that time that
+   * is spent (0, towards 1), `state` 'shattered' where the rules say it broke (the event barrierEnded with
+   * `how` 'shattered', src/sim/contract/events.ts; until the field sends it, the scene's own reading: it
+   * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
+   * `until`, `stateSince` and `hole` absent.
+   * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
+   * STOOD (the scene's builder's words of Dec 5, 2026, 12:02 PM MT, as sent): its kept item is listed as
+   * (A) is, `form` '', among the bodies by its ground anchor in the place of the order it stood in, ONLY
+   * where a painter answers for the look, from the tick it went for the ticks of the sinking (a named
+   * count: the floors' PIKE_SINK_TICKS once it is on main; until then the scene's show of a gone barrier)
+   * and no longer. `brokenAt` that tick, `state` 'shattered', `t` the share of the sinking that is spent
+   * (0, towards 1). It gives way to nothing (the scene's own item says no `gives`: src/scenes/level/
+   * kinds.ts; this item has no such word) and no foot (B) is listed for it. `since`, `until`, `stateSince`
+   * and `hole` absent. A round block that shattered and every barrier whose time ran out lie flat as (C)
+   * says. Until the field sends barrierEnded every row that left the field's list before its `until`
+   * sinks so; with `how` told, 'shattered' sinks and 'lowered' is drawn as spent.
+   * (D) FALLING (the block of a Block Drop, from the strike's first tick to the tick it lands): `form`
+   * 'falling' AND `state` 'falling', over every body and the shots, ONLY where a painter answers for
+   * (solid, barrier, falling) that is not the look's own. `stateSince` the strike's first tick, `until` the
+   * tick it lands, `t` the share of the fall that is spent (0, towards 1). `brokenAt`, `since`, `hole` and
+   * `lanedAt` absent.
+   * `lanedAt`: on a block of the Skylord, in (A), (B) and (C), the first tick a lane ended at it, the same
+   * tick while it lies and once it is gone; absent while no lane has, and on every other thing.
+   * `what`: the rules' word of what the barrier is (Barrier.what, a word of BARRIER_WHATS), on each of the
+   * four where its maker said one; absent where none was said, and on every other thing. A field of its
+   * own and not the form (the scene's pick of 11:42 AM MT: the foot and the fall hold the form).
+   */
+  readonly lanedAt?: number | undefined;
+  readonly what?: string | undefined;
+  /**
    * kinds hazard, warning and shot (kit/REQUESTS.md R29): the rules' two ticks of the mark, `liveAt` the tick
    * its tell ends and it is live from (Hazard.liveAt), `endAt` the tick it ends (Hazard.endAt). A live
    * mark's age at a picture is `sink.now - liveAt`, and the share of its live time that is spent is that over
@@ -211,9 +351,12 @@ export interface WorldItem {
    * 'tell', 'strike', 'recovery', 'rest', 'opening' ... : each owner lists the words of its roles); else
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
-   * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
+   * plays none. Each is absent where the rules do not write it, on a dead body but for the one word 'aloft'
+   * (below) and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
-   * and `until`, and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
+   * and `until`, status (R104, the last paragraph here), the warning of a fight's neutral ground (the
+   * ground's own `state`, `stateSince` and `until` and never a `card`; the last paragraph at `since`),
+   * and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
@@ -222,11 +365,79 @@ export interface WorldItem {
    * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
    * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
    * src/sim/weapons/mutation.ts l.560); absent on every other burst.
+   * On a status (kit/REQUESTS.md R104, the scene's ask of Dec 4, 2026, 11:10 AM MT for the thaw, its
+   * sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT): on the look `frozen` ALONE (the ice of a
+   * hold) `stateSince` is the first tick the scene saw 'frozen' in the body's Enemy.shown in this hold
+   * (where the scene saw the hold begin; else the first tick it saw) and `until` is the body's
+   * Enemy.stunUntil, the tick the hold ends: the ticks left are `until` - `sink.now`, the hold's whole
+   * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
+   * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
+   * any status item; `stateSince` and `until` are absent on every other look of status.
+   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
+   * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
+   * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
+   * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick
+   * the scene saw it alive, with no `stateSince`, `until` or `card`; a body that died on the ground says no
+   * state, as before. The word is the scene's own (src/scenes/level/bodies.ts, DEAD_ALOFT). A dead body's
+   * item says the bit `open` of `flags` where, at the last tick the scene saw it alive, its fight was open
+   * on it and its living item's `state` was the word `opening` (the fight's own body: a giant, a boss, a
+   * lord; a death in an open recovery or a wall stun says none); it says no word of `state` for it.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  /**
+   * Where a living body of the form `boss` is (kind enemy; the scene's ask of Dec 5, 2026, 7:08 PM MT for
+   * the bodies' builder, the lead's row of 6:57 PM MT), in the body's own word as its owner wrote it
+   * (src/sim/contract/types.ts, Enemy.pose, EnemyPose): `pose` 'air', 'out' or 'under'; absent on the ground
+   * (the word 'ground' and no word are one). `poseSince`: the first tick the scene saw the body with the
+   * word it has now, the ground's too; absent in a state the scene was not ticked with. Both are absent on
+   * every other form and kind, and on a dead body.
+   */
+  readonly pose?: string | undefined;
+  readonly poseSince?: number | undefined;
+  /**
+   * The ticks a body's crank still spins (kind enemy; the giants' painter's ask, the lead's row of Dec 7,
+   * 2026, 6:56 AM MT; the name is the contract builder's): on a living body of a fight that keeps the Crank
+   * Wind (game-plan/boss-cards/LA1-borderland-keep.md l.65: "after every Fan Volley the crank handle spins by
+   * itself with a fast ratchet clatter and a glint on the gear, for `quarrel.crank_wind_s`"), `spin` is the
+   * rules' own count, crankWindOwn(fight).left (src/sim/boss/marksman-la1.ts: "The ticks the crank still
+   * spins, this one counted"), on every tick on which crankSpins(fight) is true: the Fan Volley's recovery
+   * and the rest after it, which the words `state` and `card` do not tell from a rest after a Tracking Burst.
+   * A count of the rules' own ticks and no tick of the scene's clock: it does not run on while the world
+   * stands, and the window's whole length is the setting's, so the share gone is the painter's to reckon.
+   * Absent where the crank does not spin, on a body of every other fight, on a dead body and on every other
+   * kind.
+   */
+  readonly spin?: number | undefined;
+  /**
+   * HOW A BOSS'S PART STANDS (kind enemy, the form `part`; T51, the lead's ruling of Dec 6, 2026, 12:48 AM MT
+   * on the giants' painter's finding of Dec 5, 11:02 PM MT: the rules held the Warchief's standard toppled
+   * and its picture stood upright, no word saying how the part stands). It is the rules' word, Enemy.stand
+   * (src/sim/contract/types.ts, PartStand), handed on by the scene as the state holds it in the picture's
+   * later tick, changed in nothing: `how` is 'planted' (it stands in the ground by itself), 'held' (the body
+   * that holds it carries it or holds it up) or 'lie' (it is toppled and lies on the ground); `since` the
+   * tick it came to stand so; `until`, on a lying part alone and only once the rules know it, the tick it
+   * stands again: the state of that tick is the first that holds it planted; `fall`, on a lying part alone
+   * and only where its maker names one, the side it fell to, 1 to the right and -1 to the left as `facing`
+   * names its sides, yet a sign of its own, not the item's `facing` (PartStand.fall; the lead's ruling of
+   * Dec 6, 2026, 3:05 PM MT; the plan, game-plan/boss-cards/LA1-borderland-keep.md l.151: "a toppled
+   * standard never falls on the rider"; which side keeps that line is the rules' own). A painter shows the part by
+   * the word and by `sink.now` against the two ticks, keeps no memory of how it stood, and reads no rule
+   * from it: whether the part is a target is the rules' own.
+   * Absent: on a part whose maker says nothing, which a painter shows as it did before the word; and on
+   * every other form and kind. And `fall` by itself. Absent on a lying part whose maker names no side,
+   * which a painter lays as it did before the key; and on every part that stands or is held.
+   * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.138, the Warchief's death: "the standard tilts and
+   * falls with it", names the fall and no word of a dead part; the scene's builder's no of Dec 6, 2026,
+   * 1:08 AM MT to the first reading, which gave a dead part none): a dead part's item keeps the word of its
+   * last living tick, `how`, `since`, `until` and `fall` as they stood, as it keeps `since` and `hitAt`; the tick
+   * `until` may lie past its `deadAt` and is not mended. So a standard that lay when its boss was killed is
+   * a dead item that lies, and is not drawn standing to fall a second time. To undo: one line of the scene
+   * (src/scenes/level/model.ts, layDead) and this sentence.
+   */
+  readonly stand?: { readonly how: 'planted' | 'held' | 'lie'; readonly since: number; readonly until?: number | undefined; readonly fall?: 1 | -1 | undefined } | undefined;
   /**
    * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
@@ -239,6 +450,16 @@ export interface WorldItem {
    * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
    * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
    * of its long side.
+   * A flown circle, one whose rules' shape says `flight` (WeaponShape.flight of src/sim/contract/types.ts;
+   * T52, the effects' painter's line (B) of Dec 6, 2026, 3:04 AM MT, by the lead's ruling of 3:02 AM MT):
+   * `angle` the way of its last move, in radians as atan2(dy, dx) on the state's ground, and `size2` that
+   * step's length in L; `size2` 0: not told, and `angle` is then 0, so a painter reads `size2` before
+   * `angle`. A circle of no flight carries 0 in both, as before the words.
+   * T55 (the lead's loan of Dec 6, 2026, 6:01 PM MT; the effects' painter's pick and the scene builder's,
+   * 5:46 PM MT): on a flown circle `arc` how far it has flown since its way last turned, in L, to its place
+   * on this tick (WeaponShape.sinceTurn of src/sim/contract/types.ts, handed on as the rules say it), so
+   * that a trace behind it lies on no ground past its corner; `arc` 0: not told or nought, as on a circle
+   * of no flight, and the trace is then drawn as before the word.
    * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
    * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
    * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
@@ -251,16 +472,59 @@ export interface WorldItem {
    * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
    * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
    * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * THE LIGHT OF THE WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT): with Flashing on, the two boxes
+   * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
+   * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
+   * the rider's cue of the wing less its closing share, read from the rider's rig: kinds.ts, wingOpenSteps),
+   * each listed anew on each picture as the rules would lay it there: from the knight's shown place out
+   * across his way of that step, as long and as wide as the rules laid it; the rules' `id`, `form` and
+   * `value`; `state` live; `stateSince` the sweep's tick, `until` the step the wing begins to close, on which
+   * it is listed no more, `t` the share of that life gone (0 on the sweep's tick, under 1 on its last
+   * picture); `endAt` and `keptUntil` absent. It lies on the ground under the danger marks and is not of the
+   * ground looks' capped layer. It runs out on the gate's ticks where the world stands: `stateSince` and
+   * `until` are then earlier by the gate's ticks the world has stood since the sweep, as `sweepAt` is. Under
+   * Flashing reduced and off nothing of this is listed: the boxes are given as every shape of one tick.
+   * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
+   * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
+   * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world
+   * stands under a hand, a pause or a chest, and goes on from where it stood") a show of the rules WITH
+   * LIFE LEFT (its `until` ahead of the world's tick) stands with the world: at every step of the stand
+   * it is given as the rules say it, as on the step the world stopped, and when the world goes on it is
+   * listed on every tick the rules list it and goes on from where it stood. The scene runs out on the
+   * gate's ticks a show ON ITS LAST TICK when the world stops, every show after a run's end and every
+   * kept shape (which show runs is the scene's word: kinds.ts, SHOW_RUNS_OUT_WHEN): of these
+   * `stateSince`, `until`, `endAt` and `keptUntil` are then EARLIER than the rules' ticks by the gate's
+   * ticks the world has stood since the show began to run (a kept shape's: since it left the rules'
+   * list), and `t` by the same count, so that `sink.now` less `endAt` and `sink.now` less `stateSince`
+   * read as if the world's time had gone on; a show that ran out so is listed kept (`t` 1, `endAt`,
+   * `keptUntil`), then no more: on its last tick the rules list it no more once the world goes on, so
+   * nothing of it comes back. A show is a shape that says so (WeaponShape.show of
+   * src/sim/contract/types.ts) and, where it does not say the word, a shape of no flight whose told life
+   * is under the scene's short time (kinds.ts, shortShowTicks). A thing that stands in the world (a
+   * flight, a shape of a longer told life, one whose end the rules rewrite each tick) is given as the rules
+   * say it.
    */
   readonly shape?: string | undefined;
   /**
-   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
+   * kind shape, on a kept shape (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
    * `endAt` is the last tick it was in the RULES' list; this is the end of the time the scene lists it on,
    * whichever length of the scene's that is, so a painter reads a kept shape's life from the item and knows
    * no length of the scene's: the share of its kept time that is spent is `sink.now` less `endAt` over
    * `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`. Never before `endAt`; where the two are
    * one tick the kept time has no length and is spent whole (a reader divides by nothing). Absent while the
-   * shape is in the rules' list, and on every other kind.
+   * shape is in the rules' list, and on every other kind but one:
+   * kind warning, on a land rule's patch in its harmless fade (the lead's word of Dec 7, 2026, 3:22 AM
+   * MT; the mapper's row O1898, built by the scene's builder: src/scenes/level/patch-fades.ts; the plan,
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag's card, Recovery: "0.30 s harmless fade"). The
+   * scene lists such a patch on, where and as it stood in its last live picture, from the tick the rules
+   * ended it, which stands in `endAt` as on every mark (there the FIRST tick the rules list it no more),
+   * through the ticks of its card's Recovery. `keptUntil` is here the FIRST tick the scene lists it no
+   * more, not the last it does: so the share of the fade that is spent reads the same way, `sink.now`
+   * less `endAt` over `keptUntil` less `endAt`, and is 0 at its first kept picture and under 1 at its
+   * last. Absent on a patch the rules still list, on a patch the rules took off before its `endAt` (it
+   * was dropped and has no fade: the scene's pick, in patch-fades.ts), and on a mark whose card names no
+   * such fade. A painter that does not read the word lays the patch as it stood at its last live tick:
+   * more is shown than slows, never less.
    */
   readonly keptUntil?: number | undefined;
   /**
@@ -282,8 +546,75 @@ export interface WorldItem {
    * shape capsule (`look`, `capsule.<class>`), `size2` and `angle` as above.
    * (A hazard's box is said by its two ends; a weapon's box, kind shape, by its middle and the middle of one
    * short side: see `shape`.)
+   * Two words more of the rules' list (src/sim/contract/types.ts, DANGER_MARK_KINDS; the lead's rulings of
+   * Dec 5, 2026, 4:45 and 5:11 AM MT; the scene's builder's words of 6:06 and 6:23 AM MT, written as sent):
+   * `patch`: a word the MAKER of a hazard writes (Hazard.mark.kind); the scene writes it on no hazard of its
+   * own choosing and reads no card to find one. The item is the printed disc's own and is drawn from the
+   * printed shape (Hazard.mark.shape, a circle; for a patch that is the shape that hurts unless its maker
+   * prints another): `x`, `y` its middle, `size` its radius; the kind `hazard` and the round danger look of
+   * the hazard's class where the hazard has no effect, the kind `warning` and the look `neutral` where it
+   * has one (a patch that slows); `form` the hazard's phase; `t` the share of the tell that is spent, 1 from
+   * the strike on; `liveAt`, `endAt` the rules' ticks; `cut`, `hole`, `maker` and `line` as on every mark.
+   * One item a hazard (and its line, where it is lined). A patch whose printed shape is no circle is listed
+   * as that shape is listed, with the word, and stands in no `cast` (below).
+   * `fuse` (the Great Barrel's Landing ring, ENEMIES-bosses.md l.409): ONE item a hazard, the ring's own,
+   * kind `hazard`: `x`, `y` the middle of the printed circle (where the barrel is set), `size` its radius,
+   * the look a round danger mark's of the hazard's class, `form` the hazard's phase, `mark` 'fuse', `liveAt`
+   * and `endAt` the rules' ticks, `cut` where the walls clip it, and `t` the share of the tell that is spent
+   * (0 at the tick the tell began, Hazard.tellAt, rising evenly to 1 at liveAt, 1 from the strike on). The
+   * scene places no fuse mark and counts none: the three on the rim are the painter's, the n-th of three
+   * burning down while `t` runs through its third (1/3 of the tell each: bombardier.barrel.tell_s over
+   * three), wherever on the rim the painter sets them. No second item; nothing of the barrel's own picture
+   * is in it.
+   * `sweep` and `sweep.against` (T52; the lead's ruling of Dec 6, 2026, 3:15 AM MT and his word of 3:29 AM
+   * MT; the marks' painter's lines of 3:24 and 3:48 AM MT): a word the MAKER of a hazard writes on a cone
+   * whose tell a bright edge crosses, with the state's growing angle (`sweep`) or against it
+   * (`sweep.against`); the scene writes it on no hazard of its own choosing. The item is the printed fan's
+   * own, whole, in the tell and in the strike (Hazard.mark.shape, a sector: `x`, `y` its apex, `size` the
+   * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle), `t` the share of the tell
+   * that is spent, 1 from the strike on; what of the fan hurts on a live tick: see `part`.
    */
   readonly mark?: string | undefined;
+  /**
+   * kind hazard, on a LIVE item whose printed mark is `sweep` or `sweep.against` (see `mark`; T52, the marks'
+   * painter's line of Dec 6, 2026, 3:48 AM MT): the part of the fan the blade has already crossed in the
+   * strike, which is what hurts on this tick: `angle` its middle and `arc` its half angle, in radians as
+   * atan2 on the state's ground, about the item's own apex. The scene copies them from the hazard's shape
+   * that hurts as the rules hold it on that tick (Hazard.shape of src/sim/contract/types.ts, a sector: its
+   * `dir` and its `halfAngle`), while the item's places and sizes stay the printed fan's. Nothing is
+   * reckoned from ticks and nothing is laid between two ticks: the part shown is the part that hurts.
+   * Absent on an item of the two words in the tell; where it is absent on a live item of the two words a
+   * painter lays the strike as before the word.
+   * T53 (kit/REQUESTS.md R198 and R199, the marks' painter's R-SWEEP-3 and R-SWEEP-4, and the front of a
+   * mark that is kept whole; the lead's order of Dec 6, 2026, 10:16 AM MT): five words more carry a part,
+   * and its keys are told word by word of the printed mark (src/sim/contract/types.ts, DANGER_MARK_KINDS,
+   * T53; what a word's front is, a reader asks markFrontOf of src/sim/contract/marks.ts). The item is the
+   * WHOLE mark in every phase (Hazard.mark.shape: its places and sizes, to the hazard's last tick), and
+   * `part` is what of it hurts, copied by the scene from the state of that tick:
+   *  - `sweep` and `sweep.against`: on a LIVE item `angle` and `arc`, as above.
+   *  - `sweep.beam` (kit/REQUESTS.md R198): `wide`, the beam's whole breadth in L, from the tell's first
+   *    tick; on a LIVE item `angle` beside it, the beam's MIDDLE line and no side of it (the bearing of
+   *    Hazard.shape from its x0, y0 to its x1, y1: the rules' lane from the fan's point, a capsule drawn
+   *    in at both ends by half of `wide`, so that what hurts begins AT the fan's point and reaches no
+   *    farther than the fan's rim). `wide` is Hazard.mark.wide as its maker wrote it. THE PRINT IS WIDER
+   *    THAN THE ITEM'S FAN (the lead's principle of Dec 6, 2026, 11:54 AM MT: "what the tell prints
+   *    covers every place the live beam hurts"): the item's fan is the plan's cone, and the picture
+   *    prints it widened by half of `wide` a side and round about its point, the rim not moved out
+   *    (src/sim/contract/marks.ts, inBeamPrint says which places), from the tell's first tick.
+   *  - `sweep.head` and `sweep.against.head` (R199): on a LIVE item `angle` and `arc`, the head's MIDDLE
+   *    way and its half angle, as `angle` and `arc` of a sector are (Hazard.shape's `dir` and `halfAngle`),
+   *    anywhere inside the fan.
+   *  - `cone.front`: on a LIVE item `angle`, `arc`, `inner` and `outer`: the front's middle way, its half
+   *    angle and its two radii, in L from the item's `x`, `y` (Hazard.shape, a sector: `dir`, `halfAngle`,
+   *    `rInner`, `rOuter`): a band of the fan, a wedge of it, or the whole of it.
+   *  - `ring.front`: on a LIVE item `inner` and `outer` (Hazard.shape, a ring: `rInner`, `rOuter`).
+   * A key that is not named for a word is absent on it. A painter that does not know a word's part lays the
+   * whole mark as its family's (the cone, the ring, the sweep), whole to the last live tick. What the rules
+   * hold a maker to, so that the scene copies without a guard: frontStrays of src/sim/contract/marks.ts.
+   * Absent on a hazard of every other mark and on every other kind. The object is the scene's own, used
+   * again at the next picture: read it, do not keep it.
+   */
+  readonly part?: { readonly angle?: number | undefined; readonly arc?: number | undefined; readonly wide?: number | undefined; readonly inner?: number | undefined; readonly outer?: number | undefined } | undefined;
   /**
    * kind hazard, on a mark whose shape is a circle, a ring or a sector and whose hazard carries the walls'
    * clip (src/sim/contract/types.ts, Hazard.clip; src/sim/contract/clip.ts): what the walls leave of the mark,
@@ -309,6 +640,16 @@ export interface WorldItem {
    * the contract's clipCuts leaves; what it shows more lies in the wall's own body.
    */
   readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
+  /**
+   * A strike seen and hurting no more (the lead's order of Dec 6, 2026, 3:30 PM MT; the marks painter's
+   * word of 4:08 PM MT). On an item of the row `warning` or `hazard` that the scene lists for a hazard of
+   * the state: 'spent' from the tick the hazard's own `seen` says 'spent' (src/sim/contract/types.ts,
+   * Hazard.seen; the ONE reading is seenSpent of src/sim/contract/seen.ts) to the end of its strike: the
+   * strike is shown still and hurts no more. Written by the scene; a reader reads it and never writes it.
+   * Absent: a hazard that hurts or can hurt still, as before the word, and every other kind. A painter
+   * that does not read it lays the strike as one that hurts: more is warned of, never less.
+   */
+  readonly seen?: 'spent' | undefined;
   /**
    * kinds hazard and warning, on an item the scene makes from a hazard whose shape that hurts has a hole (R81,
    * the scene's need; the lead's ruling of Dec 4, 2026, 3:17 AM MT; src/sim/contract/types.ts, HoledShape:
@@ -347,6 +688,271 @@ export interface WorldItem {
     readonly size: number; readonly size2: number; readonly angle: number;
   } | undefined;
   /**
+   * kinds hazard and warning (kit/REQUESTS.md R95, the marks' painter's ask; the lead's order of Dec 4, 2026,
+   * 8:53 AM MT and its yes of 11:51 AM MT to the shape picked with that painter; game-plan/BALANCE-feel.md
+   * l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side, as a
+   * true offset (round corners) ... Clipping at walls is done after growing"): what cuts the mark's PAINT,
+   * said of the GROWN shape, so that a painter stops the paint where a wall stands and knows no wall of the
+   * state. `cut` (above) says what the walls leave of the rules' own shape, for the scene's stand-in; this
+   * word says where the paint of the grown shape ends, and a painter that reads it reads `cut` no more.
+   * Absent: nothing cuts the paint (no part below is given), and on every other kind. A part that is absent
+   * cuts nothing; a painter that does not read the word paints the grown mark whole: more than hurts, never
+   * less.
+   * THE CIRCLE ABOUT THE GROWN MARK, by which the scene chooses what to list (its ask of 11:56 AM MT, the
+   * exact reach of a grown capsule, box or sector to a solid being geometry no rule owns): the circle about
+   * the item's `x`, `y` whose radius is the grown mark's farthest reach from there. What cuts the paint is
+   * never left out; what lies clear of that circle is never listed; between the two the scene may list a
+   * ring or a box that cuts nothing, and the rule below takes nothing by it.
+   * `ring`: the ring wall's inner FACE as the rules hold it (src/sim/contract/types.ts, BossRing: its centre
+   * `x`, `y` and its radius `r`), while a ring wall stands locked and that circle passes the face: the paint
+   * lies inside the face. Absent where the whole of that circle lies inside the face.
+   * `boxes`: the solids that cut a mark (src/sim/contract/clip.ts, clipWalls: a map's wall, and a gate as
+   * the wall; never a pillar, a prop or a barrier): every one that reaches the grown mark, and none that
+   * lies clear of that circle, each the solid's own box said with ALL of `hole`'s fields and by `hole`'s
+   * habit: a capsule of the rules (types.ts, SolidShape: `x`, `y`, `hx`, `hy`, `r`) has `x`, `y` and `x2`,
+   * `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` (the box from flat end to flat
+   * end, which holds the round ends' corners too) and `angle` the spine's way; a round one has both ends at
+   * its middle, `size` = `size2` = `r` and `angle` 0. What is cut is the wall's TRUE body, not the flat
+   * rectangle: the capsule of the spine `x`, `y` to `x2`, `y2` and the radius `size`, the round ends
+   * included, as the rules hold a wall (src/sim/contract/solids.ts, solidCapsule; the marks' painter's
+   * saying of 12:01 PM MT: the corners beyond a wall's round ends are floor where a hazard still hurts);
+   * `size2` and `angle` say the box that holds it, for a reader that wants one, and cut nothing by
+   * themselves. The paint lies in no such body. They stand on a mark of any shape, with the hazard's clip
+   * or without.
+   * `wedges`: only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
+   * (clip.ts, clipCentre: a circle, a ring, a sector; never a capsule or a box, which carry boxes alone):
+   * the walls' SHADOW alone, about the item's own `x`, `y`: each a wedge from the way `from` to the way `to`
+   * whose `r` is that way's reach to the first wall, 0 <= `r` <= `size` + `mark_paint_outset_L`; the grown
+   * shape says the rest. They go ONCE ROUND for every shape with a centre, a sector of any `arc` too (the
+   * grown sector is no sector about `x`, `y`: it holds a strip beside each side and a round about its
+   * origin, so it reaches every way from there; here they part from `cut`, which runs across a narrow
+   * sector's own wedge alone): the first `from` in [0, 2 pi), each `to` greater than its `from` and the
+   * `from` of the next, the same number, the last `to` the first `from` and a whole turn. A wedge whose `r`
+   * is that whole length is cut by no wall, and where the grown rim lies in it the rim's line belongs
+   * there; one with less ends at a wall and carries no rim line; no side of a wedge carries a line. An
+   * empty list: nothing of the mark is painted (its middle stands in a wall).
+   * The rule: a place is painted if it lies in the grown mark, inside `ring` where one is given, in a wedge
+   * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box's body (its capsule),
+   * and not in `hole` (its flat rectangle).
+   * Each part takes away; none adds ground.
+   * Frame: the item's own, L on the state's ground, y down the screen; ways in radians as atan2(y, x) of
+   * src/core/math.ts measures them. The object and its lists are the scene's own, used again at the next
+   * picture: read them, do not keep them.
+   */
+  readonly paintCut?: {
+    readonly ring?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
+    readonly boxes?: readonly {
+      readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
+      readonly size: number; readonly size2: number; readonly angle: number;
+    }[] | undefined;
+    readonly wedges?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
+  } | undefined;
+  /**
+   * kind hazard: THE LINE (R123; the lead's rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of
+   * 4:56 PM MT: "the item is listed a second time by the scene, after the last body's things and before the
+   * first health mark, to be painted as the pale edge alone"; the pale edge is the plan's, game-plan/
+   * GAME-PLAN-settings.md l.137, the last of the order of painting). On that SECOND item, and on it alone,
+   * `line` is true: a painter paints of it the mark's pale edge and nothing else of the mark. The second
+   * item is the first with this word: every field of the mark stands on it as on the first, the same
+   * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
+   * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * ONE THING the second may carry that the first does not (the lead's ruling of Dec 6, 2026, 12:04 AM MT,
+   * on the floors' builder's fault of 12:01 AM MT: the pale line ran on over a map wall's face, where the
+   * mark's own paint is hidden): the map's walls, as more boxes of `paintCut.boxes`, each in the form and
+   * the frame of a box there and read by the rule of `paintCut` as it stands, so the line is cut at a map's
+   * wall and no paint of the first moves. Every box of the first stands on the second too. A painter of
+   * the line reads the line's own `paintCut` and still keeps no memory of the first. Which walls of the
+   * map are handed, and in which pictures, is the scene's to say.
+   * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
+   * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
+   * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
+   * does not would paint the whole mark again, over the bodies. Where the edge is laid and where it is left
+   * out is the marks' painter's (see `maker`, and `laidBox` of the sink).
+   * PICK (GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag
+   * or field: your pick"): a field of the item and not a bit of `WorldFlags`. A bit's value lives twice, in
+   * the scene and in `FLAG` of src/world/index.ts, and would ask a second file; this field stands alone. To
+   * undo: take the field out and give `WorldFlags` a bit.
+   */
+  readonly line?: true | undefined;
+  /**
+   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"; turned
+   * for the marks' edges, see `edges`, by the lead's order of Dec 6, 2026, 10:03 PM MT: "maker on a bosss
+   * and a lords mark (Hazard.ownerId names the body)"): the id of the body that laid the mark, the `id` of
+   * its own item of the kind enemy: the rules' `makerOf(hazard)` (src/sim/contract/maker.ts), which is
+   * `Hazard.ownerId` wherever it names a body, whichever module owns the mark. So it stands on an enemy's
+   * mark and on a boss's and a lord's mark alike, and on one a helper of theirs made, from the scene's rev
+   * that lists the edges. On every listing of the hazard, the same number. Absent: where `makerOf` reads
+   * null (no body made the mark: one of the field, an event's warning, a flock's sweep), and on every
+   * other kind; a reader never takes an absent maker for the id 0. It is the id the sink's `laidBox` is
+   * asked with. The body may be gone from the picture while its mark still stands: the id is given all
+   * the same, and `laidBox` then answers null. A boss in parts and a lord's helper are whatever ids their
+   * own items carry (the scene's builder's caution of 10:07 PM MT): `laidBox` answers for the item of the
+   * kind enemy with that id, and null where the view laid none under it.
+   */
+  readonly maker?: number | undefined;
+  /**
+   * kind hazard: THE EDGES OVER THE WEAPONS' EFFECTS (the lead's order of Dec 6, 2026, 10:03 PM MT; the
+   * plan, game-plan/ENEMIES-lords.md l.31, Danger marks: "draw marks above weapon effects, never over the
+   * rider"; the two edges are GAME-PLAN-settings.md l.118, "a dark outer edge and a pale inner edge painted
+   * inward"). The scene lists every item of the kind hazard that is a mark that hurts (an enemy's, the
+   * field's, a boss's, a lord's; in its tell and in its strike; never a shot, never a `warning`) ONCE MORE,
+   * after the last weapon's shape; on that LAST listing, and on it alone, `edges` is true: a painter
+   * paints of it the dark outer edge and the pale inner edge of the mark and nothing else of it: no wash,
+   * no fill and no front (the lead's ruling of 10:03 PM MT, as the scene's builder wrote it down at 10:07
+   * PM MT: "the dark outer and the pale inner line, no fill, no front").
+   * The item is the first with two words: it says `line` too (true), and every field of the mark stands
+   * on it as on the first and as `line` has it (its places and sizes, `look`, `form`, `t`, `liveAt`,
+   * `endAt`, `mark`, `cut`, `hole`, `paintCut` with the map's walls as the line's has them, `maker`,
+   * `cast`), so a painter keeps no memory of an earlier listing. It is the third listing of a mark that
+   * has a line and the second of one that has none (a boss's).
+   * WHY IT says `line` too (the scene's builder's caution of 10:07 PM MT, "it fails soft"): a painter that
+   * does not read `edges` yet reads `line`, and lays the pale line of it and never the whole mark over the
+   * knight. A painter that reads `edges` reads it BEFORE `line`.
+   * NEVER OVER THE RIDER, and off the maker's own painted body: where the edges are left out is the marks'
+   * painter's, by two askings of the sink: `riderBox()` for the knight and `laidBox(maker)` for the body
+   * that made the mark (a lord's fan has its apex in his body). Where the sink has no `riderBox` the
+   * painter lays NOTHING of an item with `edges`.
+   * NOR OVER A FOE OR A HEALTH MARK (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a)): a third
+   * asking, `coverBox(i)` walked from 0 until null, gives the box of every body laid in the picture and of
+   * every health mark, and both edges are left out of each; where the sink has no `coverBox` the painter
+   * lays NOTHING of an item with `edges`, as with `riderBox`.
+   * Absent: on every other listing of a hazard and on every other kind; there is no false. Which marks are
+   * listed so, and in which pictures, is the scene's to say: while its switch is off no item says it.
+   * PICK (the order: "WorldItem.edges, or line as edges; your pick, say which"; ENEMIES-lords.md l.31 names
+   * no word of an item): a word of its own beside `line`, not `line` turned to a second meaning. `line`
+   * already tells a painter the pale edge alone, between the bodies and the health marks; one word for
+   * two listings would have a painter ask where in the list its item stands. To undo: take the field out,
+   * and the listing is a second `line`.
+   */
+  readonly edges?: true | undefined;
+  /**
+   * kinds hazard and warning (the lead's ruling of Dec 5, 2026, 4:45 AM MT; the scene's builder's words of
+   * 4:46 and 6:23 AM MT, written as sent): on a LIVE item with `mark` 'patch' whose hazard shares its
+   * Hazard.group with at least one other live patch: the printed discs {x, y, r} of every live patch of that
+   * group, in ascending hazard id; the SAME array on each of them and on the line of each, so a painter
+   * that keeps the array it last washed lays one wash for the cast; absent on a patch in its tell, on a
+   * patch alone in its group (or with no group), and on every other item. The array is the scene's own and
+   * may be used again by its next picture.
+   * The discs are the card's, not grown, the item's own among them; a disc out of the view is in the list.
+   * A painter reads the array and never keeps what is in it past its draw; the items of one cast are one
+   * wash mark at the view's gate.
+   */
+  readonly cast?: readonly { readonly x: number; readonly y: number; readonly r: number }[] | undefined;
+  /**
+   * kinds arena and arenaWall (the lead's ruling of Dec 5, 2026, 4:45 AM MT; the scene's builder's words of
+   * 4:46 and 6:06 AM MT; the floors' builder's line of 5:00 AM MT): the ring's gates as the rules hold them
+   * (BossFight.ring.gates, src/sim/contract/types.ts): each at the angle `dir` from the ring's centre,
+   * `open` true where it is unbarred; absent where the ring has none. The state's own array: read, never
+   * kept. The scene fills it with BossFight.ring.gates as the state holds it (no copy sorted or changed):
+   * on `arena` in the warning, locked and dead alike, and on `arenaWall` whenever that is listed; after the
+   * fight is dead and its ring is gone from the state, the array the scene last saw locked.
+   * THE KIND `arenaWall` (the lead's ruling of Dec 5, 2026, 4:59 AM MT, by the floors' builder's line; the
+   * one line of WorldKind is the scene's to write, lent by the lead at 6:15 AM MT): the ring's wall as a
+   * thing of its own layer, listed right after the item of the kind `arena`, only while the ring is locked
+   * or the fight is dead. It carries what the `arena` item of the same picture carries (its `id`, `x`, `y`,
+   * `size`, `form`, `t` and the bit `set`), and `gates`. `look` ''. The item of the kind `arena` is listed
+   * as before, in the warning too.
+   * PICK (game-plan/ENEMIES-bosses.md l.540 names the ring's gates and no item of a picture that carries
+   * them; the floors' builder's line asks them on the wall's item, the scene's first sentence had them on
+   * `arena`): one field, the same array on BOTH kinds, so a painter of either finds the gates. The
+   * scene's yes of 6:06 AM MT. To undo: leave it off one kind, the scene's fill alone.
+   */
+  readonly gates?: readonly { readonly dir: number; readonly open: boolean }[] | undefined;
+  /**
+   * kind arenaWall alone (the lead's loan of Dec 6, 2026, 4:16 PM MT, asked by the floors' builder for the
+   * ring wall; his ruling of 12:49 AM MT, its row (c): "a solid that cannot break keeps its place"): the
+   * standing solids of the map that cannot break (a pillar, a stone, a wall of the map); never one a lord's
+   * ring cleared, never a raised barrier. With it the wall's painter leaves the wall's pieces off their
+   * feet. Each is the five numbers of the item of that solid in the same picture (kind solid): `x`, `y` its
+   * middle, `size` its radius, `x2`, `y2` its half spine (0, 0: round), in L on the state's ground.
+   * At least every one whose foot reaches the band of the wall: from BossRing.r to that and
+   * boss_arena_band_L, measured from the ring's centre, the item's own `x`, `y`. The scene may list more:
+   * a painter asks each whether it reaches. Written by the scene; a reader reads the list and never keeps
+   * or writes it. Absent or empty: the wall as before the word.
+   * PICK (the lead's word of 4:16 PM MT, "whose foot reaches the band"; game-plan/BALANCE-feel.md l.132
+   * names the band and no solid on it): a solid reaches the band where any part of its body on the ground,
+   * the capsule of its spine and its radius (src/sim/contract/solids.ts, solidCapsule), lies between the
+   * two reaches, as the field reads a prop's foot (src/sim/field/index.ts, THE BAND OF A RING IS CLEAR).
+   * To undo: the scene's fill alone, since it may list more.
+   */
+  readonly solids?: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
+   * kind shot (the lead's yes of Dec 5, 2026, 11:11 AM MT; the effects' painter's ask by the mapper's row
+   * O1398): the bow's mouth, the place the missile left its maker, in L. With it `angle` says the
+   * missile's way (in radians as a sector's `dir`; the way of its last step where it stands for a tick) and
+   * `flown` the length of the way behind its head in this picture, in L, along the path it flew. The scene
+   * fills both from the rules' own words where the missile's maker writes them (src/sim/contract/types.ts,
+   * Hazard.mouth and Hazard.flown), and until then from the place it first saw the missile come from and
+   * the steps it saw. Undefined, both, on a missile the scene has seen at no tick yet (a state shown by
+   * hand) and on every other kind. A reader reads the place and never writes it.
+   */
+  readonly from?: { readonly x: number; readonly y: number } | undefined;
+  readonly flown?: number | undefined;
+  /**
+   * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
+   * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
+   * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground
+   * in L (the measure and the axes of `x` and `y`), x then y, in the order the bolt flies it: the bow's
+   * mouth (the item's `from`), then each joint once, then the bolt's far tip (n pieces: n + 1 places,
+   * 2n + 2 numbers, never fewer than four). The same whole list on every picture of the thing's tell and
+   * of its flight, even after its first pieces are over; a list the reader neither keeps nor changes. The
+   * half breadth stays the item's `size`, the head's place and way stay `x`, `y`, `angle`, and the way
+   * flown ALONG the path from its first place to the head of the picture stays `flown`. Absent: a thing
+   * of one piece, as today.
+   * Where it comes from: the rules lay the thing as pieces that name one first piece (Hazard.pieceOf of
+   * src/sim/contract/types.ts; thingOf and piecesOf of pieces.ts) and whose joints meet in their tell
+   * (pieceStrays). The raw list is piecePathOf there: the pieces' own ends, each joint once. The scene
+   * keeps it from the tell (the first piece may be over and out of the state before the rest) and moves
+   * its two outer places out by the half breadth along the outer pieces' own ways, to the mouth and to
+   * the tip: a capsule's round ends reach half its breadth past its middle line's ends, and the rules'
+   * Hazard.flown counts from the mouth.
+   * The name: not `path`, which is the fox's dust trail's word, another list (typed below, after the
+   * bolt's two numbers).
+   */
+  readonly boltPath?: readonly number[] | undefined;
+  /**
+   * The tell of a bolt of several pieces, run as ONE (the marks painter's R-BOLT-1 of MARKS 72; the lead's
+   * yes of Dec 6, 2026, 2:25 PM MT, and the file lent by name at 2:51 PM MT for this number and the next;
+   * the scene builder's mail of 2:47 PM MT). On an item that carries `boltPath` alone: how far the tell of
+   * the thing's FIRST piece has run, a share from 0 to 1, as `t` is of an item's own tell; 1 from the tick
+   * that piece is live, and after it is over and out of the state. The same number on every item of the
+   * thing in one picture, whichever piece the item is of; the item's own `t` stays its own piece's. With
+   * it a painter lays ONE fill along the whole line of `boltPath` and one head line, so that no edge of a
+   * fill lies on a cut between two pieces. Written by the scene, which keeps the first piece's two ticks
+   * from the tell as it keeps the list; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter fills each piece by its own `t` as before the number.
+   */
+  readonly boltTold?: number | undefined;
+  /**
+   * The pieces of a bolt that are over (the marks painter's R-BOLT-2 of MARKS 72; the same yes, lend and
+   * mail as `boltTold`). On the same items: how many of the first places of `boltPath` lie behind pieces
+   * that are over: the count of the thing's pieces, from its first and with no piece skipped, that are
+   * over and out of the state; a whole number from 0 to the list's places less one. 0 while the first
+   * piece stands. A piece over before one that comes earlier in the list is not counted until those
+   * before it are over. The same number on every item of the thing in one picture. With it a painter
+   * closes the end toward the mouth round, with its outline, as a capsule's: the line it lays begins at
+   * the place of `boltPath` that the number names, and the places before it are laid no more. Written by
+   * the scene; a reader reads it and never writes it.
+   * Absent: an item with no `boltPath`, and an item of a scene that does not write the number yet, on
+   * which a painter lays each piece's own ends as before the number.
+   */
+  readonly boltOver?: number | undefined;
+  /**
+   * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
+   * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
+   * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
+   * nearest first, as the rules hold them (src/sim/boss/runner-la1.ts, fight.own['runner.la1'].trail);
+   * `x`, `y` are the Runner's shown place and `size` its body's radius. A place once on it stays; it
+   * loses places at its near end and grows at its far end alone. Absent or fewer than two places: the
+   * painter lays nothing.
+   * Its reader is src/world/marks/trail.ts, which read it before this line typed it and still takes
+   * whatever it finds there as it comes (a list that is no list of places lays nothing). No builder
+   * of the scene lists such an item yet. It is not `boltPath`: that is one bent line of numbers, x
+   * then y; this is a list of places a body will stand on.
+   */
+  readonly path?: readonly { readonly x: number; readonly y: number }[] | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -371,16 +977,21 @@ export interface WorldItem {
    */
   readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
   /**
-   * kind solid with the look `wall` (the scene's MAP_WALL) alone, on a wall the scene lays from the state's
+   * kind solid with the look `wall` (the scene's MAP_WALL), on a wall the scene lays from the state's
    * bounds (kit/REQUESTS.md R80, the floors' painter's request; the lead's working ruling of Dec 4, 2026,
    * 2:56 AM MT): the legal ground's four edges in L on the state's ground, the lesser edges `x0`, `y0` and
    * the greater `x1`, `y1`, null where the way is open: the state's own `field.bounds`
    * (src/sim/contract/types.ts, Bounds; game-plan/ENEMIES-bosses.md l.78), the inner faces of the walls. A
    * painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the
    * two depths (src/scenes/level/model.ts, mapWalls), so the wall's own ends are not the ground's corners:
-   * the corners are read here. Absent: on every other item, and on a wall of a state that has no bounds. The
-   * object is the state's own, the same on every wall of a picture: read it, do not keep it, write nothing
-   * of it.
+   * the corners are read here. Absent: on every other item but the two of R106 below, and on a wall of a
+   * state that has no bounds. The object is the state's own, the same on every wall of a picture: read it,
+   * do not keep it, write nothing of it.
+   * R106 (kit/REQUESTS.md, the floors' painter's two asks; the lead's mails of Dec 4, 2026, 11:07 AM and
+   * 1:09 PM MT): the ground's item and a gate's (kind solid with the look `gate`, the scene's MAP_GATE)
+   * carry it too, as a wall's does: the same object, edge for edge, an open way as null, so that the
+   * floor's painter reads the corners with no wall in the picture and a gate's painter tells its wall from
+   * the edge it stands on. Absent on both in a state that has no bounds.
    */
   readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
 }
@@ -389,11 +1000,17 @@ export interface WorldItem {
  * The unit shapes of the scene's stand-in art, all white (the colour is the part's tint). disc: a round of
  * radius 1. annulus: outer radius 1, `p0` its inner share. sector: outer radius 1 towards angle 0, `p0` its
  * half angle in radians, `p1` its inner share. The scene may add a name; it drops none without a mail.
+ * fade: a box as `box` lies, one long (x) and one wide (y) about its middle, whose strength falls evenly
+ * from the part's `alpha` at its NEAR end (x = -1/2) to nothing at its FAR end (x = +1/2); one colour (the
+ * part's tint); turned and scaled as every shape, so `sx` is its length and a negative `sx` turns the fall
+ * about. ONE part of the picture. No `p0`, no `p1`. (The scene's builder's sentence of Dec 7, 2026, 5:38 AM
+ * MT, asked by the marks' painter, MARKS 109: the faded ends of a mark's rim, one part an end in place of
+ * three steps; the lead's row of Dec 7, 5:20 AM MT.)
  */
 export type WorldShape =
   | 'disc' | 'discBig' | 'half' | 'edge' | 'edgeThin' | 'dash' | 'arena' | 'box' | 'tri' | 'diamond' | 'tile0' | 'tile1' | 'tile2'
   | 'd0' | 'd1' | 'd2' | 'd3' | 'd4' | 'd5' | 'd6' | 'd7' | 'd8' | 'd9'
-  | 'annulus' | 'sector';
+  | 'annulus' | 'sector' | 'fade';
 
 /**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,
@@ -412,8 +1029,42 @@ export interface WorldSink {
    * it); absent, the texture's own (`Texture.defaultAnchor`), and the middle where it has none.
    * `add`: true lays it added to what lies under it (a white flash, where a tint can only darken); absent
    * or false, laid over. A frame the register does not hold is not drawn.
+   * `cutFoot` (the lead's ruling of Dec 5, 2026, 9:15 AM MT, lent by name at 9:54 AM MT; the floors'
+   * builder's words of 9:59 AM MT, written as sent): the share of the whole frame's height that is NOT
+   * drawn, taken from the frame's own lower edge (its foot, in the frame's own space: before the mirror and
+   * before the turn, so a negative `sy` or a `rot` changes nothing of which rows go). What is left is drawn
+   * exactly where it lies when the frame is drawn whole: the anchor, `sx`, `sy`, the mirror, the turn, the
+   * tint and the alpha are the whole frame's; nothing is moved, scaled or stretched to fill the cut, and the
+   * cut's edge is a straight line across the frame. 0 or absent: the frame whole, as before this word. 1 or
+   * more: nothing is drawn. A painter says it; it reads no state by it.
+   * The sink holds it into 0 to 1. The sink of the draw reads it (the scene's, src/scenes/level/view.ts). A
+   * sink that measures or counts, or that hands a painter's call on, may leave it unread, and then the frame
+   * is drawn or counted WHOLE, as before: more is seen, never less, and a painter never takes that for a
+   * fault (a measuring sink's box may be larger than the paint, never smaller). To undo: the twelfth number
+   * off; every call that does not say it is as it was.
    */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void;
+  /**
+   * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
+   * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
+   * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
+   * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
+   * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
+   * there. The numbers are `picture`'s own in `picture`'s order (its first eleven: `cutFoot` is not
+   * among them, a flash is laid whole); where `picture` takes a tint, this takes
+   * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
+   * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
+   * does not hold is not drawn.
+   * Absent: this sink cannot make it (a sink that measures; a sink that cuts a picture), and it is then
+   * laid NO flash that the draw can make (the lead's ruling of Dec 4, 2026, 11:12 PM MT, the flash frames
+   * the draw can make leave the packs; the bodies' builder's line of 11:45 PM MT): a body's painter lays
+   * such a flash (a hit's white, a wash, a rim line) by `shapeOf` of the PLAIN frame alone, and no pack
+   * holds a `flash-` frame for it. Only the frames the sheets keep (an elite's travelling-head layers,
+   * `flash-head-`, `flash-nohead-`) go by `picture`. Until a painter's rev of that ruling it lays its
+   * stored frame by `picture` on such a sink, as it did before the word. A painter asks `sink.shapeOf`
+   * before it calls it and never takes its absence for a fault.
+   */
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
    * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
    * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
@@ -495,24 +1146,153 @@ export interface WorldSink {
    * lays as outside every mark.
    */
   inMark?(x: number, y: number): boolean;
+  /**
+   * Whether a box of the ground touches an enemy danger mark of this picture AS PAINTED (the lead's order
+   * of Dec 4, 2026, 3:33 PM MT on its ruling of 3:14 PM MT; the mapper's row O1258; asked by the bodies'
+   * builder for the ice's allowance, built on the sink's side by the scene's builder). The box is given in
+   * L on the ground by its lesser corner (`x0`, `y0`) and its greater (`x1`, `y1`), as `bounds` names its
+   * edges; the caller keeps x0 <= x1 and y0 <= y1.
+   * A mark as painted is R87's shape: the card's shape grown outward by `mark_paint_outset_L` on every
+   * side (game-plan/BALANCE-feel.md l.189), of every item of the kind hazard of this picture, from its
+   * tell on until it is gone. NOT a drawn missile and NOT a warning: here it parts from `inMark`, which
+   * asks a place and counts a missile's clear radius.
+   * PICK (BALANCE-feel.md l.189, "Clipping at walls is done after growing"; the order names the grown shape
+   * and not its cuts): the answer is never false where paint of a mark lies in the box, and may be true
+   * where the grown shape is cut away (`hole`, `paintCut`): a sink may answer by the grown shape whole. To
+   * undo: say the cuts are taken off, and the sink's builder takes them off.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture,
+   * before or after the marks are laid. Absent: the one who lays cannot say; the caller reads that as
+   * "cannot say", never as a no, and falls back to its own way.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for one body (R123; the lead's
+   * rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of 4:56 PM MT, after the habit of `inMark`;
+   * built on the view's side by the scene's builder, asked by the marks' painter for a hazard's `line`).
+   * `id` is the `id` of an item of the kind enemy, the number a hazard's item gives as its `maker`. The
+   * answer holds the sink's PICTURES alone (what `picture` laid for that body's item), not the coded
+   * shadow nor any other shape of `add`, and only what was laid before the asking: a body's painter that
+   * has not yet laid, or lays more after, is not in it. As the scene lists a hazard's second item after
+   * the last body's things, the box is whole by then.
+   * THE MAKER OF A MARK THAT STANDS (the lead's ruling of Dec 4, 2026, 11:03 PM MT, O1347: "For the maker
+   * of a mark that stands, laidBox answers the box about every picture laid for that body since its mark
+   * first stood, kept about the bodys place, grown and never shrunk, forgotten when the mark is gone and
+   * at a levels end"; the scene's builder's wording of 11:45 PM MT): for a body whose id an item of the
+   * kind hazard listed in this picture gives as its `maker`, once that body has laid in this picture, the
+   * answer is wider than this picture's own: the box about every picture laid for that body in every
+   * picture since a mark of it first stood, each taken about the body's place of its own picture and set
+   * about the body's place of this one, grown and never shrunk while a mark of it stands. It is forgotten
+   * in the first picture that lists no mark of that body, and at a level's end. So a line cut by it does
+   * not open and close with the body's poses. One box a body, not one a mark (the scene's builder's
+   * reading, marked in its own file; the ruling says "its mark"): a second mark of the same body laid
+   * while the first stands is cut by the box grown since the first. Every other body: this picture's box
+   * alone. The shape LaidBox and the word's form do not move, and no reader has to.
+   * null: no picture was laid for a body with that id in this picture (it is gone, off the view, drawn by
+   * the stand-in's shapes alone, or no body has that id). Absent: the one who lays cannot say, and the
+   * marks' painter then lays NO line for an item with a `maker`; an item without one never asks.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  laidBox?(id: number): LaidBox | null;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for the knight, the item of the
+   * kind rider (the lead's order of Dec 6, 2026, 10:03 PM MT: "a way to ask the knights laid box"; the
+   * plan, game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; asked
+   * by the marks' painter for a hazard's `edges`; built on the view's side by the scene's builder, to his
+   * wording of 10:07 PM MT). As `laidBox` answers for a body: the sink's PICTURES alone (what `picture`
+   * laid for his item: his painted body, not his body of the rules, not the coded shadow nor any other
+   * shape of `add`), and only what was laid before the asking. As the scene lists a hazard's item with
+   * `edges` after the last weapon's shape, his box is whole by then. This picture's box alone: nothing of
+   * an earlier picture is kept in it.
+   * WHY IT IS NO ASKING OF `laidBox`: his item's `id` is 0 ("0 where there is one only"), and an item of
+   * the kind enemy may carry that id too; so the knight has a word of his own, which takes no id.
+   * null: no picture of him was laid in this picture (he is drawn by the stand-in's shapes alone, or he is
+   * not drawn); what the painter does then is its own. Absent: the one who lays cannot say, and the marks'
+   * painter then lays NOTHING of an item with `edges`.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  riderBox?(): LaidBox | null;
+  /**
+   * The box on the ground about every picture laid SO FAR in this picture for ONE item of the kind enemy
+   * or of the kind health: the i-th of them, counted from 0, in the order they were laid; null past the
+   * last. A painter walks i from 0 until null (the lead's ruling of Dec 7, 2026, 3:12 AM MT, row (a), as
+   * the scene's builder mailed it at 3:20 AM MT: "both lines left out of the box of EVERY body laid in the
+   * picture and of every health mark, so over a foe stands only what addendum 029 ruled"; asked by the
+   * marks' painter for a hazard's `edges`; built on the view's side by the scene's builder, to his
+   * wording of 3:20 AM MT). The edges are laid after the last weapon's shape, so over every body and every
+   * health mark; addendum 029 (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rules 3 and 5) lets the
+   * pale line alone stand over a body and nothing of a mark over a health bar, and that line is the
+   * listing with `line`, not this one.
+   * As `laidBox` answers: the sink's PICTURES alone (what `picture` laid for that item, not the coded
+   * shadow nor any other shape of `add`), and only what was laid before the asking; an item drawn by the
+   * stand-in's shapes alone has no box and is not counted. As the scene lists a hazard's item with
+   * `edges` after the last weapon's shape, every box is whole by then.
+   * One box an item, not one a body: a body laid by two items has two boxes, and a health mark has its
+   * own. The mount's bar is of the kind health and is among them. The knight is not among them:
+   * `riderBox` stays his word.
+   * This picture's box alone, of a mark's maker too: the grown box of a maker whose mark stands is asked
+   * by `laidBox(maker)` as before (PICK, the scene's builder's, of 3:20 AM MT; the ruling names no kept
+   * box: easiest to undo, and the maker's cut does not move. To undo: answer the grown box for a maker).
+   * WHY A NUMBER IN AND NO COUNT BESIDE IT: the walk ends at the first null, so a painter holds no count
+   * that could part from the boxes, and the sink keeps no list for a reader.
+   * null: i is past the last such item laid in this picture (or under 0, or no whole number). Absent: the
+   * one who lays cannot say, and the marks' painter then lays NOTHING of an item with `edges`.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture.
+   * The box is the sink's own, used again at the next asking: read it, do not keep it.
+   */
+  coverBox?(i: number): LaidBox | null;
+}
+
+/**
+ * A box on the ground in L, y down the screen, by its lesser corner (`x0`, `y0`) and its greater (`x1`,
+ * `y1`), as `markOver` takes one and `bounds` names its edges: x0 <= x1 and y0 <= y1. The answer of
+ * `WorldSink.laidBox`.
+ */
+export interface LaidBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
 }
 
 /**
  * Lays the parts of one thing. The same shape as a row of the scene's draw table: a function, and a bare
  * function is a painter as before.
+ * OUTSIDE THE DRAW (T52; the scene's builder's words of Dec 6, 2026, 5:14 AM MT): A painter may be asked
+ * OUTSIDE the draw, into a sink that keeps nothing and only measures what is laid (the scene's,
+ * src/scenes/level/measure.ts): with an item that is no body of the state (an id the state does not hold,
+ * or a body's own item moved), and at a moment that is not the picture's (whole steps before and after it,
+ * within the body's act). So a painter keeps no memory between askings and reads nothing but its item and
+ * its sink; an asking need not be of a body that stands. Such a sink has no `shapeOf` and no `laidBox`, and
+ * may leave `cutFoot` unread.
  */
 export interface WorldPainter {
   (item: WorldItem, sink: WorldSink): void;
   /**
    * True on the painter of a look that is dimmed inside an enemy danger mark (kit/REQUESTS.md R88, the
-   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1206, the weapons that "must
-   * hold their brightness down inside a mark", and l.1208, "inside an enemy danger mark, the listed weapons
+   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1208, the weapons that "must
+   * hold their brightness down inside a mark", and l.1210, "inside an enemy danger mark, the listed weapons
    * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
    * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
-   * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
-   * listed says nothing.
+   * and is drawn as it is. A stand-in (no painter) says no word: the scene thins every stand-in of a weapon's shape
+   * inside a danger mark and round a drawn missile by its own rule (src/scenes/level/view.ts, STAND_INS_THIN). It
+   * is never false: a look that is not listed says nothing. On the painter of the Censer's look the word also says
+   * that outside a mark the scene shows its smoke up to censer_smoke_alpha_max_outside_mark (kit/addenda/049);
+   * every other listed ground look, and a Censer's painter that does not say it, up to weapon_ground_alpha_max.
    */
   readonly dimInMark?: true;
+  /**
+   * True on the painter of a standing thing whose picture stays WHOLE OVER FOES (the lead's yes of Dec 5,
+   * 2026, 11:11 AM MT, on the scene's ask of 9:26 AM MT: one word on the painter, beside `dimInMark`; the
+   * lead's rulings of 9:29 and 11:22 AM MT: foes only, "the block never thins over a foe; it thins for a
+   * danger mark under it and for the knight behind it"): the scene thins no part of what this painter lays
+   * for a living body of the kind enemy hidden behind it; a danger mark under it and the knight behind it
+   * thin it as any solid. The painter of the thing sets it; the scene reads it off the answer of
+   * `lookFor`. Absent: the picture gives way to a foe as the scene's rule has it. A stand-in (no painter)
+   * never says it. It is never false: a picture that gives way says nothing.
+   */
+  readonly wholeOverFoes?: true;
 }
 
 /**
@@ -520,6 +1300,44 @@ export interface WorldPainter {
  * stand-in). The scene asks with the item's own `kind`, `look` and `form`.
  */
 export type LookFor = (kind: WorldKind, look: string, form: string) => WorldPainter | null;
+
+/**
+ * What a pack says of one frame that the scene must know to let a standing thing give way (the lead's
+ * order of Dec 4, 2026, 3:53 PM MT, on the scene's sheet 45c; the mapper's row O1259; the scene's form of
+ * 3:55 PM MT; the floors' builder's yes of 3:59 PM MT and its change of 4:04 PM MT, which the lead holds).
+ * The two words are keys of the frame's own record: baked by a make script into the part's part.json,
+ * carried untouched by the packer into the pack's frame record, and read by the frame's name wherever a
+ * pack is held, in node as in the browser (the standing reader `frameInfo` of src/world/sheets/pack.ts). A
+ * record that holds no `lies` says nothing of its frame: it is read as nothing, never as flat, and the
+ * scene's own marked pick stays (the last picture a solid's painter lays is the solid).
+ * Shares of the frame alone: no length in L is here. The frame is the frame AS PACKED (the record's `w` by
+ * `h`, the box `wL`, `hL`, `ax`, `ay` speak of), in its own upright, before any turn or mirror of the laying.
+ */
+export interface FrameStand {
+  /**
+   * 'flat': a picture painted on the ground (a shadow, a footing). 'stands': one that stands up from the
+   * ground. No third word.
+   */
+  readonly lies: 'flat' | 'stands';
+  /**
+   * The top of what stands, by column: K numbers for K equal strips across the frame's width, left to
+   * right; K is the list's length, and a reader reads it there. Each number is where the paint that HIDES
+   * begins in that strip, counted down from the frame's top row as a share of the frame's height: 0 = it
+   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ the strip's
+   * number is never above the LOWEST of their tops (never less than the greatest of their shares), so that
+   * what is called standing is never more than what is painted: by the floors' builder's rule of 4:24 PM
+   * MT it is the top of the longest run of rows that hide in EVERY column of the strip, 1 where no row
+   * does. A standing picture is taken as whole from that top down to its foot in every strip; its foot
+   * is the solid's own ground shape, and nothing of the foot is here.
+   * What hides (the alpha it begins at), what a column's top is where its paint is broken (the top of its
+   * longest run of hiding px, by the floors' builder's rule of 4:04 PM MT), K and the rounding are the
+   * baker's, said in its make script and held by its own test against the packed sheet's px.
+   * On a 'stands' frame alone; absent on a 'flat' one. Absent on a standing frame: the pack gives no top,
+   * and the reader keeps its own way (the frame's box). The list is the pack's own: read it, write nothing
+   * of it.
+   */
+  readonly top?: readonly number[];
+}
 
 /** What src/world/index.ts gives the scene. */
 export interface WorldRegister {

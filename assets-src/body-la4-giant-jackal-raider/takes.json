@@ -1,0 +1,146 @@
+[
+ {
+  "file": "t1_look",
+  "piece": "look",
+  "take": 1,
+  "at": "Dec 4, 2026, 2:00 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT as the look from Dec 4, 2026, 4:05 PM MT: the lead ruled (3:53 PM MT) that he reads as a raider beside the Boar and that his keys are asked more upright, tail high and close; a sheet copies its look, so the look is taken again. It stays in original/ as the first look the lead saw, on the sheets of proof/. AS BOOKED: KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the scimitars heavier and notched. FAULT: the card's band of cracked war paint across the snout is not to be seen. The inside of the mouth and of the ear is pink, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 4, 2026, 4:04 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT as the look, a working picture: upright and taller than wide, the tail high and close behind the back, the two blades broad in dark shaded bronze with a bright notched edge, a dark indigo band across the top of the snout. The first of the two takes the lead allowed for his height. MEASURED: the tool gave 1254x1254 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three keys of the bound, the card's low run: gathered, stretched long and level with the tail out behind, the landing. Lower than the look, as the card's run asks. MEASURED: the tool gave 2032x774 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:07 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: three keys of the walk, upright and tall, the tail high and close in all three, the blades held as in the look. (A first call of this sheet at 4:05 PM MT ended in an error of the service and gave no file: no take.) MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the low leap with the blades swept back; on all fours with the blades flat on the ground; sprung upright with the jaws open and the blades low to its sides. MEASURED: the tool gave 1952x806 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: upright, one blade low and forward and one cocked back over the shoulder; the same rolled onto the toes with the head pushed forward. The tail high and close in both. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: sat back on its haunches with both blade tips on the ground and the tongue out; the same with the head hung, the ears flat and the tail slack on the ground. Reads as spent and open. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the head thrown back in a yelp with the front blade jerked wide; then braced low on both feet. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintell",
+  "piece": "cutin-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the foot planted; the hips dropped with the tail pulled straight; held low with the two blades crossed beneath the chin. The crossed blades are the tell, and they read dark and broad. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the travel stretched flat with the blades ahead; the impact with both blades flung wide to either side. Two keys, the card's count. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the feet skidded apart with the blades wide and low; the blades hanging at its sides; upright with the head turned back over the shoulder. The blades are never crossed. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetell",
+  "piece": "pounce-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the belly dropped low; the haunches lifted with the claws dug in; the blades swept back along the ribs. Lower than any other wind-up. MEASURED: the tool gave 2138x735 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncestrike",
+  "piece": "pounce-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the travel in the air with the blades trailing; the impact with both blades swung forward before the muzzle; the low landing crouch with the head turned. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: the skid, leaning back with the arms flung out; standing with both blades hanging to the ground; sunk on its haunches, panting. MEASURED: the tool gave 1946x808 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_deatha",
+  "piece": "death-a",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: struck with the head thrown back; the blades fallen flat and the hands open; onto both palms with the head hung. FAULT: in the struck key the near hand is open and one blade alone is in sight, where both were asked still in its hands; taken for a key held a little over a tenth of a second. MEASURED: the tool gave 2172x724 where 16:9 was asked; 7 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_deathb",
+  "piece": "death-b",
+  "take": 1,
+  "at": "Dec 4, 2026, 4:05 PM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: sunk on knees and forearms under the wrap; rolled low on its side; the same flatter and smaller. The two blades lie flat beside it in all three. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

@@ -18,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { clipCentre, clippedAt, clipStrays, isHazardClip } from '../../../../src/sim/contract/index';
 import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { half, makeEliteBed, NEVER, PLAYS, polar, runOut, start } from './bed';
+import { half, loopBound, makeEliteBed, NEVER, PLAYS, polar, runOut, start } from './bed';
 import type { EliteBed, Play } from './bed';
 
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
@@ -218,7 +218,9 @@ describe('the walls\' clip: the rider takes the mark\'s hit on an open floor and
     // His body is gone: the ticks are the module's share alone (its hazards turn by the clock) and the rider's.
     return taken(bed, () => true, between, (each) => {
       each();
+      const turn = loopBound(bed, 'every hazard of his spent');
       while (bed.state.hazards.length > 0) {
+        turn();
         bed.state.clock.tick += 1;
         for (const h of bed.state.hazards) {
           if (h.phase === 'tell' && bed.state.clock.tick >= h.liveAt) h.phase = 'live';

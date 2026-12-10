@@ -1,0 +1,1108 @@
+{
+ "made": "python3 assets-src/floor-la2/proof_second.py",
+ "tree": "993bf215d312b84131a80399ac84063443b3705b",
+ "main_in_it": "054cb0eab64119687111e5304adfd9751b198574",
+ "model": "gpt_image_2_6_sunburst",
+ "takes": {
+  "bed_upper": {
+   "file": "assets-src/floor-la2/original/floor2_base_t2.png",
+   "sha256": "79b7636dcdb341a2f1cdd5f5fb4c0f9ec41822a298a6fdf906f48bc168fb386f",
+   "px": [
+    1672,
+    941
+   ],
+   "mode": "RGB"
+  },
+  "bed_lower": {
+   "file": "assets-src/floor-la2/original/floor2_base_t3.png",
+   "sha256": "17a46a16337b27dba6cff2effe5ee996e39098b913e2a58342a6b0f414b67303",
+   "px": [
+    1672,
+    941
+   ],
+   "mode": "RGB"
+  },
+  "moss": {
+   "file": "assets-src/floor-la2/original/floor2_moss_t1.png",
+   "sha256": "0832481a960297e8bc25d50e7fd475dbb463b0c4bbc87f3baa867a01ce38005e",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGB"
+  },
+  "paving": {
+   "file": "assets-src/floor-la2/original/floor2_paving_t1.png",
+   "sha256": "5e554c04144e2b34995908a8d68a1945b22f05a2020fc60b328b6797a3a2f3de",
+   "px": [
+    1536,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  "growth": {
+   "file": "assets-src/floor-la2/original/floor2_bits_t1.png",
+   "sha256": "e5627be4d6f61ded5759bdb98859f1c5e703b58978f8e2be7aebcb71da61e352",
+   "px": [
+    1983,
+    793
+   ],
+   "mode": "RGBA"
+  }
+ },
+ "the_datas_start_of_the_view": 1,
+ "the_datas_choices": [
+  0.67,
+  0.75,
+  0.83,
+  1
+ ],
+ "the_closer_view_drawn": 0.75,
+ "px_to_one_L_by_the_packers_sum": {
+  "name": "ipad",
+  "pxPerL": 98.53444594169613,
+  "windows": {
+   "wide": 80,
+   "ipad": 98.53444594169613,
+   "phoneUpright": 96.44169222903547,
+   "phoneSideways": 96.44169222903547
+  }
+ },
+ "land_2_cut_px_to_one_L": 131.379,
+ "the_bed": {
+  "tint_share": 0.5,
+  "tint_gains_rgb": [
+   1.0854,
+   1.0044,
+   0.9338
+  ],
+  "median_colour_of_the_joined_takes": [
+   57.0,
+   68.0,
+   78.0
+  ],
+  "median_colour_of_the_bed": [
+   68.0,
+   75.0,
+   81.0
+  ],
+  "take_rows_used": [
+   12,
+   928
+  ],
+  "cast_shares": [
+   1,
+   5,
+   10,
+   25,
+   50,
+   75,
+   90,
+   95,
+   99
+  ],
+  "cast_to": [
+   [
+    37.0,
+    42.0,
+    45.0,
+    50.0,
+    56.0,
+    64.0,
+    73.0,
+    79.0,
+    98.0
+   ],
+   [
+    46.0,
+    52.0,
+    54.5,
+    60.0,
+    68.0,
+    77.0,
+    88.0,
+    97.0,
+    122.0
+   ],
+   [
+    55.0,
+    61.0,
+    64.0,
+    70.5,
+    78.5,
+    88.0,
+    99.5,
+    108.0,
+    134.0
+   ]
+  ],
+  "overlap_px": 160,
+  "the_join_of_the_two_takes_row_first_last": [
+   899,
+   840
+  ],
+  "tile_px": 1512,
+  "gain": 1.103,
+  "median_luminance_before_the_gain": 0.0556,
+  "median_luminance_after": 0.0686
+ },
+ "the_tile_L": 11.509,
+ "land_1_tile_L": 11.103,
+ "the_approved_open_ground": {
+  "box_shares": [
+   0.2,
+   0.25,
+   0.75,
+   0.8
+  ],
+  "median_luminance": 0.0687,
+  "median_colour": [
+   72.0,
+   74.0,
+   73.0
+  ]
+ },
+ "the_lay": {
+  "pieces": {
+   "paving_px": {
+    "long": [
+     [
+      862,
+      382
+     ],
+     [
+      715,
+      353
+     ]
+    ],
+    "short": [
+     [
+      318,
+      197
+     ]
+    ],
+    "group": [
+     [
+      305,
+      144
+     ]
+    ],
+    "apart": [
+     [
+      101,
+      41
+     ],
+     [
+      94,
+      40
+     ],
+     [
+      83,
+      42
+     ],
+     [
+      85,
+      40
+     ],
+     [
+      80,
+      34
+     ]
+    ]
+   },
+   "growth_px": {
+    "violet_big": [
+     155,
+     107
+    ],
+    "violet_small": [
+     88,
+     63
+    ],
+    "white_small": [
+     77,
+     56
+    ],
+    "white_wide": [
+     146,
+     60
+    ],
+    "fern": [
+     102,
+     66
+    ],
+    "root_long": [
+     477,
+     129
+    ],
+    "root_short": [
+     267,
+     115
+    ],
+    "leaves_six": [
+     106,
+     60
+    ],
+    "leaves_three": [
+     79,
+     50
+    ],
+    "mushrooms": [
+     53,
+     46
+    ]
+   },
+   "leaves_px": [
+    [
+     27,
+     18
+    ],
+    [
+     31,
+     20
+    ],
+    [
+     30,
+     18
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     33,
+     22
+    ],
+    [
+     35,
+     19
+    ],
+    [
+     31,
+     24
+    ],
+    [
+     34,
+     19
+    ],
+    [
+     79,
+     50
+    ]
+   ],
+   "beds_px": [
+    [
+     841,
+     420
+    ],
+    [
+     657,
+     342
+    ],
+    [
+     552,
+     394
+    ],
+    [
+     447,
+     289
+    ],
+    [
+     342,
+     236
+    ],
+    [
+     972,
+     315
+    ]
+   ]
+  },
+  "paving_scale": 0.6,
+  "growth_scale": {
+   "violet_big": 0.42,
+   "violet_small": 0.42,
+   "white_small": 0.42,
+   "white_wide": 0.42,
+   "fern": 0.42,
+   "root_long": 0.9,
+   "root_short": 0.9,
+   "leaves_six": 0.42,
+   "leaves_three": 0.42,
+   "mushrooms": 0.42
+  },
+  "beds": [
+   [
+    6.4,
+    3.2,
+    0.3,
+    1.0,
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    5.0,
+    2.6,
+    0.25,
+    0.6,
+    [
+     1.0,
+     0.3
+    ]
+   ],
+   [
+    4.2,
+    3.0,
+    0.35,
+    0.5,
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   [
+    3.4,
+    2.2,
+    0.15,
+    0.5,
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    2.6,
+    1.8,
+    0.1,
+    0.5,
+    [
+     0.5,
+     0.6
+    ]
+   ],
+   [
+    7.4,
+    2.4,
+    0.4,
+    1.4,
+    [
+     0.3,
+     0.45
+    ]
+   ]
+  ],
+  "bed_look": {
+   "noises": [
+    [
+     0.55,
+     1.1
+    ],
+    [
+     0.35,
+     0.42
+    ],
+    [
+     0.2,
+     0.14
+    ]
+   ],
+   "soft": 0.75,
+   "rim_l": 0.35,
+   "lift": 0.05,
+   "power": 1.25,
+   "most": 0.92
+  },
+  "slant": 0.5,
+  "road_gap_L": 4.6,
+  "road_share": 0.8,
+  "road_step_L": 6.4,
+  "road_kinds": [
+   [
+    "gap",
+    0.26
+   ],
+   [
+    "long",
+    0.42
+   ],
+   [
+    "short",
+    0.16
+   ],
+   [
+    "group",
+    0.08
+   ],
+   [
+    "apart",
+    0.08
+   ]
+  ],
+  "bed_cell_share": [
+   4.6,
+   0.6
+  ],
+  "leaf_cell_share": [
+   3.1,
+   0.2
+  ],
+  "growth_cell_share": [
+   5.4,
+   0.42
+  ]
+ },
+ "the_outline": {
+  "its_luminance_median": 0.0074,
+  "the_bed_of_this_sheet": {
+   "luminance_5th_median_95th": [
+    0.0398,
+    0.0686,
+    0.1405
+   ],
+   "contrast_at_the_median": 2.07,
+   "contrast_at_the_darkest_twentieth": 1.56
+  },
+  "the_two_takes_joined_before_tint_and_gain": {
+   "luminance_5th_median_95th": [
+    0.0329,
+    0.0556,
+    0.1127
+   ],
+   "contrast_at_the_median": 1.84,
+   "contrast_at_the_darkest_twentieth": 1.44
+  },
+  "the_first_sheets_take": {
+   "luminance_5th_median_95th": [
+    0.0221,
+    0.0407,
+    0.107
+   ],
+   "contrast_at_the_median": 1.58,
+   "contrast_at_the_darkest_twentieth": 1.26
+  },
+  "the_approved_open_ground": {
+   "luminance_5th_median_95th": [
+    0.0273,
+    0.0687,
+    0.2104
+   ],
+   "contrast_at_the_median": 2.07,
+   "contrast_at_the_darkest_twentieth": 1.35
+  },
+  "land_1_base_tile": {
+   "luminance_5th_median_95th": [
+    0.1166,
+    0.1972,
+    0.2933
+   ],
+   "contrast_at_the_median": 4.31,
+   "contrast_at_the_darkest_twentieth": 2.9
+  }
+ },
+ "a_dry_weight": {
+  "the_tile_B": 9144576,
+  "the_lay_B": {
+   "paving": 2823008,
+   "moss_beds": 5245908,
+   "growth": 546436,
+   "leaves": 37420
+  },
+  "the_ground_sum_B": 17797348,
+  "land_1_floor_frames_B": 10867332,
+  "the_first_sheets_figure": {
+   "read_from": "out/work/floors/assets/la1/pack.json (the pack as last made in this tree; committed nowhere)",
+   "land_1_frames_B": {
+    "floor-la1": 10867332,
+    "props-la1": 512160,
+    "walls-la1": 14191540
+   },
+   "land_1_frames_sum_B": 25571032,
+   "land_1_the_sheets_that_hold_them_B": 30739600,
+   "land_1_the_ground_tile_B": 4787344,
+   "each_side_times": 1.3333,
+   "each_area_times": 1.7778,
+   "land_2_frames_sum_B": 46093353,
+   "land_2_as_sheets_B": 55281917,
+   "a_ground_tile_that_comes_round_as_land_1s_px": 1459,
+   "and_its_B_more": -629852
+  }
+ },
+ "approved": {
+  "file": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+ },
+ "windows": {
+  "wide": {
+   "views": {
+    "0.75": {
+     "px_to_one_L": 106.667,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 143,
+       "tall_L": 1.341,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 61,
+       "tall_L": 0.572,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 181,
+       "wide_L": 1.697
+      }
+     },
+     "the_ground_about_each_body": {
+      "body-la1-ogre-knight": {
+       "luminance_5th_median": [
+        0.0348,
+        0.0649
+       ],
+       "contrast_at_the_median": 2.0,
+       "contrast_at_the_darkest_twentieth": 1.48,
+       "px_read": 10326
+      },
+      "body-la1-boar-raider": {
+       "luminance_5th_median": [
+        0.041,
+        0.0742
+       ],
+       "contrast_at_the_median": 2.16,
+       "contrast_at_the_darkest_twentieth": 1.58,
+       "px_read": 4219
+      }
+     },
+     "the_whole_windows_ground": {
+      "luminance_5th_median_95th": [
+       0.0388,
+       0.0693,
+       0.1541
+      ],
+      "contrast_at_the_median": 2.08,
+      "contrast_at_the_darkest_twentieth": 1.55
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       855.2
+      ],
+      "rows": []
+     }
+    },
+    "1.00": {
+     "px_to_one_L": 80.0,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 107,
+       "tall_L": 1.337,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 46,
+       "tall_L": 0.575,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 136,
+       "wide_L": 1.7
+      }
+     },
+     "the_ground_about_each_body": {
+      "body-la1-ogre-knight": {
+       "luminance_5th_median": [
+        0.0352,
+        0.0652
+       ],
+       "contrast_at_the_median": 2.01,
+       "contrast_at_the_darkest_twentieth": 1.48,
+       "px_read": 5768
+      },
+      "body-la1-boar-raider": {
+       "luminance_5th_median": [
+        0.0419,
+        0.0742
+       ],
+       "contrast_at_the_median": 2.16,
+       "contrast_at_the_darkest_twentieth": 1.6,
+       "px_read": 2391
+      }
+     },
+     "the_whole_windows_ground": {
+      "luminance_5th_median_95th": [
+       0.039,
+       0.0693,
+       0.1481
+      ],
+      "contrast_at_the_median": 2.08,
+      "contrast_at_the_darkest_twentieth": 1.55
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       881.4,
+       1802.1
+      ],
+      "rows": [
+       100.7,
+       1021.4
+      ]
+     }
+    }
+   },
+   "times_larger_at_the_closer_start": {
+    "body-la1-ogre-knight": 1.336,
+    "body-la1-boar-raider": 1.326,
+    "the knight on his horse": 1.331
+   },
+   "the_two_views_differ_px_for_px": true,
+   "the_tile_line": {
+    "step_across_the_upright_line": 8.56,
+    "step_between_two_columns_elsewhere": 7.8,
+    "step_across_the_level_line": 10.2,
+    "step_between_two_rows_elsewhere": 10.13
+   },
+   "the_marks": {
+    "ring": {
+     "attack": "Ring",
+     "share_of_its_tell": 0.5,
+     "parts_of_the_painter": 137,
+     "outset_L": 0.47,
+     "palest": {
+      "left_top_px": [
+       893,
+       141
+      ],
+      "the_grounds_mean_luminance_under_it": 0.083,
+      "across_px_on_the_still": 845,
+      "across_px_as_laid": 844.9,
+      "mean_colour_with_the_mark": [
+       145.5,
+       71.5,
+       90.8
+      ],
+      "mean_colour_without": [
+       72.7,
+       80.4,
+       84.4
+      ],
+      "red_over_green_with_the_mark": 2.034,
+      "red_over_green_without": 0.904,
+      "contrast_of_the_mark_to_its_ground": 1.51
+     },
+     "darkest": {
+      "left_top_px": [
+       689,
+       0
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0768,
+      "across_px_on_the_still": 845,
+      "across_px_as_laid": 844.9,
+      "mean_colour_with_the_mark": [
+       144.4,
+       70.8,
+       90.1
+      ],
+      "mean_colour_without": [
+       68.4,
+       77.6,
+       81.3
+      ],
+      "red_over_green_with_the_mark": 2.039,
+      "red_over_green_without": 0.881,
+      "contrast_of_the_mark_to_its_ground": 1.57
+     }
+    },
+    "lane": {
+     "attack": "Stampede lane",
+     "share_of_its_tell": 0.5,
+     "parts_of_the_painter": 37,
+     "outset_L": 0.47,
+     "palest": {
+      "left_top_px": [
+       1243,
+       20
+      ],
+      "the_grounds_mean_luminance_under_it": 0.087,
+      "across_px_on_the_still": 236,
+      "across_px_as_laid": 235.2,
+      "mean_colour_with_the_mark": [
+       148.5,
+       67.1,
+       87.7
+      ],
+      "mean_colour_without": [
+       74.3,
+       82.2,
+       85.1
+      ],
+      "red_over_green_with_the_mark": 2.213,
+      "red_over_green_without": 0.904,
+      "contrast_of_the_mark_to_its_ground": 1.29
+     },
+     "darkest": {
+      "left_top_px": [
+       761,
+       432
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0744,
+      "across_px_on_the_still": 236,
+      "across_px_as_laid": 235.2,
+      "mean_colour_with_the_mark": [
+       145.2,
+       64.9,
+       85.4
+      ],
+      "mean_colour_without": [
+       66.0,
+       76.6,
+       79.4
+      ],
+      "red_over_green_with_the_mark": 2.237,
+      "red_over_green_without": 0.862,
+      "contrast_of_the_mark_to_its_ground": 1.37
+     }
+    }
+   },
+   "the_boar_raider_at_the_far_view_on_the_ground_lifted": [
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 0.0,
+     "gain": 1.0,
+     "the_beds_median_luminance": 0.0687,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 2.16,
+      "contrast_at_the_darkest_twentieth": 1.6
+     }
+    },
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 0.5,
+     "gain": 1.377,
+     "the_beds_median_luminance": 0.133,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 3.38,
+      "contrast_at_the_darkest_twentieth": 2.25
+     }
+    },
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 1.0,
+     "gain": 1.657,
+     "the_beds_median_luminance": 0.1972,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 4.6,
+      "contrast_at_the_darkest_twentieth": 2.89
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "views": {
+    "0.75": {
+     "px_to_one_L": 128.589,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 172,
+       "tall_L": 1.338,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 73,
+       "tall_L": 0.568,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 218,
+       "wide_L": 1.695
+      }
+     },
+     "the_ground_about_each_body": {
+      "body-la1-ogre-knight": {
+       "luminance_5th_median": [
+        0.0347,
+        0.0647
+       ],
+       "contrast_at_the_median": 2.0,
+       "contrast_at_the_darkest_twentieth": 1.48,
+       "px_read": 15601
+      },
+      "body-la1-boar-raider": {
+       "luminance_5th_median": [
+        0.041,
+        0.0739
+       ],
+       "contrast_at_the_median": 2.16,
+       "contrast_at_the_darkest_twentieth": 1.58,
+       "px_read": 6398
+      }
+     },
+     "the_whole_windows_ground": {
+      "luminance_5th_median_95th": [
+       0.038,
+       0.068,
+       0.1503
+      ],
+      "contrast_at_the_median": 2.06,
+      "contrast_at_the_darkest_twentieth": 1.53
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       463.1
+      ],
+      "rows": [
+       571.9,
+       2051.8
+      ]
+     }
+    },
+    "1.00": {
+     "px_to_one_L": 96.442,
+     "sizes_on_the_still": {
+      "body-la1-ogre-knight": {
+       "tall_px": 129,
+       "tall_L": 1.338,
+       "the_plans_drawn_length_L": 1.05
+      },
+      "body-la1-boar-raider": {
+       "tall_px": 56,
+       "tall_L": 0.581,
+       "the_plans_drawn_length_L": 0.55
+      },
+      "the knight on his horse": {
+       "wide_px": 164,
+       "wide_L": 1.701
+      }
+     },
+     "the_ground_about_each_body": {
+      "body-la1-ogre-knight": {
+       "luminance_5th_median": [
+        0.0349,
+        0.065
+       ],
+       "contrast_at_the_median": 2.0,
+       "contrast_at_the_darkest_twentieth": 1.48,
+       "px_read": 8407
+      },
+      "body-la1-boar-raider": {
+       "luminance_5th_median": [
+        0.0409,
+        0.0742
+       ],
+       "contrast_at_the_median": 2.16,
+       "contrast_at_the_darkest_twentieth": 1.58,
+       "px_read": 3426
+      }
+     },
+     "the_whole_windows_ground": {
+      "luminance_5th_median_95th": [
+       0.0388,
+       0.0687,
+       0.1466
+      ],
+      "contrast_at_the_median": 2.07,
+      "contrast_at_the_darkest_twentieth": 1.55
+     },
+     "lines_of_the_tile_px": {
+      "cols": [
+       494.7
+      ],
+      "rows": [
+       748.4,
+       1858.3
+      ]
+     }
+    }
+   },
+   "times_larger_at_the_closer_start": {
+    "body-la1-ogre-knight": 1.333,
+    "body-la1-boar-raider": 1.304,
+    "the knight on his horse": 1.329
+   },
+   "the_two_views_differ_px_for_px": true,
+   "the_tile_line": {
+    "step_across_the_upright_line": 7.04,
+    "step_between_two_columns_elsewhere": 7.07,
+    "step_across_the_level_line": 8.59,
+    "step_between_two_rows_elsewhere": 9.44
+   },
+   "the_marks": {
+    "ring": {
+     "attack": "Ring",
+     "share_of_its_tell": 0.5,
+     "parts_of_the_painter": 137,
+     "outset_L": 0.47,
+     "palest": {
+      "left_top_px": [
+       58,
+       110
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0812,
+      "across_px_on_the_still": 1019,
+      "across_px_as_laid": 1018.6,
+      "mean_colour_with_the_mark": [
+       145.2,
+       71.3,
+       90.4
+      ],
+      "mean_colour_without": [
+       71.0,
+       79.7,
+       82.7
+      ],
+      "red_over_green_with_the_mark": 2.035,
+      "red_over_green_without": 0.892,
+      "contrast_of_the_mark_to_its_ground": 1.53
+     },
+     "darkest": {
+      "left_top_px": [
+       63,
+       1412
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0763,
+      "across_px_on_the_still": 1019,
+      "across_px_as_laid": 1018.6,
+      "mean_colour_with_the_mark": [
+       144.6,
+       70.7,
+       90.4
+      ],
+      "mean_colour_without": [
+       69.0,
+       77.1,
+       82.4
+      ],
+      "red_over_green_with_the_mark": 2.047,
+      "red_over_green_without": 0.894,
+      "contrast_of_the_mark_to_its_ground": 1.59
+     }
+    },
+    "lane": {
+     "attack": "Stampede lane",
+     "share_of_its_tell": 0.5,
+     "parts_of_the_painter": 37,
+     "outset_L": 0.47,
+     "palest": {
+      "left_top_px": [
+       473,
+       864
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0865,
+      "across_px_on_the_still": 284,
+      "across_px_as_laid": 283.5,
+      "mean_colour_with_the_mark": [
+       148.2,
+       66.8,
+       87.5
+      ],
+      "mean_colour_without": [
+       74.3,
+       81.5,
+       85.0
+      ],
+      "red_over_green_with_the_mark": 2.218,
+      "red_over_green_without": 0.912,
+      "contrast_of_the_mark_to_its_ground": 1.3
+     },
+     "darkest": {
+      "left_top_px": [
+       350,
+       1149
+      ],
+      "the_grounds_mean_luminance_under_it": 0.0747,
+      "across_px_on_the_still": 284,
+      "across_px_as_laid": 283.5,
+      "mean_colour_with_the_mark": [
+       144.9,
+       65.0,
+       85.4
+      ],
+      "mean_colour_without": [
+       66.0,
+       76.6,
+       79.4
+      ],
+      "red_over_green_with_the_mark": 2.231,
+      "red_over_green_without": 0.862,
+      "contrast_of_the_mark_to_its_ground": 1.38
+     }
+    }
+   },
+   "the_boar_raider_at_the_far_view_on_the_ground_lifted": [
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 0.0,
+     "gain": 1.0,
+     "the_beds_median_luminance": 0.0687,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 2.16,
+      "contrast_at_the_darkest_twentieth": 1.58
+     }
+    },
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 0.5,
+     "gain": 1.377,
+     "the_beds_median_luminance": 0.133,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 3.37,
+      "contrast_at_the_darkest_twentieth": 2.23
+     }
+    },
+    {
+     "share_of_the_way_to_land_1s_median_luminance": 1.0,
+     "gain": 1.657,
+     "the_beds_median_luminance": 0.1972,
+     "about_the_boar_raider": {
+      "contrast_at_the_median": 4.6,
+      "contrast_at_the_darkest_twentieth": 2.84
+     }
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 2, the cooler bed and the large shapes at the two views, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2128x3785.jpg",
+   "bytes": 2657950,
+   "quality": 92,
+   "size": [
+    2128,
+    3785
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 2, a danger mark's red, a ring and a lane, at the far view, the wide window, by script and not the game, the bodies as on main 054cb0ea - 2424x3349.jpg",
+   "bytes": 2543491,
+   "quality": 92,
+   "size": [
+    2424,
+    3349
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 1 of 3, the cooler bed and the large shapes at the two views, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2918x4000.jpg",
+   "bytes": 2969901,
+   "quality": 92,
+   "size": [
+    2918,
+    4000
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 2 of 3, a danger mark's red, a ring and a lane, at the far view, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2302x3097.jpg",
+   "bytes": 2460811,
+   "quality": 92,
+   "size": [
+    2302,
+    3097
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, its ground, second sheet page 3 of 3, the three bodies at 300 percent and the Boar Raider on the ground lifted, the upright phone, by script and not the game, the bodies as on main 054cb0ea - 2892x2391.jpg",
+   "bytes": 2043794,
+   "quality": 92,
+   "size": [
+    2892,
+    2391
+   ]
+  }
+ ]
+}

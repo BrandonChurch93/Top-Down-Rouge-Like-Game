@@ -1,0 +1,11 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds TWO separate pictures of one and the same wooden GATE of a palisade (the arena wall of the first image: sharpened wooden stakes lashed with rope, torn blue banners), one above the other with clear transparent space between them, each seen from the front and a little from above, as the wall in that image, and each as wide as nine tenths of the picture.
+
+THE UPPER PICTURE, THE GATE BARRED: two stout gate POSTS, one at the left and one at the right end, each a thick squared log twice as wide as a stake of the wall and a third taller, its top hacked to a blunt point, bound with two iron bands, with a scrap of torn faded slate-blue cloth nailed near its top. Between the two posts the way is BARRED from post to post: three heavy level log BARS, one above the other with gaps between them through which nothing is seen (transparent), each bar resting in iron brackets on both posts; across the bars two sharpened stakes lashed on as a leaning cross, with thick hemp rope at every crossing. The way between the posts is about four times as wide as the posts are tall. The feet of the two posts stand on one level line; nothing hangs below it.
+
+THE LOWER PICTURE, THE SAME GATE UNBARRED: the same two posts at the same distance, the same size, the same iron bands and cloth scraps. Between them NOTHING: the way is clear and fully transparent from post to post. The iron brackets on the posts are empty. The three bars have been lifted out and stand upright, leaning against the OUTER side of the left post and of the right post (away from the clear way), with the cut rope hanging from them.
+
+NOTHING else: no ground, no grass, no cast shadow, no stones, no stakes of the wall to the left and right of the posts. Everything that is not wood, iron, rope or cloth is fully transparent.
+
+Style: the game's approved land painting (second image) and the stakes of the first image (third image: the same stakes larger): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

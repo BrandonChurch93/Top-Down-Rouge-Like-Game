@@ -1,7 +1,7 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --to 760",
-  "tree": "1d6109ffafab7eab1170bce4daca35fca57f281c",
-  "head": "1d6109ffafab7eab1170bce4daca35fca57f281c",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_ironclad_captain --what \"Ironclad Captain\" --replay judged/la1-1-none-seed-20261202-wide.json --teller namedElite --forms namedElite --self --card \"Heavy Cleave\" --to 760",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -12,14 +12,14 @@
   "now": 5936.5,
   "alpha": 0.5,
   "ride": {
-    "actsOfTheForm": 69,
+    "actsOfTheForm": 68,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
-    "steps": 44946,
+    "sha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+    "steps": 45436,
     "checkpoints": {
       "passed": 17,
       "equal": 17,
-      "of": 112
+      "of": 117
     }
   },
   "door": {
@@ -38,7 +38,7 @@
   },
   "counts": {
     "parts": 336,
-    "pool": 353,
+    "pool": 360,
     "dynamicShapes": 9,
     "pictures": 293,
     "standIns": 6,
@@ -106,15 +106,15 @@
     "checkpoints": {
       "passed": 17,
       "equal": 17,
-      "of": 112
+      "of": 117
     },
-    "bytes": 5297141,
-    "sha256": "66a8becbe8f6f85a1a216b430168936c809d41accd7d862d5375bcea22327205",
+    "bytes": 5297887,
+    "sha256": "aa9600e4f920c7589978ad06a9911d27fea7ef28a4f96c7eb030d4622ef7845d",
     "kept": false
   },
   "file": "pipeline/art/proof/Dusk Knight - Ironclad Captain in a tell beside one walking through the door, seed 20261202 tick 5936 - 1920x1080.png",
-  "bytes": 5304766,
-  "sha256": "07afba032ec8402ed450813a3bc43bc0283c7bfd27f74f079965b4e2ffba99b6",
+  "bytes": 5304202,
+  "sha256": "6cf1074ffbda2391775cec33dd7a4ba8f62e51e1e52815c8a94f02779e9414f7",
   "outside": 0,
   "errors": [],
   "drawn": {
@@ -152,7 +152,7 @@
       ]
     ],
     "side": 310,
-    "unlike": 95799
+    "unlike": 95872
   },
   "sheet": "pipeline/art/proof/Dusk Knight - Ironclad Captain in its tell beside itself walking at 400 percent, seed 20261202 ticks 5898 and 5936 - 2488x1382.jpg"
 }

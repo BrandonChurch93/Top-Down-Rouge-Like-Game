@@ -4,8 +4,8 @@
 // Each mend has its red control: the same painter handed what it was handed before the mend.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
-import { FLAG } from '../../../src/world/index';
-import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
+import { ANY, FLAG } from '../../../src/world/index';
+import { PAINTED, STATUS_FORM, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, icedBox } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
@@ -15,6 +15,7 @@ import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -27,17 +28,23 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
   const pics: Pic[] = [], shapes: Shape[] = [], order: string[] = [];
   return {
     pics, shapes, order,
-    sink: {
+    // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+    sink: withWord({
       now,
       add: (shape, x, y, sx, sy, rot, colour, alpha) => { shapes.push({ shape, x, y, sx, sy, rot, colour, alpha }); order.push(`shape ${shape}`); },
       picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { pics.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); order.push(frame); },
       ...more,
-    } as WorldSink,
+    } as WorldSink),
   };
 }
-/** Every frame stands for 1 L by 2 L on the ground, its anchor at the middle of its foot line. */
-const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
-const WHITE = 0xffffff;
+/**
+ * Every frame of a body stands for 1 L by 2 L on the ground, its anchor at the middle of its foot line. The
+ * book holds no piece of the painted ice (ice.ts, GLASS: a pack made before the cut): these tests hold the
+ * ice of code, which stands wherever the pieces do not; tests/world/bodies/glass.test.ts holds the painted lay.
+ */
+const every: FrameBook = (name) => (name.startsWith('body-ice/') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 1 });
+/** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
+const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 
 describe('the veteran ring at the rim\'s own widths in every window (BUILD-46, 12 (b); before it BUILD-31, 8 (a))', () => {
   // The four windows of the proofs, in device px, and the cap row of each (src/core/window.ts l.30): the
@@ -115,7 +122,7 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     for (const word of [undefined, settingWord('flashing')]) {
       const f = flashOf(word);
       expect(f).toHaveLength(1);
-      expect(f[0]).toMatchObject({ tint: WHITE, alpha: 1 });
+      expect(f[0]).toMatchObject({ tint: PULSE, alpha: 1 });
     }
     expect(flashOf(undefined, 0)).toHaveLength(0);
   });
@@ -128,11 +135,11 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     const f = flashOf(FLASHING_REDUCED);
     const tint = reducedHitTint();
     expect(f).toHaveLength(1);
-    // on's colour (the white shape's own), not the dark edge that stood before the ruling
-    expect(f[0]!.tint).toBe(WHITE);
+    // on's colour (the pulse's, the setting HitFlash_rgb), not the dark edge that stood before the ruling
+    expect(f[0]!.tint).toBe(PULSE);
     expect(f[0]!.tint).not.toBe(lineColour('edge_dark_rgb'));
     expect(f[0]).toMatchObject({ tint: tint.rgb, alpha: tint.alpha, add: false });
-    expect(tint).toEqual({ rgb: WHITE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
+    expect(tint).toEqual({ rgb: PULSE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
     expect(tint.alpha).toBeGreaterThan(0);
     // capped: never above half of on's (on lays its shape whole)
     expect(tint.alpha).toBeLessThanOrEqual(flashOf(undefined)[0]!.alpha / 2);
@@ -273,7 +280,7 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
 
   it('HOLD 1 (the lead, Dec 4, 2026, 7:39 AM MT): no solid ice over the body\'s middle, down to the smallest body at one device px a line: every shard stands and points outside the middle third of the body\'s box', () => {
     // the bodies' boxes in L as the pack's frames give them: a wide low one, a square one, a tall one; and the regular's own drawn length
-    const boxes: FrameBook[] = [every, () => ({ wL: 1, hL: 1, ax: 0.5, ay: 1 }), () => ({ wL: 2, hL: 1, ax: 0.5, ay: 1 })];
+    const boxes: FrameBook[] = [every, (name) => (every(name) === null ? null : { wL: 1, hL: 1, ax: 0.5, ay: 1 }), (name) => (every(name) === null ? null : { wL: 2, hL: 1, ax: 0.5, ay: 1 })];
     let seen = 0;
     for (const book of boxes) {
       for (const pixelL of [undefined, 1 / 80]) {
@@ -401,10 +408,14 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
 
   it('is named with the bodies\' painters, once a pack that holds painted bodies', () => {
     const named: string[] = [];
-    const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (painter === frozenMark) named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
+    const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (kind === FROZEN_ITEM.kind && look === FROZEN_ITEM.look && typeof painter === 'function') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
     const packs = [...new Set(bodyLines().map((l) => l.pack))];
-    expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${FROZEN_ITEM.form}`));
-    expect(count).toBe(bodyLines().length + packs.length);
+    // named for EVERY form: the scene's status item says its body's form (its ask of Dec 5, 2026, 8:30 AM MT),
+    // and the register finds a line of ANY for the form '' as for a body's (thaw.test.ts proves both)
+    expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${STATUS_FORM}`));
+    expect(STATUS_FORM).toBe(ANY);
+    // a pack's two lines more: this item and its thaw's (thaw.test.ts)
+    expect(count).toBe(bodyLines().length + 2 * packs.length);
     expect(frozenOf({ ...item({ flags: FLAG.stunned }), deadAt: 3 } as WorldItem)).toBe(false);
   });
 
@@ -464,7 +475,7 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     expect([veil.x, veil.y, veil.tint, veil.alpha, veil.add]).toEqual([3, 4, ice.rgb, ICE.fill, false]);
     expect(over.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
     const hit = over[over.length - 2]!;
-    expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, WHITE]);
+    expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, PULSE]);
     // the rim lies outside the veil: no line of it at the body's own place
     expect([...gold, ...dark].some((p) => p.x === 3 && p.y === 4)).toBe(false);
     expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - every('')!.hL / 2, w: every('')!.wL, h: every('')!.hL, alpha: 1 });

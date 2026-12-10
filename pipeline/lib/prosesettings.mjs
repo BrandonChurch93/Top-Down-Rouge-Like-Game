@@ -55,10 +55,13 @@ export function readProseSettings(byPath, planDir, settings, where) {
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ProseSettingError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
+    // A share the plan writes in hundredths ("8% height") keeps its sign, as the shares of the plan's tables do
+    // (quiver_extra_hit_share): the name says no unit, so the value must. A name that ends _pct says it itself.
+    const hundredths = /_share$/.test(name) && places[1].startsWith('%');
     const unit = UNIT.exec(places[1])?.[1];
     // A number in a word keeps the plan's word as its raw text; its value is the word's number.
     if (byName && !Object.hasOwn(settings, hits[0].m[1].toLowerCase())) throw new ProseSettingError(`${at}: "${hits[0].m[1]}" of ${file} line ${hits[0].line} is no named value of the plan (no setting ${hits[0].m[1].toLowerCase()})`);
-    const entry = byWord ? { ...parseValue(String(WORD_NUMBERS[hits[0].m[1].toLowerCase()])), raw: hits[0].m[1] } : parseValue(unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
+    const entry = byWord ? { ...parseValue(String(WORD_NUMBERS[hits[0].m[1].toLowerCase()])), raw: hits[0].m[1] } : parseValue(hundredths ? `${hits[0].m[1]}%` : unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
     const kind = byColour ? 'colour' : byName || byCode ? 'word' : 'number';
     if (!entry.parsed || entry.kind !== kind) throw new ProseSettingError(`${at}: "${entry.raw}" of ${file} line ${hits[0].line} does not read as one ${kind}`);
     values[name] = entry;

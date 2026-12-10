@@ -4,8 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { COLUMNS, NOT_SET, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
-import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
+import { COLUMNS, NOT_SET, PHASE_COLUMN, SETTER, WAY_OUT_COLUMNS, afterEndWords, countLine, endWords, judgedRows, judgedText, rowCells, scrollWords, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
+import { SCROLLS, configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -17,7 +17,7 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '../..');
 type View = Record<string, unknown> | null;
-type Config = { windows: Record<string, { name?: string; width: number; height: number }>; units: Record<string, { views: Record<string, View>; viewsNote?: string }> };
+type Config = { windows: Record<string, { name?: string; width: number; height: number }>; units: Record<string, { builtInPhase?: number; views: Record<string, View>; viewsNote?: string }> };
 const real = (): Config => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as Config;
 const windows = configWindows(real()) as Record<string, { width: number; height: number }>;
 const names = Object.keys(windows);
@@ -71,6 +71,24 @@ describe('the judged list of the config as it stands', () => {
     expect(text).toContain(countLine(list));
     for (const w of list.waiting) expect(text).toContain(`\`${w.unit}\`: ${w.views} views, ${w.note}`);
   });
+
+  // The lead's rule of Dec 4, 2026, 3:27 PM MT, (d): "a view of a later phase that is not set is printed with the
+  // phase that sets it and what it waits on"; kit/07-QUALITY-BAR.md l.97: "in the phase that first builds the unit".
+  it('says of every row the phase that sets it, the unit\'s builtInPhase of the config, in a column of its own', () => {
+    const at = COLUMNS.indexOf(PHASE_COLUMN);
+    expect(at).toBeGreaterThan(-1);
+    expect(COLUMNS.at(-1)).toBe('Replay');
+    for (const row of list.rows) {
+      const phase = cfg.units[row.unit]!.builtInPhase;
+      expect(Number.isInteger(phase), row.unit).toBe(true);
+      expect(row.phase, `${row.unit}.${row.view}`).toBe(phase);
+      expect(rowCells(row)[at]).toBe(String(phase));
+    }
+    // A view that is not set says its phase all the same, beside what it waits on.
+    const waits = list.rows.filter((r) => !r.set);
+    expect(waits.length).toBeGreaterThan(0);
+    for (const row of waits) expect(rowCells(row)[at]).not.toBe('');
+  });
 });
 
 describe('a view of the judged list', () => {
@@ -91,7 +109,12 @@ describe('a view of the judged list', () => {
     const [row, clipRow] = list.rows as [typeof list.rows[number], typeof list.rows[number]];
     expect(row).toMatchObject({ unit: 'trial', view: 'still1', kind: 'still', seed: still.seed, level, second: still.second, window: firstWindow, replay: found.path, set: true });
     const cells = rowCells(row);
-    expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, `\`${found.path}\``]);
+    // The unit of this trial names no phase: the cell is empty, and a unit that names one shows it.
+    expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, '', `\`${found.path}\``]);
+    const phased = oneUnit({ still1: still });
+    phased.units.trial!.builtInPhase = Object.values(real().units)[0]!.builtInPhase!;
+    const [inPhase] = judgedRows(phased, { windows, find: () => found }).rows;
+    expect(rowCells(inPhase!)[COLUMNS.indexOf(PHASE_COLUMN)]).toBe(String(phased.units.trial!.builtInPhase));
     expect(rowCells(clipRow)[COLUMNS.indexOf('Second')]).toBe(`${clip.second}, for ${clip.lengthSeconds} s`);
   });
 
@@ -109,6 +132,39 @@ describe('a view of the judged list', () => {
     expect(plain.limit).toBeNull();
     // A view that is not set says no end, whatever the config holds.
     const waits = judgedRows(oneUnit({ still4: { ...still, seed: null, end: 'Defeat' } }), { windows, files: [] });
+    expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);
+  });
+
+  it('names the moment of the end\'s screen where the view holds one, after the screen\'s name, and none on a view that names no end', () => {
+    const list = judgedRows(oneUnit({ still1: { ...still, endMoment: 'a_moment' }, still4: { ...still, shows: 'the Results', end: 'Defeat', endMoment: 'a_moment' }, still5: { ...still, shows: 'the Results', end: 'Defeat' } }), { windows, find: () => found });
+    const [plain, ended, bare] = list.rows as [typeof list.rows[number], typeof list.rows[number], typeof list.rows[number]];
+    expect([plain.endMoment, ended.endMoment, bare.endMoment]).toEqual([null, 'a_moment', null]);
+    const at = COLUMNS.indexOf('What it shows');
+    expect(rowCells(plain)[at]).toBe(still.shows);
+    expect(rowCells(ended)[at]).toBe(`the Results. ${endWords('Defeat', 'a_moment')}`);
+    expect(endWords('Defeat', 'a_moment')).toContain('`a_moment`');
+    expect(endWords('Defeat', 'a_moment')).not.toBe(endWords('Defeat'));
+    expect(rowCells(bare)[at]).toBe(`the Results. ${endWords('Defeat')}`);
+  });
+
+  it('says of a view whose list is turned that it is, and of a view after the ride\'s end how many calls after, each after the table\'s own words and after the end\'s', () => {
+    const [word] = SCROLLS as [string];
+    const list = judgedRows(oneUnit({ still1: still, still2: { ...still, scroll: word }, still3: { ...still, afterEnd: 4 }, still4: { ...still, shows: 'the Results', end: 'Defeat', scroll: word, limit: 'A LIMIT: two.' } }), { windows, find: () => found });
+    const [plain, turned, after, all] = list.rows as [typeof list.rows[number], typeof list.rows[number], typeof list.rows[number], typeof list.rows[number]];
+    expect([plain.scroll, turned.scroll, after.scroll, all.scroll]).toEqual([null, word, null, word]);
+    expect([plain.afterEnd, turned.afterEnd, after.afterEnd, all.afterEnd]).toEqual([null, null, 4, null]);
+    const at = COLUMNS.indexOf('What it shows');
+    expect(rowCells(plain)[at]).toBe(still.shows);
+    expect(rowCells(turned)[at]).toBe(`${still.shows}. ${scrollWords(word)}`);
+    expect(rowCells(after)[at]).toBe(`${still.shows}. ${afterEndWords(4)}`);
+    expect(rowCells(all)[at]).toBe(`the Results. ${endWords('Defeat')} ${scrollWords(word)} A LIMIT: two.`);
+    expect(scrollWords(word)).toContain(word);
+    expect(scrollWords(word)).toMatch(/wheel/);
+    expect(afterEndWords(4)).toContain('4 calls');
+    expect(afterEndWords(1)).toContain('1 call ');
+    expect(afterEndWords(4)).not.toBe(afterEndWords(5));
+    // A view that is not set says neither, whatever the config holds.
+    const waits = judgedRows(oneUnit({ still2: { ...still, seed: null, scroll: word } }), { windows, files: [] });
     expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);
   });
 

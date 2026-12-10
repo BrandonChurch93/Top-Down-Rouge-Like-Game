@@ -1,0 +1,212 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Powder-Badger of EN4 (EN4-3); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose boots the script cannot read alone (a keg on the ground beside them), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the boots where a pose does not stand on it. 'steady' names the clips whose keys keep one upper body and differ in the legs alone (the walk): cut-keys.py stands their upper body where it stands over the boots on the mean of the clip's own keys. Every key is whole: the frame of kegs, the match and the apron are baked in. HIS STRONGER FORM (EN9-3, one great barrel on his back): the sheets named in 'byBody' hold as their scale figure the pose of EN9-3, taller than EN4-3 by its barrel, so cut-keys.py scales them by the height of his BODY, the cap's top to the ground, measured on the approved crop of EN4-3 ('reference.crop', the cap's own columns 'reference.cap'). For the keys in which the great barrel stands on the ground (barrel-tell-2, -3, -4) 'stance' names the BARREL's own first and last column on the sheet, not the boots': the barrel stands on the key's ground point, where the set barrel piece (body-la1-great-barrel) is laid from the tick the wind-up ends, and he stands beside it.",
+ "reference": {
+  "key": "EN4-3 Powder-Badger",
+  "heightPx": 512,
+  "crop": "passed-in/EN4-3-crop-alpha.png",
+  "cap": [
+   346,
+   400
+  ]
+ },
+ "canvas": {
+  "width": 1400,
+  "height": 1000,
+  "footX": 700,
+  "footY": 900
+ },
+ "sheets": {
+  "t1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_rest.png": [
+   "cal",
+   "rest-1",
+   "rest-2",
+   "rest-3",
+   "open-1"
+  ],
+  "t1_entry.png": [
+   "cal",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "entry-4"
+  ],
+  "t1_flinch.png": [
+   "cal",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "death-1"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-2",
+   "death-3"
+  ],
+  "t1_lobtell.png": [
+   "cal",
+   "lob-tell-1",
+   "lob-tell-2",
+   "lob-tell-3",
+   "lob-strike-1"
+  ],
+  "t1_lobrec.png": [
+   "cal",
+   "lob-rec-1",
+   "lob-rec-2",
+   "hold-1",
+   "hold-2"
+  ],
+  "t2_roll.png": [
+   "cal",
+   "roll-tell-1",
+   "roll-tell-2",
+   "roll-tell-3",
+   "roll-strike-1"
+  ],
+  "t1_rollrec.png": [
+   "cal",
+   "watch-1",
+   "clap-1",
+   "hold-3",
+   "soot-1"
+  ],
+  "t1_ring.png": [
+   "cal",
+   "ring-tell-1",
+   "ring-tell-2",
+   "ring-tell-3",
+   "cough-1"
+  ],
+  "t1_blast.png": [
+   "cal",
+   "blast-1",
+   "blast-2",
+   "blast-3",
+   "blast-4"
+  ],
+  "t1_hunt.png": [
+   "cal",
+   "hunt-1",
+   "hunt-2",
+   "hunt-3"
+  ],
+  "t1_dreadentry.png": [
+   "cal",
+   "dreadentry-1",
+   "dreadentry-2",
+   "dreadentry-3",
+   "dreadentry-4"
+  ],
+  "t2_barrela.png": [
+   "cal",
+   "barrel-tell-1",
+   "barrel-tell-2"
+  ],
+  "t3_barrelb.png": [
+   "cal",
+   "barrel-tell-3",
+   "barrel-tell-4"
+  ],
+  "t1_barrelc.png": [
+   "cal",
+   "barrel-turn-1",
+   "barrel-look-1"
+  ],
+  "t1_barrelrun.png": [
+   "cal",
+   "barrel-run-1",
+   "barrel-run-2",
+   "barrel-run-3",
+   "barrel-run-4"
+  ]
+ },
+ "steady": [
+  "move",
+  "barrel-run"
+ ],
+ "stance": {
+  "roll-tell-1": [
+   314,
+   530
+  ],
+  "roll-tell-2": [
+   682,
+   870
+  ],
+  "roll-tell-3": [
+   1009,
+   1200
+  ],
+  "barrel-tell-2": [
+   1462,
+   1603
+  ],
+  "barrel-tell-3": [
+   874,
+   1016
+  ],
+  "barrel-tell-4": [
+   1465,
+   1576
+  ]
+ },
+ "byBody": [
+  "t1_dreadentry.png",
+  "t2_barrela.png",
+  "t3_barrelb.png",
+  "t1_barrelc.png",
+  "t1_barrelrun.png"
+ ],
+ "laid": {
+  "note": "THE KEG OF THE DEATH (O2024). What cut-keys.py lays on a key after it is cut: `of` the key of his that holds the thing whole and apart from him, `at` a point of that key's canvas inside the thing, `leaveOut` boxes of that canvas left out of it (the flame of the fuse: he has dropped the match and no dropped keg burns), `turn` degrees counter-clockwise, `scale`, `foot` the point of this key's canvas on which the middle of the thing's lowest row stands. The keg is the one that falls from his paw in hold-2 (original/t1_lobrec.png). death-1: as it falls there, beside the match he drops. death-2: turned upright and stood where death-3 holds the keg he slumps over; one scale for both, at which the stood keg is as wide as death-3's.",
+  "death-1": {
+   "of": "hold-2",
+   "at": [
+    860,
+    700
+   ],
+   "leaveOut": [
+    [
+     880,
+     610,
+     920,
+     649
+    ]
+   ],
+   "turn": 0,
+   "scale": 1.27,
+   "foot": [
+    912,
+    884
+   ]
+  },
+  "death-2": {
+   "of": "hold-2",
+   "at": [
+    860,
+    700
+   ],
+   "leaveOut": [
+    [
+     880,
+     610,
+     920,
+     649
+    ]
+   ],
+   "turn": 27,
+   "scale": 1.27,
+   "foot": [
+    762,
+    888
+   ]
+  }
+ }
+}

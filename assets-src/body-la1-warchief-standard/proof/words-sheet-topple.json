@@ -1,0 +1,209 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief's standard told how it stands, toppled and heaved up again, THE DEV PAGE HANDS THE WORDS, no claim at play, wide window, 100 and 300 percent, main 054cb0ea - 3000x2761.jpg",
+ "bytes": 2930232,
+ "sha256": "b9e23661420f325c6fb824b594ba0bfa4c05c74e40776b2736752dda624b114e",
+ "main": "main 054cb0ea",
+ "tree": "TREE: 6127e27584555e1b7edccd634131c4754dfaa9eb, no uncommitted file of src/ or assets-src/",
+ "claimAtPlay": false,
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41549,
+ "end": {
+  "route": "clear",
+  "tick": 40559,
+  "bankedGold": 1307,
+  "runLevel": 35,
+  "kills": 4984
+ },
+ "kills": [
+  {
+   "step": 41477,
+   "tick": 40487,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 40849,
+  "to": 41028,
+  "frames": 180,
+  "every": 6,
+  "moment": [
+   "raise",
+   "",
+   "0"
+  ],
+  "fight": 2,
+  "box": {
+   "w": 560,
+   "h": 340,
+   "left": 280,
+   "above": 250
+  }
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 40849,
+   "words": "frame 0, step 40849: entry; rules: no standard in the rules; HANDED: nothing"
+  },
+  {
+   "frame": 6,
+   "step": 40855,
+   "words": "frame 6, step 40855: tell W1; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 12,
+   "step": 40861,
+   "words": "frame 12, step 40861: tell W1; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 18,
+   "step": 40867,
+   "words": "frame 18, step 40867: tell W1; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 24,
+   "step": 40873,
+   "words": "frame 24, step 40873: tell W1; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 30,
+   "step": 40879,
+   "words": "frame 30, step 40879: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 36,
+   "step": 40885,
+   "words": "frame 36, step 40885: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 42,
+   "step": 40891,
+   "words": "frame 42, step 40891: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 48,
+   "step": 40897,
+   "words": "frame 48, step 40897: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 54,
+   "step": 40903,
+   "words": "frame 54, step 40903: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 60,
+   "step": 40909,
+   "words": "frame 60, step 40909: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 66,
+   "step": 40915,
+   "words": "frame 66, step 40915: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 72,
+   "step": 40921,
+   "words": "frame 72, step 40921: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 78,
+   "step": 40927,
+   "words": "frame 78, step 40927: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 84,
+   "step": 40933,
+   "words": "frame 84, step 40933: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 90,
+   "step": 40939,
+   "words": "frame 90, step 40939: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 96,
+   "step": 40945,
+   "words": "frame 96, step 40945: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 102,
+   "step": 40951,
+   "words": "frame 102, step 40951: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 108,
+   "step": 40957,
+   "words": "frame 108, step 40957: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 114,
+   "step": 40963,
+   "words": "frame 114, step 40963: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 120,
+   "step": 40969,
+   "words": "frame 120, step 40969: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 126,
+   "step": 40975,
+   "words": "frame 126, step 40975: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 132,
+   "step": 40981,
+   "words": "frame 132, step 40981: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 138,
+   "step": 40987,
+   "words": "frame 138, step 40987: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 144,
+   "step": 40993,
+   "words": "frame 144, step 40993: raise; rules: standard LIES; HANDED: state lie, until"
+  },
+  {
+   "frame": 150,
+   "step": 40999,
+   "words": "frame 150, step 40999: rest; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 156,
+   "step": 41005,
+   "words": "frame 156, step 41005: rest; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 162,
+   "step": 41011,
+   "words": "frame 162, step 41011: rest; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 168,
+   "step": 41017,
+   "words": "frame 168, step 41017: rest; rules: standard planted; HANDED: nothing"
+  },
+  {
+   "frame": 174,
+   "step": 41023,
+   "words": "frame 174, step 41023: rest; rules: standard planted; HANDED: nothing"
+  }
+ ],
+ "framesAt300": [
+  27,
+  32,
+  36,
+  40,
+  132,
+  142
+ ],
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "pack": "public/assets",
+ "factsSha256": "507b339b5f47683d446d2f86511d971bd8ecbaed62bc2363638cabe561929bc0",
+ "stillFactsSha256": "db5c96fb9133583781137fc674c1638dde4db09c30c20b1f6beceb652aabf252"
+}

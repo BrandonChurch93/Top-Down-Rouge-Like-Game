@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineInData, lineNumber, LINES_IN_DATA, LINES_OF_PROSE, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
 import { enemyAttackNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { attackOf } from '../../../src/world/bodies/clip';
 import { mixRgb, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
@@ -13,6 +13,7 @@ import type { FrameBook } from '../../../src/world/bodies/regular';
 import { read } from '../../../src/world/bodies/plan-lines.mjs';
 import kept from '../../../src/world/bodies/plan-lines.json';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { withWord } from './made';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
@@ -21,7 +22,8 @@ const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id:
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined };
 function sink(now: number): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
-  return { laid, sink: { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay }); } } };
+  // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
+  return { laid, sink: withWord({ now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay }); } }) };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 
@@ -86,13 +88,16 @@ describe('the painter of a regular painted body', () => {
 
   it('names its painter for the pack that holds its frames, and nothing while no pack can stand', () => {
     const named: string[] = [];
-    // the bodies' lines; the one line a pack more is the ice of the scene's `frozen` item (frozen.test.ts)
+    // the bodies' lines; the two lines a pack more are the ice of the scene's `frozen` item (frozen.test.ts) and its thaw (thaw.test.ts)
     const packs = new Set(bodyLines().map((l) => l.pack)).size;
-    expect(installBodies({ paint: (pack, kind, look, form) => { if (kind === 'enemy') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length + packs);
+    expect(installBodies({ paint: (pack, kind, look, form) => { if (kind === 'enemy') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length + 2 * packs);
     // each body in each form it comes in at the regular's size (work/SAMPLE-MAP.md l.41, l.43); then the big bodies' own lines
-    expect(named.slice(0, 7)).toEqual([
+    // (every painted regular in the three forms since Dec 5, 2026: forms.test.ts)
+    expect(named.slice(0, 11)).toEqual([
       'la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_boar_raider event', 'la1 enemy enemy_la1_boar_raider helper',
-      'la1 enemy enemy_la1_gargoyle_hound regular', 'la1 enemy enemy_la1_gargoyle_hound event',
+      'la1 enemy enemy_la1_gargoyle_hound regular', 'la1 enemy enemy_la1_gargoyle_hound event', 'la1 enemy enemy_la1_gargoyle_hound helper',
+      // the Ogre-Knight, a Heavy regular (EN1-3), from his own part
+      'la1 enemy enemy_la1_ogre_knight regular', 'la1 enemy enemy_la1_ogre_knight event', 'la1 enemy enemy_la1_ogre_knight helper',
       // the elite of each (work/SAMPLE-MAP.md l.42, l.44), from its own part
       'la1 enemy enemy_la1_boar_raider elite', 'la1 enemy enemy_la1_gargoyle_hound elite',
     ]);
@@ -203,7 +208,12 @@ describe('the painter of a regular painted body', () => {
     expect(going.golds).toEqual([]);
     expect(going.alpha).toBeGreaterThan(0);
     expect(going.alpha).toBeLessThan(1);
-    expect(at(death.ticks).alpha).toBe(0);
+    // at the clip's own end nothing of it is laid at all: not a frame at no opacity (the lead, Dec 7, 2026, 9:35 PM MT;
+    // dead-spent.test.ts), and the tick before it the last key is still laid
+    expect(at(death.ticks - 1).key).toBe(`${ELITE.part}/death-${death.starts.length}`);
+    const spent = sink(DEAD + death.ticks);
+    regularPainter(elite, every)(item({ form: 'elite', deadAt: DEAD } as Partial<WorldItem>), spent.sink);
+    expect(spent.laid).toEqual([]);
     // a regular's death has no such half: it fades over its whole last key
     expect(body.clips.rimGoesDark).toBe(false);
     expect(mixRgb(rim.goldRgb, rim.darkRgb, 0)).toBe(rim.goldRgb);
@@ -386,7 +396,13 @@ describe('the painter of a regular painted body', () => {
   });
 
   it('reads from src/data every line the plan gives in prose (DV16, DV31; O173), and the scripts\' copy of them says the same', () => {
-    expect([...LINES_IN_DATA].sort()).toEqual(Object.keys(kept.values).sort());
+    expect([...LINES_IN_DATA, ...LINES_OF_PROSE].sort()).toEqual(Object.keys(kept.values).sort());
+    // TODAY: no line stands in the plan's prose alone (the lords' six and the crows' three are settings since
+    // DV74, Dec 6, 2026); a line that does goes red here on the day the data names it, and is moved to LINES_IN_DATA.
+    for (const name of LINES_OF_PROSE) {
+      expect(lineInData(name), `${name} is named by src/data now: move it to LINES_IN_DATA`).toBe(false);
+      expect(lineNumber(name), name).toBe(kept.values[name].value);
+    }
     for (const name of LINES_IN_DATA) {
       const line = kept.values[name].value;
       if (typeof line === 'string') {

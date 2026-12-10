@@ -1,0 +1,518 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_firm.py",
+ "tree": "427855ecc4904aaea743cf3590ec49e6f1a79c81",
+ "the_stills_tree": "391aeab37b71bf68404a66995536fc66aedecae2",
+ "main": "the bodies as on main fe55e8f6",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_offer": {
+  "folder": "out/work/floors/firm11",
+  "pack": "out/work/floors/firm11-pack",
+  "files": [
+   "base.png"
+  ],
+  "made": "python3 assets-src/floor-la1/offer_base.py <the take> <folder>",
+  "part": "floor-la1",
+  "offer": "base",
+  "take": "floor_base_t11.png",
+  "take_sha256": "5c668b58f08bb3c9632b0bd6dca9976ca4c41d5bc4eaa961f509ef667fbd1f74",
+  "take_px": [
+   1254,
+   1254
+  ],
+  "base_px": [
+   1094,
+   1094
+  ],
+  "base_sha256": "912e0d57521437f08e423f1e119c6a49e9493c7a6b70d9ffe2b359115ac44a12",
+  "base_bytes": 2159641,
+  "base_in_use_sha256": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "overlap_px": 160,
+  "mean_rgb": [
+   130.6,
+   125,
+   40.5
+  ],
+  "frames_added": 0
+ },
+ "the_tile_px": [
+  1094,
+  1094
+ ],
+ "nothing_packed_no_file_of_the_game": true,
+ "views": {
+  "start": {
+   "ipad": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.322903732061257,
+     "w": 15.588457268119896,
+     "h": 11.691342951089922
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 131.38,
+    "the_tiles_side_L": 8.327036999999999,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 1.0,
+    "the_whole_stills_differ_px": 2925717,
+    "the_bare_fields_differ_px": 2959035,
+    "the_box_of_the_plainest_grass": [
+     468,
+     832,
+     754,
+     1022
+    ],
+    "lays": {
+     "today": {
+      "the_tiles_side_measured_on_the_bare_field_px": 1094.0,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 1094.0,
+      "far_from_its_own_tile_laid_there": 0.99,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 12.26,
+      "at_the_shift_px_of_the_other": [
+       -3,
+       -3
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 4.8
+     },
+     "new": {
+      "the_tiles_side_measured_on_the_bare_field_px": 1094.0,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 1094.0,
+      "far_from_its_own_tile_laid_there": 1.01,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 12.33,
+      "at_the_shift_px_of_the_other": [
+       -2,
+       2
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.06
+     }
+    },
+    "stills": {
+     "today": {
+      "file": "out/work/floors/firm-today-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "84e66f5bd51a38443f0cea8d0f4d1a55617185bb7f5c1d6420993b59a618f3b6"
+     },
+     "today_bare": {
+      "file": "out/work/floors/firm-today-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "c8d23cd1c0794bfdfbe9e8e2d6a45ada52c3dff35858ba71c0981884ace122f3"
+     },
+     "new": {
+      "file": "out/work/floors/firm-new-data/courtyard-ipad-at-data-through-the-door.png",
+      "sha256": "dd2a38ed1d21fd70090582c7ba587bee755651aac5d2b13b4c26be4f08d77c9c"
+     },
+     "new_bare": {
+      "file": "out/work/floors/firm-new-data/courtyard-ipad-at-data-today-bare.png",
+      "sha256": "3c8fa3bfea8f4ca5835844151bf288c1bf20f488e31d009199dc50ff274f8353"
+     }
+    },
+    "the_box_of_the_wear_and_the_paving": {
+     "box": [
+      650,
+      1326,
+      936,
+      1516
+     ],
+     "shares_paving_earth_grass_today": [
+      0.184,
+      0.583,
+      0.232
+     ],
+     "mean_step_between_neighbours_today": 5.31,
+     "mean_step_between_neighbours_new": 5.5
+    },
+    "the_knight_on_the_still_px": [
+     1024.0,
+     836.7
+    ]
+   },
+   "phoneUpright": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -3.258931153670189,
+     "w": 9.168752430225203,
+     "h": 19.877295344915705
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 128.59,
+    "the_tiles_side_L": 8.327036999999999,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.979,
+    "the_whole_stills_differ_px": 2844483,
+    "the_bare_fields_differ_px": 2844483,
+    "the_box_of_the_plainest_grass": [
+     26,
+     1196,
+     312,
+     1386
+    ],
+    "lays": {
+     "today": {
+      "the_tiles_side_measured_on_the_bare_field_px": 1071.0,
+      "measured_along": "y",
+      "the_lays_side_times_the_stills_px_a_L": 1070.76,
+      "far_from_its_own_tile_laid_there": 0.84,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 12.14,
+      "at_the_shift_px_of_the_other": [
+       -1,
+       -3
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 4.58
+     },
+     "new": {
+      "the_tiles_side_measured_on_the_bare_field_px": 1071.0,
+      "measured_along": "y",
+      "the_lays_side_times_the_stills_px_a_L": 1070.76,
+      "far_from_its_own_tile_laid_there": 0.82,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 12.26,
+      "at_the_shift_px_of_the_other": [
+       -4,
+       3
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 4.71
+     }
+    },
+    "stills": {
+     "today": {
+      "file": "out/work/floors/firm-today-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "f73f6f1fa7443164596bbe12cef167b19010040ee60804b3a9a9e1d4a044d1e7"
+     },
+     "today_bare": {
+      "file": "out/work/floors/firm-today-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "f73f6f1fa7443164596bbe12cef167b19010040ee60804b3a9a9e1d4a044d1e7"
+     },
+     "new": {
+      "file": "out/work/floors/firm-new-data/courtyard-phoneUpright-at-data-through-the-door.png",
+      "sha256": "168d718225b4ca6e8aea99a90af2db93928c5a5fe7ca73b12c7a573789d003ab"
+     },
+     "new_bare": {
+      "file": "out/work/floors/firm-new-data/courtyard-phoneUpright-at-data-today-bare.png",
+      "sha256": "168d718225b4ca6e8aea99a90af2db93928c5a5fe7ca73b12c7a573789d003ab"
+     }
+    },
+    "the_box_of_the_wear_and_the_paving": {
+     "box": [
+      416,
+      26,
+      702,
+      216
+     ],
+     "shares_paving_earth_grass_today": [
+      0.182,
+      0.614,
+      0.203
+     ],
+     "mean_step_between_neighbours_today": 5.42,
+     "mean_step_between_neighbours_new": 5.53
+    },
+    "the_knight_on_the_still_px": [
+     589.5,
+     1208.4
+    ]
+   },
+   "wide": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.26025001401766,
+     "w": 18,
+     "h": 10.125
+    },
+    "the_start_of_the_view": 0.75,
+    "px_a_L": 106.67,
+    "the_tiles_side_L": 8.327036999999999,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.812,
+    "the_whole_stills_differ_px": 1926945,
+    "the_bare_fields_differ_px": 1952390,
+    "the_box_of_the_plainest_grass": [
+     104,
+     312,
+     390,
+     502
+    ],
+    "lays": {
+     "today": {
+      "the_tiles_side_measured_on_the_bare_field_px": 888.0,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 888.22,
+      "far_from_its_own_tile_laid_there": 1.23,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 11.34,
+      "at_the_shift_px_of_the_other": [
+       4,
+       4
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.36
+     },
+     "new": {
+      "the_tiles_side_measured_on_the_bare_field_px": 888.0,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 888.22,
+      "far_from_its_own_tile_laid_there": 1.24,
+      "at_the_shift_px": [
+       0,
+       4
+      ],
+      "far_from_the_other_tile_laid_there": 11.18,
+      "at_the_shift_px_of_the_other": [
+       -3,
+       -1
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.73
+     }
+    },
+    "stills": {
+     "today": {
+      "file": "out/work/floors/firm-today-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "e874f3fbae5239d966adb4d248dd7c81b930244e976fa6b7b386609b4bbe31b9"
+     },
+     "today_bare": {
+      "file": "out/work/floors/firm-today-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "9c2ad474a5d5f028bfd97c92dec8d5dc1fc4e530a6a279bd5fda655dcca6ccfe"
+     },
+     "new": {
+      "file": "out/work/floors/firm-new-data/courtyard-wide-at-data-through-the-door.png",
+      "sha256": "fd4e6d51d21b38b067fed8982d3aae331acb179ae6ef4725db07fb0d2d78e8bf"
+     },
+     "new_bare": {
+      "file": "out/work/floors/firm-new-data/courtyard-wide-at-data-today-bare.png",
+      "sha256": "d7d6d1c6db455802e2e4f914495a68038767c899b4ec6017b1dcd8155b3f4d44"
+     }
+    },
+    "the_knight_on_the_still_px": [
+     960.0,
+     589.1
+    ]
+   }
+  },
+  "whole": {
+   "ipad": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -4.727431885322541,
+     "w": 20.784609690826528,
+     "h": 15.588457268119896
+    },
+    "the_start_of_the_view": 1,
+    "px_a_L": 98.53,
+    "the_tiles_side_L": 8.327036999999999,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.75,
+    "the_whole_stills_differ_px": 2933424,
+    "the_bare_fields_differ_px": 2955204,
+    "the_box_of_the_plainest_grass": [
+     1456,
+     1274,
+     1742,
+     1464
+    ],
+    "lays": {
+     "today": {
+      "the_tiles_side_measured_on_the_bare_field_px": 820.5,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 820.5,
+      "far_from_its_own_tile_laid_there": 0.83,
+      "at_the_shift_px": [
+       0,
+       3
+      ],
+      "far_from_the_other_tile_laid_there": 10.83,
+      "at_the_shift_px_of_the_other": [
+       -2,
+       1
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.73
+     },
+     "new": {
+      "the_tiles_side_measured_on_the_bare_field_px": 820.5,
+      "measured_along": "x",
+      "the_lays_side_times_the_stills_px_a_L": 820.5,
+      "far_from_its_own_tile_laid_there": 0.82,
+      "at_the_shift_px": [
+       0,
+       3
+      ],
+      "far_from_the_other_tile_laid_there": 10.8,
+      "at_the_shift_px_of_the_other": [
+       -2,
+       1
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.84
+     }
+    },
+    "stills": {
+     "today": {
+      "file": "out/work/floors/firm-today-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "00b78fdbda39a350c6daf6c88890c15e5f4a9d2ae5c588b48148f9a567bcc25f"
+     },
+     "today_bare": {
+      "file": "out/work/floors/firm-today-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "ecdd1fa207b235b09e2f29381433f7918af25eae58db75f5cf1d91d08c5c6d38"
+     },
+     "new": {
+      "file": "out/work/floors/firm-new-one/courtyard-ipad-at-one-through-the-door.png",
+      "sha256": "43e92576c4821bdaef0e0dfa5c8d1dc7454e67dd2410734361493190094e9b23"
+     },
+     "new_bare": {
+      "file": "out/work/floors/firm-new-one/courtyard-ipad-at-one-today-bare.png",
+      "sha256": "9b0c7961ad54c8054f4f27d743f4fe0d1b6ead0cc53f6ae7555e6193b5634d63"
+     }
+    },
+    "the_knight_on_the_still_px": [
+     1024.0,
+     859.4
+    ]
+   },
+   "phoneUpright": {
+    "tick": 59,
+    "clock_s": 0.98,
+    "the_view": {
+     "x": 0,
+     "y": -3.3088017808011143,
+     "w": 12.22500324030027,
+     "h": 26.503060459887607
+    },
+    "the_start_of_the_view": 1,
+    "px_a_L": 96.44,
+    "the_tiles_side_L": 8.327036999999999,
+    "one_px_of_the_tile_is_drawn_over_px_of_the_window": 0.734,
+    "the_whole_stills_differ_px": 2857853,
+    "the_bare_fields_differ_px": 2857853,
+    "the_box_of_the_plainest_grass": [
+     0,
+     364,
+     286,
+     554
+    ],
+    "lays": {
+     "today": {
+      "the_tiles_side_measured_on_the_bare_field_px": 803.0,
+      "measured_along": "y",
+      "the_lays_side_times_the_stills_px_a_L": 803.07,
+      "far_from_its_own_tile_laid_there": 0.6,
+      "at_the_shift_px": [
+       0,
+       3
+      ],
+      "far_from_the_other_tile_laid_there": 10.86,
+      "at_the_shift_px_of_the_other": [
+       2,
+       -4
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 5.84
+     },
+     "new": {
+      "the_tiles_side_measured_on_the_bare_field_px": 803.0,
+      "measured_along": "y",
+      "the_lays_side_times_the_stills_px_a_L": 803.07,
+      "far_from_its_own_tile_laid_there": 0.59,
+      "at_the_shift_px": [
+       0,
+       3
+      ],
+      "far_from_the_other_tile_laid_there": 11.09,
+      "at_the_shift_px_of_the_other": [
+       1,
+       4
+      ],
+      "mean_step_between_neighbours_in_the_grass_box": 6.04
+     }
+    },
+    "stills": {
+     "today": {
+      "file": "out/work/floors/firm-today-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "a40ea1f2f0b4b7a16013b1885906a63ac66c433bf768690a8860f117c0d3eda4"
+     },
+     "today_bare": {
+      "file": "out/work/floors/firm-today-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "a40ea1f2f0b4b7a16013b1885906a63ac66c433bf768690a8860f117c0d3eda4"
+     },
+     "new": {
+      "file": "out/work/floors/firm-new-one/courtyard-phoneUpright-at-one-through-the-door.png",
+      "sha256": "e2513f46681b4d80480cd8428e31164299db6751476298b48f55f805fece5bc4"
+     },
+     "new_bare": {
+      "file": "out/work/floors/firm-new-one/courtyard-phoneUpright-at-one-today-bare.png",
+      "sha256": "e2513f46681b4d80480cd8428e31164299db6751476298b48f55f805fece5bc4"
+     }
+    },
+    "the_knight_on_the_still_px": [
+     589.5,
+     1230.6
+    ]
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page 1 of 5, the iPad, the closer start, the bodies as on main fe55e8f6 - 1790x4082.jpg",
+   "bytes": 2133846,
+   "quality": 92,
+   "size": [
+    1790,
+    4082
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page 2 of 5, the iPad, the full view, the bodies as on main fe55e8f6 - 1790x2818.jpg",
+   "bytes": 1609783,
+   "quality": 92,
+   "size": [
+    1790,
+    2818
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page 3 of 5, the upright phone, the closer start, the bodies as on main fe55e8f6 - 1790x4242.jpg",
+   "bytes": 2231074,
+   "quality": 92,
+   "size": [
+    1790,
+    4242
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page 4 of 5, the upright phone, the full view, the bodies as on main fe55e8f6 - 1790x2898.jpg",
+   "bytes": 1675851,
+   "quality": 92,
+   "size": [
+    1790,
+    2898
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The grass painted firmer, one new take of the base beside today's, both at 8.33 L, LA1.3, page 5 of 5, the computer, the closer start, the whole window, the bodies as on main fe55e8f6 - 1790x3642.jpg",
+   "bytes": 2278481,
+   "quality": 92,
+   "size": [
+    1790,
+    3642
+   ]
+  }
+ ],
+ "fault": "(1) BLURRY WHERE IT SHOULD BE SHARP, now of the worn earth and the paving: beside the firm grass the worn earth, the tufts that stand in it and the slabs are the softer things of the picture (my fault 2 of the denser lay's sheet, NOT cured by this take: it is plainest at the closer start, where the floor's things are drawn larger than they were cut). What would cure it: the floor's things cut for the denser lay (about 1.31 megabytes of picture memory more, which waits on room in the pack), or a new take of the worn earth painted as firmly; neither is made. (2) FLAT OR PLASTIC MATERIAL, a pattern: every tuft of the new grass is one upright fan of blades of about one size and one strength, evenly spread; over a whole window the field reads as an even weave, busier and a little darker and yellower than today's, and it has no calm place. (3) ONE THING READS AS ANOTHER: the small things that lie in the grass (the yellow flowers, the two small stones) stand out less against the firmer blades than against today's soft grass; the knight keeps his outline. (4) VISIBLE SEAM OR EDGE: where the worn earth ends, its soft edge meets hard blades, so the earth reads a little as laid over the grass, not worn into it. (5) DOES NOT MATCH THE APPROVED PICTURE: Brandon's approved land 1 has soft, short grass; this take is drawn with harder strokes than it. Whether that is the gain he asked for is his to say.",
+ "seen": "LOOKED AT by me at the stills' own px before this sheet was made: of the new take, the iPad at the closer start about the knight and its lower left corner (two boxes of 860 by 660 px), the iPad at the full view about the knight, the upright phone at the closer start about the knight and at the full view below the knight (boxes of 860 by 660 px), and the iPad's whole window scaled down once; of today's take the same boxes of the iPad. NOT looked at at their own px: the rest of each still, the computer's still but as the scaled panel of the last page. Of the four takes made (11 to 14) each was looked at whole at its own px in four quarters; two were tried in the game's lay on the iPad at the closer start (11 and 14) and one is shown: take 11, firm three-tone blades with tufts of today's size. Take 14, the crispest, was not kept: its tufts are larger against the horse and at the whole window they stand in a plain grid. Takes 12 and 13 were not kept (12 softer than 11; 13's tufts read as small star plants in rows). WHAT I SEE: at 100 percent the blades of the new take are separate strokes where today's melt; the tile's repeat is not found by my eye in any window; the knight reads as before. The wear and the paving are the same files in both panels and are now the softer part."
+}

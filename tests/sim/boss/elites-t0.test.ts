@@ -16,7 +16,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { TEST_WEAPON, body, bossBody, bossFixture, events, hit, planNumber, tick, ticks, until, warn } from './helpers';
 import { buildModules, createSim, enemyById } from '../../../src/sim/index';
 import type { Enemy, Sim, SimEvent } from '../../../src/sim/index';
-import { BED_SEEDS, EveryTickRider, start } from '../integration/bed';
+import { BED_SEEDS, CAP_STEPS, EveryTickRider, start } from '../integration/bed';
 
 /**
  * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
@@ -93,6 +93,23 @@ describe('an elite alive at a warning, on the real modules', () => {
     step(): SimEvent[];
   }
 
+  /**
+   * The ride on to a tick of the world's clock, each step's events shown to `see` (which says true to stop
+   * there); it stops at the run's end too. BY THE WORLD'S CLOCK AND NOT BY A COUNT OF STEPS: a step that
+   * answers an overlay (a hand, a chest) moves no tick, and the plan's times of a warning are the world's
+   * (ENEMIES-bosses.md l.60, "At 1.0 s: the field clears"; `boss_warning_s`). The weapons' builder's finding
+   * of Dec 5, 2026, 10:03 PM MT on his aim proof c6b6d5ce: with the forward weapons on the direction last
+   * ridden this ride opens a hand inside the warning, and a count of steps ended short of the lock. The cap
+   * of the steps is the bed's own (CAP_STEPS), a test's clock.
+   */
+  function rideTo(ride: Ride, tick: number, see: (events: SimEvent[]) => boolean | void = () => {}): void {
+    const state = ride.sim.state;
+    for (let steps = 0; state.clock.tick < tick && state.run.end === null; steps++) {
+      if (steps >= CAP_STEPS) throw new Error(`the ride did not come to the tick ${tick} in ${CAP_STEPS} steps: it stands at ${state.clock.tick}`);
+      if (see(ride.step()) === true) return;
+    }
+  }
+
   /** The bed's ride to the first elite on the field, and on until he has a mark of his own laid or a second has passed. */
   function toElite(): { ride: Ride; elite: Enemy } {
     const seed = BED_SEEDS[0];
@@ -137,10 +154,15 @@ describe('an elite alive at a warning, on the real modules', () => {
     expect(ordinary()).toBeGreaterThan(0);
     // The warning is due: the boss module takes it on this step.
     state.due.bossWarning = 0;
-    // Where he stands as the warning's step begins: the place the event names (contract 3, eliteWithdrawn.pos).
-    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
+    // Where he stood when he was taken off: the place the event names (contract 3, E13, eliteWithdrawn.pos:
+    // "where it stood, as enemyKilled has it"). Read off his row AFTER the warning's step, not before it: the
+    // enemies move before the withdrawal in a step, so an elite who walks on that tick is taken off a stride
+    // on (the enemies' builder's finding of Dec 5, 2026, 2:15 AM MT, on its pack mend, where this ride's
+    // Captain walks there; on main he stands in a tell and the two places are one). The row taken off is not
+    // moved again, which the copy's check below and the hold of his health lean on.
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     expect(first.some((e) => e.type === 'bossWarning')).toBe(true);
     const gone = first.filter((e) => e.type === 'eliteWithdrawn');
     expect(gone).toEqual([{ type: 'eliteWithdrawn', id, body: elite.body, hp, pos: stood, tick: tick0 }]);
@@ -159,8 +181,8 @@ describe('an elite alive at a warning, on the real modules', () => {
     let cleared = -1;
     let locked = -1;
     const struck: SimEvent[] = [];
-    for (let i = 1; i <= lockAt && state.run.end === null; i++) {
-      for (const e of ride.step()) {
+    rideTo(ride, tick0 + lockAt, (events) => {
+      for (const e of events) {
         if (e.type === 'fieldCleared') cleared = state.clock.tick - tick0;
         if (e.type === 'ringLocked') locked = state.clock.tick - tick0;
         if (e.type === 'riderHit' && e.from === id) struck.push(e);
@@ -168,7 +190,8 @@ describe('an elite alive at a warning, on the real modules', () => {
       }
       expect(state.hazards.filter((h) => h.ownerId === id && h.phase !== 'spent')).toEqual([]);
       if (cleared < 0) expect(state.director.heldElites.map((h) => h.hp)).toEqual([hp]);
-    }
+    });
+    expect(state.clock.tick - tick0).toBe(lockAt);
     expect(cleared).toBe(clearAt);
     expect(locked).toBe(lockAt);
     expect(struck).toEqual([]);
@@ -179,7 +202,10 @@ describe('an elite alive at a warning, on the real modules', () => {
     expect(state.boss).toBeNull();
     const wait = sim.ctx.ticks(sim.data.number('elite_resume_delay_s')) + sim.ctx.ticks(sim.data.number('elite_return_gap_s')) + sim.ctx.ticks(1);
     let back: SimEvent | undefined;
-    for (let i = 0; i < wait && !back && state.run.end === null; i++) back = ride.step().find((e) => e.type === 'eliteReturned');
+    rideTo(ride, state.clock.tick + wait, (events) => {
+      back = events.find((e) => e.type === 'eliteReturned');
+      return back !== undefined;
+    });
     expect(back).toMatchObject({ type: 'eliteReturned', body: elite.body, hp });
     expect(state.director.heldElites).toEqual([]);
   });
@@ -191,20 +217,22 @@ describe('an elite alive at a warning, on the real modules', () => {
     const hp = elite.hp;
     const last = sim.data.level(state.meta.start.level).fights.findIndex((f) => f.last);
     state.due.bossWarning = last;
-    const stood = { x: elite.pos.x, y: elite.pos.y };
     const first = ride.step();
     const tick0 = state.clock.tick;
+    // Where he stood when he was taken off, read after the step (as in the test above).
+    const stood = { x: elite.pos.x, y: elite.pos.y };
     expect(first.filter((e) => e.type === 'eliteWithdrawn')).toEqual([{ type: 'eliteWithdrawn', id: elite.id, body: elite.body, hp, pos: stood, tick: tick0 }]);
     const off = enemyById(state, elite.id);
     expect(off === undefined || off.gone).toBe(true);
     const lockAt = sim.ctx.ticks(sim.data.number('boss_warning_s'));
-    for (let i = 0; i < lockAt; i++) ride.step();
+    rideTo(ride, tick0 + lockAt);
+    expect(state.clock.tick - tick0).toBe(lockAt);
     expect(state.boss!.stage).toBe('fight');
     const boss = state.enemies.find((e) => e.id === state.boss!.enemyId)!;
     sim.modules.boss.damage(state, sim.ctx, boss, { enemyId: boss.id, amount: boss.maxHp, weapon: TEST_WEAPON, crit: false });
     const wait = sim.ctx.ticks(sim.data.number('elite_resume_delay_s')) + sim.ctx.ticks(sim.data.number('elite_return_gap_s')) + sim.ctx.ticks(1);
     const returned: SimEvent[] = [];
-    for (let i = 0; i < wait && state.run.end === null; i++) returned.push(...ride.step().filter((e) => e.type === 'eliteReturned'));
+    rideTo(ride, state.clock.tick + wait, (events) => { returned.push(...events.filter((e) => e.type === 'eliteReturned')); });
     expect(returned).toEqual([]);
   });
 });

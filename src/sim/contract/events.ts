@@ -1,7 +1,7 @@
 // The events that come out of the rules (work/PHASE-1-MAP.md, 3.4): for the screens, the sound counts and
 // the riders. One tagged union; each event carries the world tick it happened on. The sound events of
 // game-plan/sound/cues.tsv are mapped from these outside the rules.
-import type { ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, PickupKind, RiseSource, Slot, Tick, Vec } from './types';
+import type { BarrierEndHow, BarrierWhat, ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, PickupKind, RiseSource, Slot, Tick, Vec } from './types';
 
 /** The tools of a hand (exact-rules C). */
 export type Tool = 'reroll' | 'banish' | 'hold';
@@ -69,7 +69,17 @@ export type SimEventBody =
   | { type: 'enemySpawned'; id: number; body: DataId; form: EnemyForm; pos: Vec }
   /**
    * Revision 1 says who sends it: enemies.damage for a body the enemies own, boss.damage for a body the
-   * boss owns; one for each hit that lands (none for a hit on a gone or untargetable body); the weapons never.
+   * boss owns; one for each hit that lands (none for a hit on a gone body, none for a blow on a body that is
+   * not to be hit); the weapons never.
+   * The manager's BUILD-55, point 5 (work/manager/BUILD-55.md l.39), and BUILD-57, point 3 (BUILD-57.md
+   * l.20): a tick of a status (EnemyHit.kind 'status') is no blow. Where it pays on a body that is not to
+   * be hit (enemies.damage, modules.ts, says where) it has landed, and it is told as every hit that lands.
+   * H13, who sends it by which door (the lead's yes of Dec 4, 2026, 10:30 AM MT): the module that owns the
+   * struck body sends it, once for each hit that lands, by whichever door the hit came in. For a body of the
+   * enemies' that is enemies.damage for a hit asked of the module, and the enemies' own door for a strike of
+   * one body on another that asks nothing of `damage` (the Sapper's blast, the Dead Fuse: Host.hurt of
+   * src/sim/enemies; held by tests/sim/enemies/hurt-hit.test.ts). What such a death pays is not the event's
+   * to say: no kill is told by it and no credit given.
    * Contract 2: `smite` is true when Smite acted on this hit (EnemyHit.smite as the weapons gave it), so the
    * scene can give it a number of its own (GAME-PLAN-settings.md l.38); absent when it did not.
    * `guarded` is true for a hit a frontal guard halved (hitGuarded, hits.ts): the scene shows a shield spark
@@ -81,8 +91,26 @@ export type SimEventBody =
    * only where `source` is absent and `weapon` is no null.
    * (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
    * Contract 3A2: it is copied from the request's EnemyHit.shockSpent by whoever lands the hit, as `smite` is.
+   * R113 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 1:09 PM MT; the scene's line of 1:09 PM MT):
+   * `from` is the place a FOE'S blow came from, on a hit that says `source: 'enemy'` alone: the middle of the
+   * blast or of the body that dealt it on the tick of the hit, in L on the state's ground, as `pos` is. It is
+   * the request's own word (EnemyHit.from, modules.ts), copied by whoever lands the hit into a place of the
+   * event's own (never the request's object), and filled by a sender that lands a foe's hit with no request
+   * (the body that hurt another: its own place). Absent when the hit has no place of its own to come from,
+   * and on every hit whose source is not an enemy, whatever its request holds: there the blow's way is from
+   * the knight, as before, so no event of the knight's hits moves. The scene makes the spark's way from it
+   * (atan2 of `pos` less `from`).
+   * T51 (the lead's yes of Dec 5, 2026, 10:05 PM MT to the sound builder's ask, and its order of Dec 6,
+   * 1:48 AM MT; game-plan/SOUND.md l.166: "a status sound only when the status takes hold; no sound for a
+   * tick of damage"): `kind` is the request's own word (EnemyHit.kind, modules.ts), copied by whoever lands
+   * the hit only where it says 'status': a tick of a status (a Bleed, a Burn) that has landed. It is absent
+   * on every blow, whatever kind the request says or leaves unsaid; there is no other word. Every sender
+   * spreads hitKindTold(hit) of hits.ts into its event and writes the key in no other way, so the three
+   * (the enemies, the boss, the lords) say it alike; a hit landed with no request carries none. A reader
+   * that gives a cue for a blow gives none where the key stands. An event is logged and not hashed: no
+   * state and no stored ride moves by it. hitKindStrays (hits.ts) names an event that carries another word.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec; kind?: 'status' }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
@@ -97,9 +125,33 @@ export type SimEventBody =
    * burning (the Fire death, BALANCE-build.md l.92); absent when it did not.
    */
   | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; burning?: boolean; pos: Vec }
-  | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
+  /**
+   * `from`: the id of the enemy that struck; -1 when none (RiderHit.from).
+   * O199 (ASKS N3, the scene builder's ask; the lead's yes of Dec 6, 2026, 9:00 PM MT): `pos` is the place
+   * the hit came from, on the state's ground, as the hit handed to rider.hurt names it (RiderHit.pos): the
+   * place of the body whose touch it was; for a mark or a shot, hitPlace(shape, x, y) of hits.ts, the one
+   * reading, at his place on the tick it lands. Absent where the hit names none: a reader then reads
+   * `from` as before. The plan: his flinch is "away from the attacker" (BALANCE-feel.md l.252); the kit's
+   * request for the rider's item says of its angle "or from the hit's place" (REQUESTS.md l.25, R9).
+   * An event is no part of the state: the key moves no hash. riderHitPosStrays(event) of hits.ts names a
+   * place that is none (no pair of finite numbers); the bed asks it of every event of every ride.
+   * PICK (BALANCE-feel.md l.252 says "the attacker" and names no place for a hit with no body): the place
+   * is where the hurt came from on the ground, not the body that owns it, so a shot throws him away
+   * from itself and a lane to its side, whoever laid it and whether that body still stands. To
+   * undo: the sender hands the owner's place where one stands; no reader changes.
+   */
+  | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number; pos?: Vec }
   | { type: 'riderHealed'; amount: number; source: string }
-  /** Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem. */
+  /**
+   * Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem.
+   * The lead's ruling of Dec 9, 2026, 2:35 AM MT (the scene lays the ring of a take at `pos`, src/scenes/level/model.ts;
+   * the three places are held in tests/sim/integration/take-places.test.ts):
+   * `pos` of a gem or of a line of gold taken in play is the knight's place at the take: where he stands when field.collect runs.
+   * `pos` of a pickup (a kind of PICKUP_KINDS) is where the pickup lay.
+   * `pos` of a gem or of a coin that the Clear settles (field.beginClear) is that thing's own place, where it lay.
+   * `amount` of a line of gold is the gold as credited, the land's factor and the knight's Gold gain in it, and not the
+   * raw coin (held in tests/data/first-level-defeat-in-play.test.ts, on a land whose factor is over one).
+   */
   | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec; size?: number }
   | { type: 'xpGained'; amount: number; source: string }
   | { type: 'levelEarned'; level: number }
@@ -225,8 +277,21 @@ export type SimEventBody =
    * W3, V8: a named moment of a weapon. `slot` is its index in build.weapons, -1 for a mutation line, whose
    * `weapon` is then `mutation_<line>`; `pos` is where it happens. `last` is written only on the beat
    * 'end': true when none of that weapon's things is open on the field after it. The geometry is state.shapes.
+   * T52 (the scene's builder's need of Dec 6, 2026, 5:14 AM MT, for the effects' painter's ring of a stone
+   * that bounced, src/contracts/world.ts, `look`): `way`: the way the weapon's thing goes AFTER the beat,
+   * in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from -PI to PI.
+   * Its MAKER writes it on a beat that turns a thing, where `pos` alone tells a reader no way: the Rune
+   * Stones' beat 'bounce' (game-plan/SOUND.md l.313, "turns to the next ... or turns at the edge of the
+   * 10 L box round the knight"), the stone's NEW way. Absent: no way is told, and a reader makes none up
+   * (the scene lays the ring with `size2` 0). The bed names a way that is no number of that span.
+   * PICK (SOUND.md l.313 names the beat and no way): one optional number on this event, no second event
+   * and no word of state. To undo: take the key out; nothing is hashed with it.
+   * The weapons' builder writes it on a stone's turn at a foe and at the box's edge; a return on a lone
+   * target tells none (his PICK at the beat, src/sim/weapons/rune_stones.ts). Read against the tree by
+   * tests/sim/contract/writers-named.test.ts:
+   * WRITER of weaponFired.way: `beatWay(` in src/sim/weapons/rune_stones.ts.
    */
-  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean }
+  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number }
   /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
   | { type: 'statusLaid'; id: number; status: LaidStatus; weapon: DataId }
   /** R6 (SOUND.md, section 6, M001 to M009): the knight started or stopped moving; sent on the change only. */
@@ -237,6 +302,18 @@ export type SimEventBody =
   | { type: 'riderBumped'; into: 'small' | 'heavy' | 'ringWall' | 'boss'; id?: number }
   /** R7 (SOUND.md, P011): the field broke a prop. */
   | { type: 'propBroken'; pos: Vec }
+  /**
+   * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask of 8:41 AM MT, "the end's own word";
+   * the field's builder's words of 11:14 AM MT): a raised barrier was taken off, sent by the field in that
+   * tick, once for each: `id` the barrier's, `how` a word of BARRIER_ENDS ('spent' at its `until`; by
+   * field.lower 'lowered', or 'shattered' where its owner says so), `pos` the middle of its shape (it is off the list when the word is read), `what` its
+   * word where it had one. Made by barrierEnd of state.ts.
+   * PICK (types.ts, Field.barriers: a barrier that is taken off is dropped from the list; the scene's ask
+   * names "an event with the barrier's id and how it went, or the barrier kept in the list with the tick
+   * and the word"): an event, so that no reader of the solids moves and no state is kept for a picture.
+   * To undo: this row, its name in EVENT_TYPES, the field's two sendings.
+   */
+  | { type: 'barrierEnded'; id: number; how: BarrierEndHow; pos: Vec; what?: BarrierWhat }
   /** R7 (SOUND.md, P013): the field dropped a pickup. */
   | { type: 'itemDropped'; kind: PickupKind; pos: Vec }
   /** R7 (SOUND.md, P014): the Phial's freeze is over: one event, sent by the field phial_freeze_s after the touch. A body's own thaw is not told. */
@@ -262,6 +339,8 @@ export const EVENT_TYPES = [
   'landRuleMet',
   // The walls' seam (BUILD-40): a field event that could not be held.
   'eventNotHeld',
+  // T49: a raised barrier was taken off.
+  'barrierEnded',
 ] as const satisfies readonly SimEvent['type'][];
 
 /**

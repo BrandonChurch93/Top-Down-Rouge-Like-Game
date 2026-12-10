@@ -1,0 +1,553 @@
+{
+ "part": "mutations",
+ "status": "passed by the planning's index, not approved",
+ "note": "The pictures of the mutation stages, two a stage: each a plain cut of a tile of the planning's reference round 4, by the planning's own index. Nothing was generated for them and nothing is repainted. The index's status of each is `passed`; its own rule says what that is worth: \"passed = Brandon picked or praised it in his own words (record says where); a pick is not a final approval and references/approved/ is empty. working pick = the reference chat's shown take with no word of his on that picture. stand-in = no piece of this kind exists that a screen can place as it is; the entry says what is used meanwhile.\". Made by `node pipeline/mutation-pictures.mjs --recipe`; never by hand.",
+ "stand_in": {
+  "shown_on": [
+   "the knight and Destrier"
+  ],
+  "mounts": {
+   "file": "src/data/tables.json",
+   "at": "tables.mounts.order",
+   "count": 9
+  },
+  "register": {
+   "file": "parts/PARTS.json",
+   "kind": "mutation_stage",
+   "state": "stand-in"
+  },
+  "note": "Every one of the 18 shows the knight and Destrier and no other mount (the index's note of each piece). The plan wants a stage shown on the mount that is picked, and the data names 9 mounts: where another mount is picked the picture is a stand-in. So these files move no state of the register: each stage's part of kind `mutation_stage` in `parts/PARTS.json` stays `stand-in` (the lead, Dec 6, 2026, 8:42 PM MT)."
+ },
+ "data": {
+  "file": "src/data/tables.json",
+  "at": "tables.mutations",
+  "lines": "src/data/provenance/tables.json mutations",
+  "how": "every stage of every line, in the table's order; the plan's line is the line's row"
+ },
+ "index": {
+  "path": "research/round7/compose/art/art_index.json",
+  "made": "Dec 1, 2026, 1:25 AM MT",
+  "sha256": "06a1f6945b8711fabff425edd0f4b7e777dbbff33172495048884ace7123d607",
+  "how": "the piece whose id is the stage's id; it has no box (the whole tile is the piece) and a `content_box` [x, y, w, h]"
+ },
+ "composed": {
+  "path": "research/round7/compose/dk/art.py",
+  "line": 39,
+  "first_cut_px": 640,
+  "how": "the one line that reads os\\.path\\.join\\('art', 'cache', f'\\{pid\\}\\.webp'\\) if max_px == (\\d+) else os\\.path\\.join\\('art', 'cache', f'\\{pid\\}_\\{max_px\\}\\.webp'\\): a layout's picture with no tail is the cut of that long side, `_<px>` names a larger one"
+ },
+ "quality": {
+  "path": "research/round7/compose/art/artlib.py",
+  "line": 68,
+  "webp": 90,
+  "method": 4,
+  "how": "the one line that reads im\\.save\\(out, quality=(\\d+), method=(\\d+)\\): lossy WebP, the alpha kept whole, as the planning's own cache was written"
+ },
+ "cuts": {
+  "stall": {
+   "suffix": "",
+   "of": "the whole tile",
+   "long_px": 822,
+   "hold": "menus",
+   "how": "the longest side any stage's tile is drawn at, its whole shown, in the 36 places of src/ui/layouts that give a mutation's picture no crop, each box times its window's px_per_pt (src/data/ui/rules.json); never scaled up"
+  },
+  "cue": {
+   "suffix": "_cue",
+   "of": "the content box",
+   "fit_px": [
+    144,
+    113
+   ],
+   "hold": "asked",
+   "how": "the widest and the highest box of the 98 places of src/ui/layouts that give a mutation's picture a crop, each box times its window's px_per_pt; the content box is scaled to fit it, never up"
+  }
+ },
+ "stages": [
+  {
+   "id": "mutation_fire_ember_hooves",
+   "line": "fire",
+   "stage": 1,
+   "name": "Ember Hooves",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 329
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png",
+   "sha256": "6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051",
+   "bytes": 824204,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    182,
+    220,
+    998,
+    688
+   ],
+   "tile": "MU5-4",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_fire_blazing_hooves",
+   "line": "fire",
+   "stage": 2,
+   "name": "Blazing Hooves",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 329
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-5 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-5 - Clean - 1448x1086.png",
+   "sha256": "a45452e4bb1e320514501a436b72cdcf321f423e723e3674a46d883aff816ef7",
+   "bytes": 983437,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    36,
+    215,
+    1181,
+    696
+   ],
+   "tile": "MU5-5",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_fire_scorched_earth",
+   "line": "fire",
+   "stage": 3,
+   "name": "Scorched Earth",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 329
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-6 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-6 - Clean - 1448x1086.png",
+   "sha256": "be3aafea8d2809b7b372cf8ab24a5b89c01c76772ff637bcb5f771cc28c1e6cc",
+   "bytes": 1065808,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    18,
+    211,
+    1201,
+    708
+   ],
+   "tile": "MU5-6",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_storm_static_charge",
+   "line": "storm",
+   "stage": 1,
+   "name": "Static Charge",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 330
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-4 - Clean - 1449x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-4 - Clean - 1449x1085.png",
+   "sha256": "03708a21885f57b28648914f3ec776b5ba8ba9ce5fe9a36d889a2cb86d908512",
+   "bytes": 1044665,
+   "size": [
+    1449,
+    1085
+   ],
+   "content_box": [
+    187,
+    106,
+    1096,
+    843
+   ],
+   "tile": "MU7-4",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_storm_stormcrest",
+   "line": "storm",
+   "stage": 2,
+   "name": "Stormcrest",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 330
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-5 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-5 - Clean - 1450x1085.png",
+   "sha256": "69c940fdb207443498896bc9ca5ae9bf3eb8470316215998ba9b9df4bcc0607c",
+   "bytes": 1112369,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    155,
+    95,
+    1114,
+    850
+   ],
+   "tile": "MU7-5",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_storm_living_lightning",
+   "line": "storm",
+   "stage": 3,
+   "name": "Living Lightning",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 330
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-6 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-6 - Clean - 1450x1085.png",
+   "sha256": "20c83642ed5da337d84578c7166bc2eec2a1a8d2330fb285b11c0aacd6692ed6",
+   "bytes": 1180761,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    74,
+    84,
+    1197,
+    856
+   ],
+   "tile": "MU7-6",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_steel_forged_plate",
+   "line": "steel",
+   "stage": 1,
+   "name": "Forged Plate",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 331
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-1 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-1 - Clean - 1448x1086.png",
+   "sha256": "848dec89c3128334f467499777f3aa0ebe8dc24acf17afc42e5315df87440a92",
+   "bytes": 731982,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    265,
+    172,
+    910,
+    711
+   ],
+   "tile": "MU5-1",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_steel_war_barding",
+   "line": "steel",
+   "stage": 2,
+   "name": "War Barding",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 331
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-2 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-2 - Clean - 1448x1086.png",
+   "sha256": "fe1e6b69c761c1b84159432304855789330faeb0508363360381bac8334cd2e7",
+   "bytes": 802379,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    252,
+    164,
+    932,
+    729
+   ],
+   "tile": "MU5-2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_steel_ironclad",
+   "line": "steel",
+   "stage": 3,
+   "name": "Ironclad",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 331
+   },
+   "original": "original/Rouge lite Game - Round 4 MU5-3 - Clean - 1448x1086.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU5-3 - Clean - 1448x1086.png",
+   "sha256": "131238c2cd792769561f0966c5368b8b7d98e520aeacc9358c643409017db74d",
+   "bytes": 841504,
+   "size": [
+    1448,
+    1086
+   ],
+   "content_box": [
+    250,
+    167,
+    936,
+    728
+   ],
+   "tile": "MU5-3",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_blight_blight_veins",
+   "line": "blight",
+   "stage": 1,
+   "name": "Blight Veins",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 332
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-1 - Clean - 1449x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-1 - Clean - 1449x1085.png",
+   "sha256": "20d7facf50b03225a4a9c71357acd4d736a25d7a45d72bbbf4b224602e5f8653",
+   "bytes": 766427,
+   "size": [
+    1449,
+    1085
+   ],
+   "content_box": [
+    267,
+    214,
+    910,
+    714
+   ],
+   "tile": "MU7-1",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_blight_plague_hide",
+   "line": "blight",
+   "stage": 2,
+   "name": "Plague Hide",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 332
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-2 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-2 - Clean - 1450x1085.png",
+   "sha256": "fca541ff9221f036f427a43922861d17101abff82b7ef835c7051d6c989d9152",
+   "bytes": 781681,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    263,
+    211,
+    898,
+    715
+   ],
+   "tile": "MU7-2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_blight_blightborn",
+   "line": "blight",
+   "stage": 3,
+   "name": "Blightborn",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 332
+   },
+   "original": "original/Rouge lite Game - Round 4 MU7-3 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU7-3 - Clean - 1450x1085.png",
+   "sha256": "f85eaa9baaf9c40f45dd19af26d11716695ce05923f0780e97b4ab9b79c9d14b",
+   "bytes": 860849,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    239,
+    175,
+    936,
+    743
+   ],
+   "tile": "MU7-3",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_frost_frost_breath",
+   "line": "frost",
+   "stage": 1,
+   "name": "Frost Breath",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 333
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-1 - Clean - 1449x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-1 - Clean - 1449x1085.png",
+   "sha256": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c",
+   "bytes": 763436,
+   "size": [
+    1449,
+    1085
+   ],
+   "content_box": [
+    267,
+    220,
+    908,
+    706
+   ],
+   "tile": "MU6-1",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_frost_rime_horns",
+   "line": "frost",
+   "stage": 2,
+   "name": "Rime Horns",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 333
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-2 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-2 - Clean - 1450x1085.png",
+   "sha256": "9bb8430dc8a35fb0ed26928dfdbff621b0d80af2478fadf213cc848e73a3130b",
+   "bytes": 932400,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    237,
+    165,
+    990,
+    774
+   ],
+   "tile": "MU6-2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_frost_winter_crown",
+   "line": "frost",
+   "stage": 3,
+   "name": "Winter Crown",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 333
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-3 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-3 - Clean - 1450x1085.png",
+   "sha256": "06ce828ad917a879324603503e3732c531be25a97d355f72b0e008145d9324b9",
+   "bytes": 1056009,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    227,
+    156,
+    1191,
+    771
+   ],
+   "tile": "MU6-3",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_holy_halo",
+   "line": "holy",
+   "stage": 1,
+   "name": "Halo",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 334
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-4 take 2 - Clean - 1449x1085.png",
+   "sha256": "b633c9f2a8c6ced47c13162c91618bef3be16f93c3572c3644a410d863a80852",
+   "bytes": 758695,
+   "size": [
+    1449,
+    1085
+   ],
+   "content_box": [
+    267,
+    213,
+    908,
+    711
+   ],
+   "tile": "MU6-4 take 2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_holy_wings_of_light",
+   "line": "holy",
+   "stage": 2,
+   "name": "Wings of Light",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 334
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-5 take 2 - Clean - 1450x1085.png",
+   "sha256": "0de9e9d916f0ea11eecd418dd3d4f88ea165d3f013b133b457890c4bddfa239e",
+   "bytes": 779744,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    257,
+    209,
+    903,
+    716
+   ],
+   "tile": "MU6-5 take 2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  },
+  {
+   "id": "mutation_holy_radiant_glory",
+   "line": "holy",
+   "stage": 3,
+   "name": "Radiant Glory",
+   "plan": {
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "line": 334
+   },
+   "original": "original/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 MU6-6 take 2 - Clean - 1450x1085.png",
+   "sha256": "08d7f75639b5e2dc771b4c50f0cc49e1920d4a59df1f984bef2ee9fa04bfbf06",
+   "bytes": 906206,
+   "size": [
+    1450,
+    1085
+   ],
+   "content_box": [
+    246,
+    194,
+    929,
+    716
+   ],
+   "tile": "MU6-6 take 2",
+   "status": "passed",
+   "shown_on": "the knight and Destrier"
+  }
+ ]
+}

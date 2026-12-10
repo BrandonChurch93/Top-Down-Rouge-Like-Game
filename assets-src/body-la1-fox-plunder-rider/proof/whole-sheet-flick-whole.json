@@ -1,0 +1,110 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Fox Plunder-Rider at play, flick-whole, whole in the wide window, interface off, 100 and 300 percent - 2640x1930.jpg",
+ "bytes": 1834580,
+ "main": "c2535c667522c30a533a7c697ab913909764f26d",
+ "clip": {
+  "clip": "out/work/giants/foxc/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 72,
+  "perSecond": 60,
+  "fromStep": 14063,
+  "painter": "rules",
+  "interface": false,
+  "phases": [
+   {
+    "frame": 0,
+    "now": "tell R2"
+   },
+   {
+    "frame": 2,
+    "now": "strike R2"
+   },
+   {
+    "frame": 17,
+    "now": "recovery R2"
+   },
+   {
+    "frame": 41,
+    "now": "rest "
+   }
+  ],
+  "stepsTheRulesStood": 0,
+  "box": {
+   "w": 1200,
+   "h": 800,
+   "left": 600,
+   "above": 440
+  }
+ },
+ "frames": [
+  9,
+  20,
+  28,
+  36
+ ],
+ "feetPxOfTheWindow": [
+  [
+   1184,
+   706
+  ],
+  [
+   1199,
+   740
+  ],
+  [
+   1209,
+   749
+  ],
+  [
+   1219,
+   767
+  ]
+ ],
+ "cellAt100": [
+  -330,
+  -260,
+  330,
+  300
+ ],
+ "cellAt300": [
+  -110,
+  -195,
+  110,
+  45
+ ],
+ "replay": "out/work/giants/fox-seed-20261202/la1-6-none-seed-20261202-wide.json",
+ "moment": [
+  "strike",
+  "R2",
+  "0"
+ ],
+ "nth": 1,
+ "seen": {
+  "nth": 1,
+  "misses": [],
+  "covered": false,
+  "looked": [
+   {
+    "nth": 0,
+    "step": 13591,
+    "tick": 13431,
+    "attack": "R2",
+    "misses": [
+     "wide"
+    ],
+    "covered": false
+   },
+   {
+    "nth": 1,
+    "step": 14066,
+    "tick": 13906,
+    "attack": "R2",
+    "misses": [],
+    "covered": false
+   }
+  ]
+ },
+ "factsSha256": "8d5b90f40c7d2518a69ca40ab8a3fb413a24975bf69d52dc5523b6065bc3ccbb"
+}

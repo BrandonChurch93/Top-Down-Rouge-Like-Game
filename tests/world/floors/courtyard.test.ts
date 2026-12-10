@@ -9,20 +9,20 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { courtyardPillars, levels, planTable, settingNumber } from '../../../src/data/index';
 import { blankItem } from '../../../src/scenes/level/kinds';
-import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
+import { ZOOM_NONE, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
 import { planPoint } from '../../../src/sim/contract/ground';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
-import { SHADOW_STEPS } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { aspectOf } from '../../scenes/level/run';
 import crowdRide from './dev/courtyard-crowd.json';
-import { PARTS, crowdAbout, crowdStands, partOf, pillarsOf, rideToCrowd, startCourtyard } from './dev/courtyard-ride';
-import type { CrowdWay } from './dev/courtyard-ride';
+import closerRide from './dev/courtyard-crowd-closer.json';
+import { PARTS, crowdAbout, crowdStands, partOf, pillarWhole, pillarsOf, rideToCrowd, startCourtyard, wayIn } from './dev/courtyard-ride';
+import type { CrowdWay, StartView } from './dev/courtyard-ride';
 import { READ_MS, RIDE_MS } from './limits';
 
 const DEV = join(import.meta.dirname, 'dev');
@@ -79,9 +79,9 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
       for (const s of held) {
         laid.length = 0;
         painter!(Object.freeze({ ...blankItem(), kind: 'solid', id: s.id, look: PILLAR, form: '', x: s.shape.x, y: s.shape.y, size: s.shape.kind === 'circle' ? s.shape.r : 0 }) as unknown as WorldItem, sink);
-        // the plan's shadow, then one picture, on the place the rules hold
-        expect(laid).toHaveLength(SHADOW_STEPS + 1);
-        const pic = laid[SHADOW_STEPS]!;
+        // one picture, on the place the rules hold; its shadow is the ground's to lay (pillar-shadow.test.ts)
+        expect(laid).toHaveLength(1);
+        const pic = laid[0]!;
         expect(pic.what, `pillar ${s.id}`).toBe(rows[s.id % rows.length]!.frame);
         expect([pic.x, pic.y]).toEqual([s.shape.x, s.shape.y]);
         worn.add(pic.what);
@@ -107,9 +107,11 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
 // number of the game is typed.
 describe('the still of a pillar against a crowd: its ride', () => {
   const way: CrowdWay = crowdRide;
+  /** The bed of the still's ride: the view of 1.00 by name (dev/courtyard-ride.ts, StartView), whatever the data's start is. */
+  const BED: StartView = 'one';
   /** The still's ride in a window: toward the pillar, then the ring until the crowd stands about it. */
   const ride = (window: string) => {
-    const run = startCourtyard(aspectOf(window), SEED, 'computer');
+    const run = startCourtyard(aspectOf(window), SEED, 'computer', BED);
     return { run, ...rideToCrowd(run, way) };
   };
 
@@ -131,11 +133,19 @@ describe('the still of a pillar against a crowd: its ride', () => {
       expect(crowd.over + crowd.under).toBe(crowd.within);
       expect(crowd.left + crowd.right).toBe(crowd.within);
       expect(crowd.inView).toBeGreaterThanOrEqual(crowd.within);
+      // the whole crowd about the pillar stands inside the view: the still shows every body its legend counts
+      expect(crowd.seen).toBe(crowd.within);
       // no body's middle stands inside the pillar: the rules keep them out of it
       expect(crowd.nearestL).toBeGreaterThan(p.r);
     });
   }
 
+  // THE BED IS THE VIEW OF 1.00 BY NAME (dev/courtyard-ride.ts, StartView 'one'): this is a test of a still's
+  // ride and not of the view, so it holds whatever the setting `field_zoom_start` holds. WHY: the ring the rider
+  // rides is the bed's; from a closer start the window is lower than that ring and part of the crowd about the
+  // pillar stands off the view (MEASURED with the closer choices laid over the data, committed nowhere: no tick
+  // within the way's cap held the whole crowd in the wide window and in the sideways phone). A still of a pillar
+  // against a crowd at a closer view needs a way of its own.
   it('the same ride ridden twice comes to the same state: the rider, the view and every body where they were', { timeout: RIDE_MS }, () => {
     const a = ride(JUDGED[0]!);
     const b = ride(JUDGED[0]!);
@@ -156,7 +166,7 @@ describe('the still of a pillar against a crowd: its ride', () => {
   });
 
   it('a field with no body has no crowd: the measure is not met by the pillar alone', { timeout: RIDE_MS }, () => {
-    const run = startCourtyard(aspectOf(JUDGED[0]!), SEED, 'computer');
+    const run = startCourtyard(aspectOf(JUDGED[0]!), SEED, 'computer', BED);
     expect(run.state.enemies).toHaveLength(0);
     expect(crowdStands(run.state, way)).toBe(false);
     expect(crowdAbout(run.state, way.pillar, way.reachL)).toMatchObject({ within: 0, left: 0, right: 0, over: 0, under: 0 });
@@ -187,5 +197,88 @@ describe('the still of a pillar against a crowd: its ride', () => {
     for (const e of [...higher, ...lower]) expect(state.enemies).toContain(e);
     expect(JSON.stringify(state)).toBe(before);
     expect(() => partOf(state, 'higher', courtyardPillars().length)).toThrow(/no pillar/);
+  });
+});
+
+// THE STILL AT THE DATA'S OWN START OF THE FIELD (the lead's rule of Dec 5, 2026, 7:56 PM MT: "a test about the
+// view reads the start from the data, no figure of a view of 1 typed"; owed since 9:07 PM MT: "a still of a
+// pillar against a crowd AT the closer view by a ring of its own"). The run is started with no row of its own
+// (StartView 'data'), so the rules start the field at the setting `field_zoom_start` itself. While that setting
+// is the view of the whole window, the ride IS the bed's ride and this holds it; once it is a closer view, the
+// still rides the way of dev/courtyard-crowd-closer.json (a ring of its own for a low window) and this holds
+// what that still's legend says. Both sides are measured: as the data stands, and with the closer value laid
+// over src/data/settings.json (committed nowhere).
+describe('the still of a pillar against a crowd at the data\'s own start of the field', () => {
+  const bed: CrowdWay = crowdRide;
+  const closer: CrowdWay = closerRide;
+  /** The view the data starts the field at; closer than the whole window where it is under the contract's ZOOM_NONE. */
+  const start = settingNumber('field_zoom_start');
+  const isCloser = start < ZOOM_NONE;
+  const bodies = (run: ReturnType<typeof startCourtyard>) => run.state.enemies.map((e) => [e.id, e.pos.x, e.pos.y]);
+
+  it('the closer way asks the bed\'s own measure of a crowd, and a window rides the ring the way names for it, else the way\'s own', () => {
+    expect([closer.pillar, closer.reachL, closer.atLeast, closer.eachSide]).toEqual([bed.pillar, bed.reachL, bed.atLeast, bed.eachSide]);
+    expect(closer.seen).toBe(true);
+    const named = Object.keys(closer.rings ?? {});
+    expect(named.length).toBeGreaterThan(0);
+    for (const window of named) expect(JUDGED, window).toContain(window);
+    for (const window of JUDGED) {
+      const rode = wayIn(closer, window);
+      expect(rode.ring).toBe(named.includes(window) ? closer.rings![window] : closer.ring);
+      expect({ ...rode, ring: closer.ring }).toEqual(closer);
+      expect(wayIn(bed, window)).toBe(bed);
+    }
+  });
+
+  for (const window of JUDGED) {
+    if (!isCloser) {
+      it(`${window}: the data starts the field at the whole window, and the ride at the data's start is the bed's ride: the rider, the view and every body where they are there`, { timeout: RIDE_MS }, () => {
+        const a = startCourtyard(aspectOf(window), SEED, 'computer', 'one');
+        const b = startCourtyard(aspectOf(window), SEED, 'computer', 'data');
+        expect(b.state.view.zoom).toBe(start);
+        const rodeA = rideToCrowd(a, bed);
+        const rodeB = rideToCrowd(b, bed);
+        expect(rodeB).toEqual(rodeA);
+        expect(bodies(b)).toEqual(bodies(a));
+      });
+      continue;
+    }
+    it(`${window}: from the data's closer start the ride stops with the knight alive, the view still closer than the whole window, the pillar whole in it and the whole crowd about the pillar inside it`, { timeout: RIDE_MS }, () => {
+      const way = wayIn(closer, window);
+      const run = startCourtyard(aspectOf(window), SEED, 'computer', 'data');
+      expect(run.state.view.zoom).toBe(start);
+      const { to, round, crowd } = rideToCrowd(run, way);
+      expect(to.end).toBe('reached');
+      expect(round.end).toBe('stopped');
+      expect(round.clockS).toBeLessThan(way.capS);
+      expect(run.state.run.end).toBeNull();
+      expect(run.state.view.zoom).toBeLessThan(ZOOM_NONE);
+      const p = pillarsOf(run.state).find((q) => q.id === way.pillar)!;
+      expect(p.inField).toBe(true);
+      expect(pillarWhole(run.state, way.pillar)).toBe(true);
+      expect(crowdStands(run.state, way)).toBe(true);
+      expect(crowd.within).toBeGreaterThanOrEqual(way.atLeast);
+      for (const side of [crowd.left, crowd.right, crowd.over, crowd.under]) expect(side).toBeGreaterThanOrEqual(way.eachSide);
+      expect(crowd.seen).toBe(crowd.within);
+      expect(crowd.nearestL).toBeGreaterThan(p.r);
+      // the same ride ridden again comes to the same state
+      const again = startCourtyard(aspectOf(window), SEED, 'computer', 'data');
+      expect(rideToCrowd(again, way).round).toEqual(round);
+      expect(bodies(again)).toEqual(bodies(run));
+    });
+  }
+
+  it('where the way asks that the crowd be seen, a crowd that stands with a body of it off the view does not stop the ride', { timeout: RIDE_MS }, () => {
+    // the bed's ride in the first window, at its stop: the bed's measure is met; the same state under a view
+    // drawn in to a point about the knight holds none of the crowd, and the way that asks `seen` says no
+    const run = startCourtyard(aspectOf(JUDGED[0]!), SEED, 'computer', 'one');
+    rideToCrowd(run, bed);
+    const state = run.state;
+    expect(crowdStands(state, bed)).toBe(true);
+    expect(crowdStands(state, { ...bed, seen: true })).toBe(crowdAbout(state, bed.pillar, bed.reachL).seen === crowdAbout(state, bed.pillar, bed.reachL).within && pillarWhole(state, bed.pillar));
+    const narrow = { ...state, view: { ...state.view, w: 0, h: 0 } };
+    expect(crowdStands(narrow, bed)).toBe(true);
+    expect(crowdStands(narrow, { ...bed, seen: true })).toBe(false);
+    expect(pillarWhole(narrow, bed.pillar)).toBe(false);
   });
 });

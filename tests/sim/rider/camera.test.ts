@@ -4,7 +4,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, fieldZoomChoices, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
 import { ringFit, rider } from '../../../src/sim/rider/index';
 import { bossBarFile, stripBottomPx } from '../../../src/ui/hud-top';
@@ -25,7 +25,7 @@ const PER_CENT = 100;
 
 /**
  * A window. `zoom` is the zoom its ring asks with no knight's room: the plan's table for the plan's windows
- * (its "Zoom applied", worked before addendum 018), the rule's own over a data set without the setting for a
+ * (its "Zoom applied", worked before addendum 018), the rule's own over a data set that asks no room for a
  * composed one. The fight's zoom is `fightZoom(w)`, below: the same where the made data makes no room.
  */
 interface Window { name: string; aspect: number; share: number; zoom: number; fits: boolean }
@@ -96,8 +96,20 @@ const lift = (f: Fixture): number => {
   return liftOf(f.ctx.data, f.state.view, RING_R, from);
 };
 
+/**
+ * THE WINDOW ITSELF. This file holds the plan's camera at 1.00x: the field camera of BALANCE-feel.md l.172 to
+ * l.175 and the ring's zooms of its table of l.139, both worked on the window's own sides. Its rides give
+ * the row 1.00 of the data's list of start values (RunStart.fieldZoomStart, kit/addenda/032), so every
+ * clause here holds whatever start the data says (the lead's ruling of Dec 5, 2026, 7:55 PM MT: "every test
+ * holds at 0.75 and at 1.00 before the data moves"). The same clauses from a closer start are ridden in
+ * their own files: the rest place and the lead in ./field-zoom.test.ts ((a), (f)), the ease into a ring, the
+ * ring that does not fit, the way back and Reduce motion's steps in ./field-zoom-ring.test.ts ((a) to (f))
+ * and ./field-zoom-first-ring.test.ts ((1) to (6)).
+ */
+const WINDOW_ITSELF = { fieldZoomStart: ZOOM_NONE } as const;
+
 function fixture(w: Window): Fixture {
-  return makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share) } });
+  return makeFixture({ modules: { rider }, start: { ...WINDOW_ITSELF, view: viewOf(w.aspect, undefined, w.share) } });
 }
 function steer(f: Fixture, x: number, y: number): void {
   rider.steer(f.state, f.ctx, { type: 'steer', x, y, tick: f.state.run.gateTick });
@@ -219,6 +231,12 @@ function toFight(f: Fixture, each: (inWarning: number) => void = () => undefined
 }
 
 describe('the camera at a ring, on the plan\'s four windows', () => {
+  it('the bed: the window itself is a row of the data\'s list of start values, and a ride that gives it starts at ZOOM_NONE, the rectangle the window\'s own sides', () => {
+    const f = fixture(WINDOWS[0]!);
+    expect(fieldZoomChoices(f.ctx.data)).toContain(ZOOM_NONE);
+    expect({ w: f.state.view.w, h: f.state.view.h, zoom: f.state.view.zoom }).toEqual({ w: f.state.view.base.w, h: f.state.view.base.h, zoom: ZOOM_NONE });
+  });
+
   it('the plan\'s tables give four windows, each with a top HUD share and a zoom', () => {
     expect(WINDOWS.length).toBe(planTables('BALANCE-feel').find((t) => t.header.includes('Top HUD share'))!.rows.length);
     for (const w of WINDOWS) {
@@ -539,7 +557,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
   it('with Reduce motion on the camera does not lead: riding evenly it stands behind his rest place by the catch-up\'s lag alone, and it leads again with the option off', () => {
     const w = WINDOWS[0]!;
     const ride = (reduce: boolean | undefined): number => {
-      const f = makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), ...(reduce === undefined ? {} : { options: { reduceMotion: reduce } }) } });
+      const f = makeFixture({ modules: { rider }, start: { ...WINDOW_ITSELF, view: viewOf(w.aspect, undefined, w.share), ...(reduce === undefined ? {} : { options: { reduceMotion: reduce } }) } });
       steer(f, STEER_GRID, 0);
       tick(f, EASE + EASE);
       return f.state.view.x - f.state.rider.pos.x - rest(f).x;
@@ -561,7 +579,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
   // to the fight's zoom at the first tick of the ring's warning and steps back at the tick the ease back
   // would end; a window that changes in a fight steps too. The view is the rules' rectangle on every tick.
   describe('Reduce motion: the camera steps and does not ease', () => {
-    const still = (w: Window): Fixture => makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: true } } });
+    const still = (w: Window): Fixture => makeFixture({ modules: { rider }, start: { ...WINDOW_ITSELF, view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: true } } });
     const FIT = RIDDEN.filter((w) => w.fits && w.zoom > ZOOM_NONE);
     it('there is a window whose ring asks for a zoom', () => {
       expect(FIT.length).toBeGreaterThan(0);
@@ -645,8 +663,11 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             tick(moving, EASE);
             steer(moving, 0, 0);
             how.end(moving);
+            // The loop is bounded by the ease's own length: a view that does not come to ZOOM_NONE in it leaves
+            // `ends` past EASE and the expect below says so, where an unbounded loop would hang the whole run
+            // (the data builder's fault of Dec 6, 2026, 12:22 AM MT: main's file at a start of 0.75).
             let ends = 0;
-            while (moving.state.view.zoom !== ZOOM_NONE) {
+            while (moving.state.view.zoom !== ZOOM_NONE && ends <= EASE) {
               how.step(moving);
               ends += 1;
             }
@@ -729,7 +750,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
         return seen.join('\n');
       };
       const none = fixture(w);
-      const off = makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: false } } });
+      const off = makeFixture({ modules: { rider }, start: { ...WINDOW_ITSELF, view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: false } } });
       const on = still(w);
       const plain = views(none);
       expect(views(off) === plain).toBe(!optionOn(none.state, none.ctx.data, 'reduceMotion'));

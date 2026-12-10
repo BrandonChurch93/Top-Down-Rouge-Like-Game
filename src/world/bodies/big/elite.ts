@@ -23,6 +23,8 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
+import { hitPulseRgb } from './plan';
+import { layShape } from './shape';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -63,6 +65,11 @@ export interface EliteMoment {
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
   readonly deadAt?: number | undefined;
+  /**
+   * The rules hold him (the item's bit of a stun: a Freeze, game-plan/GAME-PLAN-systems.md l.175, "it cannot move
+   * or attack"; src/sim/enemies/index.ts, `standStill`): he stands as a regular does (`alive`, below). Absent: free.
+   */
+  readonly held?: boolean | undefined;
 }
 
 export function eliteMomentOf(item: WorldItem): EliteMoment {
@@ -73,6 +80,8 @@ export function eliteMomentOf(item: WorldItem): EliteMoment {
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' || typeof more.card === 'number' ? more.card : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
+    // as a regular's (src/world/bodies/regular.ts, frozenOf): the bit of a stun, and never of a dead body
+    held: item.deadAt === undefined && (item.flags & FLAG.stunned) !== 0,
   };
 }
 
@@ -109,6 +118,8 @@ const TREMBLES_A_HOLD = 3;
 const HUNCH_SHARE = 1 / 2;
 /** The recoil of a hit where the hit keys do not show (in a tell, a strike, a recovery): half the limit, gone by the hit's end. */
 const RECOIL_SHARE = 1 / 2;
+/** The shares that say how far off its painting a key is ever drawn: src/world/bodies/big/top.ts reads them for a body's one top. */
+export const ELITE_SHARES = { breath: BREATH_SHARE, walkLean: WALK_LEAN_SHARE, load: LOAD_SHARE, tremble: TREMBLE_SHARE, recoil: RECOIL_SHARE } as const;
 const TURN = 2 * Math.PI;
 /** The golden section: two bodies of neighbouring ids stand apart by it in a loop. The code's own, no number of the game. */
 const APART_SHARE = (Math.sqrt(5) - 1) / 2;
@@ -151,9 +162,16 @@ function attackPose(a: EliteAttack, state: 'tell' | 'strike' | 'recover', left: 
 }
 
 /** The pose of a living elite, without its rim. */
-function alive(clips: EliteClips, at: EliteMoment, now: number): Bare {
+function alive(clips: EliteClips, at: EliteMoment, asked: number): Bare {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
-  const hit = at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks ? now - at.hitAt : -1;
+  // HELD (the lead's ruling of Dec 6, 2026, 7:48 AM MT, "A HELD GIANT HOLDS HIS KEY as a regular does"; PICK: an
+  // elite the same, src/world/bodies/clip.ts, "held in ice it stands in the first key of its idle ... with no
+  // breath, no lean and no recoil from a hit (the hit's flash still shows). An attack it was in stands still by
+  // its own clock"): no hit is read, an attack's clock is read at the whole tick (the rules move its end on by
+  // one each held tick, `standStill`; the share between two ticks would shake it), and where he does not attack
+  // he stands in his idle's first key. To undo: `held` false in eliteMomentOf.
+  const held = at.held === true, now = held ? Math.floor(asked) : asked;
+  const hit = !held && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks ? now - at.hitAt : -1;
   if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
     const a = eliteAttackOf(clips, at.card);
     if (a) {
@@ -171,6 +189,7 @@ function alive(clips: EliteClips, at: EliteMoment, now: number): Bare {
     const c = clips.hit, key = keyAt(c, hit), back = 1 - easeOut(hit / c.ticks);
     return { frame: `hit-${key + 1}`, clip: 'hit', key, t: hit, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
   }
+  if (held) return { frame: 'idle-1', clip: 'idle', key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 };
   if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
     const c = clips.arrival, t = now - at.since, key = keyAt(c, t), share = t / c.ticks;
     // he lands tall and settles: the stretch is gone by the clip's end
@@ -199,7 +218,8 @@ function rimIn(clips: EliteClips, at: EliteMoment, now: number): number {
 
 /** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */
 export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): ElitePose {
-  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: rimIn(clips, at, now), rimDark: 0 };
+  // (a held elite's rim is whole: he stands ready in his idle's key, whatever of his arrival was left)
+  if (at.deadAt === undefined) return { ...alive(clips, at, now), rim: at.held === true ? 1 : rimIn(clips, at, now), rimDark: 0 };
   const c = clips.death, t = clamp(now - at.deadAt, 0, c.ticks), key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
   // PICK (the column Elite, Death: "impact, crest/shape breaks stance, weight goes down, slow rim goes dark"):
   // through the last key the rim goes dark, and the body lies and goes with it, as a regular's last key does
@@ -240,7 +260,7 @@ export const eliteRingSteps = RING_STEPS;
 export interface EliteBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
-  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`, `<part>/rim-...`. */
+  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/rim-...` and, in a pack that still stores a key's white shape, `<part>/flash-...` (shape.ts). */
   readonly part: string;
   readonly clips: EliteClips;
   /** The radius the keys were painted for, in L: a body the rules made larger is drawn larger by the same share. */
@@ -272,7 +292,7 @@ function towards(to: number, share: number): number {
  * where given, says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
  */
 export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: WorldItem) => EliteMoment = eliteMomentOf): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint();
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   // The lines by code of an elite as the bodies' painter reads them (regular.ts, eliteLines): the rim's two and,
   // outside them, the veteran ring's two. His rim is painted (the part's `rim-` frames); the ring's two lines
   // are laid here by code, outside it. `veteran`: the bit of an item's flags that says a veteran (R46).
@@ -301,6 +321,9 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
       const over = frames(name);
       if (over) sink.picture(name, x, y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
     };
+    // His white shape in one colour: the key's own, made at the draw where the sink has the word (shape.ts,
+    // layShape; the contract's WorldSink.shapeOf), so no second picture of the key is asked of the sheets.
+    const shape = (rgb: number, a: number, x = item.x, y = item.y): void => layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], x, y, rot, rgb, a);
     // The veteran ring (LR202), under the body: his white shape in the line's colour, laid round him, the dark
     // line's turn first and farthest out, the light line's inside it; the body, its outline pair and his
     // painted rim go over both, so the edge reads gold, dark, light, dark from the body out. A line's reach
@@ -318,20 +341,20 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
           // as he dies the ring draws in to the rim and goes dark; as he arrives it comes in whole, with the rim
           const r = (look.darkOutsideL + body.rimL) * scale + past * (dying ? stands : 1);
           const rgb = dying ? mixRgb(line.rgb, line.dark, 1 - stands) : line.rgb;
-          for (const [dx, dy] of RING_ROUND) lay(`${body.part}/flash-${pose.frame}`, rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
+          for (const [dx, dy] of RING_ROUND) shape(rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
         }
       }
     }
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
-    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the whole
+    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047); under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
-      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) lay(`${body.part}/flash-${pose.frame}`, tint.rgb, alpha * tint.alpha);
+      if (hit === 'white') shape(pulse, alpha);
+      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
     // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody): the scene's
     // `frozen` item right after him lays the ice block round it. No ice is laid here.

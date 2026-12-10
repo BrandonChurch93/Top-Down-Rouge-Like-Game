@@ -9,7 +9,7 @@ import { PACK_MS } from './limits';
 const view = viewOf(2, data);
 const start = (rider: 'none' | 'expected' | 'all', modelWay = false) => riderStart(rider, { level: LEVEL_ID, view, modelWay, data });
 const model = readModelOutput(modelOutputText, level);
-const ranksCell = (rider: 'none' | 'expected' | 'all') => Number(model.cells[rider].cells['Ranks']);
+const ranksCell = (rider: 'none' | 'expected' | 'all') => Number(model.cells![rider].cells['Ranks']);
 
 describe('the three riders', () => {
   it('rides a new save\'s first Ride with no upgrades, the model\'s way off', () => {
@@ -24,7 +24,7 @@ describe('the three riders', () => {
     expect(ranksCell('expected')).toBe(ranksCell('none'));
     expect(expectedRanks(0, data)).toEqual({});
     expect(data.number('upgrade_spend_share')).toBeGreaterThan(0);
-    expect(() => expectedRanks(1 / data.number('upgrade_spend_share'), data)).toThrow(/not built in Phase 1/);
+    expect(() => expectedRanks(1 / data.number('upgrade_spend_share'), data)).toThrow(/buy order/);
   }, PACK_MS);
 
   it('gives the all-upgrades rider every rank of every kind and the Revive, as the model does', () => {

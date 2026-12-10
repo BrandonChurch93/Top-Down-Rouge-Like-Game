@@ -1,0 +1,32 @@
+{
+ "name": "Warhorn Herald",
+ "id": "enemy_la1_warhorn_herald",
+ "label": "EN2-1",
+ "approved": "passed-in/EN2-1-cut.png",
+ "take": "original/t1_move.png",
+ "figures": [
+  "cal",
+  "move-1 near step",
+  "move-2 rise",
+  "move-3 far step",
+  "move-4 drop"
+ ],
+ "className": "Medium",
+ "planLine": 237,
+ "soldierBand": [
+  0.36,
+  0.52
+ ],
+ "danger": "none",
+ "neighbour": {
+  "name": "Boar Raider",
+  "rev": "067b3dac1851e296e473389541e1adfe6750e69b",
+  "part": "assets-src/body-la1-boar-raider",
+  "key": "keys/move-1.png",
+  "className": "Fodder"
+ },
+ "title": "THE WARHORN HERALD, FIRST SHEET: the walk, take 1 of 1, at the game's size on land 1's floor beside the approved EN2-1 and the Boar Raider",
+ "what": "The Warhorn Herald, first sheet, the walk at the game's size on land 1's floor beside the approved figure and the Boar Raider",
+ "says": "ONE TAKE: take 1 of the walk (the tripwire's count: 1 take made, held until the lead's word; none cut). Model gpt_image_2_6_flare, named in the call; the file's own caBX block says gpt-image-2.6-flare. Transparent ground, Dec 4, 2026, 9:40 AM MT. Passed in: (1) EN2-1 cut off its approved sheet, on white; (2) the approved sheet EN2 whole. The colour sentence is LR255's second, word for word (no magenta, pink, rose or crimson anywhere on the figure). THE BANNER is body and painted on every key (the lead's ruling of 9:32 AM); THE SIZE is taken from the soldier, helm to boots, not from the horn's or the banner's top. No ring, no link, no aura on him. No key is cut and no code is written before the lead's word on this sheet.",
+ "faults": "(1) NOT AS I ASKED, and the fault that matters. ONE THING READS AS ANOTHER: on all four walk keys he blows the horn, at his lips and leaning back, as on EN2-1; I asked it carried low across his chest for the march. As it is, the Rally's wind-up (ENEMIES-behaviours.md l.412 to 420, W1: the horn reaches the lips) has nothing to reach, and the march reads as the cast held without end. MY PICK: a second take of the walk, the horn low across the chest (the plan's own words for his recovery, ENEMIES-rosters.md l.86, lowers the horn across his chest), with this take's first figure passed in second for the look; this take's poses then stand as the model for the wind-up and the strike. If the lead rules that he marches blowing, as approved, take 1 stands as it is. (2) DOES NOT MATCH THE APPROVED PICTURE, in small: figure 1 was asked as an unchanged copy and is drawn again with a smaller horn and banner against the soldier: at the soldier's one scale the box's top is 74 px over the helm for the approved figure's 96, and the figure is 339 px wide for 384; the banner's cloth is narrower and its black device another leaf. The kettle helm, beard, neck cloth, surcoat, mail, belt and boots hold on all five. (3) MOTION THAT STUTTERS OR FLOATS, to be judged in motion after the cut: the soldier measures 365 to 371 px on the keys for the approved's 362 (the two passing keys the taller), about 1 px of rise at the game's size, which a slow march may bear; the banner's cloth hardly changes from key to key (I asked it to sway only slightly), so on the walk it may read as a board: it is a part the keys move (ENEMIES-animation.md l.25) and the later clips must move it. (4) AT THE GAME'S SIZE he reads at once on both places (pale horn, mustard coat, orange cloth). The banner's black device is a dark blot of about 6 px; the feather tuft on the pole is a dark tick that a fresh eye may take for a second weapon. Beside the Boar Raider he stands 62 px to its 44 (the plan's Medium and Fodder rows) and 79 px with the horn: the tallest regular of a crowd. (5) THE CUT: two neighbouring figures share columns without touching (measured above); my pick as for the Crossbowman. Blurry, smeared, a seam, flat or plastic: none seen at full size. Looked at whole at full size: no letter, no number, no brand; the face is a painted soldier's, no person's."
+}

@@ -1,0 +1,1304 @@
+{
+ "main": "c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9",
+ "head": "99df85ec86367127438796db7f433bcd901b5213",
+ "leave_px": 1.0,
+ "covered_from_px": 2.0,
+ "windows": {
+  "wide": {
+   "still_size": [
+    1920,
+    1080
+   ],
+   "cut": [
+    180,
+    120
+   ],
+   "stride_ticks": 25,
+   "ticks": [
+    {
+     "tick": 13687,
+     "where": "ON THE FILL, early in the tell",
+     "piece": "the young piece",
+     "px_a_L": 80,
+     "differ_F_H_px": 546,
+     "F": {
+      "stride": 13685,
+      "state_tick": 13687,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       1305.56,
+       897.97
+      ],
+      "laid_wide_px": 35.74,
+      "laid_high_px": 25.87,
+      "left_of_it": 1,
+      "laid_box": [
+       1296.33,
+       873.4,
+       1332.07,
+       899.27
+      ],
+      "differing_box": [
+       1297,
+       873,
+       1332,
+       899
+      ],
+      "differing_wide_px": 35,
+      "differing_high_px": 26,
+      "differing_px": 537,
+      "mean_difference_of_them": 101.9,
+      "px_over_90": 230,
+      "inside_the_laid_side_px": {
+       "left": 0.67,
+       "top": -0.4,
+       "right": 0.07,
+       "bottom": 0.27
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13685,
+      "state_tick": 13687,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       1305.56,
+       897.97
+      ],
+      "laid_wide_px": 37.3,
+      "laid_high_px": 27.43,
+      "left_of_it": 1,
+      "laid_box": [
+       1295.55,
+       872.62,
+       1332.85,
+       900.05
+      ],
+      "differing_box": [
+       1296,
+       873,
+       1333,
+       900
+      ],
+      "differing_wide_px": 37,
+      "differing_high_px": 27,
+      "differing_px": 617,
+      "mean_difference_of_them": 124.4,
+      "px_over_90": 317,
+      "inside_the_laid_side_px": {
+       "left": 0.45,
+       "top": 0.38,
+       "right": -0.15,
+       "bottom": 0.05
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      1226,
+      828,
+      1406,
+      948
+     ]
+    },
+    {
+     "tick": 13712,
+     "where": "ON THE FILL, two fills deep",
+     "piece": "the young piece",
+     "px_a_L": 80,
+     "differ_F_H_px": 412,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13712,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 35.74,
+      "laid_high_px": 25.87,
+      "left_of_it": 1,
+      "laid_box": [
+       1190.89,
+       947.82,
+       1226.63,
+       973.69
+      ],
+      "differing_box": [
+       1191,
+       948,
+       1227,
+       974
+      ],
+      "differing_wide_px": 36,
+      "differing_high_px": 26,
+      "differing_px": 392,
+      "mean_difference_of_them": 66.0,
+      "px_over_90": 113,
+      "inside_the_laid_side_px": {
+       "left": 0.11,
+       "top": 0.18,
+       "right": -0.37,
+       "bottom": -0.31
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13712,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 37.3,
+      "laid_high_px": 27.43,
+      "left_of_it": 1,
+      "laid_box": [
+       1190.11,
+       947.04,
+       1227.41,
+       974.47
+      ],
+      "differing_box": [
+       1190,
+       947,
+       1227,
+       974
+      ],
+      "differing_wide_px": 37,
+      "differing_high_px": 27,
+      "differing_px": 472,
+      "mean_difference_of_them": 78.2,
+      "px_over_90": 198,
+      "inside_the_laid_side_px": {
+       "left": -0.11,
+       "top": -0.04,
+       "right": 0.41,
+       "bottom": 0.47
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      1120,
+      902,
+      1300,
+      1022
+     ]
+    },
+    {
+     "tick": 13716,
+     "where": "ON THE FILL",
+     "piece": "the opened piece",
+     "px_a_L": 80,
+     "differ_F_H_px": 790,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13716,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-scratch/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 51.86,
+      "laid_high_px": 35.87,
+      "left_of_it": 1,
+      "laid_box": [
+       1188.03,
+       938.73,
+       1239.89,
+       974.6
+      ],
+      "differing_box": [
+       1188,
+       939,
+       1240,
+       975
+      ],
+      "differing_wide_px": 52,
+      "differing_high_px": 36,
+      "differing_px": 763,
+      "mean_difference_of_them": 60.4,
+      "px_over_90": 148,
+      "inside_the_laid_side_px": {
+       "left": -0.03,
+       "top": 0.27,
+       "right": -0.11,
+       "bottom": -0.4
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13716,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-firm/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 53.68,
+      "laid_high_px": 37.69,
+      "left_of_it": 1,
+      "laid_box": [
+       1187.12,
+       937.82,
+       1240.8,
+       975.51
+      ],
+      "differing_box": [
+       1187,
+       938,
+       1241,
+       975
+      ],
+      "differing_wide_px": 54,
+      "differing_high_px": 37,
+      "differing_px": 928,
+      "mean_difference_of_them": 77.1,
+      "px_over_90": 288,
+      "inside_the_laid_side_px": {
+       "left": -0.12,
+       "top": 0.18,
+       "right": -0.2,
+       "bottom": 0.51
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      1120,
+      902,
+      1300,
+      1022
+     ]
+    },
+    {
+     "tick": 13721,
+     "where": "ON THE FILL",
+     "piece": "thinning out",
+     "px_a_L": 80,
+     "differ_F_H_px": 551,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13721,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-scratch/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 51.86,
+      "laid_high_px": 35.87,
+      "left_of_it": 0.33,
+      "laid_box": [
+       1188.03,
+       938.73,
+       1239.89,
+       974.6
+      ],
+      "differing_box": [
+       1188,
+       941,
+       1240,
+       975
+      ],
+      "differing_wide_px": 52,
+      "differing_high_px": 34,
+      "differing_px": 740,
+      "mean_difference_of_them": 20.2,
+      "px_over_90": 7,
+      "inside_the_laid_side_px": {
+       "left": -0.03,
+       "top": 2.27,
+       "right": -0.11,
+       "bottom": -0.4
+      },
+      "short_sides": [
+       "top"
+      ]
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13721,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-firm/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       1200.12,
+       972.39
+      ],
+      "laid_wide_px": 53.68,
+      "laid_high_px": 37.69,
+      "left_of_it": 0.33,
+      "laid_box": [
+       1187.12,
+       937.82,
+       1240.8,
+       975.51
+      ],
+      "differing_box": [
+       1187,
+       940,
+       1241,
+       975
+      ],
+      "differing_wide_px": 54,
+      "differing_high_px": 35,
+      "differing_px": 899,
+      "mean_difference_of_them": 26.1,
+      "px_over_90": 19,
+      "inside_the_laid_side_px": {
+       "left": -0.12,
+       "top": 2.18,
+       "right": -0.2,
+       "bottom": 0.51
+      },
+      "short_sides": [
+       "top"
+      ]
+     },
+     "cut_box": [
+      1120,
+      902,
+      1300,
+      1022
+     ]
+    },
+    {
+     "tick": 13764,
+     "where": "ON BARE EARTH",
+     "piece": "the young piece",
+     "px_a_L": 80,
+     "differ_F_H_px": 619,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13764,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-3-young",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 39.12,
+      "laid_high_px": 31.84,
+      "left_of_it": 1,
+      "laid_box": [
+       928.45,
+       990.12,
+       967.57,
+       1021.96
+      ],
+      "differing_box": [
+       928,
+       991,
+       967,
+       1022
+      ],
+      "differing_wide_px": 39,
+      "differing_high_px": 31,
+      "differing_px": 562,
+      "mean_difference_of_them": 159.5,
+      "px_over_90": 376,
+      "inside_the_laid_side_px": {
+       "left": -0.45,
+       "top": 0.88,
+       "right": 0.57,
+       "bottom": -0.04
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13764,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-3-young",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 40.68,
+      "laid_high_px": 33.4,
+      "left_of_it": 1,
+      "laid_box": [
+       927.67,
+       989.34,
+       968.35,
+       1022.74
+      ],
+      "differing_box": [
+       928,
+       990,
+       968,
+       1023
+      ],
+      "differing_wide_px": 40,
+      "differing_high_px": 33,
+      "differing_px": 632,
+      "mean_difference_of_them": 185.9,
+      "px_over_90": 466,
+      "inside_the_laid_side_px": {
+       "left": 0.33,
+       "top": 0.66,
+       "right": 0.35,
+       "bottom": -0.26
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      858,
+      948,
+      1038,
+      1068
+     ]
+    },
+    {
+     "tick": 13768,
+     "where": "ON BARE EARTH",
+     "piece": "opened, its end on a fill",
+     "px_a_L": 80,
+     "differ_F_H_px": 1018,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13768,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-scratch/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 55.89,
+      "laid_high_px": 37.43,
+      "left_of_it": 1,
+      "laid_box": [
+       924.42,
+       982.19,
+       980.31,
+       1019.62
+      ],
+      "differing_box": [
+       924,
+       982,
+       980,
+       1020
+      ],
+      "differing_wide_px": 56,
+      "differing_high_px": 38,
+      "differing_px": 922,
+      "mean_difference_of_them": 121.3,
+      "px_over_90": 494,
+      "inside_the_laid_side_px": {
+       "left": -0.42,
+       "top": -0.19,
+       "right": 0.31,
+       "bottom": -0.38
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13768,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-firm/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 57.71,
+      "laid_high_px": 39.25,
+      "left_of_it": 1,
+      "laid_box": [
+       923.51,
+       981.28,
+       981.22,
+       1020.53
+      ],
+      "differing_box": [
+       924,
+       981,
+       981,
+       1020
+      ],
+      "differing_wide_px": 57,
+      "differing_high_px": 39,
+      "differing_px": 1081,
+      "mean_difference_of_them": 142.7,
+      "px_over_90": 671,
+      "inside_the_laid_side_px": {
+       "left": 0.49,
+       "top": -0.28,
+       "right": 0.22,
+       "bottom": 0.53
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      858,
+      948,
+      1038,
+      1068
+     ]
+    },
+    {
+     "tick": 13773,
+     "where": "ON BARE EARTH",
+     "piece": "thinning out",
+     "px_a_L": 80,
+     "differ_F_H_px": 808,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13773,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-scratch/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 55.89,
+      "laid_high_px": 37.43,
+      "left_of_it": 0.33,
+      "laid_box": [
+       924.42,
+       982.19,
+       980.31,
+       1019.62
+      ],
+      "differing_box": [
+       924,
+       982,
+       978,
+       1020
+      ],
+      "differing_wide_px": 54,
+      "differing_high_px": 38,
+      "differing_px": 932,
+      "mean_difference_of_them": 35.6,
+      "px_over_90": 33,
+      "inside_the_laid_side_px": {
+       "left": -0.42,
+       "top": -0.19,
+       "right": 2.31,
+       "bottom": -0.38
+      },
+      "short_sides": [
+       "right"
+      ]
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13773,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-firm/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       938.33,
+       1017.93
+      ],
+      "laid_wide_px": 57.71,
+      "laid_high_px": 39.25,
+      "left_of_it": 0.33,
+      "laid_box": [
+       923.51,
+       981.28,
+       981.22,
+       1020.53
+      ],
+      "differing_box": [
+       924,
+       981,
+       978,
+       1020
+      ],
+      "differing_wide_px": 54,
+      "differing_high_px": 39,
+      "differing_px": 1082,
+      "mean_difference_of_them": 44.0,
+      "px_over_90": 82,
+      "inside_the_laid_side_px": {
+       "left": 0.49,
+       "top": -0.28,
+       "right": 3.22,
+       "bottom": 0.53
+      },
+      "short_sides": [
+       "right"
+      ]
+     },
+     "cut_box": [
+      858,
+      948,
+      1038,
+      1068
+     ]
+    }
+   ]
+  },
+  "phoneUpright": {
+   "still_size": [
+    1179,
+    2556
+   ],
+   "cut": [
+    200,
+    140
+   ],
+   "stride_ticks": 25,
+   "ticks": [
+    {
+     "tick": 13687,
+     "where": "ON THE FILL, early in the tell",
+     "piece": "the young piece",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 810,
+     "F": {
+      "stride": 13685,
+      "state_tick": 13687,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       660.17,
+       2122.2
+      ],
+      "laid_wide_px": 43.09,
+      "laid_high_px": 31.18,
+      "left_of_it": 1,
+      "laid_box": [
+       649.04,
+       2092.59,
+       692.13,
+       2123.77
+      ],
+      "differing_box": [
+       649,
+       2093,
+       692,
+       2124
+      ],
+      "differing_wide_px": 43,
+      "differing_high_px": 31,
+      "differing_px": 778,
+      "mean_difference_of_them": 102.4,
+      "px_over_90": 341,
+      "inside_the_laid_side_px": {
+       "left": -0.04,
+       "top": 0.41,
+       "right": 0.13,
+       "bottom": -0.23
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13685,
+      "state_tick": 13687,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       660.17,
+       2122.2
+      ],
+      "laid_wide_px": 44.97,
+      "laid_high_px": 33.06,
+      "left_of_it": 1,
+      "laid_box": [
+       648.1,
+       2091.65,
+       693.07,
+       2124.71
+      ],
+      "differing_box": [
+       649,
+       2092,
+       693,
+       2124
+      ],
+      "differing_wide_px": 44,
+      "differing_high_px": 32,
+      "differing_px": 896,
+      "mean_difference_of_them": 125.8,
+      "px_over_90": 462,
+      "inside_the_laid_side_px": {
+       "left": 0.9,
+       "top": 0.35,
+       "right": 0.07,
+       "bottom": 0.71
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      570,
+      2037,
+      770,
+      2177
+     ]
+    },
+    {
+     "tick": 13712,
+     "where": "ON THE FILL, two fills deep",
+     "piece": "the young piece",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 583,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13712,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       667.44,
+       2211.96
+      ],
+      "laid_wide_px": 43.09,
+      "laid_high_px": 31.18,
+      "left_of_it": 1,
+      "laid_box": [
+       656.31,
+       2182.35,
+       699.4,
+       2213.53
+      ],
+      "differing_box": [
+       656,
+       2182,
+       699,
+       2213
+      ],
+      "differing_wide_px": 43,
+      "differing_high_px": 31,
+      "differing_px": 582,
+      "mean_difference_of_them": 63.9,
+      "px_over_90": 160,
+      "inside_the_laid_side_px": {
+       "left": -0.31,
+       "top": -0.35,
+       "right": 0.4,
+       "bottom": 0.53
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13712,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-2-young",
+      "thrown_to": "the right",
+      "root_px": [
+       667.44,
+       2211.96
+      ],
+      "laid_wide_px": 44.97,
+      "laid_high_px": 33.06,
+      "left_of_it": 1,
+      "laid_box": [
+       655.37,
+       2181.41,
+       700.34,
+       2214.47
+      ],
+      "differing_box": [
+       656,
+       2182,
+       700,
+       2214
+      ],
+      "differing_wide_px": 44,
+      "differing_high_px": 32,
+      "differing_px": 679,
+      "mean_difference_of_them": 77.3,
+      "px_over_90": 268,
+      "inside_the_laid_side_px": {
+       "left": 0.63,
+       "top": 0.59,
+       "right": 0.34,
+       "bottom": 0.47
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      577,
+      2127,
+      777,
+      2267
+     ]
+    },
+    {
+     "tick": 13716,
+     "where": "ON THE FILL",
+     "piece": "the opened piece",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 1133,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13716,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-scratch/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       690.87,
+       2211.96
+      ],
+      "laid_wide_px": 62.52,
+      "laid_high_px": 43.25,
+      "left_of_it": 1,
+      "laid_box": [
+       676.3,
+       2171.37,
+       738.82,
+       2214.62
+      ],
+      "differing_box": [
+       676,
+       2171,
+       739,
+       2215
+      ],
+      "differing_wide_px": 63,
+      "differing_high_px": 44,
+      "differing_px": 1110,
+      "mean_difference_of_them": 61.4,
+      "px_over_90": 210,
+      "inside_the_laid_side_px": {
+       "left": -0.3,
+       "top": -0.37,
+       "right": -0.18,
+       "bottom": -0.38
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13716,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-firm/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       690.87,
+       2211.96
+      ],
+      "laid_wide_px": 64.71,
+      "laid_high_px": 45.44,
+      "left_of_it": 1,
+      "laid_box": [
+       675.2,
+       2170.28,
+       739.91,
+       2215.72
+      ],
+      "differing_box": [
+       676,
+       2170,
+       740,
+       2216
+      ],
+      "differing_wide_px": 64,
+      "differing_high_px": 46,
+      "differing_px": 1344,
+      "mean_difference_of_them": 76.6,
+      "px_over_90": 426,
+      "inside_the_laid_side_px": {
+       "left": 0.8,
+       "top": -0.28,
+       "right": -0.09,
+       "bottom": -0.28
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      601,
+      2127,
+      801,
+      2267
+     ]
+    },
+    {
+     "tick": 13721,
+     "where": "ON THE FILL",
+     "piece": "thinning out",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 800,
+     "F": {
+      "stride": 13710,
+      "state_tick": 13721,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-scratch/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       720.71,
+       2211.96
+      ],
+      "laid_wide_px": 62.52,
+      "laid_high_px": 43.25,
+      "left_of_it": 0.33,
+      "laid_box": [
+       706.14,
+       2171.37,
+       768.66,
+       2214.62
+      ],
+      "differing_box": [
+       706,
+       2174,
+       769,
+       2215
+      ],
+      "differing_wide_px": 63,
+      "differing_high_px": 41,
+      "differing_px": 1068,
+      "mean_difference_of_them": 20.6,
+      "px_over_90": 13,
+      "inside_the_laid_side_px": {
+       "left": -0.14,
+       "top": 2.63,
+       "right": -0.34,
+       "bottom": -0.38
+      },
+      "short_sides": [
+       "top"
+      ]
+     },
+     "H": {
+      "stride": 13710,
+      "state_tick": 13721,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-firm/kick-2-late",
+      "thrown_to": "the right",
+      "root_px": [
+       720.71,
+       2211.96
+      ],
+      "laid_wide_px": 64.71,
+      "laid_high_px": 45.44,
+      "left_of_it": 0.33,
+      "laid_box": [
+       705.04,
+       2170.28,
+       769.75,
+       2215.72
+      ],
+      "differing_box": [
+       705,
+       2173,
+       770,
+       2216
+      ],
+      "differing_wide_px": 65,
+      "differing_high_px": 43,
+      "differing_px": 1296,
+      "mean_difference_of_them": 25.9,
+      "px_over_90": 26,
+      "inside_the_laid_side_px": {
+       "left": -0.04,
+       "top": 2.72,
+       "right": -0.25,
+       "bottom": -0.28
+      },
+      "short_sides": [
+       "top"
+      ]
+     },
+     "cut_box": [
+      631,
+      2127,
+      831,
+      2267
+     ]
+    },
+    {
+     "tick": 13764,
+     "where": "ON BARE EARTH",
+     "piece": "the young piece",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 926,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13764,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-scratch/kick-3-young",
+      "thrown_to": "the right",
+      "root_px": [
+       672.92,
+       2266.94
+      ],
+      "laid_wide_px": 47.16,
+      "laid_high_px": 38.39,
+      "left_of_it": 1,
+      "laid_box": [
+       661.01,
+       2233.41,
+       708.17,
+       2271.8
+      ],
+      "differing_box": [
+       661,
+       2234,
+       708,
+       2272
+      ],
+      "differing_wide_px": 47,
+      "differing_high_px": 38,
+      "differing_px": 824,
+      "mean_difference_of_them": 159.2,
+      "px_over_90": 550,
+      "inside_the_laid_side_px": {
+       "left": -0.01,
+       "top": 0.59,
+       "right": 0.17,
+       "bottom": -0.2
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13764,
+      "drawn_ticks_after_the_stride": 3,
+      "frame": "fx-hoof-firm/kick-3-young",
+      "thrown_to": "the right",
+      "root_px": [
+       672.92,
+       2266.94
+      ],
+      "laid_wide_px": 49.04,
+      "laid_high_px": 40.27,
+      "left_of_it": 1,
+      "laid_box": [
+       660.07,
+       2232.47,
+       709.11,
+       2272.74
+      ],
+      "differing_box": [
+       660,
+       2234,
+       709,
+       2273
+      ],
+      "differing_wide_px": 49,
+      "differing_high_px": 39,
+      "differing_px": 928,
+      "mean_difference_of_them": 181.7,
+      "px_over_90": 666,
+      "inside_the_laid_side_px": {
+       "left": -0.07,
+       "top": 1.53,
+       "right": 0.11,
+       "bottom": -0.26
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      583,
+      2182,
+      783,
+      2322
+     ]
+    },
+    {
+     "tick": 13768,
+     "where": "ON BARE EARTH",
+     "piece": "opened, its end on a fill",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 1481,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13768,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-scratch/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       697.5,
+       2266.94
+      ],
+      "laid_wide_px": 67.38,
+      "laid_high_px": 45.13,
+      "left_of_it": 1,
+      "laid_box": [
+       680.74,
+       2223.85,
+       748.12,
+       2268.98
+      ],
+      "differing_box": [
+       681,
+       2224,
+       748,
+       2269
+      ],
+      "differing_wide_px": 67,
+      "differing_high_px": 45,
+      "differing_px": 1345,
+      "mean_difference_of_them": 122.4,
+      "px_over_90": 726,
+      "inside_the_laid_side_px": {
+       "left": 0.26,
+       "top": 0.15,
+       "right": 0.12,
+       "bottom": -0.02
+      },
+      "short_sides": []
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13768,
+      "drawn_ticks_after_the_stride": 7,
+      "frame": "fx-hoof-firm/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       697.5,
+       2266.94
+      ],
+      "laid_wide_px": 69.57,
+      "laid_high_px": 47.32,
+      "left_of_it": 1,
+      "laid_box": [
+       679.63,
+       2222.75,
+       749.2,
+       2270.07
+      ],
+      "differing_box": [
+       680,
+       2223,
+       749,
+       2270
+      ],
+      "differing_wide_px": 69,
+      "differing_high_px": 47,
+      "differing_px": 1576,
+      "mean_difference_of_them": 142.5,
+      "px_over_90": 962,
+      "inside_the_laid_side_px": {
+       "left": 0.37,
+       "top": 0.25,
+       "right": 0.2,
+       "bottom": 0.07
+      },
+      "short_sides": []
+     },
+     "cut_box": [
+      608,
+      2182,
+      808,
+      2322
+     ]
+    },
+    {
+     "tick": 13773,
+     "where": "ON BARE EARTH",
+     "piece": "thinning out",
+     "px_a_L": 96.442,
+     "differ_F_H_px": 1178,
+     "F": {
+      "stride": 13762,
+      "state_tick": 13773,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-scratch/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       727.82,
+       2266.94
+      ],
+      "laid_wide_px": 67.38,
+      "laid_high_px": 45.13,
+      "left_of_it": 0.33,
+      "laid_box": [
+       711.06,
+       2223.85,
+       778.44,
+       2268.98
+      ],
+      "differing_box": [
+       711,
+       2224,
+       775,
+       2269
+      ],
+      "differing_wide_px": 64,
+      "differing_high_px": 45,
+      "differing_px": 1357,
+      "mean_difference_of_them": 36.1,
+      "px_over_90": 49,
+      "inside_the_laid_side_px": {
+       "left": -0.06,
+       "top": 0.15,
+       "right": 3.44,
+       "bottom": -0.02
+      },
+      "short_sides": [
+       "right"
+      ]
+     },
+     "H": {
+      "stride": 13762,
+      "state_tick": 13773,
+      "drawn_ticks_after_the_stride": 12,
+      "frame": "fx-hoof-firm/kick-3-late",
+      "thrown_to": "the right",
+      "root_px": [
+       727.82,
+       2266.94
+      ],
+      "laid_wide_px": 69.57,
+      "laid_high_px": 47.32,
+      "left_of_it": 0.33,
+      "laid_box": [
+       709.95,
+       2222.75,
+       779.52,
+       2270.07
+      ],
+      "differing_box": [
+       710,
+       2223,
+       775,
+       2270
+      ],
+      "differing_wide_px": 65,
+      "differing_high_px": 47,
+      "differing_px": 1586,
+      "mean_difference_of_them": 43.8,
+      "px_over_90": 124,
+      "inside_the_laid_side_px": {
+       "left": 0.05,
+       "top": 0.25,
+       "right": 4.52,
+       "bottom": 0.07
+      },
+      "short_sides": [
+       "right"
+      ]
+     },
+     "cut_box": [
+      638,
+      2182,
+      838,
+      2322
+     ]
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Badgers hoof-dust, the kick of the one take beside the game as it is, on the fill of a tell and on bare earth, computer and upright phone at true size, a scratch - main c1274b26 - 1604x1487.png",
+  "bytes": 2053359,
+  "size": [
+   1604,
+   1487
+  ]
+ }
+}

@@ -30,6 +30,13 @@ export interface BigAttack {
    * the steps of its run, again and again, then the impact). Without it the strike's starts are its keys in order.
    */
   readonly strikeKeys?: readonly number[] | undefined;
+  /**
+   * The frames shown from each start of the strike, by the run of the attack the moment names (`BigMoment.run`: the
+   * lane of a Pounce Chain it lunges along), where the runs of one attack are painted apart (the Giant Dire Wolf:
+   * "Three impacts ... One travel key each"). A moment that names no run shows the first run's; one past the last,
+   * the last's. Without it the strike's frames are `<prefix>-strike-<n>`.
+   */
+  readonly strikeFrames?: readonly (readonly string[])[] | undefined;
   readonly recovery: Clip;
 }
 
@@ -67,8 +74,22 @@ export interface BigClips {
   readonly pace?: BigPace | undefined;
   readonly rest: Clip;
   readonly flinch: Clip;
-  /** The painted keys of the death: each stands `times.deathKey`; the last then fades to the fall's end. */
+  /**
+   * The painted keys of the opening, where a body holds more than one: `open-1` the breath in and `open-2` the
+   * breath out, each through its half of the code's breath. Absent or one: the one key `open-1`, breathing by code.
+   */
+  readonly openKeys?: number | undefined;
+  /** The painted keys of the death: each stands `times.deathKey`, or its even share of the fall where that is shorter; the last fades to the fall's end (deathShares). */
   readonly deathKeys: number;
+  /**
+   * THE FALL OUT OF AN OPENING: the death key its fall begins on where it died in its opening, counted from 1 as
+   * the frames name it (`death-<n>`). RULED by the lead on Dec 8, 2026, 3:41 AM MT: "the first key of the fall
+   * BODY BY BODY through ONE door in big.ts (the clips of a body may name the key its fall begins on out of an
+   * opening; absent: death-1, as today)." A body that kneels in its opening and stands in its first death key
+   * would stand up to die; which key of a fall kneels no data says, so a body is named here only after its own
+   * sheet was looked at. Absent: the first key, as every death (`bigPoseAt`, below).
+   */
+  readonly openFall?: number | undefined;
   readonly attacks: readonly BigAttack[];
   /**
    * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
@@ -86,12 +107,32 @@ export function even(keys: number, ticks: number, loop = false): Clip {
 }
 
 /**
+ * The code's own, no number of the game: how near a whole number a quotient of two of the plan's times must
+ * stand to be that whole number. The plan's times are decimals and the machine's are not: a tell that is a whole
+ * count of key times by the plan can stand a hair over it by the machine, whose ceiling then asked one key more
+ * than any card paints, and the body was not drawn while that key was asked (found by /root/bodies_builder on the
+ * Siege Sapper's Lit Fuse; tests/world/bodies/big/tell-keys.test.ts). THE SAME ROUNDING as the regular bodies'
+ * (../clip.ts, `wholeKeys`, his sha 07e3dc2f6484291528af14db3c13f765866692c3), so the two files do not round two
+ * ways.
+ */
+const WHOLE_WITHIN = 1e-9;
+
+/**
+ * The plan's `ceil` of a count of keys: the whole number it stands at, or the next one up. Exported: every count
+ * of tell keys of a big body asks this word and types no ceiling of its own (the lead's word of Dec 5, 2026).
+ */
+export function wholeKeys(count: number): number {
+  const near = Math.round(count);
+  return Math.abs(count - near) < WHOLE_WITHIN ? near : Math.ceil(count);
+}
+
+/**
  * The keys of a boss's tell of `tellS` seconds (ENEMIES-bosses.md l.216: one key for every boss_tell_pose_every_s,
  * never fewer than boss_tell_pose_min; the painted count wins if larger): key k of n at
  * lastShare x T x (k - 1) / (n - 1), the last held to the tell's end (ENEMIES-animation.md l.47, l.48).
  */
 export function bigTell(tellS: number, tellTicks: number, painted: number, t: BigTimes): Clip {
-  const n = Math.max(t.tellKeysMin, Math.ceil(tellS / t.tellKeyEveryS), painted);
+  const n = Math.max(t.tellKeysMin, wholeKeys(tellS / t.tellKeyEveryS), painted);
   return { name: 'windup', starts: Array.from({ length: n }, (_, k) => (t.tellLastKeyShare * tellTicks * k) / (n - 1)), ticks: tellTicks, loop: false };
 }
 
@@ -128,16 +169,45 @@ export interface BigMoment {
    * tell)" (src/contracts/world.ts). A tell that runs longer than its card's own carries the extra hold.
    */
   readonly stateSince?: number | undefined;
+  /**
+   * The run of the attack it plays, from 0: the lane of a Pounce Chain it tells or lunges along (the boss module's
+   * `run`, src/sim/boss/index.ts). The scene's item says none today (asked of the lead for kit/REQUESTS.md): a
+   * caller that knows it (the dev page, a test) says it; without it every run shows the first run's keys.
+   */
+  readonly run?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
+  /** Which picture of its entry the item asks (WorldItem.picture). Absent: the first. */
+  readonly picture?: number | undefined;
+  /**
+   * The rules hold it (the item's bit of a stun: a Freeze, game-plan/GAME-PLAN-systems.md l.175, "it cannot move
+   * or attack"): it stands in one key with no motion of the code's (`alive`, below). Absent: it is not held.
+   */
+  readonly held?: boolean | undefined;
+  /**
+   * The ticks the rules still count of a spin of the body's crank, this one counted (the Quarrelmaster's Crank
+   * Wind: src/sim/boss/marksman-la1.ts, `crankWindOwn(fight).left` on every tick `crankSpins(fight)` is true).
+   * Absent: the rules count none. A count of the rules' ticks, no tick of a clock.
+   */
+  readonly spin?: number | undefined;
 }
 
-export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown };
+/**
+ * The picture of a boss's stronger form: the first further picture inside its entry (src/contracts/world.ts,
+ * WorldItem.picture: "Absent: 1, the body's first picture ... A boss that is no lord: 2 in its stronger form").
+ * The contract's order and no number of the rules; tests/world/bodies/big/stronger.test.ts holds it to the
+ * scene's own word for it (src/scenes/level/kinds.ts, FURTHER_PICTURE).
+ */
+export const STRONGER_PICTURE = 2;
+
+export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): BigMoment {
+  // `spin` is the contract's own word (src/contracts/world.ts: the ticks a body's crank still spins, the rules' own
+  // count on every tick the crank spins, absent otherwise) and is read off the item as it stands, by no cast.
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
@@ -145,8 +215,14 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     card: typeof more.card === 'string' ? more.card : undefined,
     first: more.first === true,
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
+    run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
+    picture: item.picture,
+    // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
+    held: (item.flags & heldFlag) !== 0,
+    // a whole count above none; anything else is no word
+    spin: typeof item.spin === 'number' && Number.isInteger(item.spin) && item.spin > 0 ? item.spin : undefined,
   };
 }
 
@@ -164,6 +240,20 @@ export interface BigPose {
   /** The lean in radians, toward the facing above 0 and away from it under 0. Within the plan's limit. */
   readonly tilt: number;
   readonly alpha: number;
+  /**
+   * A second key laid over the first, where a body is painted in two layers that share one canvas and one anchor
+   * (the Fox Plunder-Rider: the rider over the galloping boar, ./fox.ts): `frame`, its name within the part; `dy`,
+   * how far it is moved from the first key's feet, in L of the picture's own space, above 0 down the screen. It
+   * takes the first key's squash, lean, strength and hit (./painter.ts). Absent: one key.
+   */
+  readonly over?: { readonly frame: string; readonly dy: number } | undefined;
+  /**
+   * The plain form's key of this pose, where `frame` is a further picture's (a boss's stronger form): the
+   * painter shows it where the book holds no `frame` ("A painter that has no further picture of a body draws
+   * its first", src/contracts/world.ts, WorldItem.picture), so that a pack made before the further picture was
+   * painted shows the body whole, frame by frame. Absent: `frame` alone.
+   */
+  readonly plain?: string | undefined;
 }
 
 // ---- the shares of the plan's two limits that the code motion uses ----
@@ -185,6 +275,8 @@ const TREMBLES_A_HOLD = 3;
 const HUNCH_SHARE = 1 / 2;
 /** The recoil of a hit, where the flinch keys do not show: half the limit, gone by the flinch's end. */
 const RECOIL_SHARE = 1 / 2;
+/** The shares that say how far off its painting a key is ever drawn: src/world/bodies/big/top.ts reads them for a body's one top. */
+export const BIG_SHARES = { breath: BREATH_SHARE, walkLean: WALK_LEAN_SHARE, load: LOAD_SHARE, tremble: TREMBLE_SHARE, recoil: RECOIL_SHARE } as const;
 /**
  * Longest holds in one breath of a body that holds one key (the opening; a strike of one key). PICK
  * (ENEMIES-bosses.md l.219: "Every hold has small motion (breath ...), so no picture stands frozen longer than"
@@ -206,7 +298,7 @@ export function attackOf(clips: BigClips, card: string | undefined): BigAttack |
   return (card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined) ?? clips.attacks[0];
 }
 
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number): BigPose {
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -227,7 +319,9 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     // the snap: full back on the tell's last tick, full forward on the strike's first; a strike of one long
     // key (a bellow) shakes on, so that it never stands still
     const shake = c.ticks / c.starts.length > hold ? TREMBLE_SHARE * Math.sin((TURN * t * TREMBLES_A_HOLD) / hold) : 0;
-    return { frame: `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
+    const runs = a.strikeFrames;
+    const named = runs && runs.length > 0 ? runs[clamp(Math.floor(run ?? 0), 0, runs.length - 1)]![at] : undefined;
+    return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
   }
   const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), share = t / c.ticks;
   // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
@@ -242,7 +336,7 @@ function recoilAt(clips: BigClips, at: BigMoment, now: number): number {
 }
 
 /** A pose of a clip the fight's script or a card plays, with a hit's recoil added by code, inside the limits. */
-function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): BigPose {
+export function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): BigPose {
   const back = recoilAt(clips, at, now);
   if (back <= 0) return pose;
   const m = clips.motion;
@@ -262,14 +356,48 @@ function extraTellOf(clips: BigClips, a: BigAttack, at: BigMoment): number {
   return clamp(at.until - at.stateSince - a.tell.ticks, 0, clips.times.extraTell);
 }
 
-/** The pose of a living body. */
+/**
+ * The words of a state a hold stops nothing of (src/sim/boss/index.ts, `frozen`: "During a tell or a strike ...
+ * the attack's timing does not change"; a signature's beat, a Pounce Chain's crouch and a Wall Breaker's slam stand
+ * inside their attack; "the entry walk of LR108 is not held; its keys keep their time").
+ */
+const FREE_OF_A_HOLD: readonly string[] = ['entry', 'tell', 'strike', 'sign', 'crouch', 'slam'];
+
+/**
+ * The pose of a living body.
+ * RULED Dec 6, 2026 (the lead, 7:48 AM MT, on PICK 2 of the report of 7:43 AM MT): "A HELD GIANT HOLDS HIS KEY as
+ * a regular does" (../clip.ts: a held body "stands in one key with no motion of the code's until it thaws or
+ * dies"). SEEN BEFORE IT, counted over the judged and stored rides of main fe55e8f6 (dev/flinch-count.mjs): the
+ * Giant Boar Raider named a flinch key in 10 held steps of his walk and the Ogre in 82 held steps of his rest,
+ * and a giant held in his walk walked on in place (the walk's keys run by the picture's clock).
+ * A body is held here where the item's bit says so, the speed told is not above 0 (the rules stand a held body;
+ * one that travels is not held by them, and no key is pinned under a body that travels) and its state is none of
+ * FREE_OF_A_HOLD. Then: no hit is read (no flinch key, no recoil); every clock of the rules is read at the whole
+ * tick (the rules move a held state's end on by one each tick, so the time left stands, and the share between
+ * two ticks would shake it); and a clip that runs by the picture's own clock stands at its first key.
+ * PICK (no line of the plan names the key of a frozen giant; a regular stands in its idle's first key): where the
+ * rules' own clock names the key (a rest, a recovery, a state of its own) it is the key he stood in as the ice
+ * closed; a walk stands in the walk's first key, a rest with no end in the rest's first, the opening in its
+ * first. To undo: `held` false in bigMomentOf.
+ */
 function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
+  return holds(at) ? posed(clips, { ...at, hitAt: undefined }, Math.floor(now), true) : posed(clips, at, now, false);
+}
+
+/** Whether the body of this moment is drawn held: the one rule of `alive`, for a body that poses by code of its own (./fox.ts). */
+export function holds(at: BigMoment): boolean {
+  return at.held === true && !(at.speed !== undefined && at.speed > 0) && !(at.state !== undefined && FREE_OF_A_HOLD.includes(at.state));
+}
+
+/** The pose of a living body at `now`; `still`: the clips that run by the picture's own clock stand at their first key. */
+function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, times = clips.times;
   const state = at.state !== undefined ? STATES[at.state] : undefined;
   const left = at.until !== undefined ? at.until - now : undefined;
+  const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card);
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0), at, now);
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
@@ -278,12 +406,15 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
-    // one held key, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229)
-    const breath = HOLDS_A_BREATH * times.hold, t = phased(now, at.id, breath);
-    return recoiled(clips, { frame: 'open-1', clip: 'open', key: 0, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
+    // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body
+    // painted breathing in and breathing out shows each key through its half of the code's breath: the breath in
+    // while the code draws it taller, the breath out while it sinks.
+    const breath = HOLDS_A_BREATH * times.hold, t = clock(breath);
+    const key = (clips.openKeys ?? 1) > 1 && t >= breath / 2 ? 1 : 0;
+    return recoiled(clips, { frame: `open-${key + 1}`, clip: 'open', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   // the entry: by the fight's own clock where the item says it, else from the tick the body came on screen
-  const entered = state === 'entry' && left !== undefined ? clips.entry.ticks - left : state === undefined && at.since !== undefined ? now - at.since : -1;
+  const entered = state === 'entry' && left !== undefined ? clips.entry.ticks - left : state === undefined && at.since !== undefined && !still ? now - at.since : -1;
   if (state === 'entry' || (entered >= 0 && entered < clips.entry.ticks)) {
     const c = clips.entry, t = clamp(entered, 0, c.ticks), key = keyAt(c, t);
     // each key lands with weight: tall on its first tick and settled by its end
@@ -292,31 +423,65 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   }
   // PICK (game-plan/ENEMIES-bosses.md l.228: the flinch is "on the body's own layer only" and "never restarts,
   // retargets or delays a tell, a strike or a recovery"; with whole painted keys there is no layer under the
-  // attack's pose): the three flinch keys show where the body rests or walks; in a tell, a strike, a recovery,
+  // attack's pose): the three flinch keys show where the body stands at rest; in a tell, a strike, a recovery,
   // the opening and the entry the key stays the clip's own and the hit shows as the code's recoil and the flash.
-  if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
+  // RULED Dec 6, 2026 (the lead, 5:34 AM MT, for every giant and boss with no code of its own): "where the speed
+  // told is above 0 a hit recoils the move's key by code and the walk's keys go on; the three baked keys only
+  // where he stands." SEEN AT PLAY before it (LA1.1, rider all, seed 20261202, the wide window): the Giant Boar
+  // Raider wore a flinch key in 117 of the 140 steps of his approach and 176 of the 189 of his rest, walking in
+  // every one, and two keys of his walk were named in no step of the fight. He moves where the item's speed is
+  // above 0 (src/contracts/world.ts, `speed`: "0 where it stands"); an item that says no speed stands. The
+  // recoil is the one a tell takes (recoiled). To undo: `moves` false.
+  const moves = at.speed !== undefined && at.speed > 0;
+  if (!moves && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
     const c = clips.flinch, t = now - at.hitAt, key = keyAt(c, t), back = 1 - easeOut(t / c.ticks);
     return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: -sq * RECOIL_SHARE * back, tilt: -tilt * RECOIL_SHARE * back, alpha: 1 };
   }
   if (state === 'rest' || (state === undefined && at.speed !== undefined && at.speed <= 0)) {
     // the rest's keys spread evenly over the land's rest (l.229); a rest the rules make longer plays them again
     const c = clips.rest;
-    const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : phased(now, at.id, c.ticks);
-    return { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+    const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : clock(c.ticks);
+    return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
-    const c = pace.clip, t = phased(now, at.id, c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
-    return { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+    const c = pace.clip, t = clock(c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
+    return recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
   }
-  const c = clips.move, t = phased(now, at.id, c.ticks);
-  return { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  const c = clips.move, t = clock(c.ticks);
+  return recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
 }
 
 /** The ticks a dead big body is drawn: the hitstop and the fall and fade. */
 export function deathTicks(clips: BigClips): number {
   return clips.times.deathHitstop + clips.times.deathFall;
+}
+
+/**
+ * The ticks each death key stands, and the tick of the fall its last key begins to fade.
+ * The plan (ENEMIES-bosses.md, Death under LR108): "after the 0.12 s hitstop the four keys take 0.25 s each of the
+ * 1.0 s fall and fade". A body of fewer keys than the fall holds key times: each stands its key time and the last
+ * then fades through what is left of the fall. A body whose keys fill the fall (the Fox Plunder-Rider's four) or
+ * overrun it (the six of land 4's giants): PICK (the lead's ruling of Dec 5, 2026: "last key fades over its own
+ * share inside the fall"; no line of the plan times six keys): the keys share the fall evenly where a key time
+ * each would overrun it, and the last fades through its own share. Before this the last of four stood whole to
+ * the fall's last tick and was gone on the next, and the fifth and sixth of six were never shown
+ * (tests/world/bodies/big/death-fade.test.ts, red first).
+ */
+export function deathShares(clips: Pick<BigClips, 'times' | 'deathKeys'>): readonly [number, number] {
+  const times = clips.times, n = Math.max(clips.deathKeys, 1);
+  const stand = Math.min(times.deathKey, times.deathFall / n);
+  return [stand, n * stand < times.deathFall ? n * stand : (n - 1) * stand];
+}
+
+/**
+ * How strong a dead big body is drawn `u` ticks into its fall (the hitstop behind it): whole until its last key
+ * begins to fade, nothing from the fall's end. A part that dies with its boss (./standard.ts) pales by the same.
+ */
+export function deathStrength(clips: Pick<BigClips, 'times' | 'deathKeys'>, u: number): number {
+  const fall = clips.times.deathFall, fadeFrom = deathShares(clips)[1];
+  return u < fadeFrom ? 1 : u >= fall ? 0 : 1 - easeInOut((u - fadeFrom) / (fall - fadeFrom));
 }
 
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */
@@ -325,11 +490,19 @@ export function bigPoseAt(clips: BigClips, at: BigMoment, now: number): BigPose 
   const times = clips.times, t = Math.max(now - at.deadAt, 0);
   // the hitstop, "a tiny freeze" (ENEMIES-bosses.md l.223): the picture of the tick it died, held without motion.
   // PICK (the line names the freeze and not its picture): the pose the body had on that tick.
+  // KILLED IN ITS OPENING the dead item keeps the scene's bit `open` (src/scenes/level/model.ts, layDead; it says
+  // no state), and `alive` shows a moment that is open and says no state in the opening's key: so the key of the
+  // opening is held here, recoiled by the blow that killed it, and no body stands up for the freeze.
   if (t < times.deathHitstop) return { ...alive(clips, { ...at, deadAt: undefined }, at.deadAt), clip: 'hitstop', t };
-  const u = t - times.deathHitstop, last = clips.deathKeys * times.deathKey;
+  const u = t - times.deathHitstop, [stand] = deathShares(clips);
   // PICK (the card's last death key is "a short spray, fading": an effect and no pose): once the painted keys
   // are through, the last of them lies and fades to nothing by the end of the fall (l.231).
-  const key = Math.min(Math.floor(u / times.deathKey), clips.deathKeys - 1);
-  const alpha = u < last ? 1 : u >= times.deathFall ? 0 : 1 - easeInOut((u - last) / (times.deathFall - last));
-  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha };
+  // THE FALL OUT OF AN OPENING (BigClips.openFall): the key the body names stands through the ticks of the keys
+  // before it and its own, so the fall takes the ticks it took and pales as it paled. PICK (no key is painted of a
+  // fall begun low; the lead's ruling of Dec 8, 2026, 3:31 AM MT, "the fall begun on the kneeling key reads
+  // right"): the named key the longer, and no key of the fall the shorter.
+  const last = clips.deathKeys - 1;
+  const from = at.open && clips.openFall !== undefined ? Math.min(Math.max(Math.floor(clips.openFall) - 1, 0), last) : 0;
+  const key = Math.max(Math.min(Math.floor(u / stand), last), from);
+  return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: deathStrength(clips, u) };
 }

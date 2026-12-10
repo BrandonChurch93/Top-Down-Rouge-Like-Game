@@ -1,0 +1,1142 @@
+{
+ "main": "5c604899",
+ "level": "1.5",
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "unpainted": {
+    "enemy|enemy_la1_powder_badger|boss": 1
+   },
+   "ticks": {
+    "12940": {
+     "unlikePx": 8878,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -12.258931814300228,
+      "y": 4.6,
+      "state": "tell",
+      "actCard": "Bo1"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.889,
+       "ringPx": [
+        1115.76,
+        336.33
+       ],
+       "ringRPx": 112,
+       "kegSaidPx": [
+        1050.45,
+        280.34
+       ],
+       "heightPx": 81.46,
+       "kegChangedPx": 2006,
+       "kegBoxPx": [
+        54,
+        57
+       ],
+       "kegMiddleOffSaidPx": [
+        1.5,
+        0.2
+       ],
+       "shadowChangedPx": 1007,
+       "shadowBoxPx": [
+        51,
+        25
+       ],
+       "shadowMiddleOffRingPx": [
+        -0.3,
+        0.2
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.556,
+       "ringPx": [
+        1200.58,
+        241.02
+       ],
+       "ringRPx": 112,
+       "kegSaidPx": [
+        901.66,
+        165.63
+       ],
+       "heightPx": 219.65,
+       "kegChangedPx": 2571,
+       "kegBoxPx": [
+        60,
+        65
+       ],
+       "kegMiddleOffSaidPx": [
+        -1.7,
+        -0.1
+       ],
+       "shadowChangedPx": 553,
+       "shadowBoxPx": [
+        37,
+        18
+       ],
+       "shadowMiddleOffRingPx": [
+        -0.1,
+        -0.0
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.222,
+       "ringPx": [
+        1260.83,
+        229.32
+       ],
+       "ringRPx": 112,
+       "kegSaidPx": [
+        690.85,
+        292.31
+       ],
+       "heightPx": 198.56,
+       "kegChangedPx": 2280,
+       "kegBoxPx": [
+        57,
+        61
+       ],
+       "kegMiddleOffSaidPx": [
+        1.6,
+        0.2
+       ],
+       "shadowChangedPx": 241,
+       "shadowBoxPx": [
+        25,
+        13
+       ],
+       "shadowMiddleOffRingPx": [
+        -0.3,
+        0.2
+       ]
+      }
+     ]
+    },
+    "12975": {
+     "unlikePx": 36728,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -12.258931814300228,
+      "y": 4.6,
+      "state": "strike",
+      "actCard": "Bo1"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "blast",
+       "of": "lob",
+       "agoTicks": 27,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        1115.76,
+        336.33
+       ],
+       "ringRPx": 112,
+       "changedPx": 34550,
+       "boxPx": [
+        272,
+        232
+       ],
+       "middleOffRingPx": [
+        42.2,
+        -63.3
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "lob",
+       "agoTicks": 3,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        1200.58,
+        241.02
+       ],
+       "ringRPx": 112,
+       "changedPx": 36728,
+       "boxPx": [
+        277,
+        280
+       ],
+       "middleOffRingPx": [
+        -41.1,
+        8.0
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.708,
+       "ringPx": [
+        1260.83,
+        229.32
+       ],
+       "ringRPx": 112,
+       "kegSaidPx": [
+        1047.09,
+        151.31
+       ],
+       "heightPx": 176.09,
+       "kegChangedPx": 2410,
+       "kegBoxPx": [
+        61,
+        59
+       ],
+       "kegMiddleOffSaidPx": [
+        4.4,
+        -5.8
+       ],
+       "shadowChangedPx": 1743,
+       "shadowBoxPx": [
+        57,
+        34
+       ],
+       "shadowMiddleOffRingPx": [
+        -0.3,
+        -0.3
+       ]
+      }
+     ]
+    },
+    "13225": {
+     "unlikePx": 2788,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -10.363141157683842,
+      "y": 4.868047171662999,
+      "state": "strike",
+      "actCard": "Bo2"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "roll",
+       "way": 0.279,
+       "groundPx": [
+        967.83,
+        669.6
+       ],
+       "changedPx": 2666,
+       "boxPx": [
+        88,
+        74
+       ],
+       "ownPx": 1550,
+       "alongPx": 35.5,
+       "acrossPx": 48.9,
+       "middleOffPx": [
+        -0.8,
+        -10.6
+       ],
+       "wantedLengthPx": 48,
+       "wantedGirthPx": 34.69,
+       "wantedLiftPx": 10.41,
+       "liftOffPx": 0.2,
+       "lengthOffPx": 0.9,
+       "girthOffPx": 0.8,
+       "rolledL": 2.9469696969696986,
+       "frontL": 3.4469696969696972,
+       "lengthL": 7,
+       "frame": 1,
+       "hurts": "capsule",
+       "lanePx": [
+        [
+         741.19,
+         604.67
+        ],
+        [
+         1279.53,
+         758.9
+        ]
+       ]
+      }
+     ]
+    },
+    "13296": {
+     "unlikePx": 37090,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -10.363141157683842,
+      "y": 4.868047171662999,
+      "state": "recover",
+      "actCard": "Bo2"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "blast",
+       "of": "roll",
+       "agoTicks": 3,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        1279.53,
+        758.9
+       ],
+       "ringRPx": 160,
+       "changedPx": 37090,
+       "boxPx": [
+        270,
+        230
+       ],
+       "middleOffRingPx": [
+        2.5,
+        -23.9
+       ]
+      }
+     ]
+    },
+    "13450": {
+     "unlikePx": 11234,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -9.65790022788673,
+      "y": 4.980211031336304,
+      "state": "tell",
+      "actCard": "Bo3"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        613.8,
+        437.75
+       ],
+       "changedPx": 2600,
+       "boxPx": [
+        85,
+        58
+       ],
+       "ownPx": 1558,
+       "alongPx": 35.0,
+       "acrossPx": 48.0,
+       "middleOffPx": [
+        -0.8,
+        -10.2
+       ],
+       "wantedLengthPx": 48,
+       "wantedGirthPx": 34.69,
+       "wantedLiftPx": 10.41,
+       "liftOffPx": -0.2,
+       "lengthOffPx": 0.0,
+       "girthOffPx": 0.3,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        613.8,
+        437.75
+       ],
+       "ringRPx": 120
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        858.36,
+        754.28
+       ],
+       "changedPx": 2610,
+       "boxPx": [
+        85,
+        58
+       ],
+       "ownPx": 1562,
+       "alongPx": 35.0,
+       "acrossPx": 48.0,
+       "middleOffPx": [
+        -0.4,
+        -10.8
+       ],
+       "wantedLengthPx": 48,
+       "wantedGirthPx": 34.69,
+       "wantedLiftPx": 10.41,
+       "liftOffPx": 0.4,
+       "lengthOffPx": 0.0,
+       "girthOffPx": 0.3,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        858.36,
+        754.28
+       ],
+       "ringRPx": 120
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        577.82,
+        718.3
+       ],
+       "changedPx": 2617,
+       "boxPx": [
+        85,
+        58
+       ],
+       "ownPx": 1565,
+       "alongPx": 35.0,
+       "acrossPx": 48.0,
+       "middleOffPx": [
+        -0.8,
+        -10.8
+       ],
+       "wantedLengthPx": 48,
+       "wantedGirthPx": 34.69,
+       "wantedLiftPx": 10.41,
+       "liftOffPx": 0.4,
+       "lengthOffPx": 0.0,
+       "girthOffPx": 0.3,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        577.82,
+        718.3
+       ],
+       "ringRPx": 120
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        894.35,
+        473.74
+       ],
+       "changedPx": 2597,
+       "boxPx": [
+        85,
+        58
+       ],
+       "ownPx": 1562,
+       "alongPx": 35.0,
+       "acrossPx": 48.0,
+       "middleOffPx": [
+        -0.4,
+        -10.2
+       ],
+       "wantedLengthPx": 48,
+       "wantedGirthPx": 34.69,
+       "wantedLiftPx": 10.41,
+       "liftOffPx": -0.2,
+       "lengthOffPx": 0.0,
+       "girthOffPx": 0.3,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        894.35,
+        473.74
+       ],
+       "ringRPx": 120
+      }
+     ]
+    },
+    "13514": {
+     "unlikePx": 93179,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -9.65790022788673,
+      "y": 4.980211031336304,
+      "state": "strike",
+      "actCard": "Bo3"
+     },
+     "kegPx": [
+      34.69,
+      48
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        613.8,
+        437.75
+       ],
+       "ringRPx": 120,
+       "changedPx": 25357,
+       "boxPx": [
+        311,
+        303
+       ],
+       "middleOffRingPx": [
+        35.7,
+        39.8
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        858.36,
+        754.28
+       ],
+       "ringRPx": 120,
+       "changedPx": 23404,
+       "boxPx": [
+        286,
+        182
+       ],
+       "middleOffRingPx": [
+        -49.4,
+        -19.3
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        577.82,
+        718.3
+       ],
+       "ringRPx": 120,
+       "changedPx": 24844,
+       "boxPx": [
+        311,
+        190
+       ],
+       "middleOffRingPx": [
+        35.7,
+        -17.3
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        894.35,
+        473.74
+       ],
+       "ringRPx": 120,
+       "changedPx": 24178,
+       "boxPx": [
+        288,
+        301
+       ],
+       "middleOffRingPx": [
+        -48.4,
+        40.8
+       ]
+      }
+     ]
+    }
+   },
+   "equal": []
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "unpainted": {},
+   "ticks": {
+    "12940": {
+     "unlikePx": 9481,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -12.258931814300228,
+      "y": 4.6,
+      "state": "tell",
+      "actCard": "Bo1"
+     },
+     "kegPx": [
+      41.81,
+      57.87
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.889,
+       "ringPx": [
+        371.19,
+        1445.05
+       ],
+       "ringRPx": 135.02,
+       "kegSaidPx": [
+        292.54,
+        1377.58
+       ],
+       "heightPx": 98.2,
+       "kegChangedPx": 2921,
+       "kegBoxPx": [
+        65,
+        69
+       ],
+       "kegMiddleOffSaidPx": [
+        2.0,
+        -0.1
+       ],
+       "shadowChangedPx": 1458,
+       "shadowBoxPx": [
+        61,
+        30
+       ],
+       "shadowMiddleOffRingPx": [
+        0.3,
+        -0.0
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.556,
+       "ringPx": [
+        473.44,
+        1330.16
+       ],
+       "ringRPx": 135.02,
+       "kegSaidPx": [
+        113.41,
+        1239.35
+       ],
+       "heightPx": 264.8,
+       "kegChangedPx": 3736,
+       "kegBoxPx": [
+        73,
+        78
+       ],
+       "kegMiddleOffSaidPx": [
+        -1.9,
+        -0.3
+       ],
+       "shadowChangedPx": 810,
+       "shadowBoxPx": [
+        45,
+        23
+       ],
+       "shadowMiddleOffRingPx": [
+        0.1,
+        0.3
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": false,
+       "kegMiddleOffSaidPx": [
+        140.4,
+        -1392.1
+       ],
+       "share": 0.222,
+       "ringPx": [
+        546.37,
+        1315.84
+       ],
+       "ringRPx": 135.02,
+       "kegSaidPx": [
+        -140.41,
+        1392.09
+       ],
+       "heightPx": 239.37,
+       "kegChangedPx": 0,
+       "kegBoxPx": [
+        0,
+        0
+       ],
+       "shadowChangedPx": 340,
+       "shadowBoxPx": [
+        30,
+        15
+       ],
+       "shadowMiddleOffRingPx": [
+        -0.4,
+        -0.3
+       ]
+      }
+     ]
+    },
+    "12975": {
+     "unlikePx": 53455,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -12.258931814300228,
+      "y": 4.6,
+      "state": "strike",
+      "actCard": "Bo1"
+     },
+     "kegPx": [
+      41.81,
+      57.87
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "blast",
+       "of": "lob",
+       "agoTicks": 27,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        295.34,
+        1445.05
+       ],
+       "ringRPx": 135.02,
+       "changedPx": 49803,
+       "boxPx": [
+        330,
+        275
+       ],
+       "middleOffRingPx": [
+        50.7,
+        -78.5
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "lob",
+       "agoTicks": 3,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        397.59,
+        1330.16
+       ],
+       "ringRPx": 135.02,
+       "changedPx": 53418,
+       "boxPx": [
+        330,
+        338
+       ],
+       "middleOffRingPx": [
+        -51.6,
+        4.8
+       ]
+      },
+      {
+       "what": "lob",
+       "inWindow": true,
+       "share": 0.708,
+       "ringPx": [
+        470.52,
+        1315.84
+       ],
+       "ringRPx": 135.02,
+       "kegSaidPx": [
+        212.98,
+        1221.92
+       ],
+       "heightPx": 212.28,
+       "kegChangedPx": 3506,
+       "kegBoxPx": [
+        74,
+        71
+       ],
+       "kegMiddleOffSaidPx": [
+        1.0,
+        -11.4
+       ],
+       "shadowChangedPx": 2434,
+       "shadowBoxPx": [
+        67,
+        41
+       ],
+       "shadowMiddleOffRingPx": [
+        -2.0,
+        -0.3
+       ]
+      }
+     ]
+    },
+    "13225": {
+     "unlikePx": 4076,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -10.363099228231277,
+      "y": 4.86773296561714,
+      "state": "strike",
+      "actCard": "Bo2"
+     },
+     "kegPx": [
+      41.81,
+      57.87
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "roll",
+       "way": 0.279,
+       "groundPx": [
+        809.27,
+        1846.93
+       ],
+       "changedPx": 3879,
+       "boxPx": [
+        106,
+        90
+       ],
+       "ownPx": 2261,
+       "alongPx": 42.8,
+       "acrossPx": 58.7,
+       "middleOffPx": [
+        -0.8,
+        -12.9
+       ],
+       "wantedLengthPx": 57.87,
+       "wantedGirthPx": 41.81,
+       "wantedLiftPx": 12.54,
+       "liftOffPx": 0.4,
+       "lengthOffPx": 0.8,
+       "girthOffPx": 1.0,
+       "rolledL": 2.946969696969697,
+       "frontL": 3.4469696969696972,
+       "lengthL": 7,
+       "frame": 1,
+       "hurts": "capsule",
+       "lanePx": [
+        [
+         536.04,
+         1768.69
+        ],
+        [
+         1185.05,
+         1954.53
+        ]
+       ]
+      }
+     ]
+    },
+    "13450": {
+     "unlikePx": 16291,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -9.657820151272334,
+      "y": 4.979649643293317,
+      "state": "tell",
+      "actCard": "Bo3"
+     },
+     "kegPx": [
+      41.81,
+      57.87
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        305.19,
+        1567.48
+       ],
+       "changedPx": 3761,
+       "boxPx": [
+        102,
+        70
+       ],
+       "ownPx": 2249,
+       "alongPx": 42.0,
+       "acrossPx": 58.0,
+       "middleOffPx": [
+        -0.7,
+        -13.0
+       ],
+       "wantedLengthPx": 57.87,
+       "wantedGirthPx": 41.81,
+       "wantedLiftPx": 12.54,
+       "liftOffPx": 0.5,
+       "lengthOffPx": 0.1,
+       "girthOffPx": 0.2,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        305.19,
+        1567.48
+       ],
+       "ringRPx": 144.66
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        600.08,
+        1949.01
+       ],
+       "changedPx": 3762,
+       "boxPx": [
+        102,
+        70
+       ],
+       "ownPx": 2263,
+       "alongPx": 42.0,
+       "acrossPx": 58.0,
+       "middleOffPx": [
+        -0.6,
+        -12.5
+       ],
+       "wantedLengthPx": 57.87,
+       "wantedGirthPx": 41.81,
+       "wantedLiftPx": 12.54,
+       "liftOffPx": -0.0,
+       "lengthOffPx": 0.1,
+       "girthOffPx": 0.2,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        600.08,
+        1949.01
+       ],
+       "ringRPx": 144.66
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        261.87,
+        1905.7
+       ],
+       "changedPx": 3805,
+       "boxPx": [
+        103,
+        70
+       ],
+       "ownPx": 2262,
+       "alongPx": 42.0,
+       "acrossPx": 58.0,
+       "middleOffPx": [
+        -0.4,
+        -13.2
+       ],
+       "wantedLengthPx": 57.87,
+       "wantedGirthPx": 41.81,
+       "wantedLiftPx": 12.54,
+       "liftOffPx": 0.7,
+       "lengthOffPx": 0.1,
+       "girthOffPx": 0.2,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        261.87,
+        1905.7
+       ],
+       "ringRPx": 144.66
+      },
+      {
+       "what": "dropped",
+       "way": 0.0,
+       "groundPx": [
+        643.4,
+        1610.8
+       ],
+       "changedPx": 3788,
+       "boxPx": [
+        102,
+        69
+       ],
+       "ownPx": 2257,
+       "alongPx": 42.0,
+       "acrossPx": 57.0,
+       "middleOffPx": [
+        -0.9,
+        -12.8
+       ],
+       "wantedLengthPx": 57.87,
+       "wantedGirthPx": 41.81,
+       "wantedLiftPx": 12.54,
+       "liftOffPx": 0.3,
+       "lengthOffPx": -0.9,
+       "girthOffPx": 0.2,
+       "share": 0.5454545454545454,
+       "ringPx": [
+        643.4,
+        1610.8
+       ],
+       "ringRPx": 144.66
+      }
+     ]
+    },
+    "13514": {
+     "unlikePx": 69325,
+     "boss": {
+      "card": "Powder-Badger",
+      "id": 301,
+      "x": -9.657820151272334,
+      "y": 4.979649643293317,
+      "state": "strike",
+      "actCard": "Bo3"
+     },
+     "kegPx": [
+      41.81,
+      57.87
+     ],
+     "kegL": {
+      "lengthL": 0.6,
+      "girthL": 0.433577
+     },
+     "things": [
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        -80.91,
+        1567.48
+       ],
+       "ringRPx": 144.66,
+       "changedPx": 3778,
+       "boxPx": [
+        150,
+        190
+       ],
+       "middleOffRingPx": [
+        155.9,
+        -2.5
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        213.99,
+        1949.01
+       ],
+       "ringRPx": 144.66,
+       "changedPx": 33915,
+       "boxPx": [
+        258,
+        220
+       ],
+       "middleOffRingPx": [
+        -19.0,
+        -25.0
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        -124.22,
+        1905.7
+       ],
+       "ringRPx": 144.66,
+       "changedPx": 2604,
+       "boxPx": [
+        41,
+        153
+       ],
+       "middleOffRingPx": [
+        210.7,
+        15.8
+       ]
+      },
+      {
+       "what": "blast",
+       "of": "ring",
+       "agoTicks": 4,
+       "lifeTicks": 45,
+       "strikeTicks": 9,
+       "ringPx": [
+        257.3,
+        1610.8
+       ],
+       "ringRPx": 144.66,
+       "changedPx": 35265,
+       "boxPx": [
+        345,
+        366
+       ],
+       "middleOffRingPx": [
+        -59.8,
+        48.2
+       ]
+      }
+     ]
+    }
+   },
+   "equal": [
+    {
+     "tick": 13296,
+     "things": [
+      {
+       "what": "blast",
+       "of": "roll",
+       "placePx": [
+        1479.13,
+        1954.53
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

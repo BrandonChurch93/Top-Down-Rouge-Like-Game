@@ -1,0 +1,51 @@
+{
+ "sheet": "Dusk Knight - Rune Stones the built stone beside the knight on the game's own ground, beside the stills of the sheets before, computer at the closer view - main 06f459f6 - 1378x1610.png",
+ "bytes": 864510,
+ "main": "06f459f6",
+ "measures": [
+  {
+   "folder": "stone_w_b",
+   "ride": "NOT a stored ride: the page's own rider on level 1.5, seed 20261202",
+   "riderPx": [
+    963.58,
+    587.86
+   ],
+   "groundPatchColours": 1,
+   "stones": 4,
+   "differPx": 324319
+  },
+  {
+   "folder": "stonek_w",
+   "ride": "NOT a stored ride: the page's own rider on level 1.5, seed 20261202",
+   "riderPx": [
+    963.58,
+    587.86
+   ],
+   "groundPatchColours": 8260,
+   "stones": 4,
+   "differPx": 324319
+  },
+  {
+   "folder": "stone_dw_b",
+   "ride": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202",
+   "riderPx": [
+    963.58,
+    587.86
+   ],
+   "groundPatchColours": 2,
+   "stones": 4,
+   "differPx": 17525
+  },
+  {
+   "folder": "stonek_dw",
+   "ride": "NOT a stored ride: the page's own rider on level 2.1, seed 20261202",
+   "riderPx": [
+    963.58,
+    587.86
+   ],
+   "groundPatchColours": 2,
+   "stones": 4,
+   "differPx": 17525
+  }
+ ]
+}

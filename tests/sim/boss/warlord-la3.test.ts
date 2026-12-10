@@ -8,7 +8,7 @@
 // The clapper's size is the manager's addendum 012, rule 2 (kit/addenda/012-sizes-and-lengths.md):
 // `bellcaptain.clapper.radius_L`, read from the data by that name; nothing is handed in.
 import { describe, expect, it, vi } from 'vitest';
-import type { SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, EnemyHit, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -503,5 +503,81 @@ describe('Empty-Bank Clapper, its beats and its moment said (src/sim/boss/beats.
     const loop = c.bag.loop;
     until(c.f, () => c.bag.loop > loop, 'the loop goes on');
     expect(saidAt(c, snap)).toEqual([rang]);
+  });
+});
+
+describe('Empty-Bank Clapper: a tick of a status is damage and never a hit (BUILD-57 point 4 (a), F2 and F3; l.142 "hit its clapper from inside its circle with any weapon", l.143 "A hit cannot count remotely")', () => {
+  const tolling = (c: Captain) => c.bag.attack === EMPTY_BANK_CLAPPER;
+  const SNAP = /hits the clapper of the empty bank inside its/;
+  const snaps = (c: Captain) => moments(c.f as unknown as BossFixture, momentOf(c.f as unknown as BossFixture, SNAP));
+  const part = (c: Captain) => c.f.state.enemies.find((e) => e.id === c.bag.clapper)!;
+  const open = (c: Captain) => clapperOwn(c.f.fight).window > c.f.state.clock.tick;
+  /** The empty bank of the toll that plays now: the card's own reading of the stands. */
+  const emptyNow = (c: Captain): Vec => {
+    const banks = bankPlaces(c.f.ctx, c.f.fight);
+    return banks[banks.length - 1]!;
+  };
+  /** A hit on the clapper as boss.damage is handed it and hands it on (role.ts, `hit`): its health lowered, the role told with the hit. */
+  const land = (c: Captain, on: Enemy, kind: NonNullable<EnemyHit['kind']>): void => {
+    const blow: EnemyHit = { enemyId: on.id, amount: 1, weapon: null, crit: false, kind };
+    on.hp -= blow.amount;
+    c.f.role.hit!(c.f.state, c.f.ctx, c.f.fight, on, blow.amount, blow);
+  };
+  const toWindow = (c: Captain) => {
+    until(c.f, () => tolling(c), 'the toll');
+    until(c.f, () => open(c), 'the window');
+  };
+
+  it('F2: the rider inside the circle in the window, a tick of a status comes due on the clapper (the hit that laid it was made from outside and did not count): nothing rings, nothing is said, he does not open, the clapper stays a whole target; a weapon\'s own hit from inside then rings it', () => {
+    const c = captain();
+    toWindow(c);
+    const whole = part(c).hp;
+    // The weapon's own hit from afar lays the status: it does not count.
+    land(c, part(c), 'direct');
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(false);
+    expect(part(c).hp).toBe(whole);
+    // He rides in; the status ticks, on this tick and the next.
+    ridesInto(c, 0);
+    for (const _ of [0, 1]) {
+      expect(open(c)).toBe(true);
+      land(c, part(c), 'status');
+      expect(clapperOwn(c.f.fight).rung).toBe(false);
+      tick(c.f);
+      expect(clapperOwn(c.f.fight).rung).toBe(false);
+      expect(snaps(c)).toEqual([]);
+      expect(c.f.fight.open).toBe(false);
+      expect(part(c).hp).toBe(whole);
+      expect(part(c).targetable).toBe(true);
+    }
+    // A weapon's own hit from inside the circle, of either kind: it rings.
+    land(c, part(c), 'area');
+    expect(clapperOwn(c.f.fight).rung).toBe(true);
+    expect(snaps(c)).toHaveLength(1);
+  });
+
+  it('F3: the hit that rang it laid a status; its tick that comes due in the next loop\'s window, the rider inside the circle, rings nothing with no hit; a weapon\'s own hit there rings it', () => {
+    const c = captain();
+    toWindow(c);
+    ridesInto(c, 0);
+    land(c, part(c), 'direct');
+    expect(clapperOwn(c.f.fight).rung).toBe(true);
+    expect(snaps(c)).toHaveLength(1);
+    const loop = c.bag.loop;
+    until(c.f, () => c.bag.loop > loop, 'the next loop');
+    toWindow(c);
+    rideTo(c.f, emptyNow(c));
+    const whole = part(c).hp;
+    expect(clapperOwn(c.f.fight).rung).toBe(false);
+    land(c, part(c), 'status');
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(false);
+    expect(snaps(c)).toHaveLength(1);
+    expect(open(c)).toBe(true);
+    expect(c.f.fight.open).toBe(false);
+    expect(part(c).hp).toBe(whole);
+    land(c, part(c), 'direct');
+    expect(clapperOwn(c.f.fight).rung).toBe(true);
+    expect(snaps(c)).toHaveLength(2);
   });
 });

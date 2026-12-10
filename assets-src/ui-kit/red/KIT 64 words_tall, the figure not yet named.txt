@@ -1,0 +1,16 @@
+RED, written before the figure was named: Dec 6, 2026, 7:26:07 AM MT; main 06f459f6; npx vitest run tests/world/kit/ui_kit.words_tall.test.ts
+     × the kit names it once, a row a figure: more than one size of the word, and says whose rule it is 11ms
+     × kit.json holds it by name (`rules.words_tall`), as the take writes it 1ms
+     × the register carries the figure on the row of each named plate and on no other: built, and as it ships under public/ 0ms
+     × a build whose kit.json holds another figure, or none, or that names a row the kit does not hold, is a fault by name 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.words_tall.test.ts > the height of a plate that holds a word, in its word's size > the kit names it once, a row a figure: more than one size of the word, and says whose rule
+AssertionError: pipeline/art/ui_kit.mjs exports WORDS_TALL: expected undefined to be defined
+ FAIL  tests/world/kit/ui_kit.words_tall.test.ts > the height of a plate that holds a word, in its word's size > kit.json holds it by name (`rules.words_tall`), as the take writes it
+AssertionError: pipeline/art/ui_kit.mjs exports WORDS_TALL: expected undefined to be defined
+ FAIL  tests/world/kit/ui_kit.words_tall.test.ts > the height of a plate that holds a word, in its word's size > the register carries the figure on the row of each named plate and on no other: built, and
+AssertionError: pipeline/art/ui_kit.mjs exports WORDS_TALL: expected undefined to be defined
+ FAIL  tests/world/kit/ui_kit.words_tall.test.ts > the height of a plate that holds a word, in its word's size > a build whose kit.json holds another figure, or none, or that names a row the kit does not
+AssertionError: pipeline/art/ui_kit.mjs exports wordsTallFault: expected undefined to be defined
+ Test Files  1 failed (1)
+      Tests  4 failed (4)

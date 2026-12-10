@@ -1,0 +1,77 @@
+{
+ "cure": "pennon",
+ "words": {
+  "staff": 0.55,
+  "high": 0.4
+ },
+ "windows": {
+  "wide": {
+   "tick": 12600,
+   "pxPerL": 80,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-wide.json",
+   "game": {
+    "paintPx": 1508,
+    "palePx": 445,
+    "pieces": 6,
+    "worn": 6,
+    "box": [
+     1151,
+     403,
+     1270,
+     563
+    ]
+   },
+   "cure": {
+    "paintPx": 964,
+    "palePx": 155,
+    "pieces": 6,
+    "worn": 6,
+    "box": [
+     1151,
+     412,
+     1269,
+     563
+    ]
+   },
+   "paleShare": 0.348,
+   "paintShare": 0.639,
+   "unlikePx": 1650,
+   "main": "739c642a"
+  },
+  "phoneUpright": {
+   "tick": 7200,
+   "pxPerL": 96.44169222903548,
+   "bodies": 6,
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "game": {
+    "paintPx": 2185,
+    "palePx": 649,
+    "pieces": 8,
+    "worn": 6,
+    "box": [
+     725,
+     1228,
+     900,
+     1354
+    ]
+   },
+   "cure": {
+    "paintPx": 1447,
+    "palePx": 260,
+    "pieces": 7,
+    "worn": 6,
+    "box": [
+     725,
+     1240,
+     901,
+     1354
+    ]
+   },
+   "paleShare": 0.401,
+   "paintShare": 0.662,
+   "unlikePx": 2412,
+   "main": "739c642a"
+  }
+ }
+}

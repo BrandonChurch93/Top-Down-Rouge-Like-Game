@@ -1,0 +1,62 @@
+KIT 97, red first, 6:15 PM MT Dec 6, 2026, on agent/world-kit-cap-stick over 1537fe20 (holds be3ae9db, main d76bc4f5): tests/world/kit/ui_kit.lay_middle.test.ts alone, before the cure of tests/world/kit/lay_measure.mjs.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lay_middle.test.ts (6 tests | 3 failed) 1400ms
+   ❯ row (w): a name with no tail is held by its middle alone, on made stills (KIT 97) (6)
+     ✓ the made tail is a tail by the type's own table and the round foot is none 29ms
+     × a name with no tail in the middle of a face too low for a tail's room holds: no room of a tail is asked of it 746ms
+     × a name with no tail lifted as if a tail could come stands off its middle and does not hold 16ms
+     ✓ a name with a tail on the line that leaves its tail the clear rows holds, as before 9ms
+     ✓ one baseline in a row: a name with no tail on the row a tailed name of the same still stands on holds as one of that row 18ms
+     × row (w) of the table is measured so, and says so in its rule 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_middle.test.ts > row (w): a name with no tail is held by its middle alone, on made stills (KIT 97) > a name with no tail in the middle of a face too low for a tail's room holds: no room of a tail is asked of it
+AssertionError: 1 line; the capital from y66, the letters stand on y95, a tail of 1 rows and a tail's room of 11; the lit flat face y61..100 (40 rows): 5 rows clear over the capital, 6 rows of a tail's room under the face's foot; 2 are asked of each: the face is 5 rows too low for its word: expected -8 to be greater than or equal to 0
+ ❯ tests/world/kit/ui_kit.lay_middle.test.ts:102:27
+    100|   it('a name with no tail in the middle of a face too low for a tail\'…
+    101|     const m = said('made/middle', 'Greatsword name');
+    102|     expect(m.off, m.says).toBeGreaterThanOrEqual(0);
+       |                           ^
+    103|     expect(m.says).toContain('held by its middle');
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_middle.test.ts > row (w): a name with no tail is held by its middle alone, on made stills (KIT 97) > a name with no tail lifted as if a tail could come stands off its middle and does not hold
+AssertionError: 1 line; the capital from y65, the letters stand on y94, a tail of 1 rows and a tail's room of 11; the lit flat face y61..107 (47 rows): 4 rows clear over the capital, 2 rows clear under a tail's room; 2 are asked of each: the plate holds its word: expected 0 to be less than 0
+ ❯ tests/world/kit/ui_kit.lay_middle.test.ts:109:27
+    107|     const m = said('made/lifted', 'Greatsword name');
+    108|     expect(lifted(TALL)).toBeLessThan(middle(TALL) - WITHIN_PX);
+    109|     expect(m.off, m.says).toBeLessThan(0);
+       |                           ^
+    110|     expect(m.says).toContain('stands off its middle');
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_middle.test.ts > row (w): a name with no tail is held by its middle alone, on made stills (KIT 97) > row (w) of the table is measured so, and says so in its rule
+AssertionError: expected '2 rows of the lit flat face clear ove…' to contain 'a name with no tail by its middle'
+
+Expected: "a name with no tail by its middle"
+Received: "2 rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and 150"
+
+ ❯ tests/world/kit/ui_kit.lay_middle.test.ts:129:22
+    127|   it('row (w) of the table is measured so, and says so in its rule', (…
+    128|     const row = (ROWS as { row: string; rule: string }[]).find((r) => …
+    129|     expect(row.rule).toContain('a name with no tail by its middle');
+       |                      ^
+    130|   });
+    131| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  01:15:15
+   Duration  2.15s (tests 93%, transform 4%, import 2%)
+

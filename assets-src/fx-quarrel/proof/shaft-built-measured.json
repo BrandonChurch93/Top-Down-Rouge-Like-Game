@@ -1,0 +1,178 @@
+{
+ "main": "1fe21cdc",
+ "shaftWideBuilt": 0.8,
+ "shaftWideBefore": 0.7,
+ "bands": [
+  {
+   "what": "quarrelmaster-built",
+   "window": "wide",
+   "stills": "qmb_wide",
+   "pxPerL": 80,
+   "radiusL": 0.125,
+   "radiusPx": 10.0,
+   "allowedPx": 3.2,
+   "unlikeBeforeAfterPx": 1072,
+   "before": {
+    "acrossPx": [
+     15,
+     15,
+     15,
+     15
+    ],
+    "wantedPx": 15.0,
+    "worstFitPx": 3.61,
+    "waysOver": [
+     135.0
+    ]
+   },
+   "after": {
+    "acrossPx": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "wantedPx": 16.0,
+    "worstFitPx": 3.0,
+    "waysOver": []
+   }
+  },
+  {
+   "what": "crossbowman-built",
+   "window": "wide",
+   "stills": "qcb_wide",
+   "pxPerL": 80,
+   "radiusL": 0.11,
+   "radiusPx": 8.8,
+   "allowedPx": 3.2,
+   "unlikeBeforeAfterPx": 998,
+   "before": {
+    "acrossPx": [
+     14,
+     14,
+     14,
+     14
+    ],
+    "wantedPx": 14.16,
+    "worstFitPx": 2.83,
+    "waysOver": []
+   },
+   "after": {
+    "acrossPx": [
+     15,
+     15,
+     15,
+     15
+    ],
+    "wantedPx": 15.04,
+    "worstFitPx": 2.24,
+    "waysOver": []
+   }
+  },
+  {
+   "what": "quarrelmaster-built",
+   "window": "phoneUpright",
+   "stills": "qmb_up",
+   "pxPerL": 96.44169222903548,
+   "radiusL": 0.125,
+   "radiusPx": 12.06,
+   "allowedPx": 3.86,
+   "unlikeBeforeAfterPx": 1697,
+   "before": {
+    "acrossPx": [
+     20,
+     20,
+     21,
+     20
+    ],
+    "wantedPx": 20.44,
+    "worstFitPx": 3.0,
+    "waysOver": []
+   },
+   "after": {
+    "acrossPx": [
+     22,
+     22,
+     21,
+     22
+    ],
+    "wantedPx": 21.64,
+    "worstFitPx": 2.24,
+    "waysOver": []
+   }
+  }
+ ],
+ "allWindowsAfter": {
+  "quarrelmaster-built": {
+   "wide": {
+    "worstPx": 3.0,
+    "allowedPx": 3.2,
+    "worstBeforePx": 3.61,
+    "waysOverBefore": [
+     135.0
+    ]
+   },
+   "ipad": {
+    "worstPx": 2.24,
+    "allowedPx": 3.94,
+    "worstBeforePx": 3.0,
+    "waysOverBefore": []
+   },
+   "phoneSideways": {
+    "worstPx": 2.24,
+    "allowedPx": 3.86,
+    "worstBeforePx": 3.0,
+    "waysOverBefore": []
+   },
+   "phoneUpright": {
+    "worstPx": 2.24,
+    "allowedPx": 3.86,
+    "worstBeforePx": 3.0,
+    "waysOverBefore": []
+   }
+  },
+  "crossbowman-built": {
+   "wide": {
+    "worstPx": 2.24,
+    "allowedPx": 3.2,
+    "worstBeforePx": 2.83,
+    "waysOverBefore": []
+   },
+   "ipad": {
+    "worstPx": 1.41,
+    "allowedPx": 3.94,
+    "worstBeforePx": 2.0,
+    "waysOverBefore": []
+   },
+   "phoneSideways": {
+    "worstPx": 1.41,
+    "allowedPx": 3.86,
+    "worstBeforePx": 2.24,
+    "waysOverBefore": []
+   },
+   "phoneUpright": {
+    "worstPx": 1.41,
+    "allowedPx": 3.86,
+    "worstBeforePx": 2.24,
+    "waysOverBefore": []
+   }
+  }
+ },
+ "ride": {
+  "before": {
+   "allowedPx": 3.2,
+   "worstPx": 5.0,
+   "over": 6,
+   "of": 13
+  },
+  "after": {
+   "allowedPx": 3.2,
+   "worstPx": 4.24,
+   "over": 1,
+   "of": 13
+  },
+  "afterOverTicks": [
+   13931
+  ]
+ }
+}

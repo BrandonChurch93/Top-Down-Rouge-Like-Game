@@ -1,0 +1,749 @@
+{
+  "made": "python3 assets-src/walls-la1/proof21.py",
+  "trees": {
+    "t44": "3934a37de4f9bb676abe3005090b7a4d88f2faf5",
+    "main": "e72159e37b65f10ae78241cfa8d759b338da1fe3"
+  },
+  "t44_tree": "6e0ac467020305f654d2a834f50560eef898ca02",
+  "pairs": {
+    "gate-wide": {
+      "px_that_differ": 89701,
+      "of_px": 2073600,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-wide.png",
+        "sha256": "4ce1f423b35721b0cd321555e4d1ff265b091788ee0df6ba5994d66be8e0df13",
+        "tick": 254,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.7573333333333
+        },
+        "view": {
+          "x": 0,
+          "y": -16.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          370,
+          249,
+          1550,
+          479
+        ],
+        "cut": [
+          995,
+          349,
+          1225,
+          469
+        ],
+        "shown": [
+          370,
+          249,
+          1550,
+          479
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-wide.png",
+        "sha256": "e55095cdcc7ac468658da64b1b2ef9ab429903c57ed02c69b4ed695cf3fae5c1",
+        "tick": 254,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.7573333333333
+        },
+        "view": {
+          "x": 0,
+          "y": -16.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          370,
+          249,
+          1550,
+          479
+        ],
+        "cut": [
+          995,
+          349,
+          1225,
+          469
+        ],
+        "shown": [
+          370,
+          249,
+          1550,
+          479
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 399,
+        "depth_px": 55,
+        "px_a_L": 80.0,
+        "depth_L": 0.688,
+        "darker_most_of_255": 70.8
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 2.66,
+          "next_nearest_of_255": 4.38
+        },
+        "found_at_sheet_row": 1094,
+        "the_patch_lost_of_255": 2.16,
+        "band_px": 50600,
+        "t44_against_before_mean_of_255": 6.14,
+        "t44_against_before_px_far": 1556,
+        "main_against_before_mean_of_255": 50.98,
+        "main_against_before_px_far": 41979
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 4,
+      "and_those_differ_by_at_most_of_255": 1
+    },
+    "gate-phoneUpright": {
+      "px_that_differ": 66086,
+      "of_px": 3013524,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-phoneUpright.png",
+        "sha256": "66ea8eaf9a093f9193f6b47eae2fa74316b8cde7bd216c70a48c7e0cf18e872b",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.733333333333295
+        },
+        "view": {
+          "x": 0,
+          "y": -12.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          624,
+          669,
+          854,
+          789
+        ],
+        "shown": [
+          0,
+          569,
+          1179,
+          799
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --name gate --out out/sheet18",
+        "file": "game-LA1.3-gate-phoneUpright.png",
+        "sha256": "668b146740036ee0467f6a49b8094c8e6367a6e4efdade89dc09667cd018cc79",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": 0,
+          "y": -16.733333333333295
+        },
+        "view": {
+          "x": 0,
+          "y": -12.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          624,
+          669,
+          854,
+          789
+        ],
+        "shown": [
+          0,
+          569,
+          1179,
+          799
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 719,
+        "depth_px": 66,
+        "px_a_L": 96.442,
+        "depth_L": 0.684,
+        "darker_most_of_255": 72.3
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 3.02,
+          "next_nearest_of_255": 4.76
+        },
+        "found_at_sheet_row": 1742,
+        "the_patch_lost_of_255": 2.75,
+        "band_px": 60654,
+        "t44_against_before_mean_of_255": 6.52,
+        "t44_against_before_px_far": 2674,
+        "main_against_before_mean_of_255": 51.79,
+        "main_against_before_px_far": 50810
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 0,
+      "and_those_differ_by_at_most_of_255": 0
+    },
+    "side-wide": {
+      "px_that_differ": 41269,
+      "of_px": 2073600,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-wide.png",
+        "sha256": "7ae1246ad39c2c0b876a9b6489edef8d4bf4c965e2daf9185e7fdc22519f5028",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.727999999999962,
+          "y": 0
+        },
+        "view": {
+          "x": -7.5,
+          "y": -0.5400000000152506,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 11,
+        "box": [
+          0,
+          423,
+          530,
+          743
+        ],
+        "cut": [
+          40,
+          463,
+          270,
+          583
+        ],
+        "shown": [
+          0,
+          423,
+          530,
+          743
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-wide.png",
+        "sha256": "c191a643248258af67e330faf17558495f1efc4b7d1fe9d74883bf204af3d248",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.727999999999962,
+          "y": 0
+        },
+        "view": {
+          "x": -7.5,
+          "y": -0.5400000000152506,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 11,
+        "box": [
+          0,
+          423,
+          530,
+          743
+        ],
+        "cut": [
+          40,
+          463,
+          270,
+          583
+        ],
+        "shown": [
+          0,
+          423,
+          530,
+          743
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 120,
+        "depth_px": 56,
+        "px_a_L": 80.0,
+        "depth_L": 0.7,
+        "darker_most_of_255": 107.4
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 1.77,
+          "next_nearest_of_255": 3.43
+        },
+        "found_at_sheet_row": 2390,
+        "the_patch_lost_of_255": 3.67,
+        "band_px": 3360,
+        "t44_against_before_mean_of_255": 4.05,
+        "t44_against_before_px_far": 0,
+        "main_against_before_mean_of_255": 59.33,
+        "main_against_before_px_far": 3087
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 0,
+      "and_those_differ_by_at_most_of_255": 0
+    },
+    "side-phoneUpright": {
+      "px_that_differ": 144387,
+      "of_px": 3013524,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-phoneUpright.png",
+        "sha256": "081da97c7183a1ce7888bc817c2f855107970ee5170cf7e8e3e7decc17a0ebd7",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.72266666666663,
+          "y": 0
+        },
+        "view": {
+          "x": -13.3875,
+          "y": 0.7950899998716413,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          1041,
+          530,
+          1361
+        ],
+        "cut": [
+          64,
+          1081,
+          294,
+          1201
+        ],
+        "shown": [
+          0,
+          1041,
+          530,
+          1361
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --along 0 --in 1 --side --name side --out out/sheet18s",
+        "file": "game-LA1.3-side-phoneUpright.png",
+        "sha256": "f9e41625f611c2dadc02a34e144fa26511f09c9180f3e5879d897446fb2a9646",
+        "tick": 253,
+        "end": "reached",
+        "knight": {
+          "x": -16.72266666666663,
+          "y": 0
+        },
+        "view": {
+          "x": -13.3875,
+          "y": 0.7950899998716413,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": -18,
+          "y0": -18,
+          "x1": 18,
+          "y1": 18
+        },
+        "enemies": 12,
+        "box": [
+          0,
+          1041,
+          530,
+          1361
+        ],
+        "cut": [
+          64,
+          1081,
+          294,
+          1201
+        ],
+        "shown": [
+          0,
+          1041,
+          530,
+          1361
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 145,
+        "depth_px": 68,
+        "px_a_L": 96.442,
+        "depth_L": 0.705,
+        "darker_most_of_255": 100.9
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 1.62,
+          "next_nearest_of_255": 3.19
+        },
+        "found_at_sheet_row": 2802,
+        "the_patch_lost_of_255": 3.01,
+        "band_px": 4080,
+        "t44_against_before_mean_of_255": 3.76,
+        "t44_against_before_px_far": 8,
+        "main_against_before_mean_of_255": 59.86,
+        "main_against_before_px_far": 3749
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 9,
+      "and_those_differ_by_at_most_of_255": 1
+    },
+    "rail-wide": {
+      "px_that_differ": 61554,
+      "of_px": 2073600,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-wide.png",
+        "sha256": "af9fc13066756e39ea0cb5be5ebcd31389ddb357bb765298a788eae7f089e91d",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -9.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          357,
+          249,
+          1537,
+          479
+        ],
+        "cut": [
+          832,
+          349,
+          1062,
+          469
+        ],
+        "shown": [
+          357,
+          289,
+          1537,
+          479
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-wide.png",
+        "sha256": "085c8a346d5605747b39f5bc686507a9d9010c9e69cffe2101d48fab8a78d6f8",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -9.238,
+          "w": 24,
+          "h": 13.5,
+          "zoom": 1,
+          "hudTop": 2.594
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          357,
+          249,
+          1537,
+          479
+        ],
+        "cut": [
+          832,
+          349,
+          1062,
+          469
+        ],
+        "shown": [
+          357,
+          289,
+          1537,
+          479
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 399,
+        "depth_px": 40,
+        "px_a_L": 80.0,
+        "depth_L": 0.5,
+        "darker_most_of_255": 76.2
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 7.67,
+          "next_nearest_of_255": 8.53
+        },
+        "found_at_sheet_row": 3214,
+        "the_patch_lost_of_255": 1.15,
+        "band_px": 36800,
+        "t44_against_before_mean_of_255": 15.11,
+        "t44_against_before_px_far": 6027,
+        "main_against_before_mean_of_255": 49.59,
+        "main_against_before_px_far": 25890
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 0,
+      "and_those_differ_by_at_most_of_255": 0
+    },
+    "rail-phoneUpright": {
+      "px_that_differ": 42962,
+      "of_px": 3013524,
+      "t44": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-phoneUpright.png",
+        "sha256": "95a6bf11240ede50dfd9b7f7c3f11603f1c28460c26f75f814e1c1d0a199ec2b",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -5.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          459,
+          669,
+          689,
+          789
+        ],
+        "shown": [
+          0,
+          609,
+          1179,
+          799
+        ]
+      },
+      "main": {
+        "made": "node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,phoneUpright --along 6 --in 1 --name rail --out out/sheet18r",
+        "file": "game-LA1.5-rail-phoneUpright.png",
+        "sha256": "45d989c97781fd6fd3b85b3adaada9e6cce4060a6ed864c07c04eac859cb5553",
+        "tick": 173,
+        "end": "reached",
+        "knight": {
+          "x": 5.865240912173315,
+          "y": -9.775424582409924
+        },
+        "view": {
+          "x": 6.0224378188260035,
+          "y": -5.2055,
+          "w": 12.225,
+          "h": 26.503,
+          "zoom": 1,
+          "hudTop": 5.957
+        },
+        "bounds": {
+          "x0": null,
+          "y0": -11,
+          "x1": null,
+          "y1": 11
+        },
+        "enemies": 8,
+        "box": [
+          0,
+          569,
+          1179,
+          799
+        ],
+        "cut": [
+          459,
+          669,
+          689,
+          789
+        ],
+        "shown": [
+          0,
+          609,
+          1179,
+          799
+        ]
+      },
+      "one_tick_and_place": true,
+      "foot": {
+        "line_px": 719,
+        "depth_px": 48,
+        "px_a_L": 96.442,
+        "depth_L": 0.498,
+        "darker_most_of_255": 73.2
+      },
+      "before_t43": {
+        "shade": {
+          "nearest_at_px": 0,
+          "distance_there_of_255": 6.66,
+          "next_nearest_of_255": 7.58
+        },
+        "found_at_sheet_row": 3862,
+        "the_patch_lost_of_255": 1.09,
+        "band_px": 44112,
+        "t44_against_before_mean_of_255": 12.67,
+        "t44_against_before_px_far": 5499,
+        "main_against_before_mean_of_255": 50.48,
+        "main_against_before_px_far": 31784
+      },
+      "px_that_differ_on_the_walls_side_of_the_line": 0,
+      "px_that_differ_40_px_past_the_foot": 0,
+      "and_those_differ_by_at_most_of_255": 0
+    }
+  },
+  "foot_L_of_the_part": {
+    "run_top": 0.7308,
+    "run_left": 0.7308
+  },
+  "before_t43": {
+    "main": "d45fe8dc611af1ea67b7b7bef1cdad44a11a66a1",
+    "read_from": "the eighteenth sheet (JPEG, quality 92), the right column, px for px"
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "small_things": {
+    "the flowers left of the gate": {
+      "before_t43_it_lay_px_right": 0,
+      "before_t43_it_lay_px_down": -8,
+      "distance_there_of_255": 15.58
+    },
+    "the stone right of the gate": {
+      "before_t43_it_lay_px_right": 0,
+      "before_t43_it_lay_px_down": -5,
+      "distance_there_of_255": 11.92
+    },
+    "the stones farther right": {
+      "before_t43_it_lay_px_right": 0,
+      "before_t43_it_lay_px_down": -5,
+      "distance_there_of_255": 13.45
+    }
+  },
+  "each_pair_one_tick_and_place": true,
+  "sheet": {
+    "file": "Dusk Knight - Working - The walls with their foot back in the game, trial t44 3934a37d beside main e72159e3 - twenty-second sheet - 2440x4364.jpg",
+    "bytes": 2906113,
+    "quality": 92,
+    "size": [
+      2440,
+      4364
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+THE LAY TABLE of KIT 53, the tool's own lines (node tests/world/kit/lay_measure.mjs --from out/work/lay --text 125,150), written 2:56 AM MT, Dec 6, 2026, on the child of main 054cb0ea.
+Text 100: the figures the test tests/world/kit/ui_kit.lay.test.ts holds (it draws its own stills). Text 125 and 150: the tool's figures on stills drawn by tests/world/kit/stills.mjs --source --text 125,150, held by NO test: STATED. NOT MEASURED there: (h) at one figure, (t), (p), (g).
+
+(h) Text 100: DOES NOT HOLD: the level plate: "Level 21" between the seal and the root of the point
+    holds hud/hud_wave wide: ink x98..208, L7 R5 to the nearest painted thing (on the capitals' rows alone L9 R12): L and R 2 px apart, the word right of the room's middle
+    FAULT hud/hud_wave ipad: ink x128..276, L9 R6 to the nearest painted thing (on the capitals' rows alone L13 R15): L and R 3 px apart, the word right of the room's middle
+    holds hud/hud_wave phoneUpright: ink x142..297, L8 R6 to the nearest painted thing (on the capitals' rows alone L12 R13): L and R 2 px apart, the word right of the room's middle
+    holds hud/hud_wave phoneSideways: ink x271..426, L8 R7.5 to the nearest painted thing (on the capitals' rows alone L12 R15): L and R 0.5 px apart, the word right of the room's middle
+    FAULT hud/hud_wave wide: ink x98..192, L7 R21 to the nearest painted thing (on the capitals' rows alone L9 R28): L and R 14 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x128..254, L9 R28 to the nearest painted thing (on the capitals' rows alone L13 R37): L and R 19 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x142..274, L8 R29 to the nearest painted thing (on the capitals' rows alone L12 R36): L and R 21 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x271..403, L8 R30.5 to the nearest painted thing (on the capitals' rows alone L12 R38): L and R 22.5 px apart, the word left of the room's middle
+(b) Text 100: DOES NOT HOLD: a head word on the middle of what it crowns (the upright phone)
+    FAULT land_view/level_open phoneUpright: head ink x267..685 (middle 476), the seal x544..635 (middle 589.5): 113.5 px left of it
+    FAULT upgrades/forge_save_a phoneUpright: head ink x280..731 (middle 505.5), the seal x544..635 (middle 589.5): 84 px left of it
+    FAULT loadout/save_a phoneUpright: head ink x303..710 (middle 506.5), the line under it x338..840 (middle 589): 82.5 px left of it
+(c) Text 100: DOES NOT HOLD: GOLD on its head plate with a stud at each end
+    FAULT victory/victory_first_clear wide: ink x368..521, L46 R214 to the nearest painted thing (on the capitals' rows alone L48 R216): L and R 168 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear ipad: ink x432..655, L65 R109 to the nearest painted thing (on the capitals' rows alone L70 R113): L and R 44 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneUpright: ink x233..434, L68 R579 to the nearest painted thing (on the capitals' rows alone L72 R582): L and R 511 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneSideways: ink x587..788, L68 R213 to the nearest painted thing (on the capitals' rows alone L72 R216): L and R 145 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard wide: ink x758..911, L46 R55 to the nearest painted thing (on the capitals' rows alone L48 R58): L and R 9 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard ipad: ink x663..886, L65 R69 to the nearest painted thing (on the capitals' rows alone L70 R73): L and R 4 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneUpright: ink x233..434, L68 R543 to the nearest painted thing (on the capitals' rows alone L72 R546): L and R 475 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneSideways: ink x832..1033, L69 R74 to the nearest painted thing (on the capitals' rows alone L72 R78): L and R 5 px apart, the word left of the room's middle
+(e) Text 100: DOES NOT HOLD: BUY, its coin and its price as one group on the gold button
+    FAULT upgrades/first_defeat_buy wide: ink x1122..1381, L54 R77 to the nearest painted thing (on the capitals' rows alone L72 R95): L and R 23 px apart, the word left of the room's middle
+    holds upgrades/first_defeat_buy ipad: ink x1327..1743, L142 R143 to the nearest painted thing (on the capitals' rows alone L171 R172): L and R 1 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneUpright: ink x308..833, L119 R157 to the nearest painted thing (on the capitals' rows alone L150 R187): L and R 38 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneSideways: ink x1856..2151, L18 R93 to the nearest painted thing (on the capitals' rows alone L46 R121): L and R 75 px apart, the word left of the room's middle
+(d) Text 100: DOES NOT HOLD: a tab's word and END THE RUN beside their studs
+    FAULT settings/group_sound wide: ink x298..559, L6 R6 to the nearest painted thing on a face 51 px high: the air is 0.25 of it, 12.8 px, and the nearer end stands 6
+    FAULT settings/group_sound ipad: ink x151..508, L11 R10 to the nearest painted thing on a face 87 px high: the air is 0.25 of it, 21.8 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneUpright: ink x856..1013, L10 R10 to the nearest painted thing on a face 105 px high: the air is 0.25 of it, 26.3 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneSideways: ink x926..1234, L20 R20 to the nearest painted thing on a face 105 px high: the air is 0.25 of it, 26.3 px, and the nearer end stands 20
+    FAULT end_run_confirm/end_run_confirm wide: ink x941..1285, L11 R11 to the nearest painted thing on a face 80 px high: the air is 0.25 of it, 20 px, and the nearer end stands 11
+    FAULT end_run_confirm/end_run_confirm ipad: ink x1004..1476, L16 R15 to the nearest painted thing on a face 126 px high: the air is 0.25 of it, 31.5 px, and the nearer end stands 15
+    holds end_run_confirm/end_run_confirm phoneUpright: ink x305..872, L142 R143 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 142
+    FAULT end_run_confirm/end_run_confirm phoneSideways: ink x1245..1812, L20 R22 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 20
+(a) Text 100: DOES NOT HOLD: the boss's name of two lines on its plate
+    FAULT boss_bar/bar_dread phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+    FAULT boss_bar/bar_giant phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+(f) Text 100: DOES NOT HOLD: the achievements' figure in its bar's well
+    FAULT codex_achievements/list_save_a wide: capitals y343..367, face y347..373, T-4 B6: T and B 10 px apart, the word high, 4 px of ink over the face's end
+    FAULT codex_achievements/list_save_a ipad: capitals y672..703, face y677..711, T-5 B8: T and B 13 px apart, the word high, 5 px of ink over the face's end
+(t) Text 100: DOES NOT HOLD: the six plates of the sixth reader's ten whose word stands high (his rows 5 to 10)
+    FAULT chest/chest_war_chest ipad: capitals y1351..1407, face y1336..1440, T15 B33: T and B 18 px apart, the word high
+    FAULT victory/victory_first_clear ipad: capitals y1313..1349, face y1282..1389, T31 B40: T and B 9 px apart, the word high
+    FAULT title/first_ride ipad: capitals y593..683, face y578..727, T15 B44: T and B 29 px apart, the word high
+    FAULT boss_bar/bar_dread ipad: capitals y209..241, face y207..254, T2 B13: T and B 11 px apart, the word high
+    FAULT boss_bar/bar_level_clear ipad: capitals y349..385, face y343..402, T6 B17: T and B 11 px apart, the word high
+    FAULT settings/group_sound wide: capitals y340..366, face y332..382, T8 B16: T and B 8 px apart, the word high
+(s) Text 100: DOES NOT HOLD: the gold and the kills beside their icons on the top strip (the sixth reader's rows 1 and 2)
+    FAULT hud/hud_wave wide: ink x1477..1531, L14 R53 to the nearest painted thing (on the capitals' rows alone L14 R62): L and R 39 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1442..1512, L19 R69 to the nearest painted thing (on the capitals' rows alone L19 R82): L and R 50 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..890, L10 R65 to the nearest painted thing (on the capitals' rows alone L10 R76): L and R 55 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x1789..1856, L18 R66.5 to the nearest painted thing (on the capitals' rows alone L18 R78): L and R 48.5 px apart, the word left of the room's middle
+    FAULT hud/hud_wave wide: ink x1686..1768, L17 R24 to the nearest painted thing (on the capitals' rows alone L17.5 R33): L and R 7 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1722..1829, L22 R32 to the nearest painted thing (on the capitals' rows alone L23 R45): L and R 10 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..925, L12 R30 to the nearest painted thing (on the capitals' rows alone L14 R41): L and R 18 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x2058..2160, L20 R31 to the nearest painted thing (on the capitals' rows alone L22 R42): L and R 11 px apart, the word left of the room's middle
+(p) Text 100: DOES NOT HOLD: the LEVEL UP plate on the window's middle, with the "1 of 3" pill and without it
+    FAULT level_up/hand_standard wide: with the pill: title ink x750..1011 (middle 880.5), the window's middle 960: 79.5 px left of it
+    holds level_up/hand_pick_banish wide: without the pill: title ink x638..1280 (middle 959), the window's middle 960: 1 px left of it
+    FAULT level_up/hand_standard ipad: with the pill: title ink x712..1122 (middle 917), the window's middle 1024: 107 px left of it
+    holds level_up/hand_pick_banish ipad: without the pill: title ink x580..1464 (middle 1022), the window's middle 1024: 2 px left of it
+(g) Text 100: DOES NOT HOLD: the TREASURE plate's seal and the experience bar (the phone held sideways)
+    FAULT chest/chest_summary_one phoneSideways: seal's wax y38..164, the experience bar's box y36..66, painted beside the seal: 28 px of the seal on the bar
+(h) Text 125: NOT MEASURED: the still out/work/lay/words.level1/hud/hud_wave_wide_t125.png is not drawn
+(b) Text 125: DOES NOT HOLD: a head word on the middle of what it crowns (the upright phone)
+    holds land_view/level_open phoneUpright: head ink x235..942 (middle 588.5), the seal x544..635 (middle 589.5): 1 px left of it
+    FAULT upgrades/forge_save_a phoneUpright: head ink x290..677 (middle 483.5), the seal x544..635 (middle 589.5): 106 px left of it
+    FAULT loadout/save_a phoneUpright: head ink x279..686 (middle 482.5), the line under it x276..903 (middle 589.5): 107 px left of it
+(c) Text 125: DOES NOT HOLD: GOLD on its head plate with a stud at each end
+    FAULT victory/victory_first_clear wide: ink x356..509, L46 R223 to the nearest painted thing (on the capitals' rows alone L48 R226): L and R 177 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear ipad: ink x404..627, L65 R130 to the nearest painted thing (on the capitals' rows alone L70 R134): L and R 65 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneUpright: ink x233..434, L68 R543 to the nearest painted thing (on the capitals' rows alone L72 R546): L and R 475 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneSideways: ink x572..773, L68 R241 to the nearest painted thing (on the capitals' rows alone L72 R245): L and R 173 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard wide: ink x564..717, L46 R120 to the nearest painted thing (on the capitals' rows alone L48 R122): L and R 74 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard ipad: ink x614..837, L65 R69 to the nearest painted thing (on the capitals' rows alone L70 R73): L and R 4 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneUpright: ink x233..434, L68 R543 to the nearest painted thing (on the capitals' rows alone L72 R546): L and R 475 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneSideways: ink x814..1015, L68 R74 to the nearest painted thing (on the capitals' rows alone L72 R78): L and R 6 px apart, the word left of the room's middle
+(e) Text 125: DOES NOT HOLD: BUY, its coin and its price as one group on the gold button
+    FAULT upgrades/first_defeat_buy wide: ink x1107..1366, L11 R77 to the nearest painted thing (on the capitals' rows alone L30 R95): L and R 66 px apart, the word left of the room's middle
+    holds upgrades/first_defeat_buy ipad: ink x1327..1743, L142 R143 to the nearest painted thing (on the capitals' rows alone L171 R172): L and R 1 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneUpright: ink x308..833, L119 R157 to the nearest painted thing (on the capitals' rows alone L150 R187): L and R 38 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneSideways: ink x1856..2151, L18 R93 to the nearest painted thing (on the capitals' rows alone L46 R121): L and R 75 px apart, the word left of the room's middle
+(d) Text 125: DOES NOT HOLD: a tab's word and END THE RUN beside their studs
+    FAULT settings/group_sound wide: ink x298..559, L6 R6 to the nearest painted thing on a face 51 px high: the air is 0.25 of it, 12.8 px, and the nearer end stands 6
+    FAULT settings/group_sound ipad: ink x151..508, L11 R10 to the nearest painted thing on a face 87 px high: the air is 0.25 of it, 21.8 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneUpright: ink x856..1013, L11 R10 to the nearest painted thing on a face 106 px high: the air is 0.25 of it, 26.5 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneSideways: ink x926..1234, L21 R20 to the nearest painted thing on a face 106 px high: the air is 0.25 of it, 26.5 px, and the nearer end stands 20
+    FAULT end_run_confirm/end_run_confirm wide: ink x1018..1362, L16 R15 to the nearest painted thing on a face 80 px high: the air is 0.25 of it, 20 px, and the nearer end stands 15
+    holds end_run_confirm/end_run_confirm ipad: ink x1044..1516, L56 R55 to the nearest painted thing on a face 126 px high: the air is 0.25 of it, 31.5 px, and the nearer end stands 55
+    holds end_run_confirm/end_run_confirm phoneUpright: ink x305..872, L142 R143 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 142
+    holds end_run_confirm/end_run_confirm phoneSideways: ink x1303..1870, L78 R80 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 78
+(a) Text 125: DOES NOT HOLD: the boss's name of two lines on its plate
+    FAULT boss_bar/bar_dread phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+    FAULT boss_bar/bar_giant phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+(f) Text 125: DOES NOT HOLD: the achievements' figure in its bar's well
+    FAULT codex_achievements/list_save_a wide: capitals y404..434, face y408..440, T-4 B6: T and B 10 px apart, the word high, 4 px of ink over the face's end
+    FAULT codex_achievements/list_save_a ipad: capitals y679..717, face y682..724, T-3 B7: T and B 10 px apart, the word high, 3 px of ink over the face's end
+(t) Text 125: NOT MEASURED: the still out/work/lay/words/chest/chest_war_chest_ipad_t125.png is not drawn
+(s) Text 125: DOES NOT HOLD: the gold and the kills beside their icons on the top strip (the sixth reader's rows 1 and 2)
+    FAULT hud/hud_wave wide: ink x1477..1531, L14 R53 to the nearest painted thing (on the capitals' rows alone L14 R62): L and R 39 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1442..1512, L19 R69 to the nearest painted thing (on the capitals' rows alone L19 R82): L and R 50 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..890, L10 R65 to the nearest painted thing (on the capitals' rows alone L10 R76): L and R 55 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x1789..1856, L18 R66.5 to the nearest painted thing (on the capitals' rows alone L18 R78): L and R 48.5 px apart, the word left of the room's middle
+    FAULT hud/hud_wave wide: ink x1686..1768, L17 R24 to the nearest painted thing (on the capitals' rows alone L17.5 R33): L and R 7 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1722..1829, L22 R32 to the nearest painted thing (on the capitals' rows alone L23 R45): L and R 10 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..925, L12 R30 to the nearest painted thing (on the capitals' rows alone L14 R41): L and R 18 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x2058..2160, L20 R31 to the nearest painted thing (on the capitals' rows alone L22 R42): L and R 11 px apart, the word left of the room's middle
+(p) Text 125: NOT MEASURED: the still out/work/lay/words/level_up/hand_standard_wide_t125.png is not drawn
+(g) Text 125: NOT MEASURED: the layout holds no element named "title banner crest seal"
+(h) Text 150: NOT MEASURED: the still out/work/lay/words.level1/hud/hud_wave_wide_t150.png is not drawn
+(b) Text 150: DOES NOT HOLD: a head word on the middle of what it crowns (the upright phone)
+    holds land_view/level_open phoneUpright: head ink x235..942 (middle 588.5), the seal x544..635 (middle 589.5): 1 px left of it
+    FAULT upgrades/forge_save_a phoneUpright: head ink x297..620 (middle 458.5), the seal x544..635 (middle 589.5): 131 px left of it
+    FAULT loadout/save_a phoneUpright: head ink x255..662 (middle 458.5), the line under it x213..966 (middle 589.5): 131 px left of it
+(c) Text 150: DOES NOT HOLD: GOLD on its head plate with a stud at each end
+    FAULT victory/victory_first_clear wide: ink x342..495, L46 R234 to the nearest painted thing (on the capitals' rows alone L48 R236.5): L and R 188 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear ipad: ink x390..613, L65 R86 to the nearest painted thing (on the capitals' rows alone L70 R90): L and R 21 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneUpright: ink x233..434, L68 R543 to the nearest painted thing (on the capitals' rows alone L72 R546): L and R 475 px apart, the word left of the room's middle
+    FAULT victory/victory_first_clear phoneSideways: ink x541..742, L69 R143 to the nearest painted thing (on the capitals' rows alone L72 R147): L and R 74 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard wide: ink x543..696, L46 R58 to the nearest painted thing (on the capitals' rows alone L48 R60): L and R 12 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard ipad: ink x666..889, L65 R69 to the nearest painted thing (on the capitals' rows alone L70 R73): L and R 4 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneUpright: ink x233..434, L68 R543 to the nearest painted thing (on the capitals' rows alone L72 R546): L and R 475 px apart, the word left of the room's middle
+    FAULT defeat/defeat_standard phoneSideways: ink x853..1054, L69 R122 to the nearest painted thing (on the capitals' rows alone L72 R126): L and R 53 px apart, the word left of the room's middle
+(e) Text 150: DOES NOT HOLD: BUY, its coin and its price as one group on the gold button
+    FAULT upgrades/first_defeat_buy wide: ink x1071..1330, L41 R76 to the nearest painted thing (on the capitals' rows alone L60 R95): L and R 35 px apart, the word left of the room's middle
+    holds upgrades/first_defeat_buy ipad: ink x1327..1743, L142 R143 to the nearest painted thing (on the capitals' rows alone L171 R172): L and R 1 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneUpright: ink x308..833, L119 R157 to the nearest painted thing (on the capitals' rows alone L150 R187): L and R 38 px apart, the word left of the room's middle
+    FAULT upgrades/first_defeat_buy phoneSideways: ink x1856..2151, L18 R93 to the nearest painted thing (on the capitals' rows alone L46 R121): L and R 75 px apart, the word left of the room's middle
+(d) Text 150: DOES NOT HOLD: a tab's word and END THE RUN beside their studs
+    FAULT settings/group_sound wide: ink x298..559, L6 R6 to the nearest painted thing on a face 51 px high: the air is 0.25 of it, 12.8 px, and the nearer end stands 6
+    FAULT settings/group_sound ipad: ink x151..508, L11 R10 to the nearest painted thing on a face 87 px high: the air is 0.25 of it, 21.8 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneUpright: ink x856..1013, L10 R10 to the nearest painted thing on a face 105 px high: the air is 0.25 of it, 26.3 px, and the nearer end stands 10
+    FAULT settings/group_sound phoneSideways: ink x926..1234, L20 R20 to the nearest painted thing on a face 105 px high: the air is 0.25 of it, 26.3 px, and the nearer end stands 20
+    holds end_run_confirm/end_run_confirm wide: ink x1030..1374, L28 R27 to the nearest painted thing on a face 80 px high: the air is 0.25 of it, 20 px, and the nearer end stands 27
+    holds end_run_confirm/end_run_confirm ipad: ink x1156..1628, L66 R64 to the nearest painted thing on a face 126 px high: the air is 0.25 of it, 31.5 px, and the nearer end stands 64
+    holds end_run_confirm/end_run_confirm phoneUpright: ink x305..872, L142 R143 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 142
+    FAULT end_run_confirm/end_run_confirm phoneSideways: ink x1368..1935, L20 R22 to the nearest painted thing on a face 123 px high: the air is 0.25 of it, 30.8 px, and the nearer end stands 20
+(a) Text 150: DOES NOT HOLD: the boss's name of two lines on its plate
+    FAULT boss_bar/bar_dread phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+    FAULT boss_bar/bar_giant phoneUpright: capitals y407..498, face y414..502, T-7 B4: T and B 11 px apart, the word high, 7 px of ink over the face's end
+(f) Text 150: DOES NOT HOLD: the achievements' figure in its bar's well
+    FAULT codex_achievements/list_save_a wide: capitals y392..426, face y397..433, T-5 B7: T and B 12 px apart, the word high, 5 px of ink over the face's end
+    FAULT codex_achievements/list_save_a ipad: capitals y742..787, face y726..1012, T16 B225: T and B 209 px apart, the word high
+(t) Text 150: NOT MEASURED: the still out/work/lay/words/chest/chest_war_chest_ipad_t150.png is not drawn
+(s) Text 150: DOES NOT HOLD: the gold and the kills beside their icons on the top strip (the sixth reader's rows 1 and 2)
+    FAULT hud/hud_wave wide: ink x1477..1531, L14 R53 to the nearest painted thing (on the capitals' rows alone L14 R62): L and R 39 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1442..1512, L19 R69 to the nearest painted thing (on the capitals' rows alone L19 R82): L and R 50 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..890, L10 R65 to the nearest painted thing (on the capitals' rows alone L10 R76): L and R 55 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x1789..1856, L18 R66.5 to the nearest painted thing (on the capitals' rows alone L18 R78): L and R 48.5 px apart, the word left of the room's middle
+    FAULT hud/hud_wave wide: ink x1686..1768, L17 R24 to the nearest painted thing (on the capitals' rows alone L17.5 R33): L and R 7 px apart, the word left of the room's middle
+    FAULT hud/hud_wave ipad: ink x1722..1829, L22 R32 to the nearest painted thing (on the capitals' rows alone L23 R45): L and R 10 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneUpright: ink x823..925, L12 R30 to the nearest painted thing (on the capitals' rows alone L14 R41): L and R 18 px apart, the word left of the room's middle
+    FAULT hud/hud_wave phoneSideways: ink x2058..2160, L20 R31 to the nearest painted thing (on the capitals' rows alone L22 R42): L and R 11 px apart, the word left of the room's middle
+(p) Text 150: NOT MEASURED: the still out/work/lay/words/level_up/hand_standard_wide_t150.png is not drawn
+(g) Text 150: NOT MEASURED: the layout holds no element named "title banner crest seal"

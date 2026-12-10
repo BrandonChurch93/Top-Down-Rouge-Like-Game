@@ -41,7 +41,11 @@ export type GuardPose = 'up' | 'down';
 
 /** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
 /** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
-export interface SmallChild { hpClass: string; of: number }
+/**
+ * `tough`: the child is the tougher form, as the body it broke from was (./splitter.ts, childClassOf); the
+ * module writes the word on it at its birth (./reads.ts, markTougher). Absent on a plain brood's child.
+ */
+export interface SmallChild { hpClass: string; of: number; tough?: true }
 
 /**
  * A damage shape of a card that would begin, as Keep a way out reads it (ENEMIES-behaviours.md l.39; the
@@ -202,8 +206,12 @@ export interface Host {
    * null when it is dead and gone by the birth (a Splitter's brood rises after its tell). With `small` the
    * child is a Small Child of the body (ENEMIES-behaviours.md l.343: the health class given, Walk, Graze on
    * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
+   * With `hpClass` (and no `small`) the child is the roster's body in all but its health class: the class
+   * word given and that class's health of the data, times the share its living parent came with, the whole
+   * when none lives (ENEMIES-elites.md l.77, "Kennel Call raises Fodder Gargoyle Hounds at Run speed with Pack
+   * Flanker pursuit and Cut-in"). The hand reads the word from its card. Both words together are a fault.
    */
-  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
+  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild, hpClass?: string): Enemy | null;
   /**
    * The births a cast may tell (the manager's BUILD-53, point 10, as the lead told it on Dec 4, 2026, 8:47 AM
    * MT; kit/addenda/023, rule 1, "No warning is shown for a body that is not born"; ENEMIES-elites.md l.21,
@@ -237,12 +245,25 @@ export interface Host {
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
    * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   * R113 (src/sim/contract/events.ts, enemyHit.from: "the middle of the blast or of the body that dealt it
+   * on the tick of the hit"): `from` is the blast's middle, where the strike has one; without it the place
+   * is `by`'s; with neither the hit that is told names no place.
    */
-  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean;
   /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
   perish(e: Enemy): void;
   /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */
   escape(e: Enemy): void;
+}
+
+/**
+ * A blow to come of a hand's card, for EnemiesModule.toldBlows: the shape the strike will lay from where the
+ * body stands along its locked bearing, and the ticks it hurts from the tick the tell ends. A thing that
+ * travels is said as the whole ground it crosses, as `Laid` says it.
+ */
+export interface Told {
+  shape: HazardShape;
+  ticks: number;
 }
 
 /** A file of cards the module hands some of its bodies to. */
@@ -256,6 +277,15 @@ export interface Hand {
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays;
   /** A tick the body is frozen or stunned: shift every clock of the hand's own and its other hazards by one. */
   hold(state: State, ctx: Ctx, e: Enemy): void;
+  /**
+   * EnemiesModule.toldBlows (the lead's order of Dec 7, 2026, 7:19 PM MT): asked of a body whose stage is
+   * `tell`. What the strike of the card under way will lay that hurts and that the tell did not lay: a
+   * card that lays no mark for the body (ENEMIES-behaviours.md l.81, "The wind-up is the warning"), a shot
+   * that is laid at its release. Nothing for a card whose hazard stands in state.hazards through its tell:
+   * its reader finds it there. It reads only: it writes nothing and draws from no stream. A hand that has
+   * no such card says nothing.
+   */
+  told?(state: State, ctx: Ctx, e: Enemy): readonly Told[];
   /** The body is killed, removed or withdrawn: spend its hazards and links, keep what is left of each cooldown. */
   leave(state: State, ctx: Ctx, e: Enemy): void;
   /**
@@ -268,6 +298,17 @@ export interface Hand {
    * a Dead Fuse). `weapon` is the kill's, null when no weapon of the rider dealt it.
    */
   died?(state: State, ctx: Ctx, e: Enemy, host: Host, weapon: DataId | null): void;
+  /**
+   * True for a hand whose body goes by a walk of the hand's own between two cards (a strafe, an orbit, a
+   * seeking, a flight from the rider), where the hand answers `busy` with no card under way (the stage is
+   * `move`). OWED O297 (the contract's Enemy.goTo and Enemy.pausedUntil, read through sentTo and pausedAt of
+   * sent.ts; the lead's order of Dec 6, 2026, 11:17 PM MT): on a tick such a body is stood still or sent by
+   * its boss the module asks the hand as on any tick, and where the hand began and holds no card it puts the
+   * body back where it stood and walks it by its own pursuit, which hears the two words (index.ts, thinkHand).
+   * A hand that says nothing keeps every step of its own: one whose bodies the module's pursuit walks
+   * (`free`) is bound there already.
+   */
+  walks?: true;
   /**
    * The heading of the card the body has under way, as the data's tables of the cards are keyed: the module
    * asks it while the body's stage is not `move` and copies it into `Enemy.act.card` (contract 3, E15). A

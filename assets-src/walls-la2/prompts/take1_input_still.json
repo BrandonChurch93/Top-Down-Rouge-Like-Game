@@ -1,0 +1,22 @@
+{
+ "la1_still_px": [
+  1440,
+  810
+ ],
+ "foot_row_there": 328,
+ "inner_column_there": 118,
+ "window": [
+  1920,
+  1080
+ ],
+ "px_to_one_L": 80,
+ "the_upper_bands_foot_row": 437,
+ "the_left_bands_inner_column": 157,
+ "the_knight_at_px": [
+  877.0,
+  677.0
+ ],
+ "the_upper_band_L": 5.463,
+ "the_left_band_L": 1.962,
+ "sha256": "dab7ad4451757214419415ae1a420a3859efa88ab0f3b2b43616aac5b74c792e"
+}

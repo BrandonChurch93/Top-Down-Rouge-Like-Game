@@ -3,6 +3,8 @@
 //
 //   npm run levels                                  every level of the data, in every judged window
 //   node bots/levels.mjs [--levels LA1.1,LA1.2 | --land N] [--windows wide,ipad] [--rider none|expected|all|kept-alive] [--seeds N] [--out FILE] [--jobs N]
+//   node bots/levels.mjs --holds status             the riders' second table (bots/held.ts): each weapon that lays a status, held, on eight levels
+//   node bots/levels.mjs --holds iron_snares,longbow [--levels ...] [--windows ...] [--seeds N]
 //
 // It rides each level to its end or to its throw by the test rider the ride keeps alive, and goes on after a
 // throw; it prints one line a level (the end, the ticks, the waves, elites, giants, bosses and lord met, the
@@ -14,6 +16,12 @@
 // The rides are ridden side by side by as many commands as the machine has cores (--jobs N for another count;
 // --jobs 1 rides them all here). Each ride is its own run from its own seed, so the table is the same for every
 // count: tests/bots/levels.test.ts holds it, and the count reaches neither a rule nor a pixel.
+//
+// With --holds the rider holds a weapon from the first hand (the level lends it; he takes its card and its
+// recipe's relic whenever offered), the table is the second one (what each weapon laid on which state of a
+// body, and whether each ride reached the level's own end) and the record is out/work/bots/held.json; the
+// whole second ride (--holds status and no other word of choice) also writes bots/out/held.md. It exits 0
+// when every ride held its weapon and reached the level's own end.
 //
 // It exits 0 when every level reached its own end in every ride and no sound cue fired that the list does not
 // name; else 1. The wall time printed at the end is read here, outside the rules, and reaches neither a rule
@@ -111,11 +119,13 @@ const ts = await openTs();
 let code = 0;
 try {
   const levels = await ts.load('bots/levels-ride.ts');
+  const held = await ts.load('bots/held.ts');
   const sim = await ts.load('src/sim/index.ts');
   const words = process.argv.slice(2);
   const args = levels.parseLevelsArgs(words);
-  const whole = args.levels === null && args.windows === null && args.seeds === 1 && args.rider === levels.LEVELS_RIDER;
-  if (whole && args.out === null) args.out = levels.LEVELS_TABLE;
+  const second = args.holds !== null;
+  const whole = args.levels === null && args.windows === null && args.seeds === 1 && args.rider === levels.LEVELS_RIDER && (!second || (args.holds.length === 1 && args.holds[0] === held.HOLDS_STATUS));
+  if (whole && args.out === null) args.out = second ? held.HELD_TABLE : levels.LEVELS_TABLE;
   const began = process.hrtime.bigint();
   const io = {
     read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'),
@@ -150,7 +160,7 @@ try {
   // The commit and the tree are read once, before the first ride: the table's head and the record name the same one.
   const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), srcTree: gitWord('rev-parse', 'HEAD:src') };
   const options = { buildCommit: gitWord('rev-parse', '--short', 'HEAD'), rules: rulesOf(sim.MODULE_NAMES), windowRule, cues: await cueMap(ts) };
-  const plan = levels.levelsPlan(args, sim, io, options);
+  const plan = second ? held.heldPlan(args, sim, io, options) : levels.levelsPlan(args, sim, io, options);
   if (args.part !== null) {
     // One share, for the command that started this one: its rides to a file, and no table.
     io.write(shareFile(args.part), `${JSON.stringify(levels.levelRides(plan, args.part, io))}\n`);
@@ -170,16 +180,28 @@ try {
       rides = levels.gatherRides(plan, parts.map((part) => JSON.parse(io.read(shareFile(part)))));
       for (const part of parts) fs.rmSync(path.join(ROOT, shareFile(part)), { force: true });
     }
+    const seconds = () => (Number(process.hrtime.bigint() - began) / 1e9).toFixed(1);
+    if (second) {
+      // The second table: its own text and its own record, beside the first one's.
+      const result = held.heldResult(plan, rides, args, io, options);
+      process.stdout.write(result.text);
+      const recordFile = whole ? held.HELD_RECORD : held.HELD_RECORD.replace(/\.json$/, '-part.json');
+      io.write(recordFile, held.heldRecordOf(result, plan, { ...made, dataHash: sim.buildData().hash, table: args.out }));
+      process.stderr.write(`${result.rides.length} rides in ${seconds()} s of wall time, ${jobs} side by side.\n`);
+      const well = result.rides.filter(held.heldWell).length;
+      process.stdout.write(`held: ${result.pass ? 'PASS' : 'FAIL'}  ${well} of ${result.rides.length} rides held their weapon and reached the level's own end; record: ${recordFile}${args.out === null ? '' : `; table: ${args.out}`}\n`);
+      if (!result.pass) code = 1;
+    } else {
     const result = levels.levelsResult(plan, rides, args, sim, io, options);
-    const seconds = Number(process.hrtime.bigint() - began) / 1e9;
     process.stdout.write(result.text);
     // PICK (the gate reads one record): a ride of a part of the levels writes its record beside the whole one's, not over it.
     const recordFile = whole ? levels.LEVELS_RECORD : levels.LEVELS_RECORD.replace(/\.json$/, '-part.json');
     io.write(recordFile, levels.levelsRecordOf(result, { ...made, dataHash: sim.buildData().hash, table: args.out, cuesRead: options.cues !== undefined }));
-    process.stderr.write(`${result.rides.length} rides in ${seconds.toFixed(1)} s of wall time, ${jobs} side by side.\n`);
+    process.stderr.write(`${result.rides.length} rides in ${seconds()} s of wall time, ${jobs} side by side.\n`);
     const pass = result.pass;
     process.stdout.write(`levels: ${pass ? 'PASS' : 'FAIL'}  ${result.levelsEnded} of ${result.levels.length} levels reached their own end in every ride; ${result.thrown} of ${result.rides.length} rides threw; ${result.cuesOutside.length} sound cues fired that the list does not name; record: ${recordFile}${args.out === null ? '' : `; table: ${args.out}`}\n`);
     if (!pass) code = 1;
+    }
   }
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

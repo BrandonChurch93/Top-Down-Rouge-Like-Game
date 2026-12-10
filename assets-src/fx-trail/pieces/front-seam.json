@@ -1,0 +1,28 @@
+{
+ "made": "fx-trail/seam_read.py; no take",
+ "from": "pieces/front.png",
+ "fromSha256": "61611e6f0c1027cdba39e5ceeaa53dd3648dd2fef05dc7c4c7dfda07c74ccab3",
+ "says": "the alpha-weighted mean colour of two whole rows of the piece: the seam's own row, and the row half way down the soft foot under it",
+ "seam": {
+  "row": 170,
+  "rgb": [
+   254,
+   250,
+   214
+  ],
+  "hex": "0xfefad6",
+  "meanAlpha": 239.0
+ },
+ "foot": {
+  "row": 182,
+  "rgb": [
+   249,
+   180,
+   59
+  ],
+  "hex": "0xf9b43b",
+  "meanAlpha": 119.6
+ },
+ "reachRows": 142,
+ "footRows": 18
+}

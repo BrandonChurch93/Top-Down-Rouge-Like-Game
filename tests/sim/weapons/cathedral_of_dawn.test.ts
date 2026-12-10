@@ -12,7 +12,7 @@ import { cos, sin } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { DEG, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
-import { checkTolerance, fusionRow, readPlan, run, settled, still, weaponFixture } from './helper';
+import { checkTolerance, forward, fusionRow, readPlan, run, settled, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
 const ID = 'cathedral_of_dawn';
@@ -32,6 +32,15 @@ const fixture = () => weaponFixture(ID, r.rank, r.form);
 const of = (fx: WeaponFixture, e: Enemy) => fx.hits.filter((h) => h.enemyId === e.id);
 const flash = (fx: WeaponFixture) => fx.ctx.ticks(flashS);
 const smokeTick = (fx: WeaponFixture) => fx.ctx.ticks(tickS);
+/**
+ * Where a body stands `far` L ahead of the knight on his way forward (helper.ts, `forward`: the direction last
+ * ridden, to the right at a run's start; GAME-PLAN-systems.md l.92) and `side` L across it: an offset from him.
+ * The side his picture shows (rider.facing) is not read: no weapon reads it.
+ */
+const off = (fx: WeaponFixture, far: number, side = 0): [number, number] => {
+  const way = forward(fx);
+  return [way.x * far - way.y * side, way.y * far + way.x * side];
+};
 
 /** A still body `away` from the knight on the star's beam `b` (0 the facing), `turn` radians further to his left. */
 function onBeam(fx: WeaponFixture, b: number, away: number, turn = 0, form: Enemy['form'] = 'regular'): Enemy {
@@ -125,8 +134,10 @@ describe('Cathedral of Dawn: the star', () => {
     const off = Array.from({ length: beams }, (_, b) => between(fx, b, outside(1, 1)));
     const past = onBeam(fx, 0, length + width);
     // The first beam is on the facing: its foe stands straight ahead of the knight.
-    expect(on[0]!.pos.y).toBeCloseTo(fx.state.rider.pos.y);
-    expect(Math.sign(on[0]!.pos.x - fx.state.rider.pos.x)).toBe(fx.state.rider.facing);
+    const way = forward(fx);
+    const to = { x: on[0]!.pos.x - fx.state.rider.pos.x, y: on[0]!.pos.y - fx.state.rider.pos.y };
+    expect(to.x * way.y - to.y * way.x).toBeCloseTo(0);
+    expect(Math.sign(to.x * way.x + to.y * way.y)).toBe(1);
     const flashes = 1 + 1;
     run(fx, (flashes - 1) * flash(fx) + 1);
     for (const e of on) {
@@ -143,8 +154,8 @@ describe('Cathedral of Dawn: the star', () => {
   it('a beam is the row\'s width: a foe inside half of it to a side is crossed, one past it is not', () => {
     const fx = fixture();
     const away = outside(1, 1);
-    const inside = still(fx, fx.state.rider.facing * away, width / (1 + 1 + 1));
-    const beside = still(fx, fx.state.rider.facing * away, -width);
+    const inside = still(fx, ...off(fx, away, width / (1 + 1 + 1)));
+    const beside = still(fx, ...off(fx, away, -width));
     run(fx, 1);
     expect(of(fx, inside).length).toBe(1);
     expect(of(fx, beside).length).toBe(0);

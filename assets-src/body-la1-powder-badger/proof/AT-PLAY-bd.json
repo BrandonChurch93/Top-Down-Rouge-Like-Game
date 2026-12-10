@@ -1,0 +1,493 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Powder-Badger, his death in his opening as built, he sits and falls from the second key at play in the game itself, iPad at 100 percent, main 17fae168 - 3946x1246.jpg",
+ "bytes": 1411394,
+ "sha256": "c65bb2e31f7044eee25450998d7750ffae3c726862879a077feff89470a5092c",
+ "madeFrom": "17fae1689f179d3a9914e6574024154ef6e00274",
+ "build": {
+  "commit": "1c04917459041bdd16875c96500c63e76abc8b39",
+  "dirty": true,
+  "capRow": "ipad",
+  "flashing": "on",
+  "interface": false,
+  "drawing": "software (SwiftShader)",
+  "builtNow": true,
+  "stepHz": 60
+ },
+ "ride": {
+  "path": "judged/la1-5-none-seed-20261202-ipad.json",
+  "sha256": "a860729ca30e6a5506ee0c84755ef1060c5292dff7cf57532f0ce14e7350eb76",
+  "steps": 26912,
+  "level": null,
+  "seed": 20261202
+ },
+ "window": "ipad",
+ "times": 1,
+ "pack": "the sheets builders two changed pack files of land 1 at 4ee5ee4a (pack.json, la1-10.webp), laid into public/assets/la1 for the build alone and taken out after: byte for byte this trees own dry pack of 1:34 AM MT of Dec 8 (sha256 1444d3c15bcb..., 2153592d9b5a...), which no main holds yet. Every other pack is mains. THE BUILD: this tree as handed in at 1c049174, over the scene builders 8993eec9 (the dead item keeps the bit open), nothing else changed. THE RIDE: judged/la1-5-none-seed-20261202-ipad.json, a stored ride of main, played again as it is; no ride was stored.",
+ "seen": "AS BUILT in 1c049174. MEASURED by dev/flinch-count.mjs on the same ride: his last step alive said opening and named open-1 (he sits); the dead item says the bit open; the freeze names open-1 and the fall death-2 then death-3, death-1 (which stands him up) in no step. Two Level Up hands stand in the ride on the step of his death, 21 pictures each, so the freeze is 48 pictures long here. NOT CURED HERE and no cure ordered (the keepers row O2024): the keg is in no picture of death-2 and is back in death-3.",
+ "rows": [
+  {
+   "name": "bd",
+   "row": "AS BUILT: sitting in his opening, the blow, his last step alive, the freeze (its first step, a step under each Level Up hand, its last) SITTING, the fall begun on its second key (first, middle and last step), the lying key (first, middle and last step in the clip)",
+   "stepsRecord": "badger-steps-la1-5-ipad.json",
+   "flashingTold": "on",
+   "steps": [
+    20434,
+    20436,
+    20437,
+    20447,
+    20468,
+    20484,
+    20485,
+    20499,
+    20514,
+    20515,
+    20533,
+    20550
+   ],
+   "cell": [
+    318,
+    266
+   ],
+   "feetInTheCell": [
+    159,
+    222
+   ],
+   "mostPxAL": 97.6661,
+   "clip": {
+    "window": "ipad",
+    "width": 2048,
+    "height": 1536,
+    "firstStep": 20431,
+    "lastStep": 20550,
+    "firstTick": 20331,
+    "lastTick": 20409,
+    "pictures": 378,
+    "ridePictures": 120,
+    "held": [
+     {
+      "hand": "hand 6",
+      "step": 20457,
+      "stood": 21,
+      "added": 129
+     },
+     {
+      "hand": "hand 7",
+      "step": 20478,
+      "stood": 21,
+      "added": 129
+     }
+    ],
+    "fps": 60,
+    "sha256": "898c278a6584901508f3753d88b5de04596f973a8e8ecffe21370d75a13ee7af",
+    "replaySha256": "a860729ca30e6a5506ee0c84755ef1060c5292dff7cf57532f0ce14e7350eb76",
+    "flashingTold": "on",
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 48
+   },
+   "everySteps": 1,
+   "cells": [
+    {
+     "step": 20434,
+     "file": "s20434.png",
+     "frame": "frame-00003.png",
+     "frameSha256": "83a8ace1b8e63dcdfc6cae2b022ab1dd635b8b5af4f4ec79b740adad4c1f3186",
+     "box": [
+      574,
+      571,
+      920,
+      857
+     ],
+     "feetPx": [
+      746.7,
+      803.05
+     ],
+     "pxAL": 90.7737,
+     "hand": null,
+     "rules": {
+      "tick": 20334,
+      "word": "opening",
+      "key": "open-1",
+      "clip": "open",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 20436,
+     "file": "s20436.png",
+     "frame": "frame-00005.png",
+     "frameSha256": "84602a03c6ed12e7308601fe167fd57050b45729641490b001dc905e11f98cae",
+     "box": [
+      574,
+      571,
+      920,
+      857
+     ],
+     "feetPx": [
+      746.7,
+      803.05
+     ],
+     "pxAL": 90.7737,
+     "hand": null,
+     "rules": {
+      "tick": 20336,
+      "word": "opening",
+      "key": "open-1",
+      "clip": "open",
+      "hit": false,
+      "flash": false,
+      "status": false,
+      "guarded": false,
+      "held": false,
+      "speed": 0
+     }
+    },
+    {
+     "step": 20437,
+     "file": "s20437.png",
+     "frame": "frame-00006.png",
+     "frameSha256": "48220d3eba967242fce99544b821be8f9264970023f2b81588a6c8e51d3de2a0",
+     "box": [
+      574,
+      571,
+      920,
+      857
+     ],
+     "feetPx": [
+      746.7,
+      803.05
+     ],
+     "pxAL": 90.7737,
+     "hand": "hand 6",
+     "rules": {
+      "tick": 20337,
+      "key": "open-1",
+      "clip": "hitstop",
+      "dead": 0,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20447,
+     "file": "s20447.png",
+     "frame": "frame-00016.png",
+     "frameSha256": "8f79ac1f00c12b61b6c45529dae4f91761f8ebd7dc13a7b83489c718f5ac915a",
+     "box": [
+      574,
+      571,
+      920,
+      857
+     ],
+     "feetPx": [
+      746.7,
+      803.05
+     ],
+     "pxAL": 90.7737,
+     "hand": "hand 6",
+     "rules": {
+      "tick": 20337,
+      "key": "open-1",
+      "clip": "hitstop",
+      "dead": 0,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20468,
+     "file": "s20468.png",
+     "frame": "frame-00166.png",
+     "frameSha256": "50d6ab2266ae8b4d12ee96d1dc012f0f197f734f36f6c4eb6000cf24b4e80c3f",
+     "box": [
+      574,
+      571,
+      920,
+      857
+     ],
+     "feetPx": [
+      746.7,
+      803.05
+     ],
+     "pxAL": 90.7737,
+     "hand": "hand 7",
+     "rules": {
+      "tick": 20337,
+      "key": "open-1",
+      "clip": "hitstop",
+      "dead": 0,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20484,
+     "file": "s20484.png",
+     "frame": "frame-00311.png",
+     "frameSha256": "92508dd1d8ce4047db68cd892f0fff083fef6bb2e412865a9e47ef1cce7e1264",
+     "box": [
+      575,
+      573,
+      921,
+      859
+     ],
+     "feetPx": [
+      748.34,
+      804.56
+     ],
+     "pxAL": 90.8651,
+     "hand": null,
+     "rules": {
+      "tick": 20343,
+      "key": "open-1",
+      "clip": "hitstop",
+      "dead": 6,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20485,
+     "file": "s20485.png",
+     "frame": "frame-00312.png",
+     "frameSha256": "a86cf0811fe6c7dd7a37eed10491b6011c8f865e43c53c8e3f8ef64d155324c8",
+     "box": [
+      576,
+      573,
+      922,
+      859
+     ],
+     "feetPx": [
+      748.94,
+      805.17
+     ],
+     "pxAL": 90.897,
+     "hand": null,
+     "rules": {
+      "tick": 20344,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 7,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20499,
+     "file": "s20499.png",
+     "frame": "frame-00326.png",
+     "frameSha256": "3146141ba297be765ac72471aeffb1b28e9a40cfcd46735cdd8d5bf67d76c8f0",
+     "box": [
+      594,
+      600,
+      940,
+      886
+     ],
+     "feetPx": [
+      766.79,
+      832.23
+     ],
+     "pxAL": 91.7707,
+     "hand": null,
+     "rules": {
+      "tick": 20358,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 21,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20514,
+     "file": "s20514.png",
+     "frame": "frame-00341.png",
+     "frameSha256": "b3dc3f23809e253584b40b0e19fae35cd032e84ce142d994b19664080a44d8f0",
+     "box": [
+      636,
+      665,
+      982,
+      951
+     ],
+     "feetPx": [
+      809.47,
+      897.19
+     ],
+     "pxAL": 93.3621,
+     "hand": null,
+     "rules": {
+      "tick": 20373,
+      "key": "death-2",
+      "clip": "death",
+      "dead": 36,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20515,
+     "file": "s20515.png",
+     "frame": "frame-00342.png",
+     "frameSha256": "6e634fb26a1d5aa6644b31c3e7420034f64cb7bd648a7faa80ed475fb08e88ea",
+     "box": [
+      640,
+      670,
+      986,
+      956
+     ],
+     "feetPx": [
+      812.73,
+      902.2
+     ],
+     "pxAL": 93.484,
+     "hand": null,
+     "rules": {
+      "tick": 20374,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 37,
+      "alpha": 1
+     }
+    },
+    {
+     "step": 20533,
+     "file": "s20533.png",
+     "frame": "frame-00360.png",
+     "frameSha256": "4ff931ce2584739abe629fec3140017415a4cb2b7e140f6a75eb7801088e31c3",
+     "box": [
+      700,
+      764,
+      1046,
+      1050
+     ],
+     "feetPx": [
+      873.39,
+      996.3
+     ],
+     "pxAL": 95.7824,
+     "hand": null,
+     "rules": {
+      "tick": 20392,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 55,
+      "alpha": 0.9183
+     }
+    },
+    {
+     "step": 20550,
+     "file": "s20550.png",
+     "frame": "frame-00377.png",
+     "frameSha256": "3bf36eda56df8b8c4cb81a0f757e60a2c4631ba9037f08ee81cbc3e6ca29d33b",
+     "box": [
+      749,
+      841,
+      1095,
+      1127
+     ],
+     "feetPx": [
+      922.24,
+      1072.73
+     ],
+     "pxAL": 97.6661,
+     "hand": null,
+     "rules": {
+      "tick": 20409,
+      "key": "death-3",
+      "clip": "death",
+      "dead": 72,
+      "alpha": 0
+     }
+    }
+   ],
+   "neighbours": [
+    {
+     "steps": [
+      20434,
+      20436
+     ],
+     "pxThatDiffer": 32375,
+     "byMoreThanSeen": 20231
+    },
+    {
+     "steps": [
+      20436,
+      20437
+     ],
+     "pxThatDiffer": 44409,
+     "byMoreThanSeen": 38655
+    },
+    {
+     "steps": [
+      20437,
+      20447
+     ],
+     "pxThatDiffer": 27553,
+     "byMoreThanSeen": 17560
+    },
+    {
+     "steps": [
+      20447,
+      20468
+     ],
+     "pxThatDiffer": 25305,
+     "byMoreThanSeen": 15120
+    },
+    {
+     "steps": [
+      20468,
+      20484
+     ],
+     "pxThatDiffer": 84513,
+     "byMoreThanSeen": 66274
+    },
+    {
+     "steps": [
+      20484,
+      20485
+     ],
+     "pxThatDiffer": 82111,
+     "byMoreThanSeen": 28709
+    },
+    {
+     "steps": [
+      20485,
+      20499
+     ],
+     "pxThatDiffer": 81949,
+     "byMoreThanSeen": 35491
+    },
+    {
+     "steps": [
+      20499,
+      20514
+     ],
+     "pxThatDiffer": 82421,
+     "byMoreThanSeen": 35994
+    },
+    {
+     "steps": [
+      20514,
+      20515
+     ],
+     "pxThatDiffer": 82132,
+     "byMoreThanSeen": 20417
+    },
+    {
+     "steps": [
+      20515,
+      20533
+     ],
+     "pxThatDiffer": 82985,
+     "byMoreThanSeen": 50557
+    },
+    {
+     "steps": [
+      20533,
+      20550
+     ],
+     "pxThatDiffer": 82948,
+     "byMoreThanSeen": 63237
+    }
+   ],
+   "neighboursThatAreOnePicture": 0
+  }
+ ]
+}

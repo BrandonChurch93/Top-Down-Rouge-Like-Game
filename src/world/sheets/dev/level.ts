@@ -8,6 +8,7 @@
 // frames by `lay`, the scene's own sink draws `frame(name)`. Before `enter` and after `leave` the level shows
 // its stand-ins. The page reads no clock. No part of the built site.
 import { Container } from 'pixi.js';
+import type { WebGLRenderer } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
@@ -89,6 +90,11 @@ let door: WorldDoor | null = null;
 
 const sheetsLevel = {
   width, height,
+  /**
+   * A dev page laid over this one may change what the scene drew before it is rendered (flash.ts, the measure
+   * of a flash made by the renderer from the key's own pixels). Null on every other page: nothing is changed.
+   */
+  between: null as ((top: Container, renderer: WebGLRenderer) => void) | null,
   /** Enter a pack: the test pack if none is named. */
   enter: (base: string, pack: string = PACK, mipmaps = false) => enter(pack, base, mipmaps),
   /** The painted bodies alone, with no door: their painters named (src/world/bodies/index.ts); the packs are then entered by name. */
@@ -210,6 +216,7 @@ const sheetsLevel = {
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; standInIds: string[] } {
     scene.setDiagnostic('none');
     scene.draw(need().state, alpha);
+    sheetsLevel.between?.(top, stage.renderer);
     stage.renderer.render(top);
     finish(stage);
     const ids = scene.standIns().map((s) => s.id);

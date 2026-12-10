@@ -13,6 +13,7 @@
 // the three stand apart. Nothing here is in dist/, and no number of the game is typed.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { standingPacks } from './standing.mjs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../../tools/browser.mjs';
@@ -59,7 +60,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(base + PAGE);
   await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 });
-  await page.evaluate(() => window.bigDev.load('/assets/'));
+  await page.evaluate(([standing]) => window.bigDev.load('/assets/', [], standing), [standingPacks(at('public/assets'))]);
   await page.evaluate(([id]) => window.bigDev.pick(id), [look]);
   const all = await page.evaluate(() => window.bigDev.moments());
   const idle = all.find((m) => m.label === 'idle 1');

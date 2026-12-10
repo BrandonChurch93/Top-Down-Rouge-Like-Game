@@ -16,6 +16,7 @@ import { catalogue, relics, strings, views } from '../data/index';
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
+import namePlateRooms from './name-plates.json';
 import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, over } from './own-words';
 import { sizeAt } from './text-size';
 
@@ -29,7 +30,7 @@ type Measure = (line: string, hangs?: boolean) => number;
 /** What the record's element may carry beside the page's own type (research/round7/compose/SCHEMA.md). */
 type Told = LayoutElement & { break?: string; hl?: string[]; tracking_em?: number; weight?: number; fixed_size?: boolean; padlock?: boolean };
 
-interface Shape { scale?: number; tab_label_inset?: number; sizes: { stepper: { h: number } } }
+interface Shape { scale?: number; tab_label_inset?: number; sizes: { stepper: { h: number } }; gap_min?: number; design_box?: number[]; pt?: number[] }
 const R = rules as unknown as {
   pair_last_word?: boolean | string; sentence_first?: boolean; sentence_even?: boolean; sentence_line_more?: boolean;
   separator_dot_rule?: boolean; hyphen_whole?: boolean; label_inset_pt: number; tab_label_inset_pt: number;
@@ -603,12 +604,81 @@ const KEPT = 16384;
  * A line holds the string's own letters: a no-break space the string carries stays, a word joiner is left out.
  */
 export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, taken?: number): string[] | null {
+  // A name laid on its plate's own two lines (`platedWords`): those lines, not the breaker's.
+  const plated = PLATED.get(el);
+  if (plated !== undefined && plated.join(' ') === said) return [...plated];
   return told(el, file, said, false, taken);
 }
 
 /** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
 export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
   return told(el, file, said, true);
+}
+
+/** What two boxes that only touch may share, in the layout's units: a sum's rounding. */
+const MEET = 1e-3;
+
+/** A box in the layout's units. */
+interface Block { x: number; y: number; width: number; height: number }
+
+/**
+ * The box of a word's lines as the painter lays them (src/ui/paint.ts `word`): each line as tall as the word's
+ * size times its line height, the whole made smaller until its widest line is as wide as its room (and, given
+ * more lines than one, until it is as tall as its box), set in its box by its `align` and `valign`. In the
+ * layout's units; the room is the box less the element's own `pad`. Null where the word's measure is not known.
+ */
+function linesBlock(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, lines: readonly string[], given: number): Block | null {
+  const e: Told = el;
+  if (e.box === undefined || e.size === undefined) return null;
+  const measure = lineMeasure(e.style, e.weight, e.tracking_em);
+  if (measure === null) return null;
+  const [x, top, width, height] = e.box as [number, number, number, number];
+  const size = sizeAt(e, file);
+  const pad = e.pad ?? 0;
+  const left = typeof pad === 'number' ? pad : pad[0] ?? 0;
+  const right = typeof pad === 'number' ? pad : pad[1] ?? left;
+  const room = Math.max(0, width - left - right);
+  const widest = Math.max(0, ...lines.map((line) => measure(line, size)));
+  const tall = size * Math.max(e.line_height ?? LINE_HEIGHT, 1) * lines.length;
+  const fit = Math.min(1, room > 0 && widest > 0 ? room / widest : 1, given > 1 && height > 0 && tall > 0 ? Math.max(height, size * given) / tall : 1);
+  const w = widest * fit;
+  const h = tall * fit;
+  return {
+    x: e.align === 'left' ? x + left : e.align === 'right' ? x + width - right - w : x + left + (room - w) / 2,
+    y: e.valign === 'top' ? top : e.valign === 'bottom' ? top + height - h : top + (height - h) / 2,
+    width: w, height: h,
+  };
+}
+
+/**
+ * Whether the `lines` told of a word that is given `given` lines, fewer than its own (compose.ts `clearLines`: a
+ * word under it starts inside its box), meet a word under it as the painter lays both: box of lines on box of
+ * lines. The words under it are `clearLines`' own choice of them, and of those the ones on the word's own
+ * ground: nothing set between the two in the file covers the word's whole box (a dim layer under a prompt: the
+ * word behind it stands as it stood before the prompt came; the prompt's words are not its neighbours).
+ * The lead's rule of Dec 5, 2026, 7:04 PM MT: "a word that stood whole and clear of its neighbours before the
+ * cure is NOT set smaller by it; only a word whose told lines met the piece under it is moved", "by their boxes".
+ * `said`: the words an element shows, null where it shows none.
+ */
+export function toldMeet(el: LayoutElement, siblings: readonly LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, lines: readonly string[], given: number, said: (other: LayoutElement) => string | null): boolean {
+  const mine = linesBlock(el, file, lines, given);
+  if (mine === null || el.box === undefined) return false;
+  const [x, top, width, height] = el.box as [number, number, number, number];
+  const at = siblings.indexOf(el);
+  const covers = (other: LayoutElement): boolean => other.box !== undefined && other.hidden !== true
+    && other.box[0]! <= x && other.box[1]! <= top && other.box[0]! + other.box[2]! >= x + width && other.box[1]! + other.box[3]! >= top + height;
+  return siblings.some((other, index) => {
+    if (other === el || other.box === undefined || other.size === undefined || other.hidden === true) return false;
+    const words = said(other);
+    if (words === null) return false;
+    const [ox, oTop, oWidth, oHeight] = other.box as [number, number, number, number];
+    if (oTop <= top || oTop >= top + height || ox >= x + width || ox + oWidth <= x) return false;
+    if (siblings.slice(Math.min(at, index) + 1, Math.max(at, index)).some(covers)) return false;
+    const own = other.lines ?? 1;
+    const theirs = linesBlock(other, file, linesTold(other, file, words) ?? (own > 1 ? linesFallen(other, file, words) : null) ?? [words], own) ?? { x: ox, y: oTop, width: oWidth, height: oHeight };
+    return Math.min(mine.x + mine.width, theirs.x + theirs.width) - Math.max(mine.x, theirs.x) > MEET
+      && Math.min(mine.y + mine.height, theirs.y + theirs.height) - Math.max(mine.y, theirs.y) > MEET;
+  });
 }
 
 function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean, taken?: number): string[] | null {
@@ -662,4 +732,232 @@ function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>,
   if (known.size >= KEPT) known.clear();
   known.set(key, out);
   return out;
+}
+
+// ---------- a plate that holds a name and its kind word (the two-line warning plate)
+
+/**
+ * A PLATE THAT GROWS WITH ITS NAME INSIDE A ROOM OF THE WINDOW (src/ui/name-plates.json): by plate, then window,
+ * the air the carry keeps between a corner stud and a name on one line (`clear`), the width the plate is never
+ * shorter than (`least`: the boss's bar), and the windows where a name may stand one step down (`step`).
+ */
+const GROWN = namePlateRooms as unknown as {
+  clear: Record<string, Record<string, number> | undefined>;
+  least?: Record<string, Record<string, number> | undefined>;
+  step?: Record<string, readonly string[] | undefined>;
+};
+/** The carry lays its boxes on half units. */
+const GRID = 2;
+/** What a sum of the file's units may be off by before it is taken up to the half unit or called too wide: a sum's rounding. */
+const SUM = 1e-9;
+const upHalf = (v: number): number => Math.ceil(v * GRID - SUM) / GRID;
+const toHalf = (v: number): number => Math.round(v * GRID) / GRID;
+/** The lines of a name on the taller plate: one more than the plate made for one. */
+const TWO_LINES = 2;
+
+/**
+ * The rooms a plate keeps for its words, as the kit's register names them (src/ui/kit-register.ts `plateRooms`),
+ * in the units of the box asked: the name's lines, the kind word's line, and the plate made for one line more
+ * (its part's name and how tall it stands beside this one).
+ */
+export interface WordRooms { lines: number; name: Block; kind: Block; studs?: readonly Block[]; taller: { part: string; height: number } | null }
+
+/** The lines a plate's own laying has told of a word (`platedWords`): read by `linesTold` before the breaker. */
+const PLATED = new WeakMap<LayoutElement, readonly string[]>();
+
+/**
+ * A name on two lines: broken at a space only, so never inside a hyphened word; first at no space that would
+ * end the upper line on a little word (the game's own rule of lines, `LITTLE`) where another space is to be had;
+ * then, of the spaces left, the one that leaves the widest line the least, so the two lines are as near equal
+ * as its words allow (the lead's order of Dec 5, 2026, 7:55 PM MT: "never inside a hyphened word where a space
+ * is to be had; the two lines near equal"; ruled at 8:05 PM MT; the little words by his ruling of 8:58 PM MT:
+ * "first no line ends on a little word where another space is to be had, then the widest line the least").
+ * The first such space where two leave the same. Null for a name of one word.
+ */
+export function twoLines(name: string, wide: (line: string) => number): { lines: [string, string]; width: number } | null {
+  const parts = name.split(' ').filter((part) => part.length > 0);
+  let best: { lines: [string, string]; width: number; little: boolean } | null = null;
+  for (let i = 1; i < parts.length; i += 1) {
+    const lines: [string, string] = [parts.slice(0, i).join(' '), parts.slice(i).join(' ')];
+    const width = Math.max(wide(lines[0]), wide(lines[1]));
+    const little = endsLittle(lines[0]);
+    if (best === null || (best.little && !little) || (best.little === little && width < best.width)) best = { lines, width, little };
+  }
+  return best === null ? null : { lines: best.lines, width: best.width };
+}
+
+/**
+ * THE ROOM OF A PLATE THAT GROWS WITH ITS NAME (the planner's module research/round7/compose/screens/boss_warning.py
+ * `room`: "where the banner may stand and how wide it may grow": the room of the boss's block between the slots on
+ * the three wide windows, the design box under the slots on the upright phone). Read from the file itself, so no
+ * width is typed: about the window's middle, inside the design box, clear by the shape's least gap
+ * (src/data/ui/rules.json `gap_min`) of every other piece of the file's top row pinned to a side of the window
+ * that stands in the rows the plate takes at its tallest (`tall`). A piece is counted hidden or shown: the room
+ * is the screen's, not the moment's. Null where the shape's row does not say its width, its design box and its gap.
+ */
+function roomAbout(file: Pick<LayoutFile, 'shape'> & { elements: LayoutElement[] }, plate: LayoutElement, tall: number): number | null {
+  const shape = R.shapes[file.shape];
+  const wide = shape?.pt?.[0];
+  const gap = shape?.gap_min;
+  if (shape?.design_box === undefined || wide === undefined || gap === undefined || plate.box === undefined) return null;
+  const [x0, , x1] = shape.design_box as [number, number, number, number];
+  const top = plate.box[1]!;
+  let reach = Math.max(x0, wide - x1);
+  for (const el of file.elements) {
+    if (el === plate || el.box === undefined || el.pin === undefined || el.pin === plate.pin) continue;
+    const [x, y, w, h] = el.box as [number, number, number, number];
+    if (y >= top + tall || y + h <= top) continue;
+    const from = el.pin.includes('left') ? x + w : el.pin.includes('right') ? wide - x : 0;
+    if (from > 0) reach = Math.max(reach, from + gap);
+  }
+  return wide - 2 * reach;
+}
+
+/** How far the corner studs of a plate laid from 0 reach in from an end of it: the farthest of them. */
+const studEnd = (studs: readonly Block[], wide: number): number => studs.reduce((most, stud) => Math.max(most, stud.x + stud.width / 2 < wide / 2 ? stud.x + stud.width : wide - stud.x), 0);
+
+/**
+ * THE WARNING PLATE AND ITS NAME (the lead's order of Dec 5, 2026, 7:55 PM MT, T50; the width and the sizes by
+ * his order of Dec 6, 2026, 7:30 and 8:19 PM MT: "the plan as written", game-plan/SCREENS-run.md, Screen 17, the
+ * kind word's row, LR345, LR496). A plate whose row of the kit's
+ * register names the rooms of its words (`rooms`; today the boss warning's banner, in the warning and under the
+ * lesson of the first boss) lays its two words by those rooms, whatever the name is:
+ *  - "the name is never shortened and never under its size; the room grows, then wraps to a second line": a name
+ *    on ONE line stands at its full size on the file's own plate, the plate "as wide as its name asks, never
+ *    shorter than the bar that replaces it, never wider than its room" (the planner's module, ruled P2C-143 (c),
+ *    item 42): the name or the kind word's row, whichever is wider, and at each end the plate's corner studs
+ *    and the air the carry keeps between a stud and a name (`GROWN.clear`), up to the half unit, about the
+ *    file's middle; the least is the bar's width (`GROWN.least`), the most the room (`roomAbout`);
+ *  - "On the iPad alone a name that misses one line at its size and holds on one line one step down the display
+ *    face's ladder (26 pt, the kind word's size) stands there on one line" (`GROWN.step`: the windows; the size is
+ *    the kind word's own, read from the file);
+ *  - a name the room holds on no one line goes on two lines (`twoLines`) at its full size on the plate made for
+ *    one line more: the same top, as much taller as that picture is at the same scale (so its ends and studs are
+ *    the size of the file's plate's), about the same middle, as wide as the room ("grown to the room, then wrapped");
+ *  - a plate with no row of those tables keeps the file's width: one line where its room holds the name, else two
+ *    lines on the taller plate, wider only where the wider line needs it;
+ *  - what hangs under the plate from the same side of the window moves down by as much as the plate has grown;
+ *  - the kind word stands in the room the record names for it, in a box as wide as the word at its full size
+ *    (never narrower than the file's), so every kind word is one size; the rules beside it keep their length
+ *    and their gap to that box, and move with it.
+ * The file is not changed: a copy is laid. The file itself comes back where no plate of it names rooms, where
+ * the two words of a plate are not found (exactly two words of the file's top row stand with their middles on
+ * the plate; the upper is the name), or while the widths' table has not come.
+ * `said`: the words an element shows, null where it shows none. `rooms`: the plate's rooms in a box, null for
+ * a part with none.
+ */
+export function platedWords<F extends Pick<LayoutFile, 'shape' | 'text_scale'> & { elements: LayoutElement[] }>(
+  file: F, said: (el: LayoutElement) => string | null, rooms: (el: LayoutElement, box: Block) => WordRooms | null,
+): F {
+  let laid: LayoutElement[] | null = null;
+  const middleIn = (el: LayoutElement, box: readonly number[]): boolean => {
+    const x = el.box![0]! + el.box![2]! / 2;
+    const y = el.box![1]! + el.box![3]! / 2;
+    return x >= box[0]! && x <= box[0]! + box[2]! && y >= box[1]! && y <= box[1]! + box[3]!;
+  };
+  file.elements.forEach((plate, at) => {
+    if (plate.part === undefined || plate.box === undefined || plate.hidden === true) return;
+    const [px, py, pw, ph] = plate.box as [number, number, number, number];
+    if (!(pw > 0 && ph > 0)) return;
+    const own = rooms(plate, { x: 0, y: 0, width: pw, height: ph });
+    if (own === null) return;
+    const on = file.elements.map((el, index) => ({ el: el as Told, index })).filter(({ el, index }) => index > at && el.box !== undefined && el.hidden !== true
+      && el.size !== undefined && el.style !== undefined && said(el) !== null && middleIn(el, plate.box!));
+    if (on.length !== TWO_LINES) return;
+    const [name, kind] = on.slice().sort((a, b) => a.el.box![1]! + a.el.box![3]! / 2 - (b.el.box![1]! + b.el.box![3]! / 2)) as [typeof on[number], typeof on[number]];
+    const nameWide = lineMeasure(name.el.style, name.el.weight, name.el.tracking_em);
+    const kindWide = lineMeasure(kind.el.style, kind.el.weight, kind.el.tracking_em);
+    if (nameWide === null || kindWide === null) return;
+    const text = said(name.el)!;
+    const size = sizeAt(name.el, file);
+    const one = nameWide(text, size);
+    const [kx, ky, kw, kh] = kind.el.box as [number, number, number, number];
+    // The kind word's row as the file lays it: the word's box, never narrower than the word, and the rules at their gaps.
+    let before = 0;
+    let after = 0;
+    file.elements.forEach((rule, index) => {
+      if (index <= at || index === name.index || index === kind.index || rule.box === undefined || rule.hidden === true || said(rule) !== null || rule.children !== undefined) return;
+      const [rx, ry, rw, rh] = rule.box as [number, number, number, number];
+      if (!middleIn(rule, plate.box!) || ry < ky || ry + rh > ky + kh) return;
+      if (rx + rw <= kx) before = Math.max(before, kx - rx);
+      else if (rx >= kx + kw) after = Math.max(after, rx + rw - kx - kw);
+    });
+    const span = Math.max(kw, kindWide(said(kind.el)!, sizeAt(kind.el, file))) + before + after;
+    const air = GROWN.clear[plate.part]?.[file.shape];
+    const least = GROWN.least?.[plate.part]?.[file.shape];
+    const room = air !== undefined && least !== undefined ? roomAbout(file, plate, own.taller?.height ?? ph) : null;
+    // The plate as laid: the file's own as wide as the name asks, or the taller one as wide as the room; about the same middle, from the same top.
+    let part = plate.part;
+    let box: Block = { x: px, y: py, width: pw, height: ph };
+    let got = own;
+    let lines: [string, string] | null = null;
+    let stepped: number | null = null;
+    const taller = (width: number): boolean => {
+      if (own.taller === null) return false;
+      const grown = rooms({ ...plate, part: own.taller.part }, { x: 0, y: 0, width, height: own.taller.height });
+      if (grown === null) return false;
+      part = own.taller.part; box = { x: toHalf(px + (pw - width) / 2), y: py, width, height: own.taller.height }; got = grown;
+      return true;
+    };
+    if (room !== null && air !== undefined && least !== undefined) {
+      // The side a name keeps from an end of the plate: the studs and the air, on the carry's half unit as every box of the carry is
+      // (the planner's module lays the side so: `side`), and never less than the room the register names for the name.
+      const side = Math.max(toHalf(air + studEnd(own.studs ?? [], pw)), own.name.x, pw - own.name.x - own.name.width);
+      // The kind word at its size in the room the register names for it: the plate is never too narrow for it.
+      const kindAsks = kindWide(said(kind.el)!, sizeAt(kind.el, file)) + 2 * Math.max(own.kind.x, pw - own.kind.x - own.kind.width);
+      const asks = (wide: number): number => Math.max(Math.max(wide, span) + 2 * side, kindAsks);
+      let wide: number | null = asks(one) <= room + SUM ? one : null;
+      if (wide === null && kind.el.size !== undefined && (GROWN.step?.[plate.part] ?? []).includes(file.shape)) {
+        const down = nameWide(text, sizeAt({ ...name.el, size: kind.el.size }, file));
+        if (asks(down) <= room + SUM) { wide = down; stepped = kind.el.size; }
+      }
+      const two = wide === null ? twoLines(text, (line) => nameWide(line, size)) : null;
+      if (two !== null && taller(room)) lines = two.lines;
+      else {
+        const width = Math.min(room, Math.max(least, upHalf(asks(wide ?? one))));
+        const laidRooms = rooms(plate, { x: 0, y: 0, width, height: ph });
+        if (laidRooms !== null) { box = { x: toHalf(px + (pw - width) / 2), y: py, width, height: ph }; got = laidRooms; }
+      }
+    } else if (one > own.name.width + SUM && own.taller !== null) {
+      const two = twoLines(text, (line) => nameWide(line, size));
+      const first = two === null ? null : rooms({ ...plate, part: own.taller.part }, { x: 0, y: 0, width: pw, height: own.taller.height });
+      if (two !== null && first !== null && taller(Math.max(pw, two.width + (pw - first.name.width)))) lines = two.lines;
+    }
+    // The name's box: the room the record names; never lower than its lines at their full size, about the room's middle.
+    const count = lines === null ? 1 : lines.length;
+    const need = size * Math.max(name.el.line_height ?? LINE_HEIGHT, 1) * count;
+    const nameTall = Math.max(got.name.height, need);
+    const nameBox = [box.x + got.name.x, box.y + got.name.y + (got.name.height - nameTall) / 2, got.name.width, nameTall];
+    // The kind word's box: as wide as the word at its full size, never narrower than the file's nor wider than its room, about the room's middle.
+    const kindWidth = Math.min(got.kind.width, Math.max(kw, kindWide(said(kind.el)!, sizeAt(kind.el, file))));
+    const kindBox = [box.x + got.kind.x + (got.kind.width - kindWidth) / 2, box.y + got.kind.y, kindWidth, got.kind.height];
+    const out = laid ?? (laid = file.elements.slice());
+    out[at] = { ...plate, part, box: [box.x, box.y, box.width, box.height] };
+    const named: LayoutElement = { ...name.el, box: nameBox, lines: count, ...(stepped !== null ? { size: stepped } : {}) };
+    delete (named as { pad?: unknown }).pad;
+    if (lines !== null) PLATED.set(named, lines);
+    out[name.index] = named;
+    out[kind.index] = { ...kind.el, box: kindBox };
+    // The rules beside the kind word (a piece with no words, level with the kind word's box and wholly to one side of it, its middle on the plate): each keeps its length and its gap to the box.
+    file.elements.forEach((rule, index) => {
+      if (index <= at || index === name.index || index === kind.index || rule.box === undefined || rule.hidden === true || said(rule) !== null || rule.children !== undefined) return;
+      const [rx, ry, rw, rh] = rule.box as [number, number, number, number];
+      if (!middleIn(rule, plate.box!) || ry < ky || ry + rh > ky + kh) return;
+      const down = kindBox[1]! + (kindBox[3]! - kh) / 2 - ky;
+      if (rx + rw <= kx) out[index] = { ...rule, box: [kindBox[0]! - (kx - rx), ry + down, rw, rh] };
+      else if (rx >= kx + kw) out[index] = { ...rule, box: [kindBox[0]! + kindBox[2]! + (rx - kx - kw), ry + down, rw, rh] };
+    });
+    // What hangs under the plate from the same side of the window (a lesson's plate under the banner on the upright
+    // phone) keeps the gap the file gives it: it moves down by as much as the plate has grown, its children with it.
+    const more = box.height - ph;
+    if (more > 0) {
+      file.elements.forEach((under, index) => {
+        if (index <= at || out[index] !== under || under.box === undefined || under.hidden === true || under.pin !== plate.pin) return;
+        const [ux, uy, uw, uh] = under.box as [number, number, number, number];
+        if (uy < py + ph || ux >= box.x + box.width || ux + uw <= box.x) return;
+        out[index] = { ...under, box: [ux, uy + more, uw, uh] };
+      });
+    }
+  });
+  return laid === null ? file : { ...file, elements: laid };
 }

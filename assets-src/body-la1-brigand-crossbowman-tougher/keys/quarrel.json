@@ -1,0 +1,552 @@
+{
+ "approved": {
+  "inside": 169,
+  "outside": 0,
+  "sharePct": 0.0
+ },
+ "linePct": 0.1,
+ "keys": {
+  "move-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 214,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     591,
+     284,
+     631,
+     316
+    ]
+   },
+   "after": {
+    "inside": 214,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     591,
+     284,
+     631,
+     316
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-2": {
+   "quarrel": "on",
+   "before": {
+    "inside": 194,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     584,
+     282,
+     623,
+     315
+    ]
+   },
+   "after": {
+    "inside": 194,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     584,
+     282,
+     623,
+     315
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-3": {
+   "quarrel": "on",
+   "before": {
+    "inside": 210,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     582,
+     290,
+     620,
+     323
+    ]
+   },
+   "after": {
+    "inside": 210,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     582,
+     290,
+     620,
+     323
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "move-4": {
+   "quarrel": "on",
+   "before": {
+    "inside": 168,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     552,
+     280,
+     584,
+     314
+    ]
+   },
+   "after": {
+    "inside": 168,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     552,
+     280,
+     584,
+     314
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "idle-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 197,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     590,
+     276,
+     627,
+     306
+    ]
+   },
+   "after": {
+    "inside": 197,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     590,
+     276,
+     627,
+     306
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "idle-2": {
+   "quarrel": "on",
+   "before": {
+    "inside": 209,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     574,
+     255,
+     611,
+     286
+    ]
+   },
+   "after": {
+    "inside": 209,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     574,
+     255,
+     611,
+     286
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "hit-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 294,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     531,
+     162,
+     572,
+     196
+    ]
+   },
+   "after": {
+    "inside": 294,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     531,
+     162,
+     572,
+     196
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "hit-2": {
+   "quarrel": "on",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 166,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     572,
+     276,
+     613,
+     305
+    ]
+   },
+   "changed": [
+    "the head put back from the approved figure at the shaft's end (no stub of it on the key)"
+   ],
+   "passes": true
+  },
+  "arrival-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 139,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     568,
+     343,
+     601,
+     370
+    ]
+   },
+   "after": {
+    "inside": 139,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     568,
+     343,
+     601,
+     370
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "arrival-2": {
+   "quarrel": "on",
+   "before": {
+    "inside": 153,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     583,
+     306,
+     621,
+     333
+    ]
+   },
+   "after": {
+    "inside": 153,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     583,
+     306,
+     621,
+     333
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "arrival-3": {
+   "quarrel": "on",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 166,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     558,
+     288,
+     599,
+     317
+    ]
+   },
+   "changed": [
+    "the head put back from the approved figure at the shaft's end (no stub of it on the key)"
+   ],
+   "passes": true
+  },
+  "windup-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 194,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     573,
+     333,
+     610,
+     365
+    ]
+   },
+   "after": {
+    "inside": 194,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     573,
+     333,
+     610,
+     365
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "windup-2": {
+   "quarrel": "on",
+   "before": {
+    "inside": 164,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     564,
+     367,
+     600,
+     397
+    ]
+   },
+   "after": {
+    "inside": 164,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     564,
+     367,
+     600,
+     397
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "windup-3": {
+   "quarrel": "on",
+   "before": {
+    "inside": 124,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     541,
+     380,
+     570,
+     409
+    ]
+   },
+   "after": {
+    "inside": 124,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     541,
+     380,
+     570,
+     409
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-3": {
+   "quarrel": "on",
+   "before": {
+    "inside": 146,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     581,
+     285,
+     608,
+     315
+    ]
+   },
+   "after": {
+    "inside": 146,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     581,
+     285,
+     608,
+     315
+    ]
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-1": {
+   "quarrel": "on",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 166,
+    "outside": 0,
+    "share": 0.0,
+    "box": [
+     604,
+     285,
+     645,
+     314
+    ]
+   },
+   "changed": [
+    "the head put back from the approved figure at the shaft's end (no stub of it on the key)"
+   ],
+   "passes": true
+  },
+  "strike-1": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "strike-2": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "strike-3": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-1": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "recovery-2": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-2": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  },
+  "death-3": {
+   "quarrel": "off",
+   "before": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "after": {
+    "inside": 0,
+    "outside": 0,
+    "share": 0.0,
+    "box": null
+   },
+   "changed": [],
+   "passes": true
+  }
+ }
+}

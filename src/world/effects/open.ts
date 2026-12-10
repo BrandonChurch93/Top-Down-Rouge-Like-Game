@@ -9,6 +9,7 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { flareLaid } from './flare';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
@@ -40,12 +41,16 @@ function thrown(t: number): number {
   const u = 1 - clamp01(t);
   return 1 - u * u * u;
 }
-/** A piece laid twice, as the Greatsword's cut is: as paint at `body` of its alpha, then as light, added, at `glow`. */
+/**
+ * A piece laid twice, as the Greatsword's cut is: as paint at `body` of its alpha, then as light, added, at `glow`.
+ * Under the player's `flashing` reduced and off the light is NOT LAID and the paint stays at its strength
+ * (game-plan/GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and 7:09 PM MT; flare.ts).
+ */
 function twice(sink: WorldSink, name: string, f: Frame, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, body: number, glow: number): void {
   if (alpha <= 0) return;
   const a = alpha > 1 ? 1 : alpha;
   if (body > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * body, f.ax, f.ay, false);
-  if (glow > 0) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
+  if (glow > 0 && flareLaid(sink)) sink.picture(name, x, y, sx, sy, rot, WHITE, a * glow, f.ax, f.ay, true);
 }
 /** A turn that is the place's own: two blasts side by side do not show one picture the same way up. The numbers are a hash's, not the game's. */
 function turnOf(x: number, y: number): number {
@@ -259,6 +264,9 @@ export const CENSER = {
  * 2026, 10:48 PM MT: "the smoke itself draws the reach. Curls laid round the knight at the radius the hit
  * shape has at that level ..., the ring broken into separated curls (LEAD-RULINGS l.377), the middle clear,
  * inked shapes and no fog"). Until then: the wisps, pale puffs with soft edges that drew no reach.
+ * Since Dec 8, 2026 the frame's line is paled to a third by script (the lead's ruling of 11:17 AM MT:
+ * "33 keeps the shape and the turn", read by him as inside the manager's word, "a shape with an edge";
+ * assets-src/fx-censer/RECIPE.md); the inked cut stays in the part as `curls-inked` for the blight line's puff.
  */
 export const CENSER_FRAME = `${CENSER_PART}/curls`;
 
@@ -267,7 +275,9 @@ export const CENSER_FRAME = `${CENSER_PART}/curls`;
  * x, y = the circle's middle (the knight); size = its radius; t = the share of the gap between two ticks of
  * its damage that is spent (0 on the tick). `radiusL`: the radius the circle was laid for (the setting
  * part.json names); `turnTicks`: the ticks of the rules in which the smoke turns once; `mostAlpha`: the
- * plan's most opacity of a ground effect.
+ * most it is laid at where no danger mark lies under it: since kit/addenda/049 the Censer's own setting
+ * (`censer_smoke_alpha_max_outside_mark`, handed by index.ts by name); until then the plan's most opacity of a
+ * ground effect.
  *
  * SMOKE, AND NOTHING ELSE (the lead's order of Dec 3, 2026, 2:35 PM MT; game-plan/LEAD-RULINGS.md l.377,
  * LR290 (1): a closed loop and glow on the floor are danger's alone): ONE picture, laid ONCE, as paint and

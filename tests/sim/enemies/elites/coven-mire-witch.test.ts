@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, prove } from './bed';
+import { ringPrintsAura, summonPrintsSpots } from './looks';
 
 describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
   it('Drowned Toll: a neutral aura and a circle a child, then the births and the link', () => {
@@ -18,6 +19,18 @@ describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
         expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.ctx.ticks(n('duration_s')));
       },
     });
+  });
+  // "No red danger mark. Up to 3 neutral broken mud-ripple spawn circles (0.35 L radius) plus one broken
+  // bone-green aura circle (3.00 L radius) for 1.20 s" (l.207). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
+  // "The summons' circles carry the contract's 'spot' ... with the two auras (LA3 Drowned Toll, LA8 Harmonic
+  // Cadence)" (R71: 'spot', "a neutral broken circle where a body will stand"; 'aura', "a broken neutral aura
+  // about a body").
+  it('Drowned Toll: the circles of its tell print the contract\'s neutral mark `spot`, one a child told, and no other mark does (l.207, l.21; R71)', () => {
+    summonPrintsSpots('Drowned Toll, Coven Mire-Witch');
+  });
+  it('Drowned Toll: the ring about her raft prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, stands locked through the Strike, and no circle of a child does (l.207; R71; the lead, 6:15 AM)', () => {
+    const { t, ring } = ringPrintsAura('Drowned Toll, Coven Mire-Witch');
+    for (const h of t.marks) if (h !== ring) expect(h.mark?.kind).not.toBe(ring.mark!.kind);
   });
   it('Mire Grasp: two remote disks ahead of the rider, one after the other', () => {
     prove({

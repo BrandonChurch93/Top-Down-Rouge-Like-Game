@@ -1,0 +1,13 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is wide: 16:9.
+
+It holds the loose PARTS of a palisade: the arena wall of the first image (a ring of sharpened wooden stakes, lashed with two bands of rope, with torn blue banners hung on it), each part on its own, seen as in that image: from the front and a little from above, standing upright.
+
+UPPER ROW, across the whole width: TWELVE separate single STAKES standing upright side by side, each well apart from its neighbours with clear transparent space between them, none touching another. Each stake is one rough-hewn, bark-stripped log about five times as tall as it is wide, its top hacked to a sharp point with two or three pale, fresh-cut facets, its foot cut off flat. All twelve feet stand on one level line. Weathered grey-brown wood with long cracks, a knot here and there, a darker and damper foot. Round every stake two lashings of thick hemp rope, one at a third and one at two thirds of its height, at the same two heights on all twelve, each lashing three turns of rope, cut off flat at the stake's left and right side (the rope ends at the wood's edge and does not hang loose). The twelve differ a little: some a shade taller or shorter, one or two leaning a few degrees, one split at its tip, one with a patch of moss, one paler, one darker. The same width for all.
+
+LOWER ROW, on the left half: FOUR separate torn BANNERS, each on its own with clear space between them, no stake behind them. Each is a strip of faded slate-blue cloth, about as wide as three stakes and about as tall as two thirds of a stake, hung from a short dark wooden spar at its top with two rope ties; the cloth is ragged, its lower edge torn into uneven tongues, with holes, frayed threads and darker stains, and a pale worn device in the middle that can no longer be read. The four are torn differently.
+
+LOWER ROW, on the right half: THREE small heaps of what is left of a broken stake: one stake snapped in two, lying; one short splintered stump standing; one handful of loose splinters and a coil of cut rope. Each on its own.
+
+NOTHING else: no ground, no grass, no cast shadow, no stones, no gems. Everything that is not wood, rope or cloth is fully transparent.
+
+Style: the game's approved land painting (second image) and the stakes of the first image (third image: the same stakes larger): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

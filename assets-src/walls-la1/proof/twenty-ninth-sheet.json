@@ -1,0 +1,536 @@
+{
+  "made": "python3 assets-src/walls-la1/proof27.py",
+  "tree": "f10170c4c84418fb7fb0683e51144292df6d3719",
+  "stills_tree": "2b5b85918802c2c9a8d8e150f87277ed9dbf7f49",
+  "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": "node tests/world/floors/dev/block-still.mjs --packed",
+  "alpha": 1,
+  "seed": 20261202,
+  "cut": {
+    "pxPerL": 98.52777777777777,
+    "acrossL": 1,
+    "footFlat": 0.5,
+    "heapScale": 0.24571
+  },
+  "pieces": {
+    "block_whole": {
+      "px": [
+        102,
+        91
+      ],
+      "L": [
+        1.0352,
+        0.9236
+      ],
+      "anchorPx": [
+        49.264,
+        63.085
+      ],
+      "scale": 0.24571,
+      "bodyPx": 401,
+      "bodyL": 1,
+      "bodyRows": [
+        129,
+        296
+      ],
+      "lowRow": 357
+    },
+    "block_cracked": {
+      "px": [
+        103,
+        88
+      ],
+      "L": [
+        1.0454,
+        0.8931
+      ],
+      "anchorPx": [
+        51.23,
+        60.628
+      ],
+      "scale": 0.24571,
+      "bodyPx": 401,
+      "bodyL": 1,
+      "bodyRows": [
+        125,
+        288
+      ],
+      "lowRow": 347
+    },
+    "block_broken": {
+      "px": [
+        101,
+        88
+      ],
+      "L": [
+        1.0251,
+        0.8931
+      ],
+      "anchorPx": [
+        51.38,
+        58.141
+      ],
+      "scale": 0.23515,
+      "bodyPx": 419,
+      "bodyL": 1,
+      "bodyRows": [
+        131,
+        300
+      ],
+      "lowRow": 352
+    },
+    "heap_chunks": {
+      "px": [
+        106,
+        51
+      ],
+      "L": [
+        1.0758,
+        0.5176
+      ],
+      "anchorPx": [
+        52.949,
+        25.43
+      ],
+      "scale": 0.24571,
+      "stones": 7
+    },
+    "heap_stones": {
+      "px": [
+        117,
+        35
+      ],
+      "L": [
+        1.1875,
+        0.3552
+      ],
+      "anchorPx": [
+        58.355,
+        17.322
+      ],
+      "scale": 0.24571,
+      "stones": 15
+    },
+    "heap_grit": {
+      "px": [
+        71,
+        21
+      ],
+      "L": [
+        0.7206,
+        0.2131
+      ],
+      "anchorPx": [
+        35.504,
+        10.565
+      ],
+      "scale": 0.24571,
+      "stones": 13
+    }
+  },
+  "for_the_game": {
+    "pictures": 6,
+    "bytes_of_the_png_files": 97957,
+    "bytes_of_picture_memory": 152904
+  },
+  "differ_over": 10,
+  "way": {
+    "rideTicks": 40,
+    "standTicks": 80,
+    "stillTicks": 600,
+    "oneAt": {
+      "x": 2,
+      "y": 0.15
+    },
+    "rowStepL": 1.75,
+    "rowUnderL": 2,
+    "rowsApartL": 1.7,
+    "perRow": {
+      "wide": 6,
+      "phoneUpright": 3
+    },
+    "beside": {
+      "x": 0.8,
+      "y": 0.6
+    },
+    "gapL": 0.05,
+    "besideStepL": 1.9
+  },
+  "windows": {
+    "wide": {
+      "px_per_L": 80.0,
+      "level": "LA1.4",
+      "tick": 120,
+      "clock_s": 2,
+      "knight": [
+        2.633333333333334,
+        0
+      ],
+      "the_pages_radius_L": 0.5,
+      "a_painter_for_solid_barrier_before_the_pages": false,
+      "stand_ins_of_the_scene": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "block_whole": {
+        "px_that_differ_from_no_block": 5205,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1,
+        "read_back": {
+          "body_rows_read_px": [
+            569.7,
+            603.0
+          ],
+          "body_wide_px": 81,
+          "body_wide_L": 1.0125,
+          "the_rules_solid_across_L": 1,
+          "the_rules_solid_across_px": 80.0,
+          "body_middle_px": 1120.5,
+          "the_place_px": [
+            1120.0,
+            595.2
+          ],
+          "picture_box_px": [
+            1080,
+            544,
+            1163,
+            618
+          ],
+          "picture_wide_L": 1.038,
+          "picture_tall_L": 0.925,
+          "picture_over_the_place_L": 0.64,
+          "picture_under_the_place_L": 0.285
+        },
+        "shadow_read_back": {
+          "px_that_differ": 305,
+          "wide_px": 82,
+          "wide_L": 1.025
+        }
+      },
+      "block_cracked": {
+        "px_that_differ_from_no_block": 5234,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1
+      },
+      "block_broken": {
+        "px_that_differ_from_no_block": 4512,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1
+      },
+      "heap_chunks": {
+        "px_that_differ_from_no_block": 2630,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "heap_stones": {
+        "px_that_differ_from_no_block": 1905,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "heap_grit": {
+        "px_that_differ_from_no_block": 534,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "the_six_differ_two_by_two": true,
+      "row": {
+        "px_that_differ_from_no_block": 20037,
+        "lay": [
+          {
+            "x": -1.7416666666666658,
+            "y": 2,
+            "show": "block_whole"
+          },
+          {
+            "x": 0.008333333333334192,
+            "y": 2,
+            "show": "block_cracked"
+          },
+          {
+            "x": 1.7583333333333342,
+            "y": 2,
+            "show": "block_broken"
+          },
+          {
+            "x": 3.508333333333334,
+            "y": 2,
+            "show": "heap_chunks"
+          },
+          {
+            "x": 5.258333333333335,
+            "y": 2,
+            "show": "heap_stones"
+          },
+          {
+            "x": 7.008333333333335,
+            "y": 2,
+            "show": "heap_grit"
+          }
+        ],
+        "pictures_laid": 9
+      },
+      "beside": {
+        "px_that_differ_from_no_block": 41252,
+        "lay": [
+          {
+            "x": 0.7333333333333343,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          },
+          {
+            "x": 2.633333333333334,
+            "y": 2,
+            "show": "block_whole"
+          },
+          {
+            "x": 4.533333333333334,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          },
+          {
+            "x": 6.433333333333334,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          },
+          {
+            "x": 8.903333333333334,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "medium"
+          }
+        ],
+        "pictures_laid": 2
+      },
+      "knight-behind": {
+        "px_that_differ_from_no_block": 5161,
+        "lay": [
+          {
+            "x": 3.3613333333333344,
+            "y": 0.546,
+            "show": "block_whole"
+          }
+        ],
+        "pictures_laid": 2
+      },
+      "knight-before": {
+        "px_that_differ_from_no_block": 4713,
+        "lay": [
+          {
+            "x": 3.3613333333333344,
+            "y": -0.546,
+            "show": "block_whole"
+          }
+        ],
+        "pictures_laid": 2
+      }
+    },
+    "phoneUpright": {
+      "px_per_L": 96.442,
+      "level": "LA1.4",
+      "tick": 120,
+      "clock_s": 2,
+      "knight": [
+        2.633333333333334,
+        0
+      ],
+      "the_pages_radius_L": 0.5,
+      "a_painter_for_solid_barrier_before_the_pages": false,
+      "stand_ins_of_the_scene": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ],
+      "block_whole": {
+        "px_that_differ_from_no_block": 7548,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1,
+        "read_back": {
+          "body_rows_read_px": [
+            1185.1,
+            1225.2
+          ],
+          "body_wide_px": 97,
+          "body_wide_L": 1.0058,
+          "the_rules_solid_across_L": 1,
+          "the_rules_solid_across_px": 96.4,
+          "body_middle_px": 782.5,
+          "the_place_px": [
+            782.4,
+            1215.8
+          ],
+          "picture_box_px": [
+            734,
+            1154,
+            834,
+            1243
+          ],
+          "picture_wide_L": 1.037,
+          "picture_tall_L": 0.923,
+          "picture_over_the_place_L": 0.641,
+          "picture_under_the_place_L": 0.282
+        },
+        "shadow_read_back": {
+          "px_that_differ": 434,
+          "wide_px": 98,
+          "wide_L": 1.016
+        }
+      },
+      "block_cracked": {
+        "px_that_differ_from_no_block": 7635,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1
+      },
+      "block_broken": {
+        "px_that_differ_from_no_block": 6564,
+        "pictures_laid": 2,
+        "items_of_the_scene": 1
+      },
+      "heap_chunks": {
+        "px_that_differ_from_no_block": 3800,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "heap_stones": {
+        "px_that_differ_from_no_block": 2791,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "heap_grit": {
+        "px_that_differ_from_no_block": 797,
+        "pictures_laid": 1,
+        "items_of_the_scene": 1
+      },
+      "the_six_differ_two_by_two": true,
+      "row": {
+        "px_that_differ_from_no_block": 29195,
+        "lay": [
+          {
+            "x": 0.8833333333333342,
+            "y": 2,
+            "show": "block_whole"
+          },
+          {
+            "x": 2.633333333333334,
+            "y": 2,
+            "show": "block_cracked"
+          },
+          {
+            "x": 4.383333333333335,
+            "y": 2,
+            "show": "block_broken"
+          },
+          {
+            "x": 0.8833333333333342,
+            "y": 3.7,
+            "show": "heap_chunks"
+          },
+          {
+            "x": 2.633333333333334,
+            "y": 3.7,
+            "show": "heap_stones"
+          },
+          {
+            "x": 4.383333333333335,
+            "y": 3.7,
+            "show": "heap_grit"
+          }
+        ],
+        "pictures_laid": 9
+      },
+      "beside": {
+        "px_that_differ_from_no_block": 41997,
+        "lay": [
+          {
+            "x": -0.21666666666666567,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          },
+          {
+            "x": 1.6833333333333342,
+            "y": 2,
+            "show": "block_whole"
+          },
+          {
+            "x": 3.583333333333334,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          },
+          {
+            "x": 5.483333333333334,
+            "y": 2,
+            "show": "block_whole",
+            "beside": "small"
+          }
+        ],
+        "pictures_laid": 2
+      },
+      "knight-behind": {
+        "px_that_differ_from_no_block": 7543,
+        "lay": [
+          {
+            "x": 3.3613333333333344,
+            "y": 0.546,
+            "show": "block_whole"
+          }
+        ],
+        "pictures_laid": 2
+      },
+      "knight-before": {
+        "px_that_differ_from_no_block": 6880,
+        "lay": [
+          {
+            "x": 3.3613333333333344,
+            "y": -0.546,
+            "show": "block_whole"
+          }
+        ],
+        "pictures_laid": 2
+      }
+    }
+  },
+  "pages": [
+    {
+      "file": "Dusk Knight - Working - The fallen block of land 1's gargoyle, a working look, the tree holds main 739c642a - twenty-ninth sheet, page 1 of 3 - 1366x6196.jpg",
+      "bytes": 2579494,
+      "quality": 92,
+      "size": [
+        1366,
+        6196
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The fallen block of land 1's gargoyle, a working look, the tree holds main 739c642a - twenty-ninth sheet, page 2 of 3 - 1630x4760.jpg",
+      "bytes": 1643584,
+      "quality": 92,
+      "size": [
+        1630,
+        4760
+      ]
+    },
+    {
+      "file": "Dusk Knight - Working - The fallen block of land 1's gargoyle, a working look, the tree holds main 739c642a - twenty-ninth sheet, page 3 of 3 - 1728x2928.jpg",
+      "bytes": 714688,
+      "quality": 92,
+      "size": [
+        1728,
+        2928
+      ]
+    }
+  ],
+  "seen": "At 100 percent in both windows the block reads at once as dressed masonry: courses of squared stones with dark joints and moss in them, one stone standing proud on its top like what is left of a merlon, small stones at its foot. It is plainly not one of the land's props: the stump, the standing stone and the mound are paler and rounder and stand in grass and flowers, the block lies bare on the grass. It is about as wide as the knight's horse is long and reaches to the horse's back: a low thing he cannot ride through. The cracked block's crack reads at 100 percent as a dark line down its face. The three heaps read as one block going in three steps: large chunks, scattered stones, grit. The contact shadow barely shows: the block's own dark foot covers nearly all of it.",
+  "fault": "ONE THING READS AS ANOTHER: the block reads as a piece of wall BUILT where it stands (level courses, an upright face, its top stone squarely on it), not as a block that FELL: nothing of it is tilted, sunk into the ground or split by a landing, and no dust or dent lies about it; near a Long solid of the level (a run of ruined wall, not on this sheet) it may read as one more ruin and not as the gargoyle's stone. And the plan has the gargoyle tear each new block free at the ring wall, \"claws into the stakes\", while land 1's ring wall is of wood: a block of masonry out of a wall of stakes (the plan's own words, not this picture's). On a place where the floor's own flagstones lie loose (the upright phone's row), the heap of stones reads as more of the floor's paving and not as what is left of the block. DOES NOT MATCH THE APPROVED PICTURE: the block in the gargoyle's claws on EN5 is a cooler grey-violet stone with green moss and hangs tilted; the take's is a warmer pink-brown with yellow moss, darker than the land's pale props and than the keep's wall pieces. FLAT OR PLASTIC MATERIAL: the three blocks are one block three times, the same top stone at the same corner; every brick has the same hard dark line about it, heavier than the outline of the land's props, so that at 100 percent it sits on the grass like a sticker more than it lies in it. VISIBLE SEAM OR EDGE: its foot ends in a straight dark line on the grass, no blade of grass before it and no earth thrown up. EMPTY OR UNFINISHED AREA: at the rules' size the block is small beside the knight and beside the land's props, the grit heap is a few specks that may be lost on pale earth, and the shadow is all but hidden. NOT SHOWN, and so not judged: the fall, the landing, the burst and the fade in motion; the block inside a fight with its ring, its lane and its marks over it; a body that passes it or stands behind it; the iPad and the sideways phone; the block on a paler or darker place of the floor than this one of grass and earth."
+}

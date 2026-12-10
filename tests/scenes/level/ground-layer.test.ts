@@ -9,7 +9,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
@@ -17,7 +17,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
+import { PHASE_1_WINDOWS, asAsked, aspectOf, capShownOf, copy, ofTheCap, recorder, windowPx } from './run';
 import type { Part } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
@@ -49,7 +49,8 @@ function laid(state: State, id: number, weapon: string, shape: AnyShape): Weapon
 /** The demo scene with the given shapes of the knight's weapons and no other. */
 function bed(shapes: (state: State, x: number, y: number) => void) {
   const name = PHASE_1_WINDOWS[0];
-  const dev = demoScene(aspectOf(name));
+  // Not about the view: the bed is laid at the window itself, by name.
+  const dev = demoScene(aspectOf(name), undefined, ZOOM_NONE);
   dev.state.shapes = [];
   shapes(dev.state, dev.state.rider.pos.x, dev.state.rider.pos.y);
   const size = windowPx(name);
@@ -88,7 +89,8 @@ function expected(state: State, events: Parameters<SceneModel['tick']>[1], alpha
 
 const boxOf = (scene: { root: Container }): Container => scene.root.children[0] as Container;
 const layersOf = (scene: { root: Container }): Container[] => (boxOf(scene).children as Container[]).filter((c) => c.label === viewModule.GROUND_LAYER);
-const shown = (box: Container): Container[] => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER);
+// As asked: in a picture that holds a mark the dim lays a stand-in of a ground look a second time (row O2162; run.ts, asAsked).
+const shown = (box: Container): Container[] => asAsked(box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER && !ofTheCap(c));
 /** What lies over the ground where every one of the parts lies, each laid over the one before: 1 less what all of them let through. */
 const together = (alphas: number[]): number => 1 - alphas.reduce((through, a) => through * (1 - a), 1);
 
@@ -113,10 +115,14 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       expect(layers.length).toBe(1);
       const layer = layers[0]!;
       expect(layer.visible).toBe(true);
-      const filters = layer.filters as unknown as unknown[];
-      expect(filters.length).toBe(1);
-      expect(filters[0]).toBeInstanceOf(pixi.AlphaFilter);
-      expect((filters[0] as InstanceType<Pixi['AlphaFilter']>).alpha).toBe(groundShownAt());
+      // Shown once at the most: no filter of the engine on the layer; it is drawn into the scene's one
+      // texture and that is shown by the cap's one picture right after it (ground-cap.ts; ground-texture.test.ts).
+      expect((layer.filters as unknown as unknown[] | null) ?? []).toEqual([]);
+      const cap = capShownOf(boxOf(scene), layer);
+      expect(cap).toBeInstanceOf(pixi.Sprite);
+      expect(cap.visible).toBe(true);
+      expect(cap.alpha).toBe(groundShownAt());
+      expect(layer.alpha).toBe(1);
       // The layer holds the ground looks' parts and no other, in the table's order, where the table lays them.
       const got = shown(layer);
       expect(got.length).toBe(want.ground.length);
@@ -134,7 +140,7 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       const own = shown(box);
       expect(own.length).toBe(want.before.length + want.after.length);
       const at = box.getChildIndex(layer);
-      const under = (box.children as Container[]).slice(0, at).filter((c) => c.visible && c.label !== WASH_TURN);
+      const under = (box.children as Container[]).slice(0, at).filter((c) => c.visible && c.label !== WASH_TURN && !ofTheCap(c));
       expect(under.length).toBe(want.before.length);
       // Never over the most, where all of them lie over each other.
       const drawn = MOST * together(got.map((g) => g.alpha));
@@ -146,9 +152,18 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       const alone = want.ground[0]!.alpha;
       expect(MOST * alone).toBeLessThan(alone - SLACK);
     }
-    // The counts of the dev page hold the layer's parts with the picture's own.
+    // The counts of the dev page hold the layer's parts with the picture's own, and what the dim lays in the
+    // layer about its bit: its turns, the marks for the bit, the stand-ins' second laying (row O2162); and
+    // what it lays so in the picture's own layer, for the lines of the weapons' stand-ins (the clause widened).
     const want = expected(dev.state, dev.events, 0);
-    expect(scene.counts().parts).toBe(want.before.length + want.ground.length + want.after.length);
+    const layer = layersOf(scene)[0]!;
+    const all = (box: Container): number => (box.children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN && c.label !== viewModule.GROUND_LAYER && !ofTheCap(c)).length;
+    const inLayer = all(layer) - shown(layer).length;
+    expect(inLayer).toBeGreaterThan(want.ground.length);
+    const inOwn = all(boxOf(scene)) - shown(boxOf(scene)).length;
+    expect(inOwn).toBeGreaterThan(0);
+    const dims = inLayer + inOwn;
+    expect(scene.counts().parts).toBe(want.before.length + want.ground.length + want.after.length + dims);
     scene.destroy();
   });
 
@@ -165,7 +180,7 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       expect(shown(layer).length).toBe(want.ground.length);
       expect(shown(box).length).toBe(want.before.length + want.after.length);
       if (want.ground.length === 0) return;
-      const under = (box.children as Container[]).slice(0, box.getChildIndex(layer)).filter((c) => c.visible && c.label !== WASH_TURN);
+      const under = (box.children as Container[]).slice(0, box.getChildIndex(layer)).filter((c) => c.visible && c.label !== WASH_TURN && !ofTheCap(c));
       expect(under.length).toBe(want.before.length);
     };
     // Fewer things before the ground looks: no hazard, so no mark.

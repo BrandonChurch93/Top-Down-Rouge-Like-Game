@@ -1,0 +1,1057 @@
+{
+ "state": "BUILT: 16 takes made, 35 keys cut of 35 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la8_giant_brazen_eye_wheel",
+ "name": "Giant Brazen Eye-Wheel",
+ "land": 8,
+ "landName": "Dawnreach Terrace",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "from": 223,
+  "to": 234,
+  "head": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 223,
+   "quote": "## Giant Brazen Eye-Wheel (giant of the Pack Flanker)"
+  }
+ },
+ "parent": {
+  "key": "EN38-4",
+  "name": "Giant Brazen Eye-Wheel",
+  "where": "only",
+  "sheet": "references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-4 - Clean - 1243x1266.webp",
+  "blob": "8d6d2dd7ac6afabd217a6b9adba3c5f672a1d3c3",
+  "seed": [
+   626,
+   629
+  ],
+  "box": [
+   95,
+   5,
+   1158,
+   1254
+  ],
+  "paintPx": 761489,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN38-4-brazen-eye-wheel-cut.png",
+   "w": 1063,
+   "h": 1249,
+   "bytes": 1902069,
+   "sha256": "c6d0dcc781576047ae751af56cca31cd4554f72f6a4dc0263beafd55350f2ced"
+  },
+  "crop": {
+   "file": "passed-in/EN38-4-brazen-eye-wheel-crop.png",
+   "w": 1111,
+   "h": 1297,
+   "bytes": 1662226,
+   "sha256": "ef55c7711ba127b218ccba51dfd0b21900cc030cd1cead4f474727827c54a6f5"
+  },
+  "working": {
+   "style": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+   "styleBlob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+   "styleIs": "the elites and giants of its first land",
+   "round": "Round 5",
+   "rule": {
+    "file": "kit/06-ASSETS.md",
+    "line": 309,
+    "quote": "Working: every picture of Rounds 5, 6 and 7"
+   },
+   "use": {
+    "file": "kit/06-ASSETS.md",
+    "line": 313,
+    "quote": "A working picture is what a part is built from"
+   }
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-brazen-eye-wheel-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "d3870332feb625d46830beafb9cbd7a31be77f6593466f19978fae4bf555706c",
+  "box": [
+   128,
+   6,
+   1133,
+   1243
+  ],
+  "w": 1053,
+  "h": 1285,
+  "bytes": 1629828,
+  "sha256": "2c0574d6a8192a503500ac51d5a967288d26d210f1c3eaa88f416b77541436ac",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/ENEMIES-behaviours.md",
+   "line": 125,
+   "quote": "Light, Run until `flank_near_L` 1.70 L"
+  },
+  "pick": "this card names no gait by its word (`game-plan/boss-cards/LA8-dawnreach-terrace.md` l.226 says \"it rolls upright at the rider, tilting into turns\", and names no pace); the gait is its kind's, the Pack Flanker's",
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+   "line": 229,
+   "quote": "Opening pose: it lies flat on its side on the floor, still spinning slowly, the eye half shut. Held and breathing: the slow spin and a dim pulse in the eye"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 226,
+  "quote": "Painted apart: the rim (spins); the hub eye (turns on its own); the spokes' gold glints"
+ },
+ "toDraw": {
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "line": 225,
+  "quote": "Picture: to be drawn"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 232,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 232,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 232,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 233,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 233,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN38-4-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Brazen Eye-Wheel's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the fast roll, its kind's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 226,
+     "quote": "it rolls upright at the rider, tilting into turns"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three keys of the roll, the rim turned by a third of the way from blade to blade between them, so that the three in a loop turn the wheel on by one blade; the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624). \"Tilting into turns\" is a lean by code. The card names the rim, the hub eye and the spokes' glints as painted apart: they are not prepared as layers, so the spin is these keys and the eye that \"turns on its own\" is painted in the keys that name it.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the slow roll it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 226,
+     "quote": "it rolls upright at the rider, tilting into turns"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a slow roll of three keys beside the fast one, since its kind's gait is a run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no slow roll, so these keys stand on the rule and not on a line of the card.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 227,
+     "quote": "Entry: 1, it rolls through the ring of light; 2, it spins in place, sparks flying; 3, the hub eye opens on the rider"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sparks are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 228,
+     "quote": "Rest: 1, upright, rocking a little; 2, the eye turns; 3, a slow spin"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the glints and the rock between them are small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, spent",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 229,
+     "quote": "Opening pose: it lies flat on its side on the floor, still spinning slowly, the eye half shut. Held and breathing: the slow spin and a dim pulse in the eye"
+    }
+   ],
+   "pick": "two keys of the card's one held pose: the slow spin as it lies (\"still spinning slowly\") and the eye's dim pulse, the pupil narrower and wider. The floor is not painted.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 230,
+     "quote": "Flinch: 1, it wobbles; 2, sparks spray from the rim; 3, it rights itself"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sparks of the second are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 232,
+     "quote": "Tell 3: it rocks back on its rim; spins up, sparks; the eye fixed on the lane's end (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses; the sparks are the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 4,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Cut-in, and each roll of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 232,
+     "quote": "Strike 3 (the behaviours file's 3/3/3 set): the drive, rim biting the floor; travel, the rushing roll; the skid entry at the lane's end"
+    },
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 233,
+     "quote": "Strike 3 per roll, the Cut-in set: drive; travel; skid entry"
+    }
+   ],
+   "pick": "three keys, the card's three poses (\"the behaviours file's 3/3/3 set\"); the same three are each roll of Pounce Chain, as the card says (l.233: \"the Cut-in set\"), and the third is the skid entry held between two rolls. The lane is the mark's.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 232,
+     "quote": "Recovery 3: it skids sideways; tips; rights itself"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 233,
+     "quote": "Tell 3 for the first lane: rocks back; spins up; the eye blazing (held)"
+    }
+   ],
+   "pick": "three keys, the card's three poses, turned full face so that the wind-up of the chain is not the wind-up of the one charge. \"The eye blazing\" is painted as the eye's stone gone bright gold: a painted colour, no glow; a glow over it is the effects'.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 233,
+     "quote": "Recovery 3: it topples flat; spins slowly on its side; eye dim, open (`open_bonus_giant`)"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+     "line": 231,
+     "quote": "Death: 1, it wobbles and slows; 2, falls on its side; 3, its blades crack off; 4, bronze dust and gold flakes, fading, the eye last"
+    }
+   ],
+   "pick": "three keys of the card's four poses: the fourth is \"bronze dust and gold flakes, fading, the eye last\", the effects' dust and the code's fade over the third key, where the eye lies whole at the hub. The eye fading last by itself would need the eye as a layer of its own, which is not prepared.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last figure touched the picture's right edge. Draw all four figures a little smaller and set them closer together, so that an empty band at least half as wide as one figure stays clear between the last figure and the picture's right edge and between the first figure and its left edge."
+  },
+  {
+   "file": "t2_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 2,
+   "adds": "Mind this above all, since the last try came back as an empty picture: all four figures are painted, large, solid and opaque, in one row."
+  },
+  {
+   "file": "t3_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 3,
+   "adds": "Mind this above all, since the last try got it wrong: the last figure touched the picture's right edge. All four figures are painted, large, solid and opaque, in one row, a little smaller and closer together, so that an empty band at least half as wide as one figure stays clear between the last figure and the picture's right edge and between the first figure and its left edge."
+  }
+ ],
+ "built": {
+  "keys": 35,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-strike-3",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png",
+   "original/t2_flinch.png",
+   "original/t3_cutinrecovery.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "cutin-tell": 3,
+   "cutin-strike": 3,
+   "pounce-tell": 3,
+   "pounce-recovery": 3,
+   "death": 3,
+   "flinch": 3,
+   "cutin-recovery": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-brazen-eye-wheel-crop.png",
+   "measure": "height",
+   "px": 562,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 6, 2026, 5:12 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN38-4-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1949159,
+   "sha256": "d3870332feb625d46830beafb9cbd7a31be77f6593466f19978fae4bf555706c",
+   "kept": true,
+   "why": "KEPT as the first look, ONE take, a working picture for the lead's eye before any sheet of keys, painted anew from the plan's working painting EN38-4 of Round 5 (there named the Giant Sun-Wheel): the same bladed wheel of blackened bronze and gold with the carved stone eye at the hub. STATED, my eye: SIX spokes and six blades, as the card says, where EN38-4 has four spokes; it stands upright on its lowest blades and is turned a little, its face an oval somewhat narrower than it is high, the rim's thickness showing on the LEFT, not on the right as asked; the eye is open with an upright gold pupil. It is turned less than the three-quarter view asked: the face is still close to round. MEASURED: the tool gave 1254x1254; 1 island of paint above alpha 24; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2426058,
+   "sha256": "65d061e685f78c2f3fc52b5662f13aff3f56d8e305d3009b0b9960e8ef83bedd",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2348371,
+   "sha256": "2f5b40bf35cd81ab59366625604a646bb3ea0dec93b0d62ac53e5a585f161592",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1967392,
+   "sha256": "6460e7862788f66e686dd276532e9680afdaf11b38d328ebc6376a84de195029",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2109822,
+   "sha256": "5ec50864a70375490fca96e97616d069319951c9eb36f06da74196d843ae01bd",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1919,
+   "h": 820,
+   "bytes": 1418733,
+   "sha256": "d2cd3321f22ef0267bcbd6fe97af628d81074c216488d4831e10170a47ed4abd",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 1919x820 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2009,
+   "h": 783,
+   "bytes": 1778145,
+   "sha256": "b4e88186ca30cd5d56cfb8ca54d6312d96350d650f7c0b0b05079c97f33960df",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2009x783 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2016,
+   "h": 780,
+   "bytes": 1679168,
+   "sha256": "e08eca83d83f396a883599837aaefa322d5eb23e45d88e72d6efee28b314fe1c",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2016x780 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2081591,
+   "sha256": "0719056b300e555da254b139212810bea7c9728e5716be655c2b723032575fd1",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1969325,
+   "sha256": "3bae6852fe14bfc28fe1efc9ba237f5f8204fa7c1b8cdc26d11dd8bca7e67736",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1293122,
+   "sha256": "e5903d9d6501771b4c11e723c6d991bb29af2c7a0aaf9d0873122f3204122940",
+   "kept": true,
+   "why": "the figures asked for stand apart and whole, no solid pixel on an edge of the canvas; the keys read as the card's poses at half size MEASURED: the tool gave 2079x756 where 16:9 was asked; 6 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2137,
+   "h": 736,
+   "bytes": 1998093,
+   "sha256": "48f7b3f5f679313a3f29405aa5c9a3a05a36411c4c534f5a17f00710763f6f90",
+   "kept": false,
+   "why": "figure 4 stands on the right edge of the canvas: 37 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; 37 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 6, 2026, 6:23 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 55935,
+   "sha256": "1656c4f84e3d6098b0ada1780fa147ed39207b63944a487790a7b04287432136",
+   "kept": false,
+   "why": "the picture came back empty: no figure on it (55,935 B) MEASURED: the tool gave 2172x724 where 16:9 was asked; 0 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1258718,
+   "sha256": "9b7d807aef0374855280337d010d1af82c0af708b8c38431284204bb951d2eb3",
+   "kept": true,
+   "why": "the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 2,
+   "at": "Dec 6, 2026, 6:26 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_cutinrecovery",
+   "w": 2079,
+   "h": 756,
+   "bytes": 1910466,
+   "sha256": "4cd690c6dc232e30b8b6090f39c1448515fb040661db79a00237733daf979479",
+   "kept": false,
+   "why": "figure 4 stands on the right edge of the canvas: 11 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t3_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 3,
+   "at": "Dec 6, 2026, 6:28 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-brazen-eye-wheel-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t3_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1752283,
+   "sha256": "3db49d978fbead73f5f1742809ba979d1e224f5906df49d42feaffdb405b5c13",
+   "kept": true,
+   "why": "the four figures stand apart and whole, no solid pixel on an edge of the canvas MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-strike-3",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

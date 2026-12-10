@@ -1,0 +1,17 @@
+KIT 88, a fault of my KIT 85 found at the take of the Defeat art. Read off the machine's clock: 3:36 PM MT, Dec 6, 2026. On agent/world-kit-defeat (over c4f44ad61), the working tree after `node pipeline/art/ui_kit.mjs --take`.
+kit.json is written by --take and never by hand (its own note); KIT 85's row icon.close.light was written into it by hand, so the next take drops it.
+The command: node pipeline/art/ui_kit.mjs --check
+
+ui kit: 235 parts on 234 pictures, 7 by code, 1 lacking, 239 files, 30452478 bytes
+ui kit: FAULT: icon.close.light: laid by a binder's code (LAID_BY_CODE), and the kit holds no row of it (bind it in assets-src/ui-kit/binds.json and run --take)
+ui kit: FAULT: public/assets/ui/kit/art.defeat.knight.png is not what the sources give now
+ui kit: FAULT: public/assets/ui/kit/register.json is not what the sources give now
+ui kit: FAULT: public/assets/ui/pack.json is not what the sources give now
+exit 1
+
+git diff --stat assets-src/ui-kit/kit.json, and the rows the take took out:
+-    "icon.close.light": {
+-      "copy_of": "icon.close",
+-      "ink": "#f4ecd8",
+-      "by_code": true
+-    },

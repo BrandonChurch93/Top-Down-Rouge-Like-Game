@@ -1,0 +1,572 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/holy-three-memory.py. NOTHING CUT INTO THE GAME, NOTHING WIRED: the shared pack packed anew in scratch (out/work/rider/holy-three/) from this tree's parts by the game's own packer, with the pictures a cut of the look's column would add. `memoryBytes`: width times height times 4 of every sheet (the packer's own figure, proved equal). `pictures`: each new frame as the packer cut it, in the pixels of the sheet. `megabytes`: bytes over 1,048,576.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "column": "STAGE 3, the near wing RAISED and larger, the far wing BACK, short rays, the ring LARGER",
+ "pack": "common",
+ "near": {
+  "share": 1.25,
+  "turnDeg": {
+   "halt": 62,
+   "gallop": 24
+  }
+ },
+ "ways": {
+  "today": {
+   "frames": 298,
+   "newFrames": 0,
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1924,
+     "fileBytes": 4234226
+    }
+   ],
+   "memoryBytes": 15761408,
+   "megabytes": 15.031,
+   "packed": {}
+  },
+  "cut": {
+   "frames": 322,
+   "newFrames": 24,
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 2000,
+     "fileBytes": 4402984
+    }
+   ],
+   "memoryBytes": 16384000,
+   "megabytes": 15.625,
+   "packed": {
+    "wing-raised-horse-gallop-1": {
+     "sheet": 0,
+     "x": 109,
+     "y": 1707,
+     "w": 125,
+     "h": 57,
+     "wL": 0.949555,
+     "hL": 0.430267,
+     "ax": 0.929813,
+     "ay": 1.644069,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-1": {
+     "sheet": 0,
+     "x": 397,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.344214,
+     "ax": 0.975298,
+     "ay": 2.020603,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-gallop-2": {
+     "sheet": 0,
+     "x": 1738,
+     "y": 1760,
+     "w": 124,
+     "h": 57,
+     "wL": 0.946588,
+     "hL": 0.430267,
+     "ax": 0.932288,
+     "ay": 1.641379,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-2": {
+     "sheet": 0,
+     "x": 519,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.341246,
+     "ax": 0.978146,
+     "ay": 2.034783,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-gallop-3": {
+     "sheet": 0,
+     "x": 1260,
+     "y": 1761,
+     "w": 124,
+     "h": 57,
+     "wL": 0.946588,
+     "hL": 0.433234,
+     "ax": 0.931003,
+     "ay": 1.410959,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-3": {
+     "sheet": 0,
+     "x": 641,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.341246,
+     "ax": 0.976788,
+     "ay": 1.756522,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-gallop-4": {
+     "sheet": 0,
+     "x": 1466,
+     "y": 1710,
+     "w": 125,
+     "h": 57,
+     "wL": 0.949555,
+     "hL": 0.430267,
+     "ax": 0.929875,
+     "ay": 1.537931,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-4": {
+     "sheet": 0,
+     "x": 763,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.344214,
+     "ax": 0.975364,
+     "ay": 1.896552,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-gallop-5": {
+     "sheet": 0,
+     "x": 364,
+     "y": 1758,
+     "w": 125,
+     "h": 57,
+     "wL": 0.949555,
+     "hL": 0.433234,
+     "ax": 0.92975,
+     "ay": 1.59589,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-5": {
+     "sheet": 0,
+     "x": 885,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.341246,
+     "ax": 0.975232,
+     "ay": 1.991304,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-gallop-6": {
+     "sheet": 0,
+     "x": 1131,
+     "y": 1758,
+     "w": 125,
+     "h": 57,
+     "wL": 0.949555,
+     "hL": 0.430267,
+     "ax": 0.930188,
+     "ay": 1.643103,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-gallop-6": {
+     "sheet": 0,
+     "x": 1007,
+     "y": 1877,
+     "w": 118,
+     "h": 45,
+     "wL": 0.896142,
+     "hL": 0.344214,
+     "ax": 0.975695,
+     "ay": 2.019397,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-halt-1": {
+     "sheet": 0,
+     "x": 1522,
+     "y": 1533,
+     "w": 111,
+     "h": 89,
+     "wL": 0.848665,
+     "hL": 0.679525,
+     "ax": 0.822762,
+     "ay": 1.694323,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-halt-1": {
+     "sheet": 0,
+     "x": 642,
+     "y": 1622,
+     "w": 104,
+     "h": 78,
+     "wL": 0.789318,
+     "hL": 0.593472,
+     "ax": 0.869586,
+     "ay": 1.92,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-halt-2": {
+     "sheet": 0,
+     "x": 2,
+     "y": 1608,
+     "w": 111,
+     "h": 89,
+     "wL": 0.848665,
+     "hL": 0.679525,
+     "ax": 0.856678,
+     "ay": 1.60262,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-halt-2": {
+     "sheet": 0,
+     "x": 1132,
+     "y": 1622,
+     "w": 104,
+     "h": 78,
+     "wL": 0.789318,
+     "hL": 0.596439,
+     "ax": 0.906053,
+     "ay": 1.810945,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-rear-1": {
+     "sheet": 0,
+     "x": 874,
+     "y": 1703,
+     "w": 127,
+     "h": 58,
+     "wL": 0.964392,
+     "hL": 0.439169,
+     "ax": 1.056738,
+     "ay": 2.054054,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-rear-1": {
+     "sheet": 0,
+     "x": 751,
+     "y": 1824,
+     "w": 117,
+     "h": 49,
+     "wL": 0.893175,
+     "hL": 0.37092,
+     "ax": 1.13103,
+     "ay": 2.408,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-raised-horse-rear-2": {
+     "sheet": 0,
+     "x": 1182,
+     "y": 626,
+     "w": 124,
+     "h": 65,
+     "wL": 0.940653,
+     "hL": 0.498516,
+     "ax": 1.050915,
+     "ay": 2.10119,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised-horse-rear-2": {
+     "sheet": 0,
+     "x": 1749,
+     "y": 1696,
+     "w": 113,
+     "h": 60,
+     "wL": 0.860534,
+     "hL": 0.454006,
+     "ax": 1.14531,
+     "ay": 2.281046,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-far": {
+     "sheet": 0,
+     "x": 1595,
+     "y": 1762,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "flash-wing-far": {
+     "sheet": 0,
+     "x": 1005,
+     "y": 1760,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "ring-rayed": {
+     "sheet": 0,
+     "x": 594,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_halo.png"
+     ]
+    },
+    "flash-ring-rayed": {
+     "sheet": 0,
+     "x": 539,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-cut/mount-destrier/original/t1_halo.png"
+     ]
+    }
+   },
+   "adds": {
+    "frames": 24,
+    "memoryBytes": 622592,
+    "megabytes": 0.594,
+    "fileBytes": 168758
+   }
+  },
+  "rig": {
+   "frames": 302,
+   "newFrames": 4,
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1924,
+     "fileBytes": 4249460
+    }
+   ],
+   "memoryBytes": 15761408,
+   "megabytes": 15.031,
+   "packed": {
+    "wing-far": {
+     "sheet": 0,
+     "x": 1740,
+     "y": 1694,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-rig/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "flash-wing-far": {
+     "sheet": 0,
+     "x": 846,
+     "y": 1691,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-rig/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "ring-rayed": {
+     "sheet": 0,
+     "x": 594,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-rig/mount-destrier/original/t1_halo.png"
+     ]
+    },
+    "flash-ring-rayed": {
+     "sheet": 0,
+     "x": 539,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-rig/mount-destrier/original/t1_halo.png"
+     ]
+    }
+   },
+   "adds": {
+    "frames": 4,
+    "memoryBytes": 0,
+    "megabytes": 0.0,
+    "fileBytes": 15234
+   }
+  },
+  "one": {
+   "frames": 304,
+   "newFrames": 6,
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "width": 2048,
+     "height": 1932,
+     "fileBytes": 4260218
+    }
+   ],
+   "memoryBytes": 15826944,
+   "megabytes": 15.094,
+   "packed": {
+    "wing-raised": {
+     "sheet": 0,
+     "x": 326,
+     "y": 1624,
+     "w": 114,
+     "h": 64,
+     "wL": 0.869436,
+     "hL": 0.486647,
+     "ax": 0.968567,
+     "ay": 0.177683,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "flash-wing-raised": {
+     "sheet": 0,
+     "x": 1182,
+     "y": 626,
+     "w": 114,
+     "h": 64,
+     "wL": 0.869436,
+     "hL": 0.486647,
+     "ax": 0.968567,
+     "ay": 0.177683,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_wing.png"
+     ]
+    },
+    "wing-far": {
+     "sheet": 0,
+     "x": 490,
+     "y": 1699,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "flash-wing-far": {
+     "sheet": 0,
+     "x": 127,
+     "y": 1697,
+     "w": 78,
+     "h": 56,
+     "wL": 0.596439,
+     "hL": 0.4273,
+     "ax": 0.961045,
+     "ay": 0.880764,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t2_wing.png"
+     ]
+    },
+    "ring-rayed": {
+     "sheet": 0,
+     "x": 594,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_halo.png"
+     ]
+    },
+    "flash-ring-rayed": {
+     "sheet": 0,
+     "x": 539,
+     "y": 942,
+     "w": 51,
+     "h": 19,
+     "wL": 0.391691,
+     "hL": 0.142433,
+     "ax": 0.498333,
+     "ay": 0.498333,
+     "from": [
+      "out/work/rider/holy-three/src-one/mount-destrier/original/t1_halo.png"
+     ]
+    }
+   },
+   "adds": {
+    "frames": 6,
+    "memoryBytes": 65536,
+    "megabytes": 0.062,
+    "fileBytes": 25992
+   }
+  }
+ }
+}

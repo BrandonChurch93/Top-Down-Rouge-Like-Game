@@ -1,0 +1,97 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Brigand Quarrelmaster at play, fan, wide window, the frames of the game at 100 percent and 300 - 2640x2464.jpg",
+ "bytes": 2488536,
+ "main": "739c642a341e7e1b8c9d7a00e1d868af4a47ebbf",
+ "clip": {
+  "clip": "out/work/giants/qm/clip",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "frames": 300,
+  "perSecond": 60,
+  "fromStep": 13025,
+  "painter": "rules",
+  "phases": [
+   {
+    "frame": 0,
+    "now": "entry "
+   },
+   {
+    "frame": 95,
+    "now": "tell M1"
+   },
+   {
+    "frame": 161,
+    "now": "strike M1"
+   },
+   {
+    "frame": 179,
+    "now": "recovery M1"
+   },
+   {
+    "frame": 215,
+    "now": "rest "
+   },
+   {
+    "frame": 263,
+    "now": "tell M2"
+   }
+  ],
+  "stepsTheRulesStood": 20
+ },
+ "framesAt100": [
+  72,
+  80,
+  88,
+  94,
+  98,
+  102,
+  106,
+  110,
+  114,
+  118,
+  124,
+  130,
+  140,
+  150,
+  160,
+  161,
+  162,
+  163,
+  164,
+  166,
+  168,
+  170,
+  174,
+  178,
+  180,
+  184,
+  188,
+  192,
+  196,
+  200,
+  206,
+  212,
+  216,
+  220,
+  226,
+  232
+ ],
+ "framesAt300": [
+  94,
+  104,
+  130,
+  160,
+  163,
+  170,
+  185,
+  240
+ ],
+ "replay": "out/work/giants/qm/la1-4-none-seed-0-wide.json",
+ "moment": [
+  "tell",
+  "M1",
+  "0.9"
+ ],
+ "factsSha256": "b9e5c8a67c70790b6ad07cdeedcb3f4450d898252aa4bd2df1e161bf0d3af75e"
+}

@@ -1,0 +1,162 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Warchief's standard at play today, toppled and raised again, wide window, 100 and 300 percent, main 054cb0ea - 3000x2061.jpg",
+ "bytes": 2188587,
+ "sha256": "9399be5c8ecd49ffdbc1b9b8252ab54ad7db7c88f8f301f3944d3c32f1d0dc9e",
+ "main": "main 054cb0ea",
+ "tree": "68a3c5a29353cff6ee383c1991bbee3065f3930b",
+ "level": "LA1.6",
+ "rider": "all",
+ "seed": 20261202,
+ "steps": 41549,
+ "end": {
+  "route": "clear",
+  "tick": 40559,
+  "bankedGold": 1307,
+  "runLevel": 35,
+  "kills": 4984
+ },
+ "kills": [
+  {
+   "step": 41477,
+   "tick": 40487,
+   "of": "boss"
+  }
+ ],
+ "clip": {
+  "from": 40868,
+  "to": 41006,
+  "pictures": 24,
+  "every": 6
+ },
+ "said": [
+  {
+   "frame": 0,
+   "step": 40868,
+   "words": "tell W1; standard planted"
+  },
+  {
+   "frame": 1,
+   "step": 40874,
+   "words": "tell W1; standard planted"
+  },
+  {
+   "frame": 2,
+   "step": 40880,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 3,
+   "step": 40886,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 4,
+   "step": 40892,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 5,
+   "step": 40898,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 6,
+   "step": 40904,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 7,
+   "step": 40910,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 8,
+   "step": 40916,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 9,
+   "step": 40922,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 10,
+   "step": 40928,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 11,
+   "step": 40934,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 12,
+   "step": 40940,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 13,
+   "step": 40946,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 14,
+   "step": 40952,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 15,
+   "step": 40958,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 16,
+   "step": 40964,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 17,
+   "step": 40970,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 18,
+   "step": 40976,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 19,
+   "step": 40982,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 20,
+   "step": 40988,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 21,
+   "step": 40994,
+   "words": "raise; standard LIES"
+  },
+  {
+   "frame": 22,
+   "step": 41000,
+   "words": "rest; standard planted"
+  },
+  {
+   "frame": 23,
+   "step": 41006,
+   "words": "rest; standard planted"
+  }
+ ],
+ "framesAt300": [
+  1,
+  11,
+  22
+ ],
+ "framesMadeOn": "68a3c5a29353cff6ee383c1991bbee3065f3930b",
+ "dirty": false,
+ "factsSha256": "1ccf94b40d101d365d054804b62e78f4f3ce18c63e51f19cbc9c6870f117ede2",
+ "viewSha256": "f46b7ae6fbc659e3b683000e17019ff32d493afb8567b8152713a94ad0985bfe"
+}

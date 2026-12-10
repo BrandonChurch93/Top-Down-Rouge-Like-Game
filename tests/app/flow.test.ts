@@ -17,7 +17,7 @@ import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
-import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand } from './helpers';
+import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand, toDefeat } from './helpers';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
@@ -284,9 +284,14 @@ describe('Pause and its prompts', () => {
     expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     expect(core.step(), 'the loop takes no step after the end').toBe(false);
   });
-  it('Restart asks, and on its confirm the same start begins again', () => {
+  // The lead's ruling of Dec 9, 2026, 12:32 AM MT: "a Restart ends a run and begins a later one. Its start is the
+  // start of the ride before but for three things: firstRun is false; the view is the view of the window as it
+  // stands at the confirm ...; the cap row is the row of the window as it stands." The window is not changed
+  // here, so the view is the ride's before; tests/app/restart-begins.test.ts turns the window in the ride.
+  it('Restart asks, and on its confirm the start of the ride before begins again as a later run: the same start but for firstRun, which is false', () => {
     const core = paused();
-    const start = JSON.stringify(core.state()!.meta.start);
+    const before = structuredClone(core.state()!.meta.start);
+    expect(before.firstRun, 'the Title\'s Ride on a fresh profile begins a first run').toBe(true);
     core.act('run.pause.restart');
     core.step();
     expect(core.screen()).toEqual({ id: 'restart_confirm', moment: 'restart_confirm' });
@@ -297,8 +302,10 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
+    // This ride held no gold, so the Restart kept nothing and no notice stands over the restarted ride (the
+    // lead's ruling of Dec 9, 2026, 8:56 AM MT; src/ui/kept-notice.ts; tests/app/kept-notice.test.ts).
     expect(RIDING).toContain(core.screen().id);
-    expect(JSON.stringify(core.state()!.meta.start)).toBe(start);
+    expect(core.state()!.meta.start).toEqual({ ...before, firstRun: false });
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
   });
   it('a lost controller is the app\'s own layer over whatever shows', () => {
@@ -344,7 +351,7 @@ describe('the results', () => {
     expect(core.screen().id).toBe(route === 'clear' ? 'victory' : 'defeat');
     const r = receiptOf(state)!;
     const { text, amountOf, elements } = boundLines(core);
-    expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
+    expect(text('stat TIME value')).toBe(clockText(state.run.end!.tick));
     expect(text('stat KILLS value')).toBe(count(r.kills));
     expect(text('stat LEVEL value')).toBe(count(r.runLevel));
     expect(text('total gold amount')).toBe(words('run.chest.gold', { amount: count(r.total) }));
@@ -390,7 +397,7 @@ describe('the results', () => {
     expect(core.screen().id).toBe('victory');
     const r = receiptOf(state)!;
     const { text, amountOf, elements } = boundLines(core);
-    expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
+    expect(text('stat TIME value')).toBe(clockText(state.run.end!.tick));
     expect(text('stat KILLS value')).toBe(count(r.kills));
     expect(text('stat LEVEL value')).toBe(count(r.runLevel));
     // No chest was left: Collected is the receipt's whole figure.
@@ -467,11 +474,11 @@ describe('the results', () => {
     expect(a.stateHash()).toBe(b.stateHash());
     expect(a.stateHash()).toBe(hashState(a.state()!));
   }, 120_000);
-  it('Defeat by End the run: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
+  it('Defeat by a death: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
     const core = makeCore();
     core.act('menu.title.ride');
     core.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { core.act(id); core.step(); }
+    toDefeat(core);
     expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     const r = receiptOf(core.state()!)!;
     const { amountOf, text } = boundLines(core);
@@ -484,7 +491,7 @@ describe('the results', () => {
     const again = makeCore();
     again.act('menu.title.ride');
     again.step();
-    for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { again.act(id); again.step(); }
+    toDefeat(again);
     expect(again.act('run.result.retry')).toBe('screen');
     expect(again.screen().id).toBe('loadout');
     expect(again.act('menu.loadout.ride_out')).toBe('screen');

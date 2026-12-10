@@ -24,6 +24,8 @@ const namesOf = (kept: Map<string, string>, token: string): string[] => [...kept
 const RIDE = 'run.';
 /** The keys of an account under a holder's token begin so; the plain name's are `PLAIN` and a place. */
 const ACCOUNT = 'account.';
+/** The name of the store's check before a launch reads (src/app/save/saves.ts, `KEY.probe`). */
+const PROBE_KEY = 'probe';
 const PLAIN = ['account.a', 'account.b'];
 /** The keys of a store that hold an account under a holder's token. */
 const accountsOf = (kept: Map<string, string>, token: string): string[] => [...kept.keys()].filter((key) => key.startsWith(`${ACCOUNT}${token}.`)).sort();
@@ -1231,5 +1233,77 @@ describe('addendum 021, rule 7: the old name of the account', () => {
     expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(false);
     expect(door.keys().every((key) => !key.startsWith(ACCOUNT) && key !== CLAIM_KEY && !key.startsWith(RIDE))).toBe(true);
     expect(whole(store.kept)).toEqual(before);
+  }, LONG);
+
+  /**
+   * The store a page of an older build leaves when it took the claim from a page of this build (as the
+   * older build's own code made it in a real browser, tests/app/save/old-build-check.mjs, A5): its token,
+   * the ride under its token's name, no account under that name; the account of the holder before it
+   * stands under that holder's name (wallet 9). With `cut`: beside it, under a name of the same count, the
+   * copy a taking cut short left (wallet 2), which the store names first.
+   */
+  async function olderHolds(cut: boolean): Promise<{ store: Store; web: Web; saved: string; olderTab: ReturnType<Web['tab']> }> {
+    const { store, saved } = await olderStore('3-gone');
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    const mine = store.kept.get(CLAIM_KEY)!;
+    const copy = accountsOf(store.kept, mine).map((key) => [key, store.kept.get(key)!] as const);
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    page.tab.end();
+    const count = mine.slice(0, mine.indexOf('-'));
+    if (cut) {
+      const real = accountsOf(store.kept, mine).map((key) => [key, store.kept.get(key)!] as const);
+      for (const [key] of real) store.kept.delete(key);
+      for (const [key, text] of copy) store.kept.set(`${ACCOUNT}${count}-cut.${key.slice(`${ACCOUNT}${mine}.`.length)}`, text);
+      for (const [key, text] of real) store.kept.set(key, text);
+      expect(tokenAccounts(store.kept)[0]!.startsWith(`${ACCOUNT}${count}-cut.`)).toBe(true);
+    }
+    const older = `${Number(count) + 1}-older`;
+    for (const key of namesOf(store.kept, mine)) {
+      store.kept.set(`${RIDE}${older}.${key.slice(`${RIDE}${mine}.`.length)}`, store.kept.get(key)!);
+      store.kept.delete(key);
+    }
+    store.kept.set(CLAIM_KEY, older);
+    expect(accountsOf(store.kept, older)).toEqual([]);
+    // The older build's page holds the browser's claim.
+    const olderTab = web.tab();
+    expect(await olderTab.tabs.claim.take()).toBe(true);
+    return { store, web, saved, olderTab };
+  }
+
+  it('(e) a page that reads only, beside a holder of an older build that took the claim from a page of this build: it shows no first launch. It shows the account a taking would bring (the last holder\'s of this build) and the ride that account names, and writes nothing', async () => {
+    const { store, web, saved } = await olderHolds(false);
+    const before = whole(store.kept);
+    const door = haltingDoor(store.page().door);
+    const page = await openPage(door, web.tab());
+    const seen = await page.saves.open();
+    expect(seen).toMatchObject({ status: 'elsewhere', local: 'loaded', run: { kind: 'ready', why: 'pick' } });
+    expect(page.saves.account().gold).toBe(9);
+    expect(offered(seen)).toBe(saved);
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 5; })).saved).toBe(false);
+    // The one name it writes is the store's own check (its probe, written and removed); the store stands letter for letter.
+    expect(door.keys().filter((key) => key !== PROBE_KEY)).toEqual([]);
+    expect(whole(store.kept)).toEqual(before);
+  }, LONG);
+
+  it('(e) the same, with a taking cut short beside it: the page that reads shows the account that was written more often (the one a taking brings), not the cut taking\'s copy', async () => {
+    const { store, web } = await olderHolds(true);
+    const before = whole(store.kept);
+    const page = await openPage(store.page().door, web.tab());
+    expect(await page.saves.open()).toMatchObject({ status: 'elsewhere', local: 'loaded' });
+    expect(page.saves.account().gold).toBe(9);
+    expect(whole(store.kept)).toEqual(before);
+  }, LONG);
+
+  it('(e) what that page showed is what its Take over brings: the same wallet and the same ride, when the older build\'s page has let go', async () => {
+    const { store, web, saved, olderTab } = await olderHolds(false);
+    const page = await openPage(store.page().door, web.tab());
+    const seen = await page.saves.open();
+    const shown = { gold: page.saves.account().gold, ride: seen.run.kind === 'ready' ? hashState(seen.run.state) : null };
+    expect(shown).toEqual({ gold: 9, ride: saved });
+    olderTab.end();
+    const took = await page.saves.takeOver();
+    expect(took).toMatchObject({ status: 'saved', local: 'loaded' });
+    expect({ gold: page.saves.account().gold, ride: offered(took) }).toEqual(shown);
   }, LONG);
 });

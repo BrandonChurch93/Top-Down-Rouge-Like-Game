@@ -1,0 +1,143 @@
+{
+  "what": "the regular Battering Rammer painted in the real level (assets-src/body-common/two-lines-proof.py)",
+  "tree": "TREE: edadee405c1024c990cc8ea11ffcfaa15d4a5150, no uncommitted file of src/ or assets-src/",
+  "main": "main 5c604899",
+  "seed": 20261202,
+  "rider": "round",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "bodies": {
+    "body-la1-battering-rammer": {
+      "wide": {
+        "width": 1920,
+        "height": 1080,
+        "level": "LA1.3",
+        "card": "Ram, Telegraphed Charger",
+        "bodyId": 449,
+        "pxPerL": 80,
+        "basePxPerL": 80,
+        "zoom": 1,
+        "planL": 1.05,
+        "planPx": 84.0,
+        "approvedLaidPx": [
+          84,
+          75
+        ],
+        "keyTopOverFeetPx": 56.35897435897436,
+        "keyTopOverFeetL": 0.7044871794871794,
+        "readBackTopOverFeetPx": 120.0,
+        "readBackTopOverFeetL": 1.5,
+        "pixelsOnOffOffInThePlace": 23055,
+        "place": [
+          537,
+          729,
+          160,
+          160
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11288,
+            "key": "move-1",
+            "state": "move",
+            "sha256": "afb6c0367b5b2f9d15259776a6d85541c856a041db5f95a456b3895c720e69e7"
+          },
+          "tell": {
+            "tick": 11347,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "9b4c08d97bc27fa10f05a19dee9ade140c00ff1622afe3dcdb8c83fcd1875a5b"
+          },
+          "strike": {
+            "tick": 11348,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "8e0434fc7955735c1e7ef709b19e9b4f641fbff6bd5861874d351cd2d3f3a69e"
+          },
+          "recover": {
+            "tick": 11403,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "3ed59ede9a1a00cca0e7ef52b10915133067ff838516a006f5f0f90fcae84016"
+          }
+        },
+        "standIn": {
+          "tick": 11347,
+          "sha256": "2a5c38d61083c556ba7a3d18cc7a459c05a2d781c928694386bb4ae5d824d8ed",
+          "standInsFlagged": 11
+        },
+        "kin": {
+          "part": "body-la1-giant-battering-rammer",
+          "key": "keys/move-1.png",
+          "planL": 1.85,
+          "planPx": 148.0,
+          "keyTopOverFeetPx": 151.39166666666668
+        }
+      },
+      "phoneUpright": {
+        "width": 1179,
+        "height": 2556,
+        "level": "LA1.3",
+        "card": "Ram, Telegraphed Charger",
+        "bodyId": 410,
+        "pxPerL": 96.44169222903548,
+        "basePxPerL": 96.44169222903548,
+        "zoom": 1,
+        "planL": 1.05,
+        "planPx": 101.26377684048727,
+        "approvedLaidPx": [
+          101,
+          90
+        ],
+        "keyTopOverFeetPx": 67.94193574340383,
+        "keyTopOverFeetL": 0.7044871794871794,
+        "readBackTopOverFeetPx": 70.0,
+        "readBackTopOverFeetL": 0.725827164394418,
+        "pixelsOnOffOffInThePlace": 17695,
+        "place": [
+          842,
+          1646,
+          193,
+          193
+        ],
+        "moments": {
+          "walk": {
+            "tick": 11136,
+            "key": "hit-1",
+            "state": "move",
+            "sha256": "54832938d2d58ad8467c97acb27db983028ad6180d753607f2d657b4ec7eb2a8"
+          },
+          "tell": {
+            "tick": 11195,
+            "key": "windup-3",
+            "state": "tell",
+            "sha256": "0927dd34c58747508ad13cbd15cd37f3feacc7c1557b177446c72b949b2f5e7c"
+          },
+          "strike": {
+            "tick": 11196,
+            "key": "strike-1",
+            "state": "strike",
+            "sha256": "ee968c222bfd847b43c72896f8186a2fd97eac489b37df497961efe7067fd031"
+          },
+          "recover": {
+            "tick": 11251,
+            "key": "recovery-2",
+            "state": "recover",
+            "sha256": "f2a35781d9f5229f3ede09de2a97a423be27f950f50dc45c960fc53059d657ea"
+          }
+        },
+        "standIn": {
+          "tick": 11195,
+          "sha256": "e75bddeec36b00204852533cf048842a849e74ab464c5f302e25bba5d46e990c",
+          "standInsFlagged": 11
+        },
+        "kin": {
+          "part": "body-la1-giant-battering-rammer",
+          "key": "keys/move-1.png",
+          "planL": 1.85,
+          "planPx": 178.41713062371565,
+          "keyTopOverFeetPx": 182.50585653384246
+        }
+      }
+    }
+  }
+}

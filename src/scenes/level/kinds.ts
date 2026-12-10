@@ -1,15 +1,20 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, soundCues, fusions, hitFlashMostPerS as planHitFlashMostPerS, levels, proseNumber, settingNumber, settingNumbers, settingWord, settings, weapons } from '../../data/index';
+import type { FlashingWord, SoundCueId } from '../../data/index';
 import styles from '../../data/ui/styles.json';
-import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import { CAP_ROW_NAMES, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { stepHz } from '../../sim/contract/ticks';
+import { eliteSlotBodies } from '../../sim/director/plan';
+import riderRig from '../../world/rider/rig.json';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
+import type { GivePart, GiveWay } from './give-way';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'arenaWall', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider',
   'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -72,7 +77,12 @@ export interface DrawItem {
   facing: 1 | -1;
   /** The row inside the kind: a body's look, a hazard's shape, a gem's tier, a pickup's kind, a ring's cause. */
   look: string;
-  /** An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours. */
+  /**
+   * An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours.
+   * A status mark: the form of the body it stands on (the lead's ruling of Dec 5, 2026, 7:43 AM MT), but the
+   * ice (STATUS_FROZEN), which says '' while the bodies' painter names its ice for that form alone
+   * (src/world/bodies/ice.ts, FROZEN_ITEM.form): a need of the bodies' part.
+   */
   form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
   t: number;
@@ -95,6 +105,29 @@ export interface DrawItem {
    */
   turnFrom: number | undefined;
   hitAt: number | undefined;
+  /**
+   * kind enemy, a body of the form `boss` alone (a boss and a lord: a lord's body has that form, src/sim/
+   * contract/types.ts l.678): THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
+   * Dec 9, 2026, 12:24 PM MT, and his ruling: "a hit inside a flinch in course does not begin it anew"). A
+   * tick of the rules as `hitAt` is, begun by the hits `hitAt` counts (none a guard halved, no tick of a
+   * status). A flinch is in course on the `boss_flinch_s` (game-plan/ENEMIES-bosses.md l.228) from that
+   * hit's tick, that tick the first; a hit on one of those ticks moves `hitAt` and not this; the first hit
+   * after them begins the next. Once the flinch has run out it stays the old tick until that hit. Absent
+   * where the body was never hit; a dead body's item keeps it as it keeps `hitAt` (bodies.ts, flinchTicks
+   * and BodyMoments.hit).
+   * PICK (the order names a lord and a boss): a giant, a part, a helper and every other form say none. To
+   * undo: one condition to widen in model.ts, at the two places it is set.
+   */
+  flinchAt: number | undefined;
+  /**
+   * kind rider: THE TICK OF HIS LAST WING SWEEP (the lead's row of Dec 7, 2026, 5:29 AM MT, (2): "the riders
+   * item says the tick of the last weaponFired of mutation_holy"; the knight's painter's name, a tick as
+   * `hitAt` is): the tick of the last sweep of the Wings of Light (WING_LOOK, below: what a sweep is),
+   * earlier by the gate's ticks the world has stood since it (model.ts, the wing's clock), so that a
+   * painter's `sink.now` less it is the sweep's age on the scene's own clock, the one its light is listed
+   * by. Undefined before the first sweep and on every other kind. Told under every word of Flashing.
+   */
+  sweepAt: number | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
@@ -103,6 +136,20 @@ export interface DrawItem {
   clearedAt: number | undefined;
   /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
   brokenAt: number | undefined;
+  /**
+   * A raised solid that is a block of the Skylord (skylord-blocks.ts; the floors' builder's ask of Dec 5,
+   * 2026, 11:20 AM MT, on the lead's yes of 11:19 AM MT): the first tick a lane ended at it, as the rules
+   * hold it in fight.own.skylord (`blocks[n].lanedAt` while it lies, `gone[n].lanedAt` once it is gone).
+   * Undefined while no lane has ended at it and on every other thing. The contract's item has no such word
+   * yet (a need): its painter reads it from the scene's item.
+   */
+  lanedAt: number | undefined;
+  /**
+   * A raised solid (src/contracts/world.ts, WorldItem.what; T49): the rules' word of what it is (src/sim/
+   * contract/types.ts, Barrier.what, a word of BARRIER_WHATS), on the standing item, its foot and its kept
+   * item once it is gone, where its maker said one. Undefined where none was said and on every other thing.
+   */
+  what: string | undefined;
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
   liveAt: number | undefined;
   /**
@@ -112,15 +159,93 @@ export interface DrawItem {
    */
   endAt: number | undefined;
   /**
+   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; src/contracts/world.ts, `keptUntil`): the last
+   * tick the scene lists it, whichever length of the scene's keeps it (model.ts, keptAfter). Undefined while
+   * the shape is in the rules' list and on every other kind but this one:
+   * kind warning, on a land rule's patch in its harmless fade alone (patch-fades.ts; the mapper's row O1898;
+   * game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"): the patch is listed on,
+   * where and as it stood in its last live picture, from the tick the rules ended it, which stands in
+   * `endAt` as before (Hazard.endAt: the first tick the rules list it no more), to the tick before this
+   * one: here it is the FIRST tick the scene lists it no more, `endAt` and the ticks of the card's
+   * Recovery. So the share of the fade that is spent is `sink.now` less `endAt` over `keptUntil` less
+   * `endAt`, as on a kept shape, from 0 at its first picture to under 1 at its last. Undefined on a patch
+   * the rules still list, on a patch the rules took off before its `endAt` (dropped: no fade; patch-fades.ts),
+   * and on a mark that has no such fade. The contract says the word of the kind warning too
+   * (src/contracts/world.ts, WorldItem.keptUntil; the lead's word of Dec 7, 2026, 3:22 AM MT).
+   */
+  keptUntil: number | undefined;
+  /**
+   * kind solid, on a solid that stands (STANDING_SOLIDS) alone, while it gives way to what lies behind it
+   * (the lead's rulings of Dec 4, 2026, 12:17 PM MT, BUILD-57, point 9 (d): "It is the solid that gives way,
+   * never the mark or the body", and 2:18 PM MT): what the solid keeps for that (give-way.ts), the model's
+   * own record and not a copy. The scene cuts the picture by it itself (table.ts, layItem): the foot whole,
+   * the part over it at each column's strength; a painter reads nothing for it. Absent: the solid is whole.
+   * Not a word of src/contracts/world.ts.
+   */
+  gives: GiveWay | undefined;
+  /**
+   * kind solid, with `gives`: which of the solid's two items this is. `under`: the solid in its own place of
+   * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
+   */
+  givePart: GivePart | undefined;
+  /**
+   * kind enemy, on a body that left through a gate alone (gate-leaving.ts; the lead's order of Dec 5, 2026,
+   * 3:53 AM MT, O1082: "thinning under the gate over his last steps"): the share of his picture the scene
+   * takes away, his `t`. The scene thins every part laid for the item by it itself (table.ts, layItem), a
+   * stand-in's and a painter's alike: a painter draws him whole and reads nothing for it. Undefined on
+   * every other item. Not a word of src/contracts/world.ts.
+   */
+  thins: number | undefined;
+  /**
+   * kind enemy, on a body the field's clearing took at a boss's warning alone (bodies.ts, AshBody; the lead's
+   * row of Dec 6, 2026, 2:14 PM MT; game-plan/ENEMIES-bosses.md l.67: "each crumples and fades to grey ash
+   * in 0.4 s"): the share run of the ash's time, from 0 on the tick of the clearing to under 1. The scene
+   * crumples, thins and greys every part laid for the item by it itself (table.ts, layItem, ashBy), a
+   * stand-in's and a painter's alike: a painter draws the body as it stood (no `deadAt`: "They do not use
+   * their element deaths") and reads nothing for it. Undefined on every other item. Not a word of
+   * src/contracts/world.ts.
+   */
+  ash: number | undefined;
+  /**
+   * kind enemy, on a figure of a row alone (row-figures.ts; Hazard.figures, src/sim/contract/types.ts; the
+   * lead's ruling of Dec 6, 2026, 3:19 PM MT: "washed pale and see-through, no rim, no bar"): how strong the
+   * figure is laid, over 0 and under 1. The scene thins every part laid for the item to it and lays the
+   * plan's pale neutral over its pictures itself (table.ts, layItem, paleBy): a painter draws the body
+   * whole, walking, and reads nothing for it. Undefined on every other item. Not a word of
+   * src/contracts/world.ts.
+   */
+  pale: number | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
    * every other burst (model.ts, lineAbout).
    */
   state: string | undefined;
+  /**
+   * With `until`, the ticks of what `state` says. Also, with no `state`: kind status of the look
+   * STATUS_FROZEN, the ice of a held body (kit/REQUESTS.md R104): the first tick of the hold as the scene saw
+   * it, and in `until` the hold's end as the rules hold it (Enemy.stunUntil). No other status mark says either.
+   */
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
+  /**
+   * kind enemy, a living body of the form `boss`: where its body is, the body's own word (src/sim/contract/
+   * types.ts, Enemy.pose: 'air' aloft, 'out' of the view, 'under' the ground), and nothing on the ground; and
+   * in `poseSince` the first tick the scene saw the body with the word it has now, the ground's too (the
+   * lead's row of Dec 5, 2026, 6:57 PM MT, on the bodies' builder's ask). Undefined on every other item, and
+   * `poseSince` in a state the scene was not ticked with. Not yet a word of src/contracts/world.ts.
+   */
+  pose: EnemyPose | undefined;
+  poseSince: number | undefined;
+  /**
+   * kind enemy: THE TICKS ITS CRANK STILL SPINS (src/contracts/world.ts, WorldItem.spin; the lead's row of
+   * Dec 7, 2026, 6:56 AM MT): on the fight's own living body, the rules' count of the Crank Wind on every
+   * tick the rules say the crank spins (crank-wind.ts, crankSpinOf). A count of the rules' ticks, no tick
+   * of a clock. Undefined where it does not spin, on every other body and on every other kind.
+   */
+  spin: number | undefined;
   /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
   shape: string | undefined;
   /** kinds hazard and warning: the kind of the printed footprint it is drawn from (src/contracts/world.ts, WorldItem.mark). */
@@ -132,13 +257,16 @@ export interface DrawItem {
    * legal ground, its four edges in L, null where the way is open (kit/REQUESTS.md R80; the lead's ruling of
    * Dec 4, 2026, 2:56 AM MT: "the state's own field.bounds ... read and not kept, as lordRing is on the
    * ground's item"). The rules' own object: a painter reads it at the picture and keeps none of it.
-   * Undefined on every other item, and on a wall drawn as it lies among the solids of a state with no bounds.
+   * kind ground, and kind solid of the look MAP_GATE (kit/REQUESTS.md R106, the floors' painter's asks): the
+   * same object, so the floor's painter knows the legal ground and a gate's painter the wall it stands in.
+   * Undefined on every other item, and on every item of a state with no bounds (a wall drawn as it lies
+   * among the solids too).
    */
   bounds: Bounds | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
-   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
-   * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
+   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A body that carries the word of its
+   * tougher form (Enemy.tougher, read bare; model.ts, pictureOf): the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
    * read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page draws the first picture
    * until a painter has a further one (no stand-in tint of your own for it)").
    */
@@ -178,6 +306,252 @@ export interface DrawItem {
    * Undefined: the mark is whole. Read at the picture and not kept.
    */
   hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
+  /**
+   * kind hazard, ON A MARK'S LINE ALONE (the second listing, `line` true): what cuts the line's paint
+   * (src/contracts/world.ts, WorldItem.paintCut, `boxes`): the walls of a walled map that the grown mark
+   * reaches, each as the scene draws it (model.ts, mapWalls: the wall's own item, its inner side on the
+   * bound's line and all of it outside, as deep as the view shows past its face), said as the contract says a
+   * capsule: `x`, `y` and `x2`, `y2` its spine's two ends, `size` its radius, `size2` half the spine and the
+   * radius, `angle` the spine's way. The lead's ruling of Dec 6, 2026, 12:02 AM MT: "the pale line is cut at
+   * a maps wall as the paint is"; its word of 12:04 AM MT: "the boxes go on the LINES item alone, so no pixel
+   * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
+   * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
+   * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
+   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
+   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * The object and its list are the model's own, used again at the next picture: read, never kept.
+   */
+  paintCut: WorldItem['paintCut'];
+  /**
+   * kind hazard, a LIVE item whose printed mark is a word of the sweep (src/contracts/world.ts, WorldItem.part,
+   * T52; src/sim/contract/marks.ts, sweepTurnOf): the part of the printed fan that hurts on this tick, `angle`
+   * its middle and `arc` its half angle, copied from the hazard's own live shape (a sector: `dir`,
+   * `halfAngle`); nothing reckoned, nothing laid between two ticks. Undefined in the tell, on every other
+   * mark and on every other kind. The object is the model's own, used again at the next picture.
+   * T53, the five words more of a mark kept whole (marks.ts, markFrontOf; model.ts, frontPart): a beam's
+   * `wide` from the tell's first tick and its `angle` in the strike; a head's `angle` and `arc` in the
+   * strike; a band's `angle`, `arc`, `inner` and `outer` (a fan's) or `inner` and `outer` (a ring's) in the
+   * strike. A key that is not its word's is absent.
+   */
+  part: WorldItem['part'];
+  /**
+   * kind enemy, ON A BOSS'S PART ALONE (the form `part`), living or dead: HOW THE PART STANDS, as the rules
+   * say it (src/sim/contract/types.ts, Enemy.stand, T51: `how` one of 'planted', 'held', 'lie'; `since` the
+   * tick it came to stand so; `until`, on a lying part alone and once known, the tick it stands again). The
+   * lead's order of Dec 6, 2026, 12:48 AM MT: "hand the word on to the painter". On a living part it is the
+   * state's own object, read at the picture and not kept; on a dead part (`deadAt`) the word as it stood at
+   * the last tick the scene saw the part alive. Undefined on a part whose maker says nothing (its painter
+   * shows it as before the word) and on every other item.
+   * The contract's key for it: src/contracts/world.ts, WorldItem.stand (the contract's builder's a11d416a,
+   * and 6b6654e5 for the dead part: "a dead part's item keeps the word of its last living tick", the scene's
+   * no of Dec 6, 2026, 1:08 AM MT to the first reading, for a painter "keeps no memory of how it stood" and
+   * a standard that LAY on the step its boss was killed would else be drawn standing, to fall a second
+   * time). To undo that half: model.ts, layDead, the one line that hands it on, and the contract's sentence.
+   */
+  stand: WorldItem['stand'];
+  /**
+   * kind hazard: THE LINE (kit/REQUESTS.md R123; src/contracts/world.ts, WorldItem.line; the lead's rulings
+   * of Dec 4, 2026, 4:36 and 4:57 PM MT): true on a danger mark's SECOND item and on it alone, the one the
+   * model lists after the last body's things and before the first health mark (model.ts, list; isLined).
+   * Of it a painter paints the mark's pale edge and nothing else. Every other field stands on it as on the
+   * first. Undefined on the first listing and on every other kind; there is no false.
+   */
+  line: true | undefined;
+  /**
+   * kind shape: OUTSIDE THE CAP. True on a shape of a ground look (GROUND_SHAPE_LOOKS) that is NOT laid in
+   * the ground looks' one capped layer (view.ts, isGroundLook): the light of the wing sweep (WING_LOOK,
+   * below), which the lead's row of Dec 7, 2026, 5:29 AM MT lists "in the layer under the marks, outside
+   * the cap". The scene's own word: no painter reads it. Undefined on every other item; there is no false.
+   */
+  noCap: true | undefined;
+  /**
+   * kind warning: THE EVENT IT WARNS OF. On the warning of an event of the level (model.ts, hazard: a mark
+   * that deals nothing and has no effect), the director's own word of the event, `own.event` of the hazard
+   * as it stands (src/sim/director/index.ts, EVENT_KINDS, markEvent): 'stampede' on the lane, 'ring' on the
+   * Ring and on each of its arcs, 'ambush' on a Landing ring. By it the dim and `sink.inMark` know the
+   * warning that thins the listed looks as a danger mark does (in-mark.ts, isEventMark; row O2126, the
+   * lead's rulings of Dec 8, 2026, 2:32 and 2:55 PM MT). The scene's own word: no painter reads it.
+   * Undefined where the hazard says no event, and on every other item.
+   */
+  event: string | undefined;
+  /**
+   * kind hazard: THE EDGES OVER THE WEAPONS' SHAPES (the lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT,
+   * on game-plan/ENEMIES-lords.md l.31: "draw marks above weapon effects, never over the rider"; the fault:
+   * the Greatsword's arc drawn over a lord's mark greyed its two lines). True on the item a danger mark is
+   * listed with ONCE MORE right after the last of the knight's weapons' shapes (model.ts, list;
+   * MARK_EDGES_LISTED), and on it alone. Of it a painter paints the mark's two edge lines, the dark outer
+   * and the pale inner, and nothing else: no wash, no fill, no front; less the maker's laid box and the
+   * knight's, so that no line crosses a painted body that laid it nor the rider. Every other field stands
+   * on it as on the first, and `line` is true on it too: a painter that reads `line` and not this word lays
+   * the pale line alone and never the mark a second time.
+   * The contract's word for it: src/contracts/world.ts, WorldItem.edges (the contract's builder's 6da2950b),
+   * read by the marks' painter before `line` (src/world/marks/paint.ts, edgesOf), who asks the sink's
+   * `riderBox()` and `laidBox(maker)` for the two boxes (view.ts). Undefined on every other listing and every
+   * other kind; there is no false.
+   */
+  edges: true | undefined;
+  /**
+   * kind hazard (R123; src/contracts/world.ts, WorldItem.maker): the id of the body that laid the mark, the
+   * `id` of its own item of the kind enemy: the rules' `makerOf(hazard)` (src/sim/contract/maker.ts), which
+   * is Hazard.ownerId wherever it names a body, on an enemy's mark and on a boss's and a lord's alike (the
+   * lead's order of Dec 6, 2026, 10:03 PM MT, with the edges). On every listing. Undefined on a mark no body
+   * made (the field's) and on every other kind.
+   */
+  maker: number | undefined;
+  /**
+   * kinds hazard and warning, on a mark of the printed kind `patch` (MARK_PATCH) alone: the discs of its
+   * cast, every live patch of the same cast with a printed circle, this one among them, in the order of
+   * their ids, each as the place and the radius its own item carries. One cast is one hit of the rules
+   * (src/sim/contract/types.ts, Hazard.group: "hazards of one cast share one hit"), so a painter may draw
+   * the discs as ONE ground with one edge and no edge inside it (the marks' painter's ask of Dec 5, 2026,
+   * 4:30 AM MT; the lead's order of 4:22 AM MT). The same array stands on every item of the cast, on both
+   * listings (`line`). Undefined on a patch in its tell, on a patch that is alone (no cast, or no second
+   * live disc of it), on a patch whose footprint is no circle and on every other item.
+   */
+  cast: readonly CastDisc[] | undefined;
+  /**
+   * kinds arena and arenaWall: the ring's gates as the rules hold them (src/sim/contract/types.ts,
+   * BossRing.gates, B6 (b): "each at the angle `dir` from the ring's centre and open or barred"), in the
+   * rules' own order, for the floors' painter of the wall (its ask of Dec 5, 2026, 4:39 AM MT). While the
+   * fight lives: the state's own array of this tick, in the warning too. After the boss's death: the gates
+   * as they stood at the last tick the scene saw the ring locked. Undefined where the rules tell none ("a
+   * wall with no gate") and on every other kind. A reader reads it and never writes it.
+   */
+  gates: readonly RingGate[] | undefined;
+  /**
+   * kind arenaWall alone (src/contracts/world.ts, WorldItem.solids; wall-solids.ts): the solids of the map
+   * that keep their place and reach the band of the wall, each the five numbers of its own item, in the
+   * field's order. Undefined where none reaches and on every other kind. The scene's own list, used again
+   * from picture to picture: a reader reads it and never keeps or writes it.
+   */
+  solids: readonly { readonly x: number; readonly y: number; readonly size: number; readonly x2: number; readonly y2: number }[] | undefined;
+  /**
+   * kinds hazard and warning, on an item listed for a hazard of the state (src/contracts/world.ts,
+   * WorldItem.seen; src/sim/contract/types.ts, Hazard.seen): 'spent' from the tick the hazard's own word
+   * says 'spent' (seenSpent) to the end of its strike: the strike is shown still and hurts no more.
+   * Undefined on a hazard that hurts or can hurt still and on every other kind; never 'hurting'.
+   */
+  seen: 'spent' | undefined;
+  /**
+   * kind shot (shot-flights.ts; the effects' painter's ask by the mapper's row O1398): the bow's mouth, the
+   * place the scene first saw the missile leave from, in L. With it `angle` says the missile's way (in
+   * radians as a sector's `dir`; the way of its last step where it stands for a tick) and `flown` the
+   * length of the way behind its head in this picture, in L. Undefined, with `flown`, on a missile the
+   * scene has seen at no tick yet (a state shown by hand) and on every other kind. A reader reads the
+   * place and never writes it.
+   * kind burst, look keg_roll (kegs.ts, rollOf): `flown` alone, the L the keg has rolled along its lane in
+   * this picture, with `angle` the lane's heading; `from` stays undefined.
+   */
+  from: { readonly x: number; readonly y: number } | undefined;
+  flown: number | undefined;
+  /**
+   * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
+   * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
+   * bow's mouth, each joint once, the far tip. The same array on every piece of the thing told on the
+   * ground and on its one shot, the scene's own, kept from the tell. Undefined on a thing of one piece, on
+   * a bolt the scene never saw told, and on every other kind. A reader reads it and never writes it.
+   */
+  boltPath: readonly number[] | undefined;
+  /**
+   * On an item that carries `boltPath` alone (src/contracts/world.ts, WorldItem.boltTold and WorldItem.boltOver;
+   * the marks' painter's R-BOLT-1 and R-BOLT-2; bolt-paths.ts): how far the tell of the thing's FIRST piece
+   * has run, 0 to 1, as `t` is of that piece's own item, 1 from the tick it is live; and how many of the
+   * thing's pieces, from its first and with none skipped, are over. The same two on every item of the thing
+   * in one picture. Undefined on every item with no `boltPath`.
+   */
+  boltTold: number | undefined;
+  boltOver: number | undefined;
+  /**
+   * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the
+   * Runner will stand on, in L, nearest first: the rules' own list as it stands (src/sim/boss/runner-la1.ts,
+   * fight.own['runner.la1'].trail), handed and not copied. Undefined on every other item. A reader reads it
+   * and never writes it.
+   */
+  path: readonly { readonly x: number; readonly y: number }[] | undefined;
+}
+
+/** A gate of a boss's ring (DrawItem.gates): the angle of its middle from the ring's centre, and whether it is open. */
+export interface RingGate {
+  dir: number;
+  open: boolean;
+}
+
+/** One disc of a cast (DrawItem.cast): a live patch's printed circle, in L. */
+export interface CastDisc {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/**
+ * The printed kind of a patch (DrawItem.cast). Held as a plain word until the rules' contract lists it
+ * among the words of HazardMark.kind (src/sim/contract/types.ts, HAZARD_MARK_KINDS, has no `patch` on this
+ * base: the contract's builder writes it, its mail of Dec 5, 2026, 6:16 AM MT); a hazard's printed kind is
+ * compared with it as a string, so the scene compiles on both trees. To undo: the type, in this one line.
+ */
+export const MARK_PATCH: string = 'patch';
+
+/**
+ * THE ONE SWITCH of the line (kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 9: "One named switch in
+ * the scene. With it off the scene lists no mark a second time and the picture is as addendum 025 has it. It
+ * is on from the round in which the line lands"; rule 13: Brandon's word `no line over the bodies` turns it
+ * off, "with no painting and no bake").
+ * ON (the lead's rulings of Dec 5, 2026, 3:13 and 3:25 AM MT: "THE FLIP of MARK_LINE_LISTED: YES ... as ONE
+ * sha OF ITS OWN (the switch, its red-first test and your stills)"), on the main T46 landed (5c604899): the
+ * marks' painter of that tree reads `line` (src/world/marks/paint.ts, lineOf: of the second item it paints
+ * the pale edge alone, cut by the maker's `laidBox`; src/contracts/world.ts, WorldItem.line). It was OFF
+ * while the painter of the tree did not read the word (rule 12: "Until it lands a mark is as built"), since
+ * it would then have painted every such mark whole a second time, over the bodies.
+ * To undo (rule 13): this one word; tests/scenes/level/mark-line-on.test.ts holds it ON and
+ * mark-line.test.ts holds the listing with the switch either way (SceneModel.markLine, LevelView.markLine).
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
+ */
+export const MARK_LINE_LISTED: boolean = true;
+
+/**
+ * THE ONE SWITCH of the edges over the weapons' shapes (DrawItem.edges; the lead's ruling of Dec 6, 2026,
+ * 10:03 PM MT: "every danger mark that hurts is listed once more right after the last weapon shape with
+ * line true and your word edges true, behind the one switch MARK_EDGES_LISTED").
+ * ON (the lead's order of Dec 6, 2026, 11:22 PM MT: "THE FLIP of MARK_EDGES_LISTED ... flip the switch red
+ * first ... ONE sha; your flip and his painter ride ONE round, neither alone"), over the marks' painter's
+ * MARKS 101 (6fd18d0c) and the contract's 6da2950b: the painter of that tree reads `edges` before `line`
+ * and lays of such an item the dark outer and the pale inner edge alone, less the knight's box and the
+ * maker's (src/world/marks/paint.ts, edgesOf), which the view's sink answers (view.ts, riderBox and
+ * laidBox), a boss's and a lord's mark naming its maker now (model.ts, makerOf). It was OFF while the
+ * painter read `line` alone: it would have laid the pale line whole over a boss's own body and over the
+ * knight, and game-plan/ENEMIES-lords.md l.31 says "never over the rider".
+ * To undo: this one word; with it off the scene lists no such item and every picture is as it was.
+ * tests/scenes/level/mark-edges.test.ts holds the listing with the switch either way (SceneModel.markEdges,
+ * LevelView.markEdges) and the word as it stands; mark-edges-view.test.ts what the view's sink answers.
+ * Its cost on a real card is UNKNOWN: no measure of it is in the tree.
+ */
+export const MARK_EDGES_LISTED: boolean = true;
+
+/**
+ * Whether a land rule's patch that ran out is listed on through its card's harmless fade (patch-fades.ts; the
+ * mapper's row O1898; game-plan/ENEMIES-behaviours.md l.543, the Briar Snag: "0.30 s harmless fade"). ON: the
+ * patch stands for the card's Recovery after the rules ended it, with `keptUntil` on its item
+ * (DrawItem.keptUntil), so that its painter can lay the fade (the marks' painter's row O1883). Until that
+ * painter reads the word the patch is laid on as it stood at its last live tick: more is shown than slows,
+ * for the ticks of the fade, never less.
+ * To undo: this one word; with it off a patch is listed to the end of its live time and no tick more, as
+ * before the row. The model reads it (model.ts, SceneModel.patchFade); tests/scenes/level/snag-fade.test.ts
+ * holds the listing with the switch either way.
+ */
+export const PATCH_FADE_LISTED: boolean = true;
+
+/**
+ * Whether a mark of the rules is listed a second time as its line (addendum 029, rule 6: "A mark on the
+ * ground (the scene's kind `hazard`) whose maker is a body of the enemies' module, and a mark that no body
+ * made (a land's own ground effect). A mark made by a giant, a boss or a lord gets no line above the bodies
+ * until its maker can be named and its box asked"): a hazard the enemies' module owns, a body's or the
+ * field's (src/sim/contract/types.ts, Hazard.owner, and Hazard.ownerId: "or -1 for one of the field"); a
+ * giant's, a boss's and a lord's are the boss module's (`owner: 'boss'`) and are not. Holed or whole alike
+ * (rule 7). The model asks it of a hazard it lists with the kind `hazard`: a shot in flight and an event's
+ * warning are never asked (rule 6). The switch is the model's to read (model.ts, SceneModel.markLine).
+ */
+export function isLined(h: Hazard): boolean {
+  return h.owner === 'enemies';
 }
 
 /**
@@ -189,8 +563,10 @@ export interface DrawItem {
 export const FIRST_PICTURE = 1;
 export const FURTHER_PICTURE = FIRST_PICTURE + 1;
 /**
- * The level of a land from which its regulars are of the tougher tier (game-plan/BALANCE.md l.958, the
- * setting `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts).
+ * The level of a land from which its tougher forms come (game-plan/BALANCE.md l.958, the setting
+ * `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts). Since Dec 7, 2026 it says
+ * the picture of no body (a body's own word does, Enemy.tougher; model.ts, pictureOf): it says from which
+ * level the list of a level's bodies holds both pictures of a regular (level-looks.ts).
  */
 export function tougherFromLevel(): number {
   return settingNumber('tier2_from_level');
@@ -199,9 +575,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
+    pose: undefined, poseSince: undefined, spin: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, path: undefined,
   };
 }
 
@@ -309,26 +686,70 @@ export function bodyIds(): string[] {
 
 /**
  * The forms a body of the bestiary can be listed in, by the kind word of its row (the column "Kind and role",
- * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon).
+ * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon), before the two narrowings below.
  * PICK (GAME-PLAN-catalogue.md l.218; src/sim/contract/types.ts l.454, "a lord is form 'boss'"): the data has
- * no table of the forms a body can be listed in, so the kind word is read the widest way the rules allow: a
- * Regular as itself, as an elite, as a boss's helper, as an event's body and as a body another summoned
- * (`child`, CONTRACT 3, E2; game-plan/ENEMIES-rosters.md l.198); a Named elite and a Giant each in the one
- * form of that name; a Boss and a Lord as the boss and as its part that is a target (`part`, CONTRACT 3, B15:
- * "drawn by its `body`"; src/sim/boss/role.ts, addPart: a part carries its boss's id). Too wide keeps a
- * stand-in on the list a little longer; too narrow would take one off that can still show. To undo: the
- * rows below, or a table of the data in their place.
- * HELD FROM THE OTHER SIDE (the manager's BUILD-33, point 3): tests/scenes/level/forms-held.test.ts plays the
- * stored rides and a ride of each land headless and turns red on a pair of body and form the rules put on
- * the field that these rows lack.
+ * no table of the forms a body can be listed in, so the kind word is read as the makers of the rules write
+ * it: a Regular as itself, as an elite, as a boss's helper and as an event's body; a Named elite and a Giant
+ * each in the one form of that name; a Boss and a Lord as the boss and as its part that is a target (`part`,
+ * CONTRACT 3, B15: "drawn by its `body`"; src/sim/boss/role.ts, addPart: a part carries its boss's id).
+ * To undo: the rows below, or a table of the data in their place.
+ *
+ * NARROWED TO WHAT THE DATA AND THE MAKERS SAY (the lead's ruling of Dec 9, 2026, 3:57 AM MT, (2): "until the
+ * data holds such a table, the forms are read from the rosters and the makers, held by a test"; the trace is
+ * in work/reports/scene_builder.md):
+ *  - NO `child`. No line of src/sim writes that form: a body another summoned is born by the enemies'
+ *    spawnChild (src/sim/enemies/index.ts, childForm) as a `helper` where its parent is one and as a
+ *    `regular` else: a Summoner's raise, a Splitter's children, a named elite's summon. A body sent in the
+ *    form all the same is drawn as before (PLAIN_FORMS, below); it is only not asked of a painter.
+ *    PICK. To undo: the word back on the Regular's row.
+ *  - AN ELITE WHERE A SLOT NAMES IT (landBodies, slottedOf): the elite slots of a land name four of its
+ *    Regulars and no other (game-plan/ENEMIES-behaviours.md, "Body per clock slot": the letters A to D).
+ *  - A PART WHERE A MAKER BEARS ONE (landBodies, PART_BEARERS).
+ * HELD FROM BOTH SIDES: tests/scenes/level/forms-held.test.ts plays the stored rides and a ride of each land
+ * headless and turns red on a pair of body and form the rules put on the field that these rows lack (the
+ * manager's BUILD-33, point 3); tests/scenes/level/forms-narrow.test.ts reads the director's slots and the
+ * makers' files and turns red on a pair these rows hold that no rule can put there.
  */
 const FORMS_OF_KIND: Readonly<Record<string, readonly EnemyForm[]>> = {
-  'Regular': ['regular', 'elite', 'helper', 'event', 'child'],
+  'Regular': ['regular', 'elite', 'helper', 'event'],
   'Named elite': ['namedElite'],
   'Giant': ['giant'],
   'Boss': ['boss', 'part'],
   'Lord': ['boss', 'part'],
 };
+
+/** The form of a Regular in an elite slot, and the form of a boss's part. */
+const ELITE_FORM: EnemyForm = 'elite';
+const PART_FORM: EnemyForm = 'part';
+
+/**
+ * THE ROLES WHOSE BOSS BEARS A PART, by the land's code, for the lands whose makers are traced (the lead's
+ * ruling of Dec 9, 2026, 3:57 AM MT, (2): "the makers of parts for the six bosses (src/sim), each named by
+ * file and line, read and not guessed"). A boss's part is made by addPart alone (src/sim/boss/role.ts). In
+ * the first land one maker reaches it: the Warlord's standard (src/sim/boss/warlord.ts, tend, on the seam
+ * `standard` that src/sim/boss/warlord-la1.ts gives). The Bombardier's and the Skylord's calls stand behind
+ * seams other lands give (`twin`, `landed`), the Warlord's second behind `clapper`; the Breaker, the Marksman,
+ * the Runner and the lords call it nowhere. So the Lord of the first land, who has no role, bears none.
+ * PICK (the ruling names land 1): a land this table does not name keeps the wide reading, every boss and
+ * lord with a part, until its makers are traced. To undo: the land's row off the table.
+ */
+const PART_BEARERS: Readonly<Record<string, readonly string[]>> = {
+  'LA1': ['Warlord'],
+};
+
+/**
+ * The shown names of the Regulars an elite slot of the land names, over every level of it (the director's
+ * own reading of the plan's two tables, src/sim/director/plan.ts, eliteSlotBodies; the named elites are
+ * left out: their kind has its own row).
+ */
+function slottedOf(code: string): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const land of levels) {
+    if (land.code !== code) continue;
+    for (const row of land.levels) for (const slot of eliteSlotBodies(code, row.level)) if (!slot.named) out.add(slot.name);
+  }
+  return out;
+}
 
 export interface LandBody {
   /** The body's id of the data. */
@@ -348,11 +769,20 @@ export function landBodies(land?: string): readonly LandBody[] {
     for (const [groupName, group] of Object.entries(catalogue)) {
       if (!groupName.startsWith(BESTIARY_OF_A_LAND)) continue;
       const code = groupName.slice(BESTIARY.length).split(':')[0]!.trim();
+      let slotted: ReadonlySet<string> | null = null;
       for (const id of group.order) {
         const kindAndRole = group.items[id]!['Kind and role']?.raw ?? '';
         const word = kindAndRole.split(':')[0]!.trim();
-        const forms = FORMS_OF_KIND[word];
-        if (!forms) throw new Error(`The scene has no forms for the kind "${word}" of the body ${id} (${groupName}): its rows are ${Object.keys(FORMS_OF_KIND).join(', ')}`);
+        const wide = FORMS_OF_KIND[word];
+        if (!wide) throw new Error(`The scene has no forms for the kind "${word}" of the body ${id} (${groupName}): its rows are ${Object.keys(FORMS_OF_KIND).join(', ')}`);
+        const role = kindAndRole.split(':')[1]?.trim() ?? '';
+        const shown = group.items[id]!['Shown name']?.raw ?? '';
+        const bearers = PART_BEARERS[code];
+        const forms = wide.filter((form) => {
+          if (form === ELITE_FORM) return (slotted ??= slottedOf(code)).has(shown);
+          if (form === PART_FORM) return bearers === undefined || bearers.includes(role);
+          return true;
+        });
         rows.push({ id, land: code, forms });
       }
     }
@@ -474,6 +904,16 @@ export const STATUS_MARKS = [
   { look: 'gold', flag: FLAG.carriesGold },
 ] as const;
 /**
+ * The status marks that lie on the ground UNDER their body: listed right before the body's own item and not
+ * after it (the lead's order of Dec 5, 2026, 9:03 AM MT, (1), on the effects painter's O1445: his ring "at
+ * the giants heels is drawn OVER the boots because the status item is listed after its body. ASKED: the
+ * slowed item listed UNDER its body, as a mark on the ground").
+ * PICK (the order names "under its body" and no place among the other bodies): right before its own body,
+ * so it lies under him and under every body before him, and over the bodies behind him, as his own picture
+ * does. To undo: empty this list.
+ */
+export const STATUS_UNDER: readonly string[] = ['slowed'];
+/**
  * The look of the status item of a frozen body (kit/REQUESTS.md R78; the lead's word of Dec 3, 2026, 12:48 PM
  * MT: "list the frozen body's fact for the bodies' painter ... no new word of the contract if what stands
  * can say it"): the row `status` says it. A body whose rules' `Enemy.shown` holds this word (E14,
@@ -488,6 +928,16 @@ export const STATUS_MARKS = [
 export const STATUS_FROZEN = 'frozen' satisfies ShownStatus;
 export type StatusLook = (typeof STATUS_MARKS)[number]['look'] | typeof STATUS_FROZEN;
 export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN])();
+
+/**
+ * The look of the status item of a body the War Banner's rally stands on (kit/REQUESTS.md R131, ruled by the
+ * lead on Dec 4, 2026, 9:58 PM MT: "The scene lists an item of kind `status`, look `rallied`, for a living
+ * body whose `rallyUntil` is past now: last of its marks, `until` its `rallyUntil`, `stateSince` the
+ * refresh's tick ... listed only when `FX 34` stands"; game-plan/ENEMIES-behaviours.md l.417, "a small ragged
+ * pennant above it"). The word is the effects' painter's (src/world/effects/status.ts, RALLIED_LOOK). It is
+ * no look of STATUS_LOOKS: the scene has no stand-in for it and lists it only where a painter answers it.
+ */
+export const STATUS_RALLIED = 'rallied';
 
 /**
  * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
@@ -522,8 +972,92 @@ export function barAtTopShows(state: State, id: number): boolean {
   return fight.enemyIds !== undefined ? fight.enemyIds.includes(id) : fight.enemyId === id;
 }
 
+/**
+ * The class of a RAISED solid (src/sim/contract/types.ts, Barrier; Contract 3, S1): a solid another module
+ * lays for a time, which blocks and never hurts (the Battlement Gargoyle's fallen block, Castellan Vane's
+ * pike rows, a Sand Ridge). It stands in state.field.barriers, and each live one is an item of the kind
+ * `solid` with this look (model.ts; the lead's order of Dec 5, 2026, 3:56 AM MT: "A RAISED SOLID IS NOT
+ * DRAWN ... a live barrier is an item of the list at its place").
+ * It is not in SOLID_CLASSES: that list is read by the floors' painter's test and is not widened here. A
+ * painter named for ('solid', BARRIER) is asked as for every item; with none it is drawn by the stand-in
+ * of a solid of its shape (table.ts, SHAPED_SOLIDS).
+ */
+export const BARRIER: SolidClass = 'barrier';
+
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
+
+/**
+ * The classes of a solid that STANDS: one listed among the bodies by its ground anchor, so that a body higher
+ * up the screen than the anchor is drawn before it and one lower down after it (R93, the lead's ruling of
+ * Dec 4, 2026, 8:47 AM MT, from the floors' sheet O343: "a standing solid is listed among the bodies by its
+ * ground anchor (kit/02-SUBJECT.md l.82) in place of under every body"; the kit's line: "everything that
+ * stands is sorted by its ground anchor, so a body lower on the screen is drawn over one higher up").
+ * PICK (the ruling says "a standing solid" and names no class; game-plan/BALANCE-feel.md l.314 to l.318 draws
+ * every interior class as a thing with a height: pillars, stones, towers, walls): every class of a solid
+ * prop stands. The two classes of a walled map's edge (MAP_WALL, MAP_GATE) are not in the list: they lie
+ * where they lay, under every mark and every body. To undo for a class: drop it from this list.
+ */
+export const STANDING_SOLIDS: readonly SolidClass[] = SOLID_CLASSES;
+
+/**
+ * The ground anchor of a standing solid, in L down the screen: the y its item is sorted among the bodies by.
+ * PICK (kit/02-SUBJECT.md l.82 names the anchor and not where a solid's lies; the floors' painter lays a
+ * solid's picture "with its ground pivot on the place the rules hold", src/world/floors/solids.ts l.4): the
+ * middle of the shape as the rules hold it, as a body's anchor is its place. One number a solid, so a long
+ * wall that runs askew is sorted by its middle, not by where a body stands along it. To undo: this function.
+ */
+export function solidAnchorY(shape: { readonly y: number }): number {
+  return shape.y;
+}
+
+/**
+ * The share of its strength a standing solid's picture is laid at while a danger mark, a living body or the
+ * knight lies behind it (BUILD-57, point 9 (a) to (d): "NO PART OF A DANGER MARK IS HIDDEN BY A PROP", "A
+ * LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", "THE KNIGHT IS NEVER HIDDEN BY A PROP", "It is the solid that
+ * gives way").
+ * PICK (the ruling names the outcome and no share; the plan has one share for a thing that is drawn over a
+ * danger mark and must leave it readable, game-plan/BALANCE-weapons.md l.1208 to l.1210: "inside an enemy
+ * danger mark, the listed weapons draw at this share of their opacity", `effect_in_mark_alpha`): that
+ * setting, by the like rule. To undo: this function.
+ */
+export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its opacity a listed weapon's picture is drawn at inside an enemy danger mark and round a
+ * drawn enemy missile (kit/REQUESTS.md R88; game-plan/BALANCE-weapons.md l.1210, `effect_in_mark_alpha`:
+ * "inside an enemy danger mark, the listed weapons draw at this share of their opacity (after
+ * `vfx_brightness_pct`); the mark itself is never dimmed"). The view lays it (view.ts, dim.ts).
+ */
+export function listedInMarkShare(): number {
+  return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its strength the part of a standing solid over its foot is laid at over the knight while he
+ * is behind it (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "Q2, the share 0.40 above the foot:
+ * KEEP for (a) and (b). For (c), the knight: show his cell at 0.40 and at 0.25, side by side; I pick from
+ * the sheet").
+ * RULED from the sheet (the lead, Dec 4, 2026, 3:53 PM MT, Q1: 0.40): the same share as for a mark and a body.
+ */
+export function solidOverKnightShare(): number {
+  return solidSeenThroughShare();
+}
+
+/**
+ * How long a standing solid takes to give way and to come back, in seconds (the lead's ruling of Dec 4,
+ * 2026, 2:18 PM MT, point 4: "A FADE, in and out, by ticks ... your pick of its length between 0.10 and
+ * 0.20 s ... The same under Reduce Motion").
+ * PICK (no line of the plan times a prop that gives way; game-plan/GAME-PLAN-settings.md l.104 and l.182
+ * have one length over which a thing of the ground fades in, with Reduce Motion and without, "the missing
+ * pieces of the edge fade in over the same 0.15 s"): that setting, `mark_preview_close_s`, which lies
+ * between the two bounds of the ruling. To undo: this function.
+ */
+export function solidGivesS(): number {
+  return settingNumber('mark_preview_close_s');
+}
 
 /**
  * The walls of a walled map as the scene draws them from the legal ground the state holds
@@ -565,6 +1099,12 @@ export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const sati
  *    The depth reads the view's size, strip and zoom and never its place: a wall does not change as the
  *    camera moves.
  */
+/**
+ * The beat the rules send when an escape ends (src/sim/contract/events.ts, ENEMY_BEATS; SOUND.md, E034; the
+ * enemies' plunderer.ts, escapes): on a walled field, the tick a body's middle is past a gate's line.
+ */
+export const BEAT_ESCAPE: EnemyBeat = 'escape';
+
 export const MAP_WALL: SolidClass = 'wall';
 export const MAP_GATE: SolidClass = 'gate';
 export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;
@@ -618,20 +1158,244 @@ export const WEAPON_SHAPES = ['circle', 'capsule', 'sector', 'ring', 'box'] as c
 export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies readonly WeaponShape['phase'][];
 
 /**
+ * The shield of the Unbroken Charge (game-plan/BALANCE-weapons.md l.1100, "while couched the shield also
+ * blocks one enemy hit"; the lead's order of Dec 5, 2026, 2:05 AM MT; the effects' painter's words of 2:08 AM
+ * MT, the mapper's row O961): items of the kind `shape`, the fusion's look, the shape `sector`, at the
+ * knight, told apart by `state`.
+ * - CHARGE_BLOCK, the scene's own: one item from the tick of the rules' beat `block` of the fusion
+ *   (src/sim/contract/events.ts, weaponFired) for the ticks a spark lives, following the knight: x, y his
+ *   shown place, `angle` his facing in radians, `t` the share of that life gone (0 on the block's tick), and
+ *   as every shape `value` the slot, `form` the slot's form, `stateSince` the block's tick. No size and no
+ *   arc: the painter's own.
+ *   PICK (the painter's words: "for as many ticks as my spark of a guarded hit lives (my own number, by
+ *   name)"; no plan line gives the flash a length): the life of the scene's own spark (standin-style.ts,
+ *   LIFE_S.spark), the ticks the item of a guarded hit's spark is listed, so the two end on one picture.
+ *   To undo: the life handed at model.ts, shapes.
+ * - CHARGE_ARMED, the rules': a shape of the rules' list in the phase `armed` ("'armed' while it waits",
+ *   src/sim/weapons/frame.ts) is listed as every shape is, but for two things: it is not listed on a
+ *   picture where the block's item is ("While `block` is listed `armed` is not"), and it is not kept on
+ *   after it left the rules' list ("ends on the first [tick] that is not"). The rules lay no such shape yet:
+ *   what says the block would take the next hit lies in the weapon's own bag, which the scene does not
+ *   read. A need of the weapons' rules, asked of the lead on Dec 5, 2026.
+ */
+export const CHARGE_LOOK = 'unbroken_charge';
+/** The Knight's Lance: the look of its shapes, the weapon's id (src/sim/weapons/knight_lance.ts). */
+export const LANCE_LOOK = 'knight_lance';
+/** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
+export const HORN_LOOK = 'frost_horn';
+export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
+export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
+export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
+/** True for the item of the Charge's shield, in either state. */
+export function isChargeShield(it: { look: string; shape?: string | undefined }): boolean {
+  return it.look === CHARGE_LOOK && it.shape === CHARGE_SHIELD_SHAPE;
+}
+
+/**
  * How long the scene lists a weapon's shape on after it left the rules' list, in seconds of the rules' clock.
  * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
  * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
  * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
  * One sort of shape is listed longer (kit/REQUESTS.md R91; model.ts, keptAfter): a mutation line's circle of
- * one tick, on the very ticks a burst born on its tick is (standin-style.ts, LIFE_S.burst).
+ * one tick, the ticks of standin-style.ts LIFE_S.burst in all (not the life of a death's burst,
+ * deathBurstTicks: the lead's ruling of Dec 7, 2026, 3:12 AM MT).
  */
 export const SHAPE_KEPT_S = 0.1;
+
+/** The phase of a weapon's shape that hurts (src/sim/contract/types.ts, WeaponShape.phase). */
+export const SHAPE_LIVE = 'live' satisfies WeaponShape['phase'];
+
+/**
+ * The knight's weapons' shapes that the scene lists on, after they left the rules' list, FOR AS LONG AS THE
+ * RULES TOLD THEM LIVE, each by its look and the kind of its shape (the effects' painter's ask of Dec 6,
+ * 2026, 10:38 AM MT, row 2: "[LANCE_LOOK, 'capsule'] kept for the thrust's own live time (8 ticks by the
+ * rules' data today, read by its name, not typed)"; the lead's yes of 10:37 AM MT: "the kept length is the
+ * shape's own told life (its until less its from), no row of the data typed; the kept lane stays in the
+ * world where it lay on its last live step ... and does not turn with him"): the Lance's lane, the jab's
+ * and the couched thrust's alike, each its own time.
+ * PICK (the two mails name one length two ways: "8 ticks" is the lane's ticks with both ends counted,
+ * `until` less `from` and the tick of `from` itself; "its until less its from" alone is one fewer): the
+ * ticks it was live, both ends counted, as a shape of one tick is live one tick (src/sim/contract/ticks.ts,
+ * "every timer counts from the tick it starts"). To undo: the one sum in model.ts, keptAfter.
+ * PICK (the ask names the thrust's LIVE time; the Lance lays its wind-up as a capsule of the same look in
+ * the phase `tell`, src/sim/weapons/knight_lance.ts): the row is of a shape in the phase SHAPE_LIVE; the
+ * wind-up's capsule is kept the scene's short time, as it was. To undo: drop the phase from keptAfter.
+ */
+export const SHAPES_KEPT_THEIR_LIFE: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [LANCE_LOOK, 'capsule'],
+];
+
+/** True for a weapon's shape of that look and kind that is kept on for as long as it was live (SHAPES_KEPT_THEIR_LIFE). */
+export function isShapeKeptItsLife(look: string, shape: string | undefined): boolean {
+  return SHAPES_KEPT_THEIR_LIFE.some(([l, k]) => l === look && k === shape);
+}
+
+/**
+ * The longest whole life, in ticks, of a weapon's shape that is a SHORT SHOW of the rules: one the scene lets
+ * run out on its own clock where the world stands (model.ts, shapes; the effects' painter's ask of Dec 6,
+ * 2026, 1:13 AM MT, ruled by the lead at 1:12 AM MT: "the scene lets a short show of the rules run out on its
+ * own clock while the hand is open"). A longer shape is a thing that stands in the world (a snare, a pool, a
+ * burning path) and stands with it.
+ * PICK (the ruling says "short" and names no length; game-plan/BALANCE-feel.md l.537, `card_input_delay_s`,
+ * "Guard delay before level-up card buttons accept input"): the time a hand takes no pick in, at the plan's
+ * start value, so a show this short has always run out whole before a hand can close and nothing of it is
+ * left to come back. The data's value is read, never the player's own choice of the setting: no setting of
+ * the player's changes what is drawn. To undo: another named length here.
+ */
+export function shortShowTicks(): number {
+  return ticksOf(settingNumber('card_input_delay_s'));
+}
+
+/**
+ * WHEN A SHOW OF THE RULES RUNS OUT ON THE SCENE'S OWN CLOCK UNDER A STOPPED WORLD (the lead's order of Dec
+ * 7, 2026, 2:23 AM MT, on the weapons builder's measure: the Frost Horn's gust, live from tick 12733 to
+ * 12747, ran its look out under a hand opened on tick 12737, and when the world went on the rules listed it
+ * ten ticks more, where it still struck, with no picture: "a look of a shape stands by the WORLD's ticks
+ * while the world stands under a hand, a pause or a chest, and goes on from where it stood"). The three
+ * words:
+ *  - `always`: as it stood before the order (the ruling of Dec 6, 2026, 1:12 AM MT): every show runs out
+ *    by the gate's ticks from the step the world stops, and does not come back;
+ *  - `spent`: a show WITH LIFE LEFT in the world (its `until` ahead of the world's tick) stands with the
+ *    world and goes on from where it stood; one ON ITS LAST TICK when the world stops runs out by the
+ *    gate's ticks, and so does every show after a run's END;
+ *  - `never`: no show runs out but after a run's end: one on its last tick hangs for the whole stand.
+ * PICK (the order says "a look of a shape stands" and names no show on its last tick; the rulings of Dec 6,
+ * 2026, 2:10 and 2:34 AM MT, T51, src/sim/contract/types.ts at WeaponShape.show: "a show of ONE step ...
+ * could not be told from a standing thing's first step by its ticks alone, so it hung through the stand";
+ * the order's fault is a look gone while its shape still strikes): `spent`. A show on its last tick is
+ * listed by the rules no more when the world goes on and strikes no more, so nothing of it is left to "go
+ * on from where it stood", and running it out keeps the cure of T51 whole (a burst of one step does not hang
+ * behind the cards). And after a run's end the world never goes on (the order names a hand, a pause and a
+ * chest; the lead's ruling of Dec 6, 2026, 6:08 PM MT has every mark run out after the end). To undo: the
+ * word below; `never` is the order to the letter, `always` the state before it.
+ */
+export const SHOW_RUNS_OUT = { always: 'always', spent: 'spent', never: 'never' } as const;
+export type ShowRunsOut = (typeof SHOW_RUNS_OUT)[keyof typeof SHOW_RUNS_OUT];
+export const SHOW_RUNS_OUT_WHEN: ShowRunsOut = SHOW_RUNS_OUT.spent;
+
+/**
+ * THE RUNE STONES' TWO LINES (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, in the scene's order by
+ * the lead's mail of 3:15 AM MT):
+ * (A) "On the rules' event `weaponFired` whose weapon is `rune_stones` and beat `bounce` ...: one item `ring`
+ *     of a new look `stoneBounce` at e.pos for the scene's spark life, with the stone's new way as `angle`
+ *     if at hand."
+ * (B) "For a weapon's shape with `flight` whose shape is a circle: ... `angle` = atan2(dy, dx) and `size2` =
+ *     the step's length in L (0 = not told)."
+ * PICKS: (1) the look is NOT one of RING_LOOKS (the effects' own list is held equal to that one by
+ * tests/world/effects/rings.test.ts, and a word added on one side alone turns it red): it is a look of its
+ * own on the kind `ring`, as RING_GOING and RING_COMING are; a painter is named for it by
+ * ('ring', RING_STONE_BOUNCE). To undo: the word into RING_LOOK_WORDS on the day the effects' list has it.
+ * (2) The stone's new way is the event's own `way` where the rules tell one (T55; src/sim/contract/events.ts,
+ * weaponFired.way, which came of this need): `angle` that way and `size2` WAY_TOLD; where the event tells none
+ * (a return on a lone target), `angle` 0 and `size2` WAY_NOT_TOLD: the scene does not guess which of the
+ * stones in flight bounced. `stateSince` is the rules' tick of the bounce. (3) It is listed among the scene's own marks, where every ring that
+ * is no take's is (over the knight). (4) Its size is the scene's loose length, a spark's.
+ */
+export const RUNE_STONES_LOOK = 'rune_stones';
+export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
+export const RING_STONE_BOUNCE = 'stoneBounce';
+
+/**
+ * THE OGRE'S SHUFFLE DUST (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's rulings of
+ * 5:57 AM and 6:47 AM MT: "under the marks and under the bodies"; card game-plan/boss-cards/
+ * LA1-borderland-keep.md l.37: "It turns to face the rider on heavy shuffle steps, one step for every 30
+ * degrees ... every step kicks a puff of dust"):
+ * "on each tick the rules say the event `bossBeat` with moment `B016` for the fight's body ..., the scene
+ * says ONE item of that step and keeps it for the life of that cue (the cue B016's `length_s` of the sound
+ * list in src/data, in ticks; no number typed), then drops it. The item says: (1) x, y: his ground point ON
+ * THE STEP'S TICK, never moved after ...; (2) r: his body radius; (3) his bearing to the rider on that tick;
+ * (4) way: the sign of his turn on that tick (+1 as the angle grows, the rules' own sign) ...; (5) from: the
+ * step's tick ... More than one lives at once ...: each its own item. Under Reduce Motion and with Flashing
+ * off: the same item, unchanged ... The item's kind and the look's name are yours".
+ * THE ITEM: kind `ring`, look `shuffleDust`, a look of its own on the kind and in no list of the effects'
+ * (as RING_STONE_BOUNCE is; a painter is named for it by ('ring', RING_SHUFFLE_DUST)): `x`, `y` his place
+ * of the step's tick; `size` his radius; `angle` his bearing to the rider on that tick, as atan2(dy, dx) on
+ * the state's ground; `facing` the sign of his turn on that tick, 1 as the angle grows (clockwise as the
+ * player sees it, the word's own sense on a shape), -1 the other way; `stateSince` the step's tick; `t` the
+ * share of its life gone; `id` its own; `flags` 0, under Reduce motion too.
+ * The cue is named by its id of the plan's sound list, as the rules name the moment (src/sim/boss/
+ * breaker-la1.ts, `sayMoment(ctx, boss, 'B016')`): an id, no measure, held a cue of the data by its type.
+ * PICKS, each with what undoes it:
+ *  (a) THE SIGN. The event tells no way and the scene reads no bag for it: the sign is reckoned from the
+ *      places of the state, his bearing to the rider on the step's tick less the bearing of their places of
+ *      the tick before (Enemy.prev, Rider.prev), brought into the half turn; no turn at all reads 1. The
+ *      rules count the same turn tick by tick and step when its sum reaches the stride, so the tick's turn
+ *      has the step's sign (tests/scenes/level/shuffle-dust.test.ts holds the two equal on a real ride). A
+ *      need of the contract stands (the report): the step's way as a word of the event. To undo: model.ts,
+ *      onEvent, bossBeat.
+ *  (b) WHOSE STEP: any body the rules say the moment for (the data pairs the cue with the Ogre alone); a
+ *      body that is not on the field on that tick lays none.
+ *  (c) THE CLOCK: the gate's count, as every mark of the scene's own ages (Effect.born): where the world
+ *      stands the puff settles on. `stateSince` is the rules' tick of the step, as the stone's bounce says its.
+ *  (d) THE ORDER among what lies there: after the Level Up ring and before the knight's weapons' shapes
+ *      that lie under the marks (the Pyre Nova's ring, the wing's light): his fire over the dust. To undo:
+ *      move the one line of model.ts, list.
+ *  (e) THE STAND-IN, where no painter is named: the stone bounce's own, a harmless ring of dashes in a
+ *      spark's white. No new colour and no new length.
+ */
+export const RING_SHUFFLE_DUST = 'shuffleDust';
+export const SHUFFLE_STEP_CUE = 'B016' satisfies SoundCueId;
+/** How many ticks a puff of the shuffle dust is listed: the length of the step's cue in the data's sound list. */
+export function shuffleDustTicks(): number {
+  return ticksOf(Number(soundCues[SHUFFLE_STEP_CUE].length_s));
+}
+/**
+ * THE BADGER'S HOOF DUST (the lead's row of Dec 7, 2026, 12:39 PM MT, on the effects' painter's word of 12:30
+ * PM MT; game-plan/boss-cards/LA1-borderland-keep.md l.93, "Through each throw's tell its nose and whiskers
+ * twitch toward the rider's hoofbeats, and a small ring of hoof-dust puffs under the horse with every stride.
+ * When the horse stops, the puffs stop"):
+ * "a ring of the look hoofDust for each stride of the gallop that falls while a tell of the Keg Lob is on and
+ * the knight is not still; the stride by the exported pair of the effects painter, strideFallsOn(tick) and
+ * strideTicks() of src/world/effects/hoof.ts ..., no formula copied; the still knight read through the reader
+ * of the boss builder, holdStillOwn(fight), never the bag by its key ...; x, y his ground place on that step,
+ * never moved; size his radius; facing that of his item; stateSince the step of the stride; listed under the
+ * danger marks and the bodies, over the floor, as shuffleDust; NONE born from the step he stands."
+ * THE ITEM: kind `ring`, look `hoofDust`, a look of its own on the kind and in no list of the effects' (as
+ * RING_SHUFFLE_DUST is; a painter is named for it by ('ring', RING_HOOF_DUST)): `x`, `y` the knight's place of
+ * the stride's tick; `size` his radius; `facing` the facing his own item says on that tick; `stateSince` the
+ * stride's tick; `t` the share gone of one stride of the gallop (strideTicks(), the item's life); `id` its
+ * own; `flags` 0, under Reduce motion too. What decides a stride is born is hoof-dust.ts, with its PICKS.
+ */
+export const RING_HOOF_DUST = 'hoofDust';
+/**
+ * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
+ * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
+ * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
+ */
+export const WAY_TOLD = 1;
+export const WAY_NOT_TOLD = 0;
+
+/**
+ * WHEN A SMALL HEALTH BAR IS LIFTED OVER A RAISED POSE, AND HOW (the lead's ruling of Dec 6, 2026, 4:21 AM MT,
+ * on the clip of the Ironclad Captain's strike: "a lift that lasts a tenth of a second is a twitch at the
+ * very instant the eye should be on the weapon; the tip over the bar for six frames is no fault. So: (a) NO
+ * LIFT for a pose that stands fewer than 20 steps: the bar keeps its place and is drawn over the weapon. (b)
+ * A lift for a pose of 20 steps or more is kept (the Ogre's raised club was the fault it cures), and it
+ * EASES: up over 8 steps, down over 8 steps, never in one step; the frozen body's lift the same").
+ * The two counts are the ruling's own, in steps of the rules, read from the data by their names
+ * (kit/addenda/039; the settings `bar_lift_pose_steps` and `bar_lift_ease_steps`, in the data since round
+ * T52; the data builder's row of Dec 6, 2026, 11:23 AM MT). The PICK that typed them here is gone.
+ */
+export const BAR_LIFT_POSE_STEPS = settingNumber('bar_lift_pose_steps');
+export const BAR_LIFT_EASE_STEPS = settingNumber('bar_lift_ease_steps');
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
  * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
  */
 export const LORD_ROLE = 'lord';
+
+/**
+ * The stage the scene draws a fight in (src/sim/contract/types.ts, BossStage: "'break' is a lord's phase
+ * break ... 'dying' runs for lord_death_s after victory locks"; the lead's order of Dec 4, 2026, 8:04 PM MT:
+ * "a lord in a break or dying must draw as the fight draws: the ring kept at its place, the arena item in the
+ * fight's form"). The lords' frame writes the two behind its switch (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES); with it off the stage is 'fight' through both, so nothing drawn today
+ * changes. What a break or a death shows of its own is the fight's pose and the lords' moments, not the ring.
+ */
+export function drawnStage(stage: BossStage): 'warning' | 'fight' | 'dead' {
+  return stage === 'break' || stage === 'dying' ? 'fight' : stage;
+}
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;
@@ -681,12 +1445,33 @@ export const WARNING_SOLID = 'solid';
  * has them.
  * PICK (the ruling above names no look for a slow hazard before its maker writes one, and forbids a danger
  * look): until then a slow hazard is listed under `neutral` too. To undo: isPlainNeutral below.
- * A NEED of the contract (kit/REQUESTS.md R71, the lead's): the plan gives some of these marks a look of
- * their own ("a neutral broken spark at the death point", game-plan/ENEMIES-behaviours.md l.302; the
- * bone-gold aura, game-plan/ENEMIES-elites.md l.568); a hazard does not name its mark, and the scene reads
- * neither the attack's name nor the bag for it, so `neutral` is one look for all of them.
+ * The plan gives some of these marks a look of their own ("a neutral broken spark at the death point",
+ * game-plan/ENEMIES-behaviours.md l.302; the bone-gold aura, game-plan/ENEMIES-elites.md l.568). A hazard
+ * names its mark since kit/REQUESTS.md R71 (src/sim/contract/types.ts, Hazard.mark and NEUTRAL_MARK_KINDS),
+ * and the scene hands the printed word on in the item's `mark` (model.ts, hazard: `it.mark = printed.kind`);
+ * it reads neither the attack's name nor the bag. Where a maker writes no word yet (the lead's mail of Dec 5,
+ * 2026, 4:22 AM MT: the `aura` is the elites' builder's to write, the `spark` the enemies' builder's),
+ * `neutral` is one look for all of them, as before.
  */
 export const WARNING_NEUTRAL = 'neutral';
+
+/** The contract's word of a broken neutral aura about a body (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS), as the item's `mark` carries it. */
+export const AURA_MARK = 'aura' satisfies NeutralMarkKind;
+
+/**
+ * THE GAP BETWEEN AN AURA'S LINE, WHERE IT BEGINS, AND THE SMALL BAR OF THE BODY IT STANDS ABOUT, in L (the
+ * lead's rulings of Dec 6, 2026, 9:58 AM MT: "the Rally's aura rim begins clear of the boss's bar by a named
+ * gap; the bar stays", and of 10:23 AM MT on the sheet of both ways: "THE GAP 0.10 L: YOUR PICK YES, as a
+ * NAMED value of the scene's in one place with its PICK line (not typed where it is used), the same in L in
+ * every window"). The scene writes the bar's farthest corner from the aura's middle and this gap as the
+ * item's `size2` (model.ts, auraBegins; src/contracts/world.ts, WorldItem.size2 on an aura: the radius the
+ * whole of the line stands outside when it begins); the line's breadth is the painter's alone.
+ * PICK (no line of the plan names a gap between a harmless cue and a body's bar; game-plan/ENEMIES-elites.md
+ * l.43 gives the aura its radius and its time alone): a tenth of a L, the gap of way A on that sheet (MEASURED
+ * there from the drawn pictures: 9, 10 and 13 px on the computer, the upright phone and the iPad). To undo:
+ * this one value; 0 lays the line against the bar's corner.
+ */
+export const AURA_BAR_GAP_L = 0.1;
 
 /**
  * Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark, the
@@ -803,6 +1588,47 @@ export function gemEdgeColour(fallback: number): number {
   return m ? parseInt(m[1]!, 16) : fallback;
 }
 
+/**
+ * How far a shot in flight is drawn above its ground point, in L (game-plan/BALANCE-feel.md l.198: "Shots in
+ * flight are drawn lifted above their ground shadow by `shot_flight_height_L` ... The shadow marks the ground
+ * point"). The item of a shot says the ground point (the rules' place): the lift is the drawing's, up the
+ * screen, and the round the listed weapons give way in is about the drawn missile (the same file, l.206).
+ * PICK (game-plan/BALANCE-feel.md l.204, "the shot appears at the painted muzzle of the S1 key ... and its
+ * height eases to the flight height within its first `shot_settle_L` of travel": no painter names a muzzle
+ * yet, and a hazard says no place it was loosed from): a shot is at the flight height from its first picture
+ * to its last, with no easing. To undo: this function's readers take a height by the travel.
+ */
+export function shotLiftL(): number {
+  return settingNumber('shot_flight_height_L');
+}
+
+/**
+ * The shadow of a shot in flight, on its ground point (game-plan/BALANCE-feel.md l.200: "on the centre of the
+ * collision disk, as wide as the disk and half as tall (`shot_shadow_w_share`, `shot_shadow_h_share`) ...
+ * Colour the plan's contact-shadow colour ... strength `shot_shadow_alpha`"): its width and height as shares
+ * of the disk's, its colour as a number and its strength. The soft edge (`shot_shadow_feather_L`) is the
+ * painted shot's: a stand-in's shadow has a hard edge.
+ */
+export function shotShadow(): { wShare: number; hShare: number; colour: number; alpha: number } {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('contact_shadow_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from contact_shadow_rgb: "${settingWord('contact_shadow_rgb')}"`);
+  return { wShare: settingNumber('shot_shadow_w_share'), hShare: settingNumber('shot_shadow_h_share'), colour: parseInt(m[1]!, 16), alpha: settingNumber('shot_shadow_alpha') };
+}
+
+/**
+ * The grey a body cleared at a boss's warning turns to (DrawItem.ash; game-plan/ENEMIES-bosses.md l.67, "fades
+ * to grey ash"), as a number.
+ * PICK (l.67 names the ash grey and gives it no value, and no line of the plan holds a colour named for ash):
+ * the plan's one pale neutral grey, the inside of a harmless cue (`neutral_cue_inner_rgb`,
+ * game-plan/GAME-PLAN-settings.md; "neutral, not the danger colour"), so that the clearing "reads as the
+ * boss's arrival and not as a kill by the rider". To undo: the setting's name below.
+ */
+export function ashColour(): number {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('neutral_cue_inner_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from neutral_cue_inner_rgb: "${settingWord('neutral_cue_inner_rgb')}"`);
+  return parseInt(m[1]!, 16);
+}
+
 /** The looks of gold on the ground. */
 export const COIN_LOOKS = ['coin', 'pouch', 'purse'] as const;
 
@@ -856,6 +1682,15 @@ export type RingLook = (typeof RING_LOOK_WORDS)[number];
  */
 export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
 /**
+ * The rings that lie on the ground under the marks: the Level Up ring (the event `levelEarned`; the lead's
+ * ruling of Dec 6, 2026, 1:12 AM MT, on the effects' painter's ask: "THE RING UNDER THE BODIES, hard inner
+ * edge and soft outer: YES ... the ring is an item on the ground under every body and above the floor; a
+ * danger mark is never covered by it (it lies under every hazard's fill, as the War Banner's rally does)").
+ * Its kind and look are what they were, `ring` and `level`: its place in the list alone moved (model.ts,
+ * list), from over the knight to the floor, under every hazard's fill and under every body.
+ */
+export const RINGS_UNDER_THE_MARKS: readonly RingLook[] = ['level'];
+/**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
  * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
  * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
@@ -907,6 +1742,22 @@ export function eliteComingFromL(): number {
 }
 
 /**
+ * The plan's border for a marker on the edge of the view, as its two insets in L of the ground
+ * (game-plan/BALANCE-feel.md l.405, the HUD-safe edge-marker boundary: "an inner rectangle inset 0.50 L
+ * from left, right, and bottom edges and 0.30 L below the bottom of the top HUD strip"): `sides`, inside the
+ * left, the right and the foot edge; `underStrip`, under the foot of the top strip.
+ * Read where the other markers read them (src/ui/edge-marker.ts, hudSafe: the data's two names), so that the
+ * chest's marker and the gold cue of an elite coming on stand on one border (the lead's ruling of Dec 9,
+ * 2026, 4:55 AM MT: "Whether you call it or read the two numbers where it reads them is yours; copy no
+ * figure"). PICK: the two numbers read here and not hudSafe called, since no file of the scene reads the
+ * HUD's (src/ui/ reads the scene's); tests/scenes/level/coming-border.test.ts holds the cue's place to
+ * hudSafe's own rectangle in the four windows. To undo: hudSafe called in model.ts.
+ */
+export function edgeMarkerInsetsL(): { sides: number; underStrip: number } {
+  return { sides: proseNumber('edge_marker_inset_sides_bottom_L'), underStrip: proseNumber('edge_marker_inset_below_top_hud_L') };
+}
+
+/**
  * The looks, on the kind `shape`, of the knight's weapons' shapes that lie on the ground: a trail, a smoke.
  * The model lists them under the bodies; every other shape over them (kit/REQUESTS.md R60; the lead's
  * ruling of Dec 3, 2026, 9:02 AM MT: "a shape that lies on the ground (looks mutation_fire and censer) is
@@ -920,8 +1771,17 @@ export function eliteComingFromL(): number {
  * in your one capped layer"): outside that layer the puff over a smoke stood over the cap of
  * game-plan/BALANCE-weapons.md l.1211 ("never draw above this opacity anywhere"). It is then listed under
  * the bodies and the knight, as every look of this list is.
+ * The Iron Snares' snare and the Plague Mire's pool with them (the effects' painter's ask of Dec 9, 2026,
+ * 7:43 AM MT: "two looks listed with the ground looks by the look alone ... each lists one kind of shape and
+ * no other, both forms ... SO THAT each lies under the bodies in the ground looks' one capped layer"). The
+ * plan's line of the cap names both (game-plan/BALANCE-weapons.md l.1211: "ground effects (Censer smoke,
+ * Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere"). The rules say each
+ * by one circle and nothing else, in the plain form and the evolved (src/sim/weapons/iron_snares.ts,
+ * `snare<n>`; src/sim/weapons/plague_mire.ts, `pool<n>`; tests/scenes/level/ground-snares-pools.test.ts
+ * reads them off the weapons). NOT of this list: the fusion `stormward_snares` (his words: "NOT IN THIS ASK").
+ * The two stand at the END of the list: the tests take its first looks by their place.
  */
-export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight'];
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight', 'iron_snares', 'plague_mire'];
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
@@ -951,10 +1811,249 @@ export function traceLooks(): string[] {
   return Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot));
 }
 
-/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
-export function isGroundShape(look: string): boolean {
-  return GROUND_SHAPE_LOOKS.includes(look);
+/**
+ * THE WING SWEEP (the lead's two rows of Dec 7, 2026, 5:29 AM MT, ruled on the effects' painter's film, offer
+ * A: "the light rides and turns with the knight while the wing is open"):
+ *  (1) "the two boxes of the look mutation_holy are listed on after they leave the rules list, not for
+ *      SHAPE_KEPT_S but to the step the knights wing begins to close: the steps of the riders cue of the wing
+ *      less its closing share, read by name from the riders rig wing ..., counted from the tick of the rules
+ *      event weaponFired whose weapon is mutation_holy, on the scenes own clock as a short show; on each step
+ *      each box is listed anew as the rules would lay it on that step: at the knights shown place, across his
+ *      way of that step, as CHARGE_BLOCK follows him; stateSince the sweeps tick; t the share of that life
+ *      gone; in the layer under the marks, outside the cap."
+ *  (2) "the riders item says the tick of the last weaponFired of mutation_holy" (DrawItem.sweepAt).
+ *  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+ * The look is the Holy line's id as the rules name its shapes (src/sim/weapons/frame.ts, mutationId), made
+ * of the word the rider's rig knows the line by; the shape is the kind of the wings' geometry
+ * (src/sim/weapons/mutation.ts, holy: `shapeBox`, a box a side for one tick).
+ *
+ * PICKS, each with what undoes it (no plan line names the light: game-plan/BALANCE-build.md l.159 gives the
+ * wings their rule alone):
+ *  (a) WHAT A SWEEP IS. The rules fire `weaponFired` of this line at the Radiant Glory's flash too
+ *      (mutation.ts, holy, the third stage), which lays circles and opens no wing. A sweep is that event on
+ *      a tick on which the rules list a BOX of the look begun on that tick. To undo: model.ts, wingSwept.
+ *  (b) THE LIFE, in whole steps: the first whole step the knight's painter lays the closing picture on
+ *      (wingOpenSteps, below). The light is listed on every step before it and on none from it on; `until`
+ *      is that step, so `t` is the contract's own share (now less `stateSince` over `until` less
+ *      `stateSince`), 0 on the sweep's tick and under 1 on its last picture.
+ *  (c) THE CLOCK: the gate's count, as the flash of the Charge's block is aged (model.ts, shapes): where the
+ *      world stands the light runs out, and its ticks and the rider's `sweepAt` are earlier by what the
+ *      world has stood since the sweep, so that light and wing run out together. To undo (the light and the
+ *      wing then stand with the world and go on from where they stood): model.ts, wingOff, return 0.
+ *  (d) UNDER REDUCED AND OFF the two boxes are listed as before the row: on their tick and the scene's short
+ *      kept time, where the rules laid them, in the ground looks' capped layer. `sweepAt` is told all the
+ *      same: what the knight's wing does under those words is its painter's (sink.flashing).
+ *  (e) THE LAYER: where the Pyre Nova's ring lies (SHAPES_UNDER_THE_MARKS), after it. The look stays a
+ *      ground look (GROUND_SHAPE_LOOKS) for every other reading; its item says `noCap`.
+ */
+export const WING_LOOK = `${MUTATION_HEAD}${riderRig.wing.word}`;
+export const WING_SHAPE = 'box' satisfies AnyShape['kind'];
+/** True for a weapon's shape of the wing sweep: a box of the Holy line (WING_LOOK, WING_SHAPE). */
+export function isWingBox(look: string, shape: string | undefined): boolean {
+  return look === WING_LOOK && shape === WING_SHAPE;
 }
+
+/**
+ * How many steps the knight's wing is open after a sweep, read by name from the rider's rig
+ * (src/world/rider/rig.json, `wing`: `cueS`, the cue's length in seconds, and `beat`, its states each with
+ * its share of the cue; the knight's painter's words of Dec 7, 2026, 5:43 AM MT: "the cue's steps times (1
+ * less the share of the LAST entry of `wing.beat`) ... the painter lays the closing picture from the first
+ * whole step after it"): the first whole step the closing picture is laid on, summed as the painter sums
+ * it (src/world/rider/index.ts, wingState: a state lasts while the steps since the sweep are under the
+ * running sum of share times cue). No number of the game: the painter's rig, read, never typed.
+ */
+export function wingOpenSteps(): number {
+  const cue = riderRig.wing.cueS * stepHz();
+  const beat = riderRig.wing.beat as [state: string, share: number][];
+  let to = 0;
+  for (let i = 0; i < beat.length - 1; i++) to += beat[i]![1] * cue;
+  return Math.ceil(to);
+}
+
+/** The Cathedral of Dawn: the look of its shapes, the fusion's id (src/sim/weapons/cathedral_of_dawn.ts). */
+export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
+
+/**
+ * The knight's weapons' shapes that lie on the ground by their look AND the kind of their shape, where the
+ * look alone does not say it (GROUND_SHAPE_LOOKS holds the looks that lie on the ground whatever their
+ * shape). Written as SHAPES_UNDER_THE_KNIGHT is.
+ * THE CATHEDRAL OF DAWN'S SMOKE (the keeper's row O2110; the lead's order of Dec 8, 2026, 12:09 PM MT, term
+ * (a): "known apart by what the rules say, the look and the kind of the shape, as SHAPES_UNDER_THE_KNIGHT
+ * pairs them ..., by no guess from a size or a place"): the fusion says its smoke as a circle that goes with
+ * the knight and every beam of its star, and every tell of one, as a box (cathedral_of_dawn.ts: `show(f,
+ * 'smoke', circle)`, `flash(f, 'beam…', shapeBox)`, `show(f, 'tell…', shapeBox)`), all by the one look. The
+ * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
+ * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
+ * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
+ * list.
+ */
+export const SHAPES_ON_THE_GROUND: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [CATHEDRAL_LOOK, 'circle'],
+];
+
+/**
+ * True for a weapon's shape that lies on the ground: by its look alone (GROUND_SHAPE_LOOKS), or by its look
+ * and the kind of its shape (SHAPES_ON_THE_GROUND). The kind is the rules' own (WeaponShape.shape.kind), as
+ * the item keeps it (DrawItem.shape); asked without one, a look of the pairs is no ground look.
+ */
+export function isGroundShape(look: string, kind?: string): boolean {
+  if (GROUND_SHAPE_LOOKS.includes(look)) return true;
+  if (kind === undefined) return false;
+  for (const [l, k] of SHAPES_ON_THE_GROUND) if (l === look && k === kind) return true;
+  return false;
+}
+
+/**
+ * The knight's weapons' shapes that are listed under the knight and over every enemy and its marks, each by
+ * its look and the kind of its shape (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT:
+ * "THE KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... the pulse's circle
+ * (the look of mutation_steel that the painter steelPulse draws) and the breath's sector (mutation_frost,
+ * frostBreath) are listed in the pass that ... already holds for the rings of a take"; "NOT in the row: any
+ * other look of his weapons"). The pulse's CAPSULE (the bundle of a pushed body) is not of the row (the
+ * lead's ruling of 5:34 PM MT, point 2: "It stays as (iii) of 4:00 PM says"). It rests on that word and on
+ * no plan line. To undo: an empty list.
+ *
+ * AND THE LANCE'S BEAM (the lead's order of Dec 5, 2026, 10:01 PM MT, (a), after Brandon's word of 9:31 PM
+ * MT: "the Lances beam laid under the knight where it would cross his picture: build it now"): the Lance's
+ * capsule, its thrust and its tell, live and kept alike. The rules root the lane at his place on the ground
+ * (src/sim/weapons/knight_lance.ts) and lay it the way he rides, of any angle: ridden up the screen it runs
+ * through his whole picture, and listed over him it hid him. Under him it is seen wherever his picture is
+ * not, and it stays over every enemy and its marks.
+ * PICK (the order names the Lance; no plan line): the Unbroken Charge's capsule with it (its couched lane and
+ * its thrust: the fusion's lane is the Lance's own, rooted at the same place the same way,
+ * src/sim/weapons/unbroken_charge.ts). The Sunder's burst and the Charge's wave are circles at the lane's far
+ * end and stay over him. To undo: drop the row.
+ *
+ * AND THE FROST HORN'S CONE (the lead's ruling of Dec 5, 2026, 11:55 PM MT: "Frost Horns cone joins the shapes
+ * under the knight in T51, yes"): the Horn's sector, plain and evolved (one look), live and kept alike. The
+ * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
+ * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
+ * drop the row.
+ */
+export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  ['mutation_steel', 'circle'],
+  ['mutation_frost', 'sector'],
+  [LANCE_LOOK, 'capsule'],
+  [CHARGE_LOOK, 'capsule'],
+  [HORN_LOOK, 'sector'],
+];
+
+/**
+ * The knight's weapon's shape that is laid from the mount's muzzle, by its look and the kind of its shape
+ * (kit/REQUESTS.md R112 and R122; BUILD-56, point 4: "the frost breath is the mount's and leaves the
+ * muzzle"): the breath's sector, the second row of SHAPES_UNDER_THE_KNIGHT. Its item names the muzzle's
+ * point in its second place (model.ts, list).
+ */
+export const BREATH_FROM_THE_MUZZLE: readonly [look: string, shape: 'sector'] = ['mutation_frost', 'sector'];
+
+/** The Pyre Nova: the look of its shapes, the weapon's id (src/sim/weapons/pyre_nova.ts), plain and evolved alike. */
+export const PYRE_LOOK = 'pyre_nova';
+
+/**
+ * The knight's weapons' shapes that lie ON THE GROUND UNDER THE DANGER MARKS, each by its look and the kind
+ * of its shape (the effects' painter's ask of Dec 6, 2026, 2:18 AM MT, next in the scene's order by the
+ * lead's mail of 3:15 AM MT: the Pyre Nova's ring "ON THE GROUND ... after the floor and before the first
+ * mark's fill, so under every hazard's fill and under every body, the knight's too"): the Pyre Nova's ring,
+ * the band the rules show for its whole growth (pyre_nova.ts, `show`), plain and evolved alike (one look),
+ * live and kept alike. It is listed where the Level Up ring is (RINGS_UNDER_THE_MARKS): no danger mark is
+ * ever under it.
+ * It is NOT of the ground looks' one capped layer (GROUND_SHAPE_LOOKS; view.ts, isGroundLook): that layer
+ * lies over the marks, and the ask is under them.
+ * PICK (no plan line names the ring's place: game-plan/BALANCE-weapons.md l.422 to l.465 gives its rules and
+ * l.1211 the ground effects' cap): the ask as it is worded; the row is the look WITH its kind, so a shape of
+ * another kind under that look (the rules lay none) stays over the bodies as every other shape. The fusion's
+ * ring (frostfire_maelstrom, which reads the same band) is not asked and not moved. To undo: drop the row.
+ */
+export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [PYRE_LOOK, 'ring'],
+];
+
+/** The Greatsword: the look of its shapes, the weapon's id (src/sim/weapons/greatsword.ts), plain and evolved alike. */
+export const SWORD_LOOK = 'greatsword';
+
+/**
+ * The word of a weapon's shape listed ONCE MORE as its reach on the ground (the item's `state`; the first
+ * listing keeps the rules' phase). It is a shape of the knight's weapon and no mark: no reader of danger
+ * reads it (the lead's bound of Dec 6, 2026, 10:37 AM MT).
+ */
+export const SHAPE_REACH = 'reach';
+
+/**
+ * The rules' phase of a weapon's shape that warns and cannot hit yet (src/sim/contract/types.ts,
+ * WeaponShape.phase), as the item's `state` says it. A shape in it has no reach twin (model.ts, shapes).
+ */
+export const SHAPE_TELL = 'tell' satisfies WeaponShape['phase'];
+
+/**
+ * The knight's weapons' shapes that are listed A SECOND TIME, ON THE GROUND UNDER THE DANGER MARKS, each by
+ * its look and the kind of its shape (the effects' painter's ask of Dec 6, 2026, 10:38 AM MT, row 1, on the
+ * lead's ruling of the reach sheet: "Brandon could not tell where his weapons hit"; the lead's yes of 10:37
+ * AM MT): the Greatsword's sector, plain and evolved alike (one look), live and kept alike. The first
+ * listing stays where it is, over the bodies ("the cut's arc stays over the bodies"); the second lies where
+ * the Pyre Nova's ring does (SHAPES_UNDER_THE_MARKS) and carries the first's every word but `state`, which
+ * says SHAPE_REACH. It is listed on the pictures the first is listed on and on no other.
+ * PICK (no plan line names a reach on the ground for the sword: game-plan/BALANCE-weapons.md gives its
+ * rules alone): the ask as it is worded; the row is the look WITH its kind. To undo: drop the row.
+ *
+ * AND THE LANCE'S LANE (the lead's row of Dec 6, 2026, 12:16 PM MT, for the short round after T53, with the
+ * effects' painter: "the kept band of the Lance ... lies OVER the bodies in the lane and greys them; it goes
+ * on the ground under the bodies and the marks, as the reach of the Greatsword is listed; the live thrust
+ * stays where it is"): the Lance's capsule, plain and evolved alike (one look), live and kept alike, as the
+ * sword's sector is. The first listing stays under the knight and over the enemies (SHAPES_UNDER_THE_KNIGHT);
+ * the second carries its every word but `state` and lies where it lay on its last live tick for the kept
+ * steps, as the first does (the lead's bound of 10:35 AM MT: the band "does NOT turn or travel with him").
+ * Which of the two the band is laid for is the painter's (src/world/effects/weapons.ts).
+ * PICK (the row names the Lance; no plan line): the Unbroken Charge's capsule is NOT of the row, though it
+ * is under the knight with the Lance's: no band is ruled for the fusion's lane. To undo: its row here.
+ */
+export const SHAPES_REACH_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
+  [SWORD_LOOK, 'sector'],
+  [LANCE_LOOK, 'capsule'],
+];
+
+/** True for a weapon's shape of that look and kind that is listed once more as its reach under the marks (SHAPES_REACH_UNDER_THE_MARKS). */
+export function isShapeReachUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_REACH_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
+
+/** True for a weapon's shape of that look and kind that is listed on the ground under the marks (SHAPES_UNDER_THE_MARKS). */
+export function isShapeUnderTheMarks(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_MARKS) if (l === look && s === shape) return true;
+  return false;
+}
+
+/** True for a weapon's shape of that look and kind that is listed under the knight (SHAPES_UNDER_THE_KNIGHT). */
+export function isShapeUnderTheKnight(look: string, shape: string | undefined): boolean {
+  for (const [l, s] of SHAPES_UNDER_THE_KNIGHT) if (l === look && s === shape) return true;
+  return false;
+}
+
+/**
+ * THE QUIET MARK OF HIS FACING (Brandon's word of Dec 5, 2026, 9:31 PM MT: "I have no way to know where my
+ * attack is coming from"; the lead's order of 10:01 PM MT, (c): "THE QUIET MARK: the marks painter builds the
+ * painter of the blade (clear of his picture, the tone of his contact shadow, still, under every body and
+ * danger mark; addendum 036) ... you lay it from the rules told facing"; ruled at 10:08 PM MT: "one item,
+ * kind warning, look facing, the knights shown place, the angle of rider.dir, his radius; under the first
+ * danger mark and every body; one switch FACING_MARK: YES").
+ * ONE item of the kind `warning` and the look FACING_MARK_LOOK, the form '': x, y the knight's shown place
+ * of that picture, `angle` the way his forward weapons go in radians (aim.ts: 0 to the right, a quarter turn
+ * down the screen), `size` his radius, the id FACING_MARK_ID, no flag, and nothing else. It is listed over
+ * the floor and what lies flat on it as a foot, and before the first danger mark, every warning of another
+ * look and everything that stands or lies loose (model.ts, list). A body's contact shadow is painted inside
+ * the body's own item, so the mark lies under those shadows.
+ * Listed ONLY where a painter of that very look answers (the marks' painter registers it by its own look):
+ * with none the picture is as it was, and no stand-in is drawn for it. As the roar's gust (roar-gust.ts) it
+ * is the scene's own item of the row `warning` and no look of WARNING_LOOKS: it is no danger mark, has no
+ * card, is never listed a second time as a line, and nothing of the dim, the cut or the cover reads it (each
+ * reads the kind `hazard`).
+ * FACING_MARK is the one switch: false lists none. To undo: false.
+ */
+export const FACING_MARK = true;
+export const FACING_MARK_LOOK = 'facing';
+export const FACING_MARK_ID = 0;
 
 /**
  * The most opacity the ground looks are drawn at, all of them together (kit/REQUESTS.md R70, the lead's
@@ -981,6 +2080,67 @@ export const CHANNEL_WHOLE = 255;
  */
 export function groundShownAt(): number {
   return Math.floor(groundAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
+/**
+ * THE CENSER'S SMOKE OUTSIDE A MARK (kit/addenda/022, rule 1, and 049, rules 1 and 5; the lead's order of
+ * Dec 8, 2026, 11:17 AM MT: "look censer, base and Thurible, not mutation_holy"). The look its smoke is listed
+ * by: the Censer's id of the data, in both its forms (GROUND_SHAPE_LOOKS holds it).
+ */
+export const SMOKE_LOOK = 'censer';
+
+/** True for the look of the Censer's smoke. */
+export function isSmokeLook(look: string): boolean {
+  return look === SMOKE_LOOK;
+}
+
+/**
+ * The most the Censer's smoke is drawn at where no danger mark as painted lies under it
+ * (`censer_smoke_alpha_max_outside_mark`). A share above 0, 1 at most.
+ */
+export function smokeAlphaMax(): number {
+  const most = settingNumber('censer_smoke_alpha_max_outside_mark');
+  if (!(most > 0) || most > 1) throw new Error(`The most opacity of the Censer's smoke outside a mark is a share above 0 and 1 at most, got ${most}`);
+  return most;
+}
+
+/**
+ * The strength the smoke's own layer is shown at (view.ts, SMOKE_LAYER): its most brought down to a whole
+ * step of a screen's channel, as the ground looks' is (groundShownAt) and for its reason.
+ */
+export function smokeShownAt(): number {
+  return Math.floor(smokeAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
+/**
+ * The strength the ground looks' texture is drawn at INTO the smoke's, where a smoke's layer stands (the
+ * lead's word of Dec 8, 2026, 11:31 AM MT on rule 4 of addendum 022: "nest them ... so that the others alone
+ * stand at 0.35, the smoke alone at 0.45, and the two together never over 0.45"): the ground looks' most over
+ * the strength the smoke's texture is shown at, brought down to a whole step of a channel. The two strengths
+ * one after the other are then at or under the ground looks' most on every pixel.
+ * Where the smoke's setting is not over the ground looks' most the share is the whole, and the other ground
+ * looks stand under the smoke's setting while a smoke stands: never over either.
+ */
+export function groundUnderSmokeAt(): number {
+  return Math.min(1, Math.floor((groundAlphaMax() / smokeShownAt()) * CHANNEL_WHOLE) / CHANNEL_WHOLE);
+}
+
+/**
+ * The share of what a part of the Censer's smoke asks that its second laying is laid at, inside a mark, in
+ * the ground looks' layer (view.ts, endRun; rule 2 of addendum 022: inside a mark "the smoke there at 0.18 at
+ * most", the smoke's most times `effect_in_mark_alpha`). The share of R88 (listedInMarkShare) brought down so
+ * that a part that asks the smoke's most reaches the screen at that product's floor on a screen's channel:
+ * the product is no whole number of steps, and the share itself read one step over it on the pixels
+ * (MEASURED on the dev page, dev/smoke-cap.mjs, Dec 8, 2026: 46 of 255 where 45.9 is the most). What the
+ * ground looks' texture reaches the screen at while a smoke's stands is groundUnderSmokeAt() times
+ * smokeShownAt(), and a part of that layer is laid at its strength over groundAlphaMax(). Never over R88's share.
+ */
+export function smokeInMarkShare(): number {
+  const most = smokeAlphaMax();
+  const share = listedInMarkShare();
+  const onScreen = Math.floor(most * share * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+  const reach = groundUnderSmokeAt() * smokeShownAt();
+  return Math.min(share, (onScreen * groundAlphaMax()) / (most * reach));
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1011,10 +2171,79 @@ export function riderRadius(): number {
  */
 export const MOUNT_HALF_LENGTH_L = 1 / 2;
 
-/** Which hits get a damage number: the setting damage_numbers (GAME-PLAN-settings.md l.38), `off`, `big_hits` or `all`. */
+/**
+ * THE NUMBERS' STACK (the lead's ruling of Dec 5, 2026, 2:55 PM MT, on the second eye's four crops of numbers
+ * laid over one another in a crowd): "(a) a number born where its laid box would meet the box of a number not
+ * yet half faded is laid above that number, clear of its box by 2 px; (b) at most two such steps, so a stack
+ * of three; where the third place is taken as well, the OLDEST of that stack lets go at once and the new one
+ * takes the lowest free place; (c) no number moves after it is born (no sliding) and none is summed with
+ * another ...; (d) where a big hit and a plain hit contest a place, the plain one is the one let go; (e) a
+ * number never climbs into the HUDs top strip: there it is laid beside, not above."
+ * PICK (the three numbers are the ruling's own and no row of the plan holds them: game-plan/BALANCE-feel.md
+ * l.153 to l.161 give a figure its floors and no place among other figures; game-plan/GAME-PLAN-settings.md
+ * l.38 says which hits get one): named here, each once, until the plan has rows for them (a need of the
+ * plan, in the report). To undo: the three lines.
+ *  - NUMBER_CLEAR_PX: "clear of its box by 2 px", read as pixels of the canvas (the stills the ruling was made
+ *    on are measured in them), so half as many points on a screen of two pixels a point.
+ *  - NUMBER_STEPS_MOST: "at most two such steps, so a stack of three".
+ *  - NUMBER_HALF_FADED: "not yet half faded", the share of the strength a figure is laid with at its birth
+ *    under which it is met by nothing.
+ */
+export const NUMBER_CLEAR_PX = 2;
+export const NUMBER_STEPS_MOST = 2;
+export const NUMBER_HALF_FADED = 1 / 2;
+
+/**
+ * The three words of the setting damage_numbers (game-plan/GAME-PLAN-settings.md l.38: "`off` hides hit
+ * numbers; `big_hits` shows crits, Smite hits, evolved hits and boss hits only; `all` shows every hit"), and
+ * the three as a list: a word handed to the scene is one of them (model.ts, setDamageNumbers).
+ */
+export const DAMAGE_NUMBERS = { off: 'off', bigHits: 'big_hits', all: 'all' } as const;
+export const DAMAGE_NUMBERS_WORDS: readonly string[] = [DAMAGE_NUMBERS.off, DAMAGE_NUMBERS.bigHits, DAMAGE_NUMBERS.all];
+
+/** Which hits get a damage number where the player's word was never handed: the start of the setting damage_numbers (GAME-PLAN-settings.md l.38), `off`, `big_hits` or `all`. */
 export function damageNumbersWord(): string {
   return settingWord('damage_numbers');
 }
+
+/**
+ * The word of a hit no weapon of the rider dealt (src/sim/contract/events.ts, enemyHit: "a hit no weapon of
+ * the rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'`; such a hit is credited to no
+ * weapon, whatever `weapon` holds"). Such a hit lists no trace from the knight and jolts nothing; the body's
+ * flash and the spark stay (kit/REQUESTS.md R109; the lead's order of Dec 4, 2026, 11:51 AM MT).
+ */
+export const HIT_BY_ENEMY = 'enemy' satisfies NonNullable<Extract<SimEvent, { type: 'enemyHit' }>['source']>;
+
+/**
+ * Whether a hit no weapon of the rider dealt gets a damage number where the setting would give a weapon's
+ * hit of its kind one.
+ * PICK (game-plan/GAME-PLAN-settings.md l.38 names the hits of the rider's weapons, "crits, evolved-weapon
+ * hits and boss hits", and no hit one foe deals another; the lead's order of Dec 4, 2026, 11:51 AM MT: "The
+ * number waits on the manager's word (my pick to it: none in any setting); build it so that one line
+ * switches it"): none, in every word of the setting. To undo: `true` here, and such a hit is numbered as a
+ * weapon's hit of its kind is; nothing else reads the pick (hitNumbered below).
+ */
+export const ENEMY_HIT_NUMBERED: boolean = false;
+
+/**
+ * Whether a hit gets a damage number: `word` the setting damage_numbers, `big` whether the hit is a big one
+ * (isBigHit), `byEnemy` whether no weapon of the rider dealt it (HIT_BY_ENEMY).
+ */
+export function hitNumbered(word: string, big: boolean, byEnemy: boolean): boolean {
+  if (!DAMAGE_NUMBERS_WORDS.includes(word)) throw new Error(`The scene has no rule for damage_numbers "${word}"`);
+  if (byEnemy && !ENEMY_HIT_NUMBERED) return false;
+  return word === DAMAGE_NUMBERS.all || (word === DAMAGE_NUMBERS.bigHits && big);
+}
+
+/**
+ * The way a spark says where no blow of the knight's made it (a hit by HIT_BY_ENEMY).
+ * PICK (the event names no place the blast came from: src/sim/contract/events.ts, enemyHit holds the struck
+ * body's `pos` alone; kit/REQUESTS.md R15 gives the spark "the direction of the blow", which for every other
+ * hit is the way from the knight): the way 0, one way for every such spark, and not the way from the knight,
+ * who dealt nothing. A need of the contract: the place the blast came from. To undo: blowAngle in its place
+ * (model.ts, case enemyHit).
+ */
+export const NO_BLOW_ANGLE = 0;
 
 /**
  * The forms whose body is a boss's for a hit's number: a boss's and a giant's (src/sim/contract/types.ts
@@ -1091,6 +2320,27 @@ export function numberColours(): { big: number; plain: number } {
 /** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (game-plan/GAME-PLAN-settings.md l.101). */
 export function cutFadeS(): number {
   return proseNumber('reduce_motion_boss_camera_crossfade_s');
+}
+
+/**
+ * The name of the most the field's zoom moves in a second (kit/addenda/031; the rider's rule,
+ * src/sim/rider/field-zoom.ts, reads the same name guarded).
+ */
+export const FIELD_ZOOM_RATE = 'field_zoom_rate_per_s';
+
+/**
+ * The most the field's zoom moves in one tick: `field_zoom_rate_per_s` times the step's seconds (kit/addenda/031,
+ * rule 8; the lead's YES of Dec 5, 2026, 1:01 PM MT). A change of the rules' zoom no larger than this is a drift
+ * of the field and no step: Reduce motion's cross-fade is not laid over it (model.ts, the cut).
+ * READ GUARDED, as the rider's rule reads it: a data that holds no such name has no such rule, and this is 0,
+ * under which the cut's detector is the one of before the rule, to the bit. A name that is no number throws.
+ * `table`: the settings read; the data's own unless a test hands another.
+ */
+export function fieldDriftPerTick(table: Readonly<Record<string, { readonly kind: string; readonly value: unknown } | undefined>> = settings): number {
+  const s = table[FIELD_ZOOM_RATE];
+  if (s === undefined) return 0;
+  if (s.kind !== 'number' || typeof s.value !== 'number') throw new Error(`setting ${FIELD_ZOOM_RATE} is not a number in src/data/settings.json`);
+  return s.value * stepSeconds();
 }
 
 /** The most bodies of any cap row, for a pool's first size (the cap rows of the plan, read from the data). */
@@ -1178,6 +2428,25 @@ export function isKnight(it: { readonly kind: string; readonly form: string }): 
 }
 
 /**
+ * The ticks the burst at a death lives (not the kept circle of a mutation line's one tick, which keeps the
+ * stand-in's figure: model.ts, keptAfter): the plan's Steel fall, "`steel_blood_fade_s` 0.50 s; no pools, stains or limbs"
+ * (game-plan/ENEMIES-behaviours.md l.63, the table of the falls, the row Steel, the column Remnant), read by
+ * the data's name (the lead's ruling of Dec 7, 2026, 12:31 AM MT: "the sprays life is read from the datas name
+ * and not typed"; before it the stand-in's own LIFE_S.burst stood here, which stays the stand-in's figure in
+ * the chest ring's sum). The effects' painter imports it (his word of 1:02 AM: the item's `t` alone times his
+ * picture, and he reckons the shares of the cut, the fan and the spray inside it himself).
+ * ONE LIFE FOR EVERY DEATH: a regular's, an elite's, a giant's, a part's, a child's, a helper's, a lord's and a
+ * boss's burst live the same ticks; the scene lays one burst a record `enemyKilled` and reads no form for it.
+ * PICK (game-plan/ENEMIES-behaviours.md l.59, "Use the killing hit's element", and l.64 to l.68, the other
+ * five elements' remnants of 1.00 s to 2.00 s): the record of a death names no element (src/sim/contract/
+ * events.ts, enemyKilled), so every burst lives the Steel row's figure, the one the tree's painter draws. To
+ * undo: this function.
+ */
+export function deathBurstTicks(): number {
+  return ticksOf(settingNumber('steel_blood_fade_s'));
+}
+
+/**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
  * l.97; the same in game-plan/ENEMIES-animation.md l.112, which the data build holds equal to it).
  */
@@ -1186,14 +2455,40 @@ export function hitFlashS(): number {
 }
 
 /**
- * The most flashes one body shows in a second. PICK (game-plan/GAME-PLAN-settings.md l.96 and l.97 give the
- * flash its length and no rest between two flashes of one body; game-plan/ENEMIES-behaviours.md l.588 says a
- * bright pulse is "never a strobe"): a borrowed cap, the one the same row of the plan gives its other pulse,
- * the boss warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes;
- * every hit still leaves its trace, its spark and its number.
+ * The most times one body begins a flash in a second, by the word of the player's `flashing` (the manager's
+ * BUILD-55, by the lead's mail of Dec 4, 2026, 9:56 AM MT: "WITH FLASHING ON A BODY BEGINS A FLASH AT MOST
+ * THREE TIMES IN ANY ONE SECOND; with Flashing reduced once a second, as picked; with Flashing off never",
+ * game-plan/GAME-PLAN-settings.md l.353; the Smite has no case of its own).
+ *  - `on`: the plan's own most, "avoid >3 flashes/s over 20% screen" (l.353).
+ *  - `reduced`: the cap the same row of the plan gives its other pulse, the boss warning's, "(up to 1/s)"
+ *    (l.96): the pick the ruling keeps.
+ *  - `off`: none.
+ * The three are the data's own, a number to a word of the setting (src/data, hitFlashMostPerS: the data
+ * builder's mail of Dec 6, 2026, 10:14 PM MT; before it the first was read here from the plan's cell by a
+ * pattern).
+ * No word handed: the setting's start, as the model shows it (model.ts, setFlashing).
+ * PICK (the ruling gives the count in a second and not how the flashes lie in it): an even rest, the second
+ * shared out among the count (model.ts, flashEvery), as the one flash a second was laid before the ruling.
+ * It is stricter than the ruling's letter: two hits nearer than a share show one flash, where the letter
+ * would let a body spend its three at once and then wear its colours for the rest of the second. To undo:
+ * the one line of model.ts, case enemyHit, that asks the rest. A body hit over and over wears its own
+ * colours between two flashes; every hit still leaves its trace, its spark and its number.
  */
-export function hitFlashMostPerS(): number {
-  return proseNumber('flash_vignette_pulse_max_per_s');
+export function hitFlashMostPerS(word: string = FLASHING.on): number {
+  // a word that is none of the setting's: the setting's start, as before the data named the three
+  return planHitFlashMostPerS((FLASHING_WORDS.includes(word) ? word : FLASHING.on) as FlashingWord);
+}
+
+/**
+ * The colour of the pulse a foe's body shows when a hit lands on it (kit/addenda/047, rule 1: "The pulse a
+ * foe's body shows at a hit is drawn in `HitFlash_rgb`"; rule 2: "Every painter that lays the pulse reads the
+ * colour from the data, and none types it: ... and the scene's stand-ins"), as the number a stand-in lays.
+ * The knight's own flash is not this one (rule 4: "The knight is not ruled here"; standin-style.ts, riderFlash).
+ */
+export function hitFlashColour(): number {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('HitFlash_rgb'));
+  if (!m) throw new Error(`The scene reads no colour from HitFlash_rgb: "${settingWord('HitFlash_rgb')}"`);
+  return parseInt(m[1]!, 16);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1207,6 +2502,8 @@ const HALF_TURN_DEG = 180;
 export interface ShakeNumbers {
   /** The player's slider, as a share from 0 to 1 (`screen_shake_pct`). */
   share: number;
+  /** The slider's whole, as the setting writes it (its start, the top of its range: model.ts, setScreenShake). */
+  wholePct: number;
   /** The slider's share under Reduce motion (game-plan/BALANCE-feel.md l.178, `reduce_motion_screen_shake_pct`). */
   reduceShare: number;
   /** The ceiling at 100%: the most the picture moves, in L, and rolls, in radians. */
@@ -1217,8 +2514,8 @@ export interface ShakeNumbers {
   /** The most trauma: a share of the ceiling. */
   traumaMax: number;
   /**
-   * A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to, which is also a
-   * Heavy or Crushing hit on the knight (game-plan/SOUND.md l.259, row M012; riderHitShakeL). In L.
+   * A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to: a Heavy or
+   * Crushing hit on the knight (game-plan/SOUND.md l.259, row M012; riderHitShakeL). In L.
    */
   lightMinL: number;
   lightMaxL: number;
@@ -1230,6 +2527,7 @@ export interface ShakeNumbers {
 export function shakeNumbers(): ShakeNumbers {
   return {
     share: settingNumber('screen_shake_pct') / PERCENT,
+    wholePct: settingNumber('screen_shake_pct'),
     reduceShare: proseNumber('reduce_motion_screen_shake_pct') / PERCENT,
     maxL: settingNumber('camera_shake_max_L'),
     maxRad: (settingNumber('camera_shake_max_deg') * Math.PI) / HALF_TURN_DEG,
@@ -1244,23 +2542,14 @@ export function shakeNumbers(): ShakeNumbers {
 }
 
 /**
- * The amount of a boss's hazard that turns live, in L, or 0 for one that shakes nothing. PICK
- * (game-plan/BALANCE-feel.md l.177, "boss slams and crushes apply `0.20 to 0.28 L`", names no attack and no
- * class): a boss's hazard of the class `Heavy` is a slam and takes the range's low end, one of the class
- * `Crushing` is a crush and takes its high end; a `Graze` or a `Hit` of his shakes only when it lands on the
- * rider, as the rider's hit (riderHitShakeL).
- */
-export function slamShakeL(n: ShakeNumbers, cls: DamageClass): number {
-  return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : 0;
-}
-
-/**
  * The amount of a hit that lands on the knight, in L, by the hit's class, whoever deals it (the manager's
  * order of Dec 2, 2026, 10:03 PM MT). game-plan/SOUND.md l.259, row M012: "when the hit is of class Heavy
  * (20%) or Crushing (35%), such as a boss slam; the shake is 0.20 to 0.28 L"; game-plan/BALANCE-feel.md l.177
  * gives the rider's hit `0.14 L`. PICK (SOUND.md l.259 names the range for the two classes and not which
  * class takes which end): a `Graze` and a `Hit` the rider's amount, a `Heavy` the range's low end, a
- * `Crushing` its high end, the same split as slamShakeL. The larger of two jolts stands (model.ts, jolt).
+ * `Crushing` its high end. The larger of two jolts stands (model.ts, jolt). A strike that turns live shakes
+ * nothing of its own, a boss's of any class too (the lead's ruling of Dec 6, 2026, 9:55 PM MT): the amounts
+ * are of a hit, and a strike that hits nobody leaves the mark the rider is reading where it is.
  */
 export function riderHitShakeL(n: ShakeNumbers, cls: DamageClass): number {
   return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : n.riderHitL;

@@ -10,7 +10,8 @@
 //   the weapon table with its elements.
 // What is not of the plan, the names of the events, stands in pipeline/sound-triggers.where.tsv: the list of
 // triggers (a `trigger` row each), and the cues whose one moment was read from the row's words by hand (`hand`,
-// `weaponBeat`, `weaponCarried`, `status` rows). Each such row holds the plan's own name of the cue: when the
+// `weaponBeat`, `weaponCarried`, `status` rows; a `fromEntry` row for a body's loop that runs from its entry on and
+// comes back at the row's beat of the attacks its words name). Each such row holds the plan's own name of the cue: when the
 // plan's row no longer bears that name the build stops by name, and it never falls back to another line.
 // A cue no rule reads stops the build too: no cue is left without a trigger.
 import { parseTsv } from './util.mjs';
@@ -38,7 +39,7 @@ const COVERAGE_COLUMNS = ['thing', 'kind', 'group', 'plan_ref', 'reader_row', 'c
 function readWhere(where, cues) {
   const { header, rows } = parseTsv(where.text);
   if (header.join('\t') !== WHERE_HEADER) throw new SoundTriggerError(`${where.path}: the header must be ${WHERE_HEADER.split('\t').join(', ')}`);
-  const v = { triggers: [], words: {}, hand: new Map(), weaponBeat: new Map(), weaponCarried: new Map(), status: new Map(), beat: new Map(), beatAsked: new Map() };
+  const v = { triggers: [], words: {}, hand: new Map(), weaponBeat: new Map(), weaponCarried: new Map(), status: new Map(), beat: new Map(), beatAsked: new Map(), atBeat: new Map(), signatureBeat: new Map(), fromEntry: new Map() };
   for (const r of rows) {
     const [kind, cue, name, trigger, key = ''] = r.cells;
     const at = `${where.path}:${r.line}`;
@@ -56,7 +57,7 @@ function readWhere(where, cues) {
   for (const w of ['any', 'join', 'mutationPrefix', 'giant', 'inheritedBy', 'proposal']) if (!v.words[w]) throw new SoundTriggerError(`${where.path}: no word row "${w}"`);
   const names = new Set(v.triggers.map((t) => t.name));
   if (names.size !== v.triggers.length) throw new SoundTriggerError(`${where.path}: a trigger is listed twice`);
-  for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status', 'beat', 'beatAsked']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
+  for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status', 'beat', 'beatAsked', 'atBeat', 'signatureBeat', 'fromEntry']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
   return v;
 }
 
@@ -254,7 +255,7 @@ export function readSoundTriggers(made, coverage, where) {
     return hits.length === 1 ? hits[0] : said;
   };
 
-  const unresolved = [], loose = [], failed = [], notOwned = [], usedBeat = new Set();
+  const unresolved = [], loose = [], failed = [], notOwned = [], usedBeat = new Set(), usedAtBeat = new Set(), usedSignatureBeat = new Set(), usedFromEntry = new Set();
   const out = {}, provenance = {};
 
   for (const id of cueOrder) {
@@ -294,6 +295,48 @@ export function readSoundTriggers(made, coverage, where) {
       if (rows.length !== 1 || rows[0].trigger !== trigger) throw new SoundTriggerError(`${id}: the where file's beat row is of ${rows.map((r) => r.trigger).join(', ')} and the cue's rule reads a beat of ${trigger}`);
       whereLines = rows.map((p) => p.line); usedBeat.add(id);
       if (W.beatAsked.has(id)) isLoose();
+      return rows[0].key;
+    };
+    // A beat in the place of the fall, named by its owner in an `atBeat` row of the where file: the cue of a
+    // body's fall is started at that beat of each body the plan's map names and at no fall (mapper's row O1548:
+    // a body that dies and does not split tells no beat, and its split is not to be heard).
+    const atBeatRow = (trigger) => {
+      const rows = W.atBeat.get(id);
+      if (!rows) return undefined;
+      if (W.beat.has(id) || W.beatAsked.has(id)) throw new SoundTriggerError(`${id}: the where file holds an atBeat row and a beat row of the cue (${where.path}:${rows[0].line}): one of the two`);
+      if (rows.length !== 1) throw new SoundTriggerError(`${id}: the where file holds ${rows.length} atBeat rows of the cue (${where.path}:${rows.map((r) => r.line).join(', ')}): one is needed`);
+      if (rows[0].trigger !== trigger) throw new SoundTriggerError(`${id}: the where file's atBeat row is of ${rows[0].trigger} (${where.path}:${rows[0].line}) and the cue's rule reads a beat of ${trigger}`);
+      if (!rows[0].key) throw new SoundTriggerError(`${id}: the where file's atBeat row names no beat (${where.path}:${rows[0].line})`);
+      whereLines = rows.map((p) => p.line); usedAtBeat.add(id);
+      return rows[0].key;
+    };
+    // A beat of the signature of the cue's own card, named by its owner in a `signatureBeat` row of the where
+    // file: the rules lay under the signature's name what the signature's block of the card lays, and the cue's
+    // words name another attack (B221: the ice chunks' landing, "not the landing of the stomp itself").
+    const signatureBeatRow = (trigger) => {
+      const rows = W.signatureBeat.get(id);
+      if (!rows) return undefined;
+      if (rows.length !== 1) throw new SoundTriggerError(`${id}: the where file holds ${rows.length} signatureBeat rows of the cue (${where.path}:${rows.map((r) => r.line).join(', ')}): one is needed`);
+      if (rows[0].trigger !== trigger) throw new SoundTriggerError(`${id}: the where file's signatureBeat row is of ${rows[0].trigger} (${where.path}:${rows[0].line}) and the cue's rule reads a beat of ${trigger}`);
+      if (!rows[0].key) throw new SoundTriggerError(`${id}: the where file's signatureBeat row names no beat (${where.path}:${rows[0].line})`);
+      whereLines = rows.map((p) => p.line); usedSignatureBeat.add(id);
+      return rows[0].key;
+    };
+    // A loop of a body that runs from the body's entry on and is cut at the lock of a tell, named by its owner in
+    // a `fromEntry` row of the where file (B137, the sound owner's line of Dec 6, 2026, 4:36 PM MT, by the lead's
+    // word of 1:04 PM MT; the plan: "tell of S1 and tell of S4: the flight loop from entry on; the cut is the moment
+    // the loop stops, at the lock of the S1 tell"). A lane locks on the first tick of its tell, so a start at the
+    // tell undid the cut on its own tick: the loop starts at the body's entry and comes back at the row's beat of
+    // each attack the words name. The row gives the beat alone (the sound owner's PICK with the lead's yes: the plan
+    // names the cut and no return); the attacks and the body are read from the plan's words as before.
+    const fromEntryRow = (trigger, when) => {
+      const rows = W.fromEntry.get(id);
+      if (!rows) return undefined;
+      if (rows.length !== 1) throw new SoundTriggerError(`${id}: the where file holds ${rows.length} fromEntry rows of the cue (${where.path}:${rows.map((r) => r.line).join(', ')}): one is needed`);
+      if (rows[0].trigger !== trigger) throw new SoundTriggerError(`${id}: the where file's fromEntry row is of ${rows[0].trigger} (${where.path}:${rows[0].line}) and the cue's rule reads a beat of ${trigger}`);
+      if (!rows[0].key) throw new SoundTriggerError(`${id}: the where file's fromEntry row names no beat (${where.path}:${rows[0].line})`);
+      if (!/\bfrom entry on\b/.test(when)) throw new SoundTriggerError(`${id}: the where file holds a fromEntry row (${where.path}:${rows[0].line}) and the plan's words no longer say "from entry on" ("${when}")`);
+      whereLines = rows.map((p) => p.line); usedFromEntry.add(id);
       return rows[0].key;
     };
 
@@ -354,10 +397,12 @@ export function readSoundTriggers(made, coverage, where) {
         // A beat row of the where file for such a cue: the members the map lays in another group than the cue's own
         // (E087: the four moves written with their elite in brackets, group L, whose ground in the map is a link cut
         // while its caster lives and no death) fire at that beat of their body as well, after the lines of the fall.
-        const beat = beatRow('enemyBeat');
+        const inPlace = atBeatRow('enemyBeat');
+        const beat = inPlace === undefined ? beatRow('enemyBeat') : undefined;
         const others = beat === undefined ? [] : memberBodies(mine().filter((m) => m.group !== group));
         if (beat !== undefined && others.length === 0) throw new SoundTriggerError(`${id}: the where file's beat row names "${beat}" and the plan's map lays no member of the cue in another group than ${group}`);
-        say(beat === undefined ? 'a moment at the fall of the bodies the plan\'s map names' : 'a moment at the fall of the bodies the plan\'s map names; and, by the beat row of the where file, that beat of the bodies the map lays in another group than the cue\'s own', 'name', [...each('enemyKilled.body', memberBodies()), ...each('enemyBeat', others, [beat])]);
+        if (inPlace !== undefined) say('by the atBeat row of the where file, that beat of the bodies the plan\'s map names, in the place of their fall', 'name', each('enemyBeat', memberBodies(), [inPlace]));
+        else say(beat === undefined ? 'a moment at the fall of the bodies the plan\'s map names' : 'a moment at the fall of the bodies the plan\'s map names; and, by the beat row of the where file, that beat of the bodies the map lays in another group than the cue\'s own', 'name', [...each('enemyKilled.body', memberBodies()), ...each('enemyBeat', others, [beat])]);
       }
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
       else {
@@ -402,7 +447,13 @@ export function readSoundTriggers(made, coverage, where) {
         const strike = /^(?:the )?(strike|landing|release|bursts?|blast)s? of (.+)$/i.exec(when);
         const recovery = /^(?:the )?recovery of (.+)$/i.exec(when);
         const runner = /^Runner coins, gate or escape \((\w+)\)/.exec(when);
-        if (/^the body dies/i.test(when)) say('the death of the card', 'plays_when', [pair('bossKilled', card)]);
+        const signedBeat = signatureBeatRow('attackBeat');
+        if (signedBeat !== undefined) {
+          const signature = made.bossSignatures?.bosses?.[body.id]?.name;
+          if (!signature) throw new SoundTriggerError(`${id}: the where file's signatureBeat row names a beat of the signature of "${card}", and the view bossSignatures holds none for ${body.id}`);
+          say('by the signatureBeat row of the where file, that beat of the signature of the cue\'s own card (view bossSignatures), in the place of the attack the words name', 'plays_when', [pair('attackBeat', key(body.id, signature, signedBeat))]);
+        }
+        else if (/^the body dies/i.test(when)) say('the death of the card', 'plays_when', [pair('bossKilled', card)]);
         else if (/^while the body moves or rests/i.test(when) || /^rest pose/i.test(when)) say('a sound of the body while it moves or rests', 'plays_when', [pair('enemySpawned.body', body.id)]);
         else if (/\bOpening pose\b|^the opening\b|^opening\b/i.test(when)) say('the opening of the card', 'plays_when', [pair('bossOpen', card)]);
         else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]))]);
@@ -414,6 +465,11 @@ export function readSoundTriggers(made, coverage, where) {
           // of the card's own, keyed by the cue as the rows that name their moment in words only (the PICK below).
           isLoose();
           say('a later moment of a tell than its start ("last beat of ..."), which no attack\'s beat carries: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
+        }
+        else if (tell && W.fromEntry.has(id)) {
+          const back = fromEntryRow('attackBeat', when);
+          say('by the fromEntry row of the where file: a loop from the body\'s entry on, back at that beat of the attacks named (the row\'s beat), then the entry of the body', 'plays_when',
+            [...each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), [back]), pair('enemySpawned.body', body.id)]);
         }
         else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
         else if (strike && onlyWhenSigned(when)) {
@@ -546,6 +602,12 @@ export function readSoundTriggers(made, coverage, where) {
     provenance[id] = { ...made.cueProv[id], field, how, ...(left ? { notOwned: left } : {}), ...(whereLines ? { whereLines } : {}), ...(used.size > 0 ? { mapLines: [...used].sort((a, b) => a - b) } : {}) };
   }
   if (failed.length > 0) throw new SoundTriggerError(`The reader pairs ${failed.length} cues with nothing:\n${failed.join('\n')}`);
+  // A signatureBeat row no rule read is never dropped without a word.
+  for (const [cue, rows] of W.signatureBeat) if (!usedSignatureBeat.has(cue)) throw new SoundTriggerError(`${cue}: the rule of the cue ("${made.cues[cue].name}") reads no signatureBeat row, and the where file holds one (${where.path}:${rows[0].line})`);
+  // A fromEntry row no rule read is never dropped without a word.
+  for (const [cue, rows] of W.fromEntry) if (!usedFromEntry.has(cue)) throw new SoundTriggerError(`${cue}: the rule of the cue ("${made.cues[cue].name}") reads no fromEntry row, and the where file holds one (${where.path}:${rows[0].line})`);
+  // An atBeat row no rule read is never dropped without a word.
+  for (const [cue, rows] of W.atBeat) if (!usedAtBeat.has(cue)) throw new SoundTriggerError(`${cue}: the rule of the cue ("${made.cues[cue].name}") reads no atBeat row, and the where file holds one (${where.path}:${rows[0].line})`);
 
   const byTrigger = {}, bySource = {};
   const sourceOf = Object.fromEntries(W.triggers.map((t) => [t.name, t.source]));

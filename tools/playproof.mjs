@@ -1,9 +1,9 @@
 // node tools/playproof.mjs: the level played in the built site, in the machine's Chromium, by the three inputs.
-// (The proof of ruling O2: both routes to a run, in the three windows, by keyboard, touch and controller.)
+// (The proof of ruling O2: both routes to a run, in the judged windows, by keyboard, touch and controller.)
 //
 //   node tools/playproof.mjs                 every window and input, the built site (dist/)
 //   --fake                the fake page of tests/capture/fake/ in the place of the built site (until the app is merged)
-//   --windows a,b         some of: wide, ipad, phoneUpright         --inputs a,b    some of: keyboard, touch, controller
+//   --windows a,b         some of: wide, ipad, phoneUpright, phoneSideways         --inputs a,b    some of: keyboard, touch, controller
 //   --rider <file>        the rider's replay to play (default: the first of out/work/bots/**.json, then replays/*.json)
 //   --hand-rider          a hand-made rider in the place of a rider's replay: the game's rules, steered a new way each
 //                         second, one Pause (for a registry on which the riders of bots/ do not steer yet)
@@ -13,8 +13,9 @@
 //                         tape, and keys or a stick can never follow it to the level's end; this rider can.
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
-//   --gate 1 | 2          the gate's record of that phase (2 as 1, in out/work/playproof/phase-2.json). Phase 1's: the nine pairs by the state-reading rider on the built site, the
-//                         returning route of each and the first launch once a window by the window's own input, 12
+//   --gate 1 | 2          the gate's record of that phase (2 as 1, in out/work/playproof/phase-2.json). Phase 1's: the twelve pairs (the four windows by the three inputs; the lead's
+//                         ruling of Dec 4, 2026, 9:53 PM MT) by the state-reading rider on the built site, the
+//                         returning route of each and the first launch once a window by the window's own input, 16
 //                         rides (--routes first | returning | both rides otherwise, and a pair that lacks a route
 //                         the gate is owed does not pass in the record), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
@@ -26,7 +27,12 @@
 //                         laid into the record of the same commit, tree and site (so the windows can run side by side).
 //                         The gate's time (GATE_TIME): 60 min the whole, 10 min a ride. A ride past its time is stopped
 //                         and past the whole's no pair is begun; the record then says notGreen, pastTime and the command,
-//                         and the line reads GATE N NOT GREEN, never FAIL. `wallMs` is the time of the runs that made the record.
+//                         and the line reads GATE N NOT GREEN, never FAIL. `wallMs` is the time of the runs that made the record:
+//                         the clock's time they covered (`runs`, each run's span), added up where they ran one after
+//                         another and counted once where they ran side by side.
+//       --side-by-side    with --gate: the windows each in a run of its own, begun together, all laying their pairs into
+//                         the one record; one gate's line at the end. Each window's lines are also kept in
+//                         out/work/playproof/playproof-<window>.json.
 //   --lands [LA1,LA5]     the Phase 2 gate's LANDS: one whole ride in each land of the data (or in those named), on the
 //                         built site; writes out/work/playproof/lands.json { commit, tree, dist, rider, seed, window,
 //                         lands: [{ land, level, end, passed, steps, hash, stateEqual, screen, still, replay }] }. A land
@@ -38,7 +44,8 @@
 //                         out/work/playproof/lands-kept-alive.json, never the gate's.
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --frames [N]          only the real-frames leg (REAL_FRAMES, below), of its two pairs or of those of --pairs (N times each): the
-//                         page by its plain address, moved by its own frames; Ride pressed by the device; nothing
+//                         page by its plain address in the device's own window (its points and its scale, frameWindow),
+//                         moved by its own frames; Ride pressed by the device; nothing
 //                         sent for the span. Red by a Pause the ride laid on itself in its first second or with no
 //                         frame over the plan's stall length before it. Under --gate the leg rides after its pair's
 //                         rides and stands in the pair's record as `frames`; it is in the pair's pass on a tree
@@ -53,6 +60,7 @@
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
+//       --every a,b,c     with --measure: the N's, in ticks (default: the rules' rate, its half and its tenth)
 //   --json <file>         another place for the record (default out/work/playproof/playproof.json)
 //
 // The page is in the drive `driven`: nothing moves until the proof asks. The proof walks a route by pressing
@@ -63,28 +71,38 @@
 // Node and compares every checkpoint, the end and the state hash. One PASS or FAIL line per window and input.
 //
 // Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+import { REPLAY_DIR, checkFile, committedReplays, differenceWords, knownWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 import { windowsAsked } from './lib/game-page.mjs';
 import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
 
-export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
+/**
+ * The windows the proof rides: the four judged windows of config/showcase.json (windows), the sideways phone
+ * with them by the lead's ruling of Dec 4, 2026, 9:53 PM MT ("THE SIDEWAYS PHONE IN THE PROOF BY PLAY: RULED
+ * YES ... Twelve pairs (the four windows by keyboard, touch and controller)"), which changes his ruling of
+ * Dec 3 of the nine pairs.
+ */
+export const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'];
 export const INPUTS = ['keyboard', 'touch', 'controller'];
 export const OUT = 'out/work/playproof';
 /**
- * The gate of a phase (--gate N): the record the gate reads, and the pairs it must hold. Phase 1: the nine.
- * Phase 2: the same nine on the level of the first ride, in a record of its own (the lead's ruling of Dec 3, 2026,
+ * The gate of a phase (--gate N): the record the gate reads, and the pairs it must hold. Phase 1: every window
+ * of WINDOWS by every input of INPUTS (twelve since the lead's ruling of Dec 4, 2026, 9:53 PM MT; nine before).
+ * Phase 2: the same pairs on the level of the first ride, in a record of its own (the lead's ruling of Dec 3, 2026,
  * 12:27 AM MT, (2)(b): "the nine pairs on LA1.1 as at Phase 1"; tools/GATE-2.md, the row PLAY). What differs is
  * the gate's reading, not this proof's: from Phase 2 a call never answered fails the line (tools/gate.mjs).
  */
 export const GATE_PHASES = ['1', '2'];
 export const gateRecord = (phase) => `${OUT}/phase-${phase}.json`;
+/** The folder the state-reading rider is bundled into, one a run (removed when the run ends). */
+export const riderDir = (pid = process.pid) => `${OUT}/rider/${pid}`;
 /** The names of the pairs, as --pairs takes them and as the record's `pair` holds them: "<window>-<input>". */
 export const gatePairs = () => WINDOWS.flatMap((w) => INPUTS.map((i) => `${w}-${i}`));
 /** The ride a land (--lands): the record the gate's line LANDS reads, the folder of its replays and stills, the data's lands. */
@@ -162,12 +180,26 @@ export const SEAM = {
    */
   stickLandsAt: (layout, zonePct) => ({ x: layout.widthPx / 2, y: layout.heightPx * (1 - zonePct / 200) }),
   /**
-   * PICK: how far the finger moves for full tilt, in device pixels. The stick's radius is not in the data
-   * (G: "the radius is not in the data; open"; BALANCE-feel.md l.522 gives touch_stick_size as a word, not a
-   * number), so the proof takes a share of the lower part's height that stays inside the window; the app
-   * clamps a longer reach to full tilt and reads a shorter one as a lesser tilt.
+   * How far the finger moves for a full lean, in device pixels: the stick's OWN reach as the app sets it (the
+   * radius in points of the stick's size, times the layout's scale, times the window's device scale:
+   * src/app/game.ts, fit), divided by the stick's sensitivity (src/app/inputs/touch.ts: the lean is the
+   * travel over the reach, times the sensitivity). A full lean of the rider is then a lean of 1 on the page
+   * and a lesser lean its own share, and the finger never leaves reach / sensitivity of where it landed.
+   * `stick` is what stickOnPage below reads at the page's own door, with the radius the data names for the
+   * size's word: no number is typed here.
+   * PICK (game-plan/BALANCE-feel.md l.270: in floating mode the stick's middle comes after a thumb dragged
+   * beyond 1.35 radii; the lead's ruling of Dec 5, 2026, 5:03 PM MT and the apps builder's mail of 5:06 PM):
+   * until then this was a share of the lower part's height (0.2 of the window's height: 2.35 radii on the
+   * upright phone), which the app clamped to a full lean. Under the chase that finger would drag the middle
+   * after it and the next steer, reckoned from the landing, would be skewed. One line to change.
    */
-  stickReachPx: (layout, zonePct) => (layout.heightPx * zonePct) / 100 / 2,
+  stickReachPx: (layout, stick) => {
+    const parts = { scale: layout?.scale, radiusPt: stick?.radiusPt, deviceScale: stick?.deviceScale, sensitivity: stick?.sensitivity };
+    for (const [name, value] of Object.entries(parts)) {
+      if (!(typeof value === 'number' && Number.isFinite(value) && value > 0)) throw new Error(`the touch stick's reach cannot be reckoned: ${name} is ${JSON.stringify(value)}, not a number above 0`);
+    }
+    return (parts.radiusPt * parts.scale * parts.deviceScale) / parts.sensitivity;
+  },
 };
 
 // ----------------------------------------------------------------------------------------------------------
@@ -206,6 +238,30 @@ export function axesOf(x, y, grid) {
 /** A steering as the offset of a held finger from where it came down, in pixels. */
 export function stickOffset(x, y, grid, reachPx) {
   return { dx: (x / grid) * reachPx, dy: (y / grid) * reachPx };
+}
+
+/**
+ * What the page's own door says of the touch stick as the finger lands: the word of its size and its
+ * sensitivity as the profile holds them (window.game.core.store.setting: the data's start on a fresh
+ * profile, the player's own rows where he moved them) and the window's device scale. Null where the page
+ * gives no such door.
+ */
+export function stickOnPage(page) {
+  return page.evaluate(() => {
+    const core = window.game?.core;
+    if (typeof core?.store?.setting !== 'function' || typeof core?.window !== 'function') return null;
+    return { size: core.store.setting('touch_stick_size'), sensitivity: core.store.setting('touch_stick_sensitivity'), deviceScale: core.window().deviceScale };
+  });
+}
+
+/**
+ * What the touch finger needs of the rules: the share of the window that is the stick's zone, and the radius
+ * in points the data names for a word of the stick's size (src/data/views.ts, touchStickRadiusPt).
+ * @param {{ data: { number: (name: any) => number }, load: (file: string) => Promise<any> }} rules
+ */
+export async function stickRules(rules) {
+  const views = await rules.load('src/data/views.ts');
+  return { zonePct: rules.data.number('touch_stick_zone_pct'), radiusPt: (word) => views.touchStickRadiusPt(word) };
 }
 
 /**
@@ -429,17 +485,89 @@ export async function withinTime(work, ms, stop = () => {}) {
 }
 
 /**
- * The time a gate's record holds: this run's, and the time the record already held when a pair of it is kept
- * (`wallMs`, the time of the runs that made the record, added up). PICK (the ruling names "the whole --gate 2"
- * and not how a record filled by several runs counts): the limit is on that sum, the time the gate's row says;
- * a run that rides every pair the record held begins its time anew.
- * @param {{ wallMs?: number, pairs?: { pair: string }[] } | null} old the record of the same commit, tree and site, or null
- * @param {string[]} riding the pairs this run rides
- * @param {number} ms this run's time so far
+ * The length of the clock's time the spans cover, each [from, to] in the clock's milliseconds: a stretch two
+ * spans share is counted once, a stretch between two spans not at all.
+ * @param {{ from: number, to: number }[]} spans
  */
-export function gateTime(old, riding, ms) {
+export function spansMs(spans) {
+  let ms = 0;
+  let reached = -Infinity;
+  for (const s of [...spans].sort((x, y) => x.from - y.from)) {
+    if (s.to <= reached) continue;
+    ms += s.to - Math.max(s.from, reached);
+    reached = s.to;
+  }
+  return ms;
+}
+
+/**
+ * The runs a gate's record holds, each by its span on the clock: this run's, and the record's own when a pair
+ * of it is kept; a run that rides every pair the record held begins anew. A record made before the runs were
+ * kept says its time (`wallMs`) and no span: that time is laid on the clock right before this run, so it adds whole.
+ * @param {{ runs?: { from: number, to: number }[], wallMs?: number, pairs?: { pair: string }[] } | null} old the record of the same commit, tree and site, or null
+ * @param {string[]} riding the pairs this run rides
+ * @param {{ from: number, to: number }} run this run's span so far
+ */
+export function gateRuns(old, riding, run) {
   const kept = old !== null && Array.isArray(old.pairs) && old.pairs.some((p) => !riding.includes(p.pair));
-  return (kept ? old.wallMs ?? 0 : 0) + ms;
+  if (!kept) return [run];
+  if (Array.isArray(old.runs)) return [...old.runs, run];
+  return typeof old.wallMs === 'number' && old.wallMs > 0 ? [{ from: run.from - old.wallMs, to: run.from }, run] : [run];
+}
+
+/**
+ * The time a gate's record holds (`wallMs`): the clock's time its runs covered (gateRuns, spansMs). Runs one
+ * after another add up; runs side by side, the windows each in a process of its own, count the clock once.
+ * PICK (the lead's ruling of Dec 3, 2026, 5:58 PM MT, names "the whole --gate 2" and not how a record filled
+ * by several runs counts; his ruling of Dec 4, 2026, 9:53 PM MT, asks that "twelve pairs end inside the gate's
+ * hour" with the "windows side by side"): the limit is on the clock's time the runs that made the record
+ * covered, which is their sum where none lay beside another, as it was before.
+ * @param {Parameters<typeof gateRuns>[0]} old
+ * @param {string[]} riding
+ * @param {{ from: number, to: number }} run
+ */
+export function gateTime(old, riding, run) {
+  return spansMs(gateRuns(old, riding, run));
+}
+
+/**
+ * The pairs of a record after a run: the record's pairs this run did not ride, and this run's, in the order of `names`.
+ * @template {{ pair: string }} P
+ * @param {P[] | null} old
+ * @param {P[]} pairs
+ * @param {string[]} names
+ * @returns {P[]}
+ */
+export function layPairs(old, pairs, names) {
+  return [...(old ?? []).filter((p) => !pairs.some((q) => q.pair === p.pair)), ...pairs].sort((x, y) => names.indexOf(x.pair) - names.indexOf(y.pair));
+}
+
+/** How long a run waits for a record another run holds (withHold), in milliseconds: a time of this tool, no number of the game. */
+export const HOLD_WAIT_MS = 60 * 1000;
+
+/**
+ * `work` done while this run alone holds `file`: runs side by side each read the record anew, lay their pairs
+ * in and write it, one at a time. The hold is a folder beside the file (`<file>.hold`), made by one run and
+ * removed when its work ends, by a fault as by a result. A hold never let go (a run killed inside it) is waited
+ * for `waitMs`, then named with what removes it.
+ * @template T
+ * @param {string} file an absolute path
+ * @param {() => T} work
+ * @param {number} [waitMs]
+ * @returns {T}
+ */
+export function withHold(file, work, waitMs = HOLD_WAIT_MS) {
+  const hold = `${file}.hold`;
+  mkdirSync(dirname(file), { recursive: true });
+  const until = Date.now() + waitMs;
+  for (;;) {
+    try { mkdirSync(hold); break; } catch (e) {
+      if (e?.code !== 'EEXIST') throw e;
+      if (Date.now() >= until) throw new Error(`The record is held by another run and was not let go in ${Math.round(waitMs / 1000)} s: ${hold}. If no play proof is running, remove that folder and run again.`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+    }
+  }
+  try { return work(); } finally { rmSync(hold, { recursive: true, force: true }); }
 }
 
 /**
@@ -503,6 +631,40 @@ export function gateVerdict({ names, pairs, moved, wallMs, stoppedAt = null, lim
  * the rulings of 6:25 and 6:32 PM stand whole. To undo: `software` false where the legs are ridden.
  */
 export const REAL_FRAMES = { pairs: ['wide-keyboard', 'phoneUpright-touch'], cure: 'src/app/frame-clock.ts', spanS: 20, lookMs: 100, patienceS: 120, againS: 2, before: 2 };
+
+/**
+ * The browser's window of a real-frames leg: the device's own, as a player's browser gives it. The plain
+ * address has no word of the capture in it, so the page reads its window from the browser (src/app/game.ts,
+ * realWindow) and lays it by the window rule (LR515 (c), (d)): the points of the window and its scale must be
+ * the device's, or a phone is laid as a large window of no device (the prober's row of Dec 5, 2026, 12:04 AM
+ * MT: 1179 by 2556 at a scale of one, a small HUD in a tall field). The scale is the reference shape's own
+ * (windowSpecs, `deviceScale`, the plan's shapes); the pictures stay the window's pixels.
+ * PICK (the lead's word of Dec 5, 2026, 12:34 AM MT, "the phone's address laid as the play routes lay it",
+ * names the end and not the way): the browser is given the points and the scale, and the page is told nothing.
+ * The system's insets of a real phone are not given: a headless browser has none (said in the report).
+ * @param {{ name: string, width: number, height: number, deviceScale?: number }} window
+ */
+export function frameWindow(window) {
+  const scale = window.deviceScale;
+  if (typeof scale !== 'number' || !(scale >= 1) || window.width % scale !== 0 || window.height % scale !== 0) {
+    throw new Error(`The window "${window.name}" (${window.width} by ${window.height}) is no whole count of points at its scale (${scale}): the plan's reference shapes give each window a scale that divides it.`);
+  }
+  return { viewport: { width: window.width / scale, height: window.height / scale }, deviceScaleFactor: scale };
+}
+
+/**
+ * The pairs a run of the legs alone rides (--frames with no --gate): the leg's two, or each pair --pairs names,
+ * in the grid's order. Under --gate the leg stays with its two pairs.
+ * @param {string | null | undefined} asked the word of --pairs, a list by commas
+ */
+export function framePairs(asked) {
+  if (typeof asked !== 'string') return [...REAL_FRAMES.pairs];
+  const grid = gatePairs();
+  const names = asked.split(',');
+  const unknown = names.filter((n) => !grid.includes(n));
+  if (unknown.length) throw new Error(`--pairs names no pair of the grid: ${unknown.join(', ')}. The pairs are: ${grid.join(', ')}.`);
+  return grid.filter((p) => names.includes(p));
+}
 
 /**
  * The script the leg's page runs before its own: it keeps every picture frame of the page as
@@ -614,7 +776,7 @@ const NEEDED_CALLS = ['openScreen', 'controls', 'screen', 'layout', 'renderGame'
 
 async function openPage(browser, baseUrl, window, input) {
   // The viewport is the window's size in device pixels at a device scale factor of 1 (Phase 0's convention).
-  // PICK (the plan's reference shapes give the wide window no touch; the proof's nine pairs ask for touch on
+  // PICK (the plan's reference shapes give the wide window no touch; the proof's pairs ask for touch on
   // every window): a finger needs a screen that takes one, so the page of a touch pair is opened with touch
   // and the window stays the named one, with or without touch.
   const context = await browser.newContext({
@@ -658,6 +820,24 @@ async function pagePoint(page, x, y) {
 
 const centre = (c) => ({ x: c.x + c.width / 2, y: c.y + c.height / 2 });
 
+/**
+ * One press of a finger at a control's middle, as the touch driver below presses (the same two events, a
+ * picture frame after each): for a tool that presses on from screen to screen and steers nothing (the clip of
+ * a route, tools/views.mjs). `cdp` is the page's session (context.newCDPSession(page)).
+ * @param {import('playwright-core').Page} page
+ * @param {{ send: (method: string, params: object) => Promise<unknown> }} cdp
+ * @param {{ x: number, y: number, width: number, height: number }} control
+ */
+export async function fingerPress(page, cdp, control) {
+  const p = centre(control);
+  const at = await pagePoint(page, p.x, p.y);
+  const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: at.x, y: at.y, id: 1 }] });
+  await frame();
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await frame();
+}
+
 function needControl(controls, id, what) {
   const control = id === null ? null : controls.find((c) => c.id === id);
   if (!control) throw new Error(`The screen gives no control for ${what}${id ? ` ("${id}")` : ''}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
@@ -669,7 +849,17 @@ function needControl(controls, id, what) {
  * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
  * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
  */
-function driver(input, { page, cdp }, grid, zonePct, settle = null) {
+/**
+ * The finger of the play proof for a tool that rides a page by a tape of its own (the level of a clip of a
+ * route, tools/views.mjs): the touch device below as it stands, with its steer(x, y), press(control) and
+ * rest(). `grid` is the rules' steering grid, `stick` what stickRules gives of them.
+ * @param {{ page: import('playwright-core').Page, cdp: { send: (method: string, params: object) => Promise<unknown> } }} opened
+ */
+export function fingerDevice(opened, grid, stick) {
+  return driver('touch', opened, grid, stick);
+}
+
+function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -742,7 +932,11 @@ function driver(input, { page, cdp }, grid, zonePct, settle = null) {
     // touch event. The browser hands a finger's move to the page with its next picture frame, not when the
     // event is sent (measured: without this wait the page took 72 of 247 moves).
     const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
-    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); await frame(); sent.events += 1; };
+    // The finger's point goes to the page as it is reckoned, not rounded to a whole pixel: the stick's reach
+    // is some hundred pixels and the steering grid far finer, so a whole pixel is several numbers of the
+    // grid (measured on the wide window: 334 of 5,854 steers number for number with whole pixels, 5,806 of
+    // 5,806 without the rounding; the page reads a finger's point in parts of a pixel).
+    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: p.x, y: p.y, id: 1 })) }); await frame(); sent.events += 1; };
     const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
     return {
       sent,
@@ -760,9 +954,12 @@ function driver(input, { page, cdp }, grid, zonePct, settle = null) {
         if (x === 0 && y === 0) return lift();
         if (finger === null) {
           const layout = await call(page, 'layout');
-          const c = SEAM.stickLandsAt(layout, zonePct);
+          const c = SEAM.stickLandsAt(layout, stick.zonePct);
+          // The stick as it stands on the page when the finger lands: the app sets its reach anew at each landing.
+          const now = await stickOnPage(page);
+          if (now === null) throw new Error('the page gives no door to the touch stick\'s size and sensitivity (window.game.core.store.setting, window.game.core.window)');
           finger = { down: await pagePoint(page, c.x, c.y), reach: null };
-          const far = await pagePoint(page, c.x + SEAM.stickReachPx(layout, zonePct), c.y);
+          const far = await pagePoint(page, c.x + SEAM.stickReachPx(layout, { radiusPt: stick.radiusPt(now.size), deviceScale: now.deviceScale, sensitivity: now.sensitivity }), c.y);
           finger.reach = far.x - finger.down.x;
           await touch('touchStart', [finger.down]);
         }
@@ -830,6 +1027,20 @@ async function still(page, dir, name, stills) {
 const LIVE_CHUNK = 600;
 /** PICK: how far a heading the page took may lie from the rider's and still count as his, in units of the steering grid. It is counted for the report only. */
 const STEER_NEAR = 10;
+/**
+ * Of the steers a state-reading rider gave (`asked`: each with its step and its x, y on the steering grid),
+ * how many the page took, by the steer inputs of the page's own replay: `asGiven`, the heading the page took
+ * at that step or the next lies within STEER_NEAR of the rider's on each axis (a stick gives 384 where he
+ * said 383); `exact`, it is the rider's number for number.
+ */
+export function steersTaken(asked, inputs) {
+  const took = new Map();
+  for (const i of inputs) if (i.type === 'steer') took.set(i.tick, i);
+  const near = (e, t, by) => t !== undefined && Math.abs(t.x - e.x) <= by && Math.abs(t.y - e.y) <= by;
+  const count = (by) => asked.filter((e) => near(e, took.get(e.step), by) || near(e, took.get(e.step + 1), by)).length;
+  return { asked: asked.length, asGiven: count(STEER_NEAR), exact: count(0) };
+}
+
 /** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
@@ -883,8 +1094,13 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
     const controls = await controlsNow(screen);
     await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen, look);
     // A press that the page takes only when asked for a step: one step, when nothing moved by itself.
-    const now = await call(page, 'screen');
-    if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null) await call(page, 'advance', 1);
+    const stands = async () => { const now = await call(page, 'screen'); return now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null; };
+    if (await stands()) await call(page, 'advance', 1);
+    // A press that starts a level asks the door for the level's land first, and the ride begins when the door
+    // has answered (src/app/core.ts, R119, the lead's ruling of Dec 4, 2026, 2:58 PM MT; in main since trial
+    // t43): until then the screen before stays and takes no press. A picture waits for what the page asked
+    // for (src/app/game.ts, draw), so one picture, where nothing has moved yet, and the screen is read after it.
+    if (await stands()) await picture(() => call(page, 'renderGame'));
     screen = await call(page, 'screen');
   }
 
@@ -1079,15 +1295,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
 
   const run = await call(page, 'run');
   const file = await call(page, 'gameReplay');
-  // Of the steers the state-reading rider gave, how many the page took as given (the same heading, at that step or the next).
-  let steers = null;
-  if (asked !== null) {
-    // "As given": the heading the page took at that step or the next lies within a hundredth of the grid of the rider's (a stick gives 384 where he said 383).
-    const took = new Map();
-    for (const i of file.inputs) if (i.type === 'steer') took.set(i.tick, i);
-    const near = (e, t) => t !== undefined && Math.abs(t.x - e.x) <= STEER_NEAR && Math.abs(t.y - e.y) <= STEER_NEAR;
-    steers = { asked: asked.length, asGiven: asked.filter((e) => near(e, took.get(e.step)) || near(e, took.get(e.step + 1))).length };
-  }
+  // Of the steers the state-reading rider gave, how many the page took as given (steersTaken, above).
+  const steers = asked !== null ? steersTaken(asked, file.inputs) : null;
   // What the page took of the answers the state-reading rider gave.
   const taken = asked !== null ? { ...answersTaken(file.inputs, answers, stood), focus: device.sent.focus ?? 'none', focusApart: device.sent.focusApart ?? 0 } : null;
   // The view the run carries (work/CAMERA.md): the start's, and the inputs of type view the page recorded. The
@@ -1159,29 +1368,22 @@ async function buildFake(rider) {
 }
 
 /**
- * The rider that reads the page's state as it plays: bots/policy.ts (decide, makeMind) as it stands, bundled
- * with the pinned Vite for the page and added to it by the proof (it is no part of the built site). In the
- * page it only reads Game.state() through the frame interface and says what the rider's device would send;
- * the proof sends it as real device events. A tape recorded in Node cannot do this: the keyboard's eight
- * ways and the stick's settings give other steers, and the rider must see where he really is.
+ * The text of the live rider's entry, bundled for the page (buildLiveRider): bots/policy.ts's decide and makeMind
+ * over the rules' data, `up` the way from the entry's folder to the repo's root. The mind is made with the
+ * switches every rider of bots/ rides with (bots/policy.ts, RIDES_WITH), as bots/'s own makers spread them (the
+ * lead's ruling of Dec 7, 2026, 5:54 AM MT: "the makers whose rides are STORED or SHOWN take RIDES_WITH too";
+ * the riders' line of 5:56 AM MT names this makeMind): the rider the page is ridden by is the rider of the
+ * tables and of the stored rides. To undo: drop the spread and the import.
+ * @param {string} up
  */
-async function buildLiveRider(rules, level) {
-  // bots/ is the riders' (agent H). Where it is not in the tree the proof says so and what brings it.
-  if (!existsSync(at('bots/policy.ts'))) {
-    throw new Error('--live needs bots/policy.ts (the riders\' decide and makeMind), and it is not in this tree: bring it with `git fetch origin agent/riders && git checkout origin/agent/riders -- bots`, or merge the riders\' branch');
-  }
-  const { build } = await import('vite');
-  const dir = at(OUT, 'rider');
-  mkdirSync(dir, { recursive: true });
-  const entry = join(dir, 'entry.ts');
-  const up = relative(dir, at('.')).split('\\').join('/');
-  writeFileSync(entry, `import { decide, makeMind } from '${up}/bots/policy';
+export function liveRiderEntry(up) {
+  return `import { RIDES_WITH, decide, makeMind } from '${up}/bots/policy';
 import { buildData } from '${up}/src/sim/index';
 const data = buildData();
 let mind = null;
 const key = (show) => { const s = show.screen(); const c = show.clock(); return c === null ? 'none' : [s.id, s.moment, c.minute, c.handNo, c.overlay, c.paused, c.ended].join('/'); };
 window.__proofRider = {
-  start(o) { mind = makeMind({ data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
+  start(o) { mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
   // Steps until the rider has something to send, or the screen, the open reward or the minute changes.
   ride(max) {
     const show = window.showcase;
@@ -1205,7 +1407,28 @@ window.__proofRider = {
     return { taken, inputs, screen: show.screen(), clock: show.clock() };
   },
 };
-`);
+`;
+}
+
+/**
+ * The rider that reads the page's state as it plays: bots/policy.ts (decide, makeMind) as it stands, bundled
+ * with the pinned Vite for the page and added to it by the proof (it is no part of the built site). In the
+ * page it only reads Game.state() through the frame interface and says what the rider's device would send;
+ * the proof sends it as real device events. A tape recorded in Node cannot do this: the keyboard's eight
+ * ways and the stick's settings give other steers, and the rider must see where he really is.
+ */
+async function buildLiveRider(rules, level) {
+  // bots/ is the riders' (agent H). Where it is not in the tree the proof says so and what brings it.
+  if (!existsSync(at('bots/policy.ts'))) {
+    throw new Error('--live needs bots/policy.ts (the riders\' decide and makeMind), and it is not in this tree: bring it with `git fetch origin agent/riders && git checkout origin/agent/riders -- bots`, or merge the riders\' branch');
+  }
+  const { build } = await import('vite');
+  // A folder of this run's own (riderDir): runs side by side each bundle the rider, and none reads another's half-written file.
+  const dir = at(riderDir());
+  mkdirSync(dir, { recursive: true });
+  const entry = join(dir, 'entry.ts');
+  const up = relative(dir, at('.')).split('\\').join('/');
+  writeFileSync(entry, liveRiderEntry(up));
   await build({ configFile: false, root: at('.'), logLevel: 'error', build: { outDir: dir, emptyOutDir: false, target: 'es2022', lib: { entry, formats: ['iife'], name: '__proofRiderLib', fileName: () => 'rider.js' } } });
   const bots = await rules.load('bots/index.ts');
   const read = (file) => readFileSync(at(file), 'utf8');
@@ -1289,9 +1512,11 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
   const stallMs = (await rules.load('src/data/index.ts')).frameStallPauseS() * 1000;
   const hz = rules.data.stepHz;
   const pair = `${window.name}-${input}`;
-  const leg = { pair, window: window.name, input, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
+  // The device's own window (frameWindow): its points and its scale, so the page lays the window a player has.
+  const opened = frameWindow(window);
+  const leg = { pair, window: window.name, input, opened, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
   const context = await browser.newContext({
-    viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch || input === 'touch',
+    ...opened, hasTouch: window.touch || input === 'touch',
     colorScheme: 'dark', reducedMotion: 'no-preference',
   });
   const outside = [];
@@ -1334,7 +1559,7 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
     // --throttle RATE: the browser's own CPU throttle (the page's thread RATE times slower), from before the Ride is pressed.
     if (throttle !== null) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
     const picture = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
-    const device = driver(input, { page, cdp }, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'), picture);
+    const device = driver(input, { page, cdp }, rules.sim.STEER_GRID, await stickRules(rules), picture);
     const look = async () => ({ screen: await call(page, 'screen'), controls: await call(page, 'controls') });
     const title = await look();
     await device.press(needControl(title.controls, ride, 'the Ride of the Title'), title.controls, title.screen, look);
@@ -1402,7 +1627,7 @@ async function closePage(opened, result) {
 async function measure(browser, baseUrl, window, tape, hz, everies) {
   const opened = await openPage(browser, baseUrl, window, 'keyboard');
   try {
-    const device = driver('keyboard', opened, 1, 0);
+    const device = driver('keyboard', opened, 1, null);
     const run = async (every) => {
       // A fresh run each time: the first-launch route's one press, by the keyboard.
       await opened.page.reload({ waitUntil: 'load' });
@@ -1566,8 +1791,110 @@ async function lands(a) {
   }
 }
 
+/**
+ * The gate's line of a record: its word, the pairs passed of the pairs owed, and what the record says of the rest.
+ * @param {Record<string, any>} rec the record as written (--gate N)
+ * @param {string} file the record's place
+ * @param {number} ms this run's own time
+ */
+export function gateLine(rec, file, ms) {
+  const word = rec.notGreen ? 'NOT GREEN' : rec.pass ? 'PASS' : 'FAIL';
+  return `playproof: GATE ${rec.phase} ${word}  ${rec.pairs.length - rec.notPassed.length} of ${gatePairs().length} pairs passed${framesOfGate(rec.pairs)}` +
+    `${rec.pastTime.length ? `; past its time: ${rec.pastTime.join('; ')}; run: ${rec.command}` : ''}${rec.missing.length ? `; not played: ${rec.missing.join(', ')}` : ''}` +
+    `${rec.notPassed.length ? `; not passed: ${rec.notPassed.join(', ')}` : ''}${rec.distMovedDuringTheProof ? '; dist/ MOVED while the proof ran' : ''}` +
+    `; commit ${String(rec.commit).slice(0, 8)}${rec.dirty ? ` with ${rec.dirtyPaths} uncommitted path(s)` : ''}, dist ${rec.dist.files} files, sum ${rec.dist.sha256.slice(0, 16)}` +
+    `; this run ${Math.round(ms / 1000)} s, the record ${Math.round(rec.wallMs / 1000)} s; record: ${file}`;
+}
+
+/** The options a run side by side gives on to each window's run as they stand; the rest are its own. */
+const SIDE_OWN = ['_', 'side-by-side', 'windows', 'json'];
+
+/**
+ * The command of one window's run of a gate side by side: this command again with `--windows <window>`, a
+ * record of the run's lines of its own (--json), and every other option as it was given.
+ * @param {Record<string, unknown>} a the options of the run side by side
+ * @param {string} window
+ * @returns {string[]}
+ */
+export function sideArgs(a, window) {
+  const given = Object.entries(a).filter(([key]) => !SIDE_OWN.includes(key)).flatMap(([key, value]) => (value === true ? [`--${key}`] : [`--${key}`, String(value)]));
+  return [...given, '--windows', window, '--json', `${OUT}/playproof-${window}.json`];
+}
+
+/**
+ * --gate N --side-by-side: the gate's windows each in a run of its own, begun together, every run laying its
+ * pairs into the one record (withHold); the gate's line is said once, of the record all of them made. What a
+ * ride is does not change: the same pairs, routes, seeds and devices as one after another, each window in a
+ * browser of its own. The record's time is the clock's (gateTime), so the whole's limit is on what the clock took.
+ */
+async function sideBySide(a) {
+  if (a.gate === undefined) throw new Error('--side-by-side goes with --gate N: it rides the gate\'s windows, each in a run of its own.');
+  const gate = String(a.gate);
+  if (!GATE_PHASES.includes(gate)) throw new Error(`--gate takes a phase of ${GATE_PHASES.join(', ')}, not "${a.gate}".`);
+  const names = typeof a.windows === 'string' ? a.windows.split(',') : WINDOWS;
+  const inputs = typeof a.inputs === 'string' ? a.inputs.split(',') : INPUTS;
+  windowSpecs(names);
+  const asked = typeof a.pairs === 'string' ? a.pairs.split(',') : null;
+  const riding = names.flatMap((w) => inputs.map((i) => `${w}-${i}`)).filter((n) => asked === null || asked.includes(n));
+  const windows = names.filter((w) => riding.some((n) => n.startsWith(`${w}-`)));
+  if (windows.length === 0) throw new Error('--side-by-side: no pair of the gate is asked.');
+  // Built once, before the runs: a window's run then finds the site as it stands and builds nothing.
+  ensureBuilt();
+  const file = gateRecord(gate);
+  // A run that rides every pair the record held begins it anew (gateRuns): the record is removed here, since
+  // each window's run by itself keeps the pairs of the others.
+  withHold(at(file), () => {
+    let old = null;
+    try { old = existsSync(at(file)) ? readJson(file) : null; } catch { old = null; }
+    if (old === null || !Array.isArray(old.pairs) || !old.pairs.some((p) => !riding.includes(p.pair))) rmSync(at(file), { force: true });
+  });
+  const started = Date.now();
+  console.log(`playproof: SIDE BY SIDE: ${windows.length} windows (${windows.join(', ')}), each in a run of its own, ${riding.length} pairs; one record: ${file}`);
+  const said = new Set();
+  const say = (line) => {
+    // The gate's line is said once, below, of the whole record; a line every run says alike (the browser, the rider) once.
+    if (line === '' || line.startsWith('playproof: GATE ') || said.has(line)) return;
+    said.add(line);
+    console.log(line);
+  };
+  const ends = await Promise.all(windows.map((window) => new Promise((done) => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...sideArgs(a, window)], { cwd: at('.'), stdio: ['ignore', 'pipe', 'pipe'] });
+    for (const stream of [child.stdout, child.stderr]) {
+      let rest = '';
+      stream.setEncoding('utf8');
+      stream.on('data', (text) => { const lines = (rest + text).split('\n'); rest = lines.pop(); for (const line of lines) say(line); });
+      stream.on('end', () => say(rest));
+    }
+    child.on('error', (e) => { say(`playproof: the run of ${window} did not start: ${e.message}`); done({ window, code: null }); });
+    child.on('close', (code) => done({ window, code }));
+  })));
+  let rec = null;
+  try { rec = existsSync(at(file)) ? readJson(file) : null; } catch { rec = null; }
+  if (rec === null || !Array.isArray(rec.pairs)) {
+    console.log(`playproof: GATE ${gate} FAIL  no record was written by the runs side by side (${ends.map((e) => `${e.window}: exit ${e.code}`).join(', ')}); record: ${file}`);
+    return 1;
+  }
+  console.log(gateLine(rec, file, Date.now() - started));
+  return rec.pass ? 0 : 1;
+}
+
+/**
+ * The words of the command (its head, above), each with what stands after it: a value, nothing, or either
+ * (`--frames [N]`, `--lands [LA1,LA5]`). A word that is not here is refused before a rule is opened, a site
+ * served or a file written: a mistyped `--side-by-side` or `--kept-alive` would else ride another proof.
+ */
+export const WORDS = {
+  fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
+  level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
+  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
+  'text-change': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
+};
+
+/** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
+  knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
   if (a.lands !== undefined) return lands(a);
+  if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);
   const windows = windowSpecs(typeof a.windows === 'string' ? a.windows.split(',') : WINDOWS);
   const inputs = typeof a.inputs === 'string' ? a.inputs.split(',') : INPUTS;
@@ -1664,10 +1991,12 @@ export async function main(a = args()) {
       const throttle = a.throttle === undefined ? null : Number(a.throttle);
       if (throttle !== null && !(throttle >= 1)) throw new Error(`--throttle takes a rate of 1 or more, not "${a.throttle}".`);
       const legs = [];
+      // The leg's two pairs, or each pair --pairs names (framePairs): a name that is no pair is refused, not passed over.
+      const riding = framePairs(typeof a.pairs === 'string' ? a.pairs : null);
       for (const window of windows) {
         for (const input of inputs) {
           const name = `${window.name}-${input}`;
-          if (!REAL_FRAMES.pairs.includes(name) || (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name))) continue;
+          if (!riding.includes(name)) continue;
           for (let time = 0; time < times; time++) {
             const leg = await realFrames(browser, server.url, window, input, rules, framesDir, { throttle, software: !a.gpu, tag: times > 1 ? `-${time + 1}` : '' });
             legs.push(leg);
@@ -1688,11 +2017,13 @@ export async function main(a = args()) {
     const pairNames = windows.flatMap((w) => inputs.map((i) => `${w.name}-${i}`)).filter((n) => typeof a.pairs !== 'string' || a.pairs.split(',').includes(n));
     const built = gate !== null ? { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } } : null;
     // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names one record of nine pairs and not how it is filled): a run of some pairs (--pairs)
-    // is laid into the record of the same commit, tree and site; any other record is begun anew.
+    // is laid into the record of the same commit, tree and site; any other record is begun anew. `old` is the record as
+    // this run found it, for the whole's time while it rides; what is written is laid into the record read anew (below).
     let old = null;
     if (gate !== null) { try { old = existsSync(at(gateRecord(gate))) ? readJson(gateRecord(gate)) : null; } catch { old = null; } }
     const same = gate !== null && old !== null && old.commit === built.commit && old.tree === built.tree && sameDist(old.dist, built.dist) && Array.isArray(old.pairs);
-    const timeNow = () => gateTime(same ? old : null, pairNames, Date.now() - started);
+    const run = () => ({ from: started, to: Date.now() });
+    const timeNow = () => gateTime(same ? old : null, pairNames, run());
     let stoppedAt = null;
     for (const window of windows) {
       const firstWith = a['first-launch'] === 'all' ? inputs : [firstLaunchInput(window, inputs)];
@@ -1719,7 +2050,7 @@ export async function main(a = args()) {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
-            let device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+            let device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
             if (device.connect) await device.connect();
             // What the page itself names as a stand-in (Game.standIns()): said once, kept with each result.
             result.standIns = await opened.page.evaluate(() => Object.values(window.showcase.info().game?.standIns ?? {}).flat().map((s) => String(s.id ?? s)));
@@ -1738,7 +2069,7 @@ export async function main(a = args()) {
                 for (const file of played.stills) rmSync(at(file), { force: true });
                 await closePage(opened, result);
                 opened = await openPage(browser, server.url, window, input);
-                device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+                device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
                 if (device.connect) await device.connect();
               }
               // Under --gate a ride has its time (GATE_TIME): past it its page is closed and the pair is NOT GREEN.
@@ -1790,7 +2121,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given (${r.steers.exact} of them number for number), ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : result.pastTime ? 'NOT GREEN' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
@@ -1817,27 +2148,37 @@ export async function main(a = args()) {
           checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, steers: x.steers, answers: x.answers, wallMs: x.wallMs,
         })),
       }));
-      // The record of the same commit, tree and site (read before the rides, above) takes this run's pairs.
+      // The record of the same commit, tree and site takes this run's pairs. It is read anew here, inside the
+      // hold (withHold): a run beside this one may have laid its pairs in since this run began.
       const names = gatePairs();
-      const merged = [...(same ? old.pairs.filter((p) => !pairs.some((q) => q.pair === p.pair)) : []), ...pairs].sort((x, y) => names.indexOf(x.pair) - names.indexOf(y.pair));
-      const wallMs = timeNow();
-      const { pass, word, missing, notPassed, pastTime, again } = gateVerdict({ names, pairs: merged, moved, wallMs, stoppedAt, limits });
-      // The command that rides what is owed again, said with NOT GREEN (the ruling of 5:58 PM MT: "with the command").
-      const command = `npm run playproof -- --gate ${gate}${again.length ? ` --pairs ${again.join(',')}` : ''}`;
-      writeJson(file, record({
-        phase: gate, ...head, dirtyPaths: dirtyPaths.length, untrackedPaths: untracked, pass, missing, notPassed, distMovedDuringTheProof: moved,
-        notGreen: word === 'NOT GREEN', pastTime, ...(word === 'NOT GREEN' ? { command } : {}), limits,
-        made: mt(), level: tape.level, seeds: String(a.seeds ?? a.seed), browser: launched.version, drawing: launched.drawing,
-        standIns: saidStandIns ?? (same ? old.standIns : []), wallMs, pairs: merged,
-      }));
-      console.log(`playproof: GATE ${gate} ${word}  ${merged.length - notPassed.length} of ${names.length} pairs passed${framesOfGate(merged)}${pastTime.length ? `; past its time: ${pastTime.join('; ')}; run: ${command}` : ''}${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s, the record ${Math.round(wallMs / 1000)} s; record: ${file}`);
-      return pass ? 0 : 1;
+      const rec = withHold(at(file), () => {
+        let now = null;
+        try { now = existsSync(at(file)) ? readJson(file) : null; } catch { now = null; }
+        const kept = now !== null && now.commit === built.commit && now.tree === built.tree && sameDist(now.dist, built.dist) && Array.isArray(now.pairs) ? now : null;
+        const merged = layPairs(kept ? kept.pairs : null, pairs, names);
+        const runs = gateRuns(kept, pairNames, run());
+        const wallMs = spansMs(runs);
+        const { pass, word, missing, notPassed, pastTime, again } = gateVerdict({ names, pairs: merged, moved, wallMs, stoppedAt, limits });
+        // The command that rides what is owed again, said with NOT GREEN (the ruling of 5:58 PM MT: "with the command").
+        const command = `npm run playproof -- --gate ${gate}${again.length ? ` --pairs ${again.join(',')}` : ''}`;
+        const made = record({
+          phase: gate, ...head, dirtyPaths: dirtyPaths.length, untrackedPaths: untracked, pass, missing, notPassed, distMovedDuringTheProof: moved,
+          notGreen: word === 'NOT GREEN', pastTime, ...(word === 'NOT GREEN' ? { command } : {}), limits,
+          made: mt(), level: tape.level, seeds: String(a.seeds ?? a.seed), browser: launched.version, drawing: launched.drawing,
+          standIns: saidStandIns ?? (kept ? kept.standIns : []), wallMs, runs, pairs: merged,
+        });
+        writeJson(file, made);
+        return made;
+      });
+      console.log(gateLine(rec, file, Date.now() - started));
+      return rec.pass ? 0 : 1;
     }
     return failed ? 1 : 0;
   } finally {
     if (browser) await browser.close();
     if (server) await server.close();
     await rules.close();
+    rmSync(at(riderDir()), { recursive: true, force: true });
   }
 }
 

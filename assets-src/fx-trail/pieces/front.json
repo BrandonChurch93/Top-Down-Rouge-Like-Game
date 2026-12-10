@@ -1,0 +1,24 @@
+{
+  "piece": "pieces/front.png",
+  "from": "pieces/trail.png",
+  "fromSha256": "91d08bf8efef95af7dc096b0579d37dd43ddc32546815bac682eed7e42b0b0f9",
+  "frame": [
+    255,
+    340
+  ],
+  "seamRow": 170,
+  "keep": 6,
+  "fade": 12,
+  "featherColumns": 16,
+  "seamHalfRows": [
+    165,
+    176
+  ],
+  "paintedRows": [
+    28,
+    188
+  ],
+  "overOfFrame": 0.4176,
+  "underOfFrame": 0.0529,
+  "halfCoveredOfFrame": 0.3294
+}

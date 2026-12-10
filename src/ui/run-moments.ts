@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts } from './binders/teach_captions';
+import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
 /**
@@ -41,6 +42,90 @@ export interface RunFacts {
    * Whether the first hand holds the tools' plate is the file's own (the binder reads it) and may be left out.
    */
   lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & { firstHandHoldsTools?: boolean };
+  /**
+   * THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
+   * figure to the screen"): the Pause that stands was laid by the game itself for a frame longer than the
+   * plan's stall (game-plan/BALANCE-feel.md l.412), not by the player's press, nor by the window's focus.
+   * `seconds` is that frame's own length as the loop was handed it; `tick` the world's tick it stalled at.
+   * The app's alone (src/app/core.ts `frame`): no state of the rules. Null or absent: the Pause, if one
+   * stands, is not the game's own.
+   */
+  selfPause?: { seconds: number; tick: Tick } | null;
+  /**
+   * THE LEVEL UP MOMENT (kit/addenda/037, rule 9: "The moment ... is the app's ... The app counts the moment
+   * in the steps of the page's loop"): the frame of the open hand's moment, every part's share on it
+   * (./hand-moment.ts). The app's alone (src/app/core.ts): no state of the rules, in no save. Null or absent:
+   * no hand is open, or the app counts no moment (a still's page, a state bound by hand), and an open hand
+   * is drawn at rest, whole, as its layout holds it.
+   */
+  handMoment?: HandMomentNow | null;
+  /**
+   * A RESULTS SCREEN RISES (kit/addenda/043): how far the coming of Defeat or Victory is on this step, as
+   * shares of time gone, none to the whole and not eased: `dim` of `results_dim_s` (the ground between the
+   * field and the panel), `panel` of `results_panel_s` (the panel and all laid with it); under Reduce motion
+   * both of `results_reduce_motion_fade_s`, and `moves` false: no place changes (rule 6). Counted from the
+   * first step on which the screen stands (rule 1). The app's alone (src/app/core.ts): no state of the rules,
+   * in no save. Null or absent: no results screen stands, the rise has ended, or the app counts none (a
+   * still's page): the screen at rest, as its layout holds it. Drawn by src/ui/binders/results.ts `rise`.
+   */
+  resultsRise?: { dim: number; panel: number; moves: boolean } | null;
+  /**
+   * THE DETAIL ON DEMAND OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
+   * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and
+   * lifting the finger closes the sheet"): what a finger has rested on that long. `card` is the card's visible
+   * position (the same count as `handMoment.chosen`); `tool` is the tool's name as the layout says it. The
+   * app's alone (src/app/core.ts `handRest`): no state of the rules, in no save. Null or absent: no finger
+   * rests long enough, or none is down. Drawn by src/ui/binders/hand-detail.ts (the second screens helper's).
+   */
+  handDetail?: { card: number } | { tool: string } | null;
+  /**
+   * THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "On demand is: the detail strip, wherever a card or a
+   * tool has the focus of a mouse, keys or a controller, on every shape"): what the mouse is over, or the keys'
+   * or the controller's focus is on, in the kinds of `handDetail`. The page tells it (src/app/game.ts), the
+   * core keeps it while the hand takes a press (src/app/core.ts `handFocus`). The app's alone: no state of
+   * the rules, in no save. Null or absent: nothing of the hand has the focus. The strip is drawn by the second
+   * screens helper's binder.
+   */
+  handFocus?: { card: number } | { tool: string } | null;
+  /**
+   * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
+   * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
+   * "by the finger no cap is drawn"): `by` is the device whose caps are drawn, the keyboard's or the
+   * controller's; `on` is the control its ring stands on, by the control's id, null where no ring stands (a
+   * mouse). The page tells it (src/app/game.ts), the core keeps it while the prompt stands (src/app/core.ts
+   * `promptCaps`). The app's alone: no state of the rules, in no save. Null or absent: no cap is drawn (a
+   * finger; a state bound by hand). Drawn by src/ui/binders/level_up.ts `bindCaps`, over the pieces the second
+   * screens helper laid in the build's files of the prompt.
+   */
+  promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
+  /**
+   * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
+   * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
+   * binder"): the whole gold End the run or a Restart keeps of what the ride has collected (game-plan/
+   * SCREENS-run.md l.1099 to l.1100; game-plan/GAME-PLAN-exact-rules.md l.103, G6), as the field banks it
+   * (src/sim/field/index.ts `settleRun`: "End the run and Restart: the death share only"). The app's word
+   * (src/app/core.ts, after each step), since a binder works out no rule; tests/app/kept-prompt.test.ts holds it
+   * equal to the rules' own `runEnded { bankedGold }`. The Leave prompt, the End the run confirm and the
+   * Restart confirm say it (src/ui/binders/pause.ts `bindPrompt`). Absent: a state bound by hand, which says
+   * what it said before the order.
+   */
+  endKeeps?: number;
+  /**
+   * WHAT THE RESTART THAT BEGAN THIS RIDE KEPT (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (2);
+   * game-plan/SCREENS-run.md l.1100; game-plan/GAME-PLAN-exact-rules.md l.114, "show retained amount briefly"):
+   * the gold the rules banked for the ride the Restart ended (their event `runEnded { bankedGold }`), kept by
+   * the app for the passing notice of the new ride (src/ui/kept-notice.ts). Null or absent: the ride began
+   * otherwise or the Restart kept nothing (the lead's ruling of Dec 9, 2026, 8:56 AM MT), and no notice stands.
+   */
+  restartKept?: number | null;
+  /**
+   * THE WORLD'S TICK THE FOUND BANNER'S STAY COUNTS FROM (rule PN, SCREENS-run.md l.89: "one at a time ... Two
+   * that arise together are shown in the order they arose"; l.1100: "where the level also has a Found banner the
+   * kept line goes first (LR367)"): set by the app on a Restart to the tick the kept notice is gone; absent, the
+   * banner counts from the level's start as before. Read by src/ui/binders/found_banner.ts (two lines, by the
+   * third screens helper's YES of Dec 9, 2026, 3:47 AM MT).
+   */
+  foundFrom?: number;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

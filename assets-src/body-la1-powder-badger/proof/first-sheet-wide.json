@@ -1,0 +1,66 @@
+{
+ "window": "wide",
+ "pxPerL": 64.91815476190476,
+ "drawnL": 1.85,
+ "planPx": 120.1,
+ "approvedPx": 120,
+ "cellPx": [
+  132,
+  156
+ ],
+ "still": {
+  "file": "out/work/giants/pb/lob/fight0-wide-rules.png",
+  "sha256": "52897bf346ffc3e0549aacde5c1f1cc45d877a2808ad4ca369217b1ef2259d62",
+  "said": "the wide window as the game drew it pulled back in the Powder-Badger's fight of level LA1.5, my ride out/work/giants/pb/la1-5-none-seed-0-wide.json at tick 12940"
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    897,
+    754
+   ],
+   "luminance": 0.2941558173844033
+  },
+  "darkest": {
+   "atPx": [
+    1053,
+    637
+   ],
+   "luminance": 0.2540143560511151
+  }
+ },
+ "cutsSearched": 339,
+ "keysPx": {
+  "rest-1": [
+   83,
+   122
+  ],
+  "rest-2": [
+   81,
+   121
+  ],
+  "rest-3": [
+   83,
+   121
+  ],
+  "move-1": [
+   91,
+   121
+  ],
+  "move-2": [
+   88,
+   122
+  ],
+  "move-3": [
+   89,
+   121
+  ],
+  "move-4": [
+   86,
+   122
+  ]
+ },
+ "tree": "TREE: 7a2e12406a81d257f6e93e30946fc4f46b8df4a7, with 2 uncommitted file(s) of src/ or assets-src/",
+ "sheet": "Dusk Knight - Work In Progress - Powder-Badger rest and walk, first sheet, wide window, at the game size on the painted floor of land 1 beside EN4-3, 100 percent and 300 - 1634x2601.jpg",
+ "bytes": 1643590
+}

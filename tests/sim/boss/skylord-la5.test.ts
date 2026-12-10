@@ -5,11 +5,21 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Matriarch's
 // whole loop run through the role (the last describe), to prove the answers are played.
+//
+// THE FLIERS' EDGE MARKERS (the lead's ruling of Dec 6, 2026, 2:19 AM MT, on l.106 to l.109 and the kit's S3,
+// game-plan/ENEMIES-bosses.md l.453 "Edge markers show where the helpers will enter": "the kit's edge markers
+// STAND through her 1.0 s inhale, fixed at the inhale's first step, a Flier enters where a marker stood, and
+// the markers go with no Flier when her breath is cut (l.109)"): a describe of its own, through the role. The
+// markers are read in the contract's word (BossFight.entryMarks, entryMarksOf), which the beats write for a
+// beat that asks it (src/sim/boss/beat.ts, Beat.helpers.marks; tests/sim/boss/beat-helpers-marks.test.ts
+// holds the word itself).
 import { describe, expect, it, vi } from 'vitest';
+import { entryMarksOf, entryMarksStray } from '../../../src/sim/contract/index';
+import type { Vec } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { FROST_BREATH, FROST_BREATH_KEY, breathOwn, interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
-import { tellSeconds } from '../../../src/sim/boss/role';
+import { dist, tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, NEAR, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -121,7 +131,8 @@ describe('Interruptible Frost Breath, Happens (LA5 l.107)', () => {
     expect(m.laid.marks[0]!.once).not.toBe(true);
     expect(m.laid.strikeS).toBe(BREATH);
     expect(m.laid.recoveryS).toBe(m.f.kit.call.recoveryS);
-    expect(m.laid.helpers).toEqual({ behaviour: 'Flier', count: m.f.kit.call.fliers });
+    // The kit's Fliers, and the word by which the beat tells where they will enter (Beat.helpers.marks).
+    expect(m.laid.helpers).toEqual({ behaviour: 'Flier', count: m.f.kit.call.fliers, marks: true });
   });
 
   it('a blow from her back in the inhale or in the breath cuts it: open matriarch.breath_interrupt_open_s; in the recovery it earns nothing', () => {
@@ -333,6 +344,153 @@ describe('Interruptible Frost Breath, through the role', () => {
     const other = matriarch(false, LAND - 1);
     until(other.f, () => skylordOwn(other.f.fight).attack === 'call', 'the kit\'s S3');
     expect(standing(other.f).filter((h) => h.attack === FROST_BREATH)).toHaveLength(0);
+  });
+});
+
+describe('Interruptible Frost Breath, the Fliers\' edge markers (the lead\'s ruling of Dec 6, 2026, 2:19 AM MT; LA5 l.106 to l.109; ENEMIES-bosses.md l.453)', () => {
+  const bag = (m: Matriarch) => skylordOwn(m.f.fight);
+  const inBeat = (m: Matriarch) => bag(m).phase === 'beat' && bag(m).attack === FROST_BREATH;
+  const breath = (m: Matriarch) => standing(m.f).filter((h) => h.attack === FROST_BREATH);
+  const copyOf = (marks: readonly Vec[]): Vec[] => marks.map((p) => ({ x: p.x, y: p.y }));
+  /** The Fliers that stand in the ring, where they stand. */
+  const fliers = (m: Matriarch): Vec[] => m.f.state.enemies.filter((e) => e.form === 'helper' && !e.gone).map((e) => ({ x: e.pos.x, y: e.pos.y }));
+  /** No marker stands: the key is absent, not empty and not null. */
+  const none = (m: Matriarch, where: string) => expect('entryMarks' in m.f.fight, `a marker ${where}, tick ${m.f.state.clock.tick}`).toBe(false);
+  /** The loop run to the first tick of a breath; no marker stands on the way to it. */
+  function toBreath(m: Matriarch): void {
+    until(m.f, () => {
+      if (!inBeat(m)) none(m, 'outside a breath');
+      return inBeat(m);
+    }, 'the breath');
+  }
+  /**
+   * The markers on the breath's first tick: as many as the kit's Fliers, each on the ring wall and no two in
+   * one place, told from this tick, the inhale's end the tick the tell ends. Given as copies.
+   */
+  function markers(m: Matriarch): { at: Vec[]; liveAt: number } {
+    const told = entryMarksOf(m.f.fight);
+    expect(told, `the markers on the breath's first tick, ${m.f.state.clock.tick}`).not.toBeNull();
+    expect(entryMarksStray(m.f.fight)).toBe(false);
+    const ring = m.f.fight.ring!;
+    expect(told!.marks).toHaveLength(m.f.kit.call.fliers);
+    told!.marks.forEach((p, k) => {
+      expect(dist(p, ring)).toBeCloseTo(ring.r);
+      for (const q of told!.marks.slice(0, k)) expect(dist(p, q)).toBeGreaterThan(NEAR);
+    });
+    expect(told!.from).toBe(m.f.state.clock.tick);
+    expect(told!.liveAt - told!.from).toBe(m.f.ctx.ticks(tellSeconds(m.f.data, bag(m), n('matriarch.s3_tell_s'))));
+    return { at: copyOf(told!.marks), liveAt: told!.liveAt };
+  }
+  /** The same markers stand on this tick, where they were fixed, and no Flier has been called. */
+  function stands(m: Matriarch, at: Vec[], called: number): void {
+    const told = entryMarksOf(m.f.fight);
+    expect(told, `the markers stand, tick ${m.f.state.clock.tick}`).not.toBeNull();
+    expect(entryMarksStray(m.f.fight)).toBe(false);
+    expect(told!.marks).toEqual(at);
+    expect(m.f.calls.helpers).toHaveLength(called);
+  }
+
+  it('undisturbed: the kit\'s markers stand through the whole inhale and the breath, fixed on the inhale\'s first tick; the kit\'s Fliers enter where they stood, in their order, and the markers go on that tick', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(strong);
+      toBreath(m);
+      const fixed = markers(m);
+      // The inhale: he rides aside while she inhales, still inside the cone's width; the markers do not follow him.
+      ridesRound(m, HALF / 2);
+      until(m.f, () => {
+        stands(m, fixed.at, 0);
+        return breath(m)[0]?.phase === 'live';
+      }, 'the breath is live');
+      expect(m.f.state.clock.tick).toBe(fixed.liveAt);
+      // The breath: the markers stand to the tick the Fliers step in.
+      until(m.f, () => {
+        if (breath(m).length > 0) stands(m, fixed.at, 0);
+        return breath(m).length === 0;
+      }, 'the breath is spent');
+      none(m, 'on the tick the Fliers step in');
+      // The first breath's Fliers, into an empty ring: the kit's count under the role's cap, each where a marker stood.
+      const came = m.f.calls.helpers.map((h) => h.mark);
+      expect(came).toHaveLength(Math.min(m.f.kit.call.fliers, m.f.kit.helperCap));
+      expect(came.length).toBeGreaterThan(0);
+      expect(came).toEqual(fixed.at.slice(0, came.length));
+      for (const h of m.f.calls.helpers) expect(h.behaviour).toBe('Flier');
+      expect(fliers(m)).toEqual(came);
+      // The recovery and the loop after it: no marker, to the next breath, which tells its own anew.
+      until(m.f, () => !inBeat(m), 'the breath\'s recovery ends');
+      toBreath(m);
+      expect(markers(m).at).toHaveLength(m.f.kit.call.fliers);
+    }
+  });
+
+  it('a blow from her back in the inhale: the markers go on the tick of the blow and no Flier enters; the next loop\'s breath tells its markers anew', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(strong);
+      toBreath(m);
+      const fixed = markers(m);
+      ridesRound(m, Math.PI);
+      tick(m.f);
+      stands(m, fixed.at, 0);
+      m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+      expect(breathOwn(m.f.fight).cut).toBe(true);
+      none(m, 'on the tick the inhale was cut');
+      // Her opening and the loop after it, to the next breath's first tick: no marker and no Flier.
+      const loop = bag(m).loop;
+      until(m.f, () => !inBeat(m), 'the cut breath is over');
+      toBreath(m);
+      expect(bag(m).loop).toBeGreaterThan(loop);
+      expect(m.f.calls.helpers).toHaveLength(0);
+      expect(fliers(m)).toHaveLength(0);
+      expect(markers(m).at).toHaveLength(m.f.kit.call.fliers);
+    }
+  });
+
+  it('a blow from her back in the breath itself: the markers go on that tick and no Flier enters', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(strong);
+      toBreath(m);
+      const fixed = markers(m);
+      until(m.f, () => breath(m)[0]?.phase === 'live', 'the breath is live');
+      stands(m, fixed.at, 0);
+      ridesRound(m, Math.PI);
+      m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+      expect(breathOwn(m.f.fight).cut).toBe(true);
+      none(m, 'on the tick the breath was cut');
+      until(m.f, () => !inBeat(m), 'the cut breath is over');
+      toBreath(m);
+      expect(m.f.calls.helpers).toHaveLength(0);
+      expect(fliers(m)).toHaveLength(0);
+    }
+  });
+
+  it('a blow from inside the cone cuts nothing: the markers stand on, and the Fliers enter where they stood', () => {
+    const m = matriarch();
+    toBreath(m);
+    const fixed = markers(m);
+    ridesRound(m, 0);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    expect(breathOwn(m.f.fight).cut).toBe(false);
+    stands(m, fixed.at, 0);
+    until(m.f, () => {
+      if (breath(m).length > 0) stands(m, fixed.at, 0);
+      return breath(m).length === 0;
+    }, 'the breath is spent');
+    none(m, 'on the tick the Fliers step in');
+    const came = m.f.calls.helpers.map((h) => h.mark);
+    expect(came.length).toBeGreaterThan(0);
+    expect(came).toEqual(fixed.at.slice(0, came.length));
+  });
+
+  it('a cone with no way out is not laid (l.106, LR29): no marker stands on any tick of that loop and no Flier enters', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(strong);
+      const loop = bag(m).loop;
+      m.f.answer = (marks) => !marks.some((s) => s.kind === 'sector');
+      until(m.f, () => {
+        none(m, 'in a loop whose cone was not laid');
+        return bag(m).loop > loop;
+      }, 'the loop ends');
+      expect(m.f.calls.helpers).toHaveLength(0);
+    }
   });
 });
 

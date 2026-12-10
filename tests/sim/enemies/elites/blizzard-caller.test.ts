@@ -3,6 +3,7 @@
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { half, polar, prove } from './bed';
+import { summonPrintsSpots } from './looks';
 
 describe('Blizzard Caller (ENEMIES-elites.md l.328)', () => {
   it('Crystal Hail Fan: a fan of shots over the half turn ahead, one Hit between them', () => {
@@ -32,5 +33,11 @@ describe('Blizzard Caller (ENEMIES-elites.md l.328)', () => {
         expect(seen.laid.every((l) => l.form === 'mark')).toBe(true);
       },
     });
+  });
+  // "No red danger mark. One neutral broken snow-swirl spawn circle per clamped Draugr (1 to 3 circles, radius
+  // 0.35 L), turning inward for 1.15 s" (l.350). The lead's ruling of Dec 5, 2026, 5:55 AM MT: "The summons'
+  // circles carry the contract's 'spot'" (R71; ENEMIES-behaviours.md l.378; l.21).
+  it('Drift Summon: every circle of its tell prints the contract\'s neutral mark `spot`, one a Draugr told, from the tell\'s first tick to its last (l.350, l.21; R71)', () => {
+    summonPrintsSpots('Drift Summon, Blizzard Caller');
   });
 });

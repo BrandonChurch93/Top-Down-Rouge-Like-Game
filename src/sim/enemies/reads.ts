@@ -5,7 +5,7 @@
 // and no place in a sentence stands in this file.
 import { attackCard, attackCardHas, attackCardLaysMark, enemyCards, views } from '../../data/index';
 import type { AttackMarkTerm, EnemyCard } from '../../data/index';
-import type { AnyShape, DamageClass, HazardMark, State, Ctx } from '../contract/index';
+import type { AnyShape, DamageClass, Enemy, HazardMark } from '../contract/index';
 
 /** The count words of the plan's sentences, each at the place of its count. */
 export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
@@ -53,14 +53,40 @@ export function num(heading: string, name: string): number {
   return v;
 }
 
-/** True on a level of the tougher tier (BALANCE.md l.958: tier 2 from tier2_from_level). */
-export function tougher(state: State, ctx: Ctx): boolean {
-  return state.meta.level.level >= ctx.data.number('tier2_from_level');
+/**
+ * The recovery of a hand's card in seconds, by the data's attack cards (the measures' view names none for a
+ * card whose body is gone before it: the Sapper's fuses). Throws where the data's card names none.
+ */
+export function recoveryOf(heading: string): number {
+  const v = attackCard(SET, heading).recovery_s;
+  if (v === undefined) throw new Error(`The attack card "${heading}" names no recovery_s`);
+  return v;
 }
 
-/** A measure as the level's tier has it: the card's `tougher_<name>` on a tougher level where it names one. */
-export function tierNum(state: State, ctx: Ctx, heading: string, name: string): number {
-  return tougher(state, ctx) && has(heading, `tougher_${name}`) ? num(heading, `tougher_${name}`) : num(heading, name);
+/**
+ * True for a body that is the tougher form of its role: the contract's word of each body (Enemy.tougher,
+ * src/sim/contract/types.ts: "true on a body that came in its tougher form"; absent = plain, never `false`).
+ * The tier is a word of the BODY and no number of the level (the lead's order of Dec 7, 2026, 9:35 AM MT,
+ * "THE TOUGHER TIER BY THE CLOCK"): on a level of the tier a body the director sent plain is plain. What a
+ * tougher body does is its cards' (game-plan/ENEMIES-behaviours.md l.717, "Changes are in each card");
+ * nothing of health, damage or experience moves with it (the lead's ruling of 9:22 AM MT).
+ */
+export function tougher(e: Enemy): boolean {
+  return e.tougher === true;
+}
+
+/**
+ * Write the word on a body: at its spawn alone and never after (Enemy.tougher, "Written by the enemies at
+ * the spawn alone"; l.643, l.645: a body keeps the tier it came with). The module's `spawn` calls it for an
+ * asking that carries SpawnRequest.tougher, and for the child of a tougher Splitter (./splitter.ts).
+ */
+export function markTougher(e: Enemy): void {
+  e.tougher = true;
+}
+
+/** A measure as the body's tier has it: the card's `tougher_<name>` for a tougher body where it names one. */
+export function tierNum(e: Enemy, heading: string, name: string): number {
+  return tougher(e) && has(heading, `tougher_${name}`) ? num(heading, `tougher_${name}`) : num(heading, name);
 }
 
 const CLASS_WORDS: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];

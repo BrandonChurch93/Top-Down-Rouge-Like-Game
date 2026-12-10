@@ -4,8 +4,9 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
-import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
+import { fieldZoomStep } from './field-zoom';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
@@ -56,7 +57,35 @@ interface RiderOwn {
   words?: WordsOwn;
   /** What he touched at the end of the last step 5 (riderBumped, tellBumps); absent while he touches nothing. */
   bumped?: Bump[];
+  /** The start's safety (addendum 042; startSafety): it stands while this key does; absent at every other time. */
+  startSafe?: true;
+  /**
+   * THE LET-GO (letGo, remember): his last steps 5, the newest last, at most rider_stop_s + 1 of them. Absent
+   * while every one of them was at rest, so a rider who stands holds none and a standing state hashes as it
+   * did before the look back.
+   */
+  rode?: Rode[];
 }
+
+/**
+ * One step 5 of his as the let-go looks back at it: the way he rode on it, of length 1 (a step at rest is a
+ * way of no length); `f`, the side his PICTURE showed at the end of it (rider.facing as the step left it:
+ * his steering's, a let-go's, or a told side's); and `t`, the side told on it (rider.faceTold), a key that is
+ * absent where none was told (the lead's ruling of Dec 7, 2026, 3:58 AM MT: "Each kept step remembers the
+ * side his PICTURE showed at its end and the side told on it if any").
+ * It holds the told side, so on a ride with a side told this memory is not the memory of the same ride with
+ * none told; his place, his speed, his heading, his rear hoof point and the view are (R102 (c),
+ * tests/sim/rider/face-told.test.ts).
+ */
+interface Rode {
+  x: number;
+  y: number;
+  f: 1 | -1;
+  t?: 1 | -1;
+}
+
+/** Per cent: a unit (a setting written in per cent is a share of a hundred). */
+const PER_CENT = 100;
 
 /** What a riderBumped names (Contract 3, R6), in the order the events of one tick are sent. */
 type Bump = 'small' | 'heavy' | 'ringWall' | 'boss';
@@ -75,9 +104,9 @@ const KEPT_ALIVE_HP = 1;
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back. The
- *    camera's aim: the spot the ring is drawn at, to the bit (kit/addenda/007, rule 6), with the knight's
- *    room and without it.
+ *  - ax, ay: the camera's aim at a ring, the spot the rectangle stands on; kept after the fight, for the
+ *    way back. Through a warning the knight held inside the map's walls, from the lock on its way to the
+ *    locked centre and then the centre ("The aim at a ring" below), with the knight's room and without it.
  *  - up: how far the rectangle's middle stands above that spot: for the knight's room (kit/addenda/018:
  *    half the room shown), and at a standard ring held at the cap for his place across the floor
  *    (kit/addenda/019, rule 2; under nothing where the spot stands above the rectangle's middle). Set on
@@ -100,7 +129,86 @@ interface CameraOwn {
   ax: number;
   ay: number;
   up?: number;
+  /** The foot the hold at a top wall stands under (heldFoot); kept only on a map that has bounds. */
+  foot?: HeldFoot;
+  /** The field's zoom while it is under 1.00, and the crowd's smoothed count (field-zoom.ts, FieldZoomKept). */
+  field?: number;
+  crowd?: number;
+  /** The window's sides the last step saw, while the zoom shown is under 1.00 (camera: a turned window at a close view). */
+  sides?: { w: number; h: number };
+  /**
+   * The top wall of a ring on the upright phone (RING_TOP_STOP; never written with the lever off): how far
+   * above his own place the stop holds the place the camera goes to, in L, while it holds it and until the
+   * release has run; and the tick the release counts from, once the ring is gone.
+   */
+  lift?: number;
+  liftAt?: number;
+  /** The aim of the last tick was a warning's (the ring not locked): the lock's first tick starts the one way from it. */
+  faint?: true;
+  /** From a locked ring's centre to the aim, while the aim is on its one way there after the lock (camera, "The aim at a ring"). */
+  slip?: Vec;
 }
+
+/**
+ * The boss's rounding of a place at a wall (src/sim/boss/index.ts, EDGE), said again here so that the two
+ * sums are one to the bit. No number of the game: a guard of the arithmetic.
+ */
+const HOLD_EDGE = 1 / (1 << 30);
+
+/** Where a ring's middle may lie along one way of the map to keep `margin` from both walls (the boss's wallRoom). */
+function wallRoom(least: number | null, most: number | null, margin: number): { lo: number; hi: number } {
+  const lo = least === null ? -Infinity : least + margin;
+  const hi = most === null ? Infinity : most - margin;
+  if (lo <= hi) return { lo, hi };
+  const mid = (least! + most!) / 2;
+  return { lo: mid, hi: mid };
+}
+
+/**
+ * THE KNIGHT HELD INSIDE THE MAP'S WALLS, as a ring of radius `r` round him is (kit/addenda/007, rule 5; the
+ * boss's ringSpot with no prop in reach, src/sim/boss/index.ts: "Kept always: the knight is not moved and
+ * his whole body is inside the ring's wall ... Kept next: the ring lies whole inside the map's walls,
+ * measured at the outer edge of its band"): his own place where a ring round him lies whole inside the walls
+ * (and on a map with none, state.field.bounds unset); else the nearest place that keeps the radius and
+ * boss_arena_band_L from every wall, and, where that place would leave a part of his body outside the ring,
+ * the place nearest it that holds him whole (the radius less rider_body_radius_L from him).
+ * A TWIN OF THE BOSS'S SUM, by the lead's ruling of Dec 6, 2026, 10:05 PM MT ("you copy the walls hold from
+ * your own field.bounds, with the test on the real loop that holds your aim equal to the bosss would-be spot
+ * where no prop is in reach"): tests/sim/rider/camera-warning-aim.test.ts holds the two equal on a walled
+ * level's own warning. Whoever moves the one moves the other.
+ */
+function heldInWalls(state: State, ctx: Ctx, r: number): Vec {
+  const knight = state.rider.pos;
+  const bounds = state.field.bounds;
+  if (bounds === undefined) return { x: knight.x, y: knight.y };
+  const margin = r + proseNumber('boss_arena_band_L');
+  const x = wallRoom(bounds.x0, bounds.x1, margin);
+  const y = wallRoom(bounds.y0, bounds.y1, margin);
+  const first = { x: Math.min(x.hi, Math.max(x.lo, knight.x)), y: Math.min(y.hi, Math.max(y.lo, knight.y)) };
+  const nearest = hypot(first.x - knight.x, first.y - knight.y);
+  const most = Math.max(0, r - ctx.data.number('rider_body_radius_L'));
+  if (nearest > Math.max(0, r - ctx.data.number('boss_arena_slide_keep_inside_L')) + HOLD_EDGE && nearest > most + HOLD_EDGE) {
+    return { x: knight.x + ((first.x - knight.x) / nearest) * most, y: knight.y + ((first.y - knight.y) / nearest) * most };
+  }
+  return first;
+}
+
+/**
+ * The length the camera's aim goes in a tick on its one way to a locked ring's centre: the boss's glide's own
+ * (src/sim/boss/index.ts, glideRing: knight_ride_speed_L_s x (the ring's radius less
+ * boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L, a tick's share of it). No new number.
+ */
+function glideOf(ctx: Ctx, r: number): number {
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  return (ctx.data.number('knight_ride_speed_L_s') * (r - keep)) / keep / ctx.data.stepHz;
+}
+
+/**
+ * The foot of the top interface as the hold at a map's edge reads it, in L at 1.00x: `told` is the
+ * contract's hudFoot as last read, `w` and `h` the window it was told for; `from` and `at` stand only while
+ * the hold eases from an older foot to `told` (the foot it left and the tick the ease counts from).
+ */
+interface HeldFoot { told: number; w: number; h: number; from?: number; at?: number }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
 export interface CameraWindow { w: number; h: number; hudTop: number }
@@ -118,7 +226,7 @@ export interface RingFit {
   /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
   fitsX: boolean;
   fitsY: boolean;
-  /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
+  /** The knight's room asked above a ring that fits (knightRoom): never under 0. */
   room: number;
   /** Whether the ring is held at the cap though its frame does not fit there (kit/addenda/019, rule 1; at ringFit). */
   held: boolean;
@@ -129,16 +237,12 @@ export interface RingFit {
  * mail of Dec 4, 2026, 12:44 AM MT, (iii): the setting rider_picture_reach_up_L is "how far the knight's
  * standing or riding picture reaches above his place. It is one number for every mount"). No number of it
  * is typed here.
- * STAND-IN (the lead's order of 12:44 AM MT: "The setting is read BY ITS NAME from the made data (the
- * data's agent makes rider_picture_reach_up_L when addendum 018 is on main ...); until then your branch may
- * ... carry it in the TEST alone, never typed in src/"): the name is not yet one of the data's names, so it
- * is cast to one here.
- * PICK (that order says not what the rules do while the data holds no such name): where the data's
- * settings hold none, the room is 0 and the lock stands as it was built, so that no fight of a ride throws
- * and no stored view moves before the setting is made. To undo, the day the data makes it: drop the cast
- * and `made`, and read the number plainly; a data set without the name then throws.
+ * It is read plainly, by its name, from the data (the lead's yes of Dec 4, 2026, 1:43 PM MT: "read the
+ * setting plainly in src/sim/rider/index.ts"): the made data holds it since the landing of addendum 018
+ * (src/data/settings.json). A data set that holds no such name throws here as it does for any other name;
+ * the stand-in that read such a data as "no room" is gone.
  */
-const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
+const REACH_UP: SettingName = 'rider_picture_reach_up_L';
 
 /**
  * The knight's room above a ring that fits (BUILD-41A (i)): "The room is the new setting less the ring's
@@ -147,8 +251,6 @@ const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
  * whole under the strip's lower side. Never under 0.
  */
 function knightRoom(data: Ctx['data']): number {
-  const made = (data.tables.settings as Record<string, unknown>)[REACH_UP] !== undefined;
-  if (!made) return 0;
   return Math.max(0, data.number(REACH_UP) - proseNumber('boss_arena_band_L') - data.number('rider_body_radius_L'));
 }
 
@@ -233,16 +335,31 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    With the knight's room (BUILD-41A, at ringFit above and at the spot below) it is the box, the outer
  *    ring and the room above it, that stands in the rectangle: the ring's centre lies under the rectangle's
  *    by half the room shown.
- *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
- *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
- *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
- *    spot's offset for this tick, from the knight's place
- *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
- *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
- *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
- *    stands on the drawn ring to the bit on every tick. A ring that locks off the spot it was shown at is
- *    closed on by the boss's glide, a fixed length a tick: the camera takes no slip of its own and has no
- *    catch-up at a ring. Where no offset is written the offset is none.
+ *  - The aim at a ring (O902; the lead's ruling of Dec 6, 2026, 10:05 PM MT, which amends the camera's
+ *    clause of kit/addenda/007-a-ring-and-the-solids.md, rule 6, for the warning alone: "through the
+ *    warning the camera aims at the knight held inside the maps walls and takes no props slide; from the
+ *    lock it goes ONCE to the locked centre at the glides own length"). What was built before it (the
+ *    lead's order of Dec 3, 2026, 2:08 AM MT: the rectangle on the boss's shown spot, the drawn ring, to
+ *    the bit) was measured: the would-be spot of a warning is the nearest free spot, it jumps from one
+ *    side of a prop to the other as he rides by, and the picture went after it in 22 of 26 warnings
+ *    (work/reports/rider_field_builder.md, O902). So now:
+ *    THROUGH THE WARNING the aim is the knight, held inside the map's walls as the ring's own lock is
+ *    (heldInWalls above: the boss's would-be spot with no prop in reach, to the bit; a wall is straight
+ *    and the hold moves by no more than his step). No length of a prop's slide is read: of the boss's
+ *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it) only whether
+ *    the fight writes one. THE COST THE RULING TAKES: the faint ring, which the scene draws at the boss's
+ *    shown spot (own.ringShown), may stand off the aim by its slide until the lock and the glide after.
+ *    FROM THE LOCK the aim goes once to the locked centre, from where the warning left it, the boss's
+ *    glide's own length a tick (glideOf above: at most the slide's own ticks), and rests on it: no
+ *    catch-up at a ring, and nothing of the knight's ride after the lock moves it.
+ *    PICK (kit/addenda/007-a-ring-and-the-solids.md, rule 6, as the ruling amends it, names the walls'
+ *    hold of every warning; a lord's ring rides on him and is held by no wall, src/sim/boss/lords, and its
+ *    fight writes no shown spot): a fight that writes no shown spot is aimed at the knight unheld through
+ *    its warning, as before the ruling, so that the aim and the ring that locks are one place at the lock.
+ *    To undo: drop `slides` in camera().
+ *    PICK (kit/addenda/007-a-ring-and-the-solids.md, rule 6, and the ruling name the way from a warning;
+ *    a ring first seen locked has none): it is aimed at its centre at once, as before. To undo: start a
+ *    slip from the knight there.
  *  - Where the ring does not fit at the cap (rule 5; l.176), in a window taller than wide (the upright
  *    phone): the zoom is the cap (1.00) and the rectangle is the field camera's, with no pull of the ring.
  *  - Where it does not fit at the cap in a window wider than tall (the manager's point 5 of 8:40 PM MT: a
@@ -288,6 +405,30 @@ function placeOf(spot: unknown): Vec | null {
   return typeof x === 'number' && typeof y === 'number' ? { x, y } : null;
 }
 
+/**
+ * THE TOP WALL OF A RING ON THE UPRIGHT PHONE: A LEVER, ON AS A WORKING VALUE (the lead's ruling of Dec 6,
+ * 2026, 3:58 PM MT: "QUESTION 1: YES: one commit of yours on top with the lever on ... It is a working value;
+ * Brandon may say no, so keep the lever a lever"). To undo: `on: false` here and clause (1) of the test turned
+ * back; with it off the camera is the camera of before on every tick, and nothing of the stop is written.
+ * How it came (the lead's rows of Dec 6,
+ * 2026, 2:25 and 2:32 PM MT: "ON THE UPRIGHT PHONE THE TOP WALL OF A RING GOES UNDER THE TOP STRIP AND THE
+ * TRAY ... a STOP like heldAtEdge, the camera follows him as today and only never goes so low that the top of
+ * the ring passes under the foot of the strip and tray ... Behind a lever that is OFF ... Nothing lands on
+ * before my word"). The plan as written (game-plan/BALANCE-feel.md l.176: "On an upright phone ... the camera
+ * stays at 1.00x and uses normal knight follow (1.00 knight weight, no ring-centre pull)") holds a ring's wall
+ * by nothing there, so the cure changes the plan's camera and waits on Brandon's word. No line of the game
+ * writes it; a test alone turns it, in its own file (tests/sim/rider/camera-ring-top.test.ts).
+ */
+export const RING_TOP_STOP: { on: boolean } = { on: true };
+
+/**
+ * The camera's centre, up and down, that shows a place of his ON the line where the thumb zone begins, in a
+ * window so tall: the zone is the lower touch_stick_zone_pct of the window (BALANCE-feel.md l.270, l.525).
+ */
+function onLine(ctx: Ctx, y: number, tall: number): number {
+  return y + tall / 2 - tall * (1 - ctx.data.number('touch_stick_zone_pct') / PER_CENT);
+}
+
 function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
@@ -295,13 +436,35 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const base = view.base;
   const fight = state.boss;
   const ring = fight !== null && fight.stage !== 'dead' && state.run.phase === 'live' && state.clock.held !== 'cleared' ? fight.ring : null;
-  let zoomTo = ZOOM_NONE;
+  // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): outside a ring the zoom goes to the field's value,
+  // which is read anew on every tick. `wasField` is the value the last tick left: an end of the ease that
+  // stood on it then (zoomTo outside a ring; zoomFrom at a level's start and on the way into a ring) is an
+  // end "at the field", and it goes on with the value, so that a drift of the field starts no ease anew and
+  // an ease from the field or to it ends on the value of its last tick, to the bit. The way back from a ring
+  // (the lead's ruling of Dec 5, 2026, 12:45 PM MT) so goes to the field's value, which a level's first
+  // ring has put at 1.00 (addendum 033, below). Where the field's value is 1.00 (always, under a start of
+  // 1.00) all of this is the camera of before the rule.
+  // A RING ENDS THE CLOSE VIEW (kit/addenda/033-a-ring-ends-the-close-view.md; the lead's ruling C of Dec 5,
+  // 2026, 5:35 PM MT): on the first tick this camera stands on a ring the field's value becomes 1.00 for the
+  // rest of the level (field-zoom.ts). Rule 3: "Nothing jumps. The view shown does not step with the field
+  // value: the ease into the ring starts from the zoom shown on the tick before the warning". That is kept
+  // by the ring's block below as it stood: while a value is kept, the end the camera goes to is that value,
+  // under 1.00, and a ring's zoom is never under 1.00 (ringFit), so the ring's first tick always finds a new
+  // end and starts the ease from cam.zoom, the zoom the tick before showed, whatever this line made of
+  // zoomFrom. The way back then finds 1.00 (rule 4), by the lines that were here before.
+  const wasField = cam.field ?? ZOOM_NONE;
+  const fieldZoom = fieldZoomStep(state, ctx, cam, ring !== null);
+  if (cam.zoomFrom === wasField) cam.zoomFrom = fieldZoom;
+  if (ring === null && cam.zoomTo === wasField) cam.zoomTo = fieldZoom;
+  let zoomTo = fieldZoom;
   let onXTo = 0;
   let onYTo = 0;
   /** The ring's fit where the ring fits whole: the lock frames the box (BUILD-41A (i)). */
   let boxed: RingFit | null = null;
   /** The ring's fit where a standard ring is held at the cap (kit/addenda/019, rule 1). */
   let held: RingFit | null = null;
+  /** The ring's fit where the camera follows him as in the field: an upright window whose ring is neither boxed nor held (l.176). */
+  let followed: RingFit | null = null;
   if (ring !== null) {
     const fit = ringFit(ctx.data, base, ring.r);
     zoomTo = fit.zoom;
@@ -319,14 +482,38 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       const ringShare = 1 - ctx.data.number('camera_ring_follow_weight');
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
+    } else followed = fit;
+    // THE AIM AT A RING (the lead's ruling of Dec 6, 2026, 10:05 PM MT, on O902; the header above, "The
+    // aim at a ring"). A fight whose ring slides carries the boss's shown spot (Contract 3, B12:
+    // BossFight.ringShownOff, and before the contract the key of the boss's own part, README, "What each
+    // owner fills"; the field stands over the key). Whether it carries one is all that is read of it: no
+    // length of the slide reaches the picture.
+    const slides = (fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff)) !== null;
+    if (!ring.locked) {
+      // Through the warning: the knight, held inside the map's walls where the ring's own lock is held.
+      const at = slides ? heldInWalls(state, ctx, ring.r) : r.pos;
+      cam.ax = at.x;
+      cam.ay = at.y;
+      cam.faint = true;
+      delete cam.slip;
+    } else {
+      // From the lock: once to the locked centre, from where the warning left the aim, the glide's length
+      // a tick. A ring first seen locked is aimed at where it stands.
+      let slip = cam.faint === true ? { x: cam.ax - ring.x, y: cam.ay - ring.y } : cam.slip;
+      delete cam.faint;
+      if (slip !== undefined) {
+        const gap = hypot(slip.x, slip.y);
+        const step = glideOf(ctx, ring.r);
+        slip = gap > step && step > 0 ? { x: slip.x - (slip.x / gap) * step, y: slip.y - (slip.y / gap) * step } : undefined;
+      }
+      if (slip !== undefined) cam.slip = slip;
+      else delete cam.slip;
+      cam.ax = ring.x + (slip !== undefined ? slip.x : 0);
+      cam.ay = ring.y + (slip !== undefined ? slip.y : 0);
     }
-    // The shown spot, as the boss's glide has it for this tick: the fight's own field (Contract 3, B12:
-    // BossFight.ringShownOff), and where the fight has none yet, the key of the boss's own part that held
-    // it before the contract did (its owner moves it from fight.own to the fight; README, "What each
-    // owner fills"). The field stands over the key.
-    const off = fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff);
-    cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
-    cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
+  } else {
+    delete cam.faint;
+    delete cam.slip;
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
     cam.zoomFrom = cam.zoom;
@@ -347,7 +534,9 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const share = t * t * (3 - (t + t));
   // At the end of the ease each is its target to the bit. Reduce motion: on the way back what stands is
   // held to the tick the ease would end, and steps there.
-  const zoom = t >= 1 ? cam.zoomTo : still ? cam.zoom : cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share;
+  // An ease whose two ends are one zoom (the field's value at both: a level's start) is at it on every tick,
+  // with Reduce motion too: the field's drift is no ease and is not held (the lead's ruling, as above).
+  const zoom = t >= 1 || cam.zoomFrom === cam.zoomTo ? cam.zoomTo : still ? cam.zoom : cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share;
   const onX = t >= 1 ? cam.onXTo : still ? cam.onX : cam.onXFrom + (cam.onXTo - cam.onXFrom) * share;
   const onY = t >= 1 ? cam.onYTo : still ? cam.onY : cam.onYFrom + (cam.onYTo - cam.onYFrom) * share;
   const w = base.w * zoom;
@@ -356,8 +545,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
   // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
   // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
-  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the ring's shown
-  // spot to the bit, which the scene draws the ring at (kit/addenda/007, rule 6). Like the spot it is set
+  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the camera's aim
+  // at the ring to the bit ("The aim at a ring" above). Like the spot it is set
   // anew on every tick of a ring and stands after it: so it grows with the ease in by no jump and goes out
   // with the ease back as the spot does.
   // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
@@ -375,10 +564,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // ring itself misses) and, across the floor, by what the frame lacks. It is kept as cam.up like the room,
   // so the ease in and the way back go to it and from it as before; in the warning the faint ring rides
   // with him, he is at its middle, and it is half the room.
-  // PICK (rule 2 says "the floor" and "the ring's lower edge"; a ring is drawn at its shown spot and its
-  // wall stands at the rules' ring, a glide apart at the most, addendum 007 rule 6): his place across the
-  // floor is read from the shown spot, the one the rectangle stands on, so the picture and the drawn ring
-  // are one frame on every tick. To undo: read it from fight.ring once the ring is locked.
+  // PICK (rule 2 says "the floor" and "the ring's lower edge"; the rectangle stands on the camera's aim,
+  // which is on its one way to the rules' ring for the slide's own ticks after the lock, "The aim at a
+  // ring" above): his place across the floor is read from the aim, the one the rectangle stands on, so the
+  // stand takes no step at the lock. To undo: read it from fight.ring once the ring is locked.
   if (ring !== null) {
     let up = 0;
     if (held !== null) {
@@ -396,19 +585,113 @@ function camera(state: State, ctx: Ctx, rides = true): void {
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s');
+  // A TURNED WINDOW AT A CLOSE VIEW (the lead's order of Dec 5, 2026, 7:55 PM MT, on the scratch run at a
+  // start of 0.75: "his paint 0.081 lengths under the trays new foot on a phones turn, level 3: a player
+  // turning his phone at the closer view meets it"). The field camera's centre holds his rest place in it
+  // (fx, fy), and the rest place is a share of the window: when the window changes its sides the centre
+  // stood at the old window's rest and came to the new one's only by the catch-up, and for those steps he was
+  // shown higher than his rest. At 1.00 the showcase's windows have the room for it (his paint stays clear
+  // of the new foot); at a closer view the room is less and a phone turned from upright to sideways laid his
+  // paint under the tray for two steps at 0.75, four at 0.67, at a wall and in the open alike, and in the
+  // first steps of a ring's warning too, where the zoom shown is still on its way up from the field's value.
+  // So, while the zoom shown is under 1.00, the camera keeps the window's sides it last saw (`sides`), and
+  // on a step whose window has other sides the centre is moved by what the new window's rest place differs
+  // from the old one's, both at this step's zoom: he stands at the new window's rest at once, and what the
+  // centre lagged its aim by (the lead it is catching up with) stays as it was.
+  // PICK (the order names the fault and not its cure; BALANCE-feel.md l.172, the rest place, names no change
+  // of the window): the rest place is taken at once, with no ease, as the hold takes a turned window's foot
+  // at once (heldFoot); and only while the zoom shown is under 1.00, so that at 1.00 the camera's part
+  // holds no new key and no state of a ride at the window itself moves (kit/addenda/031, rule 6). To undo:
+  // these lines and the key gone.
+  if (zoom >= ZOOM_NONE) delete cam.sides;
+  else {
+    const seen = cam.sides;
+    if (seen !== undefined && (seen.w !== base.w || seen.h !== base.h)) {
+      const was = restOffset(ctx, seen, seen.w * zoom, seen.h * zoom);
+      cam.fx += rest.x - was.x;
+      cam.fy += rest.y - was.y;
+    }
+    cam.sides = { w: base.w, h: base.h };
+  }
+  // The lead and its cap are multiplied by the lesser of 1.00 and this tick's zoom. In the field that is
+  // the FIELD's value to the bit (the zoom shown there is the value), so that their share of the window in
+  // the field stays (kit/addenda/031, rule 7); at a ring's zoom and on the way back from it, which are
+  // never under 1.00 once a ring has ended the close view, it is 1.00, so that a ring's picture is the one
+  // of before the rule (the lead's ruling of Dec 5, 2026, 12:45 PM MT). And on the tick a ring ends the
+  // close view, where the field's value steps to 1.00 free of the rate, the lead does not step with it
+  // (kit/addenda/033, rule 3: "What else reads the field value (the lead of rule 7 of addendum 031) does not
+  // move the rectangle shown by a jump on that tick; how that is kept is the rider field builder's"): it
+  // grows with the view through the ring's ease, by the ease's own curve, while the ring's weight takes it
+  // away as before. At a start of 1.00 the factor is 1.00 on every tick, as it was.
+  const leadZoom = Math.min(ZOOM_NONE, zoom);
+  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s') * leadZoom;
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
-  const leadMost = ctx.data.number('camera_lead_max_L');
+  const leadMost = ctx.data.number('camera_lead_max_L') * leadZoom;
   if (lead > leadMost) {
     leadX *= leadMost / lead;
     leadY *= leadMost / lead;
   }
   const toX = r.pos.x + rest.x + leadX * (1 - onX);
-  const toY = r.pos.y + rest.y + leadY * (1 - onY);
+  let toY = r.pos.y + rest.y + leadY * (1 - onY);
+  // THE TOP WALL OF A RING ON THE UPRIGHT PHONE (RING_TOP_STOP above; with the lever off none of this is
+  // read): where the camera follows him in a ring (l.176, the upright phone), the place it goes to is never
+  // so low that the top of the outer ring (the floor and its band, at the camera's aim: through a warning
+  // the knight held inside the walls, from the lock the locked centre, "The aim at a ring" above) passes under the foot of the top strip and the tray (the contract's hudFoot), both
+  // at the zoom the ring's view goes to.
+  // PICK (the lead's row asks "a STOP like heldAtEdge" and that nothing jump; heldAtEdge stops the rectangle
+  // itself, which a wall of the map allows because he is never past it, while a ring comes, locks, glides
+  // and goes with him anywhere): the stop is laid on the place the camera GOES TO, not on the rectangle
+  // shown, so the rectangle comes to the stop and leaves it by the catch-up of l.174 and by no step of its
+  // own; riding down in a locked ring it comes to the stop from above and never passes it. To undo: lay the
+  // stop on `y` below, beside heldAtEdge.
+  // THE GIVE-WAY IS THE THUMB ZONE (rev 2, the lead's ruling of Dec 6, 2026, 3:29 PM MT: "the stop yields so
+  // that he never stands lower in the window than the line where the thumb zone begins ... so at the foot of
+  // the floor the top of the ring passes under the bar ... and nowhere else"): the line is the setting's
+  // (touch_stick_zone_pct, BALANCE-feel.md l.270, l.525: the lower share of the window where the stick may
+  // anchor; SCREENS-run.md l.1297). The place the camera goes to stays the stop; the camera's own centre,
+  // after the catch-up, is never left so high that he stands under the line in the window shown. So he
+  // stands ON the line wherever the stop would have him lower, riding down and riding back alike, and the
+  // ring's top lies under the foot on those ticks alone. It is the last word on a ring taller than the
+  // rectangle under the foot too, where rev 1 read l.176's least from the edge: the line lies above it in
+  // every window whose zone is deeper than that least.
+  // PICK (the ruling says "in the window": the zoom is not named): the line is read in the window SHOWN, at
+  // this tick's zoom, since it is his place on the glass that a thumb covers. To undo: `base.h * to` for
+  // `h` in the line's place below.
+  // THE RELEASE (rev 2, the same ruling: "THE RELEASE at the end of a fight eased over boss_camera_ease_s"):
+  // while the stop holds, what it holds back is kept (cam.lift: his own place less where the camera stands
+  // at rest under the stop and the line); once the ring is gone the place the camera goes to is his own
+  // place less that, let go over boss_camera_ease_s by the camera's own smooth step t x t x (3 - 2t), from
+  // the first tick with no ring. With no ring and nothing kept, nothing is read.
+  // PICK (the ruling names the ease and not Reduce motion; the catch-up, which this release stands in for,
+  // runs under Reduce motion as it is): the release is the same under Reduce motion. To undo: with `still`
+  // hold the whole of cam.lift to the tick the ease ends, as the zoom's way back does.
+  // PICK (a ring that ends a close view, kit/addenda/033, comes while the zoom shown is still under the
+  // ring's: the window of that tick is too low to hold the faint ring about him, and a stop read at that
+  // tick's zoom would lift the camera for the ease's time and set it down again): the stop is read at the
+  // zoom the ring's view goes to, so the camera makes no way it takes back. To undo: `zoom` for `to` here.
+  if (RING_TOP_STOP.on) {
+    if (followed !== null) {
+      const to = followed.zoom;
+      const stop = cam.ay - followed.outer / 2 + (base.h * to) / 2 - hudFoot(state) * to;
+      const rests = Math.min(toY, Math.max(stop, onLine(ctx, r.pos.y, base.h * to)));
+      if (toY > rests) cam.lift = toY - rests;
+      else delete cam.lift;
+      delete cam.liftAt;
+      toY = Math.min(toY, stop);
+    } else if (cam.lift !== undefined) {
+      if (cam.liftAt === undefined) cam.liftAt = state.clock.tick - 1;
+      const u = easeTicks > 0 ? Math.min(1, (state.clock.tick - cam.liftAt) / easeTicks) : 1;
+      if (u >= 1) {
+        delete cam.lift;
+        delete cam.liftAt;
+      } else toY -= cam.lift * (1 - u * u * (3 - (u + u)));
+    }
+  }
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
+  if (RING_TOP_STOP.on && followed !== null) cam.fy = Math.max(cam.fy, onLine(ctx, r.pos.y, h));
 
   const strip = base.hudTop * zoom;
   const standY = cam.ay - (cam.up ?? 0) - strip / 2;
@@ -422,11 +705,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
   // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too. Up and down
-  // it is the HUD-clear rectangle that stops: the strip of this tick's zoom, one value always.
+  // it is the rectangle under the HUD that stops: under the lower of the strip's foot and the tray's (R96,
+  // hudFoot), at this tick's zoom, one value always. The stand and the keeping above read the strip alone.
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, strip);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, heldFoot(state, cam, easeTicks, still) * zoom);
   }
   view.x = x;
   view.y = y;
@@ -460,6 +744,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * The hold is the last word on the rectangle in a ring fight too, over the keeping of l.176 ((f) of the
  * rule). A ring that lies inside the bounds and fits the HUD-clear rectangle is cut by this hold on no
  * side ((g); tests/sim/rider/camera-clear-hold.test.ts): no ring is placed with the strip in mind.
+ * R96 (the lead's ruling of Dec 4, 2026, 8:58 AM MT on the manager's BUILD-53 point 3: "at a wall no part
+ * of the painted knight lies under any piece of the top interface, the weapons' tray included"): where the
+ * window has a tray that hangs lower than its strip, `strip` is the tray's foot and not the strip's, across
+ * the whole width (the contract's hudFoot times the zoom): the wall's inner face stands the overscan under
+ * the tray, and the window stands higher at a top wall by the tray's hang. It is this hold's alone: the
+ * ring's fit, its zoom, its stand and the keeping of l.176 read the strip's foot as before, so the hold is
+ * only ever looser by it and no ring that fits is cut (tests/sim/rider/camera-tray.test.ts).
+ * PICK (the ruling names "the hold at a top wall" and not the middle line of the pick above; kit/REQUESTS.md
+ * R96): the rectangle that stands on the map's middle line where it is larger than the map and the overscan
+ * on both sides is the one under the same foot, the tray's where there is one. To undo: hand the strip's
+ * foot to the middle line alone.
  */
 function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
@@ -467,6 +762,64 @@ function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: n
   const most = hi === null ? Infinity : hi + over - span / 2;
   if (least >= most) return (lo! + hi!) / 2 - strip / 2;
   return Math.max(least, Math.min(most, at));
+}
+
+/**
+ * THE EASE OF THE HELD EDGE (the lead's order of Dec 5, 2026, 2:05 AM MT, on the lords' builder's measure,
+ * LORD 39 (5): "the camera held at the top wall jumps 25.46 px on the upright phone and 7.99 px on the iPad
+ * in ONE step when the top strip changes its height ... CURE IT BY AN EASE of the held edge to the strip's
+ * new foot ... no step may move the held camera more than the rider's own fastest step does"). The foot the
+ * hold reads this tick, in L at 1.00x: the contract's hudFoot, and for the camera's ease time after an input
+ * `view` moved it, the way from the foot the hold stood under to the new one, by the same curve the zoom
+ * goes by. At its end it is the told foot to the bit and the keys of the ease are gone. Kept only where the
+ * map has bounds (a map with none holds nothing and its state is as it was).
+ * PICK (the order names an ease and its limit a step, not its time or its curve; BALANCE-feel.md l.175, the
+ * hold, names none): the camera's own, boss_camera_ease_s and the smooth step of the zoom above, which are
+ * the one ease this camera has; counted, like the zoom's, from the tick before the step that sees the
+ * change. No new number. To undo: another time or curve in this one function.
+ * PICK (the order does not say what a window does that changes its sides, as a phone turned): the hold is
+ * under the new window's foot on the same step, with no ease, as it was: there the foot may sink by more
+ * than the overscan and his body, and an ease would leave him under the strip for its whole time. A window
+ * is the same one when its sides are within one unit of the input's own grid (VIEW_UNITS_PER_L: the app's
+ * input carries whole units, so a view told again differs from the one the run began under by its
+ * rounding). To undo: ease every change (the two `same` lines gone).
+ * PICK (GAME-PLAN-settings.md, Reduce motion, names no hold): under Reduce motion the held edge is on the new
+ * foot at the change's own step, as the zoom toward a fight is (the step out). To undo: the `still` gone.
+ * While it eases to a deeper foot the wall's inner face stands under the told foot by the overscan less what
+ * is left of the way: his body is clear of it while the change is no more than the overscan, his paint as he
+ * rides while it is no more than the overscan and his body less his paint's reach (tests/sim/rider/
+ * camera-foot-ease.test.ts).
+ */
+function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolean): number {
+  const base = state.view.base;
+  const told = hudFoot(state);
+  const kept = cam.foot;
+  const same = (a: number, b: number): boolean => Math.abs(a - b) * VIEW_UNITS_PER_L <= 1;
+  if (kept === undefined || !same(kept.w, base.w) || !same(kept.h, base.h)) {
+    cam.foot = { told, w: base.w, h: base.h };
+    return told;
+  }
+  kept.w = base.w;
+  kept.h = base.h;
+  const tick = state.clock.tick;
+  // Where the hold stood at the step before this one: on the way of an ease that still runs, else on its foot.
+  const share = (now: number): number => {
+    const t = easeTicks > 0 ? Math.min(1, (now - kept.at!) / easeTicks) : 1;
+    return t * t * (3 - (t + t));
+  };
+  if (told !== kept.told) {
+    kept.from = kept.from === undefined ? kept.told : kept.from + (kept.told - kept.from) * share(tick - 1);
+    kept.at = tick - 1;
+    kept.told = told;
+  }
+  if (kept.from === undefined) return told;
+  const part = still ? 1 : share(tick);
+  if (part >= 1) {
+    delete kept.from;
+    delete kept.at;
+    return told;
+  }
+  return kept.from + (told - kept.from) * part;
 }
 
 /**
@@ -484,7 +837,7 @@ function blended(to: number, from: number, now: number): number {
  * shown camera_rest_x across the rectangle and camera_rest_y_landscape (camera_rest_y_portrait in a window
  * taller than wide) down it.
  */
-function restOffset(ctx: Ctx, base: CameraWindow, w: number, h: number): { x: number; y: number } {
+function restOffset(ctx: Ctx, base: { w: number; h: number }, w: number, h: number): { x: number; y: number } {
   const restY = ctx.data.number(base.h > base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
   return { x: w / 2 - ctx.data.number('camera_rest_x') * w, y: h / 2 - restY * h };
 }
@@ -1227,6 +1580,71 @@ function layHoof(state: State, ctx: Ctx): void {
  *    whole step at the place tells what he rides into there against it, as after any other tick.
  * The view's centre is written by the camera as in every step 5, about where he stands on that tick.
  */
+/** True of a step at rest: a way of no length (Rode). */
+function atRest(step: Rode): boolean {
+  return step.x === 0 && step.y === 0;
+}
+
+/**
+ * THE LET-GO (the lead's ruling of Dec 6, 2026, 9:19 PM MT, read against game-plan/GAME-PLAN-systems.md
+ * l.92, "Facing is the last direction ridden; he keeps it while standing still": "T IS THE WORKING RULE ...
+ * At a let-go the way kept is the one he had rider_stop_s before his last sample; a tap from a standstill is
+ * kept as built; no new number"). A thumb rolls as it lifts and a stick let go swings past its middle
+ * (tests/sim/rider/lift-measure.test.ts), so his last samples are no way he meant.
+ *
+ * Called on a step with no steering, before anything of the step reads his heading. Where his last step was
+ * steered, this is the let-go: his heading is the one of the step `back` steps before that last one. Where
+ * he was at rest on that step, or had no such step (the run's first ride, the first ride after a carry), it
+ * stays as built, the way of his last sample, so a tap turns him. The steps are his own steps 5, one sample
+ * a step: a tick with no step 5 (the settling) is not counted.
+ *
+ * THE SIDE HIS PICTURE SHOWS GOES BACK WITH THE WAY (the lead's ruling of Dec 7, 2026, 3:58 AM MT, which says
+ * kit/addenda/046 rule 5 whole; game-plan/BALANCE-feel.md l.263 and kit/addenda/036, rule 4, flip his picture
+ * where the sideways input passes facing_flip_deadzone and say nothing of a let-go): "at the let-go his
+ * picture is the one of the step looked back at, with any telling since laid over it; a side told that
+ * stands rules after it, as now." So where he is turned back his picture is what it would show had his last
+ * steps' steering shown no side: the side of the step looked back at, or the last side told on a step since
+ * (a side told and taken away is the side he keeps: R102 (e)). One rule for a turn to the other side, for a
+ * ride that had shown no side since he last stood (straight up or down) and for a side a telling left him.
+ * Where the way is kept as built (a tap, the first ride after a carry) so is his picture.
+ *
+ * PICK (the ruling of Dec 6, 2026, 9:19 PM MT says "the way kept" and GAME-PLAN-systems.md l.92 names one
+ * facing; the ruling does not say which way he comes to rest): the way kept is his heading whole, the
+ * private pair, so rider.dir, his velocity through the stop and his rear hoof point stay one fact
+ * (tests/sim/rider/dir.test.ts, (g)): he comes to rest along the way he keeps, and a reader of his velocity
+ * and a reader of rider.dir never hear two ways. To undo: write rider.dir here and leave the pair.
+ */
+function letGo(r: State['rider'], own: RiderOwn, back: number): void {
+  const rode = own.rode;
+  if (rode === undefined) return;
+  const last = rode[rode.length - 1]!;
+  if (atRest(last)) return;
+  const at = rode.length - 1 - back;
+  const then = rode[at];
+  if (then === undefined || atRest(then)) return;
+  own.dirX = then.x;
+  own.dirY = then.y;
+  let side = then.f;
+  for (let i = at + 1; i < rode.length; i++) side = rode[i]!.t ?? side;
+  r.facing = side;
+}
+
+/**
+ * The let-go's memory, written at the end of a step 5, after his facing is final: this step joins his last
+ * steps with the side his picture shows and the side told on it, the oldest past rider_stop_s + 1 goes, and
+ * so does every step at rest with no ridden step before it (a step that is not there reads as one at rest:
+ * letGo). Nothing is left of it once he has stood that long.
+ */
+function remember(r: State['rider'], own: RiderOwn, steered: boolean, back: number): void {
+  const rode = own.rode ?? [];
+  const step: Rode = steered ? { x: own.dirX, y: own.dirY, f: r.facing } : { x: 0, y: 0, f: r.facing };
+  if (r.faceTold !== undefined) step.t = r.faceTold;
+  rode.push(step);
+  while (rode.length > 0 && (rode.length > back + 1 || atRest(rode[0]!))) rode.shift();
+  if (rode.length > 0) own.rode = rode;
+  else delete own.rode;
+}
+
 function carriedStep(state: State, ctx: Ctx): void {
   const r = state.rider;
   const carry = r.carry!;
@@ -1268,18 +1686,82 @@ function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean,
   tellBumps(state, ctx, riding);
 }
 
+/**
+ * The switch of the start's safety (kit/addenda/042-no-hurt-before-the-first-steer.md, rule 1, l.24: "At a
+ * level's start the knight takes no hurt from the level's first step until the first step on which the
+ * input carries a move that is not zero, or until `teach_ride_caption_s` seconds of the level's own steps
+ * are out, whichever comes first"; rule 8, l.31: "The rule is named once in the rider's code and turned off
+ * by one line, with its test turned to match"). On: a knight who has not steered on the level's first step
+ * is safe (startSafety). Off: no safety is ever started, and every hit is met as before the addendum. To
+ * undo: false here, and tests/sim/rider/start-safe.test.ts turned to match (tests/sim/field/loop.test.ts
+ * reads the switch and needs no hand). It is read by startSafety alone.
+ */
+export const START_SAFE = true;
+
+/**
+ * The level's first step of the world's clock. A count of the code, not a number of the game: makeState
+ * lays the clock at nought and the loop's step 2 adds one before any step of a module (src/sim/loop/sim.ts,
+ * worldTick), so the first step 5 of a level is at this tick.
+ */
+const LEVEL_FIRST_TICK = 1;
+
+/**
+ * The start's safety (addendum 042), kept at the top of step 5: where it begins and where it is over. While
+ * the key `startSafe` of his own part stands, `land` turns every hit away.
+ *  - It begins on the level's first step, there alone, for a knight whose steer of that step is nought
+ *    (rule 2, l.25: "The window opens with the level's first step and never again in that level: not after
+ *    a rise, not after Pause, not after a hand or a chest (which keep their own `overlay_safety_s`). A level
+ *    begun anew ... is a new level and has its window": a level is one state, made anew by its start). A
+ *    knight who steers on the first step never has it (rule 7, l.30: "A ride whose input moves on its first
+ *    step ends the window on that step and is the ride it was").
+ *  - It is over on the first step whose steer is not nought (rule 1: "A move is a move of the stick, the
+ *    keys, the finger or the controller; a press that is no move ... does not end the window": every way of
+ *    playing reaches the rules as the input `steer`, src/sim/contract/inputs.ts) or on the step at which
+ *    teach_ride_caption_s is out, whichever is first. The time is read as the ride's lesson reads it
+ *    (src/ui/binders/teach_captions.ts, lessonNow: while the world's tick is under its count of ticks), so
+ *    the words `Hold to ride` and the safety end on one step. The world's tick stands under a pause, a hand
+ *    and a prompt, so their steps are not of the time ("of the level's own steps").
+ *  - Nothing is shown for it (rule 5, l.28): no event is sent and no field of the contract is written.
+ * PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.24, rule 1, "until the first step on which the
+ * input carries a move": it does not say whether the hit of that very step may land): it may. Step 5 is
+ * before step 10 in the loop, and the safety is over at step 5 of that step; so too the hit of the step at
+ * which the time is out. To undo: end it at the top of the next step 5 instead.
+ * PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.25, rule 2, "opens with the level's first step":
+ * it names no memory of it): the key is laid by the first step 5 and not by `init`, and it is in the state
+ * only while the safety stands. So a ride whose knight steers on the first step holds no new key at any
+ * tick and is the same ride as before, to the bit; a state saved under the safety is taken up under it; and
+ * a fixture that calls `hurt` or step 10 with no step 5 of the first tick before it meets the hits as
+ * before. To undo: lay it in `init`.
+ */
+function startSafety(state: State, ctx: Ctx, own: RiderOwn): void {
+  const tick = state.clock.tick;
+  if (START_SAFE && tick === LEVEL_FIRST_TICK) own.startSafe = true;
+  if (own.startSafe === undefined) return;
+  const steer = state.rider.steer;
+  if (steer.x !== 0 || steer.y !== 0 || tick >= ctx.ticks(ctx.data.number('teach_ride_caption_s'))) delete own.startSafe;
+}
+
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
   const rider = state.rider;
   const tick = state.clock.tick;
-  const count = ownOf(state).kinds[kind];
+  const own = ownOf(state);
+  const count = own.kinds[kind];
   // Nothing hurts a fallen rider, a rider under a prompt or a rider whose run is over or cleared.
   if (rider.hp <= 0 || state.run.phase !== 'live' || state.clock.held === 'cleared') return { landed: false, taken: 0, waived: false };
   count.met += 1;
   // A blocked hit, invulnerability or grace returns zero before armour (BALANCE-build.md l.41).
   // Ruling O13: two rider-wide timers. safetyUntil turns away every hit; contactUntil turns away a body's touch.
-  if (tick < rider.safetyUntil || (hit.contact && tick < rider.contactUntil)) {
+  // Addendum 042 (startSafety; kit/addenda/042-no-hurt-before-the-first-steer.md, rule 3, l.26: "No loss of
+  // health, no status laid on him and no knock that a hit would give. It does not start
+  // `safety_after_hit_s`"; rule 4, l.27: "the bodies do not let him through ... A foe's strike still plays,
+  // still spends its cooldown and still shows its mark"): the start's safety turns away every hit as
+  // safetyUntil does, here and nowhere else. No timer is started by it (so no grace of his motion either), no
+  // shot is spent on him, the model's way draws nothing and the weapons' shield is not asked.
+  // PICK (kit/addenda/042-no-hurt-before-the-first-steer.md l.26, rule 3: it does not say how such a hit is
+  // counted): as one a safety of today turns away, met and turned. To undo: return above the count of `met`.
+  if (own.startSafe === true || tick < rider.safetyUntil || (hit.contact && tick < rider.contactUntil)) {
     count.turned += 1;
     return { landed: false, taken: 0, waived: false };
   }
@@ -1314,14 +1796,18 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
   rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
   // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
-  ownOf(state).graceUntil = rider.safetyUntil;
+  own.graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
   count.landed += 1;
   state.stats.hitsTaken += 1;
   const lost = state.stats.lostByMinute;
   while (lost.length <= state.clock.minute) lost.push(0);
   lost[state.clock.minute]! += taken;
-  ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from });
+  // O199 (src/sim/contract/events.ts at riderHit, modules.ts at RiderHit.pos; BALANCE-feel.md l.252, his
+  // flinch is "away from the attacker"): the place the hit came from is sent on where its maker named one,
+  // a pair of the event's own; with none the key is left out. It is read here for nothing else.
+  if (hit.pos === undefined) ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from });
+  else ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from, pos: { x: hit.pos.x, y: hit.pos.y } });
   return { landed: true, taken, waived: false };
 }
 
@@ -1641,10 +2127,24 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
       cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
+    // Rider.dir (the contract's word): the direction a run starts with, the private pair's own.
+    r.dir = { x: own.dirX, y: own.dirY };
+    // THE FIELD'S ZOOM (kit/addenda/031; field-zoom.ts): the level starts at the field's start value, the
+    // contract's fieldZoomStart: the row the ride gave, else the setting, else 1.00. makeState has laid the
+    // view of tick 0 at it (zoom, and w and h the window's sides times it), so that no reader of the first
+    // tick (the spawning, the far removal) sees a rectangle of 1.00; the camera's own part starts from the
+    // same value here. A start of 1.00 keeps no key.
+    const startZoom = fieldZoomStart(state.meta.start, ctx.data);
+    if (startZoom < ZOOM_NONE) {
+      own.cam.field = startZoom;
+      own.cam.zoom = startZoom;
+      own.cam.zoomFrom = startZoom;
+      own.cam.zoomTo = startZoom;
+    }
     r.own = own as unknown as State['rider']['own'];
     // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).
     const base = state.view.base;
-    const rest = restOffset(ctx, base, base.w, base.h);
+    const rest = restOffset(ctx, base, state.view.w, state.view.h);
     own.cam.fx = r.pos.x + rest.x;
     own.cam.fy = r.pos.y + rest.y;
     state.view.x = own.cam.fx;
@@ -1655,8 +2155,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const ground = state.field.bounds
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
-      state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, base.hudTop);
+      state.view.x = heldAtEdge(ctx, state.view.x, state.view.w, ground.x0, ground.x1);
+      state.view.y = heldAtEdge(ctx, state.view.y, state.view.h, ground.y0, ground.y1, hudFoot(state) * state.view.zoom);
     }
   },
 
@@ -1672,6 +2172,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     followMaxHp(state);
     const r = state.rider;
     const own = ownOf(state);
+    // Addendum 042: the start's safety begins and is over here, before anything of this step can hurt him.
+    startSafety(state, ctx, own);
     // Contract 3 (R5, R10; SOUND.md R028): the revive's own safety is over, on the first tick at or past it.
     // The run that ended first has no step 5, and so no event.
     if (r.reviveSafetyUntil !== 0 && state.clock.tick >= r.reviveSafetyUntil) {
@@ -1680,6 +2182,10 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     }
     // The door that moves the knight: while a carry stands the step is the carry's alone.
     if (r.carry !== undefined) {
+      // PICK (the lead's ruling of Dec 6, 2026, 9:19 PM MT, and GAME-PLAN-systems.md l.92 say nothing of a
+      // carry): the let-go looks back at nothing across a carry: a carried step is no ride of his, so the
+      // first ride after one is kept as built, as a run's first is. To undo: drop this line.
+      delete own.rode;
       carriedStep(state, ctx);
       return;
     }
@@ -1688,20 +2194,31 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const tx = r.steer.x / STEER_GRID;
     const ty = r.steer.y / STEER_GRID;
     const len = hypot(tx, ty);
+    const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
+    const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
     // With no input he stands still (SYS l.91). The heading turns at once (rider_turn_instant, FEEL l.263).
     if (len > 0) {
       own.dirX = tx / len;
       own.dirY = ty / len;
+    } else {
+      // Where this is the step he lets go, he keeps the way he had rider_stop_s before his last sample,
+      // and his picture the side it showed then (letGo).
+      letGo(r, own, stopTicks);
     }
-    const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
-    const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
+    // THE FACING AS A DIRECTION (the lead's ruling of Dec 5, 2026, 10:10 PM MT; GAME-PLAN-systems.md l.92;
+    // src/sim/contract/types.ts, Rider.dir): the state tells the last direction ridden, of length 1, as
+    // rider.dir. It is the private pair, written here and at the start alone: kept at a standstill (the pair
+    // moves only where he steers, and once more on the step he lets go: letGo) and through a carry (the
+    // carry's step returns above). The weapons and the scene read rider.dir; no reader reads the pair.
+    r.dir.x = own.dirX;
+    r.dir.y = own.dirY;
     const fullUnits = accelTicks * stopTicks;
     const target = speedShareOfTilt(ctx, Math.min(1, len)) * fullUnits;
     if (own.speedUnits < target) own.speedUnits = Math.min(target, own.speedUnits + stopTicks);
     else if (own.speedUnits > target) own.speedUnits = Math.max(target, own.speedUnits - accelTicks);
     // BALANCE-build.md l.39: the mount's speed after its cap, then the input's share.
     // Contract 3 (H5): a slow patch over his centre leaves him its share of that speed (./words.ts).
-    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos) : 0;
+    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos, (h) => clippedAt(state, h, r.pos.x, r.pos.y)) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
     // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
@@ -1733,6 +2250,18 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
+    // R102 (the contract's Rider.faceTold, R101; SYS l.93, D4: "the mouse or right stick sets the facing for
+    // forward weapons only ... When the right stick is let go, facing follows the riding direction again"):
+    // where the player tells a side, that side is his facing, riding or standing, whichever way he rides;
+    // rider.facing stays the one facing every reader reads (the weapons, his picture, his way out of a body
+    // whose middle is his own). His place, his heading and his rear hoof point are the ride's alone. While a
+    // carry stands this step is not run and his facing stands as at the ask (carriedStep).
+    // PICK (SYS l.93 says "follows the riding direction again" and not what he faces where he rides no way
+    // sideways then): with the told side taken away he keeps the side he has until his sideways input next
+    // passes facing_flip_deadzone, as l.92 has it of a rider who stands. To undo: turn him to his heading's
+    // side on the tick the key goes.
+    if (r.faceTold !== undefined) r.facing = r.faceTold;
+    remember(r, own, len > 0, stopTicks);
     afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
@@ -1797,10 +2326,12 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const hazards = state.hazards;
     for (let at = 0; at < hazards.length; at++) {
       const h = hazards[at]!;
-      if (h.phase === 'spent' || !hurts(h)) continue;
+      // (Spent by its phase, or seen and hurting no more: Hazard.seen, the contract's one reading; spend
+      // and isSpent of ./words.ts.)
+      if (isSpent(h) || !hurts(h)) continue;
       // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
       if (ofSpentGroup(words, h)) {
-        h.phase = 'spent';
+        spend(h);
         continue;
       }
       if (h.phase !== 'live') continue;
@@ -1814,7 +2345,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
     }
     for (const e of state.enemies) {
-      if (!e.contact || e.gone) continue;
+      // (A helper its boss holds harmless is passed over: Enemy.harmlessUntil, the contract's one reading
+      // harmlessAt of sent.ts; OWED O297, boss-cards/LA3-blighted-mire.md l.141, "harmless while moving".
+      // The touch alone, by the contract's pick: Enemy.contact is not written, and a hazard it laid is
+      // walked above as any other.)
+      if (!e.contact || e.gone || harmlessAt(e, now)) continue;
       const dx = e.pos.x - r.pos.x;
       const dy = e.pos.y - r.pos.y;
       const reach = e.radius + radius;
@@ -1830,23 +2365,27 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
         if (h === null) {
           const e = s.body!;
           // A body of the wave's strikes with the land's factor on (waveDamageMult); a boss's body without.
-          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true }, 'contact');
-        } else if (h.phase === 'live' && mayLand(words, h)) {
+          // O199: the place of the body whose touch it was.
+          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true, pos: { x: e.pos.x, y: e.pos.y } }, 'contact');
+        } else if (h.phase === 'live' && !isSpent(h) && mayLand(words, h)) {
           // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
           // this tick before it. One they hold back is not met by his timers and is not counted.)
           const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
           // A raw its maker gave is whole; one the rider reads for a wave's hazard takes the land's factor.
+          // O199: a mark's or a shot's hit comes from hitPlace of its shape, the contract's one reading, at his
+          // place on the tick it lands.
           const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class, h.owner);
-          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
+          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false, pos: hitPlace(h.shape, r.pos.x, r.pos.y) }, kindOf(state, false, h.ownerId, h.owner));
           if (result.landed) {
-            // A shot is spent by its first landed hit; a pool stays.
-            if (h.once) h.phase = 'spent';
+            // A shot is spent by its first landed hit; a pool stays. One its maker laid to be seen to its
+            // end is spent by the word and keeps its phase and its place in the list (spend, ./words.ts).
+            if (h.once) spend(h);
             wordsLanded(words, hazards, h, now);
             // The marks of its cast after it in the list are spent on this tick, in their tell too, as
             // they were when the list was walked once.
             for (let i = s.at + 1; i < hazards.length; i++) {
               const o = hazards[i]!;
-              if (o.phase !== 'spent' && hurts(o) && ofSpentGroup(words, o)) o.phase = 'spent';
+              if (!isSpent(o) && hurts(o) && ofSpentGroup(words, o)) spend(o);
             }
           }
         }
@@ -1858,11 +2397,19 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     else delete own.words;
   },
 
-  /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */
+  /**
+   * Step 11: regeneration, after the tick's damage and healing; never more than the missing health.
+   * R110 (the manager's BUILD-57 point 2 (b), ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
+   * DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his
+   * changes"): on a tick the contract's isRegenHeld is true (the fight carries the lords' presence
+   * `regenHeld`) what mends by time alone mends nothing. His maximum health is followed as ever, and a heal
+   * that is no time's (`heal`: a food, a relic's) is paid as before.
+   */
   regen(state, _ctx) {
     followMaxHp(state);
     const r = state.rider;
     if (r.hp <= 0 || r.hp >= r.maxHp) return;
+    if (isRegenHeld(state)) return;
     const perTick = state.build.derived.regenPerS * stepSeconds();
     if (perTick > 0) r.hp = Math.min(r.maxHp, r.hp + perTick);
   },
@@ -1921,6 +2468,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     r.hp = r.maxHp * ctx.data.number('revive_health');
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
+    // PICK (game-plan/GAME-PLAN-exact-rules.md l.95, G2, "Clear every enemy projectile in flight and all
+    // active tells or marks", says nothing of a strike that is seen to its end; the lead's row of
+    // Dec 6, 2026, 4:06 PM MT names the hit alone): a `once` hazard its maker laid to be seen to its end is
+    // cleared with the others, by its phase, hurting or spent by the word: a rise is no hit of it. To undo:
+    // `&& h.seen === undefined` on the live ones here, and the rider's safety covers what stays.
     for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
     // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
     // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces
@@ -1943,6 +2495,20 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
   /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */
   hurt(state, ctx, hit) {
     return land(state, ctx, hit, kindOf(state, hit.contact, hit.from, null));
+  },
+
+  /**
+   * For the cards and the chests, where a grant lands (the lead's ruling of Dec 8, 2026, 10:28 AM MT, on
+   * BALANCE-build.md l.40, which names no time: "at the rise, so at the pick; the guard stays on every
+   * gate"): his most follows the build now, and his health rises by the rise. Before it the most followed
+   * only from his doors of the world's tick, so a hand that stood after a pick of Troll's Heart showed the
+   * old most for as long as it stood, and a Heal picked from it gave the old most's share.
+   * It tells no event and draws no number. The grant is the one place a rank is taken (the cards' `place`:
+   * a hand's pick and a chest's rank both go through cards.grant); a recipe moves no relic's rank
+   * (src/sim/weapons/recipes.ts, makeRecipe), and the start's ranks stand before the first tick (init).
+   */
+  follow(state, _ctx) {
+    followMaxHp(state);
   },
 
   /** For the field and the cards: heal by an amount; none at zero health or under (ruling O11). */

@@ -17,6 +17,7 @@ import { show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['main_menu'] as const;
 
@@ -132,10 +133,12 @@ export function show(elements: LayoutElement[], view: MainView): void {
   if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
 }
 
-export const bind: Binder = (elements, ctx) => {
+const laid: Binder = (elements, ctx) => {
   const view = viewIn<MainView>(ctx);
   if (view !== undefined) show(elements, view);
 };
+/** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
+export const bind: Binder = walleted(laid);
 
 /**
  * The view of an account. The doors earned are the account's `doors` (the save's own key: see
