@@ -101,6 +101,215 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE GATE THAT OPENS ONTO A WALL (the keeper's row O2653; the lead's br168 of 5:43 AM MT, Dec 10, 2026: "a fault a player meets ... the ring stands against the lower wall of the level, its lower opening unbars, and the Fox Plunder-Rider rides out straight at the stone wall and is gone there"). A MOVER: `replays/la7-5-all-seed-0.json` moves. Written 7:10 AM MT, Dec 10, 2026.
+
+ONE head over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge of main (5c085897; one conflict,
+`tests/tools/skips.list.ts`: main's rows stand, my two lifted rows stay out). It takes the place of c780d347
+(the lead's br169) and holds it whole.
+
+| sha | what |
+| --- | --- |
+| 5c085897 | the merge of main 57b00891 under my line |
+| 62344d59 | RED: `tests/sim/boss/runner-gate-blind.test.ts`, 49 passed, 80 failed of 129 |
+| 9b54f20d | GREEN: `runnerGateBlind`, `RunnerKit.bandL`, `toGate` by three ranks; the hunt's clause turned |
+| 382434fd | RED: the lock's own touch (the floors' builder's finding), 242 passed, 32 failed of 274 |
+| 487a99c2 | GREEN: the way out is asked from the gate's point, not from the stand |
+
+### The fault, as read
+
+- Found by the floors' builder on the iPad, the riders' ride of LA1.6, rider all, seed 20261202 (his FB16,
+  8d228cb8e757bb5b9c1aa88e3aecbd13c5821c40 on `agent/floors_builder-lent`, page 8; looked at by the lead at true size).
+- WHY (READ on main 57b00891): rule 5 of kit/addenda/007 locks a ring "whole inside the map's walls, measured
+  at the outer edge of its band" (`src/sim/boss/index.ts`, `ringSpot`), so a knight who stands within the
+  ring's radius and the band of a wall at the lock gets a ring whose gate on that side has the band's width
+  of ground behind it and no more. The fight then runs its escape time; the knight moves; where he stands in
+  the half of the ring away from that wall when the time runs out, the gate at the wall is "the gate farthest
+  from the knight" (ENEMIES-bosses.md l.542) and unbars. `runnerGateShut` asked only of the Runner's stand
+  INSIDE the wall, which is free there. So it is the rule, as the floors' builder read it, and no painter's slip.
+- It does not show with the knight where he stood at the lock (he is then in the half toward the wall, and the
+  far gate is the other one): my hunt, which rides the knight's own place at the lock, counts 0 on the
+  Walled Courtyard for that reason (below).
+
+### The cure (FORM A of the floors' builder's two; the boss' builder's word of 5:47 AM MT: "FORM A: yes, yours ... it crosses nothing of mine")
+
+All in `src/sim/boss/runner.ts`; no word of the plan or of the addendum is changed.
+
+- `runnerGateBlind(g, ring, r, bandL, gate)`, exported: a gate is BLIND to a body of radius `r` where the
+  ground behind it holds no room for that whole body beyond the ring's band. Asked from the gate's point on
+  (the body's middle on the wall's line), straight out along the line from the ring's middle through the
+  gate's point, by `toSolid` (role.ts): a wall of the map or a solid that stops the body before it has gone
+  its own radius and the band. Against a wall that is: less than `boss_arena_band_L` + twice
+  `enemy_boss_body_radius_L` of ground behind the gate's point. Bare ground: never blind.
+- `RunnerKit.bandL`: `proseNumber('boss_arena_band_L')`, by its name.
+- `toGate` picks by three ranks: a SHUT gate (2: `runnerGateShut`, as before), a BLIND one (1), neither (0).
+  The other gate unbars only where it ranks better than the farthest; alike, the farthest unbars (l.542).
+  So: farthest blind, other neither -> the other (the cure); farthest shut, other blind -> the other (as before
+  this head: the ruling of Dec 4 stands whole); farthest blind, other shut -> the farthest; both blind -> the
+  farthest (form B's ground, the boss' builder's).
+- Where a ring locks is not touched: `index.ts` (`shutGates`, `ringSpot`) is the boss' builder's and reads
+  `runnerLeaves` as before.
+
+### PICKS (2, both in `src/sim/boss/runner.ts`, each opens a comment's sentence with its plan line and its undo)
+
+1. The room behind a gate (at `runnerGateBlind`; ENEMIES-bosses.md l.543 "it rides through the gate and is
+   gone", l.540 "drawn as barred gaps in the wall"; kit/addenda/007 rule 5 and rule 8, which "does not rule" a
+   gate that faces a wall; BALANCE-feel.md l.132, the band is the ring's "outer stake/wall band"): "through
+   the gate" is read as his whole body beyond that band: the band and his body's own width. Why not less:
+   with less than his own width the scene's fade (O2632: "gone one radius past the line") draws him into the
+   stone; with less than this he fades inside the wall's band. Asked from the gate's point and not from the
+   stand (the second half of the pick, after the floors' builder's finding, below).
+   To undo: `toGate`'s word `blind(gate)` read as false.
+2. A blind gate gives way as a shut one does, and a shut one stays the worst (at `toGate`; the lead's ruling of
+   Dec 4, 2026, 10:11 PM MT on l.542: "a body gone at a wall where no gap is drawn reads as a fault of the
+   game, and that weighs more than the longest last chance"; his br168: "a cure that keeps the words of the
+   plan and of the addendum is yours to build"). To undo: the same word.
+
+### A FAULT OF MY FIRST WORD, FOUND BY THE FLOORS' BUILDER BEFORE THE HAND-IN (his mail of 6:21 AM MT; MEASURED by him)
+
+9b54f20d asked the way out from the Runner's STAND (the gate's point drawn in by his body). He laid that
+blob over his count: the lock slides a ring until the stand is free by a hair, so a prop often touches the
+stand from beside; the body's circle ridden out from the stand grazed such a prop by about 0.01 L in its
+first 0.15 L and the gate read blind with 3.60 L of clear ground behind it (LA2.5, seed 20261202, the knight
+at -10, 8, the ring at -10.838, 1.6). Both gates then ranked alike and the gate at the wall unbarred as
+before: 161 gates of his Bridge lattice, 18,464 unbarrings, and one ridden fight of 70 (LA7.5, seed 10).
+Cured the same hour, failing test first (382434fd, 32 red; 487a99c2): the way is asked from the gate's
+point; a solid that touches the stand from beside is none in the way, one that the body with its middle on
+the gate's point lies over is. The bound against a wall is the same to the letter.
+
+### THE COUNT (the lead: "first a count by a script of how often the opened side of a ring meets a wall over the levels")
+
+STATED, the floors' builder's, MEASURED by him (`tests/world/floors/ring-blind-gates.test.ts` and
+`ring-blind-gates.measure.txt` at 0b11330f773984f5ea7391ab47213ed7c504bbdc on `agent/floors_builder-lent`,
+over main 57b00891; `BLIND_GATES=all`, 3 passed, 182 s; a lattice of the knight's places of 1 L, seed
+20261202, the levels' own props; blind = the same bound as my word):
+
+| map (levels with a Runner) | locks | a gate blind | both | unbarrings | the unbarred gate blind (main's rule) | form A cures | a spot of form B | neither |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Walled Courtyard (8) | 9,544 | 6,352 (66.6%) | 0 | 2,261,000 | 737,720 (32.6%) | 737,720 | 461,736 | 0 |
+| Bridge (7) | 14,612 | 11,532 (78.9%) | 16 | 3,461,348 | 1,391,039 (40.2%) | 1,387,242 | 881,217 | 3,797 |
+| Open Field (9) | 88,711 | 10,294 (11.6%) | 335 | 20,784,490 | 1,241,188 (6.0%) | 1,162,041 | all | 0 |
+
+Bare of props: Courtyard 57.1% of locks and 28.1% of unbarrings, Bridge 95.2% and 47.6%, Open Field none:
+"on the walled maps it is the wall, not the props". Ridden (my hand of `runner-ring.test.ts`, seeds 1 to 10,
+240 fights, every one got away): by a blind gate in 39 of 80 Courtyard, 34 of 70 Bridge, 4 of 90 Open Field.
+His count with 9b54f20d laid over it (6:16 to 6:20 AM MT): the unbarred gate blind, main's rule -> form A:
+Courtyard 737,720 -> 0; Bridge 1,391,039 -> 22,261 (18,464 by the fault above, 3,797 with both blind); Open
+Field 1,241,188 -> 79,147, every one with both blind. Ridden: 39 -> 0 of 80, 34 -> 1 of 70, 4 -> 1 of 90.
+His count with 487a99c2 laid over it (6:27 to 6:31 AM MT, 3 passed, 196 s): my word and his ruler agree at
+every gate (blind by the rule alone 0, by the ruler alone 0, of 19,088 gates of the Courtyard, 177,422 of the
+Open Field and 29,224 of the Bridge with props, and of 19,600, 183,618 and 29,694 bare). The unbarred gate
+blind, main's rule -> 487a99c2: Courtyard 737,720 -> 0; Bridge 1,391,039 -> 4,033 (3,797 with both gates
+blind, 236 where the other gate has room and is SHUT, rank 2); Open Field 1,241,188 -> 79,147, every one with
+both blind; bare ground none. Ridden: Courtyard 0 of 80, Bridge 0 of 70 (the least ground behind a gate
+ridden 1.67 L), Open Field 1 of 90 (LA1.7, seed 9, 1.48 L to a solid). His copy of `toGate` and the rule name
+the same gate in 240 of 240 rides.
+MINE, MEASURED on this head (`runner-gap-hunt.test.ts`, the knight where he stands AT THE LOCK, seed 1 a
+level): the nearer gate unbarred because the farthest was open and blind and the nearer was not: Walled
+Courtyard 0 of 952 rides, Open Field 28 of 1,059, Bridge 23 of 537 (of 31 where the nearer unbarred), made
+ground 1 of 192, 2 of 192, 4 of 744; a shut gate unbarred with the other open 0; a blind gate unbarred with
+the other open and not blind 0; the nearer one with the farthest open and not blind 0.
+
+WHAT FORM A LEAVES (said to the boss' builder at 6:08 AM MT with the levels): both gates blind at 16 Bridge
+locks and 335 Open Field locks of the lattice, each with a solid in it. That is form B (the ring keeps more
+room on a gated side, `index.ts`), the boss' builder's; his pick: it waits on this head and on the count, it
+is a MOVER, he carries it to the lead before a line of it is written. The lead rules it on the count after
+form A has landed (the floors' builder's fb21, STATED by him).
+
+### What the tests hold
+
+`tests/sim/boss/runner-gate-blind.test.ts` (new; 274 tests; FILE_MS 240,000), in every land that holds a
+Runner and with the knight in either half of the ring:
+- the ring at rule 5's limit beside a wall, open ground behind the other gate: the other gate unbars, the
+  ring's word of its gates (which the edge marker reads) names it, the Runner is through on that gate's own place;
+- the same on maps as wide as `bridge_width_L` and `courtyard_size_L`, read by name;
+- THE BOUND: a wall that leaves just the room (band + twice his body's radius) shuts nothing; a hair less does;
+- a medium prop in his way out behind the farthest gate: the other; the same prop beside the way, clear of
+  his body: the farthest; no room behind either: the farthest;
+- A SHUT GATE STAYS THE WORST, both ways round;
+- THE LOCK'S OWN TOUCH: a small prop that just touches his stand at the other gate from beside is no solid in
+  his way: that gate unbars; `runnerGateShut` says not shut there;
+- the word itself on a ring alone: bare ground, a wall on the other side, the bound to a hair either way, a
+  solid in the way, beside it, behind the other gate, just beyond the room, at the stand beside and straight ahead.
+`tests/sim/boss/runner-gap-hunt.test.ts`: THE ROLE'S OWN CHOICE turned by the same ruling (the nearer gate
+with the farthest open is a fault only where the farthest is not blind or both are; a blind gate unbarred
+with the other open and not blind is a fault); two counts more in its line. No check taken away: the old
+clause stands wherever no gate is blind.
+
+### MEASURED
+
+On the tree of 487a99c2c6a3375205797533d3f00cc42f6800b1, clean (`git status` empty), one run after another
+by one script, niced, nothing else of vitest, tsc or a build on the machine; beside it I read files with rg,
+sed, git and the contents API, wrote under /tmp and wrote mails. Stamps by the machine's clock.
+
+| what | result | when (MT, Dec 10) |
+| --- | --- | --- |
+| `npx tsc --noEmit` | exit 0 | before the run, on the same tree's `runner.ts` |
+| `npm run build` | exit 0; `dist/` 1,013 files, 160,879,239 B | 6:26:30 to 6:27:45 AM |
+| `node tools/replay.mjs` (plain) | exit 1: 22 of 23 equal; `replays/la7-5-all-seed-0.json` moves (below) | 6:27:45 to 6:45:51 AM |
+| vitest `tests/sim/boss tests/lands/la3 tests/tools/skips.test.ts` | 352 files (347 passed, 5 skipped), 6,081 tests (5,940 passed, 0 failed, 131 skipped, 10 todo), 1,428.13 s | 6:45:51 to 7:09:42 AM |
+| `node tools/skips.mjs --check` | exit 0 (147 rows) | 7:09:42 AM |
+| `node tools/plan-values.mjs --check` | exit 0 | 5:57 AM, before the last two commits (no file it reads moved since) |
+| six files of other folders that read the gates or that ride: `tests/bots/got-away.test.ts`, `tests/world/floors/ring-gate.test.ts`, `tests/world/marks/boss-row-rides.test.ts`, `status-bar-order.test.ts`, `status-bar-moves.test.ts`, `tests/sim/integration/stored-rides.test.ts` | 6 files, 26 passed, 0 failed | 7:10:08 to 7:10:22 AM |
+
+The five skipped files are the `.measure` files, as before. Of the 131 skipped tests none is of this head (it
+adds no skip and no todo); which they are I did not break down. Free disk after it: 4,968 MB.
+THE RED FIRST, MEASURED: 62344d59, `runner-gate-blind.test.ts` 49 passed, 80 failed of 129; 382434fd, 242
+passed, 32 failed of 274. An earlier run of `tests/sim/boss/runner*` on 9b54f20d's tree before the hunt's
+clause was turned: 2 failed (the hunt's old clause, 7 faults in 6,768 rides on made ground and 59 in 15,360
+on the levels' fields, each "the nearer one, with the farthest open"): that is the ruling turned, not hidden;
+the turned clause counts them (ASIDE, above).
+
+### THE DATA SET AND THE STORED RIDES
+
+`src/data/MANIFEST.json`: not touched. No file of `replays/` or `judged/` is touched.
+A MOVER, MEASURED: `node tools/replay.mjs` on this head: 22 of 23 stored rides equal at every checkpoint
+and at the end; `replays/la7-5-all-seed-0.json` FAILS at checkpoint 95 of 129: "recorded runnerExit at step
+32451 (world tick 31866) hash 8b2867e0d097db69, played runnerExit at step 32310 (world tick 31725) hash
+ee5f200afefe05ac; the end differs: played null". The same on 9b54f20d's tree (6:01:01 to 6:19:53 AM MT).
+On the tree before the cure (the merge 5c085897's `runner.ts` laid in for the one play, 6:20:07 to 6:21:53 AM
+MT, then put back and compared equal): that ride PASS, 129 of 129 checkpoints equal, clear at tick 45610.
+So the ride's Runner of LA7.5 (the Bridge) left by a blind gate; with the cure he leaves by the other one,
+141 steps sooner, and the recorded inputs no longer fit the rest. The ride is to be made anew (the lead's, on
+his join). Readers of that ride by name that I found (rg; none run by me): `tests/world/marks/boss-row-rides.json`
+l.958 (the marks' painter's carried figures of it, with the file's sha256) and its three readers
+`tests/world/marks/boss-row-rides.test.ts`, `status-bar-order.test.ts`, `status-bar-moves.test.ts`,
+`tools/lib/quarters.mjs`; two comments (`src/sim/boss/index.ts` l.1365, `tests/sim/boss/wayout-others.test.ts`
+l.554: a figure "measured Dec 7" on that ride). UNKNOWN whether those tests go red before the ride is made anew.
+The 22 other stored rides: equal; none of them starts in a level with a Runner (they start in LA1.1, LA1.5, LA1.8 and LA1.10).
+
+### NOT DONE, NOT RUN
+
+- NOT RUN: the whole `npm test` (T51); `npm run replay` with `--twice --all-rates` (the plain replay ran).
+- COULD NOT RUN in my sparse clone (each dies on a file that is not checked out, ENOENT, before a clause of
+  it is asked): `tests/lands/la7/runner-loop.test.ts` (`research/round8/model/...`) and
+  `tests/world/floors/ring-wall.test.ts` (`assets-src/walls-la1/*.png`). Both read the Runner's ring; UNKNOWN
+  whether either moves by this head. The floors' builder's own count ran green over this head's `runner.ts`.
+- NOT BUILT, not mine: form B (both gates blind), `src/sim/boss/index.ts`, the boss' builder's, the lead's to rule.
+- NOT DONE, mine, the next head on this line: the cue's three places and `entryKeyOf` (O2536, O2537, O2538,
+  O2579); the stale todo of `tests/sim/boss/warlord.test.ts` l.1026 with its row of the skips' list (O1988,
+  met by `warlord-guards-way-out.test.ts`); the capsule to box of `bandOn` (O783); the stale head words of
+  `tests/lands/la3/first-meetings.test.ts` l.14 to l.20.
+- A SLIP OF MINE: my mail to the lead stamped "5:45 AM" was typed with no clock read (the clock read
+  5:43:46 just before it).
+
+### WHAT A PLAYER SEES
+
+- BEFORE: he fights the Runner (the Fox Plunder-Rider on LA1.6) in a ring that locked against the level's
+  wall. The time runs out; the gap in the ring's wall on the side of the stone unbars, the edge marker points
+  at it, the fox rides into that gap and fades with the stone wall a hand's breadth behind it. It reads as a
+  boss lost into a wall. On the Walled Courtyards that was about one leaving in three, on the Bridges two in
+  five (the floors' builder's lattice, STATED).
+- AFTER: where the gap farthest from the knight has no room behind it for the fox's whole body beyond the
+  ring's stakes, the OTHER gap unbars, the marker points at that one and the fox rides through it onto open
+  ground. That gate is the nearer one to the knight: his last chance is shorter there (the Runner has less
+  far to ride past him), which the ruling of Dec 4 already weighed for a gate beyond a wall.
+- UNCHANGED: where both gaps have room the farthest unbars as the plan says; where neither has (a prop behind
+  one and the wall or a prop behind the other: 16 of 14,612 Bridge locks and 335 of 88,711 Open Field locks
+  of the lattice) the farthest unbars as before and the fault can still be met: form B, the boss' builder's.
+- The marker, the bars and the gap are drawn from the same word of the ring's gates as before; no look is
+  new, so no look sample is owed for this head.
+
+
 ## J2: ROW O2632, THE RUNNER GONE INSIDE THE RING'S LINE: READ, NOT A FAULT OF THE RULES AS THEY STAND; PASSED TO THE SCENE (written Dec 10, 2026, 4:36 AM MT)
 
 The keeper's row O2632 (his mail of 4:33 AM MT, Dec 10; OWED rev 240): on LA1.6 the Runner is gone while his
