@@ -26,6 +26,8 @@ export const STATUS_SAYS: Readonly<Record<Banner, string>> = { storage: 'menu.sa
 /** The moment of Settings composed for each trouble, and the plain moment they were composed beside. */
 export const STATUS_MOMENT: Readonly<Record<Banner, string>> = { storage: 'save_cannot_save', other_tab: 'save_read_only' };
 export const PLAIN_MOMENT = 'group_save';
+/** The moment of Settings composed for a profile with no ride kept (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"). */
+export const NO_RUN_MOMENT = 'save_no_run';
 
 /** What a list and a line of words bear beyond a LayoutElement's own fields: the height of all its rows; the lines its box holds. */
 type Placed = LayoutElement & { content_h?: number; lines?: number };

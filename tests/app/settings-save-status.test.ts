@@ -153,8 +153,9 @@ describe("the Settings' Save status row holds its line (O2771): told a trouble, 
       const banner = bannerOf(status)!;
       const key = SAYS[banner]!;
       expect(words(key)).toBe(TROUBLE[status]);
-      // The plain moment: the one the core shows a page that saves, on the Save group.
-      const core = await page('saved', WINDOWS[0]!);
+      // The plain moment: the one the core shows on the Save group where the save has nothing to say (a page with no
+      // save: a page that saves and keeps no ride is shown the form with `No saved run.`, the lead's row sa62 (b)).
+      const core = createCore({ window: windowOf(WINDOWS[0]!), seed: SEED });
       said(core);
       const plain = FILES.filter((c) => c.moment === core.screen().moment);
       expect(plain.length).toBeGreaterThan(0);
