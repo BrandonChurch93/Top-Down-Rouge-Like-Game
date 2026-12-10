@@ -1,3 +1,160 @@
+## Dec 10, 2026, 3:35 AM MT: FOUR ROWS, ONE HEAD (the lead's RF34 of 1:08 AM, Dec 10): O2267 CURED (freePlace goes round), O2374 AND O1393 HELD BY TESTS, O2511 STAYS
+
+Branch `agent/rider-field-rows`, cut at 5e94b57c49a3a467de952512efdf1466a9ad5e3c (taken for round C), with main
+817cc4b7e9933ebde92fd85ac76a8306f95982e7 (round B2 of T62) merged under it at c44d30d0ba983ac8ed6a9b4ab59e0fd947642b19
+(a merge, `-X no-renames`; one conflict, this report: the two histories joined newest on top, no line of either
+dropped, MEASURED by a walk of both parents' lines through the result). src/data/MANIFEST.json: not moved by me
+(it is main's, by the merge). Paths of mine since 5e94b57c: M src/sim/field/solids.ts; M
+tests/sim/field/free-place-raised.test.ts; M tests/sim/rider/camera-foot-ease.test.ts; A
+tests/sim/rider/lord-ring-no-room.test.ts; this report. Free disk 2453 MB (2,946 before the fetch of main by its
+full sha, 2,480 after the merge).
+
+### O2267, CURED: where a wall holds a thing back on the solid it was pushed out of, freePlace goes round
+
+THE PLAN: game-plan/BALANCE-feel.md l.326 and l.398 ("strictly inside the map walls"), BALANCE-build.md l.132
+("Breakables exist only while legal on playable floor"); ENEMIES-behaviours.md l.561, a Sand Ridge asks "at
+least one route around a tip" and names no width at a wall. My pick of Dec 9 was "no cure before land 4's first
+raised solid"; main 817cc4b7 holds tests/sim/enemies/sand-ridges.test.ts and elites/ridge-crest.test.ts, so its
+time has come (RULE 24 (6), my own pick).
+
+THE FAULT (red first, a66ba5642: 11 failed of 30 in tests/sim/field/free-place-raised.test.ts on 5e94b57c's
+rules): freePlace pushed a thing out of a solid the nearest way and then held it inside the walls; where the
+ground between a solid laid for a time and a wall is narrower than the thing, the two undid each other and the
+thing came back inside the walls and ON the solid.
+
+THE CURE (9074af95a, src/sim/field/solids.ts): the loop's passes are as before; where they run out with the
+thing still in a solid's pad, `wayRound` takes it from where the passes left it along a wall either way or
+straight off it (the four ways square to the walls, by freePlaceAlong, which goes on past every solid on its
+way) to the place nearest to where it lay that is free of every solid and whole inside the walls. A way that
+ends through a wall gives no place. Where none of the four gives one the thing stays as held: inside the walls,
+on the solid (as before the cure).
+
+A SECOND HOLE, FOUND BY A PROBE WHILE CURING, CURED IN THE SAME HEAD (red first 1fee5258f: 6 failed of 38; the
+cure aca5d6a42): the solids were read ONCE, about the place the thing lay. Two solids laid for a time nearer
+than two pads of the thing (centres 1.5 x (R + radius + clear) apart in the test): the thing pushed out of the
+near one toward the far one was given back in the far one's pad (radius 0, the knight's, an elite's; either
+raised first). Now the solids are read anew after each pass that moved the thing; where two pads leave no
+ground between them the thing goes round as above. The level's own solids stand prop_min_gap_L apart (l.324),
+so on a field with no solid laid for a time nothing is read that was not read before.
+
+THE ENEMIES BUILDER'S LAW ("a place whose centre is already past a bound is never given back unmoved by
+field.freePlace"): kept. heldIn stands first as before, and wayRound gives no place that heldIn would move.
+
+PICK (in code, at wayRound, with the plan's lines): the plan asks a thing on playable floor, off the solids and
+inside the walls, and does not say where it goes when the nearest way out of a solid is shut: the nearest of the
+four ways along the walls and off them. Reason: the walls are straight along x or y (./maps.ts), so a way square
+to them is the short way to open floor, and it is the least change (freePlaceAlong is the contract's own
+second door). To undo: give `held` back.
+
+THE TESTS (tests/sim/field/free-place-raised.test.ts, 38 tests, TEST_LIMIT_MS, no typed number):
+- per walled level of land 1 (3, 5, 6, 8, 9): at each wall along x, a thing of each radius (a gem's, a
+  breakable's, the knight's, an elite's) pushed out of the raised solid toward the wall is given back free of the
+  solid by the knight's way, whole inside the walls, no farther off than the solid's far side, and freePlace
+  leaves that place as it is;
+- per walled level, at EVERY wall of the level (the yard's four, the bridge's two): a thing that lay to one side
+  of the solid's middle goes along the wall to that side, against the wall still (the nearest of the ways);
+- a breakable that lies between the wall and a solid as it is raised is moved off the solid (field.raise);
+- each corner of a walled yard;
+- two raised solids on the open field, either raised first, four radii: free of both, no farther by the straight
+  line than the near one's other side, kept by a second call.
+  The red commit 1fee5258f measured that last bound by the sum of the two sides where the straight line was
+  meant; set right in the cure's commit and said there (6 of 8 still red without the cure, MEASURED).
+
+MUTATIONS (my probe /tmp/o-box/sw/mut.mjs, not committed; 13 changes of the cure, against free-place-raised,
+barriers and chest-under-raise, 54 tests; MEASURED 1:20:18 to 1:21:05 AM): RED 8: no way round (24), ways along
+y alone (11), ways along x alone (3), a place through a wall taken (21), the farthest (18), the ways from where
+it lay (5), nearest to the held place (1), the solids read once (6). THROUGH 5, left by my pick with the reason:
+- "a place on a solid taken" (the `on(to)` guard): freePlaceAlong reads the solids within one cell's side of
+  where it starts; a way longer than that could end in a pad. No bed of today's sizes reaches it; the guard stays.
+- "no early return where held is free": the same place either way (a way from a free place is the place).
+- "the passes not raised", "one pass fewer": wayRound takes up whatever the passes leave; the count of passes
+  chooses between two free places only where three pads chain. No rule of the plan names which.
+- "a tie to the last": two ways of the same length; first wins, by the order of SQUARE_WAYS. A tie needs the
+  thing on the solid's very middle, which pushOut treats as no offset.
+
+WHAT A PLAYER SEES: on a walled level (a Walled Courtyard, a Bridge), a pot, a gem, a coin, a pickup, a chest or
+a foe that a ridge or a ring is raised over beside a wall lies on the open floor beside the solid, against the
+wall, where the knight can ride to it; before, it could be left inside the solid, out of reach. No picture moves.
+
+### O2374, HELD BY A TEST: the knight's room is asked above no lord's ring in the judged windows
+
+My pick of Dec 9, 3:43 PM stands (NOTHING in knightRoom; the lead: yes). b5069f9ef adds
+tests/sim/rider/lord-ring-no-room.test.ts (23 tests) that holds what the pick stands on, so the probe's "20 of
+20" is MEASURED by a test: a ring of lord_arena_radius_L fits none of the four windows of config/showcase.json
+under its composed strip, under any of the five kinds of the boss's bar (need past the cap; zoom the cap; not
+held; with a data that asks no room every figure of ringFit is the same).
+FOUND IN WRITING IT (a finding inside my piece, no cure): under the plan's own table of windows
+(BALANCE-feel.md l.55, its Top HUD share) a lord's ring DOES fit one window, the iPad 4:3 (need 1.2109 against
+the cap boss_camera_max_zoom_out; MEASURED by the first draft's red). The game never shows that view: the app
+sends the composed strip, which is the deeper in every judged window of that shape (held by the test). There
+the room asked would be the knight's own and no more. Should a composed strip come as shallow as the plan's,
+the test's first clause turns red and the question of a lord's picture opens again. PICK: nothing moves.
+
+### O1393, HELD BY A TEST: the limit of the held edge's ease
+
+My pick stands: left as built (heldFoot, 4a42802a, on main since T46); the cure, if one is wanted, is the app's
+(to show the deeper bar the ease's time after it is told). 83bfd09e2 adds clause (5) to
+tests/sim/rider/camera-foot-ease.test.ts (41 tests in the file), which turns the sum of Dec 5 into a measure:
+every window, every pair of kinds whose feet differ (56 pairs), at the data's own start of the field's view and
+at every row of its list (280 rides): the painted knight as he rides is clear of the new foot wherever the strip
+is told deeper by no more than the room over his paint (camera_wall_overscan_L and his body less his reach);
+where it is deeper he is over the line by no more than what is past that room, for less than the ease's time.
+MEASURED (a print of the test, taken out before the commit; the test holds the bounds, not these figures):
+- at the data's own start (0.75) and at 0.67: NO pair is over. The deepest, phoneUpright bar to dread, is
+  0.4665 L against a room of 0.4830 L: clear by 0.0167 L.
+- at a start of 0.83: phoneUpright bar to dread alone, 0.0331 L over, 13 ticks.
+- at a start of 1.00: phoneUpright bar to dread alone, 0.1388 L over, 27 ticks (the sum of Dec 5, to the digit).
+- no change that LA1.3 tells is such a one at any start.
+So what was "one pair of all" is, at the view the game starts in, none. It shows only on an upright phone, at a
+view closer than the data's own, held at a top wall as a dread bar is told after a plain one.
+NOT DONE, as before: his paint in a hit or a fall (reach 1.6198 and 1.6884) at the top wall in the ease's first
+ticks (a sum of Dec 5, STATED, not ridden); the real loop's ride of LA1.3 with the Ogre killed.
+
+### O2511, DECIDED, NO CHANGE
+
+`field.walls`, `field.gates` and `field.bounds` STAY (decided Dec 9, 11:27 PM; the lead: "Your pick on O2511
+stands"). Nothing built.
+
+### MEASURED
+
+The gate on c44d30d0ba983ac8ed6a9b4ab59e0fd947642b19 (tree 052c881b49043572cd050ca12243674bdf8e45c3; the merge;
+since it only this report moved), niced (nice -n 15), 1:31:01 to 3:34:38 AM MT. Beside it on my machine: reads
+of its own log, the writing of this entry's draft outside the tree, and at 1:32 AM one `git diff --stat` and
+two greps of a second each; no other run, no build, no test.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim tests/bots tests/data` (wider than my folders, for freePlace is called by the
+  enemies, the bosses, the chests and the director): 1,252 files: 1,244 passed, 3 failed, 5 skipped; 24,031
+  tests: 23,871 passed, 7 failed, 1 expected fail, 137 skipped, 15 todo; 6,061.83 s; exit 1.
+  THE 7 REDS ARE MY CHECKOUT'S, NOT THE TREE'S (STATED, read from each message): tests/data/chest-show-ground
+  (1: ENOENT research/round7/compose/styles.json), tests/data/mutation-pictures (5: `git show
+  HEAD:research/round7/...` "bad object", and the originals under assets-src/mutations/original not in my
+  sparse checkout), tests/data/weapon-mark-colour-in-play (1: ENOENT assets-src/fx-bell/pieces/bolt.png). I do
+  not check out research/ (rule 1). None reads a rule. Every file of tests/sim and tests/bots: passed.
+- `npm run build`: exit 0 (dist 1,010 files, 152.40 MiB).
+- `node tools/skips.mjs --check`: PASS, 160 places, 160 rows; exit 0.
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end; exit 0. NO STORED
+  RIDE MOVED by this head.
+Before the merge, on the line's own commits: free-place-raised 11 failed of 30 at a66ba5642 (red first), 30 of
+30 at 9074af95a; 6 failed of 38 at 1fee5258f, 38 of 38 at aca5d6a42; lord-ring-no-room 23 of 23; camera-foot-ease
+41 of 41.
+
+### NOT RUN, UNKNOWN
+
+NOT RUN: the whole `npm test` (tests/app, capture, doorways, lands, packs, page, scenes, sound, tools, ui, world:
+1,290 files by my count of the tree); main's known red, tests/world/bodies/ice-phial.test.ts l.90 (the bodies
+builder's), is among them and not run by me. No ride of the bots, no play proof, no still.
+UNKNOWN: whether any foe of today's code raises a solid that near a wall or another raised solid in a real run
+(the 23 stored rides do not move, so none of them meets the cure's new path in a way that changes a place).
+UNKNOWN: O1393's hit and fall reaches at the top wall (a sum, not ridden).
+
+### PICKS
+
+1 new PICK in code: src/sim/field/solids.ts, at wayRound (the nearest of the four ways). Picks of the record,
+with their reasons above: O2267 cured now (land 4's ridge is on main); the second hole cured in the same head
+(same function, same cure's shape, red first); five mutations left through; O2374 nothing moves; O1393 left as
+built; O2511 stays.
+
 ## Dec 10, 2026, 12:12 AM MT: THE SWEEP OF THE SCHEDULES (the breakables, the food opportunity, the marks of the carriers)
 
 Branch `agent/rider-field-schedule-sweep`, over 5374278e045ff0063eace3418baa92dc3a23bc95 (the sweep of the end
