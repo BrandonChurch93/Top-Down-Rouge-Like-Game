@@ -86,7 +86,9 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.saves.status()).toBe('elsewhere');
     // A third page reads too, and is not the one asked.
     const c = await openPage(store.door(), web.tab());
-    expect(a.saves.run()).toEqual({ kind: 'none' });
+    // The page that rides is offered its own ride as the store holds it, the rules' last checkpoint (OWED O1360).
+    const riding = a.saves.run();
+    expect(riding.kind === 'ready' && hashState(riding.state)).toBe(hashState(a.sim!.saved()));
     // Another word on the line asks nothing of the page that writes.
     c.tab.tabs.line.say('another word');
     await turn();

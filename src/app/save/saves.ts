@@ -1036,6 +1036,27 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /**
+   * The record the store holds of the ride under way, where this page knows it whole: what `readStore`
+   * found, and from then on the last record the store took from this page. Null where no ride is under
+   * way, where the record did not read whole or was never taken, and on a page whose account this build
+   * may not read: `run` then stands as `readStore` left it.
+   */
+  const rideRecord = (): string | null => (held || activeRun === null || runKept === null ? null : runKept.body);
+  /**
+   * The ride as a page opened again would read it (OWED O1360; `Saves.run`). A record of another ride than
+   * the one under way is no record of it: a new ride begun over a saved one offers nothing until the store
+   * took its start.
+   */
+  function offered(): RunRead {
+    const record = rideRecord();
+    if (record === null) return run;
+    const read = readRun(record, rules);
+    return read.kind === 'ready' && read.runId !== activeRun ? { kind: 'none' } : read;
+  }
+  /** The last answer of `canResume`, for the record and the ride it was given of. */
+  let asked: { body: string; ride: string | null; can: boolean } | null = null;
+
   /** Another page asks for the profile (H6: "asks the old tab to checkpoint and release"). */
   async function handOver(): Promise<void> {
     // An asking may have waited on the line while this page ran no task and its claim was taken (addendum
@@ -1168,8 +1189,14 @@ export function createSaves(options: SavesOptions): Saves {
       return queued(commitAll);
     },
 
-    run: () => run,
-    canResume: () => false,
+    run: offered,
+    canResume() {
+      if (refuses()) return false;
+      const record = rideRecord();
+      if (record === null) return false;
+      if (asked === null || asked.body !== record || asked.ride !== activeRun) asked = { body: record, ride: activeRun, can: offered().kind === 'ready' };
+      return asked.can;
+    },
     hasRun: () => activeRun !== null,
     rides: () => ridesBegun(account),
 
