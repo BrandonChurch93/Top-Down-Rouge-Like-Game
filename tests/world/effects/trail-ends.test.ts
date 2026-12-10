@@ -267,6 +267,41 @@ describe('the notch of a turn is filled', () => {
   });
 });
 
+// THE SHALLOW TURN (seen on the game's own page, the Fireball's ride on Borderland Keep level 1 in the iPad's window,
+// step 1,100, a turn of 14 degrees): the fill of a turn was laid of whole squares, triangles and wedges drawn as
+// short as the sliver they fill, a square squeezed to a quarter of its length and less, and the fire's cracks read
+// there as a patch of fine hatching across the trail (kit/FAULTS.md: stretched or smeared surface). So every piece
+// has a narrow fellow, cut by the script, and of the two the painter lays the one nearer its own shape.
+// THE BOUND (a PICK of this test, a share of a picture's own shape, no length of the game): no piece of a turn is
+// drawn under half as long or as wide as the pack holds it, nor over twice. NOT CLAIMED: a turn under 8 degrees,
+// whose sliver is under an eighth of a square long (a few px of a window), and the inner triangle of a turn over
+// 45 degrees, which is squeezed across the band and not along it.
+describe('the pieces of a shallow turn are laid near their own shape', () => {
+  const HALF = 0.5, TWICE = 2, SLACK = 1e-9;
+  const isOf = (p: Laid, names: readonly string[]): boolean => names.some((n) => p.frame === `${TRAIL_PART}/${n}`);
+  for (const deg of [8, 10, 14, 20, 30, 45]) {
+    for (const [way, list] of [['to the right', (its: WorldItem[]) => its], ['to the left', (its: WorldItem[]) => its.map((x) => ({ ...x, y: -x.y, y2: -x.y2 }))], ['listed the newest first', (its: WorldItem[]) => [...its].reverse()]] as const) {
+      it(`a turn of ${deg} degrees ${way}: every square, triangle and wedge of its fill is drawn between half and twice its own shape, both ways`, () => {
+        const th = (deg * Math.PI) / 180;
+        const laid = picture(cured, list(run([[-LONG, 0], [0, 0], [LONG * Math.cos(th), LONG * Math.sin(th)]])));
+        // what a length of the pack's picture is drawn at: a stamp's own picture, its height drawn by its height on the pack
+        const whole = laid.find((p) => isOf(p, ['trail', ...SOFT]))!;
+        const k = Math.abs(whole.sy) / FRAMES.get(whole.frame)!.hL;
+        const fill = laid.filter((p) => !isOf(p, ['trail', ...SOFT]));
+        expect(fill.length).toBeGreaterThan(0);
+        for (const p of fill) {
+          const f = FRAMES.get(p.frame)!;
+          const along = Math.abs(p.sx) / (f.wL * k), across = Math.abs(p.sy) / (f.hL * k);
+          expect(along, `${p.frame} along`).toBeGreaterThanOrEqual(HALF - SLACK);
+          expect(along, `${p.frame} along`).toBeLessThanOrEqual(TWICE + SLACK);
+          expect(across, `${p.frame} across`).toBeGreaterThanOrEqual(HALF - SLACK);
+          expect(across, `${p.frame} across`).toBeLessThanOrEqual(TWICE + SLACK);
+        }
+      });
+    }
+  }
+});
+
 // game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere". The ends and the
 // turns lay more pictures at one place than a stamp did: read on the pack's own px, nothing of them passes the cap.
 describe('the ends and the turns hold the cap', () => {
