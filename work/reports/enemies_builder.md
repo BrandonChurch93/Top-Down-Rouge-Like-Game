@@ -88,6 +88,127 @@ can move by this sha, STATED, not measured); the mutants above were run on the o
 src/data/MANIFEST.json: not moved. No ride stored. tests/sound/owed.json: not moved (no sender added).
 PICKS: none new (216 marks in 25 files of mine, as main).
 OUTSIDE MY FOLDERS: this file alone.
+## Dec 9, 2026, 6:46 PM MT (clock read 6:46:08). en13 to en18: four giants carry their land's rule (O2358, 4 of 7); Land 2's D3 and D4; the marks of Lands 2, 3 and 6 lifted
+
+THE ONE SHA: 2e38a8a59eec77807fd60c078df157a1c2320568 on agent/enemies-lands (pushed 5:27 PM MT), twelve
+commits over the carve e4963e9b by first parent. Main 988badfc is under it; nothing rebased, nothing forced.
+This record is one commit over it, this file alone.
+
+IT STANDS OVER (each merged by its full sha, --no-ff): Land 3 41562e71648a557fcd239d077f833e77d15a2ff2,
+Land 2 34eeaf9c then 1fafb65b29e06facf237e8969bc478997b41b39f, Land 6 7f1f3edb then
+cb8871f08c01cbbe2ca6b6dc4e524e8a741a261f, Land 7 451e615673cf9f7f76e6dbccf7ce0b46ca1fec4b. NOT over Land 8
+(the lead's R60 of 5:23 PM), NOT over the data head (level 4's order is the next sha).
+
+WHAT IT HOLDS, a commit a row
+1. faa6130e4a: tests/sim/enemies/giants-lands.test.ts, 22 tests, written first. MEASURED without the cure:
+   14 failed, 8 passed. With it: 22 passed.
+2. a30120416b: the cure.
+   - lands/la2.ts `snags`: the Giant Briar Thrall lays a Briar Snag at the feet its Giant Hook ends on.
+   - lands/la3.ts `bile`: the Giant Marsh Leech leaves a Lingering Bile pool where its card ends, none where
+     the card was blocked.
+   - lands/la6.ts: the Giant Hellhound and the Giant Iron Juggernaut carry Cinder Fall, through
+     enemies.kill as the boss builder asks it (his mail of 3:28 PM): no new word of the contract.
+   - rules.ts: RULES = snags, bile, ridges, shards, glamour, formation.
+   - index.ts followUp: a boss's body holds no place and its bag is neither read nor written.
+   - index.ts kill: a middle giant's death is its fight's end, the land's effects are cleared before its own
+     Cinder Fall is laid. index.ts move: the effects are cleared where the arena is over.
+   - landrule.ts: effectsCleared spends the snags of the hand too; `arenaOver`.
+   - lands/shared.ts siteFree: a slowing patch of no rule, in its tell or live, bars a site (D3).
+   - tests/sim/enemies/land-frame.test.ts (six rule names) and site-solid.test.ts (the control's one
+     exception) mended to the new clauses.
+3. af4eb0a3af, 74818400d7: Land 3 merged; its D1 lifted (2 marks, 2 rows).
+4. fa9c7f939e, 6a9ebe3ebf: Land 2 34eeaf9c merged; D1 (1), D3 (2), D4 (8) lifted, 11 rows; one line of
+   tests/lands/la2/level-2-ride.test.ts by the Land 2 team's yes of 4:14 PM (`rallies` is the boss's own
+   marks, `h.owner === 'boss'`).
+5. 64dbf0d3d2, 2267758086, 6f57939440: Land 6 merged twice; its D1 lifted (1 mark, 1 row).
+6. d1ecd2584d: Land 7 merged; its D1 (level 4's order) stays.
+7. 688df52e9c, 2e38a8a59e: Land 2 1fafb65b merged; D4 of level-5-, 7- and 9-kiter, D3 and D6 of
+   level-6-kiter lifted (5 marks, 5 rows). D6 is the elites builder's row; lifted by the lead's yes (en17)
+   because the ride no longer shows it under the cure of D3: 77 slowing patches, 45 pairs on one site, the
+   least wait 100 ticks, the site's rest 90 (MEASURED, level-6-kiter alone).
+
+MARKS LIFTED, 19: Land 2 D1 x1, D3 x3, D4 x11, D6 x1; Land 3 D1 x2; Land 6 D1 x1.
+MARKS LEFT, mine, 5, all level 4's order (O2359): Land 2 D2, Land 3 D3 x2, Land 6 D2, Land 7 D1. Not under
+this sha: Land 8 D1, Land 4 D1 (da4864a2), the same row. Left and not mine: Land 2 D5.
+
+MEASURED, the whole run ALONE on 2e38a8a5, 5:16:25 to 6:44:50 PM MT, niced
+- tsc --noEmit: exit 0.
+- own tests (tests/sim/enemies, tests/sim/director) at the view 0.75: 240 files passed; 6403 passed,
+  1 skipped, 1 todo, 0 failed (5:28:00 to 5:40:58).
+- the same at the view 1.00: 240 files passed; 6400 passed, 2 skipped, 1 todo, 0 failed (to 5:54:47).
+- npm run build: exit 0, built in 38.10 s.
+- seven named files of other owners that read my modules: 7 files, 204 passed.
+- tests/sim/boss/warning, lords/vane-entrance, weapons/blight_curse.real, tests/sim/field: 33 files,
+  425 passed, 1 skipped.
+- tests/sim/contract, tests/world/marks and the named mark files: 238 files, 3913 passed.
+- the readers of the land rules' names and tests/tools/after-push: 7 files, 91 passed.
+- tests/sim/boss/giant and the boss files that name landRule, Cinder or rulesDied: 16 files passed,
+  1 skipped; 386 passed, 3 skipped, 2 todo.
+- tests/lands (Lands 2, 3, 6, 7) and tests/tools/skips.test.ts: 28 files passed; 194 passed, 6 expected
+  fail (the 5 left of mine and Land 2's D5), 0 failed (6:29:03 to 6:44:48).
+- node tools/skips.mjs --check: exit 0, PASS, 144 places, 144 rows.
+- the stored rides, node tools/replay.mjs over replays/ and judged/: 5 PASS, 16 FAIL of 21; every one of
+  the 21 records is identical to the carve's (replay-l.json against replay-h.json). NO STORED RIDE MOVES by
+  this sha; the 16 moved before it, by pieces already taken.
+- THE KNOWN RED, word for word, over those 16 rides: tests/capture/players-ride.test.ts 16 tests
+  ("<ride> passes the guard, played whole"), tests/ui/ride-list.test.ts 1, tests/ui/words-made.test.ts 1,
+  tests/scenes/level/numbers-cut.test.ts 1: 4 files failed, 43 passed, 1 skipped; 19 tests failed, 999
+  passed, 4 skipped. The same 4 files and 19 tests as on the carve.
+- src/data/MANIFEST.json: not moved (the same as main 988badfc's and the carve's).
+- PICK marks in my files of src/sim/enemies and src/sim/director: 220 in 29 files.
+- trailer check over 988badfc..HEAD: no line with an empty middle field.
+
+SAID OF THAT RUN: by the lead's en18 (3) I pushed while it went, and for the push fetched three tips by
+full sha (commits and trees alone) and read two merge-trees (5:24 to 5:28 PM, during the rides step and the
+first minute of the own tests); at 6:17 PM I wrote the list of the readers step, which had been overwritten
+by an older output. The rides step took 11 min 18 s (11 min 20 s on the run before). No time-limit red showed.
+
+NOT RUN: npm test whole. By name not run: tests/app (but elite-cue), tests/bots beyond the ride-reading
+list, tests/data (but two files), tests/sound (but glamour), tests/ui and tests/scenes beyond the named
+files, tests/sim/weapons, rider, integration beyond the named files, tests/pipeline, tests/tools beyond
+skips and after-push, tests/lands/la8 on this sha.
+
+FILES OUTSIDE MY FOLDERS
+- tests/lands/la2, la3, la6 and tests/tools/skips.list.ts: marks and rows lifted, by R47 and R53.
+- tests/lands/la2/level-2-ride.test.ts, one line: the Land 2 team's yes, 4:14 PM.
+- level-6-kiter's D6: the lead's yes, 5:05 PM.
+- by the merges of the land heads alone, not by my hand: bots/ (4 files), tests/bots (4),
+  src/sim/enemies/elites/cards.ts and its test (the Judicator's Star-Turn), work/reports of the lands.
+
+PICKS, each with its reason
+1. A giant's Lingering Bile is asked at its card's end and the giant holds no claim through its Cut-in
+   (lands/la3.ts; l.550 speaks of a regular's claim).
+2. An arena's boundaries are the clearing of a fight's warning and the fight's end; a middle giant's end is
+   inside the killing hit, and its own Cinder Fall is laid after the clearing and stands (landrule.ts
+   arenaOver; l.517).
+3. A slowing patch of no rule bars a site while it waits or stands (lands/shared.ts; l.519 names no phase).
+4. Cinder Fall for the two giants of Land 6 comes through enemies.kill; no new word of the contract.
+5. O645: the elite Boar Raider's Raking Pair stays as its card writes it; a change would move every stored
+   ride of Land 1 and is the lead's.
+6. Land 8 off this sha (R60): its head c250d6f2 reds at the join in 6 tests by pieces taken before this one
+   (MEASURED: red with my cure's src taken back, red with the Judicator's cards.ts taken back, green with
+   src/sim of its own head).
+
+WHAT A PLAYER SEES
+- Land 2: the Giant Briar Thrall's Hook leaves a Briar Snag where it ends; no snag is laid over the Briar
+  Witch's glyph; no snag waits or stands once a boss's warning has cleared the field or a fight has ended.
+- Land 3: the Giant Marsh Leech leaves its pool of bile where its lunge ends.
+- Land 6: the Giant Hellhound and the Giant Iron Juggernaut drop Cinder Fall where they die.
+
+NOT DONE
+- O2358's other three giants (Lands 4 and 5; shards.ts is Land 5's team's by the lead's word).
+- O2359, level 4's order in all 8 lands: the next sha, over the data head by a merge of its full sha (the
+  MANIFEST moves by that merge), with the marks of Lands 2, 3, 4, 6, 7, 8.
+- O2428 (Land 8's D7, a guard walks through the Hierarch): the round after B2.
+- O2421 (tier.ts onto tougherTierFromS): waits on the landing of the data.
+- Land 8's question on src/sim/director/file.ts: answered by mail after this record.
+
+SLIPS
+- The first whole run of this piece (begun 4:29:46 PM on d1ecd258) was stopped at 4:46:46 PM for en16's two
+  heads and thrown away.
+- Three mails to owners between 3:47 and 4:00 PM carried a stamp with no clock read; two more at 6:02 and
+  6:33 PM named the hour by the other's stamp and said so.
+- An earlier count of "40 files" of the carve's readers was 57.
 
 ## Dec 9, 2026, 3:17 PM MT (clock read 3:17:49). en10 / en11: the land rules carved into a file a land (lands/shared.ts, la2.ts, la3.ts, la6.ts); the contract's one line of `patch`
 
