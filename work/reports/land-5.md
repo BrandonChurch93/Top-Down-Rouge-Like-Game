@@ -5,6 +5,14 @@ written. MEASURED means I ran it and read the output; STATED means a line of the
 of my own probe that no test holds; UNKNOWN means neither. No look is judged here: no painted look of Land 5
 is called finished (the lead's guard of Dec 9).
 
+## The lords' frame and bossOpen; its way-out check, read (written 10:57 PM MT, Dec 9, 2026)
+
+- THE NOTE: the bosses' builder's mail of 10:21 PM MT: the lead's en20 ("one bossOpen true at the start of a stretch of open and one false at its end, none between while state.boss.open stays true"); his own frame shut and opened again on ONE tick (cured on his side); the lords' frame NOT READ by him; "if you find it in the frame, it is yours and the lead's row O2473".
+- READ, src/sim/boss/lords/frame.ts: one writer of the flag (`setOpen`), which says bossOpen only where the flag changes; one step of the fight a tick (`if (tick >= own.until) nextStep(c)`); it opens at one place (a strike's end) and shuts at three (a recovery's end, a Rise again, the death). NOT FOUND: a shut and an open on one tick.
+- HELD NOW: tests/sim/boss/lords/open-stretch.test.ts, the lord of each of the eight lands through every phase on the lords' fixture, with windows ended by their clock, by a blow to the gate on the tick the window opened and a few ticks into it, and by his death: the bossOpen of the fight take turns, true first; the flag is what was last said after every tick and every blow; nothing is said after his death; where two fall on one tick it is true then false (a window a blow ended on its first tick), never false then true. MEASURED: 8 of 8 passed on this head. The test can fail: with the frame's recovery made to shut, open and shut on one tick (a change made for the measure and taken out again, not in any commit) 8 of 8 failed for that reason.
+- THE WAY-OUT CHECK OF THE LORDS' FRAME, READ ONLY, no build (my pick of 10:22 PM MT to the lead): `answerable` asks a way out of the card's own marks (previews left out) and the marks the card before left live, round every solid and the lord's own body as a solid (`blocks`). It reads no helper's body, no helper's mark and no hazard of the enemies'. Whether that is as the bosses' J 89 (Reading C) reads: UNKNOWN, I hold no text of it.
+- MEASURED besides: tsc --noEmit: 75 errors, every one in tests/world/effects. NOT RUN: the rest of tests/sim/boss/lords (no file of it moved), the whole npm test, the build, tests/world, players-ride (NOT PLAYED). No sim file moves in this sha.
+
 ## The two tests owed: Twin Avalanche's second lane and the Frostbow's rebound stagger (written 10:53 PM MT, Dec 9, 2026)
 
 - THE ORDER: the lead's ld5n of 10:20 PM MT, "Next as you say: O2496, O2497, the lift of D5". The keeper's rows O2496 and O2497 (tests owed, mine).
