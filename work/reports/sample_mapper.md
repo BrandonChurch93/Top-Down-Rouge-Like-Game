@@ -6,6 +6,14 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The list at its twenty-first text: three ONE heads handed in, the latest forecast moved to about 11:45 PM; 17 of the 74 lines stand (Dec 9, 2026, 8:37 PM MT, clock read)
+
+- DONE: text 21 of the list at `3d4fd34ef00fbfc9aa3a812ae131f6afdf4ac428` on `agent/look-sample`; the lead mailed at 8:36 PM because the latest time moved.
+- STATED by the owners and laid: G's ONE head `774bae5936b4dc6ac9c42cc5caae4fb9c12ab82e` (8:34 PM), G2's `d7fe042bf0db8c5717f260362b997c5b0c71b434` (7:47 PM), G3's `440bf72782ee4e5038310e2c3a4bd26883c51899` (8:35 PM); G's next head (level_up.131 and the rim of settings.172) "about 11:45 PM"; title.101 no hour.
+- MEASURED by me, read at GitHub with no fetch: each line names its sha; G's head stands behind main `c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0`; G2's and G3's hold it; the kit's child `5600b358b22e1ba84877ed5350c84ef7f05054f0` holds it; KIT 123 stands over the child.
+- NOT RUN: no test, no build, no probe since 7:08 PM; no head fetched; nothing of these heads is seen by me on a built page.
+- OPEN: 12 lines wait on the lead's landing; then I build the then main, measure again and close rows; asked and not answered: the kit builder (which sha is handed in, KIT 123, the hour of KIT 122).
+
 ## The list at its twentieth text: chest.281 measured in the four windows, KIT 121 handed in; 17 of the 74 lines stand (Dec 9, 2026, 7:09 PM MT, clock read)
 
 - DONE: text 20 of the list at `5e16ef6eb3e02d78b58cecc813707c4e1e245fc8` on `agent/look-sample`; the lead mailed at 7:08 PM (the count and the latest time did not move).
