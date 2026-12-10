@@ -103,7 +103,11 @@
 // and `lowerHandForLesson` reads that on a frame that draws them, the state's on every other
 // (`lessonOfCardsDrawn`). Before it, a pick in a chain drew the going cards by the plan of the hand that
 // follows: they leapt on the frame of the press. To undo: the fact out, the binder reads the state as before.
-// KNOWN, NOT CURED HERE: under the Banish prompt (PICK H3) the hand stands where the prompt's own file lays it.
+// UNDER THE BANISH PROMPT THE HAND STANDS WHERE IT STOOD (the screens and app builder, Dec 10, 2026; the test
+// that held it red: tests/app/prompt-shade-whole.test.ts, "each card of a hand stands under the shade of Banish
+// as it stood before, part for part"): the prompt's own file lays the hand again under its dim, and the hand
+// bound from it is moved by the plan of that hand as that file lays it, so the cards do not leap when the
+// prompt opens or is taken back. PICK H3 stands for the plate alone: no plate is laid under the prompt.
 import type { State } from '../../sim/contract/types';
 import type { Binder } from '../bind';
 import { pctOf } from '../chest-extras';
@@ -373,14 +377,14 @@ function lessonOfCardsDrawn(state: State, ui: RunUi): LessonNow | null {
  * Move the hand as it is bound by what the lesson due on it asks (`handLessonPlan`): the cards of the list and
  * what stands as high as they do (PICK H9), each as one piece, its size kept. Called by the hand's binder on
  * every frame of a hand, BEFORE a card is bound: `elements` is the list as the file lays it, `file` the hand's
- * file as carried. Returns how far the hand was moved (down: more than nothing): nothing on a file of another
- * screen (PICK H3), where no lesson is due, or where the plan moves nothing.
+ * file as carried, or the Banish prompt's, whose hand is `elements`. Returns how far the hand was moved (down:
+ * more than nothing): nothing where no lesson is due, or where the plan moves nothing.
  */
 export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): number {
-  if (file.screen_id !== HAND_SCREEN) return 0;
   const due = lessonOfCardsDrawn(state, ui);
   if (due === null) return 0;
-  const { by } = planOn(due, file, file.shape, pctOf(file.text_scale));
+  // On a file of another screen (the Banish prompt's) the hand is the list handed in, as that file lays it.
+  const { by } = planOn(due, file.screen_id === HAND_SCREEN ? file : { elements }, file.shape, pctOf(file.text_scale));
   if (by !== 0) for (const el of spanOf(elements)?.moved ?? []) el.box = lowered(el.box!, by);
   return by;
 }
