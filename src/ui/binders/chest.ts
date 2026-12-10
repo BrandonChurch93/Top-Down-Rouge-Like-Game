@@ -1004,6 +1004,50 @@ export function layLockWell(tile: LayoutElement, cut: (part: string) => boolean)
   if (tile.part === CHOSEN_WELL && cut(LOCK_WELL)) tile.part = LOCK_WELL;
 }
 
+/**
+ * THE NAME'S RIBBON OF A VIEW OF FIVE (the look sample's line chest 282, research/round7/compose/STAND-INS.md
+ * Part 2: "The name's ribbon with no rivets on a view of five ... a ribbon drawn by code, plain cut ends | a take
+ * of `section.strip` with no rivets"; the kit's row of KIT 120, a WORKING PICTURE, NOT APPROVED; the lead's yes
+ * of Dec 9, 2026, 4:26 PM MT; the kit builder's word of 3:36 PM MT: "the binder lays the row by name on the
+ * five-view ribbons; the tall table stays").
+ * The name is written WHOLE, as the lock's is: the kit's watches read the code for whole names.
+ */
+export const BARE_RIBBON = 'section.strip.iron.tall.bare';
+/** The composer's own mark on the ribbon it drew by code in place of the kit's strip (the carried files' `note`). */
+const RIBBON_BY_CODE = 'STAND-IN: section.strip.';
+type Noted = LayoutElement & { note?: string };
+/** A face by code with nothing in it and no words: the hairline the composer laid inside its ribbon. */
+const isHairline = (el: LayoutElement): boolean => el.fill !== undefined && el.part === undefined && kids(el).length === 0 && el.text === undefined && el.text_key === undefined;
+
+/**
+ * Every ribbon the composer drew by code in place of the kit's strip is given the kit's bare tall ribbon, where
+ * the kit has cut it: a plate laid in the ribbon's OWN box, which is not moved; its ground, its line and its
+ * hairline by code go with the stand-in's note, and nothing else of the tree is read or changed (the name over
+ * it is a sibling and stands where its file lays it). Where the register holds no such row the ribbon stays as
+ * the file lays it. Tells how many it laid.
+ * PICK (rule 24; the list names the two files `chest_peak_five` and `chest_war_chest`, and the mark is on no
+ * other element of the carried files): the ribbon is found by the composer's mark, not by a file's name, so a
+ * file composed later with the same stand-in is laid alike.
+ */
+export function layBareRibbons(elements: readonly LayoutElement[], cut: (part: string) => boolean): number {
+  if (!cut(BARE_RIBBON)) return 0;
+  let laid = 0;
+  for (const el of each(elements as LayoutElement[])) {
+    const ribbon = el as Noted;
+    if (ribbon.part !== undefined || ribbon.fill === undefined || ribbon.box === undefined || !(ribbon.note ?? '').startsWith(RIBBON_BY_CODE)) continue;
+    ribbon.part = BARE_RIBBON;
+    delete ribbon.fill;
+    delete ribbon.stroke;
+    delete ribbon.stroke_w;
+    delete ribbon.note;
+    const rest = kids(ribbon).filter((k) => !isHairline(k));
+    if (rest.length > 0) ribbon.children = rest;
+    else delete ribbon.children;
+    laid++;
+  }
+  return laid;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // ONE CHEST, ONE SIZE (the lead's ruling of Dec 6, 2026, 2:52 AM MT, on the sixth reader's O1496: "ONE CHEST,
 // ONE SIZE: the open chest's body is drawn at the closed chest's width in every window, its base where the
@@ -1468,6 +1512,7 @@ const bindChest: Binder = (elements, ctx) => {
 export const bind: Binder = (elements, ctx) => {
   bindChest(elements, ctx);
   layPointedRules(elements);
+  layBareRibbons(elements, isCut);
 };
 
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
