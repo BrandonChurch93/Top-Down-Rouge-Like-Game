@@ -80,14 +80,26 @@
 //     not held has, after the move, every hazard of its own that was in its tell with the `liveAt` and
 //     the `endAt` it had;
 //   the watch moved nothing; and the bed's guards find no fault.
+// TWO CLAUSES STAND AS EXPECTED FAILURES, the failing test first (the lead's ruling ct65 of Dec 10, 2026,
+// 1:16 PM MT, on LR80; the keeper's rows not yet numbered; the cure is the enemies', in
+// src/sim/enemies/index.ts), each one test over all the rides, since a ride that met none would pass:
+//   (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no
+//     push waiting on it, stands after the move where it stood (the clause above of a body in a part of
+//     its card, asked of the rest);
+//   (b) "a frozen body lands no strike": no `riderHit` names a body that stands frozen on that step with
+//     an attack that is not a touch (`RiderHit.attack`, 'contact' "for a body's touch",
+//     src/sim/contract/modules.ts). A touch is ruled no fault and is counted as before.
+// On the cure each reports "expected to fail but passed": that is the cure's green, and `it.fails` then
+// turns to `it` in the head that carries it.
 // NOT HELD HERE: the multiplier of a mutation's Freeze under its cap; the two stacks of Chill a body takes
 // in its immunity; that a hard body in a committed tell takes the slow in the Freeze's place (the moves
 // of a hard body at that very slow are counted); how the immunity runs for a Freeze the Phial laid over
 // one that stood; a hold that is no Freeze (a lord's cut of a helper, a Bombardier's helper held to
-// its burst: counted where met); Chill's own strength and length; a root; whether the crowd
-// may part a frozen body at all (the plan says "its body ... stop" and names no crowd: counted, and the
-// figures are in work/INTEGRATION.md); whether a live strike that stands with its frozen body may land
-// on the knight (the plan says the marks "stay as they are": counted); the cooldowns, the arrival grace,
+// its burst: counted where met); Chill's own strength and length; a root; of the ruling's (a),
+// that the neighbour "takes the whole of the parting, under the same cap and never through a wall or
+// prop", and the parting of a body on the one first move of the Phial's hold, when it shows no Freeze
+// yet; of its (b), that "at the thaw the strike goes on from the same point" (the clause of the thaw
+// asks the part and its length, not the hit); a frozen body's touch (ruled no fault: counted); the cooldowns, the arrival grace,
 // a rally's link, a land rule's step (the module's own bag: tests/sim/enemies); a lord, a part, a helper;
 // other levels and lands; anything painted or heard.
 // No number of the game is typed: the cap and the lengths are the data's, the levels are the roster's and
@@ -114,6 +126,8 @@ const SAID = TWO + TWO + TWO;
 const SLACK = Math.sqrt(Number.EPSILON);
 /** The status a frozen body shows (the contract's SHOWN_STATUSES). */
 const FROZEN = 'frozen';
+/** The attack's name of a body's touch on a `riderHit` (src/sim/contract/modules.ts, `RiderHit.attack`). */
+const TOUCH = 'contact';
 /** The body whose first level is ridden, by the roster's name of it (ENEMIES-roster.md, the first land). */
 const OGRE = 'Ogre-Knight';
 /** The farthest the separation carries a body in one step (BALANCE-feel.md l.248), read. */
@@ -163,6 +177,8 @@ interface Seen {
   stood: string[]; gait: string[]; parted: string[]; partedMoves: number; partedFarthest: number; pose: string[]; clock: string[];
   marks: string[]; markMoves: number; live: string[]; standing: number; onLiveTime: number; flying: number; appeared: string[];
   hold: string[]; thaw: string[]; thaws: number; hard: string[]; hardMoves: number;
+  /** The ruling's (a) and (b): a frozen body in no part of a card that moved with no push waiting; a strike of a frozen body that landed. */
+  crowd: string[]; struck: string[];
   /** The hits the knight took that name a body frozen on that step: the attack's name and the count. */
   hits: Map<string, number>;
   /** The Freezes laid, by the body's form, who laid it and its length in steps. */
@@ -179,7 +195,7 @@ function newSeen(): Seen {
     moves: new Map(), otherHolds: NONE, stood: [], gait: [], parted: [], partedMoves: NONE, partedFarthest: NONE, pose: [], clock: [], marks: [], markMoves: NONE,
     live: [], standing: NONE, onLiveTime: NONE, flying: NONE, appeared: [], hold: [], thaw: [], thaws: NONE, hard: [], hardMoves: NONE, hits: new Map(),
     lays: new Map(), toldLate: NONE, untold: NONE, within: NONE, length: [], shown: [], shownSteps: NONE, immune: [], again: NONE, soonest: Number.POSITIVE_INFINITY, chill: [],
-    hurt: NONE, slowed: [], slowedMarks: NONE, hardSlowed: NONE,
+    hurt: NONE, slowed: [], slowedMarks: NONE, hardSlowed: NONE, crowd: [], struck: [],
   };
 }
 const frozenNow = (state: State, e: Enemy): boolean => !e.gone && state.clock.tick < e.stunUntil && (e.shown ?? []).includes(FROZEN);
@@ -275,6 +291,7 @@ function watched(): { modules: Modules; seen: Seen } {
             } else if (far !== NONE) {
               seen.partedMoves += ONCE;
               seen.partedFarthest = Math.max(seen.partedFarthest, far);
+              seen.crowd.push(`${who}: moved ${far} L with no push waiting`);
               if (far > PARTED + SLACK) seen.parted.push(`${who}: moved ${far} L with no push waiting, the separation's cap of a step is ${PARTED} L`);
             }
           }
@@ -393,7 +410,9 @@ function watched(): { modules: Modules; seen: Seen } {
         for (const event of sent.slice(from)) {
           if (event.type !== 'riderHit') continue;
           const e = state.enemies.find((x) => x.id === event.from);
-          if (e !== undefined && frozenNow(state, e)) bump(seen.hits, `${e.form} in ${partOf(e)}, ${event.attack}`);
+          if (e === undefined || !frozenNow(state, e)) continue;
+          bump(seen.hits, `${e.form} in ${partOf(e)}, ${event.attack}`);
+          if (event.attack !== TOUCH) seen.struck.push(`the step ${state.clock.tick}, body ${e.id}, ${e.form}, in ${partOf(e)}: its ${event.attack} landed on the knight, ${event.taken} taken of ${event.raw}`);
         }
       },
     },
@@ -554,6 +573,17 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
       expect(ride.run.faults.join('\n')).toBe('');
       expect(ride.run.faultCount).toBe(NONE);
     });
+  });
+
+  const EXPECTED = 'EXPECTED FAIL (the lead\'s ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; the keeper\'s row not yet numbered; the cure is the enemies\', in src/sim/enemies/index.ts';
+  const all = (of: (seen: Seen) => readonly string[]): string => RIDES.flatMap((ride) => of(ride.seen).slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}, ${line}`)).join('\n');
+
+  it.fails(`${EXPECTED}, \`separate\`): (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no push waiting on it, stands after the move where it stood`, () => {
+    expect(all((s) => s.crowd)).toBe('');
+  });
+
+  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
+    expect(all((s) => s.struck)).toBe('');
   });
 
   it('the watch moved nothing: the last ride on the plain modules ends as the watched one', () => {
