@@ -4,6 +4,21 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## ROW O1824: A TEST HOLDS THE ACT ON A HELPER'S ITEM (written Dec 9, 8:19 PM MT by my clock)
+
+Taken by rule 24 (6), my own pick: the next open row of my unit that hangs on no look and on no other hand.
+The head of the code is a346aeb701d07493a0ec67ddc432b939336308a9, over the record b570d17d8c24776d98632444463f3ad20008abe7;
+main under it 988badfcc1f3260a6bc346f61221a67cef699955. src/data/MANIFEST.json does not move. No ride is stored or moved.
+File moved (MEASURED, git: 1 file): tests/scenes/level/helper-act.test.ts (new, 1 case). No line of code moves.
+
+MEASURED: helper-act.test.ts 1 of 1; tsc 0. It bites: with `card` withheld from a helper by hand in
+src/scenes/level/model.ts the case failed 1 of 1; the hand's change was put back (git checkout). NOT RUN: any other test.
+
+WHAT IS HELD: the item of a body of the form `helper` says its act's `state`, `stateSince`, `until`, `card` and the
+act's way in `angle`; with no act none of them; the fight's pose is no word of it.
+PICK: none. WHAT A PLAYER SEES: nothing moves.
+
+
 ## THE SCENE HANDS THE BOXES OF ONE CAST AS ONE BOARD, board, ROW O2228 (written Dec 9, 8:16 PM MT by my clock)
 
 The word: `WorldItem.board`, the contract builder's b124812eeff9a408f5f696062d98d2ece2d6b966 on agent/door-cover (not
