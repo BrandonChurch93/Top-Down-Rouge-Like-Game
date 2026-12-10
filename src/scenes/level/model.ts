@@ -4521,12 +4521,13 @@ export class SceneModel {
     if (barrels.length > 1) barrels.sort((p, q) => (p.shape as { y: number }).y - (q.shape as { y: number }).y || p.id - q.id);
     // THE ROLLING KEG (kegs.ts, rollOf): at its front point on the lane, between the front of the tick before
     // and this tick's, on the ground among the bodies by that point. Only where a painter of the look answers.
+    // And the censer hauled back (kegs.ts, THE CENSER HAULED BACK): the same item; told, it lies at the lane's far end.
     const rolls = this.rollsNow;
     let rollsCount = 0;
     if (lookFor(KEG_KIND, KEG_ROLL, '') !== null) {
       for (const h of state.hazards) {
         const roll = rollOf(h);
-        if (roll === null || !roll.rolls) continue;
+        if (roll === null || !(roll.rolls || roll.lies)) continue;
         const kept = this.kegRolls.get(h.id);
         const flown = kept && kept.tick === now ? kept.before + (roll.flown - kept.before) * a : roll.flown;
         const x = roll.x0 + roll.ux * flown;
