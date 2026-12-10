@@ -2347,7 +2347,14 @@ function holdStrikes(state: State, tick: number, held: HeldStrikes): void {
     const age = h.own[HELD_AGE];
     const maker = held.makers.has(h.ownerId);
     const end = held.ends.get(h.id);
-    if (maker && h.phase === 'live' && end !== undefined && h.endAt === end + 1) {
+    // The elites' hand, at its own hold, takes a hazard that is live before its `liveAt` back to its tell
+    // (./elites/play.ts, hold): a strike this pass caught on an earlier tick, written live on the next, is
+    // such a one on every held tick after, and is the caught strike still, not one whose hold is over.
+    // MET on the contract's ride of a Freeze (LA1.5, seed 20261202, a named elite held in its strike): read as
+    // the hold's end, its `liveAt` sprang to and fro and it thawed older than it was caught
+    // (tests/sim/enemies/freeze-elite-strike.test.ts).
+    const stands = h.phase === 'live' || (h.phase === 'tell' && typeof age === 'number');
+    if (maker && stands && end !== undefined && h.endAt === end + 1) {
       // Caught: how long it had been live (its `liveAt` slid with the hold, so this is its age a tick ago).
       if (typeof age !== 'number') h.own[HELD_AGE] = tick - h.liveAt;
       h.phase = 'tell';
