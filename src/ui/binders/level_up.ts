@@ -21,7 +21,7 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail, handStrip } from './hand-detail';
+import { handDetail, handPane, handStrip } from './hand-detail';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
@@ -904,6 +904,11 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
+  // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
+  // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
+  // PICK (the sound builder's P2): the pad is the pane's, not the sample's of `formOf`. To undo: `pad` out.
+  handPane(elements, laid, (pane, c, pad) => bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c)));
   settleTags(form);
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
