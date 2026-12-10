@@ -18,7 +18,7 @@ import { ASSETS } from '../../src/world/sheets/load';
 import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
 import type { PackJson } from '../../src/world/sheets/pack';
 import * as guard from './programs-made.mjs';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, STORE, FRAME, lineOfFirst, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -611,5 +611,117 @@ describe('the files fetched ahead of the next level, inside a ride', () => {
       }
     }
     expect(some).toBeGreaterThan(0);
+  });
+});
+
+// THE FIRST TELLING MARK OF A PAGE (the lead's order of Dec 10, 2026, 9:50 AM MT: "widen your guard with a clause for
+// a first drawing"; floor reader 10's reading of 11:33 AM MT, on the software card: the long picture of the first
+// ride's step 5770 links no program, so the guard of the programs is blind to it; it is the first picture in which
+// the scene turns on the stencil's test, and in it the card builds its stores of depth and stencil and a frame; paid
+// once a page, whatever the mark's form). The recorder keeps what the card does for the first time: a test turned
+// on, a store built, a frame made. The stand-in below is made up; its names are the card's own.
+describe('the firsts of the card: a test turned on, a store built, a frame made', () => {
+  const ONE_TEST = 11;
+  const OTHER_TEST = 12;
+  const NO_NAME = 99;
+  const FORM = 21;
+  function firstCard(): { seen: Seen; context: () => Record<string, (...a: unknown[]) => unknown> } {
+    class Context {
+      STENCIL_TEST = ONE_TEST;
+      BLEND = OTHER_TEST;
+      DEPTH24_STENCIL8 = FORM;
+      enable(cap: number): string { return `on ${cap}`; }
+      renderbufferStorage(...a: unknown[]): number { return a.length; }
+      renderbufferStorageMultisample(...a: unknown[]): number { return a.length; }
+      createFramebuffer(): string { return 'a frame'; }
+    }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Context };
+    recorder(scope, KEEP);
+    return { seen: scope[KEEP] as Seen, context: () => new Context() as unknown as Record<string, (...a: unknown[]) => unknown> };
+  }
+
+  it('keeps a test of the card at its first turning on: its name as the card names it, the step and the screen told last', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.enable(OTHER_TEST);
+    seen.step = 7;
+    seen.screen = 'b';
+    gl.enable(ONE_TEST);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: TEST, what: 'BLEND' },
+      { step: 7, ended: false, screen: 'b', kind: TEST, what: 'STENCIL_TEST' },
+    ]);
+  });
+
+  it('a test turned on again is no first: kept once', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.enable(ONE_TEST);
+    seen.step = 7;
+    gl.enable(ONE_TEST);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0]);
+  });
+
+  it('another context of the page turns its tests on for the first time itself', () => {
+    const { seen, context } = firstCard();
+    context().enable(ONE_TEST);
+    seen.step = 7;
+    context().enable(ONE_TEST);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0, 7]);
+  });
+
+  it('a test the card has no name for is kept by its number', () => {
+    const { seen, context } = firstCard();
+    context().enable(NO_NAME);
+    expect(seen.firsts.map((row) => row.what)).toEqual([String(NO_NAME)]);
+  });
+
+  it('keeps every store built: its form as the card names it and its size, a store built anew again', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.renderbufferStorage(0, FORM, 6, 5);
+    seen.step = 7;
+    gl.renderbufferStorage(0, FORM, 8, 4);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' },
+      { step: 7, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 8 by 4' },
+    ]);
+  });
+
+  it('keeps a store built of many samples the same', () => {
+    const { seen, context } = firstCard();
+    context().renderbufferStorageMultisample(0, 4, FORM, 6, 5);
+    expect(seen.firsts).toEqual([{ step: 0, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' }]);
+  });
+
+  it('keeps every frame made', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.createFramebuffer();
+    seen.step = 7;
+    gl.createFramebuffer();
+    expect(seen.firsts.map((row) => [row.step, row.kind])).toEqual([[0, FRAME], [7, FRAME]]);
+  });
+
+  it('the card still gets every call and the page every answer', () => {
+    const { context } = firstCard();
+    const gl = context();
+    expect(gl.enable(ONE_TEST)).toBe(`on ${ONE_TEST}`);
+    expect(gl.renderbufferStorage(0, FORM, 6, 5)).toBe(4);
+    expect(gl.renderbufferStorageMultisample(0, 4, FORM, 6, 5)).toBe(5);
+    expect(gl.createFramebuffer()).toBe('a frame');
+  });
+
+  it('a first at the ride\'s first step or after it is inside the ride; before it, the page\'s start and the load; after the end, told', () => {
+    const row = (step: number, ended = false): First => ({ step, ended, screen: 'a', kind: TEST, what: 'STENCIL_TEST' });
+    const rows = [row(0), row(FIRST_STEP), row(FIRST_STEP + 5), row(FIRST_STEP + 6, true)];
+    expect(sortOf(rows)).toEqual({ before: [rows[0]], inside: [rows[1], rows[2]], after: [rows[3]] });
+  });
+
+  it('a first is told by its step, its screen and what the card did', () => {
+    const at = { step: 7, ended: false, screen: 'b' };
+    expect(lineOfFirst({ ...at, kind: TEST, what: 'STENCIL_TEST' })).toBe('step 7, screen b: the card\'s test STENCIL_TEST turned on for the first time');
+    expect(lineOfFirst({ ...at, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' })).toBe('step 7, screen b: a store of the card built (DEPTH24_STENCIL8, 6 by 5)');
+    expect(lineOfFirst({ ...at, kind: FRAME, what: '' })).toBe('step 7, screen b: a frame of the card made');
   });
 });

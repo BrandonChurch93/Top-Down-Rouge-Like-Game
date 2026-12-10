@@ -37,7 +37,7 @@ export const MEGABYTE = 1024 * 1024;
  * every file the page asked of the net since the look before: the rider looks after every picture.
  */
 export function recorder(scope, keep) {
-  const seen = { list: [], sends: [], asks: [], step: 0, ended: false, screen: null, showing: 0, look: () => {} };
+  const seen = { list: [], sends: [], asks: [], firsts: [], step: 0, ended: false, screen: null, showing: 0, look: () => {} };
   scope[keep] = seen;
   // The kinds' names and the bytes of a dot, as the judge has them (the test holds that they agree).
   const kinds = { file: 'file', words: 'words', bytes: 'bytes', empty: 'empty' };
@@ -149,6 +149,16 @@ export function sortOf(rows) {
   const after = [];
   for (const row of rows) (row.ended ? after : row.step >= FIRST_STEP ? inside : before).push(row);
   return { before, inside, after };
+}
+
+/** The kinds of a first of the card: a test of the card turned on, a store built, a frame made. */
+export const TEST = 'test';
+export const STORE = 'store';
+export const FRAME = 'frame';
+
+/** One line that tells a first of the card: not yet worded. */
+export function lineOfFirst(row) {
+  return '';
 }
 
 /** The folder of the page that holds the packs (the world's ASSETS, src/world/sheets/load.ts, without its leading dot). */

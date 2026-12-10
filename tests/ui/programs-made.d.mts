@@ -37,11 +37,20 @@ export interface Shown {
   sends: number;
   bytes: number;
 }
+/** One thing the card did for the first time, or built, as the recorder kept it. */
+export interface First {
+  step: number;
+  ended: boolean;
+  screen: string | null;
+  kind: string;
+  what: string;
+}
 /** What the recorder keeps on the page: the lists, and what the rider last told it. */
 export interface Seen {
   list: Made[];
   sends: Sent[];
   asks: Asked[];
+  firsts: First[];
   step: number;
   ended: boolean;
   screen: string | null;
@@ -73,6 +82,10 @@ export const EMPTY: string;
 export const DOT_BYTES: number;
 export const MEGABYTE: number;
 export function sortOf<T extends { step: number; ended: boolean }>(rows: readonly T[]): { before: T[]; inside: T[]; after: T[] };
+export const TEST: string;
+export const STORE: string;
+export const FRAME: string;
+export function lineOfFirst(row: First): string;
 export const ASSETS_DIR: string;
 export function packOfLevel(level: string): string;
 export function aheadFiles(pack: string, sheets: readonly { file: string; group?: string }[], own: readonly string[] | null, next: readonly string[] | null): string[];
