@@ -10,7 +10,7 @@
 import { drawnHeightL } from '../scenes/level/bodies';
 import type { EnemyForm, HudRect, State } from '../sim/contract/index';
 import { LIVE_SCREENS } from './flow';
-import { HUD_OVER_PARTS, partsUnderBody, TOP_PINS } from './hud-top';
+import { BLOCK_PIECES, blockPieceOf, blockUnderBody, HUD_OVER_PARTS, partsUnderBody, TOP_PINS } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { pinnedRect } from './window-rule';
 import type { Pin, WindowLayout } from './window-rule';
@@ -41,8 +41,11 @@ export const STRIP_PIECES = {
 } as const;
 export type StripPiece = keyof typeof STRIP_PIECES;
 
-/** Every part a strength is kept for: the rows of slots and the pieces of the strip, in that order. */
-export const THIN_PARTS: readonly string[] = [...Object.keys(HUD_OVER_PARTS), ...Object.keys(STRIP_PIECES)];
+/**
+ * Every part a strength is kept for: the rows of slots, the pieces of the strip and the pieces of the boss's
+ * block (src/ui/hud-top.ts `BLOCK_PIECES`; R48, the weapons helper's hand of Dec 9, 2026), in that order.
+ */
+export const THIN_PARTS: readonly string[] = [...Object.keys(HUD_OVER_PARTS), ...Object.keys(STRIP_PIECES), ...Object.keys(BLOCK_PIECES)];
 
 /** The forms of an elite (src/sim/contract/types.ts, EnemyForm). */
 const ELITE_FORMS: readonly EnemyForm[] = ['elite', 'namedElite'];
@@ -111,17 +114,18 @@ export function piecesUnderTell(state: State, strip: readonly HudRect[]): string
 }
 
 /**
- * Every part a body stands under now: the rows of slots under a big body (partsUnderBody) and the pieces of
- * the strip under an elite in his tell (piecesUnderTell), for the one memory of strengths the app keeps
- * (src/app/slots-under.ts). With no strip handed in, the rows alone, as before.
+ * Every part a body stands under now: the rows of slots under a big body (partsUnderBody), the pieces of the
+ * strip under an elite in his tell (piecesUnderTell) and the pieces of the boss's block under a big body
+ * (src/ui/hud-top.ts `blockUnderBody`; R48), for the one memory of strengths the app keeps
+ * (src/app/slots-under.ts). With no strip handed in, the rows alone, as before; with no block, no piece of it.
  */
-export function partsUnder(state: State, strip: readonly HudRect[] = []): string[] {
-  return [...partsUnderBody(state), ...piecesUnderTell(state, strip)];
+export function partsUnder(state: State, strip: readonly HudRect[] = [], block: readonly HudRect[] = []): string[] {
+  return [...partsUnderBody(state), ...piecesUnderTell(state, strip), ...blockUnderBody(state, block)];
 }
 
-/** The part a laid piece is thinned with: a row of slots by its word, a piece of the strip by its word and its pin. */
+/** The part a laid piece is thinned with: a row of slots by its word; a piece of the strip, or of the boss's block, by its word and its pin. */
 function thinPartOf(el: LayoutElement): string | undefined {
-  return (Object.keys(HUD_OVER_PARTS) as (keyof typeof HUD_OVER_PARTS)[]).find((p) => HUD_OVER_PARTS[p].test(el.name)) ?? pieceOf(el);
+  return (Object.keys(HUD_OVER_PARTS) as (keyof typeof HUD_OVER_PARTS)[]).find((p) => HUD_OVER_PARTS[p].test(el.name)) ?? pieceOf(el) ?? blockPieceOf(el);
 }
 
 /**
