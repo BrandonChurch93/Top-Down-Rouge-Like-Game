@@ -248,7 +248,7 @@ describe('OWED O286: who earns no door', () => {
     expect(await stored(at)).toEqual([]);
   });
 
-  it('H6 l.129: a page that reads only writes no door, whatever a run on it tells', async () => {
+  it('H6 l.129: a page that reads only writes no door, whatever a ride on it tells (a tool\'s door begins one there; no screen does)', async () => {
     const map = new Map<string, string>();
     const web = browser();
     const first = await page(map, web.tab());
@@ -256,7 +256,7 @@ describe('OWED O286: who earns no door', () => {
     expect(second.saves.status()).toBe('elsewhere');
     await settled(first.saves);
     const before = JSON.stringify([...map.entries()]);
-    second.core.startRun(firstRideStart(), SEED, second.core.capRow());
+    second.core.rideAt(String(firstRideStart().level));
     second.core.step();
     second.gain.now = true;
     second.core.step();

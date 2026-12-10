@@ -2220,7 +2220,7 @@ export function createCore(options: CoreOptions): Core {
     if (won.length === 0) return;
     if (saves === null) { kept = { ...kept, doors: [...(kept.doors ?? []), ...won] }; return; }
     if (readsOnly()) return;
-    void saves.changeAccount((draft) => { for (const door of won) if (!draft.doors.includes(door)) draft.doors.push(door); });
+    void saves.changeAccount((draft) => { draft.doors.push(...won); });
   }
 
   function away(): { state: State; why: string } | null {
