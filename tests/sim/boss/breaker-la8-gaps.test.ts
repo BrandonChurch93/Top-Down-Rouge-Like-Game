@@ -19,7 +19,12 @@
 //  - a gap of that width is `boss_safe_gap_L` wide inside the band's path (LR29 can be met);
 //  - a knight who stands on a compass point in the band's path is not hurt by the Quake; one who stands
 //    midway between two is;
-//  - every other land's Breaker tells the kit's Quake: one hazard, under no group.
+//  - every other land's Breaker tells the kit's Quake: one hazard, under no group;
+//  - ONE RIDE ON THE REAL LOOP: the land's level whose Titan comes soonest, ridden from its first step on
+//    every real module from the all-upgrades rider's start (bots/riders.ts, riderStart) by the bed's kiter
+//    (tests/sim/integration/bed.ts), to the end of the Titan's fight: a Quake is told in it, and every Quake
+//    told is the cast of four fans with the compass points unfilled. What the fight told, card by card,
+//    and the Quake's hits on the kiter are printed (`READING ...`): read, not held.
 //
 // No number of the game is typed. The width is read HERE off the card's cell "Mark" in the data ("four gaps
 // of 40 degrees"), and by the signature off its cell "Overrides" ("40 degrees each"): two cells of the plan
@@ -27,13 +32,18 @@
 // pipeline builder is asked for it, by the lead's bb16); the compass points are a quarter of a turn apart
 // (geometry); the radii are the plan's.
 import { describe, expect, it, vi } from 'vitest';
+import { riderStart } from '../../../bots/riders';
 import { bossCards, cardOverride, levels } from '../../../src/data/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import { buildModules, createSim } from '../../../src/sim/index';
+import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { at, bossBody, bossFixture, enter, events, inside, own, planNumber, radians, rideTo, tick, tickWithHits, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** This file's own limit for a test of the boss's fixture, in milliseconds. No number of the game. */
 const FIXTURE_TEST_MS = 60_000;
+/** The limit of the test that rides the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop"). */
+const RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The Quake's card in the kit (ENEMIES-bosses.md l.277, "Card B3: Quake Stomp"), and the plan's name of the card's cell: names. */
@@ -63,18 +73,37 @@ function markDegrees(): number {
   return Number(said[1]);
 }
 
-/** The land's Breaker in its ring: the first such fight of the land. With `rider` the rider's module is the real one (helpers.ts, tickWithHits). */
-function breaker(land: number, rider = false): BossFixture {
+/** A Breaker's fight of the data: its level, its place in the level's list, the second of the level it comes at, whether it is the stronger form. */
+interface Where { level: LevelId; fight: number; atS: number; stronger: boolean }
+
+/** The fights of a land's Breaker, in the data's order. */
+function breakerFights(land: number): Where[] {
+  const out: Where[] = [];
   for (const lv of levels.find((l) => l.number === land)!.levels) {
-    const fight = lv.fights.findIndex((x) => x.role === 'Breaker');
-    if (fight < 0) continue;
-    const level = `LA${land}.${lv.level}` as LevelId;
-    const f = bossFixture(rider ? { level, rider } : { level });
-    enter(f, fight);
-    expect(own(f).kind).toBe('breaker');
-    return f;
+    lv.fights.forEach((x, fight) => {
+      if (x.role !== 'Breaker') return;
+      if (x.at_s === null) throw new Error(`the data gives the Breaker's fight ${fight} of LA${land}.${lv.level} no second`);
+      out.push({ level: `LA${land}.${lv.level}` as LevelId, fight, atS: x.at_s, stronger: x.strongerForm });
+    });
   }
-  throw new Error(`land ${land} has no Breaker`);
+  if (out.length === 0) throw new Error(`land ${land} has no Breaker`);
+  return out;
+}
+
+/** The Titan's fights. */
+const TITANS = breakerFights(LAND);
+
+/** A Breaker in its ring. With `rider` the rider's module is the real one (helpers.ts, tickWithHits). */
+function inRing(where: Where, rider = false): BossFixture {
+  const f = bossFixture(rider ? { level: where.level, rider } : { level: where.level });
+  enter(f, where.fight);
+  expect(own(f).kind).toBe('breaker');
+  return f;
+}
+
+/** The land's Breaker in its ring: the first such fight of the land. */
+function breaker(land: number, rider = false): BossFixture {
+  return inRing(breakerFights(land)[0]!, rider);
 }
 
 /** The hazards of the Quake that stand: the cast. */
@@ -109,8 +138,8 @@ describe('the Gold-Seam Titan\'s Quake Stomp of four gaps (breaker-la8.ts; LA8-d
     expect(radians(markDegrees())).toBeLessThan(QUARTER);
   });
 
-  it('the Quake is told as one cast of four fans under one group, the four compass points from its feet unfilled across the card\'s width', () => {
-    const f = breaker(LAND);
+  it.each(TITANS)('$level, fight $fight (the stronger form: $stronger): the Quake is told as one cast of four fans under one group, the four compass points from its feet unfilled across the card\'s width', (where) => {
+    const f = inRing(where);
     untilPhase(f, 'tell', 'quake');
     const pieces = cast(f);
     expect(pieces.length).toBe(POINTS.length);
@@ -196,4 +225,48 @@ describe('the Gold-Seam Titan\'s Quake Stomp of four gaps (breaker-la8.ts; LA8-d
     expect(pieces.length).toBe(1);
     expect(pieces[0]!.group).toBeUndefined();
   });
+
+  it('ONE RIDE on the real loop, the level whose Titan comes soonest: a Quake is told in its fight, and every Quake told is the cast of four fans with the compass points unfilled', () => {
+    const where = TITANS.reduce((a, b) => (b.atS < a.atS ? b : a));
+    const sim = createSim(riderStart('all', { level: where.level, view: start.view, modelWay: false, data }), BED_SEEDS[0], 'computer', buildModules());
+    const state = sim.state;
+    const rider = new EveryTickRider(BED_SEEDS[0]);
+    const width = radians(markDegrees());
+    /** The tells of the fight, by the kit card of the mark each named. */
+    const told = new Map<string, number>();
+    let quakes = 0;
+    let hits = 0;
+    let stood = false;
+    let killed = false;
+    const cap = 2 * sim.ctx.ticks(data.level(where.level).lengthS);
+    for (let steps = 0; steps < cap && state.run.end === null; steps++) {
+      const out = sim.step(rider.inputs(state)).events;
+      const fight = state.boss;
+      if (out.some((e) => e.type === 'bossKilled' && e.fight === where.fight)) killed = true;
+      if (fight === null || fight.fight !== where.fight) {
+        if (stood) break;
+        continue;
+      }
+      stood = true;
+      const boss = state.enemies.find((e) => e.id === fight.enemyId);
+      const pieces = state.hazards.filter((h) => h.owner === 'boss' && h.ownerId === fight.enemyId && h.card === QUAKE_CARD && h.phase !== 'spent');
+      for (const e of out) {
+        if (e.type === 'riderHit' && pieces.some((p) => p.attack === e.attack)) hits += 1;
+        if (e.type !== 'attackBeat' || e.id !== fight.enemyId || e.beat !== 'tell') continue;
+        const mark = state.hazards.find((h) => h.id === e.hazard);
+        if (!mark || mark.card === undefined) continue;
+        told.set(mark.card, (told.get(mark.card) ?? 0) + 1);
+        if (mark.card !== QUAKE_CARD || !boss) continue;
+        quakes += 1;
+        expect(pieces.length, `the Quake told at tick ${state.clock.tick}`).toBe(POINTS.length);
+        for (const p of pieces) expect(p.group).toBe(mark.id);
+        const s = mark.shape;
+        if (s.kind !== 'sector') throw new Error('the Quake is told by a ' + s.kind + ', no fan');
+        fourGapsStand(pieces, { x: s.x, y: s.y }, width, s.rInner, s.rOuter, `in the tell at tick ${state.clock.tick}`);
+      }
+    }
+    console.log(`READING ${where.level}, fight ${where.fight}, the Titan${where.stronger ? ' (stronger form)' : ''}, seed ${BED_SEEDS[0]}: the fight ended at tick ${state.clock.tick}, the Titan ${killed ? 'killed' : 'not killed'}, the run's end ${JSON.stringify(state.run.end)}; tells by kit card: ${[...told.entries()].sort().map(([c, n]) => `${c} ${n}`).join(', ') || 'none'}; the Quake's hits on the kiter: ${hits}`);
+    expect(stood, `the ride never came to the fight; it ended ${JSON.stringify(state.run.end)} at tick ${state.clock.tick}`).toBe(true);
+    expect(quakes).toBeGreaterThan(0);
+  }, RIDE_MS);
 });
