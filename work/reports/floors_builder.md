@@ -2,6 +2,18 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:20 AM MT: THE KEEPER'S ROWS OF 8:17 AND 8:19 AM (O1628, O1735, O1736, O2668; O202, O512, O1222), READ, NOTHING WRITTEN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MINE, placed for the keeper (8:17 AM, nothing run): O1628 (lands 2 to 8: no painted run of the map's wall), O1735 (land 2: no rim), O1736 (land 2: no ground under the rim): each WAITS ON THE LOOK SAMPLE and then on its land being on the game's list; built of them: the gate's fallback by shapes (src/world/floors/walls.ts; tests/world/floors/walls.test.ts l.86, ring-gate.test.ts l.116), the working takes and sheets of assets-src/walls-la2 and assets-src/floor-la2, none in a pack. O2668 (the pillar in the gate's line): mended red first on my line (red de46a988, mend 18b33f70, tests walls.test.ts l.238 and gate-way.test.ts), NOT on main (MEASURED by git show of main's walls.test.ts): it waits on the landing alone.
+- ANOTHER'S, read on main 57b00891, six files run alone at 8:18 AM: tests/app/reveal.test.ts 8 passed, tests/app/reveal-flag.test.ts 7, tests/world/bodies/thaw.test.ts 15, tests/scenes/level/thawed.test.ts 6, tests/scenes/level/held-ticks.test.ts 5, tests/sound/ends.test.ts 11: 6 files, 52 passed, 0 failed.
+  - O202 (the app's: `unsent('app', sent)` of the 81 cues): NONE on main, IN HAND (the app's builder's b3eaf5ef by the keeper's row, not read by me): only tests/sound/ends.test.ts l.106 to l.110 calls it, on signals the test makes; the list is 79 lines of the app today (61 cues only the app fires, 70 in all), MEASURED from that file's print.
+  - O512 (the app's: the reveal's moments): MET by tests/app/reveal.test.ts l.93, l.103, l.146, l.186; left, the app's builder's own NOT DONE, UNKNOWN whether still so (tap-anywhere Skip, sounds, a reveal on resume); the vortex, the flash and the rays are a look.
+  - O1222 (the bodies': the thaw): PART: the thaw MET (thaw.test.ts l.102, l.117, l.141, l.202, l.216, l.323), its item in the scene on main (thawed.test.ts l.87, l.172; the keeper's row O2482 says it is not: stale), the hold's two ticks on the item (held-ticks.test.ts); left: the telling of a long hold's end (no file of src/world reads heldUntil on main, MEASURED by search).
+- One line of each went to its owner (the app's builder, the bodies' builder), low. A SLIP OF THE CLOCK, mine: my line to floor reader 8 said 8:15 AM and went at 8:14.
+- STILL HELD BACK: tests/world/floors/ipad-lord-ring-plan.test.ts (O1374), in my working tree alone, until the yes for its row in tests/tools/skips.list.ts.
+
 ## Dec 10, 2026, 8:13 AM MT: THE KEEPER'S SIX ROWS OF 8:03 AM (O1547, O590, O1620, O229, O231, O343); ONE NEW TEST, THE HART'S WALL IN THE PICTURE; O1374'S EXPECTED FAIL WRITTEN AND HELD BACK FOR ITS ROW
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
