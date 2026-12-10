@@ -10,6 +10,8 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 **MEASURED.** Red first (6a7968c72): `node --test pipeline/tests/lordwords.test.mjs` no module; `npx tsc` 3 errors in tests/data/lord-words.test.ts. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 316 of 316; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 141 files, 905 passed; `node pipeline/data-unread.mjs`: no offer without a reading, no reading that no longer stands. The values: D6 gives D4, A5 gives A4, G7 gives G1, R8 gives R7, each equal to what the owner's pattern reads today (tests/data/lord-words.test.ts, THE EQUALITY).
 
+**ALSO (a knot ahead, cured before it is met).** STATED (the boss roles' helper, 7:20 AM MT): on his head cccac6c9 (agent/boss-2-rows, not handed in) `momentCount` of src/sim/boss/role.ts takes the data's key and no pattern, and the last clause of my tests/data/seam-names-in-play.test.ts (l.133) fails there. Cured in the test: it asks the export as it stands in the tree, by the pattern or by the key. MEASURED: 5 of 5 on this tree, and 5 of 5 with his role.ts laid in and taken off again; tsc 0.
+
 **NOT DONE.** The swap in the four files is their owners' (the lords of lands 5 to 8: his new small head; the Pharaoh's: the lords' builder's). The whole `npm test` and the stored rides not run: no file of the game's code moved.
 
 ## Dec 10, 2026, 6:51 AM MT: the list of what the data offers and no file takes, made true on main 57b00891 (my own list, `pipeline/data-unread.read.tsv`; a list and no gate). THE DATA SET DOES NOT MOVE.
