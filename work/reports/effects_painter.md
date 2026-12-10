@@ -1,5 +1,57 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 9:16 PM MT: O1683, THE RALLY PENNANT AS THE GAME DRAWS IT: ONE SHEET OF THE GAME'S OWN BUILT PAGE, FOUR LEAVES, MY FAULTS; NO CODE OF THE GAME MOVED; NO TAKE (Rule 24 (6): the next open row of my unit, by my pick)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (Partner, 1:08 PM, in the lead's fx20): a WORKING LOOK. Nothing here is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+READ SINCE THE LAST ENTRY. The lead's fx31 (8:59 PM): FX35 3bb590a0 form checked and its leaf looked at, TAKEN as a working look for the round after B2; the sheets builder packs its two frames in his next packing; my shatter pick YES, nothing built until the scene lists an item; "one line to me, whole, for a row in kit/REQUESTS.md": SENT at 8:59 PM (the shatter's item). The weapons builder's mail of 9:03 PM: the Hunt's mark is in his 14e03ea57229229890a0a6ae0ed9f8939d0b39aa (code head 5dbffda7), handed to the lead, not landed: a circle of the_wild_hunt with what = 'mark' a marked body, r its hurtRadius, `from` the tick laid, `until` its last tick; a mark laid again is a NEW circle under a new id and the old one is listed no more from that tick, before its own `until`. No answer owed to either.
+
+WHY THIS ROW. My rows open "on nothing" in the keeper's OWED rev 224 are twenty; the three looks that wait on the weapons builder's words open only when B2 is main (fx30), and it is not (main c0a13e39 at 8:40 PM). O1683 is a row of the look sample itself: the pennant is met in level 1. It was BUILT and on main since Dec 6 (`clothGold: 1 / 2`, the lead's ruling of 12:21 AM MT that day); what the row lacked is a still of it on the built page of main. This entry is that still.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00 (FX35). main under it is 988badfcc1f3260a6bc346f61221a67cef699955; nothing merged. No file of src/ or tests/ moves; src/data/MANIFEST.json does not move; no stored ride moves.
+
+WHAT IT HOLDS (all under assets-src/fx-banner/):
+- `pennant_scan.mjs`: plays a stored ride headless by the rules alone and writes, a step, the bodies a rally stands on in the view, whether a foe's danger mark lies on each, and the step after a rally ends.
+- `pennant_game_sheet.py`: picks the moments, has the stills drawn by the game's built page, cuts the cells at true size, PROVES and writes the leaves and `proof/pennant-in-game.measures.json`.
+- `proof/`: the four leaves and the measures. `pennant_game_faults.txt`: my faults. `RECIPE.md`: the two commands.
+
+MY PICKS, each with its reason (Rule 24 (1); all inside my files):
+1. THE GAME'S OWN PAGE AND THE TREE'S JUDGED RIDES, no dev page, no scratch, nothing laid by hand. Reason: the row asks what a player of main sees; a stand-in laid on a dev page would answer another question.
+2. THE CASES: the first rally at the middle of its time; ITS TWIN a step after that rally ends, the same bodies; the most pennants at once; a rally inside a foe's danger mark; the darkest (LA1.1) or palest (LA1.5) ground under a rally, of up to ten tried. Reason: the lead's order of 3:57 AM names alone, in a crowd, under a foe's danger mark, the darkest floor and the palest paving, the computer and the upright phone at true size; the twin is the proof that what is read is the pennant.
+3. A MOMENT IS PICKED ONLY WHERE EVERY RALLIED BODY STANDS below 0.4 of the window's height and 0.08 clear of its sides and foot. Reason: the interface lies over the field's top and the picture's edge cuts a pennant; such a picture cannot be read. SAID AS A FAULT, not hidden: a pack under the interface shows no pennant (fault 7).
+4. THE FLOOR'S CELL IS PICKED AMONG THE TRIED RALLIES WHOSE PICTURE IS NOT COVERED, and the covered ones are counted on the cell's strip. Reason: the standing rule on covered pictures (not read for the place, named with the raw offset, the script breaks over a tenth of a window's pictures); the first run BROKE on it (2 of 16 pictures, both floor cells of LA1.1), and I did not pass it by the switch.
+5. A STAFF SHOWING FEWER THAN 0.85 OF THE CELL'S LONGEST STAFF IS PART COVERED: not read for the place, its raw offset named. Reason: a staff half behind a body reads as a staff out of place by ten pixels; that is the cover, not the painter.
+6. EACH STAFF IS SAID TWICE: against the painter's place (0 wanted) and against the move all the pennants of its picture share. Reason: one picture stood moved as a whole by (-4.0, -2.3) px. MEASURED by a run beside the sheet (eight stills of the same ride about that step, read by the sheet's own reader): the shared move is (+0.2, -0.1), (0.0, +0.2), (+0.1, 0.0) px at steps 24340, 24348, 24352, then (-4.0, -2.3), (-3.8, +3.0), (-0.3, -2.8), (-2.0, +0.1) at 24356, 24360, 24364, 24372 and (+0.7, +0.4) at 24390: it starts in one step, turns about and dies. That is the shape of the drawing's shake (src/scenes/level/model.ts moves and rolls the whole picture; the build team's): STATED as the cause, not read from the state. The pennants keep their place on their bodies through it.
+7. THE CLOTH STAYS AS RULED (HALF, the lead, Dec 6, 12:21 AM MT) and the size as ruled (Dec 5, 4:33 AM MT, "no smaller than this in any window"). Nothing of status.ts moves in this commit.
+8. THE NEXT ROW OF MINE AFTER THIS ONE, where B2 is still not main: fault 1 below, the pennant's read at true size on the computer, a red first, inside status.ts, keeping both rulings (the cloth's colour; no smaller). Reason: it is a fault a player of level 1 meets in his second minute and it is in the look sample.
+
+THE SHEET (assets-src/fx-banner/proof/, four leaves, each a JPG under 3,000,000 B; a floor and a window a leaf, five cells a leaf, every cell the window's own pixels):
+- `Dusk Knight - Rally pennant in the game, the darkest floor, computer - main 988badfc - 2892x1746.jpg` (2,764,093 B)
+- `Dusk Knight - Rally pennant in the game, the darkest floor, upright phone - main 988badfc - 3549x1894.jpg` (2,957,186 B)
+- `Dusk Knight - Rally pennant in the game, the palest paving, computer - main 988badfc - 2892x1746.jpg` (2,731,290 B)
+- `Dusk Knight - Rally pennant in the game, the palest paving, upright phone - main 988badfc - 3549x1894.jpg` (2,859,644 B)
+SAID PLAINLY, HOW IT WAS MADE: the game's built page of the clean head 3bb590a0 (the page's own record: commit 3bb590a0fe004730e2d4e1518e74fda6fb5b3d00, dirty false; made 9:04 to 9:05 PM MT), built into the machine's memory and not onto the disk; 43 stills of four judged rides; the leaves are JPGs for the size limit, the cells' own pixels are held by sha256 in the measures file.
+
+MEASURED (by the script, on the stills themselves; 20 cells):
+- NO TWO CELLS ARE EQUAL pixel for pixel.
+- THE PENNANT IS DRAWN BY THE GAME ON MAIN: in LA1.1's judged rides the first rallied body is in the view at step 6468 (the computer, second 107.8) and 6079 (the upright phone, second 101.3); at most 6 at once in LA1.1, 18 in LA1.5 (the computer).
+- THE CLOTH'S COLOUR on the still is the one mixed by name: (230, 200, 143), 0.50 of the way from the plan's bone-white (242, 235, 221) to its gold (217, 164, 65); a pennant holds 23 pixels of it at the least and 31 in the mean on the computer, 39 and 55 on the upright phone.
+- THE PLACE: 84 of 102 pennants read (45 of 56 the computer, 39 of 46 the phone). The staff against the painter's place, 0 wanted: the phone worst 0.50 px, mean 0.30; the computer worst 5.18 px, mean 0.92, and 0.77 px at the worst against the move its whole picture shares (pick 6; the other seven pictures of the computer stand within 0.62 px).
+- THE TWINS: 24 bodies a step after their rally ends, a pennant on 0 and no pixel of the cloth's colour about any of them; in the four whole cells 0, 1, 1 and 6 pixels of that colour.
+- COVERED: 0 of 8 pictures a window (fewer than half their pennants read); 18 pennants unread, three of them part covered, their raw offsets 0.4, 9.7 and 13.1 px named on their strips; of 27 rallies tried for the floors' cells 3 pictures covered and not picked.
+- NO REFRESH'S PULSE AND NO ELITE UNDER A RALLY in the four rides: the rules' rallyRefreshedAt stands on no rallied body in the view, and every rallied body is a regular.
+- The run for this commit: the six readers of a coming-in (`npx vitest run tests/tools/marks.test.ts tests/data/assets-rows.test.ts tests/doorways/rights.test.ts tests/world/sheets/items.test.ts tests/tools/gate2.test.ts tests/tools/parts-rule.test.ts`) and `node tools/marks.mjs`: MEASURED at 9:14 PM MT: 6 files, 196 passed, 0 failed, 0 skipped, exit 0; marks PASS, exit 0 (1,173 pictures read). No tsc, no build's check and no whole list: no file of src/ or tests/ moves (the disk stood at 1,590 to 1,612 MB).
+
+WHAT A FRESH EYE WOULD FAULT (`assets-src/fx-banner/pennant_game_faults.txt`, nine lines; the worst first): 1 ONE THING READS AS ANOTHER: at true size on the computer the pennant is a small dark tick, near to a letter F; the staff and the dark edge carry it and the bone-gold is hardly seen. 2 PARTS PASS THROUGH EACH OTHER: it lies over its own body's head and its neighbours, and bodies in front cover the pennants behind (7 of 14 in the fullest picture). 3 FLAT MATERIAL. 4 A HARD EDGE on soft painted bodies. 5 IT POPS in and out in one step (not judged in a still). 6 the cloth does not move. 7 a pack under the interface shows none. 8 no approved picture to hold it against. 9 inside a danger mark: no fault seen.
+
+QUESTIONS: none that reaches beyond my piece. Fault 2's second half (bodies in front cover the pennants behind) is the scene's order of listing: NOT asked of the scene builder now; the knot's row O1416 was cured by making the pennant smaller because pennants over every body read as clutter, and marks listed over all bodies would bring that back. My pick: leave the order.
+
+NOT DONE: the iPad and the sideways phone; the pulse; an elite under a rally; motion. No cure of any fault (pick 8 is the next row). Whether O1683 closes is the keeper's by his rule.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; 0 new.
+
 ## Dec 9, 2026, 8:33 PM MT: FX35, THE FROSTFIRE MAELSTROM rev 1: THE ICE RING IS THE FROST HORN'S OWN FROST, THE FIRE RING THE PYRE'S OWN RING, TOLD APART BY THE RULES' WORD ALONE; RED FIRST; NO TAKE; THE LOOK WAITS ON THE WORD AND THE PACK (the lead's order of 3:57 AM, the fourth fusion's turn)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

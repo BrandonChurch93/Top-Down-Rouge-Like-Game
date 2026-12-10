@@ -99,3 +99,15 @@ python3 assets-src/fx-banner/cloth_built_proof.py --main 054cb0ea wide:17850 pho
 ```
 
 BEFORE and the sheet's HALF are the stills of the sheet above (`out/work/cloth_<window>`, kept from that rev). `cloth_built_proof.py` proves before it writes (its head says what); `cloth_built_faults.txt`: my faults, written after the look. The numbers: `proof/cloth-built-measured.json`.
+
+## O1683 (Dec 9, 2026): THE RALLY PENNANT AS THE GAME DRAWS IT, A SHEET OF THE GAME'S OWN PAGE, NOTHING BUILT
+
+No take, no code of the game moved. The keeper's row O1683 lacked a still of the pennant on the built page of main. The sheet is four leaves (the darkest floor LA1.1 and the palest paving LA1.5, the computer and the upright phone at true size): the first rally of the tree's judged ride, its twin a step after the rally ends, the most pennants at once, a rally inside a foe's danger mark, and the darkest (palest) ground under a rally of up to ten tried.
+
+```
+node assets-src/fx-banner/pennant_scan.mjs --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/pennant/scan          # and the other three judged rides of LA1.1 and LA1.5 (wide, phone-upright)
+python3 assets-src/fx-banner/pennant_game_sheet.py --scan out/work/pennant/scan --stills out/work/pennant/stills --main 988badfc --head 3bb590a0 --out assets-src/fx-banner/proof
+```
+
+`pennant_scan.mjs` plays a stored ride headless by the rules alone and writes, a step, the bodies a rally stands on in the view (and whether a foe's danger mark lies on them) and the step after a rally ends. `pennant_game_sheet.py` picks the moments, has the stills drawn by the game's built page (`assets-src/fx-pyre/pyre_views.mjs`, two page jobs at once), cuts the cells at true size and PROVES before it writes (its head says what): no two cells equal; the cloth's colour as mixed by name; each staff against the painter's place (0 wanted) and against the move its whole picture shares; no pennant on the twin; it breaks when over a tenth of a window's pictures are covered, and on a dirty page or another head. The page must be built of the clean head (`npm run build`; this time `dist` was a link into the machine's memory, removed after). `pennant_game_faults.txt`: my faults, written after the look.
+
