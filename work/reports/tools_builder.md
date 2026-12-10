@@ -1,5 +1,82 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TL1 REV 4: A FOURTH TAKE OF panel.frame: THE THIRD'S STONE AND LINE INSIDE THE SECOND'S CUT, THE HUE OF THE RUNS HELD TO THE CORNERS' (Dec 9, 2026; written 8:43 PM MT)
+
+Why: the kit builder's mail of 8:32 PM MT (his pick, said to the lead at 8:31 PM, who may still say no). His five
+readers (5 to 9; 30 screens, four windows, Text 100 and 150) looked at the third take bound on his 319a6f0e; it is
+not bound now (his c5f52582). STATED by him as cured and to keep: the straight step where a corner plate ends is
+gone, the gold line is of one tone through corner and run, the pale band of the runs is gone. THE LIST: (1) the
+third is drawn inside the second's outline (opaque box 1..747 by 1..698 against 0..751 by 0..700; the rim's outer
+edge at the middle of the runs 10, 739, 13, 687 against 8, 744, 11, 690); (2) the band the kit reads on the picture
+is wider (47, 44, 47, 47 px against 44, 41, 41, 43); (3) the right run carries blue-green patches against brown
+corners (reader 5: 7.2 in a hundred of its stone px with green above red, 0.7 or less elsewhere). A WORKING
+PICTURE, as the three. The first, second and third are the same files, byte for byte (a91973a5...e45a,
+1836e09f...fc36, e93221fc...70da), and their three sheets too. All of it in assets-src/ui-kit-hand/panel.frame/;
+src/data/MANIFEST.json does not move; no ride is touched; no file of src/, tests/, tools/, public/, pipeline/
+changes. Built over rev 3 (1383eafa), on main 988badfc.
+
+WHAT THE FOURTH TAKE IS (third.py's `take(M, 'fourth', cut)`; make.json's block "fourth" holds what stands in
+place of the third's numbers; panel.frame.fourth.png, sha256
+d6be8fcda9e4d9ad3516214475d36cecd649f8530b1acd486ab1b971e78a5b6f):
+- (1), (2) THE CUT IS THE FIRST AND SECOND TAKE'S, PX FOR PX. The take is made on the first take's scale (1.2),
+  place (moved in by 0) and fade, so its own alpha comes out as theirs; nothing is cut to fit, and make.py stops
+  where one px of the alpha differs from the first's or the second's. The outline, the four plates and the band
+  are therefore the second's.
+- THE STONE, THE LINE: as the third (the sheet's own rail px laid from both corners, the lays crossed with the
+  grain kept; the gold line one shape painted in one ramp). On this scale the top run's two lays end about the run's
+  px 226 and 274, so its third piece is the sheet's x 250 back to 152, crossed over 32 px at px 208 and 293. The
+  bottom rail's gold line is 2 px here (the others 3), its middle on a px edge: the band goes half a px outward
+  to a px centre, as the other three lie, or its core would be painted two px wide.
+- (3) THE HUE. The cause, MEASURED: the tone is moved colour by colour to the kept picture's rail, and the kept
+  picture's own right and bottom runs hold such px (see the counts). After the tone, no stone px of a run holds
+  green or blue further over red than 95 in 100 of the stone px of its two corners do as the sheet drew them
+  (before the tone); a corner is held to its own. The light of a px is kept. Moved px: left 1,616, right 1,489,
+  top 1,155, bottom 2,444 of the runs.
+
+MEASURED by `python3 assets-src/ui-kit-hand/panel.frame/make.py` (exit 0) and `... make.py --check` (PASS for the
+four pictures), each a proof make.py stops on:
+- the fourth's alpha against the first's and against the second's: 0 px differ; reach 44, 41, 41, 43 px;
+- stone px with green above red, in a hundred, by third.py's `green` (whole px, not gold, in a run before the
+  rail's gold line): fourth 0 in all four runs and all four corners; no run over its two corners by 0.5;
+- each run 514 lines, the cut the same in all; the stone changes over the slice lines by 5.46 and 7.07 (top), 6.18
+  and 3.80 (bottom), 2.17 and 2.33 (left), 6.12 and 7.61 (right) of 255, where 0.98 of the run's own lines change
+  by under 10.21, 11.89, 10.76, 12.00;
+- grain 5.04, 3.82, 6.52, 5.47 (third 4.96, 3.6, 6.37, 5.35; kept 10.4, 10.09, 9.73, 8.43);
+- the gold line's median colour (227, 189, 97) in the four runs and the four corners, differing by 0; the gold
+  line and its dark lines the same in every line of a run; the window clear.
+MEASURED by probes of mine, no test holds them (STATED by the rules):
+- the kit builder's own two measures, alpha of 128 and over: fourth opaque box 0..751 by 0..700, the outer edge at
+  the middle of the runs 8, 744, 11, 690: the second's, to the px;
+- the same count of green above red on the other pictures, left, top, right, bottom run / the four corners:
+  third 1.34, 0.86, 4.67, 2.84 / 0.95, 0.58, 1.65, 0.63; second 0.59, 0.33, 1.01, 0.57 / 0.88, 0.46, 0.73, 0.83;
+  the kept picture 0.14, 0.57, 2.51, 3.21 / 1.01, 0.95, 0.71, 0.67; the fourth before the hue is held 3.02, 0.38,
+  3.71, 6.09 / 1.03, 0.59, 3.33, 1.41. Reader 5's 7.2 is by his own reading of what stone is: not mine.
+`look.py --check`, `--of look-second.json --check`, `--of look-third.json --check`: PASS, the same three files.
+`look.py --of look-fourth.json --check`: PASS.
+
+THE SHEET: "Dusk Knight - panel.frame drawn anew, second, third and fourth take, at the sizes of banish_confirm,
+joins at 300 percent, not approved - 1694x6134.png": the seven boxes, kept above, then second, third, fourth.
+
+SEEN by me on the sheet and on crops at 2 to 4 times, judged by nobody: the fourth's outline and plates are the
+second's; its right run reads grey-olive with rust flecks, of the left run's tone, and I find no blue-green patch;
+the stone of the runs is the third's (a little larger in the picture, the scale being 1.2 against 1.23); the gold
+line is one bar round the frame. The runs still read a little greyer than their brown corners, left and right
+alike.
+
+PICKS (3 more, inside the piece; none marked in code, no plan line settles them):
+11. The hue is held by a share (95 in 100) of the sheet's own corner px, on all four runs and on the corners too
+    (asked: the right run alone). Easiest to undo: the block `hue` of make.json's "fourth"; without it the take is
+    made with no hue held.
+12. The bottom rail's gold band half a px outward (gold.middle_on_px), so the four rails are painted alike.
+13. The fourth holds the cut of the first take as a PROOF, not by cutting: a change of scale, place or fade that
+    moves one px of the alpha stops make.py.
+
+NOT DONE, NOT MEASURED: the drawn-out streaks of the stone on long runs (not asked of me: the stretch of one run).
+Whether the right run reads of its corners' tone on a screen: the readers', not mine. The band in points and the
+kit's own read of the picture: his. main (c0a13e39 or later) is not merged in, by the lead's word of 6:26 PM. The
+whole `npm test` and `npm run build` are not run (no file of src, tests, tools, public changes). Another machine's
+Pillow or numpy: UNKNOWN.
+
 ## TL1 REV 3: A THIRD TAKE OF panel.frame BESIDE THE TWO: THE STONE'S OWN GRAIN ON THE RUNS, ONE GOLD LINE THROUGH THE CORNERS (Dec 9, 2026; written 6:17 PM MT)
 
 Why: the kit builder's mail of 5:51 PM MT, by the lead's kt14: the readers' one list of the second take (F1 the

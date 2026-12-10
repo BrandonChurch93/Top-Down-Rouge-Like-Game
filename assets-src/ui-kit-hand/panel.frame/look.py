@@ -6,6 +6,7 @@ whole and with its eight joins (the slice lines on its four rails) at 300 percen
     python3 assets-src/ui-kit-hand/panel.frame/look.py --check    makes it again in memory and compares, px for px
     ... --of look-second.json                                     the same of the sheet that file names (the second take laid under the first)
     ... --of look-third.json                                      the kept picture, the second take and the third take under it
+    ... --of look-fourth.json                                     the kept picture, the second, the third and the fourth take under it
 
 The lay is the register's rule as src/ui/kit-register.ts says it (the band `slice_pt` units of the layout thick,
 capped where the box is smaller than the corners; the corners at that scale, the runs stretched). The boxes are
