@@ -1,5 +1,118 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 103: TWO SEAMS FOR A LAND'S CARD: A QUAKE'S OWN GAP SET (O2389) AND A GIANT'S CALLED HELPERS (O2391)
+
+WRITTEN 5:54 PM, Dec 9, 2026 MT (the clock read: 17:54:56). THE HEAD: agent/boss-39, this report's commit over
+ea7b6f3fb (the last commit with code, measured), over e1fb4cc8 (J 102). The lead's bb15 (4:26 PM): "the Titans
+four gaps of the Quake (breaker.ts), then the word at the birth of a giants called helpers (index.ts); each a
+failing test first, each lands after round B." `src/data/MANIFEST.json` does NOT move. Files moved over
+e1fb4cc8: `src/sim/boss/breaker.ts`, `src/sim/boss/index.ts`, and two new tests in `tests/sim/boss/`.
+
+### WHAT THE HEAD HOLDS OVER e1fb4cc8 (four commits and this report)
+
+- 44005ce10, THE FAILING TEST FIRST (seam 1): `tests/sim/boss/quake-gaps.test.ts`, NEW. MEASURED RED on that
+  commit: `npx vitest run tests/sim/boss/quake-gaps.test.ts`, 4 failed of 4 (the seam was not asked).
+- 99104b905, THE SEAM (1): `breaker.ts` (the type `BreakerGaps` and the seam `gaps` of BreakerSeams) and
+  `index.ts` (`quakeFans`, `quakePieces`, `gapsMark`, the Quake's case of `startTell`, `layTell`'s further
+  fans, the tell's end, the strike's tick, the strike's end). The test grew to 5 clauses in this commit: its
+  bag clause was turned (the cast is kept on its hazards, the bag holds no key more) and a fifth was added
+  (a knight in a gap is not hurt, one in a fan is). MEASURED after: 5 passed of 5.
+- 18ae3fb4f, THE FAILING TEST FIRST (seam 2): `tests/sim/boss/giant-call-seam.test.ts`, NEW. MEASURED RED on
+  that commit: 2 failed | 1 passed of 3 (the third holds that the call is as it was with no such method).
+- ea7b6f3fb, THE SEAM (2): `index.ts`, `callHelpers`. MEASURED after: 3 passed of 3.
+
+### SEAM 1: `BreakerSeams.gaps` (breaker.ts l.134), FOR THE GOLD-SEAM TITAN'S FOUR GAPS
+
+- FORM: `gaps?(state, ctx, fight, boss, now): BreakerGaps | null`, with `BreakerGaps = { mids: readonly
+  number[]; width: number }`: the bearing of each gap's middle from the Breaker's middle (radians, atan2(y, x),
+  any order) and the one width of them all (radians). Asked as a Quake's tell begins, BEFORE the kit sets its
+  one gap. Null: the kit's Quake, as it was, to the bit (its code path is not touched).
+- THE WAY OUT (LR29; LA8-dawnreach-terrace.md l.52 "a place in a gap at least `boss_safe_gap_L` wide must be
+  reachable in the tell less 0.3 s ...; if none is, the kit swaps in B1"): checked on the gaps as answered, a
+  place in ANY of them, each gap read as the kit's one gap is (`gapsMark` over `gapMark`). None in reach: the
+  plain attack is told in the Quake's place, as for the kit's Quake.
+- THE BAND: ONE CAST of as many hazards as there are gaps, the fans between them (`quakeFans`), each a sector
+  about the Breaker with the card's radii from the tell's first tick, `once: false` as the kit's, card B3,
+  each with `tellAt` and its own mark `ticks` (J 102's word). All under one `Hazard.group` (the first fan's
+  id; the contract's H2). The further fans name the first in their own bag (beats.ts, PIECE_OF), so ONE tell,
+  ONE strike and ONE end are said for the cast. `locked` and `live` are told the first fan.
+- THE STRIKE: every fan carries the kit's band of the tick (the same radii on all), its own bearing and half
+  angle as the tell laid them, to the bit; its mark goes with it. All go live together and end together.
+- THE BAG: no key more (the cast is found by its hazards). `own.gapMid` is not read by such a Quake and is
+  left as it stands. So no stored ride's hash can move by the seam where no signature answers it, and none
+  answers it on this head.
+- A FAULT OF AN ANSWER THROWS: no gap, a width not above nothing, two gaps that meet.
+- NOT IN THIS HEAD: THE TITAN'S OWN ANSWER (`breaker-la8.ts`). The data holds no number for it: of
+  `breaker.quake.gaps` the views hold the word "four" alone, and "40 degrees each" stands only in the raw
+  text of the card's cell (src/data/boss-cards.json l.5477 and l.5480, read). Rule 5 forbids the 40 typed.
+  ASKED of the lead (the data is not mine): a named number for the Titan's gap width. With it the answer is
+  four lines of `breaker-la8.ts`: `mids` on the compass points, `width` the number.
+
+### SEAM 2: `landRuleCalled` (index.ts l.3088, `callHelpers` l.3100), FOR THE GIANT MARBLE ACOLYTE'S CALLED ACOLYTES
+
+- FORM: `landRuleCalled(state, ctx, body: Enemy, born: readonly Enemy[]): void`, a method of the enemies'
+  module, of the family of EnemiesModule.landRuleAim, landRuleStart, landRuleCarry and landRuleEnded (R89).
+  A giant's call (Warcry Rally, card G1) tells it ONCE a call, on the tick the helpers are born, after the
+  last of them is born: the giant's body and the helpers born of that call, in the order born, each in
+  state.enemies already. A call that bears none (the cap full) tells nothing.
+- THE FRAME WRITES NO WORD OF A RULE ITSELF and puts each helper where the card's mark lets it enter, as
+  before. What the rule writes in a helper's bag then (a file's word, formation.ts FILE_KEY) is the rule's.
+- OWED TO THE CONTRACT: `src/sim/contract/modules.ts` does not carry the method; the frame reads it guarded
+  off `ctx.modules.enemies`, as it read the rider's `shoveWay` until the contract carried it. ASKED of the
+  contract builder (his file). With no such method on the module (every module of this head) the call is as
+  it was: no stored ride can move by it.
+- NOT IN THIS HEAD: the rule's answer (the enemies' formation.ts, not mine) and the Smoke-Chain Bearer's
+  called Acolytes (a Warlord's, the second boss roles builder's role).
+
+### PICKS (2 in src/, named to the keeper)
+
+1. `src/sim/boss/index.ts` l.2749, the Quake's case of `startTell`: `shelter` (Land 7's strip) is NOT asked
+   of a Quake whose gaps were answered. LA8 l.52 names the four gaps and LA7 l.53 the strip, each of its own
+   land; no card holds both. Easiest to undo: ask `leeOf` there and lay each fan with the hole.
+2. `src/sim/boss/index.ts` l.2812, `layTell`: no fan says `Hazard.pieceOf`. That word is the picture's for a
+   bent mark laid in pieces that join end to end; LA8 l.52 words a ring "with four gaps", fans that do not
+   join. Each fan is painted as a mark of its own under `ticks`. To undo: one line beside PIECE_OF.
+
+Decided inside my piece (rule 24), with the reason: the cast is kept on its hazards (group and PIECE_OF) and
+not in the fight's bag, so that the bag's keys are the same with a cast as without (held by the test); the
+giant's seam is one telling a call and not a word written by the frame, because a file's id and bearing are
+the sender's and the rule's to make (director/file.ts, formation.ts), not the boss's.
+
+### MEASURED on ea7b6f3fb (the tree of this head less this report)
+
+- THE LIST, niced, alone: `nice npx vitest run tests/sim/boss tests/sound/owed.test.ts tests/sim/contract
+  tests/sim/enemies/told-blows.test.ts tests/capture/players-ride.test.ts tests/tools/skips.test.ts
+  tests/world/marks tests/scenes/level/quake-hole.test.ts`: 553 files, 547 passed, 1 failed, 5 skipped;
+  9221 passed, 16 failed, 98 skipped, 10 todo; 1259.20 s; it ended whole (ENDED 1). THE 16 REDS are the 16
+  stored rides of tests/capture/players-ride.test.ts that moved with the contract's 25420c13 (the enemies'
+  d4f13ee6; J 102): the same 16 files as on J 102's list, and their 16 lines of where each parts (recorded
+  and played hash at the parting checkpoint) are identical in full to J 102's list (diff of the two logs).
+  No other red.
+- STORED RIDES: 0 move by this head over e1fb4cc8 (the measure above: the 5 that were equal are equal, the 16
+  that had moved play to the same hashes as before the two seams).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0 (dist 1008 files, 156953112 bytes).
+- `node tools/plan-values.mjs --check`: exit 0. `node tools/skips.mjs --check`: exit 0, PASS, 144 rows (no
+  row added: neither new test is gated). `node tools/picks.mjs --check`: exit 1, the branch's own picks
+  (normal on a branch; work/PICKS.md is the lead's).
+- NOT RUN: the whole `npm test` (the lead's rule of Dec 6); tests/scenes/level (no file of the scene or of
+  the contract moved over J 102, where it was run: 226 of 227, the base's numbers-cut l.133).
+- Free disk at the end: 4,724 MB.
+
+### NOT DONE
+
+- The Titan's own four gaps (above: waits on a number of the data).
+- O2430 (a rider in range is told a giant's added move, every giant): next.
+- The Hounds copy that ended with no step (J 101's NOT DONE; the lead's bb12): after O2430.
+- A line of `index.ts` to tidy with the next head: the constant NO_FANS stands between `layTell` and its
+  own comment (l.2817). It changes nothing that runs.
+
+### WHAT A PLAYER SEES
+
+Nothing new on this head: no land answers either seam yet. With the Titan's answer in: the Titan's Quake is
+told as four fans of ticks round it with four open lanes between them, on the compass points; he rides into
+any lane and the band passes on both sides of him; where no lane is in reach the Titan charges instead.
+With the rule's answer in: the Acolytes the Giant Marble Acolyte calls come as the rule makes them.
+
 ## J 102: THE WORD ticks ON THE MARK OF THE QUAKE STOMP (the lead's bb11), OVER THE CONTRACT'S 25420c13
 
 WRITTEN 5:15 PM, Dec 9, 2026 MT (the clock read: 17:15:58). THE HEAD: agent/boss-39, this report's commit over
