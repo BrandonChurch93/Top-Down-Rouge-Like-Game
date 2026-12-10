@@ -1270,26 +1270,26 @@ export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
 /**
  * R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the footprint
  * families of a mark that hurts nobody, each a word of the plan for a neutral broken mark:
- *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at
- *    the death point", "a growing neutral spark").
- *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral
- *    aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
- *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken
- *    circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
- *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken
- *    tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
- * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its
- * word: such a hazard never hurts and is no danger mark). So a reader that meets one of these words on a
- * mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an
- * effect writes `mark` with one of these words and the shape that is drawn; a hazard with an effect and no
- * mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may
- * carry 'none', and a danger word on it is not ruled here. neutralMarkStrays of marks.ts is the rule as a
- * function, and the bed holds every hazard of every ride to it at every tick.
- * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of
- * them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters'
- * rows under them.
+ *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at the death point", "a growing neutral spark").
+ *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
+ *  - 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime' (the marks' painter's ask of Dec 9, 2026, 10:08 PM MT, row O1738): the aura of one card each, where the plan dresses it
+ *    otherwise than the Captain's "Broken warm bone-gold circle" (game-plan/ENEMIES-elites.md l.43), each by its card's Tell in that file. 'aura.howl': l.120, the Alpha Dire Wolf's
+ *    "Broken warm-ivory howl ring", "with jagged fang-notches"; 'aura.toll': l.207, the Coven Mire-Witch's "one broken bone-green aura circle"; 'aura.sun': l.273, the Sun-Priestess's
+ *    "Broken warm bone-gold sunburst ring"; 'aura.chime': l.552, the Chime Caller's "Crisp geometric octagonal broken bone-gold aura". Each says which aura it is and nothing of its look:
+ *    colour, notches, rays and corners are the painter's. Its MAKER writes it in place of 'aura', on that card alone; the plain 'aura' stays the Captain's and the War Banner's
+ *    (ENEMIES-behaviours.md l.784). Each is the aura's word, a point and one word more, as 'patch.cross' is the patch's: a reader that asks whether a mark is an aura asks markFamilyOf of marks.ts,
+ *    and a painter that knows the family alone paints the aura it painted before. No rule reads which: each hurts nobody, as 'aura' does. No maker writes one yet (src/sim/enemies/elites/cards.ts).
+ *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
+ *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
+ * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its word: such a hazard never hurts and is no danger mark). So a reader that meets one of
+ * these words on a mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an effect writes `mark` with one of these words and the shape that is drawn;
+ * a hazard with an effect and no mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may carry 'none', and a danger word on it is not ruled here.
+ * neutralMarkStrays of marks.ts is the rule as a function, and the bed holds every hazard of every ride to it at every tick.
+ * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters' rows under them.
+ * WRITER of 'aura.howl', 'aura.toll', 'aura.sun' and 'aura.chime': none yet (`'aura.`).
+ * PICK (ENEMIES-elites.md l.43, l.120, l.207, l.273, l.552: the plan dresses the five auras and names no word for any): four words of this list in the aura's family, by the painter's names, right behind 'aura' in the order of the plan's cards. To undo: take the four out; their makers write 'aura' again.
  */
-export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'aura.howl', 'aura.toll', 'aura.sun', 'aura.chime', 'spot', 'bracket'] as const;
 export type NeutralMarkKind = (typeof NEUTRAL_MARK_KINDS)[number];
 
 /** R71: every word of `HazardMark.kind`: 'none', the danger families, the neutral families, in that order. */
