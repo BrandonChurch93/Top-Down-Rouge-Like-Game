@@ -173,11 +173,14 @@
 // row since 4da65418 (this hand's slip: the check was not run on that hand-in) is lifted into remap-pad-alone,
 // which holds it as a test; it never had a row, so none goes out.
 //
+// LIFTED (Dec 10, 2026, floor reader 9, by the rule above, TO LIFT ONE): the todo of tests/app/remap-pad-alone
+// is gone and its row with it: it is written as tests of its own, tests/app/remap-tabs-attached (the keeper's
+// O2640), red until the binder and the carried files show the tabs by what is attached.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/app/remap-pad-alone.test.ts', how: 'it.todo', name: 'with one of the two devices the view bears no tabs, with both the two (l.309): the binder\\\'s and the carried files\\\'', owner: 'floor_reader_9', lifts: 'game-plan/GAME-PLAN-settings.md l.309 ("with one of the two the view holds that one list and no tabs, with both the two tabs"): lifted when the binder src/ui/binders/remap_keys.ts or the carried files of src/ui/layouts/remap_keys show the tabs by what is attached; the place is this owner\'s, the cure the binder\'s owner\'s (told by the screens app builder, his word of 4:06 AM MT, Dec 10, 2026)' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
