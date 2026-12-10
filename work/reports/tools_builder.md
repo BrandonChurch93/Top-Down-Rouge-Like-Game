@@ -95,6 +95,13 @@ MEASURED (each alone, niced 15, nothing of the build's tools beside by the step'
   1,013 files, 160,878,186 bytes, the landing builder's own figure for main); three ways PASS (5,397 ms,
   3,189 ms, 537 ms).
 - `node tools/page-opens.mjs` with no main: one line, REFUSED, exit 1.
+- ON A HEAD THAT REALLY MOVES READS, the app builder's one head 1bfb3ea95e739b76e5ba494ccb49eb5f3be87878, detached
+  and clean, the two tool files of 7c47e911 laid untracked and removed after: `node tools/page-opens.mjs
+  57b00891ece29f0883179de1aeb3f2093a1a3a6c`, 11:11:27 to 11:12:34 AM, 68 s, exit 0: the page reads 617 files of
+  code, 3 eager lists, 0 rings; 59 changed files of the page read, 3 left out, 42 move a read (src/app/core.ts
+  10 reads new, src/app/game.ts 6, src/app/roads.ts 4, ...); build exit 0 after 52 s (dist/ 1,013 files,
+  160,947,454 bytes); three ways PASS (5,139 ms, 2,343 ms, 486 ms); "PASS: the built page opens 3 ways". Disk
+  1,920 MB before, 1,764 with dist/, 1,923 after. Not asked of me by him: told to him and the lead as it is.
 
 NOT MEASURED: the step's FAIL on a built page that does not open. It needs a faulty tree; the giants' faulty
 head does not pass `tsc` on main alone (his report), and a trial line in src/world is not mine to lay. Asked
