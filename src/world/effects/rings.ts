@@ -112,10 +112,13 @@ export const RINGS = {
    * it for the motes and the glints both; it is on his body and his horse, where the hurt was. (2) its green leans
    * to blue and not to yellow (red the least of the tint). (3) beside the motes, `healGlints`: the four-pointed
    * glint of the part (the piece `pickup` of the kept take, which no ring's look laid; the gold status mark lays it in gold, status.ts STATUS_PIECES), fewer and larger, rising as the
-   * motes do: a twinkle is a thing made whole, a round dot of green a spore.
+   * motes do: a twinkle is a thing made whole, a round dot of green a spore. (4) THE GLINTS ARE PAINT, not light
+   * added: green light added over his red caparison came out yellow (seen on the iPad's stills of a11058f5); as
+   * paint a glint holds its green over any ground, and by the lead's rule of flashing the paint stays: a rider
+   * with flashing off still sees his heal. The motes stay light, small dust on a body.
    */
   heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.4, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
-  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0 },
+  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0, paint: true },
   level: { piece: 'spark', count: 14, stagger: 0.5, across: 0.8, spread: 1.6, from: 0.6, to: 3.2, rise: 1.8, alpha: 1, tint: 0xffffff },
   revive: { piece: 'spark', count: 18, stagger: 0.6, across: 0.9, spread: 1.8, from: 0.4, to: 3.2, rise: 2, alpha: 1, tint: 0xffffff },
   /** The starburst on the knight's breast at a level and a revive: its middle `lift` above his place, `across` from tip to tip, gone by `ends` of the life. */

@@ -57,8 +57,8 @@ const lineL = (p: Laid): number => pieces.radiusPx * perPx * (p.sx / book(p.fram
 const ON_KNIGHT = ['heal', 'level', 'revive'] as const;
 const DASH = `${RINGS_PART}/dash`;
 const BURST = `${RINGS_PART}/burst`;
-/** The pieces laid as paint: a revive's dash and the three inked pieces (BUILD-37 13). */
-const PAINT = ['dash', 'chip', 'tick', 'star'].map((n) => `${RINGS_PART}/${n}`);
+/** The pieces laid as paint: a revive's dash, the three inked pieces (BUILD-37 13) and a heal's glint (O2735: green light added over his red caparison came out yellow; heal-reads.test.ts). */
+const PAINT = ['dash', 'chip', 'tick', 'star', 'pickup'].map((n) => `${RINGS_PART}/${n}`);
 
 describe('the part and its pieces', () => {
   it('is sized by a setting of the data, never by a typed length, for the shared pack', () => {
@@ -92,7 +92,7 @@ describe('the part and its pieces', () => {
 });
 
 describe('every light', () => {
-  it('is laid of pieces of its own part only; light, but for a revive\'s dashes and the inked pieces of a gem, a pickup and a chest, which are paint', () => {
+  it('is laid of pieces of its own part only; light, but for a revive\'s dashes, the inked pieces of a gem, a pickup and a chest and a heal\'s glints, which are paint', () => {
     for (const look of RING_LOOKS) {
       const laid = run(look, item({ look, x: 7, y: -3, size: sizeOf(look), t: 0.2 }));
       expect(laid.length, look).toBeGreaterThan(0);
