@@ -4,6 +4,47 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r8: one stretch of open says its word once, ridden on the real loop in every fight of the five roles of the land (2:45 AM MT, Dec 10, 2026)
+
+The lead's ld3p (1:08 AM MT, Dec 10): "Go on by your own picks: the doubles of bossOpen in the Bombardier and
+the Runner of land 3". MY PICK: the cure stands already (src/sim/boss/role.ts, 74c98804eb, row O2473, taken
+for round C, not on main 817cc4b7) and was held on the roles' fixture alone; what was owed is the ride on
+the real loop, which its record named as not ridden. One test file of the land, no file of src/ moved.
+
+WHAT A PLAYER HEARS: with the cure, a boss's open cue once for each stretch he stands open. Without it the
+Bombardier and the Runner of this land said `bossOpen` false and true on one tick where one opening ran
+into the next, and the sound asks the cue at each true (src/sound/signals.ts, READ; no sound was played or
+heard by me).
+
+THE TEST: tests/lands/la3/open-stretch-ride.test.ts, five holds, one a role (Skylord, Warlord, Bombardier,
+Marksman, Runner). Every fight of the role in the land's ten levels, on the real modules from one tick
+before the fight's mark, the knight with no weapon and kept whole (the test's hand), for 90 s of fight or
+to the fight's end; each fight twice, by a knight who never steers and by one who steers at the boss by
+real inputs. Clauses: no tick carries two `bossOpen` of the fight; they alternate from true; each says what
+the fight's `open` is as its tick ends; and every role opened on some ride.
+MEASURED (alone, 2:43:59 to 2:44:45 AM MT, with tsc before it; tsc exit 0): 5 passed. Its lines:
+"LA3, Skylord: 8 rides, 43200 ticks of fight, 254 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Warlord: 8 rides, 43200 ticks of fight, 78 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Bombardier: 8 rides, 43200 ticks of fight, 190 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Marksman: 8 rides, 43200 ticks of fight, 152 of bossOpen, 8 rides that opened, 0 faults";
+"LA3, Runner: 6 rides, 12400 ticks of fight, 22 of bossOpen, 3 rides that opened, 0 faults".
+With it in one run: tests/sim/boss/open-stretch-roles.test.ts and tests/tools/skips.test.ts, 3 files, 25
+tests passed, 27.46 s; `node tools/skips.mjs --check` exit 0 (no mark is added: the file is green).
+THAT THE TEST SEES THE FAULT (MEASURED at 2:43 AM MT on a tree that is not in the sha: role.ts with the old
+way put back by hand, `setOpen` sending at each change and the call's end sending nothing, then restored
+from a copy; `git status` clean of it): 2 failed, 3 passed; "LA3, Bombardier: ... 198 of bossOpen ... 8
+faults", "LA3, Runner: ... 28 of bossOpen ... 6 faults"; Skylord, Warlord and Marksman 0 faults, as the
+fixture's finding said of this land.
+READ ON THE WAY, NO FAULT BY MY READING: a Runner whose knight never comes within its first card's range
+flees its whole escape clock and begins no attack and no opening (the role's PICK at l.550 of
+ENEMIES-bosses.md: "it flees on at that place and plays the card on the first tick its When holds"); the
+three rides of the knight who never steers hold no `bossOpen` for that reason.
+NOT HELD HERE: the giants, the Breaker and the lord of the land (the frame's own stretches; the boss
+builder's file and cure). NOT RUN: the whole `npm test`, `npm run build` (no file of src/ moved since the
+build of f9012560), the other files of tests/lands/la3 (measured whole on f9012560, 2:09:57 to 2:34:13 AM).
+PICKS (0 in src). In the test: the span of 90 s and the seed are the test's own; the time limit of a hold
+is 480,000 ms by name. No stored ride, no MANIFEST moved. Free 5,333 MB.
+
 ## LAND-3 r7: D4 is lifted by its cure; two lendings to the enemies' builder (2:38 AM MT, Dec 10, 2026, by the clock read at 2:37:59; a first stamp of 2:39 was written with no clock read and is mended here)
 
 Words only, no test of the land moved by this commit. WHERE THIS RECORD STANDS, my pick: on the line
