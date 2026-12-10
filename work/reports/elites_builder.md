@@ -2,6 +2,32 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 71: the turn keys found built on the app builder's head, my two tests green over it; O2704's four lists held (9:53 AM MT, Dec 10, 2026)
+
+STATE: the turn keys the lead lent me to build (his el20 and el21 of 9:50 and 9:51 AM) are BUILT ALREADY on the app builder's one head, since 2:30 AM by the commit's own time; I built nothing and changed no file of src. My two tests, red on main, are green over his head, and the one head I name carries them. One row of the enemies' builder is held by a test of mine. No file of src/sim/enemies/elites or of its tests changed in this entry.
+
+### 1. The turn keys: built on the app builder's head, not by me
+
+- THE ORDER (the lead, el20, el21): "build them for the four screens and the Store over the app builders ONE head ... files of src/app/inputs alone, each failing first, ONE head named to me and to the scaffold builder"; the head "as it now stands, 7208f7e5". The app's builder's yes came at 9:51 AM.
+- FOUND at the fetch of his head: 5b1fc2382 ("O72, the keys and the triggers of the turn: the cure", made Dec 10, 2:30 AM MT by its own time; its failing test fcd134eaf of 2:11 AM) lies under 1bfb3ea9 and under 7208f7e5 (by ancestry). READ on his head: src/app/inputs/intents.ts l.228 to l.236 (the turn is the tap on the arrow of that way, on whatever screen shows it), keyboard.ts l.217 to l.220 (the keys by the bindings the app holds), gamepad.ts l.359 to l.362 (the two triggers, a fresh press). His test tests/app/turn-keys.test.ts (39 tests) holds the keys from the plan's own table, the remapped bindings and the screens with no plinth.
+- THE HEAD I NAME: d72a3204f7e79f21c8d52de9a251408b3d909647 on agent/elites_builder-lent-g-turn-keys: his 7208f7e5 with my 0d0bc1a9 merged (two merges of mine, each with the trailer). Against 7208f7e5 it differs in my two test files alone (tests/app/plinth-turn-keys.test.ts, tests/app/store-turn-keys.test.ts; 288 lines added); no file of src.
+- MEASURED on d72a3204, the three files together alone, niced, 9:52:03 to 9:52:13 AM: 3 files passed; 113 tests passed (37, 37, 39), 0 failed, 0 skipped. tsc --noEmit exit 0; node tools/skips.mjs --check exit 0. The same three over 1bfb3ea9 (2b363d2a), 9:51:08 to 9:51:19 AM: 113 passed.
+- NOT BUILT, READ on his head and held by no test I found: of the same row of the plan (GAME-PLAN-settings.md l.295) the hold of a key ("hold turns at 90 deg/s (snaps 45 deg under Reduce Motion)"; src/app/game.ts l.1622 drops a key's repeat), "mouse drag rotates", "Drag plinth horizontally" and "Right Stick horizontal turns smoothly". A turn is counted in whole steps (src/ui/binders/g2/turn.ts, `turned`), so these ask a line of the view and of game.ts, not of src/app/inputs alone: outside this order. MY PICK: the app's builder's, as a row of its own.
+- NOT RUN: the whole npm test, the build, the built page, the rest of tests/app on his head.
+
+### 2. O2704, lent to the enemies' builder: four typed lists of rule carriers held to the plan's table
+
+- The keeper paired me to the enemies' builder at 9:47 AM (O2704, O1035, O2014). Asked of him in one line, not waited on; the lead put the keys first at 9:50 AM.
+- The test: tests/sim/enemies/rule-carriers-lessons.test.ts, a new file and no file of src, at 25fc8df9cd923c8ee5fd49da0525c5b0aac63428 on agent/elites_builder-lent-d-o2704, one commit over main 57b00891. It holds that RIDGE_CARRIERS, SHARD_CARRIERS, GLAMOUR_CARRIERS and FORMATION_CARRIERS are the three lessons of the land's row of the data's `landLessons` (game-plan/ENEMIES-behaviours.md l.508 to l.515), in the levels' order; the land is found by the rule's name each file reads from its card.
+- MEASURED, alone, niced, 9:48:56 to 9:48:59 AM: 1 file passed, 5 tests passed. The four lists agree with the plan: a hold, not a red. That each clause fails for its own reason, MEASURED 9:48:59 to 9:49:01 AM: with one name of each list changed in my checkout (committed nowhere, put back by `git checkout --`), 4 failed, 1 passed. tsc 0; skips --check 0.
+- NOT HELD: lands/la2.ts, la3.ts, la6.ts (lent to the data's builder); the giants, GLAMOUR_NAMED and the fight's hounds; elites/play.ts l.1792 (`ON_COOLDOWN`, the Houndmaster's name typed in my own file: mine, not begun).
+- The enemies' builder's answer, 9:50 AM (STATED): "O2704: none built, none in hand; YES to the test"; "The four files are not mine to lend: ridges.ts and shards.ts are the lords' builder's, glamour.ts and formation.ts the land rules' builder's"; O1035: "the figure is in (floor reader 7's rally-under-strip-count.test.ts, in my head now under measure) ... what the cure IS (a tell under the HUD) is felt outside my piece, so your pick with its plan line goes to the lead"; O2014: "a failing test alone, YES; no cure, the lead has not ruled it."
+- O1035, READ only on main: tests/sim/enemies/strip-guard.test.ts l.103 and l.212 hold at the Host that a card that lays nothing that hurts is not bound by the strip; no test of main plays the Captain's Rally under the strip on the real module.
+
+SLIPS OF MINE, owned:
+- I measured the keys on main alone and never on the app builder's head. My question of el27 and el30 (whose is the build) was asked of a thing built seven hours before, and cost the lead a ruling and the app's builder a loan of three files. From here a row of another owner is measured on his newest head before it is asked.
+- My line to the enemies' builder is stamped 9:48 AM and the clock, read after it was sent, said 9:47:30. The third stamp written ahead today. The clock is read in the same call that sends, before the words.
+
 ## ELITES 70: O2397 and O2398 of the Land 2 team met on tests of main (9:39 AM MT, Dec 10, 2026)
 
 STATE: two more rows of my section, the Land 2 team's, are met on tests of main and named to the keeper; by my reading no row of my section now waits on nothing. No file of src and no test changed in this entry.
