@@ -100,6 +100,109 @@ the beat names its places in `at`, or the beat throws on its first tick. The sig
 and never the key. The Bombardier's own loop-start helpers and land 5's Runner's Cut Loose tell no mark and
 write no key (the lead's ruling of 2:37 AM MT).
 
+## J2: THE LOOK OF THE BOLT LINE'S MARK, READ BY FLOOR READER 7 (his sheet fr7a of 12:28 AM MT, Dec 10, 2026, on b92e5fbb, seed 0; the lead's ld3o: "A LOOK IS OWED before the piece is called finished"; written written 12:51 AM MT)
+
+ONE line over piece 2 (b92e5fbb72e226a2e239e4f14201557dc316a4b2, TAKEN by the lead's ld3o of 11:53 PM MT
+for the round after B2). No file of `src/` moves in it: two holds added to the piece's own test, and this
+record. No stored ride and no MANIFEST moves by it.
+
+| Commit | What |
+| --- | --- |
+| 4df2c94cdb | `tests/sim/boss/bolt-line-mark.test.ts`: hold 4 (in its flight a line hurts nowhere outside its mark, read on every live tick of tests 1 and 3) and test 5 (the Sun-Mirror's bent shot is two Bolt lines of one cast, tip to tip); this record |
+
+### What the reader saw that reads right (his words, MEASURED by him by pixel count)
+
+"Marksman lock, flight and end (LA1.4, 13181 / 13247 / 13265) read right: mark there from the lock's own
+step, gone the step after the bolt is over." The mark reads as a danger mark; it is round at both ends
+from the lock's step; on Land 1 the painted bodies stand over the mark.
+
+### A FALSE WORD OF MINE, TAKEN BACK (his fault 4)
+
+I wrote in the record of piece 2 (below, "NOT TURNED"), in my mail to the lead of 11:47 PM MT, to the
+marks' painter and to the reader that a bolt "bent on a mirror of Sun-Mirror Flank" is a bent bolt whose
+pieces keep no mark. FALSE, and said without reading the land's file. READ now
+(`src/sim/boss/marksman-la4.ts`, `bent` and the seam `lines`): the mirror's shot is TWO LINES, each a line
+of its own with no `pieceOf`, laid in the kit's third shot's place; `locked` writes one `group` on both
+(one cast, one hit). So since cd57a81340 each half carries its own `boltLine` mark, as the reader MEASURED
+in the state on step 13445 (ids 381, 382). The pieces that keep no mark are the Lure Bolts of Land 7 alone
+(`src/sim/boss/marksman-la7-lure.ts`, of the Marksman's signatures the one that answers `pieceOf`; the
+reader: LA7.5, lock step 13277, eight to nine pieces, `mark` null; `lords/baron.ts` writes the word too,
+a lord's, not a role's bolt and not read by me). The sentence below is left as it was written and is
+corrected HERE; test 2 of the file never named a land and holds what it held.
+
+### His four faults, each with whose it is
+
+1. THE KNIFE'S POINT 14 px BEYOND ITS MARK'S END (LA1.6, step 14433). NOT OF THE RULES, held now by a
+   test: in every land and form, on every tick a Marksman's line or a Runner's knife is live, the shape
+   that hurts lies within its mark's capsule, beyond neither end and beside it nowhere (hold 4; the most
+   the probe read before the test was written was 4e-15 L, STATED, the probe is deleted). Both fly by one
+   rule (`role.ts`, `flownPart`: "nothing of it ... beyond its end"), and the reader's own reading of the
+   state says the same (the hurting lines end at 5.90 L and 8.88 L).
+   So it is the PICTURE of the missile. READ, not measured by me: the scene puts a shot's item on the far
+   end of the capsule's middle line (`src/scenes/level/model.ts`, hazard, "its head lies between the two"),
+   and the painter lays the missile's MIDDLE over that place (`src/world/effects/shots.ts`, `drawnAt`), the
+   missile `shot_body_max_len_L` long (`QUARREL.len`): its point stands half its length before the place
+   that hurts, whatever the shot's breadth; and both lines end at the first wall (`toFirstWall`), whose
+   paint lies over the ground's mark and under the shot. WHY the knife stands 14 px out and the bolt 0 to
+   1: UNKNOWN to me (the two differ in breadth, so in how far the capsule's middle line stops short of the
+   wall). It was so before the mark; the mark only shows it. WHOSE: the effects' painter's (`shots.ts`),
+   with the scene's builder for the layer of the wall. One line to each and to the keeper.
+2. THE MARK'S DARK EDGE AND PALE LINE OVER THE MARKSMAN'S BLUE DISC (LA4.3, LA7.5). A stand-in's disc and
+   the order of the ground's paint: the marks' painter's and the bodies' (no file of mine lists a layer).
+   On Land 1, where the body is painted, the body stands over the mark (the reader). One line to the
+   marks' painter and the keeper.
+3. THE LURE BOLT'S PIECES DRAWN AS BEADS (LA7.5). The pieces carry no mark in the state (the reader
+   MEASURED it; test 2 holds it), so nothing of b92e5fbb paints them: it is the paint of a `boltPath`
+   (the marks' painter's; he wrote at 6:58 PM MT that his paint "rounds a lane that names no footprint and
+   carries a boltPath only"). STATED, not measured: it was so before my head. One line to him and the keeper.
+4. THE RING OF EDGE ABOUT THE MIRROR (LA4.3). TRUE, and it follows from what the state says. See the pick.
+
+Also seen by him, no fault of the mark: the fan's lines each drawn whole, so their dark edges cross near
+the bow (the same matter as 4: marks of one volley each edged alone); the band 1.19 L broad about a line
+that hurts 0.25 L broad (`mark_paint_outset_L`, every danger mark's rule); the knives leave from the marks'
+start while the Fox rides on through the tell (the keeper's rows O1644 and O1840, ruled a row of looks, no
+build); on the upright phone the far ends lie outside the picture.
+
+### PICKS (inside my piece; each with its plan line and how to undo it)
+
+- PICK (game-plan/boss-cards/LA4-scorched-wastes.md l.70 "a Bolt line ... connects bow to mirror face and
+  immediately continues as a reflected Bolt line"; l.73 "both halves show for the full 0.9 s"; LR490 (12) 2
+  "The track's ends are round ... at the tip and at the shooter's end" names no joint): EACH HALF KEEPS ITS
+  OWN MARK, as b92e5fbb has it. Why: the card names two Bolt lines; without the marks the halves are
+  painted as lanes that name no footprint, square-ended in the tell and no ground at all in the flight,
+  which is what O2442 cured. In the state the two marks meet tip to tip at the mirror's face and do not
+  lap (test 5); the ring the reader saw is the paint's outset about two round ends. How a joint of one
+  cast is edged is the paint's, and the word to join by is in the state already: both halves carry one
+  `Hazard.group`. To undo: `marksman.ts` lays no mark on a line where `lines` answered more than one.
+- The three picks of piece 2 stand (below).
+
+### MEASURED (alone; 12:38:14 to 12:51:02 AM MT, Dec 10, on the tree of 4df2c94cdb, the test file then uncommitted; nothing ran beside it but reads of files)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/sim/boss tests/tools/skips.test.ts`: 314 files (309 passed, 5 skipped), 5204 tests
+  (5126 passed, 0 failed, 68 skipped, 10 todo), 752.84 s. The file itself: 5 tests.
+- `node tools/skips.mjs --check`: exit 0 (139 rows).
+- Free disk after: 6,066 MB.
+- Before the test stood (12:35 AM MT, a probe, nothing committed): boss builder's guard, below.
+
+NOT RUN: `npm run build` and every folder but `tests/sim/boss` and `tests/tools/skips.test.ts` (no file of
+`src/` moves over cd57a81340, whose measure is below); the three tests that read assets-src PNGs cannot
+run in this sparse tree (below).
+
+### SLIPS OF MINE THIS STRETCH
+
+- The false example of the Sun-Mirror (above): a thing said of another land's file without reading it.
+- Two mails stamped without a clock read: "10:50 PM" (to the team of Land 5) and "11:55 PM" (to the lead;
+  the clock read after it said 11:53:44 PM). The times of this section are of clock reads.
+
+### WAITS (unchanged)
+
+On the lead's word of the main after B2: D4 (O2447), D5 (O2432), the trails as grounds (O2238), the Land 3
+record; his ruling on the three places of a cue's number (agent/data-views); the stored rides anew (O2501,
+O2508). Boss builder's guard of one stretch of open (his mail of 12:33 AM MT): his six files with the
+guard turned to read only a role's fights are green on b92e5fbb (92 passed, a probe, nothing committed);
+he drops his line of `kind` when his head and mine stand on one main.
+
 ## J2: A BOLT LINE SAYS ITS PRINTED FOOTPRINT: the Marksman's bolt of one line, the Runner's knife (the keeper's row O2442, found by the marks' painter; LR490 (12) 2; piece 2 of the rows that wait on nothing; written 11:46 PM MT)
 
 ONE line over piece 1 (6284d305cd7a741e91edbdf7babbe9c36c630f3e, TAKEN by the lead's ld3n of 11:04 PM MT
