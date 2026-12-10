@@ -34,17 +34,23 @@ export interface SoundMemory {
   lords: Record<number, true>;
   /** Each body alive that has said the snap of its links, by its number: the tick it last said it on. */
   snapped: Record<number, number>;
+  /** Each body that is under the ground, by its number: its kind (a burrower's beats `under` and `surface`). */
+  under: Record<number, DataId>;
 }
 
 /** The land's code of a level's id: "LA3" of "LA3.7". */
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], evolved: {}, alive: {}, earned: false, stages: {}, lords: {}, snapped: {} };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], evolved: {}, alive: {}, earned: false, stages: {}, lords: {}, snapped: {}, under: {} };
 }
 
 /** The word of a body's snap of its links (src/sim/contract/events.ts, ENEMY_BEATS). */
 const SNAP: Extract<SimEvent, { type: 'enemyBeat' }>['beat'] = 'linksSnap';
+
+/** The words of a burrower's going under the ground and of its coming up (the same list). */
+const UNDER: Extract<SimEvent, { type: 'enemyBeat' }>['beat'] = 'under';
+const UP: Extract<SimEvent, { type: 'enemyBeat' }>['beat'] = 'surface';
 
 /** A count's step and its floor: the reader's own, no number of the game. */
 const ONE = 1;
@@ -108,6 +114,19 @@ function goes(memory: SoundMemory, body: DataId, form: EnemyForm, out: Signal[])
   };
   if (left(body) <= NONE) out.push(signal('lastGone.body', body));
   if (left(FORM_MARK + form) <= NONE) out.push(signal('lastGone.form', form));
+}
+
+/**
+ * A body that was under the ground is up, or is gone: when no other body of its kind is under still, the loop of
+ * the kind under the ground ends (tests/sound/gen/ends-gen.ts, the PICK at `enemyBeat`; the map's row O2680). A
+ * body the sound never heard go under says nothing here. The beat `surface` itself is named by no line of the
+ * pairing or of the ends after this (it stands in tests/sound/deaf.json): it is heard here.
+ */
+function comesUp(memory: SoundMemory, id: number, out: Signal[]): void {
+  const body = memory.under[id];
+  if (body === undefined) return;
+  delete memory.under[id];
+  if (!Object.values(memory.under).includes(body)) out.push(signal('lastUp.body', body));
 }
 
 /** The two words of `riderMoved`'s key, and the ring's wall among what the rider bumps into. */
@@ -185,6 +204,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       // Gone by a kill or by a removal alike: a body the sound never saw spawn is not counted.
       const was = memory.bodies[event.id];
       delete memory.bodies[event.id];
+      // A body gone while under the ground is under it no longer, by a kill or a removal alike.
+      comesUp(memory, event.id, out);
       if (was) goes(memory, was.body, was.form, out);
       // PICK (game-plan/SOUND.md l.1073, B490: "no kills are added"): a removal the rider did not earn (the field's clearing,
       // the level's end) is no fall; `credit` says so.
@@ -328,12 +349,14 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     case 'enemyBeat':
       if (event.beat === SNAP) memory.snapped[event.id] = event.tick;
+      if (event.beat === UNDER) memory.under[event.id] = event.body;
       {
         // The beat's key holds no form: the signal carries the form of the body that said it, where the sound
         // saw it come (a body says its split before it falls, so it is known still: src/sound/low.ts).
         const said = memory.bodies[event.id];
         out.push(said ? { ...signal('enemyBeat', event.body, event.beat), form: said.form } : signal('enemyBeat', event.body, event.beat));
       }
+      if (event.beat === UP) comesUp(memory, event.id, out);
       break;
     case 'hazardEnded':
       // game-plan/SOUND.md l.453, E066: "A bolt, javelin, glob or bolt of light that missed ends at a wall or at

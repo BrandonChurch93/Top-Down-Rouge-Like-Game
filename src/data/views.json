@@ -759,6 +759,16 @@
         },
         "strikeClass": "Graze"
       },
+      "Shield Shove, Heavy Shieldbearer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Shield Shove, Heavy Shieldbearer",
+        "numbers": {
+          "cap": 1,
+          "capLater": 2,
+          "capLaterFromLand": 6
+        },
+        "strikeClass": "Hit"
+      },
       "Single Bolt, Skirmisher": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Single Bolt, Skirmisher",
@@ -927,7 +937,8 @@
       "Raise, Summoner",
       "Rank Raise, elite Summoner",
       "Fairy-ring Raise, LA7 Ring-Weaver",
-      "Fairy-ring Rank Raise, LA7 elite Summoner"
+      "Fairy-ring Rank Raise, LA7 elite Summoner",
+      "Shield Shove, Heavy Shieldbearer"
     ]
   },
   "bestiaryClasses": {
@@ -5851,7 +5862,8 @@
         "numbers": {
           "bandFrom_L": 3.2,
           "bandTo_L": 5
-        }
+        },
+        "words": {}
       },
       "Blizzard Caller": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5862,7 +5874,8 @@
           "bandFrom_L": 3,
           "bandTo_L": 5,
           "retreatInside_L": 2
-        }
+        },
+        "words": {}
       },
       "Elder Briar Witch": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5872,7 +5885,8 @@
         "numbers": {
           "bandFrom_L": 3,
           "bandTo_L": 4.8
-        }
+        },
+        "words": {}
       },
       "Houndmaster": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -5882,6 +5896,9 @@
         "numbers": {
           "bandFrom_L": 2.6,
           "bandTo_L": 4.4
+        },
+        "words": {
+          "bandWhen": "cooldown"
         }
       },
       "Sun-Priestess": {
@@ -5892,7 +5909,8 @@
         "numbers": {
           "bandFrom_L": 2.8,
           "bandTo_L": 4.6
-        }
+        },
+        "words": {}
       }
     },
     "names": [
@@ -5906,6 +5924,9 @@
       "Sun-Priestess",
       "Blizzard Caller",
       "Armillary Countess"
+    ],
+    "wordNames": [
+      "bandWhen"
     ]
   },
   "eliteMoveSounds": {
@@ -6848,6 +6869,43 @@
     ],
     "rate": 0.89,
     "trigger": "attackBeat"
+  },
+  "eliteNames": {
+    "cards": {
+      "Pack Snarl, Alpha Dire Wolf": {
+        "caster": "Alpha Dire Wolf",
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Pack Snarl, Alpha Dire Wolf",
+        "land": "LA2",
+        "lists": {
+          "rallyBodies": [
+            "Briar Thrall",
+            "Dire Wolf",
+            "Briarling"
+          ]
+        }
+      }
+    },
+    "names": [
+      "rallyBodies"
+    ],
+    "order": [
+      "Pack Snarl, Alpha Dire Wolf"
+    ]
+  },
+  "elitePlanters": {
+    "elites": {
+      "Chime Caller": {
+        "card": "Resonant Chime-Staff, Chime Caller",
+        "file": "game-plan/ENEMIES-elites.md",
+        "land": "LA8",
+        "name": "Chime Caller",
+        "part": "breakable support prop"
+      }
+    },
+    "order": [
+      "Chime Caller"
+    ]
   },
   "eliteSummons": {
     "cards": {
@@ -8659,6 +8717,166 @@
       "Geometric Formation, LA8 Swarmer, Skirmisher and Charger"
     ]
   },
+  "landRuleCarriers": {
+    "order": [
+      "Briar Snags",
+      "Lingering Bile",
+      "Sand Ridges",
+      "Shatter Shards",
+      "Cinder Fall",
+      "Fae Glamour",
+      "Geometric Formation"
+    ],
+    "rules": {
+      "Briar Snags": {
+        "bodies": [
+          "Briar Thrall",
+          "Thorn Archer",
+          "Bramble Pod"
+        ],
+        "elites": [
+          "Alpha Dire Wolf"
+        ],
+        "fights": [],
+        "giants": [
+          {
+            "body": "Briar Thrall",
+            "name": "Giant Briar Thrall"
+          }
+        ],
+        "land": "LA2",
+        "rule": "Briar Snags"
+      },
+      "Cinder Fall": {
+        "bodies": [
+          "Hellhound",
+          "Obsidian Knight",
+          "Iron Juggernaut"
+        ],
+        "elites": [],
+        "fights": [],
+        "giants": [
+          {
+            "body": "Hellhound",
+            "name": "Giant Hellhound"
+          },
+          {
+            "body": "Iron Juggernaut",
+            "name": "Giant Iron Juggernaut"
+          }
+        ],
+        "land": "LA6",
+        "rule": "Cinder Fall"
+      },
+      "Fae Glamour": {
+        "bodies": [
+          "Gloam Hound",
+          "Will-o'-Wisp",
+          "Glamour Changeling"
+        ],
+        "elites": [
+          "Huntsman of the Glade"
+        ],
+        "fights": [
+          {
+            "body": "Gloam Hound",
+            "fight": "Hob Horse-Thief"
+          }
+        ],
+        "giants": [
+          {
+            "body": "Gloam Hound",
+            "name": "Giant Gloam Hound"
+          }
+        ],
+        "land": "LA7",
+        "rule": "Fae Glamour"
+      },
+      "Geometric Formation": {
+        "bodies": [
+          "Marble Acolyte",
+          "Choir Cantor",
+          "Dawn Lancer"
+        ],
+        "elites": [],
+        "fights": [
+          {
+            "body": "Marble Acolyte",
+            "fight": "Smoke-Chain Bearer"
+          }
+        ],
+        "giants": [
+          {
+            "body": "Marble Acolyte",
+            "name": "Giant Marble Acolyte"
+          },
+          {
+            "body": "Dawn Lancer",
+            "name": "Giant Dawn Lancer"
+          }
+        ],
+        "land": "LA8",
+        "rule": "Geometric Formation"
+      },
+      "Lingering Bile": {
+        "bodies": [
+          "Marsh Leech",
+          "Venom Toad",
+          "Bloat Corpse"
+        ],
+        "elites": [],
+        "fights": [],
+        "giants": [
+          {
+            "body": "Marsh Leech",
+            "name": "Giant Marsh Leech"
+          }
+        ],
+        "land": "LA3",
+        "rule": "Lingering Bile"
+      },
+      "Sand Ridges": {
+        "bodies": [
+          "Jackal Raider",
+          "Sandstone Golem",
+          "Dune Scorpion"
+        ],
+        "elites": [
+          "Obsidian Scarab-Guard"
+        ],
+        "fights": [],
+        "giants": [
+          {
+            "body": "Jackal Raider",
+            "name": "Giant Jackal Raider"
+          },
+          {
+            "body": "Sandstone Golem",
+            "name": "Giant Sandstone Golem"
+          }
+        ],
+        "land": "LA4",
+        "rule": "Sand Ridges"
+      },
+      "Shatter Shards": {
+        "bodies": [
+          "Snow Stalker",
+          "Rime Javelineer",
+          "Shatter Wisp"
+        ],
+        "elites": [],
+        "fights": [],
+        "giants": [
+          {
+            "body": "Snow Stalker",
+            "name": "Giant Snow Stalker"
+          }
+        ],
+        "land": "LA5",
+        "rule": "Shatter Shards"
+      }
+    }
+  },
   "landRuleDamageShare": {
     "byLand": [
       0,
@@ -8931,6 +9149,36 @@
         ]
       }
     }
+  },
+  "landRuleWords": {
+    "cards": {
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+        "words": {
+          "boltBody": "Choir Cantor",
+          "fileBody": "Marble Acolyte",
+          "ramBody": "Dawn Lancer"
+        }
+      },
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Lingering Bile, LA3 Flanker, Skirmisher and Sapper",
+        "words": {
+          "ownHandBody": "Venom Toad"
+        }
+      }
+    },
+    "names": [
+      "boltBody",
+      "fileBody",
+      "ownHandBody",
+      "ramBody"
+    ],
+    "order": [
+      "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
+      "Lingering Bile, LA3 Flanker, Skirmisher and Sapper"
+    ]
   },
   "lineBreakRules": {
     "little": [
@@ -10101,6 +10349,47 @@
         }
       }
     }
+  },
+  "lordWords": {
+    "cards": {
+      "A5. Ember Litany, The Ashen Monarch": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "A5. Ember Litany, The Ashen Monarch",
+        "words": {
+          "followUp": "A4"
+        }
+      },
+      "D6. The Two Sand Glasses, Pharaoh of Dust": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "D6. The Two Sand Glasses, Pharaoh of Dust",
+        "words": {
+          "followUp": "D4"
+        }
+      },
+      "G7. Silver Footfall, The Gloaming Queen": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "G7. Silver Footfall, The Gloaming Queen",
+        "words": {
+          "followUp": "G1"
+        }
+      },
+      "R8. A Terrace Apart, The Dawn Archon": {
+        "file": "game-plan/ENEMIES-lords.md",
+        "heading": "R8. A Terrace Apart, The Dawn Archon",
+        "words": {
+          "followUp": "R7"
+        }
+      }
+    },
+    "names": [
+      "followUp"
+    ],
+    "order": [
+      "D6. The Two Sand Glasses, Pharaoh of Dust",
+      "A5. Ember Litany, The Ashen Monarch",
+      "G7. Silver Footfall, The Gloaming Queen",
+      "R8. A Terrace Apart, The Dawn Archon"
+    ]
   },
   "minutePattern": {
     "clauses": [

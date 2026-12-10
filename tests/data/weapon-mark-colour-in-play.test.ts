@@ -67,7 +67,7 @@ describe('no weapon\'s picture holds the danger colour (weapon_mark_colour_rule,
       expect(new Set(p.colours.map((c) => c.hex)).size, p.name).toBe(p.colours.length);
       for (const word of ['Dark outer rim', 'Core stroke', 'Translucent fill', 'Bright interior motion']) expect(p.colours.filter((c) => c.head.startsWith(word)), `${p.name}: ${word}`).toHaveLength(1);
     }
-  });
+  }, DECODES_PICTURES_MS);
 
   it('under the palette the plan sets, no painted pixel of a weapon\'s piece is one of the palette\'s colours; how near the pieces come under each palette is told', () => {
     const all = palettes();

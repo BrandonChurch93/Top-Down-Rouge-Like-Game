@@ -147,6 +147,53 @@ describe('what ends each loop of the sound list', () => {
     expect(counter.ended()[cue]).toBe(1);
   });
 
+  // The map's row O2680 (the keeper's rev 246; game-plan/sound/cues.tsv l.158, l.223 to l.225: one loop a kind of
+  // ground, `takes` 1). The rides of the levels send several burrowers of one kind under the ground at once: the
+  // loop sounds from the first of them under to the last of them up, and a body that is gone while under is up.
+  it('a burrower\'s loop sounds from the first body of its kind under the ground to the last of them up, or gone while under', () => {
+    type Beat = Extract<SimEvent, { type: 'enemyBeat' }>['beat'];
+    const UNDER: Beat = 'under';
+    const UP: Beat = 'surface';
+    const lines = LOOP_CUES.flatMap((cue) => pairing[cue]!.filter((line) => line.trigger === 'enemyBeat' && line.key.split(KEY_JOIN)[1] === UNDER).map((line) => ({ cue, body: line.key.split(KEY_JOIN)[0]! })));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const { cue, body } of lines) {
+      const form = 'regular';
+      const counter = new SoundCounter(start);
+      const beat = (id: number, word: Beat): SimEvent => ({ type: 'enemyBeat', id, body, beat: word, tick: TICK });
+      const gone = (id: number): SimEvent => ({ type: 'enemyKilled', id, body, form, weapon: null, credit: false, pos: AT, tick: TICK });
+      const bodies = [0, 1, 2];
+      for (const id of bodies) counter.event({ type: 'enemySpawned', id, body, form, pos: AT, tick: TICK });
+      const [one, other, third] = bodies as [number, number, number];
+      expect(counter.eventMoves(beat(one, UNDER)).fire, cue).toContain(cue);
+      counter.event(beat(other, UNDER));
+      // One of the two comes up and the other is under still: nothing of the loop ends.
+      expect(counter.eventMoves(beat(one, UP)).end, cue).not.toContain(cue);
+      expect(counter.loops(), cue).toContain(cue);
+      // A body that comes up and was never under ends nothing.
+      expect(counter.eventMoves(beat(third, UP)).end, cue).not.toContain(cue);
+      expect(counter.loops(), cue).toContain(cue);
+      expect(counter.eventMoves(beat(other, UP)).end, cue).toContain(cue);
+      expect(counter.loops(), cue).not.toContain(cue);
+      expect(counter.ended()[cue], cue).toBe(1);
+      // Gone while under, by a kill or a removal: the first of two ends nothing, the last of them ends the loop,
+      // though a body of the kind stands above the ground still.
+      counter.event(beat(one, UNDER));
+      counter.event(beat(other, UNDER));
+      expect(counter.eventMoves(gone(one)).end, cue).not.toContain(cue);
+      expect(counter.loops(), cue).toContain(cue);
+      expect(counter.eventMoves(gone(other)).end, cue).toContain(cue);
+      expect(counter.loops(), cue).not.toContain(cue);
+      expect(counter.ended()[cue], cue).toBe(2);
+      // The last body of the kind, gone while under: one end of the moment, not two.
+      counter.event(beat(third, UNDER));
+      expect(counter.loops(), cue).toContain(cue);
+      expect(counter.eventMoves(gone(third)).end.filter((ended) => ended === cue), cue).toEqual([cue]);
+      expect(counter.loops(), cue).not.toContain(cue);
+      expect(counter.ended()[cue], cue).toBe(3);
+    }
+    console.log(`burrowers' loops: ${lines.map((line) => `${line.cue} ${line.body}`).join(', ')}`);
+  });
+
   it('a carried weapon\'s loop runs on through its evolution, and ends when the weapon is fused away', () => {
     const cue = LOOP_CUES.find((loop) => pairing[loop]!.filter((line) => line.trigger === 'weaponCarried').length > 1)!;
     const [base, evolved] = pairing[cue]!.filter((line) => line.trigger === 'weaponCarried').map((line) => line.key) as [string, string];

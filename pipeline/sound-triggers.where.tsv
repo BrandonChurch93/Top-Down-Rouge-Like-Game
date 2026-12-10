@@ -44,6 +44,7 @@ trigger		runEnded	rules:runEnded	route
 trigger		runEnded.mount	rules:runEnded	route|mount
 trigger		lastGone.body	rules:enemyKilled	body
 trigger		lastGone.form	rules:enemyKilled	form
+trigger		lastUp.body	rules	body
 trigger		weaponLaidDown	rules	weapon
 trigger		runBegins	rules	
 trigger		runBegins.land	rules	land
@@ -243,6 +244,12 @@ hand	S025	Defeat: the run is lost and the panel arrives	runEnded	death
 hand	S026	Defeat screen music	app.screen	defeat
 hand	S027	Music: Title and menus theme	app.screen	title
 hand	S027	Music: Title and menus theme	app.screen	main
+hand	S027	Music: Title and menus theme	app.screen	upgrades
+hand	S027	Music: Title and menus theme	app.screen	codex
+hand	S027	Music: Title and menus theme	app.screen	stable
+hand	S027	Music: Title and menus theme	app.screen	outfitter
+hand	S027	Music: Title and menus theme	app.screen	loadout
+hand	S027	Music: Title and menus theme	app.screen	settings
 hand	S028	Music: World Map theme	app.screen	map
 hand	S029	Music: Store theme	app.screen	store
 hand	S030	Stinger: Mount won	app.mountWon	*

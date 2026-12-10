@@ -8,6 +8,7 @@
 // over live play of the carried styles, which the addendum's rule 2 keeps and its rule 1 names as the manner ("It
 // has no blur, as every dim layer").
 // The code that reads the style is the apps builder's (the page and the test of the addendum's rule 5).
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
@@ -18,13 +19,16 @@ import { addendum, held, holdsTheList, num } from './addendum-list';
 // 5,000 ms. These read the made data, the addendum and the carried styles from the disk.
 const READS_CARRIED_FILES_MS = 60_000;
 
+/** A byte copy of the carried styles (research/round7/compose/styles.json), beside this test: see the last case. */
+const CARRIED_COPY = './carried/styles.json';
+
 type Ground = { blur?: unknown; color?: unknown; _note?: unknown };
 type Added = { setting: string; file: string; line: number; like: string; where: { file: string; line: number } };
 
 describe('the ground of the chest\'s show (addendum 045)', () => {
   const a = addendum('045');
   const made = styles as unknown as Record<string, Ground | undefined>;
-  const record = (uiProvenance as unknown as { styles: { file: string; added?: { by: string; values: Record<string, Added> } } }).styles;
+  const record = (uiProvenance as unknown as { styles: { file: string; sha256: string; added?: { by: string; values: Record<string, Added> } } }).styles;
   const added = record.added?.values ?? {};
   /** The black of a ground as the styles write a colour: the last of the four numbers. */
   const blackOf = (g: Ground | undefined): number => Number(/^rgba\(0,0,0,([0-9.]+)\)$/.exec(String(g?.color))?.[1]);
@@ -71,7 +75,13 @@ describe('the ground of the chest\'s show (addendum 045)', () => {
   }, READS_CARRIED_FILES_MS);
 
   it('changes nothing the carried styles hold: every name of theirs stands as it was carried, and the only names more are the made grounds', () => {
-    const carried = JSON.parse(readFileSync(new URL(`../../${record.file}`, import.meta.url), 'utf8')) as Record<string, unknown>;
+    // The carried styles are read from a copy every seat holds (CARRIED_COPY), not from the planning record: by
+    // the disk rule most seats hold no file of research/, and this case failed there for a missing file (the
+    // lead's word pb31, Dec 10, 2026, 11:02 AM MT). The copy is held, byte for byte, to the file the build
+    // read: its sha256 is the one the made data's record names for that file, so a copy gone stale is red here.
+    const bytes = readFileSync(new URL(CARRIED_COPY, import.meta.url));
+    expect(createHash('sha256').update(bytes).digest('hex'), `${CARRIED_COPY} is a byte copy of ${record.file} as the build read it`).toBe(record.sha256);
+    const carried = JSON.parse(bytes.toString('utf8')) as Record<string, unknown>;
     for (const [k, v] of Object.entries(carried)) expect(made[k], k).toEqual(v);
     expect(Object.keys(made).filter((k) => !Object.hasOwn(carried, k)).sort()).toEqual(Object.keys(added).sort());
     expect(Object.keys(added).length).toBeGreaterThan(0);

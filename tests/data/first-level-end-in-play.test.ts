@@ -482,7 +482,7 @@ describe('the first level comes to its end where the data says, in play', () => 
     // Of use: the list is no flat one and no straight one (the curve's last part bends it).
     const steps = needs.slice(1).map((need, i) => need - needs[i]!);
     expect(new Set(steps).size).toBeGreaterThan(1);
-  });
+  }, RUNS_THE_LOOP_MS);
 
   it('lays for each body he kills a gem of its own setting, and makes or loses no experience on the ground', () => {
     const { gems } = ride();

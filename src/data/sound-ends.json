@@ -8,10 +8,10 @@
       "attackBeat": 6,
       "bossBeat": 4,
       "bossKilled": 2,
-      "enemyBeat": 4,
       "hazardEnded.owner": 1,
       "lastGone.body": 35,
       "lastGone.form": 1,
+      "lastUp.body": 4,
       "lordKilled": 3,
       "riderMoved": 6,
       "ringFell": 2,
@@ -24,7 +24,7 @@
       "weaponFired.last": 1,
       "weaponLaidDown": 3
     },
-    "lines": 244,
+    "lines": 274,
     "loops": 83
   },
   "ends": {
@@ -558,8 +558,8 @@
     ],
     "E032": [
       {
-        "key": "enemy_la2_root_creeper|surface",
-        "trigger": "enemyBeat"
+        "key": "enemy_la2_root_creeper",
+        "trigger": "lastUp.body"
       },
       {
         "key": "enemy_la2_root_creeper",
@@ -608,8 +608,8 @@
     ],
     "E097": [
       {
-        "key": "enemy_la3_mud_lurker|surface",
-        "trigger": "enemyBeat"
+        "key": "enemy_la3_mud_lurker",
+        "trigger": "lastUp.body"
       },
       {
         "key": "enemy_la3_mud_lurker",
@@ -622,8 +622,8 @@
     ],
     "E098": [
       {
-        "key": "enemy_la4_dune_wyrmling|surface",
-        "trigger": "enemyBeat"
+        "key": "enemy_la4_dune_wyrmling",
+        "trigger": "lastUp.body"
       },
       {
         "key": "enemy_la4_dune_wyrmling",
@@ -636,8 +636,8 @@
     ],
     "E099": [
       {
-        "key": "enemy_la5_ice_burrower|surface",
-        "trigger": "enemyBeat"
+        "key": "enemy_la5_ice_burrower",
+        "trigger": "lastUp.body"
       },
       {
         "key": "enemy_la5_ice_burrower",
@@ -858,6 +858,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "map",
         "trigger": "app.screen"
       },
@@ -889,6 +913,30 @@
       },
       {
         "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
         "trigger": "app.screen"
       },
       {
@@ -960,6 +1008,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "store",
         "trigger": "app.screen"
       },
@@ -994,6 +1066,30 @@
         "trigger": "app.screen"
       },
       {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
+        "trigger": "app.screen"
+      },
+      {
         "key": "map",
         "trigger": "app.screen"
       },
@@ -1025,6 +1121,30 @@
       },
       {
         "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "upgrades",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "codex",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "stable",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "outfitter",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "loadout",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "settings",
         "trigger": "app.screen"
       },
       {
