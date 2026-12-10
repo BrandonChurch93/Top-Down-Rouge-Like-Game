@@ -147,15 +147,14 @@ function filesNaming(part: string): string[] {
  *  - open.ts holds the first weapons' painters and every part's word; index.ts hands each its setting.
  *  - kegs.ts names the Fireball's blast for a foe's keg under the word KEG_FLASH.by 'fire', which is not the game's
  *    (held below): were it, fx-fireball would be "always".
- *  - mutations.ts names the Blight Curse's strike for the blight line's burst and stain WHERE THE BOOK HOLDS NO
- *    FRAME OF fx-rot ("until the pack carries the part fx-rot"): the shared pack carries it and the table holds it
- *    "always" (held below), so the strike is asked by the Curse alone; the drive's two books of real frames reach
- *    no such ask.
+ *  - mutations.ts named the Blight Curse's strike for the blight line's burst and stain where the book held no
+ *    frame of fx-rot, and the Frost Horn's gust for the breath where it held none of fx-frost, until Dec 10, 2026
+ *    (O2533): both are gone, and the clause NO FALL-BACK BORROWS A WEAPON'S PICTURE below holds it so.
  */
 const NAMED_IN: Record<string, string[]> = {
   'fx-cathedral': ['cathedral.ts'],
   'fx-comet': ['comet.ts'],
-  'fx-curse': ['mutations.ts', 'open.ts'],
+  'fx-curse': ['open.ts'],
   'fx-eagle': ['falcons.ts'],
   'fx-eaglebolt': ['falcons.ts'],
   'fx-falcon': ['falcons.ts'],

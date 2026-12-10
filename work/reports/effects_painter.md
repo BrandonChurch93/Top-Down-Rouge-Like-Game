@@ -1,5 +1,44 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 12:22 AM MT: FX38 rev 1: NO LINE THAT IS NO WEAPON'S BORROWS A WEAPON'S PICTURE: THE TWO DEAD FALL-BACKS OF THE BLIGHT AND THE FROST ARE OUT (O2533's second thing; my row by rule 24, named to the lead in fx42 at 12:07 AM)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): nothing here is a look called finished; no look moves by this piece.
+
+THE TREE: the commit of this entry on `agent/world-effects-looks`, over 1267445c91a263d3e3e59020732b9d7da4559b2d (FX37 rev 1, TAKEN by the lead's FX41). Main is NOT merged under (his FX41: "QUESTION 1: YES, main stays unmerged under it"; and a handed-in sha takes no merge of main). RED 4dbcef232fd80d28379024a13763b7140f3e02b1, then this commit, GREEN.
+
+WHAT WAS WRONG: three painters of mutations.ts kept an answer "until the pack carries the part": the rot's burst at a death and the stain of the spread fell back to the Blight Curse's strike (fx-curse), the frost line's breath to the Frost Horn's gust (fx-horn), the steel line's pulse to the Iron Bulwark's wave (fx-bulwark). The first two are parts with a list in `src/world/effects/held-by.json`: the day the sheets builder loads a part's group by the weapons held, a fall-back to one of them asks a picture that is not loaded, or lays a weapon's picture in a run where nobody holds that weapon. DEAD TODAY, MEASURED: `public/assets/common/pack.json` holds 4 frames of fx-rot, 12 of fx-frost and 5 of fx-pulse, and `pipeline/art/held.json` holds none back, so the game reaches none of the three.
+
+THE RED (4dbcef23): `tests/world/effects/held-by.test.ts`, the clause NO FALL-BACK BORROWS A WEAPON'S PICTURE: with any one "always" part taken out of the book, a line that is no weapon's asks no part with a list. MEASURED before the cure, 1 failed of 6: "without fx-frost, the line shape mutation_frost asks fx-horn"; "without fx-rot, the line burst asks fx-curse"; "without fx-rot, the line shape mutation_blight asks fx-curse". The drive now says the six lines' ids as a state too (a death's burst is told by one) and can drive a choice of lines.
+
+THE CURE (inside my files; nothing of src/sim, src/scenes or the contract):
+- `rotBurst`: a book without the three keys of fx-rot lays nothing. The two pieces of the Curse's strike (a splash and a flash) are gone, and with them `STRIKE_FRAME`, the import of `CURSE_PART`, and `ROT_BURST.from`, `.flashGone`, `.glow`, `.splashFlat`, which nothing else read. `ROT_BURST.splash` and `.reducedCap` stay (the keys read them).
+- `sporePuff`: a book without `fx-rot/stain` lays the curls alone. `PUFF.stain` and `PUFF.stainTint` are gone (read by the fall-back alone).
+- `frostBreath(book, settings, stages, places?)`: the `gust` it was handed is gone from its signature; a book without a stage's four keys lays nothing. index.ts hands it none.
+
+PICKS (5, each inside my piece):
+1. The blight's and the frost's fall-backs go out whole, with no other stand-in in their place: where a part is missing nothing is laid, and never another weapon's picture. src/world/effects/held-by.json l.7 (fx-curse: blight_curse) and l.17 (fx-horn: frost_horn, frostfire_maelstrom).
+2. The pulse's fall-back to the Bulwark's wave STAYS: fx-bulwark is "always" in the table, so it borrows nothing that may be unloaded, and the clause passes with it. It is as dead as the other two; I leave it and name it here rather than widen the piece. `steelPulse(book, settings, radiusL, wave)`, mutations.ts.
+3. Four clauses of the old two-piece burst left tests/world/effects/flashes.test.ts ("THE MEASURE: every picture ... within the body's own picture", "is laid only on a burst the scene marks", "the bright moment is on the body first", "obeys the player's slider and Flashing"): each held the strike's two pieces, which no longer exist. The live rules of the burst from its keys stand in tests/world/effects/keys.test.ts ("the rot's splash at a death, from take 3's keys": the measure, the order over the death, the slider and Flashing, the blight's id). Two clauses of that describe stay and now read the keys: laid over the death's own pieces by the register's painter; no longer than the death.
+4. That file's book now holds fx-rot, so its general clauses (O1146's kept life, the stain at a death, the cap with the curls) run over the part the game lays.
+5. The three clauses "until the pack carries the part ..." of keys.test.ts became the rule of today: without the keys nothing (the burst, at every share and every word of Flashing, and with one key of three missing); the curls alone (the stain); nothing (the breath, at every stage and share, and in the register). mutations.test.ts and flare-flashing.test.ts say the same of the breath; the steel line stays named there as the one line that lays a light where its part is lacking.
+
+SEEN WHILE AT IT, NOT CHANGED (it is the look as it already was): the stain of the part is held under the plan's most TOGETHER with the curls, so at half the brightness slider it is weaker than at the whole slider but not half as strong (MEASURED in the clause "answer a circle alone and are dimmed by the brightness": at the share 0.2 of the life). The old clause read "half" off the Curse's strike, which the game did not lay.
+
+MEASURED ON THIS TREE (12:15 to 12:21 AM):
+- the quick list (tests/world/effects, engine-math, no-clock, ground-snares-pools, weapon-shapes, skips): 66 files, 1,073 passed / 0 failed / 0 skipped, 5 expected fail (1,077 before: the four clauses of pick 3); `node tools/skips.mjs --check` PASS;
+- the 18 other test files that read world/effects: 204 passed / 0 / 0; the six readers: 6 files, 196 passed / 0 / 0 (both before the last edit, which touched one test file of the quick list alone; the quick list and tsc were run again after it);
+- `npx tsc --noEmit -p .` exit 0; `node tools/build.mjs` exit 0 (1,009 files, 151.68 MiB, written into memory by a link and removed); `node tools/marks.mjs` exit 0 (1,173 pictures; no ASSETS.md row and no `original` moved); `node pipeline/parts.mjs --check` PASS.
+- The whole npm test was not run (the lead's rule). src/data/MANIFEST.json NOT MOVED. NO STORED RIDE MOVES: src/sim is untouched and a painter changes nothing of the state.
+- Free disk 1,629 MB after.
+
+NO SHEET: no look moves. STATED from the two measures above (the pack holds every key, nothing is held back): the paths taken out were not reached by the game. No still was made to show it.
+
+NOT DONE: the pulse's fall-back (pick 2). The first thing O2533 named stands as it was: fx-censer, fx-greatsword and fx-bell are held for every ride for one borrowed frame each (the puff's curls, the wings' blade, the sparks' strike). MY PICK: no cure now: it costs memory alone, and a re-cut that frees them moves frames' names, which reaches the packer.
+
+TAKES: 41 in all since Dec 3, 2026, 2:32 AM MT; none new; 9,950 working minutes.
+
 ## Dec 9, 2026, 11:52 PM MT: FX37 rev 1, MY ONE HEAD, HANDED IN ON THE LEAD'S WORD OF 11:44 PM (his fx39: "OWED BY YOU: your ONE head by full sha ... pairs with the weapons 63b62048 ... both in one round or neither"): THE WILD HUNT'S MARK, THE SHATTER'S SHARDS, THE PENNANT'S BARBS, THE TABLE OF WHO DRAWS EACH FX PART
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
