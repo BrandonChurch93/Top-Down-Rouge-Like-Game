@@ -101,6 +101,120 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: WHAT A LANE HURTS IS ITS CARD'S RECTANGLE, THE CONTRACT'S BOX (the keeper's row O783, the part left of it; the lead's br170 of 7:54 AM MT, Dec 10, 2026: "YES to your pick: after the three places of the cue, failing test first, named A MOVER if a ride moves"; written 12:51 PM MT)
+
+Five commits over 3ba694ef942487fd1b3a6295e6539b38ed7b7dfb (LISTED by the lead's br171 of 8:47 AM MT), no
+merge of main into it. The head that holds this record is the hand-in. **A MOVER**: seven stored rides (below).
+
+| sha | what |
+| --- | --- |
+| 618a2e17 | RED: `tests/sim/boss/role-band-box.test.ts` |
+| 9e1e3621 | GREEN: `role.ts` `bandOn`, `leadingBand`, `laneTold`, `rolledPart` give the contract's BoxShape; `boltOn`, `boltTold`, `flownPart` keep the capsule; the roles' callers and `tests/sim/boss` turned |
+| 9926f5a9 | two readers of other folders read a lane's rectangle, each LENT BY NAME: `tests/lands/la5/boss-cards.ts` (the team of Land 5, 10:33 AM MT) and `reach` of `tests/world/marks/ring-fence-wired.test.ts` (the marks' painter, 10:34 AM MT) |
+| fd1efbaf | `src/world/effects/dev/dev.ts`, two words, `laneTold` to `boltTold` (the effects' painter, LENT BY NAME, 10:35 AM MT) |
+| fbcf1f9e | `tests/scenes/level/lane-read.ts`, `backOf` (the scene's builder, LENT BY NAME, 10:46 AM MT, on his condition: the bosses' builder's bytes of that file, whole, from 0fbaa7767536c2e7239ac8889242047f4563bfd1; blob 511cd83a) |
+
+### What was there (READ on 3ba694ef, the same on main 57b00891)
+
+- `role.ts`, `bandOn` and the three that ask it: a STAND-IN since Dec 3, 2026 (the lead's words of 5:25 and
+  5:27 PM MT), a capsule as wide as the lane drawn in at both ends, "until the lead mails that every reader
+  takes a box". Its four corners fell short of the card's rectangle. A Bolt line was made by the same function.
+- MEASURED before (the table of O790 further down this file, tests/sim/boss/role-corners.measure.test.ts): of
+  the five cards whose mark carries the card's rectangle, the corners of the mark's box lay 0.207 to 0.373 L
+  from what was told; a rider's middle on the farthest corner was NOT hit by 0.053 L on the two Swoops and
+  hit on the other three.
+
+### What stands now
+
+- `bandOn(lane, wide, back, front)`: the box of the part of the lane from `back` to `front`, as wide as the
+  lane, cut at the lane's own two ends. `leadingBand`, `laneTold`, `rolledPart` are that box of their numbers.
+- `boltOn`, `boltTold`, `flownPart`: the capsule a Bolt line was, round ended and drawn in so that it reaches
+  past neither end of the line, byte for byte the shape it had. The Marksman's bolts (`marksman.ts`,
+  `marksman-la5.ts`), the Runner's knives (`runner.ts`) and a beat's flown piece (`beat.ts`) ask these.
+- What changes in play: a lane's corners hurt and are told. Nothing else: widths, depths, times as they were.
+
+### PICKS (3; each written where it stands)
+
+1. `src/sim/boss/role.ts`, `bandOn`: a part with no depth is the line across the lane, a box of nought half
+   length lying across it (src/sim/contract/types.ts, BoxShape, says such a box "has no normal"; the plan names
+   no shape for a band of no depth, ENEMIES-bosses.md l.155). To undo: the one branch of `bandOn`.
+2. `src/sim/boss/role.ts`, `boltOn`: a Bolt line stays a swept disc, a capsule (GAME-PLAN-settings.md l.146,
+   l.154; ENEMIES-bosses.md l.156), though it was made by the lane's function before. To undo: ask `bandOn`.
+3. LEFT AS THEY ARE, not mine or ruled: W4 Muster Line's own shape (the lead's ruling of Dec 8); the
+   signatures' own capsule lanes (`skylord-la6.ts` l.136, `warlord-la2.ts` l.114, `skylord-la2.ts` l.122,
+   `warlord-la5.ts` l.187: their lands' teams'); `src/sim/boss/lane.ts` (the bosses' builder's);
+   `src/sim/enemies/hand.ts` LaneCapsule (the enemies' builder's). Both builders told at 10:42 AM MT.
+
+### MEASURED on fbcf1f9e48208d7306d738d428f3f3e956a9e05f (tree clean; one whole run, ALONE, niced, 11:42:10 AM to 12:50:22 PM MT; beside it only file reads and mails)
+
+| what | result | time |
+| --- | --- | --- |
+| `tsc --noEmit` | exit 0 | 11:42:10 to 11:42:27 |
+| `npm run build` | exit 0 (dist removed after) | 11:42:27 to 11:42:56 |
+| `node tools/replay.mjs` | 16 of 23 equal; 7 MOVED (below) | 11:42:56 to 12:01:32 |
+| vitest: `tests/sim/boss`, `tests/lands` whole, `tests/tools/skips.test.ts`, `tests/scenes/level/stampede`, `lane-ride`, `seam-marks`, `tests/world/marks/ring-fence-wired` | 428 files: 423 passed, 5 skipped (the five measures ridden only when asked); 7,510 tests: 7,368 passed, 0 failed, 2 expected fail, 131 skipped, 9 todo; 2,925.60 s | 12:01:32 to 12:50:20 |
+| `node tools/skips.mjs --check` | exit 0 | 12:50:22 |
+| the corners' measure (`LANE_CORNERS=1`, alone) | S1, S4, the drum of land 4, R3, Bo2: the corners of the mark's box 0.000 L from what is told, the corners of the band's rectangle 0.000 L from what hurts | 12:50:42 to 12:50:47 |
+
+Free disk 4,787 MB at the run's end, 4,943 MB with dist removed.
+
+Also MEASURED earlier, on heads under this one:
+- on 9e1e3621, a wide run ALONE (8:36:12 to 10:15 AM MT, 5,971.59 s; `tests/sim/boss`, `tests/lands`,
+  `tests/scenes`, `tests/sim/integration`, `tests/world`; 1,212 files): `tests/sim/boss` and
+  `tests/sim/integration` 0 failed; three readers of other folders red on a box (`backOf` of the scene's
+  lane-read, `reach` of the marks' ring-fence-wired, `capsule` of Land 5's boss-cards): the three loans above
+  cure them; every other red was the clone's (pictures of assets-src and one research file not checked out).
+- on 9926f5a9's files of Land 5, whole `tests/lands/la5` ALONE (10:35:54 to 10:41:05 AM MT): 15 files, 380
+  passed, 0 failed (asked by the team of Land 5 with their yes).
+- 50 test files of other folders that read the roles (bots, data, sim/enemies, sim/rider, sound, tools, ui):
+  50 passed; 1,083 tests passed, 3 expected fail, 1 todo (132.25 s).
+
+### THE MOVED RIDES (7 of 23; `node tools/replay.mjs` on fbcf1f9e; record /tmp, not committed)
+
+| ride | first checkpoint that differs | the end |
+| --- | --- | --- |
+| replays/la1-5-all-seed-0.json | 46 of 143 (world tick 13200) | not said to differ |
+| judged/la1-5-none-seed-20261202-phone-upright.json | 42 of 136 (13200) | not said to differ |
+| judged/la1-5-none-seed-20261202-wide.json | 41 of 139 (13367) | not said to differ |
+| judged/la1-5-none-seed-20261203-ipad.json | 41 of 49 (13200) | not said to differ |
+| judged/la1-5-none-seed-20261205-wide.json | 42 of 44 (13897) | not said to differ |
+| judged/la1-5-none-seed-20261206-phone-upright.json | 41 of 111 (13200) | not said to differ |
+| replays/la7-5-all-seed-0.json | 94 of 129 (31495) | differs (played null) |
+
+la7-5-all-seed-0 moved already on the listed head (by 1852d4a2, at checkpoint 95 of 129: MEASURED on cccac6c9,
+22 of 23). The six of la1-5 are new with this head: each differs from the first checkpoint of the level's
+boss fight. UNKNOWN whether the play of those six differs to the eye or only the state's words (a box where a
+capsule stood): not measured. The stored rides are not made anew by me (the lead's: once, on his join).
+
+### What a player sees (one sheet)
+
+- A lane that a boss or its drum travels (S1 Swoop, S4 Cross Swoop, the drum of land 4, R3 Wheel and Gore,
+  Bo2 Fuse Roll) hurts to the four corners of the rectangle its mark shows. Before, the corners of the two
+  Swoops were safe ground by 0.053 L though painted; now what is painted is what hurts.
+- Bolts and knives: as before, round ended.
+- A LOOK IS OWED (the lead's ld3o) for the one lane told with no mark of its own, the haul-back of Land 8's
+  Bombardier (`bombardier-la8.ts` l.363): asked of floor reader 3 on this head; NOT LOOKED AT until he answers.
+
+### NOT RUN
+
+- The whole `npm test` (the lead's T51). `tests/world` beyond the marks' ring-fence-wired, `tests/scenes`
+  beyond the three files named, and every test that decodes pictures: my sparse clone holds no pictures of
+  assets-src (seen red for that cause alone in the wide run on 9e1e3621).
+- THROWN AWAY: a whole run on fd1efbaf begun 10:42:07 AM and killed 11:09 AM MT for the red of trial t64 (I
+  worked beside it: a commit and a push at 10:47 AM); its tsc, build and replay ended, its vitest did not.
+
+### BESIDE THIS PIECE, the same morning: EXPECTED FAIL D6 of Land 3 (the keeper's row O2753)
+
+On the join of trial t64 (932aadc7) `tests/lands/la3/level-4-ride`, `level-6-ride`, `level-10-ride` went red
+in the helpers' clause. MEASURED by a probe not committed: one guard of twelve on each ride is born at the
+field's free place beside a told entry mark that a solid of the field covers (0.357 L, 0.326 L, 0.727 L off;
+a medium solid, a pillar, a small solid). A FAULT THAT LAY ASLEEP in `src/sim/boss/warlord.ts`, `entryMarks`
+(mine): marks are laid on the ring's wall at equal steps with only the rider's clearance asked. The weapons'
+head of the trial moved the rides onto it. Carried as an expected fail in ONE commit of tests alone,
+b79ec92ff6da0fe4caffa2aacfa098b6840aaa16 (agent/land-3-t64, only parent 932aadc7; taken by the lead's br172
+of 11:56 AM MT). THE CURE IS OWED BY ME, one head over this one, failing test first (br172); it takes the mark
+of `tests/lands/la3/level.ts` and its row out once the join that holds them is main.
+
 ## J2: A CUE'S NUMBERS BY THE DATA'S NAME; THE STALE TODO OF O1988 OUT (the keeper's rows O2536, O2537, O2538, O2579, O1988; written Dec 10, 2026, 8:03 AM MT)
 
 Two commits over 1852d4a26707c8207472e60441534db38d750d82 (listed by the lead's br170 of 7:54 AM MT), no
