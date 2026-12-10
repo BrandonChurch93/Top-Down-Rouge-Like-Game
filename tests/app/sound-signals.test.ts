@@ -323,11 +323,12 @@ describe('the results that stand (app.resultsLine)', () => {
 
 describe('the watch over a core', () => {
   /** A stand-in for the core: a screen, a view and a banner that a press may move. */
-  function core(): { now: Stands; view: unknown; banner: string | null; asked: [string, string][]; read: Parameters<typeof watchApp>[1] } {
+  function core(): { now: Stands; view: unknown; banner: string | null; ended: { run: unknown; lost: number; won: number } | null; asked: [string, string][]; read: Parameters<typeof watchApp>[1] } {
     const held = {
       now: at('main_menu'), view: undefined as unknown, banner: null as string | null, asked: [] as [string, string][],
+      ended: null as { run: unknown; lost: number; won: number } | null,
       read: {
-        screen: () => held.now, view: () => held.view, banner: () => held.banner,
+        screen: () => held.now, view: () => held.view, banner: () => held.banner, results: () => held.ended,
         role: (on: Stands, control: string) => { held.asked.push([on.id, control]); return control === 'nowhere' ? null : 'primary'; },
       },
     };
@@ -366,6 +367,28 @@ describe('the watch over a core', () => {
     expect(keep(made.take())).toEqual([sig('app.screen', 'title'), sig('app.saveFailed')]);
     watch.look();
     expect(made.take()).toEqual([]);
+  });
+
+  it('tells the results of a run once, when they stand: not again when a screen opened from them is closed, and again for another run', () => {
+    const made = make();
+    const held = core();
+    const watch = watchApp(made.heard, held.read);
+    const lines = (): Signal[] => made.take().filter((signal) => signal.trigger === 'app.resultsLine');
+    // A run has ended and its death moment is still on: the results do not stand yet.
+    held.now = at('hud', 'hud_wave');
+    held.ended = { run: {}, lost: NOW, won: WAS };
+    watch.look();
+    expect(lines()).toEqual([]);
+    held.now = at(RESULTS[1]);
+    watch.look();
+    expect(keep(lines())).toEqual([sig('app.resultsLine', 'stat'), sig('app.resultsLine', 'goldLost')]);
+    watch.look();
+    watch.press('upgrades', () => { held.now = at('upgrades'); return 'screen' as const; });
+    watch.press(NAMES.back, () => { held.now = at(RESULTS[1]); return 'screen' as const; });
+    expect(lines()).toEqual([]);
+    held.ended = { run: {}, lost: WAS, won: WAS };
+    watch.look();
+    expect(keep(lines())).toEqual([sig('app.resultsLine', 'stat')]);
   });
 
   it('a press that threw leaves the next press its own sound', () => {

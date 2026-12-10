@@ -325,12 +325,17 @@ export function createAppSounds(send: (signal: Signal) => void, names: AppNames)
 /** A deed that is none: no screen asks it, so it has no sound. */
 const NO_DEED: Deed = { type: '' };
 
-/** What the watch reads of the core: the screen that stands, its view, the role of a control on a screen, the banner. */
+/** The gold line of the results that names what the route did not keep, by its text key (src/ui/binders/results.ts, goldLines). */
+export const GOLD_LOST = 'run.result.gold_lost';
+
+/** What the watch reads of the core: the screen that stands, its view, the role of a control on a screen, the banner, the results of the run that ended. */
 export interface AppReaders {
   screen(): Stands;
   view(): unknown;
   role(on: Stands, control: string): string | null;
   banner(): string | null;
+  /** What the results of the run that ended name, and the run they are of (any value that is another for another run); null while no run has ended. */
+  results(): (ResultsLines & { run: unknown }) | null;
 }
 
 /** The map over a core: the core says a press and a step, and the watch reads the rest. */
@@ -342,6 +347,17 @@ export interface AppWatch {
 }
 
 export function watchApp(heard: AppSounds, read: AppReaders): AppWatch {
+  /** The run whose results were told: a screen opened from the results and closed again comes back to results at rest (src/app/core.ts, riseStep), and they are not told twice. */
+  let told: unknown = null;
+  function look(): void {
+    const now = read.screen();
+    heard.stands(now, read.view(), read.banner());
+    if (!RESULTS.some((id) => id === now.id)) return;
+    const lines = read.results();
+    if (lines === null || lines.run === told) return;
+    told = lines.run;
+    heard.results(lines);
+  }
   return {
     press(control, take) {
       const on = read.screen(), view = read.view();
@@ -350,9 +366,9 @@ export function watchApp(heard: AppSounds, read: AppReaders): AppWatch {
       // A press that threw did no deed the next press may sound.
       try { taken = take(); } catch (thrown) { heard.deed(NO_DEED); throw thrown; }
       heard.pressed({ control, taken, on, view, now: read.screen(), viewNow: read.view(), role });
-      heard.stands(read.screen(), read.view(), read.banner());
+      look();
       return taken;
     },
-    look() { heard.stands(read.screen(), read.view(), read.banner()); },
+    look,
   };
 }
