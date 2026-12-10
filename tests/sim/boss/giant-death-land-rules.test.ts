@@ -35,7 +35,17 @@
 // damage or speed status"), so l.37 and l.59 do not name it; this file holds it by l.517, as the ridge's own
 // file reads that line ("every ridge, pending or live, crumbles" at "the fight's end"). Only the tell is held
 // here, as the row asks: a ridge already raised at his death also stands on to its end (MEASURED by the same
-// probe on the Giant Jackal Raider), and no line here holds that.
+// probe on the Giant Jackal Raider); the block of row O2805, below, holds that.
+//
+// THE CREST ALREADY RAISED (row O2805; the lead's ruling of Dec 10, 2026, 1:39 PM MT, his pb38, on l.517 read
+// by him on main: "the end of a giants ring fight is an arena boundary, so l.517 reaches his death: his told
+// Sand Ridge (pending) is dropped on the tick of his death, AND a crest already raised (live) is dropped then
+// too"). The second block below, added 1:41 PM MT: each of the two giants of Land 4 killed while the crest of
+// his ridge stands raised. The knight is set on the far side of the giant from the ridge before the tell's
+// end, so that he lies under no crest and the ridge's own recheck raises it (l.564); the place is the ridge's
+// own centre turned about the giant's feet, no number of mine. MEASURED on main 57b00891: the ridge and its
+// crest stand on the tick of his death (tick 409, the Giant Jackal Raider; tick 441, the Giant Sandstone
+// Golem). FAILS.
 //
 // Every name and number is read from the modules' own exports, the data or the fixture; none is typed.
 import { describe, expect, it, vi } from 'vitest';
@@ -44,7 +54,7 @@ import type { Enemy, EnemyHit, Fixture, Hazard, LevelId, SimEvent, State } from 
 import { lords } from '../../../src/sim/boss/lords/index';
 import { enemies } from '../../../src/sim/enemies/index';
 import { BILE_GIANT, BILE_POOL, SNAG, SNAG_GIANT } from '../../../src/sim/enemies/landrule';
-import { RIDGE, RIDGE_GIANTS } from '../../../src/sim/enemies/ridges';
+import { RIDGE, RIDGE_GIANTS, ridgeOf } from '../../../src/sim/enemies/ridges';
 import { TEST_WEAPON } from './helpers';
 
 /**
@@ -130,9 +140,13 @@ function told(c: Carrier): { f: Real; giant: Enemy; laid: Hazard[] } {
   return { f, giant, laid: effectsOf(f.state, id, c.hand) };
 }
 
-/** A weapon's hit that takes all the health the giant has, as the enemies' module passes it on; then the tick's clean-up. */
+/**
+ * A weapon's hit that takes all the health the giant has, as the enemies' module passes it on; then the tick's
+ * clean-up. The hit pierces (EnemyHit.pierces), so that a guard that is up halves nothing of it
+ * (ENEMIES-behaviours.md l.163, "weapons flagged as piercing bypass guard": the Giant Sandstone Golem's).
+ */
 function kill(f: Real, giant: Enemy): boolean {
-  const hit: EnemyHit = { enemyId: giant.id, amount: giant.hp, weapon: TEST_WEAPON, crit: false };
+  const hit: EnemyHit = { enemyId: giant.id, amount: giant.hp, weapon: TEST_WEAPON, crit: false, pierces: true };
   const { killed } = f.modules.boss.damage(f.state, f.ctx, giant, hit);
   enemies.cleanUp(f.state, f.ctx);
   f.events.push(...f.ctx.takeEvents());
@@ -160,6 +174,49 @@ for (const c of CARRIERS) {
       // The tick of his death: every effect of the rule under his id is spent or off the list.
       expect(standing(f.state, giant.id, c.hand), `tick ${f.state.clock.tick}, the tick of his death`).toEqual([]);
       // And none stands again, comes live or is raised: through every tick the effect would have stood.
+      while (f.state.clock.tick <= last) {
+        f.tick();
+        expect(standing(f.state, giant.id, c.hand), `tick ${f.state.clock.tick}`).toEqual([]);
+      }
+    });
+  });
+}
+
+/** The giants whose rule raises a solid of the field (ridges.ts, RIDGE_GIANTS): the crest of a ridge already raised at his death. */
+const RAISERS: readonly Carrier[] = CARRIERS.filter((c) => c.hand === RIDGE);
+
+/** The giant in his fight, on the first tick the crest of his ridge stands raised under his id; the knight set aside from it first. */
+function raised(c: Carrier): { f: Real; giant: Enemy; laid: Hazard[] } {
+  const { f, giant, laid } = told(c);
+  // The knight on the far side of the giant from the ridge: the ridge's centre turned about the giant's feet.
+  const { mid } = ridgeOf(laid[0]!);
+  f.state.rider.pos = { x: giant.pos.x + (giant.pos.x - mid.x), y: giant.pos.y + (giant.pos.y - mid.y) };
+  const tellEnds = Math.max(...laid.map((h) => h.liveAt));
+  until(f, () => crestsOf(f.state, giant.id).length > 0 || f.state.clock.tick > tellEnds, `the tell of the ridge of ${c.name} ends`);
+  return { f, giant, laid: effectsOf(f.state, giant.id, c.hand) };
+}
+
+for (const c of RAISERS) {
+  const at = fightOf(c.name);
+  describe(`${c.name} (${at.level}), killed while the crest of his land's rule stands raised (ENEMIES-behaviours.md l.517; the lead's ruling of Dec 10, 2026, 1:39 PM MT)`, () => {
+    it('the crest stands raised under his id, a solid of the field, while he lives and his fight goes on (the case)', () => {
+      const { f, giant, laid } = raised(c);
+      expect(f.state.boss?.stage).toBe('fight');
+      expect(giant.gone).toBe(false);
+      expect(laid.length).toBeGreaterThan(0);
+      expect(laid.map((h) => h.phase)).toEqual(laid.map(() => 'live'));
+      expect(crestsOf(f.state, giant.id)).toHaveLength(laid.length);
+      for (const h of laid) expect(h.endAt).toBeGreaterThan(f.state.clock.tick);
+    });
+
+    it('"Drop pending or live land effects on an arena boundary": on the tick of his death no ridge and no crest of his stands, and none after', () => {
+      const { f, giant, laid } = raised(c);
+      expect(crestsOf(f.state, giant.id).length).toBeGreaterThan(0);
+      const last = Math.max(...laid.map((h) => h.endAt));
+      expect(kill(f, giant)).toBe(true);
+      expect(f.events.some((e) => e.type === 'bossKilled')).toBe(true);
+      expect(f.state.boss).toBeNull();
+      expect(standing(f.state, giant.id, c.hand), `tick ${f.state.clock.tick}, the tick of his death`).toEqual([]);
       while (f.state.clock.tick <= last) {
         f.tick();
         expect(standing(f.state, giant.id, c.hand), `tick ${f.state.clock.tick}`).toEqual([]);
