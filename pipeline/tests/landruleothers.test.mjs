@@ -9,7 +9,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData, recordText } from './helpers.mjs';
-import { parseTsv } from '../lib/util.mjs';
 import { readLandRuleCarriers, readLandRuleOthers, LandRuleCarrierError, ELITES_SAY, FIGHT_SAYS } from '../lib/landrulecarriers.mjs';
 
 const allViews = loadData('views.json'), view = allViews.landRuleCarriers, prov = loadData('provenance/views.json').landRuleCarriers;
@@ -23,7 +22,7 @@ for (const provs of Object.values(bossProv)) for (const p of provs) if (!byPath.
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const made = (over = {}) => readLandRuleOthers(
   readLandRuleCarriers(tables.landLessons, tablesProv.landLessons, rosters, bossCards, { file: bossesFile, lines: recordText(bossesFile).split('\n') }, allViews.landRuleTargets.order),
-  { path: wherePath, ...parseTsv(over.where ?? whereText) }, over.enemyCards ?? enemyCards, enemyProv, { file: elitesFile, lines: over.elitesLines ?? elitesLines },
+  { path: wherePath, text: over.where ?? whereText }, over.enemyCards ?? enemyCards, enemyProv, { file: elitesFile, lines: over.elitesLines ?? elitesLines },
   rosters, over.bossCards ?? bossCards, bossProv, over.byPath ?? byPath);
 const fails = (re, over) => assert.throws(() => made(over), (e) => e instanceof LandRuleCarrierError && re.test(e.message), String(re));
 const rows = whereText.split('\n').filter((l) => l !== '');
