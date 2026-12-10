@@ -92,7 +92,10 @@ def sheet(root, part, body, attack, main, more, zoom, per):
     draw = ImageDraw.Draw(out)
     for b, (way, name, what) in enumerate(WAYS):
         y = b * band_h
-        draw.text((8, y + 4), f'{name}: {what.format(**words)}', font=head, fill=(255, 214, 120))
+        title, fit = f'{name}: {what.format(**words)}', head
+        while fit.size > 16 and draw.textlength(title, font=fit) > width - 16:
+            fit = ImageFont.load_default(size=fit.size - 1)
+        draw.text((8, y + 4), title, font=fit, fill=(255, 214, 120))
         draw.text((8, y + 46), 'HIGH, cell by cell, rows of the window: ' + ', '.join(str(h) for h in high[way]), font=mid, fill=(236, 236, 236))
         for i, c in enumerate(cells[way]):
             x, yy = (i % per) * cw, y + HEAD + (i // per) * (ch + LABEL)
