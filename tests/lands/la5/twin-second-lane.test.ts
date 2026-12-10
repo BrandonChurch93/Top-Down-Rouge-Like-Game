@@ -22,10 +22,17 @@
 // THE STEER, as the card's own "What the rider does" has it turned about (l.297 keeps the second lane short;
 // this rider wants it shown): out of a Twin lane he stays on the far side of the ring's middle from the Ettin,
 // so that the lane told at him is the ring's long way and the run of the card's length ends short of the
-// wall. While a lane is told or run he steps out of it to a side. Beside a first lane he then rides back
+// wall. Where a pillar stands in that way he keeps to the nearest bearing beside it from which the whole run
+// is clear, as a player who sees the pillar does (game-plan/BALANCE-feel.md l.326: "pillars and solid props
+// stay in place when a boss ring forms ... A Breaker boss whose charge hits a pillar is stunned just as on
+// the ring wall"). While a lane is told or run he steps out of it to a side. Beside a first lane he then rides back
 // along it to behind the run's end, so that the second lane is the ring's long way again and ends in the
 // skid; after every other second lane he has seen he stands instead, ahead of the run's end, so that the
 // second lane is the short way and ends in the wall.
+// THE WALL OF l.296, AS THIS FILE MEASURES IT: a run reached the wall where its lane is shorter than the
+// card's whole run, the ring's wall or a pillar in the ring having cut it (BALANCE-feel.md l.326, above); a
+// lane of the whole length is a run that stopped short. (Before the round that moved the data set no pillar
+// stood in this fight's ring and "short of the ring's wall" said the same.)
 //
 // Held on that fight: the clauses below, one a test, and then every clause of the card (boss-cards.ts), which
 // a fight ridden another way must hold as well.
@@ -36,7 +43,8 @@
 // the kit's, the radii the settings'. The numbers of this file are its own: places of a list, a share of the
 // ring's radius the rider keeps to, and the arithmetic's width.
 import { expect, vi } from 'vitest';
-import type { Vec } from '../../../src/sim/contract/index';
+import { firstHit, solidsOf } from '../../../src/sim/contract/index';
+import type { State, Vec } from '../../../src/sim/contract/index';
 import { kitOf } from '../../../src/sim/boss/kit';
 import { ticksOf } from '../../../src/sim/index';
 import type { Fight, Mark } from './boss-watch';
@@ -60,6 +68,36 @@ const kit = () => kitOf(landData, LAND);
 
 /** The share of the ring's radius, from its middle, at which the rider waits on the far side from the Ettin. */
 const KEEPS = 3 / 4;
+/** The bearings he tries for his waiting place, in degrees off the far side: the far side first, then to either hand by this step. */
+const TURN_STEP = 15;
+const TURNS = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5].map((k) => k * TURN_STEP);
+
+/**
+ * The place he waits at out of a Twin lane: on the far side of the ring's middle from the Ettin, at the first
+ * bearing of TURNS from which a run of the card's whole length at him, by the Ettin's own width, meets no
+ * pillar and ends short of the ring's wall; the far side itself where there is none.
+ */
+function waits(state: State, ring: { x: number; y: number; r: number }, e: { pos: Vec; radius: number }): Vec | null {
+  const out: Vec = { x: e.pos.x - ring.x, y: e.pos.y - ring.y };
+  const far = Math.hypot(out.x, out.y);
+  if (!(far > 0)) return null;
+  const long = kit().breaker.charge.lengthL;
+  const solids = solidsOf(state);
+  let first: Vec | null = null;
+  for (const by of TURNS) {
+    const [c, s] = [Math.cos((by * Math.PI) / 180), Math.sin((by * Math.PI) / 180)];
+    const to: Vec = { x: ring.x - ((out.x * c - out.y * s) / far) * ring.r * KEEPS, y: ring.y - ((out.x * s + out.y * c) / far) * ring.r * KEEPS };
+    first ??= to;
+    const reach = dist(to, e.pos);
+    if (!(reach > 0)) continue;
+    const end: Vec = { x: e.pos.x + ((to.x - e.pos.x) / reach) * long, y: e.pos.y + ((to.y - e.pos.y) / reach) * long };
+    // The run's front at its end, a body's width inside the ring's wall (the Ettin walks on before he tells).
+    if (dist(end, ring) + 2 * e.radius >= ring.r) continue;
+    if (firstHit(solids, e.pos.x, e.pos.y, end.x, end.y, e.radius) !== null) continue;
+    return to;
+  }
+  return first;
+}
 
 /** The steer of the head's words. */
 function steer(place: number): Steer {
@@ -98,11 +136,9 @@ function steer(place: number): Steer {
       // and else rides back along the lane to behind the run's end (the second lane is then the long way).
       return lane.second || seen % 2 === 1 ? STAND : { x: -lane.ux, y: -lane.uy };
     }
-    // No Twin lane: the far side of the ring's middle from the Ettin.
-    const out: Vec = { x: e.pos.x - f.ring.x, y: e.pos.y - f.ring.y };
-    const far = Math.hypot(out.x, out.y);
-    if (!(far > 0)) return STAND;
-    const to: Vec = { x: f.ring.x - (out.x / far) * f.ring.r * KEEPS, y: f.ring.y - (out.y / far) * f.ring.r * KEEPS };
+    // No Twin lane: the far side of the ring's middle from the Ettin, beside a pillar that stands in the run's way.
+    const to = waits(state, f.ring, e);
+    if (!to) return STAND;
     return dist(to, me) < mine ? STAND : { x: to.x - me.x, y: to.y - me.y };
   };
 }
@@ -124,6 +160,16 @@ function shortOf(f: Fight, m: Mark): number {
 /** The arithmetic's width for a place the sim reached by sixty strides: wider than one stride's. */
 const NEAR = 1e-3;
 
+/**
+ * True where a lane's run stopped short: the lane is the card's whole run long (from the body's front, its
+ * own width from the Ettin's middle, to the body's middle at the run's end). A shorter lane was cut by the
+ * ring's wall or by a pillar in the ring, and its run reached the wall (BALANCE-feel.md l.326).
+ */
+function stopsShort(m: Mark): boolean {
+  const s = capsule(m);
+  return reachOf(s) + 2 * s.r > kit().breaker.charge.lengthL - NEAR;
+}
+
 /** The casts of the fight that were played out with no Freeze on their clocks, each with its lanes. */
 function twins(f: Fight): { c: Cast; lanes: Mark[] }[] {
   return castsOf(f, twinRow()).filter((c) => whole(c) && ![...c.tells, ...c.strikes].some((a) => a.moved)).map((c) => ({ c, lanes: lanesOf(c) }));
@@ -143,7 +189,9 @@ const more: Clause[] = [
       expect(twoLaned(f).length, 'the casts of the ride that show two lanes').toBeGreaterThan(0);
       for (const { c, lanes } of twins(f)) {
         expect(lanes.length, `the lanes of the cast of tick ${c.first.at}`).toBeGreaterThanOrEqual(1);
-        const short = shortOf(f, lanes[0]!) > NEAR;
+        const short = stopsShort(lanes[0]!);
+        // A run of the whole length ends inside the ring.
+        if (short) expect(shortOf(f, lanes[0]!), `the cast of tick ${c.first.at}: its first run of the whole length, short of the ring's wall`).toBeGreaterThan(-NEAR);
         if (!short) {
           // l.296: the first run reaches the wall: Wall Stun, and no second lane.
           expect(lanes.length, `the cast of tick ${c.first.at}: its first run ends at the wall, its lanes`).toBe(1);
@@ -214,10 +262,10 @@ const more: Clause[] = [
       const seen = { wall: 0, skid: 0 };
       for (const { c, lanes } of twoLaned(f)) {
         if (quarrels(f, c)) continue;
-        const short = shortOf(f, lanes[1]!) > NEAR;
+        const short = stopsShort(lanes[1]!);
         expect(
           [lengthOf(c.after!), c.after!.open],
-          `the cast of tick ${c.first.at}: the act after a second run that ends ${short ? `${shortOf(f, lanes[1]!)} L short of the wall` : 'at the wall'}`,
+          `the cast of tick ${c.first.at}: the act after a second run that ends ${short ? `${shortOf(f, lanes[1]!)} L short of the ring's wall, its lane whole` : `at the wall or a pillar, ${shortOf(f, lanes[1]!)} L from the ring's wall`}`,
         ).toEqual(short ? [skid(), false] : [wallStun(), true]);
         seen[short ? 'skid' : 'wall'] += 1;
       }
