@@ -104,7 +104,7 @@ describe(`Land 3: the lessons of a level come in the order of its first-meeting 
     lessonsHeld(cell);
   });
 
-  it.fails.each(rowsOf(parted))("EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder's, the director): level %i (\"%s\"): the director's lessons are the cell's, in the cell's order", (_level, _said, cell) => {
+  it.each(rowsOf(parted))("level %i (\"%s\"): the director's lessons are the cell's, in the cell's order", (_level, _said, cell) => {
     lessonsHeld(cell);
   });
 
@@ -112,7 +112,7 @@ describe(`Land 3: the lessons of a level come in the order of its first-meeting 
     expect(parted.length).toBeGreaterThan(0);
   });
 
-  it.fails.each(rowsOf(parted))("EXPECTED FAIL D3 (game-plan/ENEMIES-behaviours.md l.703, l.709, l.646; the cure is enemies_builder's, the director): level %i (\"%s\") in the real loop: the first role of the cell arrives before the second", (_level, _said, cell) => {
+  it.each(rowsOf(parted))("level %i (\"%s\") in the real loop: the first role of the cell arrives before the second", (_level, _said, cell) => {
     const [first, second] = lessonsOf(cell.level, cell.roles) as [string, string];
     const id = `${LAND}.${cell.level}` as LevelId;
     const row = data.level(id);

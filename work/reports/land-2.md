@@ -3,6 +3,97 @@
 Newest on top. Times in Mountain Time, each from a clock read. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 My line: agent/land-2. My folders: tests/lands/la2/ and this file. Rows of what is owed go to /root/phase1_mapper.
 
+## The red at the join of round C cured: Bramble Cutoff asks no wall of a ride (2:29 AM MT Dec 10, clock read)
+
+THE RED (the landing builder's mail of 2:13 AM, the lead's el6 of 2:18 AM): on trial/t63-join 01ed7086 (main
+817cc4b7 + 36 heads), tests/lands/la2/level-7-ride.test.ts 1 failed and 9 passed of 10: "the Hart linked a wall
+on this ride: expected 0 to be greater than 0" (signs.ts l.132). MEASURED here on 01ed7086 as it is, alone,
+niced, 2:18:22 to 2:20:45 AM: the same, 1 failed, 9 passed, exit 1.
+WHAT IT IS: no difference of the plan and the game, so no expected fail of R47 and no other owner's cure. The
+plan (game-plan/boss-cards/LA2-blackwood-weald.md l.168): "A link is legal only when that gap is within the
+rider's reach in the 0.9 s tell (2.4 L) or he is already on the Hart's side of the wall, and no disc lies
+under the knight ... An R1 without a legal link uses the normal damage marks and patch behaviour." The case
+of mine asked that the ride link a wall: a happening of one ride, not a line of the plan. The ride moved at
+the join (which of the 36 heads moved it: UNKNOWN, not searched) and the Hart's four R1 were all plain.
+THE CURE, tests/lands/la2/signs.ts alone, one commit over f500a852:
+- the asking "the Hart linked a wall on this ride" is out of the first case; every line held on a wall
+  stands as it was, word for word (PICK, marked in the file with l.168 and its undo);
+- a second case holds the other half of l.168 on the marks the Hart's body made: every mark of R1 is a ring
+  of R1's radius and class; a spill's rings are laid on one tick, no more than R1's count, in one line, rim
+  to rim; no disc of a wall stands on a ring's place; and the log says how many R1 were a wall and how many
+  a plain spill, and NO WALL LINKED ON THIS RIDE by name where none was.
+MEASURED on 01ed7086 with the cure (the working tree; each alone, niced):
+- level-7-ride.test.ts, 2:22:33 to 2:25:04 AM: 11 passed, 0 failed. LA2.7: R1 played 4 times in a fight of
+  2,257 ticks: 0 linked into a wall, 4 plain spills (20 rings). NO WALL LINKED ON THIS RIDE.
+- level-5-ride.test.ts, 2:26:43 to 2:28:58 AM: 11 passed, 0 failed. LA2.5: R1 played 4 times in a fight of
+  2,227 ticks: 1 wall (3 discs of 5, short at the ring's wall, on tick 27368), 3 plain spills (15 rings).
+- tests/sim/boss/runner-la2.test.ts (the signature's own bed, the boss roles'; not mine, read only), 2:28:58
+  to 2:29:03 AM: 38 passed: the link and its gap hold on the join.
+- tsc --noEmit exit 0 (2:26 AM); node tools/skips.mjs --check exit 0, 147 rows.
+SO, for the keeper's row O2396: on the join Bramble Cutoff's wall is drawn by ONE ride of the land (LA2.5);
+LA2.3 (its call taken out by the enemies builder with my yes, 4cf8f568) and LA2.7 draw the plain spill alone.
+NOT DONE: the call on level 3 is not put back (the file is in another hand's head of this round); the head
+of this file's own top comment still says three rides draw the wall alike. NOT RUN: the other fifteen level
+files, the whole npm test, npm run build. src/data/MANIFEST.json and the stored rides not moved.
+MY CLONE: assets-src is out of the sparse checkout but for its .json (the pictures drew 6 GB of the disk);
+free 7,755 MB.
+
+## Land 2 whole at a view of 1.00 (the overlay), green; two elites of Land 2 have no card for a knight at their feet (11:00 PM MT Dec 9, clock read)
+
+THE ORDER (the lead's ld2k, 10:00 PM MT): "Owed by your own list before that round: a bot ride or a real loop
+with one of the four, and Land 2 at a view of 1.00."
+THE OVERLAY: src/data/settings.json, the block "field_zoom_start", its raw "0.75" to "1.00" and its value 0.75
+to 1; committed nowhere; put back by git checkout at 10:55:34 PM MT, git status clean after (MEASURED).
+WHAT IT MOVES HERE, said plainly: the seventeen level files lay their rides at a view of 1 BY NAME (ZOOM_NONE,
+tests/lands/la2/ride.ts `startOf`), and the Stag's three do too, at both values; the overlay moves what
+reads the data's start: tests/lands/la2/finds-app-save.test.ts (the app's own start) and whatever the
+modules read of the setting themselves.
+MEASURED under the overlay, on the tree of 227d9aa8 (10:34 to 10:52 PM MT, each lane niced, the level files
+three at a time):
+- the 17 level files of tests/lands/la2: every one exit 0; 166 passed, 0 failed, no expected fail.
+- the five other files of tests/lands/la2 with tests/tools/skips.test.ts,
+  tests/sim/contract/writers-named.test.ts, tests/sim/enemies/plunderer.test.ts: 8 files, 48 passed, 2
+  expected fail (D8, row O2465; D9, row O2466), 0 failed.
+The same counts as at the data's own view on a3b7bec2 (the entry below).
+node tools/skips.mjs --check exit 0 (141 rows), 10:59 PM MT, at the data's own view.
+NOT RUN: the whole npm test; build; the bots; the stored rides on this tree; the 0.67 and 0.83 choices.
+
+FOUND BESIDE IT, the elites' own measure (work/reports/elites_builder.md, ELITES 58): of Land 2's two named
+elites, a knight kept at the feet meets NO card of either, by the plan's own lines: the Alpha Dire Wolf (row
+O2499) and the Elder Briar Witch (1.00 L of her, 2,472 ticks of the bed: game-plan/ENEMIES-elites.md l.140
+Crossed Hex-Wands "within 2.00 to 4.80 L"; l.151 Briar Ring Call needs a site "at least 1.50 L from rider").
+No cure (the lead, 10:52 PM MT: "No cure: the game does what the plans lines say; whether a knight may stand
+inside the least reach of every card is the plans question and goes to Brandon with a recommendation"); one
+row with the keeper beside O2499. On a ride of the real loop of Land 2 it is NOT measured.
+
+## The enemies builder's Level 4 cure merged under the head; D2 is plain; Land 2 ridden whole on it (9:50 PM MT Dec 9, clock read)
+
+THE ORDER (the lead's ld2j, 8:59 PM MT): "tests/lands/la2/level-4-ride.test.ts still holds the expected fail
+D2 (row O2359) on your head ...; the enemies builder's cure 807f9be3 with its record
+28978bd8f70ebde7ad75e84954862ff7dca93d1d writes the five expected fails of Lands 2, 3, 6 and 7 plain and takes
+their rows out: merge 28978bd8 under your head, your land's tests, the new ONE head to me."
+DONE: the merge a3b7bec2111cbe75627cb9296848b52f38b7f523 (parents 30a669db, the elites' cure of the third
+ruling, and 28978bd8), `git merge --no-ff -X no-renames`, 67 paths of his; free disk 2,494 MB after it.
+src/data/MANIFEST.json MOVES BY THIS MERGE (his head lies over the data head 4e5452e1).
+ONE CONFLICT, tests/tools/skips.list.ts, resolved by hand: his lift of the five rows (Land 2 D2, Land 3 D3
+twice, Land 6 D2, Land 7 D1) taken; Land 2's rows of D8 and D9 kept; the row of D5 (level-1-kiter), which his
+side still bore from the base and this head took out with D5's cure, stays out. node tools/skips.mjs --check
+exit 0: 141 rows.
+tests/lands/la2/level-4-ride.test.ts is his form (the mark D2 out, the test plain): not edited by me.
+MEASURED on a3b7bec2, each lane niced, the level files three at a time (9:29 to 9:47 PM MT):
+- tsc exit 0.
+- the 17 level files of tests/lands/la2: every one exit 0; 166 passed, 0 failed, no expected fail.
+  level-4-ride 10 passed: D2 holds plain.
+- the five other files of tests/lands/la2 (the Stag's three, the chevrons, finds-app-save) with
+  tests/tools/skips.test.ts, tests/sim/contract/writers-named.test.ts, tests/sim/enemies/plunderer.test.ts:
+  8 files, 48 passed, 2 expected fail (D8, row O2465, the rider and field builder's; D9, row O2466, the
+  enemies builder's), 0 failed.
+THE VIEW: as the files stand (the data's field_zoom_start; each file says its own); a view of 1.00 by an
+overlay was NOT RUN on this tree.
+NOT RUN: the whole npm test; build; the bots; the stored rides on this tree; tests/data and pipeline/tests of
+his head (his to say).
+STILL CARRIED on this head: D8 and D9, each with its row; nothing else of Land 2 is an expected fail.
+
 ## O2398 held: the finds of Land 2 through the app and the save; O2396's remainder named test by test (7:31 PM MT Dec 9, clock read)
 
 O2398. tests/lands/la2/finds-app-save.test.ts: the app's own core (src/app/core.ts) on a save in memory

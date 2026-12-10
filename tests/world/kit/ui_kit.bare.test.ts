@@ -9,9 +9,11 @@
 //   - the row is a plate of the tall ribbon's size and caps, a working picture, NOT APPROVED, of the same take;
 //   - the file that ships is the script's, byte for byte, and the script finds it what the tall ribbon gives now,
 //     with no free stud on it;
-//   - NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, so it stands on NOT_DRAWN_YET and is of the
-//     menus until the rev that lays it (KIT 107's rule), and the table of a ride's base names it on the list of what
-//     is let go alone;
+//   - A RIDE HOLDS IT (KIT 121): KIT 120 set it on NOT_DRAWN_YET, of the menus, while no code laid it. The chest's
+//     binder lays it next (the second screens helper's chest.282), and a file under src that names a row of that list
+//     is a red of tests/world/kit/ui_kit.let_go.test.ts; so the row leaves the list BEFORE that binder joins (the
+//     lead's word of Dec 9, 2026, 4:26 PM MT: "YES, the child first") and is held for a run, as its waiter the chest
+//     is of a ride; the table of a ride's base counts it and names it on no list of what is let go;
 //   - its face is MEASURED, not copied: with no stud the face begins nearer the rim than the tall ribbon's, at both
 //     ends; up and down it is the tall ribbon's.
 import { spawnSync } from 'node:child_process';
@@ -59,20 +61,18 @@ describe('the chest\'s ribbon with no rivets, the tall ribbon\'s own px, a worki
     expect(Buffer.from(made.files.get(row.file)!).equals(Buffer.from(made.files.get(parts[TALL]!.file)!))).toBe(false);
   });
 
-  it('NO RIDE HOLDS IT YET: the chest waits for it, no code lays it, it is of the menus, and the table of a ride\'s base names it as let go alone', () => {
+  it('A RIDE HOLDS IT: the chest waits for it, it stands on no list of what is let go, and the table of a ride\'s base counts it', () => {
     const row = parts[BARE]!;
     expect(row).toBeDefined();
     expect((LAID_BY_CODE as Record<string, { screens: string[]; what?: string }>)[BARE]).toMatchObject({ screens: ['chest'], what: 'part' });
     expect(row.awaited_by).toEqual(['chest']);
     expect(row.asked_by ?? []).toEqual([]);
-    const notYet = (NOT_DRAWN_YET as Record<string, { by: string; proof: string; until: string }>)[BARE]!;
-    expect(notYet).toBeDefined();
-    for (const word of ['by', 'proof', 'until'] as const) expect(notYet[word].length, word).toBeGreaterThan(0);
-    expect(row.hold).toBe(HOLDS.at(-1));
-    // The table of a ride's base names it on the list of what is let go alone: every line that holds its file says why.
+    expect(Object.keys(NOT_DRAWN_YET as Record<string, unknown>)).not.toContain(BARE);
+    expect(row.hold).toBe(HOLDS[0]);
+    // The table of a ride's base holds its file once, as a picture of the base: no reason of letting go stands on its line.
     const named = readFileSync(join(ROOT, SRC, 'BASE-TABLE.md'), 'utf8').split('\n').filter((line) => line.includes(row.file));
     expect(named.length).toBe(1);
-    expect(named[0]).toContain('NOT_DRAWN_YET');
+    expect(named[0]).not.toContain('NOT_DRAWN_YET');
   });
 
   it('its face is measured on its own picture: nearer the rim than the tall ribbon\'s at both ends, the tall ribbon\'s up and down', () => {

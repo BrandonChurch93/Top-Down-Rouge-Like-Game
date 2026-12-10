@@ -1,0 +1,300 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ✓ tests/world/kit/ui_kit.rims.test.ts (8 tests) 15259ms
+   ✓ the rims: the two pictures of a track with the shape of a well (8)
+     ✓ a build given other pictures than the kit ships holds no rim and no fault of one: a rim is made of the track as shipped 2674ms
+     ✓ once the painter has swapped, the shape of today leaves a row that has a rim, and its file the pack; a row without a rim keeps its own 4810ms
+     ✓ fill and rim inside the shape, over the track: a full bar is the track with the fill painted into its well px for px, at every scale; the way of today is off by more, and so is a rim not kept in the shape 4053ms
+     ✓ the kit's own script finds every rim and shape whole, pixel for pixel, where python3 with Pillow answers 3279ms
+ ❯ tests/world/kit/ui_kit.test.ts (29 tests | 1 failed) 21977ms
+   ❯ the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause (29)
+     ✓ builds with no fault and lays parts 3ms
+     ✓ every part and icon the screens' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it 1092ms
+     ✓ lays the names taken ahead of their screens, each with the screens that ask it; the chosen and the locked tile are pictures of their own 1380ms
+     ✓ holds every icon a carried layout of any screen names: a picture, a glyph by code, or listed; none is left to the composer's ring unsaid 593ms
+     ✓ holds the two mouse icons of the lesson of the ride before a carried layout names them: each the record's own picture byte for byte, two pictures and not one, held through a run, awaited by their screen 53ms
+     ✓ holds the seven parts of the boss's bar's kinds before a carried layout names them: each the record's own row, a picture byte for byte or the ramp by code, held through a run, awaited by their screen 126ms
+     ✓ leaves the app icon's own originals where they lie at a take: the folders of original/ that the icon's record names are kept, beside the tool's takes 1ms
+     ✓ reads an icon named by a path into the record's part pictures as the part whose name leads the file's name 2633ms
+     ✓ lays the compose tool's glyphs by code with the record's own numbers: the arrow and the plus 3ms
+     ✓ holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code 1252ms
+     ✓ writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names) 260ms
+     ✓ gives the size of the picture itself and slices that lie inside it 28ms
+     ✓ says `turned` of the two pictures the record measured lying down, with the file's own upright box 6ms
+     ✓ says of a row whose picture is not a part of the kit (a draft's or a proof's file) the record's own path to it 4ms
+     ✓ ships the face with its licence beside it under a licence's name, the family and the weights read from the file, and no other outside address 2ms
+     ✓ names every shipped file in the row that npm run marks reads, each with its original or as made by code 331ms
+     ✓ gives the same bytes from the same sources 2358ms
+     ✓ keeps every file under the repo's limit of a file 2ms
+     ✓ checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write 375ms
+     ✓ holds what lies in public/assets/ui/, where it lies there, to the sources as they are now 2523ms
+     × lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came 11ms
+     ✓ holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name 6409ms
+     ✓ lays the stepper's right arrow as a piece of its own: the left arrow's picture mirrored left to right, pixel for pixel (KIT 12) 5ms
+     ✓ holds the guide arrow's piece to its shape: a square as high as its widest draw asks, pointing up, whole inside, the take's share of its box 118ms
+     ✓ holds the close icon's piece to its shape: a square as high as its widest draw asks, the X in its middle with a clear margin, its line the banish's 5ms
+     ✓ stands, every test of it, under the limit the suite names, but for the control under its own 0ms
+     ✓ every suite of the kit's other test files names the same limit, and no test of them one of its own 57ms
+     ✓ THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red 2310ms
+     ✓ prints the list of parts, of parts by code and of parts lacking 1ms
+ ✓ tests/world/kit/ui_kit.no_run.test.ts (3 tests) 25837ms
+   ✓ a plate of the kit drawn with no run left between its caps (3)
+     ✓ is drawn nowhere by the game but in the places known and left, each with its reason 25756ms
+ ✓ tests/world/kit/ui_kit.title.test.ts (8 tests) 11055ms
+   ✓ the Title's painting, working pictures, each a row of its window's family (8)
+     ✓ binds each cut as the row of its window's family, which carries the word of that family and is held with the menus 4719ms
+     ✓ holds the default rider as one cut on clear of the approved knight KN1-1, a row of every window, held with the menus 579ms
+     ✓ the kit's own scripts find every cut and every guide what the takes give now, where python3 with Pillow answers 5743ms
+ ✓ tests/world/kit/ui_kit.owed.test.ts (3 tests) 7299ms
+   ✓ the icons the list names and no row draws (O1755): the list first (3)
+     ✓ is whole by its own script: no layout and no code asks one of them, every asked name has a row, the table is fresh 7266ms
+ ✓ tests/world/kit/ui_kit.face_inset.test.ts (8 tests) 11622ms
+   ✓ the flat face of a plate up and down, the word face_inset (KIT 65) (8)
+     ✓ the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says 2260ms
+     ✓ a table whose inset stands elsewhere than the picture's face fails the same reading 2370ms
+     ✓ refuses to ship a picture whose inset was measured at another size, and still gives the measure its pictures 4807ms
+     ✓ lays no inset in a build given other pictures than the kit ships 2161ms
+ ✓ tests/world/kit/ui_kit.close_light.test.ts (3 tests) 12978ms
+   ✓ the close mark in a light ink for a dark box (3)
+     ✓ where the dark mark is under the floor on a ground the layouts lay it on, the light ink is at the floor or over it 12969ms
+ ✓ tests/world/kit/ui_kit.leaves.test.ts (4 tests) 5409ms
+   ✓ a state that leaves the pack (4)
+     ✓ is asked by no carried layout, by its state or by the part with no state 1623ms
+     ✓ ships no row and no file of its picture, and the row shows the state named in its place 542ms
+     ✓ is a fault of the build by name where a layout asks it after all 3238ms
+ ✓ tests/world/kit/ui_kit.faces.test.ts (8 tests) 6564ms
+   ✓ the painted faces of the label plates (KIT 53) (8)
+     ✓ refuses to ship a picture whose face was measured at another size, and still gives the measure its pictures (T52) 4338ms
+     ✓ lays no face in a build given other pictures than the kit ships 2211ms
+ ✓ tests/world/kit/ui_kit.icon.test.ts (8 tests) 5868ms
+   ✓ the app's icon by LR159: the corner edit of UI9-4 and the exports of the ruling's list (8)
+     ✓ the master: a 1254 px square with no transparent pixel, the original's interior inside radius 490 px pixel for pixel, no grey wedge in a corner and no grey rim 557ms
+     ✓ the Android adaptive layers: the picture at 83.3 percent in the middle of the foreground, the ground one colour, the monochrome layer one colour 2251ms
+     ✓ the kit ships the web's files byte for byte under icon/ and none of the stores'; the register holds the part as a working picture, not approved 2538ms
+ ✓ tests/world/kit/ui_kit.bare.test.ts (5 tests) 13049ms
+   ✓ the chest's ribbon with no rivets, the tall ribbon's own px, a working picture not approved (KIT 120) (5)
+     ✓ the kit's own script finds the picture what the tall ribbon gives now, with no free stud, where python3 with Pillow answers 13033ms
+ ✓ tests/world/kit/ui_kit.roled.test.ts (4 tests) 6010ms
+   ✓ a part drawn for an element's role (4)
+     ✓ is asked by every screen whose layouts hold such an element, in every state of its row 2147ms
+     ✓ is laid in the register with its picture, held as the screens that draw it are held 2753ms
+     ✓ leaves alone an element of the role that names a part of its own 1104ms
+ ✓ tests/world/kit/ui_kit.hands.test.ts (6 tests) 9096ms
+   ✓ the four pieces of the hands, each a working picture not approved: the panel's frame in the place of the faulty one, three rows new (KIT 121) (6)
+     ✓ each hand's own script finds his picture what it makes now, where python3 with Pillow answers 9083ms
+ ✓ tests/world/kit/ui_kit.let_go.test.ts (10 tests) 7179ms
+   ✓ the pictures a ride's screen waits for and no code draws yet are let go (5)
+     ✓ each is a row a ride's screen waits for, named by no carried layout, and it is held for the menus, the pack's word too 843ms
+     ✓ the working out refuses a list that is no longer true: a name with no row, one nothing waits for, one another row names 5040ms
+   ✓ the kept chest ribbon, which the composer lays as its tall kind, is let go (5)
+     ✓ the kept file is held for the menus by both its rows, the tall one for a run; no screen over a land lays the kept one 919ms
+ ✓ tests/world/kit/ui_kit.wells.test.ts (15 tests) 3933ms
+   ✓ the wells of the bar tracks as pictures (KIT 6 rev 4) (13)
+     ✓ ships the shape of a track only where the track has no rim: a track with a rim says none on its row and its file is not in the pack 2298ms
+   ✓ the knob, taken for the painter (KIT 6 rev 4) (1)
+     ✓ lays every name the plan's part list builds a thing from, with the things read from the list 1019ms
+ ✓ tests/world/kit/ui_kit.hold.test.ts (15 tests) 3121ms
+   ✓ the hold of the kit's pictures (7)
+     ✓ a picture never drawn while a ride goes is not held over a run: what only the screens over a ride that is over or behind Pause name is `over` 1074ms
+     ✓ a picture marked for the menus is named by no screen that stands in a run, and a part built into a control is of a run 876ms
+   ✓ the screens that ask the state `over` (3)
+     ✓ every picture of the word `over` is named or awaited by a screen of that list 877ms
+ ✓ tests/world/kit/ui_kit.offered.test.ts (10 tests) 3659ms
+   ✓ the pieces offered ahead of the layouts that will name them (KIT 24) (10)
+     ✓ each has a row of its kind, not approved, and says who waits for it: the screens whose layouts hold its stand-in, until one names it 1071ms
+     ✓ the two chests are of one width, their alpha lifted, the body at one scale and one place, the foot on the foot, the open one taller by its lid 416ms
+     ✓ the open chest's lid is rimmed in iron as the closed chest's is banded (BUILD-53, point 11 (a)): its outline band holds no gold, and nothing but the lid's rim is repainted: no alpha, no pixel of the body 840ms
+     ✓ every stand-in of the carried layouts that waits for well.art as nine slices is one the field's row names: none is left out of who waits 952ms
+ ✓ tests/world/kit/ui_kit.side.test.ts (11 tests) 3092ms
+   ✓ the most a side of one picture of the kit may be (5)
+     ✓ the build faults and names every picture over the side where none is narrowed, and has no fault as it stands 2257ms
+   ✓ the pictures baked narrower (6)
+     ✓ the kit's own script finds every narrowed file whole (the WebPs too: ends pixel for pixel, the run squeezed again and equal), where python3 with Pillow answers 528ms
+ ✓ tests/world/kit/ui_kit.seat.test.ts (11 tests) 1714ms
+   ✓ the words the painter lays the seat of a button's icon by (11)
+     ✓ names in `on` and `icons` the plates and the icons of the layouts' notes, no more and no fewer: every note the seat is offered for is one of a plate and an icon of them, and each of them stands in a note 544ms
+     ✓ paints the rule as the carried layouts paint a line: the same words stand as a `fill` in a layout 527ms
+     ✓ keeps the seat, grown, inside the face of every plate the carried layouts lay a seat's note on, and leaves the word more than half the plate 630ms
+ ✓ tests/world/kit/ui_kit.landscape.test.ts (7 tests) 3079ms
+   ✓ the menu landscape behind Settings and the save's screens stands for the Title's painting (KIT 120) (7)
+     ✓ the register says which screens ask a painting: those of the Title's placeholder and those of the ground, in its family 2100ms
+     ✓ THE HOLD DOES NOT MOVE: a painting stays of the menus, though screens that can stand over a ride hold its ground 964ms
+ ✓ tests/world/kit/ui_kit.badge.test.ts (5 tests) 1113ms
+   ✓ the square tick badge, in the place of the record's long iron badge (5)
+     ✓ is asked by the layouts in a square box under the tick and nowhere else; the gold badge is drawn long with no mark 919ms
+ ✓ tests/world/kit/ui_kit.portraits.test.ts (6 tests) 1236ms
+   ✓ the pictures of the rider's and the mounts' places before a ride (O1502) (6)
+     ✓ builds with no fault and holds a row of every name: a piece, a working picture, held with the menus, made from a take the kit holds, and waited for by the screens that lay its place 470ms
+ ✓ tests/world/kit/ui_kit.lossless.test.ts (6 tests) 4382ms
+   ✓ the pictures the kit lets go ship as lossless WebP (KIT 108) (6)
+     ✓ the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG 786ms
+     ✓ every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px 3556ms
+ ❯ tests/world/kit/ui_kit.trim.test.ts (10 tests | 2 failed) 1260ms
+   ❯ the pictures cut wider than any window draws them (10)
+     ✓ have a plan, written from the measure, that names the eight largest and the icons cut again 3ms
+     ✓ the kit builds with no fault, with its trims and without 1ms
+     × every picture of the plan ships at the size the plan asks, made of the file the kit shipped before 54ms
+     ✓ no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows 10ms
+     ✓ every row of a trimmed picture gives its size and its cuts in the made file's px, each cut where the plan lays it, and says what it was 62ms
+     × no picture is left as cut for a test of the screens any more: the page's frame is trimmed as the plan asks, and its rows say what it was 2ms
+     ✓ no track with a well's mask is trimmed, nor its mask: the plan leaves both and says why 1ms
+     ✓ the icons cut again from their takes ship at the height of their widest draw, and are no row of the trims 0ms
+     ✓ a plate the record cuts at two heights is taken at the larger: the level's plate is the record's plate.level.h145, its row and its file, and its row says so 3ms
+     ✓ the kit's own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers 1118ms
+ ✓ tests/world/kit/ui_kit.redrawn.test.ts (8 tests) 1300ms
+   ✓ the five pictures a judged window draws larger than they were cut, painted again (8)
+     ✓ the kit's own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers 1217ms
+ ✓ tests/world/kit/ui_kit.lay_middle.test.ts (6 tests) 277ms
+ ✓ tests/world/kit/ui_kit.lock.test.ts (5 tests) 840ms
+   ✓ the chosen tile of the chest's locks: a ride holds the cut alone, and the large picture the layouts name is of the screens outside a ride (5)
+     ✓ THE PROOF THE LIST STANDS ON: the game's own binder, on every carried file of the locks, at every count of places the data names and every count of them locked, leaves the large picture's name on no element that is shown and in no piece the composer lays, and every framed tile wears the cut's name 823ms
+ ✓ tests/world/kit/ui_kit.caps_asked.test.ts (4 tests) 550ms
+   ✓ every part a carried layout names is a row of the register (1)
+     ✓ no part that is named lacks its row 545ms
+ ✓ tests/world/kit/ui_kit.proof.test.ts (2 tests) 272ms
+ ✓ tests/world/kit/ui_kit.ramp.test.ts (4 tests) 62ms
+stdout | tests/world/kit/ui_kit.defeat_look.test.ts > the look of Defeat > in the four windows Defeat lays ONE black over its ended field, the styles' `dim_layer`; Victory keeps its own, `dim_layer_victory`
+the blacks over an ended field:
+  wide: Defeat {"color":0,"alpha":0.6}, Victory {"color":0,"alpha":0.5}
+  ipad: Defeat {"color":0,"alpha":0.6}, Victory {"color":0,"alpha":0.5}
+  phoneUpright: Defeat {"color":0,"alpha":0.6}, Victory {"color":0,"alpha":0.5}
+  phoneSideways: Defeat {"color":0,"alpha":0.6}, Victory {"color":0,"alpha":0.5}
+
+ ✓ tests/world/kit/ui_kit.defeat_look.test.ts (3 tests) 222ms
+ ✓ tests/world/kit/ui_kit.tall.test.ts (10 tests) 269ms
+ ✓ tests/world/kit/ui_kit.bands.test.ts (9 tests) 398ms
+   ✓ the bands of the frames as drawn (KIT 13, KIT 14) (9)
+     ✓ reads the same on the PNG frames as cut: ink right before the reach, and from the reach to the middle of the line nothing as strong as it; a frame not read has a painted middle 377ms
+ ✓ tests/world/kit/ui_kit.field.test.ts (6 tests) 221ms
+ ✓ tests/world/kit/ui_kit.treasure.test.ts (5 tests) 142ms
+ ✓ tests/world/kit/ui_kit.chevrons.test.ts (5 tests) 152ms
+ ❯ tests/world/kit/ui_kit.lit.test.ts (6 tests | 1 failed) 95ms
+   ❯ the name plate of the boss's bar with a larger lit face, cut in under the record's own name (KIT 105) (5)
+     × is bound as a piece cut anew of the record's picture, the only bind that says so, a working picture not approved, and the kit has no fault 9ms
+     ✓ keeps the record's row and the record's file untouched: the take of the cut is that file, and the row says what the record held 36ms
+     ✓ is the record's plate across and higher up and down: its width, its ends, its run and its studs' columns are the record's, its height the cut's 31ms
+     ✓ ships trimmed to its widest draw like the kept plate before it, its ends and its run whole px, with the flat face its row of the register names 11ms
+     ✓ gives its word the larger share of its height than the two-line plate, which stays made of the kept plate: the flat face is over half of the one, and the rims of the other are the kept plate's 0ms
+   ✓ a trimmed picture that no layout draws and another picture of the kit is made of keeps its row (KEPT_UNDRAWN, KIT 105) (1)
+     ✓ the row stands, its file is the file the index names, and the picture made of it names it 6ms
+ ✓ tests/world/kit/ui_kit.short.test.ts (4 tests) 45ms
+stdout | tests/world/kit/ui_kit.redrawn_well.test.ts > the well of a track painted again larger > begins and ends on a row: the named outermost row steps in from the row next toward the middle, both ends together, no farther than the other side's does
+the wells painted again:
+  bar.escape.track: its well's first row (row 16) steps in 3 px, its last (row 87) 4 px, both ends together; 1495 px cut
+  bar.groove.track: its well's first row (row 15) steps in 2 px, its last (row 56) 2 px, both ends together; 16 px cut
+
+ ✓ tests/world/kit/ui_kit.redrawn_well.test.ts (5 tests) 79ms
+ ✓ tests/world/kit/ui_kit.land_badges.test.ts (6 tests) 47ms
+ ✓ tests/world/kit/ui_kit.floors.test.ts (3 tests) 81ms
+ ✓ tests/world/kit/ui_kit.status.test.ts (5 tests) 25ms
+ ✓ tests/world/kit/ui_kit.element_marks.test.ts (3 tests) 8ms
+ ✓ tests/world/kit/ui_kit.words_tall.test.ts (4 tests) 15ms
+ ✓ tests/world/kit/ui_kit.elite_arrow.test.ts (4 tests) 40ms
+ ✓ tests/world/kit/ui_kit.dead.test.ts (5 tests) 14ms
+ ✓ tests/world/kit/ui_kit.contrast.test.ts (6 tests) 115ms
+ ✓ tests/world/kit/ui_kit.thumb.test.ts (3 tests) 6ms
+ ✓ tests/world/kit/ui_kit.fade.test.ts (4 tests) 11ms
+ ✓ tests/world/kit/ui_kit.kept_by_code.test.ts (4 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lit.test.ts > the name plate of the boss's bar with a larger lit face, cut in under the record's own name (KIT 105) > is bound as a piece cut anew of the record's picture, the only bind that says so, a working picture not approved, and the kit has no fault
+AssertionError: expected [ 'plate.boss_name', 'ribbon.card' ] to deeply equal [ 'plate.boss_name' ]
+
+- Expected
++ Received
+
+  [
+    "plate.boss_name",
++   "ribbon.card",
+  ]
+
+ ❯ tests/world/kit/ui_kit.lit.test.ts:49:96
+     47|     expect(b[CUT_ANEW]).toBe(true);
+     48|     expect(b[IN_PLACE]).toBeUndefined();
+     49|     expect(Object.entries(binds).filter(([, v]) => v[CUT_ANEW] !== und…
+       |                                                                                                ^
+     50|     expect(b.status).toBe(STATUS);
+     51|     expect(parts[PLATE]!.status).toBe(STATUS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool's file as it came
+AssertionError: expected [ 'art.defeat.knight', …(64) ] to deeply equal [ 'art.defeat.knight', …(60) ]
+
+- Expected
++ Received
+
+@@ -13,10 +13,11 @@
+    "chest.front.half.not_approved",
+    "chest.front.open",
+    "coin.edge.not_approved",
+    "coin.face.not_approved",
+    "divider.arm",
++   "divider.plain",
+    "divider.star",
+    "icon.chevrons.danger",
+    "icon.close",
+    "icon.guide_arrow",
+    "icon.guide_arrow.elite",
+@@ -34,10 +35,11 @@
+    "icon.status.chill",
+    "icon.status.rot",
+    "icon.status.shock",
+    "icon.step_right",
+    "light.ray.not_approved",
++   "panel.frame",
+    "picture.mount_aurochs",
+    "picture.mount_destrier",
+    "picture.mount_giant_boar",
+    "picture.mount_gryphon",
+    "picture.mount_ninth",
+@@ -55,9 +57,11 @@
+    "portrait.mount_ninth",
+    "portrait.mount_sabre_cat",
+    "portrait.mount_war_bear",
+    "portrait.mount_war_wolf",
+    "portrait.mount_wingless_drake",
++   "ribbon.card",
+    "section.strip.iron.tall",
+    "section.strip.iron.tall.bare",
+    "well.art.chosen.lock",
++   "well.lined",
+  ]
+
+ ❯ tests/world/kit/ui_kit.test.ts:586:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > every picture of the plan ships at the size the plan asks, made of the file the kit shipped before
+AssertionError: kit/panel.frame.webp ships: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.trim.test.ts:71:38
+     69|       expect(m, `${file} is made`).toBeDefined();
+     70|       const ships = made.files.get(file);
+     71|       expect(ships, `${file} ships`).toBeDefined();
+       |                                      ^
+     72|       expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.si…
+     73|       expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > no picture is left as cut for a test of the screens any more: the page's frame is trimmed as the plan asks, and its rows say what it was
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/world/kit/ui_kit.trim.test.ts:177:25
+    175|     expect(asked.left.find((l) => l.file === FRAME), 'the plan leaves …
+    176|     const rows = Object.entries(parts).filter(([, row]) => row.file ==…
+    177|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+    178|     for (const [name, row] of rows) {
+    179|       expect(row.trimmed, `${name}: says what it was`).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 47 passed (50)
+      Tests  4 failed | 327 passed | 1 expected fail (332)
+   Start at  00:26:44
+   Duration  123.30s (tests 53%, import 45%, transform 1%)
+

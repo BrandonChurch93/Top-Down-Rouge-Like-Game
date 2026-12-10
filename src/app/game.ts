@@ -47,6 +47,8 @@ import type { Core } from './core';
 import { PAD, PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
+import { listBoxes } from './list-boxes';
+import type { ListBox } from './list-boxes';
 import { frameClock, onePicture } from './frame-clock';
 import { aheadFile, createHandAhead } from './hand-ahead';
 import { restNow } from './rest-word';
@@ -54,7 +56,7 @@ import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
-import { withPaintings } from './title-art';
+import { overRide, withPaintings } from './title-art';
 import { DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
@@ -87,6 +89,7 @@ import { ridePictures, startPictures } from './ride-list';
 import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { cuedOf, failedPacks, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
+import { screenStandIns } from './screen-stand-ins';
 import type { NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -125,6 +128,14 @@ export interface AppGame extends Game {
    * (tests/app/way-back-check.mjs): it reads what is laid, lays nothing and changes nothing.
    */
   drawn(part: string): { y: number; alpha: number }[];
+  /**
+   * The lists of the screen laid, each by its name and its box in the canvas's pixels, as `controls()` gives a
+   * control's: the windows that move under a wheel or a drag, with how far each can move and has
+   * (src/app/list-boxes.ts). A door for the tools (the lead's order O2251, asked by the capture's builder: his
+   * hand turns the wheel over the list and not at the window's middle): it changes nothing. None while the
+   * screen showing waits for its file or its pictures.
+   */
+  lists(): ListBox[];
   /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
@@ -965,7 +976,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // rows, on the five screens whose files hold their placeholders, outside a ride alone (the kit holds no
     // painting inside one, and over a ride the placeholder is left out as before, src/ui/compose.ts `overScene`);
     // before the review door reads the screen.
-    if (!plated && riding === null) laid = withPaintings(laid, cut);
+    // The menu landscape under Settings, Remap keys and the save's screens is that painting too; over a ride its
+    // placeholder is left out and the screen stands on the stopped run (`overRide`; LR508 (2)(a)).
+    if (!plated) laid = riding === null ? withPaintings(laid, cut) : overRide(laid);
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
@@ -1001,7 +1014,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const source = markerSource(state) ?? (eventMarks(state) || elites || leaving.length > 0 ? CHEVRON_SOURCE : null);
       const from = source === null ? null : formFile(source);
       const form = from === null ? null : bossMarkerForm(from);
-      const chestFile = chests ? formFile(CHEST_SOURCE) : null;
+      // The chest's file gives the chest's marker, and the height of an elite's gold arrow and of his going cue
+      // (src/ui/edge-marker.ts eliteArrowForm): borrowed where any of the three shows.
+      const chestFile = chests || elites || leaving.length > 0 ? formFile(CHEST_SOURCE) : null;
+      const chestForm = chestFile === null ? null : chestMarkerForm(chestFile);
       const danger: LayoutElement[] = [];
       const gold: LayoutElement[] = [];
       // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
@@ -1017,8 +1033,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // An elite whose coming cue the scene draws has no arrow of the app's: one cue where both would say it.
       // An elite whose going cue the scene draws has no square of the app's either, while the scene names him (O1662).
       const cued = cuedOf(scene as NamesCued);
-      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row, cued, cut));
-      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued));
+      if (arrows) gold.push(...guideMarkers({ chest: chestForm, elite: elites ? form : null }, state, lay, row, cued, cut));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row, cued, chestForm, cut));
       // A danger mark lies on top of a gold one where they meet (inDrawOrder).
       const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
@@ -2008,16 +2024,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     soundCounts: () => core.soundCounts(),
     standIns: () => ({
       scene: scene.standIns(),
-      screens: [
-        { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
-        ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
-        { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts.' },
-        ...failedPacks(world.report()),
-        { id: 'app.land-parts', what: 'While a land is asked for after RIDE, the bar under RIDE counts the land as one part, come when its door answers: it stands, then jumps, where the land\'s own files would fill it evenly (src/app/world.ts `WorldBoot.landParts`).', endsWhen: 'The door of the lands names its count (`WorldDoor.coming`); no edit of the app then.' },
-        ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
-        { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
-        { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
-      ],
+      screens: screenStandIns({
+        faced: kit.face() !== STAND_IN_FACE,
+        parts: Object.keys(kit.register.parts).length,
+        counts: world.counts(),
+        standInCards: core.standInCards(),
+        packs: failedPacks(world.report()),
+        kitFaults: kit.faults(),
+        face: STAND_IN_FACE,
+        marks: [CODE_MARKS.cross, CODE_MARKS.ring],
+      }),
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
@@ -2029,6 +2045,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     aheadLaid: () => aheadLaid.map((made) => ({ ...made })),
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
+    lists() { refresh(); return stale ? [] : listBoxes(composed); },
     capsShown() {
       refresh();
       if (composed === null) return [];

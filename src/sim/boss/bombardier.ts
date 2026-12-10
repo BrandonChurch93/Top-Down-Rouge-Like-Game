@@ -972,6 +972,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       marks.push(shape);
       if (soonest === null || liveAt < soonest) soonest = liveAt;
     };
+    // WHY wholeOf (the keeper's row O1979, weighed Dec 9, 2026; the words above, "a hole filled"): the
+    // frame's check takes whole shapes alone (role.ts, Frame.wayOut) and Frame takes no new door, so a hole
+    // cannot be handed to it. Filled, the check finds no way out through the hole and may answer false
+    // where a way stood: wrong toward raising no solid only, never toward a solid that boxes the knight in.
     for (const h of state.hazards) if (h.owner === 'boss' && h.phase === 'tell' && tick < h.liveAt) count(wholeOf(h.shape), h.liveAt);
     const hazards = marks.length;
     for (const t of bombardierOwn(fight).told ?? []) {

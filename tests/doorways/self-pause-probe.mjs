@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { liveScreens } from './live-screens.mjs';
+import { familyLine, openedAs } from './window-opened.mjs';
 
 // The probe's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -77,7 +78,8 @@ const round = (ms) => (ms / 1000).toFixed(2);
 try {
   for (const [name, win] of windows) {
     for (let ride = 1; ride <= RIDES; ride += 1) {
-      const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+      // The window as its device opens it (tests/doorways/window-opened.mjs, row O2087).
+      const context = await browser.newContext(openedAs(name).context);
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
@@ -85,6 +87,7 @@ try {
       await page.goto(site.url, { waitUntil: 'load' });
       const until = async (test, told) => { for (let left = PATIENCE_MS; left > 0; left -= REST_MS) { if (await page.evaluate(test, told).catch(() => false)) return true; await page.waitForTimeout(REST_MS); } return false; };
       const title = await until(() => window.game !== undefined && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
+      if (title && ride === 1) say(familyLine(name, await page.evaluate(() => { try { return window.game.layout().family; } catch { return null; } })).text);
       const pressed = title && (await page.evaluate(() => window.game.pressControl('menu.title.ride')));
       const pressedAt = pressed ? await page.evaluate(() => performance.now()) : null;
       const riding = pressed && (await until((live) => window.__probe.screens.some((s) => live.includes(s.id)), LIVE));

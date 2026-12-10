@@ -124,7 +124,8 @@ describe('a helper\'s child stands in the lord\'s cap of helpers (ENEMIES-lords.
       e.contact = true;
       until(f, () => own(f).helpers.some((h) => h.id === e.id), 'the lord counts the child');
       expect(e.contact).toBe(false);
-      expect(e.stunUntil).toBeGreaterThan(f.state.clock.tick);
+      expect(e.holdAttackUntil).toBeGreaterThan(f.state.clock.tick);
+      expect(e.stunUntil).toBeLessThanOrEqual(f.state.clock.tick);
     });
 
     it(`land ${land}: at a gate the child goes with the helpers`, () => {

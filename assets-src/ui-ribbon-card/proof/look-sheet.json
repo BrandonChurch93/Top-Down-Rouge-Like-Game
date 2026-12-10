@@ -1,0 +1,258 @@
+{
+ "note": "Written by look.py: what it proved on the stills before it wrote the page.",
+ "windows": {
+  "wide": {
+   "stills": {
+    "before": {
+     "file": "out/work/floors/ribbon/before/level_up/hand_held_card_wide.png",
+     "sha256": "818c78ab7ab070badbde943c50430b40d1abf92e6eee4780c2c06724205ad335",
+     "size": [
+      1920,
+      1080
+     ]
+    },
+    "after": {
+     "file": "out/work/floors/ribbon/after/level_up/hand_held_card_wide.png",
+     "sha256": "56dd66b8e7a205c06ee4acb8ad23fe9188844eb8779b776078122f4280c2b4b2",
+     "size": [
+      1920,
+      1080
+     ]
+    },
+    "wider": {
+     "file": "out/work/floors/ribbon/wider/level_up/hand_held_card_wide.png",
+     "sha256": "669ddc264d1719637760c8d28cb9adc88253ed82c0ee25c66dc835bfb80dd007",
+     "size": [
+      1920,
+      1080
+     ]
+    }
+   },
+   "px_that_differ": {
+    "before and after": 17381,
+    "before and wider": 27592,
+    "after and wider": 16194
+   },
+   "state_tags_found": 4,
+   "tags_px": [
+    [
+     169,
+     36
+    ],
+    [
+     185,
+     36
+    ],
+    [
+     81,
+     36
+    ],
+    [
+     75,
+     36
+    ]
+   ],
+   "read_on_the_drawn_picture": {
+    "today": {
+     "the_gold_word": [
+      250,
+      241,
+      62
+     ],
+     "the_dark_pill": [
+      26,
+      18,
+      13
+     ],
+     "contrast_to_1": 15.59
+    },
+    "the_ribbon": {
+     "the_cream_face": [
+      247,
+      236,
+      211
+     ],
+     "the_measured_cream": [
+      247,
+      237,
+      218
+     ],
+     "furthest_channel_off": 7,
+     "the_word_s_ink": [
+      7,
+      1,
+      0
+     ],
+     "contrast_to_1": 17.66
+    }
+   },
+   "cards": 3,
+   "panels": {
+    "cards": [
+     [
+      309,
+      397,
+      657,
+      475
+     ],
+     [
+      723,
+      397,
+      1196,
+      475
+     ],
+     [
+      1329,
+      397,
+      1544,
+      475
+     ]
+    ],
+    "no_two_of_a_card_equal": true
+   }
+  },
+  "ipad": {
+   "stills": {
+    "before": {
+     "file": "out/work/floors/ribbon/before/level_up/hand_held_card_ipad.png",
+     "sha256": "3b105f39a89899078b0f54dd1fb3735bde4b91454a0305b827c1461d03ebb63a",
+     "size": [
+      2048,
+      1536
+     ]
+    },
+    "after": {
+     "file": "out/work/floors/ribbon/after/level_up/hand_held_card_ipad.png",
+     "sha256": "ec6f338dbda84840f666243fc828d58065697d2145f17ec8a1741c9458d1ad77",
+     "size": [
+      2048,
+      1536
+     ]
+    },
+    "wider": {
+     "file": "out/work/floors/ribbon/wider/level_up/hand_held_card_ipad.png",
+     "sha256": "ae0df25f4c73012e448526e3ea5e06314620afaa93df784188b09d0391368370",
+     "size": [
+      2048,
+      1536
+     ]
+    }
+   },
+   "px_that_differ": {
+    "before and after": 29589,
+    "before and wider": 47494,
+    "after and wider": 27978
+   },
+   "state_tags_found": 4,
+   "tags_px": [
+    [
+     214,
+     48
+    ],
+    [
+     232,
+     48
+    ],
+    [
+     104,
+     48
+    ],
+    [
+     98,
+     48
+    ]
+   ],
+   "read_on_the_drawn_picture": {
+    "today": {
+     "the_gold_word": [
+      250,
+      241,
+      62
+     ],
+     "the_dark_pill": [
+      26,
+      18,
+      13
+     ],
+     "contrast_to_1": 15.59
+    },
+    "the_ribbon": {
+     "the_cream_face": [
+      247,
+      235,
+      211
+     ],
+     "the_measured_cream": [
+      247,
+      237,
+      218
+     ],
+     "furthest_channel_off": 7,
+     "the_word_s_ink": [
+      7,
+      1,
+      0
+     ],
+     "contrast_to_1": 17.54
+    }
+   },
+   "cards": 3,
+   "panels": {
+    "cards": [
+     [
+      146,
+      589,
+      582,
+      679
+     ],
+     [
+      725,
+      589,
+      1323,
+      679
+     ],
+     [
+      1548,
+      589,
+      1820,
+      679
+     ]
+    ],
+    "no_two_of_a_card_equal": true
+   }
+  }
+ },
+ "made_on": {
+  "head": "dd6a110dac2988155f03063c5ebd5f3324d8c290",
+  "files_of_this_folder": {
+   "ribbon.card.png": "905b142d86e0b7726c20055efe30dd68bce84833c0a46d05c82e850c7179105c",
+   "ribbon.json": "7a8708916839d661ba85425a3ace689b838d0bf226706e9f77aa3fd8cb2e8fda",
+   "measured.json": "fb4c9454de36f1cf60e3b44e05722e90b21453b1d1a6c99e92be9975ce367807",
+   "make.py": "ea47dc59950bf69fcf97a405ad6f888533a8b66e18da9b0c4a7b2a8884886408",
+   "trial.json": "29ee3b3421cf15c186d6e8e6e179591bd18f05c3c1dcf624b4ec12caca85274f",
+   "look.json": "e2521dd8f835478a0311159204859abd9d9e15cc8cf0fc51ba289f1381da8e98",
+   "lay.py": "b6850add939aad8a9ee0c45f4ff6a7e73fdb5af1c8058cb6ee4a2c9d45297598"
+  },
+  "the_take_it_is_made_of": {
+   "references/kit/parts/redraw/ribbon.card.png": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb"
+  }
+ },
+ "the_picture": {
+  "px_that_differ_from_the_take": 51293,
+  "ground_of_the_panels": [
+   186,
+   139,
+   87
+  ]
+ },
+ "sheet": {
+  "file": "Dusk Knight - Working - ribbon.card on a Level Up card, the look at 300 percent, the computer and the iPad - 3600x5424.jpg",
+  "bytes": 2966031,
+  "quality": 92,
+  "size": [
+   3600,
+   5424
+  ],
+  "sha256": "d389044b0cb25ff6a6959792c6b56ec415ac1bf3e6beda303c2d7b39e9b8ef61"
+ }
+}

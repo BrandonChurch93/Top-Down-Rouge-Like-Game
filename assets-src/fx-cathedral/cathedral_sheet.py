@@ -4,13 +4,15 @@ THE CATHEDRAL OF DAWN AS THE GAME DRAWS IT, the sheet for the lead's look (his o
 sheet of stills of the game (the darkest floor and the palest paving, the computer and the upright phone at true
 size, alone, in a crowd, under a foes danger mark)").
 
-  python3 assets-src/fx-cathedral/cathedral_sheet.py out/work/cathedral/cells --main 988badfc --out assets-src/fx-cathedral/proof
+  python3 assets-src/fx-cathedral/cathedral_sheet.py out/work/cathedral/cells --main 988badfc --out assets-src/fx-cathedral/proof [--rev 2 --head <sha>]
 
 Reads the cells cut by assets-src/fx-falcon/falcon_stills.py (the moments: cathedral_moments.py) from TWO builds of
 the game's own page at the same steps of the same rides: <cells>/with (the look's name off the list of looks that
 wait, the one frame of fx-cathedral laid in the common pack by the packer's own code) and <cells>/bare (THE TWIN:
 the same build with one line set in each of the look's two painters so that they lay nothing: the floor, the bodies
-and every other paint as in the first, and no smoke and no beam).
+and every other paint as in the first, and no smoke and no beam). FROM REV 2 <cells>/with is the head as it is
+committed (the name off the list, the frame read from the shared pack of the tree) and the twin a scratch of that
+head with the same lines; the script breaks if the pages' own records say otherwise.
 PROVES before a leaf is written, and breaks if a proof fails:
   1. no two cells shown are equal pixel for pixel, and every cell shown differs from its twin without the look;
   2. each still stood at the step and the world tick the ride's own reading names, on a screen of the level, its
@@ -184,12 +186,27 @@ def main():
     src = sys.argv[1]
     main_sha = sys.argv[sys.argv.index('--main') + 1]
     out = sys.argv[sys.argv.index('--out') + 1]
-    stem = 'cathedral-in-game'
+    # --rev N --head <sha>: the sheet of a later rev (rev 2: the look off the list of looks that wait, the frame from the shared pack). The leaves'
+    # names say the rev and the record is cathedral-in-game-rev<N>.measures.json; the rev before stands untouched.
+    rev = int(sys.argv[sys.argv.index('--rev') + 1]) if '--rev' in sys.argv else 1
+    head_sha = sys.argv[sys.argv.index('--head') + 1] if '--head' in sys.argv else None
+    if rev > 1 and not head_sha:
+        raise SystemExit('cathedral sheet: --rev over 1 needs --head <sha>')
+    stem = 'cathedral-in-game' if rev == 1 else f'cathedral-in-game-rev{rev}'
+    revw = '' if rev == 1 else f', rev {rev}'
     os.makedirs(out, exist_ok=True)
     n = named()
     alpha_png = Image.open(os.path.join(HERE, 'pieces/smoke.png')).convert('RGBA').getchannel('A')
     records, pages = load(src, 'with')
-    twins = {t['file']: t for t in load(src, 'bare')[0]}
+    bare_records, bare_pages = load(src, 'bare')
+    twins = {t['file']: t for t in bare_records}
+    if rev > 1:
+        for tag, page in pages.items():
+            if page['dirty'] or not page['commit'].startswith(head_sha):
+                raise SystemExit(f"cathedral sheet: the stills of with/{tag} are of {page['commit']} (dirty: {page['dirty']}), not of the head {head_sha} as it is committed")
+        for tag, page in bare_pages.items():
+            if not page['dirty']:
+                raise SystemExit(f'cathedral sheet: the twin bare/{tag} is not of a scratch')
     seen = {}
     for c in records:
         t = twins.get(c['file'])
@@ -369,7 +386,7 @@ def main():
         fl = [b for c in cells if c['col'] == 'flash' for b in c['beams'] if 'light' in b]
         title = f"DUSK KNIGHT  ·  THE CATHEDRAL OF DAWN AS THE GAME DRAWS IT  ·  {FLOOR_WORDS[level]}  ·  {WINDOW_WORDS[window]}, true size"
         lines = [
-            (f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the one frame of its part (fx-cathedral: the Censer's own curls in the gold measured on the fusion's icon WE-FU4-2, by script; NO TAKE) laid in the common pack by the packer's own code. The star's beams are code alone. Rides of the real rules, seed 20261202, the fusion as the starter. A WORKING LOOK: the icon is a working pick and no approved picture of the look stands.", INK),
+            ((f"The game's own built page, my head over main {main_sha} with the look's name off the list of looks that wait and the one frame of its part (fx-cathedral: the Censer's own curls in the gold measured on the fusion's icon WE-FU4-2, by script; NO TAKE) laid in the common pack by the packer's own code." if rev == 1 else f"REV {rev}: THE LOOK OFF THE LIST OF LOOKS THAT WAIT. The game's own built page of my head {head_sha} over main {main_sha}, as it is committed (the page's record says the commit, not dirty): the one frame of its part (fx-cathedral: the Censer's own curls in the gold measured on the fusion's icon WE-FU4-2, by script; NO TAKE) is read from the shared pack of the tree (public/assets/common). THE TWIN each cell was held against, at the same step of the same ride: a scratch of the same head with one line set in each of the look's two painters so that they lay nothing. A WORKING LOOK: none is called finished before Brandon has approved the look sample.") + f" The star's beams are code alone. Rides of the real rules, seed 20261202, the fusion as the starter. A WORKING LOOK: the icon is a working pick and no approved picture of the look stands.", INK),
             (f"Every cell is the window's own pixels, at no other scale, cut about the knight; a row is ONE flash of the star at four steps. The leaf is a JPG for its size limit; the cells' own pixels are held by sha256 in {stem}.measures.json.", DIM),
             (f"MEASURED on these stills against THE TWIN (the same build, the look's two painters laying nothing, the same steps of the same ride): no two cells equal pixel for pixel, every cell differs from its twin. The smoke's place, size and turn are read back from the drawn picture (the cut's own picture of it laid over what the look changed, the best fit within {REACH} px, {SIZES:.2f} of the radius and {TURNS} degrees in steps of half a tick's turn, {180.0 / n['turnTicks']:.2f} deg): "
              + (f"offset {max(c['measured']['offsetPx'] for c in read):.1f} px at the most (0 wanted), size {min(c['measured']['sizeShare'] for c in read):.2f} to {max(c['measured']['sizeShare'] for c in read):.2f} of the rules' radius, turn {max(abs(c['measured']['turnOffsetDeg']) for c in read):.2f} degrees off the page's moment at the most (0 wanted; the moment is the still's tick and one: a standing world is drawn at the end of its last tick), in {len(read)} of {len(cells)} cells on this leaf. " if read else 'no cell read on this leaf. ')
@@ -401,7 +418,7 @@ def main():
                 dr.text((x + 6, y + 66), l3, font=fit_text(dr, l3, FONT, 15, cw - 12), fill=ink)
                 dr.text((x + 6, y + 87), l4, font=fit_text(dr, l4, FONT, 15, cw - 12), fill=INK)
                 im.paste(Image.fromarray(c['_rgb']), (x, y + strip))
-        name = f"Dusk Knight - Cathedral of Dawn in the game, {FLOOR_NAME[level]}, {'computer' if window == 'wide' else 'upright phone'} - main {main_sha} - {W}x{H}.jpg"
+        name = f"Dusk Knight - Cathedral of Dawn in the game{revw}, {FLOOR_NAME[level]}, {'computer' if window == 'wide' else 'upright phone'} - main {main_sha} - {W}x{H}.jpg"
         q = save_under(im, os.path.join(out, name))
         leaves.append({'file': name, 'size': [W, H], 'bytes': os.path.getsize(os.path.join(out, name)), 'quality': q})
         print(f"cathedral sheet: {name}  {leaves[-1]['bytes']} B, quality {q}")
@@ -443,13 +460,13 @@ def main():
             dr.text((x + 6, y + 25), l2, font=fit_text(dr, l2, FONT, 15, side * BIG - 12), fill=DIM)
             dr.text((x + 6, y + 46), l3, font=fit_text(dr, l3, FONT, 15, side * BIG - 12), fill=INK if m['read'] else WARN)
             im.paste(cut, (x, y + strip))
-        name = f"Dusk Knight - Cathedral of Dawn in the game, the smoke close, enlarged {BIG} times - main {main_sha} - {W}x{H}.jpg"
+        name = f"Dusk Knight - Cathedral of Dawn in the game{revw}, the smoke close, enlarged {BIG} times - main {main_sha} - {W}x{H}.jpg"
         q = save_under(im, os.path.join(out, name))
         leaves.append({'file': name, 'size': [W, H], 'bytes': os.path.getsize(os.path.join(out, name)), 'quality': q})
         print(f"cathedral sheet: {name}  {leaves[-1]['bytes']} B, quality {q}")
 
     keep = lambda c: {k: v for k, v in c.items() if not k.startswith('_')}
-    json.dump({'main': main_sha, 'pages': pages, 'picks': {'seen': SEEN, 'reach': REACH, 'sizes': SIZES, 'sizeStep': SIZE_STEP, 'turns': TURNS, 'turnStepDeg': 180.0 / n['turnTicks'], 'drawnAt': DRAWN_AT, 'fit': FIT, 'grace': GRACE, 'shaken': SHAKEN, 'off': OFF, 'middle': MIDDLE}, 'named': n,
+    json.dump({'main': main_sha, 'rev': rev, 'head': head_sha, 'pages': pages, 'twinPages': bare_pages, 'picks': {'seen': SEEN, 'reach': REACH, 'sizes': SIZES, 'sizeStep': SIZE_STEP, 'turns': TURNS, 'turnStepDeg': 180.0 / n['turnTicks'], 'drawnAt': DRAWN_AT, 'fit': FIT, 'grace': GRACE, 'shaken': SHAKEN, 'off': OFF, 'middle': MIDDLE}, 'named': n,
                'leaves': leaves, 'cells': [keep(c) for c in records]}, open(os.path.join(out, f'{stem}.measures.json'), 'w'), indent=1)
     read = [c for c in records if c['measured']['read'] and not c['shaken']]
     fl = [b for c in records if c['col'] == 'flash' for b in c['beams'] if 'light' in b]

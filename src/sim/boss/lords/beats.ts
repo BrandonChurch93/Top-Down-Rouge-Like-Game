@@ -30,6 +30,16 @@
 // A MARK LAID TO BE SEEN TO ITS STRIKE'S END (the contract's Hazard.seen; frame.ts, seenToItsEnd): the rider's
 // rule spends it by the word and leaves it standing, so it is over when the strike ends it and not before:
 // its ONE end is said then, and as a hit where the word says its hit had landed (seenSpent, `landed`).
+// ONE HIT A CAST (ENEMIES-lords.md l.34 "One damage event per card, even if more than one patch overlaps the
+// rider"; the contract's Hazard.group, types.ts H2: "A landed hit spends every live `once` hazard of its
+// group"): the marks of one play of a card carry one number (frame.ts, `lay`), so the rider's step spends
+// the live fellows of the mark that landed on the tick of its hit, and they are found gone with it. Of the
+// marks of one cast found so at one look ONE ends as a hit, the rest as not hit: the rider took one blow,
+// and `riderHit` said one. Where a mark of the cast is seen to its strike's end with the hit landed (its own
+// or a fellow's: the rider's rule gives it the word either way), that mark says the cast's one hit at its
+// end and its fellows end as not hit.
+// PICK (the event names an attack and no mark): which of the fellows says the hit is not told apart, the
+// first in the lists' order. To undo: drop `cast` of StoodMark.
 // PICK (events.ts: "a hazard is over: a shot ended, hit or missed; a lasting thing is gone"; "the end of a
 // boss's lasting thing ends its loop of the sound"): the end waits for the strike's last tick, since the
 // blade is seen crossing until then; `riderHit` has said the blow on its own tick. To undo: say the end at
@@ -55,17 +65,28 @@ export interface StoodMark {
    * its one hit landed and it is seen to its strike's end. Absent says the same as false.
    */
   landed?: boolean;
+  /**
+   * The number of its cast (the contract's Hazard.group, as the frame's memory keeps it: the hazard may be
+   * swept out of the state's list by the look that finds it gone). Absent: it is a cast of its own.
+   */
+  cast?: number;
 }
 
 /** The marks the two lists hold now. `nameOf` gives a card's name by its code (the name its hazards carry). */
-export function marksOf(state: State, hazards: readonly number[], card: string, held: readonly { id: number; card: string }[], nameOf: (code: string) => string): StoodMark[] {
+export function marksOf(
+  state: State, hazards: readonly number[], card: string, cast: number | undefined,
+  held: readonly { id: number; card: string; cast?: number }[], nameOf: (code: string) => string,
+): StoodMark[] {
   const out: StoodMark[] = [];
-  const look = (id: number, code: string): void => {
+  const look = (id: number, code: string, of: number | undefined): void => {
     const h = state.hazards.find((x) => x.id === id);
-    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase, preview: h?.mark?.preview === true, landed: h !== undefined && seenSpent(h) });
+    out.push({
+      id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase, preview: h?.mark?.preview === true,
+      landed: h !== undefined && seenSpent(h), ...(of === undefined ? {} : { cast: of }),
+    });
   };
-  for (const id of hazards) look(id, card);
-  for (const m of held) look(m.id, m.card);
+  for (const id of hazards) look(id, card, cast);
+  for (const m of held) look(m.id, m.card, m.cast);
   return out;
 }
 
@@ -105,9 +126,19 @@ export function sayMarks(state: State, ctx: Ctx, body: { id: number; body: DataI
   for (const m of was) before.set(m.id, m);
   const after = new Set<number>();
   for (const m of now) after.add(m.id);
+  // One hit a cast (the head of this file): the casts whose hit a mark seen to its strike's end says, and
+  // the casts whose hit this look has said.
+  const seenSays = new Set<number>();
+  for (const m of [...was, ...now]) if (m.landed === true && m.cast !== undefined) seenSays.add(m.cast);
+  const said = new Set<number>();
   for (const m of was) {
     if (after.has(m.id)) continue;
-    ctx.emit({ type: 'hazardEnded', attack: m.attack, hit: !cancelled && (m.phase === 'gone' || m.landed === true), id: body.id, body: body.body });
+    let hit = !cancelled && (m.phase === 'gone' || m.landed === true);
+    if (hit && m.cast !== undefined) {
+      if ((m.landed !== true && seenSays.has(m.cast)) || said.has(m.cast)) hit = false;
+      else said.add(m.cast);
+    }
+    ctx.emit({ type: 'hazardEnded', attack: m.attack, hit, id: body.id, body: body.body });
   }
   const say = (h: Hazard, beat: AttackBeat): void => {
     ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat, pos: placeOf(wholeOf(h.shape)) });
