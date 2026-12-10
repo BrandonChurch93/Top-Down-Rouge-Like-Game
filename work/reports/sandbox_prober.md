@@ -2,6 +2,107 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 12:24 AM (clock read) MT: row O1666, the files asked of the net at a ride's first step named, and which of them must come then (none); four rows I called mine are not mine
+
+WHAT IT IS. One head over a9ccbf067 (mailed 12:03 AM), branch agent/packs-t62, on the lead's pr19 of 11:04 PM,
+Dec 9 (RULE 24). tests/doorways/ and this record alone: no path of src/, public/, the plan, a stored ride or
+the ledger. Commits: cb9088a09 (red first), c1e592cf3 (the measure), this record.
+
+A CORRECTION of my two entries below. They said "MY ROWS STILL OPEN ON NOTHING: O612, O790, O1335, O1357 ...".
+READ AGAIN in the keeper's rev 229 (origin/agent/phase2-map work/OWED.md, the owners' lines): O612 is the marks'
+painter's, O790 the boss roles' builder's, O1335 the capture's builder's, O1357 the screens app builder's; none
+of the four names me in any cell. The keeper's line of my own rows holds nine: O164, O1364, O1391, O1587, O1666,
+O1926, O1927, O2087, O2440. So the lead's "eight rows not begun" stood on my wrong line: four were mine. Nothing
+is done by me on the other four, and nothing is owed by me on them.
+
+ROW O1666 ("to name the files asked of the net at a ride's first step and say which of them must come then; the
+cure after it is the apps' builder's"): ANSWERED BY A MEASURE. The row's origin: 7 files, 7,279,376 B at the
+ride's step 1 on main c2535c66 against 4 files, 3,521,422 B on 1fe21cdc (the third screens' helper's, STATED).
+
+THE TOOL. tests/doorways/ride-first-measure.mjs counted the menus' files alone, by the time its server sent
+them. It now reads the browser's word of EVERY asking of the page and sorts them by the press of RIDE, in the
+wait from the press to the first step, and from that step to the ride's end, each file once
+(tests/doorways/asked-when.mjs, held by asked-when.test.ts, 7 tests, RED FIRST at 12:17 AM: no test ran, the
+module not being made). `named=1` names each file asked from the first step; `ridden=<ms>` rides that long.
+MY PICKS, WITH THEIR REASONS:
+1. The time of an asking is the page's, not the server's row. A browser sends for six files of one site at a
+   time: MEASURED, a file of the menus asked 131 ms after the step was sent for 2,967 ms after it.
+2. "From the first step" begins at the last painted frame that held no step: the page asks at the step, before
+   the frame that shows it is painted.
+3. A file asked twice is told once (11 askings a window were of a file asked before; the server sent each once).
+
+MEASURED Dec 10, 2026, 12:18:04 to 12:22:25 AM, ALONE on the machine, EXIT 0: `node
+tests/doorways/ride-first-measure.mjs dist=dist named=1 ridden=20000`, the build of 10:19 PM, Dec 9 (main
+c0a13e39 under my head), a fresh page and a fresh save in each of the four judged windows, each laying its own
+family, a line of 1,500,000 B a second, level 1 of LA1, the ride ridden 20.8 to 21.8 s after its first step.
+
+| window | by the press | in the wait | from the first step to the end |
+| --- | --- | --- | --- |
+| wide | 96 files, 14,005,313 B | 227 files, 41,367,114 B | 80 files, 15,414,076 B |
+| ipad | 95 files, 13,948,181 B | 229 files, 41,425,614 B | 79 files, 15,356,954 B |
+| phoneUpright | 95 files, 13,845,456 B | 235 files, 41,924,358 B | 73 files, 14,738,130 B |
+| phoneSideways | 95 files, 13,907,766 B | 235 files, 41,952,358 B | 73 files, 14,738,130 B |
+
+WHAT IS ASKED AT THE FIRST STEP, in all four windows the same two kinds:
+- SEVEN SHEETS OF THE LAND, 7,166,366 B, all asked in one frame, 28 to 54 ms after the frame before the step:
+  la1-7.webp 257,742 B; la1-8.webp 669,190 B; la1-10.webp 912,454 B; la1-21.webp 1,099,552 B; la1-22.webp
+  1,595,590 B; la1-24.webp 834,182 B; la1-25.webp 1,797,656 B. The last came 7.9 to 8.5 s after the step.
+  READ IN THE CODE, not proven by a ride to the next level: they are the next level's sheets, fetched ahead
+  (src/app/world.ts `stepped` and `ahead`, the lead's ruling of Dec 5, 9:10 PM; src/world/index.ts `ahead`:
+  the groups of the level after, that do not stand). These are the row's "7 files": the count is the same,
+  the bytes 113,010 fewer today than the helper's figure of Dec 5.
+- THE MENUS' ROWS LEFT, 79 files, 9,315,565 B in every window, of which 66 to 73 fell after the frame before
+  the step (7,571,764 to 8,247,710 B) and 6 to 13 before it (1,067,855 to 1,743,801 B): `Kit.bring`
+  (src/app/game.ts, the lead's ruling of Dec 6, 12:29 PM: the bytes alone, a gang of six, no picture made).
+  It begins on the first picture on which the ride may step, so its first gang falls a frame to either side
+  of the step: that is why the split differs by window and by run, and why "6 of them not come by that step"
+  is said of the wait in two windows (MEASURED, named: all six are files of the menus). The last was asked
+  9.2 to 9.3 s after the step and came 10.2 s after it.
+Nothing else was asked from the first step to the end of a ride of 21 s: no script, no file of assets/items,
+of assets/common or of assets/ui outside the menus' group.
+
+WHICH OF THEM MUST COME THEN: NONE.
+- The seven sheets: nothing waits for them (READ: `ahead` "returns nothing ... NO WAIT INSIDE A RIDE"; a plain
+  fetch, not decoded, nothing to the card). They are wanted at the NEXT level's beginning.
+- The menus' files: nothing in the ride waits for them (READ: `void kit.bring?.()`). They are wanted at the
+  ride's END, where the way back to the menu waits for what has not come.
+- MEASURED, the ride goes on without them: on the four rides of 12:10:13 to 12:13:45 AM (the same command
+  without `ridden=`, EXIT 0) the ride was ended 2.9 to 3.4 s after its first step with 11 or 12 of the files
+  asked from the step not come, and the road was walked to the menu in every window.
+- What must have come BY the first step is what the wait asked: 227 to 235 files, 41.4 to 42.0 MB (the land's
+  pack and nine sheets 16,508,114 B; assets/ui 144 or 145 files, 14.8 MB; assets/common 2 files, 4,863,752 B;
+  42 item icons 2,486,304 B; 23 scripts 1.5 to 1.6 MB; the menus' as above). All of them HAD come by the step
+  but the bring's first gang. WHICH of these the step waits for by a rule I read for the land, the ride's own
+  pictures and the layouts alone (src/app/game.ts `asksLand`); for the rest NOT READ.
+
+A FINDING BESIDE IT, for the apps' builder, whose the cure is (no pick of mine): THE SEVEN SHEETS STAND IN THE
+LINE BEFORE THE MENUS' FILES. On this line, once the sheets were asked, no file of the menus was sent for
+until 2.7 to 3.1 s after the step (the rides of 12:10 AM). MEASURED: a ride ended about 3 s after its
+first step laid the menu 7,029 to 7,448 ms after the end (64 to 71 files of the menus, 7.4 to 8.0 MB, asked
+from the end on); a ride ended 21 s after it laid the menu 901 to 1,310 ms after the end (none asked from the
+end). So a player who leaves a ride in its first ten seconds on a line this slow waits for the next level's
+sheets, which that ride never uses. UNKNOWN: the same on a real device and a real line; a line faster than
+this one (NOT RUN: `rate=` was left at 1,500,000).
+
+WHAT THIS DOES NOT PROVE: that the seven sheets are the next level's by a ride that reaches it; a ride that is
+not the first of its page (the browser keeps the answers: a second ride asks less); a land other than LA1; a
+real device. How many steps a ride took in its 21 s is not counted here: the row of the card's heaviest
+moment stood at step 140, 193 and 116 in three windows, so those rides stepped at least so far; the upright
+phone's stood at step 14 on the leave prompt (that ride paused itself).
+
+RUNS OF THIS HEAD, each alone, MEASURED: `npx vitest run tests/doorways/asked-when.test.ts` 7 passed (12:17 AM);
+`npx tsc --noEmit` exit 0 (12:22 AM); `npx vitest run tests/doorways` 27 files, 190 passed, 3 expected fail
+(12:22:55 to 12:23:13 AM; the three are the OWED rows of hand-paint.test.ts, as before). NOT RUN: the whole
+build, the whole test list, the draw cost, the stand-in check and the picture-memory check on this head (no
+file of theirs is changed by it). Free disk 5,842 MB.
+
+ROW O1926 (which piece of T55's cut added 0.3 MB to the played row): NOT LOOKED FOR; the row is mine "if the
+lead asks it", and he has not.
+
+STILL WITH ME, NOT DONE: pipeline/PICTURE-MEMORY.tsv made anew and the played ride with `--write` over the
+joined head (none is with me yet; main stands at c0a13e39 by a fetch at 12:23 AM). OFFERED, no word yet:
+tests/doorways/hand-paint.row.json made again and the three OWED rows of hand-paint.test.ts made plain.
+
 ## Dec 10, 2026, 12:03 AM (clock read) MT: row O2087, the played checks open a judged window as its device opens it; row O1927 answered by today's runs
 
 WHAT IT IS. One head over 80dc3fb82 (taken by the lead's pr19 of 11:04 PM, Dec 9), branch agent/packs-t62.
