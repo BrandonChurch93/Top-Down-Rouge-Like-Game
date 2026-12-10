@@ -155,14 +155,6 @@ export const HAND_KEY = 'hand';
 export const ON_PAINTING = ['foot_line', 'foot_middle', 'height', 'width', 'bleed', 'hooves'];
 const SIDES = ['left', 'top', 'right', 'bottom'];
 /**
- * KIT 122, THE LEAST HEIGHT OF A RULE (`least_pt`; the lead's kt16: "PICK 5: YES, least_pt as a field of
- * divider.plain in KIT 122", the third screens helper's ask). A bind that names the hand's look (`look`, the file his
- * look's script reads its heights from, `heights_pt`) says on its row the least of those heights: the least height
- * in pt the hand looked at his piece at, and found it to read. No number of it is typed here.
- */
-export const LOOK_KEY = 'look';
-export const LEAST_PT = 'least_pt';
-/**
  * The path of a take from the repo's root. A take of the kit lies under the kit's folder; a hand's take lies in the
  * hand's folder (`../rider/original/...`) and is named by its own path, as its row of ASSETS.md names it.
  */
@@ -1212,7 +1204,7 @@ export function overSide(files, side = SIDE_MOST) {
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
 /** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
 export const FILL_OF = 'fill_of';
-const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', LEAST_PT, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
+const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -1734,14 +1726,6 @@ export function take(root = ROOT, rev = 'origin/main') {
         row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
       }
       row[HAND_KEY] = b[HAND_KEY];
-    }
-    // KIT 122. The least height the hand looked at his piece at (LOOK_KEY), on the row as `least_pt`.
-    if (b[LOOK_KEY] !== undefined) {
-      const at = typeof b[LOOK_KEY] === 'string' ? join(dir0, b[LOOK_KEY]) : null;
-      const heights = at !== null && existsSync(at) ? readJson(at).heights_pt : null;
-      if (!Array.isArray(heights) || heights.length === 0 || !heights.every((n) => typeof n === 'number' && n > 0)) throw new Error(`${BINDS}: ${bound} names a look that is not there or gives no heights (heights_pt)`);
-      row[LEAST_PT] = Math.min(...heights);
-      row[LOOK_KEY] = b[LOOK_KEY];
     }
     rows[bound] = row;
   }

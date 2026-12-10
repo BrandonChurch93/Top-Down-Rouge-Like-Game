@@ -21,9 +21,9 @@
 //     `bleed`").
 // The shares were read on the four paintings the kit binds: a painting made again under him is a fault of the build.
 //
-// `least_pt` OF THE PLAIN RULE (the lead's kt16: "PICK 5: YES, least_pt as a field of divider.plain in KIT 122"): the
-// least height the hand looked at his rule at (assets-src/ui-kit-hand/divider.plain/look.json `heights_pt`), read by
-// the script from that file.
+// NO `least_pt` ON THE PLAIN RULE. The lead's kt16 said yes to the word as a field of divider.plain in KIT 122; his kt19
+// of Dec 9, 2026, 8:59 PM MT: "The third screens helpers pick NO for now on least_pt stands (PLAIN_RULE_PT the one
+// place)". The least height of the rule is the composer's own number and is said nowhere in the kit.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,13 +39,11 @@ const RECORD = `${HAND}/title/rider.json`;
 /** The six shares of a family, by the names the hand's record gives them. */
 const SHARES = ['foot_line', 'foot_middle', 'height', 'width', 'bleed', 'hooves'] as const;
 const SIDES = ['left', 'top', 'right', 'bottom'] as const;
-const RULE = 'divider.plain';
-const LOOK = 'assets-src/ui-kit-hand/divider.plain/look.json';
 
 type Sides = Record<(typeof SIDES)[number], number>;
 type Stand = Record<(typeof SHARES)[number], number> & { painting: string; painting_sha256: string };
 type Hand = { file: string; size: [number, number]; inner: [number, number]; bleed: Sides; take: string; take_sha256: string; sha256: string; model: string; on_painting: Record<string, Stand> };
-type Bind = { piece: string; take: string; take_from?: string; hand?: string; look?: string; status: string; window?: string };
+type Bind = { piece: string; take: string; take_from?: string; hand?: string; status: string; window?: string };
 type Part = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; status?: string; hold?: string; window?: string; from?: string; bleed?: Sides; on_painting?: Record<string, Record<string, number>>; least_pt?: number };
 
 const read = (path: string): unknown => JSON.parse(readFileSync(join(ROOT, path), 'utf8'));
@@ -136,16 +134,5 @@ describe('the Title\'s rider, the knight painter\'s picture bound from his folde
     const from = Object.entries(pack.frames).filter(([k]) => k.startsWith(`${RIDER}/`)).flatMap(([, f]) => f.from ?? []);
     expect(from).toEqual([hand.take]);
     expect([...made.files.keys()].filter((f) => f.startsWith(`kit/${RIDER}.`))).toEqual([row.file]);
-  });
-});
-
-describe('the least height of the plain rule, the word least_pt (KIT 122)', { timeout: READS_MS }, () => {
-  it('says on the row of divider.plain the least height the hand looked at his rule at, read from his look', () => {
-    const look = read(LOOK) as { heights_pt: number[] };
-    expect(binds[RULE]!.look).toBe(`../${LOOK.slice('assets-src/'.length)}`);
-    expect(look.heights_pt.length).toBeGreaterThan(0);
-    expect(parts[RULE]!.least_pt).toBe(Math.min(...look.heights_pt));
-    // the word stands on that row alone
-    expect(Object.entries(parts).filter(([, p]) => p.least_pt !== undefined).map(([n]) => n)).toEqual([RULE]);
   });
 });
