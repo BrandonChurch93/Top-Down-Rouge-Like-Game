@@ -15,8 +15,9 @@
 // that shows a key of a clip's card (the keys' names begin with it) it rides on a tick at a time for as long as his
 // key is of that card and takes a still of each key the clip names, AT THE KEY'S FIRST TICK AT WHICH NO HIT'S FLASH
 // LIES ON HIM (the meeting rider strikes him; for the ticks of a hit's flash the game lays his white shape over the
-// key). The picture is asked for the flash, as sweep-stills.mjs says: each still is decoded and the share of wholly
-// white px in a box over his feet is taken; a still over `WHITE_SHARE` is passed over. A key the clip names under
+// key). THE PAGE IS ASKED FIRST (where().flash, the flag of a hit as the scene hands it to his painter: under the
+// game's hit look he is laid pale and not wholly white), then the picture, as sweep-stills.mjs says: each still is
+// decoded and the share of wholly white px in a box over his feet is taken; a still over `WHITE_SHARE` is passed over. A key the clip names under
 // `maybe` is stilled where the game lays it in that playing and is not waited for. A card that ends with a key
 // of the clip unstilled (every tick of it flashed, or the card broken off) is let go and the next time the card
 // comes is taken. The ride ends when every clip is whole.
@@ -92,7 +93,12 @@ try {
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * p.width + x) * 4; if (p.data[o] === 255 && p.data[o + 1] === 255 && p.data[o + 2] === 255) white++; }
       return { ...s, white: (x1 > x0 && y1 > y0) ? white / ((x1 - x0) * (y1 - y0)) : 0 };
     };
-    const lit = (s) => s.white > WHITE_SHARE;
+    // THE PAGE'S OWN WORD FIRST (where().flash: the scene handed his painter the flag of a hit), then the picture:
+    // under the game's hit look a lord is laid pale, not wholly white, and the share of white px alone lets him pass
+    // (MEASURED Dec 10, 2026: the sweep's fourth tell of look-stills.json was stilled pale by the picture's word alone).
+    const lit = (s) => s.at.flash === true || s.white > WHITE_SHARE;
+    // what the page lays at this tick, with no picture read back: his key and the flag (show() draws, where() answers)
+    const look = (id) => page.evaluate((i) => { window.bodiesDev.show(0); return { at: window.bodiesDev.where(i) }; }, id);
     const steps = [];
     const guards = {};
     const whole = {};
@@ -111,9 +117,13 @@ try {
       // on through the card and through the guard he picks up at its recovery's end (lord.ts): a phase whose guard no step begins with is stilled there
       for (let n = 0; n < MOST_TICKS && s.at && (s.at.key.startsWith(clip.card) || s.at.key === clip.guard); n++) {
         if (s.at.key !== key) { key = s.at.key; first = tick; }
-        if ((wanted.includes(key) || key === clip.guard) && !got[key] && !lit(s)) got[key] = { ...s, tick, first, pose: s.at.state, phase: step.phase, card: step.card };
+        if ((wanted.includes(key) || key === clip.guard) && !got[key] && s.at.flash !== true) {
+          // the picture is read back only at a tick that may be stilled
+          if (s.url === undefined) s = await shot(step.id);
+          if (!lit(s)) got[key] = { ...s, tick, first, pose: s.at.state, phase: step.phase, card: step.card };
+        }
         tick = (await page.evaluate((sec) => window.bodiesDev.rideTo(sec), (tick + 1) / hz)).tick;
-        s = await shot(step.id);
+        s = await look(step.id);
       }
       const guard = guards[clip.guard] ?? got[clip.guard];
       const lack = [...clip.keys.filter((k) => !got[k]), ...(guard ? [] : [clip.guard])];

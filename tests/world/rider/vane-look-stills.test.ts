@@ -26,7 +26,7 @@ const ONE_LEVEL = 1;
 interface Clip { name: string; guard: string; card: string; keys: string[]; maybe?: string[] }
 interface Covered { window: string; clip: string; say: string }
 interface Said { was: string; clips: Clip[]; covered?: Covered[] }
-interface Still { key: string; cured: boolean; tick: number; keyFirstTick: number; pxOfTheCellThatDiffer: number; pxOfTheCell: number; mostLevelsApart: number; files: [string, string] }
+interface Still { key: string; cured: boolean; flash?: boolean; tick: number; keyFirstTick: number; pxOfTheCellThatDiffer: number; pxOfTheCell: number; mostLevelsApart: number; files: [string, string] }
 interface Window { width: number; height: number; clips: { clip: string; stills: Still[] }[] }
 interface Sheet { file: string; bytes: number; percent: number; holds: [string, string, string[]][] }
 interface Rec { was: string; cured: string[]; covered: Covered[]; notStilled: Record<string, string[]>; windows: Record<string, Window>; sheets: Sheet[] }
@@ -90,6 +90,18 @@ describe('Castellan Vane, the keys of the look rows in the game\'s own stills', 
       seen++;
       expect(said.clips.map((x) => x.guard), `${w}: ${s.key}`).toContain(s.key);
       expect(s.mostLevelsApart, `${w}: ${s.key}`).toBeLessThanOrEqual(ONE_LEVEL);
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('no still of the record was taken while the page said a hit\'s flash lay on him', () => {
+    // Added Dec 10, 2026, 10:20 AM MT: the sheets of 9:34 AM MT held the sweep's fourth tell pale, under the game's
+    // hit look; the share of white px alone had let it pass. The page's own word (where().flash) is in every still.
+    const r = record();
+    let seen = 0;
+    for (const [w, win] of Object.entries(r.windows)) for (const c of win.clips) for (const s of c.stills) {
+      seen++;
+      expect(s.flash, `${w}: ${c.clip}: ${s.key}`).toBe(false);
     }
     expect(seen).toBeGreaterThan(0);
   });
