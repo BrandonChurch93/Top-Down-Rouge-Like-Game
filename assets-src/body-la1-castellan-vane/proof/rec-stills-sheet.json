@@ -2,7 +2,7 @@
  "made_by": "rec-stills-sheet.py",
  "stillsBy": "clip-stills.mjs --round",
  "clipsOf": "rec-stills.json",
- "tree": "e231c8a8",
+ "tree": "b1403e82",
  "key": "p1-v2-rec-1",
  "helmAgainstTheGuards": 0.92,
  "cutOff": [],
@@ -353,12 +353,12 @@
  "sheets": [
   {
    "file": "Dusk Knight - Castellan Vane, the thrust's plain recovery of Phase I beside the guard, the game's own stills, the four judged windows at 100 percent - 1500x1766.jpg",
-   "bytes": 639820,
+   "bytes": 639848,
    "percent": 100
   },
   {
    "file": "Dusk Knight - Castellan Vane, the thrust's plain recovery of Phase I beside the guard, the game's own stills, the four judged windows at 300 percent - 2411x3588.jpg",
-   "bytes": 2301022,
+   "bytes": 2300955,
    "percent": 300
   }
  ]
