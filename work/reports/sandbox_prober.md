@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 6:28 AM (clock read) MT: pr33 carried: the head read back, the one mail to the lead, the seven mails to the low seats; ONE SLIP of the entry under this put right
+
+THE HEAD: agent/packs-t62 = d4cd7523d74d7782d08aa7c4f2f777039fd69cb0 at origin (MEASURED, 6:26 AM: ls-remote the
+same sha; one commit over the listed d41ebcc4, this record alone; 12 ahead of main 57b00891; the trailer once). THE
+FIRST PLAIN COMMIT AFTER THE THIRD MAKING on my clone was that commit (MEASURED): exit 0, packs 4 before and 4
+after, no line of the trace names a fetch. The script taken out of the record at that sha by the awk line gives
+the sha256 dc921cbd… again (MEASURED).
+
+A SLIP OF MINE, PUT RIGHT: the entry under this says of my own clone "free 10,832 to 11,157 MB by df". 10,832 was
+NOT READ. The logs printed in that same entry say it: 10,941 MB free before round one (6:20:38 AM) and 11,157 MB
+after the rm (6:23:20 AM). Told to the lead in the mail of 6:27 AM. The entry under this is not rewritten (no force).
+
+COUNTED FOR THE RECIPE (MEASURED, rg on the tree of d41ebcc4, test files that NAME assets-src of all test files in
+the folder; a lower count, a test may reach a picture through a helper): tests/world/bodies 78 of 105, effects 43
+of 61, kit 35 of 52, rider 32 of 41, marks 13 of 130, floors 12 of 20, sheets 9 of 24; outside tests/world 6
+(tests/tools/marks and after-push, tests/page/icon, tests/data/weapon-mark-colour-in-play and passed-packs,
+tests/app/level-up-show); tests/sim/weapons 0 of 136, tests/scenes/level 0 of 251.
+
+MAILED AT 6:27 AM: the lead, ONE mail (the third making and its measures; cure A, the rounds, for every seat; cure
+B, the narrowing first, only by a seat's own word; the bar lifted for a build ridden to test a seat's own piece and
+NOT for a published build, the whole test list, the pipeline, the packer or a painter; by seat; no run by a seat
+in the hour). The seven seats, each its own mail with the sha, the awk line, the sum, the steps and what to send
+back: bodies builder (the third in the place of the second; the FIRST on a large clone; no narrowing), weapons
+helper (B open by his word), floor reader 6 (after his read is told; no narrowing), tools builder (no narrowing by
+my reading), sample mapper (B by his word), scene builder (B open by his word), capture builder (B open by his
+word). My by-seat reading of B is an ESTIMATE from the counts; the seat's own word decides (pr30).
+
+CLEANED: /tmp/k1-s3/s2, s3, s3full and my clone's .git/cure-lists (39 MB); free 12,514 MB (df, 6:25 AM).
+
+WAITING: the seats' runs (none yet); the lead's word on the dist of a whole tree. NEXT: the loose objects.
+
 ## Dec 10, 2026, 6:26 AM (clock read) MT: pr33: THE THIRD MAKING of the pack cure, IN ROUNDS, proven in a scratch clone and on my own; the recipe for the low seats; the bar on narrowing lifted for the build alone
 
 THE LEAD'S pr33 of 6:19 AM (STATED): my head d41ebcc4 is LISTED (ProberOpeningsSheet, in the place of b490b0d6); my
