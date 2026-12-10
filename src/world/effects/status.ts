@@ -228,6 +228,15 @@ export const PENNANT = {
    * 0.7, lowerLong 0.62, lowerAt 0.38): no smaller, as ruled. To undo: the two tongues from the staff, those three words.
    */
   body: 0.45, tailUpper: 0.55, tailLowerAt: 0.45, lowerLong: 0.75,
+  /**
+   * THE TAILS' POINTS (the keeper's row O2505; FX36's sheet, fault 4, "small dark barbs at the tails' points"): how far the outline's point
+   * stands past the cloth's point, in the cloth's dark edges, and never farther than the mitre of that point. Each tail's cloth was its
+   * outline shrunk toward its foot, so the graphite ran on past the cloth by the whole mitre of a sharp point (3.5 edges on the upper tail,
+   * 2.1 on the lower): a dark barb, as long as three of the cloth's own pixels on the computer. PICK: ONE edge, the line round the cloth as
+   * thick at its point as along its body; the cloth's foot stays as wide as it was, so along a tail the line thins toward the point.
+   * To undo: any word of 4 or more (the mitre itself).
+   */
+  tip: 1,
   /** The cloth swings by this much of a turn, once in so many of the marks' beats. */
   swing: 0.035, beats: 1,
   /**
@@ -339,7 +348,8 @@ export function pennantWith(words: PennantWords, facts: PennantFacts): WorldPain
         // within: the two free sides come in by the edge, the foot stays on the body's end
         const tall = inner ? foot - (e * 2 * Math.hypot(t.len, foot / 2)) / t.len : foot;
         if (!(tall > 0)) continue;
-        const len = (t.len * tall) / foot;
+        // the cloth's point: the outline's less `tip` edges, and never past where its own sides would meet (the mitre)
+        const len = inner ? Math.max((t.len * tall) / foot, t.len - e * p.tip) : t.len;
         const from = at(body, (t.from + t.to) / 2);
         sink.add('tri', from.x + (Math.cos(t.rot) * len) / 2, from.y + (Math.sin(t.rot) * len) / 2, len, tall, t.rot, inner ? cloth : NEUTRAL.outer, a);
       }

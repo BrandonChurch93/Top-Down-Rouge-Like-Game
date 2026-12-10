@@ -1,5 +1,36 @@
 # effects_painter: report (newest on top)
 
+## Dec 9, 2026, 10:26 PM MT: O2505, THE PENNANT'S DARK BARBS AT THE TAILS' POINTS: CURED, RED FIRST, PROVED OFFLINE; NOT HANDED IN (it rides in my one sha after B2, with a leaf of the game)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE GUARD (fx20): a working look; nothing here is called finished.
+
+READ SINCE THE LAST ENTRY. The lead, fx38, 10:20 PM: (1) YES to my pick, the weapons' 14e03ea5 and my ONE sha land in one round or not at all, said to the landing builder and the keeper; (2) the row is his: R215 in kit/REQUESTS.md (the Hunt's circle whose what is mark under the danger marks and the bodies, the dive's circle staying), its sha to me and the scene builder in one line. No answer owed.
+
+WHY THIS ROW NOW (rule 24 (6); the lead's fx32, "your rows that wait on nothing"): the pennant is met on level 1, the look sample's own level, and the keeper laid the row on nothing at 10:17 PM. My pick 10 of the 10:04 PM entry (not cured: too small a gain for a handed sha and a build pair) is TURNED: the cure needed no build to prove its geometry, FX36's sha is not moved (it stands as taken; this rides on top in the one sha after B2), and the cause, once read, was a plain slip of the outline's making.
+
+THE CAUSE (read in src/world/effects/status.ts, pennantWith): each tail's cloth was its outline shrunk toward its foot, so past the cloth's point the graphite ran on by the whole mitre of a sharp point: 3.5 of the cloth's dark edges on the upper tail, 2.1 on the lower.
+
+THE CURE: a word, `PENNANT.tip` = 1: the outline's point stands ONE dark edge of the cloth past the cloth's point, never more than the mitre; the cloth's foot is as wide as it was. One line of the painter. To undo: a word of 4 or more.
+
+TWO COMMITS: RED 7b80ee90f05111bdbd97508d17f6addfd04d31e2 (tests/world/effects/pennant.test.ts: 1 failed, 13 passed of 14; `assets-src/fx-banner/barb_laid.mjs`); GREEN the commit of this entry.
+
+MEASURED (10:21 to 10:25 PM): tests/world/effects + the quick list: 62 files, 1,046 passed, 0 failed, 0 skipped, 5 expected fail; tsc exit 0; the six readers 6 files, 196 passed, 0 failed; `node tools/marks.mjs` exit 0. No build, no whole list, no still job. MANIFEST not moved. A STORED RIDE: none moves that I know of: FX36 changed the same painter's parts far more and the lead's form check of 066ce3e0 found no mover (fx32, STATED); not measured anew here, measured on the merged tree at the hand-in.
+
+THE PROOF, OFFLINE, NOT A STILL OF THE GAME: `assets-src/fx-banner/proof/Dusk Knight - Rally pennant tail points before and after as the painter lays it, offline, no still of the game - 2796x1426.png` (46,866 B), by `barb_laid.mjs` and `barb_look.py` (RECIPE.md, the section O2505). MEASURED by the script before the look was written (it breaks where a proof fails), on the painter's own parts at the computer's 64.9 px a L and the upright phone's 128.6:
+- no pair is equal pixel for pixel (24 to 27 px differ on the computer, 56 to 61 on the phone);
+- the graphite past the cloth's point, at rest: the upper tail 3.38 -> 1.00 px (computer), 6.62 -> 1.88 (phone); the lower 2.00 -> 1.00 and 4.00 -> 2.00;
+- the cloth's colour shown: 56.9 -> 62.2 px (computer), 224.1 -> 244.8 (phone); the graphite round it 41.9 -> 36.6 and 164.6 -> 143.9; the staff's paint equal;
+- the cloth as it was, laid by the cured tree under the word tip 99, is equal to the list of the tree before the cure part for part (worst difference 0).
+A SLIP OF THE MEASURE, said: the lower tail's number at "the swing one way" (6.5 and 13.0 px before) is the upper tail's point swung down into the lower rows, not the lower tail's; the at-rest pairs read each tail alone.
+
+MY PICKS: (1) one edge and not none: a line still closes the point on a dark floor's paler stones; (2) the foot unchanged, so the line thins toward the point instead of the cloth narrowing; (3) THE NOTCH (the two tails reading as one on the computer) is NOT cured: it is the mark's size, ruled "no smaller than this" and as long as an overhead mark; a longer cloth is a look for after the look sample; (4) no build pair now: the game's leaf of it is made on the merged tree with the hand-in's build, the before from FX36's committed leaf.
+
+MY OWN FAULTS OF THE AFTER (`assets-src/fx-banner/pennant_cure_faults.txt`, its new lines): on a pale ground the last pixels of a tail stand bone-gold on pale with hardly a line, the point reads softer; the notch on the computer stands; flat material stands; not judged on a floor of the game, over a body, in a knot, moving.
+
+NOT DONE: the game's leaf; the hand-in.
+
 ## Dec 9, 2026, 10:18 PM MT: THE WILD HUNT'S MARK, STEP TWO, BUILT AHEAD ON MY OWN TREE, RED FIRST; NOT HANDED IN (it rides with the weapon looks after B2); A FINDING THAT REACHES BEYOND MY PIECE, SAID TO THE LEAD
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

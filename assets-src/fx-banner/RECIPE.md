@@ -131,3 +131,26 @@ It PROVES before a leaf is written (the script's head): every pair stands in one
 pixel for pixel; the staff's place before and after (0 wanted); the cloth's pixels, the staff's rows and width, pennant
 by pennant, on the stills. Out: two leaves (a window a leaf), `proof/pennant-cure.measures.json`; my faults in
 `pennant_cure_faults.txt`.
+
+## O2505 (Dec 9, 2026): THE DARK BARBS AT THE TAILS' POINTS, BEFORE BESIDE AFTER AS THE PAINTER LAYS IT, OFFLINE
+
+The cure is code alone (src/world/effects/status.ts, PENNANT.tip and pennantWith); no take, no picture of a pack.
+NOT A STILL OF THE GAME: the painter's own parts are written down and drawn by a script of this folder; the game's leaf
+comes with the next hand-in.
+
+    node assets-src/fx-banner/barb_laid.mjs --out <before.json>                      # on the tree before the cure (7b80ee90)
+    node assets-src/fx-banner/barb_laid.mjs --out <after.json>                       # on the tree that holds it
+    node assets-src/fx-banner/barb_laid.mjs --out <b2.json> --words '{"tip":99}'     # the cloth as it was, laid by the cured tree: equal to before.json part for part (MEASURED, worst difference 0)
+    python3 assets-src/fx-banner/barb_look.py --before <before.json> --after <after.json> --out <look.png> --measures <measures.json>
+
+`barb_laid.mjs` hands the game's painter (rallyPennant at pennantFacts) a status item at the px a L and the px a point of
+two windows (the computer 64.9 and 1, the upright phone 128.6 and 3: this script's, the first camera of level 1 as my
+earlier stills measured it) at rest and at the swing's two ends. `barb_look.py` draws the parts at true size (each pixel
+sampled 8 by 8, the last part laid wins a place) on two flat grounds of its own and enlarges each whole.
+It PROVES before the look is written: no pair equal pixel for pixel; in every pair more of the cloth's colour and less
+graphite round it after; the staff's paint equal; the graphite past the cloth's farthest place shorter after on each
+tail. Out: `proof/Dusk Knight - Rally pennant tail points before and after as the painter lays it, offline, no still of
+the game - 2796x1426.png`, `proof/pennant-barbs.measures.json`, the two laid lists beside them.
+The lower tail's number is read in the rows under the cloth's middle: at the swing that brings the upper tail down into
+those rows the BEFORE number (6.5 px, 13 px) is the upper tail's point and not the lower's; the at-rest pairs read each
+tail alone.
