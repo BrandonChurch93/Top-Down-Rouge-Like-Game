@@ -10,6 +10,10 @@
 //                                                not those of asked.json
 //   node pipeline/art/ui_kit.trim.mjs --where kit/<file> ...   writes nothing; where the page draws each file
 //                                                largest in each window, as JSON (for the proof sheet)
+//   node pipeline/art/ui_kit.trim.mjs --only kit/<file> ...    writes into asked.json the plan's row of each of
+//                                                these files alone (KIT 125): every other row, the recut and the
+//                                                redrawn stay as they stand, so that no picture is made again
+//                                                because the layouts moved since its plan was written
 //
 // THE MEASURE is ui_kit.base_draws.mjs's (the game's own composer, every carried layout in every window the game
 // is shown or recorded in: the four judged, the stores' two more, the film's). It is taken on the kit built with
@@ -158,7 +162,13 @@ export const MEASURED_AS_CUT = {};
  * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
  * each cap and its run made by itself), to its widest draw of every window.
  */
-export const BESIDE_THE_BASE = ['kit/badge.iron.png'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', 'kit/cap.trigger.wide.png'];
+// (KIT 125, W3 of the sandbox prober's record of the picture memory; the lead's kt18 of Dec 9, 2026, 8:04 PM MT: "W3:
+// YES to your pick, yours alone ... a failing test first, the megabytes measured before and after".
+// `kit/cap.trigger.wide.png`, the wide trigger cap: a proof's file of the record, a plate 1405 px wide, let go at a
+// land's load (its hold `over`) and so in no plan until now, laid by five screens of the menus as a small cap beside a
+// word. By the plan of a plate, as the badge: its height a whole px, each cap and its run made by itself.
+// tests/world/kit/ui_kit.small.test.ts holds it.)
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in
@@ -396,6 +406,21 @@ async function main(argv) {
     const names = argv.slice(argv.indexOf('--where') + 1);
     const fileOf = (n) => made.register.parts[n]?.file ?? n;
     console.log(JSON.stringify({ windows, where: Object.fromEntries(names.map((n) => [n, { file: fileOf(n), kind: made.register.parts[n]?.kind ?? null, size: made.register.parts[n]?.size ?? null, places: Object.values(draws.get(fileOf(n))?.places ?? {}) }])) }, null, 1));
+    return;
+  }
+  // --only <file> ...: the measure whole, and of its plan the rows of these files alone, laid into the plan as it stands.
+  if (argv.includes('--only')) {
+    const names = argv.slice(argv.indexOf('--only') + 1);
+    if (names.length === 0 || !existsSync(path)) throw new Error(`--only: name the files, by the name each ships as before a lossless copy; ${SRC}/${ASKED} must stand`);
+    const { asked: now } = await planOfKit(ROOT);
+    const stands = JSON.parse(readFileSync(path, 'utf8'));
+    for (const file of names) {
+      if (now.rows[file] === undefined) throw new Error(`${file}: the measure asks no smaller cut of it (it is no picture of the base nor named beside it, the page draws none, or no window draws it under its cut)`);
+      stands.rows[file] = now.rows[file];
+    }
+    stands.rows = Object.fromEntries(Object.entries(stands.rows).sort(([a], [b]) => (a < b ? -1 : 1)));
+    writeFileSync(path, json(stands));
+    for (const file of names) console.log(`trim: ${file}: ${now.rows[file].from.join(' x ')} asked at ${now.rows[file].size.join(' x ')} (${now.rows[file].widest.window}; ${now.rows[file].widest.layout}), ${now.rows[file].from[0] * now.rows[file].from[1] * 4} bytes loaded now, ${now.rows[file].size[0] * now.rows[file].size[1] * 4} after; the other rows of the plan as they stood`);
     return;
   }
   if (!check) {

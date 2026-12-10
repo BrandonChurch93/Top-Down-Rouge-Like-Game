@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 13296991,
-  "bytes": 9444002,
+  "from_bytes": 12575473,
+  "bytes": 8961890,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -122,13 +122,13 @@
     "kit/cap.trigger.wide.png": {
       "ships": "kit/cap.trigger.wide.webp",
       "file": "lossless/kit/cap.trigger.wide.webp",
-      "from_sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
-      "from_bytes": 761897,
-      "sha256": "c4b56f2918f548508cdb3ba847a5d718fdac75ba6e5b49f6ca0f6db7ede27c1a",
-      "bytes": 509968,
+      "from_sha256": "3bf831cddf5f123b1aec47437e048cdca9ec55f8cba726aff0e6217c20c82aea",
+      "from_bytes": 40379,
+      "sha256": "514d3542678abb0eb53a8c98b4ce37ee39ea41ede5c0fb437d86470e021005c3",
+      "bytes": 27856,
       "size": [
-        1405,
-        462
+        312,
+        102
       ]
     },
     "kit/chip.selected.png": {

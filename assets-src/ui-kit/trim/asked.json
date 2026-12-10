@@ -806,6 +806,62 @@
         "cap.stick": {}
       }
     },
+    "kit/cap.trigger.wide.png": {
+      "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+      "of_sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
+      "from": [
+        1405,
+        462
+      ],
+      "scale": 0.22077922077922077,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "loadout/focus_ride_out_computer_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          232,
+          52
+        ],
+        [
+          1173,
+          260
+        ],
+        [
+          1405,
+          312
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          462,
+          102
+        ]
+      ],
+      "size": [
+        312,
+        102
+      ],
+      "rows": {
+        "cap.trigger.wide": {
+          "caps": [
+            52,
+            52
+          ],
+          "run": 208
+        }
+      }
+    },
     "kit/card.frame.dark.png": {
       "of": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
       "of_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
