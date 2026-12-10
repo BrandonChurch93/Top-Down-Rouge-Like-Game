@@ -232,7 +232,7 @@ describe('a picture written as the strips of its band (R210)', () => {
     }
   });
 
-  it.skipIf(!PILLOW)('THE SCRIPT THAT WRITES A PACK AND `stripBoxes` TELL ONE SHAPE: the same boxes; a made picture packed and read again is the picture px for px; a side strip lies turned with the clock (its top end at the right of the pack, its left side at the top); the px beside a strip stands in its apron; a middle that is not clear is refused', () => {
+  it.skipIf(!PILLOW)('THE SCRIPT THAT WRITES A PACK AND `stripBoxes` TELL ONE SHAPE: the same boxes; a made picture packed and read again is the picture px for px; a side strip lies turned with the clock (its top end at the right of the pack, its left side at the top); the px beside a strip stands in its apron, and beyond the picture\'s edge the edge\'s own px again (what a picture drawn whole reads beyond its edge); a middle that is not clear is refused', () => {
     const code = [
       'import json, random, sys',
       `sys.path.insert(0, ${JSON.stringify(SCRIPT_DIR)})`,
@@ -263,20 +263,22 @@ describe('a picture written as the strips of its band (R210)', () => {
       '  "top_end_right": packed.getpixel((px + pw - 1, py)) == im.getpixel((x, y)),',
       '  "left_side_top": packed.getpixel((px, py)) == im.getpixel((x, y + bh - 1)),',
       '  "apron_under_top": packed.getpixel((top[2][0], top[2][1] + top[2][3])) == im.getpixel((0, reach["top"])),',
+      '  "apron_over_top": [packed.getpixel((top[2][0] + dx, top[2][1] - 1)) for dx in (-1, 0, w - 1, w)] == [im.getpixel((cx, 0)) for cx in (0, 0, w - 1, w - 1)],',
+      '  "apron_out_of_left": packed.getpixel((px + pw - 1, py - 1)) == im.getpixel((x, y)),',
       '  "refused": refused,',
       '}))',
     ].join('\n');
     for (const [size, reach] of [[SIZE, REACH], [[SIZE[1], SIZE[0]], REACH]] as const) {
       const ran = spawnSync('python3', ['-c', code, JSON.stringify(size), JSON.stringify(reach)], { encoding: 'utf8' });
       expect(ran.status, ran.stderr).toBe(0);
-      const py = JSON.parse(ran.stdout) as { apron: number; pack: number[]; packed: number[]; strips: { of: number[]; source: number[]; turned: boolean }[]; same: boolean; top_end_right: boolean; left_side_top: boolean; apron_under_top: boolean; refused: boolean };
+      const py = JSON.parse(ran.stdout) as { apron: number; pack: number[]; packed: number[]; strips: { of: number[]; source: number[]; turned: boolean }[]; same: boolean; top_end_right: boolean; left_side_top: boolean; apron_under_top: boolean; apron_over_top: boolean; apron_out_of_left: boolean; refused: boolean };
       const ts = stripBoxes(size, reach);
       const four = (r: Rect): number[] => [r.x, r.y, r.width, r.height];
       expect(py.apron).toBe(STRIP_APRON);
       expect(py.pack).toEqual(ts.pack);
       expect(py.packed).toEqual(ts.pack);
       expect(py.strips).toEqual(ts.strips.map((s) => ({ of: four(s.of), source: four(s.source), turned: s.turned })));
-      expect({ same: py.same, top_end_right: py.top_end_right, left_side_top: py.left_side_top, apron_under_top: py.apron_under_top, refused: py.refused }).toEqual({ same: true, top_end_right: true, left_side_top: true, apron_under_top: true, refused: true });
+      expect({ same: py.same, top_end_right: py.top_end_right, left_side_top: py.left_side_top, apron_under_top: py.apron_under_top, apron_over_top: py.apron_over_top, apron_out_of_left: py.apron_out_of_left, refused: py.refused }).toEqual({ same: true, top_end_right: true, left_side_top: true, apron_under_top: true, apron_over_top: true, apron_out_of_left: true, refused: true });
     }
   });
 
