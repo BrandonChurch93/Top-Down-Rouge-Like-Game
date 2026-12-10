@@ -9,6 +9,7 @@ import type { SavedRun } from './fixtures/account';
 import { show as showResume } from './resume_panel';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { walleted } from './g2/wallet';
 
 export const screens = ['abandon_confirm'] as const;
 
@@ -49,7 +50,7 @@ export function show(elements: LayoutElement[], view: AbandonView): void {
  * The view the road hands (BindContext.view) is the one laid; where the road gave none, the lists' fixture
  * on the road the file was composed for. The file is the caller's to choose by `abandonMoment(view.road)`.
  */
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<AbandonView>(ctx) ?? shownView(roadOf(elements)));
+export const bind: Binder = walleted((elements, ctx) => show(elements, viewIn<AbandonView>(ctx) ?? shownView(roadOf(elements))));
 
 export const CANCEL = 'menu.common.cancel';
 export const ACTION = 'menu.abandon.action';
