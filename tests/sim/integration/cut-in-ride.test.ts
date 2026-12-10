@@ -1,7 +1,11 @@
 // THE PACK FLANKER'S CUT-IN ON THE REAL LOOP (the keeper's row O1940, the next open clause by my own
 // choice, rule 24 (6)): the second attack a player meets. `game-plan/ENEMIES-behaviours.md` l.646 names
 // the Pack Flanker the first lesson of level 1 ("Pack Flanker on level 1, because minute zero teaches
-// Swarmer"), and no file rode its Cut-in where every module is the real one.
+// Swarmer"). ITS SIBLINGS, which rode it before this file: flanker-lock-ride.test.ts (the lock does not
+// follow a knight who turns), flanker-miss-ride.test.ts (he is missed), flanker-cap-ride.test.ts and
+// flanker-cap-land-ride.test.ts (the count), flanker-lift-ride.test.ts (the approach after a let-go). The
+// count and the bearing are held here a second time, on every Cut-in of four rides; the range, the three
+// times, no mark, the planted wind-up, the travel and the shape of the strike are held here alone.
 // THE PLAN (game-plan/ENEMIES-behaviours.md):
 //   l.125: "Use the rider's velocity over `flanker_lead_time_s` 0.40 s, with lead capped at
 //     `flanker_lead_cap_L` 1.25 L."
@@ -54,7 +58,7 @@
 // over cannot hide a start of its own; how many were passed over is counted and bound to be the fewer.
 // NOT HELD HERE: "after approaching the assigned half of the rider's facing line"; "If a wall blocks that
 // half"; "If the intercept would cross a blocked surface"; "`cooldown_s` 2.60 s"; "full knockback" and
-// what the hit costs the knight; that the knight who turns is missed (l.135); the tougher tier (l.137; a
+// what the hit costs the knight; that the knight who turns is missed (l.136); the tougher tier (l.137; a
 // tougher body's lead time is read where one is met, and none is asked to be met); an elite's, a giant's,
 // a boss's or a lord's Cut-in and its chevrons (l.131); the Crossing Pair (l.139); where the body stands
 // on its hurtbox (the enemies' own pick, src/sim/enemies/index.ts); other levels and lands; anything
