@@ -4,7 +4,7 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
-## LAND-3 r7: D4 is lifted by its cure; two lendings to the enemies' builder (2:39 AM MT, Dec 10, 2026)
+## LAND-3 r7: D4 is lifted by its cure; two lendings to the enemies' builder (2:38 AM MT, Dec 10, 2026, by the clock read at 2:37:59; a first stamp of 2:39 was written with no clock read and is mended here)
 
 Words only, no test of the land moved by this commit. WHERE THIS RECORD STANDS, my pick: on the line
 agent/boss-2-rows, over c8e9b5124b36f2207d43b5f974929c94c8018b43, since the lead's ld3r (1:48 AM MT, Dec 10)
