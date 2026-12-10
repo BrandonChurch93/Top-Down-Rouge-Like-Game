@@ -33,7 +33,7 @@ import { escapes, escaping, gatePass, gateRunner, passesGates } from './plundere
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
-import { onPost, outward, postOf, wayPast } from './post';
+import { keptOut, onPost, outward, postOf, wayPast } from './post';
 import type { Post, Round } from './post';
 import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
@@ -2116,7 +2116,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved. A body under the soil is no body of the crowd.
  */
-function separate(ctx: Ctx, all: Enemy[], tick: number): void {
+function separate(state: State, ctx: Ctx, all: Enemy[], tick: number): void {
   // PICK (ENEMIES-behaviours.md l.462, "Underground, body has no contact and ordinary hits miss", says it of
   // the rider's touch and of hits and names no crowd; BALANCE-feel.md l.248 names "enemy centres"): a
   // Burrower under the soil is out of the separation both ways, neither pushed by the bodies above it nor
@@ -2206,7 +2206,10 @@ function separate(ctx: Ctx, all: Enemy[], tick: number): void {
     // or a carry of the rider's is not this step and moves it as on any tick.
     if (pausedAt(e, tick)) continue;
     const k = Math.min(len, most) / len;
-    e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    const to = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+    // A guard on the way to its post is not pushed into the body it guards (row O2428; ./post.ts, keptOut).
+    const round = post ? guarded(state, ctx, e) : null;
+    e.pos = round === null ? to : keptOut(e.pos, to, round);
   }
 }
 
@@ -2328,7 +2331,7 @@ export const enemies: EnemiesModule = {
       });
       pack = null;
       const mine = all.filter((e) => !e.gone);
-      separate(ctx, mine, tick);
+      separate(state, ctx, mine, tick);
       holdGap(state, ctx, mine);
       // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
       // is put straight out of any it stands in.

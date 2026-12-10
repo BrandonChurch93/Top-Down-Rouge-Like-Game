@@ -96,3 +96,26 @@ export function wayPast(from: Vec, to: Vec, ux: number, uy: number, d: number, r
   const out = Math.sqrt(1 - share * share);
   return { x: sx * share - mx * out, y: sy * share - my * out };
 }
+
+/**
+ * Where a push that would take a walker from `from` to `to` leaves it beside a round place it keeps out of
+ * (BALANCE-feel.md l.248; the keeper's row O2428): `to` itself where that is no nearer the middle than the
+ * place's edge, or no nearer than the walker stood; else the point of `to`'s bearing from the middle at that
+ * least distance, so that the push slides it along the place and never into it.
+ * PICK (BALANCE-feel.md l.248 names a soft repulsion among enemy centres and no order between two of them;
+ * ENEMIES-behaviours.md l.26, "Heavy weight pushes light weight"): the body a guard guards is the heaviest
+ * of its square, so a push of the crowd gives way to it. To undo: return `to`.
+ */
+export function keptOut(from: Vec, to: Vec, round: Round): Vec {
+  const tx = to.x - round.x;
+  const ty = to.y - round.y;
+  const far = Math.sqrt(tx * tx + ty * ty);
+  if (far >= round.r) return to;
+  const fx = from.x - round.x;
+  const fy = from.y - round.y;
+  const least = Math.min(round.r, Math.sqrt(fx * fx + fy * fy));
+  if (far >= least) return to;
+  // On the very middle no bearing is left: the push is not taken.
+  if (far === 0) return from;
+  return { x: round.x + (tx / far) * least, y: round.y + (ty / far) * least };
+}

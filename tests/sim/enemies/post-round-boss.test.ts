@@ -192,24 +192,28 @@ describe('a guard on the way to its post and the body it guards (LA8-dawnreach-t
 });
 
 describe('the crowd and a guard on the way round the body it guards (BALANCE-feel.md l.248; ENEMIES-behaviours.md l.26; row O2428)', () => {
-  /** A heavier guard that stands on its post at the top of the walk round, its edge of the crowd over the walker's way. */
-  function crowded(): { s: Square; heavy: Enemy; w: Walk } {
+  interface Crowded { s: Square; heavy: Enemy; at: Vec; w: Walk }
+
+  /**
+   * A heavier guard that stands on its post outside the walk round, at the top of it: so far out that the
+   * crowd's distance of the two reaches half a stride over the walker's way, and no farther (the posts of a
+   * square stand farther out still: a push that only grazes the way, as the crowd of a square can give).
+   */
+  function crowded(): Crowded {
     const s = square({ x: -1, y: 1 / THRICE }, true);
     const body = bodyId(s.bed.data, 'LA8', nameOf(s.bed, 'Heavy Shieldbearer'));
-    // On the side the walk goes round, as far out as the walker's way and half its own width more: the walker passes inside it.
-    const at = { x: s.c.x, y: s.c.y + s.keep + s.guard.radius };
+    const apart = s.bed.data.number('enemy_sep_factor') * (bodyDef(s.bed.data, body, 'helper').radius + s.guard.radius);
+    const at = { x: s.c.x, y: s.c.y + s.keep + apart - s.stride / TWICE };
     const heavy = s.bed.put(body, 'helper', at);
     give(heavy, { x: at.x, y: at.y, face: { x: 0, y: 1 }, clear: true });
     const w = walk(s, postAt(s, { x: 1, y: 1 / THRICE }));
-    return { s, heavy, w };
+    return { s, heavy, at, w };
   }
 
-  it('the bed: the heavier guard is the wider, stands on its post through the walk, and the crowd reaches the walker\'s way', () => {
-    const { s, heavy } = crowded();
+  it('the bed: the heavier guard is the wider and stands on its post through the walk', () => {
+    const { s, heavy, at } = crowded();
     expect(heavy.radius).toBeGreaterThan(s.guard.radius);
-    expect(heavy.pos).toEqual({ x: s.c.x, y: s.c.y + s.keep + s.guard.radius });
-    // The two centres would stand nearer than the crowd lets them where the walker's way passes under it.
-    expect(s.guard.radius).toBeLessThan(s.bed.data.number('enemy_sep_factor') * (heavy.radius + s.guard.radius));
+    expect(heavy.pos).toEqual(at);
   });
 
   it('a heavier body of the crowd in its way does not push it into the body it guards: never inside, never nearer than two centres stand, and it comes to its post', () => {
