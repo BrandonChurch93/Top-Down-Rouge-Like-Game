@@ -26,6 +26,13 @@ import { SyntaxKind } from 'typescript/unstable/ast';
 import { createScanner } from 'typescript/unstable/ast/scanner';
 
 const ROOT = join(import.meta.dirname, '..');
+/**
+ * The limit of one test of this file on the machine's own clock, in ms, named and its own (the lead's rule of
+ * Dec 4, 2026, 1:22 AM MT; the keeper's row O2761, Dec 10, 2026: the file stood on the runner's own limit). The
+ * tests read the files of src/sim/ and bots/ and ride no loop: MEASURED by the tools' builder alone on main
+ * 57b00891, 10 ms the 14 together; the figure is his pick. Of the tests alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 60_000;
 const OWED_FILE = join(import.meta.dirname, 'engine-math-owed.json');
 const FOLDERS = ['src/sim', 'bots'];
 
@@ -123,6 +130,12 @@ function walk(): Map<string, Fault[]> {
   }
   return found;
 }
+
+describe('engine-math: the file\'s own limit', () => {
+  it('a test of this file runs under the limit the file names, not the runner\'s', ({ task }) => {
+    expect(task.timeout).toBe(FILE_LIMIT_MS);
+  });
+});
 
 describe('engine-math: the walker', () => {
   const words = (text: string) => faultsOf(text, '../core/math').map((f) => `${f.line}:${f.word}`);
