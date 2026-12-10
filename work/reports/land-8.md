@@ -2,6 +2,62 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 9: `src/app/chest-show/`
+
+Written Dec 10, 2026, 11:14 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 8.
+159 mutants, 151 killed, 8 live: `index.ts` 97 (l.137 to l.349), 96 killed, 1 live; `player.ts` 56 (l.96 to
+l.198), 51 killed, 5 live; `data.ts` 6 (l.17 to l.33), 4 killed, 2 live. With this piece the sweep of my own
+files is whole: `formation.ts` (pieces 1 and 2), the LA8 boss files (3 to 7), `lords/archon.ts` (8), the
+chest's show (9).
+
+- THE FIRST SWEEPS (MEASURED, alone, no kill by the limit in any):
+  - `index.ts`, 10:53:10 to 11:00:39 AM MT, against `schedule`, `wiring`, `words`, `choice-badge` and
+    `war-line`: 94 killed, 3 lived; those 3 against `player.test.ts`, 11:01:01 to 11:02:03 AM MT: none more;
+  - `player.ts`, 11:02:36 to 11:08:55 AM MT, against all six files: 50 killed, 6 lived;
+  - `data.ts`, 11:08:55 to 11:09:55 AM MT, against all six: 4 killed, 2 lived.
+- WHY THESE LIVED: the old tests cut a show in the midst of a moment and never on a moment's first step;
+  they hand the schedule the game's own rows, none of them of no length; and they turn Flashing on in mid
+  show but never turn another setting while Flashing already stands.
+- TESTS ADDED, one new file, `tests/app/chest-show/edges.test.ts` (11 tests, limit `READS_SHOW_DATA_MS`,
+  60,000 ms by name from `./patience`):
+  - what fades on a moment's first step (`index.ts` l.244), each count of places, under a Skip and under
+    Reduce Motion: the sound of the moment before ended on the step before and does not fade; the count's
+    loop fades from the second lock to the peak, and on no other first step;
+  - a length of none (`index.ts` l.147): a row of no length, by a stand-in for the show's data that differs
+    from the game's in that one row, stops the schedule by the row's words, for the show, for the part
+    after Not now (where the row is read) and under a Skip; a fade of no length stops it by the setting's
+    name under Reduce Motion, and is not read where the calm frame is not laid;
+  - the flashes lit before a turn (`player.ts` l.152): with Flashing on, Reduce Motion or Quick Chests
+    turned on the step after each flash, each count: the ask keeps no step of Flashing, its schedule lists
+    every flash lit before that step and none after, and the next step rises no light.
+  All eleven passed at their first run (MEASURED, alone, 11:10:53 AM MT): the source does what its own
+  comments and kit/addenda/030 say at every place tried. No fault of the source found.
+- THE RERUN of the 11 that lived against the new file alone (MEASURED, alone, 11:11:05 to 11:11:34 AM MT):
+  3 more killed, the three named above and no other. (After it one unread name was taken out of the new
+  file for tsc; no test read it.)
+- THE 8 THAT LIVE (my reading of each line, STATED):
+  - 7 give the SAME ANSWER:
+    - `index.ts` l.230 `>` made `>=`: a moment that ends exactly on the cut is copied with the steps it
+      already has;
+    - `player.ts` l.164, four (`>=` made `>`, and each of the three `||` made `&&`): the word that the gold
+      runs is said on the steps before the last lock's end alone, a show with that word has both ends of
+      its count, and on the end itself the climb's own sum is the whole;
+    - `player.ts` l.184 `<` made `<=`: asked the moment of the step that is the show's length, the
+      schedule answers none, as the line does without asking;
+    - `data.ts` l.25 `a - b` made `a + b`: the keys of the odds are whole numbers and so come out rising
+      already, and this engine's sort asks a later place against an earlier one alone; another sort could
+      tell them apart (as `archon.ts` l.73 in piece 8).
+  - 1 is NOT HELD: `data.ts` l.24 `||` made `&&`, the guard that the setting of the odds is a table. It
+    is one in the data, and the reader takes no other data by hand; a test of it would need a seam in the
+    source, and this sweep changes no source line.
+- MEASURED at this tree, alone: `npx tsc --noEmit` 11:12:46 to 11:13:02 AM MT, exit 1 with 105 lines, 0 of
+  them outside tests/world/effects (the run before named the one unread name); the seven test files of
+  tests/app/chest-show/ with tests/no-clock, tests/engine-math, tests/tools/picks,
+  tests/tools/picks-unnamed, tests/data/picks and tests/tools/skips, 13 files, 313 passed, 11:13:02 to
+  11:13:24 AM MT; `node tools/skips.mjs --check` PASS.
+- NOT RUN: the whole npm test, a build, any stored ride, the show in a browser. src/data/MANIFEST.json does
+  not move; no stored ride moves. Free disk 4,957 MB.
+
 ## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 8: `src/sim/boss/lords/archon.ts`
 
 Written Dec 10, 2026, 10:52 AM MT (clock read). No line of the source is changed. Method as in pieces 2 to 7.
