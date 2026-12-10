@@ -2,6 +2,59 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE TRIAL OVER THE ENEMIES' BUILDER'S HEAD (THE LEAD'S wh23), ONE RED OF THE WEAPONS' FOLDER THERE, AND ONE HEAD OVER HIS (Dec 10, 2026, 2:44 PM MT)
+
+FIRST LINE: src/data/MANIFEST.json NOT MOVED. The whole `npm test` was NOT RUN, no build was made. ONE HEAD:
+agent/weapons_helper-over-enemies 1df1a7d862f5a842e47acd39d2467e28717bdbd5, a merge of c82831ea (the Shield
+Shove's ride test) into the enemies' builder's 1b7666af00ee8c8516c09d0b4ecc9336e6264958 (his branch read by
+ls-remote at 1:58 PM and 2:43 PM: not moved): 2 commits over his head, 41 over main 57b00891, his tree and
+one file more, tests/sim/enemies/shove-ride.test.ts. The Burrower's test (37221c09) is NOT in it: it is red
+over his head until his cure. THE TREE UNDER IT CARRIES ONE RED THAT IS HIS HEAD'S AND NOT MY FILE'S, below.
+
+### The trial (a scratch never pushed: his 1b7666af with c82831ea and 37221c09 merged in, 790a8f69 on my disk)
+
+| what | command | result |
+| --- | --- | --- |
+| the types | `npx tsc --noEmit -p tsconfig.json` | MEASURED: exit 0 |
+| my file shove-ride, alone | `timeout 900 nice -n 5 npx vitest run tests/sim/enemies/shove-ride.test.ts` | MEASURED: 3 passed of 3, 12.45 s |
+| my file burrower-on-knight, alone | the same of tests/sim/enemies/burrower-on-knight.test.ts | MEASURED: 8 failed, 9 passed of 17, 1.16 s (red by intent, his cure) |
+| the weapons' folder | `timeout 3000 nice -n 5 npx vitest run tests/sim/weapons` | MEASURED: 136 files, 1 failed, 135 passed; 5,730 tests, 1 failed, 5,728 passed, 1 skipped; 1,173 s |
+| the same file on main 57b00891, alone | `timeout 2400 nice -n 5 npx vitest run tests/sim/weapons/steel_pulse_loop.test.ts` | MEASURED: 11 passed of 11, 728 s |
+| the one head 1df1a7d8 itself | tsc; `npx vitest run tests/sim/enemies/shove-ride.test.ts tests/sim/enemies/shove-cap.test.ts` (one command) | MEASURED: exit 0; 2 files, 21 passed of 21, 11.76 s |
+
+### The one failure, whole
+
+```
+ FAIL  tests/sim/weapons/steel_pulse_loop.test.ts > R114 on the real loop: the Steel pulse's capsules against the bodies' real places > each capsule is one pushed body's, on the pulse's tick alone: from the knight's place, as wide as the body, a push of that tick on the body
+AssertionError: expected 1 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 1
+ ❯ tests/sim/weapons/steel_pulse_loop.test.ts:417:23
+    416|     for (const r of onTheLevel()) {
+    417|       expect(r.stray).toBe(0);
+```
+
+MEASURED, the ride's own line: over his head "R114, LA2.5, seed 20261202: pulses 30; capsules 63; bodies that
+took the push 62"; on main the same ride "pulses 36; capsules 116; bodies that took the push 116". The other
+four rides of the file have as many bodies as capsules on both heads.
+
+MEASURED, which capsule (a scratch copy of the file with two lines of printing, untracked in
+tests/sim/enemies, run with `-t "each capsule is one pushed body"` on 1b7666af, removed after: 1 failed,
+2 passed, 8 skipped, the same assertion, 657 s): at tick 34,682 of LA2.5, seed 20261202, three capsules are
+listed and two bodies own one. The third is `mutation_steel|pushed@34682#2132`, r 0.24: body 2132, at tick
+34,681 a regular Light Pack Flanker (enemy_la2_dire_wolf), owner enemies, in `move`, hp 5.06, not gone; at
+the end of tick 34,682 it is in `state.enemies` no more. So the pulse pushed a body that left the list on
+the pulse's own tick, and its capsule stands with no body under it.
+
+STATED: my two files are tests and move no ride; the red is of the ride his head makes against the weapons'
+file as it stands. UNKNOWN: why body 2132 leaves the list on that tick (a kill and a clean-up on one tick,
+or a body taken off), whether main can show the same on another ride, and whose the cure is (the weapons'
+builder's witness, l.417, or the rule of R114, or the enemies' clean-up). Rev 257's row O2606 holds the
+lead's line that this file "picks one number of the test again on the join; a sturdier witness is owed".
+NOT RUN: the file alone on 1b7666af whole (it ran inside the folder's run and as the scratch's three tests).
+
 ## O2807 PUSHED ON THE ENEMIES' BUILDER'S YES (Dec 10, 2026, 1:45 PM MT)
 
 His yes came at 1:45 PM ("YES to all three files"; the flanker's 2d1aade5 and the shove ride's c82831ea he
