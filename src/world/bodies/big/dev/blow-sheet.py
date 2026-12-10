@@ -1,6 +1,7 @@
 """A BIG BODY KILLED INSIDE A CARD, BEFORE BESIDE NOW: one sheet, key by key.
 
     python3 src/world/bodies/big/dev/blow-sheet.py <folder> <part folder> "<body's name>" "<main>" [times=<each pixel so many times, 2>]
+        [record=<the record's name in place of the part's: a body whose own part folder is another painter's is laid in a folder of mine>]
 
 The folder is the --out of `still.mjs ... --blow <state>:<card>:<share>[,...]`: for each death named two strips of
 ONE body alone on a flat ground, drawn by the game's painter through a sink of the page's own (dev.ts, blow, strip),
@@ -56,7 +57,7 @@ def key_of(label):
 def main():
     more = dict(a.split('=', 1) for a in sys.argv[5:] if '=' in a)
     v = sys.argv[:5]
-    if len(v) != 5 or len(more) != len(sys.argv) - 5 or any(k != 'times' for k in more):
+    if len(v) != 5 or len(more) != len(sys.argv) - 5 or any(k not in ('times', 'record') for k in more):
         sys.exit(__doc__)
     folder, part, body, main_text = v[1:5]
     times = int(more.get('times', 2))
@@ -154,7 +155,7 @@ def main():
                'deaths': [{'strips': {w: {x: g['facts'][w][x] for x in ('file', 'sha256', 'width', 'height', 'cellW', 'cellH', 'perRow', 'pxPerL', 'state', 'card', 'share', 'ticks', 'past', 'lead', 'hitstop', 'fallTicks', 'ground')} for w in g['facts']},
                            'said': g['said'], 'ticksOfTheDeathSaidApart': [i - g['lead'] for i in g['differ']]} for g in groups],
                'laid': laid, 'treeOfTheSheet': tree()},
-              open(os.path.join(out_dir, f"BLOW-{part.replace('body-', '')}.json"), 'w'), indent=1)
+              open(os.path.join(out_dir, f"BLOW-{more.get('record', part.replace('body-', ''))}.json"), 'w'), indent=1)
     print(f"{name}: {size} bytes; {'; '.join(str(len(g['picks'])) + ' of ' + str(g['count']) + ' cells a row, apart in ' + str(len(g['differ'])) + ' ticks' for g in groups)}")
 
 
