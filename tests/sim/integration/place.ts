@@ -12,10 +12,10 @@
 //  - the ring's middle: state.boss.ring (the contract's);
 //  - the field: the map shape of the level in the plan's words, the field's own mapShape
 //    (src/sim/field/maps.ts; GAME-PLAN-systems.md l.437 to l.449);
-//  - whether a place was sought and found: a READER handed in. The contract has no word of the standard's
-//    place (it stands in the signature's own bag, src/sim/boss/warlord-la8.ts, SquareOwn.place), and the bed
-//    reaches into no module's bag (the bound of the bed's owner, Dec 10, 2026, 3:29 PM MT). STANDARD below is
-//    the bed's reader: null until the contract carries the word, which prints nothing.
+//  - whether a place was sought and found: a READER handed in. STANDARD below is the bed's: the contract's
+//    own word, BossFight.standard (src/sim/contract/types.ts; the lead's ct73 of Dec 10, 2026, and the word
+//    of the bed's owner, 4:09 PM MT). The bed reaches into no module's bag (the owner's bound of 3:29 PM MT):
+//    while no file of the rules writes that word, the reader says nothing and the bed prints no line.
 import { mapShape } from '../../../src/sim/field/maps';
 import type { State } from '../../../src/sim/index';
 
@@ -28,11 +28,10 @@ import type { State } from '../../../src/sim/index';
 export type StandardReader = (state: State) => { x: number; y: number } | null | undefined;
 
 /**
- * The bed's reader of the standard's place. Null: the contract has no word of it yet, so the bed seeks
- * nothing and prints no line. A test hands its own. To name one: this line alone, and the last test of
- * place.test.ts with it.
+ * The bed's reader of the standard's place: the contract's word of the fight that stands, and nothing else.
+ * Absent (or no fight): nothing is sought. Null: sought when the ring locked and none passes (rule 4).
  */
-export const STANDARD: StandardReader | null = null;
+export const STANDARD: StandardReader = (state) => state.boss?.standard;
 
 /** A fight with no place: what rule 4 owes of it, and the ring's middle beside. */
 export interface NoPlace {
