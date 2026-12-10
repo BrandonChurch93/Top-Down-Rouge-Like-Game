@@ -2,7 +2,7 @@
 """EVERY GIANT'S ADDED ATTACK'S RECOVERY INTO THE OPENING, KEY BY KEY, AS BUILT: one sheet and its measures.
 
 Run: python3 src/world/bodies/big/dev/into-all-sheet.py <dir> <part> <main's sha> <further lines, split by |>
-        [times=1] [columns=2]
+        [times=1] [columns=2] [as=<WORD>]
 
 <dir> is what src/world/bodies/big/dev/still.mjs left with `--into-all <moments of the opening>`: a strip a giant,
 <look>-wide-1x.png (dev.ts, giants, intoKeys: a cell at the middle of each key of the added attack's recovery, so
@@ -19,7 +19,13 @@ many rows the recovery's last key stands higher than the highest cell of the ope
 walk's HIGH. A heading is amber where OVER is more than MARK of the walk's HIGH: MARK is this sheet's own choice,
 a line to read the sheet by and no rule of the game.
 
-The sheet and INTO-ALL.json go to assets-src/<part>/proof/. Reads no clock and no random number; no number of the
+A BODY THAT NAMES A RECOVERY INTO ITS OPENING (src/world/bodies/big/big.ts, BigClips.openInto) shows fewer keys in
+its recovery and the keys left out as the opening closes: the strip says those cells `closing` and the facts say how
+many (`before`, `closing`, `named`). OVER is then of the LAST KEY SHOWN BEFORE THE OPENING, as it always was. Such a
+sheet is asked with as=<WORD> (letters alone): it is written beside the sheet of before as INTO-<WORD>.json with the
+word in its name, and no sheet of before is written over.
+
+The sheet and INTO-ALL.json (as=<WORD>: INTO-<WORD>.json) go to assets-src/<part>/proof/. Reads no clock and no random number; no number of the
 game is typed (the cells' sizes and the ticks are the strips' own facts).
 """
 import hashlib, json, os, sys
@@ -70,17 +76,20 @@ def one(root, s):
     rec = [h for h, k in zip(high, kinds) if k == 'recovery']
     opening = [h for h, k in zip(high, kinds) if k == 'opening']
     walk = [h for h, k in zip(high, kinds) if k == 'then']
-    if len(rec) != s['keys'] or not opening or len(walk) != 1 or len(rec) + len(opening) + 1 != len(high):
+    closing = [h for h, k in zip(high, kinds) if k == 'closing']
+    if len(rec) + len(closing) != s['keys'] or not opening or len(walk) != 1 or len(rec) + len(opening) + len(closing) + 1 != len(high):
         sys.exit(f'into-all-sheet: the cells of {s["body"]} are not the recovery, the opening and the walk')
+    if (len(rec), len(closing)) != (s.get('before', s['keys']), s.get('closing', 0)):
+        sys.exit(f'into-all-sheet: the cells of {s["body"]} are not the keys its facts count')
     over = rec[-1] - max(opening)
     body, land = name_of(s['body'])
     return {'look': s['body'], 'part': s['part'], 'name': body, 'land': land, 'card': s['card'], 'prefix': s['prefix'], 'recoveryTicks': s['recovery'], 'openingTicks': s['opening'],
-            'labels': s['labels'], 'high': high, 'recovery': rec, 'opening': opening, 'walk': walk[0], 'over': over, 'overShare': round(over / walk[0], 3),
+            'labels': s['labels'], 'high': high, 'recovery': rec, 'opening': opening, 'closing': closing, 'closingTicks': s.get('closingTicks', 0), 'named': s.get('named'), 'walk': walk[0], 'over': over, 'overShare': round(over / walk[0], 3),
             'openingKeys': sorted({l.split(': ')[1] for l, k in zip(s['labels'], kinds) if k == 'opening'}), 'sha256': s['sha256'],
             '_cells': [c.crop(box) for c in cells], '_box': (box[2] - box[0], box[3] - box[1]), 'pxPerL': s['pxPerL']}
 
 
-def sheet(root, part, main, more, zoom, columns):
+def sheet(root, part, main, more, zoom, columns, word=''):
     f = json.load(open(os.path.join(root, 'FACTS-fight0.json')))
     strips = [s for s in f['stills'] if s.get('intoAll')]
     if not strips:
@@ -96,7 +105,8 @@ def sheet(root, part, main, more, zoom, columns):
         g['_ch'] = g['_box'][1] * zoom
         g['_w'] = g['_cw'] * len(g['labels'])
         g['_title'] = f"{g['name']}, land {g['land']}: the recovery of `{g['card']}` ({g['recoveryTicks']} ticks) into the opening ({g['openingTicks']} ticks)"
-        g['_facts'] = (f"HIGH: recovery {', '.join(map(str, g['recovery']))}; opening {min(g['opening'])} to {max(g['opening'])}; walk {g['walk']}. "
+        shut = f"; closing {', '.join(map(str, g['closing']))} (the last {g['closingTicks']} ticks)" if g['closing'] else ''
+        g['_facts'] = (f"HIGH: recovery {', '.join(map(str, g['recovery']))}; opening {min(g['opening'])} to {max(g['opening'])}{shut}; walk {g['walk']}. "
                        f"OVER: {g['over']} rows, {round(100 * g['over'] / g['walk'])} percent of the walk")
     col_w = max(max(g['_w'] for g in gs), int(max(max(probe.textlength(g['_title'], font=head), probe.textlength(g['_facts'], font=mid)) for g in gs)) + 16)
     rows = [gs[i:i + columns] for i in range(0, len(gs), columns)]
@@ -122,32 +132,45 @@ def sheet(root, part, main, more, zoom, columns):
         y += h
     marked = [g for g in gs if g['over'] > MARK * g['walk']]
     by = sorted(gs, key=lambda g: -g['over'] / g['walk'])
+    named = [g for g in gs if g['closing']]
+    if bool(named) != bool(word):
+        sys.exit('into-all-sheet: a sheet of bodies that name a recovery into the opening is asked with as=<WORD>, and no other is')
+    laid = ([f"{len(named)} OF {len(gs)} NAME A RECOVERY INTO THE OPENING (src/world/bodies/big/big.ts, BigClips.openInto; my pick, built and NOT RULED): the first keys of the recovery before the opening, "
+             "the opening's key held, and the keys left out as the opening closes, each through the ticks it stands in the recovery as built (cells said `closing`). The same painted keys in another order. "
+             'Named, with the keys laid before: ' + '; '.join(f"{g['name']} {g['named']}" for g in named) + '. Not named: ' + ('; '.join(g['name'] for g in gs if not g['closing']) or 'none') + '.']
+            if named else [])
     lines = [f"Of {len(gs)} giants, the recovery of the ADDED attack and the opening the loop plays after it, AS BUILT, key by key: the body alone on the strips' ground, laid by the game's painter through the dev page's sink "
-             f"(src/world/bodies/big/dev/dev.ts, giants, intoKeys; still.mjs --into-all) at the wide window's pixels ({gs[0]['pxPerL']:.2f} px a L), each pixel {TIMES[zoom]}: a cell at the middle of each key of the recovery, "
-             f"{len(gs[0]['opening'])} of the opening evenly spread, one of the walk. NO RULES AND NO SCENE: the page tells the painter each moment. No trial and no take: the game's clips as they are.",
+             f"(src/world/bodies/big/dev/dev.ts, giants, intoKeys; still.mjs --into-all) at the wide window's pixels ({gs[0]['pxPerL']:.2f} px a L), each pixel {TIMES[zoom]}: a cell at the middle of each key the recovery shows, "
+             f"{len(gs[0]['opening'])} of the opening{' held part' if named else ''} evenly spread, one of the walk. NO RULES AND NO SCENE: the page tells the painter each moment. No trial and no take: the game's clips as they are.",
+             *laid,
              "Under a cell: what the painter was told and the key the body's code named. HIGH: the rows of the window from the highest pixel drawn in the cell down to the lowest pixel drawn in any cell of that giant. "
-             f"OVER: how many rows the recovery's last key stands higher than the highest cell of the opening. A heading is AMBER where OVER is more than {round(100 * MARK)} percent of the walk's HIGH (this sheet's own line, no rule of the game): {len(marked)} of {len(gs)}.",
+             f"OVER: how many rows the {'last key shown before the opening' if named else 'recovery' + chr(39) + 's last key'} stands higher than the highest cell of the opening{' held part' if named else ''}. A heading is AMBER where OVER is more than {round(100 * MARK)} percent of the walk's HIGH (this sheet's own line, no rule of the game): {len(marked)} of {len(gs)}.",
              'OVER, as a percent of the walk, from the most: ' + '; '.join(f"{g['name']} {round(100 * g['over'] / g['walk'])}" for g in by) + '.',
              f"THE PACK is a private one made under out/ from this tree's parts ({f['pack']}) by the game's own packer.",
              *[m.strip() for m in more.split('|') if m.strip()],
              f'A WORKING LOOK: nothing here is called finished. This tree was made from main {main}.']
-    done = S.legend(out, f"Dusk Knight - WORK IN PROGRESS - The giants: the added attack's recovery into the opening, as built, {len(gs)} giants", lines)
-    title = f"Dusk Knight - Work In Progress - The giants the added attack's recovery into the opening as built, {len(gs)} giants by the dev page alone, {zoom}00 percent of the wide window, keys of the branch on main {main[:8]} - {done.width}x{done.height}.jpg"
+    how = f'as built with {len(named)} bodies naming their keys before it' if named else 'as built'
+    done = S.legend(out, f"Dusk Knight - WORK IN PROGRESS - The giants: the added attack's recovery into the opening, {how}, {len(gs)} giants", lines)
+    title = f"Dusk Knight - Work In Progress - The giants the added attack's recovery into the opening {how}, {len(gs)} giants by the dev page alone, {zoom}00 percent of the wide window, keys of the branch on main {main[:8]} - {done.width}x{done.height}.jpg"
     proof = os.path.join(SRC, part, 'proof')
     size_b = S.write(done, os.path.join(proof, title))
     json.dump({'sheet': title, 'bytes': size_b, 'sha256': sha(os.path.join(proof, title)), 'main': main, 'tree': S.tree(), 'pack': f['pack'], 'eachPixelTimes': zoom, 'markShareOfTheWalk': MARK,
                'giants': [{k: v for k, v in g.items() if not k.startswith('_')} for g in gs], 'amber': [g['look'] for g in marked],
                'factsSha256': sha(os.path.join(root, 'FACTS-fight0.json'))},
-              open(os.path.join(proof, 'INTO-ALL.json'), 'w'), indent=1)
+              open(os.path.join(proof, f'INTO-{word or "ALL"}.json'), 'w'), indent=1)
     print(title, size_b)
 
 
 if __name__ == '__main__':
     v = sys.argv
-    zoom, columns = 1, 2
-    for word in v[5:]:
-        if word.startswith('times='):
-            zoom = int(word[6:])
-        elif word.startswith('columns='):
-            columns = int(word[8:])
-    sheet(v[1], v[2], v[3], v[4], zoom, columns)
+    zoom, columns, named_as = 1, 2, ''
+    for arg in v[5:]:
+        if arg.startswith('times='):
+            zoom = int(arg[6:])
+        elif arg.startswith('columns='):
+            columns = int(arg[8:])
+        elif arg.startswith('as='):
+            named_as = arg[3:]
+            if not named_as.isalpha():
+                sys.exit('into-all-sheet: as=<WORD>, letters alone')
+    sheet(v[1], v[2], v[3], v[4], zoom, columns, named_as)

@@ -458,8 +458,8 @@ try {
         const s = await page.evaluate(([m, px, gr, n, room]) => window.bigDev.strip(m, px, 1, gr, n, 1, room, true), [f.moments, pxPerL, GROUND, f.moments.length, FALL_ROOM]);
         const out = `${OUT}/into-all/${g.look}-${name}-1x.png`;
         const sha256 = save(out, s.url);
-        facts.push({ file: out, window: name, body: g.look, part: g.part, land: g.pack, intoAll: true, card: f.card, prefix: f.prefix, keys: f.keys, recovery: f.recovery, opening: f.opening, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: f.moments.length, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
-        console.log(`big still: ${out}  ${s.width}x${s.height}  ${g.look}: the recovery of ${f.card} (${f.keys} keys, ${f.recovery} ticks) into the opening (${f.opening} ticks), ${f.moments.length} cells`);
+        facts.push({ file: out, window: name, body: g.look, part: g.part, land: g.pack, intoAll: true, card: f.card, prefix: f.prefix, keys: f.keys, before: f.before, closing: f.closing, closingTicks: f.closingTicks, named: f.named, recovery: f.recovery, opening: f.opening, ground: GROUND, width: s.width, height: s.height, pxPerL, zoom: 1, perRow: f.moments.length, cellW: s.cellW, cellH: s.cellH, labels: f.moments.map((m) => m.label), frames: s.frames, sha256 });
+        console.log(`big still: ${out}  ${s.width}x${s.height}  ${g.look}: the recovery of ${f.card} (${f.keys} keys, ${f.before} shown in its ${f.recovery} ticks) into the opening (${f.opening} ticks, ${f.closing} keys of the recovery in its last ${f.closingTicks}), ${f.moments.length} cells`);
       }
       // the fight's own body is the page's again
       await page.evaluate(([l]) => window.bigDev.pick(l), [giant.id]);

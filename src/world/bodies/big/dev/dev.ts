@@ -660,6 +660,9 @@ function fall(way: 'built' | 'plain' | 'cross' | 'over' | 'tint', open: boolean,
  * stand.
  */
 function into(way: 'built' | 'low' | 'late', card: string, kept: number, every: number): { moments: StripMoment[]; recovery: number; opening: number; keys: number; kept: number; leftOut: number; every: number } {
+  // THE TRIALS ARE LAID ON THE CLIPS WITH NO RECOVERY INTO THE OPENING NAMED (big.ts, BigClips.openInto): a body
+  // that names one would mix its own order into the page's. 'built' alone is the painter as it is, the count and all.
+  if (way !== 'built' && GIANT.clips.openInto !== undefined) throw new Error(`into: ${GIANT.id} names a recovery into its opening (BigClips.openInto ${GIANT.clips.openInto}); the page's trials '${way}' are of a body that names none. Ask 'built'.`);
   const c = GIANT.clips, a = c.attacks.find((x) => x.names.includes(card));
   if (ELITE || !a) throw new Error(`The body shown has no attack "${card}"`);
   const rec = a.recovery.ticks, open = c.times.opening, keys = a.recovery.starts.length;
@@ -704,34 +707,55 @@ function giants(): { look: string; part: string; pack: string; entered: boolean;
 
 /**
  * THE ADDED ATTACK'S RECOVERY INTO THE OPENING, KEY BY KEY, AS BUILT, of the body shown: one moment at the middle of
- * each key of the recovery, `open` moments of the opening the loop plays after it, evenly spread (so that both keys of
- * its breath are met where it holds two), and one of the walk the loop begins again with. The game's own clips: no
- * trial. The page's own list (still.mjs, --into-all); the count of the opening's moments is the page's.
+ * each key the recovery shows, `open` moments of the opening's held part, evenly spread (so that both keys of its
+ * breath are met where it holds two), one at the middle of each key the body shows as the opening closes (a body that
+ * names a recovery into its opening: big.ts, BigClips.openInto; none of any other), and one of the walk the loop
+ * begins again with. The game's own clips: no trial. The page's own list (still.mjs, --into-all); the count of the
+ * opening's moments is the page's.
  */
-function intoKeys(open: number): { moments: StripMoment[]; card: string; prefix: string; recovery: number; opening: number; keys: number } {
+function intoKeys(open: number): { moments: StripMoment[]; card: string; prefix: string; recovery: number; opening: number; keys: number; before: number; closing: number; closingTicks: number; named: number | null } {
   const c = GIANT.clips, a = c.attacks[1];
   if (ELITE || c.attacks.length !== 2 || !a) throw new Error('intoKeys: the body shown is no giant of two attacks');
   if (!(open >= 1 && Number.isInteger(open))) throw new Error('intoKeys: the moments of the opening, 1 or more');
   const rec = a.recovery.ticks, len = c.times.opening, base = 100000, name = a.names[0]!;
   const key = (m: Partial<BigMoment>, now: number): string => bigPoseAt(c, { id: 0, open: false, ...m }, now).frame;
   const out: StripMoment[] = [];
-  a.recovery.starts.forEach((from, k) => {
-    const s = (from + (a.recovery.starts[k + 1] ?? rec)) / 2, at: Partial<BigMoment> = { state: 'recovery', until: base + rec, card: name };
-    out.push({ at, now: base + s, label: `recovery ${Math.floor(s)}: ${key(at, base + s)}` });
-  });
+  // THE KEYS AS THE PAINTER LAYS THEM, read tick by tick and typed nowhere here: a moment at the middle of each
+  // stretch of ticks that shows one key. A body that names a recovery into its opening (big.ts, BigClips.openInto)
+  // shows fewer keys in the recovery and the keys left out as the opening closes: those cells are said `closing`.
+  const stretches = (at: Partial<BigMoment>, from: number, ticks: number): { key: string; from: number; to: number }[] => {
+    const runs: { key: string; from: number; to: number }[] = [];
+    for (let t = 0; t < ticks; t++) {
+      const k = key(at, from + t), last = runs[runs.length - 1];
+      if (last && last.key === k) last.to = t + 1; else runs.push({ key: k, from: t, to: t + 1 });
+    }
+    return runs;
+  };
+  const inRec: Partial<BigMoment> = { state: 'recovery', until: base + rec, card: name };
+  const before = stretches(inRec, base, rec);
+  for (const r of before) { const s = (r.from + r.to) / 2; out.push({ at: inRec, now: base + s, label: `recovery ${Math.floor(s)}: ${key(inRec, base + s)}` }); }
+  const inOpen: Partial<BigMoment> = { state: 'opening', until: base + rec + len, stateSince: base + rec };
+  // the ticks at the opening's end that show a key of the recovery: none where the body names no count
+  let closingTicks = 0;
+  while (closingTicks < len && key(inOpen, base + rec + len - 1 - closingTicks).startsWith(`${a.prefix}-recovery-`)) closingTicks++;
+  const held = len - closingTicks;
   for (let k = 0; k < open; k++) {
-    const s = ((k + 0.5) * len) / open, at: Partial<BigMoment> = { state: 'opening', until: base + rec + len, stateSince: base + rec };
-    out.push({ at, now: base + rec + s, label: `opening ${Math.floor(s)}: ${key(at, base + rec + s)}` });
+    const s = ((k + 0.5) * held) / open;
+    out.push({ at: inOpen, now: base + rec + s, label: `opening ${Math.floor(s)}: ${key(inOpen, base + rec + s)}` });
   }
+  const closing = stretches(inOpen, base + rec + held, closingTicks);
+  for (const r of closing) { const s = held + (r.from + r.to) / 2; out.push({ at: inOpen, now: base + rec + s, label: `closing ${Math.floor(s)}: ${key(inOpen, base + rec + s)}` }); }
   const then: Partial<BigMoment> = { state: 'approach' };
   out.push({ at: then, now: base + rec + len + 1, label: `then the walk: ${key(then, base + rec + len + 1)}` });
-  return { moments: out, card: name, prefix: a.prefix, recovery: rec, opening: len, keys: a.recovery.starts.length };
+  return { moments: out, card: name, prefix: a.prefix, recovery: rec, opening: len, keys: a.recovery.starts.length, before: before.length, closing: closing.length, closingTicks, named: c.openInto ?? null };
 }
 
 /** The clips with the recovery of the attack named showing its first `kept` keys alone, spread evenly over its ticks: the page's trial (StripMoment.recovery). */
 function keptClips(c: BigClips, card: string, kept: number): BigClips {
   return {
     ...c,
+    // the trial is the page's own order: the body's own count is not read beside it (big.ts, BigClips.openInto)
+    openInto: undefined,
     attacks: c.attacks.map((a) => (a.names.includes(card)
       ? { ...a, recovery: { ...a.recovery, starts: Array.from({ length: Math.min(kept, a.recovery.starts.length) }, (_, k) => (k * a.recovery.ticks) / Math.min(kept, a.recovery.starts.length)) } }
       : a)),
