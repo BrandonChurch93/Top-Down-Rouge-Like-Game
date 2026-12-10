@@ -3,7 +3,7 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
-## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; THE LAST TODO OF THE LAND'S BOSS FILES LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read)
+## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; ITS TODO LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read; one line mended 11:34 AM)
 
 A piece of the land's own order (tests of tests/lands/la7), picked by me while no order waits (addendum 052, rule 24).
 The plan's clause: game-plan/boss-cards/LA7-gloaming-glade.md l.196, "The Horse-Thief's own shadow is never a Fae
@@ -24,8 +24,10 @@ tests/sim/boss/runner-la7.test.ts, whose made fight holds no hound and no copy.
 - LIFTED with it, in commit ea274cc8: the todo of tests/sim/boss/runner-la7.test.ts (l.465) and its row of
   tests/tools/skips.list.ts (148 rows to 147), both lent by name by their owner, the scaffold builder (his mail of
   11:28 AM MT: "YES ... a comment in its place that names tests/lands/la7/runner-copies.test.ts AND says in your own
-  words what it does not hold"). No test and no expect of his file is touched. No todo of the land's boss files is
-  left in the list.
+  words what it does not hold"). No test and no expect of his file is touched. LEFT in the list of the land's boss
+  files, MEASURED by `rg` over the list: one todo, tests/sim/boss/skylord-la7.test.ts, "any mark inside the cloud
+  is drawn on top of the haze (l.140): the picture's", which waits for the painting (NOT NOW). (This line said at
+  first that none was left: a fault of mine, read before the mail and mended in the next commit.)
 
 ### What it does not hold, MEASURED
 
