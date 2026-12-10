@@ -3,6 +3,114 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 4: THE BOGGART'S TANTRUM AND THE COURTIER CAUGHT, RIDDEN ON THE REAL LOOP, EACH WITH ITS CONTROL (Dec 9, 2026; written 5:01 PM MT, the clock read)
+
+The lead's word of 4:42 PM MT (ld7d): "Land 7 is yours to build on without my word (rule 24). Say in one line
+what of Land 7 is still to build after 451e6156 and the hour of your next head, and go on with it."
+
+MY LINE of 4:44 PM MT named three signatures no ride had met (the Boggart's tantrum, the Courtier caught, the
+Herald toppled) and the Queen's helpers line. CORRECTION: the Herald's topple was ridden on the real loop
+already by its own file, `tests/sim/boss/warlord-la7-ride.test.ts`; I ran it and did not ride it twice. So
+this piece holds TWO new signatures, not three. No difference of a rule was found: no expected fail is added.
+
+### What the sha holds
+
+- `tests/lands/la7/signatures.test.ts`, new, 38 tests. The real loop with every real module of the registry
+  (`createSim` and `buildModules`, in the form of the Herald's ride file); no role and no signature is handed
+  in by the test. Each signature is ridden in its plain and its stronger form on both seeds of the bed
+  (20261202, 20261203), to 2 signatures a ride, by a rider moved by his inputs alone.
+- The Boggart (boss card l.53 to l.55; LA7.2 plain, LA7.7 stronger), 14 tests: a strip was shown, he stood in
+  it as the band passed the stone, the tantrum came; it stands open `boggart.tantrum_open_s` or longer; in the
+  plain form the normal opening follows at once (open for both, `boss_opening_s` more).
+- The Courtier (l.82 to l.84; LA7.3 plain, LA7.6 stronger), 24 tests: the arches formed and she was caught;
+  the pass takes `courtier.arch_pass_s`; he comes out on the exit asked, `courtier.arch_exit_behind_L` behind
+  her; nothing can hurt him for `courtier.arch_arrival_grace_s`; she stands open `courtier.caught_open_s`.
+- THE CONTROL, 8 of the 38: a second rider of each ride goes the same way to the answer's door and does not
+  go in (out of the strip by its side as it is shown; to the far arch, never into the near one's mouth). His
+  ride must hold as many strips and arches, and no tantrum and no catch. So it is the answer that earns it.
+- Nothing else is touched: this report and that one file. `src/data/MANIFEST.json` NOT moved; no stored ride
+  moved; my row of `tests/tools/skips.list.ts` as it was.
+
+### MEASURED (all on this tree, niced 15, one after the other, nothing beside any of them on the machine)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0, 4:58 PM MT.
+- `nice -n 15 npx vitest run tests/lands/la7 tests/tools/skips.test.ts`: 6 files passed, 71 tests passed and
+  1 expected fail (D1, as before), 62.83 s, exit 0, 4:59 PM MT. In it `signatures.test.ts`: 38 tests, 6.34 s.
+- `node tools/skips.mjs --check`: exit 0, "PASS", 139 rows, 5:00 PM MT.
+- `nice -n 15 npm run build`: exit 0, 5:00 PM MT.
+- `nice -n 15 npx vitest run tests/sim/boss/warlord-la7-ride.test.ts` (the Herald's topple, not my file):
+  15 of 15 passed, 7.20 s, 4:52 PM MT.
+- Free disk 5,416 MB at 5:00 PM MT.
+
+### The readings (MEASURED, `LA7_SAY=1 nice -n 15 npx vitest run tests/lands/la7/signatures.test.ts`, 4:55 PM MT; 60 ticks a second; every line AGREES with the card)
+
+| Signature | Form, level | Seed | Fought | The answering rider | The control |
+|---|---|---|---|---|---|
+| Standing Stone | plain, LA7.2 | 20261202 | 1,471 ticks | 2 strips, 2 inside, 2 tantrums, open 210 | 3 strips, 2 bands, 0 |
+| Standing Stone | plain, LA7.2 | 20261203 | 1,643 ticks | 2 strips, 2 inside, 2 tantrums, open 210 | 3 strips, 2 bands, 0 |
+| Standing Stone | stronger, LA7.7 | 20261202 | 4,746 ticks | 2 strips, 2 inside, 2 tantrums, open 90 | 3 strips, 2 bands, 0 |
+| Standing Stone | stronger, LA7.7 | 20261203 | 1,656 ticks | 2 strips, 2 inside, 2 tantrums, open 90 | 3 strips, 2 bands, 0 |
+| Follow Her Through | plain, LA7.3 | both | 1,351 ticks | 2 arches, 2 followed, 2 caught, open 120 | 3 arches, 3 unused, 0 |
+| Follow Her Through | stronger, LA7.6 | both | 1,549 ticks | 2 arches, 2 followed, 2 caught, open 120 | 3 arches, 3 unused, 0 |
+
+- The Boggart, plain: open 210 ticks = 90 (`boggart.tantrum_open_s`, 1.5 s) + 120 (`boss_opening_s`): the
+  normal opening follows the tantrum with no tick between (l.54). Stronger: open 90, then its next attack.
+- The Courtier: the pass 15 ticks (0.25 s); out on the exit asked (0 L off it), 1.0 L behind her; safe
+  24 ticks (0.4 s); she stood open 120 ticks (2.0 s). 0 refused, 0 unused, 0 aside in the answering rides.
+- The Courtier's rides are the same tick for tick on both seeds (the Boggart's are not). STATED, not looked
+  into: her fight with this rider draws nothing of the seed that moves a tick. No fault read in it.
+- HOW THE TEST BITES, beside the control (MEASURED 4:48 PM to 4:55 PM MT, on earlier forms of the rider):
+  a rider who kites and comes only at the answer: 0 arches formed in 36,000 ticks (she Falls Back only from
+  a knight near her) and 1 tantrum in 36,000 ticks of the stronger Boggart (no stone is planted on a knight
+  out of the Smash's reach); a rider who stands at the Boggart all the fight: 0 strips in 36,000 ticks (the
+  strip is shown only to a knight who can reach it, l.53); a rider sent to the far arch for 36,000 ticks:
+  48 arches and 48 unused (plain), 39 and 38 (stronger), 0 caught. Each reads as the card says. None of it
+  is a fault of the rules.
+- A FAULT OF MY OWN STEERING, cured in the file, not the game's: the bed's `clearSteer`, asked of a free way
+  to a place by the ring's wall, turned the rider between two opposite ways (5 of 7 arches unused). The rider
+  now steers straight and asks `clearSteer` only where a solid stands between.
+- The Queen's helpers line (ENEMIES-lords.md l.558, l.595 to l.600) read on the kept ride LA7.10, seed 0, of
+  piece 1: the gate reached at tick 72749, the break ends 72869 (120 ticks); the call told 72869, struck
+  72935 (66 ticks, 1.10 s), the helpers called on the strike; the recovery from 72959 (the strike 24 ticks,
+  0.40 s); the helpers released 72992 (the tick after the recovery's 0.53 s); the next tell 73084 (recovery
+  32 + the rest after a call 93 ticks, 1.55 s). AGREES. The call was told once in that fight.
+
+### STATED or UNKNOWN
+
+- UNKNOWN: that the Queen's called helpers pay no experience, no gold and no chest, are two at the most and
+  carry no land rule, ON THE REAL LOOP. The kept ride does not tell them from the wave's foes. A probe with
+  the bed's kiter left her at 50,401.164 of 50,401.164 health over 60,000 steps: that rider never brings
+  her to phase II. A ride by the bots' rider under a switch is the way; it is the next piece.
+- STATED (the riders builder, 4:59 PM MT): every table of Land 7 ridden before e787f88b on agent/riders-t62
+  (handed, not on main) is of a rider who filled the Quake's hole and kept clear of the Boggart's strip
+  (row O1847). So the tables of piece 1 are of that rider. The rides of this piece are not: their rider is
+  steered by the test.
+- STATED: the units of each signature (`tests/sim/boss/breaker-la7*.test.ts`, `marksman-la7*.test.ts`): not
+  run in this piece.
+- UNKNOWN still: E3 and E4 (the store; the lead's word, no test now); the Countess's Closing Rim echo gate.
+
+### PICKS (each of the test, none of a rule; each the easiest to undo)
+
+- The place the answering rider takes in the strip: the place of its middle line nearest him where his body
+  stands clear of the stone and inside the wall, the place the signature itself asks that he can reach
+  (`src/sim/boss/breaker-la7.ts`, its PICK of l.53). To undo: the `aim` of the Boggart's describe.
+- The place he takes in the near arch: its middle (the card: "within 0.5 L of its centre"). To undo: `aim`.
+- 2 signatures a ride (`TIMES`), both seeds of the bed, the land's first level whose fight is the role's.
+- The control's way: out of the strip by its side, two body radii clear of its edge, on the side of the
+  ring's middle; and to the far arch. To undo: `beside` and `past`.
+- His health is filled before every tick, as the Herald's ride file has it: whether he lives is not asked.
+
+### NOT RUN
+
+- The whole `npm test` (the lead's rule: no owner runs the whole before handing in). The units of the boss
+  folder but the Herald's ride.
+
+### NOT DONE, and why
+
+- The Queen's helpers on the real loop (above): next. The lure and the runner's todos, and any edit of a
+  boss land file: after round B, over the boss builder's head. The store ride: asked of the capture builder
+  4:26 PM MT, lands after round B. O1380 step 3: after e16d85b0 lands. The Level Up cue: Brandon's.
+
 ## LAND-7 3: THE FINDS OF THE LAND HELD BY A TEST; ITS ELITES, GIANTS, BOSSES AND LORD READ TICK BY TICK AGAINST THE RIDES (Dec 9, 2026; written 4:05 PM MT, the clock read)
 
 The lead's word of 3:52 PM MT: "NEXT: what is left of unit land-7 that does not hang on round B, your pick;
