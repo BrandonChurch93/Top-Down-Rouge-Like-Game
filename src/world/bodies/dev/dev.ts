@@ -190,6 +190,9 @@ const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
 let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string; flash: boolean }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
+  // an asking outside the draw (the scene measures the rise of a health mark: measure.ts, drawnTopOver, the item set at
+  // the field's origin for it) is neither counted nor noted: `where` says the body's place in the picture
+  if (measuresTop(s)) { p(it, s); return; }
   asked.set(key, (asked.get(key) ?? 0) + 1);
   // what the scene says the body does (R7: state, until, card) and the key the painter laid for it: the first
   // picture that is the body's own (no shadow, no line of the rim, no outline pair)
