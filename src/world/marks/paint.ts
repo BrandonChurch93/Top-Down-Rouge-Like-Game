@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
@@ -26,6 +26,7 @@ import { laneTeeth, teethAsk, type TeethAsk } from './teeth';
 import { notchAsk, notchMarks } from './notch';
 import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
+import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { clampAsk, laneClamp, type ClampAsk } from './clamp';
 import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
@@ -329,8 +330,10 @@ function edgeLines(card: Card, sink: WorldSink, n: PaintNumbers, w: Widths, acce
  * `clamp`: a lane's tell wears a Clamp box's two closing seams in place of the band, asked so (clampOf; clamp.ts).
  * `bolt`: a piece of a bent bolt's tell wears its share of the one fill and of the one head line in place of
  * the band of its own, asked so (boltOf; bolt-one.ts, boltFront).
+ * `toll`: a disk with a notch wears the two signs of The Toll Returns in place of its growing fill, and its
+ * strike the dotted stripes over its fill, asked so (tollOf; toll.ts).
  */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false, fuses: Fuses | null = null, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, notches = 0, dive: DiveAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
   // A share that is no number is the tell's first frame (found by the track's test: it gave every mark a wash
@@ -344,7 +347,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt);
+  else front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -367,6 +370,24 @@ export interface TicksAsk { readonly run: number }
  */
 function ticksOf(it: WorldItem): TicksAsk | null {
   if (it.mark !== SHOCK_TICKS.word || it.form === 'live') return null;
+  const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
+  return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
+}
+
+/**
+ * THE TWO SIGNS OF THE TOLL RETURNS (numbers.ts, TOLL_SIGNS, PICK 88; toll.ts): what a row of kind hazard
+ * wears that says the card (WorldItem.card; the lead's ruling of Dec 9, 2026, 11:53 PM MT: "read by the
+ * marks card (Hazard.card), not by a new key"); null for every other row. Whether the mark can hold them is
+ * the front's to say (toll.ts, tollRoom). THE ONE STRIPE'S RUN: evenly with the row's own share of the
+ * tell, at its stop at release; none (null) once the strike has begun: in the strike, and in the harmless
+ * drop between the two beats, where the row says a tell again past the tick it went live on (`liveAt`, by
+ * the picture's moment). With no clock a tell wears the stripe. Reduce Motion: the run's share at the last
+ * of the data's three steps the tell has reached (chevronStep). Never a throw.
+ */
+function tollOf(it: WorldItem, sink: WorldSink): TollAsk | null {
+  if (it.kind !== 'hazard' || it.card !== TOLL_SIGNS.card) return null;
+  const { liveAt } = it;
+  if (it.form === 'live' || (liveAt !== undefined && sink.now !== undefined && sink.now >= liveAt)) return { run: null };
   const t = it.t > 0 ? (it.t < 1 ? it.t : 1) : 0;
   return { run: t < 1 && (it.flags & REDUCE_MOTION_BIT) !== 0 ? chevronStep(t) : t };
 }
@@ -989,7 +1010,7 @@ function spentOf(it: WorldItem, sink: WorldSink): number {
   return spent > 0 ? (spent < 1 ? spent : 1) : 0;
 }
 
-function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null): void {
+function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number, wayA: WayA | null = null, track = false, sweep: Sweep | null = null, teeth: TeethAsk | null = null, ticks: TicksAsk | null = null, fissure: FissureAsk | null = null, clamp: ClampAsk | null = null, bolt: BoltFront | null = null, toll: TollAsk | null = null): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
   const dark = layer(sink, n.edge, 1);
   // The core's colour over the rest, for the part crossed of a swept cone's strike that keeps the tell's fill (sweep.ts; numbers.ts, SWEEP.liveOf, sweepLiveOver): made where it is asked alone, and where it adds to the rest.
@@ -1052,9 +1073,18 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (sweep && !sweep.beam && card.kind === 'wedge' && build === 'band' && (live ? sweep.part !== null && sweepStrike(card, sweep.part, core, under, w, sweep.ask, pale, atFull) : sweepFront(card, p, core, dark, pale, under, w, sweep.ask, faded))) return;
   const painted = card.r + n.outsetL;
   const most = card.r + under;
+  // The two signs of The Toll Returns (toll.ts): the footprint is fixed, one stripe runs outward on it and
+  // two dotted stripes stand at its rim, through the strike too; where the mark cannot hold them it wears
+  // the shockwave's fill, as every such mark without the card does.
+  const signs = toll ? tollRoom(card, n.outsetL, w) : null;
   if (live) {
     // The strike: the whole footprint is filled.
     fill(core, card, under, cutBands(sink, card, under, n.palette.core, n.coreStrength, false));
+    if (toll && signs) tollSigns(card, toll, signs, dark, pale, under, w);
+    return;
+  }
+  if (toll && signs) {
+    tollSigns(card, toll, signs, dark, pale, under, w);
     return;
   }
   // Way A on a ring (shock.ts): the footprint is fixed and ticks run outward on it; where the ring cannot
@@ -1323,7 +1353,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const paint = (into: WorldSink): void => {
     if (spent) paintSpent(card, into);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
-    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt);
+    else paintDanger(card, bolt ? bolt.told : it.t, it.form === 'live', into, strikesNow(it, sink), fusesOf(it, card, sink), wayAOf(it, card), trackOf(it, card), sweepOf(it, card), teethOf(it, card), notchesOf(it), diveOf(it, card, sink)?.ask ?? null, ticksOf(it), fissureOf(it, card), clampOf(it, card), bolt, tollOf(it, sink));
   };
   const cuts = share.length > 0 || one.length > 0 ? [...all, ...share, ...one] : all;
   if (cuts.length === 0) {

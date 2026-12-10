@@ -1833,3 +1833,56 @@ export const CLAMP = {
   endsL: 0.11,
   leastLongL: 0.29,
 } as const;
+
+// THE TWO SIGNS OF THE TOLL RETURNS (toll.ts; the lead's mp41 of Dec 9, 2026, 11:53 PM MT; PICK 88, MARKS 206).
+// A WORKING LOOK under the guard: not called finished before the look sample is approved.
+// THE PLAN: game-plan/ENEMIES-lords.md l.264 (B5 The Toll Returns, The Drowned Baron): "Tell: Two-way
+// Shockwave ring with a fixed dry notch, 1.55 s. Give the first outward wake one stripe and the second inward
+// drain surge two dotted stripes, both visible from lock"; l.265: "S1 at 0.00 s: ... a 0.60 L deep wake runs
+// outward through the marked zone ... S2 ... the surface drops harmlessly. S3 at 0.62 s: ... an equally deep
+// crest starts inward at radius 3.0 L"; game-plan/ENEMIES-behaviours.md l.46 (way A: "Both keep the full
+// danger footprint visible and fixed from the start"); game-plan/GAME-PLAN-settings.md l.137 ("Every pale
+// line is `Bright interior motion` at full strength, with the dark surround ... All of it lies inside the
+// two edge lines. The order of painting is wash, fill, surround, pale lines, dark edge, pale edge"), l.136
+// ("A glyph's own size ... and every line weight are not scaled"), l.103 (Reduce Motion).
+// THE RULING (mp41): "the one mark of the ring says no beat (it strikes on both); the picture lays BOTH signs
+// on the one ring from the lock, read by the marks card (Hazard.card), not by a new key: one stripe for the
+// outward wake, two dotted stripes for the inward surge."
+// NO APPROVED PICTURE and no fixture shows the two signs: every number below is my own (PICK 88).
+//   `card`: the code the row's `card` says (WorldItem.card: the lord's own code of the card, as his frame
+//     writes it on a mark; tests/world/marks/toll-signs.test.ts holds it against the data's card of
+//     `heading` and against the plan's words of the two signs). `heading`: that card in the data.
+//   `out` and `back`: how many stripes the outward wake wears (one, whole) and the inward surge (two, dotted).
+//   THE FOOTPRINT IS FIXED (way A): the tell lays no growing fill; the wash and the two edge lines are what
+//     they are without the card.
+//   THE ONE STRIPE, the first beat: the game's pale line in its dark surround, an arc about the mark's middle
+//     from side to side of the print (none in the notch), that RUNS OUTWARD with the tell as the wake will:
+//     at the lock it stands at `fromL` from the middle (whole and seen: the notch is open there), at release
+//     at its stop, `rowGapL` inside the inner dotted stripe: the three then stand evenly, one whole and two
+//     dotted, and never cross. It is laid in the tell alone: once the strike begins its beat is no longer told.
+//   THE TWO DOTTED STRIPES, the second beat: they STAND from the lock where the surge begins, at the card's
+//     own rim: the outer one touches the card's own edge with its surround (the last ground that hurts; the
+//     painted rim lies the outset beyond it: the law of the Shockwave's ticks, SHOCK_TICKS), the inner one
+//     `rowGapL` inside it. Each is a dark stripe from side to side of the print, as broad as a dot and its
+//     surround on both sides, and on it pale dots `dotL` across, `stepL` from middle to middle along the
+//     stripe, one on the mark's own way (opposite the notch), each whole inside the two edge lines. They
+//     stand through the tell, the wake, the harmless drop and the surge itself, to the mark's last tick
+//     (PICK: no number of the card's strike is read; the sign of what is still to come, or runs, stands).
+//   THE STRIKE is the whole footprint filled, as every cone's whose front's part the painter does not read
+//     (src/contracts/world.ts, `cone.front`), and the two dotted stripes over it. THE DROP between the two
+//     beats (the row says a tell again, past its `liveAt`): the wash and the two dotted stripes.
+//   WHO WEARS THEM: a row of kind hazard that says the card, on a fan wider than a half turn with no hole (a
+//     disk with a notch), where the one stripe has a run. Every other row, and a mark too small: as without.
+//   REDUCE MOTION: the one stripe stands at the data's three steps of its run (chevronStep), at its stop at
+//     release.
+// To undo: this block, toll.ts, the test, and the lines of paint.ts that name the Toll.
+export const TOLL_SIGNS = {
+  card: 'B5',
+  heading: 'B5. The Toll Returns, The Drowned Baron',
+  out: 1,
+  back: 2,
+  fromL: 0.8,
+  rowGapL: 0.24,
+  dotL: 0.07,
+  stepL: 0.16,
+} as const;
