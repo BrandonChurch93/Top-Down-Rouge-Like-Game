@@ -1,0 +1,419 @@
+{
+ "screen": "Main menu, cannot_save_tooltip_codex_new_not_approved",
+ "screen_id": "main_menu",
+ "shape": "upright_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "A locked door keeps its place and its word and wears the lock; its lock line is in the tooltip that opens when it is selected (LR243), one at a time. The tooltip keeps no room of its own (P2C-81 (b)). Its side (P2C-111 (a), as P2C-147 (g) amends it): above the door where it covers no control; else below, where it holds whole in the page; where both sides would cover a control the reason is not drawn by the door. Any tap, on the tooltip too, or a move of the focus puts it away; a tap on it presses nothing under it.",
+  "P2C-147 (g), as ruled: on this shape a tooltip above and below the locked door would both cover a control, so the reason stands as a notice plate (`plate.notice`, sheet item 109) over the stack of controls, its foot S.gap above the stack's top, centred on the column, over the rider: it covers art and never a control, has no pointer, and the tapped door keeps its focus ring while it shows. Any tap puts it away and does what that tap would do. The words are the door's lock line, unchanged."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      152.0,
+      225.0,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    47.0,
+    356.5,
+    298.5,
+    204.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    88.5,
+    208.0,
+    216.0,
+    57.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      127.0,
+      32.0,
+      89.0,
+      25.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      79.5,
+      0.0,
+      57.0,
+      57.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        15.0,
+        14.0,
+        27.5,
+        28.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    261.0,
+    361.0,
+    53.5
+   ],
+   "style": "title",
+   "size": 44.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    41.0,
+    303.5,
+    311.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    253.0,
+    159.0,
+    68.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "0",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    152.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    25.0,
+    596.0,
+    343.0,
+    72.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      12.0,
+      343.0,
+      34.0
+     ],
+     "style": "button_on_gold",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      24.0,
+      46.0,
+      294.5,
+      14.5
+     ],
+     "style": "ink_text",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    25.0,
+    676.0,
+    343.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    25.0,
+    746.0,
+    106.0,
+    56.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      106.0,
+      56.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 15,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 20.0,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      40.0,
+      -10.0,
+      58.0,
+      20.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    139.0,
+    746.0,
+    113.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "state": "locked",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    260.0,
+    746.0,
+    108.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "state": "locked",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex",
+   "focus": true
+  },
+  {
+   "name": "lock notice CODEX",
+   "box": [
+    95.5,
+    556.5,
+    202.0,
+    31.5
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "lock notice CODEX stud 1",
+     "box": [
+      5.5,
+      14.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "lock notice CODEX stud 2",
+     "box": [
+      193.5,
+      14.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "lock notice CODEX words",
+     "box": [
+      19.5,
+      0.0,
+      163.0,
+      31.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.codex_lock"
+    }
+   ]
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    16.0,
+    60.0,
+    361.0,
+    84.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words",
+     "box": [
+      12.0,
+      8.0,
+      337.0,
+      24.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 19.0,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      12.0,
+      36.0,
+      164.5,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      184.5,
+      36.0,
+      164.5,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}
