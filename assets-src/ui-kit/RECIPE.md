@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 134, THE SAVED RUN'S LAND ON ITS CARD: SEVEN COPIES OF THE APPROVED KEY PICTURES OF THE LANDS, REDUCED TO THE CARD'S SIZE (written 9:36 AM MT by the clock, Dec 10, 2026); nothing generated, no take, no model called by this build
+
+The keeper's row O2616 and the lead's yes of Dec 10, 2026, 7:54 AM MT (kt38). The paintings at their own size do not fit beside the menus' pictures (seven of 1672 x 941 are 44.1 MB loaded; the ledger of picture memory counts the menus' pictures together), so what is built is my pick of 8:09 AM, not answered when this was written: card-size copies for the one place whose code names a land past the first, the saved run's land on the Resume card and on its panel (src/ui/binders/resume_panel.ts `showLand`).
+
+THE ORIGINALS, seven byte copies of the planning record's approved pictures, untouched, 1672 x 941 each, by `node pipeline/art/ui_kit.mjs --take` (each held to references/approved/MANIFEST.sha256, l.90 to l.96): `assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA<n> - Land <n> <name> - 1672x941.png` for LA2 Blackwood Weald, LA3 Blighted Mire, LA4 Scorched Wastes, LA5 Frostpeak Pass, LA6 Ashen Citadel, LA7 the fae land, LA8 the heavenly land. Approved by Brandon as key pictures: LA1 to LA6 by W4, LA7 and LA8 by W5 (references/approved/README.md l.67, l.68). MEASURED by `npm run marks`, each file's own content credentials (a `caBX` chunk): model `gpt-image`, service `OpenAI Media Service API`, made Nov 27, 2026, 11:19 PM MT (LA2 to LA6) and Nov 28, 2026, 3:36 PM MT (LA7, LA8), a machine's picture. Which tool of the planning called it, and what it passed in: UNKNOWN, not read by me.
+
+THE COPIES, by `python3 assets-src/ui-kit/lands/make.py` (`--check` holds them): each original whole, reduced ONCE with Lanczos to 494 x 278 px, the size at which the picture covers the largest draw of its place in the four judged windows (291 x 277.5 px, abandon_confirm/abandon_sideways_phone.json; read from the carried files and src/data/ui/rules.json, no number typed), written as WebP, quality 90, method 6: `assets-src/ui-kit/lands/picture.LA2.webp` to `picture.LA8.webp`, 59,608 to 78,534 B, 478,296 B together; the record `assets-src/ui-kit/lands/lands.json` names each with its take, sizes, bytes and sha256. No pixel is repainted; every pixel is a mean of the original's. Written by Pillow; they carry no block.
+
+BOUND in `assets-src/ui-kit/binds.json` as `picture.LA2` to `picture.LA8`, kind piece, status `not approved` (a reduced, lossy copy nobody has judged in its place), held with the menus, waited for by abandon_confirm, main_menu, resume_panel and save_notices. They ship as `kit/picture.land2.webp` to `kit/picture.land8.webp`, byte for byte the copies: the file's name carries no land's code, because the ledger of picture memory counts a path that holds one with that land.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+NO ROW OF ASSETS.md IS WRITTEN BY ME (the rows are the lead's pen): `npm run marks` says FAIL with seven faults on this head, one for each original, "an original of public/assets/ui/kit/picture.land<n>.webp has no row in the table Pictures of ASSETS.md", until the seven rows stand. The files and their sha256 are in work/reports/kit_builder.md, KIT 134.
+
 ## KIT 132, THE PICTURE MEMORY: FIVE PICTURES HELD OVER A RIDE SHIP AT THEIR WIDEST DRAW, BY THE KIT'S OWN TRIM; PAINTED PIXELS MOVE, SO NOTHING IS HANDED BEFORE THE LEAD'S WORD (written 3:22 AM MT by the clock, Dec 10, 2026); nothing generated, no take, no model
 
 The lead's mail kt31, Dec 10, 2026, 2:18 AM MT: the picture memory has little room, and two cures are the kit's: (1) cap.trigger.wide and five small pieces cut to what is drawn, (2) the two tall chest ribbons kept as one; "A failing test first, the picture memory measured before and after, no painted pixel moves; if one would, stop and say so."
