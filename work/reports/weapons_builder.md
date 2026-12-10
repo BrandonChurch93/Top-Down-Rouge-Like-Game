@@ -1,3 +1,43 @@
+## THE BEAT `shatter` OF src/sim/weapons/frostfire_maelstrom.ts l.78: THE EFFECTS PAINTER'S MEASURE OF 7:21 AM READ (the plan, no fault of the rules), AND A TEST OF THE RULES THAT HOLDS THE BEAT (tests only)
+
+Written at 08:31:59 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row is my own pick by rule 24 (6), confirmed by the lead's mail of 8:03 AM ("read whether ... is the plan or a fault, and name the plans line").
+
+- THE SHA MEASURED: 1e1cf727d2b865596b6b02cec8a694e92670ca8f, one commit over a50c13ee7156402e0130579c29dfde508cd5cc64 (listed by the lead at 8:03 AM for the round after); main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, not merged anew. Its one file: tests/sim/weapons/frostfire_maelstrom_shatter_beat.test.ts (new). This record is the commit after it.
+
+THE READING: THE PLAN, NO FAULT OF THE RULES. The plan's lines:
+- game-plan/BALANCE-weapons.md l.1115: "a foe still Frozen when it is hit shatters: that hit deals 1.5 x damage"; l.1035 (`f_frostfire_shatter_mult`); game-plan/SOUND.md l.349 (W075). frostfire_maelstrom.ts l.76 to l.78 does that and no more: the beat is said for a body that is Frozen on the tick the fire ring's band meets it.
+- WHY 0 ON LA1.1 AND LA1.5 (STATED, by the data read at 07:56; no ride of mine): `f_frostfire_damage` 48 is over `hp_light` 20, `hp_medium` 45 and `hp_fodder` 8, under `hp_heavy` 110. An ordinary body whose health is not over the ice ring's hit is ended by it and meets no fire ring (clause (5)). `status_freeze_s` 0.75 x `boss_freeze_resistance` 0.5 is under `f_frostfire_fire_delay_s` 0.6: an elite, a giant and a boss have thawed when the fire ring comes (clause (3); MEASURED: the three rows say 0 beats, and with the `frozen` ask cut from l.78 by hand the three go red).
+- l.1116 ("The script counts a shatter on 40 percent of fire hits on ordinary foes ... and none on bosses") is the check's count on a still body that outlives the ice ring (frostfire_maelstrom.test.ts l.67; clause (2) here: 1 pair in `pairsAFreeze`). l.1117 ("Mutation stage: Fire 3 and Frost 3"): the weapon as a starter on LA1.1 is no build the plan gives a player.
+- UNKNOWN: how many bodies of a later land outlive the ice ring Frozen in a ride (`land_hp_step`, `hp_clock_growth` raise the health; the Damage stat raises the hit). No ride made: rides only where an order asks.
+- A THING OF THE PLAN'S NUMBERS, NAMED FOR THE LEAD, no fault claimed and nothing built on it: by l.1115's own numbers no elite is Frozen still when the fire ring comes (0.375 s against 0.6 s), so "elites half" there gives a hold of 0.375 s and never the multiple. The check says "none on bosses" and is silent on elites.
+
+THE TEST (7 tests; FILE_MS 120,000; the beds at the view of 1 BY NAME; every loop a count of ticks; every number read from the data):
+- (1) the premise of the data: the Freeze of an ordinary body outlasts the delay; the first pair is whole before the second begins.
+- (2) a still ordinary body over the pairs of 2 Freezes: one beat on the tick of each fire hit at the row's multiple, at the body's place; none on another tick.
+- (3) the forms elite, giant, boss: a beat on the fire hit exactly where the Freeze still stands by the data (today: none).
+- (4) two bodies on two radii, Frozen by one ice ring: one beat each, on its own tick, at its own place.
+- (5) a body the ice ring's hit ends: no beat, no fire hit.
+WHY A NEW FILE: before it no test of the rules held the beat (frostfire_maelstrom.test.ts holds the hit's amount; tests/world/effects/shatter.test.ts and tests/sim/contract/world-beat-shapes.test.ts hold the word and the look).
+IT BITES (MEASURED on a scratch tree, the file alone, put back by `git checkout`; 07:58:21 to 07:58:29): l.78 with no beat: 2 of 7 red ((2), (4)). l.78 with the beat at the knight's place: 2 of 7 red ((2), (4)). l.78 with no `frozen` asked: 4 of 7 red ((2), (3) three times).
+
+MEASURED on 1e1cf727, alone on my machine (beside it: two mails read, one written to the helper at about 08:02; no command run), 07:59:46 to 08:31:09, the tree clean before and after:
+- 170 files (the 169 of a50c13ee's list and the new file) at field_zoom_start 0.75: 170 passed, 6,741 passed, 4 expected fail, exit 0, 254.02 s (07:59:46 to 08:04:03). With l.2812 of src/data/settings.json laid to 1 and put back: 170 passed, 6,738 passed, 4 expected fail, exit 0, 255.34 s (08:04:03 to 08:08:21). 7 more than on 79b63ccc in each. The new file 7 of 7 at both.
+- `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (08:08:36 to 08:09:00).
+- tests/sim/weapons whole: 140 files passed, 5,834 passed, 1 skipped, exit 0, 1,325.64 s (08:09:01 to 08:31:09).
+
+NOT RUN ON THIS HEAD, named: `npm test` as one command and every test file outside the 170 and the folder; the replay tool and main's ride-reading files (no file of src/ moves over a50c13ee); no ride of the bots; no ride of a later land for the UNKNOWN above.
+
+PICKS (rule 24 (1)):
+- T1: the row is closed as "the plan" with a test of the rules, no cure. Reason: l.78 is l.1115 and SOUND.md l.349 word for word. To undo: nothing built.
+- T2: clause (3) asks the beat by the data's own relation (the Freeze of the form against the fire hit's tick), not "never": a change of `boss_freeze_resistance` or of the delay moves the expected side with it.
+- T3: the beat's place is the body's place on the tick of the hit (as built, l.78), held by (2) and (4).
+
+FAULTS OF THE PLAN OR THE DATA: none claimed; the elite line above is named for the lead to read.
+
+WHAT A PLAYER SEES: nothing new. On the first land, with this weapon, the ice ring ends the small bodies and no crack of ice is heard; it is heard where a body outlives the ice ring Frozen.
+
+DISK: free 1951 MB.
+
 ## tests/sim/weapons/steel_pulse_loop.test.ts, THE STURDIER FORM (the lead's wb44), OVER MAIN 57b00891 BY ONE MERGE; AND THE STORED RIDES OF THAT MAIN THAT MOVE UNDER f9aea9cf (wb46, wb50)
 
 Written at 07:55:00 MT, Dec 10, 2026 (24-hour clock; about, read at 07:54:48 before the writing). src/data/MANIFEST.json: NOT MOVED by me (main's own stands). STORED RIDES: this piece (a test file) moves none; f9aea9cf's code under it moves 10 of main's 23, named below, to be made anew once on the round's joined head (wb50).
