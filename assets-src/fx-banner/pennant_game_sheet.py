@@ -132,7 +132,7 @@ def spans_of(lines):
     return spans
 
 
-def moments(scan):
+def moments(scan, need_first=True):
     lines = scan['lines']
     by_step = {l['step']: l for l in lines}
     spans = [s for s in spans_of(lines)]
@@ -151,7 +151,7 @@ def moments(scan):
             got['first'], got['after'] = mid, after
             used.add(i)
             break
-    if 'first' not in got:
+    if 'first' not in got and need_first:   # barb_game_sheet.py shows no twin `after` and goes on without it
         raise SystemExit('pennant sheet: no rally of the ride is followed by a clear step with all its bodies in the view')
     live = [l for l in lines if not l.get('after') and clear(l)]
     span_of = {l['step']: i for i, s in enumerate(spans) for l in s}
