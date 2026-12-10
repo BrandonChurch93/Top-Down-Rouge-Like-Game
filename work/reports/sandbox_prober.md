@@ -2,6 +2,237 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 4:40 PM (clock read) MT: THE MENUS' SIDE IS JUDGED BY THE BOUND, BY WINDOW (pr44, pr45): ONE HEAD ea82b6ed OVER MAIN caf5e0f3, 123 PASS 0 FAIL; THE IPAD'S BOUND 250.8 MB OF 290; 66 ROWS NEVER MADE NAMED TO THE KEEPER; R225'S LEDGER HALF
+
+### The head
+- `ea82b6ed273d8fabd828fd969a2536bebaf6e4cf`, branch `agent/packs-menus-bound`, ONE commit directly on main `caf5e0f39584da7758476ae93e2bed3e05424660` (main since 3:48 PM by pr47; it holds my cure 16277028 and the landing builder's records), pushed and read back at origin. 11 files, 1,470 lines in and 69 out; no file of the game. Mailed to the lead 4:39 PM in the ONE mail pr47 asks.
+- FAILING TEST FIRST over this main: M12.8 of tests/doorways/menus-side.test.ts READ red at 4:05 PM (the record of main holds no menus row; 12 of 13 green), green after the run.
+- MEASURED on this tree, alone (pgrep empty before): `node tests/doorways/picture-memory-check.mjs --write`, 4:05:36 to 4:36:29 PM, 30 minutes 53 seconds: 123 PASS, 0 FAIL, exit 0 (log /tmp/k1-played-main.log). `node src/app/doorways/picture-memory.mjs`: PASS; `--check`: PASS. `npx vitest run tests/doorways`: 30 files, 220 tests, all green. `npx tsc --noEmit`: clean.
+- NOT RUN: the whole `npm test`. Of the four test files outside tests/doorways that import the ledger, tests/tools/hostcheck.test.ts is green; tests/data/mutation-pictures.test.ts, tests/world/sheets/items.test.ts and tests/world/sheets/pictures.test.ts gave 18 red on my seat, and those I read are all of one reason: the originals under assets-src are not in my sparse clone ("is not there", ENOENT, git "could not open"). I did not read every one of the 18. A seat with a whole clone owes them a run.
+- The lay of main in dk-ra (MEASURED, /tmp/k1-lay.log): 4:04:16 to 4:04:22 PM, df 11,466 MB before the fetch, 11,465 after; prune-packed on the five terms after: count 839 to 824, prune-packable 15 to 0, df 11,465 MB. My work was kept as a patch, a tar and a local commit never pushed (5677c294, branch k1-tmp-work), laid over main by `git cherry-pick -n`; the two record files conflicted and were taken from main, to be made anew by the run; picture-memory-check.mjs merged by itself over my cure.
+
+### The bound, by window, against the tripwire of 290 MB (MEASURED by that run)
+- wide (family computer): 162,205,004 B held in all at the most, at world_map/fog_lifting (292 moments, 339 counts; 154.6 MB when the last was drawn); of its 98 rows of the menus 44 made, 54 never, 55,793,488 B; THE BOUND 217,998,492 B, 218.0 MB.
+- ipad: 194,595,452 B at level_up/hand_tools_used_up (294 moments, 339 counts; 179.4 MB at the last); 42 made, 56 never, 56,209,360 B; THE BOUND 250,804,812 B, 250.8 MB.
+- phoneUpright (upright_phone): 156,496,004 B at resume_panel/discard_prompt (293 moments, 338 counts; 134.1 MB at the last); 36 made, 62 never, 58,470,144 B; THE BOUND 214,966,148 B, 215.0 MB.
+- phoneSideways (sideways_phone): 171,678,884 B at resume_panel/discard_prompt (294 moments, 339 counts; 151.3 MB at the last); 41 made, 57 never, 55,788,752 B; THE BOUND 227,467,636 B, 227.5 MB.
+- The lands' side, unchanged, both judges kept: peak 291.4 MB of 300 (LA1 by its heaviest level LA1.10, 124.5 MB); the iPad played 127.4 MB beside its land at chest/chest_open, with the heaviest land 251.9 MB of 290.
+- The menus' side by rule: 321.5 MB, TOLD, not judged. It rose because the record's row `shown` (the page's own textures with the menus shown) is now read with every moment shown: wide 27.0 MB, ipad 61,766,740 B (27,849,812 B on main), phoneUpright 39,969,876 B (10,548,296 B), phoneSideways 56,624,212 B (28,046,408 B). The row `ride`, which the lands' side uses, is the iPad's to the byte (9,441,304 B); the two phones' moved by 12 B each, and their `beside` by 12 B.
+- 66 distinct rows never made (16 of them mutation pictures, of the 36 the ledger holds), 229 lines `NEVER MADE` in the run over the four windows, each window's list `made` in the record, a line `# never made` for each in pipeline/PICTURE-MEMORY.tsv.
+- THE COST: 30 min 53 s with every moment in four windows (30 min 56 s in the first run); 23 to 26 minutes before, by my notes of earlier runs, which I did not measure again today on this tree without the showing.
+
+### The rulings, as read
+- pr44 (the lead, 2:39 PM): of my three ways (i) is RULED on the plan's own words (game-plan/STORES.md l.175): the menus' side is judged as the lands' side is, by a played row (held in all with every screen of the menus shown, by window, the tripwire of 290 judging it), and the sum by rule stays a told line on that side. Terms: (1) a failing test first, ONE head, over the main this round makes; (2) replaced by pr45; (3) the sum by rule is still printed for both sides and the lands' side keeps both judges; (4) until it is on main nothing more is marked menus than the kit's 1a6cd880 holds. Also mine from row R225 of kit/REQUESTS.md: the ledger's half of a word `land` on a pack's row (of rows bearing the word the ledger counts those of ONE land alone); the loader's half is the third screens helper's. O2753 (Land 4's own marks, `marksOf` of src/sim/boss/warlord-la4.ts) goes to the boss builder in my stead.
+- pr45 (2:48 PM), on my mail of 2:47 PM: the judge of the menus' side is THE BOUND, by window: the most held with every moment of every screen shown, plus the bytes of every menus row of which the showing never made a picture, against the tripwire of 290. A row never made does not fail by itself. The rows never made are printed by name with their bytes in each run and written into the check's record. My reading of "made a picture of" stands (asked of the site AND a texture of its own picture on the card). Every moment in each of the four windows, if the time allows; the cost in minutes said. The rows never made go to the keeper in one mail.
+- pr46 (3:24 PM): row O732, after this head: (a) the Upgrades measured anew in tests/doorways/stand-in-check.mjs, (b) a fourth ride of tests/doorways/end-road.mjs, a screen after a WON ride, a win by the check's own hand, (c) a real card and a phone are Brandon's. NOT DONE yet; next.
+- pr47 (4:01 PM): main is caf5e0f39584da7758476ae93e2bed3e05424660 since 3:48 PM; my ONE head over it now; first one line to the sample mapper; and a word on tests/world/kit/ui_kit.lay.test.ts (below).
+
+### What the menus' side was before, MEASURED (2:43 to 2:46 PM, alone, the probe below, the iPad's window, a8fdf2c9's built page)
+- The ledger's sum by rule of the menus' side counted every row marked menus as held at once. Played, with every moment of every screen shown once in the iPad's window, the page held far less, and of the 98 rows the ledger marks menus for that window 56 never had a picture made: 18 are never asked of the site (the sixteen mutation pictures, assets/pictures/land1.webp, assets/pictures/knight.webp) and the rest are asked for and no texture is ever laid from them. Mailed to the lead 2:47 PM with three ways; pr44 and pr45 are the answer.
+
+### What I built (ONE head, tests and the ledger alone; no file of the game)
+- `src/app/doorways/picture-memory.mjs` (+ `.d.mts`): the ledger's two sides. The peak the ledger JUDGES is the lands' side alone (the base and the heaviest land's level, as before, both judges kept: the rule's sum against the danger line and the played row against the tripwire). The menus' side by rule is TOLD (`menusBytes`, `menusPageBytes`, `menusWords`; the lines `# menus`, `# menus played`, `# never made` of pipeline/PICTURE-MEMORY.tsv). The menus' played row is `menus` / `held` of pipeline/PICTURE-MEMORY.page.json (`MENUS_ROW`, `MENUS_STATE`, `menusRow`, `readMenusRow`, `menusOfWindow`), judged by `menusJudged`: THE BOUND of every window measured is said, the tripwire's window must be among them, and a window over the tripwire is a fault. The never-made bytes are reckoned by the ledger from ITS OWN rows that the record's `made` list does not name (so a row that grows, or a new menus row no run has shown, counts at once without a new run), `NEVER_MADE` naming them.
+- R225's ledger half: `LAND_FIELD = 'land'`, `landsOf`, `OTHER_LAND`, `LAND_WHY`. A pack's `sheets[]` row of public/assets/pictures/pack.json may bear `land`: one code or a list of codes of the game's lands. Of the menus' rows that bear the word the ledger counts those of ONE land alone, the heaviest; a word that is no land's code is a fault and its picture counts with every land (the red control of menus-side.test.ts). No row bears the word today (READ), so no number moves by it.
+- `tests/doorways/menus-shown.mjs` (+ `.d.mts`): `LAID_SCRIPT`, an init script that tells BY FILE which picture a texture is laid from, on the three roads the page has: a fetch whose Response's blob becomes an ImageBitmap that goes to texImage2D or texSubImage2D; the canvas library's loader in a WORKER (the page posts `{data: [address, ...], uuid}`, the worker answers `{data: bitmap, uuid}`; heard by a listener added when the Worker is made, through a Proxy on `window.Worker`, kept by worker and id); and a picture element, by `currentSrc`/`src`. `menusMade({rows, asked, laid})` gives `{made, never: [{file, bytes, why}]}` with `why` one of `NOT_ASKED` and `NOT_LAID`; `mostHeld(counts)` gives the most held, the moment at which it last rose, and how many moments were counted.
+- `tests/doorways/picture-memory-check.mjs`: on its second page (the showing) each screen's first moment is shown as before, and then EVERY moment of EVERY screen, in each of the four windows, the count read after each; per window the line "every moment of every screen is shown", a line `picture-memory: NEVER MADE  <window>\t<file>\t<bytes>\t<why>` for each row never made, and THE BOUND judged by `menusJudged`. Under `--write` the menus' row goes into the record (whole only when all four windows were measured); without `--write` the run is held to the record (no tenth of a MB more than written, and every file the record says made must be made now).
+- Tests: NEW tests/doorways/menus-side.test.ts (13) and tests/doorways/menus-shown.test.ts (8); tests/doorways/picture-memory.test.ts and tests/doorways/one-window.test.ts moved to the ruled sides.
+
+### Picks (RULE 24), with reasons
+- EVERY WINDOW IS JUDGED, not the iPad alone: pr45 says "by window", and the tripwire is the only line there is; a phone's window over it would be the same fault.
+- THE NEVER-MADE BYTES ARE RECKONED FROM THE RECORD'S `made` LIST, not stored as a number: a new or grown menus row then counts against the bound from the commit that brings it, with no run between ("no row passes by a screen not shown").
+- STRICT BY FILE, no telling by size: found by a fault of my first version. It fell back to "a texture of this size stood" where the file was not told; in the wide window assets/ui/icon/icon-any-512.png passed as made by four 512 x 512 textures the page makes itself. Test red first, then the fallback removed. The cost: a road of laying I do not hear would read as never made; the three roads above are the ones this page has, and a land's ten sheets on a ride are all told (below).
+- THE PEAK THE LEDGER JUDGES IS THE LANDS' SIDE: pr44 ("the sum by rule stays a told line on that side"). The told line is printed in every run so it cannot go unseen.
+- THE WORD `land` IS READ FROM THE PACK'S ROW (pack.json `sheets[]`), as the word `window` is: the ledger reads no other file for a row's words. The third screens helper's pick puts the word on a `parts` row of public/assets/ui/kit/register.json; I told him (about 3:10 PM, low) that the word must stand on the pack's row too for the ledger to count by it, that it is one land alone at every instant (so his loader lets the left land go first), and that a word that is no code is a fault. Whether the rows are the register's or the pack's is open between him and the kit builder.
+
+### Two faults of my own tools, found and cured before the head
+- The size fallback (above).
+- THE WORKER'S ANSWER WAS LAID BEFORE A LATE LISTENER HEARD IT: my listener on the worker was added at the first post, and the last sheet of a land to come (la1-0.webp) was laid to the card before the listener's turn, so it read as never laid. Cured by adding the listener when the Worker is constructed (the Proxy on `window.Worker`); the test was proved red without it and green with it; three runs of the laid probe on the iPad's window then told all 10 of LA1.1's sheets laid by file (MEASURED).
+
+### Mistakes of mine
+- `node tests/doorways/picture-memory-check.mjs --help` RAN THE WHOLE CHECK (the check has no such flag and plays on any word it does not know). Ended by pid; nothing was written.
+- A stamp typed a minute ahead: my line to the sample mapper says 4:04 PM; the clock read 4:03:17 PM before it and 4:03:57 PM after. The rule is to read immediately before typing.
+
+### The first whole run with every moment in four windows (MEASURED 3:06:50 to 3:37:46 PM, alone, a8fdf2c9 with my work, the version that still told by size; `--write`)
+- 30 minutes 56 seconds (the check took 23 to 26 minutes before the menus' showing in four windows). 121 PASS, 2 FAIL: both the lord's Victory pin on the iPad, by Retry and by Continue, 246,355,348 B against 243,869,976 B: the red my cure 16277028 mends, which that tree did not hold.
+- By window (the most held, where it last rose, moments counted; made / never made of the window's 98 menus rows; the bound):
+  - wide (family computer): 162,205,004 B at world_map/fog_lifting; made 45, never 53 (54,744,912 B); bound 216.9 MB. By the strict rule: made 44, never 54, 55,793,488 B, bound 218.0 MB (reckoned from the same run's told files; the icon alone moves).
+  - ipad: 194,595,452 B at level_up/hand_tools_used_up; made 42, never 56 (56,209,360 B); bound 250,804,812 B, 250.8 MB of 290.
+  - phoneUpright (upright_phone): 156,496,004 B at resume_panel/discard_prompt; made 36, never 62 (58,470,144 B); bound 215.0 MB.
+  - phoneSideways (sideways_phone): 171,678,884 B at resume_panel/discard_prompt; made 41, never 57 (55,788,752 B); bound 227.5 MB.
+- THE MOST HELD DEPENDS ON THE ORDER OF THE SHOWING: on the iPad every moment once gave 186.7 MB (the probe of 2:43 PM), each screen's first moment and then every moment gives 194.6 MB (the check). The check's order is the heavier of the two I have measured; it is not proved the heaviest a person can make. I corrected my estimates to the lead at about 3:26 PM: the seven map copies about 266.3 MB on the iPad (holds), the eight wholes about 294.7 MB (would NOT hold). ESTIMATES both.
+
+### The rows never made, mailed to the keeper in ONE mail (3:48 PM, high), as pr45 asks
+- In all four windows, NOT ASKED of the site: the sixteen mutation pictures (assets/mutations/, 32,393,376 B), assets/pictures/land1.webp (6,293,408 B), assets/pictures/knight.webp (1,422,840 B): 18 files, 40,109,624 B.
+- In all four windows, asked and never laid: 32 files of the kit, 13,575,680 B (section.strip.iron, plate.boss_name.tall, light.ray.not_approved, scroll.track.rim, scroll.track.well.under, icon.chevrons.danger, icon.achievement.bound_in_union, the nine picture.mount_*, portrait.knight and the nine portrait.mount_*, six icon.land_badge.*); and assets/ui/icon/icon-any-512.png, 1,048,576 B (all four by the strict rule).
+- Not in every window: the achievements forge_master and keeper_of_the_bestiary (never made but in wide); icon.laurel_padlock and scroll.track (but on the sideways phone); button.danger (but on the upright phone); the upright phone alone 7 files, 2,812,400 B (button.danger.c.t1 1,906,800 B, button.seat, three achievements, icon.castle, icon.crossed_swords); the sideways phone alone 3 files, 87,384 B (medallion.element, pips.dot.empty, pips.dot.filled).
+- 66 distinct rows in all.
+- THE KIT BUILDER'S WHY, STATED by him (4:05 PM, corrected by him 4:06 PM; read from public/assets/ui/kit/register.json, the carried layouts and pipeline/art/ui_kit.mjs on his head 4854e5d42ba85a1198e83758c5405406662c7728; no answer owed): (1) plate.boss_name.tall, light.ray.not_approved, icon.chevrons.danger: no code of the game draws them yet, kept of the menus by the lead's ruling of Dec 7, 1:33 PM; (2) section.strip.iron is asked by chest and teach_captions, and on both the composer draws section.strip.iron.tall in its place; (3) asked by one or two screens: button.danger and button.danger.c.t1 (Delete save), scroll.track with its rim and well (the World Map), icon.laurel_padlock (the Codex's Achievements), chip.selected (codex_armoury, codex_bestiary), node.cleared and node.locked (land_view), pips.dot.empty and pips.dot.filled (stable); (4) laid by code, one of several at a time: the land badges but flame and tower, picture.LA2 to LA8, the nine picture.mount_*, the ten portraits; (5) the app's icon is the picture public/manifest.webmanifest names and no screen draws it. He judges nothing of whether (1) and (2) should count; by pr45 they count against the bound as held until an owner takes them off the mark.
+
+### Seats' runs and mails in this stretch
+- 2:41 PM: yes to the boss builder for Land 4's marks (pr44's O2753). 3:24 PM, STATED by him: cured on `agent/boss_builder-la4-marks`, f0b7672432517e9f03795b18d302f6d59d356a6c; of my files only src/sim/boss/warlord-la4.ts changed; his tests green. Mailed to the lead at once (about 3:26 PM).
+- 3:07 PM: the third screens helper's pick for R225's loader half (above); answered about 3:10 PM.
+- 4:03 PM: my line to the sample mapper (pr47). 4:04 PM, STATED by him, MEASURED on his machine: prune-packed on the five terms; count 1233 to 641, prune-packable 592 to 0, size-pack 7045067 unchanged, df 1,623 to 1,626 MB; out/work/dist-review does not stand in his clone; his fetch and build of caf5e0f3 were done before my line on room of his own (675 MB of his old stills in /tmp removed). Mailed to the lead 4:06 PM, with what I see in his counts: about 7.0 GB in 24 packs against my 799,036 KB in 53, which neither cure I may hand out reaches.
+- 4:33 PM, the third screens helper, STATED: his half of R225 is handed to the lead and not landed, 992fe268d0d8d4d029293039b1c93e734d8d7216 on `agent/screens-3-r225`, on main caf5e0f3; on my word the left land's rows go first, one land's rows alone at every instant (his tests/ui/paint-land.test.ts, four clauses, red first); the word on the register's row is a string, and the kit builder's maker writes it on pack.json's row too. Told to the lead in the mail of 4:39 PM.
+- The second whole run over the old tree (begun 3:50:07 PM, the strict rule) I ended by hand at 4:03 PM when pr47 named the new main: nothing written by it. It came as far as the iPad's showing (60 PASS, 0 FAIL to there; log /tmp/k1-played-menus2.log).
+- FOUND IN ITS LOG AFTER THE MAIL OF 4:39 PM, and not in that mail: THE MOST HELD IN WIDE IS NOT THE SAME IN EVERY RUN. The first run and the run on main read 162,205,004 B at world_map/fog_lifting; the second read 161,369,420 B at upgrades/refund_none, 835,584 B less, with the same 44 made and 54 never. The iPad read 194,595,452 B at level_up/hand_tools_used_up in all three. Why wide moves is UNKNOWN (not looked for). What it means for the head: the record holds the higher of the two readings, a run with `--write` is held to nothing, and a run without `--write` is red only when it holds a tenth of a MB MORE than the record says, so a reading like the second passes; a reading higher than the record by a tenth of a MB would be red, and I have not seen one in three runs. The bound moves by 0.8 MB of 290 in wide. Mailed to the lead with this record's hand-in.
+
+### The lay test and the line of 1,600 (pr47's question; READ on caf5e0f3, not run by me)
+- tests/world/kit/ui_kit.lay.test.ts (KIT 53) is the kit builder's, and so is the stills tool it rides (tests/world/kit/stills.mjs). In `beforeAll` it draws six runs of the tool, two at a time, into out/work/tests/lay (its rows' moments with words and bare; the level plate at one figure, both ways; the moments asked at the largest Text size, both ways) and in `afterAll` removes the folder (the lead's row of Dec 6, 4:46 PM: 777 MB then). Floor reader 4 MEASURED 704 MB held while it runs, his free disk down to 984 MB and back (STATED to me by the lead).
+- My answer to the lead: BOTH, in order. First a word on the line, now: a list that holds this file is not begun under 2,400 MB free (the 1,600 and the file's hold rounded up), or the file is left out and run alone with that much. Then the smaller hold, which is the kit builder's to build (the file keeps all six folders until its last row is measured; the tool draws each moment in four windows where a row's cells name one or two). What a smaller hold would save is UNKNOWN: I measured nothing of it. The lead's ruling is awaited; until it I say the word to no seat as a rule.
+
+### The probes, whole (scratch, in no commit; dk-ra/out/work/k1-rows/)
+`menus-probe.mjs`:
+```js
+// K1 PROBE (a scratch probe, in no commit): THE MENUS' SIDE AS THE PAGE PLAYS IT. Every moment of every screen is
+// shown in one window, as tests/doorways/picture-memory-check.mjs shows them (its `show(true)`), and after EACH
+// moment the page's count is read: what is held in all, and, of every size, the most textures ever held at once.
+// Beside it every file the page asked of the site. Then, of each row the ledger marks menus (of this window's
+// family, or of no window): was its file asked for, and did a texture of its size ever stand.
+//   node out/work/k1-rows/menus-probe.mjs [--window=ipad] [--dump=<file>]
+// Judges nothing, writes nothing but its dump.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { config } from '../../../tools/lib.mjs';
+import { CLOCK_DOOR, MENUS, TALLY_SCRIPT, TRIPWIRE, measure } from '../../../src/app/doorways/picture-memory.mjs';
+import { clockScript } from '../../../tests/doorways/over-let-go.mjs';
+import { LAID_DOOR, LAID_SCRIPT, menusMade, mostHeld } from '../../../tests/doorways/menus-shown.mjs';
+
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', TRIPWIRE.window);
+const DUMP = arg('dump', '');
+ensureBuilt();
+const cfg = config();
+const win = cfg.windows[NAME];
+if (!win) throw new Error(`no window ${NAME}`);
+const site = await serveDist();
+const { browser } = await launch({});
+try {
+  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  await context.addInitScript(clockScript(CLOCK_DOOR));
+  await context.addInitScript(TALLY_SCRIPT);
+  await context.addInitScript(LAID_SCRIPT);
+  const asked = new Map();
+  context.on('request', (request) => { const path = decodeURIComponent(new URL(request.url()).pathname).replace(/^\//, ''); asked.set(path, (asked.get(path) ?? 0) + 1); });
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(`${site.url}?mode=capture&window=${NAME}&scene=game`);
+  const w = await page.evaluate(async (laidDoor) => {
+    await window.showcase.ready;
+    const g = window.game;
+    const m = window.__pictureMemory;
+    // The most textures of each size ever held at once: every change of the count's `held` passes here.
+    const ever = {};
+    const inner = m.held;
+    m.held = new Proxy(inner, { set(t, k, v) { t[k] = v; if (typeof v === 'number' && v > (ever[k] ?? 0)) ever[k] = v; return true; } });
+    for (const [k, v] of Object.entries(inner)) ever[k] = v;
+    g.openScreen('title', 'first_ride');
+    await g.draw();
+    const rows = [];
+    const from = performance.now();
+    for (const name of g.moments()) {
+      const cut = name.indexOf('/');
+      g.openScreen(name.slice(0, cut), name.slice(cut + 1));
+      await g.draw();
+      rows.push({ at: name, liveBytes: m.liveBytes, peakBytes: m.peakBytes, textures: m.textures, released: m.released });
+    }
+    const end = { liveBytes: m.liveBytes, peakBytes: m.peakBytes, held: { ...inner }, made: m.made, released: m.released };
+    return { rows, ever, end, ms: Math.round(performance.now() - from), laid: { ...window[laidDoor] }, stood: { ...m.stood } };
+  }, LAID_DOOR);
+  const led = measure();
+  // The window's family as the ledger's rows name it: the one row of the title's painting a request names.
+  const worded = led.rows.filter((r) => r.window !== undefined);
+  const mine = new Set(worded.filter((r) => asked.has(r.file)).flatMap((r) => [r.window].flat()));
+  const menus = led.rows.filter((r) => r.group === MENUS && (r.window === undefined || [r.window].flat().some((f) => mine.has(f))));
+  const sizeOf = (r) => `${r.width}x${r.height}`;
+  const bySize = new Map();
+  for (const r of menus) (bySize.get(sizeOf(r)) ?? bySize.set(sizeOf(r), []).get(sizeOf(r))).push(r);
+  const notAsked = menus.filter((r) => !asked.has(r.file));
+  const askedOnly = [];
+  let lackRows = 0, lackBytes = 0;
+  for (const [size, rs] of bySize) {
+    const stood = w.ever[size] ?? 0;
+    if (stood < rs.length) { lackRows += rs.length - stood; lackBytes += (rs.length - stood) * rs[0].bytes; askedOnly.push({ size, rows: rs.length, everAtOnce: stood, askedFiles: rs.filter((r) => asked.has(r.file)).length, files: rs.map((r) => r.file) }); }
+  }
+  const most = w.rows.reduce((a, b) => (b.liveBytes > a.liveBytes ? b : a));
+  const sum = (list) => list.reduce((n, r) => n + r.bytes, 0);
+  console.log(`menus-probe: window ${NAME} (families of its worded rows asked: ${[...mine].join(', ') || 'none'}); ${w.rows.length} moments shown in ${w.ms} ms; faults of the page: ${faults.length}`);
+  console.log(`menus-probe: held in all at the end ${w.end.liveBytes} B; the most after a moment ${most.liveBytes} B at ${most.at}; the page's own peak ${w.end.peakBytes} B; textures made ${w.end.made}, given back ${w.end.released}`);
+  console.log(`menus-probe: the ledger's rows of the menus for this window: ${menus.length} files, ${sum(menus)} B`);
+  console.log(`menus-probe: NOT ASKED of the site by the page: ${notAsked.length} files, ${sum(notAsked)} B`);
+  for (const r of notAsked) console.log(`  not asked\t${r.file}\t${sizeOf(r)}\t${r.bytes}`);
+  console.log(`menus-probe: SIZES OF WHICH FEWER TEXTURES EVER STOOD AT ONCE THAN THE LEDGER HAS ROWS: ${askedOnly.length} sizes, ${lackRows} rows at the least, ${lackBytes} B`);
+  for (const s of askedOnly) console.log(`  ${s.size}\trows ${s.rows}\tever at once ${s.everAtOnce}\tfiles asked ${s.askedFiles}\t${s.files.slice(0, 3).join(', ')}${s.files.length > 3 ? ', ...' : ''}`);
+  const heavy = [...w.rows].sort((a, b) => b.liveBytes - a.liveBytes).slice(0, 8);
+  console.log('menus-probe: the eight heaviest moments, held in all after each:');
+  for (const r of heavy) console.log(`  ${r.liveBytes}\t${r.at}`);
+  const light = [...w.rows].sort((a, b) => a.liveBytes - b.liveBytes).slice(0, 3);
+  console.log(`menus-probe: the lightest: ${light.map((r) => `${r.liveBytes} at ${r.at}`).join('; ')}`);
+  {
+    const sized = (r) => ({ file: r.file, size: sizeOf(r), bytes: r.bytes });
+    const told = menusMade({ rows: menus.map(sized), others: led.rows.filter((r) => !menus.includes(r)).map(sized), asked: asked.keys(), laid: w.laid, stood: w.stood });
+    const top = mostHeld(w.rows);
+    console.log(`menus-probe: BY FILE (menusMade): most ${top.held} B at ${top.at} of ${top.moments}; made ${told.made.length}; never ${told.never.length}, ${sum(told.never)} B; files told laid ${Object.keys(w.laid).length}; stood differs from the probe's own count in ${Object.keys({ ...w.ever, ...w.stood }).filter((k) => w.ever[k] !== w.stood[k]).length} sizes`);
+    for (const r of told.never) console.log(`  never\t${r.file}\t${r.bytes}\t${r.why}`);
+  }
+  if (DUMP) writeFileSync(DUMP, JSON.stringify({ window: NAME, asked: [...asked], w, menus: menus.map((r) => ({ file: r.file, size: sizeOf(r), bytes: r.bytes })) }, null, 1));
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+`laid-probe.mjs`:
+```js
+// K1 PROBE (scratch, in no commit): does LAID_SCRIPT tell by file the pictures the canvas library's own loader
+// makes (a land's sheets, loaded by Assets.load, a worker's road)? One window, the Title, a ride begun, three draws.
+//   node out/work/k1-rows/laid-probe.mjs [--window=ipad]
+import { ensureBuilt, launch, serveDist } from '../../../tools/browser.mjs';
+import { config } from '../../../tools/lib.mjs';
+import { TALLY_SCRIPT, TRIPWIRE, measure } from '../../../src/app/doorways/picture-memory.mjs';
+import { LAID_DOOR, LAID_SCRIPT } from '../../../tests/doorways/menus-shown.mjs';
+const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) ?? '').slice(k.length + 3) || d;
+const NAME = arg('window', TRIPWIRE.window);
+ensureBuilt();
+const cfg = config();
+const win = cfg.windows[NAME];
+const steps = JSON.parse((await import('node:fs')).readFileSync('src/data/settings.json', 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
+const site = await serveDist();
+const { browser } = await launch({});
+try {
+  const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+  await context.addInitScript(TALLY_SCRIPT);
+  await context.addInitScript(LAID_SCRIPT.replace("const know = (thing, path) => {", "window.__knows = []; const know = (thing, path) => { if (String(path).includes('la1-0.')) window.__knows.push('know ' + path + ' ' + (thing && thing.constructor ? thing.constructor.name : String(thing)) + ' at ' + new Error().stack.split('\\n').slice(2, 4).join(' | ').slice(0, 200));").replace("const d = e.data; if (d !== null", "const d = e.data; if (d && d.data && d.data.width === 1992) window.__knows.push('answer heard uuid ' + d.uuid + ' has ' + sent.has(d.uuid) + ' size ' + sent.size); if (d !== null").replace("sent.set(m.uuid, pathOf(address));", "sent.set(m.uuid, pathOf(address)); if (String(address).includes('la1-0.')) window.__knows.push('set uuid ' + m.uuid + ' heard already ' + heard.has(this));").replace("const address = m !== null", "if (JSON.stringify(m).includes('la1-0.')) window.__knows.push('post seen ' + JSON.stringify(m).slice(0, 120)); const address = m !== null"));
+  const SEEN_SCRIPT = `(() => { const seen = []; window.__seen = seen; const P = WebGL2RenderingContext.prototype; for (const name of ['texImage2D', 'texSubImage2D', 'texStorage2D', 'compressedTexImage2D', 'compressedTexSubImage2D']) { const real = P[name]; P[name] = function (...a) { try { const s = a.find((x) => x !== null && typeof x === 'object'); const w = s ? (s.width ?? s.naturalWidth) : a[3]; const h = s ? (s.height ?? s.naturalHeight) : a[4]; if ((w === 1992 && h === 2040) || (a[3] === 1992 && a[4] === 2040) || (a[4] === 1992 && a[5] === 2040)) seen.push(name + ' args ' + a.length + ' source ' + (s ? s.constructor.name : 'none') + ' answered under uuid ' + (s && window.__got ? window.__got.get(s) : 'n/a')); } catch (e) {} return real.apply(this, a); }; } const W = Worker.prototype.postMessage; const posts = []; window.__posts = posts; const got = new WeakMap(); window.__got = got; const hooked = new WeakSet(); Worker.prototype.postMessage = function (...a) { try { posts.push(JSON.stringify(a[0]).slice(0, 160)); if (!hooked.has(this)) { hooked.add(this); this.addEventListener('message', (e) => { try { const d = e.data; posts.push('ANSWER uuid ' + d.uuid + ' data ' + (d.data && d.data.constructor ? d.data.constructor.name + ' ' + d.data.width + 'x' + d.data.height : String(d.data)) + ' error ' + String(d.error).slice(0, 80) + ' la1-0 ' + 1); if (d.data && typeof d.data === 'object') got.set(d.data, d.uuid); } catch (err) { posts.push('ANSWER unreadable ' + err.message); } }, true); } } catch (e) { posts.push('unreadable'); } return W.apply(this, a); }; })();`;
+  await context.addInitScript(SEEN_SCRIPT);
+  const asked = new Map();
+  context.on('request', (request) => { const path = decodeURIComponent(new URL(request.url()).pathname).replace(/^\//, ''); asked.set(path, request.resourceType()); });
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(`${site.url}?mode=capture&window=${NAME}&scene=game`);
+  const laid = await page.evaluate(async ({ steps, door }) => {
+    await window.showcase.ready;
+    const g = window.game;
+    g.openScreen('title', 'first_ride');
+    await g.draw();
+    g.pressControl('menu.title.ride');
+    for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
+    return { laid: { ...window[door] }, held: { ...window.__pictureMemory.held }, seen: [...window.__seen, ...(window.__knows ?? ['NO KNOWS'])], posts: window.__posts.filter((p) => p.includes('la1-0.') || p.includes('la1-1.') || p.startsWith('ANSWER')).slice(0, 40) };
+  }, { steps, door: LAID_DOOR }).then((r) => { globalThis.HELD = r.held; console.log('laid-probe: SEEN ' + JSON.stringify(r.seen) + ' POSTS ' + JSON.stringify(r.posts)); return r.laid; });
+  const led = measure();
+  const groupOf = new Map(led.rows.map((r) => [r.file, r.group]));
+  const byGroup = {};
+  for (const f of Object.keys(laid)) { const k = groupOf.get(f) ?? 'NO ROW'; byGroup[k] = (byGroup[k] ?? 0) + 1; }
+  const pictures = [...asked.keys()].filter((f) => groupOf.has(f));
+  const untold = pictures.filter((f) => !(f in laid));
+  console.log(`laid-probe: ${NAME}: faults ${faults.length}; ${Object.keys(laid).length} files told laid, by the ledger's group: ${JSON.stringify(byGroup)}`);
+  console.log(`laid-probe: pictures of the ledger asked of the site ${pictures.length}; asked and not told laid ${untold.length}: by kind ${JSON.stringify(untold.reduce((o, f) => { const k = `${groupOf.get(f)}/${asked.get(f)}`; o[k] = (o[k] ?? 0) + 1; return o; }, {}))}`);
+  console.log(`laid-probe: first untold: ${untold.slice(0, 6).join(', ')}`);
+  console.log(`laid-probe: the manifest's icon was asked as: ${asked.get('assets/ui/icon/icon-any-512.png') ?? 'NOT ASKED'}`);
+  for (const r of led.rows.filter((x) => x.group === 'LA1' && asked.has(x.file))) console.log(`  ${r.file}\t${r.width}x${r.height}\tlaid ${laid[r.file] ?? 0}\theld of its size ${globalThis.HELD[`${r.width}x${r.height}`] ?? 0}`);
+  await context.close();
+} finally { await browser.close(); await site.close?.(); }
+```
+
+
 ## Dec 10, 2026, 2:31 PM (clock read) MT: A RED OF MY PLAYED CHECK ON THE TRIAL OF T64 WAS A PIN OF THE CHECK, NOT A SECOND LIST; THE CURE IS ONE HEAD 16277028 (tests/doorways alone), 114 PASS 0 FAIL on the round's tree; AND THE LEDGER'S 295.0 MB IS NO FORECAST: 291.9 MB ON THE JOIN, WHERE THE PEAK CHANGES SIDES TO THE MENUS
 
 ### The red, as told
