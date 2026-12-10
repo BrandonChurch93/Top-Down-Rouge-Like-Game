@@ -33,6 +33,8 @@
 // and his row O2531 lays that offer on the Settings' own Export. The read-only form composes Export dimmed, so
 // there the plain group stands: no Take over in the Settings (it stays on the Title and on Main), the row still
 // says the page reads only. The last describe asks it, and was red before its line of the cure.
+// The plain group there says "Save code copied." as it does on a page that saves (the scaffold builder's word,
+// 2:26 PM MT): the line gives way to a trouble's FORM alone, not to a trouble whose form does not stand.
 // NOT ASKED HERE, AND NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): `No saved run.`
 // (game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"; the carried moment `save_no_run`). The
 // form with "Save code copied." holds no such line, so on a profile with no ride kept the rows would step up
@@ -79,6 +81,8 @@ function offerOf(trouble: Trouble, deed: string): string {
 const RETRY = offerOf('storage', NOTICE_DEED.retry);
 const EXPORT_CODE = offerOf('storage', NOTICE_DEED.exportCode);
 const TAKE_OVER = offerOf('other_tab', NOTICE_DEED.takeOver);
+/** The line the Save group says once the page tells it the code was copied (src/data/text.json; tests/app/no-dead-control.test.ts has the same). */
+const COPIED = 'menu.save.export_done';
 /** The made wallets, the test's own (tests/app/save/tabs.test.ts has the same). */
 const STORED = 1;
 const BEYOND = 2;
@@ -260,6 +264,30 @@ describe("a page that reads only and holds progress the store lacks: the plain S
       expect(among(shown(at.core), [TAKE_OVER, RETRY, EXPORT_CODE])).toEqual([]);
       expect(texts(at.core).filter((text) => text === words(SAYS.other_tab!))).toHaveLength(1);
       expect(among(live(at.core), [IMPORT, DELETE])).toEqual([]);
+    }, TEST_MS);
+
+    it(`${window}: the page says the code was copied: \"${words(COPIED)}\" stands there as on a page that saves, and stays over the next press`, async () => {
+      const at = await page(window);
+      await refuse(at);
+      await taken(at);
+      openSave(at.core);
+      at.core.exported(true);
+      expect(texts(at.core)).toContain(words(COPIED));
+      expect(among(shown(at.core), [TAKE_OVER, RETRY, EXPORT_CODE])).toEqual([]);
+      expect(at.core.act(IMPORT)).toBe('none');
+      expect(texts(at.core), 'the line stays').toContain(words(COPIED));
+      expect(among(live(at.core), [IMPORT, DELETE])).toEqual([]);
+    }, TEST_MS);
+
+    it(`${window}: under a trouble's form the line still gives way: copied on a page that saves, then the storage refuses, and Retry save and Export code stand with no \"${words(COPIED)}\"`, async () => {
+      const at = await page(window);
+      openSave(at.core);
+      expect(at.core.act(EXPORT)).toBe('screen');
+      at.core.exported(true);
+      expect(texts(at.core)).toContain(words(COPIED));
+      await refuse(at);
+      expect(among(live(at.core), [RETRY, EXPORT_CODE])).toEqual([RETRY, EXPORT_CODE]);
+      expect(texts(at.core)).not.toContain(words(COPIED));
     }, TEST_MS);
   }
 });
