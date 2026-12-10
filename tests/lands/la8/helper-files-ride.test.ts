@@ -10,10 +10,10 @@
 // calls for the land variant": these two fights call for it; l.606: "Columns give a neutral broken ivory file
 // bracket for their full visible `arrival_grace_s`").
 //
-// MEASURED Dec 9, 2026, in rides of LA8.4, LA8.6, LA8.8 and LA8.10 by the test rider (tests/lands/la8/ride.ts,
-// the riders' first seed): 54, 21, 15 and 15 Marble Acolytes were born as helpers, and every tell of the rule
-// (the file's cue: the beat `tell` of the attack "Geometric Formation") was said of a regular: none of a
-// helper. A file's word is written in a body's bag at its birth by the director for the waves alone
+// MEASURED Dec 9, 2026, BEFORE THE CURES, in rides of LA8.4, LA8.6, LA8.8 and LA8.10 by the test rider
+// (tests/lands/la8/ride.ts, the riders' first seed): 54, 21, 15 and 15 Marble Acolytes were born as helpers,
+// and every tell of the rule (the file's cue: the beat `tell` of the attack "Geometric Formation") was said
+// of a regular: none of a helper. A file's word is written in a body's bag at its birth by the director for the waves alone
 // (src/sim/director/file.ts, FILE_KEY); the rule reads it (src/sim/enemies/formation.ts, the land's own).
 //
 // No number of the game is typed here: the level is the land's first that holds a fight of both cards, by the
@@ -81,6 +81,8 @@ describe('Land 8: the Acolytes a fight calls come in files, in a ride of the lan
   };
 
   // One place a caller, each under its own title: the two cures stand on two seams of two owners.
-  it.fails('EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.117, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\'s team\'s, in src/sim/boss/bombardier-la8.ts and src/sim/enemies/formation.ts, on a seam of boss_roles_builder\'s that is not built yet): the file\'s cue is said of the Acolytes the Smoke-Chain Bearer calls (a tell of the rule for a helper of the fight)', () => cuedOf(CALLERS[0]));
+  // The Bearer's: cured Dec 9, 2026 (src/sim/boss/bombardier-la8.ts, `calls` and `called`, on the seam of
+  // boss_roles_builder's e48cc4a8; src/sim/enemies/formation.ts, THE FILE A FIGHT CALLS): a plain test.
+  it('the file\'s cue is said of the Acolytes the Smoke-Chain Bearer calls (a tell of the rule for a helper of the fight; game-plan/boss-cards/LA8-dawnreach-terrace.md l.117, game-plan/ENEMIES-behaviours.md l.517)', () => cuedOf(CALLERS[0]));
   it.fails('EXPECTED FAIL D6 (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220, game-plan/ENEMIES-behaviours.md l.517; the cure is the land\'s team\'s, in src/sim/enemies/formation.ts, on a seam of boss_builder\'s that is not built yet): the file\'s cue is said of the Acolytes the Giant Marble Acolyte calls (a tell of the rule for a helper of the fight)', () => cuedOf(CALLERS[1]));
 });

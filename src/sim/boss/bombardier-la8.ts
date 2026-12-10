@@ -24,8 +24,8 @@
 //
 // What it gives the role (bombardier.ts, BombardierSeams): when the Censer Bowl's end ring has burst, the
 // haul-back as ground laid beside the loop (`burst`); the snag's open stand (`staggers`, and `before` while
-// he waits); his wait through the haul (`before`); the Lattice's rings on the compass (`rings`, below). It
-// moves nobody, and writes nothing of the knight's.
+// he waits); his wait through the haul (`before`); the Lattice's rings on the compass (`rings`, below); the
+// called Acolytes' file (`calls` and `called`, below). It moves nobody, and writes nothing of the knight's.
 //
 // THE HAUL-BACK'S SHAPE is a CAPSULE, the kind the role tells the Censer Bowl's own lane as (bombardier.ts,
 // startRoll; role.ts, laneTold) and every reader reads: no box (the lead's rule of Dec 3, 2026, 9:02 PM MT).
@@ -51,9 +51,22 @@
 // the kit's plus by his facing and asks the seam `rings` before they lock: where his card sets the word,
 // the answer is the same rings, each as far from him and as wide, on north, east, south and west.
 //
+// THE CALLED ACOLYTES' FILE (l.117, the card's line of its helpers; Land 8's difference D6, the keeper's row
+// O2391): "the kit calls up to 3 Marble Acolytes each loop. On this fight they use the land rule, Geometric
+// Formation, exactly as the behaviours file sets it: ... its own entry clearances (the kit's helper marks at
+// least 2 L from the knight), files of up to three bodies 0.80 L apart". game-plan/ENEMIES-behaviours.md
+// l.517: "arena helpers keep the plain attack unless the fight explicitly calls for the land variant": this
+// fight does. The role asks the seam `calls` before a helper of a call is born and tells the seam `called`
+// of each one born: the answer lays the helpers of a call as a file (its first body on a mark of the kit's,
+// each next one the card's spacing behind it, on the floor's axis that leads in through the ring wall), and
+// each body born on its place is given the file's word in its bag, as the director gives it to a file of
+// the waves (src/sim/director/file.ts). The march, the cue, the release and the cap are the land rule's
+// (src/sim/enemies/formation.ts), which reads that word; this file asks the rule nothing and imports
+// nothing of it (R89: the boss imports nothing of src/sim/enemies).
+//
 // WAITS: nothing.
 import { cardOverride } from '../../data/index';
-import type { BossFight, Json, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { bombardierKit, bombardierOwn } from './bombardier';
@@ -98,6 +111,134 @@ export const latticeRings: NonNullable<BombardierSeams['rings']> = (_state, _ctx
   };
 };
 
+/** The card of the land's rule (game-plan/ENEMIES-behaviours.md l.603), by its heading in the data. */
+const FILE_CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
+/**
+ * The key of the word a body of a file is born with, in its bag: `{ id, x, y }`, the number its file's
+ * bodies share and the file's bearing (the director's key for a file of the waves, src/sim/director/file.ts;
+ * the one the land's rule reads, src/sim/enemies/formation.ts). tests/sim/boss/bombardier-la8-files.test.ts
+ * holds the three to one word.
+ */
+export const FILE_KEY = 'file';
+/** The count words of the plan's sentences, each at the place of its count: words, no measures. */
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+/**
+ * What the rule's card says of a file (l.605, its When): the body that comes in files ("Marble Acolyte may
+ * use the waves' rostered column budget"), how many a file holds ("up to three bodies per file") and how
+ * far apart ("0.80 L apart along the grid bearing": the first length of the When, read by its place). The
+ * same three sentences the director reads for the waves (src/sim/director/file.ts).
+ */
+export function fileOfCard(data: Ctx['data']): { body: string; most: number; gapL: number } {
+  const when = data.tables.enemyCards.find((c) => c.heading === FILE_CARD)?.fields['When'];
+  if (!when) throw new Error(`The data holds no card "${FILE_CARD}" with a When`);
+  const body = /^(.+?) may use the waves' rostered column budget/.exec(when.raw)?.[1];
+  const most = COUNT_WORDS.indexOf(/up to (\w+) bodies per file/.exec(when.raw)?.[1] ?? '');
+  const gapL = when.measures.find((m) => m.unit === 'L')?.value;
+  if (!body || most < 0 || gapL === undefined) throw new Error(`The card "${FILE_CARD}" names no body, no count or no spacing of a file in its When`);
+  return { body, most, gapL };
+}
+
+/** A file of a call: its number (-1 until its first body is born), its bearing, and the places of its bodies, the first first. */
+export type CalledFile = { id: number; x: number; y: number; places: Vec[] };
+
+/**
+ * The floor's axis that leads in through the ring wall at a mark: of the four (POINTS), the one that goes
+ * most toward the ring's middle.
+ * PICK (l.117 and ENEMIES-behaviours.md l.605, "along the grid bearing", name no bearing for a file a fight
+ * calls; ENEMIES-bosses.md l.362, "called at the start of each loop in through the ring wall"): a file comes
+ * straight in across the wall where its mark stands, as a file of the waves comes straight in across the
+ * screen's edge (src/sim/director/file.ts, fileBearing). Of two axes as near, the first of the compass's
+ * order: a fixed order, no draw. To undo: this function.
+ */
+function wayIn(ring: { x: number; y: number }, mark: Vec): Vec {
+  let best = POINTS[0]!;
+  let most = Number.NEGATIVE_INFINITY;
+  for (const o of POINTS) {
+    const toward = (ring.x - mark.x) * o.x + (ring.y - mark.y) * o.y;
+    if (toward > most) {
+      best = o;
+      most = toward;
+    }
+  }
+  return best;
+}
+
+/**
+ * The Bombardier's seam `calls` for the Acolytes' file (l.117): the marks of a call of the land's file body
+ * laid as files. Each file takes a mark of the kit's for its first body and sets each next body the card's
+ * spacing behind it, outside the wall, on the axis that leads in there (wayIn); a file holds no more bodies
+ * than the card's count, and the files of a call no more than the room. `files` is filled with what was
+ * laid, for `called`. Null (the kit's marks, and no file) for a call of another body, and where no mark of
+ * the kit's can head a file.
+ * A MARK CAN HEAD A FILE where every place of the file stands the helpers' clearance from the knight (l.117:
+ * "its own entry clearances (the kit's helper marks at least 2 L from the knight)"; ENEMIES-bosses.md l.108),
+ * so that the frame moves none of them out of its line (role.ts, Frame.helper), and where the knight stands
+ * ahead of the first body on the file's bearing.
+ * PICK (l.117 names no place for the file but the kit's marks; ENEMIES-behaviours.md l.608 gives a file its
+ * march and three releases, and the rule lets a file go at once whose march can bring it no nearer the
+ * knight, formation.ts, the PICK of 'past'): a file is laid only where its march leads toward him; the
+ * marks are tried in the kit's order and the first that can is taken. To undo: the two tests of `heads`.
+ * PICK (l.117: "the kit calls up to 3"; ENEMIES-behaviours.md l.609, "a denied formation may fall back to
+ * the ... plain parent move"): what the room holds beyond the files (a mark that can head none) comes in on
+ * the kit's own marks left over, with no word: plain helpers, as the kit alone calls them. To undo: the
+ * last lines of the function.
+ */
+export function fileMarks(state: State, ctx: Ctx, fight: BossFight, behaviour: string, marks: Vec[], room: number, files: CalledFile[]): Vec[] | null {
+  files.length = 0;
+  const ring = fight.ring;
+  if (!ring || room <= 0) return null;
+  const card = fileOfCard(ctx.data);
+  const land = state.meta.level.land;
+  const called = ctx.data.tables.rosters.find((l) => l.number === land)?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+  if (called?.name !== card.body) return null;
+  const clear = ctx.data.number('boss_helper_clearance_L');
+  const rider = state.rider.pos;
+  const out: Vec[] = [];
+  const spare: Vec[] = [];
+  let left = room;
+  for (const mark of marks) {
+    const way = wayIn(ring, mark);
+    const places: Vec[] = [];
+    for (let k = 0; k < Math.min(left, card.most); k++) places.push({ x: mark.x - way.x * card.gapL * k + 0, y: mark.y - way.y * card.gapL * k + 0 });
+    const heads = places.length > 0
+      && places.every((p) => dist(p, rider) >= clear)
+      && (rider.x - mark.x) * way.x + (rider.y - mark.y) * way.y > 0;
+    if (!heads) {
+      spare.push(mark);
+      continue;
+    }
+    files.push({ id: -1, x: way.x, y: way.y, places });
+    out.push(...places);
+    left -= places.length;
+  }
+  if (files.length === 0) return null;
+  for (const mark of spare) {
+    if (left <= 0) break;
+    out.push(mark);
+    left -= 1;
+  }
+  return out;
+}
+
+/**
+ * The Bombardier's seam `called` for the Acolytes' file: a helper born on a place of a file of its call is
+ * given the file's word. A helper the frame set elsewhere (the knight had come near its mark) and a helper
+ * of a mark of the kit's own get none, and come in as the kit's plain helpers.
+ * THE FILE'S NUMBER is the machine's greatest whole number less the id of the file's first body born: one
+ * number a file, since no two bodies share an id, and never the number of a file of the waves, which the
+ * director counts from one upward on each level (src/sim/director/index.ts, `files`) and reads the rule's
+ * answers by (src/sim/director/file-budget.ts, readFileAnswers). No number of the game.
+ */
+export function fileWord(files: CalledFile[], helper: { id: number; pos: Vec; ai: Record<string, Json> }): void {
+  for (const file of files) {
+    if (!file.places.some((p) => p.x === helper.pos.x && p.y === helper.pos.y)) continue;
+    if (file.id < 0) file.id = Number.MAX_SAFE_INTEGER - helper.id;
+    helper.ai[FILE_KEY] = { id: file.id, x: file.x, y: file.y };
+    return;
+  }
+}
+
 /** The haul-back as the role is asked for it: ground, and where the censer travels (beat.ts, Ground.travels). */
 export type Haul = Ground & { travels: NonNullable<Ground['travels']> };
 
@@ -129,6 +270,8 @@ export type SnagOwn = {
   hauls: number;
   snags: number;
   snagged: Tick;
+  /** The files of the last call of helpers (l.117), as `calls` laid them; none after a call that laid none. */
+  files: CalledFile[];
 };
 
 export function snagOwn(fight: BossFight): SnagOwn {
@@ -185,7 +328,7 @@ export function snagTheChain(): Signature<BombardierSeams> {
     key: SNAG_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        laySignOwn<SnagOwn & Record<string, Json>>(fight, SNAG_KEY, { haul: null, owed: false, hauls: 0, snags: 0, snagged: -1 });
+        laySignOwn<SnagOwn & Record<string, Json>>(fight, SNAG_KEY, { haul: null, owed: false, hauls: 0, snags: 0, snagged: -1, files: [] });
       },
 
       /**
@@ -262,6 +405,10 @@ export function snagTheChain(): Signature<BombardierSeams> {
 
       /** The Lattice (l.108): the Powder Ring's plus turned to the compass points. */
       rings: latticeRings,
+
+      /** The called Acolytes come as a file (l.117): where they enter, and the file's word in each one's bag. */
+      calls: (state, ctx, fight, _body, behaviour, marks, room) => fileMarks(state, ctx, fight, behaviour, marks, room, snagOwn(fight).files),
+      called: (_state, _ctx, fight, _body, helper) => fileWord(snagOwn(fight).files, helper),
 
       /** "yanked forward onto his knees for `chainbearer.snag_open_s` = 2.0 s, open" (l.113). */
       staggers(_state, ctx, fight) {
