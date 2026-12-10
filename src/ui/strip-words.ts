@@ -1611,8 +1611,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   });
   // A word moved up or down takes the part of it a pane leaves in sight with it (`clip`): an edge the pane does not cut moves with the box, an edge it cuts stays the pane's.
   // A word that would so leave the pane is not moved.
-  const shift = (word: Text, dy: number): boolean => {
-    const [was, now] = [word.rect, { ...word.rect, y: word.rect.y + dy }];
+  // EVERY MOVE OF A WORD UP OR DOWN IN THIS PASS GOES BY THIS ONE HAND (work/OWED.md O2184, found by the third screens' helper: "a word cut by its list and then moved up or
+  // down by a later pass keeps its cut where it was"; MEASURED before this, tests/ui/moved-cut-word.test.ts: seven ways of this pass wrote the box alone). `stand` sets the
+  // box's top where the pass names it, by the very sum the pass wrote before, so a word with no part in sight stands to the last bit where it stood (the words' middles are
+  // judged on the boxes: the lead's rule of Dec 7, 2026); `shift` is `stand` by how far. A cap moved with its word goes the same way.
+  // PICK (no line of the plan; the rule is this pass's own, two lines above, and nothing carried meets these today, tests/ui/moved-cut-word.test.ts): of two words moved as
+  // a block, one that would leave the part of it in sight is left alone and the other goes; a boss's name so left keeps its leading; a cap is left where its word is left.
+  // To undo: move the pair, the leading or the cap only where every `stand` of the group says yes.
+  const stand = (word: Item, y: number): boolean => {
+    const [was, now] = [word.rect, { ...word.rect, y }];
     if (word.clip !== undefined) {
       const cut = word.clip;
       const top = Math.abs(cut.y - was.y) <= FILL_HAIR_PX ? now.y : Math.max(cut.y, now.y);
@@ -1623,6 +1630,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     word.rect = now;
     return true;
   };
+  const shift = (word: Text, dy: number): boolean => stand(word, word.rect.y + dy);
   const count = new Map<number, number>();
   for (const on of stands) if (on >= 0) count.set(on, (count.get(on) ?? 0) + 1);
   // A NAME ON MORE LINES THAN ONE WHOSE LAST LINE HOLDS NO TAIL STANDS BY ITS MIDDLE on a plate drawn as its tall kind (`TALL_PARTS`: the chest's ribbon; the lead's word of
@@ -1644,7 +1652,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
     // The ink's middle as the painter would lay it: the block's top, down to the first baseline, half the capitals up and half the lines after the first down.
     const ink = item.rect.y + (item.rect.height - high) / HALF + under - caps / HALF + (high - line) / HALF;
-    item.rect = { ...item.rect, y: item.rect.y + (face.top + face.foot) / HALF - ink };
+    stand(item, item.rect.y + (face.top + face.foot) / HALF - ink);
   });
   // A BOSS'S NAME ON TWO LINES STANDS INSIDE THE LIT FLAT FACE OF ITS PLATE (`NAME_BARS`; the lead's ruling R1 of Dec 7, 2026, 3:22 AM MT: "a name on that plate
   // stands inside the LIT FLAT FACE with its tails 2 clear rows off the rim"; his order of 10:39 AM MT: the two-line lay "so that the first line stands in the lit
@@ -1681,8 +1689,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     if (top === null) return;
     // The painter lays the block of the lines in the middle of the word's box, each baseline under its line's top by what the face keeps (`baseUnder`).
     const under = baseUnder(line, { rise: Math.round((LINE.rise * item.sizePx) / unit), fall: Math.round((LINE.fall * item.sizePx) / unit), unit });
-    if (line !== full) item.lineHeight = line / item.sizePx;
-    item.rect = { ...item.rect, y: top - under + caps + (line * item.told.length) / HALF - item.rect.height / HALF };
+    // A name that would leave the part of it in sight is left as laid, its leading with it.
+    if (stand(item, top - under + caps + (line * item.told.length) / HALF - item.rect.height / HALF) && line !== full) item.lineHeight = line / item.sizePx;
   });
   // A BLOCK OF LINES STANDS BY THE TOP OF ITS FIRST CAPITALS AND ITS LAST BASELINE (the lead's ruling (A) of Dec 7, 2026, 1:05 PM MT: "a block of lines by the top of
   // its first capitals and its last baseline"; his rule of 1:00 PM: "where a plate carries two lines, the lines taken together"). The painter sets the lines' boxes in the
@@ -1786,7 +1794,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
       for (const pair of cells) for (const word of pair) {
         word.caps = true;
         celled.add(word);
-        if (dy !== 0) word.rect = { ...word.rect, y: word.rect.y + dy };
+        if (dy !== 0) stand(word, word.rect.y + dy);
       }
       continue;
     }
@@ -1813,8 +1821,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
         const least = (deepTail(upper.sizePx, upper.weight) ?? 0) + TAIL_CLEAR_PX;
         while (foot - tailRow(last + dy - close, hang) < TAIL_CLEAR_PX * unit && last - close - unit - under - (first + close + unit) >= least) close += unit;
       }
-      if (dy + close !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy + close };
-      if (dy - close !== 0) lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+      if (dy + close !== 0) stand(upper, upper.rect.y + dy + close);
+      if (dy - close !== 0) stand(lower, lower.rect.y + dy - close);
       continue;
     }
     const tail = tailOf(lower.text, lower.sizePx, lower.weight);
@@ -1839,15 +1847,15 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
         let close = 0;
         while (under !== null && short(dy - close) && last - close - unit - under - first >= least && over(dy - (close + unit) / HALF) <= TAIL_LIFT_MOST_PX + FILL_HAIR_PX) close += unit;
         if (close > 0 && !short(dy - close)) {
-          if (dy !== 0) upper.rect = { ...upper.rect, y: upper.rect.y + dy };
-          lower.rect = { ...lower.rect, y: lower.rect.y + dy - close };
+          if (dy !== 0) stand(upper, upper.rect.y + dy);
+          stand(lower, lower.rect.y + dy - close);
           continue;
         }
       }
     }
     if (dy === 0) continue;
-    upper.rect = { ...upper.rect, y: upper.rect.y + dy };
-    lower.rect = { ...lower.rect, y: lower.rect.y + dy };
+    stand(upper, upper.rect.y + dy);
+    stand(lower, lower.rect.y + dy);
   }
   // A WORD AND THE FIGURE AFTER IT ARE ONE GROUP ON THEIR PLATE (the buy button: its word, the coins, the price; `pairWords`): the two stand as a word alone does.
   const grouped = new Set<number>();
@@ -2221,8 +2229,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     if (line === null) continue;
     const down = Math.round(midOf(word.rect).y + caps / HALF) - (word.lift ?? 0) - line;
     if (down === 0 || Math.abs(down) > cap.rect.height / (HALF * HALF)) continue;
-    cap.rect = { ...cap.rect, y: cap.rect.y - down };
-    word.rect = { ...word.rect, y: word.rect.y - down };
+    // The word is not moved inside its cap: where the word would leave the part of it in sight, neither is moved.
+    if (stand(word, word.rect.y - down)) stand(cap, cap.rect.y - down);
   }
   return [...back].filter((word) => !asLaid.has(word));
 }

@@ -966,6 +966,16 @@ function lineOf(el: LayoutElement): { box: [number, number, number, number]; fro
 }
 
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
+  // True where the window leaves less of a box in sight than the box itself, by more than a hair (work/OWED.md
+  // O2183, found by the third screens' helper: the part in sight is the lesser far edge less the greater near
+  // edge, and for a box that stands exactly in its window that sum comes out a grain of the machine's
+  // arithmetic short of the box's own length at many places of the window; MEASURED before this,
+  // tests/ui/compose-cut-hair.test.ts: of the words made as wide and as tall as their windows, a tenth to a
+  // fifth carried a `clip`).
+  // PICK (no line of the plan names a sum of floats; this file's own HAIR is "what a sum of floats may lose"):
+  // a box that loses no more than HAIR on either way is whole and carries no `clip`. To undo: the plain `<` of
+  // the two lengths in the two places below that ask this.
+  const lost = (r: Rect, top: number, bottom: number, left: number, right: number): boolean => r.height - (bottom - top) > HAIR || r.width - (right - left) > HAIR;
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
     const r = item.rect;
@@ -987,7 +997,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     if (item.kind === 'rect') {
       // A part of the kit is laid by its whole box (a plate by its slices, a piece at its own shape): shrunk, it
       // would be drawn small and whole. It keeps its box and carries the part in sight, as a word does.
-      if (bottom - top < r.height || right - left < r.width) {
+      if (lost(r, top, bottom, left, right)) {
         const seen = sight(item.clip ?? r, box, y, x);
         if (seen === null) continue;
         item.clip = seen;
@@ -1002,7 +1012,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     if (item.kind !== 'text' && !((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
     // Kept, and past the window on an axis it cuts (lore grown past a pane's foot, a chip's word past its row):
     // the part in sight goes with it, inside any window that cut it before.
-    if (bottom - top < r.height || right - left < r.width) {
+    if (lost(r, top, bottom, left, right)) {
       const seen = sight(item.clip ?? r, box, y, x);
       if (seen === null) continue;
       item.clip = seen;
