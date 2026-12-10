@@ -9,7 +9,8 @@
 // RULED (my pick; the scene builder's YES of 2:05 AM MT to the two ticks, the giants' painter's own pick of
 // the card and the word, his line of 2:44 AM MT for the aim): `state` on a dead item stays the one word 'aloft'
 // or none, since a painter reads it so (src/world/bodies/battlement.ts). ONE NEW KEY, `diedIn`: on the dead
-// item of a fight's own body, the word of `state` its living item said at the last tick the scene saw it
+// item of a body of a fight (the scene builder's YES of 2:47 AM MT to that scope, in which his living item
+// says the fight's pose), the word of `state` its living item said at the last tick the scene saw it
 // alive; with it `stateSince`, `until` and `card` as that item said them, and `angle` the aim it had. With
 // `deadAt` a painter reckons the picture it showed at the blow, as it does of a living body. `spin` is not
 // kept: another painter reads it wherever it is said, and a dead body would glint. The first head of this file
@@ -42,8 +43,9 @@ const ONCE = 1;
 
 /** The bit of a death in an opening: a bit of the contract's own list (held by tsc). */
 const BIT: keyof WorldFlags = 'open';
-/** The new key, as the file writes it: its line stands once, behind the line of `card`. */
-const KEY = 'diedIn';
+/** The new key, a key of an item and a text where it is said (held by tsc); its line stands once, behind the line of `card`. */
+const KEY = 'diedIn' satisfies keyof WorldItem;
+const AS_TEXT = (item: WorldItem): readonly (string | undefined)[] => [item[KEY], item.card];
 const KEY_LINE = `  readonly ${KEY}?: string | undefined;`;
 const CARD_LINE = '  readonly card?: string | undefined;';
 /** The three ticks a painter reads of a death: keys of an item, each a tick where it is said (held by tsc). */
@@ -106,7 +108,7 @@ describe('WorldItem.state, a dead body: the dead item of a fight\'s body says wh
       `A dead body's item says the bit ${BIT} of flags where, at the last tick the scene saw it alive, its fight was open on it`,
       'it says no word of state for it',
       'WHAT A FIGHT\'S BODY DID AS IT DIED (the lead\'s ct46 and ct47 of Dec 10, 2026, 2:02 and 2:38 AM MT)',
-      `the dead item of a fight's own body (its enemyId: a giant, a boss, a lord) says ${KEY}, the word of state its living item said at the last tick the scene saw it alive`,
+      `the dead item of a body of a fight (its enemyId or one of its enemyIds) says ${KEY}, the word of state its living item said at the last tick the scene saw it alive`,
       `and with it ${since}, ${until} and ${CARD} as that item said them: the first tick of the state it stood in, the tick that state was to end, the code of the card it played`,
       `and its ${AIM} is that item's, the aim it had at the blow, where every other dead body's is 0`,
       `With ${dead} a painter reckons the picture the body showed at the blow, ${until} less ${dead} as ${until} less the picture's tick of a living body`,
@@ -149,10 +151,11 @@ describe('WorldItem.state, a dead body: the dead item of a fight\'s body says wh
     for (const between of lines.slice(lines.indexOf(FIELD), lines.indexOf(KEY_LINE))) expect(between.startsWith('  readonly '), between).toBe(true);
   });
 
-  it('the words beside the key are keys of an item, three ticks and a text, and the bit is one of the contract\'s own list (held by tsc)', () => {
+  it('the key and the words beside it are keys of an item, two texts, three ticks, the aim and the count, and the bit is one of the contract\'s own list (held by tsc)', () => {
     const flagsOf = (value: WorldFlags[typeof BIT]): WorldItem['flags'] => value;
     expect(typeof flagsOf).toBe('function');
     expect(typeof AS_TICKS).toBe('function');
+    expect(typeof AS_TEXT).toBe('function');
     expect(new Set([...TICKS, CARD, AIM, COUNT]).size).toBe(TICKS.length + [CARD, AIM, COUNT].length);
   });
 });
