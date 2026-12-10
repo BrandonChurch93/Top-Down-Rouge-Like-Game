@@ -2,6 +2,84 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## D6 CURED: THE FILES A GIANT CALLS (the keeper's row O2391; the lead's order ld8w of 4:45 AM MT, Dec 10, 2026; the door lent by the enemies' builder at 4:56 AM MT)
+
+Written Dec 10, 2026, 5:26 AM MT (clock read). Branch `agent/land-8-door`: the trial join 01ed7086 with my land
+head 65fe2caf laid over it by one merge (PICK of mine, no line of an order: a new line, so that `agent/land-8`
+stands untouched at the sha the lead's list holds).
+
+The plan: `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219, the Giant Marble Acolyte's Warcry Rally:
+"Called Acolytes: they carry the land rule as their regular does: the six arrive in files of up to three,
+0.80 L apart; in a file they cannot attack"; l.220; `game-plan/ENEMIES-behaviours.md` l.517.
+
+### What was built, each with its failing test first
+
+- THE DOOR'S FIFTH WORD (the enemies' builder's three places, lent by name; nothing else of his files):
+  `LandRule.called` (`src/sim/enemies/frame.ts` l.393), `rulesCalled` (`src/sim/enemies/rules.ts` l.61) and
+  `landRuleCalled` (`src/sim/enemies/index.ts` l.2764), which hands the giant's body and those born on to the
+  list of rules with the host. No state is kept in the door. Red first: bcef3d6d
+  (`tests/sim/enemies/land-rule-door.test.ts`, 3 failed of 9: "landRuleCalled is not a function"); green: 61339d8b.
+- THE RULE'S ANSWER (`src/sim/enemies/formation.ts`, `called`, l.817; `wayThrough`, l.773): on the rule's land,
+  for the Giant Marble Acolyte alone, in a fight with a ring, the helpers of the Acolyte's body among those
+  born are sorted in the order born into files of up to the card's count; the first of a file stays where the
+  boss put it, each next one is set the card's spacing behind it against the bearing; all of a file get the
+  file's word, written by the rule. From the next move they are files a fight called, as the Bearer's (taken
+  under the rule's cap, cued, marched, let go). The count and the spacing are read by the data's names
+  (`landRuleAttackNumber`, `fileMost`, `fileGap_L`); the clearance by `boss_helper_clearance_L`. Nothing of the
+  director's is read or written. Red first: 4449dbcb (`tests/sim/enemies/formation.giant-call.test.ts`, new,
+  6 failed of 7); green: bc86ca83.
+- D6's MARK AND ROW GONE IN THE SHA OF THE CURE (R47): `tests/lands/la8/helper-files-ride.test.ts`, the
+  expected fail is a plain test; its row is out of `tests/tools/skips.list.ts`. No expected fail of Land 8
+  stands now (MEASURED: no `fails` mark under `tests/lands/la8/`, no row of that folder in the list; D7's went
+  out with its cure at 26e86115).
+
+### The picks of this piece (each marked PICK in `src/sim/enemies/formation.ts` with the plan's file and line)
+
+1. The bearing of a called file is the floor's axis that leads in through the ring wall where its first body
+   stands, ties by the first of GRID_AXES (the card names no bearing; the Bearer's reading, so that the two
+   fights lay their files alike). To undo: `wayThrough`.
+2. The first of a file enters on its mark; the others LEAVE THEIR MARKS for their places behind it, outside
+   the wall (l.219 names six entry marks and files of three 0.80 L apart: six marks evenly round the wall hold
+   no such file). The word `enemySpawned` of each keeps the place of its mark. To undo: the lines that set
+   `pos` and `prev`. THIS ONE IS SEEN BY A PLAYER: a dashed grey mark is shown where no Acolyte then enters.
+3. A helper heads a file only where its march leads toward the knight; else it stays a plain helper on its
+   mark. To undo: the test of `toward`.
+4. No helper is set nearer the knight than the helpers' clearance, nor where the field gives its body no free
+   place: the file ends before such a place and the helper left over is tried as the first of the next file.
+5. The file's number is the machine's greatest whole number less the id of the file's first body, as the
+   Bearer's: never a number the director counts, never another file's.
+
+NOT CHANGED, and said: `fileMost()` and `parallelLancers()` of `formation.ts` still read the card's sentence by a
+pattern; only the new code reads the data's names (see the red of the join, below).
+
+### MEASURED (Dec 10, 2026; each run alone on my machine, nothing beside it; free disk 5,120 MB at 5:26 AM)
+
+- `npx vitest run tests/lands/la8/helper-files-ride.test.ts` (D6's file, alone): 5:08:40 to 5:08:53 AM, exit 0,
+  1 file, 6 passed.
+- `npx vitest run tests/lands/la8/`: 5:11:30 to 5:14:38 AM, exit 0, 8 files, 99 passed, no expected fail among them.
+- The door, the rule, the seam and the lists (`tests/sim/enemies/land-rule-door.test.ts`,
+  `tests/sim/enemies/formation*`, `tests/sim/contract/land-rule-called.test.ts`,
+  `tests/sim/boss/giant-call-seam.test.ts`, `land-rule-real.test.ts`, `land-rule-stored.test.ts`,
+  `bombardier-la8-files.test.ts`, `tests/tools/skips.test.ts`, `tests/sim/director/file-budget.test.ts`):
+  5:10:07 to 5:11:23 AM, exit 0, 14 files, 185 passed, 3 skipped (the stored test's own `skipIf`s, not mine).
+- `npx vitest run tests/sim/enemies/` (the whole folder, since the door stands in its `index.ts`): 5:15:21 to
+  5:23:53 AM, EXIT 1: 213 files, 212 passed, 1 failed; 5,941 tests passed, 2 failed, 1 skipped, 1 todo. THE ONE
+  RED FILE IS THE JOIN'S OWN, NOT THIS HEAD'S: `tests/sim/enemies/land-rule-measures-by-name.test.ts` (row O1882),
+  its two tests of the Fae Glamour and of the Geometric Formation: the data's view now names more measures than
+  the test lists (`lessonCap`; `fileGap_L`, `fileMost`, `parallelLancers`). MEASURED with the join's own four files
+  of `src/sim/enemies/` set back in the tree (then restored): the same file alone, exit 1, the same 2 failed, 1
+  passed, the same two messages.
+- `tests/no-clock.test.ts`, `tests/engine-math.test.ts`, `tests/tools/picks.test.ts`, `picks-unnamed.test.ts`,
+  `skips.test.ts`: 5:25:41 to 5:25:57 AM, exit 0, 5 files, 78 passed. `node tools/skips.mjs --check`: exit 0, 146 rows.
+- `npx tsc --noEmit`: exit 1, 105 lines, every one in `tests/world/effects/` (24 files; the first name modules of
+  `assets-src`, which my clone leaves out); none in `src/`, `tests/sim/`, `tests/lands/` or `tests/tools/`.
+- `git diff --name-status 01ed7086 HEAD`: ten files: the four of `src/sim/enemies/`, the three test files and the
+  skips list named above, and the two of 65fe2caf. `src/data/MANIFEST.json` DOES NOT MOVE. No stored ride moves: none is
+  among the ten, and no stored ride of LA8 stands in `replays/`, `judged/` or `tests/lands/la4/rides/` (by listing).
+
+NOT RUN: the whole `npm test`; a build; `tests/sim/boss/` whole (four of its files were, named above); the bots'
+rides of LA8; any look. UNKNOWN: how the files a giant calls look on the page (the guard: nothing painted is judged).
+
 ## THE CHEST'S STATES ON THE BUILT PAGE (the keeper's row O1865; the lead's order of 10:32 PM MT, Dec 9, 2026)
 
 Written Dec 9, 2026, 11:32 PM MT. The order: "the proof on the built page for a chest of five, the choice with

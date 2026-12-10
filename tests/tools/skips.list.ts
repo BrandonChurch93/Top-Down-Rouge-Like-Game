@@ -103,7 +103,8 @@
 // giant's (the keeper's row O2391: the Acolytes the Giant Marble Acolyte calls come in files,
 // tests/lands/la8/helper-files-ride.test.ts), cured by the door's fifth word `landRuleCalled` in the
 // enemies' module (lent by the enemies' builder by name) and the rule's answer in
-// src/sim/enemies/formation.ts (`called`). 1 stands: D7 one.
+// src/sim/enemies/formation.ts (`called`). None of Land 8 stands: D7's mark and row went out with its
+// cure at 26e86115 (the line above still counts it).
 // ADDED (Dec 9, 2026, the team of Land 3, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
 // green ... each place has its row in tests/tools/skips.list.ts in the same sha (owner: the owner of the cure;
 // lifts: the row of the keeper)"): 4 places new, the expected fails of Land 3's differences D1 (the Giant Marsh
