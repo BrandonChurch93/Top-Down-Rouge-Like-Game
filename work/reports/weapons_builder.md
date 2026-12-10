@@ -1,3 +1,54 @@
+## THE PROPS A WEAPON GIVES THE FIELD: greatsword.ts l.107 AND THE 26 `strikeProps` CALLS OF src/sim/weapons (tests only; my own row by rule 24 (6)); P4 RULED; O2750 STOPPED
+
+Written at 13:57:37 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row: the keeper's mail of 11:59 AM ("no open row of your unit"); the lent row O2750 stopped by its owner (below); my pick by rule 24 (6), the first ten minutes first, named to the keeper at about 12:12 PM: a cut probe of src/sim/weapons/greatsword.ts (the weapon of a new save's first ride, game-plan/SCREENS-run.md l.893) and a test for each line no test holds.
+
+- THE SHA MEASURED: 572025c0d60161eb26d4e6227cff288284f1cf88, one commit over 63c045cfdf3dec774315393a8c79b72c2822878a (read by the lead at 11:56 AM for the round after); main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, not merged anew (`git ls-remote origin refs/heads/main` at 13:56:49: the same sha). Its two files, both new: tests/sim/weapons/greatsword_props.test.ts (15 tests), tests/sim/weapons/props_beyond_reach.test.ts (82 tests). This record is the commit after it.
+
+THE CLAUSE: src/sim/contract/modules.ts l.433 to l.436 (`hitProp`): "a weapon's hit reached a breakable prop (by its id in state.field.props; the weapon tests its own shape against the prop's pos and radius) ... `by` is the weapon's data id." game-plan/SOUND.md l.1472 (P013): "A weapon breaks a prop". game-plan/BALANCE-weapons.md l.120, l.124 (the edges and the windows of the cuts of greatsword.ts).
+
+PROBE 1 (STATED, a probe's figures; on 63c045cf, 12:05:24 to 12:50:46, the tree clean before and after, each change put back by `git checkout`; /tmp/reads/gs/mut.out): 59 hand-made changes of greatsword.ts l.44 to l.123, one at a time, 113 files of tests/sim/weapons run (4,675 tests each run). 48 red. 4 more (l.123, each name of `reads` taken out) red by tests/sim/weapons/reads.test.ts, which is not of the 113 (run alone, 12:51 to 12:52: 2, 2, 2, 1 failed of 5). 7 green:
+- l.107, `lo, hi` as `lo, lo + TURN` (every cut gives every prop inside the radius, whatever its side): NO TEST HELD IT. Held now (below).
+- l.49 (`if (startAt < 0) return`) taken out: STATED not reachable: frame.ts l.167 to l.175 (`cycle`, `ready` true) writes `startAt` on the first tick the weapon is carried, before l.48 reads it. No test can see it.
+- l.112, `{ from: at }` as `{}`: STATED the same hit: frame.ts l.635 takes the knight's place where `from` is not given.
+- l.113, `num('w_greatsword_bleed_stacks_per_hit')` as 1: the same as the data stands (src/data/settings.json l.8649 to l.8652: 1). greatsword_clauses.test.ts reads the count from the setting; a test cannot tell the two apart without another value in the data.
+- l.116, l.117, l.118 (the three lists written back) taken out: STATED the same lists: frame.ts l.1648 to l.1654 (`ownList`) gives the list the slot holds, or makes one and stores it.
+
+PROBE 2 (STATED; on 63c045cf with greatsword_props.test.ts in the tree, 12:55:45 to 13:15:19, the tree else clean, each cut put back; /tmp/reads/gs/props.out): the 26 `strikeProps(f, ...)` calls of the 22 weapons' files that hold one, each call's test cut to `() => true`, 114 files run (4,690 tests each run). 11 red. 15 green: cathedral_of_dawn.ts l.29, l.78; censer.ts l.50; frostfire_maelstrom.ts l.62; iron_bulwark.ts l.78; iron_snares.ts l.128; plague_mire.ts l.81; rune_stones.ts l.215; saints_ray.ts l.94; storm_falcons.ts l.140; stormward_snares.ts l.65; the_wild_hunt.ts l.131; thunder_bell.ts l.106; unbroken_charge.ts l.100, l.136. With such a cut a weapon breaks every prop on the field on each tick of its hit: As built no line does so: both new files are green on the rules as they stand.
+
+THE TWO FILES (FILE_MS 120,000 by name in each; the beds at the view of 1 BY NAME; every loop a count; no number of the game typed; the field is the contract's stub with `hitProp` noted, the prop stays):
+- greatsword_props.test.ts, on each of the 6 rows of the plan's check, six props, each a point (four inside the row's radius: on cut 1's side, on cut 2's side, on the facing, behind; two beyond it), ATTACKS = 2 attacks: (1) on every tick of a side cut's window the props given are those inside that cut's two edges (l.124) and the row's radius, under `greatsword`, and no other; (2) the evolved row: on every tick of the circle's window every prop inside the radius, none beyond; (3) on a tick of no window, none. A premise test of the bed's four angles; a premise test that a row has the circle.
+- props_beyond_reach.test.ts, for every weapon of the registry in each form (base and evolved; a fusion's one), alone at `rank_cap`, still bodies on a lattice of `rider_body_radius_L`, a prop at each body's place: the bed ridden once; the farthest reach of every shape of state.shapes over the ride taken (a bound from above); ridden again with a ring of RING = 8 points laid `rider_body_radius_L` past that reach. (1) no prop of the ring is given; the second ride reaches as far and lists as many shapes as the first. (2) a weapon whose own file calls `strikeProps` gives a prop at a body's place under its own id.
+
+IT BITES (MEASURED on a scratch tree, each change put back by `git checkout`, the tree clean of src changes after):
+- greatsword_props.test.ts alone, 7 changes of greatsword.ts l.107 and l.102, about 12:54 to 12:55:14 (/tmp/reads/gs/bite.out): 7 red. `lo, lo + TURN`: 6 of 15. The call taken out: 7. `radius / 2`: 7. `radius * 2`: 7. `hi, lo + TURN`: 7. The call laid also in the wind-up (l.102): 6. `() => true`: 7.
+- the two files together, the 26 cuts of probe 2 again, 13:17:09 to 13:23:57 (/tmp/reads/gs/props2.out; 97 tests each run): 25 red, 1 green. The green one: knight_lance.ts l.127 (the call under `couched`, l.110: the knight stands on this bed); it is red by tests/sim/weapons/sunderlance_burst.test.ts in probe 2 (6 failed). So each of the 26 calls is red by a test of the folder: 15 by props_beyond_reach.test.ts alone of the files run, greatsword.ts l.107 by both new files.
+- WHAT THE NEW FILES DO NOT HOLD (STATED): props_beyond_reach.test.ts holds a call against a prop beyond every shape of the ride, not against a prop just outside one edge; the edges of the 14 lines other than greatsword.ts l.107 are held only where a *_clauses file holds them (probe 2's 11 red). A row for my list.
+
+MEASURED on 572025c0, alone on my machine (beside it: no mail read or written, no command run but the wait), 13:24:39 to 13:56:11, the tree clean before and after:
+- 174 files (the 172 of 77f4aa92's list and the two new files) at field_zoom_start 0.75: 174 passed, 6,855 passed, 4 expected fail, exit 0, 271.84 s (13:24:39 to 13:29:13). With l.2812 of src/data/settings.json laid to 1 and put back: 174 passed, 6,852 passed, 4 expected fail, exit 0, 267.32 s (13:29:14 to 13:33:44). 97 more than on 77f4aa92 in each. The two new files 15 of 15 and 82 of 82 at both.
+- `npx tsc --noEmit` exit 0 (13:33:45 to 13:34:02); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (13:34:02 to 13:34:36).
+- tests/sim/weapons whole: 144 files passed, 5,948 passed, 1 skipped, exit 0, 1,291.24 s (13:34:37 to 13:56:11).
+
+NOT RUN ON THIS HEAD, named: `npm test` as one command and every test file outside the 174 and the folder (so every file of tests/lands and of tests/sim/enemies); the replay tool and main's ride-reading files (no file of src/ moves over a50c13ee); no ride of the bots.
+
+PICKS (rule 24 (1)):
+- W1: the row itself (greatsword.ts first, then the 26 calls): the keeper named no open row of my unit; greatsword.ts is the weapon of the first ride. To undo: nothing, tests only.
+- W2: "beyond" is read from the shapes the weapon lists (state.shapes), as a bound from above, and the room past it is `rider_body_radius_L`: no length typed. To undo: `reachOf` and `pair` of props_beyond_reach.test.ts.
+- W3: a prop of a bed that asks an edge is a point (radius 0, the test's own `POINT`): a prop's own size then reaches over no edge. To undo: `POINT`.
+- W4: no test is written for greatsword.ts l.49, l.112, l.113, l.116 to l.118: each change is the same game as the data and frame.ts stand (above); l.113 is held by greatsword_clauses.test.ts through the setting.
+
+THE LEAD'S RULINGS SINCE THE LAST SECTION, noted as ordered:
+- P1 CLOSED (his wb57, 11:57 AM). P4 RULED: FORM A stands as built. game-plan/BALANCE-build.md l.30 holds the hit, the speed and the form of a thing in the air to their values at the launch; the chance of a critical hit is no such value: game-plan/BALANCE-build.md l.57 has it rolled per target and damage event, so it is read on the tick of the roll. P1 and P4 are no longer owed.
+- 63c045cf read by the lead at 11:56 AM (his wb56): it lies over bfbe0e9d and takes its place in the list of the round after.
+
+O2750 (LENT BY THE KEEPER 11:59 AM, the app's builder's row): STOPPED. Asked the owner's yes at 12:00 PM; the owner's word of 12:03 PM: "IN HAND, so stop ... write no test of it" (floor reader 1 took it over 3e9a1d46326cb2c560637c43cac4ad5d57afef02). Nothing written, nothing committed. Read by `gh api` raw, no pack: seven files of 3e9a1d46; the head fetched once by its full sha, not checked out (free 1,938 MB before and after). STATED from the reading: on main 57b00891 no code lays a lesson plate on a hand (src/ui/flow.ts l.89 to l.94, l.273); on 3e9a1d46 src/ui/binders/first-hand-lesson.ts lays it (`handLessonPlan`), where it meets no element of the hand's file that takes a press (its PICK H1).
+
+FAULTS OF THE PLAN OR THE DATA: none found by this piece.
+
+WHAT A PLAYER SEES: nothing new. As built, a weapon breaks the props its own hit reaches and no other.
+
+DISK: free 1920 MB.
+
 ## O2175 HELD AS BUILT: THE TICK OF THE BEAT `fire` OF src/sim/weapons/comet_flail.ts l.38 WHERE A CIRCLE IS A WHOLE COUNT OF STEPS (tests only); AND THE CUT PROBE OF THE 54 BEAT LINES RUN AGAIN (the lead's wb55)
 
 Written at 11:32:48 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The row: the keeper's mail of 10:56 AM (rev 252): "the ONE open row of your unit that waits on nothing is O2175 ...: a test that holds it as built, or an expected fail that names the step, no file of src, your pick".
