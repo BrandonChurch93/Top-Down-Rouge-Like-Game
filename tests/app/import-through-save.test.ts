@@ -33,6 +33,7 @@ import { MAIN_MENU as TO_MAIN } from '../../src/ui/binders/title';
 import { choiceValue, settingRows } from '../../src/ui/settings-rows';
 import { LANDS } from '../../src/ui/binders/world_map';
 import { makeCore, quietField, SEED, windowOf } from './helpers';
+import { browser } from './stand-ins';
 
 const SCREEN = 'import_save';
 const OPEN_IMPORT = Object.entries(SETTINGS_OPENS).find(([, screen]) => screen === SCREEN)![0];
@@ -311,5 +312,48 @@ describe('OWED O355, H8 l.133: IMPORT replaces the profile, CANCEL changes nothi
     expect(at.core.store.setting(rule.name), 'not before IMPORT').not.toBe(to);
     expect(at.core.act(IMPORT)).toBe('screen');
     expect(at.core.store.setting(rule.name)).toBe(to);
+  });
+});
+
+describe('OWED O355, exact-rules l.129, H6: "importing ... is disabled there"', () => {
+  it('on a page that reads only, with a code in the box: CONTINUE is drawn dead and takes no press, and nothing is read', async () => {
+    const map = new Map<string, string>();
+    const web = browser();
+    const writer = createSaves({ door: memoryDoor(map), tabs: web.tab() });
+    await writer.open();
+    const saves = createSaves({ door: memoryDoor(map), tabs: web.tab() });
+    await saves.open();
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField });
+    // The Settings' row opens no Import on this page.
+    expect(core.act(SETTINGS)).toBe('screen');
+    expect(core.shut(OPEN_IMPORT)).toBe(true);
+    expect(core.act(OPEN_IMPORT)).toBe('none');
+    // A page that began to import and reads only since: the box holds its code, and nothing of it is read.
+    const { code } = await early();
+    core.openLive(SCREEN, importMoment({ pasted: '', refusal: null, facts: null }));
+    expect(core.paste(code)).toBe(true);
+    expect(core.shut(CONTINUE), 'CONTINUE is drawn dead').toBe(true);
+    expect(core.act(CONTINUE)).toBe('none');
+    expect(view(core)).toEqual({ pasted: code, refusal: null, facts: null });
+    expect(core.shut(CANCEL), 'the way back is live').toBe(false);
+  });
+
+  it('on a page with no save, with a code in the box: CONTINUE is drawn dead, as it takes no press', () => {
+    const core = makeCore('wide');
+    toImport(core);
+    expect(core.shut(CONTINUE), 'an empty box: the dim is the screen\'s own').toBe(false);
+    expect(core.paste('not a code')).toBe(true);
+    expect(core.shut(CONTINUE)).toBe(true);
+    expect(core.shut(CANCEL)).toBe(false);
+  });
+
+  it('on a page that saves, CONTINUE and IMPORT are live', async () => {
+    const at = await page();
+    const { code } = await early();
+    toImport(at.core);
+    at.core.paste(code);
+    expect(at.core.shut(CONTINUE)).toBe(false);
+    expect(at.core.act(CONTINUE)).toBe('screen');
+    expect(at.core.shut(IMPORT)).toBe(false);
   });
 });
