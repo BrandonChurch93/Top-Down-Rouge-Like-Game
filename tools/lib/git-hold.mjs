@@ -546,6 +546,9 @@ export const GIT_READERS = [
   { file: 'tools/lib/gate-keys.mjs', not: 'M15\'s own search: it asks git which blobs the clone holds and reads those alone (`cat-file --batch-check`, then `--batch`, each with GIT_NO_LAZY_FETCH=1); what the clone lacks it fetches by name in the first minutes or says NOT SEARCHED, and fetches nothing by the way' },
   { file: 'tools/lib/git-hold.mjs', not: 'the holder itself: it asks git which blobs the clone lacks and lays what the clone holds, and fetches nothing by the way' },
   { file: 'tools/marks.mjs', calls: 2, held: ['marks'] },
+  // The built page opened for a head that moves a read (the lead's row of mail tb174, Dec 10, 2026): the call
+  // stands in `main`, past its refusal, which is all a test starts of it.
+  { file: 'tools/page-opens.mjs', not: 'started by hand with the landed main named; its test starts it to its refusal alone, before any call of git. It reads a changed file\'s text at main by its blob (`cat-file blob <sha>`, with GIT_NO_LAZY_FETCH=1), fetches nothing, and counts a text the clone lacks as a moved read' },
   { file: 'tools/review.mjs', not: 'npm run review, the reviewers\' page, started by hand: no test and no step starts it' },
 ];
 
