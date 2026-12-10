@@ -38,7 +38,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { clockText, each, kids, named } from '../../../src/ui/bind';
 import { controlId } from '../../../src/ui/compose';
-import { HELD, MAIN_MENU, RESUME_CARD, RIDE, bind, momentOf, press, screens, viewOf } from '../../../src/ui/binders/title';
+import { HELD, MAIN_MENU, RESUME_CARD, RIDE, STORAGE, bind, momentOf, press, screens, viewOf } from '../../../src/ui/binders/title';
 import type { TitleView } from '../../../src/ui/binders/title';
 import { RESUME_CARD as MAINS_CARD } from '../../../src/ui/binders/main_menu';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
@@ -237,5 +237,59 @@ describe('O2617: the card of the returning Title tells the ride kept, by the Res
     const bare = FILES.filter((f) => named(f.file.elements, CARD) === null);
     expect(bare.length).toBeGreaterThan(NONE);
     for (const of of bare) expect(boundOf(bind, SCREEN, of, TOLD(B)), of.name).toEqual(of.file.elements);
+  });
+});
+
+// THE STORAGE BANNER OVER A RIDE KEPT (the owner's pick (3), the second screens' helper's mails of Dec 10, 2026,
+// 9:03 and 9:44 AM MT: "Under the storage banner with a ride: a build moment
+// `returning_resume_cannot_save_not_approved`", the planning's own state of the card laid under rule BN's banner,
+// pipeline/compose/moments/title.py; "the storage banner's moment next"). Exact rules l.131, H7, takes nothing
+// from the player there but the saving: the ride kept is still the first thing the Title points to (l.141, I1).
+describe('O2617: under the storage banner the returning Title with a ride kept keeps the Resume card (the owner\'s pick (3))', () => {
+  const shut: TitleView = { ...KEPT, trouble: STORAGE };
+  const plain: TitleView = { ...BACK, trouble: STORAGE };
+  /** The banner's own doors, as the file of a returning profile with no ride kept composes them under this banner. */
+  const offers = (family: string): string[] =>
+    doors(FILES.find((f) => f.moment === momentOf(plain) && f.family === family)!.file).filter((id) => id !== MAIN_MENU);
+
+  it('it is a moment of its own, the build\'s (not approved), and none the planning composed', () => {
+    expect(momentOf(shut)).not.toBe(momentOf(plain));
+    expect(momentOf(shut)).not.toBe(momentOf(KEPT));
+    expect(momentOf(shut)).not.toBe(momentOf({ ...FRESH, trouble: STORAGE }));
+    expect(momentOf(shut), 'a file of the build\'s own says so in its name').toContain('not_approved');
+    expect(PLANNED).not.toContain(momentOf(shut));
+    expect(momentOf({ ...TOLD(A), trouble: STORAGE })).toBe(momentOf(shut));
+    // Without a ride kept the file is today's.
+    expect(PLANNED).not.toContain(momentOf(plain));
+  });
+
+  it.each(FAMILIES)('it is carried for the %s at every Text size: the card first, MAIN MENU after it, and the banner\'s own offers as on the Title with no ride', (family) => {
+    const files = FILES.filter((f) => f.moment === momentOf(shut) && f.family === family);
+    expect(files.map((f) => f.size).sort(), 'the files of the moment in this family').toEqual([...TEXT_SIZES].sort());
+    expect(offers(family).length, 'the banner offers a door').toBeGreaterThan(NONE);
+    for (const of of files) {
+      const ids = doors(of.file);
+      expect(ids.filter((id) => id === RESUME_CARD || id === MAIN_MENU), `${of.name}: the Title's doors in their order`).toEqual([RESUME_CARD, MAIN_MENU]);
+      expect([...ids].sort(), `${of.name}: the doors`).toEqual([RESUME_CARD, MAIN_MENU, ...offers(family)].sort());
+      expect(controlId(doorOf(of.file.elements, RESUME)!, NONE), `${of.name}: the door's id`).toBe(RESUME_CARD);
+      const live = pressable(of.file);
+      for (const id of ids) expect(live, `${of.name}: ${id} takes a press`).toContain(id);
+      expect(live, of.name).not.toContain(RIDE);
+    }
+  });
+
+  it('the press there opens the Resume panel as with no banner, and the card tells the ride by the same hands', () => {
+    expect(press(shut, RESUME_CARD)).toEqual({ kind: 'open', view: shut, screen: OPENS.resume });
+    expect(press(shut, MAIN_MENU)).toEqual({ kind: 'open', view: shut, screen: OPENS.main });
+    const told: TitleView = { ...TOLD(B), trouble: STORAGE };
+    const files = FILES.filter((f) => f.moment === momentOf(shut));
+    expect(files.length).toBeGreaterThan(NONE);
+    for (const of of files) {
+      const by = structuredClone(of.file.elements);
+      showCard(by, { wallet: emptyKept().gold, open: { land: B.land, level: B.level }, run: B });
+      expect(by, `${of.name}: the hands change the card`).not.toEqual(of.file.elements);
+      expect(boundOf(bind, SCREEN, of, told), `${of.name}: as the Resume panel's hands lay it`).toEqual(by);
+      expect(boundOf(bind, SCREEN, of, shut), `${of.name}: no ride told`).toEqual(of.file.elements);
+    }
   });
 });
