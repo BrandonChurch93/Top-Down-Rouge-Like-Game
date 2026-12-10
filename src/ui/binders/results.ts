@@ -898,6 +898,7 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
     k.box = [0, k.box![Y]! - lead, wide, k.box![H]!];
     for (const t of kids(k)) if (t.box !== undefined) { t.box = [t.box[X]!, t.box[Y]!, t.box[W]! + less, t.box[H]!]; gave.push(t); }
   }
+  closeGold(strip, lines, labels, heads, room);
   const down = footOf(lines) + under + under - Math.min(...right.map((k) => k.box![Y]!));
   for (const k of right) k.box = [k.box![X]! - from, k.box![Y]! + down, k.box![W]!, k.box![H]!];
   pane.box = [px + from, top, pane.box[W]! - from, room];
@@ -905,6 +906,44 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   home.splice(home.indexOf(pane), 0, ...across, box, sum);
   // Words that gave way and now ask another line: the row grows, what stands under it moves down.
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
+}
+
+/**
+ * THE GOLD'S LINES CLOSE UP AT THE HEAD OF THE LIST BESIDE THE SUM (row O2520, my own found row of Dec 9, 2026:
+ * Victory on the sideways phone at the largest Text size with chests left unopened showed, at rest, the strip
+ * and ONE of the gold's lines, with bare room over the strip and between the lines). The strip and the lines
+ * head the list with the leads the file gave them in its gold box, and one file lays them loose in a box far
+ * higher than the list's window.
+ * PICK (rule 24 (1), inside my piece; no line of the plan rules a lead in this form, which is the build's own):
+ * WHERE THE FIRST VIEW DOES NOT HOLD TWO OF THE LINES WHOLE AND WOULD, were the strip and the two no farther
+ * from what stands over each than the lines' own least gap, the strip and every line stand that near: the
+ * strip under what heads the list (or at its top), the lines under the strip, each line under the one before.
+ * A lead already that small stays. Every other file stays as composed: the lists that show two lines keep
+ * their leads to the half unit, and one that cannot show two however near keeps the file's look. The gap is the
+ * file's own, read off its lines; no size changes and no word is laid anew.
+ * Easiest to undo: this one call.
+ */
+function closeGold(strip: LayoutElement, lines: LayoutElement, labels: readonly LayoutElement[], heads: readonly LayoutElement[], room: number): void {
+  const [first, second] = labels;
+  if (first === undefined || second === undefined || lines.box![Y]! + footOf(second) <= room + HAIR) return;
+  const gaps = labels.slice(1).map((l, i) => l.box![Y]! - footOf(labels[i]!)).filter((g) => g > HAIR);
+  if (gaps.length === 0) return;
+  const gap = Math.min(...gaps);
+  const over = heads.length === 0 ? 0 : Math.max(...heads.map(footOf));
+  if (over + gap + strip.box![H]! + gap + first.box![H]! + gap + second.box![H]! > room + HAIR) return;
+  strip.box = [strip.box![X]!, Math.min(strip.box![Y]!, over + gap), strip.box![W]!, strip.box![H]!];
+  lines.box = [lines.box![X]!, Math.min(lines.box![Y]!, footOf(strip) + gap), lines.box![W]!, lines.box![H]!];
+  // Each line goes with what stands in its band (its amount, its picture): from its own top to the next line's.
+  const tops = labels.map((l) => l.box![Y]!);
+  const all = kids(lines).filter((k) => k.box !== undefined);
+  const bands = labels.map((_, i) => all.filter((k) => k.box![Y]! >= tops[i]! - HAIR && (i + 1 === labels.length || k.box![Y]! < tops[i + 1]! - HAIR)));
+  let at = 0;
+  labels.forEach((label, i) => {
+    const up = label.box![Y]! - Math.min(label.box![Y]!, i === 0 ? 0 : at + gap);
+    for (const k of bands[i]!) k.box = [k.box![X]!, k.box![Y]! - up, k.box![W]!, k.box![H]!];
+    at = footOf(label);
+  });
+  lines.box = [lines.box![X]!, lines.box![Y]!, lines.box![W]!, Math.max(...all.map(footOf))];
 }
 
 /**
