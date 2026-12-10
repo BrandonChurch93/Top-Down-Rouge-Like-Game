@@ -71,6 +71,14 @@
 // ADDED (Dec 9, 2026, the boss builder, with J 102 over the contract's 25420c13, TO ADD A SKIP): 1 place new, of
 // tests/sim/boss/quake-ticks (the lead's order bb11: the word ticks on the mark of the Quake Stomp): the measure
 // of the stored rides that hold a Quake, ridden only when asked.
+// ADDED (Dec 9, 2026, the team of Land 4, by the lead's rule R47 of 3:41 PM MT: "a land head rides a round only
+// green. Each difference is an expected fail ... each place has its row in tests/tools/skips.list.ts in the same
+// sha (owner: the owner of the cure; lifts: the row of the keeper)"): 4 places new, the differences D1, D3, D4
+// and D5 of Land 4 in tests/lands/la4/ (D2 is cured by the riders builder's 6b83ebfc, merged under the land's line:
+// a plain test, no row). The owner of the cure takes mark and row out in the sha of the cure.
+// TAKEN OUT (Dec 9, 2026, the team of Land 4): the place of D3 (tests/lands/la4/giants-ridges.test.ts), cured in
+// src/sim/enemies/ridges.ts by the lords builder's loan: the mark is a plain test and the row is gone in the sha
+// of the cure (R47). Three places of Land 4 stand: D1, D4, D5.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -86,6 +94,9 @@ export const KEPT = [
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 2 to 4): no picture is worked out in script and laid on the card in the picture a hand opens in', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 39 to 45): the textures made in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
   { file: 'tests/doorways/hand-paint.test.ts', how: 'it.fails', name: 'OWED (the new hand; MEASURED on today\\\'s, Dec 5, 2026: 186 to 218): the texts written on a canvas in the picture a hand opens in are within their line', owner: 'sandbox_prober', lifts: 'UNKNOWN' },
+  { file: 'tests/lands/la4/lessons-order.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D1 (game-plan/ENEMIES-behaviours.md l.646, l.703, l.709; the cure is of the enemies builder, in the director): on the level whose entry is "Flier, Summoner" the first Flier comes before the first Summoner', owner: 'enemies_builder', lifts: 'O2359 of the mappers\' list (Land 4, D1)' },
+  { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
+  { file: 'tests/lands/la4/sunarcher-mirrors.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D5 (src/sim/contract/types.ts T49, l.1848 to l.1859; game-plan/boss-cards/LA4-scorched-wastes.md l.70; the cure is of the Land 4 team, src/sim/boss/marksman-la4.ts): every mirror of the Sun-Mirror Flank says to the field what it is, the word mirror', owner: 'sandbox_prober', lifts: 'O2431 of the mappers\' list (Land 4, D5)' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },

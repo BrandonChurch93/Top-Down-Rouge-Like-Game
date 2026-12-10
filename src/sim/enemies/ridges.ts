@@ -13,6 +13,7 @@ import type { Host, LandRule, RuleEnd } from './frame';
 import { shapeTouches } from './hand';
 import { carries, layRule, onFloor } from './landrule';
 import { NEUTRAL_CLASS, cardOf } from './reads';
+import { giantName, isGiant } from './ruleland';
 
 const RIDGES = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 /** The rule's name, as its hazard carries it in `attack` and in `own.rule`. */
@@ -23,12 +24,33 @@ export const RIDGE = 'ridges.ridge';
 export const RIDGE_CARRIERS: readonly string[] = ['Jackal Raider', 'Sandstone Golem', 'Dune Scorpion'];
 /** The carrier whose parent attack is a shove: its ridge is anchored at the cone's tip, not at its feet (l.561). */
 const SHOVER = RIDGE_CARRIERS[1]!;
+/**
+ * The giants that carry Sand Ridges (game-plan/ENEMIES-bosses.md l.612, LR74: "a giant has no signature. It
+ * is a regular made large, so in lands 2 to 8 it also carries its land's rule wherever its regular carries
+ * it ... Giant Jackal Raider and Giant Sandstone Golem (Sand Ridges) ... The others carry none"), by the
+ * names the catalogue shows, in the order of their regulars above: a rush, a shove. The land's third
+ * carrier is its Breaker, of which the plan names no giant that carries the rule.
+ * A giant is a body of the boss's (ruleland.ts, isGiant): the rule hears of it by the module's door alone
+ * (EnemiesModule.landRuleEnded, said by the boss "once for each completed attack where the card's last
+ * strike is over (never for a cancelled one)"), and reads of it the contract's own (its id, its radius) and
+ * its shown name (giantName): never the enemies' bag or the roster, which hold nothing of it.
+ * Written by the team of Land 4 by the loan of this file's owner (Dec 9, 2026, 3:25 PM MT).
+ */
+export const RIDGE_GIANTS: readonly string[] = ['Giant Jackal Raider', 'Giant Sandstone Golem'];
+/** The giant whose inherited attack is the shove (boss-cards/LA4-scorched-wastes.md l.254): anchored as SHOVER is. */
+const GIANT_SHOVER = RIDGE_GIANTS[1]!;
 
 /** A number with no minus zero (the engine-math ruling: the sign of a zero is never read, so none is kept). */
 const plain = (v: number): number => v + 0;
 
-/** True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.568, "Later tiers keep the same ridge"). */
-export const carriesRidges = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, RIDGE_CARRIERS);
+/**
+ * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.568, "Later
+ * tiers keep the same ridge"), or of the boss's bodies one of the two giants (RIDGE_GIANTS).
+ */
+export const carriesRidges = (ctx: Ctx, e: Enemy): boolean => (isGiant(e) ? RIDGE_GIANTS.includes(giantName(ctx, e)) : carries(ctx, e, RIDGE_CARRIERS));
+
+/** True for the carrier whose ridge is anchored at its cone's tip (l.561): the shover, or the giant of it. */
+const shoves = (ctx: Ctx, e: Enemy): boolean => (isGiant(e) ? giantName(ctx, e) === GIANT_SHOVER : rosterBody(ctx.data, e.body).name === SHOVER);
 
 /** The nth measure of a unit in a field of the card. */
 function read(field: string, unit: string, n: number): number {
@@ -71,7 +93,7 @@ export function ridgeAt(ctx: Ctx, e: Enemy, at: Vec, bearing: Vec): Ridge | null
   if (!(far > 0)) return null;
   const m = ridgeMeasures();
   const dir = { x: plain(bearing.x / far), y: plain(bearing.y / far) };
-  const ahead = (rosterBody(ctx.data, e.body).name === SHOVER ? m.pastTip : e.radius + m.pastFeet) + m.thick / 2;
+  const ahead = (shoves(ctx, e) ? m.pastTip : e.radius + m.pastFeet) + m.thick / 2;
   const mid = { x: plain(at.x + dir.x * ahead), y: plain(at.y + dir.y * ahead) };
   const half = (m.across - m.thick) / 2;
   // Across the bearing: the bearing turned a quarter.
