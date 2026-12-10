@@ -4,6 +4,54 @@ The team of Land 4 is `/root/sandbox_prober`, on the line `agent/land-4`. Newest
 read from the machine's clock (`TZ=America/Boise date`) before each stamp. A figure is MEASURED (a command of
 mine, with its exit), STATED (another's word, or a figure of my own probe that no test holds yet) or UNKNOWN.
 
+## Dec 9, 2026, 7:15 PM (clock read) MT: D5 cured over the boss builder's fac5da5b, NOT HANDED IN: one red of that head's own (the Courtier's ride)
+
+THE LEAD'S pr13 (6:26 PM): mail 3 f3954fb3 TAKEN for B2; "D4 and D5 after round B, as you say; I name D4 when B2
+has landed"; the row of the ends that told no ridge is the keeper's O2454 (mine, NOT BUILT); the lines of the R58
+table went to the kit builder at 6:29 PM.
+
+WHAT THE LINE HOLDS over the taken f3954fb3, three commits (444d6421758f96a10df992d779b73c199c6a7d09 and this
+record over it)
+- 6277ef811, the merge of the boss builder's round B head fac5da5b155386e23b836b4d04047dfb832df95d under the
+  land's line, as his rule asks before a boss land file is edited (fetched by its full sha at 6,092 MB free). One
+  conflict, tests/tools/skips.list.ts: both notes kept, his of Dec 8 first.
+- 444d64217, THE CURE of D5 in src/sim/boss/marksman-la4.ts, `stand`: the ask of each mirror's raise says
+  `what: 'mirror'` (the contract's T49, BARRIER_WHATS; game-plan/boss-cards/LA4-scorched-wastes.md l.70). In the
+  same sha (R47): the mark of EXPECTED FAIL D5 in tests/lands/la4/sunarcher-mirrors.test.ts is a plain test (no
+  expect moved) and its row is out of tests/tools/skips.list.ts. The red stood first as that expected fail in
+  da4864a2 (mail 2).
+
+MEASURED on 444d64217's tree, each run alone on the machine, niced
+- `npx vitest run tests/lands/la4 tests/sim/enemies tests/sim/boss tests/sim/field tests/sim/contract
+  tests/sim/integration tests/scenes/level tests/tools/skips.test.ts tests/bots`, 6:20:25 to 7:12:35 PM: EXIT 1.
+  Files 974: 968 passed, 1 failed, 5 skipped. Tests 14,559: 14,432 passed, 1 failed, 2 expected fail (D1, D4),
+  109 skipped, 15 todo. The loop's own line: "Jackal Sun-Archer on LA4.3: 2 mirrors kept by the signature, 2 of
+  them barriers of the field; they say [mirror, mirror]".
+- THE ONE RED: tests/bots/courtier-ride.test.ts, "is the ride this tree's rider rides: his inputs to the end of
+  her fight are the file's" (l.139): the rider's inputs on LA7.5 part from replays/la7-5-all-seed-0.json at tick
+  14906 of 2,264 inputs. No time limit: 24 s of 480,000 ms.
+- WHOSE IT IS, MEASURED: the same file run alone on the tree of fac5da5b itself (a worktree of mine set to that
+  sha, no line of Land 4 in it), 7:13:52 to 7:14:24 PM: the same test red, the same tick 14906. On f3954fb3
+  (before the merge) the whole of tests/bots was green (mail 3). So the red comes with the boss builder's head,
+  not with the cure: his src/sim/boss/index.ts reads the way out anew (READING C, the shapes of other bodies by
+  their ticks), and the rider answers a fight of the Courtier that tells otherwise. His report's J 99 says "NO
+  STORED RIDE MOVES BY EITHER" of its two last pieces and lists no test of tests/bots in its run (STATED, read).
+  Whether the stored file must be made anew in round B's recording pass or the test moved is the lead's and the
+  riders builder's to say: NOT MINE, and I make no stored ride.
+- `npx tsc --noEmit -p .`: EXIT 0. `node tools/skips.mjs --check`: EXIT 0, 141 places, 141 rows (D5's out, the
+  boss builder's one in).
+- No stored ride and no MANIFEST moved by a line of mine. Free disk 6061 MB.
+
+NOT HANDED IN: "a red rev is never mailed" as a hand-in; D5 lands after round B by the lead's word, and I lay it
+over the main that holds round B (and its rides made anew), measure it green there and hand that sha.
+NOT RUN on this head: the whole `npm test`; `node tools/build.mjs`; any bot ride.
+
+PICK
+- P12 (the boss builder's rule, "before EDITING a boss land file merge his round B head ... under your line and
+  say so"; the lead's "do not merge main into a sha you have already handed in"): the merge and the cure stand
+  as new commits over the handed f3954fb3, which is not moved; the line's head is no hand-in until I mail its
+  sha. To undo: nothing to undo; the taken sha is read by its name.
+
 ## Dec 9, 2026, 6:16 PM (clock read) MT: D3 cured (the giants' Sand Ridges); mail 3
 
 BY WHOSE LEAVE. src/sim/enemies/ridges.ts is the lords builder's; his loan of 3:25 PM MT: "YES, YOU WRITE IT ...
