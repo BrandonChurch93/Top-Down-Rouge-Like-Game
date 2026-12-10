@@ -64,7 +64,8 @@ const PACK = {
   frames: { [FLAT]: frame({ lies: 'flat' }) },
 } as unknown as PackJson;
 
-interface Rect { x: number; y: number; width: number; height: number }
+/** A box as the contract's door names it (src/contracts/level-scene.ts at the contract builder's head 296899ab, l.160 to l.163): its top left, `w` and `h` its size. */
+interface Rect { x: number; y: number; w: number; h: number }
 type Covers = { setCovered(figures: readonly Rect[] | null, standing?: readonly Rect[] | null): void };
 type Thin = DrawItem & { thinIn?: readonly number[] };
 interface Piece { x0: number; y0: number; x1: number; y1: number; alpha: number }
@@ -98,7 +99,7 @@ function court(key: string, pxPerPt = 1): { state: State; model: SceneModel; doo
   const model = new SceneModel();
   model.setScreen(widthPt, heightPt, fieldNumbersPt(layoutWindow(win)), pxPerPt);
   model.tick(state, dev.events);
-  const box = { x: widthPt * BOX.left * pxPerPt, y: heightPt * BOX.top * pxPerPt, width: widthPt * (BOX.right - BOX.left) * pxPerPt, height: heightPt * (BOX.foot - BOX.top) * pxPerPt };
+  const box = { x: widthPt * BOX.left * pxPerPt, y: heightPt * BOX.top * pxPerPt, w: widthPt * (BOX.right - BOX.left) * pxPerPt, h: heightPt * (BOX.foot - BOX.top) * pxPerPt };
   const boxL = [
     v.x + (BOX.left - 1 / 2) * widthPt * point, v.y + (BOX.top - 1 / 2) * heightPt * point,
     v.x + (BOX.right - 1 / 2) * widthPt * point, v.y + (BOX.foot - 1 / 2) * heightPt * point,

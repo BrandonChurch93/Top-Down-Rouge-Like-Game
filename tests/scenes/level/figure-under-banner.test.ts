@@ -37,7 +37,8 @@ const PX_PER_PT = 2;
 /** The machine's time for a test of this file (a named number of its own; no number of the game). */
 const TEST_MS = 60_000;
 
-interface Rect { x: number; y: number; width: number; height: number }
+/** A box as the contract's door names it (src/contracts/level-scene.ts at the contract builder's head 296899ab, l.160 to l.163): its top left, `w` and `h` its size. */
+interface Rect { x: number; y: number; w: number; h: number }
 /** The door as the model is asked to hold it (the app's word; the view hands it on). */
 type Covers = { setCovered(boxes: readonly Rect[] | null): void };
 
@@ -59,8 +60,8 @@ const pointL = (v: State['view'], s: Screen): number => 1 / Math.max(s.widthPt /
 const boxPx = (s: Screen, pxPerPt: number): Rect => ({
   x: s.widthPt * BOX.left * pxPerPt,
   y: s.heightPt * s.share * pxPerPt,
-  width: s.widthPt * (BOX.right - BOX.left) * pxPerPt,
-  height: s.heightPt * BOX.tall * pxPerPt,
+  w: s.widthPt * (BOX.right - BOX.left) * pxPerPt,
+  h: s.heightPt * BOX.tall * pxPerPt,
 });
 
 /** The highest reach of what is laid for a figure, as y on the ground (y runs down). */
@@ -85,7 +86,7 @@ const figureOf = (model: SceneModel, state: State): DrawItem | undefined => copy
  * share of the window's width from its left. `down`: its feet's place, from the box's top and foot on the
  * ground and its radius. `word`: what the model is told of the box (`undefined`: nothing; never called).
  */
-function ride(key: string, across: number, down: (top: number, foot: number, r: number, v: State['view']) => number, word: 'none' | 'box' | 'box then null', pxPerPt = 1): { tops: number[]; ys: number[]; xs: number[]; hitX: number; top: number; foot: number } {
+function ride(key: string, across: number, down: (top: number, foot: number, r: number, v: State['view']) => number, word: 'none' | 'box' | 'box then null' | 'box then the page moves its own', pxPerPt = 1): { tops: number[]; ys: number[]; xs: number[]; hitX: number; top: number; foot: number } {
   const s = screenOf(key);
   const state = demoScene(aspectOf(key)).state;
   const v = state.view;
@@ -93,14 +94,21 @@ function ride(key: string, across: number, down: (top: number, foot: number, r: 
   const point = pointL(v, s);
   const box = boxPx(s, 1);
   const top = v.y + (box.y - s.heightPt / 2) * point;
-  const foot = v.y + (box.y + box.height - s.heightPt / 2) * point;
+  const foot = v.y + (box.y + box.h - s.heightPt / 2) * point;
   const body = state.enemies.find((e) => !e.gone && e.form === 'regular')!;
   body.pos = { x: v.x + (across - 1 / 2) * s.widthPt * point, y: down(top, foot, body.radius, v) };
   body.prev = { ...body.pos };
   const model = new SceneModel();
   model.setScreen(s.widthPt, s.heightPt, s.pts, pxPerPt);
   const door = model as unknown as Covers;
-  if (word !== 'none') door.setCovered([boxPx(s, pxPerPt)]);
+  const told = [boxPx(s, pxPerPt)];
+  if (word !== 'none') door.setCovered(told);
+  // The page's list is its own: it empties its box and its list after the telling.
+  if (word === 'box then the page moves its own') {
+    told[0]!.w = 0;
+    told[0]!.h = 0;
+    told.length = 0;
+  }
   if (word === 'box then null') door.setCovered(null);
   model.tick(state, [hitOn(state, body)]);
   const tops: number[] = [], ys: number[] = [], xs: number[] = [];
@@ -137,6 +145,14 @@ describe('a damage figure is kept under a box the app names as covered (O893, th
       expect(got.tops.length).toBeGreaterThan(1);
       for (const t of got.tops) expect(t).toBeCloseTo(got.foot, NEAR);
       for (const x of got.xs) expect(x).toBe(got.hitX);
+    }
+  }, TEST_MS);
+
+  it("copies what it keeps (the contract's line: 'The lists are the page's own: the scene copies what it keeps'): the page empties its box and its list after the telling, and the figure is kept as before", () => {
+    for (const key of JUDGED) {
+      const got = ride(key, 1 / 2, inBox, 'box then the page moves its own');
+      expect(got.tops.length).toBeGreaterThan(1);
+      for (const t of got.tops) expect(t).toBeCloseTo(got.foot, NEAR);
     }
   }, TEST_MS);
 
