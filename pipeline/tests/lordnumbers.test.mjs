@@ -21,6 +21,10 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 const run = (o = {}) => readEliteNumbers(o.cards ?? enemyCards, enemyProv, measures, file, classOf, { path: wherePath, text: o.where ?? whereText });
 const numbersOf = (line) => [...line.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 
+// The words of a count (from nought), of a place in an order and of a numeral (from one): lists of words, no number of the game.
+const COUNTS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const ORDERS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 test('lord numbers: the view holds what the reader makes for every card of the where file; every number stands on the plan line its provenance names', () => {
   const r = run();
   assert.equal(wherePath, 'pipeline/lord-numbers.where.tsv');
@@ -30,7 +34,7 @@ test('lord numbers: the view holds what the reader makes for every card of the w
   assert.deepEqual(view.order, headings);
   assert.deepEqual(view.names, [...r.names].sort());
   assert.equal(r.counts.numbers, rows.length);
-  let n = 0, attacks = 0;
+  let n = 0, attacks = 0, inWords = 0;
   for (const h of headings) {
     assert.deepEqual(clone(r.cards[h]), view.cards[h], h);
     assert.deepEqual(clone(r.provenance[h]), prov.cards[h], h);
@@ -41,13 +45,20 @@ test('lord numbers: the view holds what the reader makes for every card of the w
     for (const [key, value] of Object.entries(view.cards[h].numbers)) {
       const p = prov.cards[h].names[key];
       assert.equal(p.file, file);
-      assert.ok(numbersOf(plan[p.line - 1]).includes(value), `${h}: ${key} ${value} is not on ${file} line ${p.line}`);
+      // a number in figures stands on the line; one the card writes in a word (a count, a place in an order, a
+      // phase's numeral) is the word the row's pattern finds on that line, read again by the lists of this file
+      const said = /^[^/]+\/(.*)\/$/.exec(p.read)?.[1], word = said === undefined ? undefined : new RegExp(said).exec(plan[p.line - 1].replace(/^- \*\*[^*]+\*\*: /, ''))?.[1];
+      const inAWord = word === undefined ? NaN : COUNTS.includes(word.toLowerCase()) ? COUNTS.indexOf(word.toLowerCase()) : ORDERS.includes(word.toLowerCase()) ? ORDERS.indexOf(word.toLowerCase()) + 1 : NUMERALS.includes(word) ? NUMERALS.indexOf(word) + 1 : NaN;
+      if (Number.isFinite(inAWord)) { assert.equal(value, inAWord, `${h}: ${key} ${value} is not the word "${word}" of ${file} line ${p.line}`); inWords++; }
+      else assert.ok(numbersOf(plan[p.line - 1]).includes(value), `${h}: ${key} ${value} is not on ${file} line ${p.line}`);
       assert.ok(view.names.includes(key), key);
       n++;
     }
   }
   assert.equal(n, rows.length);
   assert.ok(attacks > 0 && attacks <= lordCards.size);
+  // the rows read by a pattern are the ones the cards write in a word, and there are some
+  assert.ok(inWords > 0 && inWords <= (r.counts.byPattern ?? 0));
   console.log(`lord numbers: ${n} on ${headings.length} cards, ${attacks} of them among the ${lordCards.size} attack cards of the lords (${r.counts.byName} by a named measure, ${r.counts.byPlace} by place, ${r.counts.byWords} by the plan's words)`);
 });
 
@@ -74,4 +85,38 @@ test('lord numbers: a card the lords\' file does not hold, a key twice, a place 
   other.cards[i].fields[fieldName].measures = other.cards[i].fields[fieldName].measures.filter((m) => m.unit !== unit || kept++ < last);
   assert.ok(ofUnit.length > last);
   assert.throws(() => run({ cards: other }), (e) => e instanceof EliteNumberError && /so none at place/.test(e.message));
+});
+
+test('lord numbers: a count, a place in an order and a phase the card writes in a word are read by the row\'s pattern; words that are gone or hold no number stop the build by name, and nothing is fallen back to', () => {
+  const byPattern = rows.filter((r) => /^[^/#~.]+\//.test(r[2]));
+  assert.ok(byPattern.length > 0);
+  const kinds = new Set();
+  for (const [h, key, read] of byPattern) {
+    const p = prov.cards[h].names[key];
+    const kind = /\(the (count word|order word|numeral) "/.exec(p.how)?.[1] ?? 'figures';
+    kinds.add(kind);
+    const fieldName = read.slice(0, read.indexOf('/')), source = read.slice(read.indexOf('/') + 1, -1);
+    const i = enemyCards.cards.findIndex((c) => c.file === file && c.heading === h);
+    const raw = enemyCards.cards[i].fields[fieldName].raw, found = new RegExp(source).exec(raw);
+    assert.ok(found, `${h}: ${key}`);
+    // the word is gone from the card: the row stops the build and names the card and the key
+    const gone = clone(enemyCards);
+    gone.cards[i].fields[fieldName].raw = raw.replace(found[0], '');
+    if (!new RegExp(source).test(gone.cards[i].fields[fieldName].raw)) assert.throws(() => run({ cards: gone }), (e) => e instanceof EliteNumberError && /no longer holds the words/.test(e.message) && e.message.includes(h), `${h}: ${key}`);
+    // the word is no number: the row stops the build and says the word
+    if (kind !== 'figures') {
+      const other = clone(enemyCards);
+      other.cards[i].fields[fieldName].raw = raw.replace(found[0], found[0].replace(found[1], 'Some'));
+      assert.throws(() => run({ cards: other }), (e) => e instanceof EliteNumberError && /hold no number: "Some"/.test(e.message), `${h}: ${key}`);
+    }
+  }
+  // the lords' cards write all three in words
+  assert.deepEqual([...kinds].sort(), ['count word', 'numeral', 'order word']);
+  // a numeral in small letters and an order word past the list are no numbers
+  const numeral = byPattern.find(([h, key]) => /the numeral/.test(prov.cards[h].names[key].how));
+  const i = enemyCards.cards.findIndex((c) => c.file === file && c.heading === numeral[0]);
+  const fieldName = numeral[2].slice(0, numeral[2].indexOf('/')), source = numeral[2].slice(numeral[2].indexOf('/') + 1, -1);
+  const small = clone(enemyCards), raw = small.cards[i].fields[fieldName].raw, found = new RegExp(source).exec(raw);
+  small.cards[i].fields[fieldName].raw = raw.replace(found[0], found[0].replace(found[1], found[1].toLowerCase()));
+  assert.throws(() => run({ cards: small }), (e) => e instanceof EliteNumberError && /hold no number/.test(e.message));
 });
