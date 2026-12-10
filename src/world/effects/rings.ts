@@ -121,7 +121,13 @@ export const RINGS = {
   healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0, paint: true },
   level: { piece: 'spark', count: 14, stagger: 0.5, across: 0.8, spread: 1.6, from: 0.6, to: 3.2, rise: 1.8, alpha: 1, tint: 0xffffff },
   revive: { piece: 'spark', count: 18, stagger: 0.6, across: 0.9, spread: 1.8, from: 0.4, to: 3.2, rise: 2, alpha: 1, tint: 0xffffff },
-  /** The starburst on the knight's breast at a level and a revive: its middle `lift` above his place, `across` from tip to tip, gone by `ends` of the life. */
+  /**
+   * The starburst at the knight's breast at a level and a revive: its middle `lift` above his place, `across` from tip to tip, gone by `ends` of the life.
+   * WHERE IT LIES: a revive's is listed over him; a level's ring is listed on the ground UNDER every body since the lead's ruling of Dec 6, 2026, 1:12 AM MT
+   * (src/scenes/level/kinds.ts, RINGS_UNDER_THE_MARKS), so a level's burst and its motes show BEHIND him and his horse, where they are not covered, and they
+   * live while the hand of cards opens (the world's tick stands, the scene's own count runs on: model.ts, stoodBefore). SEEN on stills of the dev page
+   * (still.mjs --stepson) on Dec 10, 2026: the row O2822 weighed and left as built, work/reports/effects_painter.md.
+   */
   levelBurst: { lift: 2.7, across: 3, ends: 0.5 },
   reviveBurst: { lift: 2.7, across: 3.6, ends: 0.6 },
   /**
