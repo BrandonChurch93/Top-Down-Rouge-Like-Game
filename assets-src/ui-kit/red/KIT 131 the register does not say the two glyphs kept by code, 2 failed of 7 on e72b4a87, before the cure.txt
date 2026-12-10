@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts (7 tests | 2 failed) 21ms
+   ✓ the five rows the lead keeps by code say so in the register, in the word the keeper's parts tool reads (KIT 120b) (4)
+     ✓ the kit names the five and the ruling, and its word is one of the parts tool's final words 4ms
+     ✓ builds with no fault, and each of the five rows says the kept status, the ruling and the record's word before it 1ms
+     ✓ nothing else of a kept row moves: key for key the record's row, its account of the colours with it 1ms
+     ✓ no row by code is called kept but by a ruling that names it 1ms
+   ❯ the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131) (3)
+     × the kit names the two and their ruling with its hour and its guard, in the same kept word 8ms
+     × each of the two rows says the kept status and its own ruling, and that the record held no word before 3ms
+     ✓ nothing else of the two rows moves: key for key the record's row 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.kept_by_code.test.ts > the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131) > the kit names the two and their ruling with its hour and its guard, in the same kept word
+AssertionError: pipeline/art/ui_kit.mjs exports no KEPT_GLYPHS: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts:96:75
+     94| describe('the two glyphs the lead keeps by code say so in the register…
+     95|   it('the kit names the two and their ruling with its hour and its gua…
+     96|     expect(KEPT_GLYPHS, 'pipeline/art/ui_kit.mjs exports no KEPT_GLYPH…
+       |                                                                           ^
+     97|     expect([...KEPT_GLYPHS!.names].sort()).toEqual([...TWO].sort());
+     98|     expect(KEPT_GLYPHS!.status).toBe(KEPT_BY_CODE?.status);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.kept_by_code.test.ts > the two glyphs the lead keeps by code say so in the register under their own ruling (KIT 131) > each of the two rows says the kept status and its own ruling, and that the record held no word before
+AssertionError: icon.arrow: status undefined: expected [ 'passed', 'kept by the lead' ] to include undefined
+ ❯ tests/world/kit/ui_kit.kept_by_code.test.ts:111:54
+    109|       expect(row, `${name}: no row by code`).toBeDefined();
+    110|       expect(row.kind, name).toBe('glyph');
+    111|       expect(FINAL, `${name}: status ${row.status}`).toContain(row.sta…
+       |                                                      ^
+    112|       expect(row.ruled, name).toBe(KEPT_GLYPHS?.ruled);
+    113|       expect(taken[name].status, `${name}: the record holds a word now…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  09:12:42
+   Duration  4.34s (import 95%, transform 4%, tests 1%)
+

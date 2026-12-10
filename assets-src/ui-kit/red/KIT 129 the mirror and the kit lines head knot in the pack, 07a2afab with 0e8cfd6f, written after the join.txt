@@ -1,0 +1,15 @@
+git merge-tree --write-tree --name-only 07a2afabcdd1294ff20202a61a1b1345f08b4b95 0e8cfd6fa9a0290f64bc9cb64b692021b524cd95
+read 1:15 AM MT, Dec 10; written AFTER the join 202c86c2 was made, the knot found first by the landing builder (his mail of 1:11 AM MT)
+9992a7865f06255186f38c0a7f4859454d7ce8ef
+public/assets/ui/pack.json
+work/reports/kit_builder.md
+
+Auto-merging assets-src/ui-kit/binds.json
+Auto-merging assets-src/ui-kit/kit.json
+Auto-merging pipeline/art/ui_kit.mjs
+Auto-merging public/assets/ui/kit/register.json
+Auto-merging public/assets/ui/pack.json
+CONFLICT (content): Merge conflict in public/assets/ui/pack.json
+Auto-merging work/reports/kit_builder.md
+CONFLICT (content): Merge conflict in work/reports/kit_builder.md
+exit 1

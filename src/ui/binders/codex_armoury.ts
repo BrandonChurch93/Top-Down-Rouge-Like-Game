@@ -15,6 +15,7 @@ import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['codex_armoury'] as const;
 
@@ -408,7 +409,7 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
  * the save exists the account is otherwise Save A. A file whose chosen entry that account has not met (the
  * later save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements, ctx) => {
+const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   const sample = chosenIn(elements);
@@ -417,6 +418,15 @@ export const bind: Binder = (elements, ctx) => {
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) { show(elements, given, ctx.file); return; }
   const view = shownView();
   if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
+};
+/**
+ * The screen's binder: the view laid as above, then every stand-in of the pointed rule in the tree laid from the
+ * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
+ * another moment's file wears it too.
+ */
+export const bind: Binder = (elements, ctx) => {
+  bindView(elements, ctx);
+  layPointedRules(elements);
 };
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */

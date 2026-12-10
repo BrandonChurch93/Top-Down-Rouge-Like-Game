@@ -22,6 +22,7 @@ import type { Family } from '../../../src/ui/window-rule';
 import { judge } from '../fit/measure';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+import { ruled } from './g3-rules';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -138,7 +139,7 @@ describe('the binder of the Resume Run panel', () => {
       const elements = boundBy(bind, SCREEN, file);
       expectShown(elements, file, shownView());
       // The boss note's file is a layout fixture with a clock of its own (its `notes`); every other is Save A.
-      if (moment !== 'boss_note') expect(elements).toEqual(file.elements);
+      if (moment !== 'boss_note') expect(elements).toEqual(ruled(file.elements));
     }
   });
 
@@ -184,7 +185,8 @@ describe('the binder of the Resume Run panel', () => {
     const laid = (file: LayoutFile, view: ResumeView): LayoutElement[] => {
       const elements = structuredClone(file.elements);
       show(elements, view, file);
-      return elements;
+      // The binder lays the pointed rule from the kit after the view (src/ui/pointed-rule.ts).
+      return ruled(elements);
     };
     for (const { file } of readable) {
       const view: ResumeView = { wallet: a.wallet + a.open.level, open: { land: land.code!, level: land.levels.length }, run: { ...runOf(KINDS.length, [a].length), land: land.code!, level: land.levels.length, clock: (a.run as SavedRun).clock + (a.run as SavedRun).clock } };

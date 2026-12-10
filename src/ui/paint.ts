@@ -39,7 +39,8 @@ import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
-import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
+import { wholeBox } from './whole-px';
 import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -1830,7 +1831,7 @@ export class ScreenPainter {
    */
   private painted(item: Item): Container[] | null {
     const piece = pieceOf(item);
-    const laid = lay(this.kit.register, piece, item.rect);
+    const laid = lay(this.kit.register, piece, boxDrawn(this.kit.register, piece, item.rect));
     if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
     if (texture === undefined) return null;
@@ -2065,9 +2066,11 @@ export class ScreenPainter {
   private wellOver(item: Item): Container | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const laid = wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its shape and its rim lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const laid = wellShape(this.kit.register, track.piece, on);
     const texture = laid === null ? undefined : this.kit.texture(laid.address);
-    const rim = rimOf(this.kit.register, track.piece, track.rect);
+    const rim = rimOf(this.kit.register, track.piece, on);
     if (laid === null || texture === undefined || (rim !== null && this.kit.texture(rim.address) === undefined)) return null;
     const shape = pictureOf(laid, texture);
     shape.label = `${laid.part}:well`;
@@ -2085,9 +2088,11 @@ export class ScreenPainter {
   private rimOver(item: Item): Rimmed | null {
     const track = trackOf(item);
     if (track === undefined) return null;
-    const under = fillUnder(this.kit.register, track.piece, track.rect, item.rect);
-    const laid = under === null ? null : rimOf(this.kit.register, track.piece, track.rect);
-    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, track.rect);
+    // The track's box as the track itself is drawn (`boxDrawn`): its rim and its shape lie where it lies.
+    const on = boxDrawn(this.kit.register, track.piece, track.rect);
+    const under = fillUnder(this.kit.register, track.piece, on, item.rect);
+    const laid = under === null ? null : rimOf(this.kit.register, track.piece, on);
+    const shape = laid === null ? null : wellShape(this.kit.register, track.piece, on);
     if (under === null || laid === null || shape === null) return null;
     const texture = this.kit.texture(laid.address);
     if (texture === undefined || this.kit.texture(shape.address) === undefined) return null;
@@ -2560,6 +2565,37 @@ function partOf(texture: Texture, from: number, width: number): Texture {
   return strip;
 }
 
+/** Pixi's word for a crop that lies in its file a quarter turned with the clock (its groupD8; what a packer's `rotated` is read as). */
+const LYING = 2;
+/**
+ * The crop of a picture at a box of its own px, kept by the picture: a crop is made once. One that lies a quarter
+ * turned with the clock in its file (a side strip of a pack) is read upright: as wide as its box is high.
+ */
+function cropOf(texture: Texture, box: Rect, lying: boolean): Texture {
+  const key = `crop/${box.x}/${box.y}/${box.width}/${box.height}/${lying}`;
+  let cut = strips.get(texture);
+  if (cut === undefined) { cut = new Map(); strips.set(texture, cut); }
+  let crop = cut.get(key);
+  if (crop === undefined) {
+    const frame = new Rectangle(texture.frame.x + box.x, texture.frame.y + box.y, box.width, box.height);
+    crop = lying ? new Texture({ source: texture.source, frame, orig: new Rectangle(0, 0, box.height, box.width), rotate: LYING }) : new Texture({ source: texture.source, frame });
+    cut.set(key, crop);
+  }
+  return crop;
+}
+
+/**
+ * THE BOX A PART IS DRAWN ON (src/ui/whole-px.ts; tests/ui/paint-whole-px.test.ts): a picture laid by its slices
+ * (a frame, a plate) stands on the box of whole pixels, so its rim, about one pixel thick as drawn, lies in a
+ * row of the canvas and not between two; every other part (a picture laid whole, tiles, a stand-in) on its box
+ * as it came. The box is the element's own, before the picture's bleed: the rim is painted at its edge.
+ */
+function boxDrawn(register: KitRegister, piece: Piece | undefined, rect: Rect): Rect {
+  if (lay(register, piece, rect).kind !== 'slices') return rect;
+  const to = wholeBox(rect);
+  return to === rect || lay(register, piece, to).kind !== 'slices' ? rect : to;
+}
+
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
 function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture: Texture): Container {
   // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
@@ -2569,6 +2605,9 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   const turned = laid.turned === true;
   let part: Container;
   let foot = laid.height;
+  // The crops the register lays the picture by (kit/REQUESTS.md R210; src/ui/kit-register.ts `framePieces`):
+  // none of a row with no such word, and none of a turned one (no row is both).
+  const crops = turned ? [] : framePieces(laid, [texture.width, texture.height]);
   if (laid.kind === 'slices' && laid.units !== undefined && !turned) {
     // A plate painted as one unit over and over (the register's `unit`): the two caps whole and the run piece by
     // piece, each at its painted size, in the picture's own px; the whole is drawn at the plate's scale.
@@ -2587,6 +2626,27 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
     put(texture.width - laid.cut.right, laid.cut.right, laid.width - laid.cut.right);
     run.scale.set(laid.scale);
     part = run;
+  } else if (crops.length > 0) {
+    // A picture drawn by its crops (tests/ui/paint-crops.test.ts): a frame with `repeat`, its corners as painted
+    // and each run in repeated lengths, in the place of the nine slices, whose one run is stretched; a piece or
+    // a frame written as `strips`, whose file is the pack and is never drawn whole. Each crop over its place,
+    // mirrored where the register says so.
+    // PICK (no line of the plan names a pixel; the third screens helper's finding of Dec 9, 2026, 11:40 PM MT,
+    // proved by him on stills against the nine slices): the crops are laid inside the picture's box by their
+    // shares as the register tells them, none rounded by itself, so two crops that meet share their edge and no
+    // seam opens. The box of a frame is the box of whole pixels as before (`boxDrawn`). To undo: this branch.
+    const frame = new Container();
+    for (const tile of crops) {
+      const crop = new Sprite(cropOf(texture, tile.source, tile.turned === true));
+      crop.anchor.set(0.5);
+      crop.width = tile.rect.width;
+      crop.height = tile.rect.height;
+      if (tile.flipX) crop.scale.x = -crop.scale.x;
+      if (tile.flipY) crop.scale.y = -crop.scale.y;
+      crop.position.set(tile.rect.x - laid.x + tile.rect.width / 2, tile.rect.y - laid.y + tile.rect.height / 2);
+      frame.addChild(crop);
+    }
+    part = frame;
   } else if (laid.kind === 'slices') {
     const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
     const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
