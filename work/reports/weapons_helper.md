@@ -2,6 +2,82 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## RED TEST, NO CURE: A PIECE OF THE BOSS'S BLOCK IS WHOLE OVER THE LORD'S HALBERD AND OVER THE ICE OF A FREEZE (R48, finding (c); the lead's wh7 of 11:04 PM MT) (Dec 9, 2026, 11:24 PM MT)
+
+THE HEAD IS RED BY THE LEAD'S ORDER: 12 tests fail, all of them the new ones. No file of src/ is changed.
+The cure is NOT built and NOT ordered: the box is the rows' box too (the ruling of Dec 5), and whether the
+cure moves the rows' box is the screens app builder's to say; if it does, it goes to the lead first.
+
+WHAT THE HEAD HOLDS over 2071b0fd, two commits:
+- 029f8379: main c0a13e39f2aabd74fc3f4a2c3aac4ce7e821b6f0 merged under it (automatic, no conflict, nothing
+  changed by hand). MEASURED: `git merge-base --is-ancestor c0a13e39 HEAD` exit 0; `npx tsc --noEmit -p
+  tsconfig.json` exit 0 on the merged tree; src/data/MANIFEST.json is main's (`git diff --quiet c0a13e39 HEAD
+  -- src/data/MANIFEST.json` exit 0): NOT MOVED.
+- fe1c77d7: tests/ui/bar-under-body.test.ts, the cases C1 to C3 in each of the four windows (12 tests).
+
+THE FINDING, AS THE TEST HOLDS IT. The rule's box of a big body is as high as the drawn length of its class
+(src/ui/hud-top.ts l.346, `drawnHeightL(e.radius)`). Castellan Vane is laid higher than that. The test stands
+the lord as the rules make him (his body of the data by `bodyIdOf`, class Lord, form boss, the radii of
+`lordKit`: src/sim/boss/lords/frame.ts l.712 on) with his own painter, the ice's painter and the packs as
+they are committed, and reads the box of the pictures the scene lays of him (the contact shadow left out), as
+tests/scenes/level/bar-over-body.test.ts reads an elite's. He is stood so that the foot of a piece of the
+block lies half way between the top of his class's box and the top of what is laid of him. Where that is a
+case (he is laid higher than his class is long, and is no wider than the piece, so his top is under the piece
+wherever in his picture it is), the test asks the piece at UNDER_BODY_SHARE at that step, and the clock and
+Pause whole (NOT WIDENED). Before it asks, it proves the case by its own hand: his pictures reach under the
+piece and lie within its sides; the box of his class does not reach it.
+- C1: in his guard (no act). C2: in the first key of each state (tell, strike, recover) of each card of his
+  section; it also asks that one of them is laid higher than his guard (the halberd raised). C3: in the ice
+  of a Freeze, laid as the weapons lay it (the bag's `frozenUntil` and `stunUntil`, for `status_freeze_s`),
+  shown by the rules' own `showStatuses` at the step; it asks that the ice is laid.
+- The test says WHERE a piece is thin, not HOW the rule comes to know it: no number of his height is in it.
+
+MEASURED:
+- RED, the file alone, on the merged tree with the test (11:13 PM, before the commit, the file as committed
+  but for C2's first lines): `npx vitest run tests/ui/bar-under-body.test.ts` 51 tests, 39 passed, 12 failed.
+- THE LIST, alone, on fe1c77d7, 11:15:53 to 11:22:58 PM (`/tmp/hr-list.sh c1 "<the 24 files of piece 3>"`):
+  175 test files, 1,932 tests, 1,918 passed, 12 failed, 1 skipped, 1 todo; the one failed file is
+  tests/ui/bar-under-body.test.ts and its 12 are C1, C2, C3 in wide, ipad, phoneUpright, phoneSideways.
+  `npm run build` exit 0 (dist removed after). Each fails AT THE PIECE'S STRENGTH and nowhere before it:
+  "bossName over what is laid of him: expected 1 to be close to 0.4" (C1 "in his guard", C2 "the tell of
+  V1", C3 "in the ice of a Freeze"). The 39 tests of piece 3 pass over main.
+- THE CASES RUN TO THEIR END: with a stand-in in the place of a cure (l.346 made twice as high, in the
+  working tree only, put back at once; `git status --short` showed the test file alone after), `npx vitest
+  run tests/ui/bar-under-body.test.ts -t DRAWN`: all 12 of C1 to C3 passed, so every proof of a case holds in
+  every moment and window and the tests go green under a higher box. (B5 failed in that run, as it must: its
+  own hand keeps the class's box. The stand-in is no offer of a cure.)
+- HOW HIGH HE IS LAID over his feet, in L, the same in all four windows (a scratch test, not kept, run at
+  11:07 PM on 2071b0fd BEFORE the merge of main; not run again after it): the box of his class 2.2; in his
+  guard 2.303 (frame p1-guard-1); the tell of V2, first key, 2.593, the highest of his cards' first keys
+  (p1-v2-tell-1); the tell of V1 2.321; the strike of V1 2.233; the strike of V2 1.976 (under the box: no
+  case); V3 to V6 lay his guard (his part holds no set of theirs); in the ice 3.352 (body-ice/cluster-2).
+  `bodyTopL('enemy_la1_castellan_vane', 'boss')` is undefined: no kept top of a lord (src/world/bodies/top.ts).
+- Disk: 2,213 MB free before the merge, 1,650 after it (the merge fetched main's files), 1,643 after the
+  list. Over the 1,600 of the lead's rule; ONE more whole list fits, hardly two.
+
+NOT RUN: the whole `npm test`; the page check; any look (no still made: no picture changes in this head).
+
+STATED, for whoever cures it:
+- The scene already reads a body's top for its health mark: `restTopOf` (src/scenes/level/model.ts l.5939,
+  the painter asked, walk and rest) and after it `bodyTopL(look, form) ?? drawnHeightL(r)` (l.5969). Neither
+  holds a card's key (the raised halberd) nor the ice (top.ts l.41: "Not in it: ... the ice block of a
+  Freeze").
+- The rule's box is ONE function for the rows of slots and the block (`underBigBody`, hud-top.ts l.339), and
+  G2's `piecesUnderTell` (src/ui/slots-thin.ts l.106) keeps its own copy of the same height for an elite in
+  his tell. A cure in `underBigBody` moves the rows' box with the block's.
+- LIMITS OF THE TEST: (1) the box of a picture is its whole frame, its clear rim with it (the scene's own
+  measure, src/scenes/level/measure.ts); the frames are cut to their paint by the packer, so the rim is a
+  few px at most: UNKNOWN to the pixel. (2) A piece narrower than he is laid (a caption's tag) is no case
+  here: his top may lie beside it. The sheet of piece 3 showed the tip on the tag; the test holds the bar and
+  the name, which are wider than he is in every window. (3) One lord: land 1's, the only lord with painted
+  keys (src/world/bodies/lord.ts `LORDS`). (4) The first key of a card's state alone, not every key.
+
+PICKS (mine, in the test; to undo each: its line):
+- the measure is the box of the pictures as laid, not the kept numbers (`bodyTopL`): the lord has none;
+- he is stood half way (the piece's foot between the two tops), so neither rule hangs on an edge;
+- a case needs the piece as wide as he is laid;
+- the ice is put in the weapons' bag by the test's hand (no door of the app freezes a body on a quiet field).
+
 ## MY THREE ROWS OF OWED rev 230, READ (the lead's wh6): NONE WAITS ON NOTHING; O1972 IS ANSWERED ON MAIN BY ANOTHER OWNER'S LOOK (Dec 9, 2026, 10:55 PM MT)
 
 No code, no test, no run: every line below is STATED (read by `git show` at main
