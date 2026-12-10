@@ -246,7 +246,9 @@ def sheet(a):
             f'{heads["before"]["commit"][:8]} and {heads["after"]["commit"][:8]} - main {a.main[:8]}')
     name, size = S.save(im, stem)
     if not a.look:
-        (S.OUT / ('heal-reads-game.measures.json' if a.window == 'wide' else f'heal-reads-game-{a.window}.measures.json')).write_text(json.dumps({
+        # proof/heal-reads-game.measures.json, with no window in its name, is the record of the first leaf (722abd04 and
+        # a11058f5, the computer), written by this script as it stood at ec52a9e1: sent, and so never written again
+        (S.OUT / f'heal-reads-game-{a.window}.measures.json').write_text(json.dumps({
             'window': a.window,
             'main': a.main, 'before': heads['before'], 'after': heads['after'], 'withTheHealMuted': heads['none'], 'filesOfSrcThatDiffer': moved, 'healAtTick': heal, 'equalBeforeTheHealAtTick': QUIET,
             'collarOverHisPlaceL': round(up_l, 4), 'litOver': LIT, 'cells': cells, 'leaf': {'file': name, 'bytes': size}, 'faults': a.faults}, indent=1) + '\n')
