@@ -2,7 +2,7 @@
 """KIT 121, THE SWAP OF panel.frame (the lead's ruling R56 of Dec 9, 2026, 4:53 PM MT): sheets that set a still of a
 screen with the record's picture of the frame (BEFORE) beside the same still with the picture drawn anew (AFTER).
 
-    python3 assets-src/ui-kit/proof_swap.py <before folder> <after folder> <out folder> [--must-differ]
+    python3 assets-src/ui-kit/proof_swap.py <before folder> <after folder> <out folder> [--must-differ] [--says "<before>|<after>"]
 
 The two folders hold the stills of tests/world/kit/stills.mjs, `<screen>/<moment>_<window>.png`, of the same moments.
 For every still that both hold, the script FIRST PROVES THE TWO DIFFER: it counts the px whose colour is not the same
@@ -18,6 +18,9 @@ that a join, a gap between the rim and the floor, or a word on the rim is seen. 
 
 The sizes here are this proof's own (px of a sheet), no number of the game. Reads no clock and no random number.
 Needs Pillow, numpy and scipy.
+
+--says gives the sheets' head other words for the two sides than the swap's (the looks of the hands' three new rows,
+proof_hands_lay.py: "by code today|the piece, not approved").
 """
 import os
 import sys
@@ -34,6 +37,7 @@ JOIN = 4             # differing px this near hang together as one patch
 OUTSIDE = 12         # a corner's crop begins this many px outside the patch's corner
 GAP = 12
 LABEL = 22
+SAYS = ['the record\'s picture', 'drawn anew, not approved']   # the words of the two sides (--says)
 GROUND = (24, 22, 20)
 INK = (236, 226, 200)
 QUALITY = 88
@@ -80,7 +84,7 @@ def sheet(key, before, after, box, count, patches):
     height = LABEL + small[1] + GAP + 2 * (LABEL + side + GAP) + GAP
     out = Image.new('RGB', (width, height), GROUND)
     draw = ImageDraw.Draw(out)
-    draw.text((GAP, 4), f'{key}   BEFORE (the record\'s picture)   |   AFTER (drawn anew, not approved)   '
+    draw.text((GAP, 4), f'{key}   BEFORE ({SAYS[0]})   |   AFTER ({SAYS[1]})   '
               f'{count} px differ in {len(patches)} patches, all in the box {box[0]}, {box[1]} to {box[2]}, {box[3]} of {w} x {h}', fill=INK)
     out.paste(before.resize(small, Image.LANCZOS), (GAP, LABEL))
     out.paste(after.resize(small, Image.LANCZOS), (2 * GAP + small[0], LABEL))
@@ -98,6 +102,12 @@ def sheet(key, before, after, box, count, patches):
 def main(argv):
     must = '--must-differ' in argv
     args = [a for a in argv if a != '--must-differ']
+    if '--says' in args:
+        at = args.index('--says')
+        SAYS[:] = args[at + 1].split('|')
+        del args[at:at + 2]
+        if len(SAYS) != 2:
+            raise SystemExit(__doc__)
     if len(args) != 3:
         raise SystemExit(__doc__)
     before_at, after_at, out_at = args
