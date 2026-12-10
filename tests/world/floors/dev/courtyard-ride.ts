@@ -110,6 +110,30 @@ export function rideToward(sim: Sim, ids: readonly number[], share: number, seco
 }
 
 /**
+ * Ride ON toward the middle of the pillars named for `steps` steps of the rules more, steering as rideToward
+ * steers, with no step of holding still between: for stills at steps one after the other WHILE THE VIEW MOVES
+ * (the lead's word of Dec 9, 2026, 4:37 PM MT: "one ride step by step"). Ends 'steps' when they are made,
+ * 'runOver' if the run ended before, 'there' if the knight stands on that middle.
+ */
+export function rideOn(sim: Sim, ids: readonly number[], steps: number, each: Step = NO_STEP): Ridden {
+  const marks = pillarsOf(sim.state).filter((p) => ids.includes(p.id));
+  if (marks.length !== ids.length) throw new Error(`the run has no pillar of every id asked (${ids.join(', ')})`);
+  const goal = { x: marks.reduce((a, p) => a + p.x, 0) / marks.length, y: marks.reduce((a, p) => a + p.y, 0) / marks.length };
+  let end = 'steps';
+  for (let made = 0; made < steps; made++) {
+    if (sim.state.run.end !== null) { end = 'runOver'; break; }
+    const p = sim.state.rider.pos;
+    const left = Math.hypot(goal.x - p.x, goal.y - p.y);
+    if (left === 0) { end = 'there'; break; }
+    const answer = overlayInputs(sim.state);
+    // `+ 0` so that no minus zero goes into an input.
+    const steer: InputBody[] = [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * STEER_GRID) + 0, y: Math.round(((goal.y - p.y) / left) * STEER_GRID) + 0 }];
+    each(sim.state, sim.step(answer ?? steer).events);
+  }
+  return ridden(sim, end);
+}
+
+/**
  * Hold still where the knight stands (no steer at all; every overlay answered) until the rules' clock reads
  * `seconds`: the crowd comes to him. Ends 'clock' at that second, 'runOver' if the run ended before it.
  */

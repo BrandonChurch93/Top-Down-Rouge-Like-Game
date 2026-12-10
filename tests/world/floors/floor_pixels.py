@@ -381,7 +381,11 @@ def main():
             if lay['quality'] == 'high': Image.fromarray(np.clip(base_only + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(out_dir, f'{name}-base-alone.png'))
     tile = frame('base')[..., :3]
     j = join(tile, bj['cols'], bj['rows']); lm = landmark(tile, ppl)
-    res['tile'] = {'join': j, 'repeat': lm}
+    # THE TILE'S FINE STEP (a reading, no test of its own here; tests/world/floors/sharp.test.ts holds it to its own reading of the file and to what
+    # make.py wrote down): the mean step of lightness from a px to its neighbour, both ways, the tile wrapped as it lies (assets-src/floor-la1/sharpen.py, fine_step).
+    light = tile @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    fine = float((np.abs(light - np.roll(light, 1, 0)).mean() + np.abs(light - np.roll(light, 1, 1)).mean()) / 2)
+    res['tile'] = {'join': j, 'repeat': lm, 'fine_step': round(fine, 3)}
     ok = ok and j['pass'] and lm['pass']
     # The dummies, at the layout with the camera where four tiles meet.
     first = next(l for n, l in layouts['layouts'].items() if l['cx'] == 0 and l['cy'] == 0)

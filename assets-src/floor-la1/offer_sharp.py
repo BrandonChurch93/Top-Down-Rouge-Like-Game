@@ -5,6 +5,7 @@ NOW ... the sharpening costs no byte ... today beside the mild step and one step
 before my word.").
 
   python3 assets-src/floor-la1/offer_sharp.py <mild|stronger> <a folder under out/>
+  python3 assets-src/floor-la1/offer_sharp.py mild <a folder under out/> wear     (the tile AND the five pieces of wear: a trial)
 
 It writes into the folder base.png and offer.json. base.png is assets-src/floor-la1/base.png, the tile in use, with the
 fine detail of its LIGHTNESS raised: each px takes, on all three colours alike, STEPS[step].times of the difference
@@ -18,43 +19,38 @@ moved the same way.
 The still's script (tests/world/floors/dev/courtyard-still.mjs --offer <folder>) lays assets-src/ as it is but for this
 one file under out/ by links and packs it with the game's own packer into <folder>-pack. The same frame under the same
 name and of the same px: no file of the game is changed, no pack of the game is cut, and the picture memory is the same
-to the byte (asserted here: the tile has the px and the mode of the tile in use)."""
+to the byte (asserted here: the tile has the px and the mode of the tile in use).
+
+SINCE THE CUT (Dec 9, 2026, the lead's word of 4:37 PM MT) THE MILD STEP IS IN make.py, on the tile and on the colour of
+the five pieces of wear (sharpen.py holds the sums, the same as were here): the tile in the folder is the sharpened one.
+This script is the record of how the offers of the sheets were made on the tree a2890accfcf8a845855fa63955690f4fa2f0a064
+and REFUSES to run on a tile already sharpened (it would sharpen it twice)."""
 import hashlib, json, os, sys
 sys.dont_write_bytecode = True
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from make import png_bytes  # noqa: E402
 
-# The script's own two steps, picked by eye on a scratch picture of the tile at its own px (Dec 9, 2026): none a number
-# of the game. `blur_px` is the width (sigma) of the blur the fine detail is told from, `times` how much of it is added.
-STEPS = {'mild': {'blur_px': 1.2, 'times': 0.9}, 'stronger': {'blur_px': 1.2, 'times': 1.6}}
-LIGHT = np.array([0.2126, 0.7152, 0.0722], np.float32)   # the lightness of a px, as the shares of red, green, blue
+from sharpen import STEPS, sharpened, wear_sharpened, fine_step  # noqa: E402,F401 (the step's own sums: sharpen.py beside this file, since the cut of Dec 9, 2026)
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 
-def sharpened(tile, blur_px, times):
-    """The tile (uint8, RGB) with `times` of its lightness' fine detail added; the blur wraps at the tile's edges."""
-    a = tile.astype(np.float32)
-    light = a @ LIGHT
-    fine = light - gaussian_filter(light, blur_px, mode='wrap')
-    return np.clip(a + times * fine[..., None], 0, 255).round().astype(np.uint8)
-
-
-def fine_step(tile):
-    """How crisp a tile is, as one figure: the mean step of lightness from a px to its neighbour, both ways, wrapped."""
-    light = tile.astype(np.float32) @ LIGHT
-    return float((np.abs(light - np.roll(light, 1, 0)).mean() + np.abs(light - np.roll(light, 1, 1)).mean()) / 2)
+# THE WORN EARTH, A TRIAL (the lead's word of Dec 9, 2026, 4:37 PM MT: "the same mild step tried by script on the five
+# pieces of wear, their colour alone, the edge of their see-through part untouched"): the five pieces by their files.
+WEAR = ('wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e')
 
 
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in STEPS: sys.exit(__doc__)
+    with_wear = len(sys.argv) == 4 and sys.argv[3] == 'wear'
+    if not (len(sys.argv) == 3 or with_wear) or sys.argv[1] not in STEPS: sys.exit(__doc__)
     step, folder = sys.argv[1], os.path.abspath(sys.argv[2])
+    made = json.load(open(os.path.join(HERE, '..', '..', 'src', 'world', 'floors', 'frames.json')))
+    if 'sharp' in made: sys.exit('offer_sharp: the step is cut into make.py (frames.json, "sharp"): the tile in use is the sharpened one; this script made the offers before the cut and would sharpen it twice')
     os.makedirs(folder, exist_ok=True)
     in_use = os.path.join(HERE, 'base.png')
     raw = open(in_use, 'rb').read()
@@ -81,6 +77,24 @@ def main():
              'px_at_the_ends_of_the_scale': {'in_use': int(((tile == 0) | (tile == 255)).any(-1).sum()), 'offered': int(((out == 0) | (out == 255)).any(-1).sum())},
              'repeats_by_itself': True, 'frames_added': 0}
     assert facts['base_sha256'] != facts['base_in_use_sha256'], 'the offer is the base in use'
+    if with_wear:
+        facts['offer'] = 'base and the five pieces of wear, sharpened by script'
+        facts['wear'] = {}
+        for name in WEAR:
+            path = os.path.join(HERE, name + '.png')
+            was = Image.open(path)
+            assert was.mode == 'RGBA', (name, 'the piece in use is not RGBA', was.mode)
+            a = np.asarray(was)
+            got = wear_sharpened(a, s['blur_px'], s['times'])
+            wb = png_bytes(Image.fromarray(got, 'RGBA'))
+            open(os.path.join(folder, name + '.png'), 'wb').write(wb)
+            back = np.asarray(Image.open(os.path.join(folder, name + '.png')))
+            assert back.shape == a.shape and (back[..., 3] == a[..., 3]).all(), (name, 'the written piece has another see-through part')
+            seen = a[..., 3] > 0
+            facts['wear'][name] = {'px': list(was.size), 'sha256': sha(wb), 'bytes': len(wb), 'in_use_sha256': sha(open(path, 'rb').read()), 'in_use_bytes': os.path.getsize(path),
+                                   'see_through_part_equal_to_the_byte': True, 'px_seen': int(seen.sum()), 'px_seen_whose_colour_differs': int(((got[..., :3] != a[..., :3]).any(-1) & seen).sum()),
+                                   'fine_step_where_seen': {'in_use': round(fine_step(a[..., :3]), 3), 'offered': round(fine_step(got[..., :3]), 3)}}
+            assert facts['wear'][name]['sha256'] != facts['wear'][name]['in_use_sha256'], (name, 'the offered piece is the piece in use')
     json.dump(facts, open(os.path.join(folder, 'offer.json'), 'w'), indent=2)
     print(f"offer_sharp: {os.path.relpath(folder)}: base.png {base.size[0]}x{base.size[1]}, the step {step} (blur {s['blur_px']} px, times {s['times']}); "
           f"fine step {facts['fine_step']['in_use']} in use, {facts['fine_step']['offered']} offered; mean {facts['mean_rgb']['in_use']} and {facts['mean_rgb']['offered']}; "
