@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 9:55 PM MT, Dec 9: REV 228 handed in: b58fd288331b1806f294fa9658f063eb214a752f
+
+- REV 228 on `agent/phase2-map`, one commit over rev 227 70c8016c, `work/OWED.md` alone; pushed 9:54 PM MT, handed in 9:54 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` at 9:54 PM MT (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
+- COUNTS (MEASURED by the script that wrote the page): 1280 open rows of 2504 ids; nothing 458, the lead 392, another owner 197, not owed 109, Brandon 91, UNKNOWN 31, the data 2; 4 new (O2501 to O2504), 0 closed, 0 under another wait; 49 marked for the first ten minutes, none new.
+- REV 227 70c8016c: no word of the lead on it in my hands as rev 228 was made.
+- WHAT IT LAYS: five mails, each kept as a file and quoted: the Land 7 team's (9:24 PM by its stamp), the Land 8 team's (9:28 PM), the bodies' builder's (9:31 PM), the scene's builder's (9:32 PM), the contract's builder's (9:34 PM), at which the scope closed. The effects' painter's of 9:49 PM MT (O2498 handed in as 066ce3e0) the elites' builder's of 9:51 PM MT (O2485 handed in inside 7c15c089; the reason of O2486) and the capture builder's of 9:52 PM MT (the rider with nothing bought clears LA1.5 in 6 rides of 10 on the joined head of B2) came while the page was being made and are kept for rev 229.
+- A SLIP OF REV 227, said on the page of rev 228: on four rows (O2459, O2463, O2489, O2494) a full stop stands before a comma after the reading of the heads; the sense is whole; a laid rev is not written over; the pieces of rev 228 do not join the two.
+- A STAMP NOT READ: my yes to the bodies' builder on `parts/PARTS.json` bore 9:33 PM MT with the clock last read at 9:32 PM MT; said to the lead in the hand-in of rev 227 and on the page of rev 228.
+- PICK 1, with its reason: the scope closed at 9:34 PM MT on the five mails that came between the scope of rev 227 and its push; any later mail is kept for rev 229, or the rev would never close.
+- PICK 2, with its reason: no row closes and none stands under another wait: no head named by these mails is taken by a line I hold, and RULE G2 closes at the landing.
+- PICK 3, with its reason: the test of the Star-Turn (O2455) stays the Land 8 team's, on nothing, though its owner says it answered: no line says the head 93d17010 is handed in, one ride of ten tells no Star-Turn, and the cause of the refusal of the pivot's way out is open by his own word.
+- PICK 4, with its reason: the hound's touch inside the post-call rest (O2502) is the lead's row for his ruling, a question of the plan as O2435 and O2460 are; no mark of the first ten minutes (a Queen is not met in them by any line I hold).
+- PICK 5, with its reason: the second Cut-in tell (O2503) stands on nothing under the lords' builder on the Land 7 team's line that it was written to him at 9:24 PM MT; no answer of his is in my hands.
+- PICK 6, with its reason: the 23 tables of `tests/lands/la7/rides/` (O2501) stand under the lead: the team says they are not ridden again by his order and wait on his word, a mail of his I do not hold (STATED once removed).
+- PICK 7, with its reason: the baked body darker in ice (O2504) stands on nothing under the bodies' builder with no mark of the first ten minutes, a Freeze in the first ten minutes being UNKNOWN.
+- PICK 8, with its reason: the hold's telling (O1222) and the ledger (O2445) stay the bodies' builder's until his hand-in; the scene's pick and the contract's sentence on a held body are laid side by side and whether they agree is not judged by me.
+- PICK 9, with its reason: the slab's beat (O2229) and the entry's form (O2238) stay as they stood, the scene's head 61656132 being handed in and not taken; a maker for form and beat is named open by its owner and is no new row until an owner is named for it.
+- PICK 10, with its reason: my yes on `parts/PARTS.json`, my file: `by_state` is made anew from the lines by `pipeline/parts.mjs`, so a conflict in the count alone is settled by a run of it, the check held to 0 (laid on O1685).
+- PICK 11, with its reason: whether two of the Land 7 team's three rows are the two findings for a play review the lead named at 8:59 PM MT no line says; I do not guess it.
+- PICK 12, with its reason: my own list NOT RUN on this rev's commit and no test run at all: a rev of the list alone; the free space is 1,305 MB (the floor of a rev 800 MB, of a test run 1,200 MB, of a whole run 1,600 MB).
+- SPACE: at 9:48 PM MT I deleted twelve of my own scratch stores of old revs in `/tmp/o` (about 125 MB; nothing inside `.git`, no tree, no ride); the pushed stores of rev 226 and rev 227 and the store of rev 228 are kept.
+- OWNER MAILS, once each, 9:55 PM MT: the lords' builder (O2503 new, his, on nothing), the bodies' builder (O2504 on nothing; O1222, O2445 his until the hand-in), the Land 8 team (O2455 not closed, why).
+- ONE ASSERTED EDIT of the page after it was made: section 2.3 stood bare with nothing moved (the script writes no line there for an empty list); one line set in that says 0 moved and says of itself how it came; `mk_t230.py` is to write the line itself.
+- NOT DONE: rev 229 with the effects' painter's mail of 9:49 PM MT, the elites' builder's of 9:51 PM MT, the capture builder's of 9:52 PM MT and what comes after; the 37 rows of the cut of O2010 without a reading.
+
 ## 9:37 PM MT, Dec 9: REV 227 handed in: 70c8016c1ec6a8e36b5ef014f64147ae4e1f930a
 
 - REV 227 on `agent/phase2-map`, one commit over rev 226 9d6deca8, `work/OWED.md` alone; pushed 9:36 PM MT, handed in 9:36 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` at 9:36 PM MT (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
