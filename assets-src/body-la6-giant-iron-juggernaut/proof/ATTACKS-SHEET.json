@@ -1,0 +1,231 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Iron Juggernaut every attack as the dev page draws it, the games still and the painters cells at 200 percent of the wide window, keys of the branch on main 988badfc - 3906x2863.jpg",
+ "bytes": 1866996,
+ "sha256": "1bd033068c4a01da2a2c59f26ab06aa96182eb41168d34bb88b23229f3b15643",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "replay": "out/work/giants/rides/la6-4-all-seed-20261202-wide.json",
+ "moment": [
+  "tell",
+  "ram",
+  "0.5"
+ ],
+ "nth": 0,
+ "seen": {
+  "nth": 0,
+  "misses": [],
+  "covered": false,
+  "looked": [
+   {
+    "nth": 0,
+    "step": 13045,
+    "tick": 12865,
+    "attack": "ram",
+    "misses": [],
+    "covered": false
+   }
+  ]
+ },
+ "still": {
+  "step": 13045,
+  "tick": 12865,
+  "phase": "tell",
+  "attack": "ram",
+  "width": 1920,
+  "height": 1080,
+  "pxPerL": 64.91815476190476,
+  "sha256": "be80f034b7ff697ca6cc5feafd381241b53672aefdcfe8c7d16541b2eba3d2a6"
+ },
+ "stillPart": [
+  0,
+  313,
+  1350,
+  380
+ ],
+ "strip": {
+  "width": 1739,
+  "height": 682,
+  "zoom": 1,
+  "perRow": 8,
+  "cellW": 217.28482755761385,
+  "cellH": 170.26856975446427,
+  "sha256": "212a2c28ebface64146ea1ea2c745c5f683395d80af5607bdffde2b10d679afa"
+ },
+ "eachPixelTimes": 2,
+ "rows": [
+  {
+   "row": "Giant Ram, inherited giant Telegraphed Charger move",
+   "cells": [
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, tell 1",
+     "frame": "body-la6-giant-iron-juggernaut/ram-tell-1"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, tell 2",
+     "frame": "body-la6-giant-iron-juggernaut/ram-tell-2"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, tell 3",
+     "frame": "body-la6-giant-iron-juggernaut/ram-tell-3"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, strike 1",
+     "frame": "body-la6-giant-iron-juggernaut/ram-strike-1"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, strike 2",
+     "frame": "body-la6-giant-iron-juggernaut/ram-strike-2"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, recovery 1",
+     "frame": "body-la6-giant-iron-juggernaut/ram-recovery-1"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, recovery 2",
+     "frame": "body-la6-giant-iron-juggernaut/ram-recovery-2"
+    },
+    {
+     "label": "Giant Ram, inherited giant Telegraphed Charger move, recovery 3",
+     "frame": "body-la6-giant-iron-juggernaut/ram-recovery-3"
+    }
+   ]
+  },
+  {
+   "row": "G3",
+   "cells": [
+    {
+     "label": "G3, tell 1",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-tell-1"
+    },
+    {
+     "label": "G3, tell 2",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-tell-2"
+    },
+    {
+     "label": "G3, tell 3",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-tell-3"
+    },
+    {
+     "label": "G3, tell 4",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-tell-4"
+    },
+    {
+     "label": "G3, strike 1",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-strike-1"
+    },
+    {
+     "label": "G3, recovery 1",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-recovery-1"
+    },
+    {
+     "label": "G3, recovery 2",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-recovery-2"
+    },
+    {
+     "label": "G3, recovery 3",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-recovery-3"
+    },
+    {
+     "label": "breaker-strike 1",
+     "frame": "body-la6-giant-iron-juggernaut/breaker-strike-2"
+    }
+   ]
+  },
+  {
+   "row": "the opening, the flinch and the fall",
+   "cells": [
+    {
+     "label": "opening",
+     "frame": "body-la6-giant-iron-juggernaut/open-2"
+    },
+    {
+     "label": "flinch 1",
+     "frame": "body-la6-giant-iron-juggernaut/flinch-1"
+    },
+    {
+     "label": "flinch 2",
+     "frame": "body-la6-giant-iron-juggernaut/flinch-2"
+    },
+    {
+     "label": "death 1",
+     "frame": "body-la6-giant-iron-juggernaut/death-1"
+    },
+    {
+     "label": "death 2",
+     "frame": "body-la6-giant-iron-juggernaut/death-2"
+    },
+    {
+     "label": "death 3",
+     "frame": "body-la6-giant-iron-juggernaut/death-3"
+    },
+    {
+     "label": "death, fading",
+     "frame": "body-la6-giant-iron-juggernaut/death-3"
+    }
+   ]
+  }
+ ],
+ "meanInk": [
+  {
+   "key": "open-2",
+   "rgb": [
+    82,
+    54,
+    42
+   ],
+   "warmOf100": 37,
+   "pixels": 113577
+  },
+  {
+   "key": "flinch-1",
+   "rgb": [
+    77,
+    50,
+    39
+   ],
+   "warmOf100": 35,
+   "pixels": 146926
+  },
+  {
+   "key": "flinch-2",
+   "rgb": [
+    84,
+    55,
+    42
+   ],
+   "warmOf100": 38,
+   "pixels": 157365
+  },
+  {
+   "key": "death-1",
+   "rgb": [
+    84,
+    57,
+    45
+   ],
+   "warmOf100": 38,
+   "pixels": 137887
+  },
+  {
+   "key": "death-2",
+   "rgb": [
+    79,
+    55,
+    45
+   ],
+   "warmOf100": 32,
+   "pixels": 100312
+  },
+  {
+   "key": "death-3",
+   "rgb": [
+    79,
+    56,
+    45
+   ],
+   "warmOf100": 31,
+   "pixels": 72042
+  }
+ ],
+ "warmIsRedOverBlueBy": 40,
+ "factsSha256": "475f8bba88f1700babd0b3ad32f404008a11c05b9559520d51d54a06c1e8a206"
+}

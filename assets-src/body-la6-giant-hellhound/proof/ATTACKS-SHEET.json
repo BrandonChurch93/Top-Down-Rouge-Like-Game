@@ -1,0 +1,231 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Hellhound every attack as the dev page draws it, the games still and the painters cells at 300 percent of the wide window, keys of the branch on main 988badfc - 4563x3404.jpg",
+ "bytes": 2400870,
+ "sha256": "e097d614742e37973c1b681cdd37b6604ba754a9b085284620bf4afff0d1a641",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "replay": "out/work/giants/rides/la6-1-all-seed-20261202-wide.json",
+ "moment": [
+  "tell",
+  "cutin",
+  "0.5"
+ ],
+ "nth": 0,
+ "seen": {
+  "nth": 0,
+  "misses": [],
+  "covered": false,
+  "looked": [
+   {
+    "nth": 0,
+    "step": 18617,
+    "tick": 18357,
+    "attack": "cutin",
+    "misses": [],
+    "covered": false
+   }
+  ]
+ },
+ "still": {
+  "step": 18617,
+  "tick": 18357,
+  "phase": "tell",
+  "attack": "cutin",
+  "width": 1920,
+  "height": 1080,
+  "pxPerL": 64.91815476190476,
+  "sha256": "aba543431e99d349f57d81e2882e2db1c2a4386366e7ccad77c2beec5e5f8322"
+ },
+ "stillPart": [
+  255,
+  338,
+  1350,
+  380
+ ],
+ "strip": {
+  "width": 1350,
+  "height": 422,
+  "zoom": 1,
+  "perRow": 8,
+  "cellW": 168.7374531749144,
+  "cellH": 105.35859468005953,
+  "sha256": "c2d07cc0d42276180245e44d575d1c60225d36bd5d8e581e2c883cc8d29e4177"
+ },
+ "eachPixelTimes": 3,
+ "rows": [
+  {
+   "row": "Giant Cut-in, inherited giant Pack Flanker move",
+   "cells": [
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, tell 1",
+     "frame": "body-la6-giant-hellhound/cutin-tell-1"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, tell 2",
+     "frame": "body-la6-giant-hellhound/cutin-tell-2"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, tell 3",
+     "frame": "body-la6-giant-hellhound/cutin-tell-3"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, strike 1",
+     "frame": "body-la6-giant-hellhound/cutin-strike-1"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, strike 2",
+     "frame": "body-la6-giant-hellhound/cutin-strike-2"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, recovery 1",
+     "frame": "body-la6-giant-hellhound/cutin-recovery-1"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, recovery 2",
+     "frame": "body-la6-giant-hellhound/cutin-recovery-2"
+    },
+    {
+     "label": "Giant Cut-in, inherited giant Pack Flanker move, recovery 3",
+     "frame": "body-la6-giant-hellhound/cutin-recovery-3"
+    }
+   ]
+  },
+  {
+   "row": "G2",
+   "cells": [
+    {
+     "label": "G2, tell 1",
+     "frame": "body-la6-giant-hellhound/pounce-tell-1"
+    },
+    {
+     "label": "G2, tell 2",
+     "frame": "body-la6-giant-hellhound/pounce-tell-2"
+    },
+    {
+     "label": "G2, tell 3",
+     "frame": "body-la6-giant-hellhound/pounce-tell-3"
+    },
+    {
+     "label": "G2, strike 1",
+     "frame": "body-la6-giant-hellhound/pounce-travel-1"
+    },
+    {
+     "label": "G2, strike 2",
+     "frame": "body-la6-giant-hellhound/pounce-strike-1"
+    },
+    {
+     "label": "G2, recovery 1",
+     "frame": "body-la6-giant-hellhound/pounce-recovery-1"
+    },
+    {
+     "label": "G2, recovery 2",
+     "frame": "body-la6-giant-hellhound/pounce-recovery-2"
+    },
+    {
+     "label": "G2, recovery 3",
+     "frame": "body-la6-giant-hellhound/pounce-recovery-3"
+    },
+    {
+     "label": "pounce-crouch 1",
+     "frame": "body-la6-giant-hellhound/pounce-crouch-1"
+    }
+   ]
+  },
+  {
+   "row": "the opening, the flinch and the fall",
+   "cells": [
+    {
+     "label": "opening",
+     "frame": "body-la6-giant-hellhound/open-2"
+    },
+    {
+     "label": "flinch 1",
+     "frame": "body-la6-giant-hellhound/flinch-1"
+    },
+    {
+     "label": "flinch 2",
+     "frame": "body-la6-giant-hellhound/flinch-2"
+    },
+    {
+     "label": "death 1",
+     "frame": "body-la6-giant-hellhound/death-1"
+    },
+    {
+     "label": "death 2",
+     "frame": "body-la6-giant-hellhound/death-2"
+    },
+    {
+     "label": "death 3",
+     "frame": "body-la6-giant-hellhound/death-3"
+    },
+    {
+     "label": "death, fading",
+     "frame": "body-la6-giant-hellhound/death-3"
+    }
+   ]
+  }
+ ],
+ "meanInk": [
+  {
+   "key": "open-2",
+   "rgb": [
+    74,
+    55,
+    45
+   ],
+   "warmOf100": 26,
+   "pixels": 57909
+  },
+  {
+   "key": "flinch-1",
+   "rgb": [
+    77,
+    53,
+    44
+   ],
+   "warmOf100": 27,
+   "pixels": 69763
+  },
+  {
+   "key": "flinch-2",
+   "rgb": [
+    76,
+    50,
+    40
+   ],
+   "warmOf100": 29,
+   "pixels": 82416
+  },
+  {
+   "key": "death-1",
+   "rgb": [
+    65,
+    51,
+    45
+   ],
+   "warmOf100": 13,
+   "pixels": 79778
+  },
+  {
+   "key": "death-2",
+   "rgb": [
+    60,
+    50,
+    46
+   ],
+   "warmOf100": 5,
+   "pixels": 58898
+  },
+  {
+   "key": "death-3",
+   "rgb": [
+    66,
+    57,
+    53
+   ],
+   "warmOf100": 3,
+   "pixels": 48481
+  }
+ ],
+ "warmIsRedOverBlueBy": 40,
+ "factsSha256": "b4364160375fb5881414b4e9a64c700c9ea2da7a9d4a24837f7ae9b14b954742"
+}
