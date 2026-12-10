@@ -2,6 +2,12 @@
 """THE RELEASE POINT AND THE SIGHT'S PLACE of the Brigand Crossbowman, measured on his kept keys.
 
   python3 assets-src/body-la1-brigand-crossbowman/release.py        writes release.json beside part.json
+  python3 assets-src/body-la1-brigand-crossbowman/release.py body-la1-brigand-crossbowman-tougher
+                                                                    the same measure on the keys of the part folder
+                                                                    named (a folder of assets-src/), written beside
+                                                                    ITS part.json (Dec 10, 2026: the tougher form's
+                                                                    keys are its own pictures, so its places are
+                                                                    measured on them and not copied)
 
 The lead's row (Dec 5, 2026, 2:15 AM MT), from game-plan/ENEMIES-behaviours.md, Single Bolt, Skirmisher ("W3 holds
 the straight aiming silhouette, sight glint at the origin"; "Shoot at height visually but use a small ground shadow
@@ -45,8 +51,10 @@ def stop(why):
 
 
 def main():
-    part = json.load(open(os.path.join(HERE, 'part.json')))
-    keys = json.load(open(os.path.join(HERE, 'keys.json')))
+    DIR = os.path.join(os.path.dirname(HERE), sys.argv[1]) if len(sys.argv) > 1 else HERE
+    if not os.path.isfile(os.path.join(DIR, 'part.json')): stop(f'{DIR} holds no part.json')
+    part = json.load(open(os.path.join(DIR, 'part.json')))
+    keys = json.load(open(os.path.join(DIR, 'keys.json')))
     per_l = part['size']['px'] / part['size']['L']
     ax, ay = part['anchor']
     tool = LS.danger_tool()
@@ -54,7 +62,7 @@ def main():
     place = lambda x, y: dict(px=[round(float(x), 1), round(float(y), 1)], forward_L=L(x - ax), up_L=L(ay - y))
     out = {}
     for name in keys['quarrel']['on']:
-        im = Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA')
+        im = Image.open(os.path.join(DIR, 'keys', name + '.png')).convert('RGBA')
         got = Q.crimson(tool, im)
         if got is None: stop(f'{name}: no crimson on a key that carries the quarrel')
         m = got[0]
@@ -66,7 +74,7 @@ def main():
     strike = part['looks'][0]['sets']['strike']
     for name in strike:
         if name not in keys['quarrel']['off']: stop(f'{name}: a key of the strike that carries the quarrel')
-        im = np.asarray(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))
+        im = np.asarray(Image.open(os.path.join(DIR, 'keys', name + '.png')).convert('RGBA'))
         solid = im[..., 3] > SOLID
         ys, xs = np.where(solid)
         x1 = int(xs.max())
@@ -84,7 +92,7 @@ def main():
         sight_key=SIGHT_KEY, sight_forward_L=sight['forward_L'], sight_up_L=sight['up_L'],
         tip_forward_L=out[SIGHT_KEY]['tip']['forward_L'], tip_up_L=out[SIGHT_KEY]['tip']['up_L'],
         pxPerL=round(per_l, 4), groundPx=[ax, ay], keys=out)
-    with open(os.path.join(HERE, 'release.json'), 'w') as f:
+    with open(os.path.join(DIR, 'release.json'), 'w') as f:
         json.dump(rec, f, indent=1); f.write('\n')
     for k in ('release_forward_L', 'release_up_L', 'sight_forward_L', 'sight_up_L', 'tip_forward_L', 'tip_up_L'):
         print(k, rec[k])
