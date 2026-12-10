@@ -30,7 +30,8 @@
 //   --edges <how>  beside any of the above: the listing of a mark's two edge lines above the weapons' looks
 //                  (paint.ts, edgesOf) is another in the page's memory alone, no file is written: off (it lays
 //                  nothing: the ground's own lines alone), whole (the lines whole, cut by no box), no-sectors
-//                  (as built less the true sectors of a cut ring's whole stretches; edge-fade.ts). A picture
+//                  (as built less the true sectors laid on a round shape's own corners; edge-fade.ts,
+//                  onCorners; what the mark's own cut lays whole of a line stays). A picture
 //                  as built less the picture `off` is what the listing paints that the ground's line does not
 //                  (row O2523 of work/OWED.md was read so). The source is turned by its own words: where they
 //                  are not found the tool stops and says so.
@@ -123,8 +124,8 @@ try {
           if (a.edges === 'whole') return turn(tail, 'edgesLess(it, sink, [], EDGE_FADE.steps);\n}');
         }
         if (file.endsWith('/src/world/marks/edge-fade.ts') && a.edges === 'no-sectors') {
-          const add = "            sink.add('sector', l.x, l.y, l.sx, l.sy, g.from + at * g.step + (m * g.step) / 2,";
-          return turn(add, add.replace('sink.add', 'if (0) sink.add'));
+          const add = "            if (!dry) to.add('sector', of.x, of.y, of.sx, of.sy, c.from + at * c.step + (m * c.step) / 2,";
+          return turn(add, add.replace('if (!dry) to.add', 'if (0) to.add'));
         }
         return null;
       },

@@ -16,8 +16,8 @@ import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { boxFade } from './box-fade';
-import { fadedLine, recorded } from './edge-fade';
-import { allOf, bandsOf, boxHole, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { fadedLine, recorded, type Ground } from './edge-fade';
+import { allOf, bandsOf, boxHole, cutParts, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -1567,6 +1567,14 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
   // whole mark: `fadedLine` says so before it lays a thing. No step: the cut square, as before the fade.
   if (steps >= 1 && length > 0 && boxes.length > 0) {
     const own = (cutters: Cutter[]): WorldSink => (cutters.length > 0 ? cutSink(sink, allOf(cutters), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink);
+    // THE GROUND'S LAY of a stroke these cutters part (edge-fade.ts, the file's head; row O2523): what `own`
+    // lays of a shape, read by the same words, and the sink under it. None where nothing cuts, or the sink
+    // given is itself one that cuts (its cut is not read here: the lines are laid as before).
+    const groundOf = (cutters: Cutter[]): Ground | null => {
+      if (cutters.length === 0 || cutting(sink, 0, 0, 0)) return null;
+      const by = allOf(cutters);
+      return { under: sink, of: (l, whole) => cutParts(by, tol, l.shape, l.x, l.y, l.sx, l.sy, l.rot, l.p0, l.p1, whole ? lap : 0, lap * STRIP.lapMost, barOf(w)) };
+    };
     const ask = { boxes, length, pad: tol, lap, steps };
     const dark = accent && flashes(sink.flashing) ? n.palette.bright : n.edge;
     // A Flier's Dive (dive.ts): each line with the break; its two closed ends a line of their own, laid after.
@@ -1589,7 +1597,7 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     const side = hole ? recorded((lay) => sideLines(lay, hole, card, n.outsetL, w.pale)) : null;
     const caps = broken && card.kind === 'round' ? recorded((lay) => rimCaps(lay, card, n.outsetL, w.dark + w.pale, broken)) : null;
     // Asked of all before any is laid: a mark is laid one way whole.
-    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(cuts), band, lines, ask)) {
+    if ((!side || side.every((l) => l.piece)) && (!caps || caps.every((l) => l.piece)) && fadedLine(own(cuts), band, lines, ask, groundOf(cuts))) {
       if (caps) fadedLine(own(cuts), caps, [{ colour: n.edge, laid: caps }], ask);
       if (side) fadedLine(own(walls), side, [{ colour: STRIP.line, laid: side }], ask);
       return;

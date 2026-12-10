@@ -302,26 +302,33 @@ describe('what is laid of a cut ring\'s line paints no device pixel in a colour 
   });
 });
 
-// A MARK THE ROOM'S WALL CUTS (row O2523 of work/OWED.md; MARKS 205): THE FAULT, COUNTED, NO LAW YET.
+// A MARK THE ROOM'S WALL CUTS (row O2523 of work/OWED.md; MARKS 205 the count, MARKS 207 the cure): LAW 3
+// FOR A MARK ITS OWN CUT PARTS.
 // WHAT WAS SEEN (MEASURED, MARKS 203 and 205, stills of the game's own page, a software GPU, the ride LA1.9
 // seed 0, the first Great Barrel's warned disk, which the arena's fence cuts; the view still): single pixels
 // on the three rims of the disk's two edge lines change from step to step, far round the ring from every
 // body, while a body's box or a number of damage moves over another part of the rim.
-// THE CAUSE (READ, and counted here without a picture): law 3 above is kept for a ring NO WALL cuts, whose
+// THE CAUSE (READ, and counted here without a picture): law 3 above was kept for a ring NO WALL cuts, whose
 // ground's line is the scene's whole ring. A mark the room's wall cuts is laid through the wall's cut
 // (src/world/marks/hole.ts, `round`): what the wall does not meet is laid as true sectors between the lines
 // of a ladder of that cut's own slices, begun wherever a slice begins, each a sector whose corners are steps
 // of ITS OWN span; what it meets, as straight pieces a slice. So the ground's line of such a mark is not the
-// ring's outline, and the edges' listing (edge-fade.ts) lays its whole stretches on the corners of the ring
-// as it was BEFORE the wall's cut, through the same cut, which parts each of them again by its own span.
-// The two lays have their corners at other places all the way round, and which pixels stray changes with
+// ring's outline, and the edges' listing (edge-fade.ts) laid its whole stretches on the corners of the ring
+// as it was BEFORE the wall's cut, through the same cut, which parted each of them again by its own span.
+// The two lays had their corners at other places all the way round, and which pixels strayed changed with
 // every step of the body's box.
-// NOT CURED (the lead's word of Dec 9, 2026, 10:52 PM MT: "no cure is ordered before it is seen in motion").
-// These clauses hold the count as it stood on the day, so that it is a figure a test holds and grows by no
-// change unseen; the cure turns every ceiling here to 0. COUNTED on Dec 9, 2026 (this file's own run), the
-// four places of the body together, of 26,196 to 47,403 pixels asked: see FAULT below. RED with every
-// ceiling at 0 on that day (12 of the 12 clauses; the guard green).
-describe('a mark the room\'s wall cuts: the edges\' listing less a body\'s box and the ground\'s line (row O2523: the fault counted, not cured)', () => {
+// THE FAULT AS IT STOOD (MARKS 205; the lead's word of Dec 9, 2026, 10:52 PM MT: "no cure is ordered before
+// it is seen in motion"): COUNTED on Dec 9, 2026 (this file's own run), the four places of the body
+// together, of 26,196 to 47,403 pixels asked: see FAULT below.
+// THE CURE (the lead's order of Dec 10, 2026, 1:08 AM MT: "The cure is your own road B: the listing follows
+// the grounds lay"; edge-fade.ts, THE GROUND'S LAY): of such a mark the listing lays what the cut itself
+// lays of each line. RED FIRST on Dec 10, 2026: every clause of the twelve with its ceiling at 0 on the
+// lay of before (173 to 293 strays a clause); the clauses of the body all the way round on the first lay
+// of the cure, which left the slices the wall meets on the ring's corners (1 to 7 strays a place there).
+// HELD NOW: no pixel strays, wherever the body stands on the rim, the slices the wall meets among the
+// places. (COUNTED on Dec 10, 2026 beyond what these clauses hold: a body at 48 places all the way round,
+// the three marks, the two windows, the three roundings: none of 9.3 million pixels asked.)
+describe('a mark the room\'s wall cuts: the edges\' listing less a body\'s box and the ground\'s line (row O2523: law 3 for a mark its own cut parts)', () => {
   // The test's own: the room's ring wall, its middle and radius (L): it crosses the left of a mark at AT;
   // and one that stands far about the whole mark.
   const CROSSING = { ring: { x: AT.x + 5, y: AT.y, r: 5.9 } } as const;
@@ -330,10 +337,16 @@ describe('a mark the room\'s wall cuts: the edges\' listing less a body\'s box a
     'a disk': { look: 'circle.Hit', size: 1.3 },
     'a ring': { look: 'ring.Heavy', size: 1.5, size2: 0.6 },
   };
+  // A greater disk, and the wall that crosses it (its middle and radius, L).
+  const GREAT = { mark: { look: 'circle.Hit', size: 3.4 }, wall: { ring: { x: AT.x + 5, y: AT.y, r: 7.2 } } } as const;
   // The body's middle on the outer rim, on the side the wall does not cut (radians from the mark's own way).
   const WAYS = [-0.41, -0.13, 0.08, 0.37] as const;
+  // And all the way round: beside the wall's two crossings of the rim, on the slices the wall meets, and
+  // behind the wall, where the body's box still reaches the lines (six of the 48 places counted on the day).
+  const ROUND = [-3.093, -2.57, -2.046, -1.522, 1.75, 2.405] as const;
   const ROUNDINGS: [string, number][] = [['the outlines as made', 0], ['every corner rounded to a 16th of a device pixel', 16], ['every corner rounded to a 256th of a device pixel', 256]];
-  // THE FAULT AS COUNTED (stray pixels at the four places of the body together), by mark, window and rounding.
+  // THE FAULT AS IT WAS COUNTED BEFORE THE CURE (stray pixels at the four places of the body together), by
+  // mark, window and rounding: history, said in the failure's sentence.
   // (most of them far from the body: the computer, a disk 161 of 173, 198 of 214, 164 of 176; a ring 162 of
   // 180, 180 of 193, 156 of 174; the upright phone, a disk 219 of 241, 233 of 261, 215 of 236; a ring 255 of
   // 285, 266 of 293, 252 of 282.)
@@ -343,12 +356,12 @@ describe('a mark the room\'s wall cuts: the edges\' listing less a body\'s box a
     'a disk, the upright phone, 0': 241, 'a disk, the upright phone, 16': 261, 'a disk, the upright phone, 256': 236,
     'a ring, the upright phone, 0': 285, 'a ring, the upright phone, 16': 293, 'a ring, the upright phone, 256': 282,
   };
-  const sumOf = (mark: WorldItem, r: number, px: number, points: number, parts: number): { sum: number; far: number; asked: number; cuts: number } => {
+  const sumOf = (mark: WorldItem, r: number, px: number, points: number, parts: number, ways: readonly number[] = WAYS): { sum: number; far: number; asked: number; cuts: number } => {
     let sum = 0;
     let far = 0;
     let asked = 0;
     let cuts = 0;
-    for (const way of WAYS) {
+    for (const way of ways) {
       const got = strays(mark, px, points, bodyAt(mark.x + Math.cos(mark.angle + way) * r, mark.y + Math.sin(mark.angle + way) * r), parts);
       sum += got.all;
       far += got.far;
@@ -361,17 +374,51 @@ describe('a mark the room\'s wall cuts: the edges\' listing less a body\'s box a
   for (const [window, px, points] of WINDOWS) {
     for (const [name, m] of Object.entries(CUT_MARKS)) {
       for (const [rounding, parts] of ROUNDINGS) {
-        it(`${name} the wall crosses, on ${window}, ${rounding}: no more pixels stray than were counted on the day`, () => {
+        it(`${name} the wall crosses, on ${window}, ${rounding}: with a body on its rim on the side the wall does not cut no pixel strays`, () => {
           const mark = item('hazard', { ...m, ...AT, ...LIVE, paintCut: CROSSING });
           // The wall cuts the mark: its whole lines hold the straight pieces of a wall's cut.
           expect(edges(mark, px, points, null).some((p) => p.shape === 'tri')).toBe(true);
           const got = sumOf(mark, m.size, px, points, parts);
           expect(got.cuts, 'the body cuts the lines').toBe(WAYS.length);
-          expect(got.sum, `stray pixels at the ${WAYS.length} places of the body: ${got.sum} (${got.far} far from the body) of ${got.asked}`).toBeLessThanOrEqual(FAULT[`${name}, ${window}, ${parts}`] ?? 0);
+          expect(got.sum, `stray pixels at the ${WAYS.length} places of the body: ${got.sum} (${got.far} far from the body) of ${got.asked}; before the cure ${FAULT[`${name}, ${window}, ${parts}`]}`).toBe(0);
         });
       }
     }
   }
+
+  for (const [window, px, points] of WINDOWS) {
+    for (const [name, m, wall] of [...Object.entries(CUT_MARKS).map(([n, c]) => [n, c, CROSSING] as const), ['a great disk', GREAT.mark, GREAT.wall] as const]) {
+      for (const [rounding, parts] of ROUNDINGS) {
+        it(`${name} the wall crosses, on ${window}, ${rounding}: with a body all the way round its rim, on the slices the wall meets too, no pixel strays`, () => {
+          const mark = item('hazard', { ...m, ...AT, ...LIVE, paintCut: wall });
+          expect(edges(mark, px, points, null).some((p) => p.shape === 'tri')).toBe(true);
+          const got = sumOf(mark, m.size, px, points, parts, ROUND);
+          expect(got.cuts, 'the body cuts the lines').toBeGreaterThanOrEqual(4);
+          expect(got.asked).toBeGreaterThan(20000);
+          expect(got.sum, `stray pixels at the ${ROUND.length} places of the body: ${got.sum} (${got.far} far from the body) of ${got.asked}`).toBe(0);
+        });
+      }
+    }
+  }
+
+  // THE PRICE, HELD (edge-fade.ts, THE PRICE, SAID): the met slices are laid of the cut's own pieces, so a body
+  // beside the wall's crossing costs more parts than before the cure. Counted on the day of the cure, the most
+  // at one place of the body: 322 (a disk, the upright phone, at way 1.75); before the cure 129. The ceiling
+  // is the test's own, a tenth over the count: a lay that grows past it is to be looked at, not waved through.
+  it('the price, held: at no place of the body does the listing lay more than 355 parts, and the whole listing no more than 51', () => {
+    let most = 0;
+    for (const [, px, points] of WINDOWS) {
+      for (const [m, wall] of [...Object.values(CUT_MARKS).map((c) => [c, CROSSING] as const), [GREAT.mark, GREAT.wall] as const]) {
+        const mark = item('hazard', { ...m, ...AT, ...LIVE, paintCut: wall });
+        expect(edges(mark, px, points, null).length).toBeLessThanOrEqual(51);
+        for (const way of [...WAYS, ...ROUND]) {
+          most = Math.max(most, edges(mark, px, points, bodyAt(mark.x + Math.cos(mark.angle + way) * m.size, mark.y + Math.sin(mark.angle + way) * m.size)).length);
+        }
+      }
+    }
+    expect(most).toBeGreaterThan(129);
+    expect(most).toBeLessThanOrEqual(355);
+  });
 
   it('a guard: a mark the room\'s wall stands far about is laid as one no wall cuts, and no pixel strays (law 3)', () => {
     for (const [, px, points] of WINDOWS) {
