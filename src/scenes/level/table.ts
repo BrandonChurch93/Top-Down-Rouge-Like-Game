@@ -8,7 +8,7 @@ import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, Ri
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
-import { lookFor } from '../../world/index';
+import { frameInfo, lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
@@ -1473,7 +1473,8 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 }
 
 /**
- * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * The sink `s` for a standing solid that gives way: the picture that stands, every one whose frame says it
+ * stands (src/contracts/world.ts, FrameStand.lies) and, of those that say nothing, the last its painter lays
  * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
  * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
  * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
@@ -1494,7 +1495,10 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      // Which picture stands: the frame's own word (FrameStand.lies), and by the count where it says nothing
+      // (measure.ts, turnedBoxOf, reads the same).
+      const lies = frameInfo(frame)?.lies;
+      if (lies === 'stands' || (lies === undefined && made.seen > made.give.flat)) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;

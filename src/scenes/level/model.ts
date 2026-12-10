@@ -40,7 +40,7 @@ import { BEAT_STRIKE, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTic
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
+import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, standTop, standsOver, stepGive, strengthsAt, topAcross, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
 import { markOutsetL } from './in-mark';
@@ -301,13 +301,17 @@ const hiddenAcross = { from: 0, to: -1 };
  * it, lies between the two sides of what stands of the solid (give-way.ts, GiveWay.footLeft, footRight) and,
  * in every column it reaches into, under the top of what stands there (standTop). On return boxInFrame
  * holds the body's box in the frame.
- * PICK (the scene knows a picture's box and not its outline): the solid is its ground shape raised by its
- * picture's height (GiveWay.high), so a solid may still give way to a body of which a strip shows past the
- * solid's own outline, at a round shoulder.
+ * WHERE THE PICTURE SAYS ITS TOPS (the mapper's row O1261; give-way.ts, GiveWay.strips): under the painted top
+ * of every strip the body's box reaches into, so a body whose head shows over a round shoulder is not hidden.
+ * PICK, for a picture that says none (the scene then knows a picture's box and not its outline): the solid is
+ * its ground shape raised by its picture's height (GiveWay.high), so a solid may still give way to a body of
+ * which a strip shows past the solid's own outline, at a round shoulder.
  */
 function bodyHidden(g: GiveWay, x: number, y: number, r: number): boolean {
   const b = bodyBox(g, x, y, r);
   if (b.x0 < g.footLeft || b.x1 > g.footRight || b.y0 < g.y0 || b.y1 > g.y1) return false;
+  // The painted tops, where the picture says them: no strip the body reaches stands lower than the body's top.
+  if (g.strips > 0) return b.y0 >= topAcross(g, b.x0, b.x1, true);
   columnsAcross(g, b.x0, b.x1, hiddenAcross);
   for (let c = hiddenAcross.from; c <= hiddenAcross.to; c++) if (b.y0 < standTop(g, c)) return false;
   return true;
@@ -2899,6 +2903,8 @@ export class SceneModel {
       g.painted = false;
       g.pictures = 0;
       g.flat = 0;
+      let tops: readonly number[] | null = null;
+      let mirror = false;
       const painter = lookFor('solid', so.class, '');
       if (painter) {
         probe.kind = 'solid'; probe.id = so.id; probe.x = sh.x; probe.y = sh.y; probe.size = sh.r; probe.look = so.class;
@@ -2915,6 +2921,8 @@ export class SceneModel {
           frameOf(g, sh.x, sh.y, box.rot);
           g.x0 = box.x0; g.y0 = box.y0; g.x1 = box.x1; g.y1 = box.y1; g.painted = true; g.pictures = box.pictures;
           g.flat = allStand ? 0 : box.pictures - 1;
+          tops = box.top;
+          mirror = box.mirror;
         }
       }
       // The solid's ground shape in the frame of its picture: a wall's spine is turned back as its picture is turned.
@@ -2927,6 +2935,8 @@ export class SceneModel {
         local = t;
       }
       const fresh = columnsOf(g, local) || asItStands;
+      // The painted tops of the one picture that stands, where its frame says them (row O1261).
+      topsOf(g, tops, mirror);
       const n = g.n;
       for (let c = 0; c < n; c++) { wantLoss[c] = 0; wantOver[c] = 0; }
       if (g.painted) {
