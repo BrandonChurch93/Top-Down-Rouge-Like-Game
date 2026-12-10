@@ -2,6 +2,25 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 4:47 PM MT: main caf5e0f3 laid under the data head by ONE merge, and the unread lists mended over it (the lead's pb47). The data set does not move.
+
+**What.** Two commits over 66fcd1ee9e0bf1a960728c8e385eaef0fde8a27d on `agent/pipeline_builder-data-joined`.
+- The merge 29e53fa3dfb9774708d60b5b0c03d5ec054183e3 of main caf5e0f39584da7758476ae93e2bed3e05424660. Two knots, both in files my script makes: assets-src/mutations/recipe.json and public/assets/mutations/pack.json (main's wrote a count of places, this line's writes "the places"). Both made anew by `node pipeline/mutation-pictures.mjs --recipe` and the plain run, no line by hand; they came out as this line had them, and no picture moved. src/data made anew by `node pipeline/data.mjs`: the same files.
+- The mend, this commit: the three hand-read lists, by the readers' own words (my script of the round before, run once). pipeline/data-unread.read.tsv: 8 rows out, each an offer a file of the game now takes (views.landRuleWords, lordNumbers, lordWords, cueNumbers, eliteSummons, eliteNames, landRuleCarriers; settingOfLand). pipeline/settings-unread.read.tsv: 45 readings that no longer stood: 39 lines pointed anew (the same words, on another line), the 5 settings of the lords' shared cards read anew by their key of views.lordNumbers, 1 row out (bolt_track_ghost_strength, which the list now places). pipeline/words-unread.read.tsv: 78 lines pointed anew. tests/data/elite-summons.test.ts l.5 to 8: the comment said the elites bear the child's name in their code; they read the view now (src/sim/enemies/elites/reads.ts).
+
+**MEASURED on the tree of this commit.**
+- The three readers (`node pipeline/data-unread.mjs`, `settings-unread.mjs`, `words-unread.mjs`): 0 under every heading of the hand-read part (readings that no longer stand, no reading, a reading of what is now taken); 25 of 25, 145 of 145 and 125 of 125 read. Before the mend: 7 and 8 in the data's, 45 in the settings', 78 in the words'.
+- Data set 238dabafa6efb9ba0be6dcd4be429724041811e9e55ae4d2d7e9158db5dc224b, as before the merge. `--check`: src/data/ equals a fresh build, 99 files. `node pipeline/mutation-pictures.mjs --check`: PASS, 37 files.
+- `node --test pipeline/tests/`: 330 of 330. `npx tsc --noEmit -p .`: 0.
+- Vitest, each file alone, 157 files, 1,268 tests, all passed: the 146 files of tests/data; tests/engine-math; tests/no-clock; tests/ui/mutation-art; tests/sim/boss/giant-death-land-rules; tests/app sound-door, sound-signals; tests/sound ends, owed, elite, deaf (328 s); tests/tools/gate2.
+- Over the enemies' head (a local join of his 1b7666af with 66fcd1ee, never pushed, before this merge): the 146 files of tests/data, each alone, 910 tests, all passed. His two files of ENOENT in a thin clone (mutation-pictures, chest-show-ground) pass where the files are.
+
+**Stored rides.** Not played, none stored. The data set does not move by these two commits; it moves against main by this line's earlier heads (the block of 3:17 PM), so the round makes the rides anew once, as ruled.
+
+**What a player sees.** Nothing from these two commits.
+
+**NOT DONE.** No whole test list and no whole build. The scene's builder is owed main's sha for `elitePartPlanters` when this line is in main; it is not in caf5e0f3.
+
 ## Dec 10, 2026, 3:44 PM MT: row O969 turns two tests of tests/data: the knight who stands steps to a chest. The data set does not move.
 
 **Why.** STATED (the enemies' builder, 3:35 PM; the lead's en32 and en44 as he quotes them): O969 is ruled yes, "it stands, as the plan has the chase end at touch": a chasing body halts where its circle touches the knight's hurt circle, so a felled elite's chest lies a body's radius off a knight who stands. MEASURED on a join of his 1b7666af00ee8c8516c09d0b4ecc9336e6264958 with this line (a local branch, never pushed), the tests as they stood, each alone: tests/data/first-level-beats-in-play.test.ts 2 failed, 9 passed of 11; tests/data/first-level-end-in-play.test.ts 2 failed, 16 passed of 18, "0 chests opened of 6 dropped". This is the failing test first.
