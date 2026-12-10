@@ -253,8 +253,36 @@ describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holyc
     for (const n of NAMES) for (let i = 0; i < 3; i++) expect(raised.sweepStop[n]![i], n).toBeCloseTo(raised.sweep[rig.halt[0]!]![n]![i]! - raised.sweep[rig.gallop[0]!]![n]![i]!, 4);
   });
 
-  it('is the offer of the film as ruled (the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10)`)', () => {
-    expect(marks.sweep.beat).toEqual(film.offer);
+  it('is the offer of the film as ruled (the lead, Dec 7, 2026, 8:50 AM MT: `THE OFFER GOES INTO THE RIG AT BOTH GAITS AS MARKED (assets-src/mount-destrier/holy-sweep-film.json l.10)`), but for the far wing at the halt and the near wing at the gallop', () => {
+    expect(marks.sweep.beat.near.halt).toEqual(film.offer.near.halt);
+    expect(marks.sweep.beat.near.gallop).not.toEqual(film.offer.near.gallop);
+    expect(marks.sweep.beat.far.gallop).toEqual(film.offer.far.gallop);
+    expect(marks.sweep.beat.far.halt).not.toEqual(film.offer.far.halt);
+  });
+
+  it('leaves the far wing where it is on every key the beat plays as the halt, the two standing keys and the two rearing keys, as at the gallop (the lead, Dec 7, 2026, 9:58 AM MT: `the far wing is not moved by the beat at the halt, as at the gallop, tone as built ... every key of the halt the beat plays on, not halt-1 alone`)', () => {
+    expect(marks.sweep.beat.far.halt).toEqual([0, 0, 0]);
+    // every key of the rig that is no key of the gallop is one of these: no key is left out
+    expect([...rig.halt, ...rig.rear].sort()).toEqual(Object.keys(raised.sweep).filter((key) => !rig.gallop.includes(key)).sort());
+    expect(rig.halt.length + rig.rear.length).toBeGreaterThan(1);
+    for (const key of [...rig.halt, ...rig.rear]) expect(raised.sweep[key]![raised.far], key).toEqual([0, 0, 0]);
+    expect(raised.sweepStop[raised.far]).toEqual([0, 0, 0]);
+  });
+
+  it('gives the near wing at the gallop THE ARC SHORTER, on every key of the gallop: turned half as far as the film\'s offer turned it and the same way, its root moved half as far to the side and less far down (the lead, Dec 7, 2026, 10:43 AM MT, on the look gallop-legs-look.py of fe0a6fc2, its row 2: `YOUR PICK (2) YES, the arc shorter, as the working trade; it changes my working pick sweep.beat.near.gallop and I change it`)', () => {
+    const [ox, oy, odeg] = film.offer.near.gallop, [mx, my, deg] = marks.sweep.beat.near.gallop;
+    expect(odeg).not.toBe(0);
+    expect(deg).toBe(odeg / 2);
+    expect(mx).toBe(ox / 2);
+    expect(Math.sign(my)).toBe(Math.sign(oy));
+    expect(Math.abs(my)).toBeLessThan(Math.abs(oy));
+    expect(rig.gallop.length).toBeGreaterThan(1);
+    for (const key of rig.gallop) {
+      const [x, y, rot] = raised.sweep[key]![raised.near]!;
+      expect(x, key).toBeCloseTo(mx, 4);
+      expect(y, key).toBeCloseTo(my, 4);
+      expect(rot, key).toBeCloseTo((odeg / 2) * (Math.PI / 180), 4);
+    }
   });
 
   it('turns the near wing the OTHER way than the stop turns it, at both gaits (down and out from him, clear of the cape), and leaves the far wing where it is at the gallop', () => {
@@ -264,7 +292,6 @@ describe('the sweep\'s beat as the rig tells it (assets-src/mount-destrier/holyc
       expect(Math.sign(rot), key).toBe(-Math.sign(raised.stop[raised.near]![2]!));
     }
     for (const key of rig.gallop) expect(raised.sweep[key]![raised.far], key).toEqual([0, 0, 0]);
-    expect(raised.sweep[rig.halt[0]!]![raised.far]![2]).toBeLessThan(0);
   });
 
   it('leaves the ring where it is: the ring is moved by no sweep', () => {

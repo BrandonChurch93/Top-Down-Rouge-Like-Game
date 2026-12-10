@@ -30,6 +30,8 @@ export const THREAD = 'thread';
  * word is typed here and held by a test on a real dive, tests/sim/weapons/shape_hits.test.ts).
  */
 const DIVE = 'dive';
+/** The Wild Hunt: the circle of a mark on a marked body (the_wild_hunt.ts, `tick`, which says it `mark<body>`). */
+export const MARK = 'mark';
 
 /** ALWAYS: a picture on every tick it stands. IN_FLIGHT: a picture only while it is a shot in flight (WeaponShape.flight). */
 type Picture = 'always' | 'inFlight';
@@ -44,6 +46,8 @@ type Picture = 'always' | 'inFlight';
  * - The puff and the spread mark the nearest few bodies in a circle they SEARCH, not every body in it.
  * - A falcon in flight hits nothing until it lands (storm_falcons.ts, `advance`: the flight returns before
  *   any hit); landed, the same shape is the strike's own area. The Wild Hunt's falcons are the same flock.
+ * - The circle of a mark shows which body the Hunt's arrows home on (BALANCE-weapons.md l.1122): the dive that
+ *   laid the mark has hit already, and no body is hit by the circle.
  * PICK (the contract's sentence names the kinds; no line of the plan lists the shapes): a line's AREA that
  * acts on every body in it is a box that hits, though it deals no damage of its own: the Steel line's pulse
  * (it pushes), the Storm line's sparks (they Shock), the Holy line's wings (they sweep), beside the Frost
@@ -57,7 +61,7 @@ const PICTURES: Readonly<Record<string, Readonly<Record<string, Picture>>>> = {
   [mutationId('blight')]: { [PUFF]: 'always', [SPREAD]: 'always' },
   blight_curse: { [THREAD]: 'always' },
   storm_falcons: { [DIVE]: 'inFlight' },
-  the_wild_hunt: { [DIVE]: 'inFlight' },
+  the_wild_hunt: { [DIVE]: 'inFlight', [MARK]: 'always' },
 };
 
 /** The name the weapon said this shape under, read from the names the frame keeps beside the ids (frame.ts, writeShapes). */

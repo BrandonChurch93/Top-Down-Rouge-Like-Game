@@ -135,12 +135,16 @@ describe('the ride\'s lesson on a real ride (Screen 15 (1))', () => {
     // Out by Pause's own prompts (Leave, End the run, its confirm), the rider never steered and the lesson's time not run.
     expect(core.act('pause')).toBe('input');
     core.step();
+    const tick = core.state()!.clock.tick;
     for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) {
       expect(core.act(id), id).toBe('input');
       core.step();
     }
-    expect(core.state()!.run.end).not.toBeNull();
-    expect(core.state()!.clock.tick).toBeLessThan(captionTicks());
+    // End the run goes to the Main menu (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3)): no ride stands;
+    // its clock stood under the Pause from the tick read there.
+    expect(core.state()).toBeNull();
+    expect(core.screen().id).toBe('main_menu');
+    expect(tick).toBeLessThan(captionTicks());
     expect(core.ui().lessonsSeen ?? []).not.toContain(RIDE);
     core.openScreen('title', 'first_ride');
     core.act('menu.title.ride');

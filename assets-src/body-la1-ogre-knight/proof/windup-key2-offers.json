@@ -1,0 +1,93 @@
+{
+ "made": "assets-src/body-la1-ogre-knight/windup-key2-offers.py",
+ "window": "phoneUpright",
+ "pxPerL": 128.5889229720473,
+ "zoom": 3,
+ "floorOf": 20261202,
+ "key1": {
+  "asCutPx": [
+   122,
+   140
+  ],
+  "shownPx": [
+   117,
+   135
+  ]
+ },
+ "idlePx": [
+  130,
+  135
+ ],
+ "key3Px": [
+  116,
+  115
+ ],
+ "offers": {
+  "A": {
+   "what": "take 5's key 2 as it lies: the slab thrown up, the front leg thrown out, the rim leaning back",
+   "from": "windup-take5/t5_windup.png",
+   "figure": 3,
+   "scaleBy": "windup-take5/t5_windup.png",
+   "px": [
+    152,
+    138
+   ]
+  },
+  "B": {
+   "what": "take 6's key 2: both feet planted, the weight on the rear heel; the rim still leans back",
+   "from": "not-kept/t6_windup.png",
+   "figure": 3,
+   "scaleBy": "not-kept/t6_windup.png",
+   "px": [
+    138,
+    127
+   ]
+  },
+  "C": {
+   "what": "take 7's key 2 (asked with the paste-up of row D passed in): planted; the rim still leans back",
+   "from": "not-kept/t7_windup.png",
+   "figure": 3,
+   "scaleBy": "not-kept/t7_windup.png",
+   "px": [
+    136,
+    133
+   ]
+  },
+  "D": {
+   "what": "NOT PAINTED, a paste-up by script: take 6's key 2 with its slab mirrored so that the rim leans forward (the arm a flat bar): what a mend by hand would paint",
+   "from": "passed-in/t7-guide.png",
+   "figure": 1,
+   "scaleBy": "not-kept/t6_windup.png",
+   "px": [
+    140,
+    127
+   ]
+  },
+  "E": {
+   "what": "no key 2: the tell of two keys, 1 then 3"
+  }
+ },
+ "floors": {
+  "palest": {
+   "atPx": [
+    368,
+    46
+   ],
+   "sidePx": 184,
+   "luminance": 0.262096191926428
+  },
+  "darkest": {
+   "atPx": [
+    644,
+    1656
+   ],
+   "sidePx": 184,
+   "luminance": 0.19067380855601124
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Ogre-Knight's wind-up, the offers of key 2 for a ruling (take 5, take 6, take 7, a paste-up with the rim forward, and the tell of two keys), reduced by script to the game's size, upright phone, main d76bc4f5 - 3200x3794.jpg",
+  "bytes": 2881741
+ },
+ "eye": "WHAT A FRESH EYE SEES (the painter's word after the look at this sheet at its full size, Dec 6, 2026, 7:16 PM MT; no measure, by the kinds of kit/FAULTS.md): A is the largest change of outline and the one that reads wrong: a stagger or a kick, a foot in the air (`one thing reads as another`, `motion that stutters or floats`). B stands: both feet down, he sits back and the slab comes up off his chest with his head clear of it: at the game's size it reads as a heavy body gathering behind its shield, and the outline is wider and lower than key 1's; its only departure is the rim, which leans back where the plan says forward (l.170). C is B with less of it: taller, the slab nearer the chest, the least change from key 1. D shows what the plan's words give: the slab's top juts out in front of him and the outline is plainly another; but it is a paste-up, the arm is a bar and the cut edges show: as it lies it is `unfinished`, and a mend by hand must paint an arm and the tunic behind the slab. E has no warning between key 1 and the crouch: the tell is two stills, the second 0.5 s before the strike. MY PICK: B rides now (cut, edged, baked, judged and shown by the game's painter first); D as a mend by hand of B is the better picture by the plan's words and is asked of the lead as a row behind it, not built on my own word."
+}

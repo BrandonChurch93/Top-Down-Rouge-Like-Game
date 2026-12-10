@@ -23,9 +23,10 @@ import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
+import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
+import { barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
 import type { Family } from '../ui/window-rule';
@@ -388,6 +389,15 @@ export interface Core {
   halt(): void;
   /** True from `halt` on. */
   halted(): boolean;
+  /**
+   * THE STILLED RIDE AS THE WINDOW STANDS, for the picture under the plate (row O2202; the lead's order of Dec 9,
+   * 2026, 2:35 AM MT: "a door of the core that gives a copy of the stilled state with the view of the window as
+   * it stands"). Under the plate no step is taken, so a window laid under it is never told to the rules
+   * (`setWindow`); this is the state as it stood with the view the input `view` would have laid, in the same
+   * thousandths (src/sim/loop/sim.ts, `view`; src/sim/contract/state.ts `setViewBase`). A copy: the ride's own
+   * state, its hash and its replay are not touched, and no step is taken. Null where no plate stands.
+   */
+  stilled(): State | null;
   /** The review door the core was made with (src/app/review-door.ts); null in the plain build. */
   readonly review: ReviewDoor | null;
   /**
@@ -1771,7 +1781,7 @@ export function createCore(options: CoreOptions): Core {
         // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
         sinceEnd = 0;
         settle(state);
-        afterEnd(event.route);
+        afterEnd(event.route, event.bankedGold);
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
         // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
         if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
@@ -1795,7 +1805,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ruleStep(state, report.events);
     if (sim !== null) handShows(state);
     cues.note(state, report.events);
-    rowsUnder.note(state, optionsNow().reduceMotion);
+    rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
     return true;
   }
@@ -2006,10 +2016,16 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
 
-  /** True while a hand, a chest or a prompt stands over the run, or the ride is over: no field runs that a stalled frame could cost. */
+  /**
+   * True while a hand, a chest or a prompt stands over the run, a Pause stands, or the ride is over: no field
+   * runs that a stalled frame could cost. THE PAUSE (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (4): "no
+   * field runs under a Pause, so a stalled frame under a Pause that stands presses nothing"): a focus lost told
+   * in the frame that takes Resume laid the Pause again in the same step (src/sim/loop/sim.ts takes it as the
+   * input `pause`), and the button did nothing.
+   */
   function standsUnder(state: State): boolean {
     const run = state.run;
-    return run.overlay !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+    return run.overlay !== null || run.pause !== null || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -2024,7 +2040,7 @@ export function createCore(options: CoreOptions): Core {
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
-  function afterEnd(route: string): void {
+  function afterEnd(route: string, banked: number): void {
     store.setHasSave(true);
     if (route === 'restart' && readsOnly()) leaveRun(); // a page that reads only starts no ride (exact-rules l.129, H6)
     else if (route === 'restart' && last !== null) {
@@ -2046,8 +2062,23 @@ export function createCore(options: CoreOptions): Core {
       // copy it carries what the door says now.
       review?.atStart(start);
       begin(start, seed, capRowOfWindow());
+      // The line of what the Restart kept stands as the new ride opens, before the level's Found banner
+      // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100). Where nothing
+      // was kept there is no notice and the Found banner counts from the level's start (the lead's ruling of
+      // Dec 9, 2026, 8:56 AM MT: `keptWorthSaying`).
+      if (keptWorthSaying(banked)) {
+        ui.restartKept = banked;
+        ui.foundFrom = keptEndsAt();
+      }
       keepRide();
-    } else if (route === 'leave') leaveRun();
+    } else if (route === 'leave' || route === 'endRun') {
+      // END THE RUN GOES TO THE MAIN MENU (the lead's order of Dec 9, 2026, 12:53 AM MT, sa8 (3);
+      // game-plan/GAME-PLAN-exact-rules.md l.113: "End the run | Death share only | ... | Main menu with terminal
+      // receipt"; l.224, J18: "End the run banks 75 and goes Main"). The pay stays: the rules ended the ride and
+      // `settle` has taken its receipt above; no Defeat stands between. The line of what was kept on Main waits
+      // for its words (no key of src/data/text.json gives it).
+      leaveRun();
+    }
   }
 
   /**
@@ -2121,6 +2152,16 @@ export function createCore(options: CoreOptions): Core {
       facing = undefined;
     },
     halted: () => halted,
+    stilled() {
+      if (!halted || sim === null) return null;
+      const copy: State = { ...sim.state, view: { ...sim.state.view } };
+      // PICK (the order names the door and no way): the copy's view is laid by the rules' own `setViewBase` from
+      // the same whole thousandths the input `view` carries, as src/sim/loop/sim.ts lays it (`layView` of
+      // src/ui/hud-top.ts: the input's unit is named there alone); the window of the solids (the field's
+      // `solidsWindow`, a part of a step) is not moved: nothing of it is drawn.
+      layView(copy, viewInputOf(viewNow()));
+      return copy;
+    },
     review,
     onRelaunch: null,
     // The view of a land that did not load is a screen of its own, and stays while the door is asked again.
@@ -2270,7 +2311,7 @@ export function createCore(options: CoreOptions): Core {
       // Pause; a stall in a running field pauses as built"). PICK (BALANCE-feel.md l.412 and l.536 name the
       // stall of a field that runs and say nothing of a screen that stands over it): what is read is the
       // contract's own `run.overlay` (a hand, a chest, the revive prompt) and the run's phases after the ride;
-      // a Pause that already stands and a freeze are no such screen. Undone by this one condition.
+      // a freeze is no such screen; a Pause that stands is one since Dec 9, 2026 (`standsUnder`). Undone by this one condition.
       // THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
       // figure to the screen"): where no Pause stood, the rules were told and the Pause stands after the step,
       // the frame's own length and the tick it stalled at are kept for the screen (RunFacts.selfPause); `step`

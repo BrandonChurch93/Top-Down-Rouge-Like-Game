@@ -72,10 +72,9 @@ describe('the first meetings of Land 7 (ENEMIES-behaviours.md l.705 to l.713, th
     expect(CELLS.some((cell) => asked(cell).length > 1)).toBe(true);
   });
 
-  // RULE R47 (the lead, 3:41 PM MT, Dec 9, 2026): a difference is an expected fail that names its code, its
-  // lines of the plan and the owner of its cure, in the form Land 2 wrote (tests/lands/la2/level.ts, owedName);
-  // its row stands in tests/tools/skips.list.ts. The owner of the cure writes `it` for `it.fails` and takes
-  // the row out in the sha of the cure: vitest reds this place when the cure has made it pass.
+  // This place was the land's difference D1 (rule R47: an expected fail, its row in tests/tools/skips.list.ts)
+  // until the enemies builder's cure of the lessons' order (the keeper's row O2359) was merged under this
+  // line, Dec 9, 2026: the owner of the cure wrote `it` for `it.fails` and took the row out in his sha.
   it('on every level of the table the lessons come in the cell\'s order', () => {
     for (const cell of CELLS) expect(lessonRoles(data, cell.level), cell.level.id).toEqual(asked(cell));
   });

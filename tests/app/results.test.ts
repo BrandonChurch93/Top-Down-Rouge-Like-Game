@@ -12,19 +12,18 @@ import { landCode } from '../../src/app/save/index';
 import showcase from '../../config/showcase.json';
 import { compose } from '../../src/ui/compose';
 import { nameOf, words } from '../../src/ui/words';
-import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField } from './helpers';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField, toDefeat } from './helpers';
 /** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
 const RIDING = ['hud', 'teach_captions'];
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
-const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
-/** A ride of the first level ended by End the run: the Defeat. */
+/** A ride of the first level ended by a real death (./helpers `toDefeat`): the Defeat. */
 function defeated(window?: string): Core {
   const core = makeCore(window);
   core.act('menu.title.ride');
   core.step();
-  for (const id of END) { core.act(id); core.step(); }
+  toDefeat(core);
   return core;
 }
 /** The level ridden, by the land's code and the level's number. */

@@ -20,7 +20,7 @@ import type { Enemy, EnemyAct, EnemyForm, HudRect, State } from '../../src/sim/c
 import { drawnHeightL } from '../../src/scenes/level/bodies';
 import type { Core } from '../../src/app/core';
 import { LIVE_SCREENS } from '../../src/ui/flow';
-import { HUD_OVER_PARTS, partsUnderBody, stripBottomPx, TOP_PINS, UNDER_BODY_SHARE } from '../../src/ui/hud-top';
+import { BLOCK_PIECES, HUD_OVER_PARTS, partsUnderBody, stripBottomPx, TOP_PINS, UNDER_BODY_SHARE } from '../../src/ui/hud-top';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import * as thin from '../../src/ui/slots-thin';
 import { thinUnder } from '../../src/ui/slots-thin';
@@ -120,10 +120,10 @@ function met(state: State, strip: readonly HudRect[], feet: { x: number; y: numb
 }
 
 describe('the pieces of the top strip, by the HUD\'s own files', () => {
-  it('the binder names them, and the list of every part a strength is kept for holds the rows of slots and them', () => {
+  it('the binder names them, and the list of every part a strength is kept for holds the rows of slots, them and the pieces of the boss\'s block', () => {
     expect(NAMES.length).toBeGreaterThan(FULL);
     expect(cure.THIN_PARTS).toBeDefined();
-    expect([...cure.THIN_PARTS!].sort()).toEqual([...Object.keys(HUD_OVER_PARTS), ...NAMES].sort());
+    expect([...cure.THIN_PARTS!].sort()).toEqual([...Object.keys(HUD_OVER_PARTS), ...NAMES, ...Object.keys(BLOCK_PIECES)].sort());
   });
 
   for (const window of WINDOWS) {

@@ -88,6 +88,12 @@ function walk(f: BossFixture, each: () => void): Seen[] {
   return [...seen.values()];
 }
 
+/**
+ * The limit of a test of this file, in milliseconds: each rides the real rules on a fixture (the lead's rule 1
+ * of Dec 4, 2026, 1:22 AM MT: a test that rides the real rules names its limit). A named number of its own.
+ */
+const RIDE_MS = 240_000;
+
 describe('the boss\'s lanes of a run in the picture, on the boss\'s fixture', () => {
   it('the Siege-Breaker\'s Charge: the whole lane in the tell, cleared behind the leading edge in the strike', () => {
     // The first fight of the first level's list after its giant (tests/sim/boss/breaker.test.ts, `ogre`).
@@ -104,7 +110,7 @@ describe('the boss\'s lanes of a run in the picture, on the boss\'s fixture', ()
       // By the end of the run more than half of the lane lies cleared.
       expect(s.start, s.attack).toBeGreaterThan(s.len / 2);
     }
-  });
+  }, RIDE_MS);
 
   it('the giant Charger\'s lunges: a `once` lane with a box for a footprint is ground, whole in the tell, cleared behind the body in the strike', () => {
     const RAM = 'Giant Ram, inherited giant Telegraphed Charger move';
@@ -134,5 +140,5 @@ describe('the boss\'s lanes of a run in the picture, on the boss\'s fixture', ()
       expect(s.live, s.attack).toBeGreaterThan(0);
       expect(s.cut, s.attack).toBeGreaterThan(0);
     }
-  });
+  }, RIDE_MS);
 });

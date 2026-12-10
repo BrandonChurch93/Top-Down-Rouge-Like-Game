@@ -82,6 +82,8 @@ const aim = (bed: Bed, e: Enemy, card = RAM, plain = plainOf(bed, e)): Vec | nul
 /** A tell of the boss's own for its body (src/sim/boss/index.ts lays it so: owner 'boss', the body's number). */
 function tell(bed: Bed, e: Enemy): Hazard {
   const never = Number.MAX_SAFE_INTEGER;
+  // The boss writes what its body's card does now on the tick it tells one (E15, Enemy.act; index.ts, showFight).
+  e.act = { state: 'tell', since: bed.state.clock.tick, until: never, card: RAM, dir: plainOf(bed, e) };
   return addHazard(bed.state, {
     ownerId: e.id, owner: 'boss', attack: 'Giant Ram', card: RAM, class: 'Heavy', phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, liveAt: never, endAt: never, once: true, raw: 0, own: {}, tellAt: bed.state.clock.tick,
@@ -116,6 +118,15 @@ function told(bed: Bed, e: Enemy): Hazard {
 
 /** The end of a giant's attack as the boss says it (src/sim/boss/index.ts, ruleEnded): where the feet stand. */
 const endOf = (e: Enemy, card = RAM): { at: Vec; dir: Vec; card: string; blocked: boolean } => ({ at: { x: e.pos.x, y: e.pos.y }, dir: { x: -1, y: 0 }, card, blocked: false });
+
+/**
+ * A Rise again as the boss plays it for its body (src/sim/boss/index.ts, `rest`): every hazard of the boss's
+ * is spent and the body's act says no card from that tick (showFight: a rest reads as 'move').
+ */
+function rested(bed: Bed, e: Enemy): void {
+  for (const h of bed.state.hazards) if (h.owner === 'boss' && h.ownerId === e.id) h.phase = 'spent';
+  e.act = { state: 'move', since: bed.state.clock.tick, until: bed.state.clock.tick, card: '', dir: plainOf(bed, e) };
+}
 
 /** A place on the row of the rider, in the middle of the Giant Ram's range, a share of the rule's sideways bound off it. */
 function onRow(share = 0.5): Vec {
@@ -329,6 +340,61 @@ describe('Geometric Formation on the giants of LA8: the giant\'s Ram in the rule
     ruleTick(bed);
     expect(aim(bed, e)).toEqual({ x: -1, y: 0 });
     expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  // A RAM CUT SHORT (the map's row O1627). The boss says an end "never for a cancelled one" (R89), and a Rise
+  // again spends every tell and strike of the boss's and sets its body to rest (ENEMIES-bosses.md l.196;
+  // BossModule.rest), which the body's own act shows on that tick: no card (E15, Enemy.act, "absent = 'move'").
+  it('a Ram cut short, its hazard spent and its body\'s act saying no card, is out of the count on the rule\'s next tick with no end said (l.605, "each through the end of its pattern")', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    ruleTick(bed);
+    // The control: while the body's act says its card, a Ram whose hazard is gone travels on and is counted.
+    expect(inPattern(bed.state, e)).toBe(true);
+    rested(bed, e);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('a body that says no act at all is read as one that moves (E15, "absent = \'move\'"): its Ram was cut short', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    delete e.act;
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('once a Ram is cut short, a Ram across the old lane takes its axis, before the first giant is asked anew', () => {
+    const bed = bedOn();
+    const at = onRow();
+    const first = giant(bed, LANCER, at);
+    told(bed, first).phase = 'spent';
+    rested(bed, first);
+    ruleTick(bed);
+    const e = giant(bed, LANCER, { x: at.y, y: at.x });
+    expect(aim(bed, e)).toEqual({ x: 0, y: -1 });
+  });
+
+  it('a Ram cut short gives its axis up with its lane: a card of the giant\'s own told later is no Ram of the old axis', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e).phase = 'spent';
+    rested(bed, e);
+    ruleTick(bed);
+    tell(bed, e);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+  });
+
+  it('a Ram whose tell still stands is counted while its body\'s act says the card, on every tick of the rule', () => {
+    const bed = bedOn();
+    const e = giant(bed, LANCER, onRow());
+    told(bed, e);
+    ruleTick(bed);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(true);
   });
 
   it('a giant that is gone holds no pattern', () => {

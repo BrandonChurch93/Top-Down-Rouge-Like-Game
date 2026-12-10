@@ -2,6 +2,49 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 61: the new main laid under O2449 by one merge; the loan to the boss builder for O2623 (Dec 10, 2026, 5:55 AM MT, clock read)
+
+THE MERGE (the lead's el12 of 5:43 AM: main is 57b00891ece29f0883179de1aeb3f2093a1a3a6c, the third round
+landed at 5:10 AM): one merge of that main into agent/elites-o2449 over 0668bc48, `-X no-renames`, never a
+rebase. One conflict, tests/lands/la2/level-3-ride.test.ts (work/reports/land-2.md, the entry of this time);
+tests/tools/skips.list.ts is the landed list as it stands. src/sim/enemies/elites/words.ts stays gone.
+WHAT A PLAYER SEES of this head over the main: nothing. No rule of play moves; src/data/MANIFEST.json and no
+stored ride move.
+MEASURED on the merged tree, each run alone, niced, GIT_NO_LAZY_FETCH=1:
+- tests/sim/enemies/elites with tests/data/elite-summons.test.ts and tests/engine-math.test.ts, 5:50:13 to
+  5:53:50 AM: 66 files passed, 2,814 tests passed, 0 failed, 1 skipped (glamour-pair.test.ts; its rows are in
+  the list).
+- tsc --noEmit: exit 0 (5:54:16 AM). node tools/skips.mjs --check: exit 0, 149 places, 149 rows.
+NOT RUN: the whole npm test, npm run build, the stored rides of other folders, the page.
+
+THE LOAN TO THE BOSS BUILDER, O2623 (the lead's el9 of 4:10 AM: a loan by my own pick; his yes of 4:16 AM and
+his sha of 4:18 AM). The row: the seam of Crossed Graft was tried at two places only, so a rider at the wall
+seldom saw it. Branch agent/elites_builder-lent-j over his 199381963f0b9a59b35f0bbf8f8399b159268afb
+(agent/boss-39), three commits, three paths by his yes (src/sim/boss/breaker-la2.ts,
+tests/sim/boss/breaker-la2.test.ts, tests/sim/boss/crossed-graft-can-do.test.ts): c71db614 (red first),
+0f538151 (red first again: a fixture case of mine asked a seam where none can lie; mended), 3da46733 (cure).
+- THE CURE: `waysRound` in breaker-la2.ts. seamFor tries the two old ways first, in their order, so every
+  seam offered before lies where it lay; then the ways round the rider, evenly, no more than one
+  rider_body_radius_L apart at sentinel.graft.reach_L, the smallest turn from the way beyond him first, the
+  side nearer the ring's middle first. One PICK, marked with LA2-blackwood-weald.md l.32, O2623 and its undo.
+- WHAT A PLAYER SEES: after the Hollow Sentinel's Quake Stomp the dashed seam is offered wherever there is
+  room for it round the rider, at the wall too, where before the Sentinel often went on with the plain loop.
+- MEASURED BEFORE on 199381963, 4:20:03 to 4:20:28 AM: crossed-graft-can-do 41 passed; 161 seams over 231
+  Quake Stomps, 70 bare recoveries.
+- RED, 4:22:21 to 4:22:45 AM: 22 failed, 43 passed of 65 (30 of the 70 bare recoveries had room).
+- AFTER, 4:25:43 to 4:27:24 AM: 232 seams over 232 Quake Stomps, none bare; the knight who returns comes back
+  through all 57. Ten boss files in one run: 10 passed, 121 tests passed, 54 skipped, 0 failed. tsc 0.
+  Nine Land 2 ride files that meet the Sentinel, 4:27:42 to 4:36:17 AM: 9 passed, 88 tests passed.
+- A FAULT OF MINE, found and mended by the boss builder (his df20fef8b over his merge c7c739c2a; STATED by
+  him): waysRound called Math.cos and Math.sin, which the engine's rules bar (tests/engine-math.test.ts,
+  outside the folder I ran: 1 failed, 13 passed at his merge). His mend: cos and sin of src/core/math. By his
+  asking I laid the same two changes on 3da46733, uncommitted, and put them back. MEASURED 4:48:23 to
+  4:57:13 AM: engine-math 14 passed, breaker-la2 24, crossed-graft-can-do 41; the nine ride files 9 passed,
+  88 tests passed, and the 191 lines the rides print (times taken out, sorted) equal line for line to the run
+  before the mend. From now tests/engine-math.test.ts is run with the folder for every head (the lead's el11).
+- NOT RUN on the lent line: the whole npm test, the build, the other boss files, skips.mjs, the stored rides
+  of others. The lent line stands at 3da46733 and is ended; the boss builder names the head it stands in.
+
 ## ELITES 60: O2449, what a summoning card raises is read from the data's view; and the record of the lent work (Dec 10, 2026, 3:56 AM MT, clock read)
 
 The lead's el8 of 3:47 AM: O2449 on a new line of my own, agent/elites-o2449, over 1ccebdf8 (my head of the

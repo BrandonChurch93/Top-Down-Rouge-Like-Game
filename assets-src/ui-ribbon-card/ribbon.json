@@ -1,0 +1,45 @@
+{
+ "note": "Written by hand; held by `python3 assets-src/ui-ribbon-card/make.py --check`. ribbon.card of the UI kit, the state tag of a Level Up card (research/round7/compose/STAND-INS.md l.312, level_up 131; l.180, O6: \"555x108 blank ribbon.card, notched ends fixed, middle stretches\"). A WORKING PICTURE, NOT APPROVED. `size`, `caps` [left, right], `run` and `clear_from` are in px of the picture, as a plate's row of assets-src/ui-kit/kit.json says them. `join`: over how many columns each cap goes over into the run. `face`: how the flat face is found on the picture (`brighter_than` a luma in the thousandths of `luma`, `solid_from` an alpha, `seed` a px [x, y] of the face). `spread`: the shares of a hundred at which a low, a middle and a high of some px are read. `colours`: NO COLOUR IS TYPED; each is measured by the script on the px of `box` [x0, y0, x1, y1] of the approved picture `of`, the middle px of each channel, and with `brighter_than` on the px of the box brighter than that luma alone. What the script measured stands in measured.json.",
+ "part": "ribbon.card",
+ "kind": "plate",
+ "file": "ribbon.card.png",
+ "size": [555, 108],
+ "caps": [76, 76],
+ "run": 403,
+ "clear_from": [48, 48],
+ "status": "not approved",
+ "join": 14,
+ "of": {
+  "file": "references/kit/parts/redraw/ribbon.card.png",
+  "sha256": "f28d4aec3554bb039c8ef7eb1bdfdceb55cd55efd64cdd26fdd9b5eb684d50bb",
+  "says": "RO6 take 2, 555 x 108, status fault (references/kit/parts/kit_parts_status.tsv l.257: \"T4: greater than 3.0 dE in actual LONG run\"); it stays where it is, untouched"
+ },
+ "approved": {
+  "UI3-1": {
+   "file": "Dusk Knight - Approved - UI3-1 - Level up screen - 1672x941.png",
+   "sha256": "9d7668f8373de34785bd059b0bd18c7c2c444bb0e5d538a8312e14be4a025ca8"
+  }
+ },
+ "luma": [299, 587, 114],
+ "spread": {"low": 10, "middle": 50, "high": 90},
+ "face": {"brighter_than": 150, "solid_from": 251, "seed": [277, 54]},
+ "colours": {
+  "face": {
+   "of": "UI3-1",
+   "box": [210, 608, 444, 655],
+   "brighter_than": 200,
+   "says": "the cream of the approved Level Up picture: the letters of the first card's line \"Damage +15%\", their px brighter than the dark ground they stand on"
+  },
+  "not_kept": {
+   "the_card_s_parchment": {
+    "of": "UI3-1",
+    "box": [538, 292, 585, 386],
+    "says": "the parchment of the second card beside its picture: the colour first picked for the face. It measures tan, not cream, and a face of it does not stand off the card's own parchment (seen by the maker on a scratch picture, on no sheet); not kept. The look sheet lays the ribbon on a ground of this colour"
+   }
+  },
+  "gold": {
+   "the_rim_of_the_Evolve_Ready_tag": {"of": "UI3-1", "box": [900, 472, 1117, 477]},
+   "the_frame_of_the_third_card": {"of": "UI3-1", "box": [859, 259, 1158, 266]}
+  }
+ }
+}

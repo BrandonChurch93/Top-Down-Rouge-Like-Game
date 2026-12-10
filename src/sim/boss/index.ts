@@ -10,8 +10,8 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
-import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
+import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
@@ -21,7 +21,7 @@ import type { Lane } from './lane';
 import { footingOf, isPart } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
-import type { BreakerLee, BreakerNow, BreakerSignature } from './breaker';
+import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 import { runnerGatePoints, runnerLeaves } from './runner';
 
@@ -107,6 +107,12 @@ export type BossOwn = {
   face: number;
   /** The name of the signature whose beat or opening it stands in (phases 'sign' and 'earned'); '' at every other time. */
   sign: string;
+  /**
+   * True from a close in the tick's turn of the loop (shuts) to that tick's end, where the `bossOpen` false
+   * is said unless the boss opened again on the tick (setOpen, shutSaid). Absent as every tick ends: no
+   * stored state carries it.
+   */
+  shut?: true;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
   /**
@@ -672,10 +678,43 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
 // ---------------------------------------------------------------------------------------------------
 // The loop
 
+/**
+ * The one writer of a giant's and a Breaker's `open`, with its event.
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a
+ * stretch of open and one false at its end, none between while state.boss.open stays true"): a boss that
+ * was shut in this tick's turn of the loop (shuts) and opens again on the same tick was open as the tick
+ * before ended and is open as this one ends: the stretch goes on, and neither the false nor the true is sent.
+ */
 function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
-  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+  const own = bossOwn(fight);
+  if (open && own.shut) delete own.shut;
+  else if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
   fight.open = open;
   fight.openUntil = open ? until : state.clock.tick;
+}
+
+/**
+ * A phase in which the boss stood open is over, in the tick's turn of the loop (nextPhase): the fight is
+ * shut at once, for everything that reads it on this tick, and the `bossOpen` false waits for the tick's
+ * end (shutSaid), where it is sent unless the boss opened again on this tick (setOpen). What may open it
+ * again on the tick is asked after the phase ended: the loop's opening (afterAttack), an opening the rider
+ * earned on the first tick of the rest that follows (earns: land 5's quarrel after the Overhead Smash's open
+ * recovery), an opening a signature's beat of no seconds resolves to (nextPhase, 'sign'), a stun on the
+ * tick a tell began (stuns: land 8's drum on the tick the loop's opening ends).
+ * A close outside the loop's turn (the boss's death, its leaving, a Rise again) is said at once, by setOpen.
+ */
+function shuts(state: State, fight: BossFight): void {
+  if (fight.open) bossOwn(fight).shut = true;
+  fight.open = false;
+  fight.openUntil = state.clock.tick;
+}
+
+/** The end of the tick's turn of the loop: a close that waited (shuts) and was not taken back is said. */
+function shutSaid(ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  if (!own.shut) return;
+  delete own.shut;
+  ctx.emit({ type: 'bossOpen', fight: fight.fight, open: false });
 }
 
 function hazardOf(state: State, own: BossOwn): Hazard | undefined {
@@ -771,7 +810,7 @@ function bandShape(boss: Enemy, own: BossOwn, q: { innerL: number; outerL: numbe
  * the last bit. The Quake with no strip is as it was, the kit's edge in both. To undo: `short` and its
  * one caller, once the rider's reading of a band's side does not move with the band's radii.
  */
-function quakeBand(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean, short: boolean): Shape {
+function quakeBand(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean, short: boolean): Shape & { kind: 'sector' } {
   const q = kit.breaker.quake;
   const outer = q.innerL + (q.outerL - q.innerL) * share;
   const inner = whole ? q.innerL : Math.max(q.innerL, outer - q.bandL);
@@ -805,6 +844,59 @@ function quakeHole(boss: Enemy, lee: BreakerLee): BoxShape {
  */
 function quakeMark(band: Shape, hole: BoxShape | null): HazardShape {
   return hole === null ? band : shapeHoled(band, hole);
+}
+
+/**
+ * The Quake's printed footprint, the contract's Hazard.mark, under the word `ticks` (src/sim/contract/types.ts,
+ * DANGER_MARK_KINDS: the plan's way A of a Shockwave ring; ENEMIES-bosses.md l.280, card B3, "Tell: Shockwave
+ * ring (FX6-8, way A, LR217) drawn as its full path ... Short ticks run outward along the band"; the lead's
+ * bb11 of Dec 9, 2026, 2:55 PM MT; the marks' painter's MARKS 194, "a mark of the kind with the band's own
+ * shape, from the tell's first tick"). `band` is the band as the hazard's own shape has it on the tick, whole:
+ * a strip left unfilled stays the hole of Hazard.shape alone (HazardMark.shape holds no hole; the scene lists
+ * a hole from Hazard.shape beside the footprint). `from` is the tick the tell began.
+ * PICK (ENEMIES-bosses.md l.280 words the tell's look and l.282 the strike, "Only the band hurts, and only
+ * where it is at that moment"; neither says what the mark is in the strike; the contract's word rules no
+ * front and no kept mark, the contract builder's line of Dec 9, 2026, 3:59 PM MT: "its shape is yours on
+ * each tick"): through the tell the mark is the whole path, written once and not moved; through the strike
+ * it is the band of that tick, so that the scene, which lays an item from a mark's shape where there is one
+ * (src/scenes/level/model.ts, `hazard`), shows the strike as before the word. To undo: the one line of
+ * `runLoop` that writes the mark again in the strike; the whole path then stands marked to the strike's end.
+ */
+function quakePrint(band: Shape, from: number): HazardMark {
+  return { kind: 'ticks', shape: { ...band }, from };
+}
+
+/**
+ * The fans of a Quake's band between the gaps of a land's own gap set (breaker.ts, BreakerSeams.gaps;
+ * LA8-dawnreach-terrace.md l.52 "four gaps of 40 degrees, one on each compass point from its feet",
+ * "replaces the one turning gap"): one fan from each gap's far side round to the next gap's near side, in
+ * the order of their bearings, each the kit's band whole (quakeBand's radii) about the Breaker. With one gap
+ * it is the kit's form: one fan that points away from the gap.
+ * A fault of the answer throws: no gap, a width not above nothing, or two gaps that meet.
+ */
+function quakeFans(boss: Enemy, kit: Kit, gaps: BreakerGaps): Shape[] {
+  const q = kit.breaker.quake;
+  if (gaps.mids.length === 0) throw new Error('a Quake\'s gap set holds no gap');
+  if (!(gaps.width > 0)) throw new Error('the width of a Quake\'s gaps is not above nothing');
+  const mids = gaps.mids.map((mid) => wrap(mid)).sort((a, b) => a - b);
+  const fans: Shape[] = [];
+  for (let i = 0; i < mids.length; i++) {
+    const from = mids[i]! + gaps.width / 2;
+    // The next gap round the turn: the first again after the last, a whole turn on.
+    const to = (i + 1 < mids.length ? mids[i + 1]! : mids[0]! + 2 * Math.PI) - gaps.width / 2;
+    if (!(to > from)) throw new Error('two gaps of a Quake\'s gap set meet');
+    fans.push({ kind: 'sector', x: boss.pos.x, y: boss.pos.y, rInner: q.innerL, rOuter: q.outerL, dir: wrap((from + to) / 2), halfAngle: (to - from) / 2 });
+  }
+  return fans;
+}
+
+/**
+ * The further hazards of a Quake laid as a cast of fans (quakeFans): those that name its first hazard in
+ * their own bag (beats.ts, PIECE_OF), in the order they were laid. None for the kit's Quake, one hazard.
+ */
+function quakePieces(state: State, first: Hazard): Hazard[] {
+  if (first.group === undefined) return [];
+  return state.hazards.filter((h) => h.owner === 'boss' && h.own[PIECE_OF] === first.id);
 }
 
 function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shape {
@@ -1448,6 +1540,20 @@ function gapMark(boss: Enemy, gap: number, mid: number): (fromDamage: number) =>
         return e1.x * vy - e1.y * vx >= fromDamage - EDGE && vx * e2.y - vy * e2.x >= fromDamage - EDGE;
       },
     };
+  };
+}
+
+/**
+ * The gaps of a land's own gap set as one mark of the way-out check (breaker.ts, BreakerSeams.gaps; LR29,
+ * LA8-dawnreach-terrace.md l.52 "a place in a gap at least `boss_safe_gap_L` wide must be reachable"): a
+ * place counts where it counts in any one of the gaps, each read as the kit's one gap is (gapMark). The
+ * gaps do not meet, so the nearest place of them all is the nearest of one of them: no corner of two.
+ */
+function gapsMark(boss: Enemy, gaps: BreakerGaps): (fromDamage: number) => Kept {
+  const marks = gaps.mids.map((mid) => gapMark(boss, gaps.width, mid));
+  return (fromDamage) => {
+    const each = marks.map((mark) => mark(fromDamage));
+    return { edges: each.flatMap((kept) => kept.edges), corners: each.flatMap((kept) => kept.corners), counts: (p) => each.some((kept) => kept.counts(p)) };
   };
 }
 
@@ -2674,6 +2780,22 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       break;
     }
     case 'quake': {
+      // The land's own gap set, where its signature answers one (breaker.ts, BreakerSeams.gaps): it takes
+      // the place of the kit's one turning gap, and the way out is checked on it as answered, a place in
+      // any of its gaps (LA8 l.52: "if none is, the kit swaps in B1"). The band is laid as one cast, the
+      // fans between the gaps (quakeFans; layTell). The bag's gapMid is not read by such a Quake and is
+      // left as it stands.
+      // PICK (LA8-dawnreach-terrace.md l.52 names the four gaps and LA7-gloaming-glade.md l.53 the strip,
+      // each of its own land; no card holds both): `shelter` is not asked of a Quake whose gaps were
+      // answered, and it has no strip. To undo: ask leeOf here and lay each fan with the hole.
+      const gaps = own.kind === 'breaker' ? signOf(state)?.seams.gaps?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own)) ?? null : null;
+      if (gaps !== null) {
+        const fans = quakeFans(boss, kit, gaps);
+        if (!wayOut(state, ctx, fight, kit, rider, tellS, gapsMark(boss, gaps))) return startTell(state, ctx, fight, boss, plainOf(own));
+        own.lee = null;
+        layTell(state, ctx, fight, boss, card, fans[0]!, tellS, strikeS, null, fans[0]!, fans.slice(1));
+        return;
+      }
       // The way-out check (LR29): the gap turns toward the rider until he can reach it; if he cannot reach
       // even a gap on his own line, the Ogre plays its plain attack with its own full tell.
       const mid = quakeGap(state, ctx, fight, boss, kit, rider, tellS);
@@ -2683,7 +2805,9 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // gap above is set and checked without it, "LR29 is checked on the kit's gap as the kit sets it" (LA7 l.53).
       // The strip is the hole of the Quake's one mark, made here and carried by the hazard (quakeHole).
       own.lee = own.kind === 'breaker' ? leeOf(state, ctx, fight, boss, kit, rider, tellS) : null;
-      layTell(state, ctx, fight, boss, card, quakeMark(quakeBand(boss, own, kit, 1, true, false), own.lee === null ? null : quakeHole(boss, own.lee)), tellS, strikeS);
+      // The band whole is the Quake's printed footprint too, under the word `ticks` (layTell; quakePrint).
+      const band = quakeBand(boss, own, kit, 1, true, false);
+      layTell(state, ctx, fight, boss, card, quakeMark(band, own.lee === null ? null : quakeHole(boss, own.lee)), tellS, strikeS, null, band);
       return;
     }
   }
@@ -2710,6 +2834,9 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
   return got === null ? null : { dir: got.dir, halfL: got.halfL, fromL: got.fromL, toL: got.toL };
 }
 
+/** No further fans: the tell of every card but a Quake with a land's own gap set (layTell, `more`). */
+const NO_FANS: readonly Shape[] = Object.freeze([]);
+
 /**
  * A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given.
  * A run's lane (`printed`: the Breaker Charge, both runs of the Twin Charge) is kept on the hazard as its
@@ -2718,8 +2845,18 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
  * becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear behind
  * it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). The frame's own rules do not read the
  * mark; a land's signature reads the lane off it (lane.ts, laneOfMark).
+ * A Quake's band (`ticks`: the Quake Stomp alone) is kept the same way under the word `ticks` (quakePrint).
+ * The further fans of a Quake with a land's own gap set (`more`: quakeFans, all but the first) are laid with
+ * it, before the signature is told of the mark: ONE cast, every hazard of it under the first's id as its
+ * Hazard.group (the contract's H2, "The number is its maker's ... a hazard id of the cast serves"), each
+ * further one naming the first in its own bag (beats.ts, PIECE_OF: one tell, one strike and one end are
+ * said), each with its own fan as its shape and its printed footprint, the same ticks as the first.
+ * PICK (src/sim/contract/types.ts, Hazard.pieceOf, "a piece of the one drawn thing", is the picture's word
+ * for a bent mark laid in pieces that join end to end; LA8-dawnreach-terrace.md l.52 words a ring "with
+ * four gaps", fans that do not join): no fan says Hazard.pieceOf, and each is painted as a mark of its own
+ * under the word `ticks`. To undo: write `pieceOf` beside PIECE_OF below.
  */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null): void {
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: HazardShape, tellS: number, strikeS: number, printed: Lane | null = null, ticks: Shape | null = null, more: readonly Shape[] = NO_FANS): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -2729,7 +2866,17 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
     raw: rawOf(state, ctx, card.class), own: {},
     ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: laneBox(printed), from: tick } } : {}),
+    ...(ticks ? { tellAt: tick, mark: quakePrint(ticks, tick) } : {}),
   });
+  if (more.length > 0) {
+    hazard.group = hazard.id;
+    for (const fan of more) {
+      addHazard(state, {
+        ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: fan, liveAt, endAt, once: false,
+        raw: rawOf(state, ctx, card.class), own: { [PIECE_OF]: hazard.id }, group: hazard.id, tellAt: tick, mark: quakePrint(fan, tick),
+      });
+    }
+  }
   own.hazard = hazard.id;
   own.phase = 'tell';
   own.until = liveAt;
@@ -2955,12 +3102,24 @@ function lastStep(own: BossOwn): number {
   return own.kind === 'breaker' && own.strong ? LAST_STEP + 1 : LAST_STEP;
 }
 
+/**
+ * True where what follows the attack under way is the loop's opening (afterAttack): its place is the loop's last.
+ * ONE STRETCH OF OPEN (the lead's en20 of Dec 9, 2026, 7:35 PM MT: "one bossOpen true at the start of a
+ * stretch of open and one false at its end, none between while state.boss.open stays true"): a phase in which
+ * the boss stands open and which hands on to afterAttack (an open recovery, the Wall Stun, a signature's
+ * earned opening) does not close the boss as it ends where the loop's opening begins on that same tick. The
+ * boss stays open, afterAttack moves `openUntil` to the opening's end, and setOpen sends nothing.
+ */
+function opensNext(own: BossOwn): boolean {
+  return own.step >= lastStep(own);
+}
+
 /** What follows an attack: the rest, or after the loop's last attack the opening. */
 function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skipRest: boolean): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  if (own.step >= lastStep(own)) {
+  if (opensNext(own)) {
     own.phase = 'opening';
     own.until = tick + ctx.ticks(kit.openingS);
     setOpen(state, ctx, fight, true, own.until);
@@ -2970,7 +3129,27 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
   restBegins(state, ctx, fight);
 }
 
-/** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
+/**
+ * What the enemies' module is told of a giant's call (callHelpers): the giant's body and the helpers born
+ * of that one call, in the order born. The land's rule may write its own word in a helper's bag then (a
+ * file's: src/sim/enemies/formation.ts, FILE_KEY, "written at the body's birth by the side that sends the
+ * file").
+ * OWED (CONTRACT, src/sim/contract/modules.ts, EnemiesModule, beside landRuleAim, landRuleStart,
+ * landRuleCarry and landRuleEnded of R89; asked of the contract's builder on Dec 9, 2026): until the
+ * contract carries it the method is read guarded, as the rider's shoveWay was (wayOutOf).
+ */
+type LandRuleCalled = (state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]) => void;
+
+/**
+ * Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108).
+ * The land's rule is told of them (LandRuleCalled; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the
+ * Giant Marble Acolyte's Warcry Rally: "Called Acolytes: they carry the land rule as their regular does: the
+ * six arrive in files of up to three"; l.220 "as do the files of the Acolytes it calls"; ENEMIES-bosses.md
+ * l.612, LR74; the Land 8 team's ask, row O2391; the lead's bb15 of Dec 9, 2026, 4:26 PM MT): once a call,
+ * on the tick the helpers are born and after the last of them is, with the giant's body and those born of
+ * this call. A call that bears none tells nothing. The frame writes no word of a rule itself and puts each
+ * helper where the card's mark lets it enter, as before: what a rule makes of them is the rule's.
+ */
 function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
@@ -2981,10 +3160,18 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
+  const born: Enemy[] = [];
   for (const mark of own.marks) {
     if (room <= 0) break;
-    if (helperOn(state, ctx, fight, behaviour, mark)) room -= 1;
+    const helper = helperOn(state, ctx, fight, behaviour, mark);
+    if (helper) {
+      born.push(helper);
+      room -= 1;
+    }
   }
+  const enemies = ctx.modules.enemies as { landRuleCalled?: LandRuleCalled };
+  const giant = enemyById(state, fight.enemyId);
+  if (enemies.landRuleCalled && giant && born.length > 0) enemies.landRuleCalled(state, ctx, giant, born);
 }
 
 /**
@@ -3363,6 +3550,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // A crouch of a Pounce Chain ends as the next lane's tell does: its lunge begins.
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'live';
+      // A Quake laid as a cast of fans: every fan goes live with the first (quakePieces).
+      if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'live';
       own.phase = 'strike';
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
@@ -3398,6 +3587,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
+      // A Quake laid as a cast of fans ends whole (quakePieces).
+      if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
       own.hazard = -1;
       own.lee = null;
@@ -3476,8 +3667,11 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       return;
     }
     case 'recovery':
-      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      // An open recovery is over. At the loop's last place it runs into the loop's opening (opensNext).
+      if (fight.open && !opensNext(own)) shuts(state, fight);
       if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) {
+        // The signature holds the loop for a beat of its own: no opening begins on this tick.
+        if (fight.open) shuts(state, fight);
         // A beat of no seconds is over on this tick (breaker.ts, BreakerSeams.after): what it resolves to begins now.
         if (own.until <= tick) return nextPhase(state, ctx, fight, boss);
         return;
@@ -3492,7 +3686,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       return afterAttack(state, ctx, fight, boss, false);
     }
     case 'wallStun':
-      setOpen(state, ctx, fight, false, tick);
+      // At the loop's last place (a stronger Breaker's Twin Charge) the stun runs into the loop's opening (opensNext).
+      if (!opensNext(own)) shuts(state, fight);
       return afterAttack(state, ctx, fight, boss, true);
     case 'earned': {
       own.sign = '';
@@ -3511,7 +3706,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         if (own.until > tick) return;
         return nextPhase(state, ctx, fight, boss);
       }
-      setOpen(state, ctx, fight, false, tick);
+      // At the loop's last place the earned opening runs into the loop's own (opensNext).
+      if (!opensNext(own)) shuts(state, fight);
       signOf(state)?.seams.closed?.(state, ctx, fight, boss);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
@@ -3531,7 +3727,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       }
       return beginStep(state, ctx, fight, boss, own.step + 1);
     case 'opening':
-      setOpen(state, ctx, fight, false, tick);
+      shuts(state, fight);
       own.loop += 1;
       if (own.kind === 'breaker') signOf(state)?.seams.looped?.(state, ctx, fight, boss);
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
@@ -3664,9 +3860,24 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         }
       } else if (own.attack === 'quake') {
         // The band of this tick with the hole its tell was laid with: the hazard's own, to the bit (quakeHole).
-        if (hazard) {
+        // Its printed footprint goes with it: the band of this tick, whole (quakePrint).
+        const pieces = hazard ? quakePieces(state, hazard) : [];
+        if (hazard && pieces.length > 0) {
+          // A cast of fans (a land's own gap set): the kit's band of this tick on every fan, each its own
+          // fan as its tell laid it, to the bit; each fan's printed footprint goes with it.
+          const reach = quakeBand(boss, own, kit, share, false, false);
+          for (const piece of [hazard, ...pieces]) {
+            const fan = wholeOf(piece.shape);
+            if (fan.kind !== 'sector') continue;
+            const band: Shape = { ...fan, rInner: reach.rInner, rOuter: reach.rOuter };
+            piece.shape = band;
+            if (piece.mark !== undefined) piece.mark = quakePrint(band, piece.mark.from);
+          }
+        } else if (hazard) {
           const hole = isHoled(hazard.shape) ? hazard.shape.hole : null;
-          hazard.shape = quakeMark(quakeBand(boss, own, kit, share, false, hole !== null), hole);
+          const band = quakeBand(boss, own, kit, share, false, hole !== null);
+          hazard.shape = quakeMark(band, hole);
+          if (hazard.mark !== undefined) hazard.mark = quakePrint(band, hazard.mark.from);
         }
       } else if (own.attack === 'bulwark') {
         if (hazard) hazard.shape = bulwarkShape(boss, own, kit, share);
@@ -4213,6 +4424,7 @@ function play(state: State, ctx: Ctx): void {
   const body = enemyById(state, fight.enemyId);
   if (!body || body.gone) return;
   runLoop(state, ctx, fight, body);
+  shutSaid(ctx, fight);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -4286,8 +4498,9 @@ function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: 
   if (mem === undefined) return;
   const body = fight.enemyId >= 0 ? enemyById(state, fight.enemyId) : undefined;
   if (mem.who === null && body) mem.who = { id: body.id, body: body.body };
-  // No hazard of the frame is a further piece of another's mark (the Quake's band is one hazard, the strip
-  // its hole), so none is silent and the bag holds no list of them.
+  // No hazard of the frame is silent by a list: the kit's Quake is one hazard, the strip its hole, and the
+  // further fans of a Quake with a land's own gap set name their first in their own bag (PIECE_OF, layTell),
+  // by which the look says them as one mark. The bag holds no list of them.
   sayMarks(state, ctx, mem, [], hit);
   if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
 }

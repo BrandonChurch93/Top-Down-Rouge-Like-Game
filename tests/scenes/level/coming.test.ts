@@ -65,6 +65,30 @@ function onScreen(state: State, e: Enemy): boolean {
   return Math.max(Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius, Math.abs(e.pos.y - v.y) - v.h / 2 - e.radius) < 0;
 }
 
+/**
+ * His place is in the field, the view less the top strip the rules hold (the lead's YES of Dec 9, 2026, 7:56
+ * AM MT: "the time counted from the first step his PLACE is in the field"; game-plan/BALANCE-feel.md l.405).
+ */
+function placeIn(state: State, e: Enemy): boolean {
+  const v = state.view;
+  return Math.abs(e.pos.x - v.x) < v.w / 2 && e.pos.y > v.y - v.h / 2 + v.base.hudTop * v.zoom && e.pos.y < v.y + v.h / 2;
+}
+/**
+ * The tick the cue's time runs from, asked once at every tick after the scene's: the first tick the rules
+ * have him on screen and his place is in the field (the rules' own tick, where that is the first tick they
+ * have him); -1 until then.
+ */
+function timer(): (state: State, e: Enemy) => number {
+  let from = -1;
+  let waited = false;
+  return (state, e) => {
+    if (from >= 0 || e.onScreenTick < 0) return from;
+    if (placeIn(state, e)) from = waited ? state.clock.tick : e.onScreenTick;
+    else waited = true;
+    return from;
+  };
+}
+
 /** One tick as the rules run a body: the tick, where it was, its first tick on screen, then its move. */
 function walk(state: State, e: Enemy, dx: number, dy: number): void {
   state.clock.tick++;
@@ -149,7 +173,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     }
   });
 
-  it('holds t at 0 until the rules have him on screen, then runs it over the arrival\'s grace between two ticks too, holds his second place to the view, and is gone at the grace\'s end', () => {
+  it('holds t at 0 until the rules have him on screen and his place is in the field, then runs it over the arrival\'s grace between two ticks too, holds his second place to the view, and is gone at the grace\'s end', () => {
     for (const edge of EDGES) {
       const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
       const e = eliteOf(state);
@@ -162,13 +186,16 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       let risen = 0;
       let outside = 0;
       let ended = false;
+      const fromOf = timer();
+      let from = -1;
       for (let i = 0; i < waited + grace + grace && !ended; i++) {
         walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
         model.tick(state, []);
         const now = state.clock.tick;
         const v = state.view;
+        from = fromOf(state, e);
         for (const alpha of SHARES) {
-          const spent = e.onScreenTick < 0 ? 0 : (now + alpha - e.onScreenTick) / grace;
+          const spent = from < 0 ? 0 : (now + alpha - from) / grace;
           const got = cues(model, state, alpha);
           if (spent >= 1) {
             expect(got, `tick ${now} share ${alpha}`).toEqual([]);
@@ -196,9 +223,12 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       expect(outside).toBeGreaterThan(0);
       expect(risen).toBeGreaterThan(SHARES.length);
       expect(ended).toBe(true);
-      // Done: at the first tick past his grace and after it, no cue.
-      expect(state.clock.tick).toBeGreaterThanOrEqual(e.onScreenTick + grace - 1);
-      state.clock.tick = e.onScreenTick + grace;
+      // Done: at the first tick past his grace and after it, no cue. The time began his radius after the
+      // rules' tick, where his place crossed the edge.
+      expect(from).toBeGreaterThan(e.onScreenTick);
+      expect(from - e.onScreenTick).toBeLessThanOrEqual(Math.ceil(e.radius / step) + 1);
+      expect(state.clock.tick).toBeGreaterThanOrEqual(from + grace - 1);
+      state.clock.tick = from + grace;
       model.tick(state, []);
       for (const alpha of SHARES) expect(cues(model, state, alpha)).toEqual([]);
     }
@@ -368,7 +398,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     }
   });
 
-  it('is listed on a run of the real rules at the first elite\'s arrival: from the tick the rules say he arrived, t 0 while he is outside, then over his grace, and gone at its end', () => {
+  it('is listed on a run of the real rules at the first elite\'s arrival: from the tick the rules say he arrived, t 0 while his place is outside, then over his grace, and gone at its end', () => {
     const sim = createSim({ ...firstRideStart(), view: viewOf(aspectOf(PHASE_1_WINDOWS[0])), keptAlive: true }, 1, 'computer', buildModules());
     const model = new SceneModel();
     // The length of the test's ride at the most, standing still and taking the first card of each hand: a
@@ -379,6 +409,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     let outside = 0;
     let risen = 0;
     let done = false;
+    const fromOf = timer();
     for (let i = 0; i < RIDE_TICKS && !done; i++) {
       const overlay = sim.state.run.overlay;
       const inputs: InputEvent[] = overlay !== null && overlay.kind === 'hand' && sim.state.run.gateTick >= overlay.inputFrom ? [{ type: 'pick', position: 0, tick: sim.state.run.gateTick }] : [];
@@ -402,7 +433,8 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       // The picture's own moment: the tick's start while the world runs, the tick itself while it stands under a
       // hand (model.ts, shareOf: a world that stands is drawn at alpha 1).
       const at = shareOf(state, 0);
-      const spent = e!.onScreenTick < 0 ? 0 : (now + at - e!.onScreenTick) / grace;
+      const from = fromOf(state, e!);
+      const spent = from < 0 ? 0 : (now + at - from) / grace;
       if (spent >= 1) {
         expect(own).toEqual([]);
         done = true;
@@ -441,7 +473,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     expect(done).toBe(true);
   }, LONG_TEST_MS);
 
-  it('counts the cue\'s time from the first tick a part of him is under the top HUD strip: t 0 while the rules have him on screen and the strip hides the whole of him, then his grace whole; from the rules\' own tick at the other edges and with no strip (RED CONTROL)', () => {
+  it('counts the cue\'s time from the first tick his place is in the field: t 0 while the rules have him on screen and his place is behind the top HUD strip or outside an edge, then his grace whole', () => {
     // A strip to try: a share of the test's own, no number of the game.
     const STRIP_SHARE = 0.125;
     const step = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s') * stepSeconds();
@@ -457,7 +489,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
         putOut(state, e, edge);
         const model = new SceneModel();
         model.tick(state, []);
-        // The first tick a part of his box is under the strip's lower side, with the rules' word for him.
+        // The first tick his place is in the field (the view less the strip), with the rules' word for him.
         let from = -1;
         let hidden = 0;
         let ended = false;
@@ -466,7 +498,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
           model.tick(state, []);
           const now = state.clock.tick;
-          if (from < 0 && e.onScreenTick >= 0 && e.pos.y + e.radius > under) from = now;
+          if (from < 0 && e.onScreenTick >= 0 && placeIn(state, e)) from = now;
           if (e.onScreenTick >= 0 && from < 0) hidden++;
           for (const alpha of SHARES) {
             const spent = from < 0 ? 0 : (now + alpha - from) / grace;
@@ -481,18 +513,14 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           }
         }
         expect(ended, edge).toBe(true);
-        // From above, behind a strip: the rules had him on screen for ticks in which the strip hid the whole
-        // of him, and the cue stood at 0 through them; its time began after the rules' tick and ran whole.
-        // Everywhere else the time is the rules' own: no tick of his was hidden.
-        if (strip && edge === 'up') {
-          expect(hidden).toBeGreaterThan(0);
-          expect(from).toBe(e.onScreenTick + hidden);
-          // As many ticks as the strip is deep at his step, to the tick.
-          expect(hidden).toBeGreaterThanOrEqual(Math.floor((base.hudTop * v.zoom) / step) - 1);
-        } else {
-          expect(hidden, `${edge}, a strip: ${strip}`).toBe(0);
-          expect(from, `${edge}, a strip: ${strip}`).toBe(e.onScreenTick);
-        }
+        // The rules had him on screen for ticks in which his place was not in the field, and the cue stood
+        // at 0 through them; its time began after the rules' tick and ran whole. Through every edge: as many
+        // ticks as his radius is deep at his step; from above behind a strip, as the strip and his radius.
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeGreaterThan(0);
+        expect(from, `${edge}, a strip: ${strip}`).toBe(e.onScreenTick + hidden);
+        const deep = e.radius + (strip && edge === 'up' ? under - (v.y - v.h / 2) : 0);
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeGreaterThanOrEqual(Math.floor(deep / step) - 1);
+        expect(hidden, `${edge}, a strip: ${strip}`).toBeLessThanOrEqual(Math.ceil(deep / step) + 1);
       }
     }
   }, LONG_TEST_MS);

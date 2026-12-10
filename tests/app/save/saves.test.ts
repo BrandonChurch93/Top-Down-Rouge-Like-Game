@@ -1176,3 +1176,208 @@ describe('the First Ride\'s flags: a lesson told once is the account\'s (exact-r
     expect(saves.account().first_ride).toEqual([]);
   });
 });
+
+describe('OWED O1360, THE KEPT RIDE, the save\'s half: the page that rides is offered the ride as the store holds it, the same as a page opened again (exact-rules G6 l.103, H2 l.121, H4 l.125, I1 l.141)', () => {
+  /** The app's part of Pause: press the rules' `pause`, step once, and hand the rules' saved state with the reason the rules gave. */
+  function pauseOf(sim: Sim): { state: State; why: string } {
+    const report = sim.step([{ type: 'pause' }]);
+    const made = report.checkpoints[report.checkpoints.length - 1];
+    if (made === undefined) throw new Error('The rules made no checkpoint at Pause (H2).');
+    return { state: sim.saved(), why: made.why };
+  }
+  /** The ride a save offers, where it offers one that can be taken up. */
+  function ready(saves: Saves): Extract<ReturnType<Saves['run']>, { kind: 'ready' }> {
+    const offered = saves.run();
+    if (offered.kind !== 'ready') throw new Error(`No ride is offered that can be taken up: ${offered.kind}.`);
+    return offered;
+  }
+
+  it('H2, "Checkpoint at Ride start": the ride just begun is offered at once, at its start, as a page opened again reads it', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const offered = ready(page.saves);
+    expect(offered.runId).toBe(runIdOf(0, SEED));
+    expect(hashState(offered.state)).toBe(hashState(newRide(SEED).saved()));
+    expect(offered).toEqual((await openAgain(store.door())).opened.run);
+  }, LONG);
+
+  it('G6, "Save and leave writes the current paused checkpoint and opens Main without banking or ending anything. Resume then shows on Title and Main": the checkpoint of Pause, once the store took it, is the ride offered in the same page; the wallet and the receipts stand', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.saves.changeAccount((draft) => { draft.gold = 3; });
+    await page.ride(Math.floor(STRETCH / 2));
+    const paused = pauseOf(page.sim);
+    expect((await page.saves.checkpoint(paused.state, paused.why)).saved).toBe(true);
+    expect(page.saves.account().gold).toBe(3);
+    expect(page.saves.account().receipts).toEqual({});
+    expect(page.saves.hasRun()).toBe(true);
+    const offered = ready(page.saves);
+    expect(offered).toMatchObject({ runId: runIdOf(0, SEED), why: paused.why });
+    expect(offered.state.run.pause).not.toBeNull();
+    expect(hashState(offered.state)).toBe(page.sim.hash());
+    expect(offered).toEqual((await openAgain(store.door())).opened.run);
+  }, LONG);
+
+  it('H4, "Resume restores the saved wave clock, health, build, position, facing, XP and gold; no offline simulation": the ride offered in the page that saved and left, taken up by the rules and resumed, rides on to the state of a ride that paused, resumed and never left', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const before = Math.floor(STRETCH / 2);
+    await page.ride(before);
+    const paused = pauseOf(page.sim);
+    await page.saves.checkpoint(paused.state, paused.why);
+    const taken = resumeSim(ready(page.saves).state, buildModules(), { data });
+    expect(taken.hash()).toBe(page.sim.hash());
+    taken.step([{ type: 'resume' }]);
+    rideOn(taken, before + 2, STRETCH);
+
+    const never = newRide(SEED);
+    rideOn(never, 0, before);
+    never.step([{ type: 'pause' }]);
+    never.step([{ type: 'resume' }]);
+    rideOn(never, before + 2, STRETCH);
+    expect(taken.hash()).toBe(never.hash());
+    expect(taken.state.clock.tick).toBeGreaterThan(paused.state.clock.tick);
+  }, LONG);
+
+  it('G6 and H4, a ride taken up, ridden on and saved at a later Pause: the ride offered is that later checkpoint, not the one the page was opened with', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH + 1);
+    const first = await openAgain(store.door());
+    const opened = ready(first.saves).state.clock.tick;
+    rideOn(first.sim!, page.keptAt, Math.floor(STRETCH / 2));
+    const paused = pauseOf(first.sim!);
+    expect(paused.state.clock.tick).toBeGreaterThan(opened);
+    expect((await first.saves.checkpoint(paused.state, paused.why)).saved).toBe(true);
+    const offered = ready(first.saves);
+    expect(offered.state.clock.tick).toBe(paused.state.clock.tick);
+    expect(hashState(offered.state)).toBe(first.sim!.hash());
+    expect(offered).toEqual((await openAgain(store.door())).opened.run);
+  }, LONG);
+
+  it('G6, "If that write fails, stay frozen on the Leave screen with the failure banner and a route back to Pause; do not claim the run is saved or discard it": the checkpoint the store did not take is not the ride offered; the last one it took is, and it is still a saved ride', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    const page = await startPage(door);
+    await page.ride(STRETCH + 1);
+    expect(page.keptAt).toBeGreaterThan(0);
+    const took = ready(page.saves);
+    expect(took.state.clock.tick).toBe(page.sim.saved().clock.tick);
+    door.failWrites = true;
+    const paused = pauseOf(page.sim);
+    expect(paused.state.clock.tick).toBeGreaterThan(took.state.clock.tick);
+    expect((await page.saves.checkpoint(paused.state, paused.why)).saved).toBe(false);
+    expect(page.saves.status()).toBe('cannotSave');
+    expect(page.saves.hasRun()).toBe(true);
+    expect(page.saves.account().receipts).toEqual({});
+    expect(page.saves.run()).toEqual(took);
+    expect((await openAgain(store.door())).opened.run).toEqual(took);
+  }, LONG);
+
+  it('I1, "Do not show Resume if no usable run exists": a ride is offered from its start until it is settled or discarded and not after; none on a new profile; none of a ride the store never took', async () => {
+    const fresh = createSaves({ door: memoryDoor(), rules });
+    await fresh.open();
+    expect(fresh.run()).toEqual({ kind: 'none' });
+    expect(fresh.canResume()).toBe(false);
+
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(page.saves.run().kind).toBe('ready');
+    expect(page.saves.canResume()).toBe(true);
+    await page.saves.settle(settlement(1));
+    expect(page.saves.run()).toEqual({ kind: 'none' });
+    expect(page.saves.canResume()).toBe(false);
+    const next = await startPage(store.door());
+    expect(next.saves.run().kind).toBe('ready');
+    expect(next.saves.canResume()).toBe(true);
+    await next.saves.discardRun();
+    expect(next.saves.run()).toEqual({ kind: 'none' });
+    expect(next.saves.canResume()).toBe(false);
+
+    // A store that takes no write: the ride is ridden in memory (H7) and is no ride to take up.
+    const shut = faultyDoor(memoryDoor());
+    shut.failWrites = true;
+    const blocked = await startPage(shut);
+    expect(blocked.saves.status()).toBe('cannotSave');
+    expect(blocked.saves.hasRun()).toBe(true);
+    expect(blocked.saves.run()).toEqual({ kind: 'none' });
+    expect(blocked.saves.canResume()).toBe(false);
+  }, LONG);
+
+  it('I1 and H9, a ride this build may not read is a saved ride and no ride to resume', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const newer = await openAgain(store.door(), { ...rules, runVersion: rules.runVersion - 1 });
+    expect(newer.opened.run.kind).toBe('newer');
+    expect(newer.saves.hasRun()).toBe(true);
+    expect(newer.saves.run().kind).toBe('newer');
+    expect(newer.saves.canResume()).toBe(false);
+  }, LONG);
+
+  it('I1, asked at every frame: whether a ride can be resumed costs one reading of the ride\'s record for each record the store took, not one a frame', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const frames = 50;
+    const reading = vi.spyOn(JSON, 'parse');
+    try {
+      for (let frame = 0; frame < frames; frame++) expect(page.saves.canResume()).toBe(true);
+      expect(reading.mock.calls.length).toBeLessThanOrEqual(1);
+      const paused = pauseOf(page.sim);
+      await page.saves.checkpoint(paused.state, paused.why);
+      reading.mockClear();
+      for (let frame = 0; frame < frames; frame++) expect(page.saves.canResume()).toBe(true);
+      expect(reading.mock.calls.length).toBe(1);
+    } finally {
+      reading.mockRestore();
+    }
+  }, LONG);
+
+  it('H4, the state offered is its taker\'s own: a ride taken up from the offer and ridden on does not move what the save offers', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const before = Math.floor(STRETCH / 2);
+    await page.ride(before);
+    const paused = pauseOf(page.sim);
+    await page.saves.checkpoint(paused.state, paused.why);
+    const taken = resumeSim(ready(page.saves).state, buildModules(), { data });
+    taken.step([{ type: 'resume' }]);
+    // Fewer steps than a stretch: the rules make no checkpoint of their own, and none is handed to the save.
+    rideOn(taken, before + 2, Math.floor(STRETCH / 4));
+    expect(taken.state.clock.tick).toBeGreaterThan(paused.state.clock.tick);
+    const offered = ready(page.saves);
+    expect(offered.state.clock.tick).toBe(paused.state.clock.tick);
+    expect(offered).toEqual((await openAgain(store.door())).opened.run);
+  }, LONG);
+
+  it('H4, the same in a page opened again: its ride taken up from what open() gave and ridden on, the ride it offers is still the one the store holds', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH + 1);
+    const first = await openAgain(store.door());
+    const kept = first.sim!.state.clock.tick;
+    rideOn(first.sim!, page.keptAt, Math.floor(STRETCH / 4));
+    expect(first.sim!.state.clock.tick).toBeGreaterThan(kept);
+    const offered = ready(first.saves);
+    expect(offered.state.clock.tick).toBe(kept);
+    expect(offered).toEqual((await openAgain(store.door())).opened.run);
+  }, LONG);
+
+  it('a new ride begun over a saved one: the saved ride\'s last checkpoint is never offered under the new ride, and once the store took the new ride\'s start that start is offered', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const again = await openAgain(store.door());
+    // The ride taken up is saved once more, and the page does not ask for it in between.
+    const paused = pauseOf(again.sim!);
+    expect((await again.saves.checkpoint(paused.state, paused.why)).saved).toBe(true);
+    const sim = newRide(SEED + again.saves.rides());
+    const begun = again.saves.beginRun(sim.saved());
+    expect(again.saves.run()).toEqual({ kind: 'none' });
+    await begun;
+    const offered = ready(again.saves);
+    expect(offered.runId).toBe(runIdOf(1, SEED + 1));
+    expect(hashState(offered.state)).toBe(sim.hash());
+  }, LONG);
+});
