@@ -1,0 +1,222 @@
+{
+ "what": "The Title's painted lettering made ready for the four window families: four cuts of take 1 on clear ground. NOT BOUND and NOT LAID IN THE GAME.",
+ "pick": "Brandon's pick: take 1, the capitals of one height. His words in Partner's chat, Dec 9, 2026, 5:23 PM MT, whole: \"Go with your recommendations all around.\" Relayed by Partner at 5:25 PM MT and by the lead at 5:27 PM MT (gp5); the lead's recommendation was take 1.",
+ "names": "art.title.lettering.<family>, the screens app builder's word of Dec 9, 2026, 5:30 PM MT; the rows of the kit and public/assets/ are the kit builder's, the hold `menus` as the paintings'.",
+ "how": "Each cut: the take's px of alpha `soft` or more in one box (the letters with their soft edge whole), made smaller in one step, never larger, no px painted or mended, as large as fits the free band of the layout's box `lettering word` at `px_per_unit`, the px of the family's judged window (config/showcase.json); centred in the band on whole px. `in_word_box` is the cut's place from the corner of the box `lettering word` in the layout's own units: left, top, width, height; the same in every layout file of the family.",
+ "soft": 2,
+ "take": {
+  "file": "Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+  "sha256": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
+  "model": "gpt_image_2_6_flare",
+  "size": [
+   2172,
+   724
+  ],
+  "cut_box": [
+   31,
+   199,
+   2143,
+   461
+  ],
+  "letters_box": [
+   38,
+   203,
+   2137,
+   452
+  ],
+  "left_out": {
+   "px_not_clear": 3210,
+   "greatest_alpha": 1
+  }
+ },
+ "cuts": {
+  "art.title.lettering.computer": {
+   "family": "computer",
+   "window": "wide",
+   "window_px": [
+    1920,
+    1080
+   ],
+   "px_per_unit": 1,
+   "file": "Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 cut art.title.lettering.computer - 796x99.png",
+   "size": [
+    796,
+    99
+   ],
+   "bytes": 163111,
+   "sha256": "785a13067f095cb0b3b0f229759f816653c5a9011134e123c14b34edca9f8ab2",
+   "in_word_box": [
+    0.0,
+    12.0,
+    796.0,
+    99.0
+   ],
+   "in_word_box_px": [
+    0,
+    12,
+    796,
+    99
+   ],
+   "word_box_units": [
+    796.0,
+    124.0
+   ],
+   "free_band_in_word_box": [
+    0.0,
+    0.0,
+    796.0,
+    124.0
+   ],
+   "shrunk_to": 0.376894,
+   "held_by": "the band's width",
+   "letters_px": [
+    791,
+    94
+   ],
+   "px_not_clear": 64153,
+   "layout_files_read": 21
+  },
+  "art.title.lettering.ipad": {
+   "family": "ipad",
+   "window": "ipad",
+   "window_px": [
+    2048,
+    1536
+   ],
+   "px_per_unit": 2,
+   "file": "Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 cut art.title.lettering.ipad - 1741x216.png",
+   "size": [
+    1741,
+    216
+   ],
+   "bytes": 607182,
+   "sha256": "0b6c97957d4f2f928d0bdcc54d78e63f2f961fa8c2f0a0b3b690c83c3b27ab5b",
+   "in_word_box": [
+    53.0,
+    0.0,
+    870.5,
+    108.0
+   ],
+   "in_word_box_px": [
+    106,
+    0,
+    1741,
+    216
+   ],
+   "word_box_units": [
+    976.0,
+    108.0
+   ],
+   "free_band_in_word_box": [
+    0.0,
+    0.0,
+    976.0,
+    108.0
+   ],
+   "shrunk_to": 0.824427,
+   "held_by": "the band's height",
+   "letters_px": [
+    1730,
+    205
+   ],
+   "px_not_clear": 305490,
+   "layout_files_read": 21
+  },
+  "art.title.lettering.sideways_phone": {
+   "family": "sideways_phone",
+   "window": "phoneSideways",
+   "window_px": [
+    2556,
+    1179
+   ],
+   "px_per_unit": 3,
+   "file": "Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 cut art.title.lettering.sideways_phone - 903x112.png",
+   "size": [
+    903,
+    112
+   ],
+   "bytes": 201848,
+   "sha256": "5d8b17e2db3fc8e41ac845ccf1298e8ee52fcb7fedda81f64bb42e1c74104cc3",
+   "in_word_box": [
+    2.666667,
+    4.0,
+    301.0,
+    37.333333
+   ],
+   "in_word_box_px": [
+    8,
+    12,
+    903,
+    112
+   ],
+   "word_box_units": [
+    306.0,
+    52.5
+   ],
+   "free_band_in_word_box": [
+    0.0,
+    4.0,
+    306.0,
+    37.5
+   ],
+   "shrunk_to": 0.427481,
+   "held_by": "the band's height",
+   "letters_px": [
+    897,
+    106
+   ],
+   "px_not_clear": 82218,
+   "layout_files_read": 21
+  },
+  "art.title.lettering.upright_phone": {
+   "family": "upright_phone",
+   "window": "phoneUpright",
+   "window_px": [
+    1179,
+    2556
+   ],
+   "px_per_unit": 3,
+   "file": "Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 cut art.title.lettering.upright_phone - 992x123.png",
+   "size": [
+    992,
+    123
+   ],
+   "bytes": 236138,
+   "sha256": "e51ddb2b1da71999cd35ff7584fc2357fd2d6c6add7515da2765b0cb3fe63040",
+   "in_word_box": [
+    15.333333,
+    5.0,
+    330.666667,
+    41.0
+   ],
+   "in_word_box_px": [
+    46,
+    15,
+    992,
+    123
+   ],
+   "word_box_units": [
+    361.0,
+    58.0
+   ],
+   "free_band_in_word_box": [
+    0.0,
+    5.0,
+    361.0,
+    41.0
+   ],
+   "shrunk_to": 0.469466,
+   "held_by": "the band's height",
+   "letters_px": [
+    985,
+    117
+   ],
+   "px_not_clear": 99270,
+   "layout_files_read": 21
+  }
+ },
+ "made_with": {
+  "Pillow": "13.0.0",
+  "numpy": "2.5.5"
+ }
+}
