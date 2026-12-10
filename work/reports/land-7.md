@@ -3,6 +3,61 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 28: A SNAP CUT BY THE BOSS'S WARNING, A CURE OVER THE JOIN OF T63 (Dec 10, 2026; written 2:56 AM MT, the clock read)
+
+The lead's cm7r165 (2:30 AM MT) and the landing builder's mail (2:33 AM MT): on the trial head of the third round,
+01ed7086e1347ff52c001c4fe75c6e49fc3c19a4, `tests/lands/la7/huntsman-snap.test.ts` is red. One file of mine is
+changed, that file; no file of the game, no data, no stored ride. `src/data/MANIFEST.json` is not moved.
+
+THE CURE HEAD, handed 2:52 AM MT and read by the lead (ld7t, 2:55 AM MT: in the landing builder's hands for the
+third round, the pick stands): 90b51248b0ffcf8abb6ccc06562d50352f896f98, branch `agent/land-7-t63-cure`, ONE commit
+over 01ed7086. The same file is laid on my own line in the commit of this section, so that the line holds what the
+round holds.
+
+RED FIRST, MEASURED on 01ed7086 (fetched by its sha, 4,832 MB free before), alone and niced: `npx vitest run
+tests/lands/la7/huntsman-snap.test.ts` exit 1, 2 failed and 14 passed of 16, 98.87 s: in STAY "the knight who stays
+is hurt once by each Snap told" (l.336) and in OUT "ground beyond 1.60 L goes completely safe" (l.363), each
+"TypeError: actual value must be number or bigint, received object": `o.snap.at` is null.
+
+THE CAUSE, MEASURED by a probe that is in no sha (a copy of the file that printed the ride's last events): the fault
+was the test's, not the rules' and no other owner's. On LA7.7, seed 20261202, the Huntsman tells an Orbit at tick
+2606 (held 22 ticks by the knight's weapons), its Snap at tick 2700, and at tick 2701 the rules say `bossWarning`
+and `eliteWithdrawn` of him; no mark of his card stands after it. That is the plan's own rule,
+game-plan/ENEMIES-elites.md l.19 (LR4): "The instant a boss or lord `boss_warning_s` 3.00 s warning begins ...,
+every living elite halts, cancels any in-progress attack tell, active ground hazard ... and withdraws cleanly". The
+ride ends on the tick he is gone, so the Snap's first live tick (2751) is never ridden and `at` stays null. On main
+817cc4b7 the same ride tells no Orbit before the warning (the say file of the merge, LAND-7 27): until the join no
+ride of the file had a Snap cut, and the file read each told Snap as one that struck. UNKNOWN, and not owed (ld7t):
+which head of the round made him tell that Orbit before the warning.
+
+THE CURE, in the file alone: the ride keeps the tick of `eliteWithdrawn` and counts the marks of the card left
+standing when it ends; a Snap he is withdrawn before the first live tick of is CUT; what a Snap does to the knight
+(STAY: hurt once inside the disk; OUT: not hurt past the rim) is asked of the Snaps not cut, and a Snap neither cut
+nor ridden to its first live tick fails by a word of its own; one new test holds the cut Snap: told as every other,
+never live, hurting no knight who stays, no mark of the card left once he is withdrawn. No expected fail, no row of
+the kept list.
+
+MEASURED on the cure tree (90b51248), each run alone and niced:
+
+- the file: 17 passed of 17, exit 0, 97.11 s. Under LA7_SAY: 26 rides, 4 of them ended by his withdrawal (2 STAY, 2
+  OUT), no mark left in any; 6 Snaps told to STAY and 6 to OUT, 1 cut in each.
+- two bites, each red and the file restored (cmp): the cut never read (`cut = false`): 2 failed, the two cases of
+  the round again, now by the word "the ride ended before its first live tick, and no withdrawal cut it"; every Snap
+  read as cut (`cut = true`): 3 failed, the new test among them.
+- `npx tsc --noEmit` exit 0; `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` 17 files, 719 passed, 121.20
+  s, exit 0; `node tools/skips.mjs --check` exit 0 (147 rows).
+
+MEASURED on my own line with the same file (main 817cc4b7's rules, the tree of this commit), alone and niced: `npx
+tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` 17 files, 719 passed,
+121.81 s, exit 0; `node tools/skips.mjs --check` exit 0 (154 rows). Under LA7_SAY there: 26 rides, 4 ended by his
+withdrawal, no mark left in any, 10 Snaps told, none cut.
+
+PICK (marked at its line in the file; the lead's ld7t: it stands): ENEMIES-elites.md l.19 says "the instant" the
+warning begins, and no line says whether a mark whose first live tick is the warning's own tick still strikes. It is
+read as cut; a hit of it would turn the test of the cut Snap red. No ride has met that tick. To undo: `<` for `<=`.
+
+NOT RUN: the whole npm test; the build (no file the build reads is touched).
+
 ## LAND-7 27: MAIN 817cc4b7 UNDER MY LINE, AND THE JUDGED RIDER OF LAND 7 (Dec 10, 2026; written 2:26 AM MT, the clock read)
 
 No file of the game is touched by me in this section. `src/data/MANIFEST.json` is the same blob on my head and on
