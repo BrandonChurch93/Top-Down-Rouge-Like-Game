@@ -600,7 +600,8 @@ export function wayClear(ctx: Ctx): number {
  * solid's edge by wayClear, so the knight can ride to it and round it. A place that is free already comes
  * back as it is. Two solids of a level are prop_min_gap_L apart, more than twice the radius and the clear of
  * the widest thing there is to place (a lord's body), so the way out of one never ends in another; the loop
- * below holds it all the same.
+ * below holds it all the same, and reads the solids anew about each place it moves the thing to, for a solid
+ * laid for a time (./barriers.ts) may stand nearer.
  * On a walled map the thing is first held whole inside the walls (./maps.ts; BALANCE-build.md l.132,
  * "Breakables exist only while legal on playable floor"; BALANCE-feel.md l.398, "strictly inside the map
  * walls"): its edge at the wall's face at the nearest, with no clear of the wall, for a wall has no far
@@ -614,8 +615,10 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
   const held = heldIn(walls, pos.x, pos.y, radius);
   const out = { x: held.x, y: held.y };
   // The map's walls are left to heldIn, above and below: a thing lies against a wall's face with no clear.
-  const near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
-  for (let pass = 0; pass <= near.length; pass++) {
+  let near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
+  // A pass for each solid read and one more, as many as the most that were read about one place.
+  let passes = near.length;
+  for (let pass = 0; pass <= passes; pass++) {
     let moved = false;
     for (const s of near) {
       if (!(solidGap(s.shape, out.x, out.y, radius) < clear)) continue;
@@ -628,6 +631,9 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
     const back = heldIn(walls, out.x, out.y, radius);
     out.x = back.x;
     out.y = back.y;
+    // The solids about where it stands now: the way out of one may end in the pad of one not read before.
+    near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
+    passes = Math.max(passes, near.length);
   }
   // The passes ran out: the nearest way out of one solid ends at a wall or in the next solid, and back.
   return wayRound(state, ctx, pos, out, radius);

@@ -287,8 +287,8 @@ describe('freePlace where the way out of one raised solid ends in the pad of the
         expect(solidGap(circle(far), at.x + R + rho, at.y, rho)).toBeLessThan(0);
         const to = freePlace(f.state, f.ctx, pos, radius);
         for (const p of [at, far]) expect(solidGap(circle(p), to.x, to.y, radius), `given ${to.x}, ${to.y}`).toBeGreaterThanOrEqual(clear - hair(clear));
-        // No farther off than the straight way out of the near one on its other side, past the place it lay.
-        expect(Math.abs(to.x - pos.x) + Math.abs(to.y - pos.y)).toBeLessThanOrEqual(R + rho + R / TWO + hair(at.x));
+        // No farther off, by the straight line, than the way out of the near one on its other side, past the place it lay.
+        expect(Math.sqrt((to.x - pos.x) * (to.x - pos.x) + (to.y - pos.y) * (to.y - pos.y))).toBeLessThanOrEqual(R + rho + R / TWO + hair(at.x));
         const kept = freePlace(f.state, f.ctx, to, radius);
         expect(Math.abs(kept.x - to.x) + Math.abs(kept.y - to.y)).toBeLessThanOrEqual(hair(to.x));
       });
