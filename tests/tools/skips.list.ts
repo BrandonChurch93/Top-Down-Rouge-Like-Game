@@ -138,10 +138,20 @@
 // new, D8 (a killed gold runner leaves no purse; tests/lands/la2/relic-stag-purse.test.ts, the field's) and D9
 // (on the Open Field the far removal takes a gold runner whose escape clock runs;
 // tests/lands/la2/relic-stag-left-behind.test.ts, the enemies'). The owner of the cure takes mark and row out.
+// ADDED (Dec 9, 2026, 11:22 PM MT, the cards and chests builder, by the lead's order of 10:32 PM MT to prove
+// the chest's states on the built page, in the form of his rule R47: a difference is an expected fail with its
+// row): 2 places new, both `it.fails` of tests/app/chest-show, each a difference of the plan and the game that
+// the page's ride found (tests/app/chest-show/states-check.mjs; work/reports/land-8.md): CP1 (a war chest of
+// fewer places than the most shows no line of the war chest; war-line.test.ts; the cure in
+// src/ui/binders/chest.ts, screens_helper_2's by its report, READ and not confirmed) and CP2 (two Evolutions
+// wear one badge word on plates of two widths; choice-badge.test.ts; the owner of the choice's binder and
+// files is UNKNOWN to me and asked of the lead). The owner of the cure takes mark and row out in its sha.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
+  { file: 'tests/app/chest-show/choice-badge.test.ts', how: 'it.fails', name: 'EXPECTED FAIL CP2 (game-plan/SCREENS-run.md l.1073, l.1074; src/ui/own-words.ts l.294; the cure is in src/ui/binders/evolve_fuse_choice.ts or the files of src/ui/layouts/evolve_fuse_choice, whose owner the team of Land 8 does not know: asked of the lead): two cards that wear one badge word wear it on plates of one width, in every window', owner: 'UNKNOWN', lifts: 'O1865 (the keeper\'s row of the chest\'s other shows on the built page, where the difference was found; a row of its own asked of the keeper by mail, Dec 9, 2026)' },
+  { file: 'tests/app/chest-show/war-line.test.ts', how: 'it.fails', name: 'EXPECTED FAIL CP1 (game-plan/GAME-PLAN-text.md l.207, game-plan/LEAD-RULINGS.md l.479 LR356, l.653 LR494 (2)(d); the cure is in the folder of screens_helper_2, src/ui/binders/chest.ts): a war chest of fewer places than the most shows the war chest\\\'s line once, in every window', owner: 'screens_helper_2', lifts: 'O1865 (the keeper\'s row of the chest\'s other shows on the built page, where the difference was found; a row of its own asked of the keeper by mail, Dec 9, 2026)' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },

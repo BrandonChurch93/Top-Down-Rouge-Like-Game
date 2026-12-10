@@ -2,6 +2,90 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE CHEST'S STATES ON THE BUILT PAGE (the keeper's row O1865; the lead's order of 10:32 PM MT, Dec 9, 2026)
+
+Written Dec 9, 2026, 11:32 PM MT. The order: "the proof on the built page for a chest of five, the choice with
+Not now, Redraw unused, used and dimmed, and a war chest, as checks that hold the states. Its stills are
+working pictures alone, nothing called finished (the guard)."
+
+THE GUARD: no still of this piece is finished or judged. They are working pictures of the wide window.
+
+### What was built
+
+- `tests/app/chest-show/states-check.mjs` (new): rides the built page (`dist/`) in a browser and holds five
+  states, each reached by a ride the check drives itself. It steers the knight to a chest that lies and else
+  at the middle boss, takes the first card of each reward, and presses the chest's own controls of the page.
+  No chest is set by hand. No number of the game is typed: counts, charges, odds, words and levels are read
+  from `src/data`. Last line `chest-states: PASS` or `FAIL`; `--stills=DIR` writes the working pictures.
+- `tests/app/chest-show/war-line.test.ts` and `choice-badge.test.ts` (new): the two differences the page's
+  rides found, each an expected fail under Node with its row in `tests/tools/skips.list.ts` (below).
+
+### What each ride was handed (every figure and still below is of these, none HAND-SET)
+
+- Both: the wide window (`config/showcase.json`), the START of the stored ride `replays/la1-1-all-seed-0.json`
+  (its loadout, ranks and view) with three things changed: the level and seed below, `keptAlive: true`,
+  `firstRun: false`, and `purchases.chestRedraw: true` (Redraw bought). A kept-alive knight does not die, so a
+  ride reaches its late chests: it is no player's ride. Reduce Motion off, Quick Chests off.
+- The boss ride: LA1.7, seed 4. The war ride: LA1.3, seed 4. The seeds are the check's own first seeds (found
+  by riding: at seeds 1, 2 and 3 of LA1.3 the Runner got away, MEASURED at 11:06 to 11:15 PM MT).
+- The page: `dist/` built by hand from 26e86115 at 10:33 to 10:34 PM MT (`node tools/plan-values.mjs`,
+  `node node_modules/vite/bin/vite.js build`, the replays copied into `dist/replays/`), because `npm run
+  build` stops at tsc in this sparse clone (75 lines, all of `tests/world`, MEASURED 11:31 PM MT). No file of
+  `src`, `public` or `config` is newer than that page (MEASURED 11:23 PM MT): nothing of this piece is in it
+  but tests.
+
+### MEASURED: the whole check, alone (nothing beside it on this machine), 11:23:42 to 11:27:37 PM MT, exit 0, PASS
+
+| State | Where the ride met it | What was held |
+|---|---|---|
+| UNUSED | LA1.7 seed 4, chest 1 (elite, 3 places, step 6869) | The word `Redraw (1)`, the charges a bought Redraw gives; the control live; no reason beside it |
+| USED | the same chest, then chest 2 (elite, 3 places, step 12220) | Redraw taken: one charge less, the same 3 places, another allocation; the control dim, `Redraw (0)`, "Used this run"; a second press changed nothing in 240 steps (the page refused it); at the next chest dim again with the same reason |
+| CHOICE | LA1.7 seed 4, chest 3 (boss, 5 places, 2 changes ready, step 14906) | The show came to the choice after lands and lid, before a place locked; Not now with its line, the title, a control for each change; it STOOD 240 steps with no press; Not now taken: 5 places, none a change; the rest of the show played 360 steps, a lock for each place in order, the peak |
+| FIVE | the same chest | The page's word said the count 5 on all 468 steps of the show; locks 0 to 4 in order; the rays on 120 of 120 steps of the peak and on no other; the summary holds 5 places and a row for the 1 that gave a rank (4 paid gold), Collect live |
+| WAR | LA1.3 seed 4, chest 6 (war, 3 places, step 29106), the caught Fox Plunder-Rider's | A count of `war_chest_odds` (3 or 5); the show by that count, locks 0 to 2 and the peak; a row for each of the 2 places that gave a rank, Collect live. The war chest's line: OWED (CP1, below) |
+
+Also told, asked of no ride: Redraw dim WITH a charge left showed its reason ("Nothing to redraw in this
+chest") at chests 2 to 6 of the war ride. The page threw nothing.
+
+Also MEASURED, each alone: `npx vitest run tests/app/chest-show/ tests/tools/skips.test.ts`, 11:28:09 to
+11:28:32 PM MT, exit 0, 7 files, 231 passed and 2 expected fails; `npx vitest run tests/lands/la8/`, 11:28:37
+to 11:31:36 PM MT, exit 0, 8 files, 98 passed and 1 expected fail (D6); `node tools/skips.mjs --check`, exit 0,
+149 rows.
+
+### What the check does NOT hold
+
+- How anything LOOKS. The stills are read by no check.
+- A war chest of five places (15 in 100 by `war_chest_odds`): no ride tried met one. A war chest of the
+  stronger Runner: none dropped in my 4 scratch rides of LA1.7 (seeds 1 to 4) nor in the 8 of LA1.6 (seeds 1
+  to 8) under Node at 10:42 to 11:00 PM MT (their logs read again at 11:33 PM MT), nor on the page's boss ride.
+- A chest of five that is no boss's. The amount of any line of gold. The other three windows, the Text sizes,
+  Reduce Motion and Quick Chests (the first check and the Node tests of the folder hold those for the show).
+- A player's own ride: both rides are a kept-alive knight's.
+
+### Two differences the page's rides found (each an expected fail; the cure is not mine)
+
+| Mark | The plan | The game | Where |
+|---|---|---|---|
+| CP1 | `game-plan/GAME-PLAN-text.md` l.207: `War chest: +{amount}`, "only for a war chest"; `game-plan/LEAD-RULINGS.md` l.479, LR356: "a war chest by one line", so "the player who caught a Runner sees what the catch paid"; l.653, LR494 (2)(d). No line keeps it to a chest of five | A war chest of 3 places (85 in 100) shows the whole gold and no line of the war chest: the pill stands on the files of the five-place form alone (`src/ui/binders/chest.ts` l.1464, "on the files that hold its pill") | MEASURED on the page (LA1.3 seed 4, chest 6: `+618`, no line) and under Node in the four windows: `tests/app/chest-show/war-line.test.ts`. In the page check the line of a smaller war chest is OWED: no failure while it is missing, a FAIL once it is shown and the mark still stands |
+| CP2 | `game-plan/SCREENS-run.md` l.1073, l.1074: the sample's first card wears `Evolution`, its second `Fusion`, each on a plate its word asks; `src/ui/own-words.ts` l.294: "a pill of one line takes its word's width and its padding as composed" (STATED through the game's comment; the kit's file is not in this clone) | With two Evolutions ready, the second card's word `Evolution` stands on the plate laid for `Fusion` and runs past its ends: the binder sets the word by the kind and keeps the file's plate (`src/ui/binders/evolve_fuse_choice.ts` l.104). Computer: plates 168 and 128 wide | Seen in the stills of LA1.7 seed 4, chest 3, at 03:30 of the ride, still so after 240 steps. MEASURED under Node in the four windows: `tests/app/chest-show/choice-badge.test.ts`. The page check does not hold it |
+
+Neither is a fault of a new player's first ten minutes by my reading: a war chest needs a caught Runner
+(first at Level 3 of Land 1) and two Evolutions need two weapons at the rank cap with their relics.
+
+OWNERS: CP1's row names `screens_helper_2` (READ from `work/reports/screens_helper_2.md`, which works in
+`src/ui/binders/chest.ts`; not confirmed by him). CP2's row names `UNKNOWN`: who owns the choice's binder and
+its files I do not know; asked of the lead in the hand-in.
+
+### Picks of this piece
+
+- PICK: the marks are named CP1 and CP2 ("chest on the page") and take the form of R47 (an expected fail with
+  its row), though the rule was written for a land's folder. Easiest to undo: rename, or move the two files.
+- PICK: the page check prints a missing war line of a smaller war chest as OWED and passes, so the check is
+  green while the mark stands and red the day the cure lands beside the mark (R60's "never a mark beside its
+  cure", read onto a page check).
+- PICK: the rides are a kept-alive knight's with Redraw bought, on LA1.7 and LA1.3 at seed 4: the nearest
+  levels and seeds that met the states. No plan line names which ride proves a chest's states.
+
 ## LAND 8, PIECE 4: three cures, and the tests written anew to drive their own cases (the lead's orders of 4:55 PM and 5:23 PM MT, Dec 9, 2026; R53, R60)
 
 Merged under this line: the boss head for B2 (057571cc), the boss roles builder's helper seam (e48cc4a8) and
@@ -374,4 +458,6 @@ levels were ridden two and three side by side.
   row's whole answer, and no code changes for it. The reason: they showed each state as the built page drew
   it and no fault was found in them; the one state not reached by a hand-set tape (a chest of source war)
   stays named as not reached.
+  OVERTAKEN (the lead, 10:32 PM MT, Dec 9): "YES, your pick, the five sheets of Dec 6 are overtaken and closed;
+  AND I TURN IT": the proof on the built page, the first section of this record.
 - My two flash picks ride as working picks until the lead rules them (his word of Dec 8).
