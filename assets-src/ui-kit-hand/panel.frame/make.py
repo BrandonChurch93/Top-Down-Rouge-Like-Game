@@ -5,9 +5,10 @@
     python3 assets-src/ui-kit-hand/panel.frame/make.py --check    makes it again in memory and compares, px for px
     ... --measure-kept                                            prints the kept picture's figures that make.json holds
 
-It makes three pictures: panel.frame.png, the first take; panel.frame.second.png, a second take beside it for
-the kit builder to weigh (see THE SECOND TAKE below); and panel.frame.third.png, a third take asked on the
-readers' list of the second (third.py, beside this file, says what it does). --check compares all three.
+It makes four pictures: panel.frame.png, the first take; panel.frame.second.png, a second take beside it for
+the kit builder to weigh (see THE SECOND TAKE below); panel.frame.third.png, a third take asked on the readers'
+list of the second; and panel.frame.fourth.png, a fourth asked on their list of the third (third.py, beside this
+file, says what the two do). --check compares all four.
 
 THE FAULT IT CURES. The kept picture's joins: a nine-slice lays each corner at its shape and stretches each run,
 so a plate that crosses its slice line is stretched with the run, and paint that changes at the line shows a seam
@@ -482,7 +483,11 @@ def main(argv):
         fail('the kept picture\'s figures of the third take are not make.json\'s: run --measure-kept')
     else:
         said3.append('the kept picture measured again: its figures are make.json\'s')
-    for what, pic, lines in ((N['out']['file'], px, said), (S['file'], px2, said2), (N['third']['file'], px3, said3)):
+    px4, said4 = third.take(sys.modules[__name__], 'fourth', cut=px[..., 3])
+    if not (px4[..., 3] == px2[..., 3]).all():
+        fail('the fourth take\'s cut is not the second take\'s, px for px')
+    said4.append('the cut is the second take\'s too, px for px (the kit reads the band on the picture: the second\'s band is this one\'s)')
+    for what, pic, lines in ((N['out']['file'], px, said), (S['file'], px2, said2), (N['third']['file'], px3, said3), (N['fourth']['file'], px4, said4)):
         path = HERE / what
         if '--check' in argv:
             if not path.exists():

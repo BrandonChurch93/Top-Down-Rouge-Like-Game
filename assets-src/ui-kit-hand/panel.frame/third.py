@@ -32,6 +32,18 @@ run and through both slice lines; a slice line changes the stone by no more than
 line and its dark lines the same in every line of a run; the grain of each run a named share of the kept one's;
 the window clear; the reach over the floor's inset; the gold of the four runs and the four corners of one tone.
 A working picture: not finished before Brandon approves the look sample.
+
+THE FOURTH TAKE (panel.frame.fourth.png; `take(M, 'fourth', cut)`; make.json's block `fourth`, which says what
+stands in place of the third's numbers). Asked by the kit builder on the readers' one list of the third (Dec 9,
+2026): the third is drawn inside the second's outline and its band is wider, and its right run carries blue-green
+patches. The fourth is made as the third, with three things changed:
+  THE CUT is the first and second take's, px for px: the first take's scale, place and fade, and make.py stops
+  where one px of the alpha differs from either. So the outline, the plates and the band the kit reads on the
+  picture are the second's.
+  THE HUE of the stone is held inside what the sheet's own corners hold (see `hue` in take): the tone is moved
+  colour by colour, and that turned patches of a run blue-green. Proven by a count: in no run do more stone px
+  hold green above red than in its two corners (`green`).
+  THE GOLD LINE's band lies about a px centre on every rail (the bottom rail's line is 2 px on this scale).
 """
 import numpy as np
 from PIL import Image
@@ -130,9 +142,37 @@ def kept_block(M, px):
     }
 
 
-def take(M):
-    """-> (the picture, uint8 (H, W, 4); the lines of its report)."""
-    N, T = M.N, M.N['third']
+def block(M, key):
+    """-> the numbers of a take: make.json's block `third`, and for another take that block with what the take's
+    own block says instead (one level down where both hold a block of that name, as `prove` and `gold`)."""
+    T = dict(M.N['third'])
+    if key != 'third':
+        for k, v in M.N[key].items():
+            T[k] = {**T[k], **v} if isinstance(v, dict) and isinstance(T.get(k), dict) else v
+    T['name'] = key
+    return T
+
+
+def green(M, px, to):
+    """-> for each run and each corner of a picture (uint8 RGBA), how many in a hundred of its stone px hold green
+    above red: the blue-green patches a reader counted on the third take's right run. Stone: a whole px that is not
+    gold as the gold line is read (second.gold), in a run before the rail's gold line (`to`), in a corner anywhere."""
+    g = M.N['second']['gold']
+    SL, W, H = M.SL, M.W, M.H
+    l, t, r, b = SL['left'], SL['top'], W - SL['right'], H - SL['bottom']
+    f = px.astype(int)
+    stone = (f[..., 3] == M.FULL) & ~((f[..., 0] >= g['bright']) & (f[..., 0] - f[..., 2] >= g['from']))
+    over = stone & (f[..., 1] > f[..., 0])
+    parts = {'left run': (slice(t, b), slice(0, to['left'])), 'top run': (slice(0, to['top']), slice(l, r)),
+             'right run': (slice(t, b), slice(W - to['right'], W)), 'bottom run': (slice(H - to['bottom'], H), slice(l, r)),
+             'top left': (slice(0, t), slice(0, l)), 'top right': (slice(0, t), slice(r, W)), 'bottom left': (slice(b, H), slice(0, l)), 'bottom right': (slice(b, H), slice(r, W))}
+    return {name: round(100.0 * float(over[ysl, xsl].sum()) / max(int(stone[ysl, xsl].sum()), 1), 2) for name, (ysl, xsl) in parts.items()}
+
+
+def take(M, key='third', cut=None):
+    """-> (the picture, uint8 (H, W, 4); the lines of its report). `cut`: the alpha of the picture whose cut this
+    take must hold px for px, where its block names one (`cut_of`)."""
+    N, T = M.N, block(M, key)
     W, H, SL, FULL = M.W, M.H, M.SL, M.FULL
     g = N['second']['gold']
     K = T['scale']
@@ -197,10 +237,10 @@ def take(M):
                 whole_run[u0:u1] = got.transpose(1, 0, 2)
                 pieces.append(whole_run)
             else:
-                M.fail(f'third: a piece of the sheet is laid on the top and bottom runs alone, not on the {side}')
+                M.fail(f'{T["name"]}: a piece of the sheet is laid on the top and bottom runs alone, not on the {side}')
         joins = spec['joins']
         if len(joins) != len(pieces) - 1:
-            M.fail(f'third: the {side} run has {len(pieces)} pieces and {len(joins)} joins')
+            M.fail(f'{T["name"]}: the {side} run has {len(pieces)} pieces and {len(joins)} joins')
         u = np.arange(n) + 0.5
         ups = [step((u - (c - spec['seam'] / 2)) / spec['seam']) for c in joins]
         shares = [(ups[i - 1] if i > 0 else 1.0) * ((1.0 - ups[i]) if i < len(joins) else 1.0) for i in range(len(pieces))]
@@ -245,6 +285,15 @@ def take(M):
     a = out[..., 3]
     a = np.where(a < 0.5 / FULL, 0.0, a)
     rgb = np.where(a[..., None] > 0, out[..., :3] / np.maximum(a[..., None], 1e-9), 0.0)
+    if T.get('cut_of'):
+        # the cut is another take's, px for px: this take's own cut, made the same way on the same scale and place,
+        # must BE it (nothing is cut to fit: a take that draws another outline stops here)
+        own_cut = np.rint(np.clip(a, 0.0, 1.0) * FULL).astype(np.uint8)
+        if cut is None or cut.shape != own_cut.shape:
+            M.fail(f'{T["name"]}: the cut of the {T["cut_of"]} take was not handed in')
+        if not (own_cut == cut).all():
+            M.fail(f'{T["name"]}: the cut differs from the {T["cut_of"]} take\'s in {int((own_cut != cut).sum())} px')
+        said.append(f'the cut (alpha) is the {T["cut_of"]} take\'s, px for px: the outline, the plates and the reach are its own')
 
     # THE TONE of the stone, rail by rail, turned from one rail's to the next across each corner
     plain = np.rint(np.clip(np.dstack([rgb, a]), 0.0, 1.0) * FULL).astype(np.uint8)
@@ -273,9 +322,36 @@ def take(M):
             x = [0] + [m[c] for m in own_f[side]['stone']] + [FULL]
             y = [0] + [m[c] for m in kept['stone'][side]] + [FULL]
             if any(x1 <= x0 for x0, x1 in zip(x, x[1:])) or any(y1 < y0 for y0, y1 in zip(y, y[1:])):
-                M.fail(f'third: the tone of colour {c} of the {side} rail does not rise: {x} to {y}')
+                M.fail(f'{T["name"]}: the tone of colour {c} of the {side} rail does not rise: {x} to {y}')
             moved[..., c] = np.interp(rgb[..., c] * FULL, x, y) / FULL
         toned += moved * share[side][..., None]
+    if 'hue' in T:
+        # THE HUE of the stone held inside what the sheet's own corners hold: the tone above is moved colour by colour,
+        # which turns some of the stone blue-green. In a run no px holds green or blue further over red than the share
+        # `share` of the stone px of its two corners do AS THE SHEET DREW THEM (before the tone); in a corner, than
+        # its own. The light of the px is kept.
+        hu = T['hue']
+        light = np.array(hu['light'])
+        where = {'top_left': (slice(0, t), slice(0, l)), 'top_right': (slice(0, t), slice(r, W)), 'bottom_left': (slice(b, H), slice(0, l)), 'bottom_right': (slice(b, H), slice(r, W)),
+                 'left': (slice(t, b), slice(0, W // 2)), 'right': (slice(t, b), slice(W // 2, W)), 'top': (slice(0, t), slice(l, r)), 'bottom': (slice(b, H), slice(l, r))}
+        against = {'left': ('top_left', 'bottom_left'), 'right': ('top_right', 'bottom_right'), 'top': ('top_left', 'top_right'), 'bottom': ('bottom_left', 'bottom_right'),
+                   'top_left': ('top_left',), 'top_right': ('top_right',), 'bottom_left': ('bottom_left',), 'bottom_right': ('bottom_right',)}
+        not_gold = (a * FULL >= FULL - 0.5) & ~((rgb[..., 0] * FULL >= g['bright']) & ((rgb[..., 0] - rgb[..., 2]) * FULL >= g['from']))
+        held = []
+        for part, corners_ in against.items():
+            drawn = np.concatenate([rgb[where[c]][not_gold[where[c]]] for c in corners_])
+            most_g = float(np.percentile(drawn[:, 1] - drawn[:, 0], hu['share']))
+            most_b = float(np.percentile(drawn[:, 2] - drawn[:, 0], hu['share']))
+            v = toned[where[part]]
+            y = v @ light
+            dg = np.minimum(v[..., 1] - v[..., 0], most_g)
+            db = np.minimum(v[..., 2] - v[..., 0], most_b)
+            red = y - light[1] * dg - light[2] * db
+            to_ = np.clip(np.stack([red, red + dg, red + db], axis=-1), 0.0, 1.0)
+            moved_px = (np.abs(to_ - v).max(axis=-1) * FULL >= 0.5) & (a[where[part]] > 0)
+            toned[where[part]] = to_
+            held.append(f'{part.replace("_", " ")} green over red {most_g * FULL:.1f} and blue over red {most_b * FULL:.1f} of {FULL} at the most, {int(moved_px.sum())} px moved')
+        said.append(f'hue of the stone held inside what the share {hu["share"]:g} of 100 of the sheet\'s own corner px hold (a run: its two corners; a corner: itself): ' + '; '.join(held))
     said.append('tone of the stone at the shares ' + str(T['tone']['at']) + ' of 100, before it is moved: '
                 + '; '.join(f'{s} {own_f[s]["stone"]}' for s in SIDES))
 
@@ -293,7 +369,7 @@ def take(M):
         for share_of_run in T['gold']['seeds']:
             along = int(run_of[side] * share_of_run)
             seeds.append({'left': (at, t + along), 'right': (W - 1 - at, t + along), 'top': (l + along, at), 'bottom': (l + along, H - 1 - at)}[side])
-    line = M.flood(Image.fromarray(np.where(gold, FULL, 0).astype(np.uint8)), seeds, 'third, the gold line')
+    line = M.flood(Image.fromarray(np.where(gold, FULL, 0).astype(np.uint8)), seeds, f'{T["name"]}, the gold line')
     grow = sum((kept['line_px'][s] - (rows[s][1] - rows[s][0])) / 2 for s in SIDES) / len(SIDES)
     big = np.asarray(Image.fromarray(np.where(line, FULL, 0).astype(np.uint8)).resize((W * o, H * o), Image.BICUBIC))
     big = np.where(big >= FULL // 2, FULL, 0).astype(np.uint8)
@@ -302,6 +378,10 @@ def take(M):
     # ... and the band of one width along the line's own middle: the middle of each rail's line, and in each corner
     # the straight line that lies closest to the px of the slant. It fills what the sheet's light left out of the shape.
     centre = {s: (rows[s][0] + rows[s][1]) / 2 for s in SIDES}
+    if T['gold'].get('middle_on_px'):
+        # a rail's line of an even count of px has its middle on a px edge: its band would paint two core px where
+        # the other rails paint one. The middle goes to the centre of the px next outward.
+        centre = {s: (c - 0.5 if c == int(c) else int(c) + 0.5) for s, c in centre.items()}
     half = sum((rows[s][1] - rows[s][0]) / 2 for s in SIDES) / len(SIDES) + max(grow, 0.0)
     clear = T['gold']['slant_clear']
     yy, xx = np.mgrid[0:H, 0:W] + 0.5
@@ -312,17 +392,17 @@ def take(M):
         inside = (xx < l if 'left' in name else xx > r) & (yy < t if 'top' in name else yy > b)
         slant = line & inside & (np.abs(xx - cx) > half + clear) & (np.abs(yy - cy) > half + clear)
         if slant.sum() < T['gold']['slant_least']:
-            M.fail(f'third: the slant of the gold line in the {name} corner holds {int(slant.sum())} px, under {T["gold"]["slant_least"]}')
+            M.fail(f'{T["name"]}: the slant of the gold line in the {name} corner holds {int(slant.sum())} px, under {T["gold"]["slant_least"]}')
         at = np.stack([xx[slant], yy[slant]], axis=1)
         mean = at.mean(axis=0)
         way = np.linalg.svd(at - mean, full_matrices=False)[2][0]
         if abs(way[0]) < 1e-6 or abs(way[1]) < 1e-6:
-            M.fail(f'third: the slant of the gold line in the {name} corner runs along a rail')
+            M.fail(f'{T["name"]}: the slant of the gold line in the {name} corner runs along a rail')
         on_side = (cx, float(mean[1] + (cx - mean[0]) * way[1] / way[0]))       # where the slant meets the side rail's line
         on_run = (float(mean[0] + (cy - mean[1]) * way[0] / way[1]), cy)        # ... and the top or bottom rail's
         edge = T['prove']['line_edge'] + half
         if not ((on_run[0] < l - edge if 'left' in name else on_run[0] > r + edge) and (on_side[1] < t - edge if 'top' in name else on_side[1] > b + edge)):
-            M.fail(f'third: the slant of the gold line in the {name} corner meets a rail\'s line at {on_run} or {on_side}, not {edge:g} px inside the corner')
+            M.fail(f'{T["name"]}: the slant of the gold line in the {name} corner meets a rail\'s line at {on_run} or {on_side}, not {edge:g} px inside the corner')
         points += [on_side, on_run] if name in ('top_left', 'bottom_right') else [on_run, on_side]
     by, bx = (np.mgrid[0:H * o, 0:W * o] + 0.5) / o
     band = np.zeros((H * o, W * o), dtype=bool)
@@ -360,7 +440,7 @@ def take(M):
 
     px = np.rint(np.clip(np.dstack([rgb, a]), 0.0, 1.0) * FULL).astype(np.uint8)
     px[px[..., 3] == 0] = 0
-    said = prove(M, px, cover, to) + said
+    said = prove(M, px, cover, to, T) + said
     for name, e in ends.items():
         said.append(f'{name}: the plate ends at px {e["along"][0]} along the rail (the cut\'s fade begins at {e["along"][1]}) and at px {e["across"][0]} down or up it (the fade begins at {e["across"][1]})')
     after = figures(M, px)
@@ -388,13 +468,12 @@ def grains(M, px):
     return got
 
 
-def prove(M, px, cover, to):
-    """The proofs of the third take; each a line of the report."""
-    T = M.N['third']
+def prove(M, px, cover, to, T):
+    """The proofs of the third take and of a take made as it is; each a line of the report."""
     W, H, SL, FULL = M.W, M.H, M.SL, M.FULL
     said = []
     if px.shape != (H, W, 4):
-        M.fail(f'third: the picture is {px.shape}, the register says {W} x {H}')
+        M.fail(f'{T["name"]}: the picture is {px.shape}, the register says {W} x {H}')
     l, t, r, b = SL['left'], SL['top'], W - SL['right'], H - SL['bottom']
     runs = {
         'top': px[:t, l - 1:r + 1].transpose(1, 0, 2), 'bottom': px[:b - 1:-1, l - 1:r + 1].transpose(1, 0, 2),
@@ -402,7 +481,7 @@ def prove(M, px, cover, to):
     }
     for side, run in runs.items():
         if not (run[..., 3] == run[0, :, 3]).all():
-            M.fail(f'third: the cut of the {side} run is not the same along its whole length and through both slice lines')
+            M.fail(f'{T["name"]}: the cut of the {side} run is not the same along its whole length and through both slice lines')
         whole_px = run[0, :, 3] == FULL
         stone = run[:, :to[side]][:, whole_px[:to[side]], :3].astype(float)
         steps = np.abs(np.diff(stone, axis=0)).mean(axis=(1, 2))      # line to line, the mean over the stone
@@ -410,32 +489,40 @@ def prove(M, px, cover, to):
         most = float(inside[int(len(inside) * T['prove']['share'])])
         for where, v in (('first', steps[0]), ('last', steps[-1])):
             if v > most:
-                M.fail(f'third: the {side} run changes by {v:.2f} over its {where} slice line, over the {most:.2f} that {T["prove"]["share"]:g} of its own lines stay under')
+                M.fail(f'{T["name"]}: the {side} run changes by {v:.2f} over its {where} slice line, over the {most:.2f} that {T["prove"]["share"]:g} of its own lines stay under')
         lined = run[:, to[side]:].astype(float)
         edge = T['prove']['line_edge']
         if not (lined[edge:-edge] == lined[edge:edge + 1]).all():
-            M.fail(f'third: the gold line and its dark lines of the {side} run are not the same in every line of the run from {edge} lines inside each slice line')
+            M.fail(f'{T["name"]}: the gold line and its dark lines of the {side} run are not the same in every line of the run from {edge} lines inside each slice line')
         line_step = float(np.abs(np.diff(lined[:edge + 1], axis=0)).max(initial=0)), float(np.abs(np.diff(lined[-edge - 1:], axis=0)).max(initial=0))
         if max(line_step) > T['prove']['line_step_most']:
-            M.fail(f'third: the gold line and its dark lines of the {side} run change by {max(line_step):g} of {FULL} from a line to the next near a slice line, over {T["prove"]["line_step_most"]}')
+            M.fail(f'{T["name"]}: the gold line and its dark lines of the {side} run change by {max(line_step):g} of {FULL} from a line to the next near a slice line, over {T["prove"]["line_step_most"]}')
         said.append(f'{side} run: {run.shape[0]} lines, one px past each slice line included: the cut the same in all; the stone changes over the slice lines by '
                     f'{steps[0]:.2f} and {steps[-1]:.2f}, {T["prove"]["share"]:g} of its own lines by under {most:.2f}; the gold line and its dark lines the same in every line from {edge} lines inside each slice line and changing by {max(line_step):g} of {FULL} at the most before')
     own, kept_g = grains(M, px), T['kept']['grain']
     for side in SIDES:
         if own[side] < kept_g[side] * T['prove']['grain_share']:
-            M.fail(f'third: the stone of the {side} run changes by {own[side]:g} of {FULL} from a line to the next, under {T["prove"]["grain_share"]:g} of the kept picture\'s {kept_g[side]:g}')
+            M.fail(f'{T["name"]}: the stone of the {side} run changes by {own[side]:g} of {FULL} from a line to the next, under {T["prove"]["grain_share"]:g} of the kept picture\'s {kept_g[side]:g}')
     said.append(f'grain, the mean change of the stone from a line of a run to the next, of {FULL}, left, top, right, bottom: ' + ', '.join(f'{own[s]:g}' for s in SIDES)
                 + '; the kept picture\'s ' + ', '.join(f'{kept_g[s]:g}' for s in SIDES) + f'; each is at least {T["prove"]["grain_share"]:g} of the kept one\'s')
     if px[t:b, l:r, 3].any():
-        M.fail('third: the window inside the slice lines is not clear')
+        M.fail(f'{T["name"]}: the window inside the slice lines is not clear')
     got = M.reaches(px)
     need = M.ROW['floor_inset_pt'] * SL['top'] / M.ROW['slice_pt']
     for side, (v, first, line) in got.items():
         if not v > need:
-            M.fail(f'third: the {side} rail reaches {v} px in, not over the floor\'s inset {need:.2f} px')
+            M.fail(f'{T["name"]}: the {side} rail reaches {v} px in, not over the floor\'s inset {need:.2f} px')
         full = np.flatnonzero(line == FULL)
         if not len(full) or len(full) != full[-1] - full[0] + 1:
-            M.fail(f'third: the {side} rail has a px that is not whole between its two edges')
+            M.fail(f'{T["name"]}: the {side} rail has a px that is not whole between its two edges')
+    counts = green(M, px, to)
+    said.append('stone px with green above red, in a hundred: ' + '; '.join(f'{k} {v:g}' for k, v in counts.items()))
+    if 'green_over' in T['prove']:
+        ends_of_run = {'left run': ('top left', 'bottom left'), 'right run': ('top right', 'bottom right'), 'top run': ('top left', 'top right'), 'bottom run': ('bottom left', 'bottom right')}
+        for run_name, corners_ in ends_of_run.items():
+            most = max(counts[c] for c in corners_) + T['prove']['green_over']
+            if counts[run_name] > most:
+                M.fail(f'{T["name"]}: {counts[run_name]:g} in a hundred of the stone px of the {run_name} hold green above red, over the {most:g} of its two corners and {T["prove"]["green_over"]:g} more')
     said.append('window inside the slice lines: clear')
     said.append('reach in px, left, top, right, bottom: ' + ', '.join(str(got[s][0]) for s in SIDES)
                 + '; the rail begins at px ' + ', '.join(str(got[s][1]) for s in SIDES) + f'; the floor\'s inset is {need:.2f} px')
@@ -447,11 +534,11 @@ def prove(M, px, cover, to):
     for name, (ysl, xsl) in parts.items():
         on = cover[ysl, xsl] > T['prove']['line_whole']
         if not on.any():
-            M.fail(f'third: no px of the gold line stands whole in the {name}')
+            M.fail(f'{T["name"]}: no px of the gold line stands whole in the {name}')
         tones[name] = np.median(f[ysl, xsl][on], axis=0)
     spread_ = max(float(np.abs(tones[x] - tones[y]).max()) for x in tones for y in tones)
     if spread_ > T['prove']['tone_most']:
-        M.fail(f'third: the gold line differs by {spread_:g} of {FULL} between two of its eight parts, over {T["prove"]["tone_most"]}: ' + str({k: [int(x) for x in v] for k, v in tones.items()}))
+        M.fail(f'{T["name"]}: the gold line differs by {spread_:g} of {FULL} between two of its eight parts, over {T["prove"]["tone_most"]}: ' + str({k: [int(x) for x in v] for k, v in tones.items()}))
     said.append('gold line, the median colour of its whole px in each run and each corner: ' + '; '.join(f'{k} {[int(x) for x in v]}' for k, v in tones.items())
                 + f': they differ by {spread_:g} of {FULL} at the most')
     return said
