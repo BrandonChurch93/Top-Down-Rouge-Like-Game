@@ -61,6 +61,8 @@ const wordOf = (s: WeaponShape): string | undefined => (KEY in s ? String((s as 
 const circles = (fx: WeaponFixture): WeaponShape[] => fx.state.shapes.filter((s) => s.weapon === ID && wordOf(s) === WORD);
 /** A circle as a body asks it: at its place, its own radius wide. */
 const on = (e: Enemy) => ({ kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius });
+/** The circles of the tick just run that lie at a body's place. */
+const at = (fx: WeaponFixture, e: Enemy): WeaponShape[] => circles(fx).filter((s) => s.shape.kind === 'circle' && s.shape.x === e.pos.x && s.shape.y === e.pos.y);
 
 /** A still body `far` L along the knight's way forward (helper.ts, `forward`), `radius` wide. */
 function ahead(fx: WeaponFixture, far: number, form: Enemy['form'], radius: number): Enemy {
@@ -91,14 +93,14 @@ function toStrike(fx: WeaponFixture, e: Enemy, each?: () => void): number {
 describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; BALANCE-weapons.md l.1122)', () => {
   it('(1) on the tick a dive strikes its target the circle is listed: at the body\'s place, its `hurtRadius` wide, from that tick until that tick + ticks(`f_wildhunt_mark_s`) - 1, `live`, no `flight`, no `show`; none before', () => {
     const { fx, elite } = field();
-    const at = toStrike(fx, elite, () => expect(circles(fx)).toEqual([]));
-    expect(at).toBe(fx.state.clock.tick - 1);
+    const tick = toStrike(fx, elite, () => expect(circles(fx)).toEqual([]));
+    expect(tick).toBe(fx.state.clock.tick - 1);
     const seen = circles(fx);
     expect(seen.length).toBe(1);
     const s = seen[0]!;
     expect(s.shape).toEqual(on(elite));
     expect(elite.hurtRadius).toBe(body);
-    expect([s.from, s.until, s.phase]).toEqual([at, at + life(fx) - 1, 'live']);
+    expect([s.from, s.until, s.phase]).toEqual([tick, tick + life(fx) - 1, 'live']);
     expect(['flight' in s, 'show' in s]).toEqual([false, false]);
   });
 
@@ -144,7 +146,9 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
   it('(4) no dive renewing it (the body out of reach), it is listed up to its `until` and on no tick after', () => {
     const { fx, elite } = field();
     toStrike(fx, elite);
-    // The body leaves reach; the dives already on the wing follow it and mark it again as they land (the_wild_hunt.test.ts).
+    // The body leaves reach; the dives already on the wing follow it and mark it again as they land
+    // (the_wild_hunt.test.ts). The flock then dives at the body that is left, which is marked in its turn: the
+    // circles asked here are those at the first body's place.
     const way = forward(fx);
     elite.pos.x -= way.x * (reach + reach);
     elite.pos.y -= way.y * (reach + reach);
@@ -154,12 +158,12 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
     expect(left).toBeGreaterThan(0);
     for (let i = 0; i < left; i++) {
       run(fx, 1, liftMarks);
-      expect(circles(fx).map((s) => [s.until, s.shape]), `tick ${fx.state.clock.tick - 1}`).toEqual([[until, on(elite)]]);
+      expect(at(fx, elite).map((s) => [s.until, s.shape]), `tick ${fx.state.clock.tick - 1}`).toEqual([[until, on(elite)]]);
     }
     expect(fx.state.clock.tick - 1).toBe(until);
     for (let i = 0; i < life(fx); i++) {
       run(fx, 1, liftMarks);
-      expect(circles(fx), `tick ${fx.state.clock.tick - 1}`).toEqual([]);
+      expect(at(fx, elite), `tick ${fx.state.clock.tick - 1}`).toEqual([]);
     }
   });
 
@@ -175,9 +179,9 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
 
   it('(6) a marked body that dies on a tick by the weapon\'s own hit: a circle on the tick before, none on that tick', () => {
     const { fx, elite } = field();
-    // The health left after the dive that marks it: a part of one arrow's hit.
-    elite.hp = dive + arrow * HALF;
     toStrike(fx, elite);
+    // The health left it once it is marked: a part of one arrow's hit.
+    elite.hp = arrow * HALF;
     expect([elite.gone, circles(fx).length]).toEqual([false, 1]);
     const within = bound(fx);
     let before = circles(fx).length;

@@ -21,6 +21,7 @@ import {
   num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wallStop, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { MARK } from './shape_hits';
 import { sized } from './shapes';
 import { flock } from './storm_falcons';
 
@@ -191,6 +192,25 @@ function tick(f: Fire): void {
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));
   f.own['arrows'] = arrows.filter((a) => fly(f, a, quiver)) as Json;
   f.own['quiver'] = quiver;
+  // THE CIRCLE OF A MARK, for the scene (src/sim/contract/types.ts, WeaponShape.what; the effects painter's ask of
+  // Dec 9, 2026, 6:33 PM MT, by the lead's fx26 of 3:23 PM MT and fx29 of 6:26 PM MT; BALANCE-weapons.md l.1122,
+  // "A falcon dive marks its target for 4.0 s"): one circle on each marked body, said on every tick the mark
+  // stands, at the body's place on this tick, the body's own radius wide; `from` the tick the mark was laid, or
+  // laid again by a later dive, `until` the last tick it stands. It says the weapon's word `mark` (shape_hits.ts,
+  // MARK, where the door answers that it hits nothing). No rule reads it and no arrow aims by it: `aims` reads
+  // the slot's own `marks`.
+  // PICK (the ask names "the foe's own body radius"; the contract's Enemy holds one radius): `hurtRadius`. To
+  // undo: the `r` of the circle.
+  // PICK (the ask: "gone on the tick the foe is gone"): said at the end of this weapon's tick, after its dives and
+  // arrows have hit, for a body that still stands then; a body another slot ends later on this tick keeps its
+  // circle for this tick, as every shape said before a later slot's hit does. To undo: the place of this block.
+  // PICK (the ask names no phase): `live`, as a thing that stands is said; the door tells a rule it is a picture.
+  // To undo: a `phase` in the `show`.
+  const stands = f.ctx.ticks(row(f, 'mark_s'));
+  for (const m of marks) {
+    const e = foes(f.state).find((b) => b.id === m[0]);
+    if (e !== undefined) show(f, `${MARK}${m[0]}`, { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius }, { from: m[1] - stands, until: m[1] - 1, what: MARK });
+  }
 }
 
 export const theWildHunt: WeaponDef = {
