@@ -8,6 +8,22 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 3:18 PM MT, ROW O1216, ONE OF ITS THREE: THE FRAME'S TIME AT EACH WINDOW'S CAP. 05c6d7ce over 8db30ee2. Working minutes 10414. Takes none (ice: 3 made, 0 kept).
+
+- PICK (rule 24 (6)): of O1216's three owed things the measure first (work/manager/BUILD-53.md point 6 (d)); it needs no look.
+- 10fd2ed3 RED: tests/world/bodies/ice-phial.test.ts, 11 tests, 4 failed (the record held the computer's stand-in alone).
+- ea0ed0ea TOOLS: src/world/bodies/dev/ice-phial.mjs, cases capIpad, capPhoneUpright, capPhoneSideways beside cap; each the judged ride of LA1.1, seed 20261202, in its window's shape, at its fullest view, every living body shown frozen. assets-src/body-ice/phial-proof.py: a sheet's legend names its own window's stand-in; the iPad's stands on the computer's sheet (PICK: the iPad has no real case and no sheet).
+- 05c6d7ce RECORD: phial-measures.json and 3 sheets anew (wide 2240x2141, 1,890,074 B; upright phone 2340x2167, 1,871,827 B; sideways phone 2340x2167, 1,904,825 B). Run 2:21 to 3:14 PM, alone, exit 0.
+- MEASURED, software drawing (SwiftShader), Vite's dev server, 120 pictures a way, the game as built, median / 95th ms:
+  computer 161 held, 284.894 / 319.059; iPad 137 held, 421.613 / 484.742; upright phone 140 held, 400.861 / 454.313; sideways phone 150 held, 411.228 / 462.825.
+  The colour alone at the same: 283.894 / 330.699; 424.279 / 473.246; 392.903 / 446.453; 411.835 / 456.202. Draw calls as built: 5, 11, 9, 7.
+  On a phone's own chip: UNKNOWN. A time of a software drawing moves between two runs; the test holds that each is measured, not its size.
+- MEASURED on 05c6d7ce (3:16 to 3:18 PM, alone): tsc 0; tests/world/bodies 113 files, 1,877 passed, 52 skipped. NOT RUN: the quick list, the build, the whole npm test.
+- Stored rides: none written, none moved. MANIFEST: not touched.
+- NOT DONE of O1216: the one sheet of a pack half frozen (upright phone and wide, palest and darkest floor, a mark under it); the strip of the ice coming and of a death in it; the time of the thaw's tick.
+- What a fresh eye would fault on the three sheets (kit/FAULTS.md): `one thing reads as another`, a held pack of Boar Raiders reads as one pale mass on the palest floor at 100 percent; `flat or plastic material`, the ice of code. NOT LOOKED AT: the 100 percent columns at full size on the two phones' sheets (seen at half).
+- Disk 7,396 MB free.
+
 ## Dec 10, 2026, 2:18 PM MT, ROW O2763: THE JUDGE OVER THE FLOORS' 56612ec5. No commit of code. Takes none.
 
 - Tree: a scratch merge never pushed, 28b86a3e = the floors' 56612ec517d285da5be0f827a7038db5918e7b29 over ecc18e33 (round T64). His files alone differ.
