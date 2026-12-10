@@ -12,7 +12,7 @@ import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
-import type { Camera, ListedBar } from './model';
+import type { Camera, ListedBar, WindowBox } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
@@ -581,6 +581,16 @@ export class LevelView implements LevelScene {
   /** Reduce motion on or off: the zoom's ease to a ring and back is a cut (model.ts, setReduceMotion). */
   setReduceMotion(on: boolean): void {
     this.model.setReduceMotion(on);
+  }
+
+  /**
+   * The boxes of the window a damage figure is kept under, as the app names them (model.ts, setCovered; the
+   * screens' app builder's door of Dec 10, 2026, 4:50 AM MT; the mapper's row O893): in the pixels resize
+   * is told, from the window's top left. Null or an empty list: none. The app's word; it stands through
+   * reset(). No line of the contract names it yet: the app asks whether the scene has it.
+   */
+  setCovered(boxes: readonly WindowBox[] | null): void {
+    this.model.setCovered(boxes);
   }
 
   /**

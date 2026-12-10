@@ -186,6 +186,9 @@ export interface Camera {
  */
 export interface ListedBar { id: number; x: number; y: number; size: number }
 
+/** A box of the window as the app names it (setCovered): its top left, its width and its height, in pixels of the window. The form of src/ui/window-rule.ts, Rect. */
+export interface WindowBox { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
+
 /** The share of a tick a world that stands is drawn at: the end of its last tick, every body at its place. */
 export const STANDS_AT = 1;
 
@@ -920,6 +923,8 @@ export class SceneModel {
 
   /** The boxes of a number and of its body's health mark as they are laid, measured anew at each use (keepUnder). */
   private readonly figureBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  /** The boxes the app names as covered for a damage figure (setCovered), four numbers a box: left, top, right, foot, in pixels of the window. Empty: none. */
+  private coveredFigures: number[] = [];
   private readonly markBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
   /** The box of a body's health mark as laid, for an aura's beginning (auraBegins): used again at every call. */
   private readonly auraBox: LaidBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -1332,6 +1337,57 @@ export class SceneModel {
   }
 
   /**
+   * The boxes of the window a damage figure is kept under, as the app names them (the screens' app builder's
+   * door of Dec 10, 2026, 4:50 AM MT, `setCovered?(boxes: readonly Rect[] | null)`; the lead's sc167 of
+   * 4:45 AM MT, point 1, on the mapper's row O893: the boss warning's banner while it shows): each in pixels
+   * of the window as resize is told them (setScreen's points times its pixels to a point), from the window's
+   * top left. Null, an empty list, or never called: none. A figure that, held under the strip, would lie in
+   * such a box is moved down until its top stands at the box's foot, never sideways, at every picture and in
+   * the numbers' stack alike (edgeUnder). The list is copied. It is the app's word and stands through
+   * reset(); no rule reads it.
+   * PICK (the order names the banner's foot and no more): a figure that does not meet the box (beside it,
+   * over it or under it) is left. To undo: hold every figure of the view under the lowest foot.
+   */
+  setCovered(boxes: readonly WindowBox[] | null): void {
+    this.coveredFigures.length = 0;
+    if (!boxes) return;
+    for (const b of boxes) {
+      if (!(b.width > 0) || !(b.height > 0)) continue;
+      this.coveredFigures.push(b.x, b.y, b.x + b.width, b.y + b.height);
+    }
+  }
+
+  /**
+   * The edge a figure is kept under: the strip's edge `strip`, or the foot of a covered box (setCovered) the
+   * figure would lie in when it is held under the edge so far. (x, y): the figure's place; `box`: what is
+   * laid for it, about its place; (cx, cy): the middle of the view the picture is drawn by; all in L.
+   */
+  private edgeUnder(strip: number, x: number, y: number, box: LaidBox, cx: number, cy: number, pointL: number): number {
+    const c = this.coveredFigures;
+    if (c.length === 0 || !(pointL > 0)) return strip;
+    const pxL = pointL / this.screenPxPerPt;
+    const left = cx - (this.screenWidePt / 2) * pointL;
+    const top = cy - (this.screenTallPt / 2) * pointL;
+    const tall = box.y1 - box.y0;
+    let edge = strip;
+    // A box's foot may bring the figure into the next box: asked once a box, till no foot moves it.
+    for (let pass = 0; pass < c.length; pass += 4) {
+      let moved = false;
+      for (let i = 0; i < c.length; i += 4) {
+        const foot = top + c[i + 3]! * pxL;
+        if (foot <= edge) continue;
+        const y0 = Math.max(y + box.y0, edge);
+        if (x + box.x0 < left + c[i + 2]! * pxL && x + box.x1 > left + c[i]! * pxL && y0 < foot && y0 + tall > top + c[i + 1]! * pxL) {
+          edge = foot;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    return edge;
+  }
+
+  /**
    * The window the pictures are drawn into, in points of the screen, and the two sizes of a figure in the
    * field as the app handed them (view.ts, resize): what a damage figure is sized by, so that the model can
    * keep the whole of it under the top interface (keepUnder). Never called: a list drawn for no screen, a
@@ -1368,9 +1424,11 @@ export class SceneModel {
   private keepUnder(state: State, it: DrawItem, cam: Camera, fx: Effect): void {
     const viewTop = cam.y - cam.h / 2;
     if (it.y < viewTop) return;
-    const edge = viewTop + state.view.base.hudTop * state.view.zoom;
     const pointL = this.pointLOf(cam);
     const over = figureTopOver(it, pointL, this.figuresPt);
+    const strip = viewTop + state.view.base.hudTop * state.view.zoom;
+    const laid = this.coveredFigures.length > 0 ? laidBoxOf(it, pointL, this.figuresPt, this.figureBox) : null;
+    const edge = laid ? this.edgeUnder(strip, it.x, it.y, laid, cam.x, cam.y, pointL) : strip;
     // Over a body with a health mark the figure that is pushed down goes BESIDE the mark, never onto it
     // (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "where the top strip pushes it down it goes
     // beside the pill, never onto it"). Both are read from what is LAID (measure.ts, laidBoxOf): where the
@@ -2543,12 +2601,16 @@ export class SceneModel {
       s.x0 = x + box.x0; s.y0 = y + box.y0; s.x1 = x + box.x1; s.y1 = y + box.y1;
     };
     // Held under the strip as a picture holds it (keepUnder): a place over the view's top is left.
-    const held = (y: number, box: LaidBox): number => (y >= viewTop && y + box.y0 < edge ? edge - box.y0 : y);
+    const held = (x: number, y: number, box: LaidBox): number => {
+      if (y < viewTop) return y;
+      const under = this.edgeUnder(edge, x, y, box, v.x, v.y, pointL);
+      return y + box.y0 < under ? under - box.y0 : y;
+    };
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || markNow - fx.born >= fx.life || born.includes(fx)) continue;
       const box = this.numberBox(fx, markNow, pointL);
       if (!box || laidStrongest() <= fx.strength * NUMBER_HALF_FADED) continue;
-      stand(fx, fx.x + fx.ox, held(fx.y + fx.oy, box), box);
+      stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     const met = this.metNumbers;
     for (const fx of born) {
@@ -2575,7 +2637,7 @@ export class SceneModel {
       const ownPy = fx.py;
       for (;;) {
         const x = fx.x + fx.ox;
-        const y = held(fx.y + fx.oy, box);
+        const y = held(x, fx.y + fx.oy, box);
         const x0 = x + box.x0;
         const y0 = y + box.y0;
         const x1 = x + box.x1;
@@ -2648,7 +2710,7 @@ export class SceneModel {
         }
         steps++;
       }
-      if (kept) stand(fx, fx.x + fx.ox, held(fx.y + fx.oy, box), box);
+      if (kept) stand(fx, fx.x + fx.ox, held(fx.x + fx.ox, fx.y + fx.oy, box), box);
     }
     born.length = 0;
   }
