@@ -162,13 +162,16 @@ export const MEASURED_AS_CUT = {};
  * and laid many times smaller than it is cut; it is reduced once, by the plan of a plate (its height a whole px,
  * each cap and its run made by itself), to its widest draw of every window.
  */
-export const BESIDE_THE_BASE = ['kit/badge.iron.png', 'kit/cap.trigger.wide.png'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', 'kit/cap.trigger.wide.png', 'kit/pips.square.empty.webp', 'kit/pips.square.filled.webp'];
 // (KIT 125, W3 of the sandbox prober's record of the picture memory; the lead's kt18 of Dec 9, 2026, 8:04 PM MT: "W3:
 // YES to your pick, yours alone ... a failing test first, the megabytes measured before and after".
 // `kit/cap.trigger.wide.png`, the wide trigger cap: a proof's file of the record, a plate 1405 px wide, let go at a
 // land's load (its hold `over`) and so in no plan until now, laid by five screens of the menus as a small cap beside a
 // word. By the plan of a plate, as the badge: its height a whole px, each cap and its run made by itself.
-// tests/world/kit/ui_kit.small.test.ts holds it.)
+// `kit/pips.square.empty.webp` and `kit/pips.square.filled.webp`, the square pips of a rank: whole pictures of 236 px,
+// let go at a land's load, laid by Upgrades and its two confirm boxes at a sixth of that at the most. By the plan of a
+// whole picture (its longer side a whole px).
+// tests/world/kit/ui_kit.small.test.ts holds them.)
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in

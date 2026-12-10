@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+import { ROOT, SRC, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
 import { ASKED, BESIDE_THE_BASE } from '../../../pipeline/art/ui_kit.trim.mjs';
 
 type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; run?: number; hold?: string; trimmed?: { from: [number, number]; scale: number } };
@@ -87,8 +87,8 @@ describe('the kit\'s pieces outside the base that are drawn small ship at their 
       expect(row.size[side]).toBeGreaterThanOrEqual(plan!.from[side] * plan!.scale);
       expect(row.size[side] - plan!.from[side] * plan!.scale).toBeLessThan(1);
     }
-    const img = decodePng(Buffer.from(made.files.get(row.file)!), row.file) as Picture;
-    expect([img.width, img.height]).toEqual(row.size);
+    // The file's own header (a lossless WebP made of a WebP of the record: the kit's reader of a size, not the PNG decoder).
+    expect(sizeOf(Buffer.from(made.files.get(row.file)!), row.file)).toEqual(row.size);
     expect(row.size[0] * row.size[1] * CHANNELS).toBeLessThan(was.size[0] * was.size[1] * CHANNELS);
   });
 });
