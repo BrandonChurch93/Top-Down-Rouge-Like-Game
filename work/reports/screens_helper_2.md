@@ -4,6 +4,94 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O1750 (a), O2628, O2629 AND THE BINDERS' LIMITS (Dec 10, 2026, 5:12 AM MT, clock read)
+
+The lead's s2af of 4:10 AM MT Dec 10: 9cb0e4ed "enters the list for the round after the third as ONE head";
+"Next by your pick." This part holds one head over 9cb0e4ed (the full sha is in the mail: this file is in the
+head it names). Order (rule 24 (1)): O1750 (a) first, a fault a player sees on every prompt of the Pause; then the
+limits the tools builder named (2:33 and 3:32 AM MT) and the keeper's rows O2628, O2629.
+
+### O1750 (a): a prompt's bright seal on the head word of the page dimmed under it
+
+The app builder's line of 3:51 AM MT (floor reader 7's measure on the composed page, his red 128cc0fe on
+agent/floor_reader_7-lent, not under this line): on the sideways phone Buy over UPGRADES, Leave over PAUSED,
+Restart and the key prompt over REMAP KEYS lay their seal on the head; his pick: the lead's order of Dec 9,
+4:11 AM MT (the prompt moves down by the lap) governs every prompt.
+
+- RED, 4f0eb59850: `tests/ui/binders/prompt-over-head.test.ts` reads every prompt of mine (Buy, Refund, the
+  three prompts of the Pause, the listening prompt of Remap keys): 216 carried files. MEASURED red: 4 tests, 2
+  failed; as carried 58 files lay a seal on a dimmed head, 51 still once bound.
+- CURE, bda54955ef: `layClear` of `src/ui/binders/g2/prompt-clear.ts` is called by `src/ui/binders/pause.ts`
+  and `src/ui/binders/remap_keys.ts` as by Buy and Refund (`bindPrompt` of pause.ts, lent, is not touched). Three
+  things read in the carried files and now told: off the computer the head of Upgrades is a word of the files'
+  style of a head that no panel names (`screen title`); a prompt over the Pause and the listening prompt lie over
+  TWO dims (the prompt is what stands over the last); a dim is told by its mark whatever it names.
+- PICK 1 (rule 24 (1); the order names "the head word of the dimmed panel"): a word of the head's style anywhere
+  under the dim is a head. A bright seal on a large word reads as the same slip whichever panel holds the word.
+- PICK 2 (rule 24 (1); LR302 (1): "On the three touch shapes no control, word or readout lies outside the safe
+  box of its shape"): a prompt moves down by the lap or by the room the design box of its family leaves under its
+  lowest thing, the lesser. Without it the two Refund prompts of the sideways phone at Text 125 and 150 left the
+  window by 9 and 11 units (MEASURED before the pick), and ten more stood in the strip under the safe box.
+- MEASURED by the test, bound: 46 of the 58 stand clear of the head; 12 keep a part of the lap, each standing on
+  its design box's foot (the test holds both: no lap left with room under the prompt, and what is left is the
+  file's lap less its room). The twelve, units left of the lap: Buy focus_trap sideways Text 150 2.5 of 8.5;
+  found_weapon_over_loadout sideways 125 16.5 of 29.5, 150 2.5 of 8.5; found_weapon_over_store sideways 150 2.5 of
+  8.5; single_purchase sideways 100 16.5 of 30.0, 150 8.5 of 8.5; upgrade_rank iPad 150 2.5 of 29.5, sideways 125
+  1.5 of 9.0; Refund with a saved run sideways 125 33.0 of 38.0, 150 35.0 of 39.0; Leave sideways 125 3.5 of
+  17.5, 150 14.5 of 19.0. NOT DONE: these need a lower composed prompt (the prompt and the head under it are
+  together higher than the safe box); a row for the keeper.
+- Two tests that held a prompt's file "as composed" read it set clear (4a1ffeeecd): `g2-view.test.ts` hands the
+  file to the rule; `remap_keys.test.ts` compares with the file after the rule. No other expect changed.
+- THE LOOK (not approved, not judged): sheet `g2-prompt-seal.jpg`, 14 stills of the sideways phone, each unlike
+  every other by its pixels: Leave at Text 100, 125, 150 and End the run and Restart at 125 and 150, before (build
+  of 59f4ed68) and after (build of 62385046). End the run and Restart at Text 100 are the same pixels before and
+  after (no lap there) and are left out. Buy, Refund and the listening prompt are held by the test alone: the
+  first ride's account reaches none of them (MEASURED by the script of the stills: Save and leave takes no press in the first ride).
+
+### O2628, O2629 and the binders' tests: no test of mine on vitest's own limit (62385046e2)
+
+Fifteen test files take their limit by name as their first import, no expect changed: `limit-loop` where the
+file rides the real loop (chest, evolution, evolve_fuse_choice, hand-detail, hand-flight, hand-words,
+choice-many-ready), `limit-files` on the others (boss-warning-pulse, boss_bar, boss_warning, item-ink, land_view,
+loadout, tests/ui/chest-show-look, chest-show-edge). `choice-many-ready.test.ts` (new on 9cb0e4ed, one test) was
+not in the tools builder's list: found by his guard. MEASURED: the guard `tests/ui/patience.test.ts` of
+ede2a08b, copied beside the tests, run and removed, finds none of the fifteen under the least; its KEPT list
+still names fourteen, which are struck where the guard lies (the app builder's line; named to him and to the
+tools builder).
+
+### O2603: the Store on the sideways phone at Text 150 names no LT and RT. PICK: NO CURE IN MY FILES
+
+- MEASURED: 19 of the 362 files of `src/ui/layouts/store` hold `cap.trigger.wide` (not 0 of 30): the moments
+  `focus_tab_stock_buy` and `preview_turned`; on the sideways phone at Text 100 and 125 two each, at Text 150 none.
+- STATED by the planning's composer (`research/round7/compose/screens/store.py` l.78-80, l.1024-1030): on the
+  iPad and the sideways phone the key legend names the two turns; "Where the legend's second row leaves the
+  preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not
+  name the turns", "the turns are named nowhere (the last cure; reported)". The file is as the planning composed
+  it; LT and RT still turn. A change is the planning's look, not a binder's: the lead's, if he wants one.
+
+### Seen, not built here
+
+- G3's line of 4:25 AM MT, corrected by him at 4:55 AM MT (the locked mount's two lines 4 px high on the
+  computer in four fixed looks of the Stable: his row O2277, not new): `src/ui/binders/stable.ts` l.256-257
+  shows the file's own two lines with the lord's and the land's names and lays no box of them (READ).
+- Remap keys with both devices (the app builder, 4:06 AM MT; GAME-PLAN-settings.md l.309 "with both the two
+  tabs"): MEASURED: of the carried moments only `controller_caps` (and its two makers' kinds) lays the two tabs;
+  the keyboard's lists lay none. Mine: next piece.
+- O1750 (b) is in `src/ui/binders/resume_panel.ts`, G3's file (made by "SCREENS-3: twelve screens carried",
+  2b32be25cf). O2639 is in `src/ui/binders/hud.ts`, made by the app builder's "Binders by file" (8d82043836).
+- The s2j looks stand done since the record of Dec 9, 10:34 PM MT below; my mail of 4:04 AM MT listed them as
+  next in error.
+
+### MEASURED on 62385046 (this file alone lies over it)
+
+- Gates: tsc 0, plan-values --check 0, build 0, carry-layouts --check 0, panel_rules --check 0, skips --check 0,
+  parts --check 0; frame-faces.py --check 1 (G3's, known: the kit child 5600b358 without his cure 440bf727).
+- The list (tests/app, tests/ui, tests/tools/git-reads, tests/tools/parts, tests/world/kit and the others of
+  /tmp/one/list17.sh as on 59f4ed68): 549 files: 546 passed, 2 failed, 1 skipped; tests 6651 passed, 3 failed,
+  20 expected fail, 6 skipped, 1 todo. The three reds are G3's and known to him and to the lead (s2af):
+  codex_bestiary 2, frame-faces 1.
+- `src/data/MANIFEST.json` not moved. No stored ride moved. No file of another owner touched. No new skipIf.
+
 ## O2521, O2522, O2568, O2546 AND THE KIT'S MADE FILES OVER THE CARRY (Dec 10, 2026, 4:03 AM MT, clock read)
 
 The lead's S2AD of 1:08 AM MT Dec 10: 5293cdbe "TAKEN for round C in the place of a16ad450"; "Your four picks
