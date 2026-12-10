@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 43. TWO, not built by by-code rows not judged final alone: 3 (main_menu, resume_panel, codex_armoury); the rows: icon.arrow (no status) 105 pieces, icon.plus (no status) 45 pieces. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3639 carried files, 148427 pieces listed, 148277 laid painted; 150 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3639 carried files, 148425 pieces listed, 148275 laid painted; 150 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | evolution | 48 | 3021 of 3021 | 0 | 0 | every listed piece painted | - |
 | fusion | 48 | 3566 of 3566 | 0 | 0 | every listed piece painted | - |
 | pause | 24 | 991 of 991 | 0 | 0 | every listed piece painted | - |
-| leave_prompt | 12 | 706 of 706 | 0 | 0 | every listed piece painted | - |
+| leave_prompt | 12 | 704 of 704 | 0 | 0 | every listed piece painted | - |
 | end_run_confirm | 12 | 694 of 694 | 0 | 0 | every listed piece painted | - |
 | restart_confirm | 12 | 697 of 697 | 0 | 0 | every listed piece painted | - |
 | revive_prompt | 12 | 450 of 450 | 0 | 0 | every listed piece painted | - |
@@ -43,8 +43,8 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | loadout | 24 | 878 of 878 | 0 | 0 | every listed piece painted | - |
 | outfitter | 120 | 3768 of 3768 | 0 | 0 | every listed piece painted | - |
 | store | 362 | 9823 of 9823 | 0 | 0 | every listed piece painted | - |
-| buy_confirm | 132 | 6277 of 6277 | 0 | 0 | every listed piece painted | - |
-| refund_confirm | 24 | 1534 of 1534 | 0 | 0 | every listed piece painted | - |
+| buy_confirm | 132 | 6276 of 6276 | 0 | 0 | every listed piece painted | - |
+| refund_confirm | 24 | 1535 of 1535 | 0 | 0 | every listed piece painted | - |
 | upgrades | 144 | 7659 of 7659 | 0 | 0 | every listed piece painted | - |
 | stable | 156 | 8987 of 8987 | 0 | 0 | every listed piece painted | - |
 | codex_armoury | 66 | 3173 of 3263 | 90 | 0 | 90 of 3263 listed pieces are not painted pieces | icon.arrow, by code, no status: 45; icon.plus, by code, no status: 45 |
