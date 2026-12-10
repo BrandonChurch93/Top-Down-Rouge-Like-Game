@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## Dec 10, 2026, 3:50 PM MT: PIECE 15: THE ROW'S WORD OF ITS LAND, the loader's half (R225 of kit/REQUESTS.md, the lead's g3p24 of 2:39 PM MT) (over piece 14, bf1c550a81dad4e340328cb5f230b573786cdbe4; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
+## Dec 10, 2026, 3:52 PM MT: PIECE 15: THE ROW'S WORD OF ITS LAND, the loader's half (R225 of kit/REQUESTS.md, the lead's g3p24 of 2:39 PM MT) (over piece 14, bf1c550a81dad4e340328cb5f230b573786cdbe4; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
 THE ROW AS THE LEAD WROTE IT TO ME (the text of R225 itself I have not read: it is in the lead's rows head, the kit builder's word of 3:09 PM MT): "a row bearing the word land is loaded only while that land is the one the standing screen shows, and is let go at a change of land ... the eight whole land pictures of 1672 x 941 (44,053,856 B loaded for seven more) cannot stand in the menus all at once".
 
@@ -16,6 +16,10 @@ COMMITS (all over bf1c550a):
  8008bbdbf CURE: src/ui/kit-register.ts (`KitPart.land`, `LAND_KEY`, the fault, `addressesOf(register, family, land)`, `heldIn(register, word, family, land)`: land left out = every row as before; null = no row with the word; a code = no row of another land) and src/ui/paint.ts (`LandTeller`, the last parameter of `kitOf` and `committedKit`; read at boot, at every telling, at the rest, in the count; `take`, `lacks`, `ask` leave a row of a land not told alone). MEASURED alone 3:11:48 to 3:29:13 PM MT: the 61 test files of tests/ui and tests/app that name kitOf, addressesOf, heldIn, readRegister or committedKit and tests/ui/limits3.test.ts: 62 files, 895 passed, none failed; tsc 0.
  08f109650 RED: the left land goes first (the prober's word): one clause turned, three new: 4 failed, 37 passed (MEASURED).
  1d350ab7a CURE: src/ui/paint.ts alone: at a telling the rows of a land that is not the one told go before the told land's are fetched; a row of a left land still on its way is not held when it comes; the pictures a land leaves the kit are worked out once a land. MEASURED: alone 3:34:01 to 3:51:33 PM MT, the same 62 files: 899 passed, none failed; tsc 0.
+
+MEASURED ALONE ON 11cbbd79a (this record's first commit over 1d350ab7a; no code after it), 3:52:19 to 4:11:24 PM MT, nothing heavy beside it (I read files, read one file of G2's head by gh api and wrote three mails): the 107 further test files of tests/ui and tests/app that read src/ui/paint.ts or src/ui/kit-register.ts, or stand in my own line of 26: 107 files passed; 1,177 tests passed, 2 expected fail, none failed; then tsc --noEmit 0; node tools/skips.mjs --check 0 (no skip added). With the 62 before it: 169 files, 2,076 passed, 2 expected fail, 0 failed. Free disk 1,895 MB.
+NOT RUN, by R225's own terms ("your own tests and the type check, no whole list"): the rest of tests/ui and tests/app, tests/tools, plan-values --check, the build, the whole page check; tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands.
+A SLIP OF MINE: this entry's first stamp said 3:50 PM; the clock read at its commit was 3:51:57, set right here.
 
 PICKS (rule 24 (1); each with its reason):
  PICK W1: the word is a string, never a list. Reason: a painting is one land's; the kit builder's yes.
