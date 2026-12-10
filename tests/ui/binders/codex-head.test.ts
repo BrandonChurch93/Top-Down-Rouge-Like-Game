@@ -17,7 +17,8 @@
 // stays clear (the register's `clear_from`, src/ui/kit-register.ts `clearOf`).
 // THE AIR (the kit's, the register's `face_air`: the share of the face's height a word keeps from the face's
 // ends on a tab): the tabs give way to the studs' edge and that air after it, and tabs the file lays nearer
-// stay; a label stands nearer its studs than that only where no seal is left to give.
+// stay; a label stands nearer its studs than that only where no seal is left to give and the rooms of the
+// line stand at their half (the rooms give before a label does).
 // THE SEAL (the second pick of src/ui/codex-head.ts): where the tabs with their air do not make the room, the
 // short header's seal is not drawn, and the plate, the title and the row begin earlier by the seal and the room
 // after it, as the sideways phone's own files of Text 125 and 150 lay the header.
@@ -185,10 +186,11 @@ function walk(screen: Screen): Seen {
       const [plate0, plate] = [file.elements.find((el) => el.name === HEAD_PLATE)!, elements.find((el) => el.name === HEAD_PLATE)!];
       const title0 = file.elements.find((el) => el.name === HEAD_TITLE)!;
       const gives = gone ? title0.box![X]! - seal0.box![X]! : 0;
-      const floors = tabs0.map((tab) => Math.max(floor, clearEdge(tab) ?? 0));
       // The room beside a label the tabs give way to freely: the studs' edge and the kit's air, or the file's own where the file is nearer.
       const beside0 = Math.min(...tabs0.map((tab) => (tab.box![W]! - wordWidth(tab, file)!) / 2));
       const airs = Math.min(beside0, Math.max(floor, ...tabs0.map((tab) => (clearEdge(tab) ?? 0) + (airOf(tab) ?? 0))));
+      // A label gives its air last of all: only where the rooms of the line stand at their half.
+      { const share = Math.max(...between.map((gap, i) => gap / between0[i]!)); tabs.forEach((tab) => { const room = (tab.box![W]! - wordWidth(tab, file)!) / 2; if (room < airs - HALF - NEAR && share > 1 / 2 + NEAR) out.tight.push(`${at}: ${tab.name} keeps ${room.toFixed(2)} beside its label, the air is ${airs.toFixed(2)}, while the rooms of the line stand at ${share.toFixed(2)} of the file's`); }); }
       const sealLeft = seal0 !== null && seal0.hidden !== true && seal?.hidden !== true;
       tabs.forEach((tab) => { const room = (tab.box![W]! - wordWidth(tab, file)!) / 2; if (sealLeft && room < airs - HALF - NEAR) out.tight.push(`${at}: ${tab.name} keeps ${room.toFixed(2)} beside its label while the seal is drawn, the air is ${airs.toFixed(2)}`); });
       if (gone) {
@@ -212,7 +214,7 @@ function walk(screen: Screen): Seen {
         const was = out.shared_[of.family]; out.shared_[of.family] = was === undefined ? [digits, digits] : [Math.min(was[0], digits), Math.max(was[1], digits)];
         // One share for every room, never under half; the labels at their floor, no seal drawn, and the row no further from the plate than its share.
         between.forEach((gap, i) => { if (gap < between0[i]! / 2 - NEAR || gap > between0[i]! * part + NEAR || gap < between0[i]! * part - HALF - NEAR) out.gaps.push(`${at}: ${gap} between ${tabs[i]!.name} and ${tabs[i + 1]!.name}, the file has ${between0[i]!}, the share is ${part.toFixed(2)}`); });
-        beside.forEach((room, i) => { if (room > floors[i]! + HALF + NEAR) out.gaps.push(`${at}: the rooms are narrowed while ${tabs[i]!.name} keeps ${room.toFixed(2)} beside its label, its floor is ${floors[i]!.toFixed(2)}`); });
+        beside.forEach((room, i) => { if (room > airs + HALF + NEAR) out.gaps.push(`${at}: the rooms are narrowed while ${tabs[i]!.name} keeps ${room.toFixed(2)} beside its label, its air is ${airs.toFixed(2)}`); });
         if (seal !== null && seal.hidden !== true) out.gaps.push(`${at}: the rooms are narrowed while the seal is drawn`);
         const [head0, head] = [row0.box![X]! - gives - plate0.box![X]! - (plate0.box![W]! - gives), row.box![X]! - plate.box![X]! - plate.box![W]!];
         if (head < head0 / 2 - NEAR || head > head0 * part + HALF + NEAR) out.gaps.push(`${at}: ${head} between the header's plate and the row, the file has ${head0}, the share is ${part.toFixed(2)}`);
@@ -267,7 +269,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
       expect(cleared).toBeGreaterThan(0);
       expect(onStuds).toEqual([]);
     }, RIDES_LOOP_MS);
-    it(`${screen}: while the seal is drawn every label keeps the kit's air after its studs, or the room the file's own tabs have where that is less; the register names that air for the tabs`, () => {
+    it(`${screen}: while the seal is drawn every label keeps the kit's air after its studs, or the room the file's own tabs have where that is less, and a label gives that air only where the rooms of the line stand at their half; the register names that air for the tabs`, () => {
       const { tight, aired } = walk(screen);
       expect(aired).toBeGreaterThan(0);
       expect(tight).toEqual([]);
