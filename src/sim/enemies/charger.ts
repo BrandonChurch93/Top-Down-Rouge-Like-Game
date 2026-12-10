@@ -1,7 +1,14 @@
 // The Telegraphed Charger (game-plan/ENEMIES-behaviours.md l.199 to l.223): a body that walks after the
 // rider, locks a lane, and runs it. Its cards: Ram (the regular) and Turnback Ram (the elite, two legs). The
-// Giant Ram (l.225) is the boss's hand's. NOT BUILT: "align on its last visible straight route; no charging
-// while turning a blind corner" (l.201: the state holds no sight line).
+// Giant Ram (l.225) is the boss's hand's.
+// "Follow the rider and align on its last visible straight route; no charging while turning a blind corner"
+// (l.201) is held by the Ram's own When (l.205: "a straight passable lane"): the lane is aimed from the
+// body's feet at the rider and asked passable over its whole length (think: host.way), so a solid of the
+// field that cuts the straight line from the feet to the rider bars the charge, and the body walks round it
+// (./index.ts, wayRound) until the line is open.
+// PICK (game-plan/ENEMIES-behaviours.md l.201 names a "last visible straight route" and no measure of
+// sight): the route is the lane itself, visible where no solid of the field bars it; no second sight line
+// is kept and no place where the rider was last seen. Held by tests/sim/enemies/charger-blind-corner.test.ts.
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';

@@ -20,7 +20,7 @@ import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import { glamourStage } from './glamour';
-import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
@@ -347,6 +347,8 @@ interface Book {
   beat: string;
   told: boolean;
   held: number;
+  /** True while the beat teaches a pool (./skirmisher.ts, teachesPool): no body that is not of the beat takes a counted place. */
+  pool: boolean;
 }
 
 /**
@@ -412,6 +414,7 @@ function openBook(state: State, ctx: Ctx): Book {
   const b: Book = {
     budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map(),
     beat: lesson === null ? '' : lesson.role, told: lesson !== null && lesson.told, held: 0,
+    pool: lesson !== null && teachesPool(state, ctx),
   };
   for (const o of state.enemies) {
     if (o.owner !== 'enemies' || o.gone) continue;
@@ -599,6 +602,8 @@ function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard,
  *    PICK (l.38, "earliest ready ordinary enemy"; l.646, "at most one active warning of that new role"): a
  *    body of the new role that is refused by that hold notes no claim, as a StartGap refusal notes none: it is
  *    not ready while the hold stands. To undo: note the claim before that return.
+ *  - The Toad's reveal with them (l.272): while its beat teaches a pool, no body that is not of the beat
+ *    takes a counted place (./skirmisher.ts, teachesPool).
  */
 function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: () => readonly Laid[]): boolean {
   const ai = aiOf(e);
@@ -626,6 +631,11 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: (
   if (mine && b.held > 0) return false;
   const reserve = b.beat !== '' && !b.told && b.held === 0;
   const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
+  // The Toad's reveal (l.272, "A regular reveal teaches one pool before mixing it with other announced
+  // attacks"; ./skirmisher.ts, teachesPool, its picks there): while the beat teaches a pool, a body that is
+  // not of the beat, an elite too, takes no counted place. It notes no claim: it is not ready while the
+  // pool is taught, as for StartGap and for the beat's own hold.
+  if (counted && b.pool && !mine) return false;
   const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
   const since = waiting ? ai.since! : tick;
   if (counted) {
