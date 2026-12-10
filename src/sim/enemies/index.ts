@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -1165,30 +1165,19 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
 }
 
 /**
- * A lane's hit shape between two distances along it from its locked origin: the capsule that lies in the
- * rectangle of the lane's width between them, its ends rounded. Nothing of it lies behind `from`, past `to`
- * or outside the width; a stretch shorter than the width takes the circle that fits it.
- * PICK (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133, "clipping its feet-side edge at the
- * locked origin"; the contract's Shape holds no rectangle): the rounded ends are the stand-in, by the
- * manager's order of BUILD-26 point 2a, as the Charger's lane (./charger.ts). To undo: the box, when the
- * contract holds one.
+ * A lane between two distances along it from its locked origin: the card's rectangle of the lane's width
+ * between them, square at its two ends (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133,
+ * "clipping its feet-side edge at the locked origin"; the manager's BUILD-36, "a lane hurts and is painted as
+ * its card's rectangle"; ./hand.ts, cardBox). What hurts, what is told and the hazard's mark are this one
+ * rectangle, corner to corner (the keeper's row O778: the capsule that lay in it is gone). Nothing of it lies
+ * behind `from`, past `to` or outside the width.
  */
-function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): Shape {
-  const r = Math.min(width, to - from) / 2;
-  return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
-}
-
-/**
- * The card's rectangle of a lane between two distances along it, for the hazard's mark (the manager's
- * BUILD-36, "a lane ... is painted as its card's rectangle, square at its two ends"; ./hand.ts, cardBox):
- * what hurts stays laneShape, the capsule that lies in this rectangle, until the lead's word on the boxes.
- */
-function laneMark(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): AnyShape {
+function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): BoxShape {
   return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width / 2);
 }
 
 /** The shape of a card's strike from a place along a bearing: its fan, or the whole of its lane. */
-function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): Shape {
+function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): AnyShape {
   return card.kind === 'cone'
     ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
     : laneShape({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL);
@@ -1234,7 +1223,7 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     // a lane the plan gives way A (the Cut-in an elite uses and the Crossing Pair, ENEMIES-behaviours.md l.48,
     // l.131, l.142; CardDef.chevrons), 'lane' on any other. The shape is a lane's either way.
     ...(card.mark
-      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      ? (card.kind === 'lane' ? { mark: { kind: card.chevrons ? 'chevrons' as const : 'lane' as const, shape: laneShape({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
       : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
@@ -1701,9 +1690,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         const front = Math.min(along(e, ai), card.reachL);
         const rear = Math.max(Math.min(front - card.depthL, was), 0);
         if (h && h.phase !== 'spent' && front > rear) {
-          h.shape = laneShape(ai, rear, front, card.widthL);
-          if (h.mark?.kind === 'none') h.mark.shape = h.shape;
-          else if (h.mark) h.mark.shape = laneMark(ai, rear, front, card.widthL);
+          const laid = laneShape(ai, rear, front, card.widthL);
+          h.shape = laid;
+          if (h.mark?.kind === 'none') h.mark.shape = laid;
+          else if (h.mark) h.mark.shape = laneShape(ai, rear, front, card.widthL);
         }
       }
     }

@@ -203,9 +203,10 @@ describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
     near(call.plain, { x: -1, y: 0 });
     expect(lockOf(e)).toEqual(UP);
     const lane = bed.state.hazards.find((h) => h.ownerId === e.id && h.phase === 'tell');
-    if (!lane || lane.shape.kind !== 'capsule') throw new Error('The Ram laid no lane');
-    expect(lane.shape.x1 - lane.shape.x0).toBeCloseTo(0);
-    expect(lane.shape.y1 - lane.shape.y0).toBeGreaterThan(0);
+    // The lane is the card's rectangle (the keeper's row O778), longer than wide: its half vector lies up the answer.
+    if (!lane || lane.shape.kind !== 'box') throw new Error('The Ram laid no lane');
+    expect(lane.shape.hx).toBeCloseTo(0);
+    expect(lane.shape.hy).toBeGreaterThan(lane.shape.w);
     const feet = { ...e.pos };
     e.slowMult = 1;
     until(bed, () => e.ai['st'] === 'recover');
@@ -268,9 +269,9 @@ describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
     bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
     expect([k.st, (e.ai['charger'] as { leg: number }).leg, lockOf(e)]).toEqual(['tell', 1, UP]);
     const lane = bed.hazardsOf(e)[0]!;
-    if (lane.shape.kind !== 'capsule') throw new Error('The return laid no lane');
-    expect(lane.shape.x1 - lane.shape.x0).toBeCloseTo(0);
-    expect(lane.shape.y1 - lane.shape.y0).toBeGreaterThan(0);
+    if (lane.shape.kind !== 'box') throw new Error('The return laid no lane');
+    expect(lane.shape.hx).toBeCloseTo(0);
+    expect(lane.shape.hy).toBeGreaterThan(lane.shape.w);
     bed.until(() => k.st === 'recover');
     near(e.pos, { x: feet.x, y: feet.y + num(TURNBACK, 'returnLength_L') });
   });
@@ -323,9 +324,9 @@ describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
     bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
     expect(asked.length).toBe(1);
     const shape = asked[0]!.shape;
-    if (shape.kind !== 'capsule') throw new Error('The return asked the way out for no lane');
-    expect(shape.x1 - shape.x0).toBeCloseTo(0);
-    expect(shape.y1 - shape.y0).toBeGreaterThan(0);
+    if (shape.kind !== 'box') throw new Error('The return asked the way out for no lane');
+    expect(shape.hx).toBeCloseTo(0);
+    expect(shape.hy).toBeGreaterThan(shape.w);
     expect(bed.hazardsOf(e)[0]!.shape).toEqual(shape);
   });
 

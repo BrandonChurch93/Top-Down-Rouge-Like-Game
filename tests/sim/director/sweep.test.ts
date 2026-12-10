@@ -167,17 +167,19 @@ describe('a flock the director formed, flown by the enemies', () => {
       const lanes = state.hazards.filter((h) => h.phase === 'tell');
       expect(lanes.length).toBe(1);
       const lane = lanes[0]!;
-      expect(lane.shape.kind).toBe('capsule');
-      if (lane.shape.kind !== 'capsule') return;
+      // The card's rectangle itself, square at the two edges (the keeper's row O778; the stand-in capsule is gone).
+      const box = lane.shape;
+      expect(box.kind).toBe('box');
+      if (box.kind !== 'box') return;
       // From the entry edge to the far edge, the middle line on the rider.
       const d = plan.dir;
       const half = Math.abs(d.x) * state.view.w / 2 + Math.abs(d.y) * state.view.h / 2;
       const along = (x: number, y: number): number => (x - state.view.x) * d.x + (y - state.view.y) * d.y;
       const across = (x: number, y: number): number => (y - state.view.y) * d.x - (x - state.view.x) * d.y;
-      expect(along(lane.shape.x0, lane.shape.y0) - lane.shape.r).toBeCloseTo(0 - half);
-      expect(along(lane.shape.x1, lane.shape.y1) + lane.shape.r).toBeCloseTo(half);
-      expect(across(lane.shape.x0, lane.shape.y0)).toBeCloseTo(across(state.rider.pos.x, state.rider.pos.y));
-      expect(across(lane.shape.x1, lane.shape.y1)).toBeCloseTo(across(state.rider.pos.x, state.rider.pos.y));
+      const ends = [1, -1].map((side) => ({ x: box.x + side * box.hx, y: box.y + side * box.hy }));
+      expect(Math.min(...ends.map((p) => along(p.x, p.y)))).toBeCloseTo(0 - half);
+      expect(Math.max(...ends.map((p) => along(p.x, p.y)))).toBeCloseTo(half);
+      for (const p of ends) expect(across(p.x, p.y)).toBeCloseTo(across(state.rider.pos.x, state.rider.pos.y));
       expect(bed.until(() => state.enemies.length === 0)).toBe(true);
       expect(bed.touches.length).toBe(1);
       expect(bed.touches[0]!.tick).toBeGreaterThanOrEqual(lane.liveAt);
