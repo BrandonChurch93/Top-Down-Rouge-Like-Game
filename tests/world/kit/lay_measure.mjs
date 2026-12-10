@@ -676,8 +676,11 @@ const seated = (dir, cell, text) => {
  * walked on the painted still: the track is the rows from the first to the last that stand off the column's
  * ground (the px on the box's first row) by more than INK. The fill's light is the median of those rows' light
  * (a full slider's track is fill and rim in every row). A ROW SHOWS THE FLOOR where its light is under FLOOR_SHOWS
- * of that median in more than half the columns. THE FIGURE: the rows that show the floor, and none is asked. Only
+ * of that median, with a lit row of the track over it and another under it (BETWEEN the rims: a rim's soft last row
+ * against the ground is dark and is no floor), in more than half the columns. THE FIGURE: the rows that show the
+ * floor, and none is asked. Only
  * a slider at its full value is asked (`value` of the layout's element, read): one that is not is not measured.
+ * Sixteen cells: the Master and the Effects volume, the four windows, Text 100 and the largest Text size.
  */
 /** The share of the fill's light under which a row between a full slider's rims shows the track's floor. MEASURED
  * Dec 10, 2026, on stills of Settings' Sound: the bare floor under the fill stands at 0.23 of the fill's light
@@ -706,7 +709,11 @@ const floorShows = (dir, cell, text) => {
     for (let y = top; y <= foot; y++) lights.push(light(at(img, x, y)));
     const fill = median(lights);
     fills.push(fill);
-    lights.forEach((l, i) => { if (l < FLOOR_SHOWS * fill) { shown.set(top + i, (shown.get(top + i) ?? 0) + 1); darkest = Math.min(darkest, l); } });
+    // BETWEEN the rims: a dark row counts where a lit row of the track stands over it and another under it. The
+    // soft last row of a rim against the ground is dark and is no floor (main 57b00891 paints one, 129 of 765).
+    const lit = lights.map((l) => l >= FLOOR_SHOWS * fill);
+    const firstLit = lit.indexOf(true), lastLit = lit.lastIndexOf(true);
+    lights.forEach((l, i) => { if (!lit[i] && i > firstLit && i < lastLit) { shown.set(top + i, (shown.get(top + i) ?? 0) + 1); darkest = Math.min(darkest, l); } });
   }
   if (columns === 0) throw new Error(`${cell.moment} ${cell.window}: no track of "${cell.name}" is found painted in its box x${x0}..${x1} y${y0}..${y1}`);
   const rows = [...shown].filter(([, n]) => n > columns / 2).sort((a, b) => a[0] - b[0]);
@@ -716,7 +723,10 @@ const floorShows = (dir, cell, text) => {
     says: `the track is painted y${first}..${last} over the ${columns} columns x${from}..${to - 1}, the fill's light ${round1(fill)} of 765: ${rows.length === 0 ? 'no row between its rims shows the floor' : `${rows.length} row${rows.length > 1 ? 's' : ''} of the track's floor show${rows.length > 1 ? '' : 's'} between the fill and the rim, ${rows.map(([y, n]) => `y${y} in ${n} of ${columns} columns`).join(', ')}, the darkest at ${round1(darkest)} of 765 (${round1(darkest / fill * 100) / 100} of the fill's)`}`,
   };
 };
-const FULL_SLIDERS = ['Master volume slider', 'Effects volume slider'].flatMap((name) => four('settings/group_sound', { name }));
+/** The two sliders of Settings' Sound that the carried moment lays at their full value, in the four windows, at Text
+ * 100 and at the largest Text size (the lead's word of Dec 10, 2026, 10:16 AM MT: "if your row can hold them cheaply,
+ * add them"). */
+const FULL_SLIDERS = ['Master volume slider', 'Effects volume slider'].flatMap((name) => fourAtBoth('settings/group_sound', { name }));
 const SEATED = ['main_menu/early_locked', 'main_menu/second_tab'].map((moment) => ({ moment, window: 'phoneSideways', plate: 'LEVEL SELECT', name: 'LEVEL SELECT word', under: 'LEVEL SELECT helper' }));
 export const ROWS = [
   { row: 'h', what: 'the level plate: "Level 21" between the seal and the plate\'s edge over the capitals\' rows', rule: `the figure as far from the seal as from the plate's edge on the capitals' rows, to ${WITHIN_PX} px, at two figures and at one`,
@@ -770,7 +780,7 @@ export const ROWS = [
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
   { row: 'k', what: 'LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead\'s order of Dec 8, 12:12 AM)', rule: `the ink's middle of the word, and of the line under it, within ${WITHIN_PX} px of the middle of the room from the rule's gap to the rivet in the word's rows, or to the end of the face's flat where no rivet stands there, and no ink on a rivet`,
     cells: SEATED, measure: seated },
-  { row: 'y', what: 'the fill of a full slider up to its rim: Settings\' Sound, the Master and the Effects volume (the kit builder\'s find of Dec 10, 10:06 AM)', rule: 'no row of the track\'s floor shows between the fill of a slider at its full value and its rim, in the four windows',
+  { row: 'y', what: 'the fill of a full slider up to its rim: Settings\' Sound, the Master and the Effects volume (the kit builder\'s find of Dec 10, 10:06 AM)', rule: `no row of the track's floor shows between the fill of a slider at its full value and its rim, in the four windows, at Text 100 and ${AT_TEXT.text}`,
     cells: FULL_SLIDERS, measure: floorShows },
 ];
 
