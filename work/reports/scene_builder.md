@@ -4,6 +4,38 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R211: THE SCENE LISTS THE ITEM STATUS thawed OF A LIVING BODY (the lead's order sc58 of Dec 9, 8:59 PM MT; written Dec 9, 9:06 PM MT by my clock)
+
+The row: kit/REQUESTS.md l.227 at e278afebda097232e69001bcbb3b5063ccbeb4bd (read by git show; not under my branch).
+RED dc970ed350fa9ede0df2d9663d657ae9f8cba179 (5 of 6 fail; tsc 0), the cure 0d994710eeca460fa93f61bb0a637f246b712b1e,
+over the record 617bcb7b221e0848def56a30d55427974b78a325; main under it 988badfcc1f3260a6bc346f61221a67cef699955.
+src/data/MANIFEST.json does not move. No ride is stored. The scene is no part of the state (STATED; stored rides NOT RUN).
+Files moved (MEASURED, git: 4 files): src/scenes/level/bodies.ts (`thawAt` l.284, set l.692 to l.693, `thawAtOf` l.774);
+src/scenes/level/kinds.ts (`STATUS_THAWED` l.1029); src/scenes/level/model.ts (import l.69, the item at l.4403);
+tests/scenes/level/thawed.test.ts (new, 6 cases).
+
+WHAT IS BUILT: one item `status`, `thawed` (src/world/bodies/ice.ts l.618, THAWED_ITEM) right after a living body and
+its marks, from the first tick the scene saw `frozen` gone from the Enemy.shown of a body it saw held, for
+thawTimes().ticks ticks (src/world/bodies/plan.ts l.684): `id`, `x`, `y` where the ice stood, `x2`, `y2` the body's
+shown place in the picture, `size`, `facing`, `t`, `flags` the body's and FLAG.reduceMotion while the option is on,
+`stateSince` the thaw's tick, no `until`, `form` ''. Listed only where a painter answers the look. None for a dead
+body, a body held anew, a body under ground.
+MEASURED: thawed.test.ts 6 of 6; the 37 files of tests/scenes/level that name a status, a hold or Enemy.shown:
+216 passed, 1 skipped; 7 files (5 of tests/world that build the scene, model.test.ts, thawed.test.ts): 137 passed,
+2 expected fail; tsc 0; npm run parts -- --check PASS. NOT RUN: the whole list, a build, a still, a stored ride, the
+bodies' painter's own picture of the item on a real ride.
+
+PICK 1 (src/world/bodies/ice.ts l.613, "the body's shown place AT THE THAW'S TICK (the ice falls where it stood)"):
+the place is Enemy.prev at the thaw's tick, where the last picture of the hold showed the ice; a body freed on a
+tick may walk on it. To undo: bodies.ts l.693, l.694, Enemy.pos.
+PICK 2 (the row names no body under ground; row O1217 lists no ice there): a hold that ends under ground has no
+thaw, and a thaw is not listed while the body is under ground. To undo: bodies.ts l.692; the condition at model.ts l.4404.
+PICK 3: `t` is counted as the swing's is (model.ts, `now + a`), 0 in the first picture of the thaw's tick at share 0.
+NOT MINE: the one word `thaw` to `thawed` at src/contracts/world.ts l.373 is the contract's builder's (the row).
+WHAT A PLAYER SEES: when a Freeze ends on a living foe, its ice breaks and falls where it stood (the bodies'
+painter's picture), where before the ice was gone in one frame. Under Reduce Motion the painter fades it.
+
+
 ## THE KNIGHT IS THROWN AWAY FROM THE PLACE HIS HIT CAME FROM, ROW O1881 (written Dec 9, 8:25 PM MT by my clock)
 
 Taken by rule 24 (6), my own pick: an open row of my unit that hangs on no look. The lead's yes to the place stands
