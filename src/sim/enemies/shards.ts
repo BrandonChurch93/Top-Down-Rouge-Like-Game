@@ -7,7 +7,8 @@
 import { firstHit, solidsOf, stopsShot } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
-import { enemyCardNumber } from '../../data/index';
+import { enemyCardNumber, landRuleCarriersOf } from '../../data/index';
+import type { LandRuleCarrierRule } from '../../data/index';
 import { measure, radians } from './bodies';
 import type { Host, LandRule, RuleEnd } from './frame';
 import { carries, inView, layRule } from './landrule';
@@ -20,7 +21,7 @@ export const SHARD_RULE = SHARDS.split(',')[0]!.trim();
 /** The word a shard's ray carries in Hazard.own.hand. */
 export const RAY = 'shards.ray';
 /** The bodies that carry Shatter Shards (l.512, the land rule table; l.572). */
-export const SHARD_CARRIERS: readonly string[] = ['Snow Stalker', 'Rime Javelineer', 'Shatter Wisp'];
+export const SHARD_CARRIERS: readonly string[] = landRuleCarriersOf(SHARD_RULE as LandRuleCarrierRule).bodies;
 /**
  * The three rays by the side they lean to, as a share of the card's angle: the parent bearing, then "35
  * degrees to either side" (l.573). The centre is first: it is the cast's first hazard where the three are of
@@ -41,7 +42,7 @@ const SIDES: readonly number[] = [0, -1, 1];
  * What the rule reads of a giant: its name by the catalogue (ruleland.ts, giantName) and nothing of its bag.
  * The Pounce Chain (card G2) is no inherited move and the boss says no end for it: it casts none.
  */
-export const SHARD_GIANTS: readonly string[] = ['Giant Snow Stalker'];
+export const SHARD_GIANTS: readonly string[] = landRuleCarriersOf(SHARD_RULE as LandRuleCarrierRule).giants.map((giant) => giant.name);
 
 /**
  * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579); of the
