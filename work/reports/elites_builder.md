@@ -2,6 +2,32 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 66: my own folder's old rows read and tried on main for the keeper (Dec 10, 2026, 8:24 AM MT, clock read)
+
+The keeper's word (stamped 8:25 AM, received 8:21 AM by the machine's clock): "take your own folder's rows ...
+and tell me each by its number when it is built." Each row read whole in rev 245 (121eac1e, work/OWED.md).
+No file of src and no test written: every row below is held by a test that main already carries.
+MEASURED on a checkout of main 57b00891 itself, the seven files together alone, niced, 8:23:36 to 8:23:53 AM:
+tests/sim/enemies/elites/walls-clip.test.ts 17, walls.test.ts 27, lanes.test.ts 24, ridge-crest.test.ts 47,
+trims-marks.test.ts 34, cleave-window.test.ts 41, cards-window.test.ts 1,579: 7 files, 1,769 passed, 0 failed.
+The beds lay their view by name (bed.ts l.205, l.249); cards-window.test.ts holds the window itself, the data's
+start and every row a ride may give (l.275). NOT RUN: the whole npm test, the build, the folder's other files.
+
+| row | found | the test of main and its line | left |
+|---|---|---|---|
+| O777 the marks "clipped at walls" | MET | walls-clip.test.ts l.108 to l.154 (the six marks carry the contract's key), l.167 (the hit on an open floor and behind a pillar, none behind a wall), l.255 (no other mark of the 32 cards carries it); the code cards.ts l.1021, l.1292, l.1375, l.1410, l.1519, l.1539; O807 closed since rev 42 (2d892090 under main by ancestry) | nothing of mine |
+| O924 Heavy Cleave under the HUD's parts | MET | cards-window.test.ts l.253, l.520, l.571; cleave-window.test.ts l.97 to l.133; the read play.ts l.1230 (hudOverGround, R82) | nothing of mine |
+| O925 a card begins with its whole painted shape in the window | MET for the hand's cards | cards-window.test.ts l.274, l.364, l.487, l.532 | the crowd's cards (the enemies' builder's) and the stick (the contract's), as the row's wait names; the nine cards without a shape at their start unbound by the lead's ruling (O1100) |
+| O999 the fill before the flip of Hazard.shape | MET | 549b4cf9 under main by ancestry; src/sim/contract/types.ts l.1444 (shape: HazardShape); lanes, trims-marks, walls-clip, walls green | nothing |
+| O1078 one bare read of the field's barriers | MET, the read is gone | rg on main: no file under src/sim/enemies/elites names `barriers` or reads `state.field.`; left with bf1d654d (under main by ancestry); ridge-crest.test.ts l.308, l.337 | nothing |
+
+STATED, not measured here: tsc on main (last exit 0 on 8db81e13, which holds main 57b00891).
+NOT MOVED by me, each waits on another as written: O520 (the staff's picture, the bodies' builder's O1022),
+O1336 (a reader of an elite shot's end), O681, O683, O740, O942, O971 (the lead's or Brandon's), O2449, O2499,
+O2519, O2550 (the lead's: a landing or the play review).
+
+Said to the keeper in one mail at 8:24 AM (clock read at 8:23:53).
+
 ## ELITES 65: three old rows of the app's builder read on main for the keeper (Dec 10, 2026, 8:20 AM MT, clock read)
 
 The keeper's next three (his mail stamped 8:22 AM, received 8:18 AM by the machine's clock), old rows of the
