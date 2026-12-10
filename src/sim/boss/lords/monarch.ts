@@ -9,15 +9,15 @@
 // his mount and the land he opens are read from his section of the plan (numbers.ts, lordSection). He calls
 // no helpers (l.469 "Helpers: None").
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
-// data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
+// data, asked there by its name (by-name.ts: the data's view of the lords' numbers; the map's row O375).
 import { atan2 } from '../../../core/math';
 import { wholeOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import { byName, wordByName } from './by-name';
 import { FIRST_BEAT, SECOND_BEAT, followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { QUARTER, base, crossing, firstLegal, steerOf } from './late';
-import { PLACE, measure, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const MONARCH_LAND = 6;
@@ -37,15 +37,15 @@ function parts(c: CardCtx, name: string): Hazard[] {
  * rim. At the locked stop ... its rear spark fan goes live within the marked cone for 0.22 s".
  */
 function furnaceLance(code: string, heading: string): LordCard {
-  const far = measure(heading, 'When', 'L', PLACE.FIRST);
-  const cone = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const coneR = measure(heading, 'When', 'L', PLACE.SECOND);
-  const wide = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const far = byName(heading, 'far_L');
+  const cone = rad(byName(heading, 'cone_deg'));
+  const coneR = byName(heading, 'coneR_L');
+  const wide = byName(heading, 'wide_L');
   // "at 5 L per 0.60 s": the Strike's third length in its third time (its first length is the front's width
   // and its second the head's depth; its first time is the longest strike and its second the onset).
-  const paceL = measure(heading, 'Strike', 'L', PLACE.THIRD);
-  const paceS = measure(heading, 'Strike', 's', PLACE.THIRD);
-  const sparksS = measure(heading, 'Strike', 's', PLACE.FOURTH);
+  const paceL = byName(heading, 'pace_L');
+  const paceS = byName(heading, 'pace_s');
+  const sparksS = byName(heading, 'sparks_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -99,11 +99,11 @@ function furnaceLance(code: string, heading: string): LordCard {
  * clipped to its borders."
  */
 function ironThurible(code: string, heading: string): LordCard {
-  const within = measure(heading, 'When', 'L', PLACE.FIRST);
-  const full = rad(measure(heading, 'Tell', 'degree', PLACE.FIRST));
-  const reach = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const ball = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const within = byName(heading, 'within_L');
+  const full = rad(byName(heading, 'full_deg'));
+  const reach = byName(heading, 'reach_L');
+  const strikeS = byName(heading, 'strike_s');
+  const ball = byName(heading, 'ball_L');
   return {
     ...base(code, heading),
     // PICK ("Within 3.0 L" names no point to measure from): from the middle of his body, as V1's range is
@@ -151,16 +151,16 @@ function ironThurible(code: string, heading: string): LordCard {
  * middle band."
  */
 function bellowsClose(code: string, heading: string): LordCard {
-  const outerFrom = measure(heading, 'Tell', 'L', PLACE.FIRST);
-  const outerTo = measure(heading, 'Tell', 'L', PLACE.SECOND);
-  const innerFrom = measure(heading, 'Tell', 'L', PLACE.THIRD);
-  const innerTo = measure(heading, 'Tell', 'L', PLACE.FOURTH);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const front = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const outerFrom = byName(heading, 'outerFrom_L');
+  const outerTo = byName(heading, 'outerTo_L');
+  const innerFrom = byName(heading, 'innerFrom_L');
+  const innerTo = byName(heading, 'innerTo_L');
+  const strikeS = byName(heading, 'strike_s');
+  const front = byName(heading, 'front_L');
   // The Strike's times in their order: the strike, S1's end, S2's end (the outer cutoff), S3's end (the inner
   // onset), S4's end.
-  const outerOff = measure(heading, 'Strike', 's', PLACE.THIRD);
-  const innerOn = measure(heading, 'Strike', 's', PLACE.FOURTH);
+  const outerOff = byName(heading, 'outerOff_s');
+  const innerOn = byName(heading, 'innerOn_s');
   /** A front that closes from one radius to another in a span of the strike; gone after it. */
   const close = (c: CardCtx, h: Hazard, t: number, on: number, off: number, from: number, to: number): void => {
     if (t >= off) {
@@ -212,10 +212,10 @@ function bellowsClose(code: string, heading: string): LordCard {
  * 0.65 L deep active head down the gash."
  */
 function rake(code: string, heading: string): LordCard {
-  const long = measure(heading, 'When', 'L', PLACE.FIRST);
-  const wide = measure(heading, 'When', 'L', PLACE.SECOND);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const long = byName(heading, 'long_L');
+  const wide = byName(heading, 'wide_L');
+  const strikeS = byName(heading, 'strike_s');
+  const depth = byName(heading, 'depth_L');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -258,16 +258,16 @@ function rake(code: string, heading: string): LordCard {
  */
 function emberLitany(code: string, heading: string): LordCard {
   // "If followed by A4 the dotted ring stays live until 1.32 s after strike end" (l.523): the follow-up's code
-  // is the Recovery's own word.
-  const followUp = /If followed by (\w+) /.exec(words(heading, 'Recovery'))?.[1];
-  if (!followUp) throw new Error(`${code}'s Recovery names no follow-up for its ring that lingers`);
-  const r = measure(heading, 'When', 'L', PLACE.FIRST);
-  const step = measure(heading, 'When', 'L', PLACE.SECOND);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  // is the Recovery's own word, asked of the data by its name (views.lordWords, `followUp`); the door stops
+  // by name where the card holds none.
+  const followUp = wordByName(heading, 'followUp');
+  const r = byName(heading, 'radius_L');
+  const step = byName(heading, 'step_L');
+  const strikeS = byName(heading, 'strike_s');
   // The Strike's times in their order: the strike, the first fall, the first cutoff, the second fall, the end.
-  const firstOff = measure(heading, 'Strike', 's', PLACE.THIRD);
-  const secondOn = measure(heading, 'Strike', 's', PLACE.FOURTH);
-  const holdS = measure(heading, 'Recovery', 's', PLACE.SECOND);
+  const firstOff = byName(heading, 'firstOff_s');
+  const secondOn = byName(heading, 'secondOn_s');
+  const holdS = byName(heading, 'hold_s');
   return {
     ...base(code, heading),
     ready: () => true,
@@ -322,14 +322,14 @@ function emberLitany(code: string, heading: string): LordCard {
  * At 1.35 s the opposite elbow catches the shaft at the far edge, ending damage."
  */
 function hungChain(code: string, heading: string): LordCard {
-  const diskR = measure(heading, 'When', 'L', PLACE.FIRST);
-  const full = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const reach = measure(heading, 'When', 'L', PLACE.SECOND);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const diskR = byName(heading, 'diskR_L');
+  const full = rad(byName(heading, 'full_deg'));
+  const reach = byName(heading, 'reach_L');
+  const strikeS = byName(heading, 'strike_s');
   // "Four strike body keys: censer drop at 0.00 s, recoil at 0.40 s, lance entry at 0.85 s and elbow catch at 1.35 s".
-  const diskOff = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const sweepOn = measure(heading, 'Keys', 's', PLACE.THIRD);
-  const wedge = rad(measure(heading, 'Strike', 'degree', PLACE.FIRST));
+  const diskOff = byName(heading, 'diskOff_s');
+  const sweepOn = byName(heading, 'sweepOn_s');
+  const wedge = rad(byName(heading, 'wedge_deg'));
   return {
     ...base(code, heading),
     ready: () => true,
@@ -385,16 +385,16 @@ function hungChain(code: string, heading: string): LordCard {
  * other funnel at the same fixed pace. At 1.80 s ... the second front cuts off."
  */
 function lastDraught(code: string, heading: string): LordCard {
-  const apart = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
-  const rim = measure(heading, 'When', 'L', PLACE.FIRST);
-  const mouth = measure(heading, 'When', 'L', PLACE.SECOND);
-  const throat = measure(heading, 'When', 'L', PLACE.THIRD);
-  const hub = measure(heading, 'When', 'L', PLACE.FOURTH);
-  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
-  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const apart = rad(byName(heading, 'apart_deg'));
+  const rim = byName(heading, 'rim_L');
+  const mouth = byName(heading, 'mouth_L');
+  const throat = byName(heading, 'throat_L');
+  const hub = byName(heading, 'hub_L');
+  const strikeS = byName(heading, 'strike_s');
+  const depth = byName(heading, 'depth_L');
   // "Four body keys: left heave at 0.00 s, left slump at 0.85 s, right heave at 0.95 s and knee drop at 1.80 s".
-  const firstOff = measure(heading, 'Keys', 's', PLACE.SECOND);
-  const secondOn = measure(heading, 'Keys', 's', PLACE.THIRD);
+  const firstOff = byName(heading, 'firstOff_s');
+  const secondOn = byName(heading, 'secondOn_s');
   // A funnel's two straight sides meet at a point on its axis: the funnel is the part of a fan from that
   // point between the hub's radius and the rim's. The point lies short of the hub by the throat's half width
   // over the taper, and the fan's half angle is the taper's.

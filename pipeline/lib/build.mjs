@@ -52,6 +52,8 @@ import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
 import { readRegularMovePoseRate, RegularMovePoseRateError } from './regularmoveposerate.mjs';
 import { readLandRuleNames, LandRuleNameError } from './landrulenames.mjs';
+import { readLandRuleWords, LandRuleWordError } from './landrulewords.mjs';
+import { readLordWords, LordWordError } from './lordwords.mjs';
 import { readLawful, checkLawful } from './lawful.mjs';
 import { readLawfulCards, checkLawfulCards } from './lawfulcards.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
@@ -849,6 +851,21 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The words of the land rules' own cards (views.landRuleWords): a body's name a card writes in its words, by a
+  // key of pipeline/landrule-words.where.tsv (the body that comes in files, the Formation's When). Asked by the
+  // enemies' owner (Dec 10, 2026, 4:04 AM MT): the director's file read that name by a pattern typed there. A
+  // view of its own beside views.landRuleAttacks, whose cards keep their shape. PICK: the keys (fileBody): the
+  // cards give these names no key, so each is the name the code that reads it gives it. To undo: rename the row.
+  const landRuleWordsWhere = 'pipeline/landrule-words.where.tsv';
+  try {
+    const r = readLandRuleWords(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-behaviours.md`, landRuleNumbers.order,
+      firstRun.rosters.values.lands.flatMap((l) => l.bodies.map((b) => b.name)), { path: landRuleWordsWhere, text: fs.readFileSync(path.join(root, landRuleWordsWhere), 'utf8') });
+    views.values.landRuleWords = { order: [...r.order], names: [...r.names], cards: r.cards };
+    views.counts.views++;
+    views.provenance.landRuleWords = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: landRuleWordsWhere, how: 'the cards of the where file: each key by its read, the plan\'s words of one field of the card as a pattern, the name of a body of the rosters at its one group', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof LandRuleWordError) throw new BuildError(e.message); throw e; }
+
   // The lords' measures by name (the mapper's rows O375 and O397; the lead's ruling of Dec 5, 2026, 2:38 AM MT:
   // "names by card are a row of Phase 3 (one sha of the data, one of the lords)"): the measures of the lords'
   // cards and of the two shared cards above them that the plan gives no name and the lords' code read by their
@@ -873,6 +890,21 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+
+  // The words of the lords' cards (views.lordWords): the code of another card that a lord's card writes in its
+  // words, by a key of pipeline/lord-words.where.tsv (the attack that may follow it: "If followed by <code>").
+  // Asked by the builder of the lords of lands 5 to 8 (Dec 10, 2026, 6:54 AM MT; the map's rows O2543 and
+  // O2544): the lords' files read that code by a pattern typed there. A view of its own beside
+  // views.lordNumbers, whose cards keep their shape. PICK: the key (followUp): the cards give this word no
+  // key, so it is the name the code that reads it gives it. To undo: rename the rows.
+  const lordWordsWhere = 'pipeline/lord-words.where.tsv';
+  try {
+    const r = readLordWords(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-lords.md`, { path: lordWordsWhere, text: fs.readFileSync(path.join(root, lordWordsWhere), 'utf8') });
+    views.values.lordWords = { order: [...r.order], names: [...r.names], cards: r.cards };
+    views.counts.views++;
+    views.provenance.lordWords = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: lordWordsWhere, how: 'the cards of the where file: each key by its read, the plan\'s words of one field of the card as a pattern, the code of another card of the same lord at its one group', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof LordWordError) throw new BuildError(e.message); throw e; }
 
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.

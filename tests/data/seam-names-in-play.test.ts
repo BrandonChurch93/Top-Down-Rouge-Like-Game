@@ -16,8 +16,9 @@
 //      HELD AND TOLD, neither met by a player today (no place of the code asks those cues): the code reads
 //      none where the plan writes "Entry pose" and a figure, and the data names the figure; the code reads a
 //      key in a row that says UNKNOWN, and the data names none (its pick);
-//   5. the seconds of the bar's end: `momentCount(moment, pattern)` of src/sim/boss/role.ts, asked as
-//      src/sim/boss/runner.ts asks it, for the moment the data keys that cue to.
+//   5. the seconds of the bar's end: `momentCount` of src/sim/boss/role.ts, asked as src/sim/boss/runner.ts
+//      asks it (by the pattern today, by the data's key once the owner's move lands), for the moment the data
+//      keys that cue to.
 // NOT MEASURED HERE, and said so: the readings that no owner exports (the Sky-Lord's `keyAfter` in
 // src/sim/boss/skylord-la7.ts; the Dawn Archon's and the Gloaming Queen's counts inside their fights,
 // src/sim/boss/lords/archon.ts and queen.ts; src/world/marks/dev/slabs.ts).
@@ -130,7 +131,15 @@ describe('the numbers the code reads off a card\'s raw words, beside the data\'s
     expect(moments, `the moment of ${cue}`).toHaveLength(1);
     // the pattern is the where row's own, so no word of the plan is typed here
     const pattern = new RegExp(/^name\/(.+)\/$/.exec(read)![1]!);
-    expect(momentCount(moments[0]!, pattern)).toBe(cueNumber(cue as CueNumberCue, key as CueNumberName));
-    expect(momentCount(moments[0]!, pattern)).toBeGreaterThan(0);
+    // THE OWNER'S EXPORT IS ASKED AS IT STANDS IN THE TREE: by the pattern while it reads the cue's name itself
+    // (main 57b00891), by the data's key once it asks the data (the boss roles' helper's word of Dec 10, 2026,
+    // 7:20 AM MT: on his head "its second word is now the data's name (a CueNumberName), no pattern"; there a
+    // pattern is no name and it stops aloud). So this line holds over either, and the two heads may land in
+    // either order.
+    const ask = momentCount as unknown as (moment: string, second: RegExp | string) => number;
+    const byPattern = ((): number => { try { return ask(moments[0]!, pattern); } catch { return 0; } })();
+    const asked = byPattern > 0 ? byPattern : ask(moments[0]!, key);
+    expect(asked).toBe(cueNumber(cue as CueNumberCue, key as CueNumberName));
+    expect(asked).toBeGreaterThan(0);
   });
 });

@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 10, 2026, 7:08 AM MT: the attack that may follow a lord's card is a named word of the data (views.lordWords, `followUp`), built for the builder of the lords of lands 5 to 8 (the map's rows O2543 and O2544). This line holds the list's upkeep (488c76d8) and the body that comes in files (463a1da1) under it. THE DATA SET MOVES: `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477` to `f1b4fb7ea00d082847c2a70d1d0ab036d9230bcd0e181240e0bd89555038d871`.
+
+**Why.** STATED (the land rules' builder, 6:54 AM MT): "the follow-up's word comes as a named word of the data ... for each of the three cards the follow-up's code under one name, read by a reader that stops by name where the row is not there". MEASURED: FOUR cards of game-plan/ENEMIES-lords.md say "if followed by" (l.356 D6, l.523 A5, l.633 G7, l.744 R8), and four files read it by a pattern of their own (src/sim/boss/lords/pharaoh.ts l.372, monarch.ts l.262, queen.ts l.376, archon.ts l.544).
+
+**What.** `pipeline/lord-words.where.tsv` (card, key, read `Field/pattern/`): four rows, the key `followUp`. The reader `readLordWords` (`pipeline/lib/lordwords.mjs`) stops by name where the card is gone or is no lord's card, the field is gone, the words no longer read so, or the code found is not the code of ONE OTHER card of the SAME lord. The view `views.lordWords`; the code asks `lordWord(card, 'followUp')` and `lordWordHas(card, name)` (src/data/views.ts, by src/data/index.ts). PICK: the key `followUp` is the name the lords' files give the word; the plan gives it none. To undo: rename the rows. No code of a card is typed: the pattern holds the plan's words about the code. Two rows more in `pipeline/data-unread.read.tsv` (`views.landRuleWords`, `views.lordWords`: read today by patterns of the owners' files).
+
+**MEASURED.** Red first (6a7968c72): `node --test pipeline/tests/lordwords.test.mjs` no module; `npx tsc` 3 errors in tests/data/lord-words.test.ts. After: `node pipeline/data.mjs` 0; `--check` 0; `node --test pipeline/tests/` 316 of 316; `npx tsc --noEmit -p .` 0; tests/data with tests/engine-math.test.ts and tests/no-clock.test.ts: 141 files, 905 passed; `node pipeline/data-unread.mjs`: no offer without a reading, no reading that no longer stands. The values: D6 gives D4, A5 gives A4, G7 gives G1, R8 gives R7, each equal to what the owner's pattern reads today (tests/data/lord-words.test.ts, THE EQUALITY).
+
+**ALSO (a knot ahead, cured before it is met).** STATED (the boss roles' helper, 7:20 AM MT): on his head cccac6c9 (agent/boss-2-rows, not handed in) `momentCount` of src/sim/boss/role.ts takes the data's key and no pattern, and the last clause of my tests/data/seam-names-in-play.test.ts (l.133) fails there. Cured in the test: it asks the export as it stands in the tree, by the pattern or by the key. MEASURED: 5 of 5 on this tree, and 5 of 5 with his role.ts laid in and taken off again; tsc 0.
+
+**ALSO (the two other lists made true; lists and no gates).** MEASURED before: `node pipeline/settings-unread.mjs` 12 readings that no longer stood and 6 names with no reading; `node pipeline/words-unread.mjs` 1 reading that may go. `pipeline/settings-unread.read.tsv`: ten lines set right; `column_release_L` is now read under the card's own name (formation.ts l.102, the land rules' builder's O1882); `weapon_anim_scale_rule` at its line anew; six rows more (`rally_duration_s`, `dive_lead_s`, `dive_lead_cap_L`, `split_child_offset_L`, `burrower_dig_cooldown_s`: each read under its card's own name; `regular_mark_min_travel_L`: applied by the plan card by card, read by no file of the game). `pipeline/words-unread.read.tsv`: the row of `menu.abandon.receipt` out (src/ui/binders/main_menu.ts names it). After: the three lists hold no reading that no longer stands, none without a reading, none that may go; pipeline tests 316 of 316; `--check` 0.
+
+**NOT DONE.** The swap in the four files is their owners' (the lords of lands 5 to 8: his new small head; the Pharaoh's: the lords' builder's). The whole `npm test` and the stored rides not run: no file of the game's code moved.
+
+## Dec 10, 2026, 6:51 AM MT: the list of what the data offers and no file takes, made true on main 57b00891 (my own list, `pipeline/data-unread.read.tsv`; a list and no gate). THE DATA SET DOES NOT MOVE.
+
+**Why.** MEASURED on main 57b00891 (`node pipeline/data-unread.mjs`): 4 readings no longer stood at their lines, 1 offer had no reading, 2 readings were of offers a file of the game now takes.
+
+**What.** Two rows out: `views.firstMeetings` and `views.tougherTierStart` (the director takes both by name now: src/sim/director/tier.ts l.63 `tougherTierFromS`; src/sim/director/plan-of-level.ts l.241 `firstMeetingRoles`). Four lines set right: `groundMarkCounts` (tests/sim/boss/m9.test.ts l.315), `placeholders` (tests/ui/binders/results-own-rows.test.ts l.63), `settingOfLand` (src/world/marks/numbers.ts l.1238), `views.oneBarBosses` (src/ui/hud-top.ts l.151). One row in: `views.cueNumbers`, read by the fights by patterns of their own (src/sim/boss/runner.ts l.253); the move onto the names is the bosses' builders'.
+
+**MEASURED.** `node pipeline/data-unread.mjs` 0: no reading that no longer stands, no offer without a reading, no reading that may go. `node --test pipeline/tests/dataunread.test.mjs pipeline/tests/wordreadings.test.mjs` 13 of 13. `node pipeline/data.mjs --check` 0. One file of the pipeline changed; no file of `src/`.
+
+**NOT DONE.** The row of `views.lordNumbers` stays until the lords' head of O375 (ad939708, the land rules' builder's mail of 5:05 AM MT) is on main.
+
 ## Dec 10, 2026, 6:28 AM MT: the menus' music starts at the six screens the plan's row names beside the Title and Main (O2602, asked by the weapons' helper on the lead's ruling wh13). Main 57b00891 laid under this line once. THE DATA SET MOVES: `e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67` to `a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477`.
 
 **Why.** STATED (the lead's wh13, as the weapons' helper quotes it): "a rule of the pairing and a test; no generated sound". The plan's row of S027 (game-plan/SOUND.md l.2319; game-plan/sound/coverage.tsv l.4066 to l.4083) names Upgrades, the Codex, the Stable, the Outfitter, the Loadout and Settings beside the Title; the pairing started the piece at `title` and `main` alone.
@@ -25,6 +49,24 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 **RED ON THIS HEAD ALONE, not mine to cure (MEASURED).** The sound's mirror of the rule: `tests/sound/pairing.test.ts` 2 failed and `tests/sound/callers.test.ts` 1 failed (of 76 in seven files of tests/sound): `tests/sound/gen/pairing-gen.ts` l.471 and `tests/sound/owed-calls.json` l.8 still hold the line of M014. The weapons' helper has asked the sound's owner for those and joins them with this head under his ONE head; this head is handed to him, not to a list.
 
 **NOT DONE.** The whole of tests/sound (its rides) not run. The stored rides not touched (no number of a ride reads the pairing; not measured).
+
+## Dec 10, 2026, 4:31 AM MT: the body that comes in files is a named word of the data (views.landRuleWords, `fileBody`), built ahead for the enemies' owner. THE DATA SET MOVES: `13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5` to `a0822fdb2c3cd9ec238846e295f1f1f178343d96a88eb94386c550fc137108da`. NOT HANDED IN: it waits for its row
+
+**Why.** The enemies' owner's mail of 4:04 AM MT, on my question beside the rows O2540 and O2542 (lent to me by the lead's pb20 and pb21): "fileBody ... YES, a named word ... the body of the column budget as a word of the Formation's card in your view ... the hand reads it through your reader and the pattern on the When goes out". His `src/sim/director/file.ts` reads the name off the Formation's When by a pattern typed there. I left it out of the lent head (it moves the data set, the two reads there move nothing) and build it here, in my own files, ahead of its row.
+
+**What.** A view of its own, `views.landRuleWords` (order, names, cards: heading, file, words), by the rows of the new `pipeline/landrule-words.where.tsv` (card, key, read `Field/pattern/`) and the new reader `pipeline/lib/landrulewords.mjs`; `landRuleAttackWord(card, name)` in `src/data/views.ts`. One word today: `fileBody` of `Geometric Formation, LA8 Swarmer, Skirmisher and Charger` = the name the plan writes at `game-plan/ENEMIES-behaviours.md` l.605 ("... may use the waves' rostered column budget"). The cards of `views.landRuleAttacks` keep their shape. The build stops by name on: a card that is no card of the land rules, a key twice, a read that is no pattern, a pattern with a figure or without its one group, words that no longer read, a name that is no body of the rosters.
+
+**PICKS.** The key `fileBody` (the name the code that reads it gives it; `pipeline/landrule-words.where.tsv` l.2; to undo, rename the row). A view of its own and not a field of the cards of `landRuleAttacks` (`pipeline/lib/build.mjs`, the block after the land rules' numbers): the cards there are held whole by other tests; to undo, move `words` into them.
+
+**MEASURED** (Dec 10, 2026, 4:21 to 4:31 AM MT, on `agent/data-views` 6dfddae1, main 817cc4b7 under it):
+- Red first (415a47a6): `node --test pipeline/tests/landrulewords.test.mjs` fail 1; `tests/data/land-rule-words.test.ts` 2 failed of 2.
+- Green: `node pipeline/data.mjs` exit 0, `--check` exit 0; `node --test pipeline/tests/` 312 of 312; `tsc --noEmit` 0; `vitest run tests/data tests/engine-math.test.ts tests/no-clock.test.ts` 140 files, 903 passed. No whole `npm test`.
+- The equality: what the director's pattern gives on the raw When today is what the name gives (`tests/data/land-rule-words.test.ts`, the first case).
+- `src/data/MANIFEST.json`: views 63 to 64; `views.json`, `provenance/views.json`, `views.ts` move; no other file of the data.
+
+**STATED.** The stored rides name main's data set and are not touched by me: the capture's owner makes them anew on the joined head, as with every data rev.
+
+**NOT DONE.** The swap in `src/sim/director/file.ts` l.31 to l.35 (the enemies' owner's file, his to do or to lend on this name). No hand-in: the row is his to give and the round the lead's.
 
 ## Dec 10, 2026, 1:32 AM MT: MEASURED, what the code reads off the raw words is what the data's new names hold (a test alone, my own pick by rule 24). THE DATA SET DOES NOT MOVE (`13368c2d699cd9097a2f09354f64d8045ffba63e867d5cb3e1ad413bec8dd4a5`). One finding for the boss roles' builder, met by no player today
 
