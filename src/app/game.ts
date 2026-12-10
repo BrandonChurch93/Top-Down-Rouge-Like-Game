@@ -151,6 +151,21 @@ export interface AppGame extends Game {
    */
   lists(): ListBox[];
   /**
+   * The fades told on what is composed, each once: the window's box and how far in its row fades at its left and
+   * at its right, in the canvas's pixels (src/ui/compose.ts `Fade`). A door for the checks (floor reader 8's
+   * tests/app/codex-chips-page-check.mjs, row O2662: the fade stands at the side where the row has more): it
+   * reads what is laid and changes nothing. None while the screen showing waits for its file or its pictures.
+   */
+  fades(): { x: number; y: number; width: number; height: number; left: number; right: number }[];
+  /**
+   * A control as it stands composed, or null where the screen has none of the name: its DRAWN box (`controls()`
+   * tells the hit box, which ends at a window's edge and is grown to a touch side), the list that holds it, how
+   * far that list must have moved to show it whole (null where it asks none), whether a window cuts it, whether
+   * it waits out of sight, whether it is the one picked. A door for the checks (the same check, row O2663 (b):
+   * a chip pressed stands whole in sight after): it reads what is laid and changes nothing.
+   */
+  placed(id: string): { x: number; y: number; width: number; height: number; list: string | null; reach: number | null; cut: boolean; unseen: boolean; picked: boolean } | null;
+  /**
    * Every making of the hand's painting ahead since the page began (src/app/hand-ahead.ts), for a check of the
    * built page: the rules' step it fell at, whether the ride's clock ran in its picture, whether the hand stood.
    */
@@ -2210,6 +2225,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     shownTexts: () => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text] : []))),
     drawn: (part) => (composed === null ? [] : composed.items.flatMap((item) => (item.kind === 'rect' && item.piece?.part === part ? [{ y: item.rect.y, alpha: item.alpha }] : []))),
     lists() { refresh(); return stale ? [] : listBoxes(composed, kit.register.list_fade?.pt); },
+    fades() {
+      refresh();
+      if (stale || composed === null) return [];
+      return [...new Set(composed.items.flatMap((item) => (item.fade === undefined ? [] : [item.fade])))].map((f) => ({ x: f.rect.x, y: f.rect.y, width: f.rect.width, height: f.rect.height, left: f.left, right: f.right }));
+    },
+    placed(id) {
+      refresh();
+      const c = controlsNow().find((k) => k.id === id);
+      return c === undefined ? null : { x: c.drawn.x, y: c.drawn.y, width: c.drawn.width, height: c.drawn.height, list: c.list ?? null, reach: c.reach ?? null, cut: c.stop !== undefined, unseen: c.unseen, picked: c.picked === true };
+    },
     capsShown() {
       refresh();
       if (composed === null) return [];
