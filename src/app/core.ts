@@ -1357,9 +1357,9 @@ export function createCore(options: CoreOptions): Core {
     }
     if (deed.type === CODE_DEED.confirm) {
       // IMPORT, on the preview (exact-rules l.133, H8: "Confirm replaces atomically, returns to Title and
-      // preserves no unfinished local ride"): the save reads the code again and replaces the profile by it; the
+      // preserves no unfinished local ride"): the save replaces the profile by the code the preview was read of; the
       // account is the code's at once. A page with no save and a page that reads only import nothing (l.129, H6).
-      if (saves === null || readsOnly() || !saves.previewCode(String(deed.code)).ok) return false;
+      if (saves === null || readsOnly()) return false;
       void saves.confirmImport(String(deed.code));
       // The account's settings are the code's; the device's stay. The lessons this page showed out were the
       // old profile's, and the Title is the new profile's by its own rides.

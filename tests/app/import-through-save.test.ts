@@ -19,7 +19,7 @@
 // the data, the lands, levels, mounts and weapons are the data's own.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
-import { CODE_DEED } from '../../src/app/code-in';
+import { CODE_DEED, codeRead } from '../../src/app/code-in';
 import { createCore, SETTINGS } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { SETTINGS_OPENS } from '../../src/app/roads';
@@ -32,11 +32,12 @@ import type { ImportView } from '../../src/ui/binders/import_save';
 import { MAIN_MENU as TO_MAIN } from '../../src/ui/binders/title';
 import { choiceValue, settingRows } from '../../src/ui/settings-rows';
 import { LANDS } from '../../src/ui/binders/world_map';
-import { makeCore, quietField, SEED, windowOf } from './helpers';
+import { makeCore, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser } from './stand-ins';
 
 const SCREEN = 'import_save';
 const OPEN_IMPORT = Object.entries(SETTINGS_OPENS).find(([, screen]) => screen === SCREEN)![0];
+const RIDE = 'menu.title.ride';
 const PAUSE = 'pause';
 const LEAVE = 'run.pause.leave';
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
@@ -173,6 +174,11 @@ describe('OWED O355, H8 l.133: CONTINUE has the save read the code', () => {
   const refused: [string, string, () => Promise<string>][] = [
     ['invalid', 'a code cut short', async () => (await early()).code.slice(0, -1)],
     ['invalid', 'words that are no code', async () => 'not a code'],
+    ['invalid', 'a code with one sign of its check changed', async () => {
+      const { code } = await early();
+      const last = code.at(-1)!, other = [...code].reverse().find((sign) => sign !== last && /[0-9a-f]/.test(sign))!;
+      return `${code.slice(0, -1)}${other}`;
+    }],
     ['newer', 'a code of a version above this build\'s', async () => encodeCode({ ...(await early()).saves.account(), account_schema_version: RULES.accountVersion + 1 } as unknown as Json, RULES)],
     ['unknown', 'a code that names a mount this build does not know', async () => {
       const own = (await early()).saves.account();
@@ -196,6 +202,11 @@ describe('OWED O355, H8 l.133: CONTINUE has the save read the code', () => {
       expect(JSON.stringify(at.saves.account())).toBe(account);
     });
   }
+
+  it('the two faults of a payload that no test here can write by hand (not canonical, no JSON) are told as a code that could not be read', () => {
+    const entry: ImportView = { pasted: 'a code', refusal: null, facts: null };
+    for (const reason of ['notCanonical', 'json'] as const) expect(codeRead(entry, { ok: false, reason, why: reason }), reason).toEqual({ ...entry, refusal: 'invalid' });
+  });
 
   it('a code laid over a refused one takes the line away, and is read anew by CONTINUE', async () => {
     const at = await page();
@@ -295,6 +306,49 @@ describe('OWED O355, H8 l.133: IMPORT replaces the profile, CANCEL changes nothi
     expect(again.saves.hasRun()).toBe(false);
     expect(again.saves.account().gold).toBe(GOLD);
     expect(Object.keys(again.saves.account().receipts), 'nothing was paid for the ride that went').toEqual(Object.keys(other.saves.account().receipts));
+  });
+
+  it('the profile that was is gone whole: a page that rode imports a profile that never did, and the Title is a fresh profile\'s, its lessons not yet shown', async () => {
+    const at = await page();
+    const plain = createCore({ window: windowOf('wide'), seed: SEED, saves: at.saves });
+    expect(plain.act(RIDE)).toBe('screen');
+    while (plain.screen().id !== 'hud') plain.step();
+    plain.step();
+    toDefeat(plain);
+    const shownOut = plain.ui().lessonsSeen ?? [];
+    expect(shownOut.length, 'a lesson was shown out on this page').toBeGreaterThan(0);
+    expect(at.saves.rides()).toBeGreaterThan(0);
+    const { code, saves: other } = await profile((draft) => { draft.gold = GOLD; });
+    expect(other.rides()).toBe(0);
+    plain.openLive(SCREEN, importMoment({ pasted: '', refusal: null, facts: null }));
+    expect(plain.paste(code)).toBe(true);
+    expect(plain.act(CONTINUE)).toBe('screen');
+    expect(plain.act(IMPORT)).toBe('screen');
+    expect(plain.screen()).toEqual({ id: 'title', moment: 'first_ride' });
+    // The ride begun now is the new profile's first: none of its lessons is shown out.
+    expect(plain.act(RIDE)).toBe('screen');
+    expect(plain.ui().lessonsSeen ?? []).toEqual([]);
+  });
+
+  it('IMPORT on a page that reads only since the preview takes no press and replaces nothing', async () => {
+    const map = new Map<string, string>();
+    const web = browser();
+    const saves = createSaves({ door: memoryDoor(map), tabs: web.tab() });
+    await saves.open();
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: quietField });
+    const { code } = await early();
+    toImport(core);
+    core.paste(code);
+    expect(core.act(CONTINUE)).toBe('screen');
+    const taker = createSaves({ door: memoryDoor(map), tabs: web.tab() });
+    await taker.open();
+    await taker.takeOver();
+    expect(saves.status()).toBe('elsewhere');
+    expect(core.shut(IMPORT), 'IMPORT is drawn dead').toBe(true);
+    expect(core.act(IMPORT)).toBe('none');
+    expect(core.screen().id).toBe(SCREEN);
+    expect(saves.account().gold).not.toBe(GOLD);
+    expect(taker.account().gold).not.toBe(GOLD);
   });
 
   it('the settings of the account the code holds stand at once, as the store has them', async () => {
