@@ -7,7 +7,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
-import { artAddress } from './item-art';
+import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
@@ -81,7 +81,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain'; darken: number }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -139,6 +139,8 @@ export interface Control {
   over: Item[];
   /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
   aside: boolean;
+  /** The role its element has in the file laid (one of CONTROL_ROLES): what kind of control was pressed (src/app/sound-signals.ts, roleAmong). */
+  role?: string;
   /**
    * More than half of the control is outside its list's window (IN_SIGHT): no pointer reaches it and it has no
    * hit box of its own (`hit` is `drawn`, its place under the window's edge). The keys and the pad reach it:
@@ -1352,8 +1354,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         // A stage of the mount's mutations (src/ui/item-art.ts): whole, its stall's file; cut by a `crop`, the
         // cue's file, which IS that cut made as a file of its own, so it is drawn whole and the crop is not applied.
-        const address = el.fit === FIT_WHOLE ? artAddress(el) : null;
-        if (address !== null) art = { address, fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        const laid = artLaid(el, carried.screen_id);
+        if (laid !== null) art = { ...laid, darken: el.darken ?? 0 };
         if (!top) {
           // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
           // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
@@ -1679,7 +1681,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     return { x: left, y: top, width: right - left, height: bottom - top };
   };
   const controls = found.map((f, i): Control => ({
-    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

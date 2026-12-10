@@ -62,6 +62,7 @@ import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
+import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
@@ -306,6 +307,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // context where the browser has one, started by the first press and by nothing before it (game-plan/SOUND.md
   // l.216). The door reads no setting until that press, so it may stand before the core whose store it reads.
   // What the core counts of the sitting is what the engine hears (HeardSession).
+  // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
+  let composed: Composed | null = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
@@ -321,6 +324,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
     sounds: soundSession,
+    // The role of a pressed control among those drawn last, a binder's own rows with them (src/app/sound-signals.ts, roleAmong).
+    roleOf: (id) => roleAmong(composed?.controls ?? [], id),
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
@@ -420,7 +425,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
-  let composed: Composed | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
   let stale = false;
   /**

@@ -138,6 +138,8 @@ export interface CoreOptions {
   resultsRise?: boolean;
   /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
   sounds?: SoundSession;
+  /** The role of a control among those the page drew last, by the id it is pressed by (src/app/sound-signals.ts, roleAmong). Absent: read off the carried file, where it is held. */
+  roleOf?: (control: string) => string | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -2347,7 +2349,7 @@ export function createCore(options: CoreOptions): Core {
   // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
   const watch = watchApp(heard, {
     screen: () => core.screen(), view: () => core.view(), banner: () => troubleNow() ?? null,
-    role: (on, control) => (on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
     // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
     // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
     results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),

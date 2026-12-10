@@ -9,10 +9,10 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
-import type { Core } from '../../src/app/core';
+import type { Core, CoreOptions } from '../../src/app/core';
 import { createSaves, landCode, memoryDoor } from '../../src/app/save/index';
 import type { SaveStatus, Saves } from '../../src/app/save/index';
-import { NOT_SENT_YET, SENT_BY_THE_CORE, lineName } from '../../src/app/sound-signals';
+import { NOT_SENT_YET, SENT_BY_THE_CORE, lineName, roleAmong } from '../../src/app/sound-signals';
 import { settingNumber, weapons } from '../../src/data/index';
 import { partnerRelic } from '../../src/sim/cards/pool';
 import { buildModules, firstRideStart, ticksOf } from '../../src/sim/index';
@@ -28,7 +28,6 @@ import { CONTINUE as MOUNT_CONTINUE, WON } from '../../src/ui/binders/mount_won'
 import { CONTINUE } from '../../src/ui/binders/results';
 import { FOUND_TAB, ITEMS } from '../../src/ui/binders/store';
 import { LANDS } from '../../src/ui/binders/world_map';
-import { loadLayout } from '../../src/ui/layouts';
 import { composed, handLimit, quietField, SEED, toDefeat, windowOf } from './helpers';
 import { browser, shutDoor } from './stand-ins';
 
@@ -78,6 +77,12 @@ const at = (core: Core): string => `${core.screen().id}/${core.screen().moment}`
 const live = (core: Core): string[] => [...new Set(composed(core).controls.filter((c) => c.enabled).map((c) => c.id))];
 const dead = (core: Core): string[] => [...new Set(composed(core).controls.filter((c) => !c.enabled).map((c) => c.id))];
 
+/** A core heard by the one count, told the role of a control as the page tells it: among the controls of the picture composed (src/app/game.ts). */
+function heardCore(options: Omit<CoreOptions, 'sounds' | 'roleOf'>): Core {
+  const core: Core = createCore({ ...options, sounds: kept, roleOf: (control) => roleAmong(composed(core).controls, control) });
+  return core;
+}
+
 /** A page on a copy of a store, its save standing as asked, heard by the one count. */
 async function page(store: Map<string, string>, standing: SaveStatus): Promise<{ saves: Saves; core: Core }> {
   const map = new Map(store);
@@ -101,16 +106,11 @@ async function page(store: Map<string, string>, standing: SaveStatus): Promise<{
     await saves.open();
   }
   expect(saves.status()).toBe(standing);
-  return { saves, core: createCore({ window: windowOf(WINDOW), seed: SEED, saves, sounds: kept }) };
+  return { saves, core: heardCore({ window: windowOf(WINDOW), seed: SEED, saves }) };
 }
 
-/**
- * A press as the page makes it: the layout of the screen that stands is held first, as the page holds the one
- * it draws (src/app/forms.ts; the core reads a control's role off the held file), and the page's loop steps after.
- */
+/** A press as the page makes it: the page's loop steps after. */
 async function press(core: Core, id: string, along?: number): Promise<string> {
-  const on = core.screen();
-  if (on.moment !== null) await loadLayout(on.id, on.moment, core.layout().family, core.store.textSizePct()).catch(() => null);
   const took = core.act(id, along);
   core.step();
   return took;
@@ -183,7 +183,7 @@ async function owningStore(): Promise<Map<string, string>> {
 async function winMount(mount: string): Promise<void> {
   const saves = createSaves({ door: memoryDoor(new Map()) });
   await saves.open();
-  const core = createCore({ window: windowOf(WINDOW), seed: SEED, saves, modules: quietField, sounds: kept });
+  const core = heardCore({ window: windowOf(WINDOW), seed: SEED, saves, modules: quietField });
   await press(core, RIDE);
   const state = core.state()!;
   const land = landCode(state.meta.level.land)!;
@@ -245,7 +245,7 @@ const roads = {
   }),
   won: once(async () => { for (const mount of WON) await winMount(mount); }),
   change: once(async () => {
-    const core = createCore({ window: windowOf(WINDOW), seed: SEED, modules: evolving(), sounds: kept });
+    const core = heardCore({ window: windowOf(WINDOW), seed: SEED, modules: evolving() });
     if (core.options().quickChests) core.setQuickChests(false);
     await press(core, RIDE);
     for (let n = 0; n < handLimit() && core.screen().id !== 'evolve_fuse_choice'; n += 1) {
