@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## 10:41 PM MT, Dec 9: REV 230 handed in: 8489affb1fee694db4092b2bfd35ff0c3f32f006
+
+- REV 230 on `agent/phase2-map`, one commit over rev 229 3dc075e2, `work/OWED.md` alone; pushed 10:40 PM MT, handed in 10:40 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` before the push (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
+- COUNTS (MEASURED by the script that wrote the page): 1287 open rows of 2513 ids; nothing 451, the lead 407, another owner 197, not owed 108, Brandon 91, UNKNOWN 31, the data 2; 5 new (O2509 to O2513), none closed, 13 moved: 11 from nothing to the lead (O1627, O1882, O1994, O2268, O2406, O2428, O2465, O2466, O2472, O2473, O2503), 2 from the lead to nothing (O476, O2489); 50 marked for the first ten minutes (24 stated, 26 on my reading), none new, none taken off.
+- REV 229 3dc075e2: taken by the lead in the place of rev 228 (his pm167 of 10:20 PM MT, STATED).
+- WHAT IT LAYS: eleven mails, each kept as a file and quoted: nine of builders from 10:01 PM to 10:21 PM MT (the weapons' helper, the data's builder, the effects' painter of 10:06 PM, the enemies' builder, the Land 7 team, the tools' builder, the land rules' builder of 10:13 PM, the rider and field's builder, the boss' builder) and the lead's pm166 (10:12 PM MT) and pm167 (10:20 PM MT). The scope closed at 10:21 PM MT.
+- TURNED FROM REV 229, by pm166: O2508 (the six skipped stored rides) is the boss roles' builder's; O2503 (the second Cut-in tell) goes under the lead.
+- A FAILED ASSERT OF THE CHAIN, mended before the page: my piece held `agent/world-effects-looks` at 76aee028, the head of my note; the reading of 10:22 PM MT has 96f724c3. The piece was set to 96f724c3 and its line says what lies over ae0f4a66 is not laid in the rev.
+- PICK 1, with its reason: the scope: the lead's two mails and the builders' mails that hand in a head or ask a new row are laid; the owners' answers on rows that wait on nothing (the lead's order to each) are kept for rev 231 and laid together, each row read against main before it closes: they are about a hundred rows, and a rev that waited for them would hold the heads taken at 10:12 PM and 10:20 PM MT off the page for an hour.
+- PICK 2, with its reason: O2503 goes under the lead and is not closed though the lead says ENDED: the cure stands in Land 7's 2c95cce8, taken and on no main; RULE G2 closes it at the landing. One line of the lead closes it sooner.
+- PICK 3, with its reason: O2489 goes from the lead to nothing under the effects' painter: by his mail the shards' painter is built and "goes on nothing; not closed", held back by him until B2 is main.
+- PICK 4, with its reason: O476 goes from the lead to nothing under the boss' builder: the half taken (J 105) closes with its sha at the landing; the second can-do is his by his word.
+- PICK 5, with its reason: O2406 and O2473 go under the lead as handed in and not yet taken by a line I hold; O2472 under the lead as a pair with the giants' sheet, by the lead's words as the data's builder gives them; O1994 under the lead for B2, by its owner's line of the lead's tl9.
+- PICK 6, with its reason: what the rider and field's builder leaves of the gates is a row of its own (O2511), so the landing does not close it with O2268.
+- PICK 7, with its reason: the Loose Drum off the compass (O2512) is the lead's row for a play review, as O2499 is; the card stands and no build is owed.
+- PICK 8, with its reason: the row R215 the lead says he owes is a row of his own (O2513) until he lays it, so the round that must hold the weapons' and the painter's heads together has a line on the list.
+- PICK 9, with its reason: O2509 (an elite felled by anything but the rider) is laid on the enemies' builder's line alone; the lead's en22 is not in my hands; what the build does today is not guessed; its mark for the first ten minutes is UNKNOWN and not laid.
+- PICK 10, with its reason: O2510 (the gate's false fail on its line M15) is under the lead, its mend in a head he takes; its finder names main 988badfc, which lies under main c0a13e39 (MEASURED); that it stands on c0a13e39 is not measured.
+- PICK 11, with its reason: no mark of the first ten minutes is laid on O2465 or O2473: both are handed in; the Plunderer is first met on level 6 of Land 1 by its builder's line, STATED.
+- PICK 12, with its reason: the test the enemies' builder saw red on an older head of Land 2 was no row at the scope; said to the elites' builder at 10:26 PM MT. His answer of 10:36 PM MT (red on 62fce554, MEASURED by him) came after the scope and is a row in rev 231.
+- PICK 13, with its reason: the riders' 43b6a4fb and Land 5's b402e9ac, taken by the lead, are laid on O1685 alone: no line places them on a row.
+- PICK 14, with its reason: my own list NOT RUN on this rev's commit and no test run at all: a rev of the list alone; the free space was 1,302 MB after the push (MEASURED).
+- OWNER MAILS, once each, 10:41 PM MT: the enemies' builder (O2509), the rider and field's builder (O2511), the boss roles' builder (O2508), the boss' builder (O476), the effects' painter (O2489). The elites' builder was mailed at 10:26 PM MT.
+- NOT DONE: rev 231 with the mails kept: the owners' answers on their stale rows (boss roles, Land 4, land rules, effects, tools, riders, knight, floors, scaffold, Land 8), the new rows asked after the scope (the lords' two-beat mark, the knight's painter's stand-in, Land 7's one tick, the scaffold's browser locks, the elites' four more elites and the red stored ride), the capture's and the effects' painter's mails of 10:27 PM MT, Land 8's of 10:26 PM and 10:33 PM MT; the 38 rows of the cut of O2010 without a reading.
+
 ## 10:18 PM MT, Dec 9: REV 229 handed in: 3dc075e246a5979399e4b09ad76b2a3fbb695725
 
 - REV 229 on `agent/phase2-map`, one commit over rev 228 b58fd288, `work/OWED.md` alone; pushed 10:16 PM MT, handed in 10:17 PM MT. No fetch, no merge; main c0a13e39 by `git ls-remote origin` before the push (MEASURED). `src/data/MANIFEST.json` not moved, no stored ride moved.
