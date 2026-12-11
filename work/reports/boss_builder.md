@@ -1,5 +1,41 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 139: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 2: WHERE A RING LOCKS
+
+WRITTEN 3:03 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+of tests over 7e284089 and this record. Never rebased, never forced. J 138 lies on agent/boss_builder-o2979,
+not on this head. By the lead's bb57 (Dec 10, 10:08 PM MT) and bb67 (Dec 11, 2:53 AM MT).
+
+THE LOT: src/sim/boss/index.ts, the lock of a ring (pocketProps, ringSpot, shutGates, wallRoom, lockSpot,
+ringGates). One rule line changed at a time in the working copy, the file put back after each. No source
+line is changed in this head.
+
+FOUR CHANGES STOOD GREEN under the files of the lock. Each is MEASURED RED under the new file
+tests/sim/boss/ringspot-lot2.test.ts (8 tests, green on the clean tree):
+
+- wallRoom, `if (lo <= hi)` made always true: 4 of 8 red (the two made maps narrower than a ring with its
+  band, across and up, for the standard ring and the Runner's).
+- wallRoom, the middle `(least + most) / 2` made `least`: 4 of 8 red (the same four).
+- shutGates, the open road keeps the map's walls (`bounds: null` taken out): 1 of 8 red.
+- lockSpot, the props asked as far as the keep-inside alone (`min(keep, bodyR)` made `keep`): 2 of 8 red
+  (the Walled Courtyard and the Bridge of the data).
+
+SAID PLAINLY: the shutGates test holds the reading, not a ride. The lock hands the same walls to the ring's
+ground and to the gates' footing, and the ground keeps a ring its band inside every wall, so on the plan's
+two walled maps no gate of a locked ring lies beyond a wall. The test hands the wall to the footing alone.
+The two wallRoom tests stand on maps of the test's own: the plan has no map narrower than a ring.
+
+TWO MORE CHANGES STAND GREEN STILL, and I name them as no fault today, NOT HELD by a test:
+
+- ringSpot, of two spots equal in gates shut and in distance the later wins (`d >= nearest` made
+  `d > nearest`): a tie of equals; no test tells the two apart.
+- ringSpot, the slack edges left out: ringGates picks a slack of nothing today, so the line adds no edge.
+  It wakes the day the pick changes.
+
+ALSO RUN, green: tests/sim/boss/ringspot.test.ts, ringspot-walls.test.ts, tests/engine-math.test.ts,
+tests/no-clock.test.ts (5 files, 49 passed, 1 skipped that was there before); tsc clean; the skips list checks.
+NOT RUN: the whole list. No file of another hand is touched.
+
 ## J 135: O2935'S CHILD: THE WARLORD'S OWN MARKS WHERE NO CALL HAS LAID THEM. NO MOVER OVER J 134 (THE HEAD STAYS A MOVER BY J 134)
 
 WRITTEN 10:22 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, three
