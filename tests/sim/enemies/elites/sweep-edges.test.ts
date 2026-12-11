@@ -62,12 +62,18 @@
 // is spent "if (z && z.hz >= 0)", and no hazard bears the number nought; and what a mark puts on the ground
 // to be read is its shape and, where it prints a lane, the lane's rectangle beside it, which is that same
 // box today (./lanes.test.ts holds the print to the box), so a hand that left the rectangle out read the same.
+// A TWELFTH SWEEP (seed 12, Dec 10, 2026: nineteen changes, three stood) is held from "the twelfth sweep"
+// down: the tether of the planted standard off the ground's x, and whose things an elite takes with him when
+// he leaves at a warning. The third changes nothing, STATED by reading: `show` reads "bag && bag.card >= 0",
+// the bag is there for every body the hand holds (it holds a body by its cards), and a bag whose card is
+// none names no card of the list either way.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
+import type { SettingName } from '../../../../src/data/index';
 import { addHazard, enemyById } from '../../../../src/sim/contract/index';
-import type { Barrier, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
-import { births, eliteBand, eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
+import { births, eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { EliteBed } from './bed';
@@ -1822,5 +1828,94 @@ describe('the eleventh sweep: the depth of the lash\'s head (ENEMIES-elites.md l
       expect(last.far, 'the last live tick: at the lane\'s far end').toBeCloseTo(n('reach_L'), NEAR);
       expect(last.near, 'the last live tick: the head has left his boots').toBeGreaterThan(0);
     }
+  }, LIMIT_MS);
+});
+
+describe('the twelfth sweep: the tether of the planted standard off the ground\'s x (ENEMIES-elites.md l.275, "Sun-Priestess steps free within 2.50 L of the staff")', () => {
+  // ./bands.test.ts holds the tether with the rider on the ground's x, where a stride changes her x alone.
+  // Here he stands up its y and on its diagonal: the place a stride would END at is the place asked.
+  const NAME = 'Sun-Priestess';
+  const heading = 'Solar Standard, Sun-Priestess';
+  const n = num(heading);
+  const paceOf = (bed: EliteBed): number => (bed.data.number(`speed_${eliteGait(NAME)!.toLowerCase()}` as SettingName) * bed.data.number('knight_ride_speed_L_s')) / bed.data.stepHz;
+  /** She has planted the standard and the card is over; every card waits; she stands on the staff. */
+  const planted = (): { bed: EliteBed; staff: Vec } => {
+    const bed = makeEliteBed(NAME);
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    runOut(bed, start(bed, heading));
+    const zone = bed.bag().zone;
+    expect(zone, 'her zone stands').not.toBeNull();
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const staff = { x: zone!.x, y: zone!.y };
+    bed.e.pos = { ...staff };
+    return { bed, staff };
+  };
+  const from = (bed: EliteBed, staff: Vec): number => Math.hypot(bed.e.pos.x - staff.x, bed.e.pos.y - staff.y);
+
+  for (const [what, u] of BEARINGS) {
+    it(`${what}: a rider at the staff: she backs off from him to the tether's end and no farther, and stands there while the zone stands`, () => {
+      const { bed, staff } = planted();
+      const pace = paceOf(bed);
+      // The rider half a stride from the staff, on the far side of it from the bearing: she backs off along the bearing.
+      bed.rider(staff.x - u.x * half(pace), staff.y - u.y * half(pace));
+      const until = bed.bag().zone!.until;
+      let farthest = 0;
+      bed.step(Math.ceil(n('tether_L') / pace) + bed.ctx.ticks(1), () => { farthest = Math.max(farthest, from(bed, staff)); });
+      expect(bed.state.clock.tick, 'the zone still stands').toBeLessThan(until);
+      expect(farthest, 'never a stride past the tether').toBeLessThanOrEqual(n('tether_L'));
+      expect(from(bed, staff), 'she came to its end').toBeGreaterThan(n('tether_L') - pace);
+      // She went along the bearing asked, not along the ground's x.
+      expect((bed.e.pos.x - staff.x) * u.x + (bed.e.pos.y - staff.y) * u.y, 'along the bearing').toBeCloseTo(from(bed, staff), NEAR);
+      expect(bed.says).toBe('busy');
+      expect(bed.e.vel).toEqual({ x: 0, y: 0 });
+    }, LIMIT_MS);
+
+    it(`${what}: a rider beyond her band: half a stride short of the tether's end she stands, for a stride after him would end past it`, () => {
+      const { bed, staff } = planted();
+      const pace = paceOf(bed);
+      const far = eliteBand(NAME)!.to + n('tether_L') + n('tether_L');
+      bed.rider(staff.x + u.x * far, staff.y + u.y * far);
+      bed.step();
+      expect(bed.says, 'at the staff she is the module\'s').toBe('free');
+      const at = { x: staff.x + u.x * (n('tether_L') - half(pace)), y: staff.y + u.y * (n('tether_L') - half(pace)) };
+      bed.e.pos = { ...at };
+      bed.step();
+      expect(bed.says).toBe('busy');
+      expect(bed.e.pos).toEqual(at);
+    }, LIMIT_MS);
+  }
+});
+
+describe('the twelfth sweep: an elite who leaves at a warning takes what is his, and nothing of another\'s (ENEMIES-elites.md l.19, "every living elite halts, cancels any in-progress attack tell, active ground hazard ..."; ENEMIES-behaviours.md l.517)', () => {
+  /** A fight written by hand: what the hand reads of it is its stage (as ./ridge-crest.test.ts writes one). */
+  const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
+
+  it('the Troll withdraws over two pools: his own is gone on that tick; the same pool left by another elite, whose body is no longer in the land, stands as it stood', () => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    const pools = (): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'pool');
+    const bound = loopBound(bed, 'a pool of his laid');
+    while (pools().length === 0) {
+      bound();
+      bed.step();
+    }
+    const his = pools()[0]!;
+    expect(his.own['stays'], 'a pool is left to the ground').toBe(true);
+    // Another elite's pool: every word of his own but the body's number, which no body of the land bears
+    // ("what a dead elite left stands to its own end", the hand's pick at its `leave`).
+    const { id, ...laid } = his;
+    void id;
+    const other = addHazard(bed.state, { ...laid, shape: { ...his.shape }, own: { ...his.own }, ownerId: NEVER });
+    const stood = { his: his.phase, other: other.phase };
+    expect(stood.his).not.toBe('spent');
+    bed.state.boss = warning();
+    elites.leave(bed.state, bed.ctx, bed.e);
+    expect(his.phase, 'his own pool').toBe('spent');
+    expect(other.phase, 'the pool of another').toBe(stood.other);
   }, LIMIT_MS);
 });
