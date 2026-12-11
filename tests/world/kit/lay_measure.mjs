@@ -789,17 +789,51 @@ export const MOMENTS = [...new Set(ROWS.flatMap((r) => r.cells.map((c) => c.mome
 /** The moments that are measured at the largest Text size as well (the stills of AT_TEXT's variant). */
 export const TEXT_MOMENTS = [...new Set(ROWS.flatMap((r) => r.cells.filter((c) => c.variant === AT_TEXT.variant).map((c) => c.moment)))];
 
-/** A row measured in every cell: each cell's figure and words, and the worst cell (the greatest fault). */
-export function measureRow(row, dir, text = '') {
-  const cells = row.cells.map((cell) => {
-    const m = row.measure(dir, cell, cell.text ?? text);
-    const holds = m.least ? m.off >= 0 : m.off <= WITHIN_PX;
-    const fault = m.least ? -m.off : m.off - WITHIN_PX;
-    return { ...cell, ...m, holds, fault };
-  });
+/** One cell of a row measured on its own two stills (a measure reads no still but its cell's: `read`). */
+export function measureCell(row, cell, dir, text = '') {
+  const m = row.measure(dir, cell, cell.text ?? text);
+  const holds = m.least ? m.off >= 0 : m.off <= WITHIN_PX;
+  const fault = m.least ? -m.off : m.off - WITHIN_PX;
+  return { ...cell, ...m, holds, fault };
+}
+/** A row's measured cells as one: the cells, the worst of them (the greatest fault) and whether every one holds. */
+export function rowOf(cells) {
   const worst = cells.reduce((a, b) => (b.fault > a.fault ? b : a));
   return { cells, worst, holds: cells.every((c) => c.holds) };
 }
+/** A row measured in every cell: each cell's figure and words, and the worst cell (the greatest fault). */
+export function measureRow(row, dir, text = '') {
+  return rowOf(row.cells.map((cell) => measureCell(row, cell, dir, text)));
+}
+
+/**
+ * THE STILLS IN GROUPS, SO THAT FEW STAND ON THE DISK AT A TIME (KIT 144, row O2862 of the keeper's list: "the hold
+ * of disk of tests/world/kit/ui_kit.lay.test.ts is made smaller", asked by the lead on Dec 10, 2026). A cell is
+ * measured on its own two stills and no other, so the stills of a group are drawn, the group's cells measured and
+ * the group's stills removed before the next group is drawn. The groups, in the order they are drawn: the level
+ * plate at one figure (the stills tool's `--lay`), the moments at the largest Text size (`--text`, that size alone),
+ * and then the moments at the size the page opens at, WHICH ARE THE MANY, a window at a time. Each group names the
+ * moments its own cells read in its own windows and no other: no still is drawn that no cell reads.
+ * A group: its name, the variant of its folders (`words<variant>`, `bare<variant>`), its windows, the Text size where
+ * it is not the page's own, its moments, and which of them each of its windows draws (the stills tool's `--cells`).
+ */
+const groupOf = (name, cells, more = {}) => {
+  const windows = WINDOWS.filter((w) => cells.some((c) => c.window === w));
+  return { name, variant: cells[0].variant ?? '', windows, moments: [...new Set(cells.map((c) => c.moment))], cells: Object.fromEntries(windows.map((w) => [w, [...new Set(cells.filter((c) => c.window === w).map((c) => c.moment))]])), ...more };
+};
+const cellsWhere = (keep) => ROWS.flatMap((r) => r.cells).filter(keep);
+export const GROUPS = [
+  groupOf('the level plate at one figure', cellsWhere((c) => c.variant === LEVEL_ONE.variant), { lay: true }),
+  groupOf(`Text ${AT_TEXT.text}`, cellsWhere((c) => c.variant === AT_TEXT.variant), { text: AT_TEXT.text }),
+  ...WINDOWS.map((w) => groupOf(`the page's own Text size, ${w}`, cellsWhere((c) => c.variant === undefined && c.window === w))),
+];
+/** The group a cell's stills are drawn in. */
+export const groupIs = (group, cell) => (cell.variant ?? '') === group.variant && group.windows.includes(cell.window) && (group.variant !== '' || group.windows.length === 1);
+/** The stills a group's cells read, as paths under the folder the stills are drawn into, sorted. */
+export const stillsOf = (group) => [...new Set(ROWS.flatMap((r) => r.cells).filter((c) => groupIs(group, c)).flatMap((c) => {
+  const [screen, moment] = c.moment.split('/');
+  return ['words', 'bare'].map((kind) => stillPath('', `${kind}${group.variant}`, screen, moment, c.window, c.text));
+}))].sort();
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const arg = (name) => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };

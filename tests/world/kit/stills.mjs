@@ -101,8 +101,17 @@ const SOURCE = process.argv.includes('--source');
 const OTHER_AT = process.argv.indexOf('--other');
 const OTHER = OTHER_AT < 0 ? null : process.argv[OTHER_AT + 1];
 let otherRead = 0;
-const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows', '--other'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1) && !(OTHER !== null && i === OTHER_AT - 1));
+// `--cells <file>` (KIT 144): of the asked moments, each window draws those alone that the file names for it: an
+// object whose keys are the judged windows' names and whose values are lists of `<screen>/<moment>`. A window the
+// file does not name draws none. So a test that reads some moments in some windows only has no still drawn that
+// it does not read (tests/world/kit/ui_kit.lay.test.ts, whose stills filled a reader's disk).
+const CELLS_AT = process.argv.indexOf('--cells');
+const CELLS = CELLS_AT < 0 ? null : JSON.parse(readFileSync(at(process.argv[CELLS_AT + 1]), 'utf8'));
+// `--text-only` (with `--text`): the asked Text sizes alone, not the size the page opens at before them.
+const TEXT_ONLY = process.argv.includes('--text-only');
+if (TEXT_ONLY && TEXT.length === 0) throw new Error('--text-only is asked with no --text');
+const FLAGS = ['--source', '--wordless', '--whole', '--without', '--as', '--line-of', '--trial', '--window', '--only-window', '--out', '--text', '--lay', '--windows', '--other', '--cells', '--text-only'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1) && !(TRIAL !== null && i === TRIAL_AT - 1) && !(WINDOW !== null && i === WINDOW_AT - 1) && !(OUT_ASKED !== null && i === OUT_AT - 1) && !(TEXT_AT >= 0 && i === TEXT_AT - 1) && !(LAY !== null && i === LAY_AT - 1) && !(WINDOWS !== null && i === WINDOWS_AT - 1) && !(OTHER !== null && i === OTHER_AT - 1) && !(CELLS !== null && i === CELLS_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
@@ -316,7 +325,7 @@ try {
     const family = (await p.page.evaluate(() => window.showcase.layout())).family;
     // The Text sizes: the size the page opens at (no suffix), then each size the folders hold files for
     // (`_t125`: the setting text_size_pct of 125), read from the files' own names.
-    const sizes = ['', ...TEXT];
+    const sizes = TEXT_ONLY ? TEXT : ['', ...TEXT];
     /** The screen of the moment drawn last on this page; none yet. */
     let before = null;
     for (const size of sizes) {
@@ -324,7 +333,7 @@ try {
       const tail = size === '' ? '' : `_${size}`;
       for (const screen of screens) {
         const end = `_${family}${tail}.json`;
-        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))].filter((m) => !only.has(screen) || only.get(screen).includes(m));
+        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))].filter((m) => !only.has(screen) || only.get(screen).includes(m)).filter((m) => CELLS === null || (CELLS[name] ?? []).includes(`${screen}/${m}`));
         if (moments.length === 0 && size === '' && !only.has(screen)) missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
           // EACH MOMENT AS IF ASKED ALONE (KIT 141; tests/world/kit/ui_kit.stills_alone.test.ts). The page keeps a
