@@ -1017,6 +1017,34 @@ export function closed(view: BestiaryView): BestiaryView {
   return rest;
 }
 /**
+ * The land of each chip of the lands' row, by the chip's control: made once, the first land that bears the id
+ * (the lands and their names are the data's and do not change while the page stands). A press is asked for
+ * every control of a composing where the page has no save (src/app/core.ts `shut`), and going through every
+ * name each time was a fault (tests/ui/binders/codex_bestiary-press-once.test.ts).
+ */
+let chips: Map<string, (typeof rosters)[number]> | null = null;
+function chipLands(): ReadonlyMap<string, (typeof rosters)[number]> {
+  if (chips === null) {
+    chips = new Map();
+    for (const land of rosters) { const control = controlOf(`${CHIP}${nameOf(land.code)}`); if (!chips.has(control)) chips.set(control, land); }
+  }
+  return chips;
+}
+/** A body's tile by its two names: by the body's name where it is met, by its id where it is not (`dress`, `show`). */
+interface Tile { id: string; met: string; unmet: string }
+/** The tiles a control's id may be, in the bodies' order, by that id: made once, as the lands' chips. Which of them it is hangs on who is met, and is asked of the view at the press. */
+let tiles: Map<string, Tile[]> | null = null;
+function tileBodies(): ReadonlyMap<string, readonly Tile[]> {
+  if (tiles === null) {
+    tiles = new Map();
+    for (const id of bodyIds()) {
+      const tile: Tile = { id, met: controlOf(`${TILE}${nameOf(id)}`), unmet: controlOf(`${TILE}${UNMET}${id}`) };
+      for (const control of new Set([tile.met, tile.unmet])) tiles.set(control, [...(tiles.get(control) ?? []), tile]);
+    }
+  }
+  return tiles;
+}
+/**
  * A press on the Bestiary (src/ui/road.ts). A tab; a chip of the land jump row (SCREENS-menus.md l.524: all
  * lands, or one land by its code); the tile of a body (its page, on the moment `pageIn` names: a body not met
  * is selected too and its page is the lock's detail, LR243 (1) and (2); it stays a silhouette, SCREENS-menus.md
@@ -1034,7 +1062,7 @@ export function press(view: BestiaryView, control: string, beside = false, momen
     const { land: _land, ...rest } = view;
     return { kind: 'stay', view: rest };
   }
-  const land = rosters.find((l) => controlOf(`${CHIP}${nameOf(l.code)}`) === control);
+  const land = chipLands().get(control);
   if (land !== undefined) {
     if (!beside) return { kind: 'stay', view: { ...view, land: land.code } };
     const held = (id: string): boolean => besideMoment(id, land.code, moments, pageIn(view, id)) !== null;
@@ -1043,7 +1071,7 @@ export function press(view: BestiaryView, control: string, beside = false, momen
     return opened === undefined ? null : { kind: 'stay', view: { ...view, land: land.code, opened } };
   }
   // A tile is named by its body's name where the body is met, and by its id where it is not (`dress`, `show`).
-  const body = bodyIds().find((id) => controlOf(`${TILE}${view.met.includes(id) ? nameOf(id) : `${UNMET}${id}`}`) === control);
+  const body = tileBodies().get(control)?.find((tile) => (view.met.includes(tile.id) ? tile.met : tile.unmet) === control)?.id;
   if (body === undefined) return null;
   if (beside && view.land !== undefined && besideMoment(body, view.land, moments, pageIn(view, body)) === null) {
     const { land: _land, ...rest } = view;
