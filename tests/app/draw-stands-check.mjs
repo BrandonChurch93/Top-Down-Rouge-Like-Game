@@ -1,4 +1,4 @@
-// node tests/app/draw-stands-check.mjs [--window=<name>|all] [--looks=<screen>|all] [--between=<screen>/<moment>] [--told=<count>] [--one-page]
+// node tests/app/draw-stands-check.mjs [--window=<name>|all] [--looks=<screen>|all] [--between=<screen>/<moment>] [--told=<count>] [--text=<100|125|150>] [--one-page]
 // ONE draw() DRAWS THE SCREEN THAT STANDS (row O2984). On the BUILT PAGE, in the driven drive, a look is opened as the
 // road shows it (window.game.openLive) and `await window.game.draw()` is called ONCE. The door's own word for that
 // call (src/app/game.ts, in `draw`): "A layout asked for is waited for, so the picture drawn is the screen that
@@ -32,8 +32,12 @@
 // each look in a page of its own after the fixed moment `abandon_confirm/abandon`, or after the first moment of another
 // screen for that screen's own looks): wide 282 of 285 looks hold, iPad 284 of 287, upright phone 283 of 286, sideways
 // phone 284 of 287; the three that do not are the chest's three peaks above, in every window, and no other look of the
-// 45 to 47 screens. Seven moments in each window show another screen as the road shows them and are not judged. NOT RUN:
-// Text 125 and 150; another screen shown before (whether a look holds hangs on it, above).
+// 45 to 47 screens. Seven moments in each window show another screen as the road shows them and are not judged.
+// AT TEXT 125 AND 150, the chest's 13 looks (`--looks=chest --text=<size>`, MEASURED 1:55 to 2:02 AM MT the same night): the
+// looks that do not hold are again peaks of the chest and no other, but not the same in every window: at 125 wide and iPad
+// five, one and three, upright phone one, sideways phone five and three; at 150 wide five, one and three, iPad one and three,
+// upright phone one, sideways phone five and three. NOT RUN: the other screens at Text 125 and 150; another screen shown
+// before the look (whether a look holds hangs on it, above).
 // The looks: by default every moment of the screen `chest` the page has a layout for; `--looks=<screen>` another
 // screen's; `--looks=all` every moment of every screen (a page a look: long).
 // It reads the game through window.game (src/contracts/game.ts) and the driven page's door `__composed`, nothing inner.
@@ -45,6 +49,8 @@ const WINDOW = arg('window', 'all');
 const LOOKS = arg('looks', 'chest');
 const BETWEEN = arg('between', null);
 const ONE_PAGE = process.argv.includes('--one-page');
+// The Text size the page is set to before a look is opened (the page's own when not asked).
+const TEXT = arg('text', null);
 // The page's picture is the browser's own at one device pixel a pixel, as the other checks of the built page take it.
 const VIEW = { width: 1280, height: 720 };
 // How many looks that fail are told line by line in a window; the rest are counted (`--told=<count>` tells more).
@@ -95,6 +101,7 @@ try {
       page.on('pageerror', (e) => errors.push(e.message));
       await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
       await page.evaluate(async () => { await window.showcase.ready; });
+      if (TEXT !== null) await page.evaluate((pct) => { window.game.setTextSize(pct); }, Number(TEXT));
       return { context, page };
     };
     let at = await fresh();
@@ -118,7 +125,7 @@ try {
       const pictureLine = got.differ < 0 ? 'the two pictures are not of one size' : `${got.differ} of ${got.pixels} pixels of the picture differ between the two`;
       failed.push(`${look.join('/')} (as the road shows it, after ${between.join('/')}): ${composedLine}; ${pictureLine}`);
     }
-    say(opened > 0, `${name}: ${opened} of ${looks.length} looks of ${LOOKS === 'all' ? 'every screen' : `the screen ${LOOKS}`} opened as the road shows them, ${ONE_PAGE ? 'one after another in one page' : 'each in a page of its own'}, each drawn once and once more (${other.length} show another screen and are not judged${other.length > 0 ? `: ${other.slice(0, 4).join('; ')}${other.length > 4 ? '; ...' : ''}` : ''})`);
+    say(opened > 0, `${name}${TEXT === null ? '' : ` at Text ${TEXT}`}: ${opened} of ${looks.length} looks of ${LOOKS === 'all' ? 'every screen' : `the screen ${LOOKS}`} opened as the road shows them, ${ONE_PAGE ? 'one after another in one page' : 'each in a page of its own'}, each drawn once and once more (${other.length} show another screen and are not judged${other.length > 0 ? `: ${other.slice(0, 4).join('; ')}${other.length > 4 ? '; ...' : ''}` : ''})`);
     say(failed.length === 0, `${name}: (1) (2) after ONE draw() the items composed and the picture are those after a second: ${held} of ${opened} looks${failed.length === 0 ? '' : `; ${failed.length} do not hold`}`);
     for (const line of failed.slice(0, TOLD_MOST)) console.log(`draw-stands:        ${name}: ${line}`);
     if (failed.length > TOLD_MOST) console.log(`draw-stands:        ${name}: and ${failed.length - TOLD_MOST} more`);
