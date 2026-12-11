@@ -21,7 +21,7 @@
 //  - nothing but the choices moves: every other element of the hand is as with the first choice open;
 //  - told the first choice, or nothing, the hand is the file's own laying, line for line.
 // No number of the game is typed: every measure is the carried file's or the binder's own.
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { createCore } from '../../../src/app/core';
 import type { Core } from '../../../src/app/core';
 import type { State } from '../../../src/sim/index';
@@ -29,9 +29,10 @@ import { bound } from '../../../src/ui/bound';
 import { pctOf } from '../../../src/ui/chest-extras';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { widths } from '../../../src/ui/own-words';
 import { textScales } from '../../../src/ui/window-rule';
 import { SEED, layoutFile, stepTo, windowOf } from '../../app/helpers';
-import { RIDES_LOOP_MS } from '../../ui/fit/patience';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../../ui/fit/patience';
 
 const HAND = 'level_up';
 const RIDE = 'menu.title.ride';
@@ -72,18 +73,24 @@ function laid(core: Core, scale: number, open: number | null | undefined, state:
 }
 const choices = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => isChoice(el) && el.hidden !== true);
 const others = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => !isChoice(el));
-/** The state with the choice at a place dealt first and the first in its place. */
+/**
+ * The state with the choice at a place dealt first and the others after it in their order: the hand whose
+ * rows hold, form for form, what the hand told that choice open holds (the file's open form with that card,
+ * its closed forms in their order with the others in theirs), so the names of both step down alike
+ * (src/ui/binders/g2/hand-names.ts: the names of a hand take one size together).
+ */
 function dealtFirst(state: State, place: number): State {
   const copy = structuredClone(state);
   const overlay = copy.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') throw new Error('No hand stands.');
-  const [first, moved] = [overlay.cards[0]!, overlay.cards[place]!];
-  overlay.cards[0] = moved;
-  overlay.cards[place] = first;
+  overlay.cards.unshift(...overlay.cards.splice(place, 1));
   return copy;
 }
 
 describe('one open on the upright phone: the hand laid with the choice told open (RULES.md l.85, l.87, l.88)', () => {
+  // The table of the faces' widths has come before a hand is laid: the names are measured in every run alike.
+  beforeAll(async () => { await widths(); }, READS_FILES_MS);
+
   it('THE CONTROL: the rule holds Text sizes past the first', () => {
     expect(LARGER.length).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
