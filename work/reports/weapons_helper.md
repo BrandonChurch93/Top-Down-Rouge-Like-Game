@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT G (the keeper's deal of 6:21 AM): FOUR OF THE APP BUILDER'S ROWS READ ON MAIN 567ee9a466656a93f6da0c69238ac5473a6f54e5 (6:24 AM, clock read)
+
+The rows read whole in work/OWED.md rev 295 (77cb4ebd81233ce3f5cf518c1fc959e699a1a25b, by the API). Main laid
+detached under GIT_NO_LAZY_FETCH=1 (its blobs local since 5:35 AM), 2,199 MB free with it laid; each file run
+alone (`npx vitest run <file>`), none that holds tests/world/kit/ui_kit.lay.test.ts. No build, no page driven,
+no file written but this one. A look closes none; none is closed by me.
+
+- O2375 / MET by a test of main, the page's half NOT RUN. `tests/ui/elite-arrow.test.ts` (l.128, "the elite's edge
+  marker is the kit's gold arrow alone": the module names the kit's piece and the kit holds it; each window and
+  side "the gold arrow alone ... no box and nothing off"; the going cue; the stand-in where the kit holds none):
+  MEASURED 25 passed (25), exit 0. The page test the lead named for the close (pm184 (7)),
+  `tests/app/elite-arrow-page-check.mjs`, is a file of main and 074028e9 and f1f36a17 lie under main (MEASURED,
+  `git merge-base --is-ancestor`, exit 0 each); it wants a built site: NOT RUN. STATED by reading: no file of
+  tests, tools or config calls that page check, so no gate of main runs it by name. The boss' marker "stays a
+  plate by code": no line of the file holds it apart (STATED; it is named `bossMarkerForm` there as the stand-in's form).
+- O2531 / MET. `tests/app/temporary-export.test.ts` (l.63 "OWED O2531, H7"; l.64 the page that reads only and holds
+  temporary progress: Export live, hands that progress; l.85 H6: holds nothing beyond the store: Export dead;
+  l.101 the page that saves): MEASURED 3 passed (3), exit 0. Form A as the lead ruled. Floor reader 6's
+  `tests/app/trouble-temporary.test.ts` is NO file of main (MEASURED, ls), and his 37d37347 is not in my clone
+  (a failed check, never a no); the scaffold's builder's 1f623985 and a27f1e32d lie under main (MEASURED, exit 0).
+  The row's own word was "closes when BOTH land": one has, as a file; whether the other's twelve are owed beside
+  the three is the app's builder's and the keeper's.
+- O2585 / NONE as a test (no test can serve a join); MET BY ANCESTRY, MEASURED: fe702a5d (KIT 129), 0e8cfd6f,
+  07a2afab, 7f11d16a, 4d2c51aa, 8374e65b, f5df2a4c all under main (exit 0 each); main's own log holds the join:
+  fbf6452a40 "Merge the kit builder's one head b8a3a66a (KIT 129 7f11d16a with KIT 127's child 78d6e9ed, KIT
+  130) into agent/screens-t61-join" and b91e7c73de "KIT 131: the ribbon (KIT 127 78d6e9ed) joined into the one
+  head of round C (KIT 129 7f11d16a)" (`git log --grep='KIT 127' HEAD`).
+- O2591, the land's half / MET IN PART. `tests/ui/mount-won-land-picture.test.ts` (l.219 "OWED O2591, the land's
+  half: Mount won draws the picture of its land where the site holds one": the seam, bound and drawn in four
+  windows, the road of the first reveal in four windows; l.175 the guards): MEASURED 12 passed (12), exit 0;
+  `tests/ui/menu-pictures-laid.test.ts` 5 passed (5), exit 0; 364709f2 under main (exit 0). NOT HELD by any test
+  of main, by the file's own head (l.49 to l.50) and my search (no page check of tests/app names Mount won):
+  "fetched when the screen opens and NOT held through the ride" and "or it has not come, the stand-in stays".
+  The mount's half is row O2730, not read.
+
 ## O3106 (the keeper's deal of 5:44 AM): THE FAILING TEST, e1483180b54fa4486e58fe2ff84398c5e38f6d78 ON agent/weapons_helper-o3106, ONE HEAD OVER MAIN 567ee9a4
 
 AFTER THE HAND-IN (6:15 AM, clock read). STATED, mails read, nothing run:
