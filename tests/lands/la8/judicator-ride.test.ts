@@ -17,23 +17,33 @@
 // of a group on the tick its hit lands (the contract's H2, src/sim/contract/types.ts, of a hazard's `group`), so a
 // Cross that landed leaves no mark at the step's end; the first test below reads the marks as H2 has them.
 //
-// A STRIKE ON THE STEP HE WITHDRAWS (row O3014, Dec 11, 2026; a narrowing with its cause): "The instant a boss
-// or lord ... warning begins ..., every living elite halts, cancels any in-progress attack tell, active ground
-// hazard, rally link or pending summon, and withdraws" (game-plan/ENEMIES-elites.md l.19; the director withdraws
-// him on the warning's first tick and says `eliteWithdrawn`, src/sim/contract/events.ts). A Cross whose strike
-// beats are said on that very step has its four marks cancelled before the step's end, and no hit of it lands:
-// no fault. MEASURED Dec 11, 2026 on the src of main caf5e0f3 with the one value `field_zoom_start` of
-// src/data/settings.json turned on disk to the first other row of its list (the capture builder's find): on
-// LA8.7, slot 3, seed 20261202 the sixth Cross struck on the tick of the next fight's warning, he withdrew on
-// it, and the test of the Cross's strike beats was red by its four marks. The luck of one ride: on the same
-// disk with the src of the enemies builder's line (f6d80445) the Crosses of that ride fell on other ticks and
-// every test of this file passed. So a strike beat said on the step its own body withdraws is not asked to
-// leave its mark standing; that its tell laid the mark is asked of it as of every other.
-// THE FLOOR, so that the leave holds no fault: he withdraws once and the ride ends on that step (./hand.ts,
-// `rideElite`: "Over when the elite is gone"), so a strike beat said withdrawn on any step but the ride's last
-// is a fault; and in every ride some strike beat is asked for its mark, or the test would hold nothing.
-// NOT TURNED, named: a tell beat of the Star-Turn said on such a step would be cancelled by the same line of
-// the plan; no ride has shown one, so its test stands as it was.
+// A STRIKE ON THE STEP HE WITHDRAWS (row O3014, Dec 11, 2026). "The instant a boss or lord `boss_warning_s`
+// 3.00 s warning begins ..., every living elite halts, cancels any in-progress attack tell, active ground
+// hazard, rally link or pending summon, and withdraws" (game-plan/ENEMIES-elites.md l.19; the director takes
+// him out on the warning's first tick and says `eliteWithdrawn`, src/sim/director/index.ts, withdrawElites).
+// THE FIND (the capture's builder; READ in floor reader 5's 774230df, not ridden here): on the src of main
+// caf5e0f3 with `field_zoom_start` of src/data/settings.json turned on disk to another row of its list, the
+// sixth Cross of LA8.7, slot 3, seed 20261202 struck on the tick of the next fight's warning, he withdrew on
+// it, and the first test of the Cross was red by its four marks, which stood no more. THE LUCK OF ONE RIDE:
+// MEASURED Dec 11, 2026, 5:52 to 6:01 AM MT on the src of e91c329d with that value turned to each other row
+// of its list in turn (three rides of this file): no Cross fell on such a step and every test passed.
+// WHAT IS HELD NOW, by floor reader 5's reading and one clause more:
+//   (a) in the rides as they fall, a strike beat said on the step its own body withdraws is not asked to
+//       leave its mark standing; he withdraws once and the ride ends on that step (./hand.ts, rideElite:
+//       "Over when the elite is gone, and when a fight's warning comes"), so a beat said withdrawn on any
+//       other step is a fault, and in every ride some beat is asked for its mark;
+//   (b) THE CASE IS DRIVEN, so that it leans on no luck of a disk (R60, below): each ride is ridden once more
+//       with the next fight's warning brought by the test's hand onto the step of his first Cross's strike.
+//       There the strike beats are said, he withdraws on that very step, each beat names a mark its tell
+//       laid, and NO mark of them stands at the step's end: the withdrawal cancels them (l.19), whether or
+//       not a hit landed.
+// WHAT IS NOT HELD HERE, by name: whether a hit of the Cross may land on the step he withdraws. That is row
+// O3067's. MEASURED Dec 11, 2026, 6:02 AM MT on e91c329d, the ten driven rides: in one (LA8.10, slot 1, seed
+// 20261203) a `riderHit` of the Cross was said on that step, after the strike beats and before the
+// `bossWarning` and the `eliteWithdrawn` of the same step; in the other nine none was. The test neither asks
+// for that hit nor forbids it.
+// NOT TURNED, named (floor reader 5): a tell beat of the Star-Turn said on such a step would be cancelled by
+// the same line of the plan; no ride has shown one, so its test stands as it was.
 //
 // THE FORM (the lead's ruling R60 of Dec 9, 2026, 5:23 PM MT: "the test is written anew so that it drives its
 // own case and leans on no one ride (a rider set to the case by the hand of a suite ...; both bed seeds)"):
@@ -49,8 +59,8 @@
 // slots from the director's own reading of the plan's table (eliteSlots).
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
-import { levelId, makeFixture } from '../../../src/sim/contract/index';
-import type { LevelData } from '../../../src/sim/contract/index';
+import { levelId, makeFixture, ticksOf } from '../../../src/sim/contract/index';
+import type { LevelData, State } from '../../../src/sim/contract/index';
 import { eliteSlots } from '../../../src/sim/director/plan-of-level';
 import { BED_SEEDS, HAND_MS, KeepByRider, rideElite } from './hand';
 
@@ -84,19 +94,18 @@ interface Said { tick: number; id: number; hazard: number; before: boolean; stoo
 /** `last` is the last step of the ride the test saw. */
 interface Ridden { began: number; veteran: boolean; last: number; crossStrikes: Said[]; starTells: Said[]; starStrikes: Said[] }
 
-const kept = new Map<string, Ridden>();
-/** One case ridden, once: whichever test asks first rides it. */
-function ridden(c: (typeof cases)[number]): Ridden {
-  const key = `${c.level} ${c.slot} ${c.seed}`;
-  const was = kept.get(key);
-  if (was) return was;
+type Case = (typeof cases)[number];
+const keyOf = (c: Case): string => `${c.level} ${c.slot} ${c.seed}`;
+
+/** One ride of a case by the hand, read step by step. `touch` is the test's own hand on the state at a step's end (the driven case alone). */
+function read(c: Case, touch?: (state: State) => void): Ridden {
   const out: Ridden = { began: -1, veteran: false, last: -1, crossStrikes: [], starTells: [], starStrikes: [] };
   let before = new Set<number>();
   const ride = rideElite(c.level, c.slot, c.seed, (events, state) => {
     const now = new Set(state.hazards.map((h) => h.id));
-    const hit = events.some((e) => e.type === 'riderHit' && e.attack === CROSS);
     const withdrew = new Set(events.flatMap((e) => (e.type === 'eliteWithdrawn' ? [e.id] : [])));
     out.last = state.clock.tick;
+    const hit = events.some((e) => e.type === 'riderHit' && e.attack === CROSS);
     for (const e of events) {
       if (e.type === 'eliteArrived' && e.slot === c.slot && e.veteran === true) out.veteran = true;
       if (e.type !== 'attackBeat' || !e.body.includes(JUDICATOR) || e.attack !== CROSS) continue;
@@ -109,9 +118,42 @@ function ridden(c: (typeof cases)[number]): Ridden {
       if (e.class === STAR_CLASS && e.beat === 'strike') out.starStrikes.push(said);
     }
     before = now;
+    touch?.(state);
   }, { levels: NO_LEVELS, rider: (elite) => new KeepByRider(c.seed, elite, data.number('rider_body_radius_L')) });
   out.began = ride.began;
-  kept.set(key, out);
+  return out;
+}
+
+const kept = new Map<string, Ridden>();
+/** One case ridden as it falls, once: whichever test asks first rides it. */
+function ridden(c: Case): Ridden {
+  const was = kept.get(keyOf(c));
+  if (was) return was;
+  const out = read(c);
+  kept.set(keyOf(c), out);
+  return out;
+}
+
+const driven = new Map<string, Ridden>();
+/**
+ * THE DRIVEN CASE (row O3014): the same ride once more, the same to the step before his first Cross's strike
+ * (the same seed, the same rider, the same hand); there THE TEST'S HAND sets the wave clock one tick before
+ * the mark of the level's next fight, as ./hand.ts sets it before a slot's mark, so that the fight's warning
+ * begins on the very step of the strike. Nothing else is set: no body is placed, no rule is changed.
+ */
+function struckAtWarning(c: Case): Ridden {
+  const was = driven.get(keyOf(c));
+  if (was) return was;
+  const first = ridden(c).crossStrikes[0];
+  if (!first) throw new Error(`${keyOf(c)}: no Cross was struck in the ride as it falls, so none can be brought onto a warning`);
+  const fights = data.level(c.level).fights;
+  const out = read(c, (state) => {
+    if (state.clock.tick !== first.tick - 1) return;
+    const next = fights.findIndex((_, i) => !state.fightsDone.includes(i));
+    if (next < 0) throw new Error(`${keyOf(c)}: the level holds no fight after the slot`);
+    state.clock.wave = ticksOf(fights[next]!.atS) - 1;
+  });
+  driven.set(keyOf(c), out);
   return out;
 }
 
@@ -133,11 +175,28 @@ describe('Land 8: the veteran Judicator\'s Cross and Star-Turn, ridden by the te
     const { crossStrikes, last } = ridden(c);
     expect(crossStrikes.length).toBeGreaterThan(0);
     expect(crossStrikes.filter((s) => !s.before).map(where)).toEqual([]);
-    // Row O3014: the marks of a Cross struck on the step he withdraws are cancelled with him (A STRIKE ON THE STEP HE WITHDRAWS, above).
+    // Row O3014 (a): the marks of a Cross struck on the step he withdraws are cancelled with him.
     expect(crossStrikes.filter((s) => !s.stood && !s.hit && !s.withdrew).map(where)).toEqual([]);
+    expect(crossStrikes.filter((s) => s.stood && s.withdrew).map(where)).toEqual([]);
     // The floor of that leave: some strike beat is asked, and none is said withdrawn but on the ride's last step.
     expect(crossStrikes.filter((s) => !s.withdrew).length).toBeGreaterThan(0);
     expect(crossStrikes.filter((s) => s.withdrew && s.tick !== last).map(where)).toEqual([]);
+  });
+
+  // Row O3014 (b), the driven case: said at the head of this file.
+  it.each(cases)('$level, slot $slot, seed $seed: with the next fight\'s warning brought by the test\'s hand onto the step of his first Cross\'s strike, the strike beats are said on that step and he withdraws on it', (c) => {
+    const first = ridden(c).crossStrikes[0]!;
+    const { crossStrikes, last } = struckAtWarning(c);
+    // As many beats as the first Cross of the ride as it falls, on the same step, which is the ride's last.
+    expect(crossStrikes.length).toBe(ridden(c).crossStrikes.filter((s) => s.tick === first.tick).length);
+    expect(crossStrikes.filter((s) => s.tick !== first.tick || s.tick !== last || !s.withdrew).map(where)).toEqual([]);
+  });
+
+  it.each(cases)('$level, slot $slot, seed $seed: a Cross struck on the step he withdraws names marks its tell laid, and none of them stands at the step\'s end (l.19, "cancels any in-progress attack tell, active ground hazard")', (c) => {
+    const { crossStrikes } = struckAtWarning(c);
+    expect(crossStrikes.length).toBeGreaterThan(0);
+    expect(crossStrikes.filter((s) => !s.before).map(where)).toEqual([]);
+    expect(crossStrikes.filter((s) => s.stood).map(where)).toEqual([]);
   });
 
   it.each(cases)('$level, slot $slot, seed $seed: every tell beat of the Star-Turn names a mark that stands on the step it is said (l.525, "a fresh ... tell")', (c) => {
