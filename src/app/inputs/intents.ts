@@ -9,6 +9,7 @@ import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { TURN } from '../../ui/binders/g2/turn';
+import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
@@ -418,8 +419,16 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * on the first control, after `BUY` as after `REFUND`. However the prompt closes, a thing bought too, the
  * button that opened it has the focus back where it still takes a press (a rank after a rank). To undo:
  * `BUY_SCREENS` and `REFUND_SCREENS` out of this list.
+ * THE LOADOUT TOO (the lead's ruling of Dec 4, (2), above, and his fr7v of Dec 11, 2026, 12:36 AM MT: "on
+ * Back from the Loadout the focus returns to START, the control pressed"; I4: "Loadout | Land view | Returns
+ * to selected land and level"; the half of the keeper's row O3007 that needs no mark; the screens app
+ * builder's yes of Dec 11, 2026, 12:41 AM MT). START was pressed on the Land view, the Loadout closed by
+ * Back, and the focus stood on the seal of level 1, where a Confirm made level 1 the chosen level. START
+ * has the focus back. PICK: a Loadout opened by another press than START (Next or Retry of a Victory or a
+ * Defeat) closes onto a Land view that press was not on, and nothing is given back there by this line.
+ * To undo: `LOADOUT_SCREENS` out of this list.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS), ...BUY_SCREENS, ...REFUND_SCREENS, ...LOADOUT_SCREENS];
 /** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
 const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
 /** The shell a screen is of, by its first screen; a screen of no shell is its own. */
