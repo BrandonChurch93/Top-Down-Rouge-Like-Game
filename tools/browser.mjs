@@ -2,12 +2,14 @@
 // Installing never downloads a browser. The browser is found at run time: an environment variable
 // first, then the Playwright cache, then the usual places of a system browser.
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { cpus, homedir, totalmem, platform, arch, release } from 'node:os';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, relative, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 import { at } from './lib.mjs';
+import { DEFAULT_SAYS, HEADER, sendsFromEnv, sendsOf, sendsRecord } from './lib/host-sends.mjs';
 
 export const BROWSER_ENV = ['SHOWCASE_BROWSER', 'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH', 'CHROME_PATH'];
 
@@ -86,21 +88,54 @@ export async function launchProfile(dir, context = {}) {
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 
-/** Serves dist/ on this machine alone. The server lives as long as the command that asked for it. */
-export async function serveDist(dir = at('dist')) {
+/**
+ * Serves dist/ on this machine alone. The server lives as long as the command that asked for it.
+ *
+ * WHAT IT SAYS ABOUT KEEPING A FILE (row O3018). By itself: `cache-control: no-store` with every file and no
+ * validator, as it always did, so a browser asks again for a file each time the page asks. A host does not
+ * (tools/lib/host-sends.mjs has the case): where a figure must be taken AS THE HOST SERVES, a slow-line
+ * measure above all, hand it a record of what the host sent, made by `node tools/host-sends.mjs <address>`:
+ *   - the option: `serveDist(dir, { sends: record })`; `{ sends: null }` is the default whatever the
+ *     environment says;
+ *   - or, for any command that serves the built site and gives no option, the environment variable
+ *     SHOWCASE_HOST_SENDS=<the record's file>; one line on the error stream says that it is in force.
+ * With a record each file goes out with the host's own `cache-control`, word for word (with none where the
+ * host sent none), and with an `etag` where the host sent a validator; an asker that names that etag is
+ * answered 304. A file the record does not hold goes out as by default and is named by `unheld()`.
+ * NOT CARRIED: the host's packing (gzip, brotli): every file goes out unpacked, so a slow-line figure through this tool may still be slower than the host.
+ * @param {string} [dir]
+ * @param {{ sends?: object | null }} [options]
+ */
+export async function serveDist(dir = at('dist'), { sends = sendsFromEnv() } = {}) {
   if (!existsSync(join(dir, 'index.html'))) throw new Error('dist/ is not built. Run: npm run build');
+  const record = sends === null ? null : sendsRecord(sends, sends.file ?? 'the record handed to serveDist');
+  if (record !== null && typeof sends.file === 'string') console.error(`serveDist: every file goes out with what the host sent about keeping it (SHOWCASE_HOST_SENDS: ${sends.file}, ${Object.keys(record.files).length} files${record.measured?.at ? `, measured ${record.measured.at}` : ''}).`);
+  const unheld = new Set();
   const server = createServer((req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let file = normalize(join(dir, path));
     if (!file.startsWith(dir + sep) && file !== dir) { res.writeHead(403).end(); return; }
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!existsSync(file)) { res.writeHead(404).end('not found'); return; }
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
-    res.end(readFileSync(file));
+    const type = { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' };
+    const under = relative(dir, file).split(sep).join('/');
+    const row = record === null ? null : sendsOf(record, under);
+    if (row === null) {
+      if (record !== null) unheld.add(under);
+      res.writeHead(200, { ...type, [HEADER]: DEFAULT_SAYS });
+      res.end(readFileSync(file));
+      return;
+    }
+    const bytes = readFileSync(file);
+    const etag = row.validator ? `"${createHash('sha256').update(bytes).digest('hex')}"` : null;
+    const keeping = { ...(row.says === null ? {} : { [HEADER]: row.says }), ...(etag === null ? {} : { etag }) };
+    if (etag !== null && req.headers['if-none-match'] === etag) { res.writeHead(304, keeping).end(); return; }
+    res.writeHead(200, { ...type, ...keeping });
+    res.end(bytes);
   });
   await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
   const { port } = server.address();
-  return { url: `http://127.0.0.1:${port}/`, close: () => new Promise((ok) => server.close(ok)) };
+  return { url: `http://127.0.0.1:${port}/`, close: () => new Promise((ok) => server.close(ok)), unheld: () => [...unheld].sort() };
 }
 
 /**
