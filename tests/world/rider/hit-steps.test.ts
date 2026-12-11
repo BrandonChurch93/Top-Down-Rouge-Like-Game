@@ -48,7 +48,10 @@ const find = (node: unknown, name: string): unknown => {
 
 describe("the knight's flash at a hit, step by step in the game's own stills", () => {
   it('the record is of every window of the game', () => {
-    const windows = Object.keys(json<{ windows: Record<string, unknown> }>(ROOT, 'config', 'showcase.json').windows);
+    // the windows of config/showcase.json are its entries that hold a size (it holds a note beside them)
+    const windows = Object.entries(json<{ windows: Record<string, unknown> }>(ROOT, 'config', 'showcase.json').windows)
+      .filter(([, w]) => w !== null && typeof w === 'object' && 'width' in w && 'height' in w).map(([key]) => key);
+    expect(windows.length).toBeGreaterThan(0);
     expect(record().windows.map((w) => w.window).sort()).toEqual([...windows].sort());
   });
 
