@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 1:49 AM MT: PIECE 22: O2967: THE JUDGE'S OWN FAULT: THE INK OF ANOTHER WORD THAT LEAVES ITS ROOM IS NO LONGER READ AS THIS WORD'S (over piece 21, 5b3d7e3ce9c23383c2335c214bf8fd551a98494f, which stands over piece 20 ce68ab7b, piece 19 a3376941, the app builder's e9683e01 and main 57b00891; main caf5e0f3 is not merged under it)
+
+THE FAULT (my record of piece 19, "THE JUDGE'S OWN FAULT"; floor reader 9's failing test, his head 894376b0526abdcca81b916530568c39a5e9791c): the page's measure of the words (tests/ui/words-middle-inpage.js `inksOf`) left another word's ink out of a word's reading only inside that other word's own room. A name told on two lines in a room one line high stands with its first line over its room, on the plate of the badge word above it; that ink was read as the badge word's, and the judge said of a word in the middle of its plate that it stood 8.5 px off (17 px on evolve_fuse_choice before piece 19 gave the name its room).
+
+COMMITS, red first:
+- 2d7948abe RED: floor reader 9's file tests/ui/words-middle-others-ink.test.ts byte for byte (by his yes of 12:21 AM MT). MEASURED: 4 tests, 1 passed, 3 failed.
+- 96ab97a64 CURE: `spillOf` and its use in `inksOf`; the judge's line for a touched word; the third case of his file struck with his yes of 1:36 AM MT; tests/ui/words-middle-spill.test.ts (new, six clauses; MEASURED against the judge of 2d7948abe: 6 failed of 6).
+
+THE RULE NOW. Of a word whose lines the composer TOLD (`told`), the measure knows where the painter draws them: one line's height apart, a word of many lines no taller than its room or its size a line (the painter's `fit`), set in its room by `valign`. What of those lines stands over and under the room is left to that word, in another word's own room too. Where a word's ink stands beside ink left so (a pixel beside a pixel, corners counted), the pictures do not say whose it is: the word is said `touched`, and the judge sets it aside by a line of its own ("ink that touches another word's lines outside that word's room") and says nothing of it. No tolerance of a clause is moved; OFF stays 2 px.
+
+PICKS (Rule 24; inside tests/ui, mine):
+- J26, THE REACH IS KNOWN OF TOLD LINES ONLY. A word the page breaks itself (no `told`) is left as it was: how many lines the canvas made of it the items do not say, and a reach made up from `lines` (the most it may have) would take ink of a neighbour that stands where no line of it is. Reason: the judge must never lose a word it reads rightly today. Held by a test.
+- J27, EACH LINE'S LETTERS STAND IN ITS EM, not in its whole line box: the over-reach begins at the first line's em top and ends at the last line's em foot (for 28 px on two lines of 33.6 px in a room of 40 px: 10.8 px each way, not 13.6). Reason: the air of a line box holds no ink of that word, and a neighbour's own ink may stand in it.
+- J28, TOUCHING INK IS SET ASIDE, NOT GUESSED: reason, "says nothing false"; a guess by colour fails where two words wear one colour, a guess by connected ink fails where shadows join.
+- J29, ACROSS IS NOT BUILT: the painter shrinks a word to its room's width (src/ui/paint.ts l.2947 on my head, `fit`; floor reader 9 read the same line on main, l.2533), so no word stands past its room across; his third case (a made word of 64 px in a room of 40) was a picture the painter does not draw, struck with his yes, and said under NOT HELD in his file's head.
+- J30, floor reader 9's file takes the least time limit of a test that reads files by its first import (`./fit/limit-files`), as the rule of the time limits asks of every test that reads a carried file; no expect of his moved.
+
+WHAT IT CHANGES ON THE PAGE TODAY: NOTHING, and that is measured.
+- A probe of mine (deleted after use) over the 3,471 carried files as composed unbound: 60,208 words, 27,677 with told lines (3,847 with more than one); 0 whose told lines stand outside their room.
+- The page check with the repo's own table (`node tests/ui/words-middle-page-check.mjs --rows=...`, Text 100, the four windows, the build of f5c55bda, alone, niced), once with this judge (1:38:05 to 1:42:25 AM MT) and once with the judge of 2d7948abe (1:42:45 to 1:47:04 AM MT): the two logs are the same byte for byte (32 lines) and the two files of rows too (1,030 rows, md5 7a46457c2583cec14810b299d19ec261). Both end "words-middle: FAIL", exit 1, with the same three rows, each known and in the fixed look only: "WORLD MAP" on header.bar across on the iPad (world_map/focus_land, 3 px) and the sideways phone (world_map/fog_lifting, 3.2 px), the second screens helper's O2069; Pause pause_build "Gilded Spurs / Evolves Knight's Lance / Rank 2" 2.5 px high on the upright phone (my entries of Dec 9).
+So the cure guards the looks a binder writes (where the fault was met) and every later one; no row of today's table is judged otherwise and none is set aside by the new line.
+
+A SHEET: none; nothing a player sees changes (three files of the judge and two tests).
+MANIFEST.json: not moved. The stored rides: not moved (no file of src touched).
+OUTSIDE MY FOLDERS: nothing. tests/ui/words-middle-others-ink.test.ts is floor reader 9's by its writing, in my folder, changed by his two yeses.
+THE SEAT: cut by the prober at 1:33 AM MT Dec 11 on head 5b3d7e3c (twenty lines, md5 94e5d6028a195b50f20938977dce0a5d; 13,111 files standing, 11,035 of assets-src left; 1,651 MB free before, 7,525 MB after); tests/ui/paint-title.test.ts and tests/ui/binders/codex_bestiary.test.ts right after: 2 files, 63 passed.
+OTHER MAIL: the lead's g3p31 (1:37 AM MT): piece 21 taken as finished; the second measure of its megabytes goes to floor reader 10. The scaffold builder (1:48 AM MT): my four lent additions to save_notices.ts stand on his fa157ebb1c663d40057c99944f65c44554e952b9, his test tests/ui/binders/save-notices-changed.test.ts.
+NOT DONE: a word the page breaks itself that leaves its room (J26); a measure of the 282 wider looks with this judge (floor reader 9's table; the repo's own table is measured above).
+
+MEASURES: this entry is committed BEFORE the whole run; the run's figures follow in a record-only commit, under this line.
+
 ## Dec 10, 2026, 11:52 PM MT: PIECE 21: O1871: THE KIT CLOSES THE BITMAP OF EACH PICTURE IT HOLDS ON THE CARD IN A RIDE (over piece 20, ce68ab7b89e8a7fbac20efcd2094457cbc65aca1, which stands over piece 19 a3376941, the app builder's e9683e01 and main 57b00891ece29f0883179de1aeb3f2093a1a3a6c)
 
 BY WHOSE WORD: the lead's g3p29 (10:57 PM MT), on floor reader 8's measure on main caf5e0f3: "169 bitmaps of the kit and the single pictures stand alive in a ride and 193 to 230 after the menus, none closed, 115.7 to 136.6 megabytes by window, each a second copy of pixels that are on the graphics card already"; his working pick: "no bitmap stays alive beside its texture when nothing reads it again"; "in the form of the sheets builders loader where it fits". The keeper, 11:02 PM MT: O1871 is mine. OVER PIECE 20, not over a3376941 as the mail says: this record is one file and would not merge from two heads; said to the lead at 11:28 PM MT.
