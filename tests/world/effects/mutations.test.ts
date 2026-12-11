@@ -55,7 +55,7 @@ const L_HORN = settingNumber(HORN_PART_SETTING), R_WAVE = settingNumber(BULWARK_
 const PACKED = (() => {
   const read = readPart(join(ROOT, 'assets-src', TRAIL_PART)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   const f = frames.find((x) => x.key === `${TRAIL_PART}/trail`);
   if (!f) throw new Error('the pack holds no frame of the trail');
   return { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay };
