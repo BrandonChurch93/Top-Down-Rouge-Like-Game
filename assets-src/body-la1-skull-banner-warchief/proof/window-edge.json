@@ -1,0 +1,1973 @@
+{
+ "what": "Where the body's FEET stand against the window's edges through its whole fight, from the rules alone (src/world/bodies/big/dev/window-edge.mjs): px and L from the nearest edge, negative is outside. The feet, not the painted body.",
+ "windows": {
+  "wide": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+   "replaySha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+   "playedEqual": {
+    "steps": 43559,
+    "checkpoints": 132
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --window wide --parts 2:body-la1-skull-banner-warchief",
+   "window": {
+    "width": 1920,
+    "height": 1080
+   },
+   "look": "enemy_la1_skull_banner_warchief",
+   "card": "Skull-Banner Warchief",
+   "fight": 2,
+   "ringL": 6,
+   "viewL": {
+    "w": 29.57637997432606,
+    "h": 16.63671373555841
+   },
+   "steps": 1427,
+   "outside": 0,
+   "least": {
+    "step": 42613,
+    "edge": "bottom",
+    "px": 404,
+    "l": 6.23,
+    "feetFromRingL": 5.4,
+    "windowFromRingL": {
+     "x": 0,
+     "y": -1.92
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 42060,
+     "to": 42139,
+     "steps": 80,
+     "outside": 0,
+     "least": {
+      "step": 42060,
+      "edge": "bottom",
+      "px": 415,
+      "l": 6.4,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 42140,
+     "to": 42211,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 42140,
+      "edge": "bottom",
+      "px": 415,
+      "l": 6.4,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 42212,
+     "to": 42247,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42212,
+      "edge": "bottom",
+      "px": 415,
+      "l": 6.4,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42248,
+     "to": 42295,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42293,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.34,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 42296,
+     "to": 42361,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 42296,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.33,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 42362,
+     "to": 42421,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42362,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.33,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 42422,
+     "to": 42457,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42422,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.33,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42458,
+     "to": 42478,
+     "steps": 21,
+     "outside": 0,
+     "least": {
+      "step": 42461,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.33,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "toBanner",
+     "card": "",
+     "from": 42479,
+     "to": 42481,
+     "steps": 3,
+     "outside": 0,
+     "least": {
+      "step": 42481,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.34,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 42482,
+     "to": 42601,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 42482,
+      "edge": "bottom",
+      "px": 411,
+      "l": 6.33,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42602,
+     "to": 42649,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42613,
+      "edge": "bottom",
+      "px": 404,
+      "l": 6.23,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 42650,
+     "to": 42721,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 42650,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 42722,
+     "to": 42757,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42722,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "",
+     "from": 42758,
+     "to": 42877,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 42758,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 42878,
+     "to": 42937,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42878,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 42938,
+     "to": 42973,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42938,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42974,
+     "to": 42982,
+     "steps": 9,
+     "outside": 0,
+     "least": {
+      "step": 42982,
+      "edge": "bottom",
+      "px": 417,
+      "l": 6.42,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "toBanner",
+     "card": "",
+     "from": 42983,
+     "to": 43005,
+     "steps": 23,
+     "outside": 0,
+     "least": {
+      "step": 43003,
+      "edge": "bottom",
+      "px": 417,
+      "l": 6.42,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 43006,
+     "to": 43125,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 43006,
+      "edge": "bottom",
+      "px": 424,
+      "l": 6.54,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 43126,
+     "to": 43173,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43153,
+      "edge": "bottom",
+      "px": 404,
+      "l": 6.23,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 43174,
+     "to": 43227,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 43227,
+      "edge": "bottom",
+      "px": 413,
+      "l": 6.36,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 43228,
+     "to": 43287,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 43287,
+      "edge": "bottom",
+      "px": 413,
+      "l": 6.36,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 43288,
+     "to": 43323,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 43323,
+      "edge": "bottom",
+      "px": 413,
+      "l": 6.36,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 43324,
+     "to": 43371,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43324,
+      "edge": "bottom",
+      "px": 414,
+      "l": 6.37,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 43372,
+     "to": 43431,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 43372,
+      "edge": "bottom",
+      "px": 423,
+      "l": 6.52,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 43432,
+     "to": 43467,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 43432,
+      "edge": "bottom",
+      "px": 423,
+      "l": 6.52,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "",
+     "from": 43468,
+     "to": 43486,
+     "steps": 19,
+     "outside": 0,
+     "least": {
+      "step": 43468,
+      "edge": "bottom",
+      "px": 423,
+      "l": 6.52,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+   "replaySha256": "a58f71ea5d342fa47ff5d6b3740eea5b73ea630cb5df5e5176ab963a6be494ca",
+   "playedEqual": {
+    "steps": 43825,
+    "checkpoints": 132
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --window phoneUpright --parts 2:body-la1-skull-banner-warchief",
+   "window": {
+    "width": 1179,
+    "height": 2556
+   },
+   "look": "enemy_la1_skull_banner_warchief",
+   "card": "Skull-Banner Warchief",
+   "fight": 2,
+   "ringL": 6,
+   "viewL": {
+    "w": 12.225,
+    "h": 26.503
+   },
+   "steps": 1315,
+   "outside": 0,
+   "least": {
+    "step": 42484,
+    "edge": "right",
+    "px": 50,
+    "l": 0.52,
+    "feetFromRingL": 5.4,
+    "windowFromRingL": {
+     "x": -0.19,
+     "y": -2.77
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 42438,
+     "to": 42497,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42484,
+      "edge": "right",
+      "px": 50,
+      "l": 0.52,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": -0.19,
+       "y": -2.77
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 42498,
+     "to": 42569,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 42498,
+      "edge": "right",
+      "px": 109,
+      "l": 1.13,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.42,
+       "y": -1.28
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 42570,
+     "to": 42605,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42575,
+      "edge": "right",
+      "px": 333,
+      "l": 3.46,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.75,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42606,
+     "to": 42621,
+     "steps": 16,
+     "outside": 0,
+     "least": {
+      "step": 42610,
+      "edge": "right",
+      "px": 304,
+      "l": 3.15,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.44,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 42622,
+     "to": 42741,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 42685,
+      "edge": "right",
+      "px": 344,
+      "l": 3.57,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.86,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42742,
+     "to": 42811,
+     "steps": 70,
+     "outside": 0,
+     "least": {
+      "step": 42796,
+      "edge": "right",
+      "px": 334,
+      "l": 3.46,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.74,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 42812,
+     "to": 42877,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 42871,
+      "edge": "right",
+      "px": 352,
+      "l": 3.65,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.93,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 42878,
+     "to": 42937,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42904,
+      "edge": "right",
+      "px": 344,
+      "l": 3.57,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.85,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 42938,
+     "to": 42973,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42940,
+      "edge": "right",
+      "px": 344,
+      "l": 3.57,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.85,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42974,
+     "to": 43021,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43015,
+      "edge": "right",
+      "px": 344,
+      "l": 3.57,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.83,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W3",
+     "from": 43022,
+     "to": 43087,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 43072,
+      "edge": "right",
+      "px": 195,
+      "l": 2.03,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 1.29,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W3",
+     "from": 43088,
+     "to": 43099,
+     "steps": 12,
+     "outside": 0,
+     "least": {
+      "step": 43088,
+      "edge": "right",
+      "px": 203,
+      "l": 2.11,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 1.37,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W3",
+     "from": 43100,
+     "to": 43147,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43100,
+      "edge": "right",
+      "px": 242,
+      "l": 2.51,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 1.78,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "back",
+     "card": "",
+     "from": 43148,
+     "to": 43156,
+     "steps": 9,
+     "outside": 0,
+     "least": {
+      "step": 43148,
+      "edge": "right",
+      "px": 345,
+      "l": 3.58,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.85,
+       "y": -0.72
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "",
+     "from": 43157,
+     "to": 43276,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 43165,
+      "edge": "right",
+      "px": 330,
+      "l": 3.43,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.71,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 43277,
+     "to": 43336,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 43279,
+      "edge": "right",
+      "px": 343,
+      "l": 3.56,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.84,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 43337,
+     "to": 43372,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 43351,
+      "edge": "right",
+      "px": 343,
+      "l": 3.56,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.84,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 43373,
+     "to": 43377,
+     "steps": 5,
+     "outside": 0,
+     "least": {
+      "step": 43377,
+      "edge": "right",
+      "px": 341,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.82,
+       "y": -0.92
+      }
+     }
+    },
+    {
+     "word": "toBanner",
+     "card": "",
+     "from": 43378,
+     "to": 43378,
+     "steps": 1,
+     "outside": 0,
+     "least": {
+      "step": 43378,
+      "edge": "right",
+      "px": 337,
+      "l": 3.49,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.78,
+       "y": -0.79
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 43379,
+     "to": 43498,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 43396,
+      "edge": "right",
+      "px": 276,
+      "l": 2.86,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.14,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 43499,
+     "to": 43546,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43537,
+      "edge": "right",
+      "px": 340,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.81,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 43547,
+     "to": 43600,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 43576,
+      "edge": "right",
+      "px": 340,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.81,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 43601,
+     "to": 43660,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 43612,
+      "edge": "right",
+      "px": 340,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.81,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 43661,
+     "to": 43696,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 43684,
+      "edge": "right",
+      "px": 340,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.81,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 43697,
+     "to": 43744,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 43720,
+      "edge": "right",
+      "px": 340,
+      "l": 3.53,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 2.81,
+       "y": -0.29
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 43745,
+     "to": 43752,
+     "steps": 8,
+     "outside": 0,
+     "least": {
+      "step": 43752,
+      "edge": "right",
+      "px": 368,
+      "l": 3.81,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 3.1,
+       "y": -0.48
+      }
+     }
+    }
+   ]
+  },
+  "ipad": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-ipad.json",
+   "replaySha256": "cf55d8a5bc1316c03f56a9c49aaac61aa8d6a14dd42730b1d6e8e153f3a3f20c",
+   "playedEqual": {
+    "steps": 41894,
+    "checkpoints": 132
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-ipad.json --window ipad --parts 2:body-la1-skull-banner-warchief",
+   "window": {
+    "width": 2048,
+    "height": 1536
+   },
+   "look": "enemy_la1_skull_banner_warchief",
+   "card": "Skull-Banner Warchief",
+   "fight": 2,
+   "ringL": 6,
+   "viewL": {
+    "w": 22.56283014296099,
+    "h": 16.921308456505937
+   },
+   "steps": 1058,
+   "outside": 0,
+   "least": {
+    "step": 41710,
+    "edge": "left",
+    "px": 534,
+    "l": 5.88,
+    "feetFromRingL": 5.4,
+    "windowFromRingL": {
+     "x": 0,
+     "y": -2.06
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 40764,
+     "to": 40823,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 40823,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 40824,
+     "to": 40895,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 40895,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 40896,
+     "to": 40931,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 40931,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 40932,
+     "to": 40943,
+     "steps": 12,
+     "outside": 0,
+     "least": {
+      "step": 40943,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 40944,
+     "to": 41085,
+     "steps": 142,
+     "outside": 0,
+     "least": {
+      "step": 41085,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 41086,
+     "to": 41133,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 41117,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 41134,
+     "to": 41199,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 41134,
+      "edge": "left",
+      "px": 534,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 41200,
+     "to": 41259,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 41200,
+      "edge": "left",
+      "px": 534,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 41260,
+     "to": 41295,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 41260,
+      "edge": "left",
+      "px": 534,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 41296,
+     "to": 41365,
+     "steps": 70,
+     "outside": 0,
+     "least": {
+      "step": 41329,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 41366,
+     "to": 41437,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 41437,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 41438,
+     "to": 41473,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 41473,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "",
+     "from": 41474,
+     "to": 41593,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 41593,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 41594,
+     "to": 41653,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 41653,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 41654,
+     "to": 41689,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 41689,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 41690,
+     "to": 41710,
+     "steps": 21,
+     "outside": 0,
+     "least": {
+      "step": 41710,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "toBanner",
+     "card": "",
+     "from": 41711,
+     "to": 41715,
+     "steps": 5,
+     "outside": 0,
+     "least": {
+      "step": 41711,
+      "edge": "left",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 41716,
+     "to": 41821,
+     "steps": 106,
+     "outside": 0,
+     "least": {
+      "step": 41821,
+      "edge": "left",
+      "px": 535,
+      "l": 5.89,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    }
+   ]
+  },
+  "phoneSideways": {
+   "replay": "out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json",
+   "replaySha256": "6a9a25432c63c8d62dedbc6c1a0e82c7eef0cb45a2071ba8e847d5618c5331ec",
+   "playedEqual": {
+    "steps": 43007,
+    "checkpoints": 133
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-sideways.json --window phoneSideways --parts 2:body-la1-skull-banner-warchief",
+   "window": {
+    "width": 2556,
+    "height": 1179
+   },
+   "look": "enemy_la1_skull_banner_warchief",
+   "card": "Skull-Banner Warchief",
+   "fight": 2,
+   "ringL": 6,
+   "viewL": {
+    "w": 33.12875,
+    "h": 15.28125
+   },
+   "steps": 1286,
+   "outside": 0,
+   "least": {
+    "step": 42820,
+    "edge": "bottom",
+    "px": 362,
+    "l": 4.7,
+    "feetFromRingL": 5.4,
+    "windowFromRingL": {
+     "x": 0.98,
+     "y": -2.31
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 41649,
+     "to": 41728,
+     "steps": 80,
+     "outside": 0,
+     "least": {
+      "step": 41649,
+      "edge": "bottom",
+      "px": 423,
+      "l": 5.48,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.16
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 41729,
+     "to": 41800,
+     "steps": 72,
+     "outside": 0,
+     "least": {
+      "step": 41729,
+      "edge": "bottom",
+      "px": 454,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -1.76
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 41801,
+     "to": 41836,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 41836,
+      "edge": "bottom",
+      "px": 424,
+      "l": 5.49,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.15
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 41837,
+     "to": 41858,
+     "steps": 22,
+     "outside": 0,
+     "least": {
+      "step": 41858,
+      "edge": "bottom",
+      "px": 395,
+      "l": 5.12,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.37
+      }
+     }
+    },
+    {
+     "word": "toBanner",
+     "card": "",
+     "from": 41859,
+     "to": 41860,
+     "steps": 2,
+     "outside": 0,
+     "least": {
+      "step": 41859,
+      "edge": "bottom",
+      "px": 398,
+      "l": 5.16,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.38
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 41861,
+     "to": 42002,
+     "steps": 142,
+     "outside": 0,
+     "least": {
+      "step": 41863,
+      "edge": "bottom",
+      "px": 403,
+      "l": 5.22,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.42
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42003,
+     "to": 42050,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42032,
+      "edge": "bottom",
+      "px": 392,
+      "l": 5.08,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.25
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 42051,
+     "to": 42116,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 42100,
+      "edge": "bottom",
+      "px": 382,
+      "l": 4.94,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.37
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 42117,
+     "to": 42176,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42176,
+      "edge": "bottom",
+      "px": 383,
+      "l": 4.97,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.35
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 42177,
+     "to": 42212,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42178,
+      "edge": "bottom",
+      "px": 382,
+      "l": 4.94,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.37
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42213,
+     "to": 42260,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42260,
+      "edge": "bottom",
+      "px": 388,
+      "l": 5.03,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.32
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W3",
+     "from": 42261,
+     "to": 42326,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 42276,
+      "edge": "bottom",
+      "px": 384,
+      "l": 4.98,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.36
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W3",
+     "from": 42327,
+     "to": 42338,
+     "steps": 12,
+     "outside": 0,
+     "least": {
+      "step": 42338,
+      "edge": "bottom",
+      "px": 420,
+      "l": 5.44,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -1.9
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W3",
+     "from": 42339,
+     "to": 42386,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42379,
+      "edge": "bottom",
+      "px": 385,
+      "l": 4.99,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.36
+      }
+     }
+    },
+    {
+     "word": "back",
+     "card": "",
+     "from": 42387,
+     "to": 42387,
+     "steps": 1,
+     "outside": 0,
+     "least": {
+      "step": 42387,
+      "edge": "bottom",
+      "px": 390,
+      "l": 5.05,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.27
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "",
+     "from": 42388,
+     "to": 42507,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 42457,
+      "edge": "bottom",
+      "px": 383,
+      "l": 4.97,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.35
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W1",
+     "from": 42508,
+     "to": 42567,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42529,
+      "edge": "bottom",
+      "px": 384,
+      "l": 4.97,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.34
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W1",
+     "from": 42568,
+     "to": 42603,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42601,
+      "edge": "bottom",
+      "px": 384,
+      "l": 4.97,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.34
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42604,
+     "to": 42606,
+     "steps": 3,
+     "outside": 0,
+     "least": {
+      "step": 42606,
+      "edge": "bottom",
+      "px": 385,
+      "l": 4.99,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.29
+      }
+     }
+    },
+    {
+     "word": "raise",
+     "card": "",
+     "from": 42607,
+     "to": 42726,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 42673,
+      "edge": "bottom",
+      "px": 384,
+      "l": 4.97,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.34
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42727,
+     "to": 42774,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 42753,
+      "edge": "bottom",
+      "px": 369,
+      "l": 4.78,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.25
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "W2",
+     "from": 42775,
+     "to": 42828,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 42820,
+      "edge": "bottom",
+      "px": 362,
+      "l": 4.7,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.31
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "W2",
+     "from": 42829,
+     "to": 42888,
+     "steps": 60,
+     "outside": 0,
+     "least": {
+      "step": 42888,
+      "edge": "bottom",
+      "px": 365,
+      "l": 4.74,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.27
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "W2",
+     "from": 42889,
+     "to": 42924,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 42892,
+      "edge": "bottom",
+      "px": 362,
+      "l": 4.7,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -2.31
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "",
+     "from": 42925,
+     "to": 42934,
+     "steps": 10,
+     "outside": 0,
+     "least": {
+      "step": 42925,
+      "edge": "bottom",
+      "px": 394,
+      "l": 5.1,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0.98,
+       "y": -1.92
+      }
+     }
+    }
+   ]
+  }
+ }
+}
