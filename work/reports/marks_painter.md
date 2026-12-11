@@ -42,6 +42,41 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 231, 11:22 PM MT, Dec 10: O2707's CURE WAS LAID, THE LIST FAILED 15 ROWS OF THE FADE ON ONE CARD, AND THE CURE WAS TAKEN OUT AGAIN. THE TREE IS AT MARKS 230. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 11:09:30 PM (the sweep stopped), 11:11:10 PM (the chain begun), 11:19:15 PM (ended), 11:21:37 PM (the tree clean, the shadows laid anew) MT.
+
+PICK 187 (undoes PICK 186 and my order of mp177): the cure before the sweep's five files.
+- Reason, MEASURED: shapes.ts made 47 rows in about 12 minutes; 9,923 rows of five files were to go, more than a day; the lead's mp170 says rows first.
+- To undo: the sweep's order is mine to turn back. Told to the lead at 11:11 PM.
+
+WHAT WAS DONE
+- The sweep stopped (shapes.ts's 47 rows are lost; wall-cut.ts's slow pass kept at 368 rows).
+- Floor reader 2's test picked first: 8 of 11 red on the painter as it stands (`out/work/marks/a36/red.log`). My own two test files there: 49 of 115 red (`red2.log`).
+- The cure laid: tsc 0; six files, 360 passed (`green.log`).
+- The chain (`out/work/marks/a36/chk/`): tsc 0; THE LIST 290 files, 4,908 rows, 15 FAILED in 2 files; skips PASS; build 0, dist removed.
+
+THE 15: edge-fade.test.ts 13, edge-fade-cost.test.ts 2, all on one card, a cone of this row's own kind (r 1.5 L, hole 0.6 L, gap 45 degrees).
+- Before the cure that card's outline had one pointed join, of two straight sides. The cure gives it the true outline: the hole's rim as a drop, with a second pointed join where two round lines meet.
+- The fade of a line at a body's box (edge-fade.ts, edge-ends.ts) knows the one join of two straight sides. On the new outline it lays wrong strengths beside the second join (9 places in one row) and its tests count one join.
+- So the cure is not whole: the fade must learn the new outline, and the 15 rows must ask the new one.
+
+PICK 188: the cure is taken out of the tree and goes on in the shadow s6; the tree is at the pushed head 7da688da41, clean. Nothing red was pushed.
+- Reason: a red tree may not stand, and the sweep's shadows are laid from the tree.
+- Floor reader 2's picked test is off my branch again; it stands on `o2707-red` (818183c621). The cure's files: s6, and copies in `out/work/marks/a35/cure/`.
+- s6 is the cure's bench now and is not laid over with the others (my own rule names every shadow: s6 is kept out of it by this pick). s1 to s5 were laid from the tree and compared: no difference.
+- To undo: copy the cure's files from `a35/cure/` into the tree again.
+
+THE SWEEP NOW: wall-cut.ts's slow pass rides again from row 368 (s4, s5). The first passes of shapes.ts, edge-ends.ts, hole.ts, edge-fade.ts and paint.ts wait for the cure: it touches three of them and will touch the other two.
+
+MY OWN FAULTS
+- Before laying the cure I asked its own tests and four near files, not the fade's tests, which hold a card of the same kind. The chain caught it; a run of the fade's two files in the shadow would have caught it sooner.
+- My mail of 11:11 PM said the cure was laid "NOW" before the chain had ended. Put right in the mail of 11:22 PM.
+
+MAILS SENT: the lead 10:58 PM, 11:11 PM, 11:22 PM (all low).
+
+OWED, named to the keeper: nothing new yet; O2707 stays open with me.
+
 ## MARKS 230, 11:07 PM MT, Dec 10: THE SWEEP OF sweep.ts, FIRST JUDGING: THE HEAD'S WEDGE OF A SWEPT CONE'S STRIKE IS NOW READ FROM ITS PARTS. TESTS ALONE, NO PAINTER IS CHANGED.
 
 Clock read: 11:07:51 PM MT. The step is mp168's sweep of my own files (tests alone).
