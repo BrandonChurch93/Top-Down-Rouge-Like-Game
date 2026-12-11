@@ -60,7 +60,7 @@ const FACE_LIT = 4;
 /** Rows of the lit flat face that stay clear under a tail (the same mail: "would leave 2 clear rows of the face under it")
  * and, by the lead's ruling of 7:21 AM MT the same day, over the capital as well ("no fewer than 2 clear rows of the
  * face over the capital AS WELL AS under the tail, in every window and at Text 100 and 150"): one figure for both. */
-const TAIL_CLEAR = 2;
+export const TAIL_CLEAR = 2;
 /** A line HANGS A TAIL where its ink reaches under the row its letters stand on by this share, or more, of the
  * least tail the type's own table tells for a capital as high (src/ui/face-ink.json `tails` over `caps`, read,
  * never typed): a round letter's foot dips a row or two under the line, a tail a quarter of an em. */
@@ -365,6 +365,12 @@ const tailRoom = (word) => (dir, cell, text) => {
  * MT: "a lift for a tail is the ROW's and not the word's"): a name with no tail that stands on the very row a
  * tailed name of the same still stands on is one of that row, and is asked a tail's room as that name is.
  * A name that hangs a tail is asked what it was asked before.
+ *
+ * WHAT A CELL TELLS BESIDE ITS FIGURE (KIT 155, row O1921): `short`, the rows the face is too low for its word
+ * (0 or less: high enough); `by`, how it was held: 'room' (a tail's room asked under the letters) or 'middle' (a
+ * name with no tail, alone on its row); `over` and `under`, the rows of the face clear over the capital and under
+ * the tail's room (by 'middle': under the row the letters stand on). So a test can hold THE PLATE (high enough for
+ * every name, every tail's room kept) apart from the place of a word with no tail on a plate that is high enough.
  */
 const FACE_INK = JSON.parse(readFileSync(join(ROOT, 'src', 'ui', 'face-ink.json'), 'utf8')).weights;
 /** The least tail of the type as a share of its capital's height, over every weight the table tells. */
@@ -420,14 +426,14 @@ export const plateHolds = (word, cellsOf, byMiddle = false) => {
         const below = foot - last.base, apart = Math.abs(over - below);
         const short = 2 * TAIL_CLEAR - (over + below);
         const verdict = short > 0 ? `the face is ${short} row${short === 1 ? '' : 's'} too low for its word` : Math.min(over, below) < TAIL_CLEAR || apart > WITHIN_PX ? 'the face is high enough and the word stands off its middle' : 'the plate holds its word';
-        return { off: Math.min(over - TAIL_CLEAR, below - TAIL_CLEAR, WITHIN_PX - apart), least: true, short, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, no tail (${last.tail} row${last.tail === 1 ? '' : 's'} of a round foot): held by its middle; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${below < 0 ? `${-below} rows of the letters under the face's foot` : `${below} clear under the letters`}, ${apart} apart; ${TAIL_CLEAR} are asked of each and no more than ${WITHIN_PX} apart: ${verdict}` };
+        return { off: Math.min(over - TAIL_CLEAR, below - TAIL_CLEAR, WITHIN_PX - apart), least: true, short, by: 'middle', over, under: below, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, no tail (${last.tail} row${last.tail === 1 ? '' : 's'} of a round foot): held by its middle; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${below < 0 ? `${-below} rows of the letters under the face's foot` : `${below} clear under the letters`}, ${apart} apart; ${TAIL_CLEAR} are asked of each and no more than ${WITHIN_PX} apart: ${verdict}` };
       }
     }
     const room = byMiddle ? Math.max(last.tail, ...mates) : Math.max(last.tail, Math.round(tails(dir, text) * last.capital));
     const under = foot - (last.base + room);
     const short = 2 * TAIL_CLEAR - (over + under);
     const verdict = short > 0 ? `the face is ${short} row${short === 1 ? '' : 's'} too low for its word` : Math.min(over, under) < TAIL_CLEAR ? 'the face is high enough and the word stands off its line' : 'the plate holds its word';
-    return { off: Math.min(over, under) - TAIL_CLEAR, least: true, short, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, a tail of ${last.tail} rows and a tail's room of ${room}; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail's room under the face's foot` : `${under} rows clear under a tail's room`}; ${TAIL_CLEAR} are asked of each: ${verdict}` };
+    return { off: Math.min(over, under) - TAIL_CLEAR, least: true, short, by: 'room', over, under, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, a tail of ${last.tail} rows and a tail's room of ${room}; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${under < 0 ? `${-under} rows of a tail's room under the face's foot` : `${under} rows clear under a tail's room`}; ${TAIL_CLEAR} are asked of each: ${verdict}` };
   };
 };
 /**

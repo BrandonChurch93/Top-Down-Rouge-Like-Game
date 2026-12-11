@@ -11,13 +11,22 @@
 // A BROWSER STANDS BEHIND THIS FILE. No build is asked. Where no browser is found every test is SKIPPED BY NAME,
 // never green. The stills are this file's own: drawn before the tests, removed after them.
 //
-// NOT HELD HERE: Text 100 and 150 (row (w) holds them); a ribbon that no cell of row (w) names.
+// NOT HELD HERE: Text 100 and 150 (row (w) of ui_kit.lay.test.ts measures them; it is an open row there as this one
+// is here, and its plate is held there as this one's is here); a ribbon that no cell of row (w) names.
+//
+// KIT 155 (Dec 11, 2026): THE PLATE IS CURED AND HELD, THE ROW STAYS OPEN FOR WHAT IS NOT THE PLATE'S. The tall ribbon
+// is made 250 rows high for 230 by the kit's own maker (assets-src/ui-kit/tall/), under the lead's order of Dec 6,
+// 2026, 10:17 AM MT ("THE FACE GROWS, THE WORD DOES NOT SHRINK") and his ruling (B) of Dec 7, 1:05 PM MT (a tail
+// that keeps fewer than 2 clear rows after the capped lift "is LISTED as a row of the kit (plate too low for its
+// letters, D2), not lifted further"). A plain test holds it at Text 125: the face high enough in every cell, every
+// tail's room kept. What the expected fail still names is a name with no tail, alone on its row, more than 2 rows
+// off its face's middle: the composer lays its line on a whole point (src/ui/strip-words.ts, not the kit's).
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { ROOT, ROWS, WINDOWS, elementsOf, measureCell, rowOf } from './lay_measure.mjs';
+import { ROOT, ROWS, TAIL_CLEAR, WINDOWS, elementsOf, measureCell, rowOf } from './lay_measure.mjs';
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
@@ -36,7 +45,7 @@ const DIR = join(ROOT, 'out', 'work', 'tests', 'lot_O1921');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 
 type Asked = { moment: string; window: string; variant?: string; name: string };
-type Cell = Asked & { off: number; holds: boolean; fault: number; says: string };
+type Cell = Asked & { off: number; holds: boolean; fault: number; says: string; short?: number; by?: 'room' | 'middle'; over?: number; under?: number };
 type Row = { row: string; what: string; rule: string; cells: Asked[] };
 
 const row = (ROWS as Row[]).find((r) => r.row === ROW)!;
@@ -62,9 +71,10 @@ const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) =>
 /** THE ROW STANDS OPEN TODAY: an expected fail that names its row and fails for its own reason. The day every cell
  * holds it goes red: OPEN is set false in the commit that cures it, and the row is a plain test from then on. */
 const OPEN = true;
-/** Today's figure, words of a name and held by no test. MEASURED Dec 10, 2026, 7:52 PM MT, on a child of
- * agent/world-kit-lands 8d5ac29f, which holds main 57b00891. The red that said so: the hand-in's log. */
-const TODAY = '7 of the 22 cells do not hold. The one-item chest\'s name stands off its face\'s middle on the iPad (3 rows) and on the two phones (4 and 3). On the computer the names of the summary and of the chest that overflows have 0 rows clear under a tail (Knight\'s Lance, Gilded Spurs) and 1 under a tail\'s room (Greatsword). Over the capital 8 rows and more are clear in every cell';
+/** Today's figure, words of a name and held by no test. COUNTED Dec 11, 2026, 12:44 AM MT, by the kit builder's
+ * probe with this file's own drawing and measure on the tree of KIT 155 (STATED). Before KIT 155: 7 of the 22 (the
+ * red that said so: assets-src/ui-kit/red/, KIT 155). */
+const TODAY = '3 of the 22 cells do not hold, each the one-item chest\'s name, which hangs no tail, off its face\'s middle: on the iPad (3 rows apart) and on the two phones (4 and 4). Since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail\'s room keeps 4 rows and more under it and 12 and more over the capital: the plain test below';
 
 describe('row O1921: the chest\'s name ribbon at Text 125, by the measure of row (w), on the painted still', { timeout: READS_MS }, () => {
   const cells: Cell[] = [];
@@ -106,6 +116,20 @@ describe('row O1921: the chest\'s name ribbon at Text 125, by the measure of row
     const m = rowOf(cells) as { cells: Cell[] };
     const table = m.cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
     expect(m.cells.filter((c) => !c.holds).map(label), table).toEqual([]);
+  });
+
+  // KIT 155: THE PLATE, held apart from the row. Plain, and red where no browser stands (no skip without a row of
+  // tests/tools/skips.list.ts).
+  it(`O1921, the plate at Text ${TEXT}: in no cell the face is too low for its word, every name asked a tail's room keeps its rows over the capital and under the room, and a cell that does not hold is a name with no tail on a face that is high enough`, () => {
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the ribbon is not measured at Text 125, and its plate is not held');
+    if (broke) throw broke;
+    const table = cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
+    expect(cells.length).toBe(CELLS.length);
+    expect(cells.filter((c) => c.by !== 'room' && c.by !== 'middle').map(label), 'a cell that does not tell how it was held').toEqual([]);
+    expect(cells.filter((c) => c.by === 'room').length, 'no cell is asked a tail\'s room').toBeGreaterThan(0);
+    expect(cells.filter((c) => !(c.short! <= 0)).map(label), table).toEqual([]);
+    expect(cells.filter((c) => c.by === 'room' && !c.holds).map(label), table).toEqual([]);
+    expect(cells.filter((c) => c.by === 'middle' && !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table).toEqual([]);
   });
 
   it('the folder the stills were drawn into is gone when the rows are measured', () => {

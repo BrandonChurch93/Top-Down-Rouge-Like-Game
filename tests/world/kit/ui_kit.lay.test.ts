@@ -92,7 +92,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } f
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { GROUPS, ROOT, ROWS, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
+import { GROUPS, ROOT, ROWS, TAIL_CLEAR, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
@@ -122,7 +122,7 @@ const browser = (() => { try { return findBrowser() as { path: string; from: str
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lay');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 
-type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string };
+type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string; short?: number; by?: 'room' | 'middle'; over?: number; under?: number };
 type Measured = { cells: Cell[]; worst: Cell; holds: boolean };
 type Row = { row: string; what: string; rule: string; cells: { moment: string; window: string }[] };
 type Group = { name: string; variant: string; windows: string[]; moments: string[]; cells: Record<string, string[]>; text?: string; lay?: boolean };
@@ -179,7 +179,7 @@ const TODAY: Record<string, string> = {
   // (u), (v), (w): MEASURED Dec 6, 2026, 10:04 AM MT, on agent/world-kit 9d9f7194, which holds T52's joined head 797e7172.
   u: 'the face is too low for the name in every cell: by 11 rows on the computer (13 for Dread Hollow Sentinel), 14 on the iPad (16), 15 on the upright phone on one line, 15 on the sideways phone (16), and by 45 on the upright phone where the name takes two lines (the giant and Dread Hollow Sentinel); 5 to 8 rows of the capital stand over the face\'s top on one line, 22 on two',
   v: 'on the computer the face is 2 rows too low at Text 100 (1 row clear over the capital, 1 under the tail) and 3 at Text 150 (1 for the word with no tail); on the iPad it holds at Text 100; in the ten other cells the face is high enough and the word stands off its line, 0 or 1 rows clear under a tail\'s room',
-  w: 'the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon) KIT 97: the figures before this sentence are the rule\'s as it stood until then (a tail\'s room asked of every name); by the rule turned to the lead\'s ruling of 9:11 AM MT (a name with no tail by its middle, a tail by its own ink, tests/world/kit/ui_kit.lay_middle.test.ts) 41 of the 48 cells do not hold on the kit\'s line over main d76bc4f5, 43 before (MEASURED Dec 6, 2026, 6:39 PM MT, by lay_measure.mjs --from on stills of the four chest moments)',
+  w: 'since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail\'s room keeps its 2 rows (held by the plain test of (w) below); 5 of the 48 cells do not hold, each a name with no tail off its face\'s middle: the one-item chest on the iPad (4 rows apart) and on the sideways phone (3) at Text 100, on the two phones (5 and 5) at Text 150, and the summary\'s Greatsword on the upright phone (3) at Text 150 (COUNTED Dec 11, 2026, between 12:44 and 12:47 AM MT by the kit builder\'s probe with this measure on the tree of KIT 155; before it 6 of 26 at Text 100 and 17 of 22 at Text 150 did not hold: assets-src/ui-kit/red/, KIT 155)',
   // (x): MEASURED Dec 6, 2026, 11:15 AM MT, on agent/world-kit 30c07055, which holds T52's first joined head 797e7172.
   x: 'the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face\'s top, 2 clear under a tail\'s room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under)',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
@@ -331,6 +331,25 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
     });
   }
+
+  // KIT 155, row O1921 of the keeper's list (the lead's order of Dec 6, 2026, 10:17 AM MT: "THE FACE GROWS, THE WORD
+  // DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both
+  // sides in the four windows at Text 100 and 150"; his ruling (B) of Dec 7, 1:05 PM MT: "the lift for a tail is
+  // capped at 2 px ... A tail that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as
+  // a row of the kit (plate too low for its letters, D2), not lifted further"). THE PLATE OF ROW (w) IS HELD APART
+  // FROM THE ROW: the tall ribbon is high enough for every name and keeps every tail's room, at Text 100 and at the
+  // largest. Row (w) itself stays an expected fail above for what is not the plate's: a name with no tail, alone
+  // on its row, that stands more than WITHIN_PX rows off its face's middle (the composer lays its line on a whole
+  // point). Plain, and red where no browser stands (no skip without a row of tests/tools/skips.list.ts).
+  it('(w) the chest\'s tall ribbon is high enough: in no cell the face is too low for its word, every name asked a tail\'s room keeps its rows over the capital and under the room, and a cell that does not hold is a name with no tail on a face that is high enough', () => {
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (w) is not measured, and its plate is not held');
+    const m = measureOf((ROWS as Row[]).find((r) => r.row === 'w')!);
+    expect(m.cells.filter((c) => c.by !== 'room' && c.by !== 'middle').map(label), 'a cell of (w) that does not tell how it was held').toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'room').length, 'no cell of (w) is asked a tail\'s room').toBeGreaterThan(0);
+    expect(m.cells.filter((c) => !(c.short! <= 0)).map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'room' && !c.holds).map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'middle' && !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table(m)).toEqual([]);
+  });
 });
 
 /** The lead's row of Dec 6, 2026, 4:46 PM MT: "tests/world/kit/ui_kit.lay.test.ts l.88 writes out/work/tests/lay
