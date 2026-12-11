@@ -344,3 +344,18 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - Named by owners on the lead's word: Land 8's a0f0f8638099ffface14866d0fb6b0c139dba1e5 (keg-lord-open, one test file over ded58768); screens 2's 58cce96d745be9e4d732624d2b4036254587253d; reader 8's c51d4a5907c431caa0fb27b9f40ccf82523c3f04 (58cce96d plus ONE test file; for the true cut, in place of 58cce96d and e6792c7e).
 - DRY CUTS 6, 7, 8 (over 5: prober + boss roles; data + Land 7; the Phial): each clean. DRY CUT 11 (/tmp/lb/E/order11.txt, 56 heads over main): 56 of 56, head f63e0d3a28177c76671703ffcf6d9961e9d18a79 tree c02da9fe1637bbc7fbc94d7edc02ecb8e495d682. THE LONG MEASURE rides on it since 5:13 PM (/tmp/lb/t65_dry11.sh, logs /tmp/lb/t65h.*). The data set of the joined tree: 238dabafa6efb9ba0be6dcd4be429724041811e9e55ae4d2d7e9158db5dc224b (main's 5193a768 moved by the data head): stored rides will move; the renewal ONCE at the true cut. The mutation step moved nothing on dry 11; --check PASS (37 files).
 - Mails: lb-93 (4:53 PM), lb-94 (5:00 PM), lb-95 (5:15 PM). Free disk 5,959 MB (5:15 PM).
+
+## Round E (T65), 5:16 to 6:15 PM MT Dec 10, 2026
+
+- 5:13 to 6:03 PM: the long measure on dry cut 11 (f63e0d3a, 56 of 56). MEASURED: stage one all exit 0 (data set 238dabaf...; ledger peak 293.2 MB of 300); second run 889 files, 881 green; 13,075 tests: 12,849 passed, 18 failed. tests/lands and tests/sim/integration NOT measured (run stopped for the bisect).
+- 5:59 PM lb-97: three reds named (outline-judge l.394, death-in-opening l.260, O2764 passes); dry cuts 14, 15.
+- 6:00 PM the lead's lb103: the list closes 7:15 PM; no round lands with a red.
+- 6:05 PM: trial/t65-dry11 = 16dba55d (dry 11 + stage one's two commits) pushed for the bodies builder's judge run; never lands.
+- 6:05 to 6:11 PM: 20 small cuts over main caf5e0f3 (bis3.sh), MEASURED:
+  - death-in-opening l.260 (4 of 105) and big/carried-death-scene l.150 (6 of 6): brought by the scene head (441f48b3, also 07a8363d), with no giants head. NOT the giants painter's 8291a632.
+  - lord-level l.106 and lord-top l.132: green on f63e0d3a, red after the packs made anew (0b2ada6e): two kept records stale against the pack (Vane; knight 1471a0e3).
+  - sim/boss/giant-marks-free l.239 (2 of 19): red on boss f0b76724 alone.
+  - sim/boss/giant-death-land-rule-la6-la8 l.283 (2 of 10): elites fa329ad2 + 86f48c7f.
+  - outline-judge and O2764: giants 8291a632 (as before).
+- 6:12 PM lb-98 to the lead; one line each to scene, boss, elites, bodies, giants, sample.
+- 6:14 PM dry cut 16 (lb103 list): 57 lines, 56 merges, no knot; head 188df3aa tree 97908769. lb-99. Its measure runs (/tmp/lb/t65j.log).
