@@ -53,7 +53,7 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 const TAB_ROLE = 'tab';
 const MAIN = 'menu.title.main_menu';
 const CODEX = 'menu.main.codex';
-const KEY = { next: 'ArrowDown', confirm: 'Enter', back: 'Escape' } as const;
+const KEY = { next: 'ArrowDown', before: 'ArrowUp', confirm: 'Enter', back: 'Escape' } as const;
 /** The tabs of the Codex, the build's own list. */
 const TABS = Object.keys(CODEX_TABS);
 
@@ -66,9 +66,13 @@ function onCodex(window: string) {
   const controls = () => composed(core).controls;
   const on = (): string | null => focus.on(core.screen(), controls());
   const key = (code: string) => { on(); const took = takeIntent(core, focus, controls(), keyIntent(code, 'page', false, core.bindings())!); on(); return took; };
-  /** The focus brought onto a control by the keys, as a player comes to it. */
-  const to = (wanted: (id: string | null) => boolean): boolean => {
-    for (let i = 0; i <= controls().length && !wanted(on()); i += 1) key(KEY.next);
+  /**
+   * The focus brought onto a control by the keys, as a player comes to it: down the screen, or up it where
+   * `by` says so (the way back along the rail: down from a tab runs the whole of its list first, and since the
+   * merge of main 567ee9a4 the Bestiary's list is long enough that the walk outran this file's limit).
+   */
+  const to = (wanted: (id: string | null) => boolean, by: string = KEY.next): boolean => {
+    for (let i = 0; i <= controls().length && !wanted(on()); i += 1) key(by);
     return wanted(on());
   };
   const open = (): string | undefined => controls().find((c) => c.role === TAB_ROLE && c.picked === true)?.id;
@@ -90,7 +94,8 @@ describe('after a tab of the Codex opens, the focus is not left on the tab of a 
       // Each tab from each other: along the rail and back to the first.
       for (const tab of [...TABS.slice(1), ...TABS.slice(0, -1).reverse()]) {
         const from = open();
-        expect(to((now) => now === tab), `${window}: the keys reach ${tab}`).toBe(true);
+        const back = TABS.indexOf(tab) < TABS.indexOf(String(from));
+        expect(to((now) => now === tab, back ? KEY.before : KEY.next), `${window}: the keys reach ${tab}`).toBe(true);
         expect(key(KEY.confirm), `${window}: Confirm on ${tab}`).toBe('screen');
         expect(open(), `${window}: ${tab} is the tab open`).toBe(tab);
         if (on() !== tab) astray.push(`${window}: from ${String(from)}, Confirm on ${tab}: the focus stands on ${String(on())}`);

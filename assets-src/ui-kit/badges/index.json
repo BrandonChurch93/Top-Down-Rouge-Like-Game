@@ -47,7 +47,8 @@
       ],
       "ink_px": 1226,
       "ink_share_of_field": 0.4637,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": false
     },
     "mire": {
       "land": "LA3",
@@ -76,7 +77,8 @@
       ],
       "ink_px": 805,
       "ink_share_of_field": 0.3045,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": false
     },
     "hatchet": {
       "land": "LA4",
@@ -105,7 +107,8 @@
       ],
       "ink_px": 467,
       "ink_share_of_field": 0.1766,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": false
     },
     "glaive": {
       "land": "LA5",
@@ -113,8 +116,8 @@
       "icon": "public/assets/items/rime_glaive.webp",
       "icon_sha256": "c48dc91bebc5eddb268251733d46fb731ce3fb573a39292452f49a3516d0fa45",
       "piece": "badges/glaive.png",
-      "sha256": "49c92b6e7d87d4cf1b7cb4af09db7e8c76d0e148bc6b06d46481958b758ad55f",
-      "bytes": 9786,
+      "sha256": "6e3e9f3fa8ab9ea0ed2bb276202c9aaaac258cb2517541e710d3eaa2827c0f5e",
+      "bytes": 9716,
       "size": [
         71,
         72
@@ -134,7 +137,8 @@
       ],
       "ink_px": 305,
       "ink_share_of_field": 0.1154,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": true
     },
     "ray": {
       "land": "LA6",
@@ -163,7 +167,8 @@
       ],
       "ink_px": 897,
       "ink_share_of_field": 0.3393,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": false
     },
     "falcon": {
       "land": "LA7",
@@ -192,7 +197,8 @@
       ],
       "ink_px": 755,
       "ink_share_of_field": 0.2856,
-      "ink_past_field_px": 0
+      "ink_past_field_px": 0,
+      "mirrored": false
     }
   }
 }

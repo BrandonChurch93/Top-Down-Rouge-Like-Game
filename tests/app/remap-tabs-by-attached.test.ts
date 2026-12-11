@@ -18,8 +18,8 @@
 // files of the controller's lists name both; nothing of what is attached is asked where the view is laid
 // (src/ui/binders/remap_keys.ts; src/ui/layouts/remap_keys). The core takes a press on the tab `CONTROLLER`
 // where no control of that name is drawn, which no player can give.
-// CURED SINCE, for (2) and for the press no player can give (the second head of fault 11): see `OWED` below.
-// (1) stands, an expected fail.
+// CURED SINCE on main (row O2640: the lists by what is attached, off moments the composing laid): every cell
+// below holds; see the note over `cell`.
 //
 // WHAT IS HELD HERE, under Node, with no page, on each window of the showcase: the road to Remap keys by
 // presses on controls that take a press on the screen that stands; what is attached, as the page tells the
@@ -75,30 +75,15 @@ function opened(window: string, attached: { keyboard: boolean; controller: boole
 }
 
 /**
- * THE EXPECTED FAILS (the screens app builder's word of Dec 10, 2026, 7:56 PM MT: "what only a carried file can
- * cure is NOT yours and not mine: name me the file and the row and mark those cells expected fails with a row of
- * the kept list ... so no unmarked red rides"). `OWED` names each cell that is an expected fail (`it.fails`),
- * with what it is short of; the one place has its row in tests/tools/skips.list.ts. A cell that comes to hold
- * fails to fail: its name then goes out of `OWED`, and with the last of them the place and its row.
- * READ, not run: no carried file of the keyboard's list names a tab (src/ui/layouts/remap_keys: `list`,
- * `capture`, `key_caps`, `swap`, `after_reset`, every family and Text size), and every carried file of the
- * controller's list names both (`controller_caps`, `controller_caps_nintendo`, `controller_caps_playstation`,
- * `capture_pad`).
- * LIFTED (Dec 10, 2026, the second head of fault 11; the screens app builder's yes of 8:13 PM MT): the cells of
- * a controller alone. The view is told what is attached (src/app/core.ts, `handed`; the binder's `viewOf`), the
- * binder takes the tabs' element out where the tabs are not due and its `press` refuses a tab's press there.
- * What stays owed is the cells of a keyboard and a controller: the tabs over the keyboard's list are a form
- * the composing has not laid.
+ * NO CELL IS AN EXPECTED FAIL ANY MORE (the merge of main 567ee9a4 under this line, Dec 11, 2026). The cells of
+ * a keyboard and a controller stood as expected fails of fault 11 while no carried file laid the two tabs over
+ * the keyboard's list. Main's binder shows the lists by what is attached, off moments the composing laid for it
+ * (src/ui/binders/remap_keys.ts, `TABBED`, `ALONE`; row O2640): the four cells hold, the place and its row of
+ * tests/tools/skips.list.ts are out, and this line's own way of it (the binder taking the tabs out) went out
+ * with the merge.
  */
-const NO_TABS_FORM = 'the keyboard\'s list has no carried form under the two tabs';
-const OWED: Record<string, string> = {
-  ...Object.fromEntries(WINDOWS.map((window) => [`${window}, both`, NO_TABS_FORM])),
-};
-/** A test of a cell: an expected fail where `OWED` names the cell. */
-function cell(name: string, title: string, body: () => void): void {
-  const owed = OWED[name];
-  if (owed === undefined) it(title, body, TEST_MS);
-  else it.fails(`EXPECTED FAIL fault 11 (${name}: ${owed}): ${title}`, body, TEST_MS);
+function cell(_name: string, title: string, body: () => void): void {
+  it(title, body, TEST_MS);
 }
 
 describe('Remap keys bears its two tabs where a keyboard and a controller are attached, and none where one is (l.309)', () => {

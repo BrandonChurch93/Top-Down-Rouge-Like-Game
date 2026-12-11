@@ -168,6 +168,20 @@
     0.6
    ]
   },
+  "coins": {
+   "set": "coin",
+   "cutFrom": "rider-ride-1",
+   "keptPainted": [
+    "entry-1",
+    "flinch-3",
+    "headoff-3",
+    "death-2",
+    "death-3"
+   ],
+   "gold": 50,
+   "solid": 128,
+   "how": "THE COINS OF THE RUN ARE NO PAINT OF A KEY (the lead's ruling of Dec 5, 2026, 7:52 AM MT: `the Fox Plunder-Rider's loose coins come out of every key and are hung by the laying code when the Fox's laying is written`; the giants' painter's four needs of Dec 10, 2026, 3:04 AM MT). The cut takes every loose GOLD piece out of every key, with its faint rim, and writes into keys/index.json where each hung (`coins`: for each coin its middle, in canvas px from the part's anchor, x to the right as painted, y down the screen; the keys face right) and how many pieces went (`coinsTakenOut`). `set`: the clip of ONE key that holds the coin of the laying's layer (`coin-1`, with its edge and its flash as every key has them): `cutFrom`'s own loose coin where it hung on the body's canvas, a layer hung by an anchor of its own, the middle of its paint, as the Brigand Quarrelmaster's crossbow is (the giants' painter's way: src/world/bodies/big/tops.mjs, its head). `gold` (PICK): a loose piece is a coin when its paint's mean red stands this far over its mean blue, of 255; the coins of every key measure 90 or more, the caltrops of the spill 10 or less (MEASURED Dec 10, 2026), so the spill's key keeps its caltrops and loses its coin. A piece may be two coins that touch (the fourth key of Head Off) or one coin with a faint smear over it (the death's first key; the smear goes with its coin): its coins are its hearts, the pieces of its solid paint (`solid`, PICK: cover of a half or more, of 255) that lie at least half as deep inside it as its deepest pixel, and a coin's place is the middle of its heart. `keptPainted` (PICK, the knight's painter's, said to the giants' painter and taken by him): the keys whose spray is the act itself as the card asks it (baked.looseAtMostHow) keep their paint whole and hang no coin; in the death's two the loose pieces are the fox, the chest and its boards besides. The death's last key keeps its own rule (baked.looseTakenOut). Held by tests/world/rider/fox-coins.test.ts."
+  },
   "baked": {
    "passedIn": "passed-in/whole-five.json",
    "factorOfPassedIn": [
@@ -304,6 +318,10 @@
     "death-3": 16
    },
    "looseAtMostHow": "A key not named here may hold the run's three coins at most (over.coinsAtMost). The card asks a spray in these: headoff-3 `coins flying` (six asked), entry-1 `a spray of coins` (six asked), flinch-3 `a coin spurt` (five asked), death-2 `the fox tumbles off` (the fox and the chest are loose of the boar, five coins asked), death-3 `the chest bursts open` (ten coins asked, the two crowns, the goblet, the lid and the planks: sixteen pieces is the take's own count).",
+   "looseTakenOut": [
+    "death-4"
+   ],
+   "looseTakenOutHow": "A baked key named here keeps no loose piece: the cut takes out every piece of paint but the body, with its faint rim, and writes how many into keys/index.json (`looseTakenOut`). Row O1497 of the list, `the last keys hanging coins`, and the lead's ruling of Dec 5, 2026, 7:52 AM MT (`the Fox Plunder-Rider's loose coins come out of every key and are hung by the laying code when the Fox's laying is written; until then the keys keep them`). PICK, the knight's painter's (Dec 10, 2026): the death's last key alone today. It stands and fades to the fall's end, so a coin painted into it hangs still in the air for as long; it needs no layer of the laying, because nothing is hung in its place. Every other key keeps its coins until the laying hangs them: a key named here before that would show the Fox with no coin behind the chest.",
    "inTheAirAs": "move-5"
   }
  },

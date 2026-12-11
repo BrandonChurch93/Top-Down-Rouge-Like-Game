@@ -18,10 +18,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { WAITS_ON_A_LOOK, weaponLines } from '../../../src/world/effects/index';
+import { GROUND_LOOKS_WHERE_NO_WORD, isGroundShape } from '../../../src/scenes/level/kinds';
+import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import { MAW_PART, SNARE_LOOK, SNARE_PART } from '../../../src/world/effects/snares';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK, STORMWARD_BOLT, STORMWARD_SNARES } from '../../../src/world/effects/weapons';
@@ -120,9 +121,71 @@ describe('The Stormward Snares in the weapons\' register', () => {
     expect(lineOf(STORMWARD_SNARES).painter.dimInMark).toBe(true);
     expect(lineOf(STORMWARD_SNARES).forms).toBeUndefined();
   });
+});
 
-  it('WAIT, built and tested and not in the game\'s register: on the word `bolt` of the rules and on the scene\'s row that lays its snares on the ground; until both stand a bolt would be drawn as a sprung snare. (The trap\'s frame stands in the shared pack since the sheets builder\'s f7e6cb2c: this test holds nothing about a pack, so that it does not turn red at a join.)', () => {
-    expect(WAITS_ON_A_LOOK).toContain(STORMWARD_SNARES);
+// THE STORMWARD SNARES HAVE LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT, (1);
+// his FX41 of Dec 10, 12:05 AM MT: "your pick among your open rows"; the keeper's row O2557). They waited on two
+// things, and both stand on main since the landing of round B2 (817cc4b7, merged under this tree): the rules'
+// word `bolt` on the bolt's circle (src/sim/weapons/stormward_snares.ts; the scene hands it on the item as it is)
+// and the scene's row that lays a snare with no word on the ground (src/scenes/level/kinds.ts,
+// GROUND_LOOKS_WHERE_NO_WORD; a sprung one over the bodies, SNARES_SPRUNG_OVER_THE_BODIES). A WORKING LOOK under
+// the guard of the lead's fx20, never a finished one.
+describe('the Stormward Snares in the game\'s register', () => {
+  const PACKED = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> };
+  const packed: FrameBook = (name) => { const f = PACKED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  const handedBy = (): Map<string, { pack: string; painter: WorldPainter }> => {
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    return got;
+  };
+
+  it('HAVE LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held them and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays in every state of a snare and of a bolt what this file\'s clauses measure', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(STORMWARD_SNARES);
+    const got = handedBy();
+    const handed = got.get(`shape|${STORMWARD_SNARES}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${STORMWARD_SNARES}|`))).toEqual([`shape|${STORMWARD_SNARES}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    const own = weaponLines(packed).find((l) => l.look === STORMWARD_SNARES)!;
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      const b = sink(now); own.painter(it, b.sink);
+      expect(a.laid.order.length, what).toBeGreaterThan(0);
+      expect(a.laid, what).toEqual(b.laid);
+    }
+  });
+
+  it('THE TWO THINGS IT WAITED ON STAND ON THIS TREE: the rules write the word this painter reads on the bolt\'s circle, and the scene lays a waiting snare of the look that says no word on the ground, a sprung one and a bolt over the bodies', () => {
+    const rules = readFileSync(join(ROOT, 'src/sim/weapons/stormward_snares.ts'), 'utf8');
+    expect(rules).toContain(`what: '${STORMWARD_BOLT}'`);
+    expect(GROUND_LOOKS_WHERE_NO_WORD).toContain(STORMWARD_SNARES);
+    for (const state of ['tell', 'armed']) expect(isGroundShape(STORMWARD_SNARES, 'circle', undefined, state), state).toBe(true);
+    expect(isGroundShape(STORMWARD_SNARES, 'circle', undefined, 'live')).toBe(false);
+    for (const state of ['tell', 'armed', 'live']) expect(isGroundShape(STORMWARD_SNARES, 'circle', STORMWARD_BOLT, state), state).toBe(false);
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the trap\'s and the Bell\'s, and no other part\'s; the trap\'s as the pack\'s own script cuts them from the part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    const handed = handedBy().get(`shape|${STORMWARD_SNARES}|*`) ?? { painter: weaponLines(packed).find((l) => l.look === STORMWARD_SNARES)!.painter };
+    const seen = new Set<string>();
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed.painter(it, a.sink);
+      expect(a.laid.pics.length, what).toBeGreaterThan(0);
+      for (const pic of a.laid.pics) {
+        seen.add(pic.frame);
+        expect(PACKED.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(PACKED.sheets[PACKED.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    expect([...seen].every((f) => isTrap(f) || isBell(f))).toBe(true);
+    expect([...seen].some(isTrap)).toBe(true);
+    expect([...seen].some(isBell)).toBe(true);
+    for (const frame of [...seen].filter(isTrap)) {
+      const f = PACKED.frames[frame]!, cut = TRAP.get(frame)!;
+      for (const [v, w] of [[f.wL, cut.wL], [f.hL, cut.hL], [f.ax, cut.ax], [f.ay, cut.ay]] as [number, number][]) expect(Math.abs(v - w), frame).toBeLessThan(1e-6);
+    }
   });
 });
 

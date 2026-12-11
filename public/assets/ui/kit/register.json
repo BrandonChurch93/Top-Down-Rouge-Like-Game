@@ -35,6 +35,13 @@
     "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png": "9799eff584000e587fc8eba8e3ea0305ed82b750c59b2fe2b574df1187328e38",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png": "a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO1-1 - Destrier top left of six on sheet MO1 - 1672x941.png": "7deaf9efa834270b911fc239049f550585f8d942ba48654f25533f0245bc25fe",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png": "2dbba21461f54e0ef26d4f674cc44387bcc52c5f6d1a7fc1a4161b7fe9d3ef49",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png": "cac187e0254ea83d9285146a62b275a977b9907d3cf0fa16dcccc211e83dbb56",
@@ -2080,17 +2087,32 @@
     "cap.small": {
       "file": "kit/cap.small.webp",
       "size": [
-        386,
-        208
+        190,
+        103
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 386,
-        "h": 208
+        "w": 190,
+        "h": 103
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          386,
+          208
+        ],
+        "of": "assets-src/ui-kit/original/cap.small.cap.webp",
+        "scale": 0.49038461538461536,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "remap_keys/controller_caps_nintendo_computer_t150",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 386 x 208 px at 190 x 103: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/cap.small.cap.webp",
       "asked_by": [
         "remap_keys"
@@ -2135,22 +2157,43 @@
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.webp",
       "size": [
-        1405,
-        462
+        312,
+        102
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1405,
-        "h": 462
+        "w": 312,
+        "h": 102
       },
       "kind": "plate",
       "caps": [
-        232,
-        232
+        52,
+        52
       ],
-      "run": 941,
+      "run": 208,
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1405,
+          462
+        ],
+        "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
+        "scale": 0.22077922077922077,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "loadout/focus_ride_out_computer_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            232,
+            232
+          ],
+          "run": 941
+        },
+        "says": "made of 1405 x 462 px at 312 x 102: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png",
       "asked_by": [
@@ -3008,21 +3051,41 @@
     "flourish.rule": {
       "file": "kit/flourish.rule.webp",
       "size": [
-        1185,
-        72
+        791,
+        48
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1185,
-        "h": 72
+        "w": 791,
+        "h": 48
       },
       "kind": "piece",
       "middle": [
-        420,
-        764
+        280,
+        510
       ],
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1185,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/flourish.rule.png",
+        "scale": 0.6666666666666666,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "credits/first_viewing_computer",
+          "how": "composed"
+        },
+        "before": {
+          "middle": [
+            420,
+            764
+          ]
+        },
+        "says": "made of 1185 x 72 px at 791 x 48: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/flourish.rule.png",
       "asked_by": [
         "credits"
@@ -3431,17 +3494,35 @@
     "icon.banish": {
       "file": "kit/icon.banish.png",
       "size": [
-        72,
-        72
+        78,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 72,
-        "h": 72
+        "w": 78,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          72,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+        "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+        "scale": 1.0833333333333333,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "level_up/hand_fallback_only_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "72 x 72 px made 78 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
       "asked_by": [
         "level_up",
@@ -3453,17 +3534,35 @@
     "icon.banish.light": {
       "file": "kit/icon.banish.png",
       "size": [
-        72,
-        72
+        78,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 72,
-        "h": 72
+        "w": 78,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          72,
+          72
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.banish.png",
+        "of_sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+        "scale": 1.0833333333333333,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "level_up/hand_fallback_only_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "72 x 72 px made 78 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
       "copy_of": "icon.banish",
       "ink": true,
@@ -4119,17 +4218,35 @@
     "icon.hold": {
       "file": "kit/icon.hold.png",
       "size": [
-        61,
-        75
+        64,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 61,
-        "h": 75
+        "w": 64,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          61,
+          75
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+        "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+        "scale": 1.04,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "61 x 75 px made 64 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
       "asked_by": [
         "level_up",
@@ -4140,17 +4257,35 @@
     "icon.hold.light": {
       "file": "kit/icon.hold.png",
       "size": [
-        61,
-        75
+        64,
+        78
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 61,
-        "h": 75
+        "w": 64,
+        "h": 78
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          61,
+          75
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.hold.png",
+        "of_sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+        "scale": 1.04,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "banish_confirm/banish_carried_not_approved_sideways_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "61 x 75 px made 64 x 78: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
       "copy_of": "icon.hold",
       "ink": true,
@@ -4288,7 +4423,7 @@
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118. KIT 139 (Dec 10, 2026; O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: \"the hatchet and the glaive badges alike at a glance on the phones\"): THIS ONE'S SHAPE IS LAID LEFT FOR RIGHT (badges/make.py `MIRRORED`): the icon's own px, none redrawn, thickened, thinned or turned, its head now at the upper left, since the two icons are painted in one pose; on the coin the glaive leans the other way than its icon does in the hand. A PICK of the kit's builder, a working picture as before, NOT APPROVED.",
       "take": "original/redraw/icon.land_badge.flame.png",
       "from": "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png",
       "asked_by": [],
@@ -4599,17 +4734,35 @@
     "icon.reroll": {
       "file": "kit/icon.reroll.png",
       "size": [
-        69,
-        65
+        90,
+        84
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 69,
-        "h": 65
+        "w": 90,
+        "h": 84
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          69,
+          65
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+        "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+        "scale": 1.2923076923076922,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "chest/chest_summary_one_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "69 x 65 px made 90 x 84: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
       "asked_by": [
         "level_up",
@@ -4620,17 +4773,35 @@
     "icon.reroll.light": {
       "file": "kit/icon.reroll.png",
       "size": [
-        69,
-        65
+        90,
+        84
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 69,
-        "h": 65
+        "w": 90,
+        "h": 84
       },
       "kind": "piece",
-      "status": "not judged",
+      "status": "not approved",
+      "redrawn": {
+        "from": [
+          69,
+          65
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+        "of_sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+        "scale": 1.2923076923076922,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "chest/chest_summary_one_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "69 x 65 px made 90 x 84: made again larger by code of the record's own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record's sharpness; no take, nothing new was drawn; the record's file is untouched under original/; this file is a working picture, NOT APPROVED"
+      },
       "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
       "copy_of": "icon.reroll",
       "ink": true,
@@ -5982,6 +6153,188 @@
       ],
       "hold": "over"
     },
+    "picture.LA2": {
+      "file": "kit/picture.land2.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 2, Blackwood Weald: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA2 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA2` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA2`.",
+      "take": "original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA3": {
+      "file": "kit/picture.land3.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 3, Blighted Mire: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA3 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA3` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA3`.",
+      "take": "original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA4": {
+      "file": "kit/picture.land4.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 4, Scorched Wastes: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA4 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA4` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA4`.",
+      "take": "original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA5": {
+      "file": "kit/picture.land5.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 5, Frostpeak Pass: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA5 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA5` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA5`.",
+      "take": "original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA6": {
+      "file": "kit/picture.land6.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 6, Ashen Citadel: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA6 (references/approved/README.md l.67: \"All the enemies look really good, as well as the land areas\", word W4; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA6` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA6`.",
+      "take": "original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA7": {
+      "file": "kit/picture.land7.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 7, the fae land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA7 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA7` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA7`.",
+      "take": "original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
+    "picture.LA8": {
+      "file": "kit/picture.land8.webp",
+      "size": [
+        494,
+        278
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 494,
+        "h": 278
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 134, O2616 (the lead's yes of Dec 10, 2026, 7:54 AM MT). THE SAVED RUN'S LAND ON ITS CARD, land 8, the heavenly land: a WORKING PICTURE, NOT APPROVED IN THIS PLACE. The picture itself is the approved key picture LA8 (references/approved/README.md l.68: \"can we do LA7 and LA8?\", word W5; its byte copy under original/picked/, held to references/approved/MANIFEST.sha256), whole, reduced once (Lanczos) by assets-src/ui-kit/lands/make.py to the largest draw of the place in the judged windows and written as a WebP of the script's named quality; nothing cut, nothing repainted, nothing generated, none enlarged. WHY SMALL: the menus' pictures are loaded together while the menus stand (src/app/doorways/picture-memory.mjs), and seven paintings at their own size do not fit beside them; the painting at the size the Land view, the World Map and Mount won name waits on a hold by screen and is not this row. No carried layout names it: the binder of the saved run puts the run's own land into the picture of the Resume card and of the panel of the saved run (src/ui/binders/resume_panel.ts `showLand`), and the page reads the row `picture.LA8` from the menus' pack first, then from this register (src/ui/menu-pictures.ts `rowAddress`); so the row stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, and leaves the kit in the rev where the menus' pack holds a `picture.LA8`.",
+      "take": "original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ],
+      "hold": "menus"
+    },
     "picture.mount_aurochs": {
       "file": "kit/picture.mount_aurochs.webp",
       "size": [
@@ -6523,34 +6876,64 @@
     "pips.square.empty": {
       "file": "kit/pips.square.empty.webp",
       "size": [
-        236,
-        239
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 239
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          239
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_empty.webp",
+        "scale": 0.16736401673640167,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/single_purchase_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 239 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_empty.webp",
       "hold": "over"
     },
     "pips.square.filled": {
       "file": "kit/pips.square.filled.webp",
       "size": [
-        236,
-        238
+        40,
+        40
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 236,
-        "h": 238
+        "w": 40,
+        "h": 40
       },
       "kind": "piece",
       "status": "passed",
+      "trimmed": {
+        "from": [
+          236,
+          238
+        ],
+        "of": "assets-src/ui-kit/original/pips.square_filled.webp",
+        "scale": 0.16806722689075632,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "buy_confirm/upgrade_rank_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 236 x 238 px at 40 x 40: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/pips.square_filled.webp",
       "hold": "over"
     },
@@ -7630,11 +8013,13 @@
         "delete_save",
         "end_run_confirm",
         "evolution",
+        "evolve_fuse_choice",
         "fusion",
         "import_save",
         "land_view",
         "leave_prompt",
         "loadout",
+        "main_menu",
         "outfitter",
         "pause",
         "refund_confirm",

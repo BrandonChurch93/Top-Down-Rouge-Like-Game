@@ -22,8 +22,8 @@
 // is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
 // count, on a second page of each window. The count keeps the sizes of the textures held, and the pictures of
 // the menus are told by the sizes no other picture has. The page shows only what a screen asks, so every moment
-// that has a layout is shown first (window.game.moments(): all in the first window, each screen's first moment
-// in the others); the menus' pictures are then held, are not held in the run, the peak of that page stands
+// that has a layout is shown first (window.game.moments(): each screen's first moment, then all of them, in
+// every window); the menus' pictures are then held, are not held in the run, the peak of that page stands
 // under the danger line, and they are held again when the screens are shown after the run: as many of them as
 // the same showing held before it. The kit releases and loads them in its own time, so the ride is drawn until
 // none is held and that showing is made again after a rest until it holds them: each wait a condition under a
@@ -83,6 +83,18 @@
 // took since that showing began. With --write a ride that outlasted the idle time is red and nothing is
 // written (run it again, alone); without it, it is a NOTE: such a count can only be lower, and only more is a
 // fault.
+// THE MENUS' PLAYED ROW (the lead's rulings of Dec 10, 2026, 2:39 PM and 2:48 PM MT; game-plan/STORES.md l.175):
+// the menus' side is judged as the lands' side is, by a played row, and its judge is THE BOUND, by window: the
+// most the page held in all with every moment of every screen shown, plus the bytes of every row of the menus
+// of which the showing never made a picture, against the tripwire. "Made a picture of" is: the file was asked
+// of the site by the window's pages AND a texture of its own picture was laid on the card
+// (tests/doorways/menus-shown.mjs: told by its OWN FILE alone, never by a texture of its size); a fetch alone
+// does not pass. A row never made does not fail by itself: its bytes count against the line as if held, so no
+// row passes by a screen not shown. The lines of a window: what it held at the most and at which moment, how
+// many of its rows were made and never made; EVERY ROW NEVER MADE, by name with its bytes and why (lines
+// `picture-memory: NEVER MADE`), in each run; the bound under the tripwire; and the row: written with --write
+// (`menus` of the record, with the files made and never made), held to the page without it (a tenth of a MB
+// more held than the record says is red, and so is a file the record says made that this showing did not make).
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
@@ -93,15 +105,16 @@ import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { BOTS, recordRide, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
-import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, MENUS_ROW, MENUS_STATE, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, menusJudged, menusOfWindow, readMenusRow, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
-import { heldOfFiles } from './land-held.mjs';
+import { heldOfFiles, toldSizes } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
 import { GROUP_FIELD, LEVELS, changeFaults, changeTold, leaveFaults, levelFiles, levelsOf, lordLevels } from './level-held.mjs';
 import { liveScreens } from './live-screens.mjs';
 import { familyLine } from './window-opened.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
+import { LAID_DOOR, LAID_SCRIPT, menusMade, mostHeld } from './menus-shown.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -122,6 +135,8 @@ const BROWSERS_KIND = 'other';
 const holds = holdsOf(at(SHIPS));
 // What the page makes itself, a window a row: the bytes while the menus stand and in the ride after them.
 const made = [];
+// The menus' played row, by window measured: what it held at the most with every moment shown, the files made and never made.
+const menusShown = [];
 const WRITE = process.argv.includes('--write');
 // A MACHINE MADE SLOW (a check of the check; the lead's ruling of Dec 5, 2026, 2:16 AM MT: "red first by a
 // showing made slow"; "the same slow flag is run once on the HEAVY RIDE's own note"): `--slow <ms>` rests so
@@ -235,6 +250,8 @@ try {
     const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
     await context.addInitScript(clockScript(CLOCK_DOOR));
     await context.addInitScript(TALLY_SCRIPT);
+    // Which file's picture a texture is laid from (tests/doorways/menus-shown.mjs): what the menus' played row is told by.
+    await context.addInitScript(LAID_SCRIPT);
     // Every file the window's pages ask of the site, by its path, each to its count; and, apart, what the
     // browser asks for itself: a request of the kind BROWSERS_KIND, which no script and no tag of the page
     // began and whose bytes no script reads (the tab's icon, fetched once as a page loads: MEASURED Dec 5,
@@ -311,18 +328,24 @@ try {
     say(whole && m.again.runStands === true && inNext.textures === land.length && inNext.bytes === landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${inNext.textures} textures of the land's own sizes, ${mb(inNext.bytes)} MB; ${mb(m.again.liveBytes)} MB held in all, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
     // The menus' hold, by the page's own count, on a page of its own (the lines above stay as they were). The
     // page shows only what a screen asks, so the menus are made to stand: every moment that has a layout
-    // (window.game.moments(), no list typed here) is shown, all of them in the first window and the first
-    // moment of every screen in the others. Then the run is ridden: no texture of the menus' own sizes is held
-    // in it. Then the run is left and the screens are shown again: the menus' pictures are held again.
+    // (window.game.moments(), no list typed here) is shown, each screen's first moment first and then every
+    // moment, in EVERY window (the lead's ruling of Dec 10, 2026, 2:48 PM MT: "every moment is shown in each of
+    // the four windows and not in the first alone"; until then the first window alone showed them all). After
+    // each moment the page's count is read: THE MENUS' PLAYED ROW is the most held through that showing, and the
+    // rows of the menus it made a picture of (tests/doorways/menus-shown.mjs). Then the run is ridden: no
+    // texture of the menus' own sizes is held in it. Then the run is left and the screens are shown again: the
+    // menus' pictures are held again.
     if (menusOwn.length > 0) {
       const second = await context.newPage();
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, all, own, overScreens, overSizes, slowMs, shortMs, patienceMs, restMs, settleMs }) => {
+      const w = await second.evaluate(async ({ steps, laidDoor, own, overScreens, overSizes, slowMs, shortMs, patienceMs, restMs, settleMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
         const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held }, gone: undefined });
+        // The page's count after each moment drawn, in order: what the menus' played row is read from.
+        const counts = [];
         const show = async (every) => {
           const seen = new Set();
           let shown = 0;
@@ -333,6 +356,7 @@ try {
             seen.add(id);
             g.openScreen(id, name.slice(cut + 1));
             await g.draw();
+            counts.push({ at: name, peakBytes: window.__pictureMemory.peakBytes, liveBytes: window.__pictureMemory.liveBytes });
             shown += 1;
           }
           return shown;
@@ -344,8 +368,12 @@ try {
           // Each screen's first moment first: what the same showing must hold again after the run.
           let shown = await show(false);
           const first = snap();
-          if (all) shown = await show(true);
+          shown = await show(true);
           const stand = snap();
+          // The menus' played row: the counts through this showing and the layings by file, as they are now.
+          const through = counts.slice();
+          const laid = { ...(window[laidDoor] ?? null) };
+          const told = window[laidDoor] !== undefined;
           // L2: every moment of the screens over a ride, shown now: their pictures are drawn in this showing.
           const overFrom = performance.now();
           let overShown = 0;
@@ -439,9 +467,9 @@ try {
           // showing's pictures stand.
           let shownAgain = 0, again = snap(), againFrom = performance.now();
           const againWait = await until(async () => { againFrom = performance.now(); shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
-          return { shown, first, stand, overShown, overStand, overGoneMs, shortShown, shortTookMs, shortStand, overGone, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
+          return { shown, first, stand, through, laid, told, overShown, overStand, overGoneMs, shortShown, shortTookMs, shortStand, overGone, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0], own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, overSizes: overOwn, slowMs: SLOW_MS, shortMs: shortShowing(IDLE.idleMs), patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
+      }, { steps: STEPS, laidDoor: LAID_DOOR, own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, overSizes: overOwn, slowMs: SLOW_MS, shortMs: shortShowing(IDLE.idleMs), patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
@@ -468,6 +496,22 @@ try {
         // The ledger's row: the most the page makes itself while the menus stand, and in the ride after them.
         const most = (...snaps) => Math.max(...snaps.map((snap) => madeByThePage(snap, rows).bytes));
         made.push({ window: name, shown: most(w.first, w.stand, w.again), ride: most(w.atOnce, w.run, w.settled), fromTitle });
+        // THE MENUS' PLAYED ROW (the lead's rulings of Dec 10, 2026, 2:39 PM and 2:48 PM MT): the most the page
+        // held in all through the showing of every moment, and of this window's rows of the menus those the
+        // showing made a picture of (asked of the site by this window's pages AND a texture of its own picture
+        // laid on the card; a fetch alone does not pass). The rows never made are printed by name with their
+        // bytes in each run: their bytes count against the tripwire as if held (THE BOUND, `menusJudged`).
+        if (!w.told) say(false, `${name}: the page tells no layings by file: the menus' played row is not measured`);
+        else {
+          const mine = menusOfWindow(written.rows, m.family, written.families);
+          const told = menusMade({ rows: mine, asked: askedOf.keys(), laid: w.laid });
+          const top = mostHeld(w.through);
+          menusShown.push({ window: name, family: m.family, [MENUS_STATE]: top.held, at: top.at, moments: top.moments, made: told.made, never: told.never });
+          measures[measures.length - 1].menusShown = { ...top, files: mine.length, made: told.made.length, never: told.never };
+          const neverBytes = told.never.reduce((n, r) => n + r.bytes, 0);
+          say(top.moments >= w.shown && told.made.length > 0, `${name}: every moment of every screen is shown (${w.shown} moments; ${top.moments} counts read with each screen's first moment shown before them) and the page holds ${mb(top.held)} MB in all at the most, at ${top.at} (${top.held} bytes; ${mb(w.stand.liveBytes)} MB when the last was drawn); of this window's ${mine.length} rows of the ${MENUS} the showing made a picture of ${told.made.length} and never of ${told.never.length}, ${mb(neverBytes)} MB (${neverBytes} bytes), which count against the tripwire as if held`);
+          for (const r of told.never) console.log(`picture-memory: NEVER MADE  ${name}\t${r.file}\t${r.bytes}\t${r.why}`);
+        }
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
         // THE PLAYED ROW: the heavy ride, on this page, right after the screens were shown again.
         const heavyFrom = Date.now();
@@ -532,8 +576,14 @@ try {
     // window the level the ledger counts is ridden and holds of its land the table's bytes, no sheet more;
     // (2) in the tripwire's window ONE change of level is ridden by the game's own road, a stored ride's own
     // Victory and its Next press, and again by Retry: through it the land's own sheets never weigh more than
-    // the heavier of the two levels', and the page's peak is one a picture shows (tests/doorways/level-held.mjs,
-    // `changeFaults`); (3) in the tripwire's window a lord's Victory is ridden too, on a ride the check makes
+    // the heavier of the two levels', at any picture and at every texture made between two (the ride weighs
+    // them at every change of the page's count: tests/doorways/level-change.mjs, `watch`; judged by
+    // tests/doorways/level-held.mjs, `changeFaults`). MOVED on the trial of T64 (Dec 10, 2026): until then the
+    // page's whole peak was held against the most held beside the land at a picture with the heavier list, an
+    // inference that took a Victory's own lettering, made before the ride's was given back inside one picture,
+    // for a second list. What the whole peak holds over the pictures is told in the same line and judges
+    // nothing there; the peak itself is judged, as before, by the line after it (the card's peak and the
+    // tripwire); (3) in the tripwire's window a lord's Victory is ridden too, on a ride the check makes
     // (`lordRideOf`): it offers no Next; by Retry the same list is loaded again and is never held twice, by
     // Continue the land is left and let go (`leaveFaults`). In a tree without the table nothing of this is
     // ridden and the land is counted whole.
@@ -553,6 +603,11 @@ try {
         } catch (e) { return { fault: String(e.message ?? e) }; } finally { await one.close(); }
       };
       const ofLand = (snap) => heldOfFiles(snap, landWhole, rows);
+      // The land's own sheets at EVERY texture made through a change (the trial of T64, Dec 10, 2026): the sizes
+      // `ofLand` counts, handed to the ride of the change, which weighs them at every change of the page's count.
+      const watch = Object.fromEntries(toldSizes(landWhole, rows));
+      const landRead = (c) => ({ landPeakBytes: c.landPeakBytes, landLeastBytes: c.landLeastBytes, landPeakAt: c.landPeakAt });
+      const landSaid = (c) => `the land's own sheets at every texture made: at the most ${mb(c.landPeakBytes ?? Number.NaN)} MB, ${c.landPeakBytes} bytes, after ${c.landPeakAt}, at the least ${mb(c.landLeastBytes ?? Number.NaN)} MB`;
       // (1) The level the ledger counts.
       const r = await fresh(levelRide, { level: counted.level, steps: STEPS, seconds: SECONDS_AFTER, title: CHANGE.title, titleState: CHANGE.titleState }, `${name}: the ride of ${counted.level}`);
       if (r.fault) say(false, `${name}: the land's heaviest level ${counted.level} was not ridden: ${r.fault}`);
@@ -575,12 +630,12 @@ try {
       if (name === TRIPWIRE.window) {
         if (WON === null) say(false, `${name}: no stored ride of ${STORED}/ ends in ${CHANGE.won}: the change of level was not ridden`);
         else for (const [word, press] of [['Next', CHANGE.next], ['Retry', CHANGE.retry]]) {
-          const c = await fresh(changeRide, { file: WON.file, back: STEPS * SECONDS_AFTER, press, rideOut: CHANGE.rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the change of level by ${word}`);
+          const c = await fresh(changeRide, { file: WON.file, back: STEPS * SECONDS_AFTER, press, rideOut: CHANGE.rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS, watch }, `${name}: the change of level by ${word}`);
           if (c.fault || c.from === null || c.to === null) { say(false, `${name}: the change of level by ${word} (${WON.name}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
           const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
           const [from, to] = [side(c.from), side(c.to)];
           const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
-          const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+          const faults = changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) });
           // The figures of the clause, and the told one: what the peak holds over the most a picture shows (no judge).
           const told = changeTold({ from, to, samples, peakBytes: c.peakBytes });
           const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
@@ -588,11 +643,11 @@ try {
           const same = word === 'Retry';
           const road = c.pressed !== false && c.rode !== false && c.runStands && c.to.level !== null && (c.to.level === c.from.level) === same;
           say(road, `${name}: a change of level is ridden by the game's own road (${WON.name}, ${WON.file.steps} steps: ${c.from.level} to its end, on ${c.result}; ${press} pressed, then ${c.after}; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}${same ? ', the same level' : ', another level'})`);
-          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the heavier level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length ? `: ${faults.join('; ')}` : ''}`);
+          say(road && faults.length === 0, `${name}: through the change by ${word}, from ${from.level} to ${to.level}, the page never holds the lists of two levels (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(least.landBytes)} MB at the least, on ${least.at}, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the heavier level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length ? `: ${faults.join('; ')}` : ''}`);
           // With the land's heaviest level in the place of the heavier of the two ridden: what the ledger's row stands for.
           const withHeaviest = c.peakBytes - Math.max(from.landBytes, to.landBytes) + counted.bytes;
           say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the change by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of the heavier of the two ridden it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
-          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, most, least, told, withHeaviest, samples });
+          (measures[measures.length - 1].changes ??= []).push({ by: word, ride: WON.name, from, to, peakBytes: c.peakBytes, ...landRead(c), most, least, told, withHeaviest, samples });
         }
         // (3) A lord's Victory: no Next is offered; by Retry the same list is loaded again, by Continue the land is left.
         if (WON !== null) {
@@ -600,13 +655,13 @@ try {
           const won = lord.file?.end?.route === CHANGE.won;
           say(won, lord.fault ? `${name}: a lord's Victory was not ridden: ${lord.fault}` : `${name}: a ride of ${lord.level}, the lord's level of ${counted.land} by the data's own word, is made by the riders' own hands (rider ${lord.rider}, the seed of ${WON.name}, the window's own start, the knight not kept alive) and ends ${lord.file.end?.route ?? 'nowhere'} after ${lord.file.steps} steps${won ? '' : `: not ${CHANGE.won}, so a lord's Victory was not ridden`}`);
           if (won) for (const [word, press, rideOut] of [['Retry', CHANGE.retry, CHANGE.rideOut], ['Continue', CHANGE.continue, null]]) {
-            const c = await fresh(changeRide, { file: lord.file, back: STEPS * SECONDS_AFTER, press, rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS }, `${name}: the lord's Victory by ${word}`);
+            const c = await fresh(changeRide, { file: lord.file, back: STEPS * SECONDS_AFTER, press, rideOut, steps: STEPS, seconds: SECONDS_AFTER, draws: DRAWS, watch }, `${name}: the lord's Victory by ${word}`);
             const leaves = rideOut === null;
             if (c.fault || c.from === null || (!leaves && c.to === null)) { say(false, `${name}: the lord's Victory by ${word} (${lord.level}) was not ridden: ${c.fault ?? 'no ride on one side of it'}`); continue; }
             const side = (snap) => ({ level: snap.level ?? 'no level', heldBytes: snap.liveBytes, landBytes: ofLand(snap).bytes });
             const [from, to] = [side(c.from), leaves ? null : side(c.to)];
             const samples = c.samples.map((x) => ({ at: `${x.at} (${x.screen})`, heldBytes: x.liveBytes, landBytes: ofLand(x).bytes }));
-            const faults = leaves ? leaveFaults({ from, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES }) : changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES });
+            const faults = leaves ? leaveFaults({ from, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) }) : changeFaults({ from, to, samples, peakBytes: c.peakBytes, grainBytes: PAGE_GRAIN_BYTES, ...landRead(c) });
             const told = changeTold({ from, to: to ?? from, samples, peakBytes: c.peakBytes });
             const most = samples.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a));
             const last = samples[samples.length - 1];
@@ -614,12 +669,12 @@ try {
             const road = c.pressed !== false && c.from.level === lord.level && offered.includes(press) && !offered.includes(CHANGE.next) && c.after !== c.result && (leaves || (c.rode !== false && c.runStands && c.to.level === lord.level));
             say(road, `${name}: a lord's Victory is ridden by the game's own road (${lord.level} to its end, on ${c.result}, which offers ${offered.length} controls${offered.includes(CHANGE.next) ? `, ${CHANGE.next} among them` : `, no ${CHANGE.next} among them`}; ${press} pressed, then ${c.after}${leaves ? ', and no ride after it' : `; ${CHANGE.rideOut} pressed, then a ride of ${c.to.level ?? 'no level'}, the same level`})`);
             say(road && faults.length === 0, leaves
-              ? `${name}: through the lord's Victory by ${word}, out of ${from.level}, the land is let go and nothing of it is held twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(last.landBytes)} MB at the last picture, on ${last.at}; held in all ${mb(from.heldBytes)} MB in the ride left, ${mb(last.heldBytes)} MB at the last; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`
-              : `${name}: through the lord's Victory by ${word}, from ${from.level} to ${to.level}, the page never holds the level's list twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`);
+              ? `${name}: through the lord's Victory by ${word}, out of ${from.level}, the land is let go and nothing of it is held twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(last.landBytes)} MB at the last picture, on ${last.at}; held in all ${mb(from.heldBytes)} MB in the ride left, ${mb(last.heldBytes)} MB at the last; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`
+              : `${name}: through the lord's Victory by ${word}, from ${from.level} to ${to.level}, the page never holds the level's list twice (${samples.length} pictures and presses read; the land's own sheets ${mb(from.landBytes)} MB in the ride left, ${mb(to.landBytes)} MB in the ride begun; held in all ${mb(from.heldBytes)} MB, then ${mb(to.heldBytes)} MB; the most at a picture ${mb(most.heldBytes)} MB, on ${most.at}; the most beside the land ${mb(told.besideBytes)} MB, on ${told.besideAt}, and with the level's list ${mb(told.limitBytes)} MB, ${told.limitBytes} bytes; the page's own peak through it ${mb(c.peakBytes)} MB, ${c.peakBytes} bytes; ${landSaid(c)}; held between two pictures: ${told.betweenBytes} bytes, told and not judged)${faults.length > 0 ? `: ${faults.join('; ')}` : ''}`);
             // With the land's heaviest level in the place of the lord's: what the ledger's row stands for.
             const withHeaviest = c.peakBytes - from.landBytes + counted.bytes;
             say(road && c.peakBytes <= cardPeak && withHeaviest <= cardPeak && withHeaviest < TRIPWIRE.bytes, `${name}: the peak through the lord's Victory by ${word}, ${mb(c.peakBytes)} MB, stands under the ledger's peak (${mb(cardPeak)} MB on the card), and with the land's heaviest level ${counted.level} in the place of ${from.level} it is ${mb(withHeaviest)} MB, under the tripwire of ${TRIPWIRE.mb} MB`);
-            (measures[measures.length - 1].lord ??= []).push({ by: word, level: lord.level, rider: lord.rider, seed: lord.seed, steps: lord.file.steps, offered, from, to, peakBytes: c.peakBytes, most, last, told, withHeaviest, samples });
+            (measures[measures.length - 1].lord ??= []).push({ by: word, level: lord.level, rider: lord.rider, seed: lord.seed, steps: lord.file.steps, offered, from, to, peakBytes: c.peakBytes, ...landRead(c), most, last, told, withHeaviest, samples });
           }
         }
       }
@@ -629,10 +684,18 @@ try {
   // The ledger's row of the page's own textures: written, or held to the page.
   if (menusOwn.length > 0) {
     const all = made.length === windows.length;
+    // The menus' played row as the record holds it, and THE BOUND of each window measured, judged as the ledger
+    // judges it (`menusJudged`, on this run's own counts): under the tripwire, in every window.
+    const menusRecord = Object.fromEntries(menusShown.map((w) => [w.window, { family: w.family, [MENUS_STATE]: w[MENUS_STATE], at: w.at, moments: w.moments, made: w.made, never: Object.fromEntries(w.never.map((r) => [r.file, r.bytes])) }]));
+    if (menusShown.length > 0) {
+      const judged = menusJudged({ ...written, menus: { windows: menusRecord } });
+      for (const b of judged.windows) say(b.bytes < judged.tripBytes, `${b.window}: THE BOUND of the menus' side, ${mb(b.bytes)} MB, stands under the tripwire of ${TRIPWIRE.mb} MB (${mb(b[MENUS_STATE])} MB held in all at the most with every moment of every screen shown, at ${b.at}, and ${mb(b.neverBytes)} MB of the ${b.never.length} rows of the ${MENUS} the showing never made a picture of, counted as if held; ${b.bytes} bytes of ${judged.tripBytes})`);
+    }
+    say(menusShown.length === windows.length, `the menus' played row was measured in ${menusShown.length} of the ${windows.length} windows`);
     if (WRITE) {
       // The record holds both rows or is not written: the page's own textures and what the heavy ride held beside its land.
-      const whole = all && heavy.length === windows.length && heavy.every((h) => h.within);
-      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }]))));
+      const whole = all && heavy.length === windows.length && heavy.every((h) => h.within) && menusShown.length === windows.length;
+      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }])), menusRecord));
       say(whole, `${PAGE_RECORD} is written from the ${made.length} of ${windows.length} windows measured (${made.map((m) => `${m.window}: ${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride`).join('; ')}) and from the heavy ride of ${heavy.length} of them (\`${PLAYED}\`; ${heavy.map((h) => `${h.window}: ${mb(h[PLAYED_STATE])} MB beside the land at ${h.at}`).join('; ')})${whole ? '; make the ledger again (node src/app/doorways/picture-memory.mjs)' : ': NOT WRITTEN, a window was not measured, its heavy ride did not stand on every moment or outlasted the library\'s idle time'}`);
     } else {
       const record = readPageRow();
@@ -655,6 +718,18 @@ try {
         say(over.length === 0, `${h.window}: the heavy ride holds no tenth of a MB more beside its land than the ledger's row says (${mb(h[PLAYED_STATE])} MB at ${h.at}, ${h[PLAYED_STATE]} bytes measured${says ? `, ${says[PLAYED_STATE]} in the row at ${says.at}, ${h[PLAYED_STATE] - says[PLAYED_STATE]} apart` : ''}; ${says ? `${PAGE_RECORD}, \`${PLAYED}\`` : `${PAGE_RECORD} holds no such row of this window: write it (--write) and make the ledger again`}${over.length ? '; the mend is --write and the ledger made again, never a hand\'s edit' : ''})`);
       }
       say(heavy.length === windows.length, `the heavy ride was measured in ${heavy.length} of the ${windows.length} windows`);
+      // The menus' played row, held to the page the same way: a tenth of a MB more held than the record says is
+      // red, and so is a file the record says made that this showing did not make (the ledger counts the rows
+      // not in the record's `made` as if held; a row it wrongly leaves out would stand in no count).
+      const menusSays = readMenusRow();
+      for (const w of menusShown) {
+        const says = menusSays?.windows?.[w.window];
+        const over = overTheRow([w], menusSays, PAGE_GRAIN_BYTES, [MENUS_STATE]);
+        const now = new Set(w.made);
+        const mine = new Set([...w.made, ...w.never.map((r) => r.file)]);
+        const unmade = says ? says.made.filter((f) => mine.has(f) && !now.has(f)) : [];
+        say(over.length === 0 && unmade.length === 0, `${w.window}: with every moment shown the page holds no tenth of a MB more in all than the ledger's row says, and makes a picture of every file the row says made (${mb(w[MENUS_STATE])} MB at ${w.at}, ${w[MENUS_STATE]} bytes measured${says ? `, ${says[MENUS_STATE]} in the row at ${says.at}, ${w[MENUS_STATE] - says[MENUS_STATE]} apart; ${w.made.length} files made, ${says.made.length} in the row` : ''}${unmade.length > 0 ? `; NOT MADE now, made by the row: ${unmade.slice(0, 5).join(', ')}${unmade.length > 5 ? `, and ${unmade.length - 5} more` : ''}` : ''}; ${says ? `${PAGE_RECORD}, \`${MENUS_ROW}\`` : `${PAGE_RECORD} holds no such row of this window: write it (--write) and make the ledger again`}${over.length > 0 || unmade.length > 0 ? '; the mend is --write and the ledger made again, never a hand\'s edit' : ''})`);
+      }
     }
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });

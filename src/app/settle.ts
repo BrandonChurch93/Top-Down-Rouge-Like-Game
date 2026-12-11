@@ -16,27 +16,87 @@
 // gives the last lord none to open (src/sim/boss/lords/numbers.ts, `lordSection`: `opensLand` null). So his
 // first Clear is owed with its ending, and the road that shows it is the core's (src/app/core.ts, `ending`).
 //
-// THE RECORDS (OWED O2012, the app's half; `recordsOf` below): the level's Longest survived and the land's best
-// lord fight, written in the same commit as the receipt on every route that ends a ride.
+// THE TALLIES (OWED O354; l.99, G4; l.101, G5: "Record actual kills, Bestiary, Longest survived ... on every
+// terminal route"; l.224, J18: "Both record the wave time, true kills"; l.127, H5: committed with the receipt).
+//  - LONGEST SURVIVED (G4: "keeps the greater of the saved best and this run's wave-clock time"): the level's
+//    record rises where the ride's wave clock is past it; a tie keeps what stood. PICK, THE UNIT (the plan says
+//    "time" and names no unit; the save takes any amount, src/app/save/account.ts): SECONDS of the wave clock,
+//    the rules' ticks over the step rate, so that the record means the same in a build whose step rate is
+//    another. The other reading (the rules' ticks, whole) would move with the rate. A ride that survived no
+//    time writes none. Kept on a Clear too (G5, "every terminal route"); that the map shows Cleared in its
+//    place after the first clear is the map's (G4).
+//  - THE BESTIARY (G4: "Enemy types recorded in the Bestiary add one slain count per true kill"; "Boss helper
+//    deaths count ... not lifetime kills, Bestiary"; "a Runner escape increments ... not its slain count"): the true kills by
+//    body. The rules' state holds no kill by body (src/sim/contract/types.ts, `Stats`), so the page counts them
+//    from the events as they are told (src/app/core.ts, `slay`) and hands the count here (the save's `RideTallies`,
+//    which rides in the ride's record so that a ride taken up again keeps it: src/app/save/run-save.ts); a
+//    body the Bestiary does not record is counted nowhere.
 //
-// NOT DONE here, each owed with the screens that show it: the other tallies (the Bestiary's counts, the
-// deeds), the doors of Main earned, the NEW badge of a mount won (`fresh`: no screen takes a mount out of it
-// yet).
-import type { RunEnd, SimData, State } from '../sim/contract/index';
+//  - THE LORD'S BEST OF A LOST FIGHT (l.105, G7: "Update the level's lord record only if the remaining health
+//    share is lower than the saved best, or there was no previous lord loss. A tie keeps the previous record";
+//    "Nothing is paid for this fight record"): the fight of the loss is the rules' (src/sim/field/index.ts,
+//    `Receipt.fight`: a loss inside a formed ring, never a Clear, never the warning), so a ride saved inside
+//    the ring and abandoned has it too (G6; the "paused checkpoint" of G7). It is a lord's where the level's
+//    row says so of that fight. The save keeps it by LAND (src/app/save/account.ts, `records.lord_best`: a
+//    land has one lord, on one level).
+//    PICK (the plan says "remaining health share" and no unit): the record is the SHARE, the health left over
+//    the health whole, from 0 to 1, as the receipt's own bar reads it (src/ui/binders/results.ts). To undo:
+//    one line here and the map's reader.
+//
+// THE DEEDS' PROGRESS AND THEIR GRANTS (OWED O2722; l.101, G5) are laid last, by src/app/deeds.ts, on the
+// account as the lines below leave it, and the ride's EVIDENCE for the deeds that count over all rides (the
+// forms made, the rises) is handed to the save for the receipt.
+//
+// NOT DONE here, owed with the screens that show it: the Runner's escape record (G4). The NEW mark of a mount
+// won is written here (`fresh`); no screen shows it on a mount or takes it out yet (the Stable's, its binder's
+// owner's). The doors of Main earned are the core's (`earnDoors`).
+import { buildData, stepHz } from '../sim/contract/index';
+import type { RunEnd, State } from '../sim/contract/index';
 import { receiptOf } from '../sim/field/index';
-import { landCode } from './save/index';
-import type { Account, Json, Settlement } from './save/index';
+import { CLEAR, layDeeds } from './deeds';
+import { knownIds, landCode } from './save/index';
+import type { Account, Json, Receipt, RideTallies, Settlement } from './save/index';
 
-/** The route of a level won, as the rules name it (src/sim/contract/types.ts, EndRoute). */
-export const CLEAR: RunEnd['route'] = 'clear';
+/** The route of a level won, as the rules name it (its one home is src/app/deeds.ts, whose receipts read it too). */
+export { CLEAR };
 
-/** The settlement of an ended ride. `state` is the rules' state at the end (its `run.end` is the report). */
-export function settlementOf(state: State, end: RunEnd): Settlement {
+/**
+ * The settlement of an ended ride. `state` is the rules' state at the end (its `run.end` is the report);
+ * `tallies` what the page counted of the ride, none where it counted nothing.
+ */
+export function settlementOf(state: State, end: RunEnd, tallies?: RideTallies): Settlement {
   const start = state.meta.start;
   const land = landCode(state.meta.level.land);
   const level = state.meta.level.level;
   const won = lordWon(state, end);
   const ending = endingOwed(state, end);
+  const lost = lordLost(state);
+  /** The tallies, the clear, the mount won and the presentation owed. */
+  const lay = (draft: Account, receipt: Receipt): void => {
+    // The tallies, on every terminal route (G5).
+    const name = String(start.level), survived = state.clock.wave / stepHz();
+    if (knownIds().levels.has(name) && survived > (draft.records.longest[name] ?? 0)) draft.records.longest[name] = survived;
+    for (const [body, count] of Object.entries(tallies?.slain ?? {})) {
+      if (knownIds().bestiary.has(body) && count > 0) draft.records.bestiary[body] = (draft.records.bestiary[body] ?? 0) + count;
+    }
+    // The lord's best of a lost fight: the lesser share alone, a tie keeps (G7).
+    if (lost !== null && land !== null && knownIds().lands.has(land) && lost < (draft.records.lord_best[land] ?? Infinity)) draft.records.lord_best[land] = lost;
+    // A level won is a level cleared, once (the save refuses a level named twice).
+    if (end.route !== CLEAR || land === null) return;
+    const done = draft.clears[land] ?? [];
+    if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
+    if (won === null) return;
+    // A mount won is NEW from the win (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it); one the profile
+    // holds is not won again (l.89, F6), so its mark, once taken out by the screen that showed it, stays out.
+    if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) {
+      draft.unlocks.mounts.push(won.mount);
+      if (!draft.fresh.includes(won.mount)) draft.fresh.push(won.mount);
+    }
+    // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
+    if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
+  };
+  // The ride's every true kill (G4); a count of before that key holds the kills by body alone, and they stand for it.
+  const kills = tallies?.kills ?? Object.values(tallies?.slain ?? {}).reduce((sum, count) => sum + count, 0);
   return {
     level: String(start.level),
     route: end.route,
@@ -44,77 +104,28 @@ export function settlementOf(state: State, end: RunEnd): Settlement {
     mountUsedId: start.loadout.mount,
     end: structuredClone(end) as unknown as Json,
     ...(won !== null && won.mount !== '' ? { mountAwardedId: won.mount } : {}),
-    // A level won is a level cleared, once (the save refuses a level named twice).
-    ...(end.route === CLEAR && land !== null
-      ? {
-        also: (draft, receipt) => {
-          const done = draft.clears[land] ?? [];
-          if (!done.includes(level)) draft.clears[land] = [...done, level].sort((a, b) => a - b);
-          if (won === null) return;
-          if (won.mount !== '' && !draft.unlocks.mounts.includes(won.mount)) draft.unlocks.mounts.push(won.mount);
-          // Owed at the end of the list: the save keeps it oldest first (F6: "If several are deferred, show the oldest first").
-          if ((won.mount !== '' || won.land !== '' || ending) && !draft.pending.some((e) => e.run_id === receipt.run_id)) draft.pending.push({ run_id: receipt.run_id, mount: won.mount, land: won.land, ending });
-        },
-      }
-      : {}),
+    // The ride's evidence for the deeds that count over all rides, on every route (catalogue l.156); a ride with none says so.
+    evidence: { evolved: [...(tallies?.evolved ?? [])], fused: [...(tallies?.fused ?? [])], rises: state.stats.rises ?? 0 },
+    also: (draft, receipt) => {
+      lay(draft, receipt);
+      // The deeds last: they read the tallies, the clears and the receipts as this settlement leaves them (G5).
+      layDeeds(draft, { state, won: end.route === CLEAR, kills });
+    },
   };
 }
 
-/** The route of a ride saved and left, as the rules name it: no end of a ride (exact-rules l.112). */
-const LEFT: RunEnd['route'] = 'leave';
+let data: ReturnType<typeof buildData> | null = null;
 
 /**
- * THE RECORDS OF A RIDE'S END (OWED O2012, the app's half; the screens app builder's lot of Dec 10, 2026, 5:17 PM
- * MT; tests/app/records-written.test.ts). What the account keeps of an ended ride beside its receipt, or null
- * where the end writes none:
- *  - `records.longest`, by the level's id: "Longest survived keeps the greater of the saved best and this run's
- *    wave-clock time" (game-plan/GAME-PLAN-exact-rules.md l.99, G4), "on every terminal route" (l.101, G5; the
- *    table of the routes, l.109 to l.115: Clear, Death or Fall, End the run, Restart and Abandon each name G4;
- *    Save and leave, l.112, "no terminal records or grants"). The time is the rules' own word of the end
- *    (src/sim/field/index.ts, Receipt.waveTick: "the wave clock's tick at the end"), which stands still through
- *    a boss's warning and his fight (SCREENS-menus.md l.487: `Longest survived 15:00` beside "16:48 total").
- *  - `records.lord_best`, by the land's id: "On a terminal loss while inside a formed boss or lord ring ...
- *    Update the level's lord record only if the remaining health share is lower than the saved best, or there
- *    was no previous lord loss. A tie keeps the previous record" (l.105, G7; l.231, J25: 40%, then 22%, "the
- *    map's best becomes 22%"; then 37%, "the map record stays 22%"). The fight a loss ended in is the rules'
- *    own word too (Receipt.fight: null on Clear and outside a formed ring); the lord's is the fight whose row
- *    of the level is the lord's.
- * PICKS, each where the plan says no more, each with its undo:
- *  (a) The plan gives the stored figures no unit. `longest` is kept in the wave clock's own ticks, as the rules
- *      hold it and as the clock's words are made (src/ui/bind.ts `clockText`). To undo: one line, `wave` below.
- *  (b) `lord_best` is kept as the share of his health left, of one whole (remaining over maximum), which is what
- *      a bar's fill reads. To undo: one line, `left` below.
- *  (c) The lord's record is kept under the land's id, as the form holds it (src/app/save/account.ts,
- *      `lord_best` by a land); the plan says "the level's lord record" and a land holds one lord's level.
- *  (d) The records ride BESIDE `settlementOf` (`withRecords`) and not in its `also`: tests/app/save-wiring.test.ts
- *      (not this hand's) holds that the settlement of a ride not won names no `also`. To undo: fold this into
- *      `settlementOf` and turn that line.
- * NOT DONE: a page with no save (its account in memory holds no record of a level, src/ui/binders/g2/account.ts
- * `Kept.records`); the fight's identity and health in the account's receipt (G7), which holds the rules' RunEnd.
+ * The share of a lord's health left where the ride was lost inside his ring (l.105, G7; the head of this file);
+ * null where the rules name no fight of the loss, or the fight is no lord's by the level's row.
  */
-export function recordsOf(state: State, end: RunEnd, data: SimData): ((draft: Account) => void) | null {
-  if (end.route === LEFT) return null;
-  const receipt = receiptOf(state);
-  const level = state.meta.start.level;
-  const wave = receipt?.waveTick ?? state.clock.wave;
-  const land = landCode(state.meta.level.land);
-  const fight = receipt?.fight ?? null;
-  const lords = fight !== null && data.level(level).fights[fight.fight]?.row.lord === true;
-  const left = fight !== null && lords && land !== null && fight.maxHp > 0 ? fight.hp / fight.maxHp : null;
-  return (draft) => {
-    const longest = draft.records.longest[level];
-    if (longest === undefined || wave > longest) draft.records.longest[level] = wave;
-    if (left === null || land === null) return;
-    const best = draft.records.lord_best[land];
-    if (best === undefined || left < best) draft.records.lord_best[land] = left;
-  };
-}
-
-/** A settlement with the records of its end written in the same commit (l.127, H5: "together"). */
-export function withRecords(settlement: Settlement, state: State, end: RunEnd, data: SimData): Settlement {
-  const records = recordsOf(state, end, data);
-  if (records === null) return settlement;
-  return { ...settlement, also: (draft, receipt) => { settlement.also?.(draft, receipt); records(draft); } };
+export function lordLost(state: State): number | null {
+  const fight = receiptOf(state)?.fight ?? null;
+  if (fight === null || !(fight.maxHp > 0)) return null;
+  data ??= buildData();
+  if (data.level(state.meta.start.level).fights[fight.fight]?.row.lord !== true) return null;
+  return fight.hp / fight.maxHp;
 }
 
 /**

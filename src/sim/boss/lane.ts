@@ -56,30 +56,20 @@ function alongOf(lane: Lane): { long: number; ux: number; uy: number } {
 }
 
 /**
- * The shape a lane is told by, and so the ground it may hurt on.
- * STAND-IN (the manager's ruling BUILD-36, in the lead's words of Dec 3, 2026, 5:01 PM MT: "where a reader
- * cannot take a box yet, the lunge's own pick ('capsule as wide as the lane that does not reach past either
- * end of it') with the card's rectangle carried in the hazard's mark for the paint: it leaves the
- * rectangle's four corners unhurt, errs in the rider's favour, and is a STAND-IN ... the box is where it
- * ends"): a capsule as wide as the lane, its two round ends drawn in by its half width, so that it lies in
- * the rectangle end to end. It ends when every reader of a hazard's shape takes the contract's box: this
- * function then returns laneBox.
- * PICK (the same words name no lane shorter than it is wide, which holds no such capsule; ENEMIES-bosses.md
- * l.260 "8 L long or to the ring wall if that is nearer"): there the capsule lies across the lane, as long
- * as the lane is wide and as wide as the lane is long, and it too leaves only the four corners. A lane of
- * no length holds no ground: its shape is its one place, with no width. To undo: the box.
+ * The shape a lane is told by, and so the ground it may hurt on: its card's rectangle, the contract's box,
+ * its four corners with it ("nothing of a lane hurts beyond its card's rectangle", and nothing of the
+ * rectangle is left out; GAME-PLAN-settings.md l.133, "against the card's shape").
+ * THE STAND-IN IS ENDED (the keeper's rows O779 and O842). The ruling BUILD-36, in the lead's words of Dec 3,
+ * 2026, 5:01 PM MT, let a capsule drawn in at the two ends stand "where a reader cannot take a box yet ...
+ * the box is where it ends". Every reader of a hazard's shape takes the box now (the lead's run of
+ * tests/sim/integration/box-readers.test.ts on main, Dec 10, 2026, 4:41 AM MT; his word of 6:19 AM MT), so
+ * the capsule is gone, and with it the pick it needed for a lane shorter than it is wide (a capsule laid
+ * across the lane): a short lane is its short rectangle.
+ * A lane of no length holds no ground: its shape is its one place, with no width.
  */
-export function laneTold(lane: Lane): Shape & { kind: 'capsule' } {
-  const { long, ux, uy } = alongOf(lane);
-  const mx = (lane.x0 + lane.x1) / 2;
-  const my = (lane.y0 + lane.y1) / 2;
-  if (long >= lane.r + lane.r) {
-    const half = long / 2 - lane.r;
-    return { kind: 'capsule', x0: mx - ux * half, y0: my - uy * half, x1: mx + ux * half, y1: my + uy * half, r: lane.r };
-  }
-  const r = long / 2;
-  const half = long > 0 ? lane.r - r : 0;
-  return { kind: 'capsule', x0: mx + uy * half, y0: my - ux * half, x1: mx - uy * half, y1: my + ux * half, r };
+export function laneTold(lane: Lane): BoxShape | (Shape & { kind: 'capsule' }) {
+  if (alongOf(lane).long > 0) return laneBox(lane);
+  return { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x0, y1: lane.y0, r: 0 };
 }
 
 /** How far a place is from the lane's rectangle: nothing inside it. */

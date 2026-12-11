@@ -3,6 +3,311 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 33: THE HORSE-THIEF'S HOUNDS' COPIES CANNOT BE PINNED, HELD ON THE REAL LOOP; ITS TODO LIFTED (Dec 10, 2026; written 11:32 AM MT, the clock read; one line mended 11:33 AM, by the clock read before and after that commit)
+
+A piece of the land's own order (tests of tests/lands/la7), picked by me while no order waits (addendum 052, rule 24).
+The plan's clause: game-plan/boss-cards/LA7-gloaming-glade.md l.196, "The Horse-Thief's own shadow is never a Fae
+Glamour copy, and its hounds' copies cannot be pinned" (with l.193 and l.194). It stood as a todo of
+tests/sim/boss/runner-la7.test.ts, whose made fight holds no hound and no copy.
+
+### What is held
+
+- NEW, tests/lands/la7/runner-copies.test.ts (commit 657759c65493da614221a7f510becc56e42618fa, and one word of its
+  head in ea274cc882a59daa97866d4da132a179b035a07c): on the Runner's plain fight of the land (LA7.3 by the data), each
+  of the bed's two seeds, 6 tests. The ride is runner-loop.test.ts's (elite-ride.ts's hand), the knight at the tail.
+  On the first tick a hound's copy stands beside the stretched shadow and off its head, the test's own hand PUTS the
+  knight on the middle of the copy: the copy pops on that tick (the pop's word said), nothing is pinned, the fight is
+  not open, the shadow stays stretched. On the next tick he is PUT on the middle of the head of the Horse-Thief's own
+  shadow: pinned, and the fight open.
+- MEASURED (LA7_SAY, both seeds alike in ticks): the ring locked at tick 182; the copy met before tick 1216, its
+  middle 13.64 L and 13.40 L from the middle of the shadow's head; popped at tick 1216; pinned and open at tick 1217.
+- LIFTED with it, in commit ea274cc8: the todo of tests/sim/boss/runner-la7.test.ts (l.465) and its row of
+  tests/tools/skips.list.ts (148 rows to 147), both lent by name by their owner, the scaffold builder (his mail of
+  11:28 AM MT: "YES ... a comment in its place that names tests/lands/la7/runner-copies.test.ts AND says in your own
+  words what it does not hold"). No test and no expect of his file is touched. LEFT in the list of the land's boss
+  files, MEASURED by `rg` over the list: one todo, tests/sim/boss/skylord-la7.test.ts, "any mark inside the cloud
+  is drawn on top of the haze (l.140): the picture's", which waits for the painting (NOT NOW). (This line said at
+  first that none was left: a fault of mine, read before the mail and mended in the next commit.)
+
+### What it does not hold, MEASURED
+
+- A MUTANT of my own src/sim/boss/runner-la7.ts (the seam `shies` made to pin when the knight's footprint covers the
+  middle of a STANDING copy; put back by `git checkout`, the tree clean): the new test exit 0, 6 passed: NOT CAUGHT.
+  The copy's pop comes first on the tick (the enemies' look, before the Horse-Thief's seam is asked), so no copy
+  stands under the knight when a pin is asked. The test holds what the loop does to a knight on a copy by the plan's
+  two rules (ENEMIES-behaviours.md l.594, "a rider or weapon touch pops it"; LA7 l.194, the pin), not that line of
+  code. The scaffold builder's reading, STATED: "the bend it misses reaches no state the tick allows".
+- The stronger form: not held. A PROBE (a scratch test of my folder, removed; 8 rides: plain and stronger, two seeds,
+  the knight at the tail or ridden at the nearest copy; exit 0, 10.11 s): ticks a copy stood beside a stretched
+  shadow: plain, at the tail 153 and 143, ridden at the copy 64 and 52; stronger 0, 0, 18, 0. In no ride did the
+  knight's footprint cover a copy's middle under a stretched shadow (the nearest 2.03 L): his weapons pop the copy
+  first (the keeper's row O2381). Hence the knight is put, not ridden.
+
+### PICKS (2, both in the head of tests/lands/la7/runner-copies.test.ts)
+
+- l.196 names no way a knight would try to pin a copy: the one way l.194 names, his footprint over a middle, here the
+  copy's. To undo: another place of the copy.
+- The knight is put, not ridden (the probe above). To undo: a ride of a knight who reaches a copy, when the bed holds
+  such a rider.
+
+### MEASURED on the tree of ea274cc8, each run alone and niced, 11:29 to 11:32 AM MT (the logs' own times)
+
+`node tools/skips.mjs --check` exit 0 (147 places, 147 rows); `npx tsc --noEmit` exit 0; `npx vitest run
+tests/sim/boss/runner-la7.test.ts tests/tools/skips.test.ts` exit 0, 2 files, 45 passed, 0 failed, 2.76 s; `LA7_SAY=1
+npx vitest run tests/lands/la7 tests/tools/skips.test.ts tests/no-clock.test.ts` exit 0, 19 files, 727 passed, 0
+failed, 112.67 s; `npm run build` exit 0. NOT RUN: the whole npm test (the lead's rule); the sound's lists (no file of
+the sound moved since c8f4bd5a). NOT MOVED: every file of src/, every stored ride, src/data/MANIFEST.json.
+
+### Notes of the line since LAND-7 32
+
+- The lead's cm172 (11:09 AM MT): 832e410f takes the place of c8f4bd5a in the list of the round after; named by me to
+  the landing builder at 11:14 AM. FOR THE JOIN: over the boss' roles builder's 3ba694ef the skips' list counts one
+  fewer than this head's 147 (STATED by him for his cut, not merged by me).
+- O2712 (nine lines of tests/sim/boss/breaker-la7.test.ts hand the length NEAR to `toBeCloseTo`): I asked the boss
+  builder for the row; his NO (11:20 AM): done by floor reader 3 with his yes,
+  6d49d1f2ee36c56d985deb61b4142bf52f7475ab (READ by me, not run: one commit over main, his file alone, the nine lines
+  through `sameLength`). MEASURED by me on a scratch copy in my folder (removed) and said to him: the nine held to
+  NEAR pass, 40 of 40; with the stone of my src/sim/boss/breaker-la7.ts laid 3/10 L short of the wall (put back) the
+  file as it stands on main still passes 40 of 40 and the nine held to NEAR give 1 failed, 39 passed. Nothing of mine
+  is handed for it.
+- O2720 (a block is heard once; the sound's row): floor reader 3 named his head at 11:14 AM,
+  26f6e2197ea122e14bf8d9eaa22062ba07325190, one commit over main: tests/sound/block-heard-once.test.ts (the file I
+  lent him, new) and one row of the skips' list. READ by me, not run. By the lead's ruling pm191 the cure is the rider
+  and field's builder's; nothing of it is in src/sound. Not under this head.
+- A FAULT OF MINE: my ask to the boss builder bore the stamp "11:22 AM MT", typed and not read; the clock read 11:18
+  AM just after. Said to him at 11:20 AM. And a chain of measures started at 11:29 AM over a script of mine that had
+  stopped on its own check (nothing written): stopped by me at once, its logs not used.
+- NOT TAKEN: O2516 (the stretch's state ends one tick after the ride for the gate begins): its cure is in src/, and no
+  stored ride may move by the land's order.
+
+## LAND-7 32: THE TODO OF THE COURTIER'S BENT BOLTS ON THE REAL LOOP IS LIFTED, WITH ITS ROW (the keeper's row O2382) (Dec 10, 2026; written 11:08 AM MT, the clock read)
+
+A small piece, taken by the lead's cm168 (idle with no order: one row of the keeper's list that waits on nothing, with
+its owner's yes). The row O2382 is the Land 7 team's own and waited on the landing of round B: MEASURED, the boss
+builder's head fac5da5b155386e23b836b4d04047dfb832df95d lies under main 57b00891 (`GIT_NO_LAZY_FETCH=1 git merge-base
+--is-ancestor`, exit 0), so the guard written in LAND-7 2 and LAND-7 3 (no edit of a boss land file before the merge
+of the boss builder's head) is met.
+
+WHAT MOVED, in commit 73e8a238582c5a351249cf9b7b4560a9d30e3569 (tree 30f1021b), two files, both outside the land's
+folder and both lent by name by their owner, the boss' roles builder (his mail of 11:04 AM MT: "YES, LENT BY NAME for
+the keeper's row O2382 and no more"):
+
+- tests/sim/boss/marksman-la7-lure.test.ts: the describe "what waits for another hand" with its one `it.todo` ("on the
+  real loop, in her fight of a level, her burst is bent bolts") is out; a comment naming the ride that holds it stands
+  in its place. No test and no expect of the file is touched.
+- tests/tools/skips.list.ts: the row of that todo is out (149 rows to 148) and a LIFTED note is laid over the list.
+  The words of the file's old note of Dec 6 that name the todo (l.19, lent too) are left as they stand: they tell what
+  was done that day.
+
+WHAT HOLDS IT: tests/lands/la7/fights-ride.test.ts, "the Courtier's bursts are bent bolts: each bolt a thing of
+several pieces (boss-cards/LA7-gloaming-glade.md l.76)", on a ride of her fight of LA7.5 that is always on.
+
+MEASURED on the tree of the commit, each run alone and niced, 11:04 to 11:07 AM MT (the logs' own times): `node
+tools/skips.mjs --check` exit 0 (148 places, 148 rows); `npx tsc --noEmit` exit 0; `npx vitest run
+tests/sim/boss/marksman-la7-lure.test.ts tests/tools/skips.test.ts` exit 0, 2 files, 41 passed, 0 failed, 3.09 s;
+`LA7_SAY=1 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 115.12 s;
+`npm run build` exit 0.
+
+FOR THE JOIN, STATED by the boss' roles builder and not merged by me: his listed head 3ba694ef takes another row out
+of the same list 21 lines below this one (the todo of O1988), so over both the list counts 147; the two cuts lie
+apart.
+
+NOT MOVED: no file of src/, no stored ride, src/data/MANIFEST.json. NOT RUN: the whole npm test (the lead's rule); the
+sound's lists (no file of the sound moved since c8f4bd5a). PICKS: none. STILL OPEN of the same kind: the todo of
+tests/sim/boss/runner-la7.test.ts l.465 (the hounds' copies cannot be pinned), not taken here.
+
+## LAND-7 31: THE LINE CARRIES THE SOUND'S SECOND HEAD OF SOUND 51 (O2680), A JOIN AND A MOVER OF THE DATA SET BY THE DATA AGENT'S COMMITS (Dec 10, 2026; written 10:57 AM MT, the clock read)
+
+No file of tests/lands/la7 is written by this section's head. Its piece is the sound's
+(work/reports/core_math_builder.md, SOUND 51, the second of its two heads): the burrowers' loop ends at the last body
+of its kind up. Under it lie, by one merge each and with no clash, the data agent's
+942bd540b838f7b56495b1e2c51605ed40c2e379 and the weapons helper's 1344fdf272720955e8e7359602a84c2625b356fd (the lead's
+cm171, 9:50 AM MT: "No NO to your one lay"). `src/data/MANIFEST.json` MOVES, by the data agent's commits and by none
+of mine: the data set f1b4fb7e... to b82af4df728c750639d1d73b5ba5b446fe7669576eb2d392c676146e797618c6. No stored ride
+is touched by me. The order of the land ("no stored ride and no MANIFEST may move") is met by my own commits; the
+join's move is the data agent's, said in the first line of my mail.
+
+MEASURED on the tree of the cure (d807d662, tree 82130eeb), each run alone and niced, 9:29 to 9:49 AM MT: `npx tsc
+--noEmit` exit 0; `node tools/skips.mjs --check` exit 0 (149 places, 149 rows); `LA7_SAY=1 npx vitest run
+tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 114.44 s; `npm run build` exit 0.
+The land's tests are green over the moved data set.
+
+THE FILE LENT (LAND-7 30): the bosses' builder named his head again at 9:42 AM MT,
+0fbaa7767536c2e7239ac8889242047f4563bfd1, "held by the lead for the round after this one"; 52 of 52 there (STATED by
+him). READ by me, not run: its commit ba0d2ca0 changes the file by 23 lines in and 8 out, on its reading alone as
+lent: the lane keeps its told shape with a word `square`, the gap of a box is the signed gap of a turned rectangle
+(past an end, beside a side, the nearer edge inside), the throw lets a box through, the head's words say the box; no
+expect is moved. Not under this head.
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none of the land's. Rows for the keeper: none of the land's from
+this section.
+
+## LAND-7 30: THE LINE CARRIES THE SOUND'S SOUND 51 (ITS FIRST HEAD); ONE FILE OF THE LAND LENT BY NAME (Dec 10, 2026; written 9:27 AM MT, the clock read)
+
+No file of tests/lands/la7 is written by this section's head; its piece is the sound's (SOUND 51, the first of its two
+heads, the row O2681: work/reports/core_math_builder.md). `src/data/MANIFEST.json` is the blob main 57b00891 holds; no
+stored ride moved, no file of src moved.
+
+LENT, by name: tests/lands/la7/giant-pounce.test.ts to the bosses' builder for his J 121 (the keeper's rows O779,
+O842: a lunge's told shape becomes its card's box, the contract's, in place of the stand-in capsule). His ask of 8:09
+AM MT (MEASURED by him on his mover: the file 52 failed of 52, all at its throw on a shape that is no capsule); my yes
+of 8:10 AM MT, on its reading alone: the lane keeps its told shape as a box or a capsule, the gap of a box is measured
+as a rectangle's, the head's words say the box, and no expect of a count, a time or a place moves. His head:
+0fbaa7767536c2e7239ac8889242047f4563bfd1 on agent/boss-39, handed by him to the lead; 52 of 52 there (STATED by him).
+It is not under this head and I have not read its diff yet: UNKNOWN to me until I do.
+
+MEASURED on this head's tree before the records (9cf7c28b, tree a9142500), each run alone and niced, 9:24 to 9:27 AM
+MT: `node tools/skips.mjs --check` exit 0 (149 places, 149 rows); `LA7_SAY=1 npx vitest run tests/lands/la7
+tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 115.32 s; `npm run build` exit 0. `npx tsc
+--noEmit` exit 0 (9:11 AM MT).
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none of the land's. Rows for the keeper: none of the land's from
+this section.
+
+## LAND-7 29: MAIN 57b00891 (THE THIRD ROUND, LANDED) UNDER MY LINE BY ONE MERGE (Dec 10, 2026; written 7:43 AM MT, the clock read)
+
+The lead's cm168 (5:43 AM MT): "MAIN IS NOW 57b00891ece29f0883179de1aeb3f2093a1a3a6c ... Your next ONE head stands
+over this main by ONE merge of main, never a rebase, never force". The merge is
+3e631f868d57c7142d0d3a3b51e9bc9cf106b03e (main fetched by its full sha, 4,649 MB free before). No file of Land 7 is
+written by this section's head but this record; the head's other piece is the sound's (SOUND 50,
+work/reports/core_math_builder.md). `src/data/MANIFEST.json` is the blob main holds; no stored ride moved.
+
+MEASURED:
+- The merge: two clashes, neither in a file of mine (tests/tools/skips.list.ts, work/reports/enemies_builder.md), both
+  closed as main holds the file. No file of tests/lands/la7 differs by name between my head before the merge and the
+  merged tree (git diff --name-only --no-renames 74a4df61 3e631f86): the line held already what the round landed.
+  `tests/lands/la7/huntsman-snap.test.ts` is one blob (a1325d2d) on the cure head 90b51248 of LAND-7 28, on main and
+  here: the round took the cure as handed.
+- On the merged tree, each run alone and niced, 6:52 to 7:02 AM MT: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest
+  run tests/lands/la7 tests/tools/skips.test.ts` exit 0, 17 files, 719 passed, 0 failed, 123.23 s; `node
+  tools/skips.mjs --check` exit 0 (149 places, 149 rows; no row of a file of tests/lands/la7); `npm run build` exit 0.
+
+NOT RUN: the whole npm test (the lead's rule). PICKS: none new. Rows for the keeper: none of the land's from this
+section.
+
+## LAND-7 28: A SNAP CUT BY THE BOSS'S WARNING, A CURE OVER THE JOIN OF T63 (Dec 10, 2026; written 2:56 AM MT, the clock read)
+
+The lead's cm7r165 (2:30 AM MT) and the landing builder's mail (2:33 AM MT): on the trial head of the third round,
+01ed7086e1347ff52c001c4fe75c6e49fc3c19a4, `tests/lands/la7/huntsman-snap.test.ts` is red. One file of mine is
+changed, that file; no file of the game, no data, no stored ride. `src/data/MANIFEST.json` is not moved.
+
+THE CURE HEAD, handed 2:52 AM MT and read by the lead (ld7t, 2:55 AM MT: in the landing builder's hands for the
+third round, the pick stands): 90b51248b0ffcf8abb6ccc06562d50352f896f98, branch `agent/land-7-t63-cure`, ONE commit
+over 01ed7086. The same file is laid on my own line in the commit of this section, so that the line holds what the
+round holds.
+
+RED FIRST, MEASURED on 01ed7086 (fetched by its sha, 4,832 MB free before), alone and niced: `npx vitest run
+tests/lands/la7/huntsman-snap.test.ts` exit 1, 2 failed and 14 passed of 16, 98.87 s: in STAY "the knight who stays
+is hurt once by each Snap told" (l.336) and in OUT "ground beyond 1.60 L goes completely safe" (l.363), each
+"TypeError: actual value must be number or bigint, received object": `o.snap.at` is null.
+
+THE CAUSE, MEASURED by a probe that is in no sha (a copy of the file that printed the ride's last events): the fault
+was the test's, not the rules' and no other owner's. On LA7.7, seed 20261202, the Huntsman tells an Orbit at tick
+2606 (held 22 ticks by the knight's weapons), its Snap at tick 2700, and at tick 2701 the rules say `bossWarning`
+and `eliteWithdrawn` of him; no mark of his card stands after it. That is the plan's own rule,
+game-plan/ENEMIES-elites.md l.19 (LR4): "The instant a boss or lord `boss_warning_s` 3.00 s warning begins ...,
+every living elite halts, cancels any in-progress attack tell, active ground hazard ... and withdraws cleanly". The
+ride ends on the tick he is gone, so the Snap's first live tick (2751) is never ridden and `at` stays null. On main
+817cc4b7 the same ride tells no Orbit before the warning (the say file of the merge, LAND-7 27): until the join no
+ride of the file had a Snap cut, and the file read each told Snap as one that struck. UNKNOWN, and not owed (ld7t):
+which head of the round made him tell that Orbit before the warning.
+
+THE CURE, in the file alone: the ride keeps the tick of `eliteWithdrawn` and counts the marks of the card left
+standing when it ends; a Snap he is withdrawn before the first live tick of is CUT; what a Snap does to the knight
+(STAY: hurt once inside the disk; OUT: not hurt past the rim) is asked of the Snaps not cut, and a Snap neither cut
+nor ridden to its first live tick fails by a word of its own; one new test holds the cut Snap: told as every other,
+never live, hurting no knight who stays, no mark of the card left once he is withdrawn. No expected fail, no row of
+the kept list.
+
+MEASURED on the cure tree (90b51248), each run alone and niced:
+
+- the file: 17 passed of 17, exit 0, 97.11 s. Under LA7_SAY: 26 rides, 4 of them ended by his withdrawal (2 STAY, 2
+  OUT), no mark left in any; 6 Snaps told to STAY and 6 to OUT, 1 cut in each.
+- two bites, each red and the file restored (cmp): the cut never read (`cut = false`): 2 failed, the two cases of
+  the round again, now by the word "the ride ended before its first live tick, and no withdrawal cut it"; every Snap
+  read as cut (`cut = true`): 3 failed, the new test among them.
+- `npx tsc --noEmit` exit 0; `npx vitest run tests/lands/la7 tests/tools/skips.test.ts` 17 files, 719 passed, 121.20
+  s, exit 0; `node tools/skips.mjs --check` exit 0 (147 rows).
+
+MEASURED on my own line with the same file (main 817cc4b7's rules, the tree of this commit), alone and niced: `npx
+tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run tests/lands/la7 tests/tools/skips.test.ts` 17 files, 719 passed,
+121.81 s, exit 0; `node tools/skips.mjs --check` exit 0 (154 rows). Under LA7_SAY there: 26 rides, 4 ended by his
+withdrawal, no mark left in any, 10 Snaps told, none cut.
+
+PICK (marked at its line in the file; the lead's ld7t: it stands): ENEMIES-elites.md l.19 says "the instant" the
+warning begins, and no line says whether a mark whose first live tick is the warning's own tick still strikes. It is
+read as cut; a hit of it would turn the test of the cut Snap red. No ride has met that tick. To undo: `<` for `<=`.
+
+NOT RUN: the whole npm test; the build (no file the build reads is touched).
+
+## LAND-7 27: MAIN 817cc4b7 UNDER MY LINE, AND THE JUDGED RIDER OF LAND 7 (Dec 10, 2026; written 2:26 AM MT, the clock read)
+
+No file of the game is touched by me in this section. `src/data/MANIFEST.json` is the same blob on my head and on
+main 817cc4b7: the merge brings main's data set (1a474400) and stored rides, I moved none.
+
+### 1. The merge (the lead's LD7Q, 1:08 AM MT Dec 10: "merge it under your line only where ... your next piece needs it")
+
+Commit 661d526162d5f20aab70df3d4036cd6e7749a0be (parents 804896be, 817cc4b7), pushed 1:22 AM MT, not handed in by
+itself. My next piece (SOUND 50, in work/reports/core_math_builder.md) rides today's rules, so it needs main. Two
+clashes closed by hand:
+
+- `tests/tools/skips.list.ts`: main's rows taken; six rows stay out (la2 level-4-ride D2, la3
+  first-meetings D3 twice, la6 first-meetings D2, la7 first-meetings D1, la7 queen-helpers D2); my notes kept. 154
+  rows. MEASURED: `node tools/skips.mjs --check` exit 0.
+- `work/reports/enemies_builder.md`, NOT MINE: both sides kept whole, the section of 8:18 PM of my side first, no
+  line written by me. Said to the lead in the mail of this head.
+
+MEASURED on the merge, each run alone and niced: `npx tsc --noEmit` exit 0; `LA7_SAY=1 npx vitest run
+tests/lands/la7 tests/tools/skips.test.ts` 17 files, 718 passed, 134.39 s, exit 0; `npx vitest run tests/sound
+tests/engine-math.test.ts tests/no-clock.test.ts` 25 files, 446 passed, 315.90 s, exit 0; `npm run build` exit 0.
+Under LA7_SAY 188 of 190 printed lines are the same as on 804896be; two moved with main's rules and no test of mine
+moved with them: one ride of the Giant on LA7.2 (seed 20261202, its blows) and one place of a snare in huntsman-snap
+on LA7.6.
+
+The lead's ld7p (10:32 PM MT Dec 9), done then and written here: the boss builder's J 106 (7605e4d1) merged on a
+scratch tree, nothing pushed; the six loops of the land rode THE SAME, and only the printed list of bossOpen in
+giant-loop moved (210 events to 144). The finding of one step at the end of the Runner's escapes went to the keeper
+in one line at 10:33 PM MT Dec 9.
+
+### 2. The judged set of land-7 is red by its RIDER, not by the land's pace (the lead's ld7r, 1:40 AM MT; ruled in ld7s, 1:51 AM MT)
+
+The capture builder's trial (his mail of 1:42 AM MT, STATED): `node tools/judged.mjs --set land-7 --tries 20` on
+24315943 finds no seed; the rider `expected` dies on LA7.1 in 7 rides of 7 and on LA7.5 in 32 of 32.
+
+STATED, read at the source: `tools/lib/judged-ride.mjs` l.74 (the same file on 24315943 and on my tree, by cmp)
+starts its rider by `bots.riderStart(ask.rider, { level, view, modelWay: false, data })`: no `banked`, no
+`buyOrder`. `bots/riders.ts` l.193 to l.195 reads `banked ?? 0`, so the judged `expected` holds no rank and no
+Revive in any land: he is the rider `none` under another name. `bots/command.ts` l.399 to l.401 hands him the gold
+his land is come to with (`readLandArrival`); the judged tool does not.
+
+MEASURED, 1:43 to 2:25 AM MT, each run alone and niced, on my head 5a709bb1 (main 817cc4b7 and one test file of the
+sound), data set 1a474400, wide window, the model's seeds 0 to 9, `node bots/run.mjs --level L --seeds 10 --rider
+R`, every run exit 0 ("bots: PASS 10 of 10 rides reached an end without error"); the start of each ride read from
+its replay file:
+
+| Level | Rider | What he holds | Clears | 95% interval | The ends, in steps | The plan's band (BALANCE.md) |
+|---|---|---|---|---|---|---|
+| LA7.1 | expected | 42 ranks, the Revive (165,392 gold banked) | 10 of 10 | 72.2 to 100.0 | clear at 38,457 to 44,572 | l.45: 90% or more; reads met |
+| LA7.1 | none | no rank, no Revive | 0 of 10 | 0 to 27.8 | death at 7,298 to 23,623 | l.45: may be near 0 |
+| LA7.5 | expected (the land's gold alone) | 42 ranks, the Revive | 8 of 10 | 49.0 to 94.3 | 8 clears at 42,326 to 53,362; deaths at 10,835 and 31,551 | l.47: 55 to 85% for the land mean; reads met |
+| LA7.5 | none | no rank, no Revive | 0 of 10 | 0 to 27.8 | death at 8,683 to 25,357 | l.47: near 0 |
+
+So the land meets the plan's own rows for the rider the plan means, and the rider with nothing dies as the plan says
+he may. The model prints no cell for LA7.1 or LA7.5 (the tables say so); its campaign row of Land 7 reads L1 100 and
+L5 78 (BALANCE.md l.515). On LA7.5 the command says its `expected` is not the plan's whole rider: he holds the
+land's gold and nothing of levels 1 to 4. Chests of the expected rider: LA7.1 a median of 6 a clear (least 5, most
+6), LA7.5 6 (least 4, most 7).
+
+A CORRECTION of my first line to the lead (1:48 AM MT): I wrote 171,550 gold before Land 7, read from BALANCE.md
+l.514; the command rides the corrected copy's 165,392 (research/round8/model/balance_model_corrected_output.txt
+l.16), which buys 42 ranks, not the 43 of BALANCE.md l.515. The two tables differ; which stands is no question of
+mine and I mark nothing.
+
+RULED by the lead (ld7s): the rider's start in the judged tool, not the land's pace; no row of the land and no
+number of the plan moves; the cure is the capture builder's, in his tool. Nothing of mine changes. NOT RUN: the
+judged command itself; any window but the wide; any seed of the bed (the command rides the model's seeds); the whole
+npm test.
+
 ## LAND-7 26: THE RUNNER'S LOOP ON THE REAL LOOP (Dec 9, 2026; written 10:25 PM MT, the clock read)
 
 One new file of mine, `tests/lands/la7/runner-loop.test.ts`, and this record. No file of the game is
