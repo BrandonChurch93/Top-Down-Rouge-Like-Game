@@ -16,7 +16,7 @@ import { describe, expect, it, vi } from 'vitest';
 import heldBy from '../../../src/world/effects/held-by.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { HATCHET_BURST, HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
 import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
@@ -209,15 +209,31 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     }
   });
 
-  it('THE FIREBALL\'S OWN BLAST IS NOT MOVED, and its reach is the picture\'s fact the burst is sized by: on its own circle its paint reaches HATCHET_BURST_PAINT_REACH times the radius at the most over its life, the same share on any circle; its ring of embers, laid whole on that circle, HATCHET_BURST_RING_REACH times', () => {
+  // THE LEAD'S WORD OF DEC 10, 2026, 10:17 PM MT (fx92): "THE FIREBALLS OWN BLAST at 1.40 times its circle: the same line holds
+  // for it as for the burst, within a tenth before the piece is called finished, a failing test first, and it comes after the
+  // shots word, not before." The shot's word (`by`, src/contracts/world.ts) stands on main c8fa7029. Until this clause the
+  // Fireball's blast was held here as NOT MOVED, past a tenth of its circle (fx90, "that one is ruled apart").
+  it('THE FIREBALL\'S OWN BLAST REACHES THE CIRCLE THE RULES HURT IN AND NOT PAST IT: at its farthest over its life the paint a player sees lies within a tenth of the circle\'s radius, on every rank\'s radius, the evolved one and each at the cap of Area, and on no share of its life past the tenth; so does its ring of embers alone; the pictures\' own facts stand', () => {
     const fireR = settingNumber(FIREBALL_PART_SETTING);
-    const over = (size: number): number => Math.max(...Array.from({ length: LIFE_STEPS + 1 }, (_, k) => reach(fireball(k / LIFE_STEPS, size)))) / size;
-    expect(over(fireR)).toBeCloseTo(HATCHET_BURST_PAINT_REACH, 2);
-    expect(over(R)).toBeCloseTo(over(fireR), 9);
-    // ruled apart (fx90): the Fireball's blast itself reaches past a tenth of its circle, and stays as it is
-    expect(over(fireR)).toBeGreaterThan(1 + TENTH);
-    const ring = FRAMES.get(RING)!;
-    expect(reach([{ frame: RING, x: 0, y: 0, sx: ring.wL, sy: ring.hL, rot: 0, tint: 0xffffff, alpha: 1, ax: ring.ax, ay: ring.ay, add: false }]) / fireR).toBeCloseTo(HATCHET_BURST_RING_REACH, 2);
+    const cap = settingNumber('area_mult_cap');
+    const radii = [...new Set([...settingNumbers('w_fireball_radius_L'), fireR])];
+    const lives = (size: number, only?: string): number[] => Array.from({ length: LIFE_STEPS + 1 }, (_, k) => reach(fireball(k / LIFE_STEPS, size).filter((p) => only === undefined || p.frame === only)) / size);
+    expect(radii.length).toBeGreaterThan(1);
+    for (const size of [...radii, ...radii.map((r) => r * cap)]) {
+      const all = lives(size);
+      expect(Math.max(...all), `radius ${size}`).toBeLessThanOrEqual(1 + TENTH);
+      expect(Math.max(...all), `radius ${size}`).toBeGreaterThanOrEqual(1 - TENTH);
+      for (const [k, far] of all.entries()) expect(far, `radius ${size} share ${k / LIFE_STEPS}`).toBeLessThanOrEqual(1 + TENTH);
+      const ringAlone = Math.max(...lives(size, RING));
+      expect(ringAlone, `the ring, radius ${size}`).toBeLessThanOrEqual(1 + TENTH);
+      expect(ringAlone, `the ring, radius ${size}`).toBeGreaterThanOrEqual(1 - TENTH);
+    }
+    // the same share of its circle on any radius
+    expect(Math.max(...lives(R))).toBeCloseTo(Math.max(...lives(fireR)), 9);
+    // THE PICTURES' OWN FACTS, which the Fireball's blast and Wildfire Volley's burst are both sized by: each frame laid whole, by hand, on the circle it was cut for
+    const whole = (frame: string): number => { const f = FRAMES.get(frame)!; return reach([{ frame, x: 0, y: 0, sx: f.wL, sy: f.hL, rot: 0, tint: 0xffffff, alpha: 1, ax: f.ax, ay: f.ay, add: false }]) / fireR; };
+    expect(whole(FLAME)).toBeCloseTo(HATCHET_BURST_PAINT_REACH, 2);
+    expect(whole(RING)).toBeCloseTo(HATCHET_BURST_RING_REACH, 2);
   });
 
   it('NEVER DRAWN LARGER THAN ITS FILE: at the cap of Area, in the sharpest window, no picture of the burst is wider or taller than the pack\'s own frame of it, on any tick of its life', () => {
