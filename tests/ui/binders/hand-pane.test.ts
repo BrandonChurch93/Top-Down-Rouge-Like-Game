@@ -28,7 +28,7 @@ import { fallbackCard } from '../../../src/sim/cards/hand';
 import type { HandCard } from '../../../src/sim/contract/index';
 import { kids } from '../../../src/ui/bind';
 import * as hand from '../../../src/ui/binders/hand-detail';
-import { controlId } from '../../../src/ui/compose';
+import { controlId, takesPress } from '../../../src/ui/compose';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { textScales } from '../../../src/ui/window-rule';
 import { carried, G2_READS_FILES_MS } from './g2-kit';
@@ -54,7 +54,9 @@ const paneOf = (elements: LayoutElement[]): LayoutElement | undefined => element
  * that leaves the pane out of the hand's count leaves it out too. The pane is the first of the name.
  */
 const pressOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.name === door.PANE && el !== paneOf(elements));
-const rowsOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.role === 'row' && el.name.startsWith('card ') && el.name !== door.PANE);
+/** How a hand's file names a card (src/ui/binders/level_up.ts, `isCard`). */
+const CARD_NAMED = 'card ';
+const rowsOf = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.role === 'row' && el.name.startsWith(CARD_NAMED) && el.name !== door.PANE);
 /** The files that lay a pane, and those that lay none. */
 const withPane = (): Filed[] => files().filter((of) => paneOf(of.file.elements) !== undefined);
 /** As many cards as a file has rows, each its own thing: the rules' two cards of supplies by turns, copied. */
@@ -213,7 +215,7 @@ describe('the pane beside the rows is handed the card of the row that wears its 
     expect(found, found.join('\n')).toEqual([]);
   }, READS_PANES_MS);
 
-  it('the pane takes a press: one clear thing is laid after it under the pane\'s own name, in the pane\'s own place, in the rows\' role, with no part, picture or words of its own, pressed as the place after the last row shown; none where the pane is hidden', () => {
+  it('the pane takes a press: one clear thing is laid after it under the pane\'s own name, in the pane\'s own place, in a role that takes a press and is not the rows\' (no reader of the cards by their rows counts it), with no part, picture or words of its own, pressed as the place after the last row shown; none where the pane is hidden', () => {
     const found: string[] = [];
     const panes = withPane();
     expect(panes.length).toBeGreaterThan(0);
@@ -234,7 +236,12 @@ describe('the pane beside the rows is handed the card of the row that wears its 
         const [thing] = press;
         if (elements.indexOf(thing!) !== elements.indexOf(pane) + 1) found.push(`${where}: it is not laid after the pane`);
         if (JSON.stringify(thing!.box) !== JSON.stringify(pane.box)) found.push(`${where}: its place is ${JSON.stringify(thing!.box)}, the pane's ${JSON.stringify(pane.box)}`);
-        if (thing!.role !== rowsOf(elements)[0]!.role) found.push(`${where}: its role is ${thing!.role}`);
+        // It takes a press and is no row: a reader of the hand's cards by their rows (the rows' role and the name
+        // `card ...`, as the hand's binder, its parts and the app's tests read them) finds the file's rows alone.
+        if (!takesPress(thing!)) found.push(`${where}: its role, ${thing!.role}, takes no press`);
+        if (thing!.role === rowsOf(elements)[0]!.role) found.push(`${where}: it is in the rows' role`);
+        const read = elements.filter((el) => el.role === rowsOf(elements)[0]!.role && el.name.startsWith(CARD_NAMED));
+        if (read.length !== count) found.push(`${where}: a reader of the cards by their rows finds ${read.length}, the file lays ${count}`);
         // Nothing of it is drawn: it has a name, a role, a place and the id it is pressed by, and no more.
         if (JSON.stringify(Object.keys(thing!).sort()) !== JSON.stringify(['box', 'control', 'name', 'role'])) found.push(`${where}: it holds ${Object.keys(thing!).sort().join(', ')}`);
         // The id of the place after the last row shown, as the page composes a card's (src/ui/compose.ts `controlId`).
