@@ -365,6 +365,26 @@
 // for its group); `tend`, "if (m.k === 'body' && bag.halt === 1) { ...; continue; }" with "break;" (a rush's
 // body mark is the last of the bag while it stands); `think`, "if (after !== null && ...) continue;" with
 // "break;" (a card that comes after another is the last of its hand).
+// THE FORTY-EIGHTH SWEEP (seed 48, the second set; 40 changes: 30 of play.ts, 8 of cards.ts, 2 of reads.ts;
+// sixteen stood). Six are held at the foot. How wide a way is asked of the field past a ridge's tip and
+// round a snag (`seedRidge` and `seedPatch`, "freePlace?.(state, ctx, ..., toSolid / 2)" with "*": a point of
+// solid a width and a half from the tip's end or the snag's rim closed the way). A ridge behind one that
+// another hand has spent (`packRidges`, the spent ridge's "continue;" with "break;": the second was not asked
+// of the field on its tick). A Mire Grasp ring whose lock says nought (cards.ts, "l.at?.[i] ?? m(ahead)" with
+// "||": the ring lay at the card's own distance, where the hand had found no clear ground). Which cards snap
+// the links (cards.ts `coneCard`, "snaps = false" with "= true": the Jarl's Frost-Wake Drag snapped). The
+// hand asked with no word of a veteran (cards.ts `eliteCards`, "veteran = false" with "= true": no file of
+// src asks so; the tests of this folder that do read the plain hand).
+// Ten change nothing, each STATED by reading and by the probe of the forty-seventh sweep (no test: the same
+// 128 hashes with each as without; the six held gave the same 128 too, so the probe is no proof by itself).
+// Eight of " ?? " to " || " where the left side is a number that is nought either way, a list, a thing or a
+// word and never an empty one: `lookAt` and `think`, "bag.cds[...] ?? 0"; the sites at rest in `layPools`,
+// "(bag.sites ?? [])"; `tick`, "flying.get(key(h)) ?? 0" and "by ?? null"; cards.ts `add`, "c.from ??
+// 'end'"; reads.ts, "CLASSES.find(...) ?? null" and "classes?.['speed'] ?? classes?.['gait']". Two lean on
+// the cards as they stand, and the facts are held at the foot ("what a line of the hand leans on"):
+// `hiddenLate`, ".every((shape) => shown(...))" with ".some(" (the painted shapes of a mark that keeps a
+// lane are one rectangle); `recover`, "card.acts[bag.act]?.recovery ?? card.recovery" with "||" (no act
+// names a Recovery of its own of no tick).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -373,6 +393,7 @@ import { addHazard, enemyById } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
+import { rect } from '../../../../src/sim/enemies/elites/cards';
 import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
@@ -4801,5 +4822,291 @@ describe('the forty-seventh sweep: what a line of the hand leans on', () => {
       }
     }
     expect(waiting, 'cards that come after another').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FORTY-EIGHTH SWEEP (seed 48).
+
+describe('the forty-eighth sweep: how wide a way past a ridge\'s tip and round a snag is asked of the field (ENEMIES-behaviours.md l.560, \"at least one route around a tip at the way-out width: ... 1.16 L between the tip and another solid\"; ENEMIES-elites.md l.111, \"a way round it at `EscapeGap`, the patch counted as a solid (... 1.16 L to a solid or another patch)\")', () => {
+  // \"the sixteenth sweep\" and \"the twenty-first sweep\" hold WHERE the way is asked, with a field that refuses a
+  // place by its middle alone. Here the field refuses as a field does, by the circle asked: a point of solid
+  // closes a way when it lies inside the circle, as wide as the plan's width to a solid, that is set against
+  // the tip's end or the snag's rim. Each length is the card's own; the hair is a width of the test.
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+  const hair = Math.sqrt(Number.EPSILON);
+  /** One play of a card, the rider at `rider`, with points of solid at `points`: a circle asked of the field is not free when a point lies inside it. */
+  const played = <T>(heading: string, rider: Vec, points: Vec[], form: string, read: (bed: EliteBed, h: Hazard) => T): T[] => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    field.freePlace = (_s, _c, p, r) => (points.some((q) => Math.hypot(p.x - q.x, p.y - q.y) < r) ? { x: p.x + r + r, y: p.y + r + r } : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      const seen = new Map<number, T>();
+      const note = (): void => {
+        for (const h of bed.hazards()) if (h.own['form'] === form && !seen.has(h.id)) seen.set(h.id, read(bed, h));
+      };
+      const at = start(bed, heading);
+      note();
+      runOut(bed, at, note);
+      return [...seen.values()];
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  };
+
+  it.each(BEARINGS)('a Sand Ridge, the rider %s: a point of solid a hair inside the width from each tip\'s end leaves no ridge; a point at one tip alone, or one half a width farther out at each, leaves it', (_name, v) => {
+    const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+    const n = num(heading);
+    const d = half(n('rangeFrom_L') + n('range_L'));
+    const rider = { x: d * v.x, y: d * v.y };
+    const ridges = (points: Vec[]): Hazard['shape'][] => played(heading, rider, points, 'ridge', (_bed, h) => h.shape);
+    const open = ridges([]);
+    expect(open.length, 'one ridge on open floor').toBe(1);
+    const shape = open[0]!;
+    if (shape.kind !== 'capsule') throw new Error('a ridge is a capsule');
+    const long = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
+    const axis = { x: (shape.x1 - shape.x0) / long, y: (shape.y1 - shape.y0) / long };
+    const width = n('ridgeToSolid_L');
+    /** A point `far` L past the end of the tip `i`, along the ridge's own line. */
+    const past = (i: number, far: number): Vec => {
+      const tip = i === 0 ? { x: shape.x0, y: shape.y0 } : { x: shape.x1, y: shape.y1 };
+      const sign = i === 0 ? -1 : 1;
+      return { x: tip.x + sign * axis.x * (shape.r + far), y: tip.y + sign * axis.y * (shape.r + far) };
+    };
+    const inside = width - hair;
+    expect(ridges([past(0, inside), past(1, inside)]).length, 'a point a hair inside the width from each tip\'s end').toBe(0);
+    for (const i of [0, 1]) expect(ridges([past(i, inside)]).length, `a point a hair inside the width from the end of tip ${i} alone`).toBe(1);
+    const outside = width + half(width);
+    expect(ridges([past(0, outside), past(1, outside)]).length, 'a point half a width farther out than the width, at each tip').toBe(1);
+  }, LIMIT_MS);
+
+  it.each(BEARINGS)('a Briar Snag, the rider %s: a point of solid a hair inside the width from the snag\'s rim on each side leaves no snag; a point on one side alone, or one half a width farther out on each, leaves it', (_name, v) => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const n = num(heading);
+    const d = half(n('rangeFrom_L') + n('range_L'));
+    const rider = { x: d * v.x, y: d * v.y };
+    interface Snag { centre: Vec; u: Vec }
+    const snags = (points: Vec[]): Snag[] => played(heading, rider, points, 'patch', (bed, h) => {
+      if (h.shape.kind !== 'circle') throw new Error('a snag is a circle');
+      const lock = bed.bag().lock!;
+      return { centre: { x: h.shape.x, y: h.shape.y }, u: { x: lock.ux, y: lock.uy } };
+    });
+    const laid = snags([]);
+    expect(laid.length, 'in the open the last stop leaves its snag').toBe(1);
+    const open = laid[0]!;
+    const r = half(n('snagDiameter_L'));
+    const width = n('snagToSolid_L');
+    /** A point `far` L out from the snag's rim on one side, across the locked bearing. */
+    const beside = (side: number, far: number): Vec => ({ x: open.centre.x - side * open.u.y * (r + far), y: open.centre.y + side * open.u.x * (r + far) });
+    const inside = width - hair;
+    expect(snags([beside(1, inside), beside(-1, inside)]).length, 'a point a hair inside the width from the rim on each side').toBe(0);
+    for (const side of [1, -1]) expect(snags([beside(side, inside)]).length, `a point a hair inside the width from the rim on side ${side} alone`).toBe(1);
+    const outside = width + half(width);
+    expect(snags([beside(1, outside), beside(-1, outside)]).length, 'a point half a width farther out than the width, on each side').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the forty-eighth sweep: a ridge behind one that another hand has spent (ENEMIES-behaviours.md l.564, \"At tell end recheck ... Otherwise S1 packs into a continuous low crest\"; play.ts `packRidges`: \"A mark that is spent before its end, by whatever hand, has its crest lowered here when the list still holds it at this step\")', () => {
+  const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+  const n = num(heading);
+  type Field = { raise?: (s: unknown, c: unknown, ask: { shape: unknown }) => number | undefined; lower?: (s: unknown, c: unknown, id: number) => boolean };
+
+  it('two ridges due on one tick, the first spent by another hand on the tick before: the second is asked of the field on its tick and is written risen', () => {
+    // A state written by hand, as the forty-sixth and the forty-seventh sweep's: the second ridge is a copy of
+    // the card's own, moved clear of it down the bearing, as a second Scarab-Guard's would lie in the list
+    // after the first's. The field's two calls are the test's: each ask is noted and answered with a number.
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was: Field = { raise: field.raise, lower: field.lower };
+    const asks: unknown[] = [];
+    field.raise = (_s, _c, ask) => {
+      asks.push(ask.shape);
+      return asks.length;
+    };
+    field.lower = () => true;
+    try {
+      bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+      start(bed, heading);
+      // He rides off the line once the card is locked, far to the side of where the ridges will lie.
+      bed.rider(0, -(n('reach_L') + n('reach_L') + n('reach_L')));
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      const ridges = (): Hazard[] => bed.state.hazards.filter((h) => h.own['form'] === 'ridge');
+      const toRidge = loopBound(bed, 'the card\'s ridge');
+      while (ridges().length === 0) {
+        toRidge();
+        bed.step();
+      }
+      const first = ridges()[0]!;
+      expect(first.phase, 'the card\'s ridge is in its tell').toBe('tell');
+      expect(first.liveAt - bed.state.clock.tick, 'ticks of its tell to go').toBeGreaterThan(1);
+      const packed = first.own['ridge'] as { x: number; y: number; hx: number; hy: number; r: number };
+      if (first.shape.kind !== 'capsule') throw new Error('a ridge is a capsule');
+      const by = cardOf(bed, heading).ridge!.long;
+      const moved = { ...first.shape, x0: first.shape.x0 + by, x1: first.shape.x1 + by };
+      const { id: firstId, ...init } = first;
+      const second = addHazard(bed.state, { ...init, shape: moved, mark: { ...first.mark!, shape: { ...moved } }, own: { ...first.own, ridge: { ...packed, x: packed.x + by } } });
+      expect(second.id, 'the second lies after the first in the list').toBeGreaterThan(firstId);
+      expect(second.liveAt, 'both are due on one tick').toBe(first.liveAt);
+      bed.step(first.liveAt - bed.state.clock.tick - 1);
+      expect(asks.length, 'a tick before they are due no crest is asked').toBe(0);
+      first.phase = 'spent';
+      const list = bed.state.hazards;
+      expect(list.indexOf(first), 'the spent ridge is in the list still').toBeGreaterThanOrEqual(0);
+      expect(list.indexOf(first), 'before the second').toBeLessThan(list.indexOf(second));
+      bed.step();
+      expect(bed.state.clock.tick, 'the tick they were due').toBe(second.liveAt);
+      expect(first.own['crest'], 'the spent ridge has no crest').toBeUndefined();
+      expect(asks.length, 'the second ridge\'s crest is asked on its tick').toBe(1);
+      expect(asks[0], 'with its own footprint').toEqual({ kind: 'capsule', x: packed.x + by, y: packed.y, hx: packed.hx, hy: packed.hy, r: packed.r });
+      expect(second.own['ridge'], 'the second is written risen').toBeNull();
+      expect(second.own['crest'], 'and keeps the field\'s number of its crest').toBe(asks.length);
+    } finally {
+      for (const key of ['raise', 'lower'] as const) {
+        if (was[key]) Object.assign(field, { [key]: was[key] });
+        else delete field[key];
+      }
+    }
+  }, LIMIT_MS);
+});
+
+describe('the forty-eighth sweep: a Mire Grasp ring whose lock says nought (ENEMIES-elites.md l.218, \"clamped to valid clear ground\"; cards.ts: \"A ring lies where its lock says (`Lock.at`, the card\'s distance clamped to clear ground, l.218), and at the card\'s own distance on a lock that says none\")', () => {
+  const heading = 'Mire Grasp, Coven Mire-Witch';
+  const n = num(heading);
+  type Field = { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+
+  it.each(BEARINGS)('the rider headed %s: a lock that says nought for each ring lays each ring, a veteran\'s third among them, on the rider\'s own place; a lock that says none, at the card\'s own distances', (_name, u) => {
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const marks = cardOf(bed, heading).acts[0]!.marks;
+      expect(marks.length, 'the rings of the card').toBeGreaterThan(veteran ? 1 + 1 : 1);
+      const rider = off(n('range_L'));
+      const lock: Lock = { ...lockOf({ x: 0, y: 0 }, rider), vx: u.x, vy: u.y };
+      const centres = (l: Lock): Vec[] => marks.map((m) => {
+        const shape = m.make(l).shape;
+        if (shape.kind !== 'circle') throw new Error('a ring of the Grasp is a circle');
+        return { x: shape.x, y: shape.y };
+      });
+      for (const c of centres({ ...lock, at: marks.map(() => 0) })) {
+        expect(c, `${veteran ? 'a veteran: ' : ''}a ring whose lock says nought`).toEqual(rider);
+      }
+      const own = centres(lock).map((c) => (c.x - rider.x) * u.x + (c.y - rider.y) * u.y);
+      expect(own[0]!).toBeCloseTo(n('ahead_L'), NEAR);
+      expect(own[1]!).toBeCloseTo(n('ahead2_L'), NEAR);
+      for (const far of own) expect(far, 'a lock that says none: ahead of the rider').toBeGreaterThan(0);
+    }
+  }, LIMIT_MS);
+
+  it.each(BEARINGS)('the rider headed %s, the field refusing every place ahead of him: the hand\'s lock says nought for the first ring, and the rings lie on his own place', (_name, u) => {
+    const bed = makeEliteBed(eliteOf(heading));
+    const field = bed.ctx.modules.field as Field;
+    const was = field.freePlace;
+    const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+    const r = n('reach_L');
+    // No ground ahead: a thing of no size asked anywhere but on the rider's own place is refused.
+    field.freePlace = (_s, _c, p, size) => (size === 0 && (p.x !== rider.x || p.y !== rider.y) ? { x: p.x + r, y: p.y + r } : p);
+    try {
+      bed.rider(rider.x, rider.y);
+      bed.state.rider.vel = { x: 0, y: 0 };
+      bed.state.rider.dir = { x: u.x, y: u.y };
+      start(bed, heading);
+      expect(bed.bag().lock!.at![0], 'the first ring\'s place in the lock').toBe(0);
+      const rings = bed.hazards().filter((h) => h.own['form'] === 'disk');
+      expect(rings.length, 'the card\'s two rings').toBe(cardOf(bed, heading).acts[0]!.marks.length);
+      for (const h of rings) {
+        if (h.shape.kind !== 'circle') throw new Error('a ring of the Grasp is a circle');
+        expect(h.shape.x, 'the ring lies on the rider\'s place').toBeCloseTo(rider.x, NEAR);
+        expect(h.shape.y).toBeCloseTo(rider.y, NEAR);
+      }
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  }, LIMIT_MS);
+});
+
+describe('the forty-eighth sweep: which cards of the 32 snap the links, and what the hand is when no word of a veteran is said', () => {
+  it('Heavy Cleave of the Ironclad Captain snaps his Shield-Wall Rally\'s links in its Recovery (ENEMIES-elites.md l.57), and no other card of the 32 snaps any, plain or veteran', () => {
+    // cards.ts `coneCard`, \"snaps = false\": the Jarl\'s Frost-Wake Drag is a cone that says no word of it
+    // (l.315 to l.321 name no link).
+    const bed = makeEliteBed('Ironclad Captain');
+    for (const veteran of [false, true]) {
+      const all = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran);
+      expect(all.length).toBe(PLAYS.length);
+      expect(all.filter((c) => c.snaps).map((c) => c.heading), veteran ? 'veteran' : 'plain').toEqual(['Heavy Cleave, Ironclad Captain']);
+    }
+  }, LIMIT_MS);
+
+  it('the cards asked with no word of a veteran are the plain hand: each card act for act as the one asked plain, and the veteran\'s hand has acts and trims the plain one has not', () => {
+    const bed = makeEliteBed('Ironclad Captain');
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    const read = (cards: Card[]): { heading: string; trim: string | null; acts: number; marks: number[] }[] =>
+      cards.map((c) => ({ heading: c.heading, trim: c.trim ?? null, acts: c.acts.length, marks: c.acts.map((a) => a.marks.length) }));
+    const unsaid = read(eliteCards(ticks, bed.data.stepHz));
+    const plain = read(eliteCards(ticks, bed.data.stepHz, false));
+    const veteran = read(eliteCards(ticks, bed.data.stepHz, true));
+    expect(unsaid).toEqual(plain);
+    expect(plain.every((c) => c.trim === null), 'no plain card bears a trim').toBe(true);
+    expect(veteran.filter((c) => c.trim !== null).length, 'veteran cards that bear a trim').toBeGreaterThan(0);
+    expect(veteran).not.toEqual(plain);
+  }, LIMIT_MS);
+});
+
+describe('the forty-eighth sweep: what a line of the hand leans on', () => {
+  it('every mark of the 32 cards that keeps its card\'s lane, plain and veteran, hurts on that lane\'s own rectangle; one that clips at a wall runs down the same lane; none is a shot that ends at a wall', () => {
+    // play.ts `hiddenLate`, \"!paintedOf(state, m, l.lock).every((shape) => shown(state, ctx, shape))\": the
+    // painted shapes of a mark are the shape that hurts and, for a mark that keeps its card\'s lane, the lane\'s
+    // rectangle (`paintedOf`). While the two are one rectangle, as `shaped` lays them (a clipped lane and a
+    // strip are cut to one length in both), \"every\" of them and \"some\" of them say the same.
+    let lanes = 0;
+    let clipped = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const pn = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(pn);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, pn);
+        start(bed, play.heading);
+        const lock = bed.bag().lock!;
+        cardOf(bed, play.heading).acts.forEach((act, i) => {
+          act.marks.forEach((m, j) => {
+            const laid = m.make({ ...lock });
+            if (!laid.line) return;
+            lanes += 1;
+            const name = `${play.heading}${veteran ? ', veteran' : ''}, act ${i}, mark ${j}`;
+            expect(laid.shape, `${name}: the shape that hurts`).toEqual(rect(laid.line));
+            const motion = laid.motion;
+            if (motion.k !== 'sweep') return;
+            expect(motion.walls === true, `${name}: a shot`).toBe(false);
+            if (motion.clip !== true) return;
+            clipped += 1;
+            expect({ x: motion.x, y: motion.y, ux: motion.ux, uy: motion.uy, wide: motion.r + motion.r }, `${name}: the lane its head runs down`)
+              .toEqual({ x: laid.line.x, y: laid.line.y, ux: laid.line.ux, uy: laid.line.uy, wide: laid.line.wide });
+          });
+        });
+      }
+    }
+    expect(lanes, 'marks that keep a lane').toBeGreaterThan(0);
+    expect(clipped, 'of them, those that clip at a wall').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('no act of the 32 cards, plain or veteran, names a Recovery of its own of no tick', () => {
+    // play.ts `recover`, \"card.acts[bag.act]?.recovery ?? card.recovery\": an act\'s own recovery of nought would
+    // be read as none said, and the card\'s taken in its stead.
+    const bed = makeEliteBed('Ironclad Captain');
+    let named = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        expect(card.recovery, `${card.heading}: the card\'s Recovery`).toBeGreaterThan(0);
+        card.acts.forEach((act, i) => {
+          if (act.recovery === undefined) return;
+          named += 1;
+          expect(act.recovery, `${card.heading}${veteran ? ', veteran' : ''}, act ${i}`).toBeGreaterThan(0);
+        });
+      }
+    }
+    expect(named, 'acts that name a Recovery of their own').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
