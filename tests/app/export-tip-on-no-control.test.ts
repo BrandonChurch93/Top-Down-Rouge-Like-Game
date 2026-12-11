@@ -174,7 +174,10 @@ describe('the tip `Save code copied.` lies on no control but Export and not on E
     }
   }
 
-  it('THE CONTROL: in one form at least the Save group\'s rows are a list that moves, and Export moves with it while the tip stays', async () => {
+  // TURNED with the cure of the row O2943 (the app builder, by floor reader 3's yes of Dec 11, 2026, 1:55 PM MT):
+  // the tip now rides with its list (src/ui/compose.ts `tipRides`), so it no longer stays while Export moves;
+  // this control still shows the forms scroll, and that the tip is laid anew where the list stands elsewhere.
+  it('THE CONTROL: in one form at least the Save group\'s rows are a list that moves, and Export moves with it and the tip is laid anew', async () => {
     const moved: string[] = [];
     for (const window of WINDOWS) {
       for (const scale of textScales()) {
@@ -182,9 +185,9 @@ describe('the tip `Save code copied.` lies on no control but Export and not on E
         const top = at(core, 0), foot = at(core, 1);
         if (top.scrolls.every((list) => !(list.over > 0))) continue;
         const place = (now: Composed): number => now.controls.find((c) => c.id === EXPORT)!.drawn.y;
-        if (place(top) !== place(foot) && JSON.stringify(tipOf(top)) === JSON.stringify(tipOf(foot))) moved.push(`${window}, Text size ${pctOf(scale)}`);
+        if (place(top) !== place(foot) && JSON.stringify(tipOf(top)) !== JSON.stringify(tipOf(foot))) moved.push(`${window}, Text size ${pctOf(scale)}`);
       }
     }
-    expect(moved.length, 'the forms whose list moves under a tip that stays').toBeGreaterThan(0);
+    expect(moved.length, 'the forms whose list moves, and the tip with it').toBeGreaterThan(0);
   }, RIDES_LOOP_MS * WINDOWS.length);
 });
