@@ -3,6 +3,132 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-BY: THE LEAD'S rb23: THE RIDERS' OWN CAMPAIGN OF LANDS 7 AND 8, EACH COME TO WITH THE GOLD THE RIDERS BANKED BY THE END OF THE LAND BEFORE (8 RIDES AN ATTEMPT, MAIN 57b00891) (Dec 11, 2026, 10:36 AM MT)
+
+The lead's rb23 of 5:15 AM MT Dec 11: "NEXT, your pick inside: lands 7 and 8 on the campaign as it stands if
+your disk holds them (start no ride under 1,600 MB free) ..." I picked the two lands (one line, 5:16 AM). This
+section is those lands, in the form of RIDERS-BW below (land 6). No code moved for it: the two records and
+their rows of bots/README.md are all this sha adds beside this file. With it the riders' own campaign is ridden
+through, lands 1 to 8.
+
+### 1. What was ridden, and on what
+
+- The tree: a986615222edcf8fcfb56b3456fa4199605fcbef, the riders' line over main
+  57b00891ece29f0883179de1aeb3f2093a1a3a6c (the third round), data set 13368c2d699c: the campaign as it
+  stands, the same tree as lands 1 to 6, NOT main as it stands (567ee9a4, the fifth). The table's head names
+  main 57b00891.
+- The commands: `node bots/campaign.mjs --land 7 --seeds 8 --jobs 4 --keep 2026-12-10 --after
+  bots/records/campaign-la6-13368c2d-2026-12-10.json`, then the same of `--land 8` after the record of land 7.
+  Land 7 is come to with the 155,257.1 gold the riders' own campaign had banked by the end of land 6 (the
+  model: 165,392); land 8 with the 204,067.2 banked by the end of land 7 (the model: 214,217).
+- 8 rides an attempt (the PICK of RIDERS-BO); every share stands with its 95% interval, which is wide.
+- The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling
+  of Dec 6, 2026, 3:56 PM MT); the table says so in its head. No lever is pulled or proposed here.
+- RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved (rb24: the capture builder
+  alone stores a ride). Free disk 2741 MB at the start of land 7, 2590 MB at its end (135 MB of the fall is
+  the fetch of section 4, not the rides), 2588 MB at the end of land 8.
+
+### 2. Lands 7 and 8 (MEASURED; the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.17 and l.18)
+
+| Land | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7 | 5:16:18 AM | 8:32:08 AM | 0 | 11,746.8 | 41 (42) | 35% (14 of 40 rides, 95% 22.1 to 50.5) | not met | 204,067.2 | 214,217 | 95.3% |
+| 8 | 8:32:08 AM | 10:35:38 AM | 0 | 7,407.9 | 47 (48) | 70% (28 of 40 rides, 95% 54.6 to 81.9) | met | 251,701.7 | 265,553 | 94.8% |
+
+Land 7 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA7.1 | 155257.1 | 41 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA7.2 | 158881.5 | 41 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA7.3 | 162287.6 | 42 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 95%; the plan's file: 98% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA7.4 | 167294.3 | 43 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 90%; the plan's file: 98% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA7.5 | 171224.3 | 43 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 72%; the plan's file: 78% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 1.6% |
+| LA7.6 | 175852.0 | 44 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 70%; the plan's file: 75% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 10 | 1.0% |
+| LA7.7 | 181387.3 | 44 | owned | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 60%; the plan's file: 62% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0.4% |
+| LA7.8 | 185176.1 | 45 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 57% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 12 | 3.6% |
+| LA7.9 | 191142.9 | 45 | owned | 0% (0 of 8 rides, 95% 0 to 32.4) | 48%; the plan's file: 55% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 12 | 15.8% |
+| LA7.10 | 198373.1 | 46 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 38% | 25 to 50% (l.48) | met | 5 | 0.6% |
+
+Land 8 (the table's head: main 57b00891):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA8.1 | 204067.2 | 47 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 90% or more (l.45) | met | 1 | 0% |
+| LA8.2 | 208032.1 | 47 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA8.3 | 211765.6 | 47 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA8.4 | 216683.6 | 48 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 92% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA8.5 | 221045.1 | 49 | owned | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 78% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA8.6 | 225695.7 | 49 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 65% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 3 | 0.4% |
+| LA8.7 | 230415.0 | 50 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 60% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 1 | 0% |
+| LA8.8 | 234427.8 | 50 | owned | 37.5% (3 of 8 rides, 95% 13.7 to 69.4) | 57% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 0.4% |
+| LA8.9 | 239758.7 | 50 | owned | 50% (4 of 8 rides, 95% 21.5 to 78.5) | 45% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 5 | 1.8% |
+| LA8.10 | 245116.2 | 50 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 42% | 25 to 50% (l.48) | not met | 3 | 0% |
+
+The word of a row is the table's own (LR93: met, at the edge, not met), not mine.
+
+### 3. Read against the plan
+
+- The first level (l.45, 90% or more): LA7.1 and LA8.1 100% (8 of 8 rides, 95% 67.6 to 100): MET; the model
+  100%.
+- Levels 2 to 4 (l.46, 80 to 100%): 100% (8 of 8) at each of the six levels: MET; the model 100, 95, 90% and
+  100, 98, 92%.
+- Levels 5 to 9 of LAND 7, the first attempts of the five levels together (l.47, 55 to 85%): 35% (14 of 40
+  rides, 95% 22.1 to 50.5): NOT MET, under the band by the share and by the whole interval. It is the lowest
+  land mean of the eight (lands 1 to 6: 45, 57.5, 55, 52.5, 47.5, 50%). A level a line: 50, 25, 75, 25, 0%
+  against the model's 72, 70, 60, 57, 48%.
+- LA7.9 SAID PLAINLY: 0 of 8 first attempts cleared it (95% 0 to 32.4; the model 48%), 13 of its 96 rides
+  cleared it, and after the cap of 12 attempts 15.8% of the riders are still stuck when the campaign goes on:
+  the one level of the eight lands where the cap is reached with a share that large (the next: LA7.8, 12
+  attempts, 3.6%; nowhere else over 1.9%). LA7.6 and LA7.8 are cleared by a quarter of the first attempts and
+  take 10 and 12 attempts. BALANCE.md l.47 names level 9 of lands 6 to 8 a play-test item; these rows are the
+  test rider's, who is blind to a wind-up with no mark, and say nothing firm of a player. Why LA7.9 is that
+  hard for him: UNKNOWN, no ride of it was read step by step.
+- Levels 5 to 9 of LAND 8 (l.47): 70% (28 of 40 rides, 95% 54.6 to 81.9): MET, the highest land mean of the
+  eight. A level a line: 75, 87.5, 100, 37.5, 50% against the model's 78, 65, 60, 57, 45%. Level 8 is the
+  slow one (6 attempts ridden), level 9 takes 5 (1.8% still stuck).
+- The lord's level of land 7 (l.48, 25 to 50%): LA7.10 50% (4 of 8 rides, 95% 21.5 to 78.5): MET, at the top
+  of the band; the model 38%. 5 attempts ridden (4, 2, 4, 6, 7 of 8 cleared). All 17 deaths of its 40 rides
+  fall in the first boss's fight (the wave's clock at 300 s; one at 318 s); the 23 that reached the lord all
+  cleared him. So the share is in the band, but not by the lord: he is not the wall here, the first boss is.
+- The lord's level of land 8 (l.48): LA8.10 87.5% (7 of 8 rides, 95% 52.9 to 97.8): NOT MET, over the band;
+  the model 42%. 3 attempts ridden (7, 6, 8 of 8 cleared). All 24 rides reached the lord; 3 died to him (seeds
+  5, 11, 12, the wave's clock at 900 s), the first deaths to a lord since land 4.
+- The lords' count of RIDERS-BX, carried on (MEASURED from the eight records, every attempt at level 10):
+  lands 1 to 6: 114 rides reached a lord, 2 died to him; land 7: 23 and 0; land 8: 24 and 3; lands 1 to 8:
+  161 reached a lord, 5 died to him. The reading of RIDERS-BX (the lord's strikes do not land on the test rider
+  as the model has them land) is offered for lands 7 and 8 too, but no ride of LA7.10 or LA8.10 was read step
+  by step: its cause here is STATED from lands 1 to 5, not measured. Whose it is: UNKNOWN, as there.
+- Gold: 204,067.2 banked after LA7.10 against the model's 214,217 (95.3% of it); 251,701.7 after LA8.10
+  against 265,553 (94.8%). Lands 1 to 6: 93.9 to 96.3%. Ranks on arrival: 41 at land 7 (the model 42), 47 at
+  land 8 (the model 48); 50 from LA8.7 on. The Revive is owned on every row.
+- R50 in one line (the level hardness read from my table against l.45 to l.48, lands 7 and 8): levels 1 to 4
+  met at both; levels 5 to 9 not met at land 7 (too hard for the test rider, level 9 above all) and met at
+  land 8; the lord's level met at land 7 (by the first boss) and not met at land 8 (too easy).
+- Not read from this table: how hard a level is for a player (the rider is blind to a wind-up with no mark).
+
+### 4. How it was ridden
+
+- Wall time (the campaign's own count): land 7 5:16:18 AM to 8:32:08 AM, 11,746.8 s, exit 0; land 8 8:32:08 AM
+  to 10:35:38 AM, 7,407.9 s, exit 0; 4 commands side by side; one chain, land 8 begun the second land 7 ended.
+- Run beside the rides, so the wall time is no clean measure of speed: at 7:53 AM, beside land 7, two fetches
+  by full sha (the commit b41903bb and 862 blobs of it, 135 MB) for the landing builder's order of 7:51 AM,
+  which he withdrew at 7:58 AM and the lead's rb24 closed (no tree of it laid, nothing recorded). No ride, no
+  test and no build ran beside either land. A ride's result does not depend on what runs beside it (each ride
+  is its seed's): STATED. The campaign was not paused.
+- The records: bots/records/campaign-la7-13368c2d-2026-12-10.json and campaign-la8-13368c2d-2026-12-10.json
+  (records, not fixtures: no test and no code reads them; `--after` refuses them on a main of another data
+  set).
+
+### 5. NOT RUN, NOT DONE
+
+- NOT RUN on this sha: the whole npm test, the whole build, the gate. What ran on it is in the mail's line.
+- NOT DONE, waiting for the lead's word that names the main (rb22 (3), rb23, rb24): the table
+  bots/out/LA1.1.md and the tables anew, and LA1.1 at 60, once after the movers' round is on main. No stored
+  ride is mine to store. 20 rides an attempt. A step-by-step read of LA7.9, of LA7.10's first boss and of
+  LA8.10's lord. The campaign on main as it stands (567ee9a4): every figure here is of main 57b00891.
+
+
 ## RIDERS-BW: THE LEAD'S rb22 (3): THE RIDERS' OWN CAMPAIGN OF LAND 6, COME TO WITH THE GOLD THE RIDERS BANKED BY THE END OF LAND 5 (8 RIDES AN ATTEMPT, MAIN 57b00891) (Dec 11, 2026, 5:09 AM MT)
 
 The lead's rb22 of 2:53 AM MT Dec 11: "Land 6: YES NOW, on the campaign as it stands, if your disk holds it
