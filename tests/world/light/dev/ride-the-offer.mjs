@@ -10,6 +10,8 @@
 //
 //   node tests/world/light/dev/ride-the-offer.mjs --tool <flash_guide.py> --rev <the tool's rev, 40 hex>
 //        [--only LA1.5]        that level's stretches alone
+//        [--from 37876]        of those, the stretch that begins at that step alone
+//        [--bar-only]          the places at the bar's block alone (the watched blocks take minutes: a trial)
 //        [--kept <folder>]     no ride: the runs the tool reduced already, in <the tool's tree>/<folder>
 //                              (one stretch alone, with --only where the file names more)
 //        [--write]             the mechanical lines of the offer's file are written (see below)
@@ -36,8 +38,10 @@
 // `offered` is NEVER written here: that word is the seat's, after the lead's.
 //
 // It reads no clock. Nothing here is a number of the game: the bar is the lead's, read from the offer's file; the
-// guide's terms are the tool's, read from its records. Free disk is read before each stretch (the lead's rule:
-// under 1,600 MB nothing heavy); a stretch is begun only with RIDE_ROOM_MB more than that floor.
+// guide's terms are the tool's, read from its records. Free disk is read before each stretch: the lead's floor is
+// 900 MB (stop and mail under it), and ONE WAY of a crowd took 1,011 MB of PNGs before the tool reduced them
+// (MEASURED Dec 11, 2026, 8:39 AM MT, level 5's crowd on the computer), so a stretch is begun only where the room
+// of one way stands over that floor. Whole builds and whole test lists have a floor of their own, higher.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -48,8 +52,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..', '..', '..', '..');
 const PROOF = resolve(HERE, '..', 'proof');
 const OWN_OFFER = resolve(HERE, '..', 'the-offer.json');
-/** The lead's floor of free disk for anything heavy, and the room one stretch asks over it (three ways of PNGs, one at a time). */
-const FLOOR_MB = 1600, RIDE_ROOM_MB = 600;
+/** The lead's floor of free disk, and the room one way of PNGs asks over it (the ways are drawn one at a time). */
+const FLOOR_MB = 900, RIDE_ROOM_MB = 1100;
 /** The watched blocks beside the bar's (the lead's fb53: "blocks of 10, 20 and 30 are watched figures, not a bar"). */
 const WATCHED_CSS = [20, 10];
 const AS_THE_LOOK_STANDS = { way: 'eased', word: 'rule28' };
@@ -78,7 +82,7 @@ const OFFER = typeof a.offer === 'string' ? resolve(ROOT, a.offer) : OWN_OFFER;
 const offer = JSON.parse(readFileSync(OFFER, 'utf8'));
 const block = offer.bar.blockCssPx, share = offer.bar.atMostOfTheGuidesBar;
 const key = `${block} css px`;
-const stretches = offer.stretches.filter((s) => a.only === undefined || s.level === a.only);
+const stretches = offer.stretches.filter((s) => (a.only === undefined || s.level === a.only) && (a.from === undefined || s.steps[0] === Number(a.from)));
 if (stretches.length === 0) throw new Error(`ride the offer: no stretch of ${a.only} in the offer's file`);
 if (a.kept !== undefined && stretches.length !== 1) throw new Error('ride the offer: --kept is of one stretch: name it with --only');
 
@@ -147,7 +151,7 @@ for (const s of stretches) {
   const placesMade = join(folder, `places-${s.window}-of-the-offer.json`);
   rmSync(placesMade, { force: true }); // this script's own file of an earlier call (flash-places.py writes over no record)
   run('python3', ['tests/world/light/dev/flash-places.py', '--tool', TOOL, '--rev', a.rev, '--folder', folder, '--window', s.window, '--without', offer.without,
-    '--with', words.slice(1).join(','), '--blocks', [block, ...WATCHED_CSS].join(','), '--record', placesMade]);
+    '--with', words.slice(1).join(','), '--blocks', (a['bar-only'] ? [block] : [block, ...WATCHED_CSS]).join(','), '--record', placesMade]);
 
   const record = JSON.parse(readFileSync(made, 'utf8')), places = JSON.parse(readFileSync(placesMade, 'utf8'));
   const inOneField = (word) => record.words[word].atCoarserBlocks[key].withinOneField_px / (record.words[word].deviceScale ** 2);
@@ -174,13 +178,15 @@ for (const s of stretches) {
   s.places = `places of flashes of the offer, ${s.level} on ${WINDOW_SAID[s.window] ?? s.window}, ${stepsSaid}.json`;
   copyFileSync(made, join(TO ?? PROOF, s.record)); copyFileSync(placesMade, join(TO ?? PROOF, s.places));
   offer.watched ??= {}; offer.watched.counts ??= {}; offer.watched.newPlaces ??= [];
-  offer.watched.counts[`${s.level} ${s.window}`] = { placesWithout: places.atBlocks[key].without.places, placesWithTheLight: found.places, new: found.new, gone: found.gone };
-  const were = offer.watched.newPlaces.filter((n) => n.level === s.level && n.window === s.window);
-  offer.watched.newPlaces = offer.watched.newPlaces.filter((n) => !(n.level === s.level && n.window === s.window));
+  offer.watched.counts[`${s.level} ${s.window} from step ${s.steps[0]}`] = { placesWithout: places.atBlocks[key].without.places, placesWithTheLight: found.places, new: found.new, gone: found.gone };
+  // a place is of ONE stretch: two stretches may share a level and a window
+  const ofThis = (n) => n.level === s.level && n.window === s.window && n.stretchBeginsAtStep === s.steps[0];
+  const were = offer.watched.newPlaces.filter(ofThis);
+  offer.watched.newPlaces = offer.watched.newPlaces.filter((n) => !ofThis(n));
   for (const p of found.theNewPlaces ?? []) {
     const was = were.find((n) => n.row === p.row && n.col === p.col && JSON.stringify(n.transitionsAtPictures) === JSON.stringify(p.transitionsAtPictures));
     offer.watched.newPlaces.push({
-      ...(was ?? {}), level: s.level, window: s.window, row: p.row, col: p.col,
+      ...(was ?? {}), level: s.level, window: s.window, stretchBeginsAtStep: s.steps[0], row: p.row, col: p.col,
       where: { blockCssPx: block, cssPxOfItsCorner: [p.col * block, p.row * block], cssPxOfItsFarCorner: [(p.col + 1) * block, (p.row + 1) * block], ofTheWindow: 'a place of the screen, from its top left' },
       pictureIsStep: `picture 0 is step ${s.steps[0]} of the ride; a transition at picture p falls on step ${s.steps[0]} + p`,
       transitionsAtPictures: p.transitionsAtPictures,

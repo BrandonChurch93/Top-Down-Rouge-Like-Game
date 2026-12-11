@@ -1,0 +1,312 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "tool": "assets-src/fx-flare/flash_guide.py",
+ "sources": {
+  "W": "https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)",
+  "U": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "G": "https://www.w3.org/WAI/WCAG22/Techniques/general/G176"
+ },
+ "terms": {
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "flashesInASecondOver": 3,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "safeAreaCssPx2": 21824,
+  "saturatedRedShare": 0.8,
+  "redDifferenceInTheUcsDiagramOver": 0.2,
+  "blockCssPx": 10,
+  "stretchSteps": 180,
+  "stepsInASecond_byName_sim_step_hz": 60,
+  "shareOfTheTick": 0
+ },
+ "whatTravelsUnderTheView": "A block is a place of the SCREEN, not of the world: detail of the floor that travels under a moving view changes a block and is counted, as the guide counts whatever the screen shows. The tool cannot say which block is a light's and which the travel's: a ride of the same steps with the light off, measured beside it, does.",
+ "window": "wide",
+ "main": null,
+ "head": null,
+ "wordsNotAtTheMethodsShare": [],
+ "words": {
+  "nolight": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "looksWhoseAddedLightIsNotLaid": [],
+   "shareOfTheTick": 0.0,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "deviceScale": 1,
+   "blockPx": 10,
+   "fieldPx": [
+    341,
+    256
+   ],
+   "safeAreaPx": 21824,
+   "mostFlashesOfABlockInAOneSecondPeriod": 11,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 1133900,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 494300,
+    "thatWithinOneField_px": 76526,
+    "thatWithinOneField_cssPx2": 76526,
+    "shareOfTheSafeArea": 3.507,
+    "thatSecondBeginsAtStep": 2,
+    "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 2,
+     "withinOneField_px": 76526,
+     "overTheWholeWindow_px": 356600
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 101,
+     "overTheWholeWindow_px": 494300
+    },
+    "over": true
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 49430,
+    "thatInCssPx2": 49430,
+    "shareOfTheSafeArea": 2.265,
+    "largeTransitions": 8,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 13558,
+    "mostPxOfSaturatedRedOnOnePicture": 34253,
+    "redTransitions": 49,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 0,
+     "withinOneField_px": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 9,
+     "pxOverInOneSecond": 133600,
+     "withinOneField_px": 56260,
+     "largeTransitions": 9
+    },
+    "60 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 28800,
+     "withinOneField_px": 25856,
+     "largeTransitions": 15
+    }
+   },
+   "overTheGuidesBar": true,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.2761,
+    "planLine": "game-plan/BALANCE-feel.md l.57",
+    "theWholeAreaOfTheWorstSecond_mm2": 37687.9,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2569
+   }
+  },
+  "rule28": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "looksWhoseAddedLightIsNotLaid": [],
+   "shareOfTheTick": 0.0,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "deviceScale": 1,
+   "blockPx": 10,
+   "fieldPx": [
+    341,
+    256
+   ],
+   "safeAreaPx": 21824,
+   "mostFlashesOfABlockInAOneSecondPeriod": 12,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 1266100,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 646100,
+    "thatWithinOneField_px": 85350,
+    "thatWithinOneField_cssPx2": 85350,
+    "shareOfTheSafeArea": 3.911,
+    "thatSecondBeginsAtStep": 1,
+    "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 1,
+     "withinOneField_px": 85350,
+     "overTheWholeWindow_px": 489700
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 107,
+     "overTheWholeWindow_px": 646100
+    },
+    "over": true
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 41256,
+    "thatInCssPx2": 41256,
+    "shareOfTheSafeArea": 1.89,
+    "largeTransitions": 9,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 8289,
+    "mostPxOfSaturatedRedOnOnePicture": 28357,
+    "redTransitions": 60,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 0,
+     "withinOneField_px": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 10,
+     "pxOverInOneSecond": 217600,
+     "withinOneField_px": 70736,
+     "largeTransitions": 8
+    },
+    "60 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 43200,
+     "withinOneField_px": 26160,
+     "largeTransitions": 17
+    }
+   },
+   "overTheGuidesBar": true,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.2761,
+    "planLine": "game-plan/BALANCE-feel.md l.57",
+    "theWholeAreaOfTheWorstSecond_mm2": 49261.9,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 2937
+   }
+  },
+  "darkerfield": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "looksWhoseAddedLightIsNotLaid": [],
+   "shareOfTheTick": 0.0,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "deviceScale": 1,
+   "blockPx": 10,
+   "fieldPx": [
+    341,
+    256
+   ],
+   "safeAreaPx": 21824,
+   "mostFlashesOfABlockInAOneSecondPeriod": 10,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 568500,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 260100,
+    "thatWithinOneField_px": 74290,
+    "thatWithinOneField_cssPx2": 74290,
+    "shareOfTheSafeArea": 3.404,
+    "thatSecondBeginsAtStep": 1,
+    "whichSecond": "TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and `over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); `pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.",
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 1,
+     "withinOneField_px": 74290,
+     "overTheWholeWindow_px": 258000
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 2,
+     "overTheWholeWindow_px": 260100
+    },
+    "over": true
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 50570,
+    "thatInCssPx2": 50570,
+    "shareOfTheSafeArea": 2.317,
+    "largeTransitions": 8,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 17861,
+    "mostPxOfSaturatedRedOnOnePicture": 41814,
+    "redTransitions": 36,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 2,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "theSecondWithTheMostInOneField": {
+     "beginsAtStep": 0,
+     "withinOneField_px": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "theSecondWithTheMostOverTheWholeWindow": {
+     "beginsAtStep": 0,
+     "overTheWholeWindow_px": 0
+    },
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 9,
+     "pxOverInOneSecond": 117600,
+     "withinOneField_px": 54296,
+     "largeTransitions": 9
+    },
+    "60 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 36000,
+     "withinOneField_px": 32400,
+     "largeTransitions": 16
+    }
+   },
+   "overTheGuidesBar": true,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.2761,
+    "planLine": "game-plan/BALANCE-feel.md l.57",
+    "theWholeAreaOfTheWorstSecond_mm2": 19831.3,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 1864
+   }
+  }
+ }
+}

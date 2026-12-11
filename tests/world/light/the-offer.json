@@ -79,6 +79,23 @@
    "window": "wide",
    "record": "flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json",
    "places": "places of flashes at the share 0, the effects painter's window of level 5 on the computer.json"
+  },
+  {
+   "level": "LA1.5",
+   "ride": "replays/la1-5-all-seed-0.json",
+   "rideSha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
+   "rideGitBlob": "08108d2c0c9aef5914d70584046305dbe9f7379c",
+   "rideOnMain567ee9a4": {
+    "gitBlob": "beb1a7133108fc1abb76f47487cb4ec7915643d9",
+    "said": "41,988 steps here, cleared; on that main another ride of 41,995 steps by the effects painter (STATED), whose steps 37876 to 38055 he names the crowd the cure is measured on. The same steps are ridden here on this tree's OLDER ride: a crowd of this tree, not his."
+   },
+   "steps": [
+    37876,
+    38055
+   ],
+   "window": "wide",
+   "record": "flash-guide of the offer, LA1.5 on the computer, steps 37876 to 38055.json",
+   "places": "places of flashes of the offer, LA1.5 on the computer, steps 37876 to 38055.json"
   }
  ],
  "riddenWith": {
@@ -89,18 +106,25 @@
  "watched": {
   "what": "NO BAR (the lead's fb54, Dec 11, 2026, 7:54 AM MT): the count of flashing places block by block, by tests/world/light/dev/flash-places.py around the one tool's own functions; each place that flashes with the light and in no second without it is named here, where it lies, with its blinks and its cause, so that the effects painter's cure of the game's own blinks can be read against it. A new place that holds a blink the light itself lays is no watched figure: it goes to the lead (his term 2).",
   "counts": {
-   "LA1.5 wide": {
+   "LA1.1 wide from step 11044": "no flashing block at the bar's block, with the light or without it (the method's record): no place, so none new",
+   "LA1.5 wide from step 25595": {
     "placesWithout": 18,
     "placesWithTheLight": 17,
     "new": 1,
     "gone": 2
    },
-   "LA1.1 wide": "no flashing block at the bar's block, with the light or without it (the method's record): no place, so none new"
+   "LA1.5 wide from step 37876": {
+    "placesWithout": 26,
+    "placesWithTheLight": 28,
+    "new": 3,
+    "gone": 1
+   }
   },
   "newPlaces": [
    {
     "level": "LA1.5",
     "window": "wide",
+    "stretchBeginsAtStep": 25595,
     "row": 13,
     "col": 18,
     "where": {
@@ -160,6 +184,160 @@
     },
     "theBlinks": "Four blinks of the game's own, with the light and without it (a rise and its fall each): the rise before picture 37 and the fall at 37; 40 and 41; 71 and 74; 78 and the fall after it. Steps 25611 to 25680 of the ride hold them all.",
     "cause": "The same four blinks stand in the place with the light and without it (the same eight transitions between pictures 16 and 85, and 16 each over the stretch). Without the light the first rise is counted at picture 16 and the last fall at 85, so no one second holds more than 7 of them; under the darker field the first rise is counted at picture 34 (the small rise before it no longer makes the guide's change) and the last fall at 83, so one second holds all 8. The light lays no blink there; the edge of a second moved over the game's own."
+   },
+   {
+    "level": "LA1.5",
+    "window": "wide",
+    "stretchBeginsAtStep": 37876,
+    "row": 3,
+    "col": 16,
+    "where": {
+     "blockCssPx": 60,
+     "cssPxOfItsCorner": [
+      960,
+      180
+     ],
+     "cssPxOfItsFarCorner": [
+      1020,
+      240
+     ],
+     "ofTheWindow": "a place of the screen, from its top left"
+    },
+    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
+    "transitionsAtPictures": {
+     "without": [
+      "+104",
+      "-110",
+      "+112",
+      "-115",
+      "+121",
+      "-135",
+      "+149"
+     ],
+     "with": [
+      "-45",
+      "+62",
+      "-100",
+      "+105",
+      "-110",
+      "+112",
+      "-115",
+      "+124",
+      "-138",
+      "+149"
+     ]
+    },
+    "theBlinks": "",
+    "cause": ""
+   },
+   {
+    "level": "LA1.5",
+    "window": "wide",
+    "stretchBeginsAtStep": 37876,
+    "row": 5,
+    "col": 19,
+    "where": {
+     "blockCssPx": 60,
+     "cssPxOfItsCorner": [
+      1140,
+      300
+     ],
+     "cssPxOfItsFarCorner": [
+      1200,
+      360
+     ],
+     "ofTheWindow": "a place of the screen, from its top left"
+    },
+    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
+    "transitionsAtPictures": {
+     "without": [
+      "-7",
+      "+19",
+      "-22",
+      "+36",
+      "-38",
+      "+39",
+      "-45",
+      "+97",
+      "-102"
+     ],
+     "with": [
+      "-10",
+      "+19",
+      "-22",
+      "+36",
+      "-38",
+      "+39",
+      "-45",
+      "+73",
+      "-78",
+      "+96",
+      "-101",
+      "+146"
+     ]
+    },
+    "theBlinks": "",
+    "cause": ""
+   },
+   {
+    "level": "LA1.5",
+    "window": "wide",
+    "stretchBeginsAtStep": 37876,
+    "row": 7,
+    "col": 16,
+    "where": {
+     "blockCssPx": 60,
+     "cssPxOfItsCorner": [
+      960,
+      420
+     ],
+     "cssPxOfItsFarCorner": [
+      1020,
+      480
+     ],
+     "ofTheWindow": "a place of the screen, from its top left"
+    },
+    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
+    "transitionsAtPictures": {
+     "without": [
+      "+2",
+      "-6",
+      "+50",
+      "-55",
+      "+56",
+      "-57",
+      "+87",
+      "-93",
+      "+102",
+      "-111",
+      "+124",
+      "-127",
+      "+152",
+      "-164"
+     ],
+     "with": [
+      "+2",
+      "-6",
+      "+19",
+      "-20",
+      "+50",
+      "-55",
+      "+56",
+      "-57",
+      "+87",
+      "-93",
+      "+102",
+      "-111",
+      "+124",
+      "-127",
+      "+138",
+      "-143",
+      "+152",
+      "-164"
+     ]
+    },
+    "theBlinks": "",
+    "cause": ""
    }
   ]
  }

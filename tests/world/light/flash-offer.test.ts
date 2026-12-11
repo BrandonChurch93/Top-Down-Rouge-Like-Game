@@ -62,7 +62,7 @@ const PROOF = join(HERE, 'proof');
 
 type Stretch = { level: string; ride: string; rideSha256?: string; steps: [number, number]; window: string; record: string; places?: string };
 type Blinks = { without: string[]; with: string[] };
-type NewPlace = { level: string; window: string; row: number; col: number; transitionsAtPictures: Blinks; cause: string };
+type NewPlace = { level: string; window: string; stretchBeginsAtStep: number; row: number; col: number; transitionsAtPictures: Blinks; cause: string };
 type Places = {
   tool: { rev: string | null };
   atBlocks: Record<string, { with: Record<string, { new: number; theNewPlaces?: { row: number; col: number; transitionsAtPictures: Blinks }[] }> }>;
@@ -131,7 +131,7 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
 
   it('(b) by the place: at the bar\'s block the light lays no more px of flashing blocks in one field, in the worst second, than the game has without it, on any stretch', () => {
     const over = records.filter(({ record }) => record !== null).map(({ stretch, record }) => ({
-      stretch: `${stretch.level} ${stretch.window}`, without: inOneField(record as Record_, offer.without), withTheLight: inOneField(record as Record_, offer.light.word),
+      stretch: `${stretch.level} ${stretch.window} from step ${stretch.steps[0]}`, without: inOneField(record as Record_, offer.without), withTheLight: inOneField(record as Record_, offer.light.word),
     })).filter((s) => s.withTheLight > s.without);
     expect(over).toEqual([]);
   });
@@ -181,7 +181,9 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
     const faults: string[] = [];
     for (const { stretch, record } of records) {
       if (record === null) continue;
-      const here = `${stretch.level} ${stretch.window}`;
+      const here = `${stretch.level} ${stretch.window} from step ${stretch.steps[0]}`;
+      // a place is of ONE stretch: two stretches may share a level and a window (level 5's two on the computer)
+      const ofThis = (n: NewPlace): boolean => n.level === stretch.level && n.window === stretch.window && n.stretchBeginsAtStep === stretch.steps[0];
       if (stretch.places === undefined) {
         // no record of places is owed where the game with the light has no flashing block at all at the bar's block
         if (inOneField(record, offer.light.word) > 0) faults.push(`${here}: the game with the light has flashing blocks at the bar's block and the stretch names no record of places`);
@@ -196,13 +198,13 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
       if (found.theNewPlaces.length !== found.new) faults.push(`${here}: the record of places counts ${found.new} new and lists ${found.theNewPlaces.length}`);
       for (const p of found.theNewPlaces) {
         const at = `${here}, row ${p.row}, col ${p.col}`;
-        const said = named.find((n) => n.level === stretch.level && n.window === stretch.window && n.row === p.row && n.col === p.col);
+        const said = named.find((n) => ofThis(n) && n.row === p.row && n.col === p.col);
         if (said === undefined) { faults.push(`${at}: a place new with the light that the offer's file does not name`); continue; }
         if (typeof said.cause !== 'string' || said.cause.trim() === '') faults.push(`${at}: named without its cause`);
         if (JSON.stringify(said.transitionsAtPictures) !== JSON.stringify(p.transitionsAtPictures)) faults.push(`${at}: its blinks are not said as the record of places holds them`);
         if (p.transitionsAtPictures.with.length > p.transitionsAtPictures.without.length) faults.push(`${at}: more transitions over the stretch with the light than without: a blink the light lays, the lead's (fb54, term 2)`);
       }
-      for (const n of named.filter((n) => n.level === stretch.level && n.window === stretch.window)) {
+      for (const n of named.filter(ofThis)) {
         if (!found.theNewPlaces.some((p) => p.row === n.row && p.col === n.col)) faults.push(`${here}, row ${n.row}, col ${n.col}: named in the offer's file and not new in the record of places`);
       }
     }
