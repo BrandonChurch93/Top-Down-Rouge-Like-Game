@@ -23,7 +23,11 @@
 //  10. the map covers the whole view at the closer start and at the whole view;
 //  11. nothing is laid for no picture: a table that is white all over lays no map (a floor times one is the
 //      floor), and the glow's quad lies over the cells that hold any glow and no farther (in software a quad
-//      over the whole view cost a fifth and more of a picture, tests/world/light/proof/, the first sheet).
+//      over the whole view cost a fifth and more of a picture, tests/world/light/proof/, the first sheet);
+//  12. the glow the lights lay over the ground never passes the plan's most opacity of a weapon's ground effect
+//      (`weapon_ground_alpha_max`, game-plan/BALANCE-weapons.md l.1211, read by its name), however many lights
+//      meet and however strong the look makes them: a ground danger mark under it reads. (Three weapons live
+//      at once washed the ground out on the first stills, Dec 10, 2026.)
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
@@ -31,7 +35,7 @@ import type { Sim, State } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
 import { lineColour } from '../../../src/world/bodies/plan';
 import { landLook } from '../../../src/core/look/index';
-import { AFTER_LIGHT, GIVES_LIGHT, WHITE, viewOfState } from '../../../src/world/light/table';
+import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLightTable, viewOfState } from '../../../src/world/light/table';
 import { holdUntil } from '../floors/dev/courtyard-ride';
 
 // The half that lays the table holds PixiJS, which only wants a `navigator` to be imported under Node
@@ -266,6 +270,27 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     expect(g.visible).toBe(true);
     expect(g.x, 'the glow begins half a cell before its first cell').toBeCloseTo(f.x0 + (box.c0 - 0.5) * f.cellL, 9);
     expect(g.y).toBeCloseTo(f.y0 + (box.r0 - 0.5) * f.cellL, 9);
+  }, RIDE_MS);
+
+  it('the glow over the ground never passes the plan\'s most opacity of a weapon\'s ground effect, however strong the lights', () => {
+    const sim = bed();
+    const view = viewOfState(sim.state, 1920, 1080);
+    const most = Math.round(settingNumber('weapon_ground_alpha_max') * 255);
+    // a look far too strong, of this test alone: every light a hundred times the land's, all of it laid back as glow
+    const glare = (level: string): ReturnType<typeof landLook> => {
+      const look = landLook(level);
+      return look === null ? null : { ...look, ambient: [1, 1, 1], grade: [1, 1, 1], glow: 1, most: 100, weapon: { ...look.weapon, gain: look.weapon.gain * 100 }, gem: { ...look.gem, gain: look.gem.gain * 100 } };
+    };
+    for (const lookOf of [landLook, glare]) {
+      const table = createLightTable(lookOf);
+      expect(table.begin(sim.state, view)).toBe(true);
+      expect(table.glows(), 'the bed bites: a live weapon glows').toBe(true);
+      const glow = table.glow();
+      let top = 0;
+      for (let i = 0; i < glow.length; i += 4) top = Math.max(top, glow[i]!, glow[i + 1]!, glow[i + 2]!);
+      expect(top, 'the strongest glow of the table, of 255').toBeLessThanOrEqual(most);
+      expect(top).toBeGreaterThan(0);
+    }
   }, RIDE_MS);
 
   it('the map covers the whole view, at the closer start of the field and at the whole view', () => {
