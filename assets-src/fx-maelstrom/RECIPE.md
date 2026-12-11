@@ -63,3 +63,13 @@ WHICH RIDE MEETS A SHATTER (the lead's fx58, fault (iii)), MEASURED: land 1 leve
 PICKS: shatter_moments.mjs l.24 to 26 (SHARES, JOIN, CELL); shatter_sheet.py l.50 to 54 (BIG, MAXW, MARGIN, NEAR, SLACK).
 
 What a fresh eye would fault (by the kinds of kit/FAULTS.md; no number): the burst reads as a ring of fur or a puff of frost, not as shards of ice flying apart: its twelve pictures overlap into one even bright hoop and no single shard can be told (one thing reads as another; the same kind as the ice ring's even hoop); in its first ticks the hoop hides the edge of the shattered foe and a part of its neighbours (parts pass through each other); two bursts near one another read as one larger ball, so three shatters within 14 steps read as two (one thing reads as another); in its late ticks it is a pale wide ghost of a ring that grows as it fades and drops no piece (motion that floats: UNKNOWN on stills, to be read on a film). No cure is built before the look sample.
+
+## Which STORED ride meets a shatter (Dec 10, 2026, 10:25 AM MT; no take, no picture)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+The lead's fx58, fault (iii) of fx54: "say in your record which ride meets a shatter, or that none does". MEASURED: NONE. `stored_shatters.mjs` plays every committed replay (6 of `replays/`, 17 of `judged/`: 23) by the rules of the tree from its own start, seed and inputs and reads the rules' own beats on every step: 23 of 23 played (none refused), each ends as its file says (route and tick), 0 ever hold the fusion in their build, 0 meet a shatter. The record: `proof/stored-shatters.json`. A ride that does meet one is not stored: land 1 level 4, the fusion as the starter (the section above).
+
+    node assets-src/fx-maelstrom/stored_shatters.mjs --out out/work/stored-shatters.json
+
+It takes about ten minutes on this machine, one job, and stores no ride.

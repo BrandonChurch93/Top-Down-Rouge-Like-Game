@@ -1,0 +1,306 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "head": "172a49639f59729a358c758283f146eb0a4a7967",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "greatsword|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Crimson Oath on level 3, the computer and the upright phone, he reads whole in all four ways on both windows. Made anew: the upright phone's cell DOWN THE SCREEN (step 28,150 in the place of 27,944) and the computer's whole row (its ride of today reaches the form at another step than the ride of the leaf of 5:34 AM: the rules of main moved between; the cell TO THE LEFT is step 32,833). On the upright phone TO THE RIGHT he stands at the rim of a foe's danger mark and no white cut shows inside it: the plan dims a weapon's effect inside a mark (`effect_in_mark_alpha`, game-plan/BALANCE-weapons.md l.1210); that this is why is STATED, not measured. On the computer UP THE SCREEN the cut's bright edge lies over the top of the wall beside him (one thing reads as another: slight). NOT of the cut: the thin orange line under or beside him on two cells is the Lance this ride also carries; the keg before the horse's nose stands behind the horse."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 27923,
+      "tick": 27479,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       424,
+       1815,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8784122699385,
+       198.94051692261246
+      ],
+      "sha256": "ddd4149d1151aa26b662fce58cf62cf9ae4f09ae1fbda7d1bd8d169aa792f63a"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 28150,
+      "tick": 27686,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       422,
+       2064,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.27169325153363,
+       198.56294457231252
+      ],
+      "sha256": "c0b975dba7e8669e1b6d359181fd77fb6aeba6fa1a964495e5540c997c35bcfb"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 7.5,
+      "show": 27769,
+      "tick": 27325,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       432,
+       2039,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.9312957055214,
+       198.51987322189962
+      ],
+      "sha256": "45e68dfc254ba9955ec1e3835e183c6354449b231ba45fe958488ed9c71870a3"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 27854,
+      "tick": 27410,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       142,
+       1856,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01109693251533,
+       198.09410708221685
+      ],
+      "sha256": "5b38edaa3e440906440d98f781b5a74987e417d3f20c870c69469b62909f9c11"
+     }
+    ],
+    "wide": [
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 32610,
+      "tick": 32206,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       1463,
+       373,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5408,
+       192.20720000000017
+      ],
+      "sha256": "d13b89ce043720641c7b50648b8f33471c25d401a05ccf90756ec4f9c92676c3"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 32626,
+      "tick": 32222,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       1538,
+       384,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.3112000000001,
+       192.34559999999988
+      ],
+      "sha256": "219ac69811e24b86abe3e883faedcc4911b2749553b0e3c6d73dbceeea6d58ac"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 7.5,
+      "show": 32833,
+      "tick": 32429,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       1512,
+       338,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.40383999999995,
+       185.91423999999995
+      ],
+      "sha256": "725b12db0695bf75c549a9496fc9cbc4427e858a0debc2c63894df5b884280b5"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 32679,
+      "tick": 32275,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       1600,
+       404,
+       320,
+       320
+      ],
+      "knightAt": [
+       171.20000000000005,
+       191.67679999999996
+      ],
+      "sha256": "dd20f8aeb181810d96dbe1ea35d1597c0341099c721b5c8379aa78435a0c201a"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him; on the upright phone he stands in a foe's danger mark and the round is not seen inside it. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 27752,
+      "tick": 27308,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       375,
+       1996,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.45728834355828,
+       278.5284926234767
+      ],
+      "sha256": "34e2386258ca3e77d566f592b4fa24f8d8dd04adbb3291b2dbe0bba89a1bdd7a"
+     }
+    ],
+    "wide": [
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 32593,
+      "tick": 32189,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       1338,
+       299,
+       480,
+       480
+      ],
+      "knightAt": [
+       239.76240000000007,
+       271.6776000000001
+      ],
+      "sha256": "501ef5f2e5d3ec2f04658b4928e2c49d00a9dcffc156873726c2de9d9afb1de2"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "greatsword|LA1.3|phoneUpright": {
+   "commit": "172a49639f59729a358c758283f146eb0a4a7967",
+   "dirty": false,
+   "made": "Dec 10, 2026, 10:38 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.3|wide": {
+   "commit": "172a49639f59729a358c758283f146eb0a4a7967",
+   "dirty": false,
+   "made": "Dec 10, 2026, 10:39 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 10,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the four ways made anew where a whole turn stood under a ways name, level 3, the computer and the upright phone, Crimson Oath - main 57b00891 - 3242x1448.jpg",
+   "bytes": 1825617,
+   "quality": 95
+  }
+ ],
+ "tag": "the four ways made anew where a whole turn stood under a way's name, level 3, the computer and the upright phone",
+ "windows": {
+  "wide": "1920x1080",
+  "phoneUpright": "1179x2556"
+ },
+ "page": null
+}

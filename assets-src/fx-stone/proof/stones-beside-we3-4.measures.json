@@ -1,0 +1,67 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": {
+  "commit": "666da232b04999acfc0a2d9b241faa3e9dcabd3e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:56 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "stones"
+ },
+ "picture": {
+  "path": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE3 - Clean - 1672x941.png",
+  "sha256": "6381764439ec9bc510606262bdf065b9f87355eae5ce55e131400f506c3080af",
+  "approved": false,
+  "quarter": "the fourth: the right half of the lower half"
+ },
+ "measures": [
+  {
+   "tick": 1269,
+   "drawnMiddlePx": [
+    934.83,
+    623.61
+   ],
+   "frontAheadOfTheMiddlePx": 16.41,
+   "frontsOffsetPx": -1.36,
+   "lastLitBehindTheMiddlePx": 115.99,
+   "cut": [
+    531,
+    365,
+    1367,
+    836
+   ],
+   "pxThatDifferFromTheControlInTheCut": 2595,
+   "theStoneInTheCutPx": [
+    403.8,
+    258.6
+   ]
+  },
+  {
+   "tick": 1237,
+   "drawnMiddlePx": [
+    750.21,
+    209.8
+   ],
+   "frontAheadOfTheMiddlePx": 14.46,
+   "frontsOffsetPx": -3.31,
+   "lastLitBehindTheMiddlePx": 115.47,
+   "cut": [
+    332,
+    0,
+    1168,
+    471
+   ],
+   "pxThatDifferFromTheControlInTheCut": 2490,
+   "theStoneInTheCutPx": [
+    418.2,
+    209.8
+   ]
+  }
+ ],
+ "faults": "(1) DOES NOT MATCH THE PLAN'S PICTURE: there the stone is a broad flat slab with a bright rune, the knight's hand holds it by an unbroken jagged bolt, and it ends in a great white star at the foe; in the game the stone is a small round thing with three pale strokes for a rune, its trace is a thin broken line of short dashes and nothing ties it to the hand. (2) ONE THING READS AS ANOTHER: in flight, where the stone lies over the knight's facing mark (the scene's, in the control too), the two read together as a spear's head; at the foes the stone is a blue glint lost under the white puffs of the foes' falls. (3) VISIBLE EDGE: the trace is drawn over the knight's bar. (4) FLAT: the stone and its trace cast no light on the grass or the foes. (5) The stone is as small as a gem (said on its own leaf). (6) The plan's picture is drawn nearer than the game shows the field: the camera is not this painter's. (7) Two stills of one tick each: how it moves is on the strip in motion, and at the game's speed it is NOT SEEN.",
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stones in the game beside the plan's draft WE3-4, level 1 ticks 1237 and 1269, the computer, 666da232 - main 57b00891 - 2556x880.png",
+  "bytes": 1914316
+ }
+}

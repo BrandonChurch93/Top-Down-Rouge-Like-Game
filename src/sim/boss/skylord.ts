@@ -37,13 +37,13 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, wholeOf } from '../contract/index';
-import type { BarrierWhat, BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BarrierWhat, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { sayChain, sayKeyedBeat, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, chord, dist, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, rolledPart, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, keepEntryMarks, sayFall, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
@@ -526,11 +526,11 @@ function orderOf(own: SkylordOwn): SkylordAttack[] {
 
 /**
  * The lane as it is told and as the way-out check asks it: as wide as the card says, from wall to wall, or
- * to the fallen block it is cut at. STAND-IN (BUILD-36 1 (e); role.ts, bandOn): a capsule drawn in at both
- * ends, so that it reaches the lane's two ends and no farther; the card's rectangle rides in the mark
+ * to the fallen block it is cut at: the card's rectangle (role.ts, laneTold: the contract's box, the keeper's
+ * row O783), which reaches the lane's two ends and no farther; the same rectangle rides in the mark
  * (`laneMark`).
  */
-function laneShape(lane: Lane, wide: number): Shape {
+function laneShape(lane: Lane, wide: number): BoxShape {
   return laneTold(lane, wide);
 }
 
@@ -975,8 +975,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       const far = rollLength(fight.ring!, lies, rider, u, d.roll.lenL, d.blockR);
       if (far > 0) way = { x0: rider.x + 0, y0: rider.y + 0, x1: rider.x + u.x * far + 0, y1: rider.y + u.y * far + 0, length: far };
     }
-    // The drum's lane as it is told and checked: the STAND-IN of role.ts (bandOn), inside the card's two ends.
-    const lane: Shape | null = way && d.roll ? laneTold(way, d.roll.wideL) : null;
+    // The drum's lane as it is told and checked: the card's rectangle (role.ts, laneTold), inside the card's two ends.
+    const lane: BoxShape | null = way && d.roll ? laneTold(way, d.roll.wideL) : null;
     // The way-out check on the plain attack itself (l.145): no place clear of the ring, and of the lane with
     // it, in reach, and it rests.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, lane ? [mark, lane] : [mark])) return restNow(state, ctx, fight, body);
@@ -1333,8 +1333,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     if (tick >= roll.until || !hazard || hazard.phase === 'spent') return haltRoll(state, ctx, fight, body);
     const wide = kitFor(state, ctx).drop.roll?.wideL ?? 0;
     // What hurts is the drum over the way it rolled in this tick, and nothing of it behind its lane's start
-    // or beyond its end (BUILD-36; the STAND-IN of role.ts, flownPart).
-    hazard.shape = flownPart(rollLine(roll), wide, rollAlong(roll, tick - 1), rollAlong(roll, tick));
+    // or beyond its end (BUILD-36; role.ts, rolledPart: a part of its lane's rectangle).
+    hazard.shape = rolledPart(rollLine(roll), wide, rollAlong(roll, tick - 1), rollAlong(roll, tick));
   }
 
   /**
@@ -1445,7 +1445,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             // "the drum rolls along its 3.0 L lane after it lands" (game-plan/sound/cues.tsv, the Great Roc's
             // drum roll; LA4-scorched-wastes.md l.123): the tick the roll begins.
             sayMoment(ctx, body, DRUM_ROLL);
-            told.shape = flownPart(rollLine(roll), kit.drop.roll?.wideL ?? 0, 0, 0);
+            told.shape = rolledPart(rollLine(roll), kit.drop.roll?.wideL ?? 0, 0, 0);
           } else {
             haltRoll(state, ctx, fight, body);
             lieBlock(state, ctx, fight, body, mark);
@@ -1467,8 +1467,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           const second = state.hazards.find((h) => h.id === own.preview);
           const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
           own.preview = -1;
-          // The lane as it was laid: a capsule today (the STAND-IN), a box where the lane's form is one; the
-          // way-out check reads either (role.ts, ownShape; BUILD-36, the box readers).
+          // The lane as it was laid: the card's rectangle, a box (role.ts, laneTold); the way-out check
+          // reads it (role.ts, ownShape; BUILD-36, the box readers).
           // WHY wholeOf (the keeper's row O1979, weighed Dec 9, 2026): the hazard is this role's own second
           // lane, read back by its id (own.preview), and no line of the role or of a signature of it lays a
           // lane with a hole: the word narrows the type and fills nothing. Were a lane ever laid with one,

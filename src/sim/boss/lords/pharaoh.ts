@@ -7,11 +7,11 @@
 // view of the lords' cards where it does not (numbers.ts, `keyed`).
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
-import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, Hazard, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
 import { FIRST_BEAT, SECOND_BEAT, answerable, blocks, followedBy, hold, laid, lay, layLane, moment, printLane, ridesOn, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, dist, gateAngle, head, lane, laneBox, rad, unitOf } from './geometry';
+import { TURN, along, dist, gateAngle, head, laneBox, rad, unitOf } from './geometry';
 import { keyed, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -52,17 +52,17 @@ function clip(ring: { x: number; y: number; r: number }, from: Vec, aim: number,
 }
 
 /**
- * A beam along a line: what is told and hurts (the STAND-IN of the lead's rule of Dec 3, 2026, 5:27 PM MT: the
- * capsule inside the beam's rectangle, geometry.ts `lane`) and the rectangle itself, the paint's.
+ * A beam along a line: what is told and hurts, the beam's rectangle (geometry.ts `laneBox`, the contract's box;
+ * the keeper's row O823), and the same rectangle for the paint.
  */
-type Beam = { shape: Shape; box: BoxShape };
+type Beam = { shape: BoxShape; box: BoxShape };
 
 /** A beam's lane along a line, clipped at the rim; null when none of it is inside. */
 function beam(c: CardCtx, from: Vec, aim: number, least: number, most: number, wide: number): Beam | null {
   const cut = clip(c.fight.ring!, from, aim, least, most);
   if (!cut) return null;
   const at = along(from, aim, cut.start);
-  return { shape: lane(at, aim, cut.end - cut.start, wide), box: laneBox(at, aim, cut.end - cut.start, wide) };
+  return { shape: laneBox(at, aim, cut.end - cut.start, wide), box: laneBox(at, aim, cut.end - cut.start, wide) };
 }
 
 /** Lay a beam as a mark of a card: "Bolt lines" in the Tell of each of his cards of beams (D1 l.298, D5 l.342, D7 l.364). */
