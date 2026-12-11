@@ -12,6 +12,14 @@
 // the fight whose enemyId is the body: - pose entry, break, graft or sign: no hard Freeze, the slow, as if
 // committed; - pose dying: nothing is laid and nothing is shown; - everything else by act.state"; "you export
 // the words your frame reads as ONE list"): frame.ts, FREEZE_POSES.
+// THE ROLES' WORDS (the lead's ruling of Dec 11, 2026, 2:14 PM MT, wb83 (2): "his pose words beat, windup and
+// start go on your exported list beside entry, break, graft and sign: no hard Freeze, the slow. His word
+// blasted ... is a stand: a hard Freeze holds there, and it stays off your list").
+// THE OGRE'S RIDE (wb83 (3): "in the Ogres ride the Freeze is laid ... by the longbow; four steps later his
+// tell begins and he is shown frozen 19 steps more. That is case (3) of wb81, and test (B) follows it. The
+// entry of (4) gets a test of its own with the Freeze set by hand"): on this tree the steps before the Ogre's
+// first tell are his entry (pose entry, act move), so (B) asks every step of it twice: the Freeze attempted
+// through the weapons' door, and the ice set by hand as the weapons wrote it before this row.
 // The fights are the bosses' builder's and the lords' builder's own beds (tests/sim/boss/helpers.ts,
 // tests/sim/boss/lords/helpers.ts); the bodies laid by hand stand on the weapons' bed at the view of 1 by name
 // (helper.ts, BED_VIEW). No number of the game is typed here: every expected tick is read from the settings
@@ -163,19 +171,24 @@ describe('O3162 (C): a Freeze in a rest still holds', () => {
 // comes to its first tell later: that is the slow's own work (BALANCE-build.md l.110, "a movement slow"), and
 // its acts are held to the fight left alone through the entry only. The Ogre's Charge begins where he stands:
 // every act of his is held to the fight left alone, to the strike.
-const ENTRIES: { name: string; fight: number; form: Enemy['form']; walks: boolean }[] = [
+const ENTRIES: { name: string; level?: LevelId; fight: number; form: Enemy['form']; walks: boolean }[] = [
   { name: 'the giant of the first fight', fight: 0, form: 'giant', walks: true },
   { name: 'the Siege-Breaker Ogre of the second fight', fight: ONE, form: 'boss', walks: false },
+  // The giants painter's ride (his mail of Dec 11, 2026, 12:51 PM MT: "LA1.10 fight index 1").
+  { name: 'the Siege-Breaker Ogre of LA1.10, the level of the giants painter\'s ride', level: 'LA1.10', fight: ONE, form: 'boss', walks: false },
 ];
 
+/** A fight of ENTRIES on its first tick. */
+function entering(level: LevelId | undefined, fight: number): BossFixture {
+  const f = level === undefined ? bossFixture() : bossFixture({ level });
+  enter(f, fight);
+  return f;
+}
+
 describe('O3162 (B): the arrival of a giant and of a boss, and on into the first tell', () => {
-  for (const { name, fight, form, walks } of ENTRIES) {
+  for (const { name, level, fight, form, walks } of ENTRIES) {
     it(`${name}: a Freeze attempt on each step of the entry lays the slow and the immunity; no ice at any step of the entry or of the tell after it, to the strike's first step; ${walks ? 'the entry keeps its ticks' : 'the entry and the tell keep their ticks'}`, () => {
-      const make = (): BossFixture => {
-        const f = bossFixture();
-        enter(f, fight);
-        return f;
-      };
+      const make = (): BossFixture => entering(level, fight);
       const first = make();
       expect(first.state.boss!.pose).toBe('entry');
       const steps = until(first, () => first.state.boss!.pose !== 'entry', 'the entry ends');
@@ -198,6 +211,57 @@ describe('O3162 (B): the arrival of a giant and of a boss, and on into the first
         expect(iced(body)).toBe(false);
         // On through the entry and the first tell to the first tick of the strike: no ice, and the acts on
         // the ticks of the fight left alone (`walks`).
+        const strikes = (): boolean => bossBody(cold).act?.state === 'strike';
+        const most = cold.ctx.ticks(cold.data.number('level_length_s'));
+        let told = false;
+        for (let i = 0; i < most && !strikes(); i++) {
+          tick(cold);
+          tick(plain);
+          seven(cold);
+          expect(iced(bossBody(cold))).toBe(false);
+          if (!walks || plain.state.boss!.pose === 'entry') {
+            expect(bossBody(cold).act).toEqual(bossBody(plain).act);
+            expect(cold.state.boss!.pose).toBe(plain.state.boss!.pose);
+          }
+          told ||= bossBody(cold).act?.state === 'tell';
+        }
+        expect(told).toBe(true);
+        expect(strikes()).toBe(true);
+      }
+    });
+  }
+});
+
+describe('O3162 (B) and (3): the ice set by hand in the arrival, as the weapons wrote it before this row, and on into the first tell', () => {
+  for (const { name, level, fight, form, walks } of ENTRIES) {
+    it(`${name}: a hard Freeze written on each step of the entry ends on that step: the slow for its time, the immunity as written, the body's stop ended; no ice at any step of the entry or of the tell after it, to the strike's first step`, () => {
+      const make = (): BossFixture => entering(level, fight);
+      const first = make();
+      const steps = until(first, () => first.state.boss!.pose !== 'entry', 'the entry ends');
+      expect(steps).toBeGreaterThan(0);
+      // Bound: the steps of the entry, counted on the fight left alone.
+      for (let at = 0; at < steps; at++) {
+        const [cold, plain] = [make(), make()];
+        for (let i = 0; i < at; i++) {
+          tick(cold);
+          tick(plain);
+        }
+        const body = bossBody(cold);
+        expect(body.form).toBe(form);
+        expect(cold.state.boss!.pose).toBe('entry');
+        const from = cold.state.clock.tick;
+        const thaw = from + resisted(cold);
+        // What `freeze` wrote on a hard body in its entry before this row (frame.ts, freeze: frozenUntil,
+        // stunUntil, freezeImmuneUntil).
+        expect(body.stunUntil).toBeLessThan(thaw);
+        body.status['frozenUntil'] = thaw;
+        body.status['freezeImmuneUntil'] = thaw + immunity(cold);
+        body.stunUntil = thaw;
+        seven(cold);
+        expect(iced(body)).toBe(false);
+        expect(body.stunUntil).toBe(from);
+        expect(body.status['slow']).toEqual({ until: thaw, loss: hardSlow() });
+        expect(body.status['freezeImmuneUntil']).toBe(thaw + immunity(cold));
         const strikes = (): boolean => bossBody(cold).act?.state === 'strike';
         const most = cold.ctx.ticks(cold.data.number('level_length_s'));
         let told = false;
@@ -363,13 +427,17 @@ describe('O3162 (4), by hand on the Ogre\'s fight: whose pose is read, and the w
 });
 
 // THE LIST AND THE BREAKER'S BEAT (wb82).
-/** The ruling's own words (wb82, as quoted at the head of this file), in the ruling's order. */
+/** The rulings' own words (wb82 and wb83 (2), as quoted at the head of this file), in the rulings' order. */
 const RULED: { pose: string; takes: 'slow' | 'nothing' }[] = [
   { pose: 'entry', takes: 'slow' },
   { pose: 'break', takes: 'slow' },
   { pose: 'graft', takes: 'slow' },
   { pose: 'sign', takes: 'slow' },
   { pose: 'dying', takes: 'nothing' },
+  // wb83 (2): the roles' words.
+  { pose: 'beat', takes: 'slow' },
+  { pose: 'windup', takes: 'slow' },
+  { pose: 'start', takes: 'slow' },
 ];
 
 describe('O3162, the words of BossFight.pose the frame reads: ONE list, exported (frame.ts, FREEZE_POSES)', () => {
@@ -384,7 +452,7 @@ describe('O3162, the words of BossFight.pose the frame reads: ONE list, exported
     return f;
   }
 
-  it('the list is the ruling\'s, word for word and no word more, each word once', () => {
+  it('the list is the rulings\', word for word and no word more, each word once', () => {
     expect(FREEZE_POSES).toEqual(RULED);
     expect(new Set(FREEZE_POSES.map((p) => p.pose)).size).toBe(FREEZE_POSES.length);
   });
@@ -526,6 +594,60 @@ describe('O3162 (4), the Breaker\'s signature beat on the bosses\' bed: the fill
       expect(graftOwn(cold.state.boss!).until).toBe(fill);
     }
   });
+});
+
+// THE ROLES' WORDS ON A REAL FIGHT (wb83 (2)): the first plain Bombardier of the data writes `windup` and
+// `beat` with the rider left where the bed laid him (STATED from a probe of the bosses' bed; the tests ask it
+// as their premise). `start` is written on no step of a fight of the bed that the probe saw: it is held by
+// hand above, as `sign` is.
+/** The first fight of the data whose role is the Bombardier, the plain form: its level and its index. */
+function bombardier(): { level: LevelId; fight: number } {
+  for (const land of levels) {
+    for (const lv of land.levels) {
+      const fight = lv.fights.findIndex((x) => x.role === 'Bombardier' && x.strongerForm !== true);
+      if (fight >= 0) return { level: `LA${land.number}.${lv.level}` as LevelId, fight };
+    }
+  }
+  throw new Error('the data has no plain Bombardier');
+}
+
+describe('O3162, the roles\' words on the bosses\' bed: the Bombardier\'s windup and his beat', () => {
+  for (const word of ['windup', 'beat']) {
+    /** The Bombardier's fight on the first step its pose says the word. */
+    const reach = (): BossFixture => {
+      const { level, fight } = bombardier();
+      const f = bossFixture({ level });
+      enter(f, fight);
+      until(f, () => f.state.boss!.pose === word, `the pose ${word}`);
+      return f;
+    };
+
+    it(`a Freeze attempt on each step of the first ${word} lays the slow and the immunity; no ice at any step of it, and the body's act says neither tell nor strike there`, () => {
+      const first = reach();
+      const steps = until(first, () => first.state.boss!.pose !== word, `the ${word} ends`);
+      expect(steps).toBeGreaterThan(0);
+      // Bound: the steps of the word's first stretch, counted on the fight left alone.
+      for (let at = 0; at < steps; at++) {
+        const cold = reach();
+        for (let i = 0; i < at; i++) tick(cold);
+        const body = bossBody(cold);
+        expect(cold.state.boss!.pose).toBe(word);
+        const act = body.act?.state;
+        expect(act === 'tell' || act === 'strike').toBe(false);
+        const from = cold.state.clock.tick;
+        const stun = body.stunUntil;
+        seven(cold, () => freezeNow(cold, body));
+        expectResisted(cold, body, from, stun);
+        expect(iced(body)).toBe(false);
+        // On to the end of the slow: no ice on any step, whatever the pose turns to.
+        for (let t = from + ONE; t <= from + resisted(cold); t++) {
+          tick(cold);
+          seven(cold);
+          expect(iced(bossBody(cold))).toBe(false);
+        }
+      }
+    });
+  }
 });
 
 // (1) AND (3) BY HAND, on the weapons' bed at the view of 1 by name.

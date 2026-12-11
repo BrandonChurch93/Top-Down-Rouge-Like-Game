@@ -1187,6 +1187,11 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
  *  - `slow`: an entry (a giant's, a boss's, a lord's entrance), a lord's break, a Breaker's signature beat
  *    (`graft` in Land 2, `sign` elsewhere): the body's act says `move` there and it counts as committed.
  *  - `nothing`: a body that dies.
+ *  - the roles' words (the lead's ruling of Dec 11, 2026, 2:14 PM MT, wb83 (2): "his pose words beat, windup
+ *    and start go on your exported list beside entry, break, graft and sign: no hard Freeze, the slow. His
+ *    word blasted ... is a stand: a hard Freeze holds there, and it stays off your list"): `beat` through a
+ *    role's signature beat, `windup` (the Bombardier's), `start`. The ruling's known shortfall, logged by the
+ *    lead, nothing built: in a role's beat the come, the recovery and the stand take the slow too.
  */
 export const FREEZE_POSES: readonly { pose: string; takes: 'slow' | 'nothing' }[] = [
   { pose: 'entry', takes: 'slow' },
@@ -1194,6 +1199,9 @@ export const FREEZE_POSES: readonly { pose: string; takes: 'slow' | 'nothing' }[
   { pose: 'graft', takes: 'slow' },
   { pose: 'sign', takes: 'slow' },
   { pose: 'dying', takes: 'nothing' },
+  { pose: 'beat', takes: 'slow' },
+  { pose: 'windup', takes: 'slow' },
+  { pose: 'start', takes: 'slow' },
 ];
 
 /**
