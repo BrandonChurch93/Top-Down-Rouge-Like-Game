@@ -2,6 +2,45 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 3:06 AM (clock read) MT: THE CURE'S HEAD 9e461318 MEASURED ON MY SEAT: THE WIDE STAND-IN CHECK EXIT 0 IN 148.1 s, AND NO LATE ASK ON EITHER ROAD (FROM THE LOADOUT, RESUMED FROM MAIN)
+
+### WHAT CAME (STATED by the seats)
+
+- Floor reader 8, 2:59 AM (high): his probe of the roads, `/tmp/roads/roads.mjs` (251 lines; here md5 848be35ef59fd5fe3d0aaadd357f9a86; HIS tool, not mine, so it is not copied here), and the resumed road press by press: the Title's ride, Pause, `run.pause.leave`, `run.pause.leave_save_btn`, Main stands 3 s (late asks 0), `resume_card`, the panel's `menu.resume.resume`, the ride comes back standing on its Pause (on trial/t65: 1 late ask there, `assets/pictures/land1.webp`), `run.pause.resume`, the first step, 12 s on. On main caf5e0f3 the same road reads 0, 0, 0 (2:56 AM).
+- Screens helper 3, 2:58 AM (high): ONE head, `9e461318ffb46dd7d5257289e607850ebeac3938` (agent/screens-3-t65-cure), three commits over the laid head a519630c: RED e4a17153 (10 failed of 10), RED 2 3461e0af (11 of 11), CURE 9e461318; two files moved, `src/ui/paint.ts` (+28 -2) and `tests/ui/paint-ride-from-menu.test.ts` (new). His words of the cure: in the redraw of the telling alone, an asking for a picture this telling has just let go, that the kit had or had on its way when the ride was told, is not heard. His measures: the new test 11 of 11; tsc 0; 53 files 765 passed; build 0. 3:04 AM: his own run of the wide check exit 0 (35 PASS); his own probe: 0 late asks on both roads and after two rides from the Loadout; a sheet of what a player sees between the press and the ride (I have NOT looked at it). SEEN BESIDE by him, not judged: the first picture laid as the ride shows the HUD over a black field.
+- The landing builder, 2:59:58 AM (high): the cure's head is laid on his seat (tree 9de01850cc33e1d6d0641168e03172d8c39030e0); part (1) asked of me now; part (2), the picture-memory check on trial/t65b, comes with its sha about 3:58 AM.
+- Floor reader 3, 2:59 AM (low): its list is mine (md5 b64c2e2b...); the fetch by sha, the detached checkout of 48134a75 from its branch 77 MB (8,004 -> 7,927 MB), `npm run build` exit 0 (1,037 files, 154.81 MiB), packs 107, prune-packable 24. ITS OWN SLIP, said by it: a dist of Dec 10 stood in the clone, so "no build was ever made on it" was not so.
+- Floor reader 5, 3:04 AM (low): before a fetch of 48134a75 alone, a detached checkout and one build in /home/user/dk: 2,454 MB free, both settings, ten sparse lines, packs 220; it stops under 1,600 MB free. No answer owed.
+
+### THE MEASURE (all MEASURED on my seat, alone, one after the other; wide, headless Chromium 159, software drawing)
+
+- The fetch of `9e461318ffb46dd7d5257289e607850ebeac3938` by that sha: 11,745 -> 11,743 MB. The detached checkout in `dk-ra`: 11,727 MB; status 0; 3 commits over a519630cd245f1401fb838c7f0ab73b511407c0e; against it two files, 217 insertions, 2 deletions; the sparse list unchanged (md5 b64c2e2ba5c04e4af6cb1da36bb31bb0).
+- `npm run build`: exit 0, 81.7 s (from 2:59:50 AM).
+- `node tests/doorways/stand-in-check.mjs --window=wide trace`: EXIT 0, 148.1 s (from 3:01:12 AM); 35 lines PASS, 0 FAIL. "wide, ride 2: the menus' pictures are let go in the ride (17 of 17 frames of the ride hold none of them)"; ride 3: 69 of 69; ride 4: 35 of 35. Its trace, in hand -> let go: 24.1 -> 29.4 s (ride 1), 79.0 -> 80.4, 87.7 -> 89.2, 113.5 -> 114.8 s (rides 2 to 4).
+- `node /tmp/roads/roads.mjs loadout resume`: 109.7 s (from 3:03:40 AM); its exit code is 0 whatever it reads, its lines judge: 2 of 2 "DOES NOT", no "SHOWS IT", no press refused.
+  - THE LOADOUT'S RIDE: late asks before 0; at the first step (step 1) 0; 12 s on (step 280) 0; textures of the menus' own sizes: before 32, first step 0, 12 s on 0.
+  - THE MAIN SCREEN'S RESUME: late asks before 0 (Main with the saved ride, 11 textures); where the resumed ride stands on its Pause (step 63) 0; 12 s on (step 300; the ride paused itself 2 times, taken up by Resume) 0; textures 0 and 0.
+- After: 11,726 MB free; nothing of mine alive; `git count-objects -v`: packs 68, prune-packable 1. `dk-ra` stays detached on 9e461318 with its dist until the landing builder's next sha.
+- NOT RUN by me: the other three windows of the check (wide, ipad, phoneSideways, phoneUpright are its four); a second ride from the Loadout on one page; the cure's own test; any list of tests.
+
+Mailed at 3:05 AM (high), one mail, to the lead, the landing builder and screens helper 3. MY SLIP in it: "the other four windows"; set right to the three at 3:06 AM (low): the other THREE.
+
+`/tmp/k1-late-proof.mjs` (prepared at 2:57 AM) was NOT USED: floor reader 8's probe walks both roads and counts what a ride ADDS to the late asks, which mine did not.
+
+### THE SCRIPT OF THE MEASURE, WHOLE (`/tmp/k1-cure/run.sh`)
+
+```sh
+#!/bin/bash
+# K1: the measure of the cure's head 9e461318 on my seat: build, the wide stand-in check, fr8's roads (loadout, resume). One after the other, alone.
+cd /home/user/workspace/dk-ra || exit 9
+t() { date +%s.%N; }
+stamp() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+a=$(t); echo "build begins $(stamp)" > /tmp/k1-cure/times; npm run build > /tmp/k1-cure/build.out 2> /tmp/k1-cure/build.err; echo "build exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-cure/times
+a=$(t); echo "check begins $(stamp)" >> /tmp/k1-cure/times; node tests/doorways/stand-in-check.mjs --window=wide trace > /tmp/k1-cure/wide.out 2> /tmp/k1-cure/wide.err; echo "check exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-cure/times
+a=$(t); echo "roads begin $(stamp)" >> /tmp/k1-cure/times; node /tmp/roads/roads.mjs loadout resume > /tmp/k1-cure/roads.out 2> /tmp/k1-cure/roads.err; echo "roads exit $? seconds $(echo "$(t) - $a" | bc)" >> /tmp/k1-cure/times
+echo "done $(stamp)" >> /tmp/k1-cure/times
+```
+
 ## Dec 11, 2026, 2:58 AM (clock read) MT: pr75 AND pr76: THE CURE OF THE LATE ASKS IS ORDERED OF SCREENS HELPER 3 AND I MEASURE ITS HEAD ON TWO ROADS; THE PROBE HANDED TO FLOOR READERS 8, 10 AND 3; A DISK AT 0 MB ON THE PIPELINE BUILDER'S SEAT (git archive); THE KNIGHT PAINTER'S RUNS OF PICTURES
 
 ### THE LEAD'S WORDS
