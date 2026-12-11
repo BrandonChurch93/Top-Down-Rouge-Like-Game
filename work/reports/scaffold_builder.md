@@ -1,5 +1,29 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 5:03 AM MT: SIGNS B, row O3098 (under O2722): the twelve kills of a ride that stand in neither tally are the boss helpers' deaths, as G4 words them; no fault found, no test and no cure written
+
+THE HEAD: the commit that holds this entry, this file alone, over dff142b66da635ed343607a3f65a91f02646ca24. MANIFEST not moved. No file of src or of tests is changed.
+
+THE LINE OF THE PLAN (game-plan/GAME-PLAN-exact-rules.md l.99, G4): "Boss helper deaths count for on-kill effects and raw run kills, not lifetime kills, Bestiary or progress achievements." With l.87, F5 (the Victory shows "run level, kills, damage"): the Victory's KILLS and the receipt's `end.kills` are the run's raw kills; the deed Slayer of Hosts and the Bestiary are the true kills.
+
+READ, where each count is made on dff142b6:
+- The Victory and the receipt read the rules' `state.stats.kills` (src/sim/field/index.ts l.744; src/ui/binders/results.ts l.1203), which the rules raise at every credited kill, a helper's too (src/sim/enemies/index.ts l.2616).
+- The deed and the Bestiary read the page's own count of the `enemyKilled` events whose kind is 'kill' (src/app/core.ts `slay`; src/sim/contract/state.ts `killKind`: a helper's death is 'helperKill', a removal 'removal').
+- MAIN caf5e0f3 CARRIES NEITHER TALLY: its core.ts settles with no count of kills by the page, and it holds no src/app/deeds.ts (READ by git show). The two tallies are rows O354 and O2722, on my heads and on the candidate.
+
+MEASURED on dff142b6, by a scratch file since removed, each ride alone, niced 15 (the stored inputs of judged/la1-1-none-seed-20261202-wide.json; level LA1.1, seed 20261202, the wide window; 47,741 steps, ended a clear at tick 46,876):
+- Played as a first ride of a profile, with a save in memory, from the Title's RIDE to the Victory: the receipt's `end.kills` 1,667; the deed achievement_slayer_of_hosts 1,589; the Bestiary's five counts (boar raider 938, gargoyle hound 648, giant boar raider 1, ironclad captain 1, siege breaker ogre 1) sum to 1,589. The same five bodies as floor reader 3's ride.
+- The events of that ride: 1,589 of kind 'kill', 78 of kind 'helperKill', 0 removals. 1,667 less 1,589 is 78: the helpers' deaths, to the one. Every helper's death was a boar raider of form helper, and each of the first 20 printed fell while a boss stood.
+- Every killed body has a page of the Bestiary (0 without); the last kill fell 72 ticks before the end's tick, so no kill of the clear's own step is in the count.
+
+WHAT THIS SAYS OF FLOOR READER 3'S RIDE: 6,468 less 6,456 is 12, the same shape. That his twelve are helpers' deaths is NOT MEASURED (his ride is not stored); it is what the reading and the measure above give.
+
+HELD ALREADY, by events told by hand: tests/app/tallies-kept.test.ts l.217 and tests/app/deeds-kept.test.ts l.167 (a helper's death adds to neither the Bestiary nor the lifetime kills). NOT HELD by any test: the sum on a real ride of the rules (the run's count is the true kills and the helpers' deaths, no other). I wrote no test of it: no rule is broken, and the ride takes 84 s.
+
+A PICK THAT IS THE LEAD'S, if he wants it: whether the Victory should show the true kills in place of the raw run kills. The plan as it stands says raw.
+
+NOT MEASURED: the built page; any other level, window or seed; a ride with a lord.
+
 ## Dec 11, 2026, 4:27 AM MT: SIGNS B, row O2618, the app's half: Main is told the ride the build cannot read, and its dark card opens the panel
 
 THE HEAD: the commit that holds this entry, over my last head f38faa8ff1e29a39adbccb0d463e464859acff47. The MANIFEST of src/data is not moved. src/ui/layouts/MANIFEST.json comes moved inside screens helper 2's 58cce96d (his twelve prompts of O2659), by no hand of mine.
