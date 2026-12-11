@@ -37,6 +37,17 @@
 // No number of the game is typed, no key and no button: the buttons and their caps are the plan's table as the
 // controller's reader carries it, the families are the plan's row. What is typed is the code's own name of a
 // device (`RideDevice`) and of the controls pressed.
+//
+// THE READING OF A CAP, turned Dec 11, 2026, 11:55 AM MT, on the ask of screens helper 3 (11:52 AM MT), no
+// expect moved. A PlayStation controller's Back and Confirm bear the ring and the cross, and the plan's faces
+// hold neither (src/ui/face-widths.json `missing`): the composer draws each by code in the middle of its cap,
+// the ring as an item of kind 'ring', the cross as rows of squares corner to corner (src/ui/compose.ts
+// `CODE_MARKS`, the lead's ruling of Dec 3, 2026, 1:52 AM MT; held by tests/ui/code-marks.test.ts). This
+// file read the words of a cap alone, so such a cap read as bearing nothing and the PlayStation's clause could
+// not turn green by any cure. `capsIn` now reads a ring that stands in a cap as `CODE_MARKS.ring`, and squares
+// that stand in it on both lines from corner to corner as `CODE_MARKS.cross`: the words `padCap` gives for
+// those two buttons. THE CONTROL OF THE READING (holds today): on each carried list of Remap keys that bears
+// such a mark, as many caps are read as each mark as the file has. To undo: `capsIn` back to the words alone.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
@@ -46,13 +57,21 @@ import { GAMEPAD_PROMPTS, PAD, PadReader, fixedPlaces, padCap } from '../../src/
 import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { KEY_CAPS } from '../../src/ui/cap-lines';
+import { CODE_MARKS, compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import type { LayoutFile } from '../../src/ui/layouts';
 import { settingRow } from '../../src/ui/settings-rows';
-import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import type { Family } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
+import { everyElement, layoutsOf } from '../ui/fit/walk';
 import { SEED, WINDOW_NAMES, composed, quietField, stepTo, windowOf } from './helpers';
 
 /** The limit of a test of this file: one short ride of the real loop from the Title to a Pause. */
 const RIDE_MS = RIDES_LOOP_MS;
+/** The limit of the control of the reading: the carried files of one screen read and composed. */
+const READ_MS = READS_FILES_MS;
 /** The named windows of config/showcase.json (its `windows` also holds a note) that have no touch. */
 const KEYED = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object').filter((name) => !windowOf(name).touch);
 const RIDE = 'menu.title.ride';
@@ -81,11 +100,47 @@ const within = (inner: Rect, outer: Rect): boolean => {
   const [x, y] = [inner.x + inner.width / HALF, inner.y + inner.height / HALF];
   return x >= outer.x && x <= outer.x + outer.width && y >= outer.y && y <= outer.y + outer.height;
 };
-/** The words on the caps the screen draws: each cap of the kit, and the word drawn on it. */
-function capsDrawn(core: Core): string[] {
-  const all = composed(core);
-  const caps = all.items.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.alpha > 0 && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
-  return caps.map((cap) => all.items.filter((item): item is Item & { kind: 'text' } => item.kind === 'text' && item.alpha > 0 && within(item.rect, cap.rect)).map((word) => word.text).join(' '));
+/** The parts of a pixel a product of floats may lose: a tool's tolerance (as tests/ui/code-marks.test.ts). */
+const EPS = 1e-6;
+/** The two marks the composer draws by code and never as a word (src/ui/compose.ts `CODE_MARKS`). */
+const MARKS: string[] = Object.values(CODE_MARKS);
+const middle = (rect: Rect): [number, number] => [rect.x + rect.width / HALF, rect.y + rect.height / HALF];
+/**
+ * The squares stand as a cross: each on a line from corner to corner of the box they span, and both lines
+ * borne (src/ui/compose.ts `codeMark`: "the cross as two rows of squares corner to corner").
+ */
+function crossed(squares: Rect[]): boolean {
+  if (squares.length === 0) return false;
+  const [left, top] = [Math.min(...squares.map((s) => s.x)), Math.min(...squares.map((s) => s.y))];
+  const [right, bottom] = [Math.max(...squares.map((s) => s.x + s.width)), Math.max(...squares.map((s) => s.y + s.height))];
+  const off = squares.map((s) => { const [x, y] = middle(s); return [x - (left + right) / HALF, y - (top + bottom) / HALF] as const; });
+  return off.every(([dx, dy]) => Math.abs(Math.abs(dx) - Math.abs(dy)) <= EPS) && off.some(([dx, dy]) => dx * dy > EPS) && off.some(([dx, dy]) => dx * dy < -EPS);
+}
+/**
+ * What the caps among the items bear: each cap of the kit, and the word drawn on it; a mark the composer draws
+ * by code in a cap (a ring; squares as a cross; neither a piece of the kit) is read as its word of `CODE_MARKS`.
+ */
+function capsIn(items: Item[]): string[] {
+  const seen = items.filter((item) => item.alpha > 0);
+  const caps = seen.filter((item) => item.kind !== 'text' && item.piece !== undefined && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
+  return caps.map((cap) => {
+    const on = seen.filter((item) => within(item.rect, cap.rect));
+    const said = on.filter((item): item is Item & { kind: 'text' } => item.kind === 'text').map((word) => word.text);
+    const ring = on.some((item) => item.kind === 'ring' && item.piece === undefined);
+    const cross = crossed(on.filter((item) => item.kind === 'rect' && item.piece === undefined && item.rect.width === item.rect.height).map((item) => item.rect));
+    return [...said, ...(ring ? [CODE_MARKS.ring] : []), ...(cross ? [CODE_MARKS.cross] : [])].join(' ');
+  });
+}
+/** What the caps the screen draws bear. */
+const capsDrawn = (core: Core): string[] => capsIn(composed(core).items);
+
+/** The carried lists of Remap keys: the screen whose files bear the marks drawn by code (src/ui/layouts/remap_keys). */
+const REMAP = 'remap_keys';
+/** A carried file composed on the window it was drawn for (as tests/ui/code-marks.test.ts composes it). */
+function made(file: LayoutFile): Item[] {
+  const family = file.shape as Family, ref = referenceSize(family);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
+  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items;
 }
 
 /** A controller as the browser gives it, with the buttons at `down` pressed. */
@@ -125,6 +180,19 @@ describe('the plan is read, and the windows', () => {
     expect(KEYED.length, 'the windows with no touch').toBeGreaterThan([].length);
     expect(FAMILIES.length, 'the families of the row').toBeGreaterThan([].length);
     for (const family of FAMILIES) expect(capsOf(family), `${family}: its caps`).not.toEqual([]);
+  });
+
+  it('THE CONTROL OF THE READING (holds today): on each carried list of Remap keys that bears a mark the composer draws by code, as many caps are read as each mark as the file has', { timeout: READ_MS }, () => {
+    let borne = 0;
+    for (const { name, file } of layoutsOf(REMAP)) {
+      const has = everyElement(file).map(({ el }) => el.text).filter((text): text is string => text !== undefined && MARKS.includes(text));
+      if (has.length === 0) continue;
+      borne += has.length;
+      const read = capsIn(made(file));
+      for (const mark of MARKS) expect(read.filter((word) => word === mark).length, `${name}: the caps read as ${mark}`).toBe(has.filter((text) => text === mark).length);
+    }
+    expect(borne, 'the caps of the carried lists that bear such a mark').toBeGreaterThan([].length);
+    expect(FAMILIES.filter((family) => MARKS.every((mark) => capsOf(family).includes(mark))), 'the families of the row whose controller bears both marks').not.toEqual([]);
   });
 });
 
