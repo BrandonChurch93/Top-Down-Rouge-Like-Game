@@ -42,6 +42,20 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 7:44 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 7:44 PM. MY FAULT: no line was written at about 6:56 PM; my turn had ended at 6:38 PM with MARKS 224 and I was not woken before 7:41 PM.
+
+Mails read: the landing builder's of 7:41 PM (by the lead's lb107 and lb108): my lot of the whole read of the fifth round, shard 5 of 7 on the join trial/t65-join afdbda1a85a53b47ba82e147de19854bdfb04c4f, alone on the machine, one mail at the end; and his of 7:44 PM: YES to my pick below.
+
+WHERE IT STANDS (MEASURED):
+- The sweep is STOPPED since 7:42 PM for the lot (alone on the machine). Where it stopped: status.ts first pass 505 of 850 asked; gust.ts second pass 226 asked (its end); wall-cut.ts second pass 2 asked.
+- The join's tree by GitHub's own listing (cut short there, a lower bound): 15,354 MB of files. My clone is blob:none with a cut (no pictures of assets-src, most of references and research out); free disk 8,251 MB before, 7,499 MB after. A whole checkout does not fit.
+- PICK 178 (the landing builder's YES, 7:44 PM): the lot on the join in a clean worktree of its own (`/home/user/workspace/join-t65`, outside my branch) with the cut my clone has; my mail names what fails or skips for want of a folder apart from the true reds. To undo: his word.
+- The lot: 450 test files (the tool's own list, `out/work/marks/a31/lot-files.txt`), begun 7:44:16 PM. package-lock.json and package.json are the same as mine, so my node_modules serves by a link. Nothing is changed or committed there.
+
+NEXT: the lot's figures in one mail to the landing builder; then the shadows laid true and the sweep again.
+
 ## MARKS 224: bolt-one.ts JUDGED: bolt-one-room.test.ts (24 TESTS) HOLDS WHAT THE SWEEP FOUND LOOSE. TESTS ALONE: NO FILE OF src CHANGES.
 
 Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 5:43:47 PM the lead's mp189 read and my place found from the disk; 5:47:06 PM the first ask of the new file begun; 6:07:57 PM its answer read; 6:14:46 PM the second ask begun; 6:25:15 PM its answer read; 6:28:13 PM the sweep stopped and the shadows true; 6:28:25 PM the chain begun; 6:36:59 PM the chain read.
