@@ -3,6 +3,52 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`. The team's own notes and picks stand here (addendum 052, rule 24).
 
+## LAND-7 42: THE KEEPER'S ROWS O2980 WITH O3021 (the lead's cm211): THE TERMS BY WHICH A FIRST DEFEAT AT THE FIRST BOSS TIME BANKS LESS THAN LR58 AND BALANCE.md l.113; A MEASURE, NO FILE OF THE REPO MOVED (Dec 11, 2026; written 9:30 AM MT, the clock read)
+
+Not a matter of Land 7: it stands here because this is the seat's record. No test, no file of src, no price and no number of the plan was moved; no stored ride, no MANIFEST. Floor reader 1's failing test (tests/bots/first-defeat-pays.test.ts on ce114d4f24765881aa43aa083f4eaafc903bb295) stands as the row's red; none of mine is added beside it.
+
+WHAT WAS RUN (all on main 567ee9a466656a93f6da0c69238ac5473a6f54e5, in the copy tree that equals it):
+- MODEL SIDE, MEASURED: a scratch python script that imports game-plan/model/balance_model.py as it stands and rides `run_level(1, 1, "none", seed, True, True, FIRST_POOL)` on the 200 seeds of `first_defeat_table` (41000 to 41199), reading the trace rows of 299 s and 300 s; each term is told by the same seed ridden again with that term's setting at nothing (gold steers nothing in the model: kills and chests were equal in every pair, and the sum of the terms was the whole in every seed, greatest gap 0.0). Its pay row at 300 s came out least 280, median 328, most 537: BALANCE.md's row of 05:00 to the unit.
+- RULES SIDE, MEASURED: a scratch vitest probe laid in tests/bots of the copy tree and removed after (never committed), made as floor reader 1's test makes its rides (rider `none`, `playRun`, `makeMind`, seeds FIRST_SEED+0 to +47, land 1 level 1), reading `state.gold`, `state.stats`, `state.departed` and the field at the first step the wave clock stands at the first boss time, at the boss's fall and 30 s after. 48 rides in three runs of 16 side by side, niced, about 6 minutes each (360 s, 394 s, 364 s), each "1 passed". Three more rides (seeds +4, +5, +6) read every 15 s the elites' health, the knight's distance to them and the damage dealt.
+- The whole `npm test` and `npm run build`: NOT RUN (nothing of the repo moved).
+
+THE MODEL'S ROW OF 05:00, TERM BY TERM (MEASURED, least / median / most over 200 seeds; gathered gold, before the 75%):
+| term | at 299 s | at 300 s |
+|---|---|---|
+| coins (kills x 0.02) | 14.8 / 26.2 / 35.0 | 14.9 / 26.2 / 35.0 |
+| breakables (3 each 25 s) | 33 / 33 / 33 | 36 / 36 / 36 |
+| the runner's purse (135 s, caught in 139 of 200) | 0 / 50 / 50 | 0 / 50 / 50 |
+| the two elites' pouches | 20 / 20 / 20 | 20 / 20 / 20 |
+| chests (two of the elites by 299 s in 200 of 200; the boss's third at 300 s) | 120 / 120 / 400 | 180 / 180 / 460 |
+| the first boss's pile | 0 | 40 / 40 / 40 |
+| the whole | 187.8 / 250.0 / 487.8 | 293.5 / 358.4 / 637.3 |
+The model's poorest seed (41032) gathers 294.4 at 300 s: coins 18.4, breakables 36, pouches 20, chests 180, pile 40, no purse; it pays int(294.4 x 0.75) + 2 x 25 + 10 = 280.
+
+THE RULES AT THE FIRST BOSS TIME (MEASURED, 45 of 48 rides alive then; three died before it, seeds +1, +3, +18, banking 63, 18, 68):
+- pay as a defeat there: least 69, median 88, most 270 (gathered 13 / 38 / 280; two quarters in every ride). Over the second cheapest rank 1 price (180): 7 of 45. At or over 280: 0 of 45.
+- coin 2 / 16 / 32; breakable 2 / 15 / 43; pouch 0 / 0 / 20 (any in 20 rides); chest_gold 0 / 0 / 210 (any in 17 rides); purse and boss_gold_pile in no ride. Chests opened: none in 28 rides, one in 13, two in 4.
+- the elites: neither killed before the first boss time in 24 rides, one in 16, both in 5. The first (the Ironclad Captain, 90 s) fell in 5 of 45, the second (an elite-form Boar Raider, 180 s) in 21 of 45. The unkilled withdrew at the boss's warning with no chest and no gold, as game-plan/ENEMIES-elites.md l.19 (LR4) says they must, with health left 0.03 / 0.67 / 1 of the whole.
+- 30 s after the first boss fell (45 of 45 slew it; fight 10.8 / 38.4 / 183.3 s with the wave clock standing at 5:00): gathered 113 / 244 / 653, pay 144 / 243 / 549; boss_gold_pile 40 in every ride, chest_gold 60 / 150 / 550.
+
+THE TERMS NAMED (the model's least against the rules' median at the first boss time, gathered gold):
+1. THE FIRST BOSS'S PILE AND CHEST, 100 of the model's 293.5: MEASURED in the model, STATED from its code. The model's second 300 resolves the whole first boss fight inside itself (balance_model.py l.500 to l.531: the pile and `open_chest` are credited) before the trace row of 300 is written (l.607), and `first_defeat_table` leaves out a ride that died in that fight (l.761, `died_at > t`). So the plan's "defeat at 5:00" is a defeat after the first boss has fallen and its chest is open. In the rules the wave clock stands at 5:00 through the warning and the fight, and no ride holds the pile before the boss falls (0 of 45). A defeat as the clock first stands at the boss time, which is the instant floor reader 1's test takes, is short of this term in every ride whatever the rider does. One second earlier the model itself pays (with the two quarters the rules give at 5:00) least 200, median 247.
+2. THE TWO ELITES' POUCHES AND CHESTS, 140 of the model's 293.5: MEASURED. The model has both elites dead and both chests open by 299 s in 200 of 200 seeds (first chest at 110 / 125 / 166 s, second at 192 / 204 / 238 s): each second it lays 55% (`ELITE_EFF`) of the knight's single-target damage on the pending elite. The rules' rider `none` had neither elite dead in 24 of 45 rides. It is not the elite's health: the Captain stands at 718 in the rules and 718.25 in the model (the second is 551 in the rules, 786.5 in the model). In seeds +4, +5, +6 the knight dealt 20,895 to 27,257 damage in all by 5:00, and the Captain had lost 284 to 487 of his 718 by 285 s, the knight standing 2.6 to 14 L off him at the readings of every 15 s. Whether that is the rider's steering or the weapons' aim: UNKNOWN, not measured.
+3. Lesser, and not in the model's least: the purse (50 in 139 of 200 model seeds by 300 s; in no ride of the rules by the boss time), breakables (36 against a median of 15), coins (26.2 against 16 at the medians).
+
+WHAT EACH TERM WOULD GIVE BACK (arithmetic on the 45 rides, the sizes read from the model: pile 40, the least chest 60, pouch 10; nothing ridden anew):
+| the rules' rides at the first boss time | pay least / median / most | over 180 | at or over 280 |
+|---|---|---|---|
+| as they stand | 69 / 88 / 270 | 7 of 45 | 0 |
+| with the boss's pile and least chest | 144 / 163 / 345 | 17 of 45 | 6 |
+| with each unkilled elite's pouch and least chest | 128 / 189 / 270 | 33 of 45 | 0 |
+| with both | 203 / 264 / 345 | 45 of 45 | 9 |
+With both terms LR58 holds in every ride (two prices under the pay); BALANCE.md l.113's 280 still does not at the least (the lesser terms).
+
+PICKS: none. No number was typed: the 0.75, the quarter's 25, the floor's 10 and the prices were read from the model's own tables by the script.
+FOR BRANDON, BY THE LEAD (a question, no proposal of mine): if the cure were the floor alone, the floor that puts the least of these 45 rides over 180 is 122 against the plan's 10. The other roads move no number: LR58's instant read as "after the first boss has fallen" (term 1), and the rider reaching the elites as the model supposes (term 2).
+NOT MEASURED: the rides beyond 48 seeds; a human's hand; why the knight's damage misses the Captain; the 06:00 row and later.
+The scratch files (the probe, the two readers, the rides' lines) lie in /tmp/snd/fd of the seat, outside the repo.
+
 ## LAND-7 41: THE SIXTH'S ONE RED IN MY HEAD a351c8f5: THE QUEEN'S CLAUSE OF l.332 WAS STALE AGAINST MAIN; THE NEW HEAD 80688333 (Dec 11, 2026; written 8:21 AM MT, the clock read)
 
 The landing builder's lb-142 (8:16 AM MT) and the lead's cm210 (8:17 AM MT): in the trial of the sixth's cut over
