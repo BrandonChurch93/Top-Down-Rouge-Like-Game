@@ -27,7 +27,13 @@ THE SHEET (a working picture; no body on it): /tmp/b/p17/Dusk Knight - Pause bui
 
 NEXT, by my own order (the lead's yes of 5:52 PM MT): the screens app builder's lot sa68 (the cut, the chips, flip, the comment), one head; then O2885; then the find's cure (a section's head against its list), a piece of its own.
 
-MEASURES: under this line when the whole run has ended.
+MEASURED ALONE on 9650d07930c6df1029fdd52dd553071f973b3d68 (the head with this entry; nothing beside the run on my machine but the reading of files), 5:54:42 to 6:38:05 PM MT, Dec 10, 1,772 MB free at its start and 1,756 at its end:
+ - plan-values --check 0; tsc --noEmit 0; npm run build 0; tools/skips.mjs --check 0.
+ - tests/ui and tests/app whole: 591 files: 589 passed, 1 failed, 1 skipped; 6,975 tests passed, 2 failed, 21 expected fail, 6 skipped, 2 todo. All of tests/ui/binders is in it (the second helper's ask), green.
+ - tests/tools: 41 files, 752 passed. My own 25 files: 476 passed, 2 expected fail.
+ - THE KNOWN RED, word for word, the app builder's, cured in his 4ed8dd73 and not under my line: tests/app/prompt-shade-whole.test.ts "under a prompt the shade is whole: all of the page beneath is composed under it" > "wide: over the shade stand the prompt and what the carried file lays beside it, nothing of the page" and the same of "ipad": 2 of 9.
+ - NOT RUN: tests/bots, capture, config.test.ts, core, data, doorways, engine-math.test.ts, mode.test.ts, no-clock.test.ts, packs, page, rng.test.ts, scene.test.ts, scenes, sim, sound, time.test.ts, window.test.ts, world, lands.
+ - MANIFEST.json does not move; no stored ride moves; src/ui/layouts byte for byte.
 
 ## Dec 10, 2026, 4:55 PM MT: PIECE 16: THE ARMOURY'S JUMP, SECOND PIECE: A SECTION'S HEAD AT THE LIST'S TOP (the screens app builder's yes of 3:07 PM MT) (over piece 15, 8ddb976e067e5b2d2b367f5628804295f2007859; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
