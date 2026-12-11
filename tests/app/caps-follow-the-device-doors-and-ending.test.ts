@@ -31,10 +31,16 @@
 //      the table's rows, the buttons of the keys the keyboard draws there (fails on both windows);
 //   3. on A, there too (holds today): the family's Back button leaves the screen, so the button is right;
 //   4. touch last used, on the iPad: no cap is drawn (holds today: the bound on a cure).
+//   C. REMAP KEYS' OWN LEGEND (opened by its row of the Settings): the caps of the screen that stand in no
+//      control. The caps in the slots of its list are what the list tells, not prompts, and are not read
+//      here. Rule 1 on both windows (fails on the iPad, where no cap stands outside the list) and rule 2 on
+//      the computer (fails: a controller alone is told Enter and Esc). Not asked on the iPad with a
+//      controller: the view there is the controller's caps alone, a list that is no control, so this file's
+//      reader cannot tell a legend from it; nor with touch alone, where the Settings show no such row.
 // A PROMPT OVER A SCREEN IS NOT ASKED TO DRAW CAPS: whether the legend of the screen beneath stands under a
 // prompt's shade is row O3076's question, and this file takes no side in it; what is drawn there is held to
 // the device.
-// NOT HELD HERE: Remap keys but for the reader's control (its list is rows O543 and O3081's ground); the two
+// NOT HELD HERE: the list of Remap keys but for the reader's control (rows O543 and O3081's ground); the two
 // phones; the notices of a save, the Abandon and the Buy prompts, the prompts over the Pause and the controller
 // lost (the Pause is row O3150's); which cap stands beside which word; what Back does on the road B (LR451, held
 // by tests/app/ending-road.test.ts); a change of device while a screen stands; a built page.
@@ -116,9 +122,11 @@ const within = (inner: Rect, outer: Rect): boolean => {
  * What the caps the screen draws bear: for each cap of the kit, the word drawn on it; where no word is, the
  * mark drawn on it by code (src/ui/compose.ts `codeMark`: the ring is one ring, the cross rows of squares).
  */
-function capsDrawn(core: Core): string[] {
+function capsDrawn(core: Core, outsideControls = false): string[] {
   const all = composed(core);
-  const caps = all.items.filter((item) => item.kind !== 'text' && item.piece !== undefined && item.alpha > 0 && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)));
+  const caps = all.items
+    .filter((item) => item.kind !== 'text' && item.piece !== undefined && item.alpha > 0 && KEY_CAPS.some((begin) => item.piece!.part.startsWith(begin)))
+    .filter((cap) => !outsideControls || !all.controls.some((control) => within(cap.rect, control.drawn)));
   return caps.map((cap) => {
     const on = all.items.filter((item) => item !== cap && item.alpha > 0 && within(item.rect, cap.rect));
     const word = on.filter((item): item is Item & { kind: 'text' } => item.kind === 'text').map((item) => item.text).join(' ');
@@ -276,6 +284,28 @@ for (const screen of DOORS) describe(`A. ${screen.name}: its caps are the caps o
     if (windowOf(window).touch) it(`${window}, touch last used: no cap is drawn (holds today)`, () => {
       expect(capsDrawn(opened(window, screen.id, BY_TOUCH)), 'the caps drawn').toEqual([]);
     }, READS_FILES_MS);
+  }
+});
+
+describe("C. Remap keys' own legend, the caps that stand in no control: they are the caps of the device last used (l.254; LR402)", () => {
+  it('CONTROL: on the computer, a keyboard alone, the screen draws caps in its controls (the list) and caps outside them (the legend)', () => {
+    const core = opened(WINDOWS[0], REMAP, BY_KEYS);
+    const [every, outside] = [capsDrawn(core), capsDrawn(core, true)];
+    expect(outside, 'the caps outside the controls').not.toEqual([]);
+    expect(every.length, 'the caps in the controls').toBeGreaterThan(outside.length);
+  }, READS_FILES_MS);
+
+  for (const window of WINDOWS) {
+    it(`${window}, a keyboard alone: caps are drawn outside the list, and each is a key of the plan's table`, () => {
+      holdsKeys(capsDrawn(opened(window, REMAP, BY_KEYS), true), true, `${window}, Remap keys' legend`);
+    }, READS_FILES_MS);
+
+    if (!windowOf(window).touch) for (const family of FAMILIES) {
+      it(`${window}, a ${family} controller alone: caps are drawn outside the list, each a cap of the controller and the button of a key the keyboard draws there`, () => {
+        const keys = capsDrawn(opened(window, REMAP, BY_KEYS), true);
+        holdsPad(capsDrawn(opened(window, REMAP, BY_CONTROLLER, family), true), keys, family, true, `${window}, Remap keys' legend`);
+      }, READS_FILES_MS);
+    }
   }
 });
 
