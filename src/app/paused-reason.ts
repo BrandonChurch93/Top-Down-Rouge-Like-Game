@@ -10,7 +10,14 @@
 //
 // This file names, for each dead row, the form composed with its reason, as an ending of the paused group's own
 // name; the core opens it where the window's family holds a layout of it, and nowhere else (src/app/core.ts,
-// `askReason`). No number of the game stands here.
+// `askReason`). The page takes a press on an enabled control alone; `reasonPress` is the word it asks of a dimmed
+// one, and it says yes only here (the app's builder's word of Dec 10, 2026, 5:36 PM MT: "Only where the plan says
+// a dead press shows a thing: a dead control anywhere else still answers nothing"). No number of the game stands here.
+import { layoutMoments } from '../ui/layouts';
+import type { Family } from '../ui/window-rule';
+
+/** The screen of the Settings and the name of its Save group as composed over a paused ride (src/app/core.ts SETTINGS, `settingsMoment`; tests/app/dead-press.test.ts holds the two against the core). */
+const SETTINGS = 'settings', PAUSED_SAVE = 'save_from_pause';
 
 /** The ending, after the paused group's name, of the form composed with the reason of each dead row. */
 export const REASON_FORM: Readonly<Record<string, string>> = {
@@ -29,4 +36,17 @@ export function reasonForm(control: string, paused: string, showing: string | nu
   const forms = [paused, ...Object.values(REASON_FORM).map((end) => `${paused}${end}`)];
   const form = `${paused}${ending}`;
   return forms.includes(showing) && showing !== form && held.includes(form) ? form : null;
+}
+
+/**
+ * THE PAGE'S WORD FOR A PRESS ON A DIMMED CONTROL (src/app/game.ts): true where the press shows a reason, and
+ * the page then hands it to the core as it hands a press on a live control (`Core.act`, which takes none of it and
+ * shows the form). True for a dead row of the Save group over a paused ride, in a window whose family carries
+ * the form of that row's reason, while the group or one of its reason forms shows; false for everything else.
+ */
+export function reasonPress(screen: { id: string; moment: string | null }, family: Family, control: string): boolean {
+  const ending = REASON_FORM[control];
+  if (screen.id !== SETTINGS || screen.moment === null || ending === undefined) return false;
+  const forms = [PAUSED_SAVE, ...Object.values(REASON_FORM).map((end) => `${PAUSED_SAVE}${end}`)];
+  return forms.includes(screen.moment) && layoutMoments(family).includes(`${SETTINGS}/${PAUSED_SAVE}${ending}`);
 }

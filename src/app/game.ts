@@ -69,6 +69,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { reasonPress } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1720,6 +1721,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return null;
   }
   /**
+   * A DIMMED ROW WHOSE PRESS SHOWS ITS REASON (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "On
+   * the sideways phone it is not drawn: a tap on a dead button, or the focus on it, shows it"): the control under
+   * a point where no live one is, if it is one the plan gives a reason on a press (src/app/paused-reason.ts
+   * `reasonPress`: the dead Import and Delete of the paused Save group, where the family carries the forms). Its
+   * press goes the way of a live control's, to the core, which takes none of it and shows the form, and the row
+   * is brought whole into its list after it (`pressedOn`). Every other dimmed control answers nothing, as it did.
+   */
+  function reasonRowAt(p: { x: number; y: number }): Composed['controls'][number] | null {
+    const c = controlAt(p, true);
+    return c !== null && !c.enabled && reasonPress(core.screen(), core.layout().family, c.id) ? c : null;
+  }
+  /**
    * A TAP ANYWHERE ON A REVEAL IS ITS SKIP (row O512 (a); game-plan/GAME-PLAN-exact-rules.md l.59, D7: "The
    * plated Skip button is drawn on every reveal and holds focus; a tap anywhere on the reveal also skips, as do
    * `Space`, `Enter`, a click and controller `A`. On a choice and on the summary only the buttons act; a tap
@@ -1773,7 +1786,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
-    const on = bar ? null : controlAt(p);
+    // A dimmed row whose press shows its reason counts as a control here (`reasonRowAt`, row O2852), and no other dimmed one.
+    const on = bar ? null : controlAt(p) ?? reasonRowAt(p);
     // A press that lands on no button of a reveal is its Skip's (`skipAnywhere`, row O512 (a)): it goes the Skip's
     // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
     // by the mouse stays the bar's.
@@ -1997,7 +2011,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
-        const hit = controlAt(tap);
+        const hit = controlAt(tap) ?? reasonRowAt(tap);
         if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
