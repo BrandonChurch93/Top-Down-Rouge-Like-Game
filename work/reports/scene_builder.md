@@ -4,6 +4,21 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## A DEAD BODY'S ITEM SAYS THE WAY IT MOVED ON ITS LAST STEP ALIVE (the lead's sc192 of 7:20 PM MT, asked by the giants' painter; written Dec 10, 2026, 7:38 PM MT)
+
+- Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fa563000661ba230877eff34258a1e05f720a1dc (main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged). RED 782c6db3a3c944072752b7355cb089e1fa0ca515, CURE 078e71fcd70be20581893616a78c990b8685c6a7.
+- THE ROW: sc192, "the dead item of an enemy carries moveAngle, the direction the body moved on its last step alive; absent where it stood". The reader: the giants' painter's tests/world/bodies/big/died-in.test.ts l.169 to l.183 at c87470f7893e697d1c984dd0815190c78a0c676d (READ by the single file, not run: his way.ts is not in my tree).
+- THE CURE: src/scenes/level/bodies.ts l.757 keeps the way at every tick a body is seen alive (`went`, l.336), l.642 and l.690 lay it on the dead body (`didWay`, l.474), the second for a part that died with its boss; src/scenes/level/model.ts l.4384 says it on the dead item; src/scenes/level/kinds.ts l.154 the word's line.
+- THE CONTRACT: asked of the contract builder at 7:23 PM MT; his answer of 7:26 PM MT, STATED: yes, 5034bedc02e536456c70e673dc1f8cc33b59ce75 on agent/contract-dead-way, the clause in my form word for word. Not in my tree, not run with it.
+- PICK 1: the way is the angle of Enemy.vel at the last tick the scene saw the body alive, the very word its living item said then. Reason: sc192's "on its last step alive", and the dead item's `angle` is kept the same way (bodies.ts, didAim). To undo: bodies.ts l.757.
+- PICK 2: on every dead enemy, not on a big body alone. Reason: the living word is on every enemy; a painter that reads none lays as before. To undo: model.ts l.4384 under a test of the form.
+- PICK 3: a body the scene never saw alive says none. Reason: no living item ever said a way. To undo: bodies.ts l.642.
+- PICK 4: the dead item's `speed` stays 0. Reason: the body moves no more; the painter's own bed lays a dead item with speed 0 and a way (died-in.test.ts l.72 at c87470f7). To undo: model.ts, the line of `it.speed` in layDead.
+- MEASURED: RED tests/scenes/level/dead-way.test.ts 9 of 17 fail, tests/scenes/level/move-way.test.ts 1 of 27 fails, tsc 0. CURE 17 of 17 and 27 of 27; tests/scenes/level + tests/capture/game-interface.test.ts + tests/capture/view.test.ts + tests/world/bodies/big/carried-death-scene.test.ts + tests/world/bodies/big/death-in-opening.test.ts + tests/sim/boss/bombardier-la8.test.ts: 283 files, 1805 passed, 3 skipped; tsc 0.
+- NOT RUN: the whole test list, the build, a ride, a still; died-in.test.ts of the giants' painter; anything with the contract's 5034bedc under.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none moved: READ, no file of src/world in my tree names moveAngle, and big.ts of main caf5e0f3 names none.
+- WHAT A PLAYER SEES: by this head alone, nothing. With the giants' painter's lean over it (STATED by him): a big body killed going down or up the screen keeps the lean of its last step through the freeze of its death and no longer stands upright for it.
+
 ## O1282: THE TWO PHONE WINDOWS; FOUR WINDOWS OF FOUR ON THE SOFTWARE CARD (written Dec 10, 2026, 6:54 PM MT)
 
 - Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over fe4767f0d0f28b805d214f7a6e33cda5199c0a9d. Nothing of src or tests moved.
