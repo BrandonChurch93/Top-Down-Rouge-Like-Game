@@ -194,3 +194,31 @@ test('sound ends: no trigger of the list waits (each is named by a line that sta
   assert.ok(onlyEnds.length > 0);
   for (const n of onlyEnds) assert.ok(n in made.counts.byTrigger, n);
 });
+
+test('sound ends: a loop that starts as a body goes under the ground ends when the last body of its kind under the ground comes up, not when the first one does', () => {
+  // The sound's builder's finding of Dec 10, 2026, 7:46 AM MT (MEASURED by him on main 57b00891): such a loop is
+  // one voice a kind, and an end at one body's coming up cuts it while others of the kind are still under.
+  const W = Object.fromEntries(rows.filter((r) => r.cells[0] === 'word').map((r) => [r.cells[2], r.cells[3]]));
+  const JOIN = triggers.join;
+  const startsUnder = (id) => triggers.cues[id].filter((p) => p.trigger === 'enemyBeat' && p.key.split(JOIN)[1] === W.under);
+  const under = made.loops.filter((id) => startsUnder(id).length > 0);
+  assert.ok(under.length > 1, 'more than one loop starts as a body goes under');
+  const LAST_UP = 'lastUp.body';
+  const listed = triggers.triggers.find((t) => t.name === LAST_UP);
+  assert.ok(listed, `the list of triggers holds ${LAST_UP}`);
+  // told from more than one event of the rules, as the trigger of a weapon laid down is: no one event stands on its row
+  assert.equal(listed.source, 'rules');
+  assert.ok(!('event' in listed));
+  assert.equal(listed.key, triggers.triggers.find((t) => t.name === 'lastGone.body').key);
+  for (const id of under) {
+    const body = startsUnder(id)[0].key.split(JOIN)[0], ends = made.ends[id];
+    assert.deepEqual(ends[0], { trigger: LAST_UP, key: body }, id);
+    assert.ok(!ends.some((l) => l.trigger === 'enemyBeat'), `${id}: no end at one body's own beat`);
+    assert.ok(ends.some((l) => l.trigger === 'lastGone.body' && l.key === body), id);
+    assert.equal(ends[ends.length - 1].trigger, 'runEnded', id);
+  }
+  // no other loop ends at it, and no word row is left that the ends no longer read
+  for (const id of made.loops) if (!under.includes(id)) assert.ok(!made.ends[id].some((l) => l.trigger === LAST_UP), id);
+  const read = fs.readFileSync(path.join(ROOT, 'pipeline/lib/soundends.mjs'), 'utf8');
+  for (const w of Object.keys(W)) assert.ok(read.includes(`W.${w}`), `the word row "${w}" is read by the ends`);
+});
