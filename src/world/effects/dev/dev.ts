@@ -42,7 +42,9 @@ import { momentOf, regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathClipShare, deathPainter, greatFacts, kegFacts, pennantFacts, pulseRadiusL } from '../index';
 import { QUARREL as GAME_QUARREL } from '../shots';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, statusFacts, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects, censerTurnTicks, CENSER_MOST_SETTING } from '../index';
-import { guardSpark, hitSpark, steelDeath, BIG_FORMS } from '../steel';
+import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
+import type { BigWords } from '../steel';
+import { bigDeathSprayWith } from '../index';
 import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { flareLaid } from '../flare';
@@ -116,12 +118,13 @@ import { planWord } from '../../../sim/weapons/plan_words';
 import { DEG, LEFT, TURN, facingAngle, wayForward } from '../../../sim/weapons/frame';
 import { GREAT_BARREL_PART, greatBarrel, greatBarrelFuse } from '../great';
 import { KEG_PUFFS } from '../kegs';
+import { CHAIN as CHAIN_LOOKS, haulChain } from '../haulchain';
 import { DEAD_FUSE_CARD, deadFusePainter } from '../deadfuse';
 import { deadFuseFacts, deadFuseLifeTicks } from '../index';
 import { swingPaintedForL, wingArcDeg } from '../index';
 import type { GreatLook } from './great';
 import { frameOf, poseAt, tellKeys } from '../../bodies/clip';
-import { codeMotionOfRegular, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
+import { codeMotionOfRegular, lineNumber, paintedAs, regularClipTable, stepHz } from '../../bodies/plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -1212,6 +1215,8 @@ type UnderKey = { url: string; pxPerL: number; ax: number; ay: number };
  * scene's burst names them (kit/REQUESTS.md R15, R16); `radius`: the setting of the body's radius, where it is
  * not a regular's (a thin ring of it is drawn: the body is its own painter's).
  */
+/** `bigAs`: the words a sheet's offer lays the game's spray of a big body's death under on the strips (../steel.ts, BigWords); null: the game's own painter. Nothing of it in the game. */
+let bigWords: BigWords | null = null;
 type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: number; body?: boolean; facing?: 1 | -1; way?: number; look?: string; form?: string; radius?: SettingName };
 /**
  * One figure of the Greatsword's sheet: a cut of the data's shape at a share of its life. `cut`: 1 or 2 of the
@@ -1232,6 +1237,14 @@ const ringsMuted = new Set<RingLook>();
 let raysStill = false;
 /** For a sheet alone (`noRays`): the Smite's spark is painted by nothing, so that a still with and a still without tell what the cross painted and where. */
 let raysNone = false;
+/** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
+const shapesMuted = new Set<string>();
+/**
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` 0 on the item it is handed: "not told",
+ * src/contracts/world.ts at `shape`, T55), by the game's own line of weaponLines; the state and the scene's list are not touched. The still with the word set
+ * beside the still without tells what reading the word changed (the cure of Dec 10, 2026, stones.ts, layTrace).
+ */
+let stonesCornerOff = false;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1246,6 +1259,11 @@ function reRing(): void {
     }
   }
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
+  if (stonesCornerOff) {
+    const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: 0 }, sink));
+  }
+  for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
@@ -2646,6 +2664,51 @@ const effectsDev = {
     const size = kegSize(frameInfo);
     return { tick: now, pxPerL: k, kegL: size, kegPx: size ? [Math.round(size.girthL * k * 100) / 100, Math.round(size.lengthL * k * 100) / 100] : null, things: said };
   },
+  /**
+   * THE CHAIN OF THE CENSER HAULED BACK, A SHEET'S STAND-IN, NOTHING OF IT LISTED BY THE GAME YET (../haulchain.ts; the keeper's row O2857; the scene lists the
+   * item when its builder builds it). Each chain is laid by the GAME's painter (haulChain, the one `installEffects()` names) on a stand-in shot shown to the scene
+   * in a copy of the state: x, y the censer's ground point, x2, y2 his, in L from the middle of the window. `censer`: the game's rolling keg at the censer's end
+   * (the scene's stand-in for the censer today, its keg_roll item). A stand-in shot is laid by the scene where it lays a shot, NOT where it will lay the chain.
+   */
+  chainView(opts: null | { chains: { dx: number; dy: number; dx2: number; dy2: number; censer?: boolean }[] }): Record<string, unknown> {
+    if (kegged) { if (kegged.shotWas) register('shot', ANY, ANY, kegged.shotWas); else unregister('shot', ANY, ANY); }
+    kegged = null;
+    if (!opts) return {};
+    const st = need().state;
+    const now = st.clock.tick, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const px = (x: number, y: number): [number, number] => [Math.round((width / 2 + (x - v.x) * k) * 100) / 100, Math.round((height / 2 + (y - v.y) * k) * 100) / 100];
+    const q: Kegged = { tick: now, hazards: [], shotWas: lookFor('shot', '', ''), kegs: true, flights: new Map(), blasts: new Map(), rolls: new Map(), strays: new Map() };
+    const r = behaviourAttackNumber(BOLT_CARD, 'shotDiameter_L') / 2;
+    const ticks = ticksOf(behaviourAttackNumber(BOLT_CARD, 'shotTravel_s'));
+    const step = behaviourAttackNumber(BOLT_CARD, 'shotReach_L') / ticks;
+    const chain = haulChain(), roll = gameKegPainter('keg_roll', frameInfo, kegFacts);
+    const edge = lineNumber('edge_dark_L');
+    const said: Record<string, unknown>[] = [];
+    opts.chains.forEach((c, i) => {
+      const at = { x: v.x + c.dx, y: v.y + c.dy }, root = { x: v.x + c.dx2, y: v.y + c.dy2 };
+      const id = Number.MAX_SAFE_INTEGER - 900 - i;
+      q.hazards.push({
+        id, ownerId: -1, owner: 'enemies', attack: BOLT_CARD.split(',')[0]!.trim(), class: 'Hit', phase: 'live',
+        shape: { kind: 'capsule', x0: at.x - step, y0: at.y, x1: at.x, y1: at.y, r }, liveAt: now, endAt: now + ticks, once: true, raw: 0,
+        prev: { x: at.x - step, y: at.y }, own: { hand: BOLT_HAND, vx: step, vy: 0, group: id, rays: 1, stays: false, free: true, ox: at.x - step, oy: at.y },
+      });
+      q.strays!.set(id, (sink) => {
+        chain({ x: at.x, y: at.y, x2: root.x, y2: root.y }, sink);
+        // the censer comes back toward him: its heading is from the censer to his point
+        if (c.censer) roll({ id, x: at.x, y: at.y, x2: 0, y2: 0, size: 0, angle: Math.atan2(root.y - at.y, root.x - at.x), t: 0, flown: 0 }, sink);
+      });
+      said.push({ i, censerPx: px(at.x, at.y), rootPx: px(root.x, root.y), longPx: Math.round(Math.hypot(at.x - root.x, at.y - root.y) * k * 100) / 100, linePx: Math.round(edge * CHAIN_LOOKS.line * k * 100) / 100,
+        linkPx: [Math.round(edge * CHAIN_LOOKS.linkLong * k * 100) / 100, Math.round(edge * CHAIN_LOOKS.linkWide * k * 100) / 100], linkEveryPx: Math.round(edge * CHAIN_LOOKS.linkEvery * k * 100) / 100, hole: CHAIN_LOOKS.hole, most: CHAIN_LOOKS.most, censer: c.censer === true });
+    });
+    kegged = q;
+    register('shot', ANY, ANY, (item, sink) => {
+      const f = q.strays!.get(item.id);
+      if (!f) { q.shotWas?.(item, sink); return; }
+      f(sink);
+    });
+    return { tick: now, pxPerL: k, chains: said };
+  },
   /** By whose painters the stills of `kegsHere` and `kegsRide` are laid from the next call on: `draft` (dev/kegs.ts, sheets 1 to 4) or `game` (src/world/effects/kegs.ts, the painters `installEffects()` names). */
   kegsAs(by: 'draft' | 'game'): string { kegsBy = by === 'game' ? 'game' : 'draft'; return kegsBy; },
   /**
@@ -3105,6 +3168,10 @@ const effectsDev = {
    * painted and where is read from the drawn pictures. Answers the looks left out.
    */
   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
+  /** The weapons' shapes of these looks painted by nothing (a control of a measure: the still with them set beside the still without). */
+  muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
+  /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
+  stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
@@ -3319,7 +3386,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3332,7 +3399,10 @@ const effectsDev = {
     };
     // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
+    // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
+    // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
+    const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
   },
   /**
    * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's
@@ -3875,6 +3945,11 @@ const effectsDev = {
    * pixels show), on a ground of one colour. `body`: the painted Boar Raider under a death, dying by its own
    * painter at the same share of the death. Gives the PNG's data address and its size.
    */
+  /** A sheet's offer: from now on the strips lay a big body's spray under these words in place of ../steel.ts BIG's (those not named stay the game's); null: the game's own painter again. Returns the words in force. */
+  bigAs(words: Partial<BigWords> | null): BigWords {
+    bigWords = words === null ? null : { ...BIG, ...words };
+    return bigWords ?? BIG;
+  },
   async strip(moments: StripMoment[], px: number, zoom: number, ground: number, under?: UnderKey): Promise<{ url: string; width: number; height: number; laid: string[][]; riseL: number }> {
     /** The page's own: the room a figure gets, in L, and where its feet stand in it; a big body gets more. */
     const roomy = moments.some((m) => m.what === 'big' || m.radius !== undefined);
@@ -3908,7 +3983,7 @@ const effectsDev = {
     const boarPainter = regularPainter(boar, frameInfo);
     const painters: Record<StripMoment['what'], WorldPainter> = {
       death: steelDeath(frameInfo, effects, r, deathFacts()), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
-      big: bigDeathSpray(frameInfo),
+      big: bigWords ? bigDeathSprayWith(bigWords, frameInfo) : bigDeathSpray(frameInfo),
     };
     const laid: string[][] = [];
     moments.forEach((m, i) => {
@@ -3942,11 +4017,15 @@ const effectsDev = {
       }
       if (m.what === 'death' && m.radius) row.addChild(new Graphics().circle(x * px, y * px, bodyL * px).stroke({ width: 1, color: 0x000000, alpha: 0.35 }));
       if (m.body) {
-        // the body under the effect: dying by its own painter at the same share of the scene's death, or
-        // standing where the moment is a hit
-        const lifeTicks = boar.clips.death.ticks;
-        const at = m.what === 'death' ? { deadAt: 0 } : {};
-        boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, ...at } as WorldItem, { ...sink, now: m.what === 'death' ? m.t * Math.min(lifeTicks, hz) : 0 });
+        // the body under the effect: dying by its own painter at the SAME TICK as the burst over it, or standing
+        // where the moment is a hit. The scene shows a death's burst for the plan's Steel fade (deathBurstTicks),
+        // longer than the body's death: from the death's end the body is gone and the burst is not, as in the game
+        // (before Dec 10, 2026 this strip drew the body at the burst's share of the body's OWN death, so a body
+        // stood under a burst that had outlived it).
+        const lifeTicks = Math.min(boar.clips.death.ticks, hz);
+        const burstTick = m.t * deathBurstTicks();
+        if (m.what !== 'death') boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0 } as WorldItem, { ...sink, now: 0 });
+        else if (burstTick < lifeTicks) boarPainter({ ...base, kind: 'enemy', size: r, look: BOAR.id, form: 'regular', t: 0, deadAt: 0 } as WorldItem, { ...sink, now: burstTick });
       }
       if (m.what === 'big' && key && under) {
         // the giants' last death key under the spray, fading over the spray's life as its painter fades it
