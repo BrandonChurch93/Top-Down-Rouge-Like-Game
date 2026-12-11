@@ -8,6 +8,34 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 10, 2026, 7:02 PM MT, THE MADE RECORDS OF THE FIFTH ROUND'S DRY CUT (the lead's bod185 of 6:00 PM) AND THE THAW'S TIME (O1216, not closed). Working minutes 10638. Takes none.
+
+THE ONE HEAD OF RECORDS: 4020bcf668412e77c04b842f29829582ee555daf, branch agent/world-bodies-judge-t65, ONE commit over main caf5e0f3. Mailed to the lead (bod187) and the landing builder, 6:57 PM MT.
+- Made on the tree of 16dba55d0a74fd2d21327e11b56d6aacd44548b9 (trial/t65-dry11), its own pack, 6:15:13 to 6:56:00 PM MT.
+- Judged of the two parts that moved: assets-src/body-la1-fox-plunder-rider tree 53d38bb9 (giants 8291a632), edges sha256 1632047a; assets-src/body-la1-castellan-vane tree 6bc36a2b (knight 1471a0e3), edges sha256 a89a7db7.
+- MEASURED by the judge (exit 0): 28 bodies; open floor 0 under gate 2, lowest 2.26 (Boar Raider, wide, darkest place); whole floor 0 of 112, lowest 2.14 (Carrion Crow-Swarm, wide, (901, 901); was 1.97); in front of a solid 9 (were 11), 6,638 places in front, 6,798 behind.
+- tests/world/bodies/outline-judge.test.ts, forced by the record: NAMED_WHOLE (l.78) empty; the Quarrelmaster's 2 rows out of NAMED_TOUCHING_AT (lowest of its walk now 2.17, wide); Warhorn Herald, upright phone 1.98 to 1.99; Carrion Crow-Swarm, upright phone 1.95 to 1.97, both beside the small solid 5 again.
+- src/world/bodies/lord-tops.json: Castellan Vane 3.4319 to 3.4391 L. The knight painter's KP34a (6:37 PM): the height 23.35 px of `p1-v1-tell-1` is true, no fault.
+- assets-src/body-common/proof/lord-level.json and 4 sheets (main caf5e0f3), 29 stills a window; 4 sheets of main 988badfc out.
+- assets-src/body-common/lord-proof.py: it stopped on the sideways phone (entry, tick 63403, foot point (1297, -68) of 2556x1179: the cut's room off the window). Such a cut stays empty and is printed. PICK, mine by the file: an empty cut, not a stop, since he enters from outside the view in every window.
+- MEASURED on the cut's tree with the 13 files laid in, uncommitted: outline-judge.test.ts, lord-top.test.ts, lord-level.test.ts: 3 files, 38 passed, 0 failed; tsc 0. Before the list edits outline-judge.test.ts: 2 failed of 25.
+- NOT RUN: the head on its own tree; tests/world/bodies whole; quick list; build; whole npm test.
+- MY FAULT, said in both mails: lord-tops.json was written at 6:25 PM while the judge ran, so the judge's tree line says 1 uncommitted file. It is a file of the same head. The lord's stills ran beside the judge's last two steps.
+- Times: the packer 10 minutes a run, 2 runs in the judge (still.mjs, outline-still.mjs); the judge whole 29 minutes; lord-still.mjs 3 to 5 minutes a window.
+- LOOKED AT: 2 of 4 sheets (wide, sideways phone). NOT LOOKED AT: iPad, upright phone.
+- O2764: the giants painter lifted the mark and the row (his 86a129a5, his mail of 6:14 PM; the lead's bod186 of 6:35 PM). No lift by me. My efef0a80 stays unpushed.
+- O2633: the giants painter's, built by him (72645b6b, his mail of 5:47 PM). "the regular bodies' lean waits on the lead's word".
+- O2587: yes to the keeper at 5:53 PM for floor reader 2's failing test alone; the cure is mine.
+
+THE THAW'S TIME (O1216, its last piece). Local, unpushed: 2cac7f65 (RED test, 5 failed of 5), 69693d7c (dev.ts standInSeen, src/world/bodies/dev/ice-thaw-time.mjs), 5ab3766c (the record).
+- The record: assets-src/body-ice/proof/thaw-time-measures.json, made 5:46 to 6:14 PM MT on 69693d7c, no uncommitted file, alone. Software drawing: no time is a pass.
+- The thaw's tick over the held pack, median / 95th: wide 0.943 / 0.907; iPad 0.962 / 0.949; upright phone 0.937 / 0.887; sideways phone 0.969 / 0.935. Over the free pack a tick before: 1.006, 1.019, 1.011, 1.03 (medians).
+- Items thawed on the tick, pictures laid, shapes: wide 161, 408, 0; iPad 138, 337, 0; upright phone 142, 359, 0; sideways phone 150, 375, 0.
+- MEASURED on 5ab3766c, 6:58 to 7:00 PM: tsc 0; tests/world/bodies 116 files, 1 failed, 1,892 passed, 52 skipped. THE RED: tests/world/bodies/ice-thaw-time.test.ts l.91, the sideways phone: 9 draw calls on the thaw's tick, 7 of the held pack a tick before. The other three windows: equal (5, 11, 9).
+- CAUSE UNKNOWN: the thaw's tick is one tick on; a picture of that tick with no thaw was not measured. With no ice at all the calls move by the tick (after the thaw: 11, 15, 15, 21).
+- PICK: the tool measures the same tick with no thaw (`freeFirst`, a page that never saw the stand-in) and the test holds the thaw's tick against that. The edit is written, not run. The run is 30 minutes alone and waits behind the judge's run if the true cut owes one.
+- O1216 is NOT built whole until that run.
+
 ## Dec 10, 2026, 5:17 PM MT, ROW O1216, THE STRIP OF THE ICE COMING AND OF A DEATH IN IT. 9823531c over 9dbc362f. Working minutes 10533. Takes none (ice: 3 made, 0 kept).
 
 - OWED BY: work/manager/BUILD-53.md l.36 (point 6 (d)).
