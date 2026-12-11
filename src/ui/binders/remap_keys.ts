@@ -17,14 +17,20 @@ export const DEVICES = ['keyboard', 'controller'] as const;
 export type Device = (typeof DEVICES)[number];
 /** An action's keys, slot by slot; null where a slot holds none. */
 export type Keys = Readonly<Record<string, readonly (string | null)[]>>;
-/** What the app holds of the bindings: each device's keys by action, and the family of the controller's caps (the setting `gamepad_prompts`, as resolved). */
-export interface Bindings { keyboard?: Keys; controller?: Keys; prompts?: string }
+/**
+ * What the app holds of the bindings: each device's keys by action, and the family of the controller's caps (the
+ * setting `gamepad_prompts`, as resolved). `attached`: what is attached, where the app says it (l.309: "with one
+ * of the two the view holds that one list and no tabs, with both the two tabs"); absent, the view is not told.
+ */
+export interface Bindings { keyboard?: Keys; controller?: Keys; prompts?: string; attached?: { keyboard: boolean; controller: boolean } }
 
 /**
  * What the view shows. `keys` holds what the app gave; an action or a device it does not name shows the
  * keys of the composed file (the plan's defaults). `listening` is the slot that waits for a key: while it
  * is set the capture prompt is up and the inputs hand the next key to `heard`. `swapped` are the two
- * actions a clash exchanged (l.305: \"swaps the two bindings and highlights the swap\").
+ * actions a clash exchanged (l.305: \"swaps the two bindings and highlights the swap\"). `tabs`: whether the
+ * two tabs are due (l.309): true with a keyboard and a controller attached, false with one of the two; absent
+ * where the app did not say what is attached, and the tabs are then the composed file's, as before.
  */
 export interface RemapView {
   device: Device;
@@ -32,6 +38,7 @@ export interface RemapView {
   prompts: string | null;
   listening: { action: string; slot: number } | null;
   swapped: readonly string[];
+  tabs?: boolean;
 }
 
 /** The deeds the view asks. */
@@ -130,7 +137,9 @@ export function viewOf(bindings: Bindings, was?: RemapView): RemapView {
   for (const d of DEVICES) { const of = bindings[d]; if (of !== undefined) keys[d] = of; }
   const moved = was === undefined ? [] : changed(was.keys[device], keys[device]);
   const swapped = moved.length === SLOT_WORDS.length ? moved : moved.length === 0 ? was?.swapped ?? [] : [];
-  return { device, keys, prompts: bindings.prompts ?? was?.prompts ?? null, listening: was?.listening ?? null, swapped };
+  // The tabs are due with both devices attached (l.309); where the app says nothing of it, as the view before had it.
+  const tabs = bindings.attached === undefined ? was?.tabs : bindings.attached.keyboard && bindings.attached.controller;
+  return { device, keys, prompts: bindings.prompts ?? was?.prompts ?? null, listening: was?.listening ?? null, swapped, ...(tabs === undefined ? {} : { tabs }) };
 }
 
 const stay = (view: RemapView): Step<RemapView> => ({ kind: 'stay', view });
@@ -139,7 +148,8 @@ const stay = (view: RemapView): Step<RemapView> => ({ kind: 'stay', view });
  * A press. A slot starts listening (the prompt opens); while one listens only CANCEL and Back are taken,
  * and both close the prompt with nothing set (l.304, LR400; l.307: Esc always cancels key-capture). Back
  * with no prompt open is the road's: null, the view is left. RESET TO DEFAULTS asks the open list's
- * bindings reset; a tab shows the other device's list.
+ * bindings reset; a tab shows the other device's list, where the tabs are due: with one of the two devices
+ * attached the view holds that one list (l.309) and a tab's press is refused, whoever gives it.
  */
 export function press(view: RemapView, control: string): Step<RemapView> | null {
   if (view.listening !== null) return control === CONTROL.cancel || control === CONTROL.back ? stay({ ...view, listening: null }) : null;
@@ -152,7 +162,7 @@ export function press(view: RemapView, control: string): Step<RemapView> | null 
     return stay({ ...view, listening: { action, slot }, swapped: [] });
   }
   if (control === CONTROL.reset) return { kind: 'deed', view: { ...view, swapped: [] }, deed: { type: RESET, device: view.device }, then: 'stay' };
-  for (const device of DEVICES) if (control === CONTROL.tab[device]) return device === view.device ? null : stay({ ...view, device, swapped: [] });
+  for (const device of DEVICES) if (control === CONTROL.tab[device]) return view.tabs === false || device === view.device ? null : stay({ ...view, device, swapped: [] });
   return null;
 }
 
@@ -273,8 +283,30 @@ function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): voi
   }
 }
 
+/**
+ * THE TABS OUT, where they are not due (l.309: "with one of the two the view holds that one list and no tabs";
+ * floor reader 7's fault 11, the cells of a controller alone; the screens app builder's yes of Dec 10, 2026,
+ * 8:13 PM MT: "the tabs' element out, the gap a PICK"). Every carried file of the controller's list names both
+ * tabs in an element of their own, and the files of the keyboard's list name none: with a controller alone the
+ * tab `KEYBOARD` opened a list of keys the player has no keyboard for, with no tab to come back by. The
+ * element whose children are the tabs goes, last of all (the list a file shows is read off its tabs above).
+ * PICK: nothing else moves; the room the tabs stood in stays empty over the list, since the composed files hold
+ * no form of the controller's list without them (that form is the composing's). To undo: the call in `bind`
+ * out, and the tabs stand again, taking no press (`press`).
+ * NOT DONE HERE: the legend of those files still names `Previous Tab` and `Next Tab` beside the shoulders.
+ */
+function untab(elements: LayoutElement[]): void {
+  const tab = (el: LayoutElement): boolean => DEVICES.some((device) => el.text_key === CONTROL.tab[device]);
+  for (let i = elements.length - 1; i >= 0; i -= 1) {
+    const el = elements[i]!, under = kids(el);
+    if (tab(el) || (under.length > 0 && under.every(tab))) elements.splice(i, 1);
+    else if (under.length > 0) untab(under);
+  }
+}
+
 export const bind: Binder = (elements, ctx) => {
   const view = viewIn<RemapView>(ctx);
   if (view !== undefined) show(elements, view, ctx);
+  if (view?.tabs === false) untab(elements);
   for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => { slot.control = slotControl(action, i); });
 };

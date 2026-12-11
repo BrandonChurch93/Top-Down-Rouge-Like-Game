@@ -18,6 +18,8 @@
 // files of the controller's lists name both; nothing of what is attached is asked where the view is laid
 // (src/ui/binders/remap_keys.ts; src/ui/layouts/remap_keys). The core takes a press on the tab `CONTROLLER`
 // where no control of that name is drawn, which no player can give.
+// CURED SINCE, for (2) and for the press no player can give (the second head of fault 11): see `OWED` below.
+// (1) stands, an expected fail.
 //
 // WHAT IS HELD HERE, under Node, with no page, on each window of the showcase: the road to Remap keys by
 // presses on controls that take a press on the screen that stands; what is attached, as the page tells the
@@ -81,14 +83,16 @@ function opened(window: string, attached: { keyboard: boolean; controller: boole
  * READ, not run: no carried file of the keyboard's list names a tab (src/ui/layouts/remap_keys: `list`,
  * `capture`, `key_caps`, `swap`, `after_reset`, every family and Text size), and every carried file of the
  * controller's list names both (`controller_caps`, `controller_caps_nintendo`, `controller_caps_playstation`,
- * `capture_pad`); the binder is told the bindings and not what is attached (src/app/core.ts, `handed`;
- * src/app/roads.ts, `remap_keys.view`).
+ * `capture_pad`).
+ * LIFTED (Dec 10, 2026, the second head of fault 11; the screens app builder's yes of 8:13 PM MT): the cells of
+ * a controller alone. The view is told what is attached (src/app/core.ts, `handed`; the binder's `viewOf`), the
+ * binder takes the tabs' element out where the tabs are not due and its `press` refuses a tab's press there.
+ * What stays owed is the cells of a keyboard and a controller: the tabs over the keyboard's list are a form
+ * the composing has not laid.
  */
-const NO_TABS_FORM = 'the keyboard\'s list has no carried form under the two tabs, and the view is not told what is attached';
-const TABS_FORM = 'the controller\'s list has no carried form without its tabs, and the view is not told what is attached';
+const NO_TABS_FORM = 'the keyboard\'s list has no carried form under the two tabs';
 const OWED: Record<string, string> = {
   ...Object.fromEntries(WINDOWS.map((window) => [`${window}, both`, NO_TABS_FORM])),
-  ...Object.fromEntries(TOUCH.map((window) => [`${window}, a controller alone`, TABS_FORM])),
 };
 /** A test of a cell: an expected fail where `OWED` names the cell. */
 function cell(name: string, title: string, body: () => void): void {
@@ -122,6 +126,9 @@ describe('Remap keys bears its two tabs where a keyboard and a controller are at
       const core = opened(window, { keyboard: true, controller: false }, at);
       expect(view(core).device, at).toBe(KEYBOARD);
       expect(tabsOn(core), `${at}: the tabs`).toEqual([]);
+      // A press no player can give (no tab is drawn) is not taken either: the list stays the keyboard's.
+      expect(core.act(CONTROL.tab[CONTROLLER]), `${at}: a press on the tab ${CONTROL.tab[CONTROLLER]}, which is not drawn`).not.toBe('screen');
+      expect(view(core).device, `${at}: the list after that press`).toBe(KEYBOARD);
     }, TEST_MS);
   }
 
@@ -131,6 +138,10 @@ describe('Remap keys bears its two tabs where a keyboard and a controller are at
       const core = opened(window, { keyboard: false, controller: true }, at);
       expect(view(core).device, at).toBe(CONTROLLER);
       expect(tabsOn(core), `${at}: the tabs`).toEqual([]);
+      expect(openOn(core), `${at}: the tabs drawn open`).toEqual([]);
+      // A press no player can give (no tab is drawn) is not taken either: the list stays the controller's.
+      expect(core.act(CONTROL.tab[KEYBOARD]), `${at}: a press on the tab ${CONTROL.tab[KEYBOARD]}, which is not drawn`).not.toBe('screen');
+      expect(view(core).device, `${at}: the list after that press`).toBe(CONTROLLER);
     });
   }
 });
