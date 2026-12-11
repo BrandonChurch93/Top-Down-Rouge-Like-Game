@@ -68,6 +68,7 @@ import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import { reasonForm, reasonLeft } from './paused-reason';
+import { capWords } from './cap-words';
 import { bannerForms, groupForms, tipForms } from './save-group';
 import { saveForm as formOfSave } from '../ui/binders/g2/save-forms';
 import type { SaveStands } from '../ui/binders/g2/save-forms';
@@ -3379,11 +3380,14 @@ export function createCore(options: CoreOptions): Core {
     ui: () => {
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
-      const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };
+      const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy; deviceCaps?: NonNullable<ReturnType<typeof capWords>> };
       if (leaveSaves()) facts.leaveSaves = true; else delete facts.leaveSaves;
       // What the first defeat's gold can buy (`firstBuy`): told as the save stands at the asking, and no key where it is not.
       const buys = firstBuy();
       if (buys !== null) facts.firstBuy = buys; else delete facts.firstBuy;
+      // The caps a screen draws (`capWords`; src/ui/device-caps.ts): by the device used last and the bindings handed, no key where a finger was.
+      const caps = capWords(deviceNow(), win.touch, handed());
+      if (caps !== null) facts.deviceCaps = caps; else delete facts.deviceCaps;
       return ui;
     },
     fading,
