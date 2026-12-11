@@ -107,6 +107,12 @@ export class Focus {
    * `stood`: the screen of the last picture.
    */
   private opened: readonly { screen: string; id: string; into: string }[] = [];
+  /**
+   * The controls pressed on a screen of deeds (`DEED_SCREENS`), by any device, each once and the last one last:
+   * the tile or row picked, then the button of the deed. Kept while that screen stands, and while it lies under
+   * a screen a press on it opened (the Buy and the Refund prompts); dropped with it, and by Back. See `thing`.
+   */
+  private deeds: { screen: string; ids: readonly string[] } | null = null;
   private fresh = false;
   private stood = '';
   /**
@@ -150,6 +156,7 @@ export class Focus {
     // file. To undo: this line out.
     const left = this.left;
     if (!kept && left !== null && left.screen === screen.id && live.some((c) => c.id === left.id)) return left.id;
+    const thing = kept ? undefined : this.thing(screen, live);
     if (!kept && same && this.id !== null) {
       // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
       // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
@@ -160,6 +167,8 @@ export class Focus {
       const at = ends.findIndex((end) => was.endsWith(end));
       const other = at < 0 ? undefined : live.find((c) => ends.some((end, i) => i !== at && c.id === `${was.slice(0, -ends[at]!.length)}${end}`));
       if (other !== undefined) return other.id;
+      // The tile or row a deed was done on, before the first control of the list (`thing`, below).
+      if (thing !== undefined) return thing;
       // A row that left the screen with its list, on a screen whose tabs show one open (the Settings' groups
       // by Previous tab and Next tab, or by a tap on a tab while the keys hold the focus): the first control
       // of the list shown that takes a press, else the open tab (GAME-PLAN-settings.md l.314, "focus starts on
@@ -174,6 +183,8 @@ export class Focus {
         if (row !== undefined) return row.id;
       }
     }
+    // The same where the deed went through a prompt and the screen stands again (the Store's and the Upgrades' Buy).
+    if (thing !== undefined) return thing;
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
@@ -260,10 +271,40 @@ export class Focus {
     const was = this.id;
     if (screen.id !== this.screen || (this.left !== null && id === this.left.id)) this.left = null;
     else if (PROMPT_OVER.includes(screen.id) && was !== null && id !== was && controls.some((c) => c.id === was)) this.left = { screen: screen.id, id: was };
+    // A button of a deed that is gone has given the focus away: it is no press to return from any more.
+    const deeds = this.deeds;
+    if (deeds !== null && deeds.screen === screen.id && id !== null && deeds.ids.length > 0 && !controls.some((c) => c.id === deeds.ids[deeds.ids.length - 1] && c.enabled)) {
+      this.deeds = { screen: deeds.screen, ids: deeds.ids.slice(0, -1) };
+    }
     this.sees(screen);
     this.id = id;
     this.screen = screen.id;
     return this.id;
+  }
+  /**
+   * AFTER A DEED WHOSE BUTTON THEN GOES, THE FOCUS GOES TO THE TILE OR ROW THE DEED WAS DONE ON (the lead's
+   * ruling fr7w of Dec 11, 2026, 2:53 AM MT, (a): "after a deed whose button then goes, the focus goes to the
+   * tile or row the deed was done on, and to the first control only if that too is gone. It takes the place of
+   * my pick of Dec 3 for these cases"; game-plan/GAME-PLAN-settings.md l.316 and game-plan/SCREENS-menus.md
+   * l.587 name no place when the control pressed is gone; the screens app builder's yes of Dec 11, 2026, 2:58
+   * AM MT; the keeper's row O3048; tests/app/deed-returns-focus-to-thing.test.ts). In the Outfitter and the Stable `EQUIP` goes once
+   * the look or the mount is on; on the Upgrades and in the Store `BUY` goes once a single purchase, the last
+   * rank or a thing is bought: the focus fell to the first look, the first line or mount, the first row, the
+   * open tab, and the player's place in the list was lost at each deed.
+   * The thing: where the last control pressed on the screen takes no press any more, the control pressed
+   * before it, the nearest first, that takes a press and is no tab and none of the header.
+   * PICK: kept to the four screens of the ruling (`DEED_SCREENS`); on every other the pick of Dec 3 stands.
+   * PICK: the thing is known by the player's own press on it, by any device; a thing the screen picked for
+   * him with no press is not known here, and the first control is taken as before.
+   * To undo: `DEED_SCREENS` empty.
+   */
+  private thing(screen: ScreenNow, live: readonly ControlLike[]): string | undefined {
+    const deeds = this.deeds;
+    if (deeds === null || deeds.screen !== screen.id) return undefined;
+    const takes = (id: string): boolean => live.some((c) => c.id === id);
+    const button = deeds.ids[deeds.ids.length - 1];
+    if (button === undefined || takes(button)) return undefined;
+    return [...deeds.ids].reverse().find((id) => id !== button && live.some((c) => c.id === id && c.aside !== true && c.role !== TAB_ROLE));
   }
   /**
    * A press on a control of the screen showing, by any device: the last one is kept, for the way back from the
@@ -273,6 +314,10 @@ export class Focus {
     if (screen.id === LAND_REFUSED) return;
     this.pressed = { screen: screen.id, id };
     this.fresh = true;
+    if (DEED_SCREENS.includes(screen.id)) {
+      const ids = this.deeds !== null && this.deeds.screen === screen.id ? this.deeds.ids : [];
+      this.deeds = id === BACK ? null : { screen: screen.id, ids: [...ids.filter((was) => was !== id), id] };
+    }
   }
   /**
    * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
@@ -351,6 +396,9 @@ export class Focus {
       // open under such a Pause is not read here. To undo: this branch and the line under it out.
       this.opened = [...opened, { screen: from, id: this.id, into: screen.id }];
     }
+    // The deeds of a screen go with it, unless it lies under a screen a press on it opened (`deeds`).
+    const deeds = this.deeds;
+    if (deeds !== null && screen.id !== deeds.screen && !this.opened.some((o) => o.screen === deeds.screen)) this.deeds = null;
     // A hand kept so and never stood on again (the ride left from that Pause) is dropped once a ride goes on:
     // the next hand is a new one.
     if (LIVE.includes(screen.id) && this.opened.some((o) => HAND.includes(o.screen))) this.opened = this.opened.filter((o) => !HAND.includes(o.screen));
@@ -487,6 +535,8 @@ const PAUSE = 'pause';
 const TAB_ROLE = 'tab';
 /** The screens whose tabs open a stock of the Store's kind: the view names the tab open (`StoreView.tab`, `OutfitView.tab`). */
 const STOCK_SCREENS: readonly string[] = [...STORE_SCREENS, ...OUTFITTER_SCREENS];
+/** The screens where a deed takes its own button away (`Focus.thing`): `EQUIP` in the Outfitter and the Stable, `BUY` on the Upgrades and in the Store. */
+const DEED_SCREENS: readonly string[] = [...OUTFITTER_SCREENS, ...STABLE_SCREENS, ...UPGRADES_SCREENS, ...STORE_SCREENS];
 /**
  * The screens whose tabs Previous tab and Next tab switch (game-plan/GAME-PLAN-settings.md l.294: the Store's
  * and the Outfitter's; l.296: the Codex's three; l.297: the Settings'; l.288: the Pause's two). The page tells
