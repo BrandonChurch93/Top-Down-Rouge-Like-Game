@@ -486,6 +486,14 @@ describe.each(FORMS.flatMap((f) => {
     walk(f, of(seed), 'first');
   });
 
+  // That test asks nothing of a ride whose first place told nothing (l.145: the land's rest in the attack's
+  // place), so a first place that tells is asked to be met on some seed. (MEASURED Dec 11, 2026 on main
+  // 567ee9a4: the plain Breaker, near and far, tells nothing there on seed 20261202 and tells there on seed
+  // 20261203; until then no test asked that the place be met.)
+  it('the rides hold such a place: the first place of the first loop tells its attack on some seed', () => {
+    expect(SEEDS.filter(({ seed }) => of(seed).attacks.some((x) => x.loop === 0 && x.place === 0)).length, 'the seeds whose first place told').toBeGreaterThan(0);
+  });
+
   it.each(SEEDS)('$name, l.146: each tell runs its card\'s time to its strike, in the first loop the kit\'s longer one, and in no later loop; a Twin Charge has one or two', ({ seed }) => {
     walk(f, of(seed), 'tells');
   });
