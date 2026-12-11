@@ -387,3 +387,5 @@ No fault of the game found. NOT RUN: whole list, build. NOT PLAYED: stored rides
 OPEN: the keeper's row O3012 (three files of tests/lands/la5 red "by a turned disk", the capture's
 builder's find): asked of him which head and what moved. Not begun.
 Next lot: late.ts and by-name.ts.
+
+- Dec 11, 2026, 1:29 AM MT. JOURNAL. O3012 on d9fd07b3 with the disk turned (field_zoom_start to the first other row): MEASURED three la5 files, 146 tests, 143 passed, 3 failed. Red A (LA5.3, Mortarman's own blast): MEASURED cause, the clause reads the stun act's moved clock and not its first tick; no rule broken; cure is a test line. Red B (LA5.2, the Caller's band) and red C (LA5.7 steered ride): probes running, cause UNKNOWN. Lot 4 (late.ts, by-name.ts): first ten changes run, four stood, the rest NOT RUN. Disk laid back and compared the same after each run.
