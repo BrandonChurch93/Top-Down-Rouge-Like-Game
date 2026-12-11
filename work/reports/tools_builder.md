@@ -1,5 +1,30 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## A NEW ROW OF THE TOOLS' UNIT (the keeper numbers it): THE VERDICTS LINE NAMES THE TESTS FAILED AS MARKED APART FROM THE PASSED (the lead's tb189). Dec 10, 2026, 4:58 to 5:10 PM MT
+
+HEAD: d3e448e8d73d849838f06b8e718f9e5ba44852bf, branch agent/tools-as-marked, two commits over main caf5e0f39584da7758476ae93e2bed3e05424660: the red ca83ef96afc903648981f857c13953124220278c, then the cure. src/data/MANIFEST.json does not move; no file of src moves.
+
+THE FAULT: the step before a push and the step after a push count from the runner's report by name (`--reporter=json`), which gives an `it.fails` test that failed as marked the state `passed` and no other word. So the bodies builder's ride of tests/world/bodies (4:27 PM) said "2285 passed" where the runner's own print said "2284 passed | 1 expected fail".
+
+THE CURE: a reporter of the tools' own, tools/lib/as-marked-reporter.mjs, rides on the runner's line after its two (`--reporter=<its path>`) and writes the tests that failed as marked to `<the report's path>.as-marked.json`. `asMarkedOf` of tools/pre-push.mjs reads that list; `verdictOf` takes those the report holds as passed out of the passed and says them: the first line reads "N tests: P passed, M failed as marked (it.fails), F failed, S skipped, T todo", and a line of its own names up to three of them by file and titles ("and N more" beyond). Where none failed as marked the lines read to the letter as they did. Where the list was not read a line says "NOT READ apart ... they stand among the passed"; that line refuses nothing. tools/after-push.mjs reads the same list for each folder and for the tests the quick check leaves; what it says of a ride is now one function (`saidOf`).
+
+PICK (marked in tools/lib/as-marked-reporter.mjs, the lead's mail of 4:58 PM names what the line says and not how the tool learns it): a reporter of the tools' own, not the count of the print (tools/lib/gate-host.mjs `printCounts`, which gives a count and no name and needs the print caught). Undone by dropping the reporter from `commandOf`.
+PICK (not marked as a plan's reading, it is a wording): the count "failed as marked (it.fails)" stands on the line only where it is over nothing, so that every line of a ride without one is unchanged.
+
+MEASURED, each alone on my machine (ps read before: nothing of the tests beside), free 1,618 to 1,621 MB throughout:
+- RED on ca83ef96: `npx vitest run tests/tools/pre-push.test.ts` exit 1, 7 failed, 24 passed (5:04:47 to 5:05:03 PM); `npx vitest run tests/tools/after-push.test.ts` exit 1, 2 failed, 18 passed (5:04:38 to 5:04:41 PM); `npx vitest run tests/tools/pre-push-guards.test.ts` 1 failed, 17 passed.
+- GREEN on d3e448e8: tests/tools/after-push.test.ts 20 passed (5:06:27 to 5:06:31 PM); tests/tools/pre-push.test.ts 31 passed (5:06:31 to 5:06:43 PM); tests/tools/pre-push-guards.test.ts 18 passed; tests/tools/skips.test.ts 14 passed; tests/tools/seams.test.ts 8 passed; tests/tools/picks.test.ts 24 passed.
+- `npx tsc --noEmit`: exit 0 (5:07:01 to 5:07:35 PM, on the tree of d3e448e8 before its commit).
+- `node tools/skips.mjs --check`: PASS (the third fixture's `it.fails` has its row in tests/tools/skips.list.ts).
+- A true ride of the step before a push: `DUSK_PRE_PUSH_FIXTURE=marked node tools/pre-push.mjs --data-moves tests/tools/pre-push-marked`, exit 0; the runner's print "1 passed | 1 expected fail (2)"; the step: "2 tests: 1 passed, 1 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo" and the line naming it.
+- A true ride of the step after a push, over a scratch commit of one comment line in the fixture, made for this ride, never pushed and taken off again (HEAD read back at d3e448e8, tree clean): `DUSK_PRE_PUSH_FIXTURE=marked node tools/after-push.mjs d3e448e8 --ride tests/tools/pre-push-marked`, exit 0, 5:09:07 to 5:09:22 PM; the runner's print "1 passed | 1 expected fail (2)"; the step: "2 tests: 1 passed, 1 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo", "tests/tools/pre-push-marked: 1 test failed as marked (it.fails), counted apart from the passed: tests/tools/pre-push-marked/ride.test.ts > the third fixture of the step before a push > passes, and fails as marked where the fixture is asked for a test marked to fail", GREEN.
+
+NOT RUN (the disk, 1,618 MB free): `npm test` whole, `npm run build`, the whole of tests/tools (it holds build-same, which bundles the site twice), the guards as one run, the gate, page-opens (no file of src moved). NOT MEASURED: the ride of tests/world/bodies again with this head (the 2,284 and the 1 of row O2764 named by the step itself): a seat over the line rides `node tools/after-push.mjs 025a1813511dfad3ddbba6ed34c6cc0a743bec36 --ride tests/world/bodies` on this head merged under main.
+
+STATED, not cured here: tools/lib/gate-host.mjs (the gate's M1) already says its expected fails from the print; no other tool of tools/ reads `--reporter=json` counts of passed (read: tools/pre-push.mjs and tools/after-push.mjs are the two callers of `verdictOf`).
+
+MY OWN FAULT, MENDED: clearing old outputs at 4:58 PM I had removed three files that the repo tracks under out/ (out/phase0/Dusk Knight - Sandbox Test Results.txt, out/psnr/README.md, out/psnr/test-scene-wide-frame-120.png). `git status` showed them before the first commit; none went into a commit; put back from the clone's own objects (`git checkout --`, no fetch), tree clean.
+
 ## O1934, THE FIRST REAL RIDE OF THE STEP AFTER A PUSH: TWO SMALL RIDES ON MAIN caf5e0f3, BOTH GREEN, RIDDEN ON THE BODIES BUILDER'S SEAT (the lead's tb188). Dec 10, 2026, 4:16 to 4:50 PM MT
 
 No rev: nothing committed but this report. I rode nothing: my disk is under the line (1,286 MB). The lead named the bodies builder's seat; I mailed him the lines at 4:16 PM; he rode both alone (ps read before each, his word) on a worktree at caf5e0f39584da7758476ae93e2bed3e05424660, detached, `git status --porcelain` empty before, between and after, and mailed the two logs at 4:49 PM (bod185). What follows is READ BY ME from his two logs (the lines led by `after-push: `), so MEASURED by him, STATED by me.
