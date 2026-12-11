@@ -1,5 +1,48 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 7:14 AM MT: SIGNS B, row O3100: a save this build cannot read opens its full view before the Title; floor reader 7's red carried and cured
+
+THE HEAD: the commit that holds this entry, this file alone, over 6672c7fdb991c37d65f67f0cb1088d4a6311c818 (the cure), which stands over 4bafe2669bba2d57ed93e5730a79b948a79ea0c1 (the red) and c00fb61aa040a2a9628af0e406fb6c7bef666a93 (my last head, over main 567ee9a466656a93f6da0c69238ac5473a6f54e5). MANIFEST not moved. The app's builder's YES for this cure reached me at 6:14 AM MT ("the cure is yours in src/app/save and core.ts"); the keeper asked it at 5:49 AM.
+
+THE LINES OF THE PLAN: game-plan/SCREENS-menus.md l.550 ("A save this build cannot read (too new, or broken) opens a full view before the Title ... EXPORT CODE is the main button and holds focus, PLAY WITHOUT SAVING goes to the Title, DELETE SAVE opens the two-step Delete ... Playing on puts the banner of rule BN on every menu"); game-plan/GAME-PLAN-exact-rules.md l.135, H9 (the store is "not auto-replaced"; "an export of what can be read"; the reset "does not wait for an export") and l.186 (the three offers "are the only ways on, and Back defaults to none of them").
+
+THE RED (4bafe266): floor reader 7's tests/app/unread-save-view.test.ts carried byte for byte (blob 4ef860e4ca699220fa3fb08299b228864cf46c0e of his 79f0799d2c143188bdbd8f6249e150b727c7a740, read with no pack). MEASURED on c00fb61a's tree and his file: 8 failed, 1 passed of 9, each failure at his l.109 (the page stands on the Title). NOT laid on bare main 567ee9a4: a checkout of main is not done on this seat (the prober's line of 5:37 AM); my head is main and my 60, and none of the 60 opens that view.
+
+THE CAUSE, as he read it: no line of src/app asked the save for local(). The view's binder and its layouts stood (src/ui/binders/save_notices.ts; `incompatible_*` and `unreadable_*` in every family); nothing opened them at launch.
+
+THE CURE (6672c7fd), two files of mine:
+- src/app/trouble.ts: `unreadOf(local)` (the save's 'newer' is the notices' 'newer', its 'invalid' is 'damaged', every other launch null), `bannerBeside(status)` (the save's own banner, and the storage's where it names none), `RECOVERY_GROUND`, `RECOVERY_DEED`.
+- src/app/core.ts: `recoveryView()` is where the page stands at launch on such a store, if this window's family holds the layout (else the Title, under the banner); `recoveryPress(control)` answers the view by the notices' own reducer: EXPORT CODE hands `saves.readableExport()` to `core.onExport` and stays; PLAY WITHOUT SAVING leads to the Title with no way back; DELETE SAVE opens the two-step Delete with the view its way back; every other press, Back too, does nothing. `troubleNow()` gives no banner on the view and on the Delete it opened, and the storage banner on every menu after playing on. No line of roads.ts, game.ts, src/ui or a role file is touched; the save's code (src/app/save/) is not changed.
+
+MY TESTS: tests/app/unread-save-road.test.ts (33 tests: the table 2; no banner and no Back, gear or RIDE 8; EXPORT CODE 2; PLAY WITHOUT SAVING 8; DELETE SAVE 8; a window changed under the view 2; a notice shown from outside on a page whose store reads 3) and tests/app/unread-save-no-view.test.ts (2 tests, the layouts' list stood in for with the view's moments left out). RED FIRST, MEASURED: the road file 30 failed at its import, then 28 failed 2 passed with the table alone written, before the core's lines.
+
+MEASURED on 6672c7fd, each file alone, niced 15, nothing beside it:
+- tsc --noEmit: exit 0. tools/skips.mjs --check: PASS, 166 rows. pipeline/data.mjs --check: OK, 99 files equal a fresh build. rg -c "slot " src/app/core.ts prints nothing.
+- The three files of the row: tests/app/unread-save-view.test.ts 9 passed of 9 (his file, unchanged); tests/app/unread-save-road.test.ts 33 passed; tests/app/unread-save-no-view.test.ts 2 passed.
+- 104 test files in all, one at a time (the list: my 26, every test file of tests/app that names createCore, 81 of them, and the others my head touches or that read the save's notices; the union): 103 green, 1 red; 1,497 tests passed, 4 failed, 1 skipped. My 26 files: 26 green, 482 passed, as on 4b81b26b.
+- THE ONE RED, not of this row and not mine: tests/app/small-bar-ride.test.ts, 4 failed 2 passed of 6, each failure at its l.208, "the data's hash is the file's" (the four stored rides of judged/la1-1-none-seed-20261202-*.json against src/data). It is row O3092 (floor reader 8's and the lead's), 4 of 6 red on dff142b6 before the merge of main too; I did not mend it and did not touch it. Whether it is red on bare main 567ee9a4 is UNKNOWN to me (not laid).
+- The one skipped: tests/ui/binders/g2-hand-names-made.test.ts, its own it.skipIf at l.37, a row of the kept list.
+
+THE TEETH, MEASURED (each mutant of core.ts alone, the file restored and compared after): no view at launch: his file 8 red, mine 28 red. Never recovering: 16 red. Recovering by the view alone (not the Delete over it): 8 red. No banner beside the store: 8 red. The export of memory in place of the readable one: 2 red. No press branch: 17 red. PLAY keeps the view: 8 red. DELETE not opened: 8 red. DELETE swaps the view away: 8 red. The layout guard of `recoveryView` dropped: the no-view file 2 red. The press branch on any page (the `unreadNow` guard dropped): 2 red. Recovering on any page: 1 red. Twelve mutants, none alive. (The first nine rode when the road file held 30 tests.)
+
+PICKS I made where the plan names no more (each is the lead's to turn):
+1. An older save that no migrator brings to this build (the save's 'invalid') has the view of the broken one: the plan names two views, "too new, or broken".
+2. A damaged store of which nothing reads: EXPORT CODE stays live and in focus (floor reader 7's test holds all three offers live) and the press hands nothing and does nothing. MEASURED: `readableExport()` is null for his cut store.
+3. After playing on, the banner's and the Settings' Export hand the account the page plays in memory (H7, l.131); Retry save asks the save, which answers that the store is held and writes nothing. What can be read of the store is the view's own EXPORT CODE at the next launch: the store is as it was (MEASURED: the next launch on the same store opens the view again).
+4. Where a window's family holds no layout of the view, the page stands on the Title under the storage banner (every family holds one today; held by the no-view test with a stood-in list).
+
+FOUND, not cured, one line each to the keeper:
+- After EXPORT CODE on the view nothing on the view says the code was copied: the page's "copied" word is the Settings' alone (READ in core.ts, `exported`; not seen on a page).
+- The Delete opened from the view is the one composed Delete, drawn over the Settings by its binder's own note (READ; not seen on a page): what stands behind it there is not measured.
+- A store that turns unread in the middle of a session (a re-open after Load saved or a take-over) shows the storage banner and no view: NOT MEASURED, read off `troubleNow` alone.
+- A page that launches as 'elsewhere' on an unread store: NOT MEASURED.
+
+NOT REACHED BY ANY TEST: four guard lines of `recoveryPress` that the types ask for and no press reaches (no save; no trouble; a step that is neither an opening nor a deed; a deed other than the two).
+
+NOT RUN on this head: the whole test list, any build, the page check, any stored ride, the built page. So the view's first frame on a page, its focus on EXPORT CODE, and the phone's Back are READ only (src/ui/binders/save_notices.ts; src/app/doors.ts hands Back to the core, which answers 'none'). tests/app/small-bar-ride.test.ts is not ridden (row O3092, not mine).
+
+THE DISK: 1,844 MB free after the rides (df -BM avail of /), 1,856 MB before them; no fetch, no build, nothing removed since 5:40 AM.
+
 ## Dec 11, 2026, 5:43 AM MT: SIGNS B: main 567ee9a4 merged under my head (sb51, sb52, sb53), the disk it cost, the two folders removed on the prober's and the lead's word, and my own files ridden one by one
 
 THE HEAD: the commit that holds this entry, this file alone, over 4b81b26bf338965244d22065cc5f23e1d7b82142 (the merge). MANIFEST not moved by me. No file of src or of tests is changed by this commit; every count below was measured on the tree of 4b81b26b.
