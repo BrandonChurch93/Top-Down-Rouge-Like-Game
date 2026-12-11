@@ -912,9 +912,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let named: ReadonlySet<string> = new Set();
   let counted = new Set<string>();
   let tellings = 0;
+  // The layings that are not shown, begun and not ended (`Kit.aside`): an asking meanwhile is not counted.
+  let asides = 0;
+  const aside = (on: boolean): void => { asides = on ? asides + 1 : Math.max(0, asides - 1); };
   const give = (address: string): Texture | undefined => {
     const texture = textures.get(address);
-    if (texture === undefined && io !== null && tellings === 0 && at !== null && at !== MENUS && rows.has(address) && !named.has(address) && !counted.has(address)) {
+    if (texture === undefined && io !== null && tellings === 0 && asides === 0 && at !== null && at !== MENUS && rows.has(address) && !named.has(address) && !counted.has(address)) {
       counted.add(address);
       unheld.push(address);
     }
@@ -1064,7 +1067,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: give, face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, unheld: () => unheld, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: give, face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, unheld: () => unheld, aside, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -1089,7 +1092,9 @@ export function asksOf(kit: Kit, composed: Composed): string[] {
   const asked = new Set<string>();
   const hears: Kit = { register: kit.register, texture: (address) => { asked.add(address); return kit.texture(address); }, face: kit.face, stamp: kit.stamp, ready: kit.ready, faults: kit.faults };
   const painter = new ScreenPainter(hears);
-  try { painter.show(composed, null, null); } finally { painter.destroy(); }
+  // No picture shows this laying: what it asks for is not counted among the rows not held (`Kit.aside`).
+  kit.aside?.(true);
+  try { painter.show(composed, null, null); } finally { painter.destroy(); kit.aside?.(false); }
   return [...asked].sort();
 }
 
