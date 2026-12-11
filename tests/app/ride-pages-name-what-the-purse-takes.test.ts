@@ -27,8 +27,11 @@
 //     line after a Restart "Kept ...").
 //   OWED: the wallet at its bound, and with room for half of what the control's purse took: the purse takes
 //     less (H10's letter, green today), and the page does NOT say the control's words with the control's amount.
-// NOT HELD: which words a page says instead; a Victory's Result; the Abandon prompt of the Resume card
-// (`menu.abandon.body`, the same sentence: NOT RUN); a built page.
+//   The same of a Victory's Result and of the Abandon prompt of the Resume card (`menu.abandon.body`), added
+//     after walk 258 of that day found them alike. The line that passes after an Abandon ("Run abandoned. ...
+//     gold kept.") already names what the purse took (MEASURED in that walk: 50 with room for 50) and is not
+//     held here.
+// NOT HELD: which words a page says instead; a built page.
 // No number of the game is typed: the bound is the data's `wallet_gold_max`, the ride's gold the data's
 // `chest_gold`, each amount what the control's purse took, each sentence the words' own. What is typed: the
 // controls of the road, by their ids.
@@ -40,6 +43,7 @@ import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import { settingNumber, settingNumbers } from '../../src/data/index';
+import { firstRideStart } from '../../src/sim/index';
 import type { Modules } from '../../src/sim/index';
 import { count } from '../../src/ui/bind';
 import { words } from '../../src/ui/words';
@@ -51,10 +55,12 @@ const PURSE_BOUND_MS = RIDES_REAL_LOOP_MS;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const BOUND = settingNumber('wallet_gold_max');
 const HALF = 2;
+/** The steps a level is given to end, over its own length: this file's patience. */
+const TWICE = 2;
 /** The steps a ride is given to open, and a Restart to show its line. */
 const OPENS = 30;
 const SHOWS = 120;
-const ROADS = ['a Defeat', 'a Restart', 'End the run'] as const;
+const ROADS = ['a Defeat', 'a Victory', 'a Restart', 'End the run', 'an Abandon'] as const;
 type Road = (typeof ROADS)[number];
 
 /** A quiet field whose first step gives the ride the data's own figure of a chest's gold. */
@@ -91,6 +97,13 @@ async function ridden(window: string, road: Road, room: number | null): Promise<
     stepTo(core, 'defeat');
     await saves.retry();
     pages.Result = said(page);
+  } else if (road === 'a Victory') {
+    // The level ridden to its end on a field with nothing in it, as tests/app/next-open.test.ts does.
+    const limit = core.data.level(firstRideStart().level).lengthS * core.data.stepHz * TWICE;
+    for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
+    expect(core.screen().id).toBe('victory');
+    await saves.retry();
+    pages.Result = said(page);
   } else {
     await press(page, 'pause');
     stepTo(core, 'pause');
@@ -101,6 +114,15 @@ async function ridden(window: string, road: Road, room: number | null): Promise<
       const line = new Set<string>();
       for (let n = 0; n < SHOWS; n += 1) { for (const text of said(page)) line.add(text); core.step(); }
       pages['the line after a Restart'] = [...line];
+    } else if (road === 'an Abandon') {
+      for (const id of ['run.pause.leave', 'run.pause.leave_save_btn']) await press(page, id);
+      for (let n = 0; n < OPENS; n += 1) core.step();
+      await saves.retry();
+      if (core.screen().id === 'title') await press(page, 'menu.title.main_menu');
+      for (const id of ['resume_card', 'menu.resume.abandon']) await press(page, id);
+      pages['Abandon prompt'] = said(page);
+      await press(page, 'menu.abandon.action');
+      for (let n = 0; n < OPENS; n += 1) core.step();
     } else {
       await press(page, 'run.pause.leave');
       pages['Leave prompt'] = said(page);
@@ -119,6 +141,7 @@ function sentences(name: string, amount: number): string[] {
   if (name === 'Result') return [words('run.chest.gold', { amount: count(amount) }), words('run.result.banked')];
   if (name === 'Restart confirm') return [words('run.pause.restart_desc', { amount: count(amount) })];
   if (name === 'the line after a Restart') return [words('run.pause.restart_kept', { amount: count(amount) })];
+  if (name === 'Abandon prompt') return [words('menu.abandon.body', { amount: count(amount) })];
   return [words('run.pause.leave_end_desc', { amount: count(amount) })];
 }
 const says = (told: string[], name: string, amount: number): boolean => sentences(name, amount).every((text) => told.includes(text));
