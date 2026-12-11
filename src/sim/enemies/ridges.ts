@@ -7,7 +7,8 @@
 import { firstHit, isHoled, placeFree, solidGap, solidsOf, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, Solid, SolidShape, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
-import { enemyCardNumber } from '../../data/index';
+import { enemyCardNumber, landRuleCarriersOf } from '../../data/index';
+import type { LandRuleCarrierRule } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Host, LandRule, RuleEnd } from './frame';
 import { shapeTouches } from './hand';
@@ -21,7 +22,7 @@ export const RIDGE_RULE = RIDGES.split(',')[0]!.trim();
 /** The word a ridge carries in Hazard.own.hand. */
 export const RIDGE = 'ridges.ridge';
 /** The bodies that carry Sand Ridges (l.511, the land rule table; l.561), in the card's order: a rush, a shove, a rush. */
-export const RIDGE_CARRIERS: readonly string[] = ['Jackal Raider', 'Sandstone Golem', 'Dune Scorpion'];
+export const RIDGE_CARRIERS: readonly string[] = landRuleCarriersOf(RIDGE_RULE as LandRuleCarrierRule).bodies;
 /** The carrier whose parent attack is a shove: its ridge is anchored at the cone's tip, not at its feet (l.561). */
 const SHOVER = RIDGE_CARRIERS[1]!;
 /**
@@ -36,7 +37,7 @@ const SHOVER = RIDGE_CARRIERS[1]!;
  * its shown name (giantName): never the enemies' bag or the roster, which hold nothing of it.
  * Written by the team of Land 4 by the loan of this file's owner (Dec 9, 2026, 3:25 PM MT).
  */
-export const RIDGE_GIANTS: readonly string[] = ['Giant Jackal Raider', 'Giant Sandstone Golem'];
+export const RIDGE_GIANTS: readonly string[] = landRuleCarriersOf(RIDGE_RULE as LandRuleCarrierRule).giants.map((giant) => giant.name);
 /** The giant whose inherited attack is the shove (boss-cards/LA4-scorched-wastes.md l.254): anchored as SHOVER is. */
 const GIANT_SHOVER = RIDGE_GIANTS[1]!;
 
