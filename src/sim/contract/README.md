@@ -75,7 +75,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | 10 | enemyDamage | `rider.takeHits` |
 | 11 | healing | `rider.regen` |
 | 12 | death | `rider.death` |
-| 13 | rewards | a touched chest first: `chests.open`; else the oldest queued hand: `cards.openHand`; then the checkpoint |
+| 13 | rewards | a touched chest first: `chests.open`; else the oldest queued hand: `cards.openHand`, unless `boss.falling` says true (it is asked only with a hand queued); then the checkpoint |
 | 14 | bossWarning | `boss.warning`, when `due.bossWarning` is set and no overlay opened in step 13 |
 | 15 | cleanUp | `enemies.cleanUp`, `field.cleanUp`, the periodic checkpoint |
 

@@ -858,6 +858,19 @@ export interface BossModule {
    * and empties the Wrong Foot log. Helpers stay. Nothing happens outside a fight.
    */
   rest?(state: State, ctx: Ctx, seconds: number): void;
+  /**
+   * For the loop, asked at step 13 and at the gate after a closed overlay, ahead of the hand's arm (the
+   * lead's bb64 of Dec 11, 2026, 1:06 AM MT, his working pick by rule 24: the fall of a middle boss is seen
+   * whole; game-plan/ENEMIES-bosses.md l.223, the settings boss_death_hitstop_s and boss_death_fall_s):
+   * true while a middle boss's death plays. While it says true the loop opens no hand: an earned hand
+   * stays on xp.handQueue and opens on the first step it says false, as many as wait one after the other
+   * with no live tick between. A touched chest opens as ever (the ruling names hands alone), the world's
+   * ticks go on, and rider.rewardsClosed is called after a chest that closes with a hand still held back.
+   * It reads the state and writes nothing: no word of the state is its own, so no stored hash moves by it.
+   * Absent, or false: the loop opens hands as it did before the word. The stub says false. Not for the
+   * last boss, a lord or a Runner's escape: the ruling names none of them.
+   */
+  falling?(state: State, ctx: Ctx): boolean;
 }
 
 /** S7, src/sim/cards/: XP, levels, the hand queue, building a hand, the four tools, fallbacks. */

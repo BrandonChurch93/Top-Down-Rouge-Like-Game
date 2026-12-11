@@ -319,6 +319,9 @@ class Loop implements Sim {
       }
       const queued = state.xp.handQueue.length;
       if (queued === 0) return;
+      // The fall of a middle boss is seen whole (BossModule.falling; the lead's bb64 of Dec 11, 2026): while
+      // it plays no hand opens, and what is earned waits on xp.handQueue for the first step it is over.
+      if (modules.boss.falling?.(state, ctx) === true) return;
       modules.cards.openHand(state, ctx);
       const opened = overlayOf(state);
       if (opened === null && state.xp.handQueue.length >= queued) {
