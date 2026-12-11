@@ -110,7 +110,7 @@ import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hun
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
-import { pyreRing } from '../pyre';
+import { isOver, pyreRing } from '../pyre';
 import { BELL_PART_SETTING, CENSER_PART_SETTING, FIREBALL_PART_SETTING } from '../open';
 import type { PyreWords } from './pyre';
 import { bandAt as pyreBandAt } from '../../../sim/weapons/pyre_nova';
@@ -468,9 +468,12 @@ let kegsBy: 'draft' | 'game' = 'draft';
 let pyreWords: PyreWords = PYRE_WORDS;
 function pyreBy(by: 'band' | 'embers' | 'rule' | 'built'): void {
   // `built`: the game's own painter (src/world/effects/pyre.ts), named as index.ts names it
-  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING))); return; }
-  if (by === 'band') register('shape', PYRE_LOOK, ANY, pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING)));
-  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, pyreEmbers(frameInfo, effects, () => pyreWords));
+  // R192: the scene lists the ring twice (the contract's word `over` on the second). The game's painter lays its two halves (`twice`); a draft of this
+  // page is laid whole on the first listing alone.
+  if (by === 'built') { register('shape', PYRE_LOOK, ANY, pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true)); return; }
+  const once = (p: WorldPainter): WorldPainter => (item, sink) => { if (!isOver(item)) p(item, sink); };
+  if (by === 'band') register('shape', PYRE_LOOK, ANY, once(pyreBand(frameInfo, effects, () => pyreWords, trailBandL(), settingNumber(FIREBALL_PART_SETTING))));
+  else if (by === 'embers') register('shape', PYRE_LOOK, ANY, once(pyreEmbers(frameInfo, effects, () => pyreWords)));
   else unregister('shape', PYRE_LOOK, ANY);
 }
 const GAME_FLASH_BY = GAME_KEG_FLASH.by;
@@ -1909,8 +1912,9 @@ const effectsDev = {
   tellAhead(way: 'whole' | 'half' | 'rim' | 'rimTrial' | null): { way: string | null; shown: typeof tellAheadSaid } {
     tellAheadWay = way;
     if (way) {
-      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING));
-      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) paintTwin(item, sink, w); else built(item, sink); });
+      const built = pyreRing(frameInfo, effects, trailBandL(), settingNumber(FIREBALL_PART_SETTING), true);
+      // a twin of this page is laid once, on the first listing (R192: the scene lists a ring of this look twice)
+      register('shape', PYRE_LOOK, ANY, (item, sink) => { const w = tellTwins.get(item.id); if (w) { if (!isOver(item)) paintTwin(item, sink, w); } else built(item, sink); });
     } else unregister('shape', PYRE_LOOK, ANY);
     return { way, shown: tellAheadSaid };
   },
@@ -2024,6 +2028,7 @@ const effectsDev = {
     if (!way) { if (before) register('shape', PYRE_LOOK, ANY, before); return; }
     register('shape', PYRE_LOOK, ANY, Object.assign((item: WorldItem, sink: WorldSink): void => {
       if (!isHuntMark(item.id)) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       if (huntMarkWay === 'cap') paintHuntMark(item, sink, settingNumber('weapon_ground_alpha_max'));
       else if (huntMarkWay === 'firm') paintHuntMark(item, sink, HUNT_MARK.firm);
       else if (huntMarkWay === 'game') { huntMarkDrawn = sink.now === undefined ? null : sink.now - need().state.clock.tick; gameHuntMark({ ...item, what: HUNT_MARK_WORD }, sink); }
@@ -2063,6 +2068,7 @@ const effectsDev = {
     const game = shuffleDust(frameInfo), life = shuffleDustTicks();
     register('shape', PYRE_LOOK, ANY, (item, sink) => {
       if (item.id !== SHUFFLE_STAND_ID) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
       const stood = shuffleStood;
       if (!stood || !shuffleStoodOn) return;
       game({ ...item, kind: 'ring', look: SHUFFLE_DUST_LOOK, x: stood.x, y: stood.y, size: stood.r, angle: stood.angle, facing: stood.facing, stateSince: stood.since, t: (stood.at - stood.since + stood.share) / life, flags: 0 }, sink);

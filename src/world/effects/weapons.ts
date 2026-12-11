@@ -65,8 +65,11 @@ export interface ShapePainters {
   curse(settings: SettingsOf): WorldPainter;
   /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
   unbrokenWave(settings: SettingsOf): WorldPainter;
-  /** The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. */
-  pyre(settings: SettingsOf): WorldPainter;
+  /**
+   * The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. `twice` (R192): the ring of a look the scene lists
+   * twice, laid in two halves by the contract's word `over`; absent, the ring whole.
+   */
+  pyre(settings: SettingsOf, twice?: boolean): WorldPainter;
   /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
   stone(): WorldPainter;
   /** The Cinder Hatchets' hatchet in flight (hatchets.ts): it reads what is left of its shape itself. */
@@ -470,7 +473,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // THE PYRE NOVA (game-plan/BALANCE-weapons.md l.426: "A ring of flame grows from the knight and pushes."; the
     // lead's order of Dec 6, 2026, 12:30 AM MT): a ring at the knight, its band the band that hits on this tick,
     // for the ring's growth; then it goes out where it ended (pyre.ts). The rules lay no shape for its wind-up.
-    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings))) },
+    // R192: the scene lists this ring twice (the contract's word `over` on the second), the far half under the bodies and the knight, the near half over them.
+    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings, true))) },
     // THE RUNE STONES (game-plan/BALANCE-weapons.md l.703; the lead's order of Dec 6, 2026, 12:30 AM MT): a circle
     // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
     // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
