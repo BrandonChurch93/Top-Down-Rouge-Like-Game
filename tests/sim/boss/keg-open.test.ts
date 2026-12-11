@@ -268,11 +268,12 @@ describe('the Powder Keg on an open lord (lords/frame.ts, damageLord: the same f
     return f;
   }
 
-  // EXPECTED FAIL: the lord's damage (src/sim/boss/lords/frame.ts, damageLord: `fight.open ? kit.openBonus : 0`)
-  // is the lords' builder's file. Measured red on Dec 10, 2026: land 1's open lord takes the bonus on the Keg,
-  // over the listed cap. Named to him and the lead at 4:47 PM MT; the mark and its row (tests/tools/skips.list.ts)
-  // go out in the sha of his cure, and the test stands as a plain one.
-  it.fails('EXPECTED FAIL O2855 (the lord, lords/frame.ts, the lords builder): the open lord takes the plain hit of the Keg, min(most health x share, cap), where the hit of a weapon of the same amount takes open_bonus_lord', () => {
+  // The lord's damage (src/sim/boss/lords/frame.ts, damageLord) is the lords' builder's file. Measured red on
+  // Dec 10, 2026: land 1's open lord took the bonus on the Keg, over the listed cap. It stood here as an expected
+  // fail (O2855) until the lords' cure (28de32b6, in ded58768) met this file: the mark is turned plain and its
+  // row is out of tests/tools/skips.list.ts, by the lords' builder on the lead's ld181 of Dec 10, 2026, 6:35 PM
+  // MT and the bosses' builder's yes of 5:21 PM MT.
+  it('O2855, the lord (lords/frame.ts): the open lord takes the plain hit of the Keg, min(most health x share, cap), where the hit of a weapon of the same amount takes open_bonus_lord', () => {
     const f = open();
     const twin = open();
     const body = lord.lordBody(f);
