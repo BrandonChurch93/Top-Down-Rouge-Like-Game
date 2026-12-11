@@ -417,3 +417,12 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - The 193 that read src/ui/paint.ts: parts 1-3 STATED exit 0 (fr2 52 files 310 passed/4 xfail/3 skipped = boxed-plates, a listed skip; fr9 62 files 736; fr6 51 files 1,457). My 28: 27 green; ui_kit.stills_alone red beside the rides (no words in the record), green alone at 12:16 AM (68 s).
 - Rides 49 of 49 exit 0 (1,534 s, slower beside the 28); table-data 2 of 2; findings 14 files 213 passed + 1 xfail exit 0. Second half began 12:27:15 AM.
 - Mails lb-121 (hand-in verified), lb-122 (laid), lb-123 (rides, findings, the 193).
+
+## 12:27 to 2:12 AM MT, Dec 11, 2026 (round E, the second half on the head with the painter's cure; ONE red in seams)
+- MEASURED on a519630c: played check --write first try exit 0, 124 PASS, 0 FAIL; THE BOUND wide 233.4, ipad 249.0, upright 238.5, sideways 221.0 MB of 290. Children: 14d749b1 (pipeline/PICTURE-MEMORY.page.json alone), 48134a75 (pipeline/PICTURE-MEMORY.tsv alone); ledger PASS, peak 293.2 MB of 300.
+- Candidate 48134a751e519e41ee13a3d457dd3d83fe8d057f, tree 5608f82e76a1d76a973302053b6d0de0ded4c317, pushed trial/t65 1:01 AM. 1,299 over main (84 on the first-parent line), 0 behind; 1,030 commits + 269 merges, trailers whole.
+- Steps exit 0: pre-push, data --check, pipeline tests 330, build, packs 56/56, hostcheck 4,255 paths, programs (39,332 steps, 908 s), run (replayEqual true), build, mathcheck; tsc 0, skips --check PASS (168 rows), plan-values PASS.
+- SEAMS exit 1: stand-in-check.mjs exit 1 (960.3 s; main 304.4 s green). 16 FAIL lines; the prober (owner of the check) STATED 2:08 AM: the game is at fault, ONE red (wide, ride 2 begun from the Loadout holds 11 menu pictures in the ride, about 3.1 MB), the rest followers of the spent patience. Cause by his read: src/ui/paint.ts kit's hold + the app builder's 6e1dfd5c, 28ce04ca (menu-pictures.ts); both under 7 of the 60 lines (2, 3, 8, 57, 58, 59, 60). Kept: /tmp/lb/t65.standin.txt, /tmp/lb/t65.standin.check.json.
+- lb138's three files on 48134a75: freeze-hold-ride 85, keg-ride 19, houndmaster-withdrawal-ride 20: green (120 passed, 4 xfail).
+- Mails lb-124 (bounds), lb-125 (the red, also to the prober), lb-126 (the rest of the second half, the red apart). The lead's lb139: mend nothing, no head while the red stands; he rules what is run again when the cause is named. Main stays caf5e0f3.
+- K1's ask (gc.auto, maintenance.auto): both already 0 / false in the one clone; packs 599.
