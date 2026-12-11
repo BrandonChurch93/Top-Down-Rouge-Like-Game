@@ -45,6 +45,11 @@
 //                                      first one stands in the level; the moment is its state of the rules, its
 //                                      card's name and the share (`--moment tell:Heavy Cleave:0.9`; `move::0` the
 //                                      step it is first there, its arrival)
+//   --elite-next on                 with --elite and --after: where NONE of that id stands in the level at the first
+//                                      tick asked (the first has left the level or died), the tool waits for the next
+//                                      of that id to stand and draws from there (the lowest id that lives, as ever);
+//                                      each line and each row of the facts names the enemy drawn. Without it such a
+//                                      first tick ends the run ("the fight is over before the tick ...")
 //   --beside id:dx:dy,id:dx:dy      further big bodies drawn beside the fight's body in its stills, each by its own
 //                                      painter through the scene's sink, `dx`, `dy` L from the fight's body, standing in
 //                                      their rest (`--beside-state` another state): bodies the rules do not place there
@@ -180,6 +185,9 @@ if (AFTER && !AFTER.every((k, i) => Number.isInteger(k) && k >= 0 && (i === 0 ||
 /** `--keys whole` or `--keys 30`: no still; every step of the fight (or that many seconds of it) from its warning, with the key the body's code named. */
 const keysS = a.keys === 'whole' ? -1 : typeof a.keys === 'string' ? Number(a.keys) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
+/** `--elite-next on`: with --elite and --after, a first tick asked at which none of that id stands waits for the next of that id. */
+const ELITE_NEXT = a['elite-next'] === 'on';
+if (ELITE_NEXT && !(ELITE && AFTER)) { console.error('big still: --elite-next on goes with --elite and --after'); process.exit(1); }
 /** `--beside`: the bodies drawn beside the fight's body, with where and in which state. */
 const BESIDE = typeof a.beside === 'string' ? a.beside.split(',').map((b) => { const [look, dx, dy, state, card, share] = b.split(':'); return { look, dx: Number(dx), dy: Number(dy ?? 0), state: state || (typeof a['beside-state'] === 'string' ? a['beside-state'] : 'rest'), card: Number(card ?? 0), share: Number(share ?? 0) }; }) : [];
 /** The page's call that says the body's moment: the fight's, or the picked elite's in the same words. */
@@ -418,7 +426,8 @@ try {
       // a still a tick asked, the game as it is (`item`) and the painter told by the rules (`rules`), the same step
       let asked = 0, last = null;
       for (const k of AFTER) {
-        const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${from0 + k}`));
+        // (--elite-next on: before the first still, a time none of that id stands in the level is waited through)
+        const g = await until(page, info.steps, new Function('f', ELITE_NEXT && last === null ? `return f !== null && f.tick >= ${from0 + k}` : `return f === null || f.tick >= ${from0 + k}`));
         if ((g === null || g.view === undefined) && PAST_END && last !== null) {
           // `--past-end on`: no fight stands (a boss that is not the level's last leaves the rules' fight at its kill):
           // the game as it is alone (`item`), at the rules' tick asked, the body's place the last the fight said
@@ -430,7 +439,7 @@ try {
           const shot = await page.evaluate(async () => { window.bigDev.says('item'); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; });
           const out = `${OUT}/${TAG}-${name}-after${String(k).padStart(3, '0')}-item.png`;
           const sha256 = save(out, shot.url);
-          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: w.step, tick: w.tick, fight: FIGHT, phase: null, attack: null, until: null, body: last.body, view: w.view, pxPerL: Math.max(width / w.view.w, height / w.view.h), painter: 'item', pastEnd: true, lastOfFight: { tick: last.tick, phase: last.phase, attack: last.attack }, handed: shot.painted ? { id: shot.painted.id, now: shot.painted.now, deadAt: shot.painted.deadAt, diedIn: shot.painted.diedIn, stand: shot.painted.stand, flags: shot.painted.flags } : null, spin: null, key: null, word: null, speed: null, sha256 });
+          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: w.step, tick: w.tick, fight: FIGHT, ...(ELITE ? { enemy: last.enemyId } : {}), phase: null, attack: null, until: null, body: last.body, view: w.view, pxPerL: Math.max(width / w.view.w, height / w.view.h), painter: 'item', pastEnd: true, lastOfFight: { tick: last.tick, phase: last.phase, attack: last.attack }, handed: shot.painted ? { id: shot.painted.id, now: shot.painted.now, deadAt: shot.painted.deadAt, diedIn: shot.painted.diedIn, stand: shot.painted.stand, flags: shot.painted.flags } : null, spin: null, key: null, word: null, speed: null, sha256 });
           console.log(`big still: ${out}  ${width}x${height}  step ${w.step}, tick ${w.tick} (${w.tick - from0} after): no fight stands (the last it said: tick ${last.tick}, ${last.phase} ${last.attack}); painter item; the item its painter was handed last: ${shot.painted ? JSON.stringify({ now: shot.painted.now, deadAt: shot.painted.deadAt, diedIn: shot.painted.diedIn, stand: shot.painted.stand }) : 'none'}`);
           asked += 1;
           continue;
@@ -442,8 +451,8 @@ try {
           const shot = await page.evaluate(async ([m]) => { window.bigDev.says(m); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; }, [mode]);
           const out = `${OUT}/${TAG}-${name}-after${String(k).padStart(3, '0')}-${mode}.png`;
           const sha256 = save(out, shot.url);
-          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: run.step, tick: g.tick, fight: FIGHT, phase: g.phase, attack: g.attack, until: g.until, body: g.body, view: g.view, pxPerL: Math.max(width / g.view.w, height / g.view.h), painter: mode, spin: shot.painted?.spin ?? null, key: shot.painted?.key ?? null, word: shot.painted?.word ?? null, speed: shot.painted?.speed ?? null, sha256 });
-          console.log(`big still: ${out}  ${width}x${height}  step ${run.step}, tick ${g.tick} (${g.tick - from0} after): ${g.phase} ${g.attack}; painter ${mode}, count handed ${shot.painted?.spin ?? 'none'}, key ${shot.painted?.key ?? 'not said'}`);
+          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: run.step, tick: g.tick, fight: FIGHT, ...(ELITE ? { enemy: g.enemyId } : {}), phase: g.phase, attack: g.attack, until: g.until, body: g.body, view: g.view, pxPerL: Math.max(width / g.view.w, height / g.view.h), painter: mode, spin: shot.painted?.spin ?? null, key: shot.painted?.key ?? null, word: shot.painted?.word ?? null, speed: shot.painted?.speed ?? null, sha256 });
+          console.log(`big still: ${out}  ${width}x${height}  step ${run.step}, tick ${g.tick} (${g.tick - from0} after): ${ELITE ? `enemy ${g.enemyId}, ` : ''}${g.phase} ${g.attack}; painter ${mode}, count handed ${shot.painted?.spin ?? 'none'}, key ${shot.painted?.key ?? 'not said'}`);
         }
         asked += 1;
       }
