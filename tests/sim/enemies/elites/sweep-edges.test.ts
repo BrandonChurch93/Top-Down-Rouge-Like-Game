@@ -97,6 +97,19 @@
 // turn of a mark from its tell to live "tick >= h.liveAt" (the module turns it first on every tick), and the
 // line of a shot in flight written again where no wall rose (a shot bears its line always, drawn as far as
 // it is open, and what is open "can only become shorter").
+// AN EIGHTEENTH SWEEP (seed 18, Dec 11, 2026: the nineteen lines whose text is another line's, which the
+// sweep's tool had counted drawn with their twins; three stood) adds no test: the three change nothing,
+// STATED by reading. The hand's list of sites at rest is tidied "tick < s.until" where a ridge and a patch
+// are laid, and its one reader asks that of each site itself; and the rule's site at rest in `ruleSiteFree`
+// is asked only after `siteFree` has refused the same site by the same words. With it every line the tool
+// can change has been drawn once.
+// A NINETEENTH SWEEP (seed 19, Dec 11, 2026: the second pass, forty changes no sweep had made on lines
+// drawn once before; three stood) is held from "the nineteenth sweep" down: the pace of a rush that is cut,
+// on the axis the seventh sweep's rush did not bear. Two change nothing: a wake's spot asked AT the rush's
+// own length ("d < len") is the stop itself, which is in the order already and whose pool refuses a second
+// on its site, STATED by reading; and a rider on the body's own middle is in sight ("if (!(d > 0)) return
+// true"), STATED by a probe that is no test: of the six cards that ask a sightline, plain and veteran, none
+// begins with the rider there, with the change or without (each card's range begins farther out).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -2309,5 +2322,40 @@ describe('the seventeenth sweep: a cooldown that runs stands while its body is h
     const held = Math.floor(half(probe.free - probe.bed.state.clock.tick));
     expect(held).toBeGreaterThan(0);
     expect(next(held).began - plain.began).toBe(held);
+  }, LIMIT_MS);
+});
+
+describe('the nineteenth sweep: the pace of a rush a solid cuts, off the ground\'s x (CONTRACT, `Enemy.vel`: what it moved this tick, over the tick; ENEMIES-elites.md l.177)', () => {
+  // The seventh sweep's rush runs down the ground's x, where the pace has no y part to bear.
+  it('Acid Stampede on the diagonal, cut part way through a tick: on every tick the Troll moves, the cut one too, his pace is what he moved over the tick on both axes', () => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const n = num(heading);
+    const u = BEARINGS.map(([, b]) => b).find((b) => b.x > 0 && b.y > 0);
+    if (!u) throw new Error('a bearing off both axes');
+    const bed = makeEliteBed(eliteOf(heading));
+    const d = half(n('rangeFrom_L') + n('range_L'));
+    bed.rider(u.x * d, u.y * d);
+    const at = start(bed, heading);
+    const moves: Vec[] = [];
+    const bound = loopBound(bed, 'the end of the Stampede');
+    while (bed.bag().card === at) {
+      bound();
+      const was = { ...bed.e.pos };
+      bed.step();
+      const moved = { x: bed.e.pos.x - was.x, y: bed.e.pos.y - was.y };
+      if (moved.x === 0 && moved.y === 0) continue;
+      moves.push(moved);
+      expect(bed.e.vel.x, `move ${moves.length}, x`).toBeCloseTo(moved.x * bed.data.stepHz, NEAR);
+      expect(bed.e.vel.y, `move ${moves.length}, y`).toBeCloseTo(moved.y * bed.data.stepHz, NEAR);
+      // A solid rises a tick and a half of the rush ahead of him: the tick after the next is cut in two.
+      if (moves.length === 1) bed.wall = bed.e.pos.x + moved.x + half(moved.x);
+    }
+    const [first, whole, cut, ...more] = moves;
+    expect(more, 'a first tick, a whole one, the cut one, and no move after it').toEqual([]);
+    expect(first!.x).toBeGreaterThan(0);
+    expect(first!.y, 'the rush bears a y').toBeGreaterThan(0);
+    expect(whole!.y).toBeCloseTo(first!.y, NEAR);
+    expect(cut!.x).toBeCloseTo(half(first!.x), NEAR);
+    expect(cut!.y, 'the cut tick is cut on both axes').toBeCloseTo(half(first!.y), NEAR);
   }, LIMIT_MS);
 });
