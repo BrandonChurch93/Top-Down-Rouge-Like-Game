@@ -1,5 +1,26 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 8:53 AM MT: SIGNS B, O3130 CURED on agent/signs-b-one (the red and the cure, two commits, src/app/core.ts alone)
+
+THE HEAD: the commit that holds this entry, over b07666cfac86acb89848bee4938e79ba91b565d8 (the cure) over f0edf5247b942b6e362ede5f1e854c1abf472e1c (the red) over 2533b19be05cb0e380f1d9e3764d1a2e40f6564f (the report of 7:34 AM) over e9a3e00bb47b8bca29ccdd7d1f07eab08c5ae0c6 (the lead's one commit over main 567ee9a4, sb57). MANIFEST not moved. This line is NOT to be named for a round before the main of the sixth is laid under it by the prober's road, the prober's word first (sb58). The old line (agent/signs-b-b319) and agent/signs-b-o3130-red stand as they were: nothing deleted, moved or forced.
+
+THE RED (f0edf524): tests/app/unread-save-other-tab.test.ts, 11 tests (the 6 of 7ddcb900 and 5 more: the claim that moves after the launch, newer and damaged; the Take over of a page launched reading only; RIDE pressed before the save answered the return; a ride on hand at the return). MEASURED on its tree before the cure: 9 failed, 2 passed (the two green: nothing the view and the Delete it opens take changes the store). MEASURED with the cure: 11 passed.
+
+THE CURE (b07666cf), src/app/core.ts alone, 50 lines in, 4 out, by the app builder's YES of 7:32 AM MT (my own lines of the save's road):
+- A PAGE THAT READS ONLY DOES NOT STAND ON THE VIEW. At the launch, and whenever the profile goes to another page, the view (or the Delete it opened) gives way to the Title with no way back, under the other tab's notice with its Take over (`viewSettled`, first block; `recovering` now asks `!readsOnly()`). PICK, written in the code with its undo: exact rules l.129 (H6) against l.135 (H9); no line says which stands where both hold; H6 stands first, for such a page could take neither the view's DELETE SAVE nor its playing in memory.
+- A STORE FOUND UNREAD AT A READING AFTER THE LAUNCH OWES THE VIEW. A Take over and the return to the saved profile mark it (`unreadFound`, `viewOwed`); it stands the next time the menus are shown (`sync` calls `viewSettled`), with no ride on hand and no land waited for; its Export is first and in focus and hands what can be read, as at a launch. PICK: whatever menu stood, the view takes its place and takes no Back.
+
+MEASURED on b07666cf, each alone, niced 15, nothing beside it on this seat:
+- The guard chain, 105 files one at a time (single files, sb47/sb55; not the whole list): 104 files green, 1 red; 1,508 tests passed, 4 failed, 1 skipped (tests/ui/binders/g2-hand-names-made.test.ts, as before this row). THE ONE RED IS NOT MINE AND NOT MENDED: tests/app/small-bar-ride.test.ts, 4 failed of 6 (row O3092; MEASURED red with the same counts in my chain on 6672c7fd, the old line's head of O3100, before a line of this row was written; not ridden on e9a3e00b itself).
+- tsc --noEmit: 0. node pipeline/data.mjs --check: 99 files equal a fresh build. node tools/skips.mjs --check: PASS, 166 rows. rg -c "slot " src/app/core.ts: nothing.
+- NOT RUN: the whole npm test, the whole build, the page checks (disk 1,838 MB; sb43's line is under 1,600, sb47 keeps this seat to single files).
+
+THE TEETH, 12 mutants of the cure's lines, each ridden on the four unread-save files (55 tests): 11 CAUGHT (M2 `recovering` without `!readsOnly()`: 4 red; M3 the view never gives way: 5; M4 no `unreadFound` after the Take over: 2; M5 none after the return: 3; M6 the view over a ride on hand: 1; M7 over a land waited for: 1; M8 `sync` does not settle: 9; M9 the debt never paid off: 1; M12 the trail kept where the view gives way: 2; M14 the old view kept under the view: 5; M15 `readsOnly` not asked where it gives way: 43). M6, M12 and M13 ridden again at 8:52 AM MT on the committed tree: the same. ONE NOT CAUGHT: M13, `menuView = undefined` where the view gives way; I keep the line for the form of the two other roads to the Title and say so here: no test of mine holds it.
+
+NOT MEASURED: a damaged store on the two mid-session roads (the Take over and the return are ridden on the newer store alone); the Settings' Delete on a store that turned unread; any window but the wide; the built page; the lord's Victory road (`toMap`) with the view owed.
+
+A FINDING, no row of mine: a newer build that takes over a store an OLDER build wrote reads it `invalid`, the view of the damaged one (no migrator stands for it). STATED from my notes of this stretch and from my report of O3100 ("An older save that no migrator brings to this build (the save's 'invalid') has the view of the broken one"); not measured again today. One line to the keeper.
+
 ## Dec 11, 2026, 7:34 AM MT: SIGNS B, the keeper's rows of 7:16 AM: O3130 measured (two faults, a red test alone on a side branch), and four rows read against main 567ee9a4 (O158, O2851, O2409, O2647)
 
 THE HEAD: the commit that holds this entry, this file alone, over dbd70881142171512940d1b1520d6c471c57b2f6. MANIFEST not moved. No file of src or of tests is changed on this line by it. The red test stands on a side branch that is never merged as it is: agent/signs-b-o3130-red 7ddcb90009c0233a0c4a914c6b9b66aee4989c23 (dbd70881 and one commit, tests/app/unread-save-other-tab.test.ts alone; the report file there is as on dbd70881, so the one history is this line's).
