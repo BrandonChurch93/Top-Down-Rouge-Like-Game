@@ -348,6 +348,10 @@ export interface WorldItem {
    * `how` 'shattered', src/sim/contract/events.ts; until the field sends it, the scene's own reading: it
    * ended before its time, a Skylord's block by its fight's word) and 'spent' on every other end. `since`,
    * `until`, `stateSince` and `hole` absent.
+   * R181, THE WORDS OF AN END (Dec 10, 2026, 9:51 PM MT; the lead's ruling ct84; the scene's builder's yes
+   * of 9:47 PM MT; BARRIER_ENDS of src/sim/contract/types.ts): where the event tells `how`, `state` is
+   * 'shattered' on `how` 'shattered', 'sunk' on `how` 'sunk', and 'spent' on `how` 'spent' and on 'lowered'
+   * (the barrier's own ending picture); on `how` 'moved' NOTHING ENDED and NO gone item is listed.
    * BUT A ROW (a barrier with a spine: `x2`, `y2` not 0, 0) that ended before its time SINKS WHERE IT
    * STOOD (the scene's builder's words of Dec 5, 2026, 12:02 PM MT, as sent): its kept item is listed as
    * (A) is, `form` '', among the bodies by its ground anchor in the place of the order it stood in, ONLY
@@ -359,6 +363,11 @@ export interface WorldItem {
    * and `hole` absent. A round block that shattered and every barrier whose time ran out lie flat as (C)
    * says. Until the field sends barrierEnded every row that left the field's list before its `until`
    * sinks so; with `how` told, 'shattered' sinks and 'lowered' is drawn as spent.
+   * R181 (the same yes, in the scene's builder's words: "The row that sinks where it stood: 'sunk' where
+   * told so, 'spent' on 'lowered', 'shattered' on 'shattered', as every other row"), IN PLACE OF the last
+   * clause above once the scene reads the two words: a row told 'sunk' SINKS WHERE IT STOOD as this
+   * paragraph says, with `state` 'sunk'; told 'lowered' it says 'spent' and told 'shattered' 'shattered',
+   * as every other barrier; told 'moved' it lists no item.
    * (D) FALLING (the block of a Block Drop, from the strike's first tick to the tick it lands): `form`
    * 'falling' AND `state` 'falling', over every body and the shots, ONLY where a painter answers for
    * (solid, barrier, falling) that is not the look's own. `stateSince` the strike's first tick, `until` the
@@ -418,7 +427,7 @@ export interface WorldItem {
    * length `until` - `stateSince`. On the look `thawed` (listed from the first tick 'frozen' is gone from
    * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
    * any status item; `stateSince` and `until` are absent on every other look of status.
-   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'spent' or
+   * On a raised solid (kind solid, the look `barrier`): `state` 'passing', 'shattered', 'sunk' (R181), 'spent' or
    * 'falling', with `stateSince` and `until` as the sentence at `lanedAt` says them for each listing.
    * On a dead body (an item with `deadAt`; the scene's ask of Dec 5, 2026, 6:06 PM MT, the lead's row of
    * 6:00 PM MT): `state` 'aloft' where its owner said the body aloft (Enemy.pose 'air') at the last tick

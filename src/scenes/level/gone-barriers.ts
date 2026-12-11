@@ -35,7 +35,7 @@ export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
 export const BARRIER_SINK_TICKS: number = PIKE_SINK_TICKS;
 
 /** How a barrier went (DrawItem.state on its last listing). */
-export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
+export const BARRIER_END = { shattered: 'shattered', spent: 'spent', sunk: 'sunk' } as const;
 export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
 
 /**
@@ -57,6 +57,12 @@ export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
  * yet on main): Vane's first Pike Wall of LA1.10, rows raised at tick 388 with until 455, 'lowered' told ON
  * tick 455. Read by the two ticks that was spent, and the rows were gone in one step at every plain end of
  * a Pike Wall. The two ticks are asked only where no event tells the end.
+ * R181 (src/contracts/world.ts, WorldItem.brokenAt, "THE WORDS OF AN END"; src/sim/contract/types.ts,
+ * BARRIER_ENDS; agreed with the contract's builder on Dec 10, 2026):
+ *  - 'sunk' is sunk, whenever it went; a row told so sinks where it stood (sinks, below);
+ *  - 'moved': nothing ended, and no gone item is listed (GoneBarriers.tick).
+ * While LOWERED_IS_SPENT is false the owners that say no word are read as before: the switch turns the day
+ * each of them says 'sunk', 'shattered' or 'moved' by the plan's word for its end.
  */
 export const LOWERED_IS_SPENT: boolean = false;
 
@@ -84,9 +90,19 @@ export interface GoneBarrier {
   solid: Barrier;
 }
 
-/** True for a barrier that is gone and sinks where it stood: a row (a spine) that was ended before its time. */
+/**
+ * True for a barrier that is gone and sinks where it stood: a row (a spine) the rules told 'sunk', or one
+ * the scene itself read as ended before its time (no word of the end, or 'lowered' while LOWERED_IS_SPENT
+ * is false).
+ * PICK (R181; src/contracts/world.ts, WorldItem.brokenAt: a row "told 'shattered' 'shattered', as every other
+ * barrier", which names the word and not the place): a row the rules told 'shattered' lies flat, as every
+ * other barrier that broke; a break leaves pieces on the floor and a sinking is told by its own word. No
+ * owner of the rules says 'shattered' of a row today (READ: src/sim/boss/skylord.ts, a round block's, is the
+ * one call of field.lower with that word). To undo: drop `!b.told` here.
+ */
 export function sinks(b: GoneBarrier): boolean {
-  return b.state === BARRIER_END.shattered && (b.hx !== 0 || b.hy !== 0);
+  if (b.hx === 0 && b.hy === 0) return false;
+  return b.state === BARRIER_END.sunk || (b.state === BARRIER_END.shattered && !b.told);
 }
 
 /** The ticks a barrier that is gone stays listed from the tick it went. */
@@ -189,11 +205,13 @@ export class GoneBarriers {
         if (was.what !== undefined) solid.what = was.what;
         // The end's own word where the tick's events say it (LOWERED_IS_SPENT, above); else the two ticks.
         const how = this.ended.get(id);
-        const told = how === 'shattered' || how === 'spent' || (how === 'lowered' && LOWERED_IS_SPENT);
+        // R181: told 'moved' nothing ended (its owner goes on with the thing): no gone item, no ending picture.
+        if (how === 'moved') continue;
+        const told = how === 'shattered' || how === 'spent' || how === 'sunk' || (how === 'lowered' && LOWERED_IS_SPENT);
         // Told 'lowered' its owner took it off: it ended before its time WHENEVER it went, also on the very
         // tick of its until, where the two ticks alone would say spent (a Pike Wall's rows at every plain end).
         const early = how === 'lowered' || now < was.until;
-        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
+        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : how === 'sunk' ? BARRIER_END.sunk : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
         this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid });
       }
     }

@@ -5,7 +5,10 @@
 //  - the tick it was RAISED (Barrier.from) is the item's `since`, also where the scene never saw it come;
 //  - HOW it ended (the event barrierEnded) stands over the scene's reading of two ticks: 'shattered' is
 //    shattered whenever it went, 'spent' is spent whenever it went; 'lowered' by the scene's named pick
-//    (gone-barriers.ts, LOWERED_IS_SPENT).
+//    (gone-barriers.ts, LOWERED_IS_SPENT);
+//  - R181 (src/contracts/world.ts, WorldItem.brokenAt, "THE WORDS OF AN END"; BARRIER_ENDS): 'sunk' is sunk
+//    whenever it went, and a row told so sinks where it stood; a row told 'shattered' lies flat as every
+//    other barrier that broke; on 'moved' nothing ended and no gone item is listed.
 // The states are the scene's demo state with barriers laid by hand and the event made by the contract's own
 // maker (barrierEnd); it is no ride. No number of the game is typed: every length is the knight's radius,
 // every time the scene's own named length.
@@ -86,11 +89,12 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
     }
   }, TEST_MS);
 
-  it('HOW IT ENDED: the event\'s word stands over the scene\'s reading of two ticks, for a row and a round one, ended early and at their time; the word of what it is stays on the gone item', () => {
-    paint();
-    const what = BARRIER_WHATS[0];
-    const seen: string[] = [];
-    for (const how of BARRIER_ENDS) {
+  // One test a word, so that a word the scene reads wrongly is not hidden behind another.
+  for (const how of BARRIER_ENDS) {
+    it(`HOW IT ENDED, told '${how}': the event\'s word stands over the scene\'s reading of two ticks, for a row and a round one, ended early and at their time; the word of what it is stays on the gone item`, () => {
+      paint();
+      const what = BARRIER_WHATS[0];
+      const seen: string[] = [];
       for (const early of [true, false]) {
         const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
         const state = dev.state;
@@ -114,17 +118,31 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
         // it ended before its time WHENEVER it went, also on the very tick of its until (the lords' pike rows
         // are lowered on that tick at every plain end of a Pike Wall: the lords builder's reading of Dec 5,
         // 2026, 9:28 PM MT, src/sim/boss/lords/vane.ts l.75, frame.ts l.1683), where the two ticks said spent.
-        const broke = how === 'shattered' || (how === 'lowered' && !LOWERED_IS_SPENT);
-        const word = broke ? BARRIER_END.shattered : BARRIER_END.spent;
+        const read = how === 'lowered' && !LOWERED_IS_SPENT;
+        const broke = how === 'shattered' || read;
+        const word = how === 'sunk' ? BARRIER_END.sunk : broke ? BARRIER_END.shattered : BARRIER_END.spent;
+        // The row sinks where the rules say a sinking, and where the scene reads an end before its time itself.
+        const sinking = how === 'sunk' || read;
         const list = copy(model.list(state, 1 / 2));
+        if (how === 'moved') {
+          // Nothing ended: no gone item of either, in this tick and through the longer of the two shows.
+          for (let k = 0; k <= Math.max(BARRIER_GONE_TICKS, BARRIER_SINK_TICKS); k++) {
+            const later = k === 0 ? list : copy(model.list(state, 0));
+            expect(own(later, long.id), `${how}, early ${early}: the row, ${k} ticks on`).toBeUndefined();
+            expect(own(later, round.id), `${how}, early ${early}: the round one, ${k} ticks on`).toBeUndefined();
+            step(model, state);
+          }
+          seen.push(`${how} ${early ? 'early' : 'at its time'}: no item`);
+          continue;
+        }
         const row = own(list, long.id)!;
         const block = own(list, round.id)!;
         expect(row, `${how}, early ${early}: the row`).toMatchObject({ brokenAt: went, state: word, what });
         expect(block, `${how}, early ${early}: the round one`).toMatchObject({ brokenAt: went, state: word });
         expect(block.what).toBeUndefined();
-        // A row that broke sinks where it stood, among the bodies, by the sinking's length; every other end lies flat by the show's.
+        // A row that sinks does so where it stood, among the bodies, by the sinking's length; every other end lies flat by the show's.
         const k = list.indexOf(row);
-        if (broke) {
+        if (sinking) {
           expect(k).toBeGreaterThan(firstBody(list));
           expect(row.t).toBeCloseTo(1 / 2 / BARRIER_SINK_TICKS, 12);
         } else {
@@ -135,10 +153,10 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
         expect(block.t).toBeCloseTo(1 / 2 / BARRIER_GONE_TICKS, 12);
         seen.push(`${how} ${early ? 'early' : 'at its time'}: ${word}`);
       }
-    }
-    console.log(`barrier-end-word: ${seen.join('; ')}`);
-    expect(seen.length).toBe(BARRIER_ENDS.length * 2);
-  }, TEST_MS);
+      console.log(`barrier-end-word: ${seen.join('; ')}`);
+      expect(seen.length).toBe(2);
+    }, TEST_MS);
+  }
 
   it('WITH NO WORD OF THE END (a stream that holds none) the scene\'s reading of the two ticks stands: early is shattered, at its time spent', () => {
     paint();
