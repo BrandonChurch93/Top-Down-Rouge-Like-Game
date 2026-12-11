@@ -2,6 +2,19 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 6:12 PM MT: THE PAVING'S SOFT CUT IN THE GAME, BEFORE AND AFTER AT TRUE SIZE (fb40: the leaf asked before 2cc0d628 is named)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAF: `assets-src/floor-la1/proof/Dusk Knight - Working - the paving cut soft, in the game, before and after at true size - 2424x2368.jpg` (1,428,472 B, sha256 `ba85246ac013a14a9f322552ea09fec4567de37673390554652ef73ea61610ae`), its record `assets-src/floor-la1/proof/cut-in-game-sheet.json`, made by `python3 assets-src/floor-la1/proof_cut_in_game.py out/work/light/p-before out/work/light/p-after out/work/floors/assets public/assets`. Looked at by me, whole and on its rows.
+- THE STILLS (MEASURED, by the logs: both exit 0, 6:05 to 6:06 PM MT, niced, one after the other): `node tests/world/light/dev/light-still.mjs --windows wide,phoneUpright --ride replays/la1-1-death.json --to 8400 --cost 0 --base /out/work/floors/assets/ --out out/work/light/p-before` and the same without `--base` into `p-after`. `--base` is new in the still tool (the packs' folder as the page is served it; `/assets/` where none is named). The still used is "today": the game as it is, no light, no coded shadow. ONE state: tick 8220 and the same view in both (asserted by the script).
+- THE TWO PACKS, both scratch cuts on my disk, neither committed: BEFORE `out/work/floors/assets/la1` (cut by me 2:32 PM MT, before the cure; pack.json sha256 `0278d8aa...`), AFTER `public/assets/la1` (cut 4:41 PM MT with the cure; `0b7216c4...`). COUNTED frame by frame by the script: of 2,104 frames, 35 differ in `floor-la1` (every piece of paving_a to paving_f) and 2 in `body-la1-fox-plunder-rider` (death-4, edge-death-4: another seat's picture that moved on main between my two cuts); 1,696 frames stand at another place in their sheets with the same px.
+- MEASURED on the stills: the wide window 122,884 of 2,073,600 px differ (5.9 percent), 16,786 by more than 32 of 255, the most 153; 425 of them lie away from the paving and differ by 2 of 255 at most (the sampling's, from the frames' other places in the sheets). The upright phone 246,424 of 3,013,524 (8.2 percent), 35,536 by more than 32, the most 160; 1,007 away from the paving, by 2 at most.
+- WHAT I SEE, not a ruling: at true size the two are hard to tell apart. At four times the dark rim under a slab's cut end is thinner and runs out into the grass, where it ended in a short straight step. SEEN BESIDES AND SAID ON THE LEAF: the whole of each piece differs a little, not its cut end alone; the white lines along the slabs' rims in the picture of the change read as a shift of about one px of the screen. NOT MEASURED how far. My reading of `assets-src/floor-la1/pieces.py` l.156 (STATED): a patch is laid by the middle of its group's box, and the box grew with its pieces. No rule I know names a slab's place to the px.
+- ITS OWN FAULTS: one state of one ride, two windows, software drawing; no test marks in the game the cut ends a player would fault first (`tests/world/floors/paving-cut-end.test.ts` reads the pieces' files); the committed pack holds neither cut until the sheets' builder cuts land 1 again. A WORKING look under the guard; nothing here is called finished.
+- TO THE SHEETS' BUILDER, one line (fb40): the pack of land 1 cut again over 2cc0d6286631df5a98bb2984f1779e8c3dc0e9c8, with this leaf.
+- NOT RUN: whole npm test, tsc, build (no file of src moved in this commit). Disk 1,651 MB free at 6:11 PM MT.
+
 ## Dec 10, 2026, 6:03 PM MT: THE LEAF OF THE CODED SHADOWS (fb40 (b)); R2's TWO LINES AGREED WITH THE SCENE'S BUILDER (fb40 (a))
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
