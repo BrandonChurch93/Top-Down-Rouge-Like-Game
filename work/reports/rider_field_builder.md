@@ -1,3 +1,123 @@
+## Dec 10, 2026, 10:15 PM MT: ROW O2842, A STRIKE THAT STANDS WITH A BODY THE FREEZE CAUGHT ON THIS VERY STEP DOES NOT LAND: THE TEST FIRST AND THE CURE; NOT YET A HAND-IN (IT WAITS FOR THE SIXTH ROUND'S JOIN)
+
+THE HEAD: branch `agent/rider-held-strike`, this commit. Under it: the hand-in of O2883 (the entry below, 698ac0c3,
+by the merge 4ccaef63); the first failing test 51db14daae9d40dbcb891ba39d553e41adea23ef and the first cure
+1a0391467461b78d737aaca4dfabe5abcda9c9f6; then, on the elites' builder's word, the second failing test
+4af4357c9e47875dc6cea453908ba4a3c0d0cb1b and the second cure 47b94b9849a5fe0b03456a26b4911039b95ae6f6. Files of
+mine in it: src/sim/rider/index.ts, tests/sim/rider/held-strike.test.ts, this report. src/data/MANIFEST.json: NOT
+moved.
+
+### WHAT A PLAYER SEES
+
+He freezes a body in the middle of its strike (a weapon's Freeze, or the Stillwater Phial) while its strike stands
+over him. Before: on that one step the strike still hurt him, though the body stood frozen. Now it does not: the
+strike waits with its body and lands at the thaw, from the same point. A bolt already in the air still flies and
+hurts, a named elite's bolt too, whatever holds its caster; a pool on the ground still burns; a thing already thrown still bursts; a frozen body he rides into still
+hurts by its touch; a boss's marks are as they were.
+
+### THE ROW, THE RULINGS, THE PLAN
+
+The keeper's row O2842, asked of me by the enemies' builder (his mail of 5:06 PM MT; his yes to this shape, 5:36 PM).
+The lead's ruling ct72 (2) of Dec 10, 3:24 PM MT: "a Freeze laid after the enemies move leaves a standing strike
+live for the riders step of that same step. LR80 says a Freeze stops the body and all its clocks, so that strike
+should not land: a FAULT, a small one"; ct65 of 1:16 PM MT: "a frozen body lands no strike, and at the thaw the
+strike goes on from the same point. The touch of a frozen body stays as it is". game-plan/ENEMIES-behaviours.md l.28:
+"Freeze on a regular or elite pauses the body and its clocks, including warning fill and attack poses. Keep the mark
+at its paused state and resume from exactly there on thaw; shots already released continue"; BALANCE-build.md l.94.
+THE CAUSE: the loop's order (src/sim/loop/sim.ts: the enemies move, the boss, the weapons fire, the field collects,
+the knight takes the hits) lays a weapon's or the Phial's Freeze after the bodies' move of its step, so the enemies'
+own hold of the mark begins one step late.
+
+THE CURE (src/sim/rider/index.ts, takeHits, `heldStrike`): in the knight's step a live mark that touches him is
+passed over, and not spent, where all of these hold by the contract's words alone: its owner is 'enemies'; it is of
+one hit (`once`); it is no shot in flight, that is, it writes no `prev` (H9) and prints no missile's line (H7,
+`mark.kind` 'boltLine'); its maker is a body of the state, not gone, held on this tick (tick < Enemy.stunUntil, the
+one clock of a stun and a Freeze); the maker's Enemy.act says `strike`. It is asked after the touch and the walls'
+clip, so a body is looked up only for a mark that would land.
+
+THE FAULT OF MY FIRST CURE, FOUND BY ASKING AND CURED RED FIRST. The first cure (1a039146) knew a loosed shot by
+`prev` alone. I asked the elites' builder whether a strike of his is a loosed shot with no `prev`; his answer of 9:18
+PM MT: "YES, MINE DO: every shot of a named elite": laid `once`, owner 'enemies', no `prev`, live for its card's
+travel inside the Strike while its caster's Enemy.act says `strike`, and loosed by his rule (play.ts, `loosed`, "it
+flies on whatever holds its caster (ENEMIES-elites.md l.20)"); "an elite's shot prints `mark.kind === 'boltLine'`
+(CONTRACT 3, H7, 'So a reader tells the line from a missile')"; his pick: "you hold them apart by a failing test
+first". So the first cure would have held six elites' bolts in the air with a frozen caster, against the plan's l.28.
+The clause was written and committed red (4af4357c, 1 of 13 red on 1a039146), then the cure (47b94b98). STATED by
+my reading of src/sim/enemies/elites/cards.ts: each of its eight places that lay a mark of form 'shot' builds it by
+`shotLaid`, a sweep with a disk, which play.ts `printedOf` prints as 'boltLine'; a shot of another motion would
+print no word and be held: none stands there now.
+
+MY PICKS, inside my piece:
+1. PICK, marked in the code with its undo (ENEMIES-behaviours.md l.28, "shots already released continue", gives no
+   word by which a mark says it is released): a live mark is a shot loosed where it writes `prev` (the enemies' own
+   shots and rays: their builder's word of 5:36 PM) or prints 'boltLine' (every shot of a named elite: the elites'
+   builder's word of 9:18 PM); so are a pool that stays and the mark of a maker that stands in no strike. Every other
+   mark of one hit whose maker stands in its strike is read as the strike itself and waits for the thaw. REASON:
+   these are the only words the contract gives, and each maker has said which of them his shots carry. To undo: a
+   word of the contract on the Hazard that says "released", read in place of the two.
+2. The hold is read on every step of the hold, not on the first alone. REASON: one rule with no memory of when the
+   Freeze was laid; from the second step on the enemies' own hold says the same, so the two never disagree.
+3. A stun is held as a Freeze is. REASON: with the enemies the two are one clock (modules.ts l.834, "with the enemies a stun
+   and a Freeze are one clock, `Enemy.stunUntil`"); the plan's l.28 names Freeze, and a body stunned in its strike that
+   still lands it on the stun's own step is the same fault.
+4. The comment over `phasing` now says what the Bulwark's ruling made of the grace (a turned hit starts it); no code
+   moved there.
+
+THE TEST FIRST (tests/sim/rider/held-strike.test.ts, 13 clauses). On 51db14da 5 of 12 red: the ruling's clause, the
+mark kept, the thaw, the order of two strikes, the cast of one hit; 7 green that hold what must stay: the control, a
+loosed shot of `prev`, a pool, a thing thrown, a maker gone or none, the boss's, the touch. On 1a039146 12 of 12.
+The thirteenth (a held maker's live `once` mark that prints 'boltLine' and writes no `prev` lands): red on 1a039146,
+1 of 13 (4af4357c); on 47b94b98 13 of 13.
+
+### MEASURED
+
+- q51, ON 47b94b98 (9:21:17 to 9:38:10 PM MT, niced, alone): tsc --noEmit exit 0; `vitest run tests/sim/rider
+  tests/sim/field tests/sim/contract tests/sim/integration/freeze-hold-ride.test.ts tests/no-clock.test.ts
+  tests/engine-math.test.ts tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts
+  tests/sim/enemies/elites` (the elites' 66 files whole): 342 files, 341 passed, 1 FAILED; 6,567 tests passed, 1
+  failed, 3 expected fail, 1 skipped. The one red is the same mark as in q49 below (freeze-hold-ride (b), "Expect
+  test to fail"). `node tools/picks.mjs --check` exit 1 with the branch's own new picks named, as on every branch.
+  (The run's list named tests/sim/integration/keg-ride.test.ts too; no such file stands under this head, so
+  nothing rode for the name; the same holds for q49.)
+- q49, ON 51db14da WITH THE CURE STAGED (8:41:53 to 8:55:29 PM MT, niced, alone): tsc --noEmit exit 0; `vitest run
+  tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration/keg-ride.test.ts
+  tests/sim/integration/freeze-hold-ride.test.ts tests/no-clock.test.ts tests/engine-math.test.ts
+  tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`: 276 files, 275 passed, 1
+  FAILED; 3,727 tests passed, 1 failed, 3 expected fail.
+- THE ONE RED IS A MARK THAT NO LONGER FAILS, another owner's, NOT touched:
+  tests/sim/integration/freeze-hold-ride.test.ts, the `it.fails` "EXPECTED FAIL (the lead's ruling ct65 ...; the cure
+  is the enemies', in src/sim/enemies/index.ts, the strike of a card): (b) a frozen body lands no strike": "Error:
+  Expect test to fail". MEASURED apart (the cure taken out of the tree and put back, the file alone): without the
+  cure 82 passed, 3 expected fail; with it that one mark turns. READ: on this head the enemies' own hold is not
+  under me, and the knight's step alone answers the judge's four rides and its stage. The mark and its row are the
+  contract builder's and the cure it names is the enemies' builder's: on the sixth's join, where the enemies' cure
+  stands, the mark is out by its owner. So this piece is handed in over that join and not before.
+- STORED RIDES ON 1a039146, the first cure (`node tools/replay.mjs`, 9:01:03 to 9:15:02 PM MT, alone): 16 of 23
+  equal; the same seven move as on d7fd4526, at the same checkpoints (the boss's chest). So the first cure moves
+  none of the 16; UNKNOWN for the seven past their first difference. NOT replayed on 47b94b98.
+
+- IN THIS COMMIT, two comments alone: the hour of the elites' builder's word, written 9:19 PM in the code and in the
+  test without reading the mail's stamp, is set to 9:18 PM. After it (10:16 PM MT): tsc exit 0; held-strike, the two
+  picks tests, no-clock and engine-math: 5 files, 77 of 77.
+
+### NOT RUN (named)
+
+- tests/lands and tests/sim/integration whole on this head (g50 was started on 1a039146 at 9:18:02 PM and killed at
+  about 9:18:45 PM on the elites' builder's answer: thrown away); tests/sim/enemies but for its elites, boss,
+  weapons, loop; build on this head; the stored rides on 47b94b98; bots; the play proof. They ride on the sixth's
+  join with this cure laid, in the second seat's work, before the hand-in.
+- The contract builder's own judge "EXPECTED FAIL O2842" (his 97aea4f8) is not under this head. Told to him at
+  10:15 PM: an elite's loosed shot that lands while its caster is frozen is owed, so a judge that asks "no hit names
+  a frozen body" must let it by.
+
+### WHERE THE SECOND SEAT STANDS
+
+The enemies' builder's new head (his mail of 9:35 PM): agent/enemies-boxes b00cf5153156383c28cbb89c5343ff1ed3133a25,
+65 over main caf5e0f3, f6d80445's src plus one guard (O2886); my two turns 4f4265d6 are inside it (STATED by him: the
+sim stage 443 files, 0 failed, 10,091 passed; field-zoom-level and flanker-glide-ride green alone). NOT fetched: I
+wait for the lead's word on what is laid over which join, and for the landing builder's head with the rides stored
+anew.
+
 ## Dec 10, 2026, 10:14 PM MT: ROW O2883, THE KEG'S HIT RAISED BY ROT AND HELD AT THE CAP (THE HAND-IN); AND THE EVENING'S OTHER WORK: THE SCRATCH RUN g45 AND ITS FOUR PINS AND SEVEN RIDES, THE TWO TURNS OVER THE ENEMIES' HEAD, LOT 4 OF THE FIFTH ROUND'S WHOLE READ
 
 THE HEAD: branch `agent/rider-keg-rot`, this commit. Under it: my one head for the sixth round
