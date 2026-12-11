@@ -228,6 +228,22 @@
 // tick with a tell wait on one group or on none, and none that asks the frame waits on one, so a spent mark
 // asked of the window hides nothing that would be laid); `crossing`, "s < 0" to "s <= 0" (the Witch's two
 // bolts begin a side's length off her bearing and are locked through the rider: none crosses at its origin).
+// A THIRTY-FIRST SWEEP (seed 31, Dec 11, 2026: forty changes, the first of a fourth pass; seven stood) is held
+// from "the thirty-first sweep" down and in two other files. Three are held: a strike of no rush asks the
+// host for no step (`tend`, "now.rush > 0 && bag.halt === 0 && bag.lock" with ">=": a step of no length was
+// asked each tick and the host's answer read as a rush cut short); a side of the window that only touches
+// the paint cuts none of it (`shown`, "b.y1 + paint > v.y + v.h / 2" with ">=": ./cards-window.test.ts, each
+// of the four sides); the edge of the pursuit a stride past where a band's keeper backs off (`keepBand`, "d
+// >= begin + host.stride(e, keep.gait)" with ">": ./bands.test.ts). Four change nothing, STATED by reading,
+// each with the fact it stands on held at the foot or named: `shaped`, "sweep.k === 'sweep' && sweep.clip
+// === true && long(laid.shape)" with the first "&&" to "||" (every sweep is a lane that clips or a shot, and
+// the shot's own lines under it write its opening and its shape anew; a shot bears no card's rectangle);
+// `hiddenLate`, "m.cls === null || m.tell <= 0 || ..." with the first "||" to "&&" (every mark laid later
+// hurts and has a tell); `crossing`, "s < 0 || t < 0 || ..." with the first "||" to "&&" (the fact of the
+// thirtieth sweep: the rider lies a side's length or more along each of the Witch's bolts, so neither is
+// below nought); ./cards.ts, the Blizzard Caller's trim, "first.some(...) || second.length !== ... ||
+// second.some(...)" with the second "||" to "&&" (a guard of the data that throws: the data as it stands
+// gives it nothing to say, and no test of this folder can hand it other data).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3752,5 +3768,102 @@ describe('the thirtieth sweep: what a line of the hand leans on', () => {
       expect(Math.abs((m.x - o.x) * -lock.uy + (m.y - o.y) * lock.ux)).toBeCloseTo(n('side_L'), NEAR);
       expect((rider.x - m.x) * m.ux + (rider.y - m.y) * m.uy).toBeGreaterThanOrEqual(n('side_L'));
     }
+  }, LIMIT_MS);
+});
+
+describe('the thirty-first sweep: a strike that travels nowhere (ENEMIES-elites.md l.177, "fixed strike travel, not a gait": the travel is the rush\'s)', () => {
+  it('while an act with no rush plays, tell and strike, the hand asks the host for no step of the body', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `tend`, a strike: "} else if (now.rush > 0 && bag.halt === 0
+    // && bag.lock) {": with ">=" a strike of no rush asked the host for a step of no length each tick, and
+    // "if (went < 1) bag.halt = 2" then read the host's answer to it as a rush cut short at a wall.
+    let stood = 0;
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const n = num(play.heading);
+        const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+        const spot = play.rider(n);
+        bed.rider(spot.x, spot.y);
+        play.setup?.(bed, n);
+        const asked: string[] = [];
+        let at = -1;
+        const real = bed.host.step;
+        bed.host.step = (b, dx, dy) => {
+          const bag = bed.bag();
+          if (b.id === bed.e.id && at >= 0 && bag.card === at && bed.cards[at]!.acts[bag.act]!.rush === 0) asked.push(`act ${bag.act}, tick ${bed.state.clock.tick}: (${dx}, ${dy})`);
+          return real(b, dx, dy);
+        };
+        at = start(bed, play.heading);
+        bed.bag().cds = bed.bag().cds.map(() => NEVER);
+        const turn = loopBound(bed, play.heading);
+        while (bed.bag().card === at) {
+          turn();
+          if (bed.cards[at]!.acts[bed.bag().act]!.rush === 0 && bed.keys().st === 'strike') stood += 1;
+          bed.step();
+        }
+        expect(asked, `${play.heading}${veteran ? ', veteran' : ''}`).toEqual([]);
+        expect(bed.bag().halt, `${play.heading}${veteran ? ', veteran' : ''}: nothing halted`).toBe(0);
+      }
+    }
+    expect(stood, 'ticks of a strike with no rush').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the thirty-first sweep: what a line of the hand leans on', () => {
+  it('a mark that sweeps is a lane that clips at the masonry or a shot that walls end, each long; a shot bears no rectangle of a card', () => {
+    // ../../../../src/sim/enemies/elites/play.ts `shaped`: "if (sweep.k === 'sweep' && sweep.clip === true &&
+    // long(laid.shape))": the lane's clip, and under it the shot's ("sweep.walls === true && long(...)"),
+    // which writes how far the sweep is open and its shape anew. Were a sweep neither, the first line would
+    // decide whether it is cut at a wall; were a shot told with a card's rectangle (`line`), whether that is
+    // cut with it. No card of the 32, plain or veteran, has either: a card that does fails here, and its owner
+    // then holds what the line does of it.
+    const bed = makeEliteBed('Ironclad Captain');
+    let lanes = 0;
+    let shots = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        // A lock off both axes, a body's own radius long: the test's, no length of a card.
+        const far = bed.e.radius;
+        const o = off(far);
+        const lock = lockOf(o, { x: o.x + far, y: o.y + far + far });
+        card.acts.forEach((act, i) => {
+          for (const m of act.marks) {
+            const laid = m.make({ ...lock });
+            const s = laid.motion;
+            if (s.k !== 'sweep') continue;
+            const what = `${card.heading}${veteran ? ', veteran' : ''}, act ${i}, a mark of the form ${m.form}`;
+            expect({ clip: s.clip === true, walls: s.walls === true }, what).toEqual(s.clip === true ? { clip: true, walls: false } : { clip: false, walls: true });
+            expect(laid.shape.kind === 'capsule' || laid.shape.kind === 'box', `${what}: long`).toBe(true);
+            if (s.walls === true) {
+              shots += 1;
+              expect(laid.line, `${what}: a shot`).toBeUndefined();
+            } else lanes += 1;
+          }
+        });
+      }
+    }
+    expect(lanes, 'lanes that clip').toBeGreaterThan(0);
+    expect(shots, 'shots that walls end').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a mark laid later in its act hurts and has a tell of its own', () => {
+    // play.ts `hiddenLate`: "if (m.cls === null || m.tell <= 0 || ...) continue;": a mark that never hurts
+    // and a mark with no tell are not asked of the window. Were a mark laid later one of the two and not the
+    // other, the line's first "||" would decide whether the window is asked of it. `tend` puts by the marks
+    // of an act that are due after the tick it begins (from its strike, or `lay` ticks on). No card of the
+    // 32, plain or veteran, has such a mark that never hurts or that has no tell: a card that does fails here.
+    const bed = makeEliteBed('Ironclad Captain');
+    let late = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        card.acts.forEach((act, i) => {
+          for (const m of act.marks) {
+            if ((m.from === 'strike' ? act.tell : 0) + m.lay <= 0) continue;
+            late += 1;
+            expect({ hurts: m.cls !== null, tell: m.tell > 0 }, `${card.heading}${veteran ? ', veteran' : ''}, act ${i}, a mark of the form ${m.form} laid later`).toEqual({ hurts: true, tell: true });
+          }
+        });
+      }
+    }
+    expect(late, 'marks laid later in their act').toBeGreaterThan(0);
   }, LIMIT_MS);
 });

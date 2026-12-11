@@ -431,6 +431,88 @@ describe('a part of the HUD whose edge only touches the paint of a shape hides n
   }, LIMIT_MS);
 });
 
+// A WINDOW'S SIDE THAT ONLY TOUCHES (a sweep of small changes over the hand, seed 31, Dec 11, 2026: "b.y1 +
+// paint > v.y + v.h / 2" with ">=" was caught by no case; the cases above lay a side inside the paint or a
+// hair clear of it). The hand's PICK, play.ts `inFull`: "(l.37 and the ruling name no margin past the paint):
+// the painted outline itself: a painted fan that touches the edge from inside begins". Held of each of the
+// window's four sides, to the last bit: the window is laid by sums the float keeps whole (its half length
+// that way given twice, its middle the line less or plus that half), with no strip and no part of the HUD,
+// and it is asked that the side the hand reads IS the line. The same kinds of shape as for a part that only
+// touches, and each view holds one card a side at the least.
+/**
+ * The window laid about the paint `paint`, wider than it by a hair and more on three sides, with its side
+ * `side` at `to` on the ground; no top strip, no part of the HUD. Whether that side is there to the last bit,
+ * as the hand reckons it (the window's middle less or plus the half of its length).
+ */
+function edge(state: State, side: Side, to: number, paint: Box, hair: number): boolean {
+  const v = state.view;
+  const zoom = v.zoom;
+  const across = side === 'x0' || side === 'x1';
+  // The length the window has to span from the line to the paint's far side.
+  const span = side === 'x0' ? paint.x1 - to : side === 'x1' ? to - paint.x0 : side === 'y0' ? paint.y1 - to : to - paint.y0;
+  const low = side === 'x0' || side === 'y0';
+  for (let i = 1; i <= TOUCH_TRIES; i++) {
+    const far = span + i * hair;
+    const mid = low ? to + far : to - far;
+    if (across) {
+      v.x = mid;
+      v.w = far + far;
+      v.y = half(paint.y0 + paint.y1);
+      v.h = paint.y1 - paint.y0 + hair + hair;
+    } else {
+      v.y = mid;
+      v.h = far + far;
+      v.x = half(paint.x0 + paint.x1);
+      v.w = paint.x1 - paint.x0 + hair + hair;
+    }
+    v.base = { w: v.w / zoom, h: v.h / zoom, hudTop: 0 };
+    const at = across ? (low ? v.x - v.w / 2 : v.x + v.w / 2) : (low ? v.y - v.h / 2 : v.y + v.h / 2);
+    if (at === to) return true;
+  }
+  return false;
+}
+
+describe('a side of the window that only touches the paint of a shape cuts nothing of it (the hand\'s PICK, play.ts `inFull`: "a painted fan that touches the edge from inside begins"; ENEMIES-behaviours.md l.37)', () => {
+  it.each(VIEWS)('at a view of %s, each of the window\'s four sides ON the paint\'s own side: the card begins; the float\'s step inside the paint, it does not', (zoom) => {
+    const made: Record<Side, number> = { x0: 0, y0: 0, x1: 0, y1: 0 };
+    for (const p of boundAt(zoom)) {
+      const first = set(p);
+      expect(begins(first, p.heading), `${p.heading} begins in the open`).toBe(true);
+      const told = first.asked.find((a) => a.how === 'place' && a.body === first.e.id)!.laid.map((l) => l.shape);
+      if (!told.every(plainBox)) continue;
+      const paint = round(told.map((shape) => grown(boxOf(shape), PAINT)));
+      for (const side of SIDES) {
+        // The line: the paint's own side that way; and a float's step inside the paint from it.
+        const on = paint[side];
+        const step = Math.abs(on) * Number.EPSILON;
+        const cut = side === 'x0' || side === 'y0' ? on + step : on - step;
+        if (cut === on) continue;
+        const beds = [set(p), set(p)] as const;
+        const hair = beds[0].e.radius;
+        // A touch the float does not keep whole at this card's ground is no touch: the side is left out.
+        if (!edge(beds[0].state, side, on, paint, hair) || !edge(beds[1].state, side, cut, paint, hair)) continue;
+        made[side] += 1;
+        for (const bed of beds) {
+          // The window holds the whole paint on its three other sides, and nothing of the HUD lies over the field.
+          const whole = open(bed);
+          for (const other of SIDES) {
+            if (other === side) continue;
+            if (other === 'x0' || other === 'y0') expect(whole[other], `${p.heading}, the side ${side}: the side ${other}`).toBeLessThan(paint[other]);
+            else expect(whole[other], `${p.heading}, the side ${side}: the side ${other}`).toBeGreaterThan(paint[other]);
+          }
+          expect(hudOverGround(bed.state), p.heading).toEqual([]);
+          expect(bed.state.view.base.hudTop, p.heading).toBe(0);
+        }
+        expect(begins(beds[0], p.heading), `${p.heading}, the side ${side}: a side that only touches the paint cuts none of it`).toBe(true);
+        expect(begins(beds[1], p.heading), `${p.heading}, the side ${side}: a step inside the paint, the card does not begin`).toBe(false);
+        expect(hurts(beds[1], p.heading), `${p.heading}, the side ${side}`).toEqual([]);
+        expect(beds[1].held, `${p.heading}, the side ${side}: no place of the land's count is taken`).toBe(false);
+      }
+    }
+    for (const side of SIDES) expect(made[side], `the cards the touch is made on, the side ${side}, ${viewName(zoom)}`).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
 // THE RECTANGLE OF A LANE (O925; BUILD-36, the manager, Dec 3, 2026, 4:54 PM MT: "a lane hurts, is checked for a
 // way out and is painted as its card's rectangle, square at its two ends"; the lead's order of Dec 4, 2026,
 // 9:30 PM MT, row O785: "the boxes in the stand-ins place"). The shape a rush, a lash and a strip is told with,
