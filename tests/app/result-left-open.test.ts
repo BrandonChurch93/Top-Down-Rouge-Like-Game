@@ -30,7 +30,18 @@
 //   GREEN, the borders a cure keeps: the result stood settled once with nothing owed (the control); opened
 //   again, the wallet, the receipts and the count of rides are as they were closed and no ride is offered; a
 //   result the rider LEFT by MAIN MENU before the page closed is no result left open: the Title opens.
-// WHAT IS NOT HELD HERE: a page closed in the death moment or in the result's rise (H5, "during the fly-in");
+// THE PAGE CLOSED IN THE DEATH MOMENT (the keeper's order of Dec 10, 2026, 11:32 PM MT, on my note of 11:29 PM:
+// "the page closed in the death moment (the ride ended and settled, the Defeat not yet up) ... add that case
+// to the red on the same branch"). MEASURED on main caf5e0f3 by a probe of mine in the wide window and on the
+// upright phone, and by this file's own control in all four: the
+// step that ends the ride by a death settles it (one receipt, no ride left) while the screen is still the
+// ride's own and the moment counts down (src/app/core.ts `deathMomentLeft`); the page opened again stands on
+// the Title. Held as the result left open is held: RED 1 the page opened again stands on the Defeat (H5:
+// "reopen the committed result"), RED 2 that Defeat is left by MAIN MENU to Main with nothing paid; GREEN,
+// the control and the account as it was closed. No press is taken in the moment (tests/app/
+// defeat-fresh.test.ts), so there is no "left by MAIN MENU" border of it.
+// WHAT IS NOT HELD HERE: a page closed in the result's rise (H5, "during the fly-in"); whether the moment
+// is played again before the Defeat opened again (the red asks the Defeat alone, the committed result);
 // what the result opened again shows line by line (the text holds `run.result.banked` for it, and its form
 // is its owner's); RETRY and NEXT of it; a page that reads only (H6); a Victory that owes a reveal (F6;
 // tests/app/mount-road.test.ts).
@@ -47,7 +58,7 @@ import { firstRideStart } from '../../src/sim/index';
 import { widths } from '../../src/ui/own-words';
 import { WINDOWS } from '../ui/binders/screens3_helpers';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { composed, handLimit, quietField, SEED, toDefeat, windowOf } from './helpers';
 
 // A whole level is ridden once for each window: a test's patience, not a number of the game.
 vi.setConfig({ testTimeout: RIDES_LOOP_MS, hookTimeout: RIDES_LOOP_MS });
@@ -83,8 +94,21 @@ function won(core: Core): void {
   for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
 }
 
+/** A ride of the first level ended by a real death and NOT stepped on: the death moment, the Defeat not yet up (./helpers `toDefeat`, without its last line). */
+function struck(core: Core): void {
+  core.act(RIDE);
+  core.step();
+  const state = core.state()!;
+  state.rider.reviveLeft = 0;
+  state.rider.hp = 0;
+  for (let n = 0; core.state()!.run.end === null && n < handLimit(); n += 1) core.step();
+}
+
+const DEFEAT = 'defeat';
+/** The route of a ride ended by a death (src/sim, `run.end.route`). */
+const DEATH = 'death';
 const RESULTS: { name: string; id: string; ride: (core: Core) => void }[] = [
-  { name: 'the Defeat', id: 'defeat', ride: fallen },
+  { name: 'the Defeat', id: DEFEAT, ride: fallen },
   { name: 'a plain Victory', id: 'victory', ride: won },
 ];
 
@@ -159,6 +183,62 @@ describe.each(WINDOWS)('%s: a plain result left open (O2973; exact-rules l.141, 
       const again = await page(new Map(left), window);
       expect(again.core.screen().id).toBe(TITLE);
       expect(heldOf(again.saves)).toEqual(held);
+    });
+  });
+
+  describe('the page closed in the death moment, the Defeat not yet up', () => {
+    let closed = new Map<string, string>();
+    let stood: { id: string; moment: string | null } = { id: '', moment: null };
+    let momentLeft = 0;
+    let route: string | null = null;
+    let held: Held = { gold: 0, receipts: {}, rides: 0 };
+    let owed: unknown[] = [];
+    let rideLeft = '';
+
+    beforeAll(async () => {
+      const map = new Map<string, string>();
+      const { saves, core } = await page(map, window);
+      struck(core);
+      await settled(saves);
+      stood = core.screen();
+      momentLeft = core.ui().deathMomentLeft ?? 0;
+      route = core.state()?.run.end?.route ?? null;
+      held = heldOf(saves);
+      owed = [...saves.account().pending];
+      rideLeft = saves.run().kind;
+      closed = new Map(map);
+    });
+
+    it('the control: the ride is ended by a death and settled once, no ride is left, the moment still counts and the Defeat is not up', () => {
+      expect(route).toBe(DEATH);
+      expect(momentLeft, 'steps of the death moment left').toBeGreaterThan(0);
+      expect(stood.id).not.toBe(DEFEAT);
+      expect(Object.keys(held.receipts), 'one receipt').toHaveLength(1);
+      expect(owed, 'a Defeat: the account owes no presentation of it').toEqual([]);
+      expect(rideLeft).toBe(NO_RIDE);
+    });
+
+    it('RED 1: the page opened again stands on the Defeat (H5: "reopen the committed result")', async () => {
+      const again = await page(new Map(closed), window);
+      expect(again.core.screen().id, `closed in the death moment on ${stood.id}/${stood.moment}, the page opened again stands on ${again.core.screen().id}/${again.core.screen().moment}`).toBe(DEFEAT);
+    });
+
+    it('RED 2: the Defeat opened again is left by its own MAIN MENU to Main, and nothing is paid by it (H5: "without replaying the payout")', async () => {
+      const again = await page(new Map(closed), window);
+      // Whatever a cure plays before the Defeat (the moment again or nothing) is stepped out; no step is taken where no ride stands.
+      for (let n = 0; again.core.state() !== null && again.core.screen().id !== DEFEAT && n < handLimit(); n += 1) if (!again.core.step()) break;
+      expect(live(again.core), `${again.core.screen().id}/${again.core.screen().moment}: the result's MAIN MENU takes a press`).toContain(MAIN_MENU);
+      expect(again.core.act(MAIN_MENU)).not.toBe('none');
+      await settled(again.saves);
+      expect(again.core.screen().id).toBe(MAIN);
+      expect(heldOf(again.saves)).toEqual(held);
+    });
+
+    it('opened again, the wallet, the receipts and the count of rides are as they were closed, and no ride is offered (H5: "never offers that run under Resume or repeats its gold")', async () => {
+      const again = await page(new Map(closed), window);
+      expect(heldOf(again.saves)).toEqual(held);
+      expect(again.saves.run().kind).toBe(NO_RIDE);
+      expect(again.saves.hasRun()).toBe(false);
     });
   });
 });
