@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
-    "assets-src/ui-kit/kit.json": "31c0ae1ef51fbc5a2db23edf3ebd901593224a89fab4ad2be59ef7d8bb102ea2"
+    "assets-src/ui-kit/kit.json": "4526feba1516b7c4f0a3a108789215131829d7aba0f17cbf4e81311587144ff9"
   },
   "originals": {
     "assets-src/rider/original/t11_title.png": "ec2162b62a26f8ee2a5ef0573abb0a9af2f8362180a3b42819146f1375a89e06",
@@ -1635,8 +1635,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 373911,
-      "sha256": "92ce057587f2c828585b73f16c693f61b02d258320f96500e7a3929bc83e99c9"
+      "bytes": 374918,
+      "sha256": "0982594e2bdfbfa58ecde7390fdfd1ba9123c0947a32860e91302972af4ac972"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1712,14 +1712,14 @@
     },
     {
       "file": "kit/section.strip.iron.tall.bare.webp",
-      "bytes": 463688,
-      "sha256": "6ac84852596f6ab202d963271dfefd146d7bdb08dbb9b6b0b3089192331345c9",
+      "bytes": 499024,
+      "sha256": "35acc843e9c8b581907a55173f39b3cd17f78655a1abec34baecafc9538daeaa",
       "hold": "run"
     },
     {
       "file": "kit/section.strip.iron.tall.webp",
-      "bytes": 473948,
-      "sha256": "0bb599ca5aac6125212900acb68114316243771b0b633c8943e2cf522cba7b63",
+      "bytes": 509958,
+      "sha256": "0e4773bc06f2539d8d01ee4b787931d8d894d244c90f68e6325f3ac57a603bcf",
       "hold": "run"
     },
     {
@@ -4336,7 +4336,7 @@
       "x": 0,
       "y": 0,
       "w": 1896,
-      "h": 230,
+      "h": 250,
       "from": [
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]
@@ -4346,7 +4346,7 @@
       "x": 0,
       "y": 0,
       "w": 1896,
-      "h": 230,
+      "h": 250,
       "from": [
         "assets-src/ui-kit/original/section.strip.iron.webp"
       ]
