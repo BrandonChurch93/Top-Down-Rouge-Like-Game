@@ -92,10 +92,17 @@ export function placesFor(on: { list?: string; reach?: number; across?: { list: 
  */
 export function pressedAt(
   id: string,
-  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number } }[],
+  controls: readonly { id: string; list?: string; reach?: number; across?: { list: string; reach: number }; brings?: string }[],
   at: Readonly<Record<string, number>>,
 ): Record<string, number> | null {
-  return placesFor(controls.find((control) => control.id === id), at);
+  const pressed = controls.find((control) => control.id === id);
+  const own = placesFor(pressed, at);
+  // A control that BRINGS another (`Control.brings`, src/ui/compose.ts: a section chip of the Armoury brings the
+  // first tile of its section; RULES.md of codex_armoury l.22, "The chips jump the list"): the list of the one
+  // brought stands where that one asks, over the pressed one's own places, which stay as they were (its own row
+  // still brings it whole). A control that brings nothing, or a name no control holds, is as before.
+  const brought = pressed?.brings === undefined ? undefined : controls.find((control) => control.id === pressed.brings);
+  return brought === undefined ? own : placesFor(brought, own ?? at) ?? own;
 }
 
 /**

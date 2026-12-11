@@ -297,6 +297,14 @@
 // src/sim/enemies/formation.ts). Nothing of src/ moves while the rides of the join are stored; the owner of
 // the cure takes the three marks and the three rows out in the sha of the cure.
 //
+// ADDED (Dec 10, 2026, screens helper 3, with the measure of the keeper's row O1992, by the lead's ruling of
+// Dec 7, 9:56 AM MT: "where the main of today already breaks it, the test names those cases as expected to
+// fail, with the figure"): 1 place new, a fails of tests/ui/clear-in-strip: `Level clear` under the bar of a
+// boss that is no lord hangs under the strip the rules and the camera hold (known: src/ui/hud-top.ts at
+// `barKindOf`, "on Brandon's list, not the build's to mend").
+// TAKEN OUT (Dec 10, 2026, screens helper 3, in the sha of O1992's cure, by the lead's ruling of 12:29 PM MT:
+// "its expected fail goes out with the cure"): that place and its row; the clause stands as a test, green.
+//
 // ADDED (Dec 10, 2026, floor reader 9, lent to the screens app builder, by the rule above, TO ADD A SKIP): 1
 // place new, a todo of tests/app/remap-pad-alone: with one of the two devices attached the Remap view bears no
 // tabs, with both the two (GAME-PLAN-settings.md l.309). The tabs are the binder's (src/ui/binders/remap_keys.ts)
@@ -415,8 +423,6 @@ export const KEPT = [
   { file: 'tests/ui/binders/results-figures.test.ts', how: 'it.fails', name: 'OWED: KILLS of five digits is never wider than its box at the largest Text size', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/results-short-total.test.ts', how: 'it.fails', name: 'NOTHING SCROLLS AT TEXT 100 at seven digits in the iPad\\\'s window (RULED Dec 6, 2026, 8:25 AM MT: left as it is, no total of a won level reaches seven digits by the plan\\\'s model)', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: on the Abandon prompt and the Resume panel the grown pill meets no word and no control at all', owner: 'floor_reader_9', lifts: 'UNKNOWN (the two places wallet-room.test.ts holds as owed: the header\'s title on the upright phone, Main\'s lettering on the sideways phone)' },
-  { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: the Armoury draws a wallet of one digit up to the most a wallet keeps at the size of its row', owner: 'floor_reader_9', lifts: 'O69 of the mappers\' list (the cure is of the binder\'s owner: the binder sizes the wallet\'s pill)' },
-  { file: 'tests/ui/binders/wallet-room-others.test.ts', how: 'it.fails', name: 'OWED: the Bestiary draws a wallet of one digit up to the most a wallet keeps at the size of its row', owner: 'floor_reader_9', lifts: 'O69 of the mappers\' list (the cure is of the binder\'s owner: the binder sizes the wallet\'s pill)' },
   { file: 'tests/ui/binders/wallet-room.test.ts', how: 'it.fails', name: 'OWED: the grown pill meets no word and no control at all', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/binders/words-with-gold.test.ts', how: 'it.fails', name: 'OWED: with a figure as long as the most a wallet keeps, the same', owner: 'screens_helper_2', lifts: 'UNKNOWN' },
   { file: 'tests/ui/boxed-plates.test.ts', how: 'describe.skipIf', name: 'a plate laid by its word\\\'s box holds the stems and a tail\\\'s room in the middle of its lit flat face', owner: 'screens_helper_3', lifts: 'UNKNOWN' },

@@ -108,10 +108,8 @@ const KEPT: Record<string, number> = {
   'tests/ui/binders/item-ink.test.ts': 2,
   'tests/ui/binders/land_view.test.ts': 6,
   'tests/ui/binders/loadout.test.ts': 7,
-  'tests/ui/carried-blanks.test.ts': 4,
   'tests/ui/chest-show-edge.test.ts': 1,
   'tests/ui/chest-show-look.test.ts': 10,
-  'tests/ui/part-edges-size.test.ts': 1,
 };
 
 /** One asking for every test of this file. */
