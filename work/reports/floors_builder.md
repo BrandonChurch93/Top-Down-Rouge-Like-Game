@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:44 AM MT: K1'S LINE OF 7:42 AM MT (the lead's pr90): no commit of this seat was made at GitHub
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER, by K1: "NO MERGE AND NO COMMIT IS MADE AT GITHUB ITSELF ... Every commit is made on a seat, with Brandon's name and the noreply address in both places (author and committer), read from git config before the commit. ... A seat that has made none owes no answer."
+- MEASURED 7:43 AM MT, under the no-fetch flag: of the 3,792 commits under my head 4325fa13db598442509111c3957783cd089f900c since c1274b2614aaa9fc2bd97ac4bbefd1bd6f8b57e9 (`git log --format='%an <%ae> | %cn <%ce>' | sort | uniq -c`), every one has Brandon's name and the noreply address as author and as committer; none has GitHub as committer. This seat has used the host's calls to READ only (single files, compare). So no answer is owed and none was sent.
+- A THING FOUND AND SET: this seat's name and address came from the shell (the four GIT_AUTHOR and GIT_COMMITTER variables); `git config user.name` and `user.email` were empty in this clone. Set 7:43 AM MT in the clone's own config to the same two values, so that the read before a commit which the rule names can be made. No file of the repo moves by it.
+- No file moved but this report; src/data/MANIFEST.json does not move.
+
 ## Dec 11, 2026, 7:41 AM MT: THE PICK BY THE LEAD'S fb53: OFFER h, held by a test that failed first on (b); the light stays NOT OFFERED until (a) holds
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
