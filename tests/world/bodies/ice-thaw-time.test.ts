@@ -1,0 +1,97 @@
+// THE FRAME'S TIME ON THE TICK OF THE THAW, A WHOLE PACK AT EACH WINDOW'S CAP (the keeper's row O1216;
+// work/manager/BUILD-56.md l.12, point 1 (e): "THE FRAME'S TIME HOLDS WHERE EVERY HELD BODY ON SCREEN THAWS ON ONE
+// TICK."; "The measure BUILD-53 6 (d) owes, the frame's time with a whole pack frozen at each window's cap, takes the
+// tick of the thaw with it."; "the breaking is to cost it no picture a body: the pieces are shared by every body").
+// The measure is a browser's (src/world/bodies/dev/ice-thaw-time.mjs --record), its record
+// assets-src/body-ice/proof/thaw-time-measures.json. THE FREEZE IS A STAND-IN OF THE PAGE (no stored ride holds a
+// window's cap frozen); the thaw is dated by the scene itself. Held here: the record is whole and of a tree with no
+// uncommitted file, nothing it stands on has changed since, every window is had, the pack in view is held whole
+// before the thaw, the scene hands the thaw of each of them on the tick after, the thaw lays at most ice.ts's count
+// of pictures a body, and a picture of the thaw's tick is no more draw calls than one of the held pack.
+// NO TIME IS HELD AS A PASS: the browser draws in software, so a time here is told beside another of the same run
+// alone (the thaw's tick over the held pack), and the record says so.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { THAW } from '../../../src/world/bodies/ice';
+
+type State = { tick: number; inView: number; heldInView: number; heldAll?: number; drawCalls: number; pictures: number; median: number; ninetyFifth: number; worst: number; thawedItems?: number; thawPictures?: number; thawShapes?: number };
+type Case = { window: string; ride: string; seed: number; capRow: string; cap: number; step: number; thawTicks: number; mostPicturesABody: number; states: Record<string, State>; thawOverHeld: { median: number; ninetyFifth: number }; thawOverFree: { median: number; ninetyFifth: number } };
+const FILE = 'assets-src/body-ice/proof/thaw-time-measures.json';
+const read = (): { tree: string; drawing: string; freeze: string; picturesTimed: number; sources: Record<string, string>; cases: Record<string, Case> } => JSON.parse(readFileSync(resolve(FILE), 'utf8'));
+/** The four windows (config: windows). */
+const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'] as const;
+/** The states timed of each window, in the order they are timed. */
+const STATES = ['free', 'held', 'thawFirst', 'thawMiddle', 'thawAfter', 'thawFirstReduced'] as const;
+const round = (n: number): number => Math.round(n * 1000) / 1000;
+
+describe('the frame\'s time on the tick of the thaw, a whole pack at each window\'s cap (O1216, BUILD-56 1 (e))', () => {
+  it('the record is of a tree with no uncommitted file, and nothing it stands on has changed since', () => {
+    const m = read();
+    expect(m.tree).toMatch(/^[0-9a-f]{40}, no uncommitted file of src\/ or assets-src\/$/);
+    expect(m.freeze).toMatch(/^A STAND-IN OF THE PAGE/);
+    expect(Object.keys(m.sources).sort()).toEqual(['src/world/bodies/clip.ts', 'src/world/bodies/ice.ts', 'src/world/bodies/regular.ts']);
+    for (const [file, sha] of Object.entries(m.sources)) expect(createHash('sha256').update(readFileSync(resolve(file))).digest('hex'), file).toBe(sha);
+  });
+
+  it('every window is had, each on its judged ride, and every state is timed whole', () => {
+    const m = read();
+    expect(Object.keys(m.cases).sort()).toEqual([...WINDOWS].sort());
+    for (const w of WINDOWS) {
+      const c = m.cases[w]!;
+      expect(c.window).toBe(w);
+      expect(c.ride, w).toMatch(/^judged\/.+\.json$/);
+      expect(Object.keys(c.states).sort(), w).toEqual([...STATES].sort());
+      for (const s of STATES) {
+        const t = c.states[s]!;
+        expect(t.pictures, `${w}, ${s}`).toBe(m.picturesTimed);
+        expect(t.median, `${w}, ${s}`).toBeGreaterThan(0);
+        expect(t.ninetyFifth).toBeGreaterThanOrEqual(t.median);
+        expect(t.worst).toBeGreaterThanOrEqual(t.ninetyFifth);
+      }
+    }
+  });
+
+  it('the pack in view is held whole before the thaw, and the thaw is the tick after it', () => {
+    const m = read();
+    for (const w of WINDOWS) {
+      const s = m.cases[w]!.states;
+      expect(s.held!.inView, w).toBeGreaterThan(0);
+      expect(s.held!.heldInView, w).toBe(s.held!.inView);
+      expect(s.free!.tick).toBe(s.held!.tick);
+      expect(s.free!.heldInView, w).toBeLessThan(s.held!.heldInView);
+      expect(s.thawFirst!.tick, w).toBe(s.held!.tick + 1);
+      expect(s.thawFirstReduced!.tick, w).toBe(s.held!.tick + 1);
+      expect(s.thawMiddle!.tick - s.thawFirst!.tick, w).toBe(Math.floor(m.cases[w]!.thawTicks / 2));
+      expect(s.thawAfter!.tick - s.thawFirst!.tick, w).toBe(m.cases[w]!.thawTicks);
+    }
+  });
+
+  it('the scene hands the thaw of the held bodies on that one tick, and the thaw lays at most its count of pictures a body', () => {
+    const m = read();
+    for (const w of WINDOWS) {
+      const c = m.cases[w]!;
+      expect(c.mostPicturesABody, w).toBe(THAW.pictures);
+      for (const name of ['thawFirst', 'thawFirstReduced'] as const) {
+        const s = c.states[name]!;
+        expect(s.thawedItems, `${w}, ${name}`).toBeGreaterThan(0);
+        expect(s.thawedItems!).toBeLessThanOrEqual(c.states.held!.heldAll!);
+        expect(s.thawPictures!, `${w}, ${name}`).toBeGreaterThan(0);
+        expect(s.thawShapes, `${w}, ${name}`).toBe(0);
+      }
+      expect(c.states.thawFirst!.thawPictures!, w).toBeLessThanOrEqual(c.states.thawFirst!.thawedItems! * THAW.pictures);
+    }
+  });
+
+  it('a picture of the thaw\'s tick is no more draw calls than one of the held pack, and the record\'s quotients are its own times\'', () => {
+    const m = read();
+    for (const w of WINDOWS) {
+      const c = m.cases[w]!, s = c.states;
+      expect(s.thawFirst!.drawCalls, w).toBeLessThanOrEqual(s.held!.drawCalls);
+      expect(c.thawOverHeld.median, w).toBe(round(s.thawFirst!.median / s.held!.median));
+      expect(c.thawOverHeld.ninetyFifth).toBe(round(s.thawFirst!.ninetyFifth / s.held!.ninetyFifth));
+      expect(c.thawOverFree.median).toBe(round(s.thawFirst!.median / s.free!.median));
+    }
+  });
+});
