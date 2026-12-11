@@ -37,6 +37,14 @@
  * two marks of the sixth test are copies the test makes of the Breaker's own. The tests hold the frame's
  * readings, not a ride.
  *
+ * THE KEEPER'S ROW O3140 (the lead's ruling bb73 (3) of Dec 11, 2026, 7:54 AM MT), the last block of this
+ * file: ENEMIES-bosses.md l.161 "if the boss is stunned (Wall Stun, self-blast) its marks not yet live are
+ * cleared; marks already striking finish" names no tell, and the frame cleared them in a tell alone. On the
+ * same double: a told mark of the Breaker's own that stands OUTSIDE a tell (in a rest, in a shut recovery, in
+ * an opening) is spent by a stun; one already striking finishes; a mark of another owner stands. The marks
+ * are copies the test makes of the Breaker's own, their ticks moved on: no land of today lays such a mark
+ * and stuns, so the scene is the test's.
+ *
  * Every number of the game is read by name from the data.
  */
 import { describe, expect, it, vi } from 'vitest';
@@ -325,5 +333,69 @@ describe('recovers: a recovery the signature makes longer (breaker.ts, BreakerSe
     expect(own(f).until).toBeGreaterThan(end);
     expect(f.state.boss!.open).toBe(false);
     expect(f.state.boss!.openUntil).toBe(openEnd);
+  });
+});
+
+describe('stuns: a stun clears the Breaker\'s marks not yet live at any time, not in a tell alone (the keeper\'s row O3140; ENEMIES-bosses.md l.161)', () => {
+  /** The scenes a stun finds the Breaker in, outside a tell: each brings the fixture there. */
+  const SCENES: { name: string; open: boolean; to: (f: BossFixture) => void }[] = [
+    { name: 'a rest', open: false, to: (f) => { until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick > BETWEEN, 'a rest long enough'); } },
+    { name: 'a recovery that is not open', open: false, to: (f) => { until(f, () => own(f).phase === 'recovery' && !f.state.boss!.open && own(f).until - f.state.clock.tick > BETWEEN, 'a shut recovery long enough'); } },
+    {
+      name: 'an opening the rider earned',
+      open: true,
+      to: (f) => {
+        until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick > BETWEEN, 'a rest long enough');
+        sw.earnedS = openS(f);
+        tick(f);
+        expect(sw.earned).toBe(1);
+      },
+    },
+  ];
+
+  it.each(SCENES)('in $name: a told mark of its own is spent, a mark already striking finishes, and a mark of another owner stands in its tell', ({ open, to }) => {
+    const f = breaker();
+    // The Breaker's own mark, as its tell lays it: what the copies are made of, and how far off its strike was.
+    until(f, () => own(f).phase === 'tell' && own(f).until - f.state.clock.tick > 1, 'a tell');
+    const seed = structuredClone(hazard(f));
+    const ahead = seed.liveAt - f.state.clock.tick;
+    const lasts = seed.endAt - seed.liveAt;
+    expect(ahead).toBeGreaterThan(0);
+    to(f);
+    expect(own(f).phase).not.toBe('tell');
+    expect(f.state.boss!.open).toBe(open);
+    const now = f.state.clock.tick;
+    const next = Math.max(...f.state.hazards.map((h) => h.id)) + 1;
+    const me = bossBody(f).id;
+    // Three copies, their ticks moved on from now: a told one of its own, one of its own that strikes
+    // already, and a told one of the enemies', made by no body.
+    const told: Hazard = { ...structuredClone(seed), id: next, ownerId: me, phase: 'tell', liveAt: now + ahead, endAt: now + ahead + lasts };
+    const striking: Hazard = { ...structuredClone(seed), id: next + 1, ownerId: me, phase: 'live', liveAt: now, endAt: now + ahead + lasts };
+    const other: Hazard = { ...structuredClone(seed), id: next + 2, owner: 'enemies', ownerId: NO_MAKER, phase: 'tell', liveAt: now + ahead, endAt: now + ahead + lasts };
+    f.state.hazards.push(told, striking, other);
+    sw.stunS = openS(f);
+    tick(f);
+    expect(sw.stunned).toBe(1);
+    expect(own(f).phase).toBe('earned');
+    expect(f.state.boss!.open).toBe(true);
+    expect(told.phase, 'the told mark of its own').toBe('spent');
+    expect(striking.phase, 'the mark already striking').toBe('live');
+    expect(other.phase, 'the mark of another owner').toBe('tell');
+  });
+
+  it.each(SCENES)('in $name, with no stun: the told mark of its own stands in its tell on the next tick (the stun is what spends it)', ({ to }) => {
+    const f = breaker();
+    until(f, () => own(f).phase === 'tell' && own(f).until - f.state.clock.tick > 1, 'a tell');
+    const seed = structuredClone(hazard(f));
+    const ahead = seed.liveAt - f.state.clock.tick;
+    const lasts = seed.endAt - seed.liveAt;
+    to(f);
+    const now = f.state.clock.tick;
+    const next = Math.max(...f.state.hazards.map((h) => h.id)) + 1;
+    const told: Hazard = { ...structuredClone(seed), id: next, ownerId: bossBody(f).id, phase: 'tell', liveAt: now + ahead, endAt: now + ahead + lasts };
+    f.state.hazards.push(told);
+    tick(f);
+    expect(sw.stunned).toBe(0);
+    expect(told.phase, 'the told mark of its own').toBe('tell');
   });
 });
