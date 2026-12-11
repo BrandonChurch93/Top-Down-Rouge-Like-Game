@@ -7,13 +7,16 @@
 // what is. Every older test of a file marches it down the floor's x, and every older call of a giant
 // heads its files where the way in runs along x; a rule that dropped the bearing's y share answered the
 // same there. No older test reads the speed of a called file that marched in and then stands its cue, and
-// none asks a body twice across a full cap.
+// none asks a body twice across a full cap. Of the Giant Dawn Lancer: none asks it again while its Ram
+// stands, and none tells a card on the tick an end was said. And none hands the rule a host with no word
+// of a body's grace.
 // Every number is read from the data by its name: the card's measures, the settings, the view.
 import { describe, expect, it, vi } from 'vitest';
-import { landRuleAttackNumber, settingNumber } from '../../../src/data/index';
-import { addEnemy } from '../../../src/sim/contract/index';
-import type { BossFight, DataId, Enemy, Vec } from '../../../src/sim/contract/index';
-import { FILE_KEY, FORMATION_CARRIERS, FORMATION_GIANTS, GRID_AXES, fileGait, fileMost, fileRelease, formationInPlay, gridAim, inPattern, marchingIn } from '../../../src/sim/enemies/formation';
+import { landRuleAttackNumber, proseNumber, settingNumber } from '../../../src/data/index';
+import { addEnemy, addHazard, shapeBox } from '../../../src/sim/contract/index';
+import type { BossFight, DataId, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
+import { FILE_KEY, FORMATION_CARRIERS, FORMATION_GIANTS, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formation, formationInPlay, gridAim, inPattern, marchingIn } from '../../../src/sim/enemies/formation';
+import type { Host } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
@@ -52,6 +55,14 @@ function bedAt(): Bed {
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
   return bed;
+}
+
+/** The data id of a giant's body by its shown name, as the boss finds it (the catalogue's row). */
+function giantId(bed: Bed, name: string): DataId {
+  for (const group of Object.values(bed.data.tables.catalogue)) {
+    for (const id of group.order) if (group.items[id]!['Land']?.raw === LAND && group.items[id]!['Shown name']?.raw === name) return id as DataId;
+  }
+  throw new Error(`no body "${name}" of ${LAND}`);
 }
 
 describe('Geometric Formation: a file marches down each of the floor\'s four bearings (l.605, l.606, l.608)', () => {
@@ -187,14 +198,6 @@ describe('Geometric Formation: the files a giant calls, headed where the way in 
   // formation.ts l.840, `called`: the place of each next body on the bearing's y. The older test of the
   // call (formation.giant-call.test.ts, "the helpers a Giant Marble Acolyte called are sorted ...") heads
   // both of its files on marks where the way in runs along x.
-  /** The data id of a giant's body by its shown name, as the boss finds it (the catalogue's row). */
-  function giantId(bed: Bed, name: string): DataId {
-    for (const group of Object.values(bed.data.tables.catalogue)) {
-      for (const id of group.order) if (group.items[id]!['Land']?.raw === LAND && group.items[id]!['Shown name']?.raw === name) return id as DataId;
-    }
-    throw new Error(`no body "${name}" of ${LAND}`);
-  }
-
   /** The floor's axis that leads in through the ring wall at a place: of the four, the one most toward the ring's middle. */
   function wayIn(ring: Vec, p: Vec): Vec {
     const toward = (a: Vec): number => (ring.x - p.x) * a.x + (ring.y - p.y) * a.y;
@@ -311,5 +314,189 @@ describe('Geometric Formation: a body the rule denies holds no axis of an older 
     tellDown(e, plain);
     expect(inPattern(bed.state, e)).toBe(false);
     expect(formationInPlay(bed.state)).toBe(cap);
+  });
+});
+
+describe('Geometric Formation: the Giant Dawn Lancer asked again (l.605; ENEMIES-bosses.md l.612; formation.ts, giantAim, giantLanes, ended)', () => {
+  const GIANT_RAM = 'Giant Ram, inherited giant Telegraphed Charger move';
+  const to = (): number => proseNumber('giant_ram_to_L');
+
+  /** A bed of the rule with the knight on the floor's origin: a body put a length away is that length away to the last bit. */
+  function bedOrigin(): Bed {
+    const bed = bedAt();
+    bed.state.rider.pos = { x: 0, y: 0 };
+    return bed;
+  }
+
+  /** The Giant Dawn Lancer as the boss makes it (src/sim/boss/index.ts, the body of a fight), the knight `along` down an axis of it. */
+  function giant(bed: Bed, axis: Vec, along: number): Enemy {
+    const rider = bed.state.rider.pos;
+    const at = { x: rider.x - axis.x * along, y: rider.y - axis.y * along };
+    const hp = bed.state.view.w;
+    return addEnemy(bed.state, {
+      body: giantId(bed, FORMATION_GIANTS.ram), role: 'Charger', hpClass: 'Boss', form: 'giant', owner: 'boss', pos: at, prev: { ...at }, vel: { x: 0, y: 0 },
+      radius: bed.data.number('enemy_giant_body_radius_L'), hurtRadius: bed.data.number('enemy_giant_hurt_radius_L'), hp, maxHp: hp,
+      spawnTick: bed.state.clock.tick, onScreenTick: bed.state.clock.tick, targetable: true, contact: false, contactClass: 'Hit',
+      slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+    });
+  }
+
+  /** The rule's say of a giant's aim, as the module's door asks it. */
+  const asked = (bed: Bed, e: Enemy, plain: Vec): Vec | null => formation.aim(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, GIANT_RAM, plain);
+
+  /** A Giant Ram as the boss lays it (src/sim/boss/index.ts, layLunge): the tell's hazard with its printed lane down `dir`. */
+  function ram(bed: Bed, e: Enemy, dir: Vec): Hazard {
+    const never = Number.MAX_SAFE_INTEGER;
+    e.act = { state: 'tell', since: bed.state.clock.tick, until: never, card: GIANT_RAM, dir: { ...dir } };
+    const h = addHazard(bed.state, {
+      ownerId: e.id, owner: 'boss', attack: 'Giant Ram', card: GIANT_RAM, class: 'Heavy', phase: 'tell',
+      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, liveAt: never, endAt: never, once: true, raw: 0, own: {}, tellAt: bed.state.clock.tick,
+    });
+    h.mark = { kind: 'lane', shape: shapeBox(e.pos.x, e.pos.y, e.pos.x + dir.x * to(), e.pos.y + dir.y * to(), e.radius), from: bed.state.clock.tick };
+    return h;
+  }
+
+  /** One tick of the rule's own, as the module calls it once a tick before any body thinks (LandRule.tick). */
+  function ruleTick(bed: Bed): void {
+    bed.state.clock.tick += 1;
+    formation.tick!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx));
+  }
+
+  /** The middle of the Giant Ram's range (addendum 010: at giant size the rush has no near end; the far end by the data's name). */
+  const mid = (): number => to() * HALF;
+
+  it.each(GRID_AXES.map((axis) => [axis] as const))('down the axis %o: asked again while its Ram stands, on the tick of the tell and on the next, it is given its plain aim and its pattern stands as it stood ("A giant whose own card still stands on the field starts nothing; nothing is noted")', (axis) => {
+    // formation.ts l.451: the guard of a card that still stands. With it gone the rule gave the axis anew
+    // and noted it anew, on every asking.
+    const bed = bedOrigin();
+    const e = giant(bed, axis, mid());
+    const plain = { x: axis.x, y: axis.y };
+    const given = asked(bed, e, plain);
+    expect(given).toEqual(axis);
+    expect(given).not.toBe(plain);
+    ram(bed, e, axis);
+    expect(inPattern(bed.state, e)).toBe(true);
+    const noted = JSON.stringify(e.ai);
+    expect(asked(bed, e, plain)).toBe(plain);
+    expect(JSON.stringify(e.ai)).toBe(noted);
+    expect(inPattern(bed.state, e)).toBe(true);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(true);
+    const laid = JSON.stringify(e.ai);
+    expect(asked(bed, e, plain)).toBe(plain);
+    expect(JSON.stringify(e.ai)).toBe(laid);
+    expect(inPattern(bed.state, e)).toBe(true);
+    expect(formationInPlay(bed.state)).toBe(['its one Ram'].length);
+  });
+
+  it('given an axis whose card did not begin and then denied at a full cap, its plain Ram told down that same line is no pattern in play (l.609, "a denied formation may fall back to the fully warned plain parent move")', () => {
+    // formation.ts l.453: the note of the axis is struck at each asking, before the cap is read.
+    const bed = bedOrigin();
+    const rider = bed.state.rider.pos;
+    const host = hostOf(bed.state, bed.ctx);
+    const first = GRID_AXES[0]!;
+    const e = giant(bed, first, mid());
+    const plain = { x: first.x, y: first.y };
+    expect(asked(bed, e, plain)).toEqual(first);
+    expect(inPattern(bed.state, e)).toBe(false);
+    // The cap is filled by Cantors, each given its axis and telling down it.
+    const cap = ruleCap(bed.state, bed.ctx, CAP);
+    const span = Math.min(bed.state.view.w, bed.state.view.h) / 4;
+    for (let j = 0; j < cap; j++) {
+      const axis = GRID_AXES[(j + 1) % GRID_AXES.length]!;
+      const along = span + (span * j) / (cap + cap);
+      const o = bed.put(bodyId(bed.data, LAND, CANTOR), 'regular', { x: rider.x - axis.x * along, y: rider.y - axis.y * along });
+      expect(gridAim(bed.state, bed.ctx, host, o, { x: axis.x, y: axis.y }), `the Cantor ${j}`).toEqual(axis);
+      const k = keysOf(o);
+      k.st = 'tell';
+      k.dx = axis.x;
+      k.dy = axis.y;
+    }
+    expect(formationInPlay(bed.state)).toBe(cap);
+    // Asked again, the cap full: the plain Ram, which the boss tells down the line of the old axis.
+    expect(asked(bed, e, plain)).toBe(plain);
+    ram(bed, e, plain);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(cap);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(cap);
+  });
+
+  it('a card the giant tells on the very tick its Ram\'s end was said, down the old axis, is no Ram of that axis ("The axis goes with its lane")', () => {
+    // formation.ts l.516, `ended`: the axis is given up as the end is said. The older tests let the rule
+    // look once more between the end and the next card, and the rule's own tick gives the axis up there.
+    const bed = bedOrigin();
+    const axis = GRID_AXES[0]!;
+    const e = giant(bed, axis, mid());
+    const plain = { x: axis.x, y: axis.y };
+    expect(asked(bed, e, plain)).toEqual(axis);
+    const h = ram(bed, e, axis);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(true);
+    h.phase = 'spent';
+    formation.ended!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, { at: { ...e.pos }, dir: { x: axis.x, y: axis.y }, card: GIANT_RAM, blocked: false });
+    expect(inPattern(bed.state, e)).toBe(false);
+    ram(bed, e, axis);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+    ruleTick(bed);
+    expect(inPattern(bed.state, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(0);
+  });
+});
+
+describe('Geometric Formation: a host that hands no word of a body\'s grace (formation.ts, tick and cued: "a stand-in host that hands no `graceOver` has no grace to speak of: every body\'s grace reads as over there, and no bracket stands")', () => {
+  // formation.ts l.673 and l.736, the two `?? true`. PICK of the module, held as it stands.
+  const FILE = ['a file'].length;
+
+  /** A file in view short of the knight on the floor's first bearing, of the waves' bodies or of a fight's helpers, after the bed's first tick. */
+  function scene(form: 'regular' | 'helper'): { bed: Bed; all: Enemy[]; bare: Host; axis: Vec } {
+    const bed = bedAt();
+    const axis = GRID_AXES[0]!;
+    const rider = bed.state.rider.pos;
+    const back = Math.min(bed.state.view.w, bed.state.view.h) / 4;
+    const row = fileRelease() + gap();
+    const all: Enemy[] = [];
+    for (let i = 0; i < fileMost(); i++) {
+      const e = bed.put(bodyId(bed.data, LAND, ACOLYTE), form, { x: rider.x - axis.x * (back + gap() * i) - axis.y * row, y: rider.y - axis.y * (back + gap() * i) + axis.x * row });
+      e.ai[FILE_KEY] = { id: FILE, x: axis.x, y: axis.y };
+      all.push(e);
+    }
+    // Two ticks: the module notes a body in view as the body's own tick begins, after the rule's tick of
+    // that step; the rule sees it on the next.
+    bed.step(['the tick they are seen', 'the tick the rule sees it'].length);
+    expect(all.every((e) => hostOf(bed.state, bed.ctx).graceOver?.(e) === false)).toBe(true);
+    const bare: Host = { ...hostOf(bed.state, bed.ctx) };
+    delete bare.graceOver;
+    return { bed, all, bare, axis };
+  }
+
+  it('the bracket of a file in view, its bodies inside their grace, stands under the module\'s host and is gone at the rule\'s tick under such a host; the file marches on', () => {
+    const { bed, all, bare } = scene('regular');
+    for (const e of all) expect(marchingIn(e)).toBe(FILE);
+    expect(all.some((e) => e.onScreenTick >= 0)).toBe(true);
+    expect(bracketOf(bed.state, FILE)).toBeDefined();
+    formation.tick!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx));
+    expect(bracketOf(bed.state, FILE)).toBeDefined();
+    formation.tick!(bed.state, bed.ctx, bare);
+    expect(bracketOf(bed.state, FILE)).toBeUndefined();
+    for (const e of all) expect(marchingIn(e)).toBe(FILE);
+  });
+
+  it('a file a fight called, in view and inside its grace, stands under the module\'s host and goes its stride under such a host: there is no cue to stand under', () => {
+    const { bed, all, bare, axis } = scene('helper');
+    const head = all[0]!;
+    expect(marchingIn(head)).toBe(FILE);
+    const stood = { ...head.pos };
+    expect(formation.march!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), head)).toBe(true);
+    expect(head.pos).toEqual(stood);
+    expect(head.vel).toEqual({ x: 0, y: 0 });
+    const stride = bare.stride(head, fileGait());
+    expect(stride).toBeGreaterThan(0);
+    expect(formation.march!(bed.state, bed.ctx, bare, head)).toBe(true);
+    expect(head.pos.x).toBeCloseTo(stood.x + axis.x * stride, 9);
+    expect(head.pos.y).toBeCloseTo(stood.y + axis.y * stride, 9);
+    expect(marchingIn(head)).toBe(FILE);
   });
 });
