@@ -5,6 +5,51 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 162, THE EVOLVED SLOT (kit/slot.hud.final.png) CUT ANEW AT 349 PX FOR THE PAUSE OF O3043, FROM THE KIT'S OWN 440 PX ORIGINAL; NO TAKE, NOTHING GENERATED; PAINTED PIXELS MOVE, NOT JUDGED (written 9:45 AM MT by the clock, Dec 11, 2026); three commits over KIT 161's 4f6ef295, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the sheets builder (8:50 AM MT) and the landing builder (lb-145, 9:00 AM MT) found the kit's checks red on the cut of the sixth (trial/t66-cut-2 c9b66ccb), which carried 24 new layouts of the Pause (O3043: pause_key_caps, pause_focus_tab). My pick (a) to the lead at 8:59 AM: the carry lands together with my head, and KIT 162 is built meanwhile. The lead's kt74 (9:12 AM MT): "YOUR PICK (a) STANDS ... THE CARRY LANDS IN THE SEVENTH TOGETHER WITH YOUR HEAD, not ahead of it and not after it ... KIT 162 takes its place when it stands."
+
+WHAT WAS FOUND, MEASURED on my head with the 24 layouts laid uncommitted over it (read at GitHub from c9b66ccb, removed again, in no commit): four of the kit's checks exit 1. The one fault of a picture: `kit/slot.hud.final.png`, shipped at 144 x 144, is drawn at 349 px (2.4236 times its cut) in pause/pause_key_caps_computer_t150, 3840 x 2160. The other three (ui_kit.mjs, base_table, owed/make.py) are made lists that count the layouts (register.json's `asked_by` of cap.bumper, cap.round and slot.hud.final gains `pause`; no hold moves). My head's layouts differ from the cut's in other files, so what my seat says of the cut is STATED.
+
+A SENTENCE OF MINE CORRECTED: my mail of 8:54 AM said the slot "waits with O1401". Not so: it is a trimmed picture of the kit with a 440 px original in assets-src/ui-kit/original/drafts/, and the cure is a cut of it anew. Corrected to the lead at 8:59 AM; taken by his kt74.
+
+THE COMMITS, over 4f6ef29591167d6cb610665fb2b463be94f627fc:
+- fcf46a90bcbcd7341b2b97eeb1f43ba670ebb4b1: THE RED. trim/asked.json's one row (144 x 144 to 349 x 349, widest pause/pause_key_caps_computer_t150), by `node pipeline/art/ui_kit.trim.mjs --only kit/slot.hud.final.png` over the laid layouts. The outputs before the cure, two files under assets-src/ui-kit/red/: `KIT 162 the kit's four checks on my head with the 24 Pause layouts of O3043 laid, three exit 1 and the trim's fault of slot.hud.final, before the cure.txt` and `KIT 162 the trim's test with the plan's row of slot.hud.final asking 349 px and the picture still 144, 3 failed of 11, and the trim's check beside it.txt`.
+- 8d66c6714260de5351f0cb53db3886cb835a9bad: THE CURE. trim/slot.hud.final.png and trim/trim.json by `python3 assets-src/ui-kit/trim/make.py`; BASE-TABLE.md by `node pipeline/art/ui_kit.base_table.mjs`; src/ui/part-edges.json by the helper's own `python3 tests/ui/fit/part-edges.py` (one row, no hand in it); proof_slot_final.py and its sheet.
+- ad121e9811c162c6f046df21c61b48614b22fcda: THE PACK, public/assets/ui alone (kit/slot.hud.final.png, kit/register.json, pack.json), by `node pipeline/art/ui_kit.mjs`. THE MEASURED SHA.
+- this report, the commit after it.
+
+THE FIGURES (MEASURED on this tree unless marked): the pack 273 files, 28,935,298 to 29,038,400 B; kit/slot.hud.final.png 21,911 to 125,055 B; the base table 61,366,124 to 61,770,384 B loaded (404,260 B more, hold `run`, so on every played page). `node src/app/doorways/picture-memory.mjs --check` on ad121e98 (the ledger's file is not made anew by me, so its last line is FAIL as before): peak 294.8 MB of 300 (KIT 160: 294.4); played 254.8 MB of the tripwire of 290. THAT PEAK IS STATED for the seventh until the ledger measures it on the laid tree (kt73, kt74).
+On a tree WITHOUT the carry the picture is cut larger than any layout draws it (its widest draw there is 144 px): the trim's check says so as a NOTE, not a fault ("would now ask another size of 3 pictures (plate.boss_name.png, slot.hud.final.png, panel.frame.webp); none is a fault"). So this head costs its 0.39 MB with no gain until O3043's carry stands beside it: it lands TOGETHER with the carry.
+
+SHA256 OF EACH MOVED FILE (the rows of ASSETS.md are the lead's pen):
+- public/assets/ui/kit/slot.hud.final.png and assets-src/ui-kit/trim/slot.hud.final.png: 25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be (was b77cf7612661103153bdfe530ae78a58f743ddc96a5d9085c4cf37aecfbcbdb7)
+- public/assets/ui/kit/register.json: c5c4658bc787e4767a0ae64377e6c794bedadaf9616e6464a6a57a2e770b74d0
+- public/assets/ui/pack.json: 187910a20298252879aa2ecbd43c08d20cc002c4d95749e7635e5c56bbd1f49d
+- assets-src/ui-kit/trim/trim.json: 4fca42f12fec974ac53b0d157d57cd2527970a7835865e3280b8017d1ae50c48
+- assets-src/ui-kit/trim/asked.json: 71cdb01082508f536f8b8dbf23644ae4fa1c78f3b03fdd5e010d3527190fa96c
+- assets-src/ui-kit/BASE-TABLE.md: d1578d5347a76306105256f1eff8163d6b4d8f4e4b1b151d4806be64df3868a2
+- src/ui/part-edges.json: 9a4ad9619e7b960ac9db3c613a0eb5d11d9d6f0ec9ea853d1621626ce717fbf3
+- the proof sheet: 7ee634e80338e852abbfb103a81bb027429173560fd2592d4a9213cd6d672ee2
+
+THE PROOF: `assets-src/ui-kit/proof/Dusk Knight - the evolved slot as cut before and as cut now at the size the Pause draws it, not judged - 796x541.png`, by `python3 assets-src/ui-kit/proof_slot_final.py`. Left: the picture as 4f6ef295 ships it, enlarged to 349; right: as it ships now. MEASURED by the script before it writes: 100,809 px of 121,801 differ, the largest step 255 of 255. NOT A STILL OF THE PAGE (the layout that draws it so large is no file of this tree), and judged by no one.
+
+MEASURED ALONE on ad121e9811c162c6f046df21c61b48614b22fcda, 9:10 to 9:44 AM MT, nothing beside it on the seat (outputs in /tmp/k162/run on my seat, not committed):
+- `npx tsc --noEmit -p .` exit 0, 17 s.
+- `bash assets-src/ui-kit/join/checks.sh`: 43 checks, 42 exit 0, 1 exit 1 (picture-memory --check: "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again", the keeper's file, known). Among the 42: ui_kit.mjs --check whole, trim --check ("the largest drawn at 1.0000 times its cut"), base_table --check whole, lossless --check whole, part-edges --check "243 parts, as carried".
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 72 files passed; 495 passed, 17 expected fail, 0 failed; 1,168.68 s (KIT 160: 492 passed; the three of the red are green).
+- the focus list, the same as KIT 160's (48 test files of tests/ui, tests/app and tests/packs, and tests/ui/fit): 49 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests skipped by its own l.64); 740 passed, 3 skipped, 0 failed; 228.80 s.
+- `npm run marks` exit 1, its last line: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); ... 1 fault" (the one fault: assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png has no row in ASSETS.md, as before; the lead's pen).
+- `git status --short --no-renames` empty after the run. Free 8,819 MB before, 8,816 MB after.
+MEASURED BEFORE THE COMMITS, with the 24 layouts laid over the cure: `node pipeline/art/ui_kit.trim.mjs --check` exit 0 ("the largest drawn at 1.0000 times its cut ... 117143 places"). And without them: exit 0 with the NOTE above.
+NOT RUN: with the 24 layouts laid over the cure, ui_kit.mjs --check, base_table --check, owed/make.py --check and any test (those lists are made anew by their makers on the seat that holds the cut of the seventh, kt56 and kt74); the whole npm test; the build; any ride; a still of the Pause with the new picture; nothing on main 567ee9a4 (not in my clone).
+KNOWN RED, not mine: as KIT 160 names them.
+FILES OUTSIDE MY FOLDERS: src/ui/part-edges.json, by its helper alone. src/data/MANIFEST.json untouched; no ride's hash read.
+AT THE CUT OF THE SEVENTH, the steps in order, nothing by hand: `node pipeline/art/ui_kit.trim.mjs --check` (if it faults: `--only kit/<file>` and `python3 assets-src/ui-kit/trim/make.py`), `node pipeline/art/ui_kit.lossless.mjs`, `node pipeline/art/ui_kit.mjs`, `node pipeline/art/ui_kit.base_table.mjs`, `python3 assets-src/ui-kit/owed/make.py`, `python3 tests/ui/fit/part-edges.py`, then `bash assets-src/ui-kit/join/checks.sh`.
+
+LOT AO OF THE KEEPER (8:09 AM MT) was read against main 567ee9a4 at GitHub and answered at 8:16 AM, one line a row, no file written and no test run on main: O210, O461, O1228, O1531, O237, O402 MET; O1597, O1425, O1755 PART; O2730, O2977 NONE.
+
+
 ## KIT 161, THE MEMORY TEST'S CLAUSE OF A SIDE PROVED TO BITE, AND A SENTENCE OF MINE ABOUT KIT 160 CORRECTED; tests/world/kit ALONE, NO PICTURE AND NO PACK MOVED (written 8:08 AM MT by the clock, Dec 11, 2026); a child of KIT 160's cb840aba, no main merged; THE MAIN IT HOLDS IS 57b00891; nothing generated
 
 WHY: KIT 160 left "NOT PROVED TO BITE by a mutation" on a clause it had moved. Named to the lead at 8:03 AM MT before it was begun (kt67); his kt73 (8:07 AM MT): "KIT 161 as you named it."
