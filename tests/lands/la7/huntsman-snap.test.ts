@@ -52,6 +52,27 @@
 // A hold of his (a stun of the knight's weapons) slides a mark's ticks (the elites' `hold`; the keeper's row
 // of the question, LAND-7 6): a mark is read as it stands each tick, and its tell as it was laid.
 //
+// A HOLD ON THE ORBIT'S LAST TICK, AND A PAST KNIGHT BARRED BY THE CROWD, turned Dec 10, 2026 (floor reader
+// 5, on the lead's fr5v; both first red at the enemies builder's ff91ea3246df82dad6670dcc9216810a23991ba9,
+// his row wh21; green on the commit before it and on main). THE CAUSES, MEASURED, this file alone:
+//   - STAY: on one ride a stun of the knight's weapons took the Huntsman on the Orbit's last live tick (the
+//     weapons fire after the enemies move, contract/steps.ts), so on the tick the Orbit ended he was held
+//     and told nothing; the Snap was told on the tick he thawed, whole and fresh. It is the plan's
+//     (ENEMIES-elites.md l.20, as src/sim/enemies/elites/play.ts quotes it: "Freeze ... pauses the elite,
+//     all its clocks, and its marks in place until thaw"); before that row the same hold fell inside the
+//     Snap's tell, which this file already reads. THE NARROWING: a Snap is told on the first tick at or
+//     after the Orbit's end on which he is not held (`free`, read each tick from Enemy.stunUntil as his own
+//     think reads it), which IS the tick the Orbit ends wherever no hold stands on it; and the floor, that
+//     on one ride at least it is told on that very tick.
+//   - PAST: on one seed the Orbit was told with the knight in a crowd; he steered out the whole tell and
+//     stood still (the bodies barred him), short of the reach, and the Orbit hit him once. No rule is
+//     broken: l.456's answer is for a knight who CAN ride clean past. THE NARROWING: the clause of the
+//     clean ride is asked of a knight who came clear by the strike (his hurt circle past the reach); a
+//     knight who did not is counted and said and asked what the card says of him where he stands ("Hit
+//     once" at most, by the card's class, exactly once where his hurt circle lay in the band at the
+//     strike; no Snap, for he is outside the hollow); and the floor, that on one seed at least the knight
+//     comes clear.
+//
 // THE CONTROL: the STAY knight on the land's first level under the veteran's that holds him. He is plain
 // there, and no Snap is told after an Orbit that ends with the knight in the hollow.
 //
@@ -150,6 +171,11 @@ interface Orbit {
   /** How far he was from the boots on the Orbit's first live tick, and on its last. */
   atStrike: number | null;
   atEnd: number | null;
+  /**
+   * The first tick at or after the Orbit's end on which he lived and was not held (a freeze, a stun:
+   * Enemy.stunUntil as it stood when he moved that tick); null where the ride ended before one.
+   */
+  free: number | null;
   /** On the Orbit's last live tick: whether the Huntsman lived, how far the knight was from him, whether the Snap's disk would lie whole in the window. */
   lived: boolean | null;
   toHim: number | null;
@@ -195,6 +221,8 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
   const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '', withdrawn: null, marksLeft: 0 };
   const seen = new Set<number>();
   let id = -1;
+  /** His Enemy.stunUntil as the step before left it: what his own move reads this tick (the weapons fire after it, contract/steps.ts). */
+  let heldTo = 0;
   while (state.run.end === null && out.steps < cap) {
     hands(state, id);
     const last = out.orbits[out.orbits.length - 1];
@@ -247,7 +275,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         out.orbits.push({
           hz: h.id, slid: 0, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, boots: him === undefined ? null : Math.hypot(him.pos.x - h.shape.x, him.pos.y - h.shape.y), struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null,
           from: { x: knight.x, y: knight.y }, far: Math.hypot(knight.x - h.shape.x, knight.y - h.shape.y),
-          atStrike: null, atEnd: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0,
+          atStrike: null, atEnd: null, free: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0,
         });
       } else if (h.shape.kind === 'circle') {
         const of = out.orbits[out.orbits.length - 1];
@@ -268,9 +296,11 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         now.whole = wholeIn(state, now.x, now.y, SNAP_R);
       }
       if (now.snap !== null && tick === now.snap.liveAt) now.snap.at = Math.hypot(knight.x - now.snap.x, knight.y - now.snap.y);
+      if (now.free === null && him !== undefined && tick >= now.ended && tick >= heldTo) now.free = tick;
       if (out.orbits.length >= TIMES && tick >= spanEnd(now)) break;
     }
     if (him === undefined) break;
+    heldTo = him.stunUntil;
   }
   out.marksLeft = state.hazards.filter((h) => h.ownerId === id && h.card === ORBIT).length;
   // PICK (game-plan/ENEMIES-elites.md l.19 says "the instant" the warning begins; no line says whether a mark
@@ -295,6 +325,8 @@ const OF_CARD = `${ATTACK}, ${CLS}`;
 const orbitsOf = (rides: readonly Ride[]): Orbit[] => rides.flatMap((r) => r.orbits);
 /** Whether an Orbit's Snap was told and not cut by his withdrawal: a Snap that came to its strike. */
 const struck = (o: Orbit): boolean => o.snap !== null && !o.snap.cut;
+/** Whether the knight came clear by the Orbit's strike: his hurt circle past the reach (l.456, "ride clean past"). */
+const clear = (o: Orbit): boolean => o.atStrike !== null && o.atStrike > REACH + HURT;
 const veterans = (way: Way): Ride[] => VETERANS.flatMap((at) => SEEDS.map(({ seed }) => ridden(at, seed, way)));
 const first = (way: Way): Ride[] => SEEDS.map(({ seed }) => ridden(VETERAN, seed, way));
 
@@ -336,13 +368,24 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
       }
     });
 
-    it('a Snap is told on the tick the Orbit ends ("after S4"), with the trim\'s fresh tell and strike, whole in the window', () => {
-      for (const o of orbitsOf(veterans('stay'))) {
-        if (o.snap === null) continue;
-        expect(o.snap.told).toBe(o.ended);
-        expect({ tell: o.snap.tell, live: o.snap.live }).toEqual({ tell: SNAP_TELL, live: SNAP_LIVE });
-        expect(o.whole).toBe(true);
+    it('a Snap is told on the tick the Orbit ends ("after S4"), or where a hold stands on that tick on the first tick he is free of it (l.20), with the trim\'s fresh tell and strike, whole in the window', () => {
+      let onEnd = 0;
+      let afterHold = 0;
+      for (const r of veterans('stay')) {
+        for (const o of r.orbits) {
+          if (o.snap === null) continue;
+          const at = `${r.level} seed ${r.seed}, the Orbit of tick ${o.told} that ended on ${o.ended}`;
+          // Never before the Orbit's end, and on the first tick from it on which no hold stood on him.
+          expect(o.snap.told, at).toBeGreaterThanOrEqual(o.ended);
+          expect(o.snap.told, at).toBe(o.free);
+          if (o.snap.told === o.ended) onEnd += 1; else afterHold += 1;
+          expect({ tell: o.snap.tell, live: o.snap.live }, at).toEqual({ tell: SNAP_TELL, live: SNAP_LIVE });
+          expect(o.whole, at).toBe(true);
+        }
       }
+      console.log(`  the Snaps of the knight who stays: ${onEnd} told on the tick the Orbit ended, ${afterHold} on the first tick he was free of a hold that stood on it`);
+      // THE FLOOR: the plain case is ridden, the Snap told on the very tick the Orbit ends.
+      expect(onEnd).toBeGreaterThan(0);
     });
 
     it('a Snap is a solid disk of the trim\'s radius round the boots the Orbit was round ("stationary feet"), of the trim\'s class, clipped by nothing', () => {
@@ -427,17 +470,32 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
       expect(r.tells[OF_CARD]).toBe(r.orbits.length);
     });
 
-    it.each(SEEDS)('$name, PAST: "ride clean past 3.10 L": the Orbit does not hurt him and no Snap is told', ({ seed }) => {
+    it.each(SEEDS)('$name, PAST: "ride clean past 3.10 L": the Orbit does not hurt the knight who came clear by the strike, a knight the crowd barred is hurt once at most, by the card\'s class, and no Snap is told to either', ({ seed }) => {
       const r = ridden(VETERAN, seed, 'past');
       expect(r.orbits.length).toBe(TIMES);
       for (const o of r.orbits) {
-        expect(o.atStrike!).toBeGreaterThan(REACH + HURT);
+        expect(o.atStrike).not.toBeNull();
+        if (clear(o)) {
+          expect({ byOrbit: o.byOrbit, bySnap: o.bySnap }).toEqual({ byOrbit: 0, bySnap: 0 });
+        } else {
+          // Barred: he did not come past the reach by the strike. "Hit once" (l.452), and exactly once where his hurt circle lay in the band then.
+          console.log(`  ${r.level} seed ${seed}, PAST: NOT CLEAR, the knight stood ${o.atStrike!.toFixed(2)} L out at the strike (told at ${o.far.toFixed(2)} L; clear is past ${(REACH + HURT).toFixed(2)} L), hit ${o.byOrbit} times by the Orbit`);
+          expect(o.byOrbit).toBeLessThanOrEqual(1);
+          if (o.atStrike! - HURT < REACH && o.atStrike! + HURT > INNER) expect(o.byOrbit).toBe(1);
+          expect(o.bySnap).toBe(0);
+        }
         expect(o.toHim!).toBeGreaterThan(INNER);
-        expect({ byOrbit: o.byOrbit, bySnap: o.bySnap }).toEqual({ byOrbit: 0, bySnap: 0 });
         expect(o.snap).toBeNull();
       }
-      expect({ classes: r.classes, stray: r.stray }).toEqual({ classes: [], stray: 0 });
+      expect(r.classes).toEqual(r.orbits.flatMap((o) => Array.from({ length: o.byOrbit }, () => CLS)));
+      expect(r.stray).toBe(0);
       expect(r.tells[OF_CARD]).toBe(r.orbits.length);
+    });
+
+    it('PAST, THE FLOOR: on one seed at least the knight comes clear past the reach by the strike, so the clean ride is ridden', () => {
+      const all = orbitsOf(first('past'));
+      console.log(`  PAST: ${all.filter(clear).length} of ${all.length} Orbits found the knight clear past the reach at the strike`);
+      expect(all.filter(clear).length).toBeGreaterThan(0);
     });
   });
 });

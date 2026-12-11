@@ -418,14 +418,23 @@ export function startOf(level: LevelData): RunStart {
   return { ...start, level: level.id, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE, loan: loanAt(level.id, start.poolUnlocks) };
 }
 
-/** The two riders of the land's rides: the bed's fighter and the bed's kiter. */
-export type LandRider = 'fighter' | 'kiter';
+/**
+ * The riders of the land's rides: the bed's fighter, the bed's kiter, and the bed's gatherer.
+ * THE GATHERER (tests/sim/integration/bed.ts, EveryTickRider with `gathers`: the kiter who turns to the
+ * nearest gem while no body stands within his look, and is the kiter again while one does; the lead's
+ * ruling of Dec 6, 2026, 3:36 AM MT made him, and his en51 of Dec 10, 2026 let the riders' whole-level
+ * rides ride him). He is named by a level's file where the kiter's ride is MEASURED not to come to the
+ * fights its clauses ask (the file says the measure and its row); a body's attack for a rider at a distance
+ * is drawn on his ride as on the kiter's, for he keeps off every body in his look. Nothing of him is tuned
+ * here.
+ */
+export type LandRider = 'fighter' | 'kiter' | 'gatherer';
 
-/** One whole ride of the level at a place of the land's list, watched; by the fighter unless the kiter is named. */
+/** One whole ride of the level at a place of the land's list, watched; by the fighter unless another rider is named. */
 export function landRide(place: number, rider: LandRider = 'fighter'): LandRide {
   const level = levelAt(place);
   const cap = CAP_LENGTHS * ticksOf(level.lengthS);
-  const watcher = rider === 'kiter' ? new Watcher(new EveryTickRider(SEED)) : new Watcher();
+  const watcher = rider === 'fighter' ? new Watcher() : new Watcher(new EveryTickRider(SEED, rider === 'gatherer'));
   const run = bedRun(`the ${rider} on ${level.id}, seed ${SEED}, a view of 1, watched`, SEED, watcher, { start: startOf(level), capSteps: cap });
   return { level, run, seen: watcher.seen, cap };
 }

@@ -8,6 +8,20 @@
 // Volley with her signature, Thorn Stakes. The kiter is the bed's own (tests/sim/integration/bed.ts,
 // EveryTickRider); nothing of him is tuned here.
 //
+// THE RIDER OF THIS FILE IS THE BED'S GATHERER (ride.ts, LandRider), turned Dec 10, 2026 (floor reader 5, on
+// the lead's fr5v; the enemies builder's row en42, his a564a8e885a9ab97782c23e16cfba063bd9c235c, "the hold of
+// a ring's open lane carries no body farther in a step than the separation's cap"). THE CAUSE, MEASURED on
+// that commit and the one before it, this file alone: the kiter's two rides are one until the level's first
+// Ring; with the lane held whole he leaves that Ring having killed almost nothing (he turns from every body
+// and seeks no gem), comes to the giant with no hand taken, and rides to the cap without ending the first
+// fight, so the Huntmistress never comes and her Fan Volley and her stakes are not drawn. Before that commit
+// the same kiter ended the level on every head measured, main's among them. No rule is broken by it: the
+// clauses of this file stood on a kiter who levels only by what catches him. The gatherer is that kiter
+// while a body stands within his look, so what a body keeps for a rider at a distance is drawn on his ride
+// as before (MEASURED: every clause of this file holds on it, the Pounce Chain's among them); between the
+// packs he rides to the gems, as a player does. No clause is taken away and none is loosened.
+// To undo: the one word of RIDER below.
+//
 // THE PLAN AGAINST THIS RIDE:
 // - THE POUNCE CHAIN (game-plan/ENEMIES-bosses.md, card G2, l.635 to l.644). Tell (l.638): "three Charge
 //   lanes (FX6-2, way A), each 1.3 L wide and 2.25 L long, shown one after another 0.45 s apart; the first
@@ -64,7 +78,7 @@ const ONE = 1;
 const TWICE = 2;
 /** The room of a sum of lengths in the machine's numbers: no length of the game. */
 const EPS = 1e-6;
-const RIDER = 'kiter';
+const RIDER = 'gatherer';
 /** The contract's word for a stake (types.ts, BARRIER_WHATS). */
 const STAKE: BarrierWhat = 'stake';
 const BOSS = 'boss';

@@ -133,11 +133,11 @@ export function rideOf(place: number, rider: LandRider = 'fighter'): LandRide {
  * The tests of a ride of one level of the data's second land, by its place in the land's list.
  * `carried`: the differences of the land's rule (D3, D4, D6) this level's ride shows today, each with the
  * level file's own `it.fails` that carries it until its owner's cure. `rider`: the bed's fighter, or the
- * bed's kiter (ride.ts) for the ride that draws what a body keeps for a rider at a distance; the clauses are
- * the same for both. `ends`: false for a ride of the kiter that is MEASURED not to end its level before the
- * cap (he turns from every body, so on some levels he kills too little): the three clauses of the level's
- * end are then not made, and the bed's guards and the land's rule are held on the ride to the cap. The
- * level's end is held on the fighter's ride of every level, always.
+ * bed's kiter or its gatherer (ride.ts) for the ride that draws what a body keeps for a rider at a distance;
+ * the clauses are the same for all. `ends`: false for a ride of the kiter or the gatherer that is MEASURED
+ * not to end its level before the cap (he turns from every body, so on some levels he kills too little):
+ * the three clauses of the level's end are then not made, and the bed's guards and the land's rule are held
+ * on the ride to the cap. The level's end is held on the fighter's ride of every level, always.
  */
 export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends = true): void {
   const level = levelAt(place);
