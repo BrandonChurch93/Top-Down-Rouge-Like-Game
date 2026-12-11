@@ -4,6 +4,19 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE MERGE OF 95f49686 UNDER agent/scene-dead (sc206; written Dec 11, 2026, 1:15 AM MT)
+
+- MEASURED: the merge is 1b9dfa0cb2ce172ad34cb99e8072de26b3dec85a, parents fa2ff3042b24a733378fcf172525bb1673e8600f and 95f49686d61c2972f474f5975d2114d98d05dad4; one merge, no rebase. It stands over main caf5e0f39584da7758476ae93e2bed3e05424660, none behind.
+- MEASURED: what comes with it beyond main and my own bda5004a and 95f49686: the contract builder's 74f09573dadff44deb81cecfed4bf120ab3d639b (tests/sim/contract/world-shot-by.test.ts, his failing test) and 7558f2fc4fb9c83127f4506b52581ec8c6077838 (src/contracts/world.ts, the word by on a shot's item).
+- PICK 1, src/scenes/level/model.ts, the one knot, the reset in item(): both sides' words kept. Reason: each is a field the pool must clear. Undo: none needed; dropping either leaves a stale word on a pooled item.
+- PICK 2, tests/scenes/level/gate-leaving-game.test.ts, added on both sides: mine kept whole. Reason: main's is the floors builder's loan 762669fc with an expected fail that my cure 75d0ea63 lifted. Undo: take main's and the file fails by "Expect test to fail".
+- PICK 3, tests/scenes/level/sliver-ride.test.ts, no clash of text: taken as it stands at 546b1306 (the same as in the fifth's candidate a519630c). Reason: main's stored ride turned the older reading. Undo: git checkout fa2ff304 -- that file; 1 test fails.
+- MEASURED at 1b9dfa0c: tests/scenes, three files of tests/world/effects and 42 outside readers of SceneModel: 326 files passed, 2 skipped, 3 failed; 2177 tests passed, 11 failed, 2 expected fail, 17 skipped. tsc 0.
+- THE THREE RED FILES, none mine, all of the join with the fifth:
+  - tests/world/bodies/big/carried-death-scene.test.ts (6) and tests/world/bodies/big/death-in-opening.test.ts (4). MEASURED: with src/world/bodies/big taken from a519630c for a trial and put back after, 2 files, 111 tests passed. Main's older big painter meets my dead item (a5560a5e).
+  - tests/world/floors/giant-chest-after-fall.test.ts (1, "Expect test to fail"): main's expected fail, which my cure 13f722a8 lifts. MEASURED: the candidate's copy of the file alone on this tree, 2 passed, 2 failed; it wants the candidate's src too. STATED, not measured: whole in the candidate.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
 ## R233 CURED, R141 THE STANDARD'S BAR, R174 HELD (sc199, sc203, sc205; written Dec 11, 2026, 12:37 AM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f03a5bb32f88ba7e2bbf9030b8d22734ae36610a, on agent/scene-dead.
