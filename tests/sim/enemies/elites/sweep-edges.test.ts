@@ -57,6 +57,11 @@
 // of its four change nothing, STATED by reading: the zone's hazard is laid once "if (z.hz >= 0) return", and
 // no hazard bears the number nought (../../../../src/sim/contract/state.ts, the ids begin at one); a shot of
 // no flock is asked "flock > 0 && flying < flock", and fewer than nought fly in no flock.
+// AN ELEVENTH SWEEP (seed 11, Dec 10, 2026: nineteen changes, three stood) is held from "the eleventh sweep"
+// down: the depth of the lash's head. Two of its three change nothing, STATED by reading: the zone's hazard
+// is spent "if (z && z.hz >= 0)", and no hazard bears the number nought; and what a mark puts on the ground
+// to be read is its shape and, where it prints a lane, the lane's rectangle beside it, which is that same
+// box today (./lanes.test.ts holds the print to the box), so a hand that left the rectangle out read the same.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -1783,5 +1788,39 @@ describe('the tenth sweep: a wall ends one shot of a cast (ENEMIES-elites.md l.1
       }
     }
     expect(found, 'the veterans whose second volley tells while the first flies').toContain('Crossed Hex-Wands, Elder Briar Witch');
+  }, LIMIT_MS);
+});
+
+describe('the eleventh sweep: the depth of the lash\'s head (ENEMIES-elites.md l.88, "moving chain-head hurtbox 0.55 L wide by 0.65 L deep sweeping straight out 3.20 L along the locked lane")', () => {
+  it('on each live tick the head is the ground from its depth behind where its front stood as the tick began to where its front stands now: no nearer his boots than that, and at the lane\'s far end on the last', () => {
+    const heading = 'Chain-Collar Lash, Houndmaster';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+      start(bed, heading);
+      const lash = bed.hazards().find((h) => h.own['form'] === 'lash')!;
+      expect(lash, 'the card laid its lash').toBeDefined();
+      const ends: { near: number; far: number }[] = [];
+      const bound = loopBound(bed, 'the lash\'s last tick');
+      while (bed.hazards().includes(lash) && lash.phase !== 'spent') {
+        bound();
+        bed.step();
+        if (lash.phase !== 'live') continue;
+        expect(lash.shape.kind, 'the contract\'s box').toBe('box');
+        // The lane runs up the ground's x from his boots at the origin: the box's two ends along it.
+        if (lash.shape.kind === 'box') ends.push({ near: lash.shape.x - Math.abs(lash.shape.hx), far: lash.shape.x + Math.abs(lash.shape.hx) });
+      }
+      const ticks = bed.ctx.ticks(n('strike_s'));
+      const step = n('reach_L') / ticks;
+      expect(ends.length, `${veteran ? 'veteran' : 'plain'}: a live tick for each tick of the strike`).toBe(ticks);
+      ends.forEach((end, at) => {
+        expect(end.far, `the head's front, live tick ${at}`).toBeCloseTo(step * (at + 1), NEAR);
+        expect(end.near, `the head's back, live tick ${at}`).toBeCloseTo(Math.max(0, step * at - n('headDeep_L')), NEAR);
+      });
+      const last = ends[ends.length - 1]!;
+      expect(last.far, 'the last live tick: at the lane\'s far end').toBeCloseTo(n('reach_L'), NEAR);
+      expect(last.near, 'the last live tick: the head has left his boots').toBeGreaterThan(0);
+    }
   }, LIMIT_MS);
 });
