@@ -707,6 +707,149 @@ describe('the way back: the same level again (Retry, Restart)', () => {
   });
 });
 
+/**
+ * THE WORD "DUE AT ONCE" IS FOR WHAT WAS BROUGHT, AND FOR NOTHING AFTER IT (the sweep of src/world/index.ts,
+ * Dec 11, 2026, 3:27 AM MT: MEASURED red before the cure). An enter that brought nothing left the word
+ * standing through the whole ride, and so did a way back that found the middle groups standing and a sight
+ * whose sheets did not come: at the turn the lord's sheets then went in the first picture they stood in,
+ * under a hand that had not come to rest (the lead's ruling of Dec 8, 2026, 2:35 AM MT, (2) and (3)).
+ */
+describe('the word "due at once" is for what an enter, a way back or a sight brought, and for nothing after it', () => {
+  /** The played game's own order: the door entered at the press with null, the land's lay sent and told, the door entered again with the ride's own state. */
+  async function pressedAndBegun(first: Ride = ride()): Promise<WorldDoor> {
+    const door = await begun();
+    for (const sheet of door.sheets(LEVEL)) door.carded(sheet);
+    await expect(door.enter(LEVEL, undefined, stateOf(first))).resolves.toBe(true);
+    expect(picture(door, first, MIDDLE)).toEqual({ sent: [], drawn: MIDDLE.map(() => true) });
+    return door;
+  }
+  /** The turn under a hand that has not come to rest: the middle groups leave, the lord's group is decoded and stands, nothing is sent. */
+  async function turnedUnrested(door: WorldDoor): Promise<Ride> {
+    const r = ride(BEFORE_LAST);
+    r.run.overlay = 'hand';
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    await settle();
+    expect(holds(onCard(door), LATE)).toBe(true);
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    return r;
+  }
+  /** While the hand does not rest nothing is sent; the first picture at rest sends nothing; the one after it sends the lord's sheets. */
+  function sentAfterTheRest(door: WorldDoor, r: Ride): void {
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], false).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+    expect(picture(door, r, [], true).sent).toEqual(LATE);
+    expect(picture(door, r, [], true).sent).toEqual([]);
+  }
+
+  it('the played game\'s own order (null at the press, the ride\'s state at the beginning) brings nothing: at the turn the lord\'s sheets wait for the hand\'s rest', async () => {
+    const late = askedLate().length;
+    const door = await pressedAndBegun();
+    sentAfterTheRest(door, await turnedUnrested(door));
+    expect(askedLate().length).toBe(late);
+    expect(door.faults()).toEqual([]);
+  });
+
+  it('the played game\'s own order, then THE LAST RESORT on a running field: the lord\'s sheets go one a picture, no picture sends more than one', async () => {
+    const door = await pressedAndBegun();
+    const r = ride(BEFORE_LAST);
+    const due = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    r.clock.wave = due;
+    picture(door, r);
+    const sent: string[][] = [picture(door, r).sent];
+    expect(holdsNone(onCard(door), EARLY)).toBe(true);
+    await settle();
+    for (let i = 1; i <= LATE.length + 1; i += 1) { r.clock.wave = due + i; sent.push(picture(door, r).sent); }
+    expect(sent.flat().sort()).toEqual(LATE);
+    expect(Math.max(...sent.map((x) => x.length))).toBe(1);
+  });
+
+  it('a Retry BEFORE the Ogre, by the door\'s enter, brings nothing: at the turn after it the lord\'s sheets wait for the hand\'s rest', async () => {
+    const door = await begun();
+    picture(door, ride([0]), MIDDLE);
+    const again = ride();
+    await expect(door.enter(LEVEL, undefined, stateOf(again))).resolves.toBe(true);
+    expect(picture(door, again, MIDDLE)).toEqual({ sent: [], drawn: MIDDLE.map(() => true) });
+    sentAfterTheRest(door, await turnedUnrested(door));
+  });
+
+  it('a way back by the first call of the new ride that finds the middle groups standing brings nothing: at the turn after it the lord\'s sheets wait for the hand\'s rest', async () => {
+    const door = await begun();
+    // the last resort's hour while the Ogre's death is still drawn: the turn has begun and nothing has left
+    const r = ride(BEFORE_LAST);
+    r.clock.wave = ticksOf(plan.atS) - ticksOf(plan.leadS);
+    picture(door, r, MIDDLE);
+    picture(door, r, MIDDLE);
+    expect(holds(onCard(door), EARLY)).toBe(true);
+    const before = { asked: asked.length, decoded: decoded.length, destroyed: destroyed.length };
+    // the ride begun anew, the page not entering again: nothing is to be brought, and nothing is sent a second time
+    const again = ride();
+    expect(picture(door, again, MIDDLE)).toEqual({ sent: [], drawn: MIDDLE.map(() => true) });
+    await settle();
+    expect(picture(door, again, MIDDLE)).toEqual({ sent: [], drawn: MIDDLE.map(() => true) });
+    expect({ asked: asked.length, decoded: decoded.length, destroyed: destroyed.length }).toEqual(before);
+    sentAfterTheRest(door, await turnedUnrested(door));
+  });
+
+  it('a sight whose sheets did not come leaves no word standing: at the turn the lord\'s sheets wait for the hand\'s rest', async () => {
+    const door = await begun();
+    const good = globalThis.createImageBitmap;
+    vi.stubGlobal('createImageBitmap', () => Promise.reject(new Error('no picture')));
+    const first = ride();
+    expect(picture(door, first, [LORD]).drawn).toEqual([false]);
+    await settle();
+    expect(door.faults()).toHaveLength(1);
+    vi.stubGlobal('createImageBitmap', good);
+    expect(picture(door, first).sent).toEqual([]);
+    expect(holdsNone(onCard(door), LATE)).toBe(true);
+    sentAfterTheRest(door, await turnedUnrested(door));
+  });
+
+  it('a sight\'s word stands while its sheets are on their way: the pictures between take nothing from it, and the sheets go in the first picture they stand in, on a running field', async () => {
+    // a line of the lord in the first stage
+    const door = await begun();
+    const first = ride();
+    expect(picture(door, first, [LORD]).drawn).toEqual([false]);
+    expect(picture(door, first).sent).toEqual([]);
+    expect(picture(door, first).sent).toEqual([]);
+    await settle();
+    expect(picture(door, first, [LORD])).toEqual({ sent: LATE, drawn: [true] });
+    leave(PACK); leave(SHARED);
+    // a middle body after the turn
+    const { door: after, r } = await turned();
+    expect(picture(after, r, [MIDDLE[0]!]).drawn).toEqual([false]);
+    expect(picture(after, r).sent).toEqual([]);
+    expect(picture(after, r).sent).toEqual([]);
+    await settle();
+    const next = picture(after, r, [MIDDLE[0]!]);
+    expect(next.drawn).toEqual([true]);
+    expect(next.sent.length).toBeGreaterThan(0);
+    expect(holds(EARLY, next.sent)).toBe(true);
+  });
+
+  it('an enter that asks for nothing and finds sheets standing fresh (the turn\'s, not yet sent) makes them due at the first call after its answer, on a running field', async () => {
+    const door = await begun();
+    await turnedUnrested(door);
+    const before = { asked: asked.length, decoded: decoded.length };
+    const taken = ride(BEFORE_LAST);
+    await expect(door.enter(LEVEL, undefined, stateOf(taken))).resolves.toBe(true);
+    expect({ asked: asked.length, decoded: decoded.length }).toEqual(before);
+    expect(picture(door, taken, [LORD])).toEqual({ sent: LATE, drawn: [true] });
+    expect(picture(door, taken).sent).toEqual([]);
+  });
+
+  it('a call that came before the enter\'s answer (the page holds its calls until then) takes nothing from it: what the enter brought is due at the first call after the answer', async () => {
+    const { door } = await turned();
+    const again = ride();
+    const answer = door.enter(LEVEL, undefined, stateOf(again));
+    expect(picture(door, again).sent).toEqual([]);
+    await expect(answer).resolves.toBe(true);
+    expect(picture(door, again, MIDDLE)).toEqual({ sent: EARLY, drawn: MIDDLE.map(() => true) });
+    expect(picture(door, again, MIDDLE).sent).toEqual([]);
+  });
+});
+
 describe('(f) every other way in is as before the stages', () => {
   it('the driven drive hands nothing: LA1.10 is loaded whole by the engine\'s loader, no file kept, and the call gives nothing', async () => {
     const door = await begun(WHOLE);
