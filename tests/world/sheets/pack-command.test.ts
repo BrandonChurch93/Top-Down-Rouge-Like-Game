@@ -41,10 +41,22 @@ const made: string[] = [];
 afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
 /** A folder of the test's own, away from the game's tree. */
 const scratch = (): string => { const dir = realpathSync(mkdtempSync(join(tmpdir(), 'pack-command-'))); made.push(dir); return dir; };
-const run = (...words: string[]): { status: number | null; out: string; err: string } => {
-  const ran = spawnSync(process.execPath, [SCRIPT, ...words], { cwd: ROOT, encoding: 'utf8', timeout: TYPED_LIMIT_MS, maxBuffer: 16_000_000 });
+const within = (limitMs: number, ...words: string[]): { status: number | null; out: string; err: string } => {
+  const ran = spawnSync(process.execPath, [SCRIPT, ...words], { cwd: ROOT, encoding: 'utf8', timeout: limitMs, maxBuffer: 16_000_000 });
   return { status: ran.status, out: ran.stdout, err: ran.stderr };
 };
+const run = (...words: string[]): { status: number | null; out: string; err: string } => within(TYPED_LIMIT_MS, ...words);
+/**
+ * The time `--check` ALONE is given on the game's own folder, a limit of the machine's and no expect of the game.
+ * That command writes nothing (its clause holds the folders' stamps before and after) and reads every file of
+ * assets-src/ once for its hashes, so the guard above is not its limit: the disk's speed is. MEASURED Dec 10,
+ * 2026, 11:25 PM MT on the builder's machine, with assets-src/ not in the disk's cache: the command alone took
+ * 37.6 s and 38.6 s (31.6 s of them in the reading of the files, by a profile), and under the guard's limit the
+ * clause was red twice with an empty answer, once beside another file and once alone. The clause's own limit
+ * holds the same checks made in the test (as long again) and the command.
+ */
+const CHECK_LIMIT_MS = 240_000;
+const CHECK_CLAUSE_MS = 2 * CHECK_LIMIT_MS;
 /** The game's own folders and list as they stand: nothing of the game's may move by a clause of this file. */
 const game = (): string => JSON.stringify([LIST as string, 'public/assets', 'assets-src'].map((p) => [p, statSync(join(ROOT, p)).mtimeMs]));
 
@@ -301,7 +313,7 @@ describe('the command checks with --check and writes nothing', () => {
   it('the game\'s own folder: the three lines of the packs, the single pictures and the menus\' pictures, as the checks themselves count them; nothing written', () => {
     const before = game();
     const [r, it, pic] = [checkAll({ src: join(ROOT, 'assets-src'), out: join(ROOT, 'public/assets'), list: join(ROOT, LIST as string) }), checkItems(), checkPictures()];
-    const ran = run('--check');
+    const ran = within(CHECK_LIMIT_MS, '--check');
     const word = (n: number): string => (n ? `${n} faults` : 'whole');
     expect(ran.out).toBe([
       `pack --check: ${r.parts} parts, ${r.packs} packs, ${r.sheets} sheets, ${r.frames} frames, ${r.bytes} bytes: ${word(r.faults.length)}`,
@@ -312,5 +324,5 @@ describe('the command checks with --check and writes nothing', () => {
     expect(ran.err).toBe([...r.notes.map((n: string) => `pack --check: NOTE ${n}`), ...r.faults.map((f: string) => `pack --check: ${f}`), ...it.faults.map((f: string) => `pack --check: ${f}`), ...pic.faults.map((f: string) => `pack --check: ${f}`), ''].join('\n'));
     expect(ran.status).toBe(r.faults.length || it.faults.length || pic.faults.length ? 1 : 0);
     expect(game()).toBe(before);
-  });
+  }, CHECK_CLAUSE_MS);
 });
