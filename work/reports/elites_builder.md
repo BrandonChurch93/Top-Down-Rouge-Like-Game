@@ -20,7 +20,8 @@ put back by cmp:
   travelling strike halts the body in place ...)". ./machine.test.ts holds the root in a rush; NO TEST HELD
   that a root in a strike that travels nowhere cuts nothing: with the change every such card was cut into
   its recovery on the tick the root was met. Held: every card of the 32, plain and veteran, none of whose
-  acts is a rush (26 plain, 25 veteran by the probe's list), plays out under a root laid on the first tick
+  acts is a rush (26 plain, 26 veteran, counted in the probe's list AFTER this record was first pushed: the
+  first push said 25 veteran, a figure I wrote before I read it, my slip), plays out under a root laid on the first tick
   of its first strike, for that strike's length, as it does free: the stage, the act, the body's place and
   each mark's form and phase, tick for tick; a card whose first act is a rush is over sooner.
 - l.2344, a shot at its wall ("open < m.len && headAt(...) >= open", to ">"), red 4:08:13 AM: "Crossed
