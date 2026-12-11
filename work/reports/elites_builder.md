@@ -2,6 +2,59 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 122: the thirty-seventh sweep, the first of a seventh pass (Dec 11, 2026, 9:26 AM MT, clock read)
+
+Head: agent/elites-sweep 88e3f93d2de17b4fa8c689016f4117582cef8021 (tree 5d819a3f), the one child of ee1734cd;
+tests alone, one file (sweep-edges.test.ts +40: a note and one case); no src. Pushed and read back. Free
+disk 6497 MB.
+
+THE TOOL: the sixth pass ended with sweep 36 (every line it had left was drawn in one sweep); mended for a
+seventh (36 added to the list of where each pass ended; the copy before is kept in scratch). Its count read
+on agent/elites-sweep before the sweep: play.ts 62 changes left on 17 lines, cards.ts 6 on 3 lines, reads.ts
+and way.ts none.
+
+MEASURED, the sweep (seed 37, 9:05:44 to 9:16:16 AM MT, alone): 20 changes no sweep had made (17 of play.ts,
+3 of cards.ts), each against the fast folder; 18 caught, 2 stood; play.ts equal to the kept copy by cmp
+after it, no vitest left running.
+
+THE TWO, BOTH CHANGE NOTHING:
+- play.ts l.220, `eligibleNear`, a rally's order ("|| a.id - b.id", to "+"): the last word of a tie in
+  distance and in arrival. STATED by reading: the list of bodies "stays in id order" (the contract's word at
+  addEnemy, src/sim/contract/state.ts l.401), so a tie left as the list had it is in the order of the ids;
+  and a comparer that answers "after" both ways for a tie leaves the tie as it lay under this engine's sort.
+  The language promises that of no such comparer, so it is a fact of the engine and not of the game: what
+  the line leans on is HELD at the foot ("the thirty-seventh sweep: what a line of the hand leans on"): four
+  walkers a step from the Captain along the ground's axes, one distance and one tick of arrival, laid round
+  him one way and the other, are linked in the order of their ids. MEASURED 9:23:58 and 9:24:01 AM, each
+  changed line printed with its change marked before it was read: green with the sweep's change; red with
+  the two ids turned round by hand ("b.id - a.id": "expected [ [ 5, 4, 3, 2 ] ] to deeply equal [ [ 2, 3,
+  4, 5 ] ]"). So the case does not catch the sweep's change; it holds the order the change leaves alone.
+  NOT DONE and why: a list written by hand out of the order of its ids would catch it, and would be a state
+  the contract's own word rules out.
+- play.ts l.2458, `leave`, what a living elite takes with him at a warning ("h.own['stays'] !== true ||
+  h.phase === 'spent'", to "&&"). STATED by reading: the change differs for a thing of his that stays and is
+  spent already (its crest, were one still written on it, would be lowered there and not by `packRidges` at
+  the hand's next step), and for a mark of his that neither stays nor is in the bag: every mark `lay` makes
+  is in the bag until it is spent, the pool, ridge, patch and disk stay, and the zone's ring alone is
+  neither; `forget` spends it in the same call. STATED by a probe that is no test (a file of the folder for
+  its three runs, removed after; nothing of it committed): every card of the 32, plain and veteran, with the
+  field's real barriers, withdrawn alive at a warning on every tick of the card and on every fifth after it
+  while a thing of it lay: 64 plays, 9,181 withdrawals, 772,761 steps; 997 things that stay taken, 110
+  crests lowered, 160 zones met; every hazard's phase, ticks, crest and form, the count of crests lowered,
+  the barriers and the bag's zone the same with the change as without (9:20:52 AM), and not the same with
+  "h.own['stays'] === true" (9:21:46 AM: no crest lowered). WHAT THE PROBE DID NOT REACH: a thing that stays
+  already spent in the list at a withdrawal (0 met: the clean-up drops each before a step shows it); for
+  that half the reading stands alone. The same line stood twice before (sweeps 12 and 20, other operators),
+  each held then.
+
+MEASURED on 88e3f93d (9:24 to 9:25 AM, alone): the fast folder with tests/engine-math.test.ts, 66 files, 3270
+passed, 0 failed, 1 skipped, 49 s; tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; plan-values
+--check exit 0. NOT RUN: the real-loop and soak files, the whole npm test, the build, tests/lands.
+
+TALLY, sweeps 8 to 37: 935 changes, 808 caught, 1 did not end, 126 stood: 58 held, 63 change nothing, 5 named
+and not held; beside them 2 made by hand, held. 1,191 rows in the tool's files (the cut one of sweep 5 among
+them).
+
 ## ELITES 121: the thirty-sixth sweep, the first of a sixth pass (Dec 11, 2026, 9:05 AM MT, clock read)
 
 Head: agent/elites-sweep ee1734cdfacfbc56c0fa0703e443e4ee8256abbe (tree a8fab931), the one child of 4095de35;
