@@ -676,7 +676,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * for card G1 on l.628): evenly round the ring wall, the first half a step round from the line from the
    * ring's middle to the rider, so that he stands as far from the two nearest as he can; a mark nearer him
    * than the card's length is left out. A mark on whose point a guard cannot stand is told beside it on the
-   * wall, or left out (entryMarks).
+   * wall, or left out (entryMarks). No mark lies under the Warlord or under his standard's foot (the keeper's
+   * row O2935): the four are turned together by the least turn that clears the two (entryMarks).
    */
   function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy, skipped: () => void): void {
     const kit = kitFor(state, ctx);
@@ -760,9 +761,14 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * as before, after the turn; the walk off a solid tries no point nearer a kept place than that length.
    * Should no turn clear them (a ring so small that the kept places leave no even laying: none of the
    * data), the four are not turned, and a mark nearer a kept place than the length is left out (l.29).
+   * The least turn is also the kindest to the rider: the old laying sets the two nearest marks half a
+   * share from his bearing, as far as they can stand, and a turn brings the nearest that much of a bearing
+   * nearer him; so where the least turn leaves a mark nearer him than the length, every turn that clears
+   * the kept places does, and no other turn is tried for his sake.
    * The land's own marks (seams, marksOf) are not turned; a caller that names no place to keep clear of
-   * (the seam `helpers`, before the first call) has the old laying. To undo: `turn` below is always none,
-   * and no point is asked for `apart`.
+   * has the old laying. The seam `helpers`, where no call has laid the marks, names his feet, and his
+   * standard's foot where it stands planted. To undo: `turn` below is always none, and no point is asked
+   * for `apart`.
    */
   function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number, keep: readonly Vec[] = []): { x: number; y: number }[] {
     const rider = state.rider.pos;
@@ -943,8 +949,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const kit = kitFor(state, ctx);
       const own = warlordOwn(fight);
       let room = Math.min(count, capFor(state, ctx, fight, body) - liveHelpers(state));
-      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
-      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim));
+      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them:
+      // clear of his feet and of his standard's foot where it stands planted (O2935, entryMarks; the boss
+      // roles' builder's word of Dec 10, 2026, 10:09 PM MT). A standard not planted yet stands nowhere.
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim, own.planted ? [body.pos, own.banner] : [body.pos]));
       for (const mark of marks) {
         if (room <= 0) break;
         const guard = frame.helper(state, ctx, fight, behaviour, mark);
