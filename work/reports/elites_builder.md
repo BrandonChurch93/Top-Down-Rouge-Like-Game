@@ -2,6 +2,50 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 134: the fifty-fifth sweep, the last of the second set: 14 of 15 stood, none held, each changes nothing (Dec 11, 2026, 2:53 PM MT, clock read)
+
+Head: agent/elites-sweep f11a144322a3745567b399feba53132f904c71a0 (tree 560cc6d9; two commits over 9b2e40f2,
+the sweep's 3039bb6c and one that strikes a wrong word from its note; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +46; no file of src). Pushed and read back at GitHub. Free
+disk 6346 MB.
+
+MEASURED on that head (2:51 PM to 2:52 PM): the fast folder with tests/engine-math.test.ts (real-loop and
+soak files left out) 66 files, 3330 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs
+--check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole
+npm test, the build, tests/lands.
+
+THE SWEEP. Seed 55, 2:33:34 PM to 2:45:39 PM, alone, with the tool's EVERY=1 (ELITES 133): the 15 changes
+left of the second set, all of cards.ts `build` (l.621, l.689, l.690), each made alone, 1 caught, 14 stood,
+none without an end. Caught, by operator: " ?? " to " || " 1 of 14; ".some(" to ".every(" 0 of 1. The one
+caught is "after: c.after ?? null" with "||" (a card that follows the first of its hand, whose number is
+nought). The four files equal to the kept copies by cmp after it, no vitest left running.
+
+CHANGE NOTHING, fourteen. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128
+hashes with each as without):
+- " ?? " to " || ", thirteen. The left side is a number that is nought either way (l.621 "lay: m.lay ?? 0",
+  l.689 "stays: c.stays ?? 0"); a yes or no whose other side is no (l.689 "open", "glamour"; l.690
+  "instead"); a thing (l.690 "again", "chain", "summon", "spill", "death", "patch", "prop"); or a name
+  (l.690 "trim: c.trim ?? null": the two part only for a trim of no letter). HELD AS A FACT at the foot,
+  green with the change (MEASURED 2:48 PM) and without: a trim a card bears is a name of at least one
+  letter, and no plain card bears one.
+- cards.ts l.689, the outer ".some(" of `whole` ("c.acts.some((a) => a.marks.some(") with ".every(": the two
+  part only for a card with an act that hurts and an act that does not, or a card of no act; no card of the
+  32, plain or veteran, is one (STATED, my probe of the cards both ways). HELD AS A FACT at the foot, green
+  with the change (MEASURED 2:48 PM) and without: every card with a mark that hurts, in any of its acts, is
+  bound to begin whole in the window (O925). With the fifty-third's it says `whole` of every card both ways.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 55 (ELITES 133's figures and this sweep's): 1,277 changes, 1,030 caught, 2 did not end,
+245 stood: 93 held, 144 change nothing, 8 named and not held; beside them 2 made by hand, held. 1,533 rows.
+
+THE TOOL'S COUNT at seed 56, read on agent/elites-sweep, with 55 written into the tool as a pass's end and
+without: 0 changes left of play.ts, cards.ts, reads.ts, way.ts. BOTH SETS ARE WHOLE: every change of the
+first set (16 operators) and of the second (20) that the tool finds in play.ts, cards.ts, reads.ts and
+way.ts has been made once, alone, against the fast folder.
+
+Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1.
+
 ## ELITES 133: the fifty-fourth sweep, five lines' pass of the second set: 3 of 5 stood, none held, one named (Dec 11, 2026, 2:33 PM MT, clock read)
 
 Head: agent/elites-sweep 9b2e40f244770cfd324bd505a66229ba2696efec (tree 8959c0b3, parent d5b68044; one file,
