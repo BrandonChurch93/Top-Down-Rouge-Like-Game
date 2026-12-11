@@ -1,19 +1,21 @@
-// The clauses of src/sim/weapons/frame.ts l.95 to l.596 that no test seen held, found by a probe of hand-made
+// The clauses of src/sim/weapons/frame.ts l.95 to l.911 that no test seen held, found by a probe of hand-made
 // changes of that file, one at a time (work/reports/weapons_builder.md). Tests alone: frame.ts is not touched.
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW). Every loop is a count of
 // ticks or of a list. No number of the game is typed: every name, time, length and place is read from the
 // data, from the level's own walls or from the build the game made. A test that lays a thing by hand no build
 // of the game reaches says so.
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
 import { WEAPON_BEATS, stubField } from '../../../src/sim/contract/index';
-import type { AnyShape, Bounds, FieldModule, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Bounds, DataId, Enemy, EnemyHit, FieldModule, Vec } from '../../../src/sim/contract/index';
 import {
-  TURN, aimable, beat, beatWay, cycle, densestSpot, dist, facingAngle, inCapsule, inRing, inSector, nearest, nearestFirst, num, nums, periodS, row,
-  rowFlag, rowHas, show, spotsNear, strikeProps, toViewEdge, wallStop, wrap, writeShapes,
+  PERCENT, TURN, addRot, addShock, aimable, beat, beatWay, bossSteps, cycle, deal, densestSpot, dist, facingAngle, guardFacts, hit, inCapsule, inRing,
+  inSector, killsForHalo, killsNoted, mutationId, nearest, nearestFirst, num, nums, openBooks, periodS, row, rowFlag, rowHas, send, show, spotsNear,
+  stepped, strikeProps, takeKills, toViewEdge, wallStop, wrap, writeShapes,
 } from '../../../src/sim/weapons/frame';
-import type { Body, Fire } from '../../../src/sim/weapons/frame';
+import type { Body, Books, Fire } from '../../../src/sim/weapons/frame';
+import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { ridden, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
@@ -633,5 +635,318 @@ describe('frame.ts l.592 to l.597: the breakable props a hit\'s shape reaches', 
     const out = ids[ONE]!;
     strikeProps(fireOf(fx), (b) => b.hurtRadius !== fx.state.field.props.find((p) => p.id === out)!.radius);
     expect(given).toEqual(ids.filter((id) => id !== out).map((id) => ({ id, by: fx.slot.item })));
+  });
+});
+
+describe('frame.ts l.633 to l.911: the hit, the kill effects, one damage event under the marks and the ledgers', () => {
+  const any = (): WeaponFixture => weaponFixture(bases[NONE]!, ONE);
+  const far = settingNumber('aim_view_margin_L');
+  const shockBonus = settingNumber('status_shock_bonus');
+  const rotBonus = settingNumber('status_rot_damage_taken');
+  const rotS = settingNumber('status_rot_s');
+  /** The lines of the mount by their ids: the elements of the pool's weapons, in the pool's order. */
+  const lines = [...new Set(bases.map((id) => factsOf(id)!.element.toLowerCase()))].map((name) => mutationId(name));
+  const [X, Y, Z] = [lines[NONE]!, lines[ONE]!, lines[TWICE]!];
+  /** An amount of the test's own: the knight's full health, a number the build made (none typed). */
+  const amountOf = (fx: WeaponFixture): number => fx.state.rider.maxHp;
+  /** A body with a health of its own, so that a blow can take it. */
+  const mortal = (fx: WeaponFixture, hp: number, form: Enemy['form'] = 'regular'): Enemy => {
+    const e = still(fx, far, NONE, form);
+    e.maxHp = hp;
+    e.hp = hp;
+    return e;
+  };
+  /** A direct hit as a weapon or a line sends it to `deal`, before Shock and Rot. */
+  const sentOf = (e: Enemy, weapon: DataId, amount: number, kind: EnemyHit['kind'] = 'direct'): EnemyHit => ({ enemyId: e.id, amount, weapon, crit: false, kind });
+  /** A firing under another id: a line of the mount lays a mark as a weapon does, under its own id. */
+  const as = (fx: WeaponFixture, id: DataId): Fire => ({ ...fireOf(fx), id });
+
+  /** The ledgers of a test: the room each id is given (all there is where none is named), and what was asked and written. */
+  interface Ledgers extends Books { asked: [DataId, number | undefined][]; written: [DataId, number][] }
+  const ledgers = (rooms: Record<string, number> = {}): Ledgers => {
+    const out: Ledgers = {
+      asked: [], written: [],
+      room(weapon, held) {
+        out.asked.push([weapon, held]);
+        return rooms[weapon] ?? Infinity;
+      },
+      paid(weapon, dealt) {
+        out.written.push([weapon, dealt]);
+      },
+    };
+    openBooks(out);
+    return out;
+  };
+  // Nothing of a test lives into the next: the ledgers are shut and the kill effects taken.
+  afterEach(() => {
+    openBooks(undefined);
+    takeKills();
+  });
+  const near = (got: [DataId, number | undefined][], want: [DataId, number | undefined][]): void => {
+    expect(got.map((g) => g[NONE])).toEqual(want.map((w) => w[NONE]));
+    for (let i = NONE; i < want.length; i++) {
+      if (want[i]![ONE] === undefined) expect(got[i]![ONE], `${i}`).toBeUndefined();
+      else expect(got[i]![ONE], `${i}`).toBeCloseTo(want[i]![ONE]!, DIGITS);
+    }
+  };
+
+  it('l.635: a hit that says nothing of where it comes from comes from the knight\'s place, as it stands off his start; one that says no place carries none', () => {
+    const fx = any();
+    const r = fx.state.rider;
+    const ride = fx.state.build.derived.mountSpeed;
+    r.pos = { x: r.pos.x + ride, y: r.pos.y - ride * HALF };
+    const e = still(fx, far, NONE);
+    hit(fireOf(fx), e, amountOf(fx));
+    hit(fireOf(fx), e, amountOf(fx), { from: null });
+    expect(fx.hits.length).toBe(TWICE);
+    expect(fx.hits[NONE]!.from).toEqual(r.pos);
+    expect(fx.hits[NONE]!.from).not.toBe(r.pos);
+    expect(Object.keys(fx.hits[ONE]!)).not.toContain('from');
+    expect(guardFacts(fx.state, {})).toEqual({ kind: 'direct', from: r.pos });
+  });
+
+  it('l.706 to l.723: Halo is asked for each kill effect once: a second asking on a tick gives the kills since the first, and the count begins anew when the kills are taken', () => {
+    const fx = any();
+    const blow = amountOf(fx);
+    const kill = (): void => {
+      expect(send(fireOf(fx), mortal(fx, blow * HALF), blow).killed).toBe(true);
+    };
+    takeKills();
+    kill();
+    expect(killsForHalo()).toBe(ONE);
+    expect(killsForHalo()).toBe(NONE);
+    kill();
+    kill();
+    expect(killsForHalo()).toBe(TWICE);
+    expect(takeKills().length).toBe(ONE + TWICE);
+    kill();
+    expect(killsForHalo()).toBe(ONE);
+  });
+
+  it('l.715: the kill effects noted so far are given as a list of the asker\'s own: emptied by him, the frame\'s stand', () => {
+    const fx = any();
+    const blow = amountOf(fx);
+    takeKills();
+    send(fireOf(fx), mortal(fx, blow * HALF), blow);
+    const mine = killsNoted();
+    expect(mine.length).toBe(ONE);
+    mine.length = NONE;
+    expect(killsNoted().length).toBe(ONE);
+    expect(takeKills().length).toBe(ONE);
+  });
+
+  it('l.740: a health under nothing counts as nothing left: the steps of a boss at such a health are those of its whole bar', () => {
+    const fx = any();
+    const boss = mortal(fx, amountOf(fx), 'boss');
+    const all = bossSteps(boss, NONE);
+    expect(all).toBeGreaterThan(NONE);
+    expect(bossSteps(boss, -boss.maxHp)).toBe(all);
+    expect(bossSteps(boss, -boss.maxHp * HALF)).toBe(all);
+  });
+
+  it('l.753, AS BUILT, laid by hand (the boss\'s frame names a part or the boss itself in the fight\'s list): a body of the boss module that is no part, no boss and no giant goes by no health steps, though the fight\'s list names it', () => {
+    const fx = any();
+    const boss = mortal(fx, amountOf(fx), 'boss');
+    const other = mortal(fx, amountOf(fx), 'elite');
+    other.owner = 'boss';
+    const now = fx.state.clock.tick;
+    fx.state.boss = {
+      fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: boss.id, stage: 'fight', warningUntil: now, ring: null,
+      open: false, openUntil: now, own: {}, enemyIds: [boss.id, other.id],
+    };
+    expect(stepped(other, fx.state)).toBe(false);
+    expect(stepped(boss, fx.state)).toBe(true);
+  });
+
+  it('l.789: one blow that takes a boss from its whole bar to nothing notes every step of the bar, and its death on the last alone', () => {
+    const fx = any();
+    const boss = mortal(fx, amountOf(fx), 'boss');
+    const all = bossSteps(boss, NONE);
+    expect(all).toBeGreaterThan(ONE);
+    takeKills();
+    expect(send(fireOf(fx), boss, boss.maxHp).killed).toBe(true);
+    const noted = takeKills();
+    expect(noted.length).toBe(all);
+    expect(noted.map((k) => k.died)).toEqual(noted.map((_, i) => i === all - ONE));
+  });
+
+  it('l.807 to l.824, AS BUILT, laid by hand (no weapon says `plain` today): a plain hit rolls no crit at a crit chance of the whole, takes no Smite on an elite, no Shock and no Rot, leaves the Shock on the body, is counted under the weapon and its kill is noted, rotted', () => {
+    const fx = any();
+    fx.state.build.derived.critChancePct = PERCENT;
+    const blow = amountOf(fx);
+    const e = mortal(fx, blow * HALF, 'elite');
+    addShock(fireOf(fx), e);
+    addRot(fireOf(fx), e, rotS);
+    fx.ctx.takeEvents();
+    takeKills();
+    const before = fx.state.stats.damageByWeapon[fx.slot.item] ?? NONE;
+    const got = hit(fireOf(fx), e, blow, { plain: true, smite: true });
+    const basis = blow * fx.state.build.derived.damageMult;
+    expect(got).toEqual({ dealt: blow * HALF, killed: true, basis, amount: basis, crit: false });
+    expect(fx.hits.length).toBe(ONE);
+    expect(fx.hits[NONE]!.amount).toBe(basis);
+    expect(fx.hits[NONE]!.crit).toBe(false);
+    expect(Object.keys(fx.hits[NONE]!)).not.toContain('smite');
+    expect(Object.keys(fx.hits[NONE]!)).not.toContain('shockSpent');
+    expect((e.status as Record<string, unknown>)['shock']).toBeDefined();
+    expect(fx.state.stats.damageByWeapon[fx.slot.item]).toBe(before + blow * HALF);
+    expect(takeKills()).toEqual([{ id: e.id, x: e.pos.x, y: e.pos.y, rotted: true, died: true }]);
+  });
+
+  it('l.808, the draw laid by hand: at a crit chance of nothing no hit crits, also on a draw of nothing; at any chance over nothing that draw crits', () => {
+    const fx = any();
+    (fx.ctx as { stream: unknown }).stream = () => ({ next: () => NONE });
+    const e = still(fx, far, NONE);
+    fx.state.build.derived.critChancePct = NONE;
+    expect(hit(fireOf(fx), e, amountOf(fx)).crit).toBe(false);
+    fx.state.build.derived.critChancePct = PERCENT * HAIR;
+    expect(hit(fireOf(fx), e, amountOf(fx)).crit).toBe(true);
+  });
+
+  it('l.906: a body that stood rotted and falls to an amount sent as it stands is noted rotted', () => {
+    const fx = any();
+    const blow = amountOf(fx);
+    const e = mortal(fx, blow * HALF);
+    addRot(fireOf(fx), e, rotS);
+    takeKills();
+    expect(send(fireOf(fx), e, blow).killed).toBe(true);
+    expect(takeKills().map((k) => k.rotted)).toEqual([true]);
+    const clean = mortal(fx, blow * HALF);
+    send(fireOf(fx), clean, blow);
+    expect(takeKills().map((k) => k.rotted)).toEqual([false]);
+  });
+
+  it('l.849 to l.852 (game-plan/BALANCE-build.md l.198): a weapon\'s Shock is a factor of the hit itself: a line\'s own event that takes it asks its own ledger alone, for the whole, and is written there whole; a weapon\'s hit that takes it likewise', () => {
+    for (const own of [X, bases[NONE]!]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      const books = ledgers();
+      const sent = sentOf(e, own, amountOf(fx));
+      const whole = amountOf(fx) * (ONE + shockBonus);
+      expect(deal(fx.state, fx.ctx, e, sent, { share: ONE }).dealt).toBe(whole);
+      expect(sent.amount).toBe(whole);
+      expect(books.asked).toEqual([[own, undefined]]);
+      expect(books.written).toEqual([[own, whole]]);
+    }
+  });
+
+  /** A line's Shock of half the bonus, a weapon's Rot and a line's Rot of twice it on a body: the parts of one event of `amount`. */
+  const marked = (fx: WeaponFixture, e: Enemy) => {
+    addRot(fireOf(fx), e, rotS);
+    addRot(as(fx, Z), e, rotS, rotBonus * TWICE);
+    const shockMult = ONE + shockBonus * HALF;
+    const under = amountOf(fx) * (ONE + rotBonus);
+    const byShock = under * (shockMult - ONE);
+    const byRot = ((under + byShock) * (rotBonus * TWICE - rotBonus)) / (ONE + rotBonus);
+    return { charge: { share: HALF, weapon: Y }, under, byShock, byRot, whole: amountOf(fx) * shockMult * (ONE + rotBonus * TWICE) };
+  };
+
+  it('l.859 to l.871: each ledger is asked with what the same event holds already: a line\'s own event its own amount, then the Shock\'s gain over it; a weapon\'s hit nothing, then the Shock\'s gain; and each part is written to its own', () => {
+    for (const own of [X, bases[NONE]!]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      const m = marked(fx, e);
+      const books = ledgers();
+      const sent = sentOf(e, own, amountOf(fx));
+      deal(fx.state, fx.ctx, e, sent, m.charge);
+      const held = own === X ? m.under : NONE;
+      near(books.asked, [[own, undefined], [Y, held], [Z, held + m.byShock]]);
+      near(books.written, [[own, m.under], [Y, m.byShock], [Z, m.byRot]]);
+      // No ledger clips it: the hit is the whole, Shock then the stronger Rot, to the last bit.
+      expect(sent.amount).toBe(m.whole);
+      expect(m.under + m.byShock + m.byRot).toBeCloseTo(m.whole, DIGITS);
+    }
+  });
+
+  it('l.862, l.875: a line\'s own event its ledger has room for half of lands that half, and the Shock\'s gain over that half: not the whole', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const amount = amountOf(fx);
+    const books = ledgers({ [X]: amount * HALF });
+    const sent = sentOf(e, X, amount);
+    deal(fx.state, fx.ctx, e, sent, { share: HALF, weapon: Y });
+    const gain = amount * HALF * shockBonus * HALF;
+    expect(sent.amount).toBeCloseTo(amount * HALF + gain, DIGITS);
+    near(books.written, [[X, amount * HALF], [Y, gain]]);
+  });
+
+  it('l.865, l.866, l.875 (BALANCE-build.md l.198, "clip just the bonus and still land the underlying hit"): a line\'s Shock whose ledger has room for half its gain adds that half to a weapon\'s hit, which lands whole under it', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const amount = amountOf(fx);
+    const want = amount * shockBonus * HALF;
+    const books = ledgers({ [Y]: want * HALF });
+    const sent = sentOf(e, bases[NONE]!, amount);
+    deal(fx.state, fx.ctx, e, sent, { share: HALF, weapon: Y });
+    expect(sent.amount).toBeCloseTo(amount + want * HALF, DIGITS);
+    expect(sent.shockSpent).toBe(true);
+    near(books.written, [[bases[NONE]!, amount], [Y, want * HALF]]);
+  });
+
+  it('l.871, l.872, l.875: a line\'s Rot whose ledger has room for half its gain adds that half to a weapon\'s hit; with room for none, the hit lands as with no Rot', () => {
+    for (const share of [HALF, NONE]) {
+      const fx = any();
+      const e = still(fx, far, NONE);
+      addRot(as(fx, Z), e, rotS, rotBonus);
+      const amount = amountOf(fx);
+      const want = amount * rotBonus;
+      const books = ledgers({ [Z]: want * share });
+      const sent = sentOf(e, bases[NONE]!, amount);
+      deal(fx.state, fx.ctx, e, sent);
+      expect(sent.amount).toBeCloseTo(amount + want * share, DIGITS);
+      near(books.asked, [[bases[NONE]!, undefined], [Z, NONE]]);
+    }
+  });
+
+  it('l.869 (BALANCE-build.md l.171): under a weapon\'s Rot that is the stronger, a line\'s Rot adds nothing and its ledger is not asked: the hit gains the weapon\'s Rot alone', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    addRot(fireOf(fx), e, rotS, rotBonus * TWICE);
+    addRot(as(fx, Z), e, rotS, rotBonus);
+    const books = ledgers();
+    const sent = sentOf(e, bases[NONE]!, amountOf(fx));
+    deal(fx.state, fx.ctx, e, sent);
+    expect(sent.amount).toBe(amountOf(fx) * (ONE + rotBonus * TWICE));
+    expect(books.asked).toEqual([[bases[NONE]!, undefined]]);
+    expect(books.written).toEqual([[bases[NONE]!, sent.amount]]);
+  });
+
+  it('l.877: a line\'s own event its ledger has no room for is not sent, nor a status\'s tick that comes to nothing; a weapon\'s hit of nothing is sent', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const books = ledgers({ [X]: NONE });
+    expect(deal(fx.state, fx.ctx, e, sentOf(e, X, amountOf(fx)))).toEqual({ dealt: NONE, killed: false });
+    expect(deal(fx.state, fx.ctx, e, sentOf(e, bases[NONE]!, NONE, 'status'))).toEqual({ dealt: NONE, killed: false });
+    expect(fx.hits.length).toBe(NONE);
+    expect(books.written).toEqual([]);
+    expect(deal(fx.state, fx.ctx, e, sentOf(e, bases[NONE]!, NONE))).toEqual({ dealt: NONE, killed: false });
+    expect(fx.hits.length).toBe(ONE);
+  });
+
+  it('l.885: an event the body took nothing of is written in no ledger', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    e.gone = true;
+    const books = ledgers();
+    expect(deal(fx.state, fx.ctx, e, sentOf(e, X, amountOf(fx)), { share: HALF, weapon: Y })).toEqual({ dealt: NONE, killed: false });
+    expect(books.written).toEqual([]);
+  });
+
+  it('l.886 to l.892 (frame.ts l.843, the PICK): of an event the body took half of, each part is written in its ledger by half; an event of no mark is written by what the body took', () => {
+    const fx = any();
+    const e = still(fx, far, NONE);
+    const m = marked(fx, e);
+    e.hp = m.whole * HALF;
+    const books = ledgers();
+    const sent = sentOf(e, X, amountOf(fx));
+    expect(deal(fx.state, fx.ctx, e, sent, m.charge)).toEqual({ dealt: m.whole * HALF, killed: true });
+    near(books.written, [[X, m.under * HALF], [Y, m.byShock * HALF], [Z, m.byRot * HALF]]);
+
+    const plain = any();
+    const third = amountOf(plain) * THIRD;
+    const body = mortal(plain, third);
+    const other = ledgers();
+    deal(plain.state, plain.ctx, body, sentOf(body, X, amountOf(plain)));
+    expect(other.written).toEqual([[X, third]]);
   });
 });
