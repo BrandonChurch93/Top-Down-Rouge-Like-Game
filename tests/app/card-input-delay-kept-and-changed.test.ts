@@ -37,13 +37,18 @@
 //          is longer, and the rules hold the choice.
 //       5. THE CHEST, on the wide window, for each such choice: the row set under the Pause; after Not now,
 //          Collect is dead on the summary the show's own end draws for the steps of the choice.
+//       6. THE WALK, on every window, the longest choice: from the Pause of a ride the Settings are opened,
+//          the group that shows the row is found, the row is stepped by its arrows with the keys, and Escape
+//          leads back to the Pause; the view shows the choice, the second hand counts it and the rules hold
+//          it; on the wide window Collect is dead on the next chest's summary for the steps of the choice.
 // THE CONTROLS of the making, held in the same tests: this head writes the key into the ride's options and
 // into its stored start (else nothing would be taken out); the store takes the record without it; the page
 // opened again reads a ride that names the key in neither place.
 // NOT HELD HERE: a record written by a build of before in that build's own bytes (the ride here is this
 // build's, with the key taken out by hand and kept through the save's own door, `checkpoint`); a reroll, a
-// refill and a chain's swap; the walk of the Settings' own row from the Pause (the row is set through the
-// store its arrows write to, as tests/app/card-input-delay-app-counts.test.ts sets it); the Revive prompt's
+// refill and a chain's swap; the walk of the Settings' row by a pointer or a controller, and for the choices
+// other than the longest (4 and 5 set those through the store the row's arrows write to, as
+// tests/app/card-input-delay-app-counts.test.ts sets it); the Revive prompt's
 // guard, which keeps the data's number (src/sim/contract/state.ts, NOT EVERY READER); the shorter entrance of
 // Reduce Motion (every page here rides with it off); a built page; real keys.
 // No number of the game is typed: the choices are the plan's row read by src/ui/settings-rows.ts, the steps
@@ -53,7 +58,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { createCore } from '../../src/app/core';
+import { PAUSE_SETTINGS, SETTINGS, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { momentData } from '../../src/app/hand-moment/data';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
@@ -69,6 +74,7 @@ import type { Ctx, Modules, Recipe, State } from '../../src/sim/index';
 import { chestOf } from '../../src/ui/binders/chest';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
 import { RESUME } from '../../src/ui/binders/resume_panel';
+import { lessControl, moreControl } from '../../src/ui/binders/settings';
 import { MAIN_MENU as TO_MAIN, RIDE } from '../../src/ui/binders/title';
 import { choiceAt, choiceValue, settingRow } from '../../src/ui/settings-rows';
 import type { ChoiceRow } from '../../src/ui/settings-rows';
@@ -90,6 +96,10 @@ const MAIN = 'main_menu';
 const PANEL = 'resume_panel';
 const SUMMARY = 'summary';
 const ENTER = 'Enter';
+const TAB = 'Tab';
+const ESC = 'Escape';
+const PAGE: KeyGround = 'page';
+const TAB_ROLE = 'tab';
 const ON_HAND: KeyGround = 'hand';
 const NOT_TAKEN = 'none';
 /** The Pause: its control, its screen and the reason the rules give its checkpoint (src/app/core.ts, `PAUSED`). */
@@ -305,6 +315,42 @@ describe('fault 46, row O3146, (a): a ride kept before the key was, taken up on 
   });
 });
 
+/** The longest choice of the row. */
+const LONGEST = ROW.choices.reduce((most, choice) => (stepsOf(choice) > stepsOf(most) ? choice : most));
+/** A key pressed once on the page's ground; what the taker said, null where the key says nothing there. */
+function key(core: Core, focus: Focus, code: string): string | null {
+  const controls = composed(core).controls;
+  focus.on(core.screen(), controls);
+  const intent = keyIntent(code, PAGE, false, core.bindings());
+  return intent === null ? null : takeIntent(core, focus, controls, intent);
+}
+/**
+ * Under the Pause of a ride: the Settings, the group that shows the row, the row stepped to `choice` by its
+ * arrows with the keys, Escape back to the Pause (the walk of tests/app/card-input-delay-row-sets-the-guard.test.ts,
+ * which goes from the Title). What the view showed of the row before the way back.
+ */
+function setByTheWalk(core: Core, choice: string, where: string): string | number {
+  expect(core.act(PAUSE_SETTINGS), `${where}: the Pause opens the Settings`).toBe('screen');
+  expect(core.screen().id).toBe(SETTINGS);
+  const focus = new Focus();
+  const controls = () => composed(core).controls;
+  const shown = (): string | number => (core.view() as { values: Record<string, string | number> }).values[SETTING]!;
+  const arrows = [lessControl(SETTING), moreControl(SETTING)];
+  const group = controls().filter((c) => c.role === TAB_ROLE).find((tab) => { core.act(tab.id); return controls().some((c) => arrows.includes(c.id)); });
+  if (group === undefined) throw new Error(`${where}: no group of the Settings over the Pause shows the row "${SETTING}".`);
+  const want = ROW.choices.indexOf(choice);
+  for (let n = 0; n < ROW.choices.length && choiceAt(ROW, shown()) !== want; n += 1) {
+    const arrow = choiceAt(ROW, shown()) > want ? lessControl(SETTING) : moreControl(SETTING);
+    for (let t = 0; t <= controls().length && focus.on(core.screen(), controls()) !== arrow; t += 1) key(core, focus, TAB);
+    if (focus.on(core.screen(), controls()) !== arrow) throw new Error(`${where}: the focus does not reach "${arrow}" by Tab.`);
+    key(core, focus, ENTER);
+  }
+  const showed = shown();
+  for (let n = 0; n <= controls().length && core.screen().id !== PAUSE; n += 1) key(core, focus, ESC);
+  if (core.screen().id !== PAUSE) throw new Error(`${where}: Escape does not lead back to the Pause; the screen is ${JSON.stringify(core.screen())}.`);
+  return showed;
+}
+
 /** A ride with its first hand taken and the ride on again; then the Pause, where `set` is laid in the row, and the ride on: the second hand's first press. */
 async function secondHand(window: string, set?: string): Promise<{ taken: number; rules: number }> {
   const at = await page(window, true);
@@ -332,6 +378,28 @@ describe('fault 46, row O3146, (b): the row changed inside a ride, under the Pau
         if (now.taken !== owed) wrong.push(`${choice} s set: a press of the second hand is first taken after ${now.taken} steps, owed ${owed}`);
       }
       expect(wrong, `${window}: with the row left alone a press of the second hand is first taken after ${plain.taken} steps; the entrance is ${ENTRANCE} steps`).toEqual([]);
+    });
+  }
+
+  for (const window of WINDOWS) {
+    it(`${window}: (b) 6. THE WALK: the row stepped to its longest choice in the Settings opened from the Pause, by the keys; the view shows it, the second hand counts it and the rules hold it`, { timeout: KEPT_AND_CHANGED_MS }, async () => {
+      expect(stepsOf(LONGEST), `${window}: THE CONTROL: the longest choice is not the start value`).not.toBe(stepsOf(START));
+      const plain = await secondHand(window);
+      const at = await page(window, true);
+      expect(at.core.act(RIDE)).toBe('screen');
+      at.core.step();
+      handTaken(at, `${window}, the first hand`);
+      stepUntil(at.core, `${window}: the ride after the first hand`, () => at.core.screen().id === HUD);
+      pauseOf(at.core);
+      const showed = setByTheWalk(at.core, LONGEST, window);
+      expect(choiceAt(ROW, showed), `${window}: the row shows ${JSON.stringify(showed)} after the walk`).toBe(ROW.choices.indexOf(LONGEST));
+      rideOn(at.core);
+      const taken = handTaken(at, `${window}, the second hand after the walk`);
+      expect(rulesGuard(at.core), `${window}: the guard the rules hold on the second hand, in steps`).toBe(stepsOf(LONGEST));
+      expect(taken, `${window}: a press of the second hand is first taken after as many steps as the choice owes; with the row left alone after ${plain.taken}`).toBe(plain.taken + heardAt(stepsOf(LONGEST)) - heardAt(stepsOf(START)));
+      if (window !== WIDE) return;
+      stepUntil(at.core, `${window}: the ride after the second hand`, () => at.core.screen().id === HUD);
+      expect(collectDead(at, `${window}, after the walk`), `${window}: the steps Collect is dead on the next chest's summary`).toBe(stepsOf(LONGEST));
     });
   }
 
