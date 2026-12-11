@@ -5,8 +5,11 @@ it"; l.153 asks that "the paint checks of the marks still pass" with the light o
 painter's; this reads only how the px inside a mark's footprint move between the game as it is, the light and the
 named fallback, at one state of a stored ride in which the rules hold a mark (found by the still tool's --scan).
   node tests/world/light/dev/light-still.mjs --windows wide --ride <file> --to <step> --cost 0 --look <look> --out <dir>
-  python3 tests/world/light/dev/mark-probe.py <dir>
-It writes the record ../proof/mark-probe.json and the leaf of the first mark it reads.
+  python3 tests/world/light/dev/mark-probe.py <dir> [--as <words> --slug <word> [--see <file of text>]]
+It writes the record ../proof/mark-probe.json and the leaf of the first mark it reads. `--as`: another mark's
+leaf beside the first (a boss's): the words name the leaf, the slug its record ../proof/mark-probe-<slug>.json,
+the look is the land's as it stands, and what its maker sees on it is the file's text, written after a look at
+the leaf (without it the leaf says that nobody has looked yet).
 THE FOOTPRINT: the hazard's own shape as the rules hold it (the page writes it into FACTS.json), a sector or a
 circle, laid through the still's own view. THE BAND: the px within BAND_L of the footprint's line, in which the
 painter lays the mark's dark rim and bright line (the painted mark is grown from the footprint, so the probe
@@ -34,8 +37,19 @@ def lum(im):
     return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
 
 
+def lab(rgb):
+    """CIE L*a*b* of one sRGB colour (D65), for the difference of two colours as an eye takes it (dE of 1976)."""
+    c = np.asarray(rgb, float) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    x, y, z = (np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]) @ c) / np.array([0.9505, 1, 1.089])
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    return np.array([116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))])
+
+
 def main():
     d = sys.argv[1]
+    opt = {sys.argv[i]: sys.argv[i + 1] for i in range(2, len(sys.argv) - 1, 2)}
+    named = opt.get('--as')
     facts = json.load(open(os.path.join(d, 'FACTS.json')))
     win = facts['windows'][WINDOW]
     W, H = win['width'], win['height']
@@ -82,6 +96,17 @@ def main():
                 'mostDarkerOf255': int(-dl[foot].min()) if (dl[foot] < 0).any() else 0, 'mostBrighterOf255': int(dl[foot].max()) if (dl[foot] > 0).any() else 0}}
             if row['rimAgainstTheBand']: row['rimAgainstTheBand'][mode] = ratio(float(np.median(l[rim])), float(np.median(l[rest])))
             if row['lineAgainstTheBand']: row['lineAgainstTheBand'][mode] = ratio(float(np.median(l[line])), float(np.median(l[rest])))
+        # THE FILL AGAINST THE GROUND BESIDE IT: the px of the footprint farther than the band's fifth from its
+        # line against the px outside it between 0.3 and 1 L of the line, both without the px that never move
+        # (bodies, bars, effects drawn after the light): their medians, and how far apart they are as colours
+        deep = (inside > min(0.6, (shape.get('rOuter', 9) - shape.get('rInner', 0)) / 3 if shape['kind'] == 'sector' else 0.6) * px) & ~same
+        beside = (inside < -0.3 * px) & (inside > -1.0 * px) & ~same
+        if deep.sum() >= 100 and beside.sum() >= 100:
+            row['fillAgainstTheGroundBeside'] = {}
+            for mode, im in [('the game as it is', today)] + list(stills.items()):
+                a, b = np.median(im[deep], 0), np.median(im[beside], 0)
+                la, lb = lab(a), lab(b)
+                row['fillAgainstTheGroundBeside'][mode] = {'fill': [int(v) for v in a], 'ground': [int(v) for v in b], 'dE76': round(float(np.linalg.norm(la - lb)), 1), 'chromaOfTheFill': round(float(math.hypot(la[1], la[2])), 1)}
         out['marks'].append(row)
         if leaf is None: leaf = (row, shape, stills, same, band, rim, line)
     out['label'] = ("MEASURED on these stills by their px: one state of one ride, one window, software drawing. Not the marks' paint checks (the marks' painter's). "
@@ -95,8 +120,9 @@ def main():
         lit = row['against the game as it is']['light']['footprint']; fb = row['against the game as it is']['fallback']['footprint']
         page = Page('Dusk Knight, working: a ground danger mark under the light (the light and the grade, P6): what the light moves in it and what it leaves')
         page.text(f"kit/03-METHOD.md l.152: \"Marks, enemy shots and the outline pair are drawn after the light and are not changed by it.\" One state: the stored ride {facts['ride']} played as stored to its step "
-                  f"{facts['toStep']} (tick {win['held']['tick']}), level LA1.1, {NAMES[WINDOW]} {W}x{H}, drawn by {facts['drawing']}; R2 by {win['r2']}; the land's look with the shadows of way 3 of the shadows' leaf "
-                  f"(my pick, not ruled), the added laying on. The mark: {row['mark']}, a {row['kind']}, as the rules hold it. The crops are the game's own px, at {box[0]}, {box[1]}.", 17)
+                  f"{facts['toStep']} (tick {win['held']['tick']}), level {json.load(open(facts['ride']))['start']['level'] if named else 'LA1.1'}, {NAMES[WINDOW]} {W}x{H}, drawn by {facts['drawing']}; R2 by {win['r2']}; "
+                  + ("the land's look as it stands (a working pick, not approved)" if named else "the land's look with the shadows of way 3 of the shadows' leaf (my pick, not ruled)") +
+                  f", the added laying on. The mark: {row['mark']}, a {row['kind']}, as the rules hold it. The crops are the game's own px, at {box[0]}, {box[1]}.", 17)
         page.y += 8
         page.row([('THE GAME AS IT IS (no light)', pic(today), []),
                   ('THE LIGHT, THE GRADE AND THE CODED SHADOWS', pic(stills['light']), [f"of the footprint's {row['footprintPx']} px: {lit['brighter']} brighter (the most by {lit['mostBrighterOf255']} of 255), {lit['darker']} darker (the most by {lit['mostDarkerOf255']})"]),
@@ -117,14 +143,21 @@ def main():
             page.text("THE MARK'S LINES AGAINST THE GROUND AND THE WASH BESIDE THEM (the median of the px that do not move against the median of the band's px that do; (the lighter + 0.05) / (the darker + 0.05)): "
                       f"THE DARK RIM {rimC['the game as it is']} to 1 as the game is, {rimC['light']} with the light, {rimC['fallback']} in the fallback; "
                       f"THE BRIGHT LINE {lineC['the game as it is']} to 1 as the game is, {lineC['light']} with the light, {lineC['fallback']} in the fallback.", 18, True)
-        page.text("WHAT I SEE, not a ruling: the lines of the mark, the bars and the status signs are the same px with the light as without it (black in the first picture of the second row); the light "
+        fill = row.get('fillAgainstTheGroundBeside')
+        if named and fill:
+            page.text("THE MARK'S FILL AGAINST THE GROUND BESIDE IT (the medians of the px that move, inside the footprint and from 0.3 to 1 L outside its line; how far apart the two colours are, dE of 1976): "
+                      + '; '.join(f"{'THE GAME AS IT IS' if m == 'the game as it is' else 'THE LIGHT' if m == 'light' else 'THE FALLBACK'} {v['dE76']} (the fill {v['fill']}, the ground {v['ground']}, the fill's chroma {v['chromaOfTheFill']})" for m, v in fill.items()) + '.', 18, True)
+        if named:
+            page.text('WHAT I SEE, not a ruling: ' + (open(opt['--see']).read().strip() if '--see' in opt else 'NOT LOOKED AT YET.'), 17)
+        else:
+          page.text("WHAT I SEE, not a ruling: the lines of the mark, the bars and the status signs are the same px with the light as without it (black in the first picture of the second row); the light "
                   "does not touch them. What moves is under them: the fire's glow brightens the ground and the wash of the mark, and a body's coded shadow darkens them at its foot. Here the fire burns right "
                   "on the mark, so the ground beside the bright line is paler and the line stands a little less against it, while the dark rim stands more; the pair is laid together, so the edge still "
                   "reads. NOT MEASURED: the marks' own paint checks (the marks' painter's) with the light on; a mark on which no weapon burns; a boss's mark; the other windows and lands; a device's own drawing. "
                   "The dark and the bright px that do not move may hold a bar's or an effect's beside the mark's: the probe cannot tell them apart.", 17)
-        page.save('Dusk Knight - Working - a danger mark under the light, as it is, lit and in the fallback, and what moves', out)
+        page.save(f"Dusk Knight - Working - {named or 'a danger mark'} under the light, as it is, lit and in the fallback, and what moves", out)
     print(json.dumps({k: v for k, v in out.items() if k != 'look'}, indent=1))
-    path = os.path.join(OUT, 'mark-probe.json')
+    path = os.path.join(OUT, f"mark-probe-{opt['--slug']}.json" if named else 'mark-probe.json')
     json.dump(out, open(path, 'w'), indent=1); open(path, 'a').write('\n')
 
 
