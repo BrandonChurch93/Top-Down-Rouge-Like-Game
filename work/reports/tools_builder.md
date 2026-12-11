@@ -1,5 +1,50 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE FIVE STATES OF THE SAVE READ AGAIN BY A SCRIPT OF THE TREE (O2898, the lead's tb194 (3)): d4b7a400 CURES 1a, 2a AND 3a; 1b AND 2b STAND THERE; MAIN'S PAGE HOLDS ALL FIVE. And O2894 + O2895 as one head. Dec 10, 2026, 9:58 to 10:41 PM MT
+
+### O2894 + O2895: agent/tools-rings c6dbf661cf23f2733717d12017c289c395faa75c (mailed 10:07 PM; the lead's tb195: read, listed for the sixth in place of 7c47e911)
+
+- 240a71be: a plain merge of main caf5e0f39584da7758476ae93e2bed3e05424660 under 7c47e911, no clash. faf6f7a1: RED FIRST (MEASURED 1 failed, 14 passed). c6dbf661: package.json one line (`"page-opens": "node tools/page-opens.mjs"`, numstat 1/0; passed to me by tb194 (2)) and one line of words in tools/lib/git-hold.mjs.
+- PICK (the lead's yes, tb195): the script's name is page-opens.
+- MEASURED on c6dbf661: import-rings, page-opens, git-hold, gate-record: 4 files, 97 passed (10.86 s); gate, skips, pre-push-guards: 3 files, 71 passed (13.34 s); tsc 0; plan-values --check passes; `npm run page-opens` bare refuses (exit 1, nothing built); `npm run page-opens -- caf5e0f3...` PASS, 0 changed files of the page read; with `--always`, alone, 10:06:00 to 10:07:44 PM: build exit 0 (81 s), the page opens 3 ways.
+- NOT RUN: whole npm test, npm run marks (the cut tree), the whole page check, the gate.
+
+### O2898: agent/tools-save-states 2f2c6e7c32a31286ec872a4453e0913b9b687d35 (two commits over main caf5e0f3; 5 files, tools and tests alone)
+
+- 6efaf6b9 RED FIRST: tests/tools/save-states.test.ts asks tools/lib/save-states.mjs, not there yet (MEASURED: 1 file failed, no tests, "Cannot find module").
+- 2f2c6e7c: tools/save-states.mjs (the rider, 289 lines), tools/lib/save-states.mjs (the judge, 139 lines; opens no page, calls no git), tools/browser.mjs +10 (`launchProfile`: a browser on a profile folder of the caller's), the test (155 lines, 12 tests), and the carried reading tests/tools/save-states/d4b7a4001b6a7e3cee815a2f5511605e5f19988a.json (511 lines, 10,750 bytes).
+- What the script does: three rides of the built page at `?mode=live&window=wide`, each in a browser of its own (a second tab; the browser's own "block all cookies and site data"; the store full, then changed under the page), by the mouse and Esc; Victory through the state as tests/app/way-back-check.mjs. The words looked for are read from src/data/text.json by their keys (menu.save.other_tab, menu.save.cannot_save, menu.settings.save_ok); none is typed. Exit 0 all met, 1 a fault or a page that threw, 2 a screen not reached. `--dist`, `--text` and `--head` let it read the page of another head from a copy of its dist/.
+- What the test holds: the judge on readings made of the game's own words (each of the five turned to FAULT by its own lack, NOT READ never MET); the plan's words that ask each of the five, read in the plan file; every carried reading judged again against the cells written beside it. Red control MEASURED: the carried cell 1b turned to MET by hand: 1 failed, 11 passed; put back: 12 passed.
+
+PICKS (mine by rule 24, marked in tools/lib/save-states.mjs, easy to undo):
+1. 3a is judged by what MOVES: MET when the Retry on the changed store lays a control of the save that was not there before the press, or moves a shown line, with the store kept as the other tab wrote it. The plan names no control for "return to the existing saved profile" (exact-rules l.131). What moved is printed for a reader to judge.
+2. 1b asks only the showing (exact-rules l.129, "Other tabs show"): the notice on the Pause the old tab is put on. Whether RESUME may ride on is printed, judged by no one.
+3. 2b asks the notice on Title, Main, Pause, Victory, the world map, the Store and Settings, and none over live play (the lead's ruling of the five, tb182).
+4. The test rides no page: `npm test` holds the judge and the carried readings; the ride is the script's, by hand, on a built page.
+
+### THE FIGURES, MEASURED (headless chromium 159.0.8154.6, software drawing, the window wide, 0 other node, vite or chrome at each start)
+
+d4b7a4001b6a7e3cee815a2f5511605e5f19988a (the scaffold builder's; checked out detached, `npm run build` alone 10:20:03 to 10:21:24 PM, exit 0, 1,013 files; its dist/ and its text.json copied to /tmp/g/save/d4b7/, the script run from my branch against the copy). Three rides; the first (10:21:48 to 10:25:50 PM) did not reach five screens and is thrown away: my rider's fault, see below. The second (with stills, 10:26:38 to 10:28:48 PM) and the third (no stills, 10:31:08 to 10:32:47 PM, the one carried) say the same five cells; the pages threw 0:
+- 1a MET: Settings' Save group on the second tab, moment settings/save_read_only: the notice shown, no saved mark, Take over offered there.
+- 1b FAULT: the old tab after the take over stands on pause/pause_build with NO notice and no Take over. RESUME and RESTART are dead there (`run.pause.resume(off)(shut)`); a press on RESUME leaves it paused (tick 31 then 31; 30 then 30 in the first ride), and nothing is shown after the press. Looked at by me in the still: RESUME and RESTART dimmed, no word why. (On main RESUME is live and rides on: that is cured here; the showing is not.)
+- 2a MET: store refused and store full, moment settings/save_cannot_save: the words shown, Retry save offered, no saved mark.
+- 2b FAULT: the notice on Title, Main and Settings; NOT on Pause, Victory, the world map, the Store; none over live play.
+- 3a MET by my pick: after Retry the store is as the other tab wrote it; the page moves to main_menu/other_tab_not_approved; new on the page `350`, `Borderland Keep • Level 2`, `Dusk Knight is open in another tab`, `Take over`; gone `700`, `Borderland Keep • Level 3`, `NEW`, `Progress cannot be saved`, `Retry save`, `Export code`.
+
+Beside 3a, seen and judged by no one: the notice says another tab is open after that tab was closed; the Export of the temporary progress is no longer offered after the Retry; nothing says the 700 are gone. Whether that meets "offer export of temporary progress or return to the existing saved profile" is the lead's read.
+
+Main's page (built from my 2f2c6e7c, whose src is main caf5e0f3's: `npm run build` alone 10:38:26 to 10:39:54 PM, exit 0; the ride 10:39:56 to 10:41:14 PM, exit 1): ALL FIVE AT FAULT, as on 57b00891 at 2:00 PM: 1a the saved mark shown on settings/group_save; 1b no notice, RESUME live, tick 29 then 59; 2a the saved mark shown, no Retry, refused and full; 2b the notice on Title and Main alone; 3a nothing moves. Two rides before it on the same src (the build of c6dbf661) said the same five.
+
+### My rider's faults on the way, cured before the carried reading
+
+- The first ride of the two heads read `settings/group_sound` for 1a and Main for the world map: the press was made before the screen had moved. Cured: a press that must lead elsewhere is waited for and pressed again, up to three times; the Save group is known by its head line (menu.settings.save_status).
+- The first ride of d4b7a400 was run with `--stills`: the picture stalls the page, the game pauses itself, and my Esc then resumed it instead of pausing. I first read it as "Esc lays no Pause with the store refused" and did NOT mail it: two scratch probes (/tmp/g/save/esc-probe.mjs, esc-refused.mjs) show Esc lays the Pause on d4b7a400 on a plain and on a refused store. Cured: the rider waits for a Pause that is not the game's own, falls back to the mouse on the pause control, and the carried reading is made without stills.
+
+### NOT RUN, NOT MEASURED
+
+Whole npm test, npm run marks, the pack makers (the cut tree, pr53); the whole page check; the gate; tests/app/save/* on d4b7a400. tests/sim/cards/outside-rides.test.ts on my branch: 43 passed, 8 failed, all eight for files of assets-src the cut tree does not hold (NOT RUN for the tree); its test "a file of the walk ... is listed: a new one is red until it is" PASSED with tools/save-states.mjs in the walk. Other tests MEASURED on 2f2c6e7c's tree: save-states, skips, pre-push-guards, picks-unnamed, git-hold, git-reads: 6 files, 123 passed; tsc 0. No other browser, window, touch, pad or screen reader; a frozen or crashed old tab; Import and Delete on a page that cannot save; a store that fails in the middle of a ride. dist/ of my clone is now the build of 2f2c6e7c.
+
+----
 ## THREE RIDES FOR OTHER SEATS, NO REV: floor reader 10's page check on main (the lead's tb193), the landing builder's cut at points 31 and 46, one row's reason. Dec 10, 2026, 8:37 to 9:53 PM MT
 
 1. FLOOR READER 10'S PAGE CHECK, AS WRITTEN, ON A BUILT PAGE OF MAIN (tb193; rows O2923 to O2925): tests/app/hand-keys-one-open-check.mjs at 548c4edb942c80c63eb4948edab0971b8cb6dba0 (main caf5e0f3 and that one file; fetched by its full sha, nothing changed in it). MEASURED, software drawing, each cell alone: ALL TEN CELLS RED (exit 1), on the same lines; the page threw nothing in any.
