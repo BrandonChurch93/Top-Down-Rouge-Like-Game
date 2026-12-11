@@ -10,7 +10,7 @@
  * with `flight`, src/sim/weapons/cinder_hatchets.ts): x, y = where the hatchet was a tick ago, x2, y2 = where it
  * is; size = the hit radius, Area in it; id = the shape's own; stateSince = the tick it was loosed; endAt,
  * keptUntil = a shape the rules have let go. The evolved form's burst is a circle of one tick and is not this
- * painter's (nothing is laid for it yet).
+ * painter's: the Fireball's blast is laid on it by the fit of weapons.ts (hatchetsOf).
  *
  * THE PICTURE is the weapon's own icon cut shorter in the haft by script (assets-src/fx-hatchet/cut_flight.py,
  * the lead's rule of 4:30 AM MT: "a thrown weapon's body in flight may be cut shorter in the haft by script so
@@ -35,6 +35,13 @@ export const HATCHET_PART_SETTING = 'w_hatchets_radius_L';
 export const HATCHET_FRAME = `${HATCHET_PART}/flight`;
 /** The Fireball's ball (assets-src/fx-fireball, `ball`): its anchor is its bright head. */
 export const HATCHET_TONGUE = 'fx-fireball/ball';
+/**
+ * WILDFIRE VOLLEY'S BURST (game-plan/BALANCE-weapons.md l.379, l.393): the setting of its radius, and the frames
+ * laid on its circle, the Fireball's own blast and embers, which the common pack holds for this weapon already
+ * (held-by.json, `fx-fireball`): no take and no frame more. The fit is `hatchetsOf` of weapons.ts.
+ */
+export const HATCHET_BURST_SETTING = 'w_hatchets_burst_radius_L_evolved';
+export const HATCHET_BURST_FRAMES: readonly string[] = ['fx-fireball/blast', 'fx-fireball/embers'];
 
 /**
  * The picture's own facts, MEASURED by the cut (assets-src/fx-hatchet/pieces/flight.json; held to it by

@@ -103,7 +103,7 @@ import { greatBurst, greatBurstLife } from './great';
 import { PYRE_LOOK, PYRE_WORDS, pyreBand, pyreEmbers } from './pyre';
 import { FALCON_CUT } from '../falcons';
 import { GLAIVE_LOOK, GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from '../glaive';
-import { HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
+import { HATCHET_BURST_SETTING, HATCHET_LOOK, HATCHET_PART_SETTING } from '../hatchets';
 import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
 import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
@@ -1240,11 +1240,14 @@ let raysNone = false;
 /** For a sheet alone (`muteShapes`): the weapons' shapes of these looks are painted by nothing, so that a still with and a still without tell what such a painter drew and where. */
 const shapesMuted = new Set<string>();
 /**
- * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` 0 on the item it is handed: "not told",
- * src/contracts/world.ts at `shape`, T55), by the game's own line of weaponLines; the state and the scene's list are not touched. The still with the word set
- * beside the still without tells what reading the word changed (the cure of Dec 10, 2026, stones.ts, layTrace).
+ * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
+ * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
+ * the state and the scene's list are not touched. The still with the word set beside the still without tells what reading the word changed (the cure of Dec 10,
+ * 2026, stones.ts, layTrace).
  */
 let stonesCornerOff = false;
+/** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
+const NOT_TOLD = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1261,7 +1264,7 @@ function reRing(): void {
   for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
-    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: 0 }, sink));
+    register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
   }
   for (const look of shapesMuted) register('shape', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
@@ -2134,6 +2137,11 @@ const effectsDev = {
           const way = facing + (count > 1 ? ((-deg / 2 + (i * deg) / (count - 1)) * Math.PI) / 180 : 0);
           lay(what, HATCHET_LOOK, { kind: 'capsule', x0: at.x + Math.cos(way) * step * age, y0: at.y + Math.sin(way) * step * age, x1: at.x + Math.cos(way) * step * (age + 1), y1: at.y + Math.sin(way) * step * (age + 1), r: settingNumber(HATCHET_PART_SETTING) }, { from: now - age, until: now });
         }
+      }
+      // WILDFIRE VOLLEY'S BURST (../weapons.ts, hatchetsOf, the game's painter): `hatchetBurst` the rules' circle of one tick (src/sim/weapons/cinder_hatchets.ts, burst)
+      // at the nearest living body, the evolved row's radius by name, no Area; `hatchetBurstWide` the same at the cap of Area. The scene lists it on by its own code.
+      if (what === 'hatchetBurst' || what === 'hatchetBurstWide') {
+        lay(what, HATCHET_LOOK, { kind: 'circle', x: near.x, y: near.y, r: settingNumber(HATCHET_BURST_SETTING) * (what === 'hatchetBurstWide' ? settingNumber('area_mult_cap') : 1) }, { from: now, until: now }, 'evolved');
       }
       // THE RIME GLAIVE (../glaive.ts, the game's painter): `glaiveOt12R` one glaive 12 ticks after its throw on its way OUT to the knight's right (`L`: his left), its way
       // told as the scene will tell it in T52; `glaiveBt40R` the same on its way BACK, the first rank's throw behind it; `glaiveNt12R` on its way out with NO way told, as the
