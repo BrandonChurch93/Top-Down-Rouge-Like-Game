@@ -1177,10 +1177,39 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
- * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
+ * The words of BossFight.pose under which a hard body takes no hard Freeze though its act says `move` (the
+ * lead's ruling of Dec 11, 2026, 12:41 PM MT, point (4), row O3162: "The entry of a giant, a boss or a lord
+ * (LR108) ... and a lords break take no hard Freeze: the slow, as if committed"; the words are the bosses'
+ * builder's, his mail of 12:46 PM MT: "for entry and break read BossFight.pose of the fight whose enemyId is
+ * the body ('entry', 'break'); written today").
+ * NOT HELD HERE: a Breaker's signature beat (the same point (4)). Its act says `move` and its pose is a word
+ * of each land; the bosses' builder writes its act `tell` on the lead's word, and `committed` reads it then.
+ */
+const NO_HOLD_POSES: readonly string[] = ['entry', 'break'];
+/** The word of BossFight.pose of a body that dies (the same ruling: "A dying body: nothing is laid and nothing is shown"). */
+const DYING_POSE = 'dying';
+
+/** The pose of the fight whose body this is (BossFight.enemyId, or one of the bodies of its one bar); '' for a body of no fight. */
+function fightPose(state: State, e: Enemy): string {
+  const fight = state.boss;
+  if (!fight || (fight.enemyId !== e.id && !(fight.enemyIds ?? []).includes(e.id))) return '';
+  return fight.pose ?? '';
+}
+
+/** True for a body that dies: no health left while it still stands, or the dying of the fight it is the body of. */
+function dying(state: State, e: Enemy): boolean {
+  return e.hp <= 0 || fightPose(state, e) === DYING_POSE;
+}
+
+/**
+ * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96; LEAD-RULINGS.md
+ * l.93). The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (1), row O3162: a hazard of its own that is in
+ * its tell or live (his ruling of Dec 2, 2026, 7:44 PM MT) OR its act says tell or strike (EnemyAct.state),
+ * whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none). Point (4): its entry
+ * and a lord's break count as committed (`NO_HOLD_POSES`).
  */
 function committed(state: State, e: Enemy): boolean {
+  if (e.act?.state === 'tell' || e.act?.state === 'strike' || NO_HOLD_POSES.includes(fightPose(state, e))) return true;
   return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
 }
 
@@ -1188,11 +1217,11 @@ function committed(state: State, e: Enemy): boolean {
  * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
  * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
  * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
- * resisted length, and the immunity all the same.
+ * resisted length, and the immunity all the same. On a body that dies nothing is laid (row O3162; `dying`).
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
-  if (!alive(e) || thing(f.state, e)) return;
+  if (!alive(e) || thing(f.state, e) || dying(f.state, e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
   const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
@@ -1207,6 +1236,29 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   laid(f, e, 'freeze');
   s.frozenUntil = until;
   e.stunUntil = Math.max(e.stunUntil, until);
+}
+
+/**
+ * The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (3), row O3162: "A hard Freeze that still runs at the
+ * step a tell or a strike of that body begins: from that step it is the slow for its remaining time and the
+ * ice ends there. The tell is not slid and the immunity keeps its end." Read in the statuses' turn of step 7,
+ * after the bosses' move of the tick wrote the act: the ice ends on the very tick the act says tell or strike
+ * (or the fight's pose says entry or break), before anything of that tick is shown. A hard body that dies
+ * under the ice: the ice ends and no slow is laid (point (4), "nothing is laid and nothing is shown").
+ * PICK (the ruling names the ice and the slow, not the body's stop; Enemy.stunUntil is one tick for every
+ * hand that stops a body): the stop ends on this tick where it is the Freeze's own (stunUntil = the thaw); a
+ * longer stop is another hand's and is kept. To undo: the line of `stunUntil`.
+ */
+function thawCommitted(state: State, ctx: Ctx, e: Enemy, s: StatusBag): void {
+  const thaw = s.frozenUntil;
+  const now = state.clock.tick;
+  // Called once the turn has taken off a Freeze that ended: one that stands here runs past this tick.
+  if (thaw === undefined || !hardBody(e)) return;
+  const dies = dying(state, e);
+  if (!dies && !committed(state, e)) return;
+  delete s.frozenUntil;
+  if (e.stunUntil === thaw) e.stunUntil = now;
+  if (!dies) slow({ now, ctx, state }, e, num('hard_body_control_slow'), thaw);
 }
 
 /**
@@ -1489,6 +1541,7 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     if (s.shock && s.shock.until <= now) delete s.shock;
     if (s.slow && s.slow.until <= now) delete s.slow;
     if (s.frozenUntil !== undefined && s.frozenUntil <= now) delete s.frozenUntil;
+    thawCommitted(state, ctx, e, s);
     if (s.freezeImmuneUntil !== undefined && s.freezeImmuneUntil <= now) delete s.freezeImmuneUntil;
     if (s.rootUntil !== undefined && s.rootUntil <= now) delete s.rootUntil;
     // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.172).
