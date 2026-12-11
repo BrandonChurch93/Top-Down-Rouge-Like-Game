@@ -13,7 +13,7 @@
 // it stands over two stand-in modules written by this test in place of bots/policy and src/sim/index (the
 // text's `up` is the way to them): a `decide` that answers what the test's state carries. So the lines of the
 // text that turn an answer into a place among the choices on show are run as they are, and nothing of bots/.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { CHEST_CHOICES, SEAM, WORDS, chestChoiceOf, countChestChoice, liveRiderEntry, riderDir, riderStartOf, stallWords } from '../../tools/playproof.mjs';
@@ -89,6 +89,19 @@ describe('the play proof\'s word --chest-choice', () => {
     expect(() => chestChoiceOf({ live: true, 'chest-choice': 'second' })).toThrow(/takes one of first, last, not "second"/);
   });
 
+  it('is judged in a place of its own in the command: before the line that refuses a word the command does not know', () => {
+    // WHY (the lead's tb214, Dec 11, 2026): the capture builder's 052dd80e adds its own lines right after that
+    // line of main() (row O2013, the data on disk refused); this word's line stood in the same place, and two
+    // seats' lines in one place are a knot at every join. Read from the command's own text.
+    const lines = readFileSync(join(import.meta.dirname, '..', '..', 'tools', 'playproof.mjs'), 'utf8').split('\n');
+    const start = lines.findIndex((line) => line.startsWith('export async function main('));
+    const known = lines.findIndex((line, i) => i > start && line.trimStart().startsWith('knownWords('));
+    const judged = lines.findIndex((line, i) => i > start && line.includes('chestChoiceOf(a)'));
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(known).toBeGreaterThan(start);
+    expect(judged).toBeGreaterThan(start);
+    expect(judged).toBeLessThan(known);
+  });
   it('is carried to the rider\'s start beside his facts and seed; the first where no word is given', () => {
     const facts = { score: 'S', recipes: 'R', lord: 'L' };
     expect(riderStartOf({ facts }, THREE.length)).toEqual({ ...facts, seed: THREE.length, chestChoice: FIRST_WORD });
