@@ -5,6 +5,42 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 164 HANDED IN: 67db5d93, MEASURED ALONE; THE PEAK OF A RIDE WITH IT IS 295.9 MB OF 300 BY THE LEDGER'S OWN TOOL, NOT THE 0.48 MB MORE I STATED; AND A SENTENCE OF MINE ABOUT KIT 163 CORRECTED (written 12:31 PM MT by the clock, Dec 11, 2026); five commits over KIT 163's fb5f975f, no main merged; THE MAIN IT HOLDS IS 57b00891 (merge base with today's main 567ee9a4: 8d5ac29f); nothing generated, no model called
+
+THE HANDED SHA: `67db5d93722502bc93ccf7228f9938f8011ee63d` on `agent/world-kit-lands`. This block and one file under `assets-src/ui-kit/red/` are in a child over it (a report, an output and one paragraph added to the RECIPE; no code). What the rows are and how they were built: the block below, and `assets-src/ui-kit/RECIPE.md`, section KIT 164.
+
+THE LEAD'S WORD (kt76, 11:57 AM MT): KIT 164 lands in the round of the laying in `src/app/title-art.ts` or the one before, never earlier; I measure the tip alone when the cure of the tests exists. The cure exists since 12:23 PM MT: the third screens' helper's `422e36ac388b98aa7b3044d1dbc3b12aa36edd0c` on `agent/screens-3-p22` (his file, his commit; the three clauses hold every row that carries `window`).
+
+MEASURED ALONE ON EXACTLY 67db5d93, 11:55:22 AM to 12:28:30 PM MT, nothing beside it on this seat (the outputs: /tmp/k164/run2/ on the seat; free 8,555 MB before, 8,551 MB after):
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `bash assets-src/ui-kit/join/checks.sh`: 44 checks, 43 exit 0, 1 exit 1 (`picture-memory --check :: picture-ledger: FAIL`, the known one: pipeline/PICTURE-MEMORY.tsv is its keeper's, made anew at the join). Among them `ui_kit.mjs --check`: "269 parts on 272 pictures, 7 by code, 0 lacking, 277 files, 30042726 bytes, whole"; the base table: "134 files, 61858104 bytes loaded, whole".
+- `tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts`: 73 files passed, 500 passed, 17 expected fail, 0 failed, 1,081 s.
+- The focus list (tests/app, tests/packs, tests/ui by name, as in /tmp/k164/run2/run.sh): 53 files: 51 passed, 1 failed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests); 813 passed, 3 failed, 3 skipped. THE KNOWN RED, word for word: `tests/ui/paint-title.test.ts` (28 tests, 3 failed): "computer to ipad: expected [ …(2) ] to deeply equal [ Array(1) ]"; "computer: expected [ …(260) ] to deeply equal [ …(263) ]"; "computer: expected 31929946 to be 32529154 // Object.is equality".
+- `npm run marks`: exit 1, last line "marks: FAIL  1241 pictures read of this tree (1202 named by a row of ASSETS.md, 39 with no row); ... 418 files under public/assets/, 0 pictures that ship from elsewhere, 418 traced to marked originals or to code; 4 faults". Three are KIT 163's (the two takes) and KIT 162's; the fourth is new: `assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png` (835,724 B, sha256 8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7; a byte copy of the giants' painter's picked take, model `gpt_image_2_6_flare` by his record) has no row of ASSETS.md. The row is the lead's pen.
+- `npm run build`: exit 0, "dist/ holds 1030 files, 161366540 bytes (153.89 MiB)".
+- `git status --short --no-renames` after: empty.
+
+THE CURE RIDDEN, NOT COMMITTED (12:29 PM MT, after the run, alone): the helper's file of 422e36ac read by `gh api` (sha256 a7ca494fce523b49d6db174d73eea6277233ce431db0d77caea87e3685a0d9c5), laid over the working tree of 67db5d93, `npx vitest run tests/ui/paint-title.test.ts tests/app/title-art.test.ts tests/ui/paint-window.test.ts`: 3 files passed, 76 passed, 0 failed; the file put back, the tree clean. So the three clauses are shown red on my rows with main's file and green with his. Both outputs: `assets-src/ui-kit/red/KIT 164 the three reds of tests-ui paint-title on 67db5d93 ... 76 passed.txt`.
+
+THE PEAK OF A RIDE, MEASURED by `node src/app/doorways/picture-memory.mjs --check` (the keeper's tool, which writes nothing so; its line in the two runs' own outputs):
+
+- on fb5f975f (KIT 163): "peak 294.9 MB of 300 MB (the base 84.2 MB, the kept bytes of the let-go files 18.7 MB, ... the menus 110 pictures, 107.2 MB ...; 3 of another window in no sum, 23.8 MB)".
+- on 67db5d93 (KIT 164): "peak 295.9 MB of 300 MB (the base 84.2 MB, the kept bytes of the let-go files 19.6 MB, ... the menus 111 pictures, 108.7 MB ...; 6 of another window in no sum, 25.0 MB)".
+
+So the lettering costs the peak 0.92 MB, the bytes of ALL FOUR files (131,734 + 483,230 + 161,520 + 187,272 = 963,756 B), not of the iPad's one. WHY: the ledger counts the kept bytes of every file whatever its window (`src/app/doorways/picture-memory.mjs` l.359 to l.362, its keeper's pick: "a window that changes its family ... keeps what it fetched, so the sure worst is all of them"). MY STATED FIGURE OF 11:53 AM ("about 0.48 MB", the block below) WAS WRONG: I read the rule of the loaded bytes as the rule of the kept bytes. The measured figure stands: 295.9 of 300, 1.1 MB under the lead's line of 297 (the keeper's row O1954). The decoded side: the menus grow 1.5 MB (the iPad's cut), and the menus are not the peak's side. Nothing of the kit can make the four files smaller without moving painted pixels (they are lossless).
+
+A SENTENCE OF MINE ABOUT KIT 163 CORRECTED: the block KIT 163 says the peak "294.8 MB of 300 MB, is the figure STATED at KIT 162 and is NOT measured again here", and my mail of 11:54 AM said the peak was not run. The run alone on fb5f975f did run the tool with --check inside `join/checks.sh`, and its line says 294.9 MB (above). I had not read it. The figure of KIT 163 is 294.9, MEASURED.
+
+WHAT MOVES AND WHAT DOES NOT (fb5f975f to 67db5d93, 32 files): no file of `src/data/`, so `src/data/MANIFEST.json` and every ride's hash do not move. Outside my folders: `src/ui/part-edges.json` (four rows, by the helper's own `tests/ui/fit/part-edges.py`), this report. The pack alone is 6e797304.
+
+IT MUST LAND TOGETHER WITH: the helper's 422e36ac (or the three clauses are red), and in the round of the app builder's laying or the one before (the lead's word). It holds KIT 163 (fb5f975f is its ancestor). At the join: `git merge --no-ff 67db5d93...`, then the kit's makers with --check, and the ledger made anew by its keeper.
+
+NOT RUN: the whole `npm test` (the lead's rule); `tests/world/sheets/`, `tests/lands/` (not under this head); no browser and no device: NO STILL OF THE LETTERING ON A SCREEN EXISTS FROM ME, because no code of this head draws it (the laying is the app builder's); so there is no sheet of this look, and the status of the four rows is `not approved`.
+
+NOT ANSWERED YET: my notice of 11:56 AM to the screens app builder (the shape of `in_word_box`); if he asks another key, it is a child over this sha.
+
+
 ## KIT 164, THE TITLE'S PAINTED LETTERING AS FOUR ROWS OF THE KIT (O2371): BUILT AND PUSHED, NOT HANDED IN; it waits on two things that are not mine (written 11:53 AM MT by the clock, Dec 11, 2026); commits over KIT 163's fb5f975f, no main merged
 
 WHY IT IS BUILT: Brandon picked take 1 of the lettering on Dec 9; the giants' painter cut it for the four families and left "the rows of the kit and public/assets/" to me in his record. My pick to build the rows went to the lead at 10:30 AM MT, Dec 11; no word against it came. The whole of it is in `assets-src/ui-kit/RECIPE.md`, section KIT 164.
