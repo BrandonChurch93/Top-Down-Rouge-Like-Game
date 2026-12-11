@@ -42,6 +42,28 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 247, 10:06 AM MT, Dec 11: A JOURNAL LINE. A NEW TEST FILE FOR edge-ends.ts STANDS ON MY DISK, NOT COMMITTED: 22 ROWS, AND ONLY 30 OF THE 375 FAIL ON IT. SHARPER ROWS COME NEXT.
+
+Clock reads: 9:20:57 AM, 9:22:25 AM (the measure started), 9:36:26 AM, 9:41:07 AM, 9:54:22 AM, 10:03:18 AM, 10:03:54 AM (the measure ended, its own print), 10:05:16 AM, 10:06:52 AM (this block).
+
+This record alone is in this commit.
+
+MEASURED (`out/work/marks/a20/results/edge-ends.ts.kill-many1.jsonl`, `out/work/marks/a41/kill-many1.log`): `tests/world/marks/edge-ends-many.test.ts` (on disk only; 22 rows, green in the shadow s4, `a41/many2.txt`) holds edge-ends.ts against the oracle of `edge-walk.ts` on 15 lines with 14 settings of boxes each, and asks `pieceOf`, `covered` and a fade of no length by themselves. Of the 375 changes that pass every quick test, 30 fail on it and 345 pass. What still passes, by function (`a41/edge-ends-ctx-live.tsv`): rampsOf 75, linesOf 63, stretchesOf 56, frameOf 41, edgeEnds 36, apart 18, covered 11, the rest 45.
+
+WHY SO FEW (STATED, by reading): the oracle walks in steps and the rows allow 4 steps (0.059 of a strength). Most of what passes moves a strength by less than that: a place asked between two others, a search halved once more, a hair at an end. Such rows cannot see them.
+
+A DIFFERENCE BETWEEN THE ORACLE AND edge-ends.ts ON A TIGHT RING (MEASURED, `a41/many1.txt`): a whole ring 0.3 L out with a line 0.09 broad, one box 0.074 high across its top. At the ring's start edge-ends.ts says a strength of 0.981, the oracle 0.912. STATED, reckoned by hand: edge-ends.ts takes the gap at the place itself (0.265 L); the oracle finds a nearer way through a place 0.5 round, where the outer rim lies 0.119 L from the box and the way along the middle is 0.128 L. The oracle's head says the two are one on a piece; on a ring they are not, since the rim runs farther round than the middle (19 in 100 here, 9 in 100 on a ring 0.6 L out, where the two agree within the slack). UNKNOWN: how tight a ring with lines the game lays; I did not read it. No src changed; named to the keeper below.
+
+PICK 199: the next rows ask exact places, not walked strengths. WHY: a ramp's ends are places the file asked, so the strength there is the law's own to a hair; a row can ask that, and where a fade comes whole, and where the line is strongest between two boxes. Also rows for joints said wrongly, and for ends that lie a breadth apart. To undo: drop those rows; the 22 stand alone.
+
+A TOOL (not committed): `out/work/marks/a41/ctx.py <file.ts> [results]` lists what passes with its place and function. Lists made: `a41/status-ctx.tsv` (172), `a41/sweep-ctx.tsv` (571), read in part.
+
+MY OWN FAULTS: two rows of the new file were red at the first run (`a41/many1.txt`): one by a figure of my own (48 whole places where I asked more than 50), one the tight ring above. I polled the measure many times where a few would do.
+
+LOOKED AT: `a41/many1.txt`, `a41/many2.txt`, the live lists of rampsOf, linesOf, frameOf and edgeEnds. NOT: stretchesOf, apart and the rest; the quick passes of hole.ts (254 rows done at 9:50 AM), edge-fade.ts and paint.ts, still running.
+
+OWED: to the keeper, one row: edge-ends.ts and the oracle differ on a tight ring (above); whose law holds is not mine to say.
+
 ## MARKS 246, 9:18 AM MT, Dec 11: A JOURNAL LINE. THE QUICK PASS OF edge-ends.ts IS THROUGH: 375 OF 1,351 PASS. ITS TWO CHEAPEST SLOW TESTS CAUGHT NONE OF THE FIRST 55.
 
 Clock reads: 8:28:14 AM, 9:01:06 AM (the quick pass of edge-ends.ts ended), 9:02:34 AM, 9:17:24 AM, 9:17:47 AM (the sweep started again), 9:18:01 AM (this block).
