@@ -587,6 +587,8 @@ export function createCore(options: CoreOptions): Core {
    * of its trouble, and the Title comes after one of the view's three offers (`recoveryPress`). Null for a
    * store the page reads, and where this window's family holds no layout of the view: the page then stands on
    * the Title, under the banner of `troubleNow`.
+   * THE VIEW IS THE PAGE'S THAT HOLDS THE PROFILE (the keeper's row O3130): on a page that reads only it gives
+   * way to the Title before it is shown (`viewSettled`, where the pick is written).
    */
   const recoveryView = (): ScreenNow | null => {
     const trouble = unreadNow(), moment = trouble === null ? null : noticeMoment(trouble, RECOVERY_GROUND);
@@ -952,9 +954,11 @@ export function createCore(options: CoreOptions): Core {
    * "Playing on puts the banner of rule BN on every menu", so not before). Read off where the page stands: the
    * view is left by PLAY WITHOUT SAVING and by the Delete's last step alone, each to a Title with no way back.
    * On a page whose store reads there is no such view: a notice shown there from outside (`openLive`) is a
-   * screen as every other, under the banner that stands.
+   * screen as every other, under the banner that stands. A page that reads only is not on the way either: the
+   * other tab's notice stands for it at once, and the view gives way to the Title (`viewSettled`).
    */
-  const recovering = (): boolean => unreadNow() !== null && (menu.id === RECOVERY || trail.some((left) => left.at.id === RECOVERY));
+  const onView = (): boolean => unreadNow() !== null && (menu.id === RECOVERY || trail.some((left) => left.at.id === RECOVERY));
+  const recovering = (): boolean => onView() && !readsOnly();
   /**
    * The banner of the save as it stands now; none while it saves, and none without a save. A page that plays
    * on beside a store this build cannot read writes nothing over it (H9, l.135: "not auto-replaced"), and the
@@ -1045,10 +1049,52 @@ export function createCore(options: CoreOptions): Core {
     return under !== null && here.moments.includes(under) ? under : plain;
   }
   /**
+   * THE STORE WAS FOUND UNREAD AT A READING AFTER THE LAUNCH (the keeper's row O3130; exact rules l.135, H9:
+   * "show recovery, if any; offer an export of what can be read, playing in memory, or an explicit reset, the
+   * export first and in focus"): a Take over, or the return to the saved profile, read the store again and it
+   * is one this build cannot read. The view of that trouble is owed, as at a launch: without it the page stood
+   * under the storage banner, whose Export code hands the account in memory, and nothing handed what can be
+   * read until the page was opened again. It stands the next time the menus are shown (`viewSettled`).
+   */
+  let viewOwed = false;
+  function unreadFound(): void { viewOwed = true; }
+  /**
+   * WHERE THE VIEW STANDS AND WHERE IT GIVES WAY, read whenever the menus are shown (`sync`).
+   * IT GIVES WAY ON A PAGE THAT READS ONLY, at the launch and whenever the profile goes to another page: the
+   * view, or the Delete it opened, is left for the Title with no way back, under the other tab's notice with
+   * its Take over. PICK (exact rules l.129, H6: "Other tabs show `Dusk Knight is open in another tab` ...
+   * deleting is disabled there", against l.135, H9, whose three offers are an export, playing in memory and a
+   * reset; no line says which stands where both hold): H6 stands first, for such a page could take neither
+   * the view's DELETE SAVE nor its playing in memory; the view opens when the profile is this page's
+   * (`unreadFound`). To undo: take the first block of the function out, and `&& !readsOnly()` of `recovering`.
+   * IT STANDS where a reading after the launch owes it (whether the store reads is asked when it stands, by
+   * `recoveryView`) and the menus stand: with no ride on hand and no land waited for or refused (`wanted`: the
+   * ride pressed before the save answered begins, in memory, and the view stands when it is left). A ride on
+   * hand at that reading is left first, as every ride of a page whose profile was read again is (`cutOff`,
+   * `returned`), and the view stands in the place of the Main it is left for. PICK (no line names the screen
+   * the page is on at that reading): whatever menu stood, the view takes its place and takes no Back, as at a
+   * launch; its three offers are the ways on, each of which clears the way back.
+   */
+  function viewSettled(): void {
+    if (onView() && readsOnly()) {
+      trail = [];
+      menuView = undefined;
+      menu = at('title', titleMoment());
+      return;
+    }
+    if (!viewOwed || sim !== null || wanted !== null) return;
+    viewOwed = false;
+    const view = recoveryView();
+    if (view === null) return;
+    menuView = undefined;
+    menu = view;
+  }
+  /**
    * The save's standing changes with no press (a write fails or succeeds, another page takes the profile):
    * the view of the Title or of Main showing is made again when the banner it carries is not the one that stands.
    */
   function sync(): void {
+    viewSettled();
     // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
     // paused run gives way to the form composed for how the save stands now. The "copied" form gives way to a
     // trouble's alone: its line stays over a save that is kept.
@@ -1610,7 +1656,7 @@ export function createCore(options: CoreOptions): Core {
     }
     if (deed.type === NOTICE_DEED.takeOver) {
       // The profile is read again when the claim is this page's: its settings are then the store's.
-      void saves.takeOver().then(() => { profileRead(); });
+      void saves.takeOver().then(() => { profileRead(); unreadFound(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.loadSaved) {
@@ -1619,7 +1665,7 @@ export function createCore(options: CoreOptions): Core {
       // its settings and keys are then the store's. A ride on hand is of that memory: left at the next step.
       if (!changedNow()) return false;
       returned = sim !== null;
-      void saves.open().then(() => { profileRead(); });
+      void saves.open().then(() => { profileRead(); unreadFound(); });
       return true;
     }
     if (deed.type === NOTICE_DEED.exportCode) {
