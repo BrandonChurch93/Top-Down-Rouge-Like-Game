@@ -4,6 +4,8 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
+import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
@@ -15,6 +17,7 @@ import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import { layPointedRules } from '../pointed-rule';
 
 export const screens = ['codex_armoury'] as const;
 
@@ -31,6 +34,21 @@ export interface ArmouryView { wallet: number; revealed: readonly string[]; made
 export function shownView(): ArmouryView {
   const a = saveA();
   return { wallet: a.wallet, revealed: a.revealed, made: a.made, bought: a.bought };
+}
+
+/**
+ * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
+ * the purse, the found weapons revealed and the weapons unlocked are the account's own; the entry chosen and
+ * the section of the view it had stay, and nothing else of that view.
+ * PICK (GAME-PLAN-exact-rules.md l.101, G5, names what a ride's end records: kills, the Bestiary, Longest
+ * survived, deed progress and grants, revealed weapons; no word of a form made, and the save's account keeps
+ * none): no form is made. A form's entry so shows its hint for good; the word is the save's to keep first.
+ */
+export function viewOf(account: Kept, was?: ArmouryView): ArmouryView {
+  return {
+    wallet: account.gold, revealed: [...(account.revealed ?? [])], made: [], bought: [...account.unlocks.weapons],
+    ...(was?.chosen === undefined ? {} : { chosen: was.chosen }), ...(was?.section === undefined ? {} : { section: was.section }),
+  };
 }
 
 /**
@@ -205,6 +223,68 @@ export const pillHold = (el: LayoutElement): Hold | null => (el.name === MATERIA
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 
 /**
+ * THE LIT CHIP OF THE SECTIONS' ROW (research/round7/compose/look/codex_armoury/RULES.md l.22: "The chips jump
+ * the list and the lit chip follows the section in view"; rule 26, l.64: "the lit chip over the list names
+ * it"; found by floor reader 8, Dec 10, 2026, on the built page: the chip pressed was not the chip lit, `press`
+ * answered with the view's `section` and nothing read it). The looks of the file's lit chip and of the
+ * section's change places, as the Bestiary's land row does (src/ui/binders/codex_bestiary.ts): the row is found
+ * by its four chips, the lit chip is the one whose look no other of the row wears, and no look's name is typed.
+ * A lighting moves the look alone: no box, no size, no word. With no section named the row is the file's own.
+ */
+function lightSection(elements: LayoutElement[], section: Section | undefined): void {
+  if (section === undefined) return;
+  const keys = Object.keys(SECTION_CHIPS);
+  for (const el of each(elements)) {
+    const chips = (el.children ?? []).filter((kid) => kid.text_key !== undefined && SECTION_CHIPS[kid.text_key] !== undefined);
+    if (!keys.every((key) => chips.some((chip) => chip.text_key === key))) continue;
+    const lit = chips.find((chip) => chips.filter((other) => other.state === chip.state).length === 1);
+    const want = chips.find((chip) => SECTION_CHIPS[chip.text_key!] === section);
+    if (lit === undefined || want === undefined || lit === want) return;
+    for (const k of ['state', 'style'] as const) [lit[k], want[k]] = [want[k], lit[k]];
+    return;
+  }
+}
+
+/**
+ * WHAT A SECTION'S CHIP BRINGS (RULES.md of codex_armoury l.22: "The chips jump the list"; rule 25, l.63: "Four
+ * chips jump the one list; a `rules` section head stands before a section inside the list"; game-plan/
+ * LEAD-RULINGS.md l.666, LR507 (3); found by floor reader 8, Dec 10, 2026, on the built page: after a press of
+ * a chip the list stood where it was). Each chip of the sections' row names the element that OPENS its section
+ * in the list (`LayoutElement.brings`, src/ui/layouts.ts): of what stands between the last tile of the section
+ * before and the section's first tile (its head: a rule, the head's word, a rule) the WORD, which carries the
+ * chip's own key (the rules stand at its sides and begin lower than it: the head's top is its word's), and the
+ * first tile itself where nothing stands before it (rule 26, l.64: "The first section carries no head"). The composer
+ * works out where the list stands for it (src/ui/compose.ts `Control.bringsTo`: the head where the list's first
+ * row stands at rest, the first row under it whole, the list's end for the last section) and the page stands
+ * the list there (src/app/inputs/lists.ts `pressedAt`). Where the list stands is the page's; the binder says
+ * only what a chip brings, and only with the road's view (`bindView`): `show` alone lays a file as its account,
+ * element for element, and a file opened from outside stands as written.
+ * PICK, the second piece (the screens app builder's yes of Dec 10, 2026, 3:07 PM MT; the first piece named the
+ * section's first tile and the page moved the list the least that showed it whole, so from above the row stood
+ * at the list's foot with its head over it, one row of the section in sight): the section BEGINS the list's
+ * sight. To undo: name the first tile again (the first piece), or lay nothing here.
+ */
+function bringSections(elements: LayoutElement[], tiles: readonly { tile: LayoutElement; id: string }[]): void {
+  const keys = Object.keys(SECTION_CHIPS);
+  const isTile = new Set(tiles.map((t) => t.tile));
+  // The tiles' own list: its children are the tiles and the sections' heads between them.
+  const rows = [...each(elements)].find((el) => tiles.length > 0 && (el.children ?? []).includes(tiles[0]!.tile))?.children ?? [];
+  for (const el of each(elements)) {
+    const chips = (el.children ?? []).filter((kid) => kid.text_key !== undefined && SECTION_CHIPS[kid.text_key] !== undefined);
+    if (!keys.every((key) => chips.some((chip) => chip.text_key === key))) continue;
+    for (const chip of chips) {
+      const first = tiles.find((t) => sectionOf(t.id) === SECTION_CHIPS[chip.text_key!]);
+      if (first === undefined) continue;
+      // Back from the section's first tile over what is no tile: the section's head, and of it the word.
+      let word: LayoutElement | null = null;
+      for (let at = rows.indexOf(first.tile) - 1; at >= 0 && !isTile.has(rows[at]!); at -= 1) if (rows[at]!.text_key === chip.text_key) word = rows[at]!;
+      chip.brings = (word ?? first.tile).name;
+    }
+    return;
+  }
+}
+
+/**
  * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
  * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
  * 2026, 3:39 AM MT, point 4), and a pill takes its word's width (`pillHold`); without it the boxes stay as
@@ -214,6 +294,7 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   const pads = room === undefined ? undefined : pillPads(elements, room, pillHold);
   setText(named(elements, 'wallet'), count(view.wallet));
+  lightSection(elements, view.section);
   const tiles = tilesOf(elements);
   const sample = chosenIn(elements);
   const chosen = view.chosen ?? sample;
@@ -402,22 +483,50 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
   if (where !== null) where.vars = { ...where.vars, land: landOf(at.land).name, level: count(at.level) };
 }
 
+/** The road's view as the binder lays it: the first section named where no chip was pressed yet (the PICK in `bindView`). */
+export const atRest = (view: ArmouryView): ArmouryView => (view.section === undefined ? { ...view, section: Object.values(SECTION_CHIPS)[0]! } : view);
+/**
+ * The road's view laid over a file: `show` with the first section lit where no chip was pressed (`atRest`), and
+ * on each section's chip what a press of it brings (`bringSections`: the list jumps).
+ */
+export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
+  show(elements, atRest(view), room);
+  bringSections(elements, tilesOf(elements));
+}
 /**
  * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the detail of the
  * entry it chooses (`armouryMoment`), with the boxes of that entry's own words at the height they need. Until
  * the save exists the account is otherwise Save A. A file whose chosen entry that account has not met (the
  * later save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
-export const bind: Binder = (elements, ctx) => {
+const bindView: Binder = (elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   const sample = chosenIn(elements);
   const given = viewIn<ArmouryView>(ctx);
   const chosen = given?.chosen ?? sample;
-  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) { show(elements, given, ctx.file); return; }
+  // The road's view with no chip pressed yet: the first section's chip is lit, whatever chip the file wrote.
+  // PICK (RULES.md l.22, "the lit chip follows the section in view"; where a list stands is the page's and
+  // no binder is told it, src/ui/bind.ts `BindContext`; the page stands a list of rows at its top as a screen
+  // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
+  // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
+  // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
+  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
+    onRoad(elements, given, ctx.file);
+    return;
+  }
   const view = shownView();
   if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
 };
+/**
+ * The screen's binder: the view laid as above, then every stand-in of the pointed rule in the tree laid from the
+ * kit (src/ui/pointed-rule.ts: arm, star, arm mirrored in the rule's own box): last, so that what is taken from
+ * another moment's file wears it too.
+ */
+export const bind: Binder = codexHead((elements, ctx) => {
+  bindView(elements, ctx);
+  layPointedRules(elements);
+});
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */
 export const controlOf = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '_');

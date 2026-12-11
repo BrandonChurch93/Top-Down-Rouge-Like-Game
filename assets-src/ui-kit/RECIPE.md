@@ -96,6 +96,19 @@ WHAT IS MADE, by code alone:
 
 NOT WRITTEN BY ME: pipeline/PICTURE-MEMORY.* (its keeper's, made anew at the join; two rows of it name the WebP that leave); a row of ASSETS.md.
 
+## KIT 131: THE TWO GLYPHS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER, UNDER A RULING OF THEIR OWN (written 2:16 AM MT by the clock, Dec 10, 2026); no picture made or moved, nothing generated
+
+The lead's mail kt29, Dec 10, 2026, 2:04 AM MT, on the sheet of KIT 130 (`assets-src/ui-kit/proof_glyphs.py`): "icon.arrow and icon.plus are kept as drawn by code, as the five of KIT 120b; a working pick under the guard, not called finished before the look sample is approved".
+
+THE RED, written before the cure: `assets-src/ui-kit/red/KIT 131 the register does not say the two glyphs kept by code, 2 failed of 7 on e72b4a87, before the cure.txt` (tests/world/kit/ui_kit.kept_by_code.test.ts).
+
+WHAT IS MADE, by code alone, in the form of KIT 120b below:
+1. `pipeline/art/ui_kit.mjs`: `KEPT_GLYPHS` (the same `status` as `KEPT_BY_CODE`, `ruled` the lead's words of kt29 with their hour, `names` the two), `KEPT_RULINGS` (both lists, the oldest first) and `keptBy(name)`. The five's ruling is not laid on the two: each row says the ruling that names it. Each of the two rows of the register's `by_code` says `status`, `ruled` and `record_status` ("placeholder", the record's own word; the record is not edited). Nothing a painter reads moves.
+2. `node pipeline/art/ui_kit.mjs --take`, THE PACK, a commit of its own: 257 parts on 255 pictures, 7 by code, 260 files, 29,679,348 B (674 B more, all of the register; no picture moves). kit.json does not move.
+3. THE KEEPER'S FILES, WITH HIS YES OF 2:13 AM MT AND BY HIS TOOL ALONE (no hand in them): `npm run parts` (no row moved); `npx vitest run tests/tools/parts`: 3 failed of 63, kept as it came in `assets-src/ui-kit/red/KIT 131 the keeper's parts tests after the two glyphs are kept, 3 failed of 63 on 9b7964b3, before his tool is run.txt`; the two lines the red tests printed, `npm run parts -- --state icon:marks.plus=built icon:marks.arrow=built` and `npm run parts -- --state screen:resume_panel=built screen:codex_armoury=built`; `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`. After it `npm run parts -- --check` exits 0 and tests/tools/parts: 8 files, 63 passed.
+
+NOT SAID BY THE WORD: that the two are finished, or that Brandon has seen them. The keeper's table counts resume_panel and codex_armoury built by the kept word; the ruling itself calls the two a working pick under the guard.
+
 ## KIT 120b: THE FIVE ROWS BY CODE THE LEAD KEEPS BY CODE SAY SO IN THE REGISTER (written 3:17 PM MT by the clock, Dec 9, 2026); no picture made or moved, nothing generated
 
 The lead's mail kt5, Dec 9, 2026, 3:00 PM MT, (3): "RULED at 2:53 PM on my look of the look sample keepers sheet: the five by-code rows are KEPT BY CODE: bar.fill.red, bar.fill.cyan, bar.fill.gold, bar.fill.steel, button.tool.spent. Write it in the kits register in your form, so that the register no longer names the 14 screens stand-ins by these rows: in KIT 120 if it costs minutes, else ONE small sha right after; settle with the keeper of what is owed in one mail what his parts tool reads, and say which sha holds it." The sheet he looked at is the look sample keeper's (work/reports/look-sample-sheet.mjs and .py on agent/look-sample; not a file of the kit).

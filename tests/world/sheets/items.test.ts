@@ -472,14 +472,27 @@ describe('the item icons: what the screens ask', () => {
   });
 
   it('is the one sum the painter lays an item\'s picture by', () => {
+    // The painter makes ONE call for a single picture (src/ui/art-fill.ts `artSprite`, the screens app builder's
+    // c4b4bfb5, row O1503), and a picture laid whole goes by `wholeOf` there, which is this sum (the sheets
+    // builder's YES of Dec 10, 2026, 7:01 AM MT, to these lines). NOT HELD here: `fillOf`, the sum of a picture
+    // that FILLS its box (its PICK stands at the head of src/ui/art-fill.ts; tests/ui/menu-pictures-fill.test.ts).
     const paint = readFileSync(join(ROOT, 'src/ui/paint.ts'), 'utf8');
-    expect(paint).toMatch(/import \{[^}]*\bartSize\b[^}]*\} from '\.\/art-size'/);
+    expect(paint).toMatch(/import \{[^}]*\bartSprite\b[^}]*\} from '\.\/art-fill'/);
     const from = paint.indexOf('private art(');
     expect(from).toBeGreaterThan(0);
     const body = paint.slice(from, paint.indexOf('\n  }\n', from));
-    expect(body).toContain('artSize(');
+    expect(body).toContain('artSprite(');
     // no sum of its own: the painter divides no side of the box by a side of the file
     expect(body).not.toMatch(/\/\s*texture\.(width|height)/);
+    const fill = readFileSync(join(ROOT, 'src/ui/art-fill.ts'), 'utf8');
+    expect(fill).toMatch(/import \{[^}]*\bartSize\b[^}]*\} from '\.\/art-size'/);
+    const whole = fill.indexOf('export function wholeOf(');
+    expect(whole).toBeGreaterThan(0);
+    const wholeBody = fill.slice(whole, fill.indexOf('\n}\n', whole));
+    expect(wholeBody).toContain('artSize(');
+    // a picture laid whole has no second sum: nothing there is divided by a side of the file
+    expect(wholeBody).not.toMatch(/\/\s*(file|texture)\.(width|height)/);
+    expect(fill).not.toMatch(/\/\s*texture\.(width|height)/);
   });
 
   it('would say so were there no cap (the red control: the box\'s share of the file alone, the files at half the size)', () => {
