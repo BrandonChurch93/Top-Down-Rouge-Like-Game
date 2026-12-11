@@ -291,6 +291,22 @@ function staggered(card: string, a: Act): boolean {
   return a.open ? s.open.some((n) => T(num(n)) === length) : s.shut.some((n) => T(num(n)) === length);
 }
 
+/**
+ * The ride for the gate in the place of the opening a row names (ENEMIES-bosses.md l.550, "No opening while
+ * it is running for the gate"; row O2962). It is read as that ride only where every one of these stands: the
+ * row's cell names nothing but an opening; the act is a move and not open; the fight's own pose on its first
+ * tick is the gate's, and the gate's moment (the bar is empty, the gate unbars) is said on that tick; no card
+ * is begun after it (l.542: it rides for the gate); and the ticks of the fight before it on which the body
+ * could be hit are no fewer than runner.escape_s. That count is the most the escape clock can have run, for
+ * it runs on such ticks alone (l.542, LR63), so a ride for the gate before the time can be up is not excused.
+ */
+function gateRide(f: Fight, row: Row, a: Act): boolean {
+  if (!row.recovery.every((r) => r.open) || a.state !== 'move' || a.open) return false;
+  if (tockAt(f, a.at)?.pose !== 'gate' || !f.beats.some((b) => b.at === a.at && b.moment === 'gate')) return false;
+  if (f.acts.slice(f.acts.indexOf(a) + 1).some((x) => x.state !== 'move')) return false;
+  return f.ticks.filter((t) => t.tick < a.at && !t.hid).length >= T(num('runner.escape_s'));
+}
+
 /** The clause of the Mark cell: what the row's marks are, as the cell's own words measure them. */
 function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void) | null {
   const cell = row.mark;
@@ -612,8 +628,18 @@ function rowClauses(card: string, row: Row, stronger: boolean): Clause[] {
         // The stronger form's added attack is slotted after a row that goes "straight to" the opening
         // (ENEMIES-bosses.md l.406): the rest of l.134 then stands between the two.
         const slotted = f.dread && row.recovery.every((r) => r.open) && !a.open && lengthOf(a) === REST();
+        // THE VIEW'S ROW 0.67 (row O2962): the Runner's R3 names the loop's opening as what follows it, and
+        // "No opening while it is running for the gate" (ENEMIES-bosses.md l.550): where the escape time
+        // (l.542) runs out with the card under way, the card is ended and the ride for the gate follows it,
+        // with no opening. Seen on LA5.3 with the view at 0.67: the bar's last second said at tick 30702, the
+        // Ram's strike from 30751 to 30787, the gate's moment and the ride from 30787. At the data's own row
+        // the bar runs out as the opening ends, so the clause never met it. `gateRide` says what is read as
+        // that ride, and nothing else stands in the opening's place. The rule is any card's whose loop ends
+        // in an opening before a gate; the Sled-Horn Ram alone was seen, so the term stays the Sled's until
+        // another is seen.
+        const gated = card === SLED && gateRide(f, row, a);
         expect(
-          named || stagger || slotted,
+          named || stagger || slotted || gated,
           `${row.attack}: the act after it at tick ${a.at} is a ${a.state} of ${lengthOf(a)} ticks, ${a.open ? 'open' : 'not open'}; the cell names ${JSON.stringify(row.recovery)}`,
         ).toBe(true);
       }
