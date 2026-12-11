@@ -101,6 +101,83 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 7, THE LINES BOTH BOSSES RUN: 40 CHANGES, 33 CAUGHT, 7 STOOD; FOUR HELD NOW BY TESTS, ONE BY THE FACT IT LEANS ON (the lead's br192, br196 and br199, Dec 11, 2026; written 12:16 PM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below); list 1, 89 files; list 2,
+262 files. NOT RUN under a change: the 47 slowest files of the folder and every test outside
+`tests/sim/boss`. With `--bail=1` the catching test of list 2 is not kept. The verdict is an exit code.
+
+SWEEP 7, MEASURED, alone on my machine, 11:20:36 AM to 12:07:03 PM MT, on the tree of 3a5058e5: 40 changes
+drawn by seed 7 from the 317 lines of the Giant's set that the six sweeps left (index.ts 37, kit.ts 1,
+beats.ts 2); CAUGHT 33 (list 1: 30; list 2: 3, index.ts l.1491 and l.2368, beats.ts l.119); STOOD 7, all of
+index.ts; none hung. After every change the file was put back and compared with the kept copy (cmp); at the
+end the three files the same bytes, `git status` empty.
+
+THE SEVEN THAT STOOD.
+FOUR HELD NOW BY TESTS (each RED with its change, green without; my red tool, src back by cmp each time):
+1. `index.ts` l.1207, wayOutOf, the shove's way out of the boss's body, `for (let i = 1; i <= shoved; i++)`
+   to `<`: THE LAST TICK OF THE WAY, the one his circle comes to the way's end on, was left unread: a blow
+   that hurts there on that one tick refused nothing. HELD: a fifth scene in test 1 of
+   `tests/sim/boss/giant-sweep-way-out.test.ts` ("on the one tick he comes": a blow at the way's end that
+   hurts from that tick and is over on the next; no way). RED: "turn 0.333...: expected true to be false".
+2. `index.ts` l.3675, the end of a recovery, `if (fight.open && !opensNext(own)) shuts(state, fight)` to
+   `||`: the boss was "closed" at the end of EVERY recovery not followed by the loop's opening, open or not.
+   No event is sent and `open` stays false, so no rule and no stored ride of the fixture's saw it; but
+   `openUntil`, "the tick the opening ends" (types.ts), moved to the end of a recovery in which nothing had
+   opened. HELD: test 1 of the new `tests/sim/boss/giant-sweep-open-word.test.ts` (the Giant through two
+   openings of his loop: on every tick he stands shut `openUntil` is what it was when he shut; the ride met
+   recoveries that were not open). RED: "tick 409: shut, phase rest hook: expected 409 to be +0".
+   STATED, by reading: `openUntil` is read by no rule while the boss is shut (rg over src); the fault is
+   one a reader of the state would meet (a bar that counts an opening down), no player today.
+3. `index.ts` l.3988, tellOpen, `told === undefined || told.length !== ids.length || told.some(...)`, the
+   second `||` to `&&`: a list of open bodies that GREW at its end by a body of a later id stayed the
+   shorter one: one open body of two was named. It needs two second bodies open beside the first; the
+   lists' scenes open two on one tick. HELD: test 2 of the same new file (two second bodies beside a
+   Bombardier, as `open-ids.test.ts` lays them: the earlier opens, a tick, the later opens; both named;
+   the earlier closes and opens again; both named, in id order). RED: "expected [ 2 ] to deeply equal
+   [ 2, 3 ]". No boss of the first land has a second body: a line of later lands, held all the same.
+4. `index.ts` l.1025, grownEdges, `if (!(half > 0)) return edges` to `>=`: a capsule solid as long as it is
+   deep (a spine of no length, which the contract's solidCapsule makes) went on to its two sides, lines of
+   no place. In the way-out check such places are dropped (not on the floor: by reading); WHERE THE RING
+   LOCKS (ringSpot) a spot of no place was TAKEN where no spot in reach was free of a pocket: the ring
+   locked at (NaN, NaN). HELD: the new `tests/sim/boss/giant-sweep-round-capsule.test.ts` (2 tests: a solid
+   given as a circle and as the capsule of no length, in five turns of its spine; the ring's spot is a
+   place and the same for both; first a solid as wide as the ring round the knight, then a prop of the
+   game's own width the ring slides off). RED: test 1, "turn 0: (NaN, NaN): expected false to be true";
+   test 2 passes with the change (a free spot is found before the lines are weighed). STATED, by reading
+   src/sim/field/solids.ts: no prop of the game is such a capsule today (the Long prop's two sizes are the
+   plan's, a wall's is a map's side long).
+ONE HELD BY THE FACT IT LEANS ON:
+5. `index.ts` l.1249, the stand at a ride's end read up to the strike, `strike: now + ctx.ticks(tellS)` to
+   `-` (no tick of the stand is read): CHANGES NOTHING BY THE WIDTHS OF TODAY, by reading: every blow that
+   hurts on a tick after he sets out is in `later` and forbids its ground grown by boss_safe_gap_L / 2
+   (placeOf's `counts`); he stands with his pivot within way_out_clear_L / 2 of a place that counts
+   (ridesTo's `near`); and way_out_clear_L / 2 with his hurt radius is less than boss_safe_gap_L / 2, so no
+   such blow touches his stand; a blow that ended by the tick he set out hurts on no tick of it (hurtsAt).
+   HELD AS A FACT: test 4 of `giant-sweep-way-out.test.ts` holds that sum by the settings' names; should a
+   width move, it turns red and the stand's ticks are owed a scene. It is green with the change, as it
+   must be (MEASURED: 4 passed).
+TWO WITH NO TEST, by reading:
+6. `index.ts` l.722, hazardOf, `own.hazard < 0 ?` to `<=`: `own.hazard` is -1 or an id, and ids begin at 1
+   (src/sim/contract/state.ts, `nextId`): 0 is never there.
+7. `index.ts` l.3079, the stronger giant's step, `if (step > LAST_STEP)` to `>=`: the line above returns at
+   `step === LAST_STEP`.
+
+MEASURED on this head's tree, alone, 12:13 to 12:15 PM MT: `tsc --noEmit` 0; the six sweep files and
+`open-ids.test.ts`, 7 files, 28 passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0. NOT
+RUN on this head: the whole of `tests/sim/boss` (no merge and no line of src in this head; it differs from
+3a5058e5 by two new test files, one test file grown and this record), the whole `npm test`, `npm run
+build`. `src/data/MANIFEST.json` not moved; no stored ride moved; no line of `src/`. Free disk: 3,262 MB.
+
+WHAT A PLAYER SEES: nothing new; no line of the game is changed.
+
+THE SEVEN SWEEPS TOGETHER: 289 changes; 249 caught, 1 hung, 39 stood; of the 39, 18 held now by tests, 4 by
+the fact they lean on, 15 equalities or ties read or probed, 2 no line of the first land's bosses.
+WHAT IS LEFT: of the lines both bosses run, by the Giant's set, 277 of 480 (index.ts 258, kit.ts 9,
+beats.ts 10).
+NEXT, by the lead's br199: the finding in `tests/sim/boss/role-helpers.ts` (awayFrom and a box of no
+length), then sweep 8.
+
 ## J2: O1558, A MOVER BY ITS KIND: THE POWDER-BADGER'S STUN OF ITS OWN BLAST SAYS ITS OWN WORD, `blasted` (the keeper's row O1558; the lead's br196 "O1558 as you say" and br198 "NEXT as you name it"; written 11:17 AM MT, Dec 11, 2026, clock read)
 
 **The row**: the giants' painter painted the stun of the Bombardier's own blast in four keys (`blast`) and
