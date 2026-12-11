@@ -42,6 +42,23 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 244, 8:17 AM MT, Dec 11: A JOURNAL LINE. THE ORDER OF THE SWEEP TURNED: THE QUICK PASSES FIRST, THE 166 DEAR CHANGES OF shapes.ts ASKED BY CHEAP ROWS OF MY OWN.
+
+Clock reads: 7:21:22 AM (the sweep started again), 7:22:02 AM (the order turned), 7:43:28 AM, 7:53:53 AM, 8:02:44 AM, 8:17:01 AM, 8:17:46 AM (this block).
+
+This record alone is in this commit.
+
+PICK 197: the 166 dear changes of shapes.ts are not run on the dear slow tests now. WHY: MEASURED 878 s a change (MARKS 242): about 14 hours for the 166, with four files waiting behind. Instead the sweep runs the quick passes of edge-ends.ts, hole.ts, edge-fade.ts and paint.ts first (`out/work/marks/a20/sweep4.sh`, since 7:22 AM), and I ask the 166 by rows of my own that run in seconds. To undo: `./sweep3.sh` in place of `./sweep4.sh`.
+
+MEASURED so far (`out/work/marks/a41/kill166.log`, `kill166b.log`; lists `a41/shapes-dear-ctx.tsv`, `a41/shapes-dear-live2.tsv`):
+- The 49 rows of shapes-room.test.ts alone: 7 of the 166 fail them.
+- With a new file of mine, `tests/world/marks/shapes-whole.test.ts` (61 rows, not committed yet; 61 pass on the true code, `a41/whole1.log`): 100 of the 166 fail, 66 pass.
+- The 66, each read in the code: STATED the same picture by my read; three of them move a tuning figure by a hair. Figures by kind come with the commit of the file.
+
+NOT YET: the chain with the new file; the commit of it (MARKS 245).
+
+MAILS READ (all the sandbox prober's, none owing an answer from me): 7:29 AM, `git status` under the no-fetch flag takes `--no-renames`. 7:43 AM, no merge and no commit is made at GitHub itself: READ in my clone: all 17,481 commits under my head carry Brandon Church and the noreply address as author and as committer; I have made none at GitHub. 8:02 AM, the two idents read once: both begin with that name and address (8:02:44 AM).
+
 ## MARKS 243, 7:19 AM MT, Dec 11: THE SECOND BATCH OF ROWS FOR shapes.ts: 25 ROWS MORE, 37 OF THE 73 THAT PASSED THE CHEAP SLOW TESTS FAIL THEM, 36 LAY THE SAME PICTURE. NO src CHANGED.
 
 Clock reads: 6:39:04 AM, 6:56:04 AM, 6:59:38 AM (the measure started), 7:07:31 AM (it ended), 7:09:59 AM (the sweep stopped, the chain started), 7:19:11 AM (the chain ended), 7:19:48 AM (this block).
