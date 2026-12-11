@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import showcase from '../../../config/showcase.json';
 import { each } from '../../../src/ui/bind';
 import type { Binder } from '../../../src/ui/bind';
+import { restCut } from '../../../src/ui/chips-rest';
 import { compose } from '../../../src/ui/compose';
 import type { Composed } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -49,6 +50,11 @@ export function asCarried(elements: LayoutElement[]): LayoutElement[] {
   const copy = structuredClone(elements);
   titleInRoom(copy);
   return copy;
+}
+/** Those elements with every row of chips that pans at rest with a cut chip at its edge (src/ui/chips-rest.ts, held by tests/ui/chips-rest.test.ts): what the Bestiary's binder leaves of its land row. */
+export function rested(elements: LayoutElement[]): LayoutElement[] {
+  for (const el of each(elements)) if (el.clip === 'x') restCut(el);
+  return elements;
 }
 /** What an element says. */
 export const said = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : el.text ?? '');

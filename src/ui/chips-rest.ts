@@ -19,8 +19,30 @@
 import { kids } from './bind';
 import type { LayoutElement } from './layouts';
 
+const [X, W] = [0, 2];
+/** One unit of a file: the least a gap closes by, and how far in the next chip begins at the least. */
+const UNIT = 1;
+/** How many chips stand before the first gap. */
+const FIRST = 1;
+/** What a sum of floats may lose. */
+const HAIR = 1e-6;
+
 /** How far every gap of the row closed, in the file's units: nought where the row rests with a cut chip already, does not pan, or cannot be closed so. */
-export function restCut(_row: LayoutElement | null | undefined): number {
-  void kids;
-  return 0;
+export function restCut(row: LayoutElement | null | undefined): number {
+  if (row === null || row === undefined || row.box === undefined || row.content_w === undefined) return 0;
+  const edge = row.box[W]!;
+  if (row.content_w <= edge + HAIR) return 0;
+  const chips = kids(row).filter((k) => k.role === 'chip' && k.box !== undefined).sort((a, b) => a.box![X]! - b.box![X]!);
+  // A chip the window's far edge cuts: begun before it, ended past it. The row rests as the plan says.
+  if (chips.some((c) => c.box![X]! < edge - HAIR && c.box![X]! + c.box![W]! > edge + HAIR)) return 0;
+  // The next chip: the first that begins at the edge or past it; the gaps before it are as many as the chips before it.
+  const next = chips.findIndex((c) => c.box![X]! >= edge - HAIR);
+  if (next <= 0) return 0;
+  const by = Math.ceil((chips[next]!.box![X]! - edge + UNIT) / next / UNIT - HAIR) * UNIT;
+  const least = Math.min(...chips.slice(FIRST).map((c, i) => c.box![X]! - chips[i]!.box![X]! - chips[i]!.box![W]!));
+  // The gaps stay gaps: one that would close to nothing is not closed.
+  if (by <= 0 || by > least - HAIR) return 0;
+  chips.forEach((chip, i) => { chip.box = chip.box!.map((n, at) => (at === X ? n - by * i : n)); });
+  row.content_w -= by * (chips.length - FIRST);
+  return by;
 }
