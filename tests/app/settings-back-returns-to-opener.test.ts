@@ -29,9 +29,12 @@
 // of a returning player; Main; the Pause of a ride): the opener's control reached by
 // the focus; Confirm; the Settings; Back by Esc or by the controller's Back; the screen that stands again and
 // the focus told at that picture as the page tells it.
-// HELD BESIDE IT (green today, the guards of a cure): opened by the row's own key or button from the Title
-// (game-plan/GAME-PLAN-settings.md l.291: "`G` opens Settings", "`Menu` opens Settings"), with the focus on
-// another control, Back leaves the focus on the control it stood on, not on the gear nobody pressed.
+// HELD BESIDE IT: opened by the row's own key or button from the Title or from Main
+// (game-plan/GAME-PLAN-settings.md l.291: "`G` opens Settings", "`Menu` opens Settings"), Back leaves the
+// focus on the control it stood on, not on the gear nobody pressed (src/app/inputs/intents.ts, of that key:
+// "PICK (l.291 names the deed and no focus): the focus stays where it is"). With the focus where it first
+// landed this is green before a cure (the guard of a cure); with the focus a step on it is the same fault:
+// the opener, standing again, is a new screen to the focus, and the place the player walked to is lost.
 // NOT HELD HERE: the ring drawn on the page; a pointer or a finger (the focus is then the pointer's); the
 // Settings left by another road than Back; the other screens of the game that Back leaves (the Store, the
 // Codex, the World Map): NOT READ by this reader.
@@ -143,7 +146,7 @@ function page(window: string, device: Device, opener: (typeof OPENERS)[number], 
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
   const stands = (): string => `${core.screen().id}/${core.screen().moment}`;
-  return { core, picture, confirm, back, shortcut, to, stands };
+  return { core, picture, confirm, back, shortcut, to, step: next, stands };
 }
 
 /** The cells: a keyboard alone on every window, a controller alone on every window with touch. */
@@ -181,6 +184,21 @@ describe('Back from the Settings returns the focus to the control that opened th
       const from = p.stands(), stood = p.picture();
       expect(stood, `${at}: the focus stands on a control`).not.toBeNull();
       expect(stood, `${at}: the focus does not first land on the gear`).not.toBe(SETTINGS);
+      p.shortcut();
+      expect(p.core.screen().id, `${at}: the key or the button opens the Settings`).toBe(SETTINGS);
+      p.back();
+      expect(p.stands(), `${at}: Back returns to the exact opener`).toBe(from);
+      expect(p.picture(), `${at}: the focus after Back`).toBe(stood);
+    }, TEST_MS);
+
+    // The player walked on before he pressed the key: the place he stood on is not the screen's first.
+    it(`${at}: opened by the key or the button of the Settings with the focus a step on, Back leaves the focus where it stood`, () => {
+      const p = page(window, device, opener, at);
+      const from = p.stands(), first = p.picture();
+      p.step();
+      const stood = p.picture();
+      expect(stood, `${at}: the focus stands on a control`).not.toBeNull();
+      expect(stood, `${at}: a step moves the focus`).not.toBe(first);
       p.shortcut();
       expect(p.core.screen().id, `${at}: the key or the button opens the Settings`).toBe(SETTINGS);
       p.back();
