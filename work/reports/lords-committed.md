@@ -545,3 +545,8 @@ Next lot: late.ts and by-name.ts.
   - NOT RUN: the whole npm test, the build, tests/capture, tests/lands. NOT PLAYED.
   - READ, not begun: the keeper's row O3163 (12:43 PM), mine after the sixth is on main.
   - Free disk 5201 MB.
+- Dec 11, 2026, 1:58 PM MT. JOURNAL. Lot 13 (sovereign.ts) is under way on my machine: the first batch of three, 40 changes read so far, 15 stood. Tests for the ones that stood are drafted in scratch, not run (the sweep holds the machine).
+  - Answered, one line each: the keeper on O2082 (YES TO CLOSE; two of its three files green in my folder run on 67411942, made-goes-with-it.test.ts NOT RUN by me); floor reader 10 on O2526 (YES to one new file of his own, tests/sim/boss/marksman-la5.short-shard.test.ts; my files untouched).
+  - PICK (the enemies builder's mail of 1:52 PM: the clause "a ride sees the case" of tests/sim/boss/lords/helper-told-cut.test.ts is red over his movers' head, since the ride at a turn of 300 ticks meets the case no more; rule 24, inside my piece): the file rides each lord at two turns and asks the case of either. To be built on a head of my own when the batch ends. NOT BUILT yet.
+  - Read, no answer owed: the lead's ld187 (the pharaoh head taken for the seventh; O3163 waits for his word); K1 of 1:41 PM (the no-fetch flag on every git, write-tree with --missing-ok).
+  - Free disk 5204 MB.
