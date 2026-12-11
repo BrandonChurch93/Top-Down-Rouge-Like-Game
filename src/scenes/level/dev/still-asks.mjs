@@ -16,3 +16,8 @@ export const FOX_SEED = 1;
 export const FOX_PLACES = 45;
 export const FOX_EDGE = 2;
 export const FOX_MOST = 6000;
+
+/** The still of the knight's death inside his own Fireball's blast (death-fire-still.mjs): the first seed of its ride, how many seeds are tried one after another at the most, the most steps of each. */
+export const FIRE_SEED = 1;
+export const FIRE_SEEDS = 8;
+export const FIRE_MOST = 20000;

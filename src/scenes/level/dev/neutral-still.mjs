@@ -1,11 +1,15 @@
 // The stills of SCENE 29's fourth revision, from the dev page (dev/index.html):
-//   node src/scenes/level/dev/neutral-still.mjs [--windows wide,ipad]
+//   node src/scenes/level/dev/neutral-still.mjs [--windows wide,ipad] [--packs LA1.1]
 // The marks are laid by hand on the demo state (dev.ts, loadNeutral): three hazards whose effect is solid
 // (the scene's stand-in of the look `solid`) over the same three shapes as a danger's tell, and the demo's
 // first elite outside the right edge of the view with his gold cue (the look `coming`), then half inside it.
 // It is no ride of the rules, and the page enters no pack: every mark is the scene's stand-in. Per window:
 // the whole picture at 100 percent, and the marks and the edge by the elite cut out at 300 percent, for the
 // elite outside and inside. The stills go to out/work/scene/rev4/ (git ignores it) with FACTS.json.
+// WITH --packs (the mapper's row O593 (3): "no still of a solid's mark or of the coming cue on a built page
+// with the packs"): the packs of that level are entered before the marks are laid, the land's and the shared
+// one, so the painters of src/world/ answer where they do; the files then carry the word `packs`. The marks
+// are still laid by hand. Working pictures: the script judges no look.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -22,6 +26,9 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const TIMES = 3;
 const ROOM = 6;
 const OUT = 'out/work/scene/rev4';
+// The level whose packs are entered: none where the option is not given; the first level where it names none.
+const PACKS = typeof a.packs === 'string' ? a.packs : a.packs ? 'LA1.1' : '';
+const WORD = PACKS ? '-packs' : '';
 const PAGE = '/src/scenes/level/dev/index.html';
 
 const server = await createServer({
@@ -53,6 +60,10 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.sceneDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the dev page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    if (PACKS) {
+      const world = await page.evaluate((lv) => window.sceneDev.enterWorld(lv), PACKS);
+      if (!world.shared || world.faults.length) throw new Error(`the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
+    }
     for (const [label, inside] of [['elite-outside', false], ['elite-inside', true]]) {
       const shot = await page.evaluate(([isIn, times, room]) => {
         const got = window.sceneDev.loadNeutral('computer', isIn);
@@ -75,9 +86,9 @@ try {
       for (const [what, url, percent, box] of [['whole', shot.whole, 100, null], ['marks', shot.marks.url, TIMES * 100, shot.marks.box], ['edge', shot.edge.url, TIMES * 100, shot.edge.box]]) {
         if (what === 'marks' && inside) continue;
         const bytes = pngBytes(url);
-        const file = `${OUT}/rev4-${name}-${label}-${what}-${percent}.${STILL_KIND}`;
+        const file = `${OUT}/rev4-${name}-${label}-${what}-${percent}${WORD}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
-        facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width, height, percent, cutBox: box, ...shot.got, drawing, browser: version, errors: [...errors], outside: [...outside] });
+        facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width, height, percent, packs: PACKS, cutBox: box, ...shot.got, drawing, browser: version, errors: [...errors], outside: [...outside] });
         console.log(`neutral still: ${file}  ${width}x${height} at ${percent} percent; elite ${shot.got.elite} (${shot.got.body}) at x ${Number(shot.got.eliteX).toFixed(0)} y ${Number(shot.got.eliteY).toFixed(0)} px, on screen since ${shot.got.onScreenTick} at tick ${shot.got.tick}; sha256 ${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}`);
       }
     }

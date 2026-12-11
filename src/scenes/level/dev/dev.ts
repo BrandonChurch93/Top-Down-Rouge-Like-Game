@@ -25,7 +25,7 @@ import { ANY, install as installWorld, lookFor, register, unregister } from '../
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, SPARKS_LIE, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
+import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FIREBALL_LOOK, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { SceneModel, shownRing } from '../model';
@@ -40,6 +40,7 @@ import { rowOf } from '../table';
 import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './demo-state';
 import { rideInputs, rideUntil } from './ride';
 import { foxOn, foxPerL, foxRideOf } from './fox-ride';
+import { blastsAtKnight, deathFireRideOf } from './death-fire';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1859,6 +1860,74 @@ function foxRide(row: string, seed: number, hudTopShare: number, places: number,
   };
 }
 
+/**
+ * THE KNIGHT'S DEATH INSIDE HIS OWN FIREBALL'S BLAST (the mapper's row O1831; death-fire-still.mjs): a run of
+ * the real rules on the first level, on which the knight carries the Fireball beside his starter from the
+ * first tick (laid into his build as aimRide lays a weapon: the slot, then the weapons' rebuild) and is NOT
+ * kept alive. The stick is never touched (death-fire.ts, standInputs). Seed after seed from `seed`, `seeds`
+ * at the most, each for `most` steps: to the first on which he is felled with a blast about his own place.
+ * What it gives: whether one was found, its seed, the step and the tick of the end, the blasts about him,
+ * the weapons he carried, his place on the canvas and the widest such blast in px, and whether a painter of
+ * src/world/ answers the blast. A page's ride for a still: nothing of it is the game's.
+ */
+function deathFireRide(row: string, seed: number, seeds: number, most: number, hudTopShare: number): Record<string, number | string | boolean> {
+  const make = (s: number): Sim => {
+    const modules = buildModules();
+    replayInputs = null;
+    run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare), keptAlive: false }, s, capRow(row), modules);
+    const first = run.state.build.weapons[0];
+    if (!first) throw new Error('deathFireRide: the first Ride carries no starter weapon');
+    run.state.build.weapons.push({ item: FIREBALL_LOOK as typeof first.item, rank: first.rank, form: 'base', since: run.state.clock.tick, own: {} });
+    modules.weapons.rebuild(run.state, run.ctx);
+    scene.reset();
+    shown = run.state;
+    return run;
+  };
+  deathFireUnder(true);
+  const out = deathFireRideOf(make, { seed, seeds, most, hz: settingNumber('sim_step_hz') }, (st, events) => scene.tick(st, events));
+  const state = out.sim.state;
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  const me = state.rider.pos;
+  let reach = 0;
+  for (const sh of state.shapes) {
+    if (sh.weapon !== FIREBALL_LOOK || sh.shape.kind !== 'circle') continue;
+    const far = Math.hypot(sh.shape.x - me.x, sh.shape.y - me.y);
+    if (far <= sh.shape.r) reach = Math.max(reach, far + sh.shape.r);
+  }
+  return {
+    found: out.found, seed: out.seed, tried: out.tried, end: out.end, steps: out.steps, tick: state.clock.tick, gateTick: state.run.gateTick, blasts: out.blasts,
+    weapons: state.build.weapons.map((w) => `${w.item} ${w.form} ${w.rank}`).join(', '), level: String(firstRideStart().level),
+    x: width / 2 + (me.x - v.x) * px, y: height / 2 + (me.y - v.y) * px, pxPerL: px, reachPx: reach * px, riderPx: riderRadius() * px,
+    painted: lookFor('shape', FIREBALL_LOOK, 'base') !== null,
+  };
+}
+
+/**
+ * The RED CONTROL of deathFireRide's stills: `under` false takes the Fireball's circle out of the list of the
+ * shapes under the knight on this page alone (kinds.ts, SHAPES_UNDER_THE_KNIGHT; the list's own way back), so
+ * the blast is listed over him as before the row stood there; true gives the list back whole.
+ */
+function deathFireUnder(under: boolean): void {
+  const list = SHAPES_UNDER_THE_KNIGHT as (typeof UNDER_ROWS)[number][];
+  list.length = 0;
+  list.push(...UNDER_ROWS.filter((r) => under || !(r[0] === FIREBALL_LOOK && r[1] === 'circle')));
+}
+
+/**
+ * The pictures after the felling step of deathFireRide: `steps` steps of the run in hand with no input, the
+ * world standing and the gate counting on, as the app takes them through the death moment. Gives the blasts
+ * about the knight that the rules' list still holds.
+ */
+function deathFireOn(steps: number): Record<string, number> {
+  if (!run) throw new Error('deathFireOn: no ride is in hand');
+  for (let i = 0; i < steps; i++) {
+    const report = run.step([]);
+    scene.tick(run.state, report.events);
+  }
+  return { tick: run.state.clock.tick, gateTick: run.state.run.gateTick, blasts: blastsAtKnight(run.state) };
+}
+
 /** The role of the Badger's fight, as the data's rows of a level name it. */
 const BOMBARDIER_ROLE = 'Bombardier';
 
@@ -2805,6 +2874,9 @@ const sceneDev = {
   startReplay,
   aimRide,
   foxRide,
+  deathFireRide,
+  deathFireUnder,
+  deathFireOn,
   foxTrailProof,
   hoofRide,
   hoofStep,
