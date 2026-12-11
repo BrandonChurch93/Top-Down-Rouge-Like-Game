@@ -42,6 +42,32 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 235, 2:45 AM MT, Dec 11: wall-cut.ts JUDGED SO FAR: THE NEW FAMILY TEST FAILS 58 MORE WRONG CHANGES; 59 PAINT THE SAME GROUND IN OTHER PARTS. THE SCENE'S R128 ANSWERED. THE RECORD ALONE IN THIS COMMIT.
+
+Clock reads: 1:49:42 AM, 2:02:02 AM, 2:23:52 AM (the 266 asked: ended), 2:25:28 AM, 2:41:49 AM, 2:42:49 AM, 2:44 AM MT.
+
+wall-cut.ts (O2699; tests alone; the tools are not committed)
+- MEASURED: the 266 rows that passed every test, asked of the new family test (`out/work/marks/a38/hkill-family-first.jsonl`): 58 fail it now, 208 pass it still.
+- Of the 208: 149 leave every part of 1,500 cards the same; 59 change the parts of some card.
+- The 59, each laid alone and the family's own law asked on 1,500 OTHER cards (`out/work/marks/a38/ground-alive.tsv`; tool `ground.py` there): not one fault on any card. They paint the same ground off the seams in more parts or in fewer.
+- More parts: the worst four lay a quarter, a fifth, a fifth and a fifteenth more (rows 307, 366, 367, 607).
+- Fewer parts: eight rows in `beyond` (l.87 to l.89) lay up to a twentieth fewer and keep the paint within the same hair of a round cut. STATED by me, not proved: that fine test may not be needed. NOT touched: the sweep is tests alone.
+- In the tree, not yet committed: a ninth clause of the family test (a ceiling of parts for the whole family: 76,343 measured, 80,160 the ceiling, a twentieth over), and eight more words in paint-cut.test.ts whose numbers are no numbers.
+- Riding as this is written: the 59 asked of the ceiling, and 15 rows of the unsound words asked of paint-cut.test.ts (`a38/kill2a.out`, `kill2b.out`).
+
+THE SCENE'S R128 (his mail of 2:16 AM; answered 2:23 AM)
+- He asked four things before he builds the wedges of `paintCut`: the count, which item, what goes with them, a picture and a test.
+- MEASURED by a scratch of mine (`out/work/marks/a38/wedge-cost.tsv`, 54 rows): a ring of 6.2 L, a disk of 3.4 L, a cone of 6.2 L, one wall each of three kinds, 2 to 64 short wedges across the wall.
+- With the wall's box on the same item, 8 short wedges left no paint behind a wall 0.9 L broad; 16 to 32 none behind one 0.3 L broad.
+- Parts: the ring 152 whole, 441 to 590 with 8 to 16 short wedges and the box, up to 846 at 32, up to 1,408 at 64.
+- My answers: no more than 32 short wedges on a mark; each `r` the farthest reach in its wedge and never past the wall's far face; on the fill and the line both; the boxes with them.
+- NOTED to him for the lead: T51 says no paint of the first listing moves; boxes on the fill move it inside a wall's body. UNKNOWN to me whether every wall's picture covers its body.
+- NOT MEASURED: time in the game's frame; two walls in one wedge; a wall's round end at a wedge's side.
+
+MY FAULT: I removed the scratch that made `wedge-cost.tsv` after its run. Its figures stand in the file; to make them again the scratch must be written again.
+
+THE SWEEP of the five files rides on (shapes.ts). No row of it judged yet.
+
 ## MARKS 234, 1:45 AM MT, Dec 11: THE SWEEP RIDES AGAIN ON THE CURED TREE; wall-cut.ts's LIVED ROWS ARE BEING JUDGED. THE RECORD ALONE IN THIS COMMIT.
 
 Clock reads: 12:54:06 AM (the cover run begun), 1:01:51 AM (ended), 1:02:24 AM (the sweep begun), 1:04:36 AM, 1:21:09 AM, 1:27:16 AM, 1:44:43 AM, 1:45 AM MT.
