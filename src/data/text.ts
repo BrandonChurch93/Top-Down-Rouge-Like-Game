@@ -426,6 +426,7 @@ export type TextKey =
   | "menu.save.export_btn"
   | "menu.save.export_code"
   | "menu.save.export_done"
+  | "menu.save.export_none"
   | "menu.save.import_btn"
   | "menu.save.import_cleared"
   | "menu.save.import_gold"

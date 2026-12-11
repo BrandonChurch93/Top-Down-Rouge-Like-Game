@@ -2,6 +2,30 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 8:26 AM MT: the sentence of a press on the export where nothing reads (O3134)
+
+Asked by the scaffold builder at 8:14 AM MT (the keeper's row O3134), on the lead's ruling of 8:00 AM MT to him (sb59 (2)), which I hold only as his line carries it. Named to the lead by its row id at 8:14 AM MT before it was begun.
+
+What: one new string, `menu.save.export_none`, "Nothing of this save can be read.", a row of `pipeline/words.picks.tsv` (l.18). It is the one sentence the full view of a save this build cannot read says after a press on `menu.save.export_code` where nothing of the store reads and no code is made. `menu.save.export_done` is not moved. No number, no rule, no other key is touched.
+
+Why these words: floor reader 4's line of 8:13 AM MT gives the sentence, from its own notes and not from the text of its mail of 7:45 AM MT, which I do not hold. WORKING WORDS by the lead's ruling; where the lead's copy differs by a word, his is right and the row is turned. The key's name is my pick on the scaffold builder's proposal. Where on the view the words stand is his and the lead's; no cell of the row says it.
+
+Files: `pipeline/words.picks.tsv` (row 18), `pipeline/words-unread.read.tsv` (one row, not built), `pipeline/README.md` (one paragraph), `tests/data/save-export-none-words.test.ts` (new), and the made files `src/data/text.json`, `src/data/text.ts`, `src/data/provenance/text.json`, `src/data/MANIFEST.json`.
+
+MEASURED on this seat, over 00773e94:
+- red first, 8:15 AM MT: the new test, 5 of 5 failed before the row was written;
+- after: `tests/data`, 150 files, 939 of 939 (the new file's 5 among them);
+- `node pipeline/data.mjs --check`: equals a fresh build, 99 files; data set sha256 469877f59f8665cdf85c8ab9a70dc7791091dba053dde660b68ae558a2c877db (was c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750);
+- `node pipeline/words-unread.mjs`: named by no file 12, read by hand 130 of 130, not built 11, keys with no reading 0; `data-unread` and `settings-unread`: None;
+- `pipeline/tests`: 492 of 492 (the sound triggers' file as HEAD holds it; my uncommitted lines of it are in no commit);
+- `npx tsc --noEmit`: 0.
+
+NOT RUN: every other folder of `tests/` (no file outside the data and the lists is moved); the view itself, which is not in this tree. NOT MEASURED: whether the sentence fits its place on the view at any width; the test holds only that it is no longer than the longest line its cell names (`menu.save.unreadable`).
+
+Owed after: when the scaffold builder's view names the key in a tree I build over, the row of `pipeline/words-unread.read.tsv` and the README's last sentence go, with the two of `menu.save.changed` and `menu.save.load_saved`, in one commit.
+
+Undo: revert this one commit; the data builds back to c21d8cf6 by `node pipeline/data.mjs`.
+
 ## Dec 11, 2026, 8:12 AM MT: the banner's sentence is its first sentence alone (O2851), carried anew on a line that holds no commit made at GitHub. The data set moves: one string.
 
 **Why this line.** The turn was made once, at 3:02 AM MT by the commit's own time, as ab0cb4904e on `agent/pipeline_builder-o2851-read`, over the scaffold builder's head. By the lead's pb70 of 7:54 AM MT that line holds ec5dee1e under it (a merge made at GitHub by another seat's call, with another address): it is laid nowhere and nothing is built over it; what is still owed of it is carried as a new commit on a new line. This is that commit, on `agent/pipeline_builder-o2851-turn`, over d6dc654f (MEASURED by `git merge-base --is-ancestor`: ec5dee1e is not under d6dc654f, and it is under ab0cb4904e). Over main alone it cannot stand: `menu.save.changed` is no row of main until d6dc654f lands.
