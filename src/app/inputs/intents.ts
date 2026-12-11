@@ -12,6 +12,7 @@ import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
+import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
@@ -189,6 +190,16 @@ export class Focus {
     // today". To undo the lead's pick: `restart_confirm` out of `OPENS_ON_CANCEL`; to undo the rule: this line out.
     const cancel = OPENS_ON_CANCEL.includes(screen.id) ? live.find((c) => c.id === PROMPT_CANCEL) : undefined;
     if (cancel !== undefined) return cancel.id;
+    // THE RESUME PANEL OPENS ON THE GOLD `RESUME` (a WORKING PICK of the lead, fr7t (4) of Dec 10, 2026, 10:39
+    // PM MT, on floor reader 7's question, the plan naming no opening focus for the panel: "it opens on the
+    // gold RESUME in all four windows; the one press of a returning player takes up his ride and does not
+    // open the prompt that throws it out. Undone by one change"; the screens app builder's yes of the same
+    // day, 10:45 PM MT). The carried files of the panel name `ABANDON` first, and on the sideways phone its
+    // tiles: by the pick above the Confirm that opened the panel, pressed once more, opened the Abandon
+    // confirm, or did nothing. Where `RESUME` takes no press (a ride this build cannot read, LR390) the pick
+    // above stands. To undo the lead's pick: these two lines out.
+    const gold = RESUME_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.id === RESUME) : undefined;
+    if (gold !== undefined) return gold.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
