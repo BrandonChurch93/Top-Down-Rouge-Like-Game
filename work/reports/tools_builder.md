@@ -1,5 +1,57 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O2990 MEASURED (a bare tap leaves Main's lock notice up), AND THE RED OF THE STALE RECORD b1b41f58. Dec 11, 2026, 12:07 to 12:36 AM MT
+
+THE ORDERS: the lead's tb198 (12:06 AM): my finding of the stale record "is a row at the keeper and yours to build AFTER the fifth is on main, not before ... the failing test alone may be written now on your own line. Until then: a row of the keeper with no owner named that is a read or a measure, named to me by its id before you begin." I named O2990 at 12:07 AM. tb199 (12:27 AM): O2990 ranked "a fault of the first ten minutes on touch that stops nothing", the cure the app builder's by the keeper's row after the fifth; "NOT a second check of the notice" (floor reader 8's fc92f8c52e9f615d8b45f1fdee734f9756f8b74d, tests/app/notice-tap-check.mjs, is the one); the line "a record of another tree" is "SAID, not RED: the check prints it with both names and counts it, that line alone does not turn the exit, and the played check judges"; and an option on serveDist that sends what the host sends, after the fifth.
+
+### O2990, the measure
+
+THE PAGE: `npm run build` exit 0 on agent/tools-trailers b6649e9e (main caf5e0f3 and two commits of tools/ and tests/tools alone: main's page), done 12:09:41 AM. THE PROBE: /tmp/g/o2990/probe.mjs (scratch, never in the repo), run alone on all four windows, exit 0, done 12:23:45 AM, log /tmp/g/o2990/all.log. Chromium 159.0.8154.6, software drawing; each window opened as its device opens it (tests/app/true-window.mjs); the taps the browser's own (touchscreen.tap on ipad and both phones, mouse.click on wide).
+
+THE ROAD: a fresh save at ?mode=live; `game.openLive('world_map','realm_save_a')`, then Escape: Main `main_menu/early_locked`. The locked STABLE door (`menu.main.stable`) tapped: `main_menu/locked_row_tooltip`, the notice drawn ("Trigger your first mutation": `plate.notice` on phoneUpright, `tooltip` on the three others, by `game.drawn`).
+
+| window | T1 a tap on no control (px to the nearest) | T5 a tap on the notice | T2 LEVEL SELECT | T3 the door again | T4 Escape | the page threw |
+|---|---|---|---|---|---|---|
+| wide (computer, mouse) | stays up (516) | stays up | world_map/realm_save_a | early_locked | early_locked | 0 |
+| ipad (touch) | stays up (512) | stays up | world_map/realm_save_a | early_locked | early_locked | 0 |
+| phoneUpright (touch) | stays up (590) | stays up | world_map/realm_save_a | early_locked | early_locked | 0 |
+| phoneSideways (touch) | stays up (467) | stays up | world_map/realm_save_a | early_locked | early_locked | 0 |
+
+AGAINST: game-plan/SCREENS-menus.md l.587 "a lock `tooltip` ... closes on the next tap or by Back, Escape or B"; game-plan/rulings/LR500.md (3) "any tap puts the notice away and does what that tap would do". Floor reader 3's read stands.
+
+STATED, read not run: src/app/game.ts onPointerDown sends nothing to the core for a press that hits no control on a menu; src/ui/binders/main_menu.ts press() (l.305-335) closes the tip only on a control's press or `back`. Both the app builder's.
+
+NOT RUN: the keyboard and pad road of the tip, the Codex door, a save with doors earned.
+
+DROPPED by tb199: my own check of it (tools/lib/notice-tap.mjs and tests/tools/notice-tap.test.ts, written, never committed; kept at /tmp/g/o2990/dropped/). Floor reader 8's file READ, not run. Three roads my probe rode that his lacks, mailed to him in one line at 12:28 AM: Escape as a control; what is painted (`game.drawn('plate.notice')`, `game.drawn('tooltip')`: 1 open, 0 at rest), not the moment's name alone; a tap far from everything beside his tap next to the box.
+
+MAILED: the lead (12:24 AM), the app builder, the keeper, floor reader 3 (low).
+
+### The red of the stale record: b1b41f58736adc19d88a7732377bc507fa8ee7cf (agent/tools-record-tree, from main caf5e0f3)
+
+THE PROBER'S YES (12:08 AM), six terms: (1) the base holds his 860c6ba18be49b5acda5846e03bed081e514cb6c; (2) "THE NAME IS OF WHAT THE PAGE IS BUILT FROM, not the commit and not the whole tree"; (3) read without a fetch in a cut, blobless clone under GIT_NO_LAZY_FETCH=1, and it says plainly when the tree held changes not committed; (4) a record that names no tree is said as that in its own line and is not red; no record written by hand; (5) the colour of the line is the lead's (ruled tb199: SAID, not RED); (6) no other field of the record and no byte of pipeline/PICTURE-MEMORY.tsv moves; ONE head to him before the landing builder.
+
+ONE FILE: tests/tools/picture-record-tree.test.ts (20 tests, a named limit of 60,000 ms). It asks of src/app/doorways/picture-memory.mjs:
+
+- `BUILT_FROM`: holds index.html, src, public; holds neither the record, nor the ledger, nor a report, nor a folder either lies in.
+- `treeNamed(root)` -> `{ name, of, uncommitted }`: each path by git's own object at HEAD; not moved by a commit of the record, the ledger or a report; moved by a commit under src, saying which path; changes not committed said by path, a file git has not seen too, the committed name kept; a folder of no git names nothing; a cut, blobless, sparse clone names its tree as its origin does, and its list of objects not held (`git rev-list --objects --missing=print HEAD`) is the same after as before.
+- `pageRecordText(windows, played, menus, playedOn)`: `played_on` and `played_on_what` written where a name is given, no other field moved; byte-same where none is given (passes today). `readPlayedOn(file)`.
+- `recordTreeSaid(playedOn, here)`: none for the same tree all committed; one line each for a record that names no tree, a record of another tree (both names, the paths that differ), a record played with changes not committed, a tree here with changes not committed, a folder that names no tree.
+- `node src/app/doorways/picture-memory.mjs --check`: `picture-ledger: SAID  ...` for each, `picture-ledger: N line(s) said, not judged`, the last line and the exit the faults' alone.
+- the played check's `pageRecordText(` line names `treeNamed(`.
+
+MEASURED: `npx vitest run tests/tools/picture-record-tree.test.ts` on b1b41f58's tree: exit 1, 19 failed, 1 passed (20), 3.87 s. With a stand-in of the doors in the prober's two files, in my working tree alone (put back by `git checkout --`; kept as /tmp/g/pm2/stand-in.patch, 138 lines, never committed): exit 0, 20 passed (20); `node src/app/doorways/picture-memory.mjs --check` on main's tree: "picture-ledger: SAID  pipeline/PICTURE-MEMORY.page.json names no tree it was played on (written before the name was kept): whether it is of this tree is not told here; the played check judges", "picture-ledger: 1 line said, not judged", "picture-ledger: PASS", exit 0; `treeNamed()` on my cut clone under the bar named six paths and said `uncommitted: ["src"]` (the stand-in itself). Beside: tests/tools/git-reads.test.ts and skips.test.ts 58 of 58; `node tools/skips.mjs --check` PASS.
+
+PICK (listed): what a page is built from = index.html, src, public, config, vite.config.ts, package-lock.json. No plan line names it; to undo, cut a path of the list. The name is sha256 over the paths with git's object of each.
+
+NOT TOLD by the name: a dist/ built earlier from another tree and played later (the name is the tree's at --write, not the built files').
+
+NOT RUN: whole npm test (K1: this cut tree), npm run build on b1b41f58 (no file of src moved), the played check, the gate, page-opens. NOT DONE: the build, which waits for the fifth on main and a base with 860c6ba1.
+
+MAILED: the lead (12:36 AM, the full sha), the prober (the doors' names, low), the keeper (a row asked for serveDist, and this sha).
+
+THE KEEPER (12:37 AM): the serveDist row is O3018 ("the option on serveDist that sends what the host sends, the default not moved, named in the tool's help; yours, the head after the fifth"), in his rev 284; the red b1b41f58 is taken for the same rev.
+
 ## THE RIDE OF tests/app/hand-keys-one-open-check.mjs (548c4edb) ON THE CARDS BUILDER'S c722a735234dfaf38a221947e00ac5744c46abb1, cell by cell. Dec 10, 2026, 11:31 to 11:56 PM MT
 
 THE ORDER: the lead's tb196 (10:57 PM), YES to the ride of the core math builder's e50e5aa2 cell by cell, figures to him, floor reader 10, the keeper and the lead; tb197 (11:06 PM): "when you take it up, ride the cards builders c722a735234dfaf38a221947e00ac5744c46abb1 in its place (READ by me: 7 over e50e5aa2, it holds it whole; the pair is that one sha now)".
