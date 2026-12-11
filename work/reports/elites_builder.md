@@ -55,7 +55,8 @@ second.
 
 THE ROW THAT NEVER ENDED (row 22, cards.ts 522 `turn`, `ux * c` to `ux / c`). It is caught: laid again twice
 with the group killed at the limit, 40 tests red within 150 s. But children-loop.test.ts and
-sixteen-loop.test.ts do not end under it. MEASURED at 5:16 PM by a pause of the worker in a debugger
+sixteen-loop.test.ts do not end under it. MEASURED between 5:13:41 and 5:18 PM (the clock not read at the
+pause itself) by a pause of the worker in a debugger
 (children-loop alone, the change laid, put back after): the stack is `separate` under `move` under `worldTick`
 under `step`. `separate` is src/sim/enemies/index.ts l.2135, the crowd's parting. STATED by reading (the
 debugger's line is the built module's, not the source's): its grid walks `for (let gx = cxs[i] - 1; gx <=
