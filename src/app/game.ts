@@ -49,7 +49,7 @@ import { parsePaint } from '../ui/compose';
 import { BACK, createCore } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
+import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { listBoxes } from './list-boxes';
@@ -76,6 +76,7 @@ import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { listenPlinth, plinthTurn } from './inputs/plinth-turn';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
@@ -537,6 +538,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let fingerLast = false;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
   const taps = new TapWatch();
+  /**
+   * THE PLINTH TURNED BY A HELD KEY, A DRAG AND THE RIGHT STICK (row O2723; src/app/inputs/plinth-turn.ts, which
+   * says the plan's lines and its picks). Its listeners only note what is held; `pollPad` gives it each picture.
+   */
+  const plinth = plinthTurn({
+    turn: (deg) => core.turn(deg) !== 'none',
+    tap: (step) => { refresh(); return takeIntent(core, focus, controlsNow(), { kind: 'turn', step }) !== 'none'; },
+    calm: () => core.options().reduceMotion,
+    controls: () => controlsNow(),
+    rests: (dx, dy) => stick.rests(dx, dy),
+    dead: () => Number(core.store.setting('gamepad_deadzone')),
+  });
+  let stopPlinth: (() => void) | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   /**
    * The mouse, as last heard of on this page: where its pointer is (the canvas's own pixels; null until a mouse
@@ -1527,6 +1541,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function pollPad(): void {
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    plinth.frame(pictureAt, found?.axes[PAD_AXES.rightX]);
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     // Which controller it is goes with it (its own word, W3C Gamepad `id`): the caps' family is read off it where the player's setting leaves it to the controller (src/app/inputs/gamepad.ts `promptsFamily`).
     if ((found !== undefined) !== padThere || (found !== undefined && found.id !== padId)) {
@@ -2036,6 +2051,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
+    plinth.letGo();
     core.steer(0, 0);
   };
   /**
@@ -2183,6 +2199,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => intent({ kind: 'pause' }), background: toBackground }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
+    stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift) => { const i = keyIntent(code, ground(), shift, core.bindings()); return i !== null && i.kind === 'turn' ? i.step : 0; } });
     paint(0);
     // THE DRIVEN PAGE IS READY WHEN WHAT ITS FIRST PAINT ASKED HAS COME (the lead's ruling of Dec 6, 2026,
     // 10:52 AM MT, (a)): the first composing asks the widths' table (src/ui/compose.ts), after the list waited
@@ -2373,6 +2390,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
+      stopPlinth?.();
       dropStill();
       scene.destroy();
       painter.destroy();
