@@ -1,5 +1,151 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 1:13 PM MT (clock read 1:12). en65: THE TOUGHER TIER'S HEALTH, DAMAGE AND EXPERIENCE (rows O35 (a), O2004; the lead's en35 and his ruling en36), code sha b742e97e4deb5116efa454e6f85c481b6138761d on agent/enemies-tier
+
+Taken by RULE 24 (6) as the next open row of unit D that waits on nothing (the keeper's OWED rev 299, 10:42 AM
+MT). Cut from main 567ee9a466656a93f6da0c69238ac5473a6f54e5 on a line of its own, as en35 orders: it holds
+NONE of my movers (b29a1637, a4d92141, c5970176, 1908588e, 6b9cef49) and goes in NO list before the riders
+builder has measured levels 6 to 10 before and after and the lead has said yes.
+
+### What it holds, a row a line
+
+1. HEALTH (src/sim/enemies/bodies.ts, `BodyDef.hpTough`, `tierClassOf`; src/sim/enemies/index.ts, `spawn`):
+   a body asked tougher is born with the WHOLE health of the class its behaviour's own line names, times the
+   multiplier of its asking. Eight lines go a class up (l.88 Hook, l.137 Cut-in, l.212 Ram, l.250 Single Bolt,
+   l.287 Lit Fuse, l.373 Raise, l.421 Rally, l.447 Dive), four keep theirs (l.175, l.325, l.473, l.500), and
+   the LA7 Ring-Weaver (l.395) takes Raise's. `tier2_hp` is read by no rule ("The 1.6 is used nowhere").
+2. A CHILD of a tougher parent (index.ts, `spawnChild`): takes the share of health its parent came with over
+   the parent's own whole, which is now the tier's. Without the line a tougher Summoner's add was born with
+   101.25 where 45 is its class's (MEASURED red: tier-born's first clause).
+3. DAMAGE of its strikes (src/sim/enemies/frame.ts, `Host.raw(cls, of?)`; index.ts, `rawOf`; the hands
+   charger, flier, plunderer, summoner, sapper, skirmisher, splitter, burrower; the module's own cards in
+   `strikeHazard`): the strikes of a tougher body's own cards carry `tier2_dmg` times the class's.
+4. DAMAGE of its touch (src/sim/rider/index.ts, one line, LENT by the rider and field builder, 11:02 AM MT).
+5. EXPERIENCE (src/sim/field/index.ts, one line, LENT by the same word): the gem of a tougher body holds
+   `tier2_xp` times its class's. One gem, as he asked ("No second gem by field.place").
+6. THE ONE SETTING THAT UNDOES IT: `tier2_from_level` (already so on main: laid past the last level, the
+   director asks no body tougher; the floor reader's clause holds it).
+7. Tests: tests/sim/enemies/tier-health.test.ts is floor reader 5's 9fa3179ef71000cd1897403448e524675888b4b6
+   (merged under the cure as 49798661; 19 clauses, 12 red on main's rules, MEASURED 11:00 AM MT: nine of the
+   health, the touch, the strikes, the experience). tests/sim/enemies/tier-born.test.ts is mine (5 clauses; 2
+   red without rows 2 and 3, MEASURED). tests/sim/director/tier-clock.test.ts: my clause of an event's bodies
+   turned from reading (a) (it was red on the cure: "LA1.6: Boar Raider: expected [ 'Fodder', 20, 20, ...] to
+   deeply equal [ 'Fodder', 8, 8, ...]"). Comments of reading (a) turned in director/tier.ts, enemies/reads.ts,
+   enemies/index.ts and tests/sim/enemies/tier-two-numbers.test.ts.
+
+### What a player sees (from level 6 of each land, on the bodies the director sends tougher)
+
+By the data's numbers (hp_fodder 8, hp_light 20, hp_medium 45, hp_heavy 110; tier2_dmg 1.25; tier2_xp 1.5):
+a tougher Swarmer takes 20 where a plain one takes 8; a tougher Flanker, Skirmisher, Sapper, Summoner and Flier
+45 where 20; a tougher Charger and War Banner 110 where 45; the Shieldbearer, Splitter, Burrower and Plunderer
+keep their health. Every tougher body's touch and own strikes hurt a quarter more, and its gem is worth half
+as much again (a tougher Swarmer's gem 1.5 where 1). Its size, its speed, its push and the class of its touch
+are the plain body's. Levels 1 to 5 are not moved (MEASURED: the 18 stored rides of levels 1 and 5 play equal).
+
+### Picks (each with its reason; three stand in the code as PICK)
+
+- P1 (bodies.ts, tierClassOf, PICK): a body finds its line by the card whose heading ends in its own land and
+  name, then by the first card of its behaviour's regulars that names a class. Reason: the ruling names the
+  lines and not the finding; l.395 is the one body-named line and it names no class, so it falls to Raise's
+  as the ruling reads it. To undo: the list `who`.
+- P2 (bodies.ts, STAND-IN, owed by me to swap): the two classes are read off the opening of the card's
+  Changes ("Tougher tier X to Y", "Tougher tier stays X"), as splitter.ts childClassOf reads its sentence;
+  the data holds no named word of them. Asked of the pipeline builder, 10:59 AM MT; no answer yet.
+- P3 (index.ts, rawOf, PICK): what carries tier2_dmg is the strikes of the body's own cards (its behaviour's
+  and the one named for it, the Venom Toad's pool among them) and its touch. What stays the class's own on
+  a tougher body: a strike a rule of the land lays at it or at its death (lands/, shards.ts: the land's
+  card), the Dead Fuse's pop (it hurts no rider), the flock of an event (l.121 is no line of the ruling) and
+  a blast's hurt of another body (Host.hurt, the boss's damage of sapper.ts l.98). Reason: BALANCE.md l.230's
+  "x1.25" stands in a table of what a body does to the knight by its own behaviour card. To undo: the `of`
+  of each call. Held by tier-born's last two clauses.
+- P4 (index.ts, spawn, PICK): Enemy.hpClass stays the roster's word on a tougher body, so its gem's class,
+  its push and its size are the plain body's. Reason: the ruling names the health; BALANCE.md l.230's XP is
+  "x1.5", not the class one up; ENEMIES-behaviours.md l.717, "preserve the silhouette ... and any retained
+  push". To undo: the word at the spawn. The floor reader's test holds the size and the touch's class.
+- P5 (no mark; the spawn has no test of the form): a body an EVENT brings asked tougher takes its tier's
+  health as an arrival of the waves does (a tougher Swarmer of a ring: 20). Reason: "for every tougher body",
+  and my own clause of Dec 7 ("a body of a role of the waves that an event brings is what an arrival of the
+  waves of its role is on that tick"). A player would feel it (a ring of 30 to 48): it is named to the lead
+  as a QUESTION with this pick. To undo: `request.form === 'regular'` beside `request.tougher` at the spawn.
+- P6 (no mark): the Small Child of a tougher Splitter carries the word (as on main), so its touch takes the
+  lent line's tier2_dmg; its health stays its card's ("Tougher children are Light"), it pays no gem. Reason:
+  "every tougher body". The helper's form is left as the lead ordered (LEAVE IT).
+
+### MEASURED, alone on exactly b742e97e4deb5116efa454e6f85c481b6138761d, 11:12:41 AM to 1:09:13 PM MT (1.94 h)
+
+Nothing ran beside it on this machine (I read finished stage files and the clock, and wrote nothing).
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0. `node tools/skips.mjs --check`:
+  PASS, 168 rows (no new skip, todo or expected fail). `npm run build`: exit 0.
+- Own tests (tests/sim/enemies tests/sim/director), view 0.75: 282 files, 282 passed; 6,908 passed, 0 failed,
+  1 skipped, 1 todo. View 1.00: 282 files, 282 passed; 6,905 passed, 0 failed, 2 skipped, 1 todo.
+- The rider and field builder's term, tests/sim/rider and tests/sim/field whole, view 0.75: 138 files, 138
+  passed; 2,607 passed, 0 failed, 1 expected fail.
+- tests/data/tougher-tier-numbers, tougher-tier-start, splitter-children-every-land and
+  tests/sim/contract/tougher-word: 4 files, 26 passed.
+- tests/sim/integration whole, view 0.75: 125 files, 1 failed; 1,896 passed, 2 failed, 8 expected fail, 37
+  skipped, 4 todo. THE TWO REDS, word for word, both in tests/sim/integration/houndmaster-withdrawal-ride.test.ts
+  (the elites builder's; its header: "THE PINS WERE SET ANEW" at each join that moved the seeded rides):
+  "Houndmaster's withdrawal at the first warning of LA1.6 beside a knight who stands, seed 20261203 > the
+  ride is whole: the warning met him alive as named for the ride (in the part of the card, or between two
+  cards; a hazard of his standing, or none), it ran its length, and a body the knight killed left a gem"
+  (expected 'Chain-Collar Lash, Houndmaster' to be null) and the same clause of LA1.8 (expected null to be
+  'Chain-Collar Lash, Houndmaster'). CAUSE, MEASURED 1:10 PM MT: the same file on main's src/sim with this
+  head's tests is 20 of 20; the tier moves the seeded ride of a level 6 and of a level 8 before the warning,
+  and the two pins say what the ride met. Not a fault of a rule: the file's 18 other clauses (the withdrawal,
+  the return) are green on the moved rides. The pins are their owner's to set anew when the tier rides.
+- tests/sim/integration/freeze-hold-ride and shield-shove-ride, view 1.00: 2 files; 137 passed, 7 expected
+  fail (fuse-ride.test.ts is not on main: it comes with my movers).
+- Stored rides (`node tools/replay.mjs replays/*.json judged/*.json`): 18 of 23 equal at every checkpoint and
+  at the end; 5 MOVE, every one of a level 6 or over: judged/la1-10-all-seed-20261203-ipad.json (from
+  checkpoint 37 of 189), judged/la1-8-none-seed-20261203-ipad.json (12 of 45),
+  judged/la1-8-none-seed-20261203-phone-upright.json (11 of 36), judged/la1-8-none-seed-20261204-wide.json
+  (8 of 39), judged/la1-8-none-seed-20261205-phone-sideways.json (11 of 37). The rides of levels 1 and 5 do
+  not move. I made no ride anew.
+- src/data/MANIFEST.json: NOT moved. No file of the data, the contract or the plan touched.
+- A clash with my own movers, MEASURED by `git merge-tree` of this head against 6b9cef49: src/sim/enemies/
+  burrower.ts and src/sim/enemies/splitter.ts (the same lines of a strike's hazard). Mine to mend: when my
+  movers are on main I merge main under this line and measure again before it rides a list.
+
+NOT RUN, by name: `npm test` whole; tests/lands, tests/bots, tests/scenes, tests/ui, tests/sound, tests/tools,
+tests/sim/boss, tests/sim/weapons, tests/sim/contract (but tougher-word), tests/data (but the three named),
+tests/doorways; tests/sim/integration, tests/sim/rider and tests/sim/field at view 1.00. A test of another
+owner that rides a level 6 or over on a seed and pins what it met may turn as the Houndmaster's did: UNKNOWN
+which, until those folders are run.
+
+### Files outside my folders, and by whose lend
+
+- src/sim/rider/index.ts, one line (the touch's raw), and src/sim/field/index.ts, one line (the gem): the
+  rider and field builder's yes of 11:02 AM MT, for this head alone; his terms kept (each red first by its
+  clause: the floor reader's touch and experience clauses; the comment at each names BALANCE.md l.958, en35
+  and en36 and says the line is lent; his two folders run whole, above).
+- tests/sim/enemies/tier-health.test.ts is in my folder; its text is floor reader 5's, merged, not retyped.
+
+### NOT DONE
+
+- The swap of P2 for a named word of the data (waits on the pipeline builder).
+- The riders builder's measure of levels 6 to 10 before and after (en35): not mine; this head is what he
+  measures against main.
+- The Houndmaster's two pins (the elites builder's file); every other owner's seeded pin of a level 6+.
+- The crow's sweep and the land rules' strikes on a tougher body stay plain by P3; not held by a land's test.
+
+### Rows closed by reading since en64 (RULE 24 (1); no code)
+
+(a) The unread argument of `fileGapL` / `fileMost` (director/file.ts) is NOT taken out: two other owners'
+tests call it with the argument (tests/sim/boss/bombardier-la8-files.test.ts l.99, tests/data/
+seam-names-in-play.test.ts l.71); taking it out gains nothing and reddens two files that are not mine.
+(b) The Stampede's tell capsule (director/index.ts l.795) was LENT to the weapons' helper (this record, the
+older section that names the lend); it is not mine to do. Whether he handed it: UNKNOWN.
+(c) The Crow Sweep's 26 tells "above the view's top" of the rally counter: READ, no fault. They are the
+counter's `off` column (rally-under-strip-count.test.ts l.24 to l.25: bodies wholly outside the shown
+rectangle); an event's body is born past the edge, and an ordinary hand gates its tell on `onScreen &&
+!underHud` (index.ts l.1842). STATED by the code, not played.
+(d) The contract's (2b) and the hook-ride: cut-in-ride and hook-ride were green in measure Q's integration
+run on my movers; the Cut-in's box is O2670's cure (1908588e).
+(e) The gatherer's death on run-clear seed 20261237: left to the lead (the riders builder's rb21, a narrow
+seat); not traced by me.
+(f) The weapons helper's 5.7e-14 of attackBeat and floor reader 10's found 1: still NOT TRACED.
+
 ## Dec 10, 2026, 5:12 AM MT (clock read 5:12:44). en28: ONE head for the round after round C: the Toad's lesson (O33's last clause), O34 closes, Land 3's helpers clause; the record's order mended (en25)
 
 Branch agent/enemies-toad-lesson, over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (round C of T63, merged
