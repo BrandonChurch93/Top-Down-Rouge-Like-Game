@@ -79,6 +79,7 @@ import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { listenPlinth, plinthTurn } from './inputs/plinth-turn';
+import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
@@ -705,7 +706,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // the bytes at the first step, the level after at the first step after they have come (O1666); with no row
   // to bring, both at the first step.
   const fetches = rideFetch(kit);
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); };
+  // The controller's shake (GAME-PLAN-settings.md l.53, `gamepad_vibration`; src/app/inputs/rumble.ts): asked at each
+  // step of its events, the setting read then (l.18, at once), of the first attached controller's own actuator;
+  // a controller with none is asked nothing.
+  const rumble = rumbler();
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
