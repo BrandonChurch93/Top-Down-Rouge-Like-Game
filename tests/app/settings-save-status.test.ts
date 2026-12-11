@@ -42,6 +42,7 @@ import { bannerOf } from '../../src/app/trouble';
 import { each } from '../../src/ui/bind';
 import type { BindContext } from '../../src/ui/bind';
 import { SAYS } from '../../src/ui/binders/save_notices';
+import { saveForm } from '../../src/ui/binders/g2/save-forms';
 import { bind, screens, viewOf } from '../../src/ui/binders/settings';
 import type { SettingsView } from '../../src/ui/binders/settings';
 import { freshRunUi } from '../../src/ui/flow';
@@ -160,9 +161,17 @@ describe("the Settings' Save status row holds its line (O2771): told a trouble, 
       expect(plain.length).toBeGreaterThan(0);
       let taller = 0;
       for (const of of plain) {
-        // The moment composed for the trouble: the one of this family and Text size whose list says the trouble's word.
-        const composedFor = FILES.filter((c) => c.family === of.family && c.size === of.size && listOf(c.file.elements, key) !== null);
+        // The moment composed for the trouble (floor reader 6's hunk of 40da474626d2bea53f8d6856db9b06dfb8fe856c,
+        // copied with his yes of Dec 11, 2026, 7:42 AM MT): the one the second screens' helper's call names for a
+        // ride kept under this banner, among the moments of this family (src/ui/binders/g2/save-forms.ts). The
+        // forms that hold the line of no ride or the tip beside the banner say the trouble's word too, and are
+        // not the plain group's: the core opens each for its own way (his tests/app/save-form-call.test.ts, on that head).
+        const held = FILES.filter((c) => c.family === of.family && c.size === of.size).map((c) => c.moment);
+        const named = saveForm({ kept: true, trouble: banner, copied: false }, held);
+        expect(named, `${of.name}: a form composed for the trouble`).not.toBeNull();
+        const composedFor = FILES.filter((c) => c.family === of.family && c.size === of.size && c.moment === named);
         expect(composedFor.map((c) => c.moment), of.name).toHaveLength(1);
+        expect(listOf(composedFor[0]!.file.elements, key), `${of.name}: its list says the trouble's word`).not.toBeNull();
         const want = listOf(composedFor[0]!.file.elements, key)!;
         const view = { ...viewOf({}), save: banner } as SettingsView;
         const got = listOf(shown(of, view), key);
