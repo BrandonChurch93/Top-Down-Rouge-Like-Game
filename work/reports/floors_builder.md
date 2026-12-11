@@ -2,6 +2,27 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 10, 2026, 8:04 PM MT: RULE 26 OF THE LIGHT: A SHAKE LAYS NO NEW PICTURE (the thing left NOT MEASURED at 7:30 PM MT, now held by a test and cured); the four late views made again on it
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE FAULT (found by a test, not in play): rule 23 sized the light's two pictures by the view and by THIS picture's shake. A shake comes and goes within a part of a second (the data's `camera_shake_decay_s`), so where the view's cells stand near a step of the pictures' size both pictures were made anew as the shake came and again as it went. RED `d84afa1e9c2cf5268b70d01f23972c39dd9f782e`: in 14 of 64 views, a cell wider each, a shake of the plan's most (`camera_shake_max_L`, by its name) made new pictures.
+- THE CURE `c0294206771ca27f4ab59e609ef15f6b6011036f` (`src/world/light/table.ts`): the pictures are sized for the view shaken by the plan's most, whatever this picture's shake (a shake above the plan's most, which no rule lays, is still followed). The table's bytes do not change; a picture may be one step larger.
+- WHAT IT MOVES, MEASURED by the stills' own sha256 against the records of 7:52 PM MT (`node tests/world/light/dev/light-still.mjs` as there, `--cost 0`): EARLY (the knight held 20 s), all twelve stills of the four windows are the same bytes. LATE (`replays/la1-1-death.json` to step 13300), ten of twelve are the same; the light's still of the wide window and of the sideways phone differ, for there the pictures are a step wider (the most cells across 48 before, 49 now). By how many px: NOT MEASURED (the old stills were removed before I could lay them side by side); by rule 23's own measure such a step moved 17 px by 1 of 255 on the upright phone, STATED of that case alone.
+- SO THE FOUR LATE VIEWS ARE MADE AGAIN on this cure (the same command as 7:52 PM MT, `--cost 15`), all four looked at whole; the four early pages stand, their stills being the same bytes. Late, ms a picture in software, median of 15 (least to most), STATED; a real device UNKNOWN:
+  - the wide window: as is 293.3 (283.6 to 339.9), the light 337.6 (328.1 to 381.9), the fallback 292.1 (286.9 to 359.2)
+  - the iPad: as is 451.3 (438.2 to 514.2), the light 530.6 (521.4 to 664.0), the fallback 475.5 (449.9 to 519.4)
+  - the upright phone: as is 480.4 (471.7 to 542.3), the light 596.8 (581.9 to 644.3), the fallback 494.9 (487.6 to 540.9)
+  - the sideways phone: as is 430.2 (415.4 to 501.9), the light 496.4 (481.7 to 636.5), the fallback 460.5 (428.8 to 508.6)
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the wide window - 2424x1953.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the iPad - 2424x2099.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the upright phone - 2424x3205.jpg`
+  - `Dusk Knight - Working - the light and the grade, the first ruled form late in a level, the sideways phone - 2424x1914.jpg`
+- NOT MEASURED: the other leaves of `tests/world/light/proof/` were made before this cure and each names its own head; a shake in play on the scene's own door (his head is not under main).
+- MEASURED on `c0294206`: `npx vitest run tests/world/light`: 1 file, 25 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0. The whole npm test and the build: NOT RUN (the disk; fb8, fb13, fb42).
+- PICK: the pictures' size by the plan's most shake (`src/world/light/table.ts`, at `mostCols`; game data `camera_shake_max_L`, by name, no figure typed).
+- src/data/MANIFEST.json does not move; no stored ride moves. Disk 1758 MB free at 8:04 PM MT.
+
 ## Dec 10, 2026, 7:57 PM MT: WHAT THE NAMED CURE OF THE GLOW UNDER A MARK WOULD TAKE (read, not built); the head's place over main
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
