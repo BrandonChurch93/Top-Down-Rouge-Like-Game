@@ -41,6 +41,11 @@
 //          the group that shows the row is found, the row is stepped by its arrows with the keys, and Escape
 //          leads back to the Pause; the view shows the choice, the second hand counts it and the rules hold
 //          it; on the wide window Collect is dead on the next chest's summary for the steps of the choice.
+//       7. UNDER REDUCE MOTION, on every window, for each choice of the row: Reduce Motion and the row set
+//          under the Pause; the entrance is the shorter one then, and a press of the next hand is first
+//          taken when the longer of that entrance and what is left of the rules' own guard at the hand's
+//          first picture has gone, and the rules hold the choice. THE CONTROL: the shorter entrance is
+//          shorter than the longest choice, so the choice is what the player waits for there.
 // THE CONTROLS of the making, held in the same tests: this head writes the key into the ride's options and
 // into its stored start (else nothing would be taken out); the store takes the record without it; the page
 // opened again reads a ride that names the key in neither place.
@@ -49,8 +54,8 @@
 // refill and a chain's swap; the walk of the Settings' row by a pointer or a controller, and for the choices
 // other than the longest (4 and 5 set those through the store the row's arrows write to, as
 // tests/app/card-input-delay-app-counts.test.ts sets it); the Revive prompt's
-// guard, which keeps the data's number (src/sim/contract/state.ts, NOT EVERY READER); the shorter entrance of
-// Reduce Motion (every page here rides with it off); a built page; real keys.
+// guard, which keeps the data's number (src/sim/contract/state.ts, NOT EVERY READER); a kept ride taken up
+// under Reduce Motion; the device's own word for calm (`auto`); a built page; real keys.
 // No number of the game is typed: the choices are the plan's row read by src/ui/settings-rows.ts, the steps
 // of a choice the rules' own `ticksOf`, the entrance's length the moment's own reader's, the XP of a hand the
 // cards' own need of the next level. What is typed is the keyboard's own name of a key (W3C UI Events,
@@ -120,6 +125,12 @@ const stepsOf = (choice: string): number => ticksOf(Number(choiceValue(choice)))
 const OTHERS = ROW.choices.filter((choice) => stepsOf(choice) !== stepsOf(START));
 /** The entrance's own length in steps, as the moment's reader reads it; the page of a test is not calm. */
 const ENTRANCE = ticksOf(momentData().inputOpensS);
+/** The entrance's length in steps under Reduce Motion, by the same reader. */
+const CALM_ENTRANCE = ticksOf(momentData().reduceMotionInputOpensS);
+/** The plan's row of Reduce Motion and its choice that says it is on (game-plan/GAME-PLAN-settings.md, the row `reduce_motion`). */
+const MOTION = 'reduce_motion';
+const MOTION_ON = 'on';
+const HAND_KIND = 'hand';
 /** The steps the longer of the entrance and a guard takes: where a press of a hand is first heard. */
 const heardAt = (guard: number): number => Math.max(ENTRANCE, guard);
 
@@ -190,9 +201,16 @@ function rideOn(core: Core): void {
 }
 /** A hand asked of the field; then after how many steps on it a press of Enter is first taken. */
 function handTaken(at: Page, where: string): number {
-  const { core } = at;
+  handOpen(at, where);
+  return pressTaken(at.core, where);
+}
+/** A hand asked of the field, stepped to its first picture. */
+function handOpen(at: Page, where: string): void {
   at.asked.hand = true;
-  stepUntil(core, `${where}: a hand`, () => core.screen().id === HAND_SCREEN);
+  stepUntil(at.core, `${where}: a hand`, () => at.core.screen().id === HAND_SCREEN);
+}
+/** On a hand that stands: after how many steps a press of Enter is first taken. */
+function pressTaken(core: Core, where: string): number {
   const focus = new Focus();
   for (let n = 0; n <= handLimit(); n += 1) {
     const controls = composed(core).controls;
@@ -400,6 +418,31 @@ describe('fault 46, row O3146, (b): the row changed inside a ride, under the Pau
       if (window !== WIDE) return;
       stepUntil(at.core, `${window}: the ride after the second hand`, () => at.core.screen().id === HUD);
       expect(collectDead(at, `${window}, after the walk`), `${window}: the steps Collect is dead on the next chest's summary`).toBe(stepsOf(LONGEST));
+    });
+  }
+
+  for (const window of WINDOWS) {
+    it(`${window}: (b) 7. UNDER REDUCE MOTION: Reduce Motion and the row set under the Pause; a press of the next hand is first taken when the longer of the shorter entrance and what is left of the rules' guard has gone`, { timeout: KEPT_AND_CHANGED_MS }, async () => {
+      expect(CALM_ENTRANCE, `${window}: THE CONTROL: the entrance under Reduce Motion is shorter than the longest choice of the row`).toBeLessThan(stepsOf(LONGEST));
+      const wrong: string[] = [];
+      for (const choice of ROW.choices) {
+        const at = await page(window, true);
+        ridePaused(at.core);
+        at.core.store.setSetting(MOTION, MOTION_ON);
+        at.core.store.setSetting(SETTING, choiceValue(choice));
+        rideOn(at.core);
+        handOpen(at, `${window}, ${choice} s set`);
+        expect(at.core.options().reduceMotion, `${window}, ${choice} s set: THE CONTROL: the page rides calm`).toBe(true);
+        const open = at.core.state()!.run.overlay;
+        if (open === null || open.kind !== HAND_KIND) throw new Error(`${window}, ${choice} s set: the screen is the hand's and no hand is open.`);
+        const left = Math.max(0, open.inputFrom - at.core.state()!.run.gateTick);
+        const rules = rulesGuard(at.core);
+        const taken = pressTaken(at.core, `${window}, ${choice} s set`);
+        const owed = Math.max(CALM_ENTRANCE, left);
+        if (rules !== stepsOf(choice)) wrong.push(`${choice} s set: the rules hold a guard of ${rules} steps, the choice is ${stepsOf(choice)}`);
+        if (taken !== owed) wrong.push(`${choice} s set: a press of the hand is first taken after ${taken} steps, owed ${owed} (the entrance ${CALM_ENTRANCE}, left of the rules' guard ${left})`);
+      }
+      expect(wrong).toEqual([]);
     });
   }
 
