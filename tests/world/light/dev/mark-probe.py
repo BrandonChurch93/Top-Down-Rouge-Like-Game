@@ -10,8 +10,8 @@ It writes the record ../proof/mark-probe.json and the leaf of the first mark it 
 leaf beside the first (a boss's): the words name the leaf, the slug its record ../proof/mark-probe-<slug>.json,
 the look is the land's as it stands, and what its maker sees on it is the file's text, written after a look at
 the leaf (without it the leaf says that nobody has looked yet).
-THE FOOTPRINT: the hazard's own shape as the rules hold it (the page writes it into FACTS.json), a sector or a
-circle, laid through the still's own view. THE BAND: the px within BAND_L of the footprint's line, in which the
+THE FOOTPRINT: the hazard's own shape as the rules hold it (the page writes it into FACTS.json), a sector, a
+circle, a capsule or a box, laid through the still's own view. THE BAND: the px within BAND_L of the footprint's line, in which the
 painter lays the mark's dark rim and bright line (the painted mark is grown from the footprint, so the probe
 does not say where in the band the lines lie). A mark is a wash over the ground: where a coded shadow or the
 glow lies on the ground under it the px move, though the mark's own paint is not touched. So the probe says:
@@ -74,8 +74,17 @@ def main():
                                         np.where(turn < math.pi / 2, r * np.sin(shape['halfAngle'] - turn), -r) * px if shape['halfAngle'] < math.pi else np.full(r.shape, 1e9)])
         elif shape['kind'] == 'circle':
             inside = (shape['r'] - r) * px
+        elif shape['kind'] == 'capsule':
+            ax, ay = shape['x1'] - shape['x0'], shape['y1'] - shape['y0']
+            len2 = ax * ax + ay * ay
+            t = np.clip(((wx - shape['x0']) * ax + (wy - shape['y0']) * ay) / len2, 0, 1) if len2 > 0 else np.zeros(wx.shape)
+            inside = (shape['r'] - np.hypot(wx - shape['x0'] - t * ax, wy - shape['y0'] - t * ay)) * px
+        elif shape['kind'] == 'box' and math.hypot(shape['hx'], shape['hy']) > 0:
+            ln = math.hypot(shape['hx'], shape['hy'])
+            along, across = (dx * shape['hx'] + dy * shape['hy']) / ln, (dy * shape['hx'] - dx * shape['hy']) / ln
+            inside = np.minimum(ln - np.abs(along), shape['w'] - np.abs(across)) * px
         else:
-            out['marks'].append({'mark': name, 'kind': shape['kind'], 'read': 'NOT READ: the probe lays a sector or a circle alone'}); continue
+            out['marks'].append({'mark': name, 'kind': shape['kind'], 'read': 'NOT READ: the probe lays a sector, a circle, a capsule or a box alone'}); continue
         foot, band = inside >= 0, np.abs(inside) <= BAND_L * px
         if foot.sum() < 100: continue
         stills = {m: load(m) for m in ('light', 'fallback')}
@@ -99,7 +108,8 @@ def main():
         # THE FILL AGAINST THE GROUND BESIDE IT: the px of the footprint farther than the band's fifth from its
         # line against the px outside it between 0.3 and 1 L of the line, both without the px that never move
         # (bodies, bars, effects drawn after the light): their medians, and how far apart they are as colours
-        deep = (inside > min(0.6, (shape.get('rOuter', 9) - shape.get('rInner', 0)) / 3 if shape['kind'] == 'sector' else 0.6) * px) & ~same
+        half = {'sector': (shape.get('rOuter', 9) - shape.get('rInner', 0)) / 2, 'capsule': shape.get('r', 9), 'box': shape.get('w', 9)}.get(shape['kind'], 9)
+        deep = (inside > min(0.6, half * 2 / 3) * px) & ~same
         beside = (inside < -0.3 * px) & (inside > -1.0 * px) & ~same
         if deep.sum() >= 100 and beside.sum() >= 100:
             row['fillAgainstTheGroundBeside'] = {}

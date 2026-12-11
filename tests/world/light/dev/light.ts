@@ -205,7 +205,9 @@ const lightDev = {
       inView: s.enemies.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length,
       // the foot and the radius of every body of the field, in L: a leaf counts the bodies its crop holds
       feet: s.enemies.map((e) => [e.pos.x, e.pos.y, e.radius]),
-      marks: s.hazards.filter((h) => h.phase !== 'spent').map((h) => `${h.owner} ${h.attack} ${h.phase} ${JSON.stringify(h.shape)}`),
+      // the printed footprint where the hazard carries one (types.ts, Hazard.mark: the shape the scene lays as
+      // the mark), else the shape that hurts, a hole filled
+      marks: s.hazards.filter((h) => h.phase !== 'spent').map((h) => `${h.owner} ${h.attack} ${h.phase} ${JSON.stringify(h.mark !== undefined && h.mark.kind !== 'none' ? h.mark.shape : h.shape.kind === 'holed' ? h.shape.of : h.shape)}`),
       gems: s.field.gems.length, shapes: s.shapes.map((q) => `${q.weapon} ${q.phase} ${q.shape.kind}`), overlay: s.run.overlay === null ? null : JSON.stringify(s.run.overlay), end: s.run.end === null ? null : JSON.stringify(s.run.end),
     };
   },
