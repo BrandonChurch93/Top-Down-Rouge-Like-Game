@@ -2110,8 +2110,11 @@ export const WORDS = {
 
 /** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
-  knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
+  // The word --chest-choice, judged here and not after the next line: the lines of other seats stand after it
+  // (row O2013's refusal of the data on disk), and two seats' lines in one place knot at every join. It reads
+  // the command's words alone; a word the command does not know is refused by the next line as before.
   const chestChoice = chestChoiceOf(a);
+  knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
   if (a.lands !== undefined) return lands(a);
   if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);
