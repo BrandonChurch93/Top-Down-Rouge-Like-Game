@@ -4,6 +4,7 @@
 import { NO_VALUE, count, each, kids, named, setText, share } from '../bind';
 import { nameOf, words } from '../words';
 import type { Binder } from '../bind';
+import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { viewIn } from './g2/view';
 import { titleInRoom } from '../head-room';
@@ -246,7 +247,7 @@ export function show(elements: LayoutElement[], view: AchievementsView, other?: 
   if (tally !== null) tally.vars = { ...tally.vars, granted: count(view.granted.length), total: count(rows.length) };
 }
 
-export const bind: Binder = (elements, ctx) => {
+export const bind: Binder = codexHead((elements, ctx) => {
   // The title of the short header stands in the middle of its room (src/ui/head-room.ts).
   titleInRoom(elements);
   show(elements, viewIn<AchievementsView>(ctx) ?? shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
@@ -254,7 +255,7 @@ export const bind: Binder = (elements, ctx) => {
   // mirrored in the rule's own box), last, so that what is taken from
   // another moment's file wears it too.
   layPointedRules(elements);
-};
+});
 
 /**
  * A press on the Achievements (src/ui/road.ts). A tab; a task's row (the row is chosen and its panel shows it).

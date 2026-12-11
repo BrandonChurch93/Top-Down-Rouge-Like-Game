@@ -248,7 +248,11 @@ describe('OWED O286: who earns no door', () => {
     expect(await stored(at)).toEqual([]);
   });
 
-  it('H6 l.129: a page that reads only writes no door, whatever a ride on it tells (a tool\'s door begins one there; no screen does)', async () => {
+  // Until the lead's ruling of Dec 10, 2026, 2:39 PM MT (fault 1b) this clause rode the reading page's ride to
+  // a boss killed and asked that no door was written for it. A page that reads only rides no further now
+  // (src/app/core.ts `rideHeld`): the clause asks that the ride a tool's door begins there stands paused at
+  // its first step, tells no fight, and that no door and no byte is written.
+  it('H6 l.129: a page that reads only writes no door: the ride a tool\'s door begins there (no screen begins one) is paused at its first step and tells no fight', async () => {
     const map = new Map<string, string>();
     const web = browser();
     const first = await page(map, web.tab());
@@ -260,7 +264,11 @@ describe('OWED O286: who earns no door', () => {
     second.core.step();
     second.gain.now = true;
     second.core.step();
-    toBossKilled(second.core);
+    const tick = second.core.state()!.clock.tick;
+    for (let n = 0; n < second.core.data.stepHz; n += 1) second.core.step();
+    expect(second.core.state()!.run.pause, 'the ride stands paused').not.toBeNull();
+    expect(second.core.state()!.clock.tick).toBe(tick);
+    expect(second.core.state()!.fightsDone).toEqual([]);
     expect(second.saves.account().doors).toEqual([]);
     await settled(second.saves);
     expect(JSON.stringify([...map.entries()]), 'not a byte of the store moved').toBe(before);
