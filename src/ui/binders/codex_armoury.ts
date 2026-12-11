@@ -4,6 +4,7 @@
 // (game-plan/SCREENS-menus.md l.29, l.197, l.503; LR23). See src/ui/bind.ts for a binder's shape.
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
+import { restCut } from '../chips-rest';
 import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
@@ -525,6 +526,8 @@ const bindView: Binder = (elements, ctx) => {
  */
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
+  // The sections' row rests with a cut chip at its edge where the four do not fit (LR247 (19), as the Bestiary's; ../chips-rest.ts).
+  for (const el of each(elements)) if (el.clip === 'x') restCut(el, ctx.file);
   layPointedRules(elements);
 });
 

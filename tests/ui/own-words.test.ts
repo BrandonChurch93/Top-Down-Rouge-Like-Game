@@ -12,7 +12,7 @@ import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
 import { patience } from './fit/patience';
 import { ruled } from './binders/g3-rules';
-import { FAMILIES, WINDOWS, asCarried, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
+import { FAMILIES, WINDOWS, asCarried, boundBy, everyFile, inWindow, rested, showing } from './binders/screens3_helpers';
 import owed from './binders/codex_owed.json';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
@@ -338,7 +338,8 @@ describe('every entry of the Codex on the page of its kind', () => {
       bestiary.show(byShow, view, file);
       // O2068: the binder lays the title of a short header in the middle of its room first (src/ui/head-room.ts).
       // Piece 7: and the kit's pointed rule after the view (src/ui/pointed-rule.ts), as `ruled` lays it.
-      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(ruled(asCarried(byShow)));
+      // O2679: and between the two the land row at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
+      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(ruled(rested(asCarried(byShow), file)));
       expect(named(byBinder, 'lore')!.box![H]).toBe(needOf(named(byBinder, 'lore')!, file)!.height);
       const away = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) !== moment)!;
       bestiary.bind(elsewhere, { screen: 'codex_bestiary', state: null, ui, file, view: { ...view, opened: away } });

@@ -28,13 +28,14 @@
 // `caps`). So the body here runs from the first line's `ascent` to the last line's baseline: the cure is measured
 // by that judge. A first line of capitals and stemless letters alone is told that much too tall: under one px
 // at the sizes of these rows.
-// THE LAST LINE, PICK: where two words stand side by side on the last line at two sizes (a label and the figure
-// beside it, each by its own capitals in a room of one height), their baselines part by some px. The judge takes
-// for the body's foot the baseline of the words whose INK reaches the foot of all the ink (within the rule's own
-// measure): a label with a tail under its line is that word, the larger figure beside it is not. So here: of
-// each word the foot of its ink is its last baseline and under it the deepest tail of the letters of its last
-// line (face-ink.json `tails`, `hangs`); the body's foot is the lowest baseline of the words whose ink ends
-// within the rule's measure of the lowest ink.
+// THE LAST LINE: where two words stand side by side on the last line at two sizes (a label and the figure
+// beside it, each by its own capitals in a room of one height), their baselines part by some px. THE LINE OF A
+// ROW IS THE LOWEST LINE OF ALL ITS WORDS, whichever word's ink ends lowest (the judge since row O2349,
+// tests/ui/words-middle.mjs `line`: "a tail or a comma under the line is not counted"): the larger figure's
+// line, not that of the label whose tail hangs under its own. Before, the body's foot here was the baseline of
+// the words whose ink reaches the foot of all the ink, the judge's older reading, and a weapon's row of the
+// Pause's build at Text 125 stood 3 px low in a ride (row O2487, floor reader 9's find; the third screens'
+// helper's lines here, lent for that one cure).
 // THE STEP, PICK: the group moves by whole HALVES of a unit, as the carried files are laid; by whole units where a
 // word of it stands by its lines, for the painter stands such a baseline on a whole unit (src/ui/paint.ts
 // `wordPlace`) and a half would part the lines by one. So the group ends within a quarter of a unit of the
@@ -69,8 +70,6 @@ const UNIT = 1;
 const GRAIN = UNIT / HALF;
 /** One line: a word drawn on it and set in the middle of its box stands by its capitals. */
 const ONE_LINE = 1;
-/** The rule's own measure: "within 2 px of the middle" (the lead, Dec 7, 2026, 1:00 PM MT); the judge takes ink within it for one foot. */
-const RULE_PX = 2;
 
 const STYLES = (styles as unknown as { styles: Record<string, { weight?: number } | undefined> }).styles;
 const FACES = (faces as unknown as { parts: Record<string, { top: number; foot: number } | undefined> }).parts;
@@ -166,9 +165,7 @@ export function layLines(row: LayoutElement, group: readonly LayoutElement[], fi
   if (words.length === 0 || bodies.some((body) => body === null)) return 0;
   const told = bodies as Body[];
   const on = from + (face.top * laid.scale + row.box[H]! - face.foot * laid.scale) / HALF;
-  const near = RULE_PX / referenceSize(file.shape as Family).pxPerPt;
-  const lowest = Math.max(...told.map((body) => body.foot));
-  const line = Math.max(...told.filter((body) => lowest - body.foot <= near).map((body) => body.base));
+  const line = Math.max(...told.map((body) => body.base));
   const stands = (Math.min(...told.map((body) => body.top)) + line) / HALF;
   const grain = told.some((body) => body.lined) ? UNIT : GRAIN;
   const by = Math.round((on - stands) / grain) * grain;
@@ -235,9 +232,7 @@ export function layCells(plate: LayoutElement, words: readonly LayoutElement[], 
   const [high, scale] = [plate.box[H]!, plate.box[H]! / face.size[Y]];
   const [flatTop, flatFoot] = face.flat;
   const on = (flatTop * scale + high - flatFoot * scale) / HALF;
-  const near = RULE_PX / referenceSize(file.shape as Family).pxPerPt;
-  const lowest = Math.max(...told.map((body) => body.foot));
-  const line = Math.max(...told.filter((body) => lowest - body.foot <= near).map((body) => body.base));
+  const line = Math.max(...told.map((body) => body.base));
   const stands = (Math.min(...told.map((body) => body.top)) + line) / HALF;
   const [up, down] = [Math.min(...seen.map((el) => el.box![Y]!)), high - Math.max(...seen.map((el) => el.box![Y]! + el.box![H]!))];
   const by = Math.max(-Math.max(Math.floor(up / UNIT) * UNIT, 0), Math.min(Math.max(Math.floor(down / UNIT) * UNIT, 0), Math.round((on - stands) / UNIT) * UNIT));
