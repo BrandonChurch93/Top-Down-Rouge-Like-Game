@@ -27,10 +27,16 @@
 // And the Defeat of a ride ended by a real death (./helpers `toDefeat`), an opener of the Upgrades by I4:
 // its row that opens a screen a row of Main opens too; Confirm; Back; the Defeat as it stood and the focus.
 // NOT HELD HERE: the Victory as an opener of the Upgrades (a whole level ridden to its Clear: not ridden
-// here; the same row of the results, src/app/core.ts); the rows that are locked on that Main (the Stable,
-// the Codex: Confirm shows their tooltip and Main stays, I4's "Locked tooltip", green by walk); a Main
-// further on in the game; the tab and the item of the Store (I4, "when relevant"); a pointer or a finger;
-// the ring drawn on a page. The Settings' own way back: tests/app/settings-back-returns-to-opener.test.ts.
+// here; the same row of the results, src/app/core.ts); the tab and the item of the Store (I4, "when
+// relevant"); a pointer or a finger; the ring drawn on a page.
+//
+// A MAIN FURTHER ON, THE DOORS EARNED (floor reader 7's fault 27, met Dec 10, 2026, 11:19 PM MT). On the Main
+// above the Stable and the Codex are locked: Confirm shows their tooltip and Main stays (I4, "Locked
+// tooltip"). A player who has earned them (game-plan/GAME-PLAN-exact-rules.md l.145, I3) opens them from
+// Main; I4: "Stable | Main or calling preview | Returns to caller"; "Codex | Main menu | Returns to Main from
+// the tab shell". He presses Back and the focus is on `LEVEL SELECT`, not on the row he pressed. The second
+// list of this file is the same asking on the Main of an account with every door earned
+// (src/ui/binders/main_menu.ts, `EARNED`), for the rows that Main opens and the Main above does not. The Settings' own way back: tests/app/settings-back-returns-to-opener.test.ts.
 //
 // No control of Main is typed: its rows are found on the composed screen. Typed are the Title's road to Main
 // as the carried Title names it, and the keyboard's own names of keys (W3C UI Events, KeyboardEvent.code).
@@ -43,6 +49,8 @@ import type { PadLike } from '../../src/app/inputs/gamepad';
 import { Focus, listens, tabbed, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
+import { emptyKept } from '../../src/ui/binders/g2/account';
+import { EARNED } from '../../src/ui/binders/main_menu';
 import { DEVICES } from '../../src/ui/binders/remap_keys';
 import type { Device } from '../../src/ui/binders/remap_keys';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -61,17 +69,20 @@ const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_
 /** The Title's road to a ride, as tests/app/results.test.ts presses it on its way to the Defeat. */
 const RIDE = 'menu.title.ride';
 /** The two screens a page of this file begins on. */
-type Where = 'main' | 'defeat';
+type Where = 'main' | 'defeat' | 'earned';
 
 /** A controller with these buttons down and its sticks at rest (tests/app/remap-pad-alone.test.ts has the same). */
 const pad = (down: readonly number[] = []): PadLike =>
   ({ connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + 1 }, (_, i) => ({ pressed: down.includes(i) })) });
 
-/** A page on Main, or on the Defeat of a ride ended by a real death (./helpers `toDefeat`), played by one device alone. */
+/**
+ * A page on Main, on the Main of an account with every door earned, or on the Defeat of a ride ended by a
+ * real death (./helpers `toDefeat`), played by one device alone.
+ */
 function page(window: string, device: Device, at: string, where: Where = 'main') {
-  const core = makeCore(window);
+  const core = where === 'earned' ? makeCore(window, undefined, undefined, { ...emptyKept(), doors: [...EARNED] }) : makeCore(window);
   core.setAttached({ keyboard: device === KEYBOARD, controller: device === CONTROLLER });
-  if (where === 'main') {
+  if (where !== 'defeat') {
     core.openScreen(TITLE, RETURNING);
     expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
     expect(core.screen().id, `${at}: Main stands, not the Title`).not.toBe(TITLE);
@@ -122,11 +133,11 @@ const CELLS: readonly { window: string; device: Device }[] = [
 ];
 
 /** The rows of Main on a window, and of them those whose Confirm opens another screen: found by pressing each on a page of its own. */
-function rowsOf(window: string, device: Device): { rows: string[]; open: string[] } {
+function rowsOf(window: string, device: Device, where: Where = 'main'): { rows: string[]; open: string[] } {
   const at = `${window}, a ${device} alone`;
-  const rows = page(window, device, at).rows();
+  const rows = page(window, device, at, where).rows();
   const open = rows.filter((row) => {
-    const p = page(window, device, at), main = p.core.screen().id;
+    const p = page(window, device, at, where), main = p.core.screen().id;
     p.to(row);
     p.confirm();
     return p.core.screen().id !== main;
@@ -205,6 +216,31 @@ describe('Back from a screen a row of Main opened returns the focus to that row 
         p.confirm();
         expect(p.core.screen().id, `${at}, ${row}: Confirm opens the same screen again`).toBe(opened);
         expect(p.picture(), `${at}, ${row}: the screen opened again is new to the focus`).toBe(first);
+      }, TEST_MS);
+    }
+  }
+});
+
+describe('A Main with every door earned: Back from the Stable or the Codex returns the focus to its row (fault 27; the lead\'s ruling of Dec 4, (2); I4)', () => {
+  for (const { window, device } of CELLS) {
+    const at = `${window}, a ${device} alone, the doors earned`;
+    const plain = rowsOf(window, device).open;
+    const earned = rowsOf(window, device, 'earned').open.filter((row) => !plain.includes(row));
+
+    it(`${at}: every door earned opens a screen from Main that the Main above does not`, () => {
+      expect(earned).toHaveLength(EARNED.length);
+    }, TEST_MS);
+
+    for (const row of earned) {
+      it(`${at}: Confirm on ${row}, then Back: Main stands again with the focus on ${row}`, () => {
+        const p = page(window, device, `${at}, ${row}`, 'earned');
+        const from = p.stands();
+        p.to(row);
+        p.confirm();
+        expect(p.core.screen().id, `${at}, ${row}: Confirm opens another screen`).not.toBe(from.split('/')[0]);
+        p.back();
+        expect(p.stands(), `${at}, ${row}: Back returns to Main as it stood`).toBe(from);
+        expect(p.picture(), `${at}, ${row}: the focus after Back`).toBe(row);
       }, TEST_MS);
     }
   }
