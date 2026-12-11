@@ -2576,7 +2576,7 @@
     "menu.resume.title": "RESUME RUN",
     "menu.review.open_levels": "Review copy: every loaded level is open.",
     "menu.save.cannot_save": "Progress cannot be saved",
-    "menu.save.changed": "Saved progress changed. This page is not saved.",
+    "menu.save.changed": "Saved progress changed.",
     "menu.save.delete1_body": "This removes progress and any saved run on this device only.",
     "menu.save.delete1_title": "DELETE LOCAL SAVE?",
     "menu.save.delete2_body": "This cannot be undone. Exports and saves on other devices are not affected.",
