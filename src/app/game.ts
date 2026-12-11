@@ -358,7 +358,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // address. Nothing of this page's memory outlives it; the save was halted at the throw and wrote nothing
   // after it, and the launch opens it as any launch does. Undone by this one line.
   core.onRelaunch = () => { window.location.reload(); };
-  calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
+  calm?.addEventListener('change', () => { guarded(() => { core.setDeviceReduceMotion(calm.matches); }); });
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
   // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
@@ -1667,14 +1667,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   /**
-   * A LISTENER OF A PRESS UNDER THE FRAME'S CATCH (O1748; the manager's BUILD-55, point 2; src/app/ride-fault.ts):
-   * a throw inside a press's handler in a ride is told in the console, the page is halted and the plate stands,
-   * as after a throw in the frame (`loop`). With no ride on hand it is thrown on, as before (row O1379).
-   * NOT UNDER IT: the window's own listeners (blur, visibilitychange, resize, pointerleave, a controller gone).
+   * A CALL UNDER THE FRAME'S CATCH (O1748; the manager's BUILD-55, point 2; src/app/ride-fault.ts): a throw
+   * inside it in a ride is told in the console, the page is halted and the plate stands, as after a throw in
+   * the frame (`loop`). With no ride on hand it is thrown on, as before (row O1379). True: it ran.
    */
-  const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => {
-    underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => { listener(e); });
-  };
+  function guarded(run: () => void): boolean {
+    return underCatch({ riding, tell: (fault) => { console.error(fault); }, halt: rideStopped }, run);
+  }
+  /**
+   * A LISTENER UNDER IT: every listener this file hangs on the window, the document and the canvas is made
+   * here: a press's (keydown, keyup, the pointer's four, the wheel) and the window's own (blur,
+   * visibilitychange, resize, pointerleave, a controller gone). The motion query's `change`, the stores' watch
+   * of the page put away and the doorways' Back and background are handed calls that run under `guarded`.
+   */
+  const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
     soundDoor.tap();
     if (e.repeat) { e.preventDefault(); return; }
@@ -1943,7 +1949,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
-  const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; });
   const onWheel = caught((e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
@@ -2026,7 +2032,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
    * focus lost, which pauses where the player's switch is on (l.195, I6; core.focusLost).
    */
-  const onBlur = (): void => { letGo(); core.focusLost(); };
+  const onBlur = caught((): void => { letGo(); core.focusLost(); });
   /**
    * The game went out of sight (the page hidden or put away, the phone's pause): the held input goes, the
    * rules pause and checkpoint in this same task, every time, and the save's `leave` begins the write in it
@@ -2039,11 +2045,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (paused !== null) void keep(paused.state, paused.why);
   };
   /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
-  const onHide = (): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); };
+  const onHide = caught((): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); });
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
-  const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
-  const onPadGone = (): void => { /* seen at the next step by pollPad */ };
+  const onResize = caught((): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } });
+  const onPadGone = caught((): void => { /* seen at the next step by pollPad */ });
 
   function loop(t: number): void {
     if (dead) return;
@@ -2094,7 +2100,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     plateWatch();
     // A throw in a press leaves the loop's frame asked for: it is taken back ("the loop stops for good"); after a throw in the frame none is asked.
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(plateLoop);
+    // The driven drive has no loop and gains none here: its plate is painted by the caller's next `draw`.
+    if (!driven) raf = requestAnimationFrame(plateLoop);
   }
 
   /**
@@ -2162,9 +2169,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     document.addEventListener('visibilitychange', onHide);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
-    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => core.away(), save: keep });
+    // The pause runs under the frame's catch (`guarded`): where it throws in a ride the plate stands and nothing
+    // is handed to the save ("from the throw on the page writes no record of the ride").
+    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => { let paused: ReturnType<typeof core.away> = null; guarded(() => { paused = core.away(); }); return paused; }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
-    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => intent({ kind: 'pause' }), background: toBackground }, doors);
+    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'pause' }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     paint(0);
@@ -2198,7 +2207,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     queueInputs(inputs) { core.queueInputs(inputs); },
     advance(steps) {
       if (!driven) throw new Error('advance() is for the driven drive; this Game runs by the clock.');
-      for (let i = 0; i < steps; i++) stepOnce();
+      // A TOOL'S STEP UNDER THE FRAME'S CATCH (O1748, the second clause): a throw in a ride is told in the
+      // console and the page is halted (nothing steps and nothing is written after it; the next `draw` paints
+      // the plate), as after a throw in the frame.
+      // PICK (BUILD-55, point 2, rules what a player sees; no line says what a tool is handed): the throw is
+      // then THROWN ON to the caller, so that no tool rides on over a fault it has not heard. Undone by the
+      // one line `if (!ran) throw thrown;` (the call then returns as the frame's does).
+      for (let i = 0; i < steps; i++) {
+        let thrown: unknown;
+        const ran = underCatch({ riding, tell: (fault) => { thrown = fault; console.error(fault); }, halt: rideStopped }, stepOnce);
+        if (!ran) throw thrown;
+      }
     },
     async draw(drawOptions = {}) {
       await ready;
