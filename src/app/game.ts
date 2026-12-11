@@ -71,6 +71,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
 import { alongOf, barDragged, carriedFrom, barPressed, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, wheeled } from './inputs/lists';
+import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1197,15 +1198,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lead = sc.lead === undefined ? undefined : composed?.scrolls.find((other) => other.name === sc.lead);
     return lead === undefined || sc.over <= 0 ? { name: sc.name, over: sc.over, per: 1 } : { name: lead.name, over: lead.over, per: lead.over / sc.over };
   }
+  /**
+   * The hand stands a list at a place (the wheel, a drag, the bar). A TIP LEAVES BEFORE ITS LIST MOVES (the keeper's
+   * row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a control other than the one it speaks
+   * of"): where the screen laid holds a tip outside every window that moves and the list would stand elsewhere than
+   * it stands, the core is asked to put the tip's form away (`Core.tipLeaves`: the reason of a dead row of the
+   * Settings' Save group, and nothing else today). The form that then stands is another moment of the same screen
+   * with the same list: the list keeps its place and the drag its hold (a new moment would begin each at its top).
+   */
+  function standAt(name: string, at: number): void {
+    if ((scrollAt[name] ?? 0) === at) return;
+    if (laidNow !== null && tipOverPage(laidNow.laid.elements) && core.tipLeaves()) {
+      const now = core.screen();
+      scrollOf = `${now.id}/${now.moment ?? now.id}`;
+    }
+    scrollAt = { ...scrollAt, [name]: at };
+  }
   /** Stand a list at a place of its own pixels, never past an end. */
   function scrollTo(sc: Scroll, at: number): void {
     const kept = keptUnder(sc);
-    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, at * kept.per)) };
+    standAt(kept.name, Math.min(kept.over, Math.max(0, at * kept.per)));
   }
   /** Move a list by pixels: down the list is positive. It stops at its top and at its last row. */
   function scrollBy(sc: Scroll, by: number): void {
     const kept = keptUnder(sc);
-    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
+    standAt(kept.name, Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)));
   }
 
   /**
@@ -1737,6 +1754,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return null;
   }
   /**
+   * A DIMMED ROW WHOSE PRESS SHOWS ITS REASON (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "On
+   * the sideways phone it is not drawn: a tap on a dead button, or the focus on it, shows it"): the control under
+   * a point where no live one is, if it is one the plan gives a reason on a press (src/app/paused-reason.ts
+   * `reasonPress`: the dead Import and Delete of the paused Save group, where the family carries the forms). Its
+   * press goes the way of a live control's, to the core, which takes none of it and shows the form, and the row
+   * is brought whole into its list after it (`pressedOn`). Every other dimmed control answers nothing, as it did.
+   */
+  function reasonRowAt(p: { x: number; y: number }): Composed['controls'][number] | null {
+    const c = controlAt(p, true);
+    return c !== null && !c.enabled && reasonPress(core.screen(), core.layout().family, c.id) ? c : null;
+  }
+  /**
    * A TAP ANYWHERE ON A REVEAL IS ITS SKIP (row O512 (a); game-plan/GAME-PLAN-exact-rules.md l.59, D7: "The
    * plated Skip button is drawn on every reveal and holds focus; a tap anywhere on the reveal also skips, as do
    * `Space`, `Enter`, a click and controller `A`. On a choice and on the summary only the buttons act; a tap
@@ -1790,7 +1819,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
     const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
-    const on = bar ? null : controlAt(p);
+    // A dimmed row whose press shows its reason counts as a control here (`reasonRowAt`, row O2852), and no other dimmed one.
+    const on = bar ? null : controlAt(p) ?? reasonRowAt(p);
     // A press that lands on no button of a reveal is its Skip's (`skipAnywhere`, row O512 (a)): it goes the Skip's
     // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
     // by the mouse stays the bar's.
@@ -2014,7 +2044,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
-        const hit = controlAt(tap);
+        const hit = controlAt(tap) ?? reasonRowAt(tap);
         if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;

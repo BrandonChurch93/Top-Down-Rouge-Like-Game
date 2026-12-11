@@ -58,6 +58,7 @@ import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/ga
 import { bound, ownKeys } from './inputs/keyboard';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
+import { reasonForm, reasonLeft } from './paused-reason';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -83,7 +84,8 @@ import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import { leaveOffer } from './leave-banner';
 import type { Banner } from '../ui/binders/g2/trouble';
-import { STATUS_MOMENT } from '../ui/save-status-row';
+import { SCOPE_MOMENT, STATUS_MOMENT } from '../ui/save-status-row';
+import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
@@ -293,6 +295,14 @@ export interface Core {
   saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
+  /**
+   * A REASON'S TIP LEAVES (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a
+   * control other than the one it speaks of"): the page asks it before a wheel, a drag or the bar moves a list
+   * while a tip lies over the page (src/app/paused-reason.ts `tipOverPage`). Where the Settings show the form of a
+   * dead row's reason over a paused ride, the form is put away, the paused group stands, and the answer is true;
+   * false everywhere else, and nothing moves. Quiet: no sound, no press, no step of the ride.
+   */
+  tipLeaves(): boolean;
   /**
    * A FINGER LANDED ON A CONTROL OF THE OPEN HAND (kit/addenda/037, rule 4: "the sheet over the card, wherever a
    * finger rests on a card for `level_up_long_press_s`, on every shape. A long press never chooses, and lifting
@@ -504,6 +514,8 @@ const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
 const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+/** Where today's build keeps a save (src/ui/save-status-row.ts, SaveScope; `scopeNow`). */
+const BUILD_SCOPE: SaveScope = 'browser';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
 const KIND = { keys: '_computer', touch: '_touch', touchRemap: '_touch_remap' } as const;
 /** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
@@ -843,6 +855,13 @@ export function createCore(options: CoreOptions): Core {
   const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
   /** The banner of the save as it stands now; none while it saves, and none without a save. */
   const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /**
+   * Where this page keeps its save, for the Settings' Save status (the keeper's row O2811; game-plan/STORES.md
+   * l.932): none on a page with no save. PICK (reading A, the app's builder's of Dec 10, 2026, 3:33 PM MT): the
+   * plan tells the two words apart by the build, and today's build is made with the browser's doorway alone
+   * (src/app/doorways/index.ts), so a page that saves is a browser's. To undo: the store build's doorway says its own.
+   */
+  const scopeNow = (): SaveScope | undefined => (saves === null ? undefined : BUILD_SCOPE);
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
     const view = road.view(account(), was, where(id));
@@ -866,7 +885,7 @@ export function createCore(options: CoreOptions): Core {
     // trouble's alone: its line stays over a save that is kept.
     if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
       const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
-      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
+      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(SCOPE_MOMENT), ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
       if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
@@ -1506,7 +1525,7 @@ export function createCore(options: CoreOptions): Core {
   }
 
   /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
-  const settingsView = (): SettingsView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow() });
+  const settingsView = (): SettingsView & SaveScopeView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow(), scope: scopeNow() });
   /**
    * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
    * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
@@ -1551,6 +1570,37 @@ export function createCore(options: CoreOptions): Core {
     if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
     return trouble === undefined ? null : STATUS_MOMENT[trouble];
   }
+  /**
+   * The form of the plain Save group composed for where a page that saves keeps its save (`save_browser_scope`;
+   * the keeper's row O2811). Null on a page with no save, and under a trouble of the save: a page that reads only
+   * and holds progress the store lacks keeps the plain group, whose row says the trouble (`saveForm`).
+   */
+  function scopeForm(): string | null {
+    const scope = scopeNow();
+    return scope === undefined || troubleNow() !== undefined ? null : SCOPE_MOMENT[scope];
+  }
+  /**
+   * A press on a row of the Save group that takes none over a paused ride (the keeper's row O2852;
+   * game-plan/rulings/LR508.md l.23 (h): "On the sideways phone it is not drawn: a tap on a dead button, or the
+   * focus on it, shows it"): the form composed with that row's reason is shown, where this window's family holds
+   * one (src/app/paused-reason.ts). The press itself is not taken. Only over a paused ride: the dead rows of a
+   * page that reads only have their banner for a reason (rule DR as LR500 changes it, LEAD-RULINGS.md l.445).
+   * The form stands until the group is opened anew or the other dead row is pressed, as the "copied" line does.
+   */
+  function askReason(control: string): void {
+    if (!aside || menu.id !== SETTINGS) return;
+    const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+    const form = reasonForm(control, `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment, held);
+    if (form !== null) menu = at(SETTINGS, form);
+  }
+  /** `Core.tipLeaves`: the form of a dead row's reason is put away and the paused group stands; true where one was. */
+  function tipLeaves(): boolean {
+    if (!aside || menu.id !== SETTINGS) return false;
+    const back = reasonLeft(`${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment);
+    if (back === null) return false;
+    menu = at(SETTINGS, back);
+    return true;
+  }
   /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
   function settingsMoment(group: string): string | null {
     const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
@@ -1558,7 +1608,7 @@ export function createCore(options: CoreOptions): Core {
     const paused = `${group.slice(GROUP.length)}${FROM_PAUSE}`;
     if (aside && held.includes(paused)) return paused;
     // The Save group outside a paused run: the form composed for how the save stands, where this family holds it.
-    const stands = group === SETTINGS_SAVE && !aside ? saveForm() : null;
+    const stands = group === SETTINGS_SAVE && !aside ? saveForm() ?? scopeForm() : null;
     if (stands !== null && held.includes(stands)) return stands;
     // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
     // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
@@ -1982,7 +2032,8 @@ export function createCore(options: CoreOptions): Core {
       if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
-      if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      if (opens !== undefined && (aside || readsOnly()) && NOT_IN_RUN.includes(control)) { askReason(control); return 'none'; }
+      if (opens !== undefined) return openTo(opens, undefined, true, undefined);
       // Export, the Settings' own: the code of the account as the page holds it, handed over as the banner's is
       // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
       // l.133, H8). A page that reads only exports nothing (l.129, H6), and a page with no save has no code.
@@ -2755,6 +2806,7 @@ export function createCore(options: CoreOptions): Core {
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setRideDevice(device) { deviceTold = device; },
+    tipLeaves,
     handRest,
     handRested,
     handLift,
