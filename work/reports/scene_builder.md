@@ -4,6 +4,32 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R195 WITH R197: THE DEAD FUSE'S POP IS LISTED, THE SMOKE UNDER THE HEALTH MARKS (the lead's sc199 of 9:41 PM MT; written Dec 10, 2026, 10:27 PM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over dbf75343d54eb573f803ec4248bcc16a8beb89ea; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
+RED 8e360f4384cf491fbec0b7dd016811f375c7cb88; CURE 7119c3ab316a0aa6fef48712159e385e2d6faa13.
+
+- THE ROWS. kit/REQUESTS.md R195 and R197 at e2894e45459eba0afe726e11c51cb218671108ab; the card at game-plan/ENEMIES-behaviours.md l.300, its strike at l.305.
+- THE FAULT. The rules lay the pop (src/sim/enemies/sapper.ts l.255, `died`; its beat at l.150, `popBeat`) and a painter stands for it (src/world/effects/deadfuse.ts l.61, l.62), but the scene listed no item of it. MEASURED on the RED: tests/scenes/level/dead-fuse.test.ts, 2 failed of 4 (l.104, l.130).
+- THE CURE. src/scenes/level/dead-fuse.ts (the names, the life); src/scenes/level/model.ts l.2158 (two bursts made on the tick of the beat, with the hazard's id, middle and radius), l.4220 (the ground's look, last before the bodies), l.4970 (the smoke, over the bodies, under the pale lines, the health marks and the knight), l.7013 to l.7021 (the helpers), l.7130 (not among a body's own bursts).
+- THE TEST'S OWN MEND in the CURE commit: a body is counted without the struck part of one that winds up (it lies over the knight); the ground's look is held over the hazards that lie under the bodies.
+- PICK 1: the kind is `burst` and the looks are two, against R195's "ONE item of the kind shape". Reason: the lead's ruling of Dec 6, 2026, 5:39 AM MT and the painter that stands came after R195 and are two bursts in two places. To undo: DEAD_FUSE_KIND and one look in dead-fuse.ts.
+- PICK 2: no stand-in; each look is listed only where a painter answers for it. Reason: the lead's word of Dec 8, 2026, 5:37 AM MT. To undo: drop the condition in `isDeadFuseShown`.
+- PICK 3: a pop whose hazard is not in the state on the tick of its beat lays nothing. Reason: the beat names no radius. To undo: a memory of the pops seen.
+- PICK 4: the ground's look lies over the marks' fills and the floor's paint, last before the bodies. Reason: the ruling names no place on the ground; the warm flash is not reddened by a mark it lies in. To undo: move the one line at model.ts l.4220.
+- PICK 5: the smoke lies under a danger mark's pale line. Reason: neither line orders the two; no puff hides a line that warns. To undo: move the one line at model.ts l.4970 below the lines'.
+- PICK 6: the life is the painter's `deadFuseLifeTicks` (src/world/effects/index.ts l.587) read by name, else the card's strike and Recovery from src/data. To undo: dead-fuse.ts, `deadFuseLifeTicks`.
+- MEASURED on the cure (before a comment's move of place in model.ts, after which the file alone and tsc were run again): tests/scenes/level whole and the 33 files outside it that name SceneModel: 310 files passed, 2 skipped; 1974 tests passed, 2 expected fail, 17 skipped. tests/scenes/level/dead-fuse.test.ts alone on the commit's tree: 4 passed of 4. `npx tsc --noEmit -p .` 0 on the RED and on the CURE.
+- NOT RUN: the whole test list, the pipeline, the packer, paint (a narrowed seat); a build; a ride; a still.
+- MANIFEST not moved. No ride stored or moved. No picture written.
+- WHAT A PLAYER SEES: where the painter of src/world/effects/deadfuse.ts answers, a felled Sapper's dry pop now shows: a flash and grit on the ground under the bodies, puffs of smoke over them and under the health marks. The look is the painter's and is not judged by me (the lead's sc44).
+
+## TWO PIECES NOT ON THIS LINE (written Dec 10, 2026, 10:27 PM MT)
+
+- THE SLIVER PIN: 546b1306466c99125a9ca365c603c8f5941b2bdc on agent/scene-sliver-pin, one commit of tests alone, a child of aab567c12d10895effef722df300c27f1e3c8214. tests/scenes/level/sliver-ride.test.ts held on the shortest stored ride that the named share adds a solid on some step; a fact of one ride, recorded anew each round, no rule. MEASURED on the landing builder's 82a27c9bf61b195c8541768756e095b4bdfadf82: before 1 failed of 1 (l.74), with the pin 1 passed of 1. PICK: the clause is taken out, not moved to another ride; the rule stands in tests/scenes/level/sliver-hidden.test.ts. To undo: revert the commit.
+- THE FOLLOWER OF THE END WORDS (R181): c8a29dfe5c0de2078b9ac185402c4568f1094b07 on agent/scene-end-words, CURE over RED ceb0b321481f0acd2137d559c9a91cf74611e635, a child of the contract builder's ba538c8dd447da2027c09fda4e6d9bbe3ef01b55. RED: tests/scenes/level/barrier-end-word.test.ts, 3 failed of 7. MEASURED on the cure's tree: tests/scenes/level whole and 53 files outside it: 299 files passed, 2 skipped, 1 failed (tests/world/floors/block-shadow.test.ts, ENOENT under assets-src, the narrowed seat's); 1910 tests passed, 1 failed, 4 expected fail, 17 skipped. PICK A: a row the rules told 'shattered' lies flat; no caller says that of a row today. To undo: drop `!b.told` in `sinks` of src/scenes/level/gone-barriers.ts. PICK B: LOWERED_IS_SPENT stays false until the callers say their words. To undo: that line. OPEN WITH THE FLOORS BUILDER: src/world/floors/raised.ts reads `RAISED.shattered` alone; a row told 'sunk' is not drawn sinking until it reads 'sunk'.
+- A FAULT OF MINE: three mails of this evening carried a stamp "9:47 PM" that was not read in the step before the send; corrected to the three at 9:51 PM (read).
+
 ## R229: A FLOWN CIRCLE WHOSE SHAPE SAYS NO sinceTurn SAYS AN ARC BELOW 0 (the lead's sc194 of 8:51 PM MT; written Dec 10, 2026, 9:07 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
