@@ -694,8 +694,9 @@ export function createCore(options: CoreOptions): Core {
   let faceSent: 1 | -1 | undefined;
   let carry = 0;
   /**
-   * The frame before began while a screen stood over the ride (`frame`): the time of the frame that follows it
-   * was spent under that screen and is no stall of the ride (row O3066).
+   * A screen stood over the ride and the field has not yet drawn one frame under the stall length since it came
+   * down (`frame`): until that frame the time of a frame was spent under that screen, or on what it cost to
+   * bring the field back, and is no stall of the ride (row O3066).
    */
   let stoodUnder = false;
   /** The calls of `step` since the step that ended the run (`Core.sinceEnd`); null while no run of this loop has ended. */
@@ -3128,11 +3129,19 @@ export function createCore(options: CoreOptions): Core {
       // before it; where that one began under a screen (a Pause, a hand, a chest, a prompt, the lost
       // controller's), this frame's time was spent while that screen stood and came down, and it is not told,
       // though no screen stands now: on a seat that draws the Pause screen slower than the stall length the
-      // Resume was paused again one tick on (floor reader 10's row O3052). The frame after this one began in a
-      // running field and is measured as the plan writes it.
+      // Resume was paused again one tick on (floor reader 10's row O3052).
+      // HOW THE CLOCK BEGINS ANEW (the lead's bound of 4:17 AM MT: "NO bare count of spared pictures. After a
+      // screen comes down, no stall is told until the field has drawn ONE picture under the stall length; that
+      // picture arms the clock again; from then the rule on slow pictures holds as before"): what a screen costs
+      // to draw reaches the clock one to three pictures after it (floor reader 10's gaps on the iPad: 533 then
+      // 650 ms after one Resume, the field's own 333 to 433), so the frames after the screen came down are
+      // spared one after the other while each is over the stall length, and the first that is not ends the
+      // sparing. A frame over the stall length after that one is told as the plan writes it.
+      // STATED: a seat whose every picture of the field is over the stall length is not paused again after a
+      // Resume; its ride goes on at the pace the rules give a long frame.
       const under = standsUnder(sim.state) || ui.controllerLost === true;
       const spared = under || stoodUnder;
-      stoodUnder = under;
+      stoodUnder = under || (stoodUnder && f.stalled);
       const told = f.stalled && !spared && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
