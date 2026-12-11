@@ -1585,9 +1585,9 @@ export function createCore(options: CoreOptions): Core {
   }
   /**
    * A STARTER BOUGHT AT THE LOADOUT IS PUT ON AT ONCE; BOUGHT IN THE STORE IT IS NOT (the keeper's row O3000).
-   * RULED (the lead, Dec 10, 2026, 11:56 PM MT, fr3r187 (2), his working pick where the plan has no line;
-   * game-plan/GAME-PLAN-systems.md l.186, game-plan/SCREENS-menus.md l.21 and l.36 read by him): "a starter
-   * bought at the Loadout IS PUT ON at once; bought in the Store it is not."
+   * PICK (the lead's ruling of Dec 10, 2026, 11:56 PM MT, fr3r187 (2), marked by his word of Dec 11, 2:53 AM MT,
+   * fr3r188; the plan has no line: game-plan/GAME-PLAN-systems.md l.186, game-plan/SCREENS-menus.md l.21 and
+   * l.36 read by him): "a starter bought at the Loadout IS PUT ON at once; bought in the Store it is not."
    * The deed that equips the thing a purchase bought, where the purchase is confirmed on the prompt that stands
    * over the Loadout (src/ui/binders/buy_confirm.ts, `BuyView`: `over`) and the thing is one of the Loadout's
    * starters as the data tells them (src/ui/binders/loadout.ts, `STARTERS`); none for every other purchase.
