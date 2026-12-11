@@ -2,6 +2,52 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 132: the fifty-third sweep, the end of the new pass of the second set: 4 of 13 stood, 1 held (Dec 11, 2026, 2:26 PM MT, clock read)
+
+Head: agent/elites-sweep d5b680446c28f343c8d9771badcba720b12b0921 (tree e7aa788d, parent 1d705f93; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +39; no file of src). Pushed and read back at GitHub. Free
+disk 6357 MB.
+
+MEASURED on that head (2:23 PM to 2:24 PM): the fast folder with tests/engine-math.test.ts (real-loop and
+soak files left out) 66 files, 3328 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs
+--check exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole
+npm test, the build, tests/lands.
+
+THE SWEEP. Seed 53, 2:15:16 PM to 2:22:02 PM, alone: 13 changes of the second set that no sweep had made (8
+of play.ts, 5 of cards.ts), 9 caught, 4 stood, none without an end. Caught, by operator: a "!" dropped after
+"&&" 2 of 2; "/" to "*" 2 of 2; ".some(" to ".every(" 1 of 2; a "!" dropped after "=>" 2 of 2; a "!" dropped
+after "||" 2 of 2; " ?? " to " || " 0 of 2; "Math.round(" to "Math.floor(" 0 of 1. The four files equal to
+the kept copies by cmp after it, no vitest left running. It used up its pass.
+
+HELD, one, red with its change and green without (MEASURED 2:23 PM, the changed line printed with its
+operator marked before the run):
+- cards.ts l.689, `build`, the word `whole`, "c.acts.some((a) => a.marks.some(" with the inner ".every(":
+  "Kennel Call, Houndmaster: expected true to be false". Under the change an act of no mark at all binds its
+  card: the four summons (Kennel Call, Briar Ring Call, Drift Summon, Cinder Muster), plain and veteran, and
+  no other card (STATED, my probe of the 32 cards both ways). No ride reads it: play.ts `inFull` asks the
+  marks and such a card has none. Held as the card's own word: in every card of the 32, plain and veteran, a
+  card with no mark that hurts is not `whole` (cards.ts, the note at `whole`).
+
+CHANGE NOTHING, three. Each STATED by reading and by the probe of ELITES 126 (no test; the same 128 hashes
+with each as without; the one held gave the same 128 too, so the probe is no proof by itself):
+- " ?? " to " || ", two where the left side is a number that is nought either way or a thing: cards.ts l.621
+  ("group: m.group ?? 0"), l.690 ("rally: c.rally ?? null").
+- cards.ts l.1229, the Blizzard Caller's rays, "Math.round(n('span_deg') / n('step_deg'))" with
+  "Math.floor(": the two part only where the span is no whole number of its steps as the machine divides
+  them. HELD AS A FACT at the foot, green under the change: the span over the step is a whole number, and
+  the plain fan lays one ray more than that (ENEMIES-elites.md l.339).
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 53 (ELITES 131's figures and this sweep's): 1,257 changes, 1,027 caught, 2 did not end,
+228 stood: 93 held, 128 change nothing, 7 named and not held; beside them 2 made by hand, held. 1,513 rows.
+
+THE TOOL'S COUNT at seed 54, read on agent/elites-sweep, 53 written into the tool as a pass's end: a new
+pass, of the changes no sweep has made yet: play.ts 1 changes on 1 lines; cards.ts 19 changes on 4 lines;
+reads.ts and way.ts none.
+
+Every git of this head and of this record ran under GIT_NO_LAZY_FETCH=1 (K1's rule of 1:41 PM).
+
 ## ELITES 131: the fifty-second sweep, a new pass of the second set (changes no sweep had made): 14 of 47 stood, 3 held (Dec 11, 2026, 2:14 PM MT, clock read)
 
 Head: agent/elites-sweep 1d705f936ee83c6e5964662a242d7410272e6001 (tree 4b7493b6, parent 2c218d0c; one file,
