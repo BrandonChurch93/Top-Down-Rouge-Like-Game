@@ -6,9 +6,9 @@
 // together and by no speed: the item tells none").
 // His keys are this seat's (assets-src/body-la1-battering-rammer/); his line and the painter that plays them are the
 // bodies builder's (src/world/bodies/index.ts, regular.ts, clip.ts), read here and never written. The plan gives his
-// run no clip of its own: his card's `Frames to draw: 3 / 3 / 3` (game-plan/ENEMIES-behaviours.md l.208), the strike's
+// run no clip of its own: his card's `Frames to draw: 3 / 3 / 3` (game-plan/ENEMIES-behaviours.md l.210), the strike's
 // three "S1 kicks loose ground behind the heels, S2 stretches weight behind the leading edge, S3 drops its rear limbs
-// to brake" (l.207). What is held: that the two words alone lay those three keys through the whole run, each in its
+// to brake" (l.208). What is held: that the two words alone lay those three keys through the whole run, each in its
 // turn, whatever speed the item says or does not say; that no key of the walk shows in the run; and that he shows no
 // key of the walk in his tell and his recovery (he stands). No number of the game is typed here.
 import { readFileSync } from 'node:fs';
