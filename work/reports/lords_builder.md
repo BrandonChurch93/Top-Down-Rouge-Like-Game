@@ -3,6 +3,50 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## THE POWDER KEG'S HIT TAKES NO OPENING'S BONUS ON A LORD (ld178a); branch agent/la5-heading, over dd219d48
+
+Written 5:00 PM MT, Dec 10, 2026 (clock read by the shell), 5528 MB free.
+The order: the lead's ld178a of 4:40 PM MT, on a finding of the contract's builder. RULED there: "the Kegs hit
+(weapon keg) takes no openings bonus on any class". The plan: game-plan/BALANCE-build.md l.124, "No crit,
+opening, Shock or Smite".
+
+WHAT IT HOLDS
+- ade3b61e RED: NEW tests/sim/boss/lords/keg-no-opening.test.ts, 16 tests, two for the lord of each land.
+  One with the real field and the real enemies' module: a keg taken by the rider in the opening. One at the
+  frame's own door, with a weapon's hit of the same size on the same tick as the control.
+  MEASURED on the red commit: 16 failed of 16. The keg's hit came with open_bonus_lord on it, above the cap.
+- 28de32b6 CURE: src/sim/boss/lords/frame.ts, damageLord. The bonus is laid on every hit but the keg's.
+  It is the one place of the lords' folder where the bonus is laid (MEASURED by a search of the folder).
+
+THE FAULT DOES REACH THE LORDS. The field sends the keg's hit by enemies.damage (src/sim/field/index.ts l.653).
+The enemies' module hands a body of the boss's to boss.damage (src/sim/enemies/index.ts l.2523). The real
+test above rides that whole way.
+
+PICK (1), with its plan line
+- The keg's word in frame.ts is a const of the contract's type PickupKind (types.ts, PICKUP_KINDS). The lords'
+  folder imports nothing of the field's, so the field's own PICKUP is not read there. The compiler holds the
+  word to the plan's kinds. BALANCE-build.md l.124. To undo: read the field's PICKUP.keg in its place.
+
+MEASURED on 28de32b6 (each run alone)
+- tests/sim/boss/lords + tests/engine-math.test.ts + tests/no-clock.test.ts: 108 files, 107 passed, 1 skipped;
+  1663 passed, 19 skipped, 0 failed; 149.93 s.
+- tests/lands/la5 + tests/tools/skips.test.ts: 17 files, 408 passed, 0 failed; 310.52 s.
+- node tools/skips.mjs --check: exit 0. tsc: no line outside tests/world/effects (the sparse clone).
+
+THE STORED RIDES
+- PLAYED on dd219d48, whole (the journal below): 34 passed, 1 failed of 35. The one is
+  judged/la1-10-all-seed-20261203-ipad.json, at checkpoint 180 of 186.
+- MEASURED after it: my head with main's own lords' folder (my shards kept) plays that ride as stored, 1 passed.
+  So the mover is in the lords' folder: the key more on a lord's hurting mark (O823, the box), as this record
+  names it further down. The shards move no stored ride.
+- MEASURED: main's own lords' folder with the keg's cure alone plays that ride as stored, 1 passed. The keg's
+  cure does not move the one stored ride of a level with a lord.
+- NOT PLAYED: the whole of tests/capture/players-ride.test.ts on 28de32b6.
+
+NOT RUN: the whole npm test, the build, tests/capture, tests/sim/field, tests/sim/enemies, the rest of
+tests/sim/boss.
+NOT DONE: "Rot can amplify up to the same listed HP cap" (l.124) is not read by me; it is not the lords'.
+
 ## JOURNAL AFTER dd219d48 (branch agent/la5-heading)
 
 - 4:41 PM MT, Dec 10, 2026 (clock read by the shell), 5529 MB free. My turn was ended at about 4:22 PM MT, at the start of the
