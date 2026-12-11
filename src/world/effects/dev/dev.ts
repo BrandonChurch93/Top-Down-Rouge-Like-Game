@@ -3470,6 +3470,26 @@ const effectsDev = {
     return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
   },
   /**
+   * FOR A MEASURE OF THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): every item the scene lists for the picture last drawn, by its kind
+   * and look, where it stands on the picture (px) and its size in px, a second place where the scene names one. Read only: a script lays what flashed on the
+   * drawn picture beside what stood there. The ground's own items are left out (they fill the view and tell nothing).
+   */
+  allListed(): { kind: string; look: string; shape: string; px: number; py: number; sizePx: number; p2x: number; p2y: number }[] {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (x: number, y: number): { px: number; py: number } => {
+      const dx = (x - cam.x - shake.x) * k, dy = (y - cam.y - shake.y) * k;
+      return { px: Math.round(width / 2 + dx * cos - dy * sin), py: Math.round(height / 2 + dx * sin + dy * cos) };
+    };
+    return model.out.filter((it) => it.kind !== 'ground').map((it) => {
+      const q = place(it.x2, it.y2);
+      return { kind: String(it.kind), look: String(it.look), shape: String(it.shape), ...place(it.x, it.y), sizePx: Math.round(it.size * k), p2x: q.px, p2y: q.py };
+    });
+  },
+  /**
    * FOR A SHEET OF WHERE A WEAPON OF HIS STRIKES (the lead's order of Dec 6, 2026, 9:28 AM MT): the shapes of that weapon the RULES list on this tick (the state's
    * own, read only), by id, with the tick each is listed from, its phase and its kind; the living bodies within `nearL` of the knight, and those of them the blow is aimed at (`ahead`). A still's script calls it
    * every tick and takes a blow by the first tick an id is listed.

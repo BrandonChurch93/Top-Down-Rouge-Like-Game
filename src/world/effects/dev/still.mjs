@@ -2112,6 +2112,39 @@ try {
       await w.context.close();
     }
   }
+  // THE FLASHES OF A RIDE (the lead's fx95 of Dec 10, 2026, 11:11 PM MT): a measure, no sheet.
+  //   --replay replays/la1-5-all-seed-0.json --flashes 41230:180 [--flashing reduced|off] [--scenereduce]
+  // 180 pictures from that STEP of the stored ride (a step is an input of the replay: dev.ts, rideToStep), one a step, each with every item the scene
+  // lists for it (dev.ts, allListed); the word of the player's `flashing` is handed to the scene as the app hands it (dev.ts, sceneMotion; absent: `on`,
+  // the setting's start). <out>/flashes-<word>-<window>/NNNN.png and <out>/flashes-<word>-<window>.json.
+  if (typeof a.flashes === 'string') {
+    const [s0, n] = a.flashes.split(':').map(Number);
+    const word = typeof a.flashing === 'string' ? a.flashing : 'on';
+    const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
+      const tag = `${word}${sceneReduce ? '-reduce' : ''}`;
+      const dir = `${OUT}/flashes-${tag}-${name}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const pictures = [];
+      for (let i = 0; i < n; i++) {
+        const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
+        if (got.end !== 'reached' || got.step !== s0 + i) { failed = true; console.error(`effects still: ${name}: step ${s0 + i} was not reached (${got.end}, step ${got.step}, tick ${got.tick})`); break; }
+        const shot = await w.page.evaluate(() => ({ url: window.effectsDev.png(0), items: window.effectsDev.allListed() }));
+        const file = `${dir}/${String(i).padStart(4, '0')}.png`;
+        const bytes = pngBytes(shot.url);
+        writeFileSync(at(file), bytes);
+        pictures.push({ i, step: got.step, tick: got.tick, file, sha256: createHash('sha256').update(bytes).digest('hex'), pxPerL: got.pxPerL, items: shot.items });
+      }
+      writeFileSync(at(`${OUT}/flashes-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, fromStep: s0, pictures: n, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, brightness, blood, list: pictures }) + '\n');
+      console.log(`effects still: ${dir}: ${pictures.length} pictures from step ${s0}`);
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   if (typeof a.burstfilm === 'string') {
     const [t0, n] = a.burstfilm.split(':').map(Number);
     const lays = typeof a.lays === 'string' ? a.lays.split(',').map((x) => { const [i, what] = x.split(':'); return { i: Number(i), what }; }) : [];
