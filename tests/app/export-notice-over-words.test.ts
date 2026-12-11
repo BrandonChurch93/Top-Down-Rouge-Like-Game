@@ -1,27 +1,21 @@
-// Row O2999 (owner: the second screens' helper), on the DRIVEN core: the notice of EXPORT SAVE CODE and the words
-// it lies on. The helper's own test (tests/ui/binders/g2-tip-clear.test.ts, on his head) judges the binder's files;
-// this one walks the road a player walks (Title, Settings, the Save tab, EXPORT SAVE CODE) and judges what the page
-// composes, so it stands red on main and turns on his cure.
+// Row O2999 (owner: the second screens' helper), on the DRIVEN core: the notice of EXPORT SAVE CODE and what its
+// plate may lie on. The helper's own test (tests/ui/binders/g2-tip-clear.test.ts, on his head) judges the binder's
+// files; this one walks the road a player walks (Title, Settings, the Save tab, EXPORT SAVE CODE) and judges what
+// the page composes.
 //
-// THE FAULT, measured on main caf5e0f3's driven page by floor reader 6 (Dec 11, 2026, 4:35 AM MT): after EXPORT
-// SAVE CODE the notice's plate (`menu.save.export_done`, "Save code copied.") lies over the line
-// `menu.settings.save_scope` in all four windows at Text 125 and 150, and on the sideways phone there over letters
-// of `menu.settings.save_version` too (STATED by the keeper; at Text 100 see the note at the OWED test). The lead's finding of Dec 10, 2026, 11:40 PM MT (STATED by the
-// owner, the head of his src/ui/binders/g2/tip-clear.ts): "the notice Save code copied lies over the line under the
-// save status in every after pane, words over words".
-//
-// THE PLAN'S OWN LINES, both held here, each by its own test, so that a ruling keeps one without the other:
+// THE PLAN'S LINES HELD HERE:
 //   game-plan/rulings/LR511.md l.155, (m): "For every tip: it never lies on a control other than the one it speaks
 //     of, nor on that control's own words; it may lie on words that are no control." and l.195, (az): "`Save code
-//     copied.` is held to (m)'s rule for every tip". These are the CONTROLS below: they pass on main.
+//     copied.` is held to (m)'s rule for every tip".
 //   game-plan/rulings/LR508.md l.21, (g): the notice "keeps no room of its own: it shows in the `tooltip` part over
 //     Export"; game-plan/PACKS.md l.183; game-plan/GAME-PLAN-text.md l.383 (`menu.save.export_done`, "After Export").
-//   The row's clause, LATER than LR511 and not in a ruling's file I could read: the plate hides no letter of a word
-//     drawn under it. (m) ALLOWS a tip on words that are no control; it does not ask for it. This is the OWED test.
 //
-// WHERE THE PLATE COMES FROM: the carried layouts themselves, src/ui/layouts/settings/save_export_done_<family>
-// [_t125|_t150].json, the element "tip over export" laid over "Save status scope". No line of those files is ours
-// to change; the cure is the binder's (the owner's: the lines the plate crosses are not drawn while it stands).
+// WHAT IS NOT HELD HERE, and why (the lead's ruling of Dec 11, 2026, 5:28 AM MT, STATED by mail): a clause that keeps
+// the plate off a line of words that is no control. (m) lets a tip lie on such words, so this file asks nothing of
+// them. For the record, MEASURED on main caf5e0f3 before that ruling: the plate lies over the ink of the line
+// `menu.settings.save_scope` in every window at every Text size but one (the sideways phone at Text 100, where it
+// stands between two lines), and that line is no control. The plate comes from the carried layouts,
+// src/ui/layouts/settings/save_export_done_<family>[_t125|_t150].json, the element "tip over export".
 //
 // HOW A WORD'S INK IS FOUND: a composed word's box is its whole row (as wide as its room), so box against box
 // would call a plate over an empty end of a row a fault. The ink is the word's own lines instead, broken in its room
@@ -45,8 +39,6 @@ import { composed, layoutFile, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
 /** Each test reads carried layouts and the table of widths: a minute, named. */
 const READS_CARRIED_FILES_MS = 60_000;
-/** A line the table of widths calls full may stand a pixel over its room by the rounding of its sums: a unit of the screen, not of the game. */
-const ONE_PX = 1;
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const EXPORT = 'menu.settings.export';
@@ -122,25 +114,6 @@ function plateOf(now: Composed): { at: number; rect: Box } | null {
   return at < 0 ? null : { at, rect: now.items[at]!.rect };
 }
 
-/** Every word drawn before the plate whose ink the plate lies on: the word, the plate's box, the part of the ink it hides. */
-function hidden(core: Core, scale: number): string[] {
-  const now = composed(core);
-  const plate = plateOf(now)!;
-  const styles = stylesOf(core, scale);
-  const out: string[] = [];
-  now.items.slice(0, plate.at).forEach((item) => {
-    if (item.kind !== 'text' || item.text === '') return;
-    if (meet(plate.rect, item.rect) === null) return;
-    const style = styles.find((s) => s.like.test(item.text))?.style;
-    if (style === undefined) { out.push(`"${item.text}" (no style found for it in the carried layout: its ink is not measured)`); return; }
-    for (const ink of inkOf(item, style)) {
-      const over = meet(plate.rect, ink);
-      if (over !== null) out.push(`"${item.text}": plate ${said(plate.rect)} over its ink ${said(ink)} by ${Math.round(over.width)} x ${Math.round(over.height)}`);
-    }
-  });
-  return out;
-}
-
 describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
   for (const window of WINDOWS) {
     describe(`in the window ${window}`, () => {
@@ -172,35 +145,6 @@ describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
           expect(unknownChars(label!.text, style!), `Text ${pctOf(scale)}: every letter has a width`).toEqual([]);
           expect(inkOf(label!, style!).filter((ink) => meet(plate.rect, ink) !== null).map(said), `Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
         }
-      }, READS_CARRIED_FILES_MS);
-
-      it('CONTROL: the measure has what it needs: the lines under the save status stand before EXPORT SAVE CODE, each with a style and a width for every letter', async () => {
-        for (const scale of textScales()) {
-          const core = await onSaveTab(window, scale);
-          const styles = stylesOf(core, scale);
-          const texts = composed(core).items.filter((item): item is TextItem => item.kind === 'text');
-          for (const key of ['menu.settings.save_scope', 'menu.settings.save_version']) {
-            const like = styles.find((s) => s.like.test(words(key).replace(/\{\w+\}/g, '0')));
-            expect(like, `Text ${pctOf(scale)}: ${key} is in the carried layout`).toBeDefined();
-            const drawn = texts.find((item) => like!.like.test(item.text));
-            expect(drawn, `Text ${pctOf(scale)}: ${key} is drawn`).toBeDefined();
-            expect(unknownChars(drawn!.text, like!.style), `Text ${pctOf(scale)}: ${key}`).toEqual([]);
-            expect(inkOf(drawn!, like!.style).every((ink) => ink.width > 0 && ink.width <= drawn!.rect.width + ONE_PX), `Text ${pctOf(scale)}: ${key} has ink within its room`).toBe(true);
-          }
-        }
-      }, READS_CARRIED_FILES_MS);
-
-      // RED ON MAIN caf5e0f3 (MEASURED Dec 11, 2026): the line `menu.settings.save_scope` in every window at every
-      // Text size but ONE, the sideways phone at Text 100, where the plate stands between the two lines and hides no
-      // letter (that window is red by Text 125 and 150). Beside it: the foot of the save status' value on the
-      // computer and the iPad at Text 100; the end of `menu.settings.save_version` on the upright phone at Text 100
-      // and on the sideways phone at Text 125 and 150; the end of the save status' label on the sideways phone at
-      // Text 125. GREEN on the owner's b4c9fb49 (MEASURED).
-      // Its row stands in tests/tools/skips.list.ts; with the cure this `it.fails` turns to `it` and the row goes.
-      it.fails(`OWED (O2999): in the window ${window} the plate hides no letter of a word drawn under it, at every Text size`, async () => {
-        const out: string[] = [];
-        for (const scale of textScales()) for (const line of hidden(await afterExport(window, scale), scale)) out.push(`Text ${pctOf(scale)}: ${line}`);
-        expect(out).toEqual([]);
       }, READS_CARRIED_FILES_MS);
     });
   }
