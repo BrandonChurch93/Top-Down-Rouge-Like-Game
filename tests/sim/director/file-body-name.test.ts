@@ -35,15 +35,26 @@ vi.setConfig({ testTimeout: READS_THE_BED_MS });
 const ASKED = 'fileBody';
 const OTHER = 'boltBody';
 
+/**
+ * The stand-in is ON only once every module has been laid and the bed made: the word is asked of the data at
+ * the laying of another module too (src/sim/enemies/formation.ts l.52 and l.73, the rule's carriers and its
+ * giants by the same word, since the carriers are asked of the data), and a word that is not the data's
+ * there names a giant the plan does not have. What is held here is the director's file alone, which asks at
+ * each call (src/sim/director/file.ts l.26). MEASURED red without the switch at the join of Dec 11, 2026:
+ * "the plan names no giant that carries Geometric Formation as the body Choir Cantor", the file not laid.
+ */
+const standIn = vi.hoisted(() => ({ on: false }));
+
 vi.mock('../../../src/data/index', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/data/index')>();
   type Card = Parameters<typeof real.landRuleAttackWord>[0];
   type Key = Parameters<typeof real.landRuleAttackWord>[1];
   // The card's own word of another of its bodies, in the place of the word the file asks.
-  return { ...real, landRuleAttackWord: (card: Card, name: Key) => real.landRuleAttackWord(card, name === 'fileBody' ? 'boltBody' : name) };
+  return { ...real, landRuleAttackWord: (card: Card, name: Key) => real.landRuleAttackWord(card, standIn.on && name === 'fileBody' ? 'boltBody' : name) };
 });
 
 const data: SimData = makeBed().sim.data;
+standIn.on = true;
 const IDS: LevelId[] = levels.flatMap((land) => land.levels.map((l) => `LA${land.number}.${l.level}` as LevelId));
 
 /** The data with one card's fields emptied of their words and their measures: what a hand that read the card would stumble on. */
