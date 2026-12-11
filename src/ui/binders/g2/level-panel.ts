@@ -76,6 +76,20 @@ const HEAD = / head$/;
 const REWARD = /^first clear (coins|rule|reward)$/;
 const BOSS = /^boss (\d+)$/;
 const CLOCK = /^boss (\d+) clock$/;
+/**
+ * The marks of the best lord fight bar (row O2012): the planning's module lays the bar in a row that ends half
+ * its small pad under the marks (research/round7/compose/screens/land_view.py `_lord_bar`: the row is the bar,
+ * the marks' rise at top and foot and `S.pad_s`, the bar in its middle), so a rule row under the bar begins there.
+ */
+const NOTCH = /^phase notch/;
+/**
+ * The best lord fight and its bar (row O2012), by the planning's ruling (the same module, `BAR_WHOLE`: `the best
+ * lord bar at a foot is whole or not there`; the line `Best lord fight` does not stand at the foot without its
+ * bar): the bar and its marks are one thing, whole or not at all as a line of words is, and the line over it is
+ * a head whose first row is the bar's.
+ */
+const LORD_BAR = 'best lord fight bar';
+const LORD_LINE = 'best lord fight';
 
 type Boxed = LayoutElement & { box: number[] };
 type Pane = Boxed & { content_h?: number };
@@ -316,7 +330,7 @@ export function panelRules(elements: LayoutElement[], file: Room): void {
   const ruleTops: number[] = [];
   for (const rule of rules) {
     const seen = shown();
-    const over = Math.max(0, ...seen.filter((k) => k !== rule && topOf(k) < topOf(rule)).map(footOf));
+    const over = Math.max(0, ...seen.filter((k) => k !== rule && topOf(k) < topOf(rule)).map((k) => footOf(k) + (NOTCH.test(k.name) ? f.pad / HALF : 0)));
     const below = seen.filter((k) => k !== rule && topOf(k) > topOf(rule));
     const under = below.length === 0 ? footOf(rule) : Math.min(...below.map(topOf));
     const by = least - (under - over);
@@ -335,8 +349,11 @@ export function panelRules(elements: LayoutElement[], file: Room): void {
   const span = (k: Boxed): [number, number] => (k.text_key !== undefined || k.text !== undefined ? inkOf(k, file, f.px) : null) ?? [topOf(k), footOf(k)];
   const spans = reward.filter((k) => k.text_key !== undefined || k.text !== undefined || k.box[H]! > HAIRLINE).map(span);
   if (spans.length > 0) { things.push({ top: Math.min(...spans.map((x) => x[0])), foot: Math.max(...spans.map((x) => x[1])), kind: 'words', over: overOf(reward[0]!) }); of.push(reward); }
+  // The lord's bar and its marks are one thing, whole or not there (the planning's `BAR_WHOLE`).
+  const lord = seen.filter((k) => k.name === LORD_BAR || NOTCH.test(k.name));
+  if (lord.length > 0) { things.push({ top: Math.min(...lord.map(topOf)), foot: Math.max(...lord.map(footOf)), kind: 'words', over: overOf(lord[0]!) }); of.push(lord); }
   for (const k of seen) {
-    if (REWARD.test(k.name)) continue;
+    if (REWARD.test(k.name) || lord.includes(k)) continue;
     if (k.name === RULE) things.push({ top: topOf(k) - STEP, foot: footOf(k) + STEP, kind: 'rule', over: rules.indexOf(k) });
     else if (k.text_key !== undefined || k.text !== undefined) { const [top, low] = span(k); things.push({ top, foot: low, kind: 'words', over: overOf(k) }); }
     else if (k.box[H]! > HAIRLINE) things.push({ top: topOf(k), foot: footOf(k), kind: 'thing', over: overOf(k) });
@@ -346,6 +363,12 @@ export function panelRules(elements: LayoutElement[], file: Room): void {
   const heads: Headed[] = [];
   for (const [i, els] of of.entries()) {
     const head = els[0]!;
+    // The line `Best lord fight` is a head over its bar: the bar's row is the bar, its marks and the small pad round them.
+    if (head.name === LORD_LINE && lord.length > 0) {
+      const at = of.indexOf(lord);
+      heads.push({ head: i, over: things[i]!.over, rowTop: things[at]!.top - f.pad / HALF, rowTall: things[at]!.foot - things[at]!.top + f.pad, words: [at] });
+      continue;
+    }
     if (things[i]!.kind !== 'words' || !HEAD.test(head.name)) continue;
     const under = seen.filter((k) => !HEAD.test(k.name) && !CLOCK.test(k.name) && k.name !== RULE && k.box[H]! > HAIRLINE && topOf(k) >= footOf(head) - HAIR && overOf(k) === things[i]!.over);
     if (under.length === 0) continue;
