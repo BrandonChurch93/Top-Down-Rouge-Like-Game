@@ -2,6 +2,45 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 124: sweeps 39 to 45, the tool's first set of changes made whole; a second set begun (Dec 11, 2026, 9:55 AM MT, clock read)
+
+Head: agent/elites-sweep stays 88e3f93d2de17b4fa8c689016f4117582cef8021 (no file changed since sweep 37).
+Free disk 6481 MB.
+
+MEASURED, seven sweeps, each a pass of its own (one change a line at most), each alone, each against the
+fast folder; play.ts, cards.ts and reads.ts equal to the kept copies by cmp after the last, no vitest left
+running:
+- seed 39, 9:36:25 to 9:40:58 AM: 9 changes, 9 caught.
+- seed 40, 9:41:15 to 9:45:13 AM: 7 changes, 7 caught.
+- seed 41, 9:45:34 to 9:49:02 AM: 6 changes, 6 caught.
+- seed 42, 9:49:03 to 9:50:59 AM: 4 changes, 4 caught.
+- seed 43, 9:50:59 to 9:52:28 AM: 3 changes, 3 caught.
+- seed 44, 9:52:28 to 9:53:27 AM: 2 changes, 2 caught.
+- seed 45, 9:53:27 to 9:53:57 AM: 1 change, 1 caught.
+32 changes, all of play.ts, 32 caught, none stood. Seeds 41 to 45 were run by a small driver of the scratch
+(it adds the seed before to the tool's list of where each pass ended, keeps a copy, reads the count, runs the
+sweep on every line left, and stops when a change stands or nothing is left); it stopped with "nothing left
+at seed 46".
+
+THE FIRST SET IS WHOLE. MEASURED by the tool's own count on agent/elites-sweep at seed 46: of the 1,219
+changes its sixteen operators can make of the four files (play.ts 1,032 on 417 lines, cards.ts 174 on 71,
+reads.ts 11 on 9, way.ts 2 on 2), none is left unmade. The sixteen: "<=" and "<", ">=" and ">" each way,
+"&&" and "||" each way, "===" and "!==" each way, "+" and "-" each way, "return true;" and "return false;"
+each way, Math.max and Math.min each way, "if (!" to "if (", "*" to "/". What it does not make: a change in a
+line that throws, imports or logs, in a comment, or inside a string; index.ts (ten lines, no operator).
+
+TALLY, sweeps 8 to 45: 983 changes, 856 caught, 1 did not end, 126 stood: 58 held, 63 change nothing, 5 named
+and not held; beside them 2 made by hand, held. 1,239 rows in the tool's files (the cut one of sweep 5 among
+them; the first seven sweeps are in the records below ELITES 100 and not in this tally).
+
+A SECOND SET, MY PICK (el32, "a sweep of small changes over your own src against its fast tests"; el41, "go
+on"): twenty more operators, none a change of the first set: "/" to "*"; " + 1" and " - 1" dropped; "+=" and
+"-=" each way; .some and .every each way; Math.abs dropped; Math.round to Math.floor; a "!" dropped after
+"&&", after "||", after "(" (not the "if (" of the first set), after "return" and after "=>"; "= true" and
+"= false" each way; "continue;" and "break;" each way; "??" to "||"; "? 1 : -1" turned round. The tool
+mended (the copy before kept in scratch); its count on agent/elites-sweep: play.ts 212 changes on 168 lines,
+cards.ts 74 on 39, reads.ts 6 on 5, way.ts 2 on 2: 294 in all. From seed 46, forty a sweep as before.
+
 ## ELITES 123: the thirty-eighth sweep, an eighth pass: nothing stood, no new head (Dec 11, 2026, 9:36 AM MT, clock read)
 
 Head: agent/elites-sweep stays 88e3f93d2de17b4fa8c689016f4117582cef8021 (no file changed). Free disk 6492 MB.
