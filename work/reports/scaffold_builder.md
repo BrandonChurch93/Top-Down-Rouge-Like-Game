@@ -1,5 +1,27 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## Dec 11, 2026, 2:03 AM MT: SIGNS B, O2870 (c) (the lead's sb47): LEAVE on the Pause of a page that lost the claim leaves at once
+
+THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over ce7470e8df6e6c6a9a8b7bd1bccf24bdd5f136b8, over my O2978 head fa157ebb; its full sha is in my mail to the lead.
+
+WHAT IS ON IT over fa157ebb, first parent, oldest first:
+- 990640613, MERGE of floor reader 8's 9da8d15b (tests/app/old-tab-pause.test.ts and two rows of the kept list; the red). MEASURED on it: 20 passed, 8 expected to fail of 28 (the four of (c) 2 among them, red as he measured them on 249cff96).
+- 928f45bdf, the cure. src/app/core.ts: where the ride is held (`rideHeld`: a ride of the profile on a page whose profile is another page's) the press of `run.pause.leave` asks no prompt and sets `leftAtOnce`; the next step leaves the ride for Main with the rules told nothing, nothing settled, nothing written (the same door as a ride dropped by a Take over or by Load saved). No sound of a prompt is asked, none opens. A page that holds its profile, and one that cannot save, ask the Leave prompt as before. In the same sha: the `it.fails` of (c) 2 is a plain test and its row is out of tests/tools/skips.list.ts (floor reader 8's word); tests/app/old-tab-told.test.ts (floor reader 6's, HIS YES of 1:54 AM MT) rides the ruling's road, `const LEAVE = ['run.pause.leave']`, with two comments turned; no expect moved. BEFORE THAT TURN, MEASURED: his keep-clause red in the 4 windows (the second press of the old road answers 'none': the page already stands on Main).
+- ce7470e8d, MERGE of floor reader 8's 63566a34 (clause (d) of O3034 into old-tab-pause, clause (b) out to tests/app/banner-over-frame.test.ts, row O3033, the app builder's). Two knots untied by hand in his two files, toward both, said in the commit. His later 3654f138 (O3042, a test of the app builder's row) is NOT merged: nothing of mine in it.
+
+MEASURED on ce7470e8d, tree clean, each ride alone, niced 15:
+- tsc --noEmit: exit 0. `rg -c "slot " src/app/core.ts`: prints nothing. `node tools/skips.mjs --check`: PASS.
+- 87 files of tests/app (every one that names a Pause's control, the notices, the banner, the trouble, a Retry or a Take over) and tests/tools/skips.test.ts: 88 files passed, 1,233 tests passed, 17 expected to fail, 0 failed. tests/app/old-tab-pause.test.ts: 29 tests, (c) 2 green in the 4 windows, 1 expected fail, (d), row O3034, owed by me. The 16 other expected fails are standing rows of the app builder (banner-grounds 8, banner-over-frame 8).
+- TEETH: LEAVE at once on every page (`sim !== null` for `rideHeld()`): 7 failed (save-wiring 5, end-run-main 2); `leftAtOnce` never taken up by the step: 16 failed (old-tab-pause 12, old-tab-told 4). Each put back, the file compared byte for byte.
+
+NOT RIDDEN: tests/app whole, tests/ui whole, the whole list, the build, a real page. tests/app/save and the files of tests/ui were not ridden again: neither src/app/save nor src/ui moved since d1a188c69, where they rode (the entry below).
+
+O3034 (the hint under the dead RESUME), MY PICK, sent to floor reader 8 at 1:50 AM MT and written by him as clause (d): the legend's pair of the key that resumes (cap and word) is LEFT OUT while RESUME takes no press; the other pairs stand where composed. Why: a legend says what a key does now (LR242), there it does nothing (H6); a dim pair would owe a reason line (DR); the plan's way with a thing that cannot be done is not to draw it (SCREENS-menus l.544). NOT BUILT: the line is the legend's laying in src/ui (the composer's), not mine; asked of the screens app builder.
+
+A FINDING OF THE SCREENS' HELPER 2 IN MY FILE (his mail of 1:48 AM MT), not cured: core.ts `exported` leaves "Save code copied." standing until the next press; the planning's settings.py l.733 says "a tap or three seconds put it away" (READ by him, not by me). Sent to the keeper as a row.
+
+KNOW: floor reader 3's O2973 (1209aa76) and O3000 (090964a0) move core.ts and saves.ts on a line of their own; the second to land merges. Free disk 1619M.
+
 ## Dec 11, 2026, 1:48 AM MT: SIGNS B, O2978 with O2851 (the lead's sb47): the storage banner's changed state
 
 THE HEAD: the commit that holds this entry, on agent/signs-b-b319, one commit (this file alone) over the cure d1a188c69376aa50720f6ed6cf913c8c66ed8687 and over my last 249cff96; its full sha is in my mail to the lead. ONE head, mine, by the screens app builder's word of 1:18 AM MT; he lays it after his banner head 42bdfe3a.
