@@ -8,6 +8,7 @@
 // No browser here: every layout file of src/ui/layouts/ as it stands, laid by the game's own `words`.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { LAYOUTS, composedScreens, layoutNames, walkSteps, layoutFile } from '../../tools/lib/walk-list.mjs';
 import { at } from '../../tools/lib.mjs';
 import { fill, hasWords, words } from '../../src/ui/words';

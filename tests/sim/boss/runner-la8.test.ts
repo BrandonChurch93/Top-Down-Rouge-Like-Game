@@ -985,3 +985,35 @@ describe('Rails, its sounds (game-plan/sound/cues.tsv, B404 and B406)', () => {
     expect(saidAt(f, 'B406')).toEqual([]);
   });
 });
+
+// HELD BY THE LEAD'S sb36 (Dec 10, 2026, 10:13 PM MT): two places where the lifted wheel of the state stood
+// against every test, each reached through the role as it is built. The state is what a save holds: a
+// chariot off the inner rail whose state still says its wheel is up is a wrong save for that tick.
+describe('Rails (LA8 l.199, l.201): the lifted wheel of its state comes down with the visit', () => {
+  it('a chariot tipped on the inner rail and carried off it holds no lifted wheel: off the rails its state is the bare one', () => {
+    const f = onInner(chariot());
+    tick(f);
+    // No empty proof: the knight is across the ring, no attack is begun on him, and the wheel is up.
+    expect(own(f).tipped).toBe(true);
+    expect(rl(f).up).toBe(true);
+    expect(rl(f).visit).toBeGreaterThan(0);
+    // Carried inward off the inner rail, as the end of a Leap the Rail leaves it.
+    f.body.pos = { x: f.body.pos.x * (1 - NEAR), y: f.body.pos.y * (1 - NEAR) };
+    S.halt!(f.state, f.ctx, f.fight);
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
+  });
+
+  it('on the tick it takes the spoke out of a visit it rode tipped, its state holds no lifted wheel: not a tick later', () => {
+    const f = onInner(chariot());
+    let lifted = 0;
+    until(f, () => {
+      if (rl(f).leg!.rail === 'inner' && rl(f).up) lifted += 1;
+      return rl(f).leg!.rail !== 'inner';
+    }, 'it leaves the inner rail');
+    // No empty proof: it rode the visit with its wheel up, and this is the first tick off the inner rail.
+    expect(lifted).toBeGreaterThan(0);
+    expect(rl(f).leg).toMatchObject({ rail: 'spoke', way: 1 });
+    expect(rl(f).up).toBe(false);
+    expect(rl(f).visit).toBe(0);
+  });
+});

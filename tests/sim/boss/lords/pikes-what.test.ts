@@ -22,7 +22,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BARRIER_WHATS } from '../../../../src/sim/contract/index';
 import type { Barrier } from '../../../../src/sim/contract/index';
 import { field } from '../../../../src/sim/field/index';
-import { enter, events, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
+import { enter, events, lordFixture, own, rideTo, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { take } from './plan-lords';
 
@@ -70,10 +70,12 @@ describe('a lord\'s solid prop says what it is: Barrier.what (T49)', () => {
     expect(barriers(f)).toHaveLength(2);
     expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
     // ... and keeps it on every tick it stands.
-    while (barriers(f).length > 0) {
+    // By the folder's bounded wait: rows that never went would turn a plain loop for ever, past any limit.
+    until(f, () => {
+      if (barriers(f).length === 0) return true;
       expect(barriers(f).map((b) => b.what)).toEqual([WORD, WORD]);
-      tick(f);
-    }
+      return false;
+    }, 'the rows are gone');
     expect(own(f).step).not.toBe('recovery');
   });
 

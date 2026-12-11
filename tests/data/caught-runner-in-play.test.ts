@@ -12,7 +12,8 @@
 // its first, the fight whose boss carries an escape clock (the contract's BossFight.escapeLeft: "a boss that
 // leaves") ends with the boss killed and never escaped; on that step one chest is dropped and its source is
 // the war chest's; the gold it stores is `chest_gold` of a count of `war_chest_odds` plus `war_chest_gold`;
-// opened, it holds the count its gold is the gold of; collected, the line `chest_gold` rises by what it
+// opened, it holds the count its gold is the gold of (or, where it is the first chest opened of a first run,
+// the count of exact rules D2, its gold the stored one still); collected, the line `chest_gold` rises by what it
 // stored times the gold's multiplier of that step; and the boss's pile is paid for each fight won so far.
 // The same five in the land after the first ride's, where a gold amount is credited times the land's factor
 // (BALANCE.md l.412, `land_gold_step`), and on the home land's level whose fight of that role is in its stronger form (the data's
@@ -30,6 +31,9 @@
 // after, and the asks are of the first ride that caught it (of the last one, where none did: red). A ride
 // whose boss died with no war chest dropped is ridden no further: that is the rule asked. On the landed
 // main c1274b26 (Dec 7, 2026) the first seed catches it on all three levels (MEASURED).
+// Whether a chest is opened before the war chest is the ride's luck too, and is asked of no ride (exact rules
+// D2, l.49: "This does not promise a chest at a time"): on the enemies' builder's b00cf515 (Dec 11, 2026,
+// MEASURED) the war chest of the land after, seed 1, is the first one opened. Each case is asked by its rule.
 //
 // NOT held here, MEASURED and printed by the test: how long the catch takes (on the landed main c1274b26,
 // seed 1: 14.8 s of steps from the warning on the plain level, 20.3 s on the stronger one, 18.9 s in the
@@ -106,6 +110,8 @@ describe.each([
   interface Ride {
     /** The seed of this ride. */
     seed: number;
+    /** Whether the ride's start is a save's first run (the contract's RunStart.firstRun; exact rules D2). */
+    firstRun: boolean;
     events: Stamped[];
     /** The fights whose boss carried an escape clock. */
     leavers: number[];
@@ -187,7 +193,7 @@ describe.each([
         if (over < 0 && (e.type === 'bossKilled' || e.type === 'bossEscaped') && leavers.includes(e.fight)) over = step;
       }
     }
-    return { seed, events, leavers, stored, before, lines: { ...state.gold.lines }, least, most, ended: state.run.end !== null };
+    return { seed, firstRun: start.firstRun, events, leavers, stored, before, lines: { ...state.gold.lines }, least, most, ended: state.run.end !== null };
   }
 
   it('meets one boss that leaves, not the last, and kills it before it gets away', () => {
@@ -218,7 +224,7 @@ describe.each([
   }, RUNS_THE_LOOP_MS);
 
   it('stores in it chest_gold of a count the plan gives a caught one there, and war_chest_gold over that', () => {
-    const { events, stored, seed } = ride();
+    const { events, stored, seed, firstRun } = ride();
     const golds = settingNumbers('chest_gold');
     const counts = Object.keys(S['chest_odds']!.value as Record<string, number>).map(Number).sort((a, b) => a - b);
     expect(counts.length).toBe(golds.length);
@@ -233,11 +239,20 @@ describe.each([
     const opened = of(events, 'chestOpened');
     const mine = opened.find((o) => o.e.id === war.e.id);
     expect(mine, 'the war chest is opened in the seconds ridden after the fight').toBeDefined();
-    // Exact rules D2 (l.49): the first chest opened in a first run holds first_chest_rank_count; this one is not that.
-    expect(opened.indexOf(mine!)).toBeGreaterThan(0);
-    expect(hold).toContain(mine!.e.count);
-    expect(golds[counts.indexOf(mine!.e.count)]! + settingNumber('war_chest_gold')).toBe(stored.get(war.e.id));
-    console.log(`land ${level.land}, level ${level.level}, seed ${seed}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}; the plan's counts ${hold.join(', ')}, their gold with the extra ${may.join(', ')}`);
+    // Exact rules D2 (l.49): "On first opening of the first run, the first chest uses `first_chest_rank_count`
+    // instead of its baseline roll. Count that privilege at opening, not drop or Collect". Whether the war chest
+    // is that chest is the ride's luck (D2: "This does not promise a chest at a time"), so neither is asked of
+    // the ride and each is asked by its rule: the first chest opened of a first run holds D2's count, and its
+    // gold is the one stored at the drop (asked above: D1, "At drop, roll and keep the chest's baseline reward
+    // count and gold basis"); any other holds the count its gold is the gold of.
+    const teaching = firstRun && opened.indexOf(mine!) === 0;
+    if (teaching) {
+      expect(mine!.e.count).toBe(settingNumber('first_chest_rank_count'));
+    } else {
+      expect(hold).toContain(mine!.e.count);
+      expect(golds[counts.indexOf(mine!.e.count)]! + settingNumber('war_chest_gold')).toBe(stored.get(war.e.id));
+    }
+    console.log(`land ${level.land}, level ${level.level}, seed ${seed}: the war chest stores ${stored.get(war.e.id)} gold and holds ${mine!.e.count}${teaching ? ' (the first chest opened of a first run: the count of D2)' : ''}; the plan's counts ${hold.join(', ')}, their gold with the extra ${may.join(', ')}`);
   }, RUNS_THE_LOOP_MS);
 
   it('credits it at Collect as what it stored times the gold\'s multiplier, on the line of a chest', () => {

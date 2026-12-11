@@ -81,3 +81,19 @@ test('kit numbers: the reader stops by name; no number is fallen back to', () =>
   // a figure typed into a pattern
   assert.throws(() => run({ where: swap(pattern, (r) => [r[0], r[1], r[2].replace(/\/$/, ' 3/')]) }), is(/holds a figure/));
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('kit numbers: a key that bears another field\'s label, a key with no label before its point, and a fault that is not the reader\'s own', () => {
+  const is = (re) => (e) => e instanceof KitNumberError && re.test(e.message);
+  const swap = (i, cells) => [line(['card', 'key', 'read']), ...rows.map((r, j) => line(j === i ? cells(r) : r))].join('\n') + '\n';
+  const words = rows.findIndex((r) => r[2].includes('~') && Object.keys(kit.cards[r[0]].fields).length > 1);
+  assert.ok(words >= 0);
+  const [code, key] = rows[words], label = key.slice(0, key.indexOf('.')), name = key.slice(key.indexOf('.') + 1);
+  const otherLabel = Object.keys(kit.cards[code].fields).find((l) => l !== label && !Object.hasOwn(kit.cards[code].fields[l].named, name));
+  assert.ok(otherLabel);
+  assert.throws(() => run({ where: swap(words, (r) => [r[0], `${otherLabel}.${name}`, r[2]]) }), is(/a key bears the label of the field it is read from/));
+  assert.throws(() => run({ where: swap(words, (r) => [r[0], `.${name}`, r[2]]) }), is(/is not a field's label, a point and a name/));
+  // a fault that is no fault of a row is not renamed and not swallowed
+  const thrown = new RangeError('a fault of another kind');
+  assert.throws(() => readKitNumbers(kit, kitProv, () => { throw thrown; }, { path: wherePath, text: whereText }), (e) => e === thrown);
+});

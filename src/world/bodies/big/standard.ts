@@ -27,7 +27,8 @@
 //     own painter, behind his body, from the planted keys (./carried.ts), which tells this painter (`tellCarried`):
 //     in a picture in which he holds it this painter lays nothing. Where the item says 'held' it lays nothing
 //     by that word alone (`standardInHand`): the scene lays the part before him, and his word comes too late.
-//     A DEAD boss holds nothing: his standard is this painter's from the tick he died (`standardInHand`).
+//     A boss KILLED WITH IT IN HIS HANDS holds it through the freeze of his death, laid by his painter; from the
+//     freeze's end it is this painter's, and falls with him (`standardFrozen`).
 // NO RULES AND NO SCENE SAY THEM on the tree this was written on (over main 054cb0ea): the tests and the dev
 // page hand them, and nothing of it is a claim at play. Without the words, as before:
 //   - it STANDS, wherever the rules put it, and its banner ripples through the three planted keys;
@@ -106,16 +107,7 @@ export function toldCarried(sink: WorldSink, look: string): boolean {
 const HELD = 'held';
 /**
  * True where the item's own word says the standard is IN HIS HANDS: `stand.how` 'held' on a LIVING part.
- * A DEAD BOSS HOLDS NOTHING (the row O1729 of work/OWED.md, Dec 9, 2026): the scene lays no state on a dead
- * item (src/scenes/level/model.ts, layDead: "The word of `state` is not laid"), so through the hitstop he shows
- * no key that holds the standard (./big.ts, a dead moment says no state; ./carried.ts lays none for the dead),
- * while the part's dead item still says the 'held' it bore last. Before this the word stood for the hitstop
- * too, and FOUND by reading: for those ticks no one drew the standard, and at their end it stood beside him out
- * of nothing. Now the part's own painter lays a dead boss's standard from the tick he died: standing where the
- * rules held it through the freeze, then falling with him (`standardPoseAt`).
- * WHAT A FRESH EYE WOULD STILL FAULT: a standard he held overhead stands on the ground beside him on the tick
- * he dies, in the same picture in which his own key changes from the Roar's to the hit's. The cure would be the
- * scene's (the dead item keeping the word of his last state), asked of no one: PICK, it reads as one blow.
+ * A dead part is read by `standardFrozen` below.
  * WHY THE ITEM'S WORD AND NOT HIS ALONE: the scene lays a part that stands inside its boss's body circle
  * right BEFORE him (src/scenes/level/model.ts, heldParts; on main since de2507cb0), so his word
  * (`tellCarried`) comes after the part is laid, and both standards were drawn through the whole Roar (SEEN
@@ -126,6 +118,65 @@ const HELD = 'held';
  */
 export function standardInHand(item: Pick<WorldItem, 'stand' | 'deadAt'>): boolean {
   return item.stand?.how === HELD && item.deadAt === undefined;
+}
+
+/**
+ * A BOSS KILLED WITH THE STANDARD IN HIS HANDS: THE FREEZE IS HIS TO LAY. True for a DEAD part whose item still
+ * says the 'held' it bore last, through the ticks of its boss's hitstop (`death.hitstop`, his own clips' time).
+ * THE PLAN: game-plan/ENEMIES-bosses.md l.223, "a tiny freeze", which holds the picture of the blow; in that
+ * picture the standard is in his fist. So through those ticks this painter lays NOTHING and leaves its item to
+ * his painter (`leaveStandard`), which lays the one standard: in his fist, as on the tick he died, where his dead
+ * item says the word of his last state (src/contracts/world.ts, `diedIn`; ./warchief.ts, poseAt; ./carried.ts,
+ * layCarried, THE FREEZE); and where it says none (a scene that lays no such word) standing upright where the
+ * rules held it, laid with the part's own item by `layStandard`, the picture this painter laid there itself
+ * before this row. From the hitstop's end the part's painter lays it again: upright, then falling with him
+ * (`standardPoseAt`).
+ * HISTORY (the row O1729 of work/OWED.md, Dec 9, 2026): the scene laid no state on a dead item, so through the
+ * hitstop he showed no key that holds the standard, while the part's dead item still said 'held': FOUND by
+ * reading, for those ticks no one drew the standard, and at their end it stood beside him out of nothing. Cured
+ * then by the part's painter laying a dead boss's standard from the tick he died, standing; a fresh eye still
+ * faulted a standard he held overhead standing on the ground beside him on the tick he dies. The scene's head
+ * 441f48b3 lays the word of his last state on his dead item, and this row (the lead's word of Dec 10, 2026,
+ * 6:35 PM MT) gives the freeze to his fist.
+ * WHAT A FRESH EYE WOULD STILL FAULT: on the tick the freeze ends the standard goes from his fist to the ground
+ * beside him in one picture, the picture in which his own key goes from the Roar's to his death's first. PICK
+ * (mine, RULE 24): it reads as the blow landing; a drop painted through some ticks would need the place of his
+ * fist handed from his painter to this one, not built.
+ * To undo: the lines of `standardPainter` that ask this, and ./carried.ts, THE FREEZE.
+ */
+export function standardFrozen(body: Pick<StandardBody, 'death'>, item: Pick<WorldItem, 'stand' | 'deadAt'>, now: number): boolean {
+  return item.deadAt !== undefined && item.stand?.how === HELD && Math.max(now - item.deadAt, 0) < body.death.hitstop;
+}
+
+/**
+ * THE WORD A DEAD PART LEAVES ITS BOSS, of one death (the look and the tick he died), from the part's painting to
+ * his: `item`, the part's own item, where the standard is his to lay in that picture (`standardFrozen`); null
+ * where the part's painter laid it itself (a part that stood planted or lay when he died; and every picture
+ * from the hitstop's end), so that he lays none beside it.
+ * WHY IT LIVES FROM PICTURE TO PICTURE and is not bound to one moment as `carried` is: the freeze is one
+ * picture held (the part's pose reads the tick he died, not the moment asked), so the word of the picture
+ * before says the same as this picture's would. The scene lists the dead part BEFORE him
+ * (tests/world/bodies/big/carried-death-scene.test.ts: "the dead are listed in the order they left"), so he
+ * reads this picture's word; a painting that laid him first would read the picture before's, and a moment
+ * painted again and again (a paused game) reads the same word each time.
+ * NOT ANSWERED, and said: laid with him FIRST, the first picture of a death in which his item says no word
+ * holds no standard (no word is left yet). No scene lays that order (the test named above fails if one does).
+ * One word at a time, as `carried`: two bosses of one look dying together is not built for.
+ */
+let left: { look: string; deadAt: number; item: WorldItem | null } | null = null;
+export function leaveStandard(item: WorldItem, his: boolean): void {
+  // (a copy: the scene keeps its items from picture to picture and writes them anew, src/scenes/level/model.ts,
+  // and this word may be read in a later picture; made through the ticks of a hitstop alone)
+  if (item.deadAt !== undefined) left = { look: item.look, deadAt: item.deadAt, item: his ? { ...item } : null };
+}
+/** What the dead part of this boss left him of this death: its item (his to lay), null (the part laid it itself), undefined (no word). */
+export function leftStandard(boss: Pick<WorldItem, 'look' | 'deadAt'>): WorldItem | null | undefined {
+  return left !== null && left.look === boss.look && left.deadAt === boss.deadAt ? left.item : undefined;
+}
+/** No word of any painting stands: a test's and a sheet's own, between two deaths it lays by hand at one tick. */
+export function forgetStandard(): void {
+  carried = null;
+  left = null;
 }
 
 /**
@@ -541,8 +592,9 @@ function sweptBox(f: FrameFacts, from: number, to: number): { minX: number; maxX
  * picture its painter can lay in a death, so the asker need not know whether it stood or lay.
  * PICK (the same as its top's, ./index.ts TOP_LINES: "the plain standard's top, as painted, for both forms"): the
  * plain standard's keys; the stronger form's taller standard reaches past this box. To undo: hand `strong` on.
- * NOT IN THE BOX: its baked edge and its shadow. (A dead boss holds no standard: through the hitstop it is the
- * part's own planted key, upright, which the box holds; `standardInHand`.)
+ * NOT IN THE BOX: its baked edge and its shadow; and the standard in his fist through the hitstop of a boss
+ * killed with it in his hands, which is his painter's to lay (`standardFrozen`) as his own pose of the blow is
+ * no part of his box (./index.ts, bigDeathBoxL: "the box is the first death key's").
  */
 export function standardDeathBox(body: StandardBody, frames: FrameBook): { left: number; right: number; up: number; down: number; ticks: number } | null {
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, any = false;
@@ -592,13 +644,29 @@ const WHITE = 0xffffff;
  * change of key at the ground, as before. To undo: `to` = `side` below.
  */
 export function standardPainter(body: StandardBody, frames: FrameBook): WorldPainter {
-  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
+  const lay = layStandard(body, frames);
   return (item: WorldItem, sink: WorldSink): void => {
     const now = sink.now ?? 0;
     // in his fist: the Warchief's painter has laid it behind his body in this picture (./carried.ts);
     // in his hands by the rules' own word: laid by him, whichever of the two the scene lays first.
-    // A dead boss's standard is the part's alone to lay, from the tick he died (`standardInHand`).
     if (item.deadAt === undefined && (toldCarried(sink, item.look) || standardInHand(item))) return;
+    // a dead boss's standard that was in his hands: his to lay through the freeze (`standardFrozen`), this item left to him
+    const his = standardFrozen(body, item, now);
+    leaveStandard(item, his);
+    if (!his) lay(item, sink);
+  };
+}
+
+/**
+ * What lays the standard of an item as it stands, tilts, falls and lies (`standardPainter` above, with its
+ * picks), asking no one whether it is in a fist: the part's painter where the standard is its own to lay, and
+ * the Warchief's (./carried.ts, THE FREEZE) for the part's item through the freeze of his death where his dead
+ * item says no word of his last state.
+ */
+export function layStandard(body: StandardBody, frames: FrameBook): WorldPainter {
+  const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
+  return (item: WorldItem, sink: WorldSink): void => {
+    const now = sink.now ?? 0;
     // at the wall (`standardRestTurn`): how far it turns before it rests on the stakes; null where no wall is in its way
     const rest = standardRestTurn(body, frames, item, item.picture === STRONGER_PICTURE && frames(`${body.part}/${standardLieKey(body, true)}`) !== null);
     const pose = standardPoseAt(body, standardMomentOf(item), now, rest);

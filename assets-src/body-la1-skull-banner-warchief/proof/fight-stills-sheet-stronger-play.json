@@ -1,0 +1,358 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The stronger Skull-Banner Warchief, his Muster Line and his death, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2904x2047.jpg",
+ "bytes": 2112721,
+ "sha256": "01300ebaf53172c58e992d2c4ef85e4ab8c6e4c68118f4bad7eb5073649a2057",
+ "main": "main caf5e0f3",
+ "tree": "0148a80da9c09e08decd4584900310767c8d9af0",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/dev.ts": "e7efd18cf69b83a3e73f2285d9978c720af2f6ee3f7925369ccf9a4bd0e51ed1",
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "8031cc300a979501a878eeac89dcd5070f7114d1c762fdcf94368ffb16d3f1e7",
+  "src/world/bodies/big/dev/still.mjs": "6c4b93b00cc8d5d80dff3a899288b3b65f416d24bdfac059247ae49787c4ca1e"
+ },
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs, the last level of his land where he is the first boss and the stronger form, every weapon, the build's seed",
+ "replay": "out/work/giants/part/la1-10-all-seed-20261202-wide.json",
+ "replaySha256": "de641a57e735454a5eab39e1dcc092ab7b132a0677b1b0bb0bb86bb3fcf3d45c",
+ "window": "wide",
+ "pxPerL": [
+  64,
+  64.04,
+  64.36,
+  65.22,
+  70.59,
+  75.9
+ ],
+ "fight": 0,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 150,
+  "right": 250,
+  "up": 262,
+  "down": 65
+ },
+ "rows": [
+  {
+   "words": "MUSTER LINE (W4), the standard in his fist: its tell, its long strike early, midway and late (held overhead), its recovery (slammed down, it stands)",
+   "cells": [
+    {
+     "name": "tellW4",
+     "step": 18956,
+     "tick": 18656,
+     "word": "tell W4",
+     "pxPerL": 64,
+     "sha256": "8bec39a7b3f0d90461304433dda8230f9c3f54dc1e85f11cf0c1fd87ee1ee7c0",
+     "box": [
+      470,
+      371,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"tell:W4:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeW4a",
+     "step": 19012,
+     "tick": 18712,
+     "word": "strike W4",
+     "pxPerL": 64,
+     "sha256": "e2e5c5831c63253a63f136806c81064239b8dcf95c1bcac529bb0975fbfddaba",
+     "box": [
+      470,
+      367,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W4:0.1\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeW4b",
+     "step": 19102,
+     "tick": 18802,
+     "word": "strike W4",
+     "pxPerL": 64,
+     "sha256": "d98ab820453f971b21f52fc3e4ef4bdfa01926cc8a57977be014a213d7d97e92",
+     "box": [
+      470,
+      362,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W4:0.5\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeW4c",
+     "step": 19192,
+     "tick": 18892,
+     "word": "strike W4",
+     "pxPerL": 64,
+     "sha256": "83d0cb70c21d239623ad62f8c48d5814a4b9c566ec94bbb1754abdd8fe01ece3",
+     "box": [
+      470,
+      366,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W4:0.9\" --nth 0 --pack kept"
+    },
+    {
+     "name": "recW4",
+     "step": 19229,
+     "tick": 18929,
+     "word": "recovery W4",
+     "pxPerL": 64,
+     "sha256": "fa73f0252fbc891f7ace67b35181d007667dcb354bd6a8c89323ba5f6f0bc78d",
+     "box": [
+      470,
+      365,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"recovery:W4:0.3\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "KILLED IN THE RALLYING ROAR'S STRIKE, THE STANDARD IN HIS FIST, THE TREE AS IT LIES (main's scene: his dead item says no word of his last state): the blow; the freeze, his fist EMPTY and the standard at once planted; he goes down gripping it; lies; fades",
+   "cells": [
+    {
+     "name": "death@12",
+     "step": 25054,
+     "tick": 24754,
+     "word": "strike W2",
+     "pxPerL": 64,
+     "sha256": "a83871b7e455c98d5d75a21f79c8fd8df51db38cc221e32af3d9368c97dd2bf3",
+     "box": [
+      465,
+      404,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 12"
+    },
+    {
+     "name": "death@14",
+     "step": 25097,
+     "tick": 24756,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 64.0047059701509,
+     "sha256": "072ce3992381e111e65c2fa0591de13103732fff97abc779bc8bac9136a316f2",
+     "box": [
+      465,
+      404,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 14 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24757,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@16",
+     "step": 25099,
+     "tick": 24758,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 64.04174573055029,
+     "sha256": "089a5831b026447d247de114f4a7b3bb4e3986151f12a1e029239ff9da7d84ac",
+     "box": [
+      465,
+      404,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 16 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24759,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@22",
+     "step": 25105,
+     "tick": 24764,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 64.36041834271923,
+     "sha256": "39430b7ce15cc8307372a1178281d0c6510b6b70a813a34b7ec8d308b20728e7",
+     "box": [
+      470,
+      400,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 22 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24765,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@30",
+     "step": 25113,
+     "tick": 24772,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 65.22038159291165,
+     "sha256": "14bd9c04111efc50792dace6f0e14d24dbe999fd3ee2baeaf1e2c5f32e1a855d",
+     "box": [
+      483,
+      394,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 30 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24773,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@56",
+     "step": 25201,
+     "tick": 24798,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 70.5885770446722,
+     "sha256": "f18079e78843938119c58a7445b925ffa8afb85d5d658a2e32da62d4691524e4",
+     "box": [
+      617,
+      393,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 56 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24799,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@76",
+     "step": 25221,
+     "tick": 24818,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 75.90132827324479,
+     "sha256": "25a5066b285a65299696cdd5c88df4d5eb414c9d7a976ab15f6b292c1e2c02ef",
+     "box": [
+      823,
+      469,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 76 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24819,
+      "deadAt": 24755,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    }
+   ]
+  },
+  {
+   "words": "THE SAME STEPS, THE SCENE'S 6ae139be AND THE CONTRACT'S 5034bedc LAID OVER THE TREE BY SINGLE FILES AND PUT BACK (his dead item says the word): through the freeze the standard stays in his raised fist; then he goes down gripping it",
+   "cells": [
+    {
+     "name": "death-laid@14",
+     "step": 25097,
+     "tick": 24756,
+     "word": "no fight stands, the dead item says diedIn strike",
+     "pxPerL": 64.0047059701509,
+     "sha256": "d0f7747ec002303d320c13a4d87727f8485ff2443f4ff113313e15004f4f8843",
+     "box": [
+      465,
+      404,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 14 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24757,
+      "deadAt": 24755,
+      "diedIn": "strike",
+      "stand": null,
+      "flags": 0
+     },
+     "laid": "the scene's 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0 (13 files) and the contract's 5034bedc02e536456c70e673dc1f8cc33b59ce75 (5 files, src/contracts/level-scene.ts merged three ways) laid over the tree by single files for this run and put back; a tree of no head: beside the body it differs from the row above in a pickup under his feet that it does not draw"
+    },
+    {
+     "name": "death-laid@16",
+     "step": 25099,
+     "tick": 24758,
+     "word": "no fight stands, the dead item says diedIn strike",
+     "pxPerL": 64.04174573055029,
+     "sha256": "fa3040691759d0917e48fa9a642af33517acad8ab042e74ec90d4c4a3fdd7ffd",
+     "box": [
+      465,
+      404,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 16 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24759,
+      "deadAt": 24755,
+      "diedIn": "strike",
+      "stand": null,
+      "flags": 0
+     },
+     "laid": "the scene's 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0 (13 files) and the contract's 5034bedc02e536456c70e673dc1f8cc33b59ce75 (5 files, src/contracts/level-scene.ts merged three ways) laid over the tree by single files for this run and put back; a tree of no head: beside the body it differs from the row above in a pickup under his feet that it does not draw"
+    },
+    {
+     "name": "death-laid@22",
+     "step": 25105,
+     "tick": 24764,
+     "word": "no fight stands, the dead item says diedIn strike",
+     "pxPerL": 64.36041834271923,
+     "sha256": "9972fa3e9224524ff71a6af3deb7c9c5706992a7e8d0db564603341cc5e864db",
+     "box": [
+      470,
+      400,
+      400,
+      327
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-10-all-seed-20261202-wide.json --fight 0 --moment \"strike:W2:0\" --nth 6 --pack kept --after 22 --past-end on",
+     "handed": {
+      "id": 957,
+      "now": 24765,
+      "deadAt": 24755,
+      "diedIn": "strike",
+      "stand": null,
+      "flags": 0
+     },
+     "laid": "the scene's 6ae139be4f55874de9b5f1a2e744879ef1c7c9f0 (13 files) and the contract's 5034bedc02e536456c70e673dc1f8cc33b59ce75 (5 files, src/contracts/level-scene.ts merged three ways) laid over the tree by single files for this run and put back; a tree of no head: beside the body it differs from the row above in a pickup under his feet that it does not draw"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "death@12",
+  "death@14",
+  "death-laid@14"
+ ],
+ "seen": "THE MUSTER LINE: one standard in every cell; he raises it, holds it overhead through the long strike and slams it down. KILLED WITH IT IN HIS FIST: as the tree lies he reels with an empty fist through the freeze and the standard jumps to the ground behind him; with the scene's head laid he holds it through the freeze, as WARCHIEF-FREEZE r1 was built for."
+}

@@ -1,0 +1,375 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2496x2290.jpg",
+ "bytes": 2376041,
+ "sha256": "ec29d3ffe4ff99031e6711ffe2aee1a34ec0e680bbc8448787067f582fda565c",
+ "main": "main caf5e0f3",
+ "tree": "f6b1c26fec2d1fee2f7b892e2caaecabd2662352",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "ffa0338cb0bad8d71db515e1adf8a321b39f3cfdc1c2baffcaa6e1529b5c1b3d"
+ },
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs, the level of his fight, every weapon, the seed of the build",
+ "replay": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+ "replaySha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+ "window": "wide",
+ "pxPerL": [
+  64.92,
+  65.26,
+  67.49,
+  70.69,
+  75.7
+ ],
+ "fight": 2,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 150,
+  "right": 250,
+  "up": 240,
+  "down": 65
+ },
+ "rows": [
+  {
+   "words": "HE COMES OVER THE STAKES holding it high and plants it; CALL TO ARMS (W1): its tell, with the blade raised, and its recovery",
+   "cells": [
+    {
+     "name": "enter@0",
+     "step": 42060,
+     "tick": 41190,
+     "word": "entry",
+     "pxPerL": 64.91666666666667,
+     "sha256": "7cf42e33f5ba55d811fa2c89dc846884ee3c33425b7e2de2b4bd0177668b09e4",
+     "box": [
+      459,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"entry::0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "enter@20",
+     "step": 42100,
+     "tick": 41210,
+     "word": "entry",
+     "pxPerL": 64.91666666666667,
+     "sha256": "f1a0922b9dfaeaf9f473bbc02c908a112517b7152f050546fc0a8f8a473e757d",
+     "box": [
+      459,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"entry::0\" --nth 0 --pack kept --after 20"
+    },
+    {
+     "name": "enter@60",
+     "step": 42140,
+     "tick": 41250,
+     "word": "tell W1",
+     "pxPerL": 64.91666666666667,
+     "sha256": "e8e71651de95b0cc32af961b0fe712607ed3413b222ef281c51cc972236ecfb5",
+     "box": [
+      459,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"entry::0\" --nth 0 --pack kept --after 60"
+    },
+    {
+     "name": "tellW1",
+     "step": 42183,
+     "tick": 41293,
+     "word": "tell W1",
+     "pxPerL": 64.91666666666667,
+     "sha256": "bf73dc3b32e2f14f51e407ec6fe1bdd331893bcfb4329a9b94064bf80924fd28",
+     "box": [
+      459,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"tell:W1:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "recW1",
+     "step": 42222,
+     "tick": 41332,
+     "word": "recovery W1",
+     "pxPerL": 64.91666666666667,
+     "sha256": "3aaa4c6eecac6ead81c3c1c2c765a8ab2717ef077b7bc41268c9d596615201f9",
+     "box": [
+      459,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"recovery:W1:0.3\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "RALLYING ROAR (W2), the standard in his fist: tell, strike (shaken overhead), recovery (slammed down); and his OPENING",
+   "cells": [
+    {
+     "name": "tellW2",
+     "step": 42335,
+     "tick": 41445,
+     "word": "tell W2",
+     "pxPerL": 64.91666666666667,
+     "sha256": "07e0353ff86c6ca9803a7920f8be9a0511944129034995d4248bddcd29fab529",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"tell:W2:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeW2",
+     "step": 42392,
+     "tick": 41502,
+     "word": "strike W2",
+     "pxPerL": 64.91666666666667,
+     "sha256": "b4e02967dbd31a5032ddc554160c8b1aebcbe86347b514e6afe3dfb2eedaa58a",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"strike:W2:0.5\" --nth 0 --pack kept"
+    },
+    {
+     "name": "recW2",
+     "step": 42432,
+     "tick": 41542,
+     "word": "recovery W2",
+     "pxPerL": 64.91666666666667,
+     "sha256": "1e6877af3b52f1d2f696075a400e2ede3a8a08098d91201abb02fb126daaabde",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"recovery:W2:0.3\" --nth 0 --pack kept"
+    },
+    {
+     "name": "opening",
+     "step": 42818,
+     "tick": 41928,
+     "word": "opening",
+     "pxPerL": 64.91666666666667,
+     "sha256": "6eccd3c1d46a53cb99051f620f216ff5cf990a8116eb8c9b91973d399a80a7de",
+     "box": [
+      460,
+      416,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0.5\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "STRIKE THE STANDARD: it stands, it topples, he lunges for the pole, heaves it up with both arms, and it stands again",
+   "cells": [
+    {
+     "name": "topple@18",
+     "step": 42476,
+     "tick": 41586,
+     "word": "rest",
+     "pxPerL": 64.91666666666667,
+     "sha256": "4ed2da1d2bc72bb14e3593a50cba274a751d602baf920fe30c8a92a61d7889dc",
+     "box": [
+      459,
+      420,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 18"
+    },
+    {
+     "name": "topple@21",
+     "step": 42479,
+     "tick": 41589,
+     "word": "toBanner",
+     "pxPerL": 64.91666666666667,
+     "sha256": "a716b36f8d0f30699712bcd476d3c275330ced5aeae41a36512289000aa16d69",
+     "box": [
+      459,
+      422,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 21"
+    },
+    {
+     "name": "topple@24",
+     "step": 42482,
+     "tick": 41592,
+     "word": "raise",
+     "pxPerL": 64.91666666666667,
+     "sha256": "654cf77898922767fcfb93ea34b80d0733cb07c68040c66ceee3231fded2ceec",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 24"
+    },
+    {
+     "name": "topple@44",
+     "step": 42502,
+     "tick": 41612,
+     "word": "raise",
+     "pxPerL": 64.91666666666667,
+     "sha256": "f83cb4fd3511a4732c35e5f9db46b465a745d28b497ebf5b6bfcf82bd6956a4f",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 44"
+    },
+    {
+     "name": "topple@124",
+     "step": 42582,
+     "tick": 41692,
+     "word": "raise",
+     "pxPerL": 64.91666666666667,
+     "sha256": "cb43c679ecbeda63ca5e296faf6f8274b2d7b1d8a6f016548b3b72fcde85d445",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 124"
+    },
+    {
+     "name": "topple@143",
+     "step": 42601,
+     "tick": 41711,
+     "word": "raise",
+     "pxPerL": 64.91666666666667,
+     "sha256": "cda57f5d459b3fc003f760530edb770afd27bc26f80b1089fe42e6bc6256f532",
+     "box": [
+      459,
+      429,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"rest::0\" --nth 1 --pack kept --after 143"
+    }
+   ]
+  },
+  {
+   "words": "KILLED IN HIS OPENING, the standard planted beside him: the tick before, the blow, the freeze, his fall, the fade",
+   "cells": [
+    {
+     "name": "death@17",
+     "step": 43485,
+     "tick": 42595,
+     "word": "opening",
+     "pxPerL": 64.91666666666667,
+     "sha256": "37ed763b72891b09f837df40cddda853e38b3e3bb6cda02d11e16dcccf2f596d",
+     "box": [
+      460,
+      417,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 17"
+    },
+    {
+     "name": "death@19",
+     "step": 43487,
+     "tick": 42597,
+     "word": "no fight stands",
+     "pxPerL": 64.91666666666667,
+     "sha256": "b7e8760b8466bb32318ec18d77a2b7b62e42c8fa1d76e9f97107a95cf70ca5b5",
+     "box": [
+      460,
+      417,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 19"
+    },
+    {
+     "name": "death@28",
+     "step": 43496,
+     "tick": 42606,
+     "word": "no fight stands",
+     "pxPerL": 65.26119137278886,
+     "sha256": "d523eaca997c0dac060a29364716f36e024831aaa670bdaac3562688546e51b3",
+     "box": [
+      463,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 28"
+    },
+    {
+     "name": "death@45",
+     "step": 43513,
+     "tick": 42623,
+     "word": "no fight stands",
+     "pxPerL": 67.48893073081402,
+     "sha256": "16235f790e47e5812b41269deeb9215111b8308cad3609adb80ff73593983da9",
+     "box": [
+      487,
+      392,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 45"
+    },
+    {
+     "name": "death@60",
+     "step": 43528,
+     "tick": 42638,
+     "word": "no fight stands",
+     "pxPerL": 70.69487660607527,
+     "sha256": "3603199bad651c034def2f71fd7cf7021ac87cac4bf204b6b70ad1b37d7b7c48",
+     "box": [
+      521,
+      363,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 60"
+    },
+    {
+     "name": "death@80",
+     "step": 43548,
+     "tick": 42658,
+     "word": "no fight stands",
+     "pxPerL": 75.69838010963748,
+     "sha256": "93daabb0151c1e6ed1c1513b356f20340102ab9b909fe0cd824c002192d1632f",
+     "box": [
+      574,
+      319,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --fight 2 --moment \"opening::0\" --nth 1 --pack kept --after 80"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "strikeW2",
+  "topple@124",
+  "death@45"
+ ],
+ "seen": "one standard in every cell: held high over the stakes, planted by him, in his fist through the Roar, slammed down, toppled, heaved up, planted again; killed in his opening it stands beside him through the freeze and falls with him. NOT SEEN on this ride: the Reave, the stronger form's Muster, a death with it in his fist. NOT THE PAINTER'S: in the Call's tell an entry mark of the ring lies under him (row 1, cell 4, the grey shapes by the pole); no target bar under the skull (kit/REQUESTS.md R141, open)."
+}

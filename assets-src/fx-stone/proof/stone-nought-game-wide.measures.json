@@ -1,0 +1,194 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "bcd4149bfc8d6564fbc1ba77ab71b0b873d3feef",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 5:55 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "nought"
+ },
+ "after": {
+  "commit": "edc976f98a472392ba7491de4409474f9e47c6c2",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 8:57 PM MT",
+  "window": "wide",
+  "starter": "rune_stones",
+  "subject": "nought"
+ },
+ "starter": "rune_stones",
+ "seed": 20261202,
+ "rides": {
+  "with": "the game's painter",
+  "none": "still.mjs --muteshapes rune_stones"
+ },
+ "litFrom": 10,
+ "roomPx": 3,
+ "pxPerL": 106.64910031723167,
+ "picks": {
+  "bits": 3,
+  "bitOfHit": 1.0,
+  "gapOfHit": 0.4,
+  "fromStone": 0.85,
+  "thin": 1.0,
+  "share": 0.6666666666666666,
+  "low": 0.5
+ },
+ "asLaidPx": {
+  "reach": 116.43,
+  "lift": 20.26,
+  "stoneRadiusDrawn": 17.77,
+  "stepOfTheDatasSpeed": 12.442
+ },
+ "turnTick": 1270,
+ "ticksOnWhichAStoneSaysNought": [
+  1270
+ ],
+ "theCutsMiddleOnTheGroundPx": [
+  1006.92,
+  1373.08
+ ],
+ "cells": [
+  {
+   "tick": 1267,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 10.383333333333331,
+   "lastLitBehind_beforePx": 116.34,
+   "lastLitBehind_afterPx": 116.34
+  },
+  {
+   "tick": 1268,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 10.499999999999998,
+   "lastLitBehind_beforePx": 116.42,
+   "lastLitBehind_afterPx": 116.42
+  },
+  {
+   "tick": 1269,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 10.616666666666665,
+   "lastLitBehind_beforePx": 116.5,
+   "lastLitBehind_afterPx": 116.5
+  },
+  {
+   "tick": 1270,
+   "stonesListed": 2,
+   "stonesThatSayNought": 1,
+   "pxThatDifferBeforeAndAfter": 574,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0,
+   "lastLitBehind_beforePx": 115.7,
+   "lastLitBehind_afterPx": 16.78
+  },
+  {
+   "tick": 1271,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.116666666666667,
+   "lastLitBehind_beforePx": 16.63,
+   "lastLitBehind_afterPx": 16.63
+  },
+  {
+   "tick": 1272,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.233333333333334,
+   "lastLitBehind_beforePx": 16.18,
+   "lastLitBehind_afterPx": 16.18
+  },
+  {
+   "tick": 1273,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.35000000000000103,
+   "lastLitBehind_beforePx": 20.44,
+   "lastLitBehind_afterPx": 20.44
+  },
+  {
+   "tick": 1274,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.466666666666668,
+   "lastLitBehind_beforePx": 36.65,
+   "lastLitBehind_afterPx": 36.65
+  },
+  {
+   "tick": 1275,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.583333333333335,
+   "lastLitBehind_beforePx": 41.71,
+   "lastLitBehind_afterPx": 41.71
+  },
+  {
+   "tick": 1276,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.7000000000000021,
+   "lastLitBehind_beforePx": 61.53,
+   "lastLitBehind_afterPx": 61.53
+  },
+  {
+   "tick": 1277,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.8166666666666691,
+   "lastLitBehind_beforePx": 74.66,
+   "lastLitBehind_afterPx": 74.66
+  },
+  {
+   "tick": 1278,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 0.933333333333336,
+   "lastLitBehind_beforePx": 78.88,
+   "lastLitBehind_afterPx": 78.88
+  },
+  {
+   "tick": 1279,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 1.050000000000003,
+   "lastLitBehind_beforePx": 98.77,
+   "lastLitBehind_afterPx": 98.77
+  },
+  {
+   "tick": 1280,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 1.16666666666667,
+   "lastLitBehind_beforePx": 111.97,
+   "lastLitBehind_afterPx": 111.97
+  },
+  {
+   "tick": 1281,
+   "stonesListed": 2,
+   "stonesThatSayNought": 0,
+   "pxThatDifferBeforeAndAfter": 0,
+   "theStoneThatTurnsSaysSinceItsTurnL": 1.283333333333337,
+   "lastLitBehind_beforePx": 116.27,
+   "lastLitBehind_afterPx": 116.27
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stone lays no trace on the tick of a turn, before and after, in the game, level 1 from tick 1268, the computer, edc976f9 - main 57b00891 - 3192x1559.png",
+  "bytes": 2010941
+ },
+ "faults": "FLICKER OR POP: the whole trace of the way the stone came by, there on tick 1269, is gone on tick 1270 in one tick, and nothing stands for it until a length begins to grow on the new way (lit past the stone's own body from tick 1274 on, by the record). BEFORE it popped too, one tick later, after lying for that one tick on ground the stone did not fly (upper row, tick 1270: the trace points up and right, the stone came from up and left); that one is cured, the pop is not. MOTION: no film, so how the missing trace reads at speed is not seen. NOT OF THIS READING: the bright bolt of the new way and the flash on the stone on ticks 1270 to 1273 are the bounce's own painter's, the same in both rows. The dark band under each cell is the sheet's own ground past the window's lower edge, not the game. No approved picture shows a stone at a turn."
+}

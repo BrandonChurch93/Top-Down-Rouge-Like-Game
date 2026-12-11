@@ -100,10 +100,18 @@ for (const B of BODIES) {
       for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
       const keys = names.filter((n) => !['edge-', 'flash-', 'rim-'].some((p) => n.startsWith(p)));
       expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
+      // A part whose dark edge is baked into its keys (part.json's word, assets-src/body-common/bake.py) holds ONE frame a key
+      // and no `edge-` frame: the key's frame is baked/<key>.png, and the two files it is made of stand beside it.
+      const baked = (part as { edge?: string }).edge === 'baked';
+      const over = baked ? B.over.filter((p) => p !== 'edge-') : B.over;
       for (const k of keys) {
-        for (const p of B.over) expect(names, k).toContain(`${p}${k}`);
+        for (const p of over) expect(names, k).toContain(`${p}${k}`);
+        if (!baked) continue;
+        expect(part.frames.find((f) => f.name === k)!.file, k).toBe(`baked/${k}.png`);
+        for (const file of [`keys/${k}.png`, `edge/${k}.png`]) expect(existsSync(join(PART, file)), file).toBe(true);
       }
-      expect(names).toHaveLength(keys.length * (1 + B.over.length));
+      if (baked) expect(names.filter((n) => n.startsWith('edge-'))).toEqual([]);
+      expect(names).toHaveLength(keys.length * (1 + over.length));
     }, FILE_MS);
 
     it('cuts every key from a sheet of the tool that stands untouched beside it', () => {

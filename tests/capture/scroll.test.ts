@@ -4,6 +4,7 @@
 // size as the hand asks them of a page. The pictures themselves are drawn in the machine's Chromium
 // (`npm run view -- --replay <file> --tick <n> --scroll end`), not here.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { SCROLLS, TURNS_MOST, WHEEL_PLACES, turnBack, turnToEnd, turnedWords, wheelHand, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { scrollWords } from '../../tools/lib/judged-list.mjs';
 

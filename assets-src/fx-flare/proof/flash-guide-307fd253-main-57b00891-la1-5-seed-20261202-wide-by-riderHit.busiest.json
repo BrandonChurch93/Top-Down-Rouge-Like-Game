@@ -1,0 +1,21 @@
+{
+ "window": "wide",
+ "replay": "judged/la1-5-none-seed-20261202-wide.json",
+ "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+ "seed": 20261202,
+ "span": 180,
+ "first": 25595,
+ "events": 6,
+ "eventsOfTheRide": 37,
+ "by": "riderHit",
+ "played": 44514,
+ "rideEnd": {
+  "end": "reached",
+  "tick": 43476,
+  "step": 44514,
+  "hz": 60,
+  "enemies": 0,
+  "pxPerL": 77.97270955165692
+ },
+ "theFilesSteps": 44514
+}

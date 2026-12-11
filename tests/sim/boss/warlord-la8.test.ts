@@ -1839,3 +1839,20 @@ describe('Break the Square, its sounds (game-plan/sound/cues.tsv, B393, B394, B3
     for (const cue of CUES) expect(saidAt(f, cue)).toEqual([]);
   });
 });
+
+// HELD BY THE LEAD'S sb36 (Dec 10, 2026, 10:13 PM MT): the knight on the square's very middle stood against
+// every test (a way of some side given him there, and the square turned to it).
+describe('Break the Square, the side a turn takes with the knight on its very middle (LA8 l.170 "the side away from the rider")', () => {
+  it.each([['north', N], ['east', E], ['south', SOUTH], ['west', W]] as const)('the rings stand in line with the knight on the square\'s very middle (a stage of the test), its %s side open: no side faces away from him more than another, and the side open now stays', (_name, open) => {
+    const f = formed(hierarch(), (open + 2) % OUT.length);
+    expect(sq(f).open).toBe(open);
+    stand(f, { ...middle(f) });
+    chime(f);
+    // The stage holds: he is on the very middle as the rings come to stand, and the square stands yet.
+    expect(far(f.state.rider.pos, middle(f))).toBe(0);
+    expect(sq(f).formed).toBe(true);
+    expect(sq(f).open).toBe(open);
+    expect(sq(f).turns).toBe(0);
+    expect(sq(f).reform).toBe(0);
+  });
+});

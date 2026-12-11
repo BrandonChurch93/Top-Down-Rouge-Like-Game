@@ -178,3 +178,28 @@ test('picks: a name is written as the plan writes a setting\'s name, with a unit
   for (const n of inUnit) assert.equal(typeof view.values[n].number, 'number', n);
   console.log(`picks: ${inUnit.length} named in a unit as the plan names a setting: ${inUnit.map((n) => `${n} = ${view.values[n].value}`).join('; ')}`);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('picks: a row with any one cell empty is no row; of the words a read names, one on the setting\'s line is enough', () => {
+  const header = rows[0].split('\t');
+  // each cell empty in turn, the others full: the reader names the row, not what the empty cell would break later
+  for (let i = 0; i < header.length; i++) {
+    const cells = rows[1].split('\t');
+    cells[i] = '';
+    fails((a) => { a.where = [rows[0], cells.join('\t')].join('\n') + '\n'; }, /:2: a row needs /);
+  }
+  // a read that names two places of the plan, one of them the setting's own line: it stands, and both are served
+  const name = view.order.find((n) => prov.values[n].read);
+  assert.ok(name, 'a pick that reads the plan\'s value');
+  const p = prov.values[name], row = whereText.split('\n')[p.line - 1], cells = row.split('\t');
+  const lines = recordText(p.plan[0].file).split('\n');
+  const other = lines.findIndex((l, i) => l.trim() !== '' && !l.includes('\t') && !l.includes(' || ') && i + 1 !== p.read.line && lines.filter((x) => x.includes(l)).length === 1);
+  assert.ok(other >= 0, 'another line of the plan\'s file that stands once');
+  for (const words of [[cells[3], lines[other]], [lines[other], cells[3]]]) {
+    const r = run((a) => { a.where = whereText.replace(row, [...cells.slice(0, 3), words.join(' || '), ...cells.slice(4)].join('\t')); });
+    assert.deepEqual(r.value.values[name], view.values[name]);
+    assert.deepEqual(r.provenance.values[name].plan.map((s) => s.line).sort(), [...new Set([...p.plan.map((s) => s.line), other + 1])].sort());
+  }
+  // and none of them on it stops the read by name
+  fails((a) => { a.where = whereText.replace(row, [...cells.slice(0, 3), lines[other], ...cells.slice(4)].join('\t')); }, /none of the words .* stands on the line of /);
+});

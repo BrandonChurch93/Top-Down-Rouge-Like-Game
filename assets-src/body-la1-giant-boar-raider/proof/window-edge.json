@@ -1,0 +1,2068 @@
+{
+ "what": "Where the body's FEET stand against the window's edges through its whole fight, from the rules alone (src/world/bodies/big/dev/window-edge.mjs): px and L from the nearest edge, negative is outside. The feet, not the painted body.",
+ "windows": {
+  "wide": {
+   "replay": "replays/la1-1-all-seed-0.json",
+   "replaySha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+   "playedEqual": {
+    "steps": 39357,
+    "checkpoints": 124
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay replays/la1-1-all-seed-0.json --window wide --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
+   "window": {
+    "width": 1920,
+    "height": 1080
+   },
+   "look": "enemy_la1_giant_boar_raider",
+   "card": "Giant Boar Raider",
+   "fight": 0,
+   "ringL": 6,
+   "viewL": {
+    "w": 29.575702005730662,
+    "h": 16.6363323782235
+   },
+   "steps": 856,
+   "outside": 0,
+   "least": {
+    "step": 18718,
+    "edge": "bottom",
+    "px": 409,
+    "l": 6.3,
+    "feetFromRingL": 4.47,
+    "windowFromRingL": {
+     "x": 0,
+     "y": -1.92
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 18643,
+     "to": 18687,
+     "steps": 45,
+     "outside": 0,
+     "least": {
+      "step": 18648,
+      "edge": "bottom",
+      "px": 415,
+      "l": 6.4,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 18688,
+     "to": 18776,
+     "steps": 89,
+     "outside": 0,
+     "least": {
+      "step": 18718,
+      "edge": "bottom",
+      "px": 409,
+      "l": 6.3,
+      "feetFromRingL": 4.47,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18777,
+     "to": 18842,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18777,
+      "edge": "bottom",
+      "px": 447,
+      "l": 6.89,
+      "feetFromRingL": 3.56,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18843,
+     "to": 18848,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18843,
+      "edge": "bottom",
+      "px": 447,
+      "l": 6.89,
+      "feetFromRingL": 3.56,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18849,
+     "to": 18878,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18849,
+      "edge": "bottom",
+      "px": 447,
+      "l": 6.89,
+      "feetFromRingL": 3.56,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18879,
+     "to": 18926,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18884,
+      "edge": "bottom",
+      "px": 447,
+      "l": 6.89,
+      "feetFromRingL": 3.38,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18927,
+     "to": 18992,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18927,
+      "edge": "bottom",
+      "px": 498,
+      "l": 7.68,
+      "feetFromRingL": 2.74,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18993,
+     "to": 18998,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18993,
+      "edge": "bottom",
+      "px": 498,
+      "l": 7.68,
+      "feetFromRingL": 2.74,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18999,
+     "to": 19050,
+     "steps": 52,
+     "outside": 0,
+     "least": {
+      "step": 18999,
+      "edge": "bottom",
+      "px": 498,
+      "l": 7.68,
+      "feetFromRingL": 2.74,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19051,
+     "to": 19098,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19067,
+      "edge": "bottom",
+      "px": 490,
+      "l": 7.55,
+      "feetFromRingL": 2.21,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 19099,
+     "to": 19164,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 19164,
+      "edge": "bottom",
+      "px": 530,
+      "l": 8.16,
+      "feetFromRingL": 2.17,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19165,
+     "to": 19194,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19194,
+      "edge": "bottom",
+      "px": 530,
+      "l": 8.16,
+      "feetFromRingL": 2.17,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19195,
+     "to": 19230,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19230,
+      "edge": "bottom",
+      "px": 530,
+      "l": 8.16,
+      "feetFromRingL": 2.17,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19231,
+     "to": 19372,
+     "steps": 142,
+     "outside": 0,
+     "least": {
+      "step": 19372,
+      "edge": "bottom",
+      "px": 530,
+      "l": 8.16,
+      "feetFromRingL": 2.17,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 19373,
+     "to": 19389,
+     "steps": 17,
+     "outside": 0,
+     "least": {
+      "step": 19389,
+      "edge": "bottom",
+      "px": 520,
+      "l": 8.01,
+      "feetFromRingL": 1.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19390,
+     "to": 19443,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19443,
+      "edge": "bottom",
+      "px": 520,
+      "l": 8.01,
+      "feetFromRingL": 1.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19444,
+     "to": 19449,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19449,
+      "edge": "bottom",
+      "px": 520,
+      "l": 8.01,
+      "feetFromRingL": 1.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19450,
+     "to": 19479,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19479,
+      "edge": "bottom",
+      "px": 520,
+      "l": 8.01,
+      "feetFromRingL": 1.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19480,
+     "to": 19498,
+     "steps": 19,
+     "outside": 0,
+     "least": {
+      "step": 19480,
+      "edge": "bottom",
+      "px": 521,
+      "l": 8.02,
+      "feetFromRingL": 1.81,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.92
+      }
+     }
+    }
+   ]
+  },
+  "ipad": {
+   "replay": "out/work/giants/part/la1-1-all-seed-20261202-ipad.json",
+   "replaySha256": "ba9ac5c1d902bc805875f2b1d78d1d9575ada4acff83198592ec2d6b84f17565",
+   "playedEqual": {
+    "steps": 39372,
+    "checkpoints": 120
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-ipad.json --window ipad --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
+   "window": {
+    "width": 2048,
+    "height": 1536
+   },
+   "look": "enemy_la1_giant_boar_raider",
+   "card": "Giant Boar Raider",
+   "fight": 0,
+   "ringL": 6,
+   "viewL": {
+    "w": 22.561573770491805,
+    "h": 16.921180327868854
+   },
+   "steps": 1125,
+   "outside": 0,
+   "least": {
+    "step": 18909,
+    "edge": "bottom",
+    "px": 439,
+    "l": 4.83,
+    "feetFromRingL": 2.7,
+    "windowFromRingL": {
+     "x": 0,
+     "y": -2.06
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 18562,
+     "to": 18606,
+     "steps": 45,
+     "outside": 0,
+     "least": {
+      "step": 18606,
+      "edge": "right",
+      "px": 534,
+      "l": 5.88,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 18607,
+     "to": 18657,
+     "steps": 51,
+     "outside": 0,
+     "least": {
+      "step": 18644,
+      "edge": "bottom",
+      "px": 524,
+      "l": 5.78,
+      "feetFromRingL": 4.09,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18658,
+     "to": 18723,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18723,
+      "edge": "bottom",
+      "px": 533,
+      "l": 5.87,
+      "feetFromRingL": 3.58,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18724,
+     "to": 18729,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18729,
+      "edge": "bottom",
+      "px": 533,
+      "l": 5.87,
+      "feetFromRingL": 3.58,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18730,
+     "to": 18759,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18759,
+      "edge": "bottom",
+      "px": 533,
+      "l": 5.87,
+      "feetFromRingL": 3.58,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18760,
+     "to": 18807,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18807,
+      "edge": "bottom",
+      "px": 439,
+      "l": 4.83,
+      "feetFromRingL": 2.7,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18808,
+     "to": 18873,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18873,
+      "edge": "bottom",
+      "px": 439,
+      "l": 4.83,
+      "feetFromRingL": 2.7,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18874,
+     "to": 18879,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18879,
+      "edge": "bottom",
+      "px": 439,
+      "l": 4.83,
+      "feetFromRingL": 2.7,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18880,
+     "to": 18909,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18909,
+      "edge": "bottom",
+      "px": 439,
+      "l": 4.83,
+      "feetFromRingL": 2.7,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18910,
+     "to": 18957,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18910,
+      "edge": "bottom",
+      "px": 442,
+      "l": 4.87,
+      "feetFromRingL": 2.69,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 18958,
+     "to": 19023,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 19023,
+      "edge": "bottom",
+      "px": 573,
+      "l": 6.31,
+      "feetFromRingL": 1.57,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19024,
+     "to": 19053,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19053,
+      "edge": "bottom",
+      "px": 573,
+      "l": 6.31,
+      "feetFromRingL": 1.57,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19054,
+     "to": 19089,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19089,
+      "edge": "bottom",
+      "px": 573,
+      "l": 6.31,
+      "feetFromRingL": 1.57,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19090,
+     "to": 19209,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 19209,
+      "edge": "bottom",
+      "px": 573,
+      "l": 6.31,
+      "feetFromRingL": 1.57,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 19210,
+     "to": 19223,
+     "steps": 14,
+     "outside": 0,
+     "least": {
+      "step": 19210,
+      "edge": "bottom",
+      "px": 575,
+      "l": 6.33,
+      "feetFromRingL": 1.53,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19224,
+     "to": 19277,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19277,
+      "edge": "bottom",
+      "px": 586,
+      "l": 6.45,
+      "feetFromRingL": 1.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19278,
+     "to": 19283,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19283,
+      "edge": "bottom",
+      "px": 586,
+      "l": 6.45,
+      "feetFromRingL": 1.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19284,
+     "to": 19313,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19313,
+      "edge": "bottom",
+      "px": 586,
+      "l": 6.45,
+      "feetFromRingL": 1.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19314,
+     "to": 19361,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19315,
+      "edge": "bottom",
+      "px": 585,
+      "l": 6.45,
+      "feetFromRingL": 1.11,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19362,
+     "to": 19415,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19362,
+      "edge": "bottom",
+      "px": 694,
+      "l": 7.65,
+      "feetFromRingL": 2.46,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19416,
+     "to": 19421,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19416,
+      "edge": "bottom",
+      "px": 694,
+      "l": 7.65,
+      "feetFromRingL": 2.46,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19422,
+     "to": 19451,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19422,
+      "edge": "bottom",
+      "px": 694,
+      "l": 7.65,
+      "feetFromRingL": 2.46,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19452,
+     "to": 19499,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19499,
+      "edge": "bottom",
+      "px": 546,
+      "l": 6.02,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 19500,
+     "to": 19553,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19500,
+      "edge": "bottom",
+      "px": 546,
+      "l": 6.02,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19554,
+     "to": 19583,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19554,
+      "edge": "bottom",
+      "px": 546,
+      "l": 6.02,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19584,
+     "to": 19619,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19584,
+      "edge": "bottom",
+      "px": 546,
+      "l": 6.02,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19620,
+     "to": 19686,
+     "steps": 67,
+     "outside": 0,
+     "least": {
+      "step": 19620,
+      "edge": "bottom",
+      "px": 546,
+      "l": 6.02,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.06
+      }
+     }
+    }
+   ]
+  },
+  "phoneSideways": {
+   "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-sideways.json",
+   "replaySha256": "7a9e7cd1c2ca2ad1e7e27af5b4598198602a0b8eba21ef3f641b6d09fe5c27a7",
+   "playedEqual": {
+    "steps": 39473,
+    "checkpoints": 123
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-sideways.json --window phoneSideways --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
+   "window": {
+    "width": 2556,
+    "height": 1179
+   },
+   "look": "enemy_la1_giant_boar_raider",
+   "card": "Giant Boar Raider",
+   "fight": 0,
+   "ringL": 6,
+   "viewL": {
+    "w": 33.12882557485951,
+    "h": 15.281254050375338
+   },
+   "steps": 1188,
+   "outside": 0,
+   "least": {
+    "step": 19472,
+    "edge": "bottom",
+    "px": 239,
+    "l": 3.1,
+    "feetFromRingL": 2.67,
+    "windowFromRingL": {
+     "x": 0,
+     "y": -2.1
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 18644,
+     "to": 18688,
+     "steps": 45,
+     "outside": 0,
+     "least": {
+      "step": 18665,
+      "edge": "bottom",
+      "px": 403,
+      "l": 5.23,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.42
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 18689,
+     "to": 18731,
+     "steps": 43,
+     "outside": 0,
+     "least": {
+      "step": 18731,
+      "edge": "bottom",
+      "px": 394,
+      "l": 5.1,
+      "feetFromRingL": 3.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.08
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18732,
+     "to": 18797,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18770,
+      "edge": "bottom",
+      "px": 367,
+      "l": 4.76,
+      "feetFromRingL": 3.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.42
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18798,
+     "to": 18803,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18798,
+      "edge": "bottom",
+      "px": 379,
+      "l": 4.92,
+      "feetFromRingL": 3.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.26
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18804,
+     "to": 18833,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18804,
+      "edge": "bottom",
+      "px": 385,
+      "l": 4.99,
+      "feetFromRingL": 3.79,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.19
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18834,
+     "to": 18881,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18881,
+      "edge": "bottom",
+      "px": 336,
+      "l": 4.35,
+      "feetFromRingL": 2.5,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.05
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18882,
+     "to": 18947,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18947,
+      "edge": "bottom",
+      "px": 317,
+      "l": 4.1,
+      "feetFromRingL": 2.5,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.3
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18948,
+     "to": 18953,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18953,
+      "edge": "bottom",
+      "px": 314,
+      "l": 4.08,
+      "feetFromRingL": 2.5,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.33
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18954,
+     "to": 18983,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18956,
+      "edge": "bottom",
+      "px": 313,
+      "l": 4.06,
+      "feetFromRingL": 2.5,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.34
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18984,
+     "to": 19031,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18984,
+      "edge": "bottom",
+      "px": 325,
+      "l": 4.21,
+      "feetFromRingL": 2.46,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.22
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 19032,
+     "to": 19097,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 19032,
+      "edge": "bottom",
+      "px": 344,
+      "l": 4.46,
+      "feetFromRingL": 1.6,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.68
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19098,
+     "to": 19127,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19098,
+      "edge": "bottom",
+      "px": 359,
+      "l": 4.66,
+      "feetFromRingL": 1.6,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.49
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19128,
+     "to": 19163,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19141,
+      "edge": "bottom",
+      "px": 354,
+      "l": 4.59,
+      "feetFromRingL": 1.6,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.55
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19164,
+     "to": 19283,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 19283,
+      "edge": "bottom",
+      "px": 292,
+      "l": 3.78,
+      "feetFromRingL": 1.6,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.36
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 19284,
+     "to": 19297,
+     "steps": 14,
+     "outside": 0,
+     "least": {
+      "step": 19284,
+      "edge": "bottom",
+      "px": 295,
+      "l": 3.83,
+      "feetFromRingL": 1.56,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.36
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19298,
+     "to": 19351,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19316,
+      "edge": "bottom",
+      "px": 330,
+      "l": 4.28,
+      "feetFromRingL": 1.04,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.4
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19352,
+     "to": 19357,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19352,
+      "edge": "bottom",
+      "px": 363,
+      "l": 4.71,
+      "feetFromRingL": 1.04,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.97
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19358,
+     "to": 19387,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19358,
+      "edge": "bottom",
+      "px": 368,
+      "l": 4.78,
+      "feetFromRingL": 1.04,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.9
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19388,
+     "to": 19435,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19435,
+      "edge": "bottom",
+      "px": 267,
+      "l": 3.46,
+      "feetFromRingL": 2.67,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.73
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19436,
+     "to": 19489,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19472,
+      "edge": "bottom",
+      "px": 239,
+      "l": 3.1,
+      "feetFromRingL": 2.67,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.1
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19490,
+     "to": 19495,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19490,
+      "edge": "bottom",
+      "px": 243,
+      "l": 3.15,
+      "feetFromRingL": 2.67,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.05
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19496,
+     "to": 19525,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19496,
+      "edge": "bottom",
+      "px": 246,
+      "l": 3.19,
+      "feetFromRingL": 2.67,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.01
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19526,
+     "to": 19573,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19553,
+      "edge": "bottom",
+      "px": 250,
+      "l": 3.24,
+      "feetFromRingL": 2.56,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.84
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 19574,
+     "to": 19627,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19608,
+      "edge": "bottom",
+      "px": 256,
+      "l": 3.32,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.35
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19628,
+     "to": 19657,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19628,
+      "edge": "bottom",
+      "px": 265,
+      "l": 3.44,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.23
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19658,
+     "to": 19693,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19658,
+      "edge": "bottom",
+      "px": 291,
+      "l": 3.77,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -1.9
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19694,
+     "to": 19813,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 19813,
+      "edge": "bottom",
+      "px": 260,
+      "l": 3.37,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.29
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 19814,
+     "to": 19831,
+     "steps": 18,
+     "outside": 0,
+     "least": {
+      "step": 19814,
+      "edge": "bottom",
+      "px": 262,
+      "l": 3.4,
+      "feetFromRingL": 2,
+      "windowFromRingL": {
+       "x": 0,
+       "y": -2.3
+      }
+     }
+    }
+   ]
+  },
+  "phoneUpright": {
+   "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json",
+   "replaySha256": "b6255285b91170abb88284f1b994801cb0f3e9a501cda39ef48de0fe303324ef",
+   "playedEqual": {
+    "steps": 39633,
+    "checkpoints": 123
+   },
+   "again": "node src/world/bodies/big/dev/window-edge.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --window phoneUpright --parts 0:body-la1-giant-boar-raider,1:body-la1-siege-breaker-ogre",
+   "window": {
+    "width": 1179,
+    "height": 2556
+   },
+   "look": "enemy_la1_giant_boar_raider",
+   "card": "Giant Boar Raider",
+   "fight": 0,
+   "ringL": 6,
+   "viewL": {
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "steps": 1170,
+   "outside": 3,
+   "least": {
+    "step": 18562,
+    "edge": "left",
+    "px": -17,
+    "l": -0.18,
+    "feetFromRingL": 5.4,
+    "windowFromRingL": {
+     "x": 1.19,
+     "y": 0.63
+    }
+   },
+   "stretches": [
+    {
+     "word": "entry",
+     "card": "",
+     "from": 18562,
+     "to": 18606,
+     "steps": 45,
+     "outside": 3,
+     "least": {
+      "step": 18562,
+      "edge": "left",
+      "px": -17,
+      "l": -0.18,
+      "feetFromRingL": 5.4,
+      "windowFromRingL": {
+       "x": 1.19,
+       "y": 0.63
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 18607,
+     "to": 18665,
+     "steps": 59,
+     "outside": 0,
+     "least": {
+      "step": 18607,
+      "edge": "left",
+      "px": 310,
+      "l": 3.22,
+      "feetFromRingL": 5.36,
+      "windowFromRingL": {
+       "x": -2.17,
+       "y": -0.01
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18666,
+     "to": 18731,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18679,
+      "edge": "left",
+      "px": 450,
+      "l": 4.66,
+      "feetFromRingL": 3.14,
+      "windowFromRingL": {
+       "x": -1.46,
+       "y": 0.87
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18732,
+     "to": 18737,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18737,
+      "edge": "left",
+      "px": 422,
+      "l": 4.37,
+      "feetFromRingL": 3.14,
+      "windowFromRingL": {
+       "x": -1.17,
+       "y": 0.89
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18738,
+     "to": 18767,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18767,
+      "edge": "left",
+      "px": 335,
+      "l": 3.47,
+      "feetFromRingL": 3.14,
+      "windowFromRingL": {
+       "x": -0.27,
+       "y": 0.26
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18768,
+     "to": 18815,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18768,
+      "edge": "left",
+      "px": 336,
+      "l": 3.48,
+      "feetFromRingL": 3.1,
+      "windowFromRingL": {
+       "x": -0.24,
+       "y": 0.2
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 18816,
+     "to": 18881,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 18856,
+      "edge": "right",
+      "px": 360,
+      "l": 3.73,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": -3.79,
+       "y": -0.83
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 18882,
+     "to": 18887,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 18882,
+      "edge": "right",
+      "px": 498,
+      "l": 5.17,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": -2.36,
+       "y": 0.59
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 18888,
+     "to": 18917,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 18917,
+      "edge": "left",
+      "px": 432,
+      "l": 4.48,
+      "feetFromRingL": 2.36,
+      "windowFromRingL": {
+       "x": 0.21,
+       "y": 0.65
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 18918,
+     "to": 18965,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 18934,
+      "edge": "left",
+      "px": 397,
+      "l": 4.11,
+      "feetFromRingL": 1.72,
+      "windowFromRingL": {
+       "x": 1.11,
+       "y": -0.27
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 18966,
+     "to": 19031,
+     "steps": 66,
+     "outside": 0,
+     "least": {
+      "step": 19006,
+      "edge": "left",
+      "px": 269,
+      "l": 2.78,
+      "feetFromRingL": 1.87,
+      "windowFromRingL": {
+       "x": 3.52,
+       "y": -2.28
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19032,
+     "to": 19061,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19032,
+      "edge": "left",
+      "px": 291,
+      "l": 3.02,
+      "feetFromRingL": 1.87,
+      "windowFromRingL": {
+       "x": 3.28,
+       "y": -2.36
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19062,
+     "to": 19097,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19062,
+      "edge": "left",
+      "px": 293,
+      "l": 3.04,
+      "feetFromRingL": 1.87,
+      "windowFromRingL": {
+       "x": 3.26,
+       "y": -2.37
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19098,
+     "to": 19217,
+     "steps": 120,
+     "outside": 0,
+     "least": {
+      "step": 19162,
+      "edge": "right",
+      "px": 424,
+      "l": 4.4,
+      "feetFromRingL": 1.87,
+      "windowFromRingL": {
+       "x": -1.52,
+       "y": -0.33
+      }
+     }
+    },
+    {
+     "word": "approach",
+     "card": "hook",
+     "from": 19218,
+     "to": 19223,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19223,
+      "edge": "left",
+      "px": 421,
+      "l": 4.36,
+      "feetFromRingL": 1.71,
+      "windowFromRingL": {
+       "x": 2.09,
+       "y": 0.43
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19224,
+     "to": 19277,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19243,
+      "edge": "left",
+      "px": 372,
+      "l": 3.86,
+      "feetFromRingL": 1.71,
+      "windowFromRingL": {
+       "x": 2.59,
+       "y": -1.04
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19278,
+     "to": 19283,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19278,
+      "edge": "left",
+      "px": 510,
+      "l": 5.29,
+      "feetFromRingL": 1.71,
+      "windowFromRingL": {
+       "x": 1.16,
+       "y": -3.25
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19284,
+     "to": 19313,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19313,
+      "edge": "right",
+      "px": 419,
+      "l": 4.34,
+      "feetFromRingL": 1.71,
+      "windowFromRingL": {
+       "x": -1.43,
+       "y": -2.61
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19314,
+     "to": 19361,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19327,
+      "edge": "right",
+      "px": 392,
+      "l": 4.07,
+      "feetFromRingL": 2.01,
+      "windowFromRingL": {
+       "x": -2.15,
+       "y": -1.76
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "hook",
+     "from": 19362,
+     "to": 19415,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19408,
+      "edge": "left",
+      "px": 360,
+      "l": 3.73,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 1.12,
+       "y": -0.87
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "hook",
+     "from": 19416,
+     "to": 19421,
+     "steps": 6,
+     "outside": 0,
+     "least": {
+      "step": 19416,
+      "edge": "left",
+      "px": 370,
+      "l": 3.83,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 1.01,
+       "y": -1.53
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "hook",
+     "from": 19422,
+     "to": 19451,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19422,
+      "edge": "left",
+      "px": 392,
+      "l": 4.07,
+      "feetFromRingL": 2.03,
+      "windowFromRingL": {
+       "x": 0.78,
+       "y": -1.97
+      }
+     }
+    },
+    {
+     "word": "rest",
+     "card": "hook",
+     "from": 19452,
+     "to": 19499,
+     "steps": 48,
+     "outside": 0,
+     "least": {
+      "step": 19489,
+      "edge": "right",
+      "px": 425,
+      "l": 4.41,
+      "feetFromRingL": 3.38,
+      "windowFromRingL": {
+       "x": -3.69,
+       "y": -2.05
+      }
+     }
+    },
+    {
+     "word": "tell",
+     "card": "warcry",
+     "from": 19500,
+     "to": 19553,
+     "steps": 54,
+     "outside": 0,
+     "least": {
+      "step": 19553,
+      "edge": "right",
+      "px": 316,
+      "l": 3.28,
+      "feetFromRingL": 3.6,
+      "windowFromRingL": {
+       "x": -5.21,
+       "y": 0.7
+      }
+     }
+    },
+    {
+     "word": "strike",
+     "card": "warcry",
+     "from": 19554,
+     "to": 19583,
+     "steps": 30,
+     "outside": 0,
+     "least": {
+      "step": 19559,
+      "edge": "right",
+      "px": 313,
+      "l": 3.25,
+      "feetFromRingL": 3.6,
+      "windowFromRingL": {
+       "x": -5.24,
+       "y": 0.79
+      }
+     }
+    },
+    {
+     "word": "recovery",
+     "card": "warcry",
+     "from": 19584,
+     "to": 19619,
+     "steps": 36,
+     "outside": 0,
+     "least": {
+      "step": 19584,
+      "edge": "right",
+      "px": 409,
+      "l": 4.24,
+      "feetFromRingL": 3.6,
+      "windowFromRingL": {
+       "x": -4.25,
+       "y": 0.88
+      }
+     }
+    },
+    {
+     "word": "opening",
+     "card": "warcry",
+     "from": 19620,
+     "to": 19731,
+     "steps": 112,
+     "outside": 0,
+     "least": {
+      "step": 19642,
+      "edge": "left",
+      "px": 383,
+      "l": 3.97,
+      "feetFromRingL": 3.6,
+      "windowFromRingL": {
+       "x": -0.23,
+       "y": 0.63
+      }
+     }
+    }
+   ]
+  }
+ }
+}

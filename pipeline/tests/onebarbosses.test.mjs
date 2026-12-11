@@ -63,3 +63,13 @@ test('one bar: the reader stops by name when the line, its heading or the cards 
   const twice = copy(cards); twice[other.land].push(copy(cards[firstLand].find((c) => c.name === first)));
   stops({ cards: twice }, /2 boss cards of the data are named/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): the plan's own
+// bullet on a made-up page of two lines, then of three.
+test('one bar: the bullet may be the last line of the file, and a heading that follows is no line under the heading', () => {
+  const bullet = planLines[prov.line - 1];
+  const lastLine = made({ plan: [`## ${HEADING}`, bullet].join('\n') });
+  assert.deepEqual(lastLine.value, view);
+  const followed = made({ plan: [`## ${HEADING}`, bullet, `## A heading whose words say they share one bar`].join('\n') });
+  assert.deepEqual(followed.value, view);
+});
