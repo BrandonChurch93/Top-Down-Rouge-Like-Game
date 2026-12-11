@@ -33,7 +33,7 @@ import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFro
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
-import { arcLine, fill, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
+import { arcLine, arcOff, fill, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -1147,7 +1147,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // deep). One strip is the one box. Where a strip ends on a round corner the head has not passed whole,
     // it ends inside the round, and the strips are so many that their steps lie under the inner half of the
     // mark's own pale edge line (edgeLines), which is laid over them.
-    const hide = line + w.surround;
+    // What the line hides is reckoned AS THE LINE IS LAID: its dark is straight pieces whose ends stand off
+    // the circle (shapes.ts, arcOff), so toward a piece's ends the dark's inner edge lies farther out than the
+    // true circle's, and a strip's end as deep as the true circle allows stood bare there (O2708's find).
+    const hide = Math.max(0, line + w.surround - arcOff(r - line / 2, around));
     const room = r > hide ? r * r - (r - hide) * (r - hide) : r * r;
     const byHead = Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room)));
     const lap = Math.min(under, line / 2);

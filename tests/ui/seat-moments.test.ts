@@ -49,15 +49,16 @@ const FINE = 1e-6;
 /** The note of a plate whose icon has no seat, and the plate it names (research/round7/compose: "STAND-IN on `button.iron`: the icon ... has no seat at the plate's left end with a rule after it"). */
 const NOTE = /STAND-IN on `([^`]+)`: the icon `([^`]+)` has no seat at the plate's left end with a rule after it/;
 /** A button the note stands on: its plate, its icon, and its word (the element's own, or its first child's that carries the icon). */
-interface Noted { plate: string; icon: string; text: string }
+interface Noted { plate: string; icon: string; text: string; scrolls: boolean }
 const textOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
 function notedOf(held: Held): Noted[] {
   const out: Noted[] = [];
-  for (const { el } of everyElement(held.file)) {
+  for (const { el, outer } of everyElement(held.file)) {
     const said = NOTE.exec((el as unknown as { note?: string }).note ?? '');
     if (said === null) continue;
     const bearer = el.icon !== undefined ? el : (el.children ?? []).find((child) => child.icon !== undefined);
-    out.push({ plate: said[1]!, icon: said[2]!, text: (bearer !== undefined ? textOf(bearer) : null) ?? '' });
+    // A button kept in a list that scrolls (`clip`) may lie under the list's foot at rest: the composer lays nothing of it (src/ui/compose.ts: "shows only what lies inside its box").
+    out.push({ plate: said[1]!, icon: said[2]!, text: (bearer !== undefined ? textOf(bearer) : null) ?? '', scrolls: outer.some((one) => one.clip !== undefined && one.clip !== false) });
   }
   return out;
 }
@@ -230,6 +231,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     const leanOf = (text: string, size: number, weight: number): number => { const ink = wordInk(text, size, weight); return ink === null ? 0 : (ink.left - ink.right) / 2; };
     const EDGE = `${of.part}:edge`;
     const windows = new Set<string>();
+    /** The noted buttons a scrolling list holds under its foot at rest, by file. */
+    const outOfSight: string[] = [];
     const smaller: string[] = [];
     let least = 1;
     /** The reading of the sizes (the lead's ask of Dec 5, 2026, 10:07 AM MT): by window, icon and plate height, the socket's width, the icon's greatest side in it and its height as laid today, in px of the family's own window. */
@@ -255,6 +258,8 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
       const wanted: { item: Item & { kind: 'text' }; plate: Item }[] = [];
       for (const one of notedOf(held)) {
         const at = items.findIndex((item, i) => item.kind === 'text' && item.text === one.text && item.icon?.piece.part === one.icon && plateOf(items, i, of)?.piece?.part === one.plate && !wanted.some((had) => had.item === item));
+        // Scrolled out of its list's window at rest (no word of it is laid at all): no seat to judge on this file; counted and named.
+        if (at < 0 && one.scrolls && !items.some((item) => item.kind === 'text' && item.text === one.text)) { outOfSight.push(`${name}: "${one.text}"`); continue; }
         if (at < 0) { faults.push(`${name}: the noted button "${one.text}" (${one.icon} on ${one.plate}) is not among the items`); continue; }
         wanted.push({ item: items[at] as Item & { kind: 'text' }, plate: plateOf(items, at, of)! });
       }
@@ -471,6 +476,7 @@ describe('(iv) the seat on every moment of the four screens, in the four windows
     for (const [where, n] of [...notHeld].sort()) console.log(`the seat's room: NOT HELD ${where}: ${n} files`);
     for (const [where, size] of [...sizes].sort()) console.log(`the seat: SIZE ${where}: ${size}`);
     for (const line of smaller) console.log(`the seat: SMALLER ${line}`);
+    for (const line of outOfSight) console.log(`the seat: OUT OF SIGHT AT REST ${line}`);
     for (const line of faults.slice(0, 40)) console.log(`the seat: FAULT ${line}`);
     for (const line of roomFaults.slice(0, 40)) console.log(`the seat's room: FAULT ${line}`);
     roomWalk = { faults: roomFaults, pushed: count.pushed, held: count.held, heldIn, rivetIn, pastRivet: [...pastRivet.keys()], lineFaults, pushedLines };

@@ -22,10 +22,13 @@
 //     first card comes at about 11 seconds ... the first chest ... at about two minutes").
 //
 // THE BED: the game's own first start (`firstRideStart`), kept alive (CONTRACT 3, RunStart.keptAlive: a test
-// rider's start, so that the ride goes on), the real modules. The knight gives no steer: he stands and his
-// starting weapon cuts what comes to him. Where a hand or a chest opens he answers as the test bed's rider
-// does (tests/sim/integration/bed.ts, EveryTickRider), since an overlay left open stops the world. The ride
-// ends on the tick the first fight's warning is sent.
+// rider's start, so that the ride goes on), the real modules. The knight stands and his starting weapon
+// cuts what comes to him; he gives no steer but one: while a chest lies closed on the ground he rides
+// straight at it (tests/data/step-to-chest.ts; row O969: a chase ends at touch, so a felled elite's chest
+// lies a body's radius off a knight who stands, and the clause of the first chest needs it opened). Where
+// a hand or a chest opens he answers as the test bed's rider does (tests/sim/integration/bed.ts,
+// EveryTickRider), since an overlay left open stops the world. The ride ends on the tick the first fight's
+// warning is sent.
 //
 // NOT held here: the plan's target for the first card, "8 to 17 s" (prose of game-plan/BALANCE.md l.59, of
 // which the data has no view; a knight who stands met it at 7.8 s to 9.0 s on seeds 1 to 3, a scratch ride
@@ -39,6 +42,7 @@ import type { RunStart, SimEvent } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { buildModules, createSim } from '../../src/sim/index';
 import { EveryTickRider } from '../sim/integration/bed';
+import { standOrStepToChest } from './step-to-chest';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. These run the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -71,7 +75,7 @@ describe('the first level\'s beats come where the data says, in play', () => {
     const cap = tickOfS(firstFight.atS) * 3;
     let warned = false;
     for (let steps = 0; state.run.end === null && !warned && steps < cap; steps += 1) {
-      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [standOrStepToChest(state)]);
       for (const e of report.events) {
         events.push(e);
         if (e.type === 'bossWarning') warned = true;

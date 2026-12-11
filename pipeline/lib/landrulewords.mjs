@@ -8,7 +8,7 @@
 // rosters, whole, so a pattern that catches too much or a renamed body stops the build by name. No name of the
 // game is typed here or in the where file: the pattern holds the plan's words about the name, never the name.
 //
-// PICK (the keys: fileBody, ownHandBody): the cards give these names no key, so each key is the name the code that
+// PICK (the keys: fileBody, boltBody, ramBody, ownHandBody): the cards give these names no key, so each key is the name the code that
 // reads it gives it (as the keys of pipeline/landrule-numbers.where.tsv). To undo: rename the row.
 import { parseTsv, cmp } from './util.mjs';
 

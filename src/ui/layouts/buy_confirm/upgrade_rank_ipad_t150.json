@@ -1,8 +1,9 @@
 {
- "screen": "Buy confirm (shared), upgrade_rank",
+ "screen": "Buy confirm (shared), upgrade_rank_seal_clear_not_approved",
  "screen_id": "buy_confirm",
  "shape": "ipad",
  "proposals": [
+  "CURE, ipad at Text size 1.5: the panel is 691 wide, not 635 (the prompt's give-way order).",
   "The prompt's give-way order at a larger Text size: the panel widens first (to the safe box less two pads), then the picture tile lowers toward the least picture. Why: the words and the two buttons keep their size, and the picture is the last thing the player needs to answer the question.",
   "Next's figure is gold and Now's is cream. Why: the gold figure is what the gold buys; the eye lands on it first.",
   "Upright phone, a thing with a picture: no rule under the title, one rule under the tile and the pill. Why: the head part takes no rule where a picture follows at once, and two rules 100 pt apart would cut the panel in three."
@@ -1691,10 +1692,10 @@
   {
    "name": "buy prompt",
    "box": [
-    194.5,
-    128.0,
-    635.0,
-    588.0
+    166.5,
+    192.0,
+    691.0,
+    516.0
    ],
    "part": "panel.frame",
    "effect": "panel_shadow",
@@ -1702,7 +1703,7 @@
     {
      "name": "buy prompt head crest",
      "box": [
-      165.5,
+      193.5,
       -32.0,
       303.5,
       80.0
@@ -1763,7 +1764,7 @@
      "box": [
       20.0,
       52.5,
-      595.0,
+      651.0,
       92.5
      ],
      "style": "title",
@@ -1779,7 +1780,7 @@
     {
      "name": "buy prompt head rule",
      "box": [
-      177.5,
+      205.5,
       136.5,
       280.0,
       10.0
@@ -1819,14 +1820,14 @@
      ]
     }
    ],
-   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel moved down by 18.5 pt | PROMPT CUTS 2: REFUND, BUY"
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred | PROMPT CUTS 1: BUY; plates only 1"
   },
   {
    "name": "now label",
    "box": [
-    214.5,
-    283.0,
-    290.5,
+    186.5,
+    347.0,
+    318.5,
     36.0
    ],
    "style": "small_bold",
@@ -1837,9 +1838,9 @@
   {
    "name": "now figure",
    "box": [
-    214.5,
-    319.0,
-    290.5,
+    186.5,
+    383.0,
+    318.5,
     46.0
    ],
    "style": "number",
@@ -1854,8 +1855,8 @@
    "name": "next label",
    "box": [
     519.0,
-    283.0,
-    290.5,
+    347.0,
+    318.5,
     36.0
    ],
    "style": "small_bold",
@@ -1867,8 +1868,8 @@
    "name": "next figure",
    "box": [
     519.0,
-    319.0,
-    290.5,
+    383.0,
+    318.5,
     46.0
    ],
    "style": "number_gold",
@@ -1883,7 +1884,7 @@
    "name": "pair rule",
    "box": [
     511.5,
-    283.0,
+    347.0,
     1.0,
     82.0
    ],
@@ -1893,7 +1894,7 @@
    "name": "pair diamond",
    "box": [
     507.0,
-    319.0,
+    383.0,
     10.0,
     10.0
    ],
@@ -1904,7 +1905,7 @@
    "name": "price",
    "box": [
     382.5,
-    373.0,
+    437.0,
     259.0,
     69.0
    ],
@@ -1964,39 +1965,37 @@
   {
    "name": "buy prompt line 1",
    "box": [
-    214.5,
-    450.0,
-    595.0,
-    72.0
+    186.5,
+    514.0,
+    651.0,
+    36.0
    ],
    "style": "small_bold",
    "size": 20,
    "scales": true,
    "lines": 4,
-   "break": "sentence",
    "text_key": "menu.upgrades.up_pickup_desc"
   },
   {
    "name": "buy prompt line 2",
    "box": [
-    214.5,
-    530.0,
-    595.0,
-    72.0
+    186.5,
+    558.0,
+    651.0,
+    36.0
    ],
    "style": "small_bold",
    "size": 20,
    "scales": true,
    "lines": 4,
-   "break": "sentence",
    "text_key": "menu.upgrades.buy_refundable"
   },
   {
    "name": "buy prompt cancel",
    "box": [
-    214.5,
-    616.0,
-    293.5,
+    186.5,
+    608.0,
+    321.5,
     80.0
    ],
    "role": "secondary",
@@ -2010,8 +2009,8 @@
    "name": "buy prompt buy",
    "box": [
     516.0,
-    616.0,
-    293.5,
+    608.0,
+    321.5,
     80.0
    ],
    "role": "primary",

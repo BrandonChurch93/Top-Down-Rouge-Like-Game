@@ -106,7 +106,12 @@ def main():
             y0, y1 = round(a['py'] - REACH_UP * drawn_l * k), round(a['py'] + REACH_DOWN * drawn_l * k)
             im = Image.open(os.path.join(ROOT, s['file'])).convert('RGB')
             cut = Image.new('RGB', (x1 - x0, y1 - y0), S.BAND)
-            cut.paste(im.crop((max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1))), (max(0, -x0), max(0, -y0)))
+            # a cut whose room lies off the window (the lord outside the view on that tick) stays the band's colour
+            box = (max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1))
+            if box[2] > box[0] and box[3] > box[1]:
+                cut.paste(im.crop(box), (max(0, -x0), max(0, -y0)))
+            else:
+                print(f'OFF THE WINDOW: {window}, tick {s["tick"]}, {s["pose"]}: his foot point ({a["px"]:.0f}, {a["py"]:.0f}) of {im.width}x{im.height}')
             step = s['pose'] + (' (open)' if s['open'] else '')
             cells.setdefault(s['phase'], []).append((s, cut, captioned(cut, [f'{step}', f'tick {s["tick"]} (+{s["tick"] - s["since"]})', a['key'] or 'NO KEY LAID'], small)))
             f = frames.get(f'{PART}/{a["key"]}')

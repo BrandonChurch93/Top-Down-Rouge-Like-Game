@@ -10,10 +10,10 @@ import { describe, expect, it, vi } from 'vitest';
 const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossCards, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
-import type { Shape, Vec } from '../../../src/sim/contract/index';
+import type { Vec } from '../../../src/sim/contract/index';
 import { skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
-import { boxOfLane, cardLane, hazardById, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, tick, ticks, toldOfLane, until } from './role-helpers';
+import { boxOfLane, cardLane, hazardById, rawOfClass, reachAlong, rideTo, roleFixture, sameLaneBox, tick, ticks, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<SkylordKit>;
@@ -77,12 +77,12 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     expect(lane).not.toBeNull();
     expect(lane!).toMatchObject({ owner: 'boss', ownerId: f.body.id, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
     // The card's lane, end to end: the line of the roll in the role's bag, as wide as the land says. The
-    // hazard carries it as a box in its mark for the paint; what is told is the STAND-IN, drawn in at both
-    // ends by half the lane's width so nothing of it reaches behind the ring's middle or beyond the roll's
-    // end (the lead's ruling of BUILD-36, 2: the drum's round ends drawn in).
+    // hazard carries it as a box in its mark for the paint; what is told is the same rectangle, a box
+    // (role.ts, laneTold; the keeper's row O783): nothing of it reaches behind the ring's middle or beyond
+    // the roll's end (the lead's ruling of BUILD-36, 2).
     const shape = { kind: 'capsule' as const, x0: o.roll!.x0, y0: o.roll!.y0, x1: o.roll!.x1, y1: o.roll!.y1, r: n(f, WIDE) / 2 };
-    expect(lane!.shape.kind).toBe('capsule');
-    expect(sameCapsule(lane!.shape, toldOfLane(shape))).toBe(true);
+    expect(lane!.shape.kind).toBe('box');
+    expect(sameLaneBox(lane!.shape, shape)).toBe(true);
     expect(lane!.mark).toEqual({ kind: 'lane', shape: boxOfLane(shape), from: lane!.mark!.from });
     expect(lane!.mark!.from).toBeLessThanOrEqual(f.state.clock.tick);
     expect(cardLane(lane!).r).toBe(n(f, WIDE) / 2);
@@ -126,9 +126,10 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     const rolls = f.ctx.ticks(n(f, TIME));
     for (let k = 1; k < rolls; k++) {
       tick(f);
-      const s = lane!.shape as Extract<Shape, { kind: 'capsule' }>;
+      const s = lane!.shape;
       expect(lane!.phase).toBe('live');
-      expect(s.kind).toBe('capsule');
+      // A part of the lane's rectangle, corners and all (role.ts, rolledPart).
+      expect(s.kind).toBe('box');
       // The drum's way in this tick: from the share of the lane rolled a tick ago to the share rolled now,
       // with half its width before and behind it as its body, as wide as the lane, and nothing of it behind
       // the lane's start or beyond its end.

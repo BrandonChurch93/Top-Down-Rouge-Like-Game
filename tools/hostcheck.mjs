@@ -6,6 +6,9 @@
 //   - the size lines the plan names (game-plan/STORES.md, section 4), each beside the measured size.
 //     The plan's number is read through src/data/ and never typed here: when the data holds none,
 //     the line says "no number in the data".
+//   - addendum 028's line (kit/addenda/028-the-largest-side-of-a-shipped-picture.md, rule 7: "The host check
+//     then holds every picture of the built game against it"): every picture of dist/, each by its header,
+//     against the data's setting `shipped_picture_side_max_px`, read by its name; one longer fails the command.
 // Output: lines on the console and out/work/hostcheck/hostcheck.json with a record. Exit code 1 on a fault.
 //
 //   npm run hostcheck                         clean build of dist/, then every check
@@ -161,6 +164,91 @@ export function imageSize(b) {
   return null;
 }
 
+/** The setting of addendum 028, read from the data by this name (its rule 7: "once it stands they read it by name"). */
+export const SHIPPED_SIDE = 'shipped_picture_side_max_px';
+
+/**
+ * The endings of a file a device loads as one picture of pixels. A file drawn from lines (.svg) has no side of
+ * its own and is not among them.
+ */
+export const PICTURE_ENDINGS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.ico', '.ktx2', '.basis']);
+
+/**
+ * The largest picture of an icon file (.ico): its head (two zero bytes, the kind 1, the count) and one entry of
+ * sixteen bytes a picture, whose first two bytes are its width and height, a side of 256 written as 0. Null
+ * when the bytes are no icon file or it holds no picture.
+ * @param {Buffer} b
+ * @returns {{ width: number, height: number, type: string } | null}
+ */
+export function icoSize(b) {
+  if (b.length < 6 || b.readUInt16LE(0) !== 0 || b.readUInt16LE(2) !== 1) return null;
+  const count = b.readUInt16LE(4);
+  if (count === 0 || b.length < 6 + 16 * count) return null;
+  let width = 0;
+  let height = 0;
+  for (let i = 0; i < count; i++) {
+    width = Math.max(width, b[6 + 16 * i] || 256);
+    height = Math.max(height, b[6 + 16 * i + 1] || 256);
+  }
+  return { width, height, type: 'ico' };
+}
+
+/**
+ * A file of a built site as a picture: its size where a reader of this check reads it, `notRead` where its
+ * ending is a picture's and no reader reads it, null where it is no picture.
+ * @param {string} rel the file's path in the site @param {Buffer} bytes
+ * @returns {{ file: string, width: number, height: number, side: number, type: string } | { file: string, notRead: true } | null}
+ */
+export function pictureOf(rel, bytes) {
+  const size = imageSize(bytes) ?? (extname(rel).toLowerCase() === '.ico' ? icoSize(bytes) : null);
+  if (size) return { file: rel, width: size.width, height: size.height, side: Math.max(size.width, size.height), type: size.type };
+  return PICTURE_ENDINGS.has(extname(rel).toLowerCase()) ? { file: rel, notRead: true } : null;
+}
+
+/**
+ * Addendum 028's line: every picture of a built site against the data's `shipped_picture_side_max_px`
+ * (rule 1: "No picture that the shipped game loads as one picture is wider or taller"; rule 7: "The host check
+ * then holds every picture of the built game against it"). The number is the data's, by its name; the place is
+ * the data's own word of where it read it (src/data/provenance/settings.json).
+ * PICKS (kit/addenda/028-the-largest-side-of-a-shipped-picture.md l.32, rule 7, names no rule for these):
+ * a picture as long as the line passes ("wider or taller than" is strict); where the data holds no such
+ * number the line says so and fails nothing, as the plan's size lines do; a file with a picture's ending that
+ * no reader here reads is NOT held, so it is a fault and not a silence (today the built site holds none); a
+ * file drawn from lines (.svg) is not a picture of pixels and is not read.
+ * @param {Record<string, any>} settings src/data/settings.json
+ * @param {Record<string, any>} provenance src/data/provenance/settings.json
+ * @param {{ pictures: { file: string, width: number, height: number, side: number, type: string }[], picturesNotRead: string[] }} site
+ */
+export function shippedSideLine(settings, provenance, site) {
+  const s = settings?.[SHIPPED_SIDE];
+  const limit = s && s.kind === 'number' && s.parsed && Number.isFinite(s.value) ? s.value : null;
+  const p = provenance?.[SHIPPED_SIDE];
+  const where = limit !== null && p && typeof p.file === 'string' ? { file: p.file, line: p.line } : null;
+  const byName = (a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0);
+  let largest = null;
+  for (const q of site.pictures) if (!largest || q.side > largest.side) largest = q;
+  const over = limit === null ? [] : site.pictures.filter((q) => q.side > limit).sort(byName);
+  const notRead = [...site.picturesNotRead].sort();
+  const verdict = limit === null ? 'no number in the data' : over.length + notRead.length === 0 ? 'passed' : 'not passed';
+  return { setting: SHIPPED_SIDE, limit, unit: s ? (s.unit ?? s.unitInValue ?? null) : null, where, read: site.pictures.length, largest, over, notRead, verdict };
+}
+
+/** How many faults the line counts: each picture longer than the line and each not read; none where the data holds no number. */
+export const shippedSideFaults = (line) => (line.verdict === 'not passed' ? line.over.length + line.notRead.length : 0);
+
+/** The line's words, then one FAULT line a picture. @param {ReturnType<typeof shippedSideLine>} line @returns {string[]} */
+export function shippedSideWords(line) {
+  const n = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  const measured = `${n(line.read, 'picture')} read${line.largest ? `, the longest ${line.largest.side} px (${line.largest.file})` : ''}; ` +
+    `${line.limit === null ? '' : `${line.over.length} longer than the line; `}${line.notRead.length} with a picture's ending that this check cannot read`;
+  const place = line.limit === null ? `src/data/ holds no setting ${line.setting}` : `${line.where ? `${line.where.file} l.${line.where.line}, ` : ''}setting ${line.setting} = ${line.limit}${line.unit ? ` ${line.unit}` : ''}`;
+  const out = [`addendum size line, the longer side of every picture of the built site: ${line.verdict}. Measured: ${measured}. ${place}.`];
+  if (line.verdict !== 'not passed') return out;
+  for (const q of line.over) out.push(`  FAULT ${q.file}  ${q.width}x${q.height}  (longer than ${line.limit} px)`);
+  for (const f of line.notRead) out.push(`  FAULT ${f}  (a picture's ending; its size is not read, so it is not held to the line)`);
+  return out;
+}
+
 /**
  * The size lines of the plan: found in the plan's own text by their words, then looked for in the
  * data by their place. `planText` is the text of game-plan/STORES.md; `settings` is
@@ -250,6 +338,9 @@ export function checkSite(dir, { links = [] } = {}) {
   let largest = null;
   /** @type {{ file: string, width: number, height: number, side: number } | null} */
   let largestPicture = null;
+  /** Every picture of the site by its header, and the files with a picture's ending that no reader reads (addendum 028). */
+  /** @type {{ file: string, width: number, height: number, side: number, type: string }[]} */ const pictures = [];
+  /** @type {string[]} */ const picturesNotRead = [];
   /** @typedef {{ file: string, line: number, column: number, kind: string, address: string }} Hit */
   /** @type {Hit[]} */ const addressFaults = [];
   /** @type {Hit[]} */ const namespaceNames = [];
@@ -272,6 +363,9 @@ export function checkSite(dir, { links = [] } = {}) {
       const side = Math.max(size.width, size.height);
       if (!largestPicture || side > largestPicture.side) largestPicture = { file: rel, width: size.width, height: size.height, side };
     }
+    const picture = pictureOf(rel, bytes);
+    if (picture && 'notRead' in picture) picturesNotRead.push(rel);
+    else if (picture) pictures.push(picture);
     const binary = BINARY.has(ext);
     const text = bytes.toString(binary ? 'latin1' : 'utf8');
     const anchors = ext === '.html' || ext === '.htm' ? new Set(anchorTargets(text)) : new Set();
@@ -292,7 +386,7 @@ export function checkSite(dir, { links = [] } = {}) {
       }
     }
   }
-  return { dir: root, files: files.length, totalBytes, largest, largestPicture, addressFaults, namespaceNames, inBinary, inLicence, linksUsed, pathsChecked, pathFaults };
+  return { dir: root, files: files.length, totalBytes, largest, largestPicture, pictures, picturesNotRead, addressFaults, namespaceNames, inBinary, inLicence, linksUsed, pathsChecked, pathFaults };
 }
 
 const mib = (n) => `${(n / 2 ** 20).toFixed(2)} MiB`;
@@ -346,6 +440,8 @@ function main() {
   // The plan's size lines, beside what was measured. Only the game's own build is held to them.
   const planFile = 'game-plan/STORES.md';
   const sizeLines = [];
+  /** Addendum 028's line: every picture of the game's own build against the data's number. */
+  let shipped = null;
   if (!other) {
     const settings = JSON.parse(readFileSync(at(cfg.paths.data, 'settings.json'), 'utf8'));
     const provenance = JSON.parse(readFileSync(at(cfg.paths.data, 'provenance', 'settings.json'), 'utf8'));
@@ -366,10 +462,12 @@ function main() {
       say(`plan size line, ${l.what}: ${verdict}. Measured: ${measuredText}. ` +
         `${l.line === null ? `No such line in ${planFile}, section 4.` : `${l.file} l.${l.line}${l.setting ? `, setting ${l.setting} = ${l.limit}${l.unit ? ` ${l.unit}` : ''}` : `; src/data/ holds no setting with this place`}.`}`);
     }
+    shipped = shippedSideLine(settings, provenance, site);
+    for (const l of shippedSideWords(shipped)) say(l);
   }
   say(`largest committed file allowed: under repo.maxFileMb = ${cfg.repo.maxFileMb} of the config; the largest file here is ${mib(site.largest.bytes)}: ${site.largest.bytes < cfg.repo.maxFileMb * 2 ** 20 ? 'passed' : 'not passed'}`);
 
-  const faults = site.addressFaults.length + site.pathFaults.length + sizeLines.filter((l) => l.verdict === 'not passed').length + (site.largest.bytes < cfg.repo.maxFileMb * 2 ** 20 ? 0 : 1);
+  const faults = site.addressFaults.length + site.pathFaults.length + sizeLines.filter((l) => l.verdict === 'not passed').length + (shipped ? shippedSideFaults(shipped) : 0) + (site.largest.bytes < cfg.repo.maxFileMb * 2 ** 20 ? 0 : 1);
   const dirty = git('status', '--porcelain', '--untracked-files=no');
   const recordFile = other ? `out/work/hostcheck/hostcheck-${name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}.json` : 'out/work/hostcheck/hostcheck.json';
   writeJson(recordFile, {
@@ -390,6 +488,7 @@ function main() {
     pathsChecked: site.pathsChecked,
     pathFaults: site.pathFaults,
     planSizeLines: sizeLines,
+    shippedPictureSide: shipped,
     maxFileMb: cfg.repo.maxFileMb,
     faults,
     result: faults === 0 ? 'passed' : 'failed',

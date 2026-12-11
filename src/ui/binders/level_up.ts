@@ -21,7 +21,9 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail, handStrip } from './hand-detail';
+import { handDetail, handPane, handStrip } from './hand-detail';
+import { handNames } from './g2/hand-names';
+import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -96,7 +98,22 @@ export interface CardFit { card: string; share: number; /** `risen`: with the fo
 /** The head of a card of the file as the file holds it: its name's box and how the name is set, its element's pill where it has one, its rank words' box. */
 interface HeadSample { name: Box; align: string | undefined; pill: LayoutElement | undefined; rankWords: Box | undefined }
 
-interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
+interface CardForm { heads: HeadSample[]; pillWidths: Record<string, number>; /** The room the file lays for the words of a rank's row beside its pips, by `rankRoomKey`, from any card of it. */ rankRooms: Record<string, number>; statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The file's own tag of a word, from any card of it (the horseshoe of `Mutation` is its sample's). */ tags: Record<string, LayoutElement>; /** The file's own line of the mount's stage, from any card of it. */ mountFoot: LayoutElement | undefined; /** The room the file keeps between two feet of one card. */ footGap: number; /** The lines an element's own words take in its box and how high they stand, by the faces' own widths (src/ui/own-words.ts); null where they are not told. */ need(el: LayoutElement): { lines: number; height: number } | null; /** How wide an element's own words are on one line at the file's Text size, by the faces' own widths (src/ui/own-words.ts `wordWidth`); null where they are not told. */ told(el: LayoutElement): number | null; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number; /** What the ribbon's two ends take of a state tag's box, as a share of its height (`ribbonEnds`), where this file's shape lays the kit's ribbon (`RIBBON_SHAPES`); null where the tags stay the file's own. */ ribbon: number | null; /** The rows of tags this laying has made, card by card, for the hand's own check of them (`settleTags`). */ rows: TagRow[] }
+
+/**
+ * THE RANK'S ROW OF A CARD WHERE ITS PIPS STAND BESIDE ITS WORDS (the iPad at Text 150, the phones at Text 125 and
+ * 150): the file lays the words' box as wide as its sample's words (`New`, `Rank 2 to 3`) and the pips after it.
+ * Null where the pips stand under the words: there the words have the card's width.
+ */
+function rankRow(p: ReturnType<typeof cardParts>): { words: LayoutElement; pips: LayoutElement } | null {
+  const words = p['rankWords'];
+  const pips = p['rank'];
+  const [w, r] = [boxOf(words), boxOf(pips)];
+  if (words === undefined || pips === undefined || w === undefined || r === undefined) return null;
+  return r[Y] < w[Y] + w[HEIGHT] && r[Y] + r[HEIGHT] > w[Y] && r[X] >= w[X] + w[WIDTH] ? { words, pips } : null;
+}
+/** The words of a rank's row by what they say and their size: the room the file lays for them is one for each (`CardForm.rankRooms`). */
+const rankRoomKey = (words: LayoutElement): string => `${words.text_key} ${words.size}`;
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -109,6 +126,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
   // The heads and the pills' widths, from every card of the file (`all`), copied before a card is bound.
   const heads: HeadSample[] = [];
   const pillWidths: Record<string, number> = {};
+  const rankRooms: Record<string, number> = {};
   const tags: Record<string, LayoutElement> = {};
   let mountFoot: LayoutElement | undefined;
   let footGap = Infinity;
@@ -118,6 +136,8 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     const pill = p['kind'];
     if (name !== undefined) heads.push({ name: [...name], align: p['name']!.align, pill: pill === undefined ? undefined : structuredClone(pill), rankWords: p['rankWords']?.box === undefined ? undefined : [...p['rankWords'].box] as Box });
     if (pill?.text_key !== undefined && pill.box !== undefined) pillWidths[pill.text_key] ??= pill.box[WIDTH]!;
+    const row = rankRow(p);
+    if (row !== null && row.words.text_key !== undefined) rankRooms[rankRoomKey(row.words)] ??= row.words.box![WIDTH]!;
     for (const tag of p.badges) if (tag.text_key !== undefined && tag.box !== undefined) tags[tag.text_key] ??= structuredClone(tag);
     const feet = p.feet.filter((el) => el.box !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!);
     const own = feet.find((el) => el.text_key === MOUNT_LINE);
@@ -145,7 +165,7 @@ function formOf(cards: LayoutElement[], file: BindContext['file'], all: LayoutEl
     for (const tag of p.badges) if (tag.text_key !== undefined && tag.box !== undefined) tagWidths[tag.text_key] ??= tag.box[WIDTH]!;
   }
   return {
-    heads, pillWidths,
+    heads, pillWidths, rankRooms,
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths, tags, mountFoot, footGap: Number.isFinite(footGap) ? Math.max(0, footGap) : 0,
     drawn: (el, size) => sizeAt(el, file, size),
@@ -686,6 +706,18 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     if (fallback) p['rankWords'].hidden = true;
     else if (c.isNew) { p['rankWords'].text_key = 'run.card.rank_new'; delete p['rankWords'].vars; }
     else { p['rankWords'].text_key = 'run.card.rank_change'; p['rankWords'].vars = { from: c.rank - 1, to: c.rank }; }
+    // THE WORDS TAKE THE ROOM THE FILE LAYS FOR THEM, AND THE PIPS FOLLOW (tests/app/hand-rank-row.test.ts): where
+    // the pips stand beside the words, a place's box is as wide as its SAMPLE's words. `Rank 1 to 2` in a place
+    // whose sample is `New` was told on two lines of a box one line tall, over the name and under the card's foot;
+    // `New` in a place of a rise stood far from its pips. The room is the file's own for these words, from a card
+    // of it that says them; the pips keep the gap the file lays. A file with no card that says them keeps its box.
+    const row = fallback ? null : rankRow(p);
+    const room = row === null ? undefined : form.rankRooms[rankRoomKey(row.words)];
+    if (row !== null && room !== undefined) {
+      const more = room - row.words.box![WIDTH]!;
+      row.words.box = row.words.box!.map((v, i) => (i === WIDTH ? room : v));
+      row.pips.box = row.pips.box!.map((v, i) => (i === X ? v + more : v));
+    }
   }
   if (fallback) for (const pip of p.pips) pip.hidden = true; else setPips(p.pips, c.rank);
   // The tags: what the card is, then `New` or, on a held card, `Held` in its place; no tag of the sample's stays on a card it does not tell of.
@@ -748,8 +780,9 @@ const BOX_SIZE_AT = 2;
  * which the painter draws on any part) and the dimming of an empty one. A WORKING PICTURE: the kit's two rows
  * are not judged.
  */
+/** The build strip of a list as a hand's file names it, wherever it lies in it; undefined where the file lays none. */
+const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
 function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContext['state']>, sibling?: BindContext['sibling']): void {
-  const stripOf = (list: LayoutElement[]): LayoutElement | undefined => [...each(list)].find((el) => el.name === 'build strip');
   const placesOf = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => STRIP_PLACE.test(k.name));
   const strip = stripOf(elements);
   if (strip === undefined) return;
@@ -864,10 +897,22 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // says it (in a chain the rules hold the next hand already); from the swap's half on, and on every other
   // frame, the open hand's (src/ui/binders/hand-parts.ts `laysNew`, the second screens helper's PICK H4).
   const laid = moment !== null && moment.before !== null && !laysNew(moment.parts) ? moment.before : overlay.cards;
+  // THE HAND UNDER A LESSON STARTS LOWER (row O2673; KNOWN-ITEMS l.89; the floor reader's
+  // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
+  // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
+  lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
+  // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
+  // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
+  // PICK (the sound builder's P2): the pad is the pane's, not the sample's of `formOf`. To undo: `pad` out.
+  handPane(elements, laid, (pane, c, pad) => bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c)));
+  // THE NAMES OF THE HAND STEP DOWN ONE LIST OF SIZES TOGETHER where one is told on more lines than its room
+  // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
+  handNames(elements, file);
   settleTags(form);
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
@@ -893,6 +938,19 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
   layPaint(elements);
   elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
+  // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
+  // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
+  // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
+  // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
+  // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
+  // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
+  // hold none; it stands again on the next hand that lays no plate over it"): the strip, with the frame the
+  // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
+  const under = underLesson(elements, plates, stripOf(elements));
+  if (under !== null) under.hidden = true;
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.

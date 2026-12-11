@@ -58,11 +58,20 @@
 // of its flat; the rule read at Text 150), so that the row turns for the right reason the day the helper's cure is
 // in: lay_measure.mjs, `seated`, THE MEND. Until then it failed on the tree's painter for its own reason; it turned
 // with KIT 119 (CURED, below).
+// (y), KIT 135: the kit builder's find of Dec 10, 2026, 10:06 AM MT (on the two phones, in Settings' Sound, one row
+// of the track's dark floor under the fill of a full slider), the lead's yes of 10:13 AM MT ("YES to your red row on
+// the painted still as an expected fail over KIT 134") and his ruling of 10:16 AM MT (the cure is the app builder's
+// and leads the round after; "your red row ... turns when his cure lands"). ONE TEST, NOT TWO: the app builder's
+// tests/ui/fill-whole-px.test.ts holds the painter's rule on made-up boxes, this row what a player sees on the
+// painted still. Sixteen cells: the Master and the Effects volume, both at their full value, in the four windows,
+// at Text 100 and at the largest Text size (lay_measure.mjs, `floorShows`). NOT HELD by it: a slider or a bar that
+// is part filled (the bars of the HUD and the boss's, read by a probe and clean on KIT 134), and Text 125 (read by
+// lay_measure.mjs --from on stills of KIT 134: it holds in the eight cells there).
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
-// the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
-// plate once more with a level of one figure (--lay, the tool's trial); the page is served from the source, so no
-// build is asked. WHERE NO BROWSER IS FOUND (tools/browser.mjs `findBrowser`) every test of this file is SKIPPED
+// the rows' moments in the windows their cells name at Text 100, with their words and without (--wordless), and the
+// level plate once more with a level of one figure (--lay, the tool's trial); the page is served from the source, so
+// no build is asked. Since KIT 144 (row O2862) a group of stills at a time: drawn, measured, removed. WHERE NO BROWSER IS FOUND (tools/browser.mjs `findBrowser`) every test of this file is SKIPPED
 // BY NAME, never green: nothing is measured without a painted still.
 //
 // EACH ROW IS TWO TESTS. "(x) is measured": the measure itself, which must find every word's ink and its face in
@@ -75,26 +84,34 @@
 // day every cell of the row holds: the rule has landed, and the row's letter goes into CURED (below), which makes
 // it a plain test. A rule that cures some cells and not all leaves it an expected fail: the test asks every cell.
 //
-// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v) and (w), which are asked at 150 (the measure reads them on stills drawn with --text:
+// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v), (w) and (y), which are asked at 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { AT_TEXT, LEVEL_ONE, MOMENTS, ROOT, ROWS, TEXT_MOMENTS, levelOneLay, measureRow } from './lay_measure.mjs';
+import { GROUPS, ROOT, ROWS, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
  * vitest's own 5,000"). */
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that
- * rides the real loop"): six runs of the stills tool, two at a time. MEASURED Dec 6, 2026, 10:23 AM MT, with rows
+ * rides the real loop"): two runs of the stills tool at a time, a group of stills after another (twelve runs since
+ * KIT 144; six before it). MEASURED Dec 6, 2026, 10:23 AM MT, with rows
  * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
  * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
  * whole run beside it is no red of time. */
 const DRAWS_MS = 1_200_000;
+/** The most bytes that may stand in the folder of the stills at one time (KIT 144, row O2862). A figure of this
+ * test's own and none of the game: 256 MiB. The folder held 777 MB on Dec 6 and 704 MB on Dec 10 by two readers'
+ * measures, all the stills until the last row was measured. MEASURED Dec 10, 2026, alone, by `du -sb` of the folder
+ * every 2 s while this file ran: 968,252,272 bytes at the most before KIT 144 (5:30 to 5:41 PM MT, the file whole in
+ * 674.12 s) and 148,732,825 a group at a time (5:42 to 5:52 PM MT, 558.79 s). A row added later that swells a group
+ * over the named figure is red here before it fills a disk. */
+const HOLD_MOST_BYTES = 256 * 1024 * 1024;
 
 /** The browser the stills tool would ride; null where none is found (the tests are then skipped by name). */
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
@@ -105,6 +122,27 @@ const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string };
 type Measured = { cells: Cell[]; worst: Cell; holds: boolean };
 type Row = { row: string; what: string; rule: string; cells: { moment: string; window: string }[] };
+type Group = { name: string; variant: string; windows: string[]; moments: string[]; cells: Record<string, string[]>; text?: string; lay?: boolean };
+/** What stood in the folder at one reading: the stills by their path under it, and the bytes of every file. */
+type Hold = { group: string; stills: string[]; bytes: number };
+
+/** The folder read: every still under it by its path, sorted, and the bytes of all its files. */
+const holdOf = (group: string): Hold => {
+  const stills: string[] = [];
+  let bytes = 0;
+  const walk = (dir: string): void => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, e.name);
+      if (e.isDirectory()) { walk(path); continue; }
+      bytes += statSync(path).size;
+      if (e.name.endsWith('.png')) stills.push(relative(DIR, path));
+    }
+  };
+  if (existsSync(DIR)) walk(DIR);
+  return { group, stills: stills.sort(), bytes };
+};
+/** The readings of the folder, one after each group is drawn and before it is measured and removed. */
+const held: Hold[] = [];
 
 /** One run of the stills tool; rejects with the tool's last lines where it ends in a fault. */
 const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
@@ -144,6 +182,11 @@ const TODAY: Record<string, string> = {
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
   // (k): MEASURED Dec 8, 2026, 12:21 AM MT, on a child of agent/world-kit-boss-plate db650dbd, which holds main d84a114e.
   k: 'on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room\'s middle on the gold plate (the room x404.2..1044, to the rivet in the word\'s rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face\'s flat, x1070), the line under it 25.9 and 12.4; the ink\'s middle is that of the room to the plate\'s BOX\'s end, x1095, to 0.1 px; on the gold plate 8 px of the ink\'s box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat\'s end, the rule read at Text 150): on the third screens helper\'s stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room\'s middle at the most',
+  // (y): MEASURED Dec 10, 2026, 10:18 AM MT (Text 100) and between 10:23 and 10:28 AM MT (Text 150; the clock read before and after), on a child of KIT 134 d70f86ca
+  // (agent/world-kit-lands), which holds main 57b00891 and, by the app builder's line, the screens' commit 289d3673
+  // (`wholeBox`): the row's first red. On stills of main 57b00891 and of the app builder's cure 8599b26c every cell
+  // of Text 100 holds (10:22 AM MT).
+  y: 'on the two phones 1 row of the track\'s floor shows between the fill and the rim under it, on the Master slider and on the Effects slider alike, at Text 100 and at Text 150: in 431 of 431 columns on the upright phone (y1100 and y1700; y1139 and y1799 at Text 150) and in 360 of 360 on the phone held sideways (y605 and y956; y611 and y956), at 93 of 765 of light against the fill\'s 413.5; on the computer and on the iPad none',
 };
 
 // THE ROWS A RULE HAS CURED. When a rule of the composer lands and every cell of a row holds, the row's expected
@@ -173,14 +216,31 @@ const TODAY: Record<string, string> = {
 // the rule's gap to the rivet (gold) or to the end of the face's flat (greyed), 0.6 px left of it at the most, and
 // no ink on a rivet (18 px of ground on gold, 15 on the greyed plate; lay_measure.mjs --from, on stills of the
 // merged tree). The red that said so: assets-src/ui-kit/red/, KIT 119 ("Expect test to fail", 1 failed of 42).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'r'];
+// (l), Dec 10, 2026, 6:13 AM MT (KIT 133): cured by another line, not by a commit of the kit's. On the app builder's
+// 3f875a44 (his line with main 57b00891 merged) the row's expected fail came out red, its rule holding there: the
+// Remap list on the phone held sideways now ends softly over its last row (seen on a still of
+// remap_keys/list_not_approved; the first head of his line that holds it was not looked for). On the join d20f0235
+// the row still failed as expected. The red that said so: assets-src/ui-kit/red/, KIT 133 ("Expect test to fail").
+// (y), Dec 10, 2026, 12:44 PM MT (KIT 137, the join the lead names in his kt42 and kt47): cured by the app builder's
+// line, not by a commit of the kit's. His ONE sha 6a90f24b (agent/screens-t64-slot) holds his cure of the dark row,
+// 8599b26c (MEASURED by ancestry; that it is the cure is his word, STATED). On the join 61d5d533 of that sha with the
+// kit's 4c964ef4 the row's expected fail came out red, the rule holding in each of its 16 cells, at Text 100 and
+// 150. The red that said so: assets-src/ui-kit/red/, KIT 137 ("Expect test to fail", 1 failed of 44).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'y'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
+  /** The rows' cells as they were measured, group by group, before the tests (a cell's two stills are gone by then);
+   * and the first fault of a row's measure, said again by the row's own test. */
+  const cellsOf = new Map<string, Cell[]>();
+  const broke = new Map<string, unknown>();
   const measured = new Map<string, Measured>();
   const measureOf = (row: Row): Measured => {
+    if (broke.has(row.row)) throw broke.get(row.row);
     const had = measured.get(row.row);
     if (had) return had;
-    const m = measureRow(row, DIR) as Measured;
+    const cells = cellsOf.get(row.row) ?? [];
+    if (cells.length !== row.cells.length || cells.some((c) => c === undefined)) throw new Error(`(${row.row}): ${cells.filter((c) => c !== undefined).length} of its ${row.cells.length} cells were measured`);
+    const m = rowOf(cells) as Measured;
     measured.set(row.row, m);
     return m;
   };
@@ -194,21 +254,61 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     mkdirSync(DIR, { recursive: true });
     const lay = join(DIR, 'level_one.json');
     writeFileSync(lay, JSON.stringify(levelOneLay()));
-    // Two runs at a time: the moments with their words and without; then the level plate at one figure, both ways.
-    await Promise.all([draw(['--out', join(DIR, 'words'), ...MOMENTS]), draw(['--wordless', '--out', join(DIR, 'bare'), ...MOMENTS])]);
-    await Promise.all([draw(['--lay', lay, '--out', join(DIR, `words${LEVEL_ONE.variant}`), LEVEL_ONE.moment]), draw(['--wordless', '--lay', lay, '--out', join(DIR, `bare${LEVEL_ONE.variant}`), LEVEL_ONE.moment])]);
-    // The moments asked at the largest Text size as well (rows r, v and w), both ways.
-    await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])])]);
+    // A GROUP OF STILLS AT A TIME (KIT 144, row O2862; lay_measure.mjs, GROUPS): two runs of the tool, the group's
+    // moments with their words and without, each window drawing the moments its own cells read; the folder is
+    // read; the group's cells are measured; the group's stills are removed. So the folder never holds more than
+    // one group, where it held every still of the file until the last row was measured.
+    for (const g of GROUPS as Group[]) {
+      const cells = join(DIR, 'cells.json');
+      writeFileSync(cells, JSON.stringify(g.cells));
+      const args = ['--windows', g.windows.join(','), '--cells', cells, ...(g.lay ? ['--lay', lay] : []), ...(g.text ? ['--text', g.text, '--text-only'] : [])];
+      const [words, bare] = [join(DIR, `words${g.variant}`), join(DIR, `bare${g.variant}`)];
+      await Promise.all([draw([...args, '--out', words, ...g.moments]), draw(['--wordless', ...args, '--out', bare, ...g.moments])]);
+      held.push(holdOf(g.name));
+      for (const row of ROWS as Row[]) {
+        for (const [i, cell] of row.cells.entries()) {
+          if (!groupIs(g, cell)) continue;
+          const list = cellsOf.get(row.row) ?? [];
+          cellsOf.set(row.row, list);
+          try { list[i] = measureCell(row, cell, DIR) as Cell; } catch (e) { if (!broke.has(row.row)) broke.set(row.row, e); }
+        }
+      }
+      rmSync(words, { recursive: true, force: true });
+      rmSync(bare, { recursive: true, force: true });
+    }
   }, DRAWS_MS);
 
-  /** The stills are this file's own and no other reads them: they go when the rows are measured, held or not
-   * (the lead's row of Dec 6, 2026, 4:46 PM MT; the folder was 777 MB). To look at a row's stills, draw them by
-   * the stills tool into a folder of your own and read them with lay_measure.mjs --from. */
+  /** The stills are this file's own and no other reads them: each group goes when its cells are measured, and
+   * what is left of the folder when the file ends, held or not (the lead's row of Dec 6, 2026, 4:46 PM MT; the
+   * folder was 777 MB). To look at a row's stills, draw them by the stills tool into a folder of your own and read
+   * them with lay_measure.mjs --from. */
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('names a figure of today for every row of the table, and no other', () => {
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
     expect(CURED.filter((r) => !(r in TODAY))).toEqual([]);
+  });
+
+  // KIT 144, row O2862 (the lead's ask of Dec 10, 2026: "the hold of disk of tests/world/kit/ui_kit.lay.test.ts is
+  // made smaller"): the stills are drawn a group at a time (lay_measure.mjs, GROUPS), each group measured and
+  // removed before the next is drawn. Held here: every cell is of one group; at each reading the folder holds
+  // the stills that group's cells read and no other; and never more bytes than HOLD_MOST_BYTES.
+  it('every cell of every row is of one group of stills, and a group names no moment and no window that no cell of it reads', () => {
+    const cells = (ROWS as Row[]).flatMap((r) => r.cells);
+    expect(cells.filter((c) => (GROUPS as Group[]).filter((g) => groupIs(g, c)).length !== 1)).toEqual([]);
+    for (const g of GROUPS as Group[]) {
+      const mine = cells.filter((c) => groupIs(g, c));
+      expect([...new Set(mine.map((c) => c.moment))].sort(), g.name).toEqual([...g.moments].sort());
+      expect(g.windows.filter((w) => !mine.some((c) => c.window === w)), g.name).toEqual([]);
+    }
+  });
+
+  it('at no time the folder holds a still but those of the one group in hand, and never more than the named bytes (with no browser nothing is drawn and nothing is held)', () => {
+    if (!browser) { expect(held).toEqual([]); expect(existsSync(DIR)).toBe(false); return; }
+    expect(held.map((h) => h.group)).toEqual((GROUPS as Group[]).map((g) => g.name));
+    for (const [i, g] of (GROUPS as Group[]).entries()) expect(held[i]!.stills, `${g.name}: ${held[i]!.stills.length} stills stood in the folder, the group's are ${(stillsOf(g) as string[]).length}`).toEqual(stillsOf(g));
+    const most = held.reduce((a, b) => (b.bytes > a.bytes ? b : a));
+    expect(most.bytes, `${most.group}: ${most.bytes} bytes stood in the folder; the readings: ${held.map((h) => `${h.group} ${h.stills.length} stills, ${h.bytes} B`).join('; ')}`).toBeLessThanOrEqual(HOLD_MOST_BYTES);
   });
 
   for (const row of ROWS as Row[]) {
