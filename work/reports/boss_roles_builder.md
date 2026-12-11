@@ -101,6 +101,65 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 3 OVER THE GIANT OF LEVEL 1: 40 CHANGES, 36 CAUGHT, 4 STOOD; ONE HELD NOW BY A TEST, THREE THAT TURN NOTHING OF THIS GIANT (the lead's br192 and br195, Dec 11, 2026; written 5:50 AM MT, Dec 11, clock read)
+
+THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (below), unchanged but for the lists:
+list 1, 88 files (sweep 2's new file rode in it); list 2, 262 files. NOT RUN under a change: the 47
+slowest files of the folder and every test outside `tests/sim/boss`. With `--bail=1` the catching test of
+list 2 is not kept.
+
+SWEEP 3, MEASURED, alone on my machine, 5:05:20 to 5:46:03 AM MT: 40 changes (index.ts 37, kit.ts 1,
+beats.ts 2); CAUGHT 36 (list 1: 31; list 2: 4; tsc alone: 1, l.1311 `&&` to `||`); timed out 0; STOOD 4.
+After every change the file was put back and compared with the kept copy (cmp); at the end the three
+files the same bytes, `git status` empty.
+
+THE FOUR THAT STOOD (all in `src/sim/boss/index.ts`).
+1. l.1222, wayOutOf, `waits.sort((a, b) => a - b)` to `a + b`: the order the waits are tried in. With the
+   change the sort moves nothing and they stand in the order the blows were laid; a long wait tried
+   before a short one ends the trying (a wait past his reach breaks the loop). HELD NOW:
+   `giant-sweep-way-out.test.ts` test 2, one more scene: a far blow laid first that hurts through the
+   strike, then the blow over him that ends in his reach: a way. RED with the change ("expected false to
+   be true"), green without; the scene's other clauses and sweep 2's change of l.1449 RED as before.
+2. l.1599, fanMark's `counts`, `if (side.x * off - side.y * along <= 0)` to `<`: which of two reckonings
+   gives a place's distance from a fan where the place lies on a side's own line. CHANGES NOTHING, by
+   reading: on that line both give the same length (beyond the arc's end the distance to the far corner,
+   else none). PROBED before said: the 24 rides, the same hash on every one; the scenes of sweep 2's
+   probe (the fan's corners among them), the same answers. No test laid: none could turn red.
+3. l.3204, entryOf, `dist(p, mark) < dist(best, mark)` to `<=`: of the two points of the wall that stand
+   the clearance from the knight, which a helper enters by where both are as near its mark to the last
+   bit (the knight on the line from the ring's middle through the mark). A TIE'S SIDE: the module's
+   comment takes "the first of circlesCross ... a fixed order, no draw"; the plan gives a tie no side
+   (ENEMIES-bosses.md l.108 asks the distance from the rider, which both points keep). PROBED: the 24
+   rides, the same hash (the tie was not met). No test laid: it would have to type the order of the
+   module's inner `circlesCross`, which is handed to no test. STATED, not proved for every scene. If the
+   tie is ever met on a stored ride, that ride moves with the change: said here for its owner.
+4. l.3953, shareBar, `ids.sort((p, q) => p - q)` to `p + q`: NOT A LINE OF THIS GIANT. The reach marks
+   blocks, and the function returns above this line while no part shares the boss's bar: the Giant of
+   level 1 has none. PROBED: the 24 rides, the same hash. For the one fight of the data that has such a
+   part (the Bombardier of Crossfire's land, `tests/sim/boss/shared-part.test.ts`, (d)) the change turns
+   nothing while the part's id is over its boss's, as it is where the part is laid after the boss: the
+   list is in order before the sort. NOT DONE: a test with a part of a lower id than its boss; it is no
+   line of the first land's bosses and that file is the boss builder's.
+
+THE TEST CHANGED: `tests/sim/boss/giant-sweep-way-out.test.ts` test 2 (one scene more; still 3 tests).
+MEASURED with my red tool (the file run, src back by cmp each time): the true tree 3 passed; with l.1222
+changed, test 2 failed alone; with l.1449 changed, test 2 failed alone.
+
+MEASURED on this head's tree, alone, 5:50:04 to 5:50:25 AM MT: `tsc --noEmit` 0; the two sweep files, 5
+passed, 0 failed, 0 skipped; `node tools/skips.mjs --check` exit 0 (154 rows). NOT RUN on this head: the
+whole of `tests/sim/boss` (no merge in this head; it differs from ea01980d by one test file and this
+record), the whole `npm test`, `npm run build`. `src/data/MANIFEST.json` not moved; no stored ride moved;
+no line of `src/`. Free disk: 3,398 MB.
+
+THE THREE SWEEPS TOGETHER: 123 of the Giant's 480 lines changed once; 110 caught, 13 stood; of the 13,
+6 held now by tests (l.1046, l.1042, l.1211, l.1449, l.1587, l.1222), 1 held by
+the fact it leans on (l.3372), 5 equalities or ties probed, 1 no line of this Giant.
+WHAT IS LEFT of the Giant of level 1: 357 of the 480 lines (index.ts 332, kit.ts 11, beats.ts 14).
+MY PICK for what comes next, with its reason: the Ogre now (LA1.1's fight 1), its own lines first
+(`breaker.ts`, `breaker-la1.ts` and the lines of `index.ts` the Giant never runs), then the two bosses'
+left lines in turn. The lead's order names both bosses of the first land, a player meets both in its
+first level, and no line of the Ogre has been changed yet.
+
 ## J2: O3041, SWEEP 2 OVER THE GIANT OF LEVEL 1: 42 CHANGES, 37 CAUGHT, 5 STOOD, FOUR OF THEM HELD NOW BY TESTS; THE SEARCH OF SWEEP 1'S TEST MADE TRUE TO "NO PATH" (the lead's br192 and br195, Dec 11, 2026; written 5:04 AM MT, Dec 11, clock read)
 
 THE TOOL, THE RULE OF CAUGHT AND THE WEAK SIDES are those of sweep 1 (the section below), unchanged but for

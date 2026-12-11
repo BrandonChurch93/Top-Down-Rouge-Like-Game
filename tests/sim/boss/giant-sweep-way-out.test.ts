@@ -20,6 +20,11 @@
 //    sweep's change read his stand from two ticks sooner (`timed.out + i + 1` to `- 1`), the last ticks of
 //    the blow he waited out, and refused him. The scenes: no blow, a way; the blow that ends in his reach, a
 //    way; one that ends a few ticks past his reach, none; one that hurts through the strike, none.
+//    THE WAITS ARE TRIED SHORTEST FIRST (the same lines: "the waits tried are none and one for each such end",
+//    and a wait past his reach ends the trying). Sweep 3's change of the waits' order (`a - b` to `a + b` in
+//    their sort) left them in the order the blows were laid: with a second blow far across the ring, laid
+//    FIRST and hurting through the strike, the long wait was tried before the short one and ended the
+//    trying. The scene: that far blow and then the blow that ends in his reach, a way.
 //
 // 3. THE ROUND OF A FAN'S FAR CORNER (ENEMIES-bosses.md l.144, "at least boss_safe_gap_L ... wide between two
 //    danger marks": the centre of a clear disk keeps half that from the mark). Past a far corner of a fan the
@@ -124,9 +129,9 @@ describe("the way-out check by time: the knight over the boss's body, and the bl
     }
   });
 
-  it('a knight who needs no ride waits out a blow he is caught in where it ends inside his reach, and his stand is read from the tick it hurts no more; one that ends past his reach, or hurts through the strike, refuses him', () => {
+  it('a knight who needs no ride waits out a blow he is caught in where it ends inside his reach, and his stand is read from the tick it hurts no more, a far blow that ends later or none; one that ends past his reach, or hurts through the strike, refuses him', () => {
     for (const turn of ANGLES) {
-      const lay = (which: 'no blow' | 'ends in his reach' | 'ends past his reach' | 'through the strike'): boolean => {
+      const lay = (which: 'no blow' | 'ends in his reach' | 'ends past his reach' | 'through the strike' | 'a far blow laid first'): boolean => {
         const s = scene((ring) => at(ring, turn + TURN / 2, ring.r / 2));
         const middle = at(s.ring, turn, s.ring.r / 4);
         const mark: Shape = { kind: 'circle', x: middle.x, y: middle.y, r: s.fromDamage };
@@ -135,6 +140,13 @@ describe("the way-out check by time: the knight over the boss's body, and the bl
         // His reach: the ticks of the wait and half a stride, less than one stride of a ride after it.
         const tellS = s.margin + (FEW + 1 / 2) / s.f.data.stepHz;
         const on: HazardShape = { kind: 'circle', x: knight.x, y: knight.y, r: s.hurt };
+        if (which === 'a far blow laid first') {
+          // Beside the boss, across the ring from him, ending after every wait his reach holds. Its ground grown by the clear distance lies over no place his pivot is near enough to.
+          const off = at(s.body.pos, turn + 1, s.body.radius + s.fromDamage * 2);
+          expect(away(off, knight), which).toBeGreaterThan(s.fromDamage + s.hurt * 2 + s.half);
+          blow(s, { kind: 'circle', x: off.x, y: off.y, r: s.hurt }, s.now - 1, s.now + s.f.ctx.ticks(tellS) + 1);
+          blow(s, on, s.now - 1, s.now + FEW + 1);
+        }
         if (which === 'ends in his reach') blow(s, on, s.now - 1, s.now + FEW + 1);
         if (which === 'ends past his reach') blow(s, on, s.now - 1, s.now + FEW + 1 + FEW);
         if (which === 'through the strike') blow(s, on, s.now - 1, s.now + s.f.ctx.ticks(tellS) + 1);
@@ -142,6 +154,7 @@ describe("the way-out check by time: the knight over the boss's body, and the bl
       };
       expect(lay('no blow'), `turn ${turn}`).toBe(true);
       expect(lay('ends in his reach'), `turn ${turn}`).toBe(true);
+      expect(lay('a far blow laid first'), `turn ${turn}`).toBe(true);
       expect(lay('ends past his reach'), `turn ${turn}`).toBe(false);
       expect(lay('through the strike'), `turn ${turn}`).toBe(false);
     }
