@@ -2,6 +2,76 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 125: the forty-sixth sweep, the first of the second set: 18 of 40 stood, 4 held; a correction of el93 (Dec 11, 2026, 10:36 AM MT, clock read)
+
+Head: agent/elites-sweep 2072ca3dbea70fc3f0bb57fff490c0dc9f0e2118 (tree 2a9b8788, parent 88e3f93d; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +303; no file of src). Pushed and read back at GitHub.
+Free disk 6464 MB.
+
+MEASURED on that head: the fast folder with tests/engine-math.test.ts (real-loop and soak files left out) 66
+files, 3278 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check exit 0;
+node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test, the
+build, tests/lands.
+
+THE SWEEP. Seed 46, 9:56:37 to 10:20:36 AM, alone: 40 changes of the second set (30 of play.ts, 8 of
+cards.ts, 1 of reads.ts, 1 of way.ts), 22 caught, 18 stood. By operator: "/" to "*" 8 of 8 caught; "+=" to
+"-=" 3 of 3; "-=" to "+=" 1 of 1; a "!" dropped after "&&" 3 of 3, after "||" 1 of 1; ".some(" to ".every("
+2 of 3; "= false" to "= true" 1 of 2; "continue;" to "break;" 3 of 8; "break;" to "continue;" 0 of 1;
+" ?? " to " || " 0 of 10. The four files equal to the kept copies by cmp after it, no vitest left running.
+
+HELD, four, each red with its change and green without (MEASURED 10:32 AM, the changed line printed with its
+operator marked before the run):
+- play.ts l.2207, `think`, "if (!takePlace(...)) break;" with "continue;": "Chain-Collar Lash, Houndmaster:
+  the land's count refuses once: expected [ 1, 1 ] to deeply equal [ 1 ]". A card refused its place ends the
+  asking of its tick; with the change the second card of the hand was asked for on the same tick.
+- play.ts l.1735, `packRidges`, "if (packed === null || tick < h.liveAt) continue;" with "break;": "on the
+  second's tick: its crest is asked: expected 1 to be 2". A second ridge (written by hand, a copy of the
+  card's own, due a tick later) was never asked of the field while the first stood.
+- cards.ts l.1073, the veteran Mire Grasp's third ring, "l.at?.[RING3] ?? t.n('trimAlong_L')" with "||": a
+  ring moved back to nought ahead of the rider lay its whole distance down x.
+- cards.ts l.1328, the veteran Warlock's burst, "l.far ?? n('travel_L')" with "||": "on the orb's first
+  place: expected { x: 5.2, y: +0 } to deeply equal { x: +0, y: +0 }". A wall risen on the third orb's first
+  place in its tell sent the burst to the line's far end.
+
+NOT HELD, one: cards.ts l.1247, the Blizzard Caller's veteran guard that throws, "first.some(...)" with
+".every(": the same guard as the thirty-first sweep's row; no test of my folder can hand it other data.
+
+CHANGE NOTHING, thirteen. Each STATED by reading and by a probe that is no test (the 64 plays, each card
+played out and 600 ticks on with both cards free; a hash of every hazard, the bag's lists, the links, the
+places and the events' count each tick: the same 64 hashes with each of the 18 changes as without; so the
+probe reads none of the four held either, and is no proof by itself):
+- " ?? " to " || ", six where the left side is never 0, never a word of no letter and never false: play.ts
+  l.242 (a body's land: `bodyOf` keeps one only where it has it), l.596 (a mark's class: a class's name or
+  null by its type), l.1835 (a cooldown's tick) and l.2123 (a root's tick): 0 either way; cards.ts l.687 (a
+  list); way.ts l.42 (a text of no letter either way).
+- play.ts l.714 `tend` and l.1188 `inFull`, "continue;" with "break;": on the cards as they stand a mark that
+  is passed over stands after every mark that is read. HELD AS A FACT at the foot.
+- play.ts l.2356, the shots' step, "continue;" with "break;": a mark that follows a shot is the first of the
+  marks to come while it waits (the veteran Warlock's burst alone follows one). HELD AS A FACT.
+- play.ts l.923, "card.summon.childClass ?? undefined" with "||": a summon's word has a letter or is none.
+  HELD AS A FACT.
+- play.ts l.1663 `crossing`, "s > (a.open ?? a.len)" with "||": a bolt open for nought of its line is over
+  before the glyph is tried. HELD AS A FACT (a wand shut at its first place, before the card or in its tell,
+  leaves no glyph; both open leave one), green with the change.
+- play.ts l.730 `tend`, "continue;" with "break;" in "if (tick >= h.endAt)": the branch is reached by no
+  mark (the fifth sweep's fact).
+- cards.ts l.761 `rallyCard`, "zone = false" with "= true": each of its four calls hands the word.
+
+A CORRECTION OF el93 (sent el94, 9:58 AM). el93's parenthesis on the five rows named and not held, "(4 where
+the plan has no word for an exact touch, 1 by your ruling of Dec 9)", was typed from memory and is wrong.
+READ from this file: the five are sweep 9 (a rider at nought from a ridge; the plan has no word), sweep 26
+(play.ts l.2313, the held body's place a tick late; the lead's LEAVE), sweep 31 (cards.ts l.1247, the
+Blizzard Caller's guard that throws), sweep 33 (play.ts l.1740, a ground body at nought from a ridge; no
+word) and sweep 34 (cards.ts l.862, the Cross-Snap's side; the lead's ruling of Dec 9, 12:37 PM). O2998 (the
+Solar Standard under a freeze) was found BESIDE sweeps 14 and 15 (ELITES 99) and is no row of the tally; the
+records from ELITES 101 on that name the first of the five as O2998 misname it. The counts stand.
+
+TALLY, sweeps 8 to 46 (ELITES 124's figures and this sweep's): 1,023 changes, 878 caught, 1 did not end, 144
+stood: 62 held, 76 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,279 rows.
+
+THE TOOL'S COUNT at seed 47, read on agent/elites-sweep: left of the second set, play.ts 177 changes on 138
+lines, cards.ts 61 on 31, reads.ts 5 on 4, way.ts 1 on 1.
+
 ## ELITES 124: sweeps 39 to 45, the tool's first set of changes made whole; a second set begun (Dec 11, 2026, 9:55 AM MT, clock read)
 
 Head: agent/elites-sweep stays 88e3f93d2de17b4fa8c689016f4117582cef8021 (no file changed since sweep 37).
