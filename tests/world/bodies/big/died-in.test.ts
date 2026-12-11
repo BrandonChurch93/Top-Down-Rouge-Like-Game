@@ -165,14 +165,23 @@ describe('the Fox Plunder-Rider killed in the tell or the strike of a card aimed
   it('says `away` through the freeze and through the whole fall, and the freeze holds the riding pose he showed', () => {
     for (const [word, clip] of [['tell', flick.tell], ['strike', flick.strike]] as const) {
       const ticks = Math.ceil(clip.ticks), died = T0 + Math.floor(ticks / 2);
-      // alive he rides (the scene says his speed); his dead item says speed 0
-      const alive = pose(living(word, 'R2', ticks, died, { speed: kit.runLs }), died);
-      expect(alive.away).toBe(true);
-      for (let now = died; now < died + deathTicks(clips); now++) {
-        const p = pose(dead(word, 'R2', ticks, died), now);
-        expect(p.away, `${word}, tick ${now}`).toBe(true);
-        if (now < died + clips.times.deathHitstop) expect(bared(p)).toEqual(bared(alive));
-        else expect(p.frame).toMatch(/^death-/);
+      // alive he rides (the scene says his speed); his dead item says speed 0.
+      // THE LEAN OF THE FREEZE (O2633; src/world/bodies/big/way.ts, leanAt): he leans by the way he rides, and
+      // the freeze holds that lean WHERE THE DEAD ITEM SAYS THE WAY HE WENT. A dead item that says none is a
+      // body that stands (speed 0, the lead's ruling gp176) and is laid upright: every other word of the pose
+      // is held, the lean is not. NAMED, not cured here: the scene's dead item says no way today (the scene
+      // builder's head 441f48b3, model.ts: the way is written of a living body alone); asked of the lead for
+      // kit/REQUESTS.md, Dec 10, 2026.
+      for (const way of [undefined, Math.PI / 2, -Math.PI / 2, 0, Math.PI / 4, -3 * Math.PI / 4]) {
+        const alive = pose(living(word, 'R2', ticks, died, { speed: kit.runLs, way }), died);
+        expect(alive.away).toBe(true);
+        for (let now = died; now < died + deathTicks(clips); now++) {
+          const p = pose(dead(word, 'R2', ticks, died, { way }), now);
+          expect(p.away, `${word}, way ${way}, tick ${now}`).toBe(true);
+          if (now >= died + clips.times.deathHitstop) expect(p.frame).toMatch(/^death-/);
+          else if (way !== undefined) expect(bared(p), `${word}, way ${way}, tick ${now}`).toEqual(bared(alive));
+          else expect({ ...bared(p), tilt: 0 }, `${word}, no way, tick ${now}`).toEqual({ ...bared(alive), tilt: 0 });
+        }
       }
     }
   });

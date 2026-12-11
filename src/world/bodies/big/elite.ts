@@ -25,7 +25,7 @@ import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
-import { leanOf, wayOf } from './way';
+import { leanAt, wayOf } from './way';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -203,9 +203,10 @@ function alive(clips: EliteClips, at: EliteMoment, asked: number): Bare {
     return { frame: `idle-${key + 1}`, clip: 'idle', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
   // the walk: two bobs to a stride of two steps, leaning where he goes: up or down the screen by the share of
-  // his way that goes there, upright on a level way and where he says no way (./way.ts)
+  // his way that goes there, upright on a level way; where he says no way, the whole lean as before where
+  // he moves or says no speed, and none where he stands (./way.ts, leanAt: the lead's ruling gp176)
   const c = clips.move, t = phased(now, at.id, c.ticks), key = keyAt(c, t);
-  return { frame: `move-${key + 1}`, clip: 'move', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE * leanOf(at.way), alpha: 1 };
+  return { frame: `move-${key + 1}`, clip: 'move', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE * leanAt(at), alpha: 1 };
 }
 
 /**
