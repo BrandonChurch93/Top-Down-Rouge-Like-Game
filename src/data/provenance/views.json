@@ -19275,6 +19275,12 @@
         "line": 144,
         "words": "never under 2 px, written as a width in L"
       },
+      "gamepad_outer_saturation": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"(outer saturation `<n>`) on both sticks\" (pipeline/views.where.tsv line 151)",
+        "line": 281,
+        "words": "(outer saturation `0.92`) on both sticks"
+      },
       "giant_cut_in_from_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",

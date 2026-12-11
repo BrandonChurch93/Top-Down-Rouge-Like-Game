@@ -4,6 +4,8 @@
 // reads its named settings from there (src/scenes/test/plan.ts, typed access). This file stays as the
 // second reading of the same plan lines: both commands below fail when a named setting read here
 // differs from src/data/settings.json, or when the two were made from different plan commits.
+// A value of the plan's prose (no named setting; src/data/views.json holds it under the data's name) is
+// read here the same way, under `prose`, and both commands fail when it differs from the data's.
 //
 //   node tools/plan-values.mjs           writes src/scenes/test/plan-values.json
 //   node tools/plan-values.mjs --check   fails if the committed file differs from the plan
@@ -81,6 +83,14 @@ export function readPlan() {
     put(name, num(hit.m[1], name), feel, hit.line, hit.m[2]);
   }
 
+  // The values of the plan's prose, under the data's names (pipeline/views.where.tsv), apart from `values`:
+  // none is a named setting. The outer saturation of a controller's stick (row O3153, fault 49; the lead's
+  // order of Dec 11, 2026, 11:57 AM MT): the number in code marks after "outer saturation", on the line
+  // "Controller" that names the dead zone and says both sticks.
+  const prose = {};
+  const stick = one(feel, f, /^- \*\*Controller\*\*: radial scaled dead zone `gamepad_deadzone = [\d.]+` \(outer saturation `([\d.]+)`\) on both sticks;/, 'gamepad_outer_saturation');
+  prose.gamepad_outer_saturation = { value: num(stick.m[1], 'gamepad_outer_saturation'), file: feel, line: stick.line };
+
   // The four reference shapes (section 1, the zoom rule's table): the size in px, the device
   // scale, and the knight's full sprite. A window of config/showcase.json is matched by its size.
   const zoom = section(feel, f, '### Dusk Knight zoom rule and start values (PROPOSAL, MEASURED in check_feel.py)');
@@ -125,6 +135,7 @@ export function readPlan() {
     note: 'Made by tools/plan-values.mjs from game-plan/. Not typed by hand. The lead swaps it for src/data/ when the pipeline lands.',
     planCommit: cfg.plan.commit,
     values,
+    prose,
     windows,
     enemyClasses: classes,
   };
@@ -135,12 +146,15 @@ export const isNamedSetting = (name) => !name.startsWith('cap_row_');
 
 /**
  * Every way the values read here differ from src/data/: a named setting that src/data/settings.json
- * does not hold as one number, or holds with another number, and a plan commit that is not the same.
- * @param {{ planCommit: string, values: Record<string, { value: number, file: string, line: number }> }} plan
+ * does not hold as one number, or holds with another number, a value of the prose that src/data/views.json
+ * does not hold as one number under the same name, or holds with another number, and a plan commit that is
+ * not the same.
+ * @param {{ planCommit: string, values: Record<string, { value: number, file: string, line: number }>, prose?: Record<string, { value: number, file: string, line: number }> }} plan
  * @param {Record<string, { kind: string, value: unknown }>} settings src/data/settings.json
  * @param {{ planCommit: string }} manifest src/data/MANIFEST.json
+ * @param {{ prose?: Record<string, { value?: unknown }> }} [views] src/data/views.json; a value of the prose with no views given is a fault
  */
-export function againstData(plan, settings, manifest) {
+export function againstData(plan, settings, manifest, views) {
   const faults = [];
   if (manifest.planCommit !== plan.planCommit) faults.push(`the plan commit is ${plan.planCommit} here and ${manifest.planCommit} in src/data/MANIFEST.json`);
   for (const [name, v] of Object.entries(plan.values)) {
@@ -149,6 +163,12 @@ export function againstData(plan, settings, manifest) {
     if (!s) faults.push(`${name}: not a setting of src/data/settings.json (${v.file}:${v.line} gives ${v.value})`);
     else if (s.kind !== 'number' || typeof s.value !== 'number') faults.push(`${name}: not one number in src/data/settings.json (${v.file}:${v.line} gives ${v.value})`);
     else if (s.value !== v.value) faults.push(`${name}: ${v.value} at ${v.file}:${v.line}, ${s.value} in src/data/settings.json`);
+  }
+  for (const [name, v] of Object.entries(plan.prose ?? {})) {
+    const p = views?.prose?.[name];
+    if (!p) faults.push(`${name}: not a value of the prose of src/data/views.json (${v.file}:${v.line} gives ${v.value})`);
+    else if (typeof p.value !== 'number') faults.push(`${name}: not one number in the prose of src/data/views.json (${v.file}:${v.line} gives ${v.value})`);
+    else if (p.value !== v.value) faults.push(`${name}: ${v.value} at ${v.file}:${v.line}, ${p.value} in the prose of src/data/views.json`);
   }
   return faults;
 }
@@ -160,11 +180,13 @@ if (isMain) {
   const text = JSON.stringify(plan, null, 2) + '\n';
   let settings = null;
   let manifest = null;
+  let views = null;
   try {
     settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
     manifest = JSON.parse(readFileSync(at('src/data/MANIFEST.json'), 'utf8'));
-  } catch { fail('src/data/settings.json or src/data/MANIFEST.json cannot be read. Run: npm run data'); }
-  const differ = againstData(plan, settings, manifest);
+    views = JSON.parse(readFileSync(at('src/data/views.json'), 'utf8'));
+  } catch { fail('src/data/settings.json, src/data/views.json or src/data/MANIFEST.json cannot be read. Run: npm run data'); }
+  const differ = againstData(plan, settings, manifest, views);
   if (differ.length) fail(`the plan lines and src/data/ differ:\n  ${differ.join('\n  ')}`);
   const named = Object.keys(plan.values).filter(isNamedSetting).length;
   if (a.check) {
@@ -174,6 +196,8 @@ if (isMain) {
     const n = Object.keys(JSON.parse(text).values).length;
     console.log(`plan-values: ${OUT} equals the plan (${n} settings, 4 windows, 5 enemy classes, each with file and line)`);
     console.log(`plan-values: the ${named} named settings equal src/data/settings.json, and the plan commit equals src/data/MANIFEST.json`);
+    const said = Object.keys(plan.prose);
+    console.log(`plan-values: the ${said.length} value${said.length === 1 ? '' : 's'} of the prose (${said.join(', ')}) equal${said.length === 1 ? 's' : ''} src/data/views.json`);
   } else {
     writeFileSync(at(OUT), text);
     console.log(`plan-values: wrote ${OUT}`);

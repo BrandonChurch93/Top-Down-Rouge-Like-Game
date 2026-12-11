@@ -76,6 +76,13 @@
       "unit": "fps"
     }
   },
+  "prose": {
+    "gamepad_outer_saturation": {
+      "value": 0.92,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 281
+    }
+  },
   "windows": {
     "wide": {
       "shape": "Computer 16:9",

@@ -148,3 +148,4 @@ GlamourDissolve	ENEMIES-behaviours.md	release its cap place immediately. For `Gl
 TellFloor	ENEMIES-behaviours.md	`TellFloor` is at least <n> s regular and <n> s elite	
 HeavyTellFloor	ENEMIES-behaviours.md	`HeavyTellFloor` is at least <n> s for this file's Heavy-class hazards	
 titan.quake_gaps, titan.quake_gap_deg	boss-cards/LA8-dawnreach-terrace.md	`breaker.quake.gaps` = <w>, <n> degrees each, on the compass points	
+gamepad_outer_saturation	BALANCE-feel.md	(outer saturation `<n>`) on both sticks	
