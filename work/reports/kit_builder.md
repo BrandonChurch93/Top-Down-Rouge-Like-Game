@@ -5,7 +5,52 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 157, ROW (w): A NAME WITH NO TAIL IS HELD TO THE LEAD'S RULE IN ITS OWN WORDS, THE MIDDLE WITHIN 2 PX, IN THE TESTS ALONE; ROW O1921 HOLDS AT TEXT 125 AND IS A PLAIN TEST (written 4:44 AM MT by the clock, Dec 11, 2026); over KIT 156's a503610d, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the lead's kt69 (3:39 AM MT: "YES, your pick") and kt70 (4:17 AM MT: "ROW (w): YES, your pick: turn alike within 2 rows into the middle within 2 px, in the tests alone, as KIT 157 ... The measure of row (w) follows my ruling of Dec 6, 9:11 AM ... The clause of l.119 (one baseline in a row) stays as it is."). Until now the clause for a name with no tail asked the two clear heights (over the capital, under the letters) ALIKE WITHIN 2 ROWS; the rule's own words ask the capitals' middle within 2 px of the face's middle, which is the two clear heights no more than 4 rows apart.
+
+THE COMMITS, over a503610d6b7f0831f0811c84f9ae9342f459c4ce:
+- 1414aa0d4b6cd77fb5ec3a65bce5fe6f8cd1dcd1: tests/world/kit/lay_measure.mjs: a named `MIDDLE_APART = 2 * WITHIN_PX` (no number typed); row (w)'s clause for a name with no tail holds where the two clear heights are no more than MIDDLE_APART rows apart; the rule's words and what a cell says follow. tests/world/kit/ui_kit.lay.test.ts: the words of TODAY.w and a comment. The clause of one baseline in a row is not touched.
+- f329905d25d88cd6563e7d7f7d8a0dcfb59a29ce: THE RED, written to a file before the cure: `assets-src/ui-kit/red/KIT 157 row O1921 at Text 125 goes red by Expect test to fail when row (w)'s clause for a name with no tail is turned to the middle within 2 px, 1 failed of 11, before OPEN is set false.txt` (the run of 4:02:47 to 4:04:35 AM MT on a503610d with lay_measure.mjs alone edited: 1 failed, 10 passed).
+- 2c4eeec2f29f01e48fe500c6cb34c652496fa598: tests/world/kit/ui_kit.lot_O1921.test.ts: OPEN is false, the row at Text 125 is a plain test. tests/tools/skips.list.ts is NOT touched (the text its rows read is as it was).
+- this report, the commit after it.
+
+WHAT STANDS AFTER IT:
+- Row O1921 (the chest's name plate at Text 125): HOLDS, a plain test, green in the measured run below.
+- Row (w) of ui_kit.lay.test.ts stays an EXPECTED FAIL for 2 of its 48 cells (COUNTED by my probe 4:04 to 4:08 AM MT with the turned clause; STATED, the test holds only that the row does not hold): chest/chest_peak_one at Text 150, "Greatsword name", on the upright phone and on the sideways phone: 23 rows clear over the capital, 28 under the letters, 5 apart, where 4 are let. The composer lays the line on a whole point; that is the composer's, not the plate's.
+
+MEASURED, ALONE on 2c4eeec2f29f01e48fe500c6cb34c652496fa598 (4:09:37 to 4:35:43 AM MT; nothing beside it on this machine but the reading of two mails, kt70 and the second screens helper's of 4:29 AM MT, and of the run's own files):
+- tsc: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, KIT 155's two ribbons).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 479 passed, 17 expected fail, 0 failed, 0 skipped; 1,051.16 s.
+- npm run marks: exit 1, its last line word for word KIT 155's (1238 pictures read, 1 fault: KIT 152's original of bar.bestlord.track has no row of ASSETS.md, the lead's pen).
+- git status after the run: clean.
+NOT RUN on this sha: the whole npm test; tests/ui; tests/doorways; tests/app; tests/lands; tests/sim; the build; any ride. This rev holds no code of the game and no file of the pack: src/data/MANIFEST.json and the rides' hashes do not move.
+
+KNOWN RED, NOT MINE, as in KIT 155: picture-memory --check; tests/app/one-window.test.ts l.214; tests/data/picture-forecast.test.ts l.294 and tests/data/picture-memory.test.ts l.47; tests/data/rights.test.ts l.22; npm run marks (1 fault).
+
+LANDS WITH: nothing new; it stands over KIT 155 and KIT 156 and lands with them. Files outside my folders: this report alone.
+
+NOTED, NOT MINE: tests/ui/list-fade.test.ts l.355 names "lay_measure.mjs l.703" in a comment; KIT 157 moved the lines of that file down by 9.
+
+### ROW (x), THE PILL UNDER A BOSS'S BAR: WHO HOLDS IT AND ON WHICH HEAD (the lead's kt70 (1))
+
+- WHO: the owner of the composer, the third screens helper, by the box rule: my mail of Dec 6, 2026, 11:45 AM MT ("ROW (x) IS YOURS BY THE BOX, red first, no new picture"), quoted at tests/ui/boxed-plates.test.ts l.4 to 5; the lead's order of 12:03 PM MT that day gave row (v) the same way ("the pill's box by your rule, as his (x); no new picture").
+- ON WHICH HEAD: NONE. READ between 4:38 and 4:43 AM MT, the file src/ui/tail-plates.json at the head of every branch of origin whose name holds "screens-3" (48 branches): the key `boxed` is `{}` on 28 and is not in the file on 20; on none does it name a plate. It is `{}` on main and on trial/t65b by the lead's own measure of 4:06 AM MT, and on my head. So the rule's test (tests/ui/boxed-plates.test.ts) is on main and binds no plate. A head of his under another name is UNKNOWN to me.
+- ON MY HEAD: row (x) is an expected fail of ui_kit.lay.test.ts (its letter is not in CURED), and it failed as expected in the measured run above.
+- TODAY'S FIGURES (COUNTED between 4:38 and 4:43 AM MT on 2c4eeec2 by a probe that measures as the test does, a window's stills at a time; STATED; kept in /tmp/k157/keep/emu_x.txt on this machine, not committed): none of the 16 cells holds. The computer: the face is 3 rows too low for each of the four words (3 rows clear over the capital, 2 rows of a tail's room under the face's foot). The sideways phone: 5 rows too low (4 over, 5 under the foot). The iPad and the upright phone: "the face is high enough and the word stands off its line" (9 or 8 rows over on the iPad, 7 on the upright phone; 2 or 3 rows of a tail's room under the foot).
+- SO THE NAME OF THE ROW IS STALE. TODAY.x says, of Dec 6: 3 rows on the computer, 4 on the sideways phone, and that the iPad and the upright phone hold. They do not hold today. I do not know which commit moved it; I did not look.
+
+FOUND IN MY OWN MEASURE WHILE READING (x), NOT CURED IN THIS REV: `plateHolds` reads "the greatest share a tail takes of its capital among the row's cells" on the stills that lie in the folder, and keeps the first figure it reads. Since KIT 144 the stills at the page's own Text size are drawn a window at a time, the computer first: so for the rows (x) and (w) at Text 100 the share is the computer's cells' alone, and the other three windows are judged by it. On the same stills, all four windows in the folder at once, the iPad's "Level clear" reads 3 rows of a tail's room under the foot; a window at a time it reads 2. No cell changed between holding and not holding in (x) (16 of 16 do not hold either way) nor in (w) at Text 100 (26 of 26 hold either way); the Text 150 cells are drawn all windows at once and are not touched by it. STATED, by my probes between 4:38 and 4:43 AM MT.
+
+NEXT, AS KIT 158 (my pick, in tests/world/kit alone; built unless the lead says no): the share is read among the cells of the cell's OWN window, so that it does not hang on what else lies in the folder, and the words of the measure say so; TODAY.x is written to today's figures. Red first, a measured run of its own.
+
+NOT DONE: no rule of the composer; no picture; no row of the kit; nothing in the pack; nothing shown to Brandon.
+
+
 ## KIT 156, ROW (v), THE PALE PILL OF A LEVEL UP CARD: A PROPOSAL AND ONE SHEET, NOTHING BUILT, NOT APPROVED (written 3:59 AM MT by the clock, Dec 11, 2026); over KIT 155's be25818b, no main merged; THE MAIN IT HOLDS IS 57b00891
+
+RULED by the lead, kt70, Dec 11, 2026, 4:17 AM MT: NO new picture. "My order of Dec 6, 12:03 PM stands ... the pills box by your rule, as his (x); no new picture; a plate too low grows about its own middle". His reasons, on this section's own figures: it is small to the eye; the picture alone does not turn the row, and the word off its line is the composer's; the placings in the carried layouts would be drawn with thinner rims. The sheet is A PROPOSAL NOT TAKEN: it stays in this record, it is NOT carried to Brandon, and the question at the foot of this section is answered NO. Row (v) waits on a rule of the composer (a line to the keeper for a row for its owner goes out with KIT 157).
 
 WHY: the lead's kt67 ("your pick of the next open row of the kit at the keeper") and kt44. My pick, mailed 3:13 AM MT, was what is left of O1794 (the readers' C24 and C21, row (v)); CORRECTED at 3:15 AM MT, because the lead's order of Dec 6, 2026, 12:03 PM MT on this very pill says "no new picture": one sheet as a proposal, no picture of the kit, no row, nothing in the pack. The lead's kt69 (3:39 AM MT): "ROW (v), your ONE SHEET as a proposal: no word against it."
 
