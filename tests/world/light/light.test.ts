@@ -70,6 +70,13 @@
 //      Dec 10, 2026, 7:04 PM MT and built on it until he says no; his fb41: "if they do, offer a cure"): a
 //      light made with no look handed lays the shadows of bodies that stand together paler, by the look's own
 //      reach, and a body alone as before.
+//  23. A PICTURE IS THE PICTURE OF ITS OWN STATE AND VIEW, WHATEVER WAS LAID BEFORE IT (the class of rule 20;
+//      found by the check of a game in play, tests/world/light/proof/in-play.json: on the thickest crowd of
+//      the first level the lit still after 30 pictures differed from a fresh page's in 17 px by 1 of 255.
+//      MEASURED cause, Dec 10, 2026, 7:22 PM MT: the pictures the map and the glow are laid from kept the
+//      size of the widest table laid before, so the drawing's filter read the same cells at other fractions
+//      of a larger picture). They are as large as a light that laid nothing before makes them, and hold the
+//      same bytes.
 // THE PLAYER'S WORDS (game-plan/GAME-PLAN-settings.md; handed to the light by `setWords`, each for itself, as the
 // scene hands them to its painters; null or absent is the setting's own start):
 //  13. `vfx_brightness_pct` (l.34: "Dims player weapon, explosion and mutation layers without dimming ...
@@ -87,6 +94,7 @@ import type { Sim, State } from '../../../src/sim/index';
 import { levelId } from '../../../src/sim/contract/data';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { landLook } from '../../../src/core/look/index';
+import type { Sprite } from 'pixi.js';
 import type { LandLook } from '../../../src/core/look/index';
 import { AFTER_LIGHT, GIVES_LIGHT, WHITE, createLightTable, viewOfState } from '../../../src/world/light/table';
 import { holdUntil } from '../floors/dev/courtyard-ride';
@@ -430,6 +438,26 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     expect(land.glow).toEqual(none.glow);
     expect(land.lights, 'a light that gives nothing is not a light: the live shapes alone').toBe(live);
     expect(none.lights).toBe(live);
+  }, RIDE_MS);
+
+  it('a picture after a wider one is laid from pictures as large as those of a light that laid none before, with the same bytes', () => {
+    const sim = bed();
+    const near = viewOfState(sim.state, 1920, 1080);
+    // the same middle seen from twice as far: a table of about twice the cells each way (the bed's own, no view of the game)
+    const far = { ...near, w: near.w * 2, h: near.h * 2, pxPerL: near.pxPerL / 2 };
+    const pictures = (light: ReturnType<typeof createLevelLight>) => [1, 2].map((i) => {
+      const source = (light.node.children[i] as Sprite).texture.source;
+      return { width: source.width, height: source.height, bytes: Array.from(source.resource as Uint8Array) };
+    });
+    const fresh = createLevelLight(dusk), played = createLevelLight(dusk);
+    fresh.begin(sim.state, 0, near, false);
+    played.begin(sim.state, 0, far, false);
+    expect(pictures(played)[0]!.width, 'the bed bites: the wider view is laid from a wider picture').toBeGreaterThan(pictures(fresh)[0]!.width);
+    played.begin(sim.state, 0, near, false);
+    expect(played.facts(), 'the bed bites: the same table').toEqual(fresh.facts());
+    const a = pictures(played), b = pictures(fresh);
+    expect(a.map((p) => [p.width, p.height]), 'the sizes of the map\'s and the glow\'s picture').toEqual(b.map((p) => [p.width, p.height]));
+    expect(a.map((p) => p.bytes), 'their bytes').toEqual(b.map((p) => p.bytes));
   }, RIDE_MS);
 
   it('a land with no preset is not lit: white, both nodes hidden', () => {
