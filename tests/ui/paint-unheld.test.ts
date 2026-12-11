@@ -10,11 +10,17 @@
 // picture (that is `Kit.late`'s); an asking in the menus or before any telling; an asking while a telling is
 // being carried out (the screen of the time before is drawn again without its rows then, by `Kit.hold`'s own
 // word: "a part asked meanwhile is" its stand-in). What the kit gives is not changed by the counting.
+// NOR A LAYING THAT IS NOT SHOWN (`Kit.aside`; MEASURED in a played ride, the computer's window, on this line
+// before this clause: the count held the Title's two paintings at a ride's first picture, asked by nothing a
+// player sees): a painter that lays a screen to learn what it asks for (`asksOf`) and one that lays a screen
+// off the picture tell the kit so, and what is asked meanwhile is not counted; a painter that shows is.
 // The register and the pictures of this file are made up; no number of the game, no screen's name.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { addressOf, readRegister, type Hold } from '../../src/ui/kit-register';
+import type { Composed, Item } from '../../src/ui/compose';
+import { addressOf, readRegister, type Hold, type Piece } from '../../src/ui/kit-register';
 import type { Kit, KitIo } from '../../src/ui/paint';
+import type { Rect } from '../../src/ui/window-rule';
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const fileOf = (name: string): string => `kit/${name}.webp`;
@@ -28,6 +34,10 @@ const RAW = {
 const { register: MADE_UP } = readRegister(RAW);
 const [IN_RUN, IN_OVER, IN_MENUS, IN_MENUS_TOO] = ['in_run', 'in_over', 'in_menus', 'in_menus_too'].map((name) => addressOf(fileOf(name))) as [string, string, string, string];
 const SINGLE = 'made_up/singles/one.webp';
+const BOX: Rect = { x: 0, y: 0, width: 80, height: 40 };
+const item = (piece: Piece): Item => ({ kind: 'rect', rect: BOX, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece });
+/** A screen of one plate, the row `part`. */
+const screenOf = (part: string): Composed => ({ items: [item({ part, pt: 1 })], controls: [], scrolls: [] });
 
 describe('the rows a painter asks for in a ride that the ride\'s holding does not name are counted by the loader', () => {
   let pixi: typeof import('pixi.js');
@@ -141,6 +151,36 @@ describe('the rows a painter asks for in a ride that the ride\'s holding does no
     await kit.asked!();
     expect(kit.unheld?.()).toEqual([]);
     expect(kit.late?.()).toEqual([SINGLE]);
+  });
+
+  it('what is asked while the kit is told of a laying aside is not counted, however deep the layings lie in each other; from the last one\'s end it is counted again', async () => {
+    const kit = await kitOf();
+    await kit.hold!(RUN, []);
+    kit.aside!(true);
+    expect(kit.texture(IN_MENUS)).toBeUndefined();
+    kit.aside!(true);
+    kit.texture(IN_OVER);
+    kit.aside!(false);
+    kit.texture(IN_MENUS_TOO);
+    expect(kit.unheld?.()).toEqual([]);
+    kit.aside!(false);
+    kit.texture(IN_OVER);
+    expect(kit.unheld?.()).toEqual([IN_OVER]);
+  });
+
+  it('a painter that shows a screen of a row the ride does not hold is counted; the same screen laid to learn what it asks for (`asksOf`) is not, and names the row as before', async () => {
+    const asking = await kitOf();
+    await asking.hold!(RUN, []);
+    expect(paint.asksOf(asking, screenOf('in_menus'))).toEqual([IN_MENUS]);
+    expect(asking.unheld?.()).toEqual([]);
+    // The learning over, the kit counts again.
+    asking.texture(IN_OVER);
+    expect(asking.unheld?.()).toEqual([IN_OVER]);
+    const shown = await kitOf();
+    await shown.hold!(RUN, []);
+    const painter = new paint.ScreenPainter(shown);
+    try { painter.show(screenOf('in_menus'), null, null); } finally { painter.destroy(); }
+    expect(shown.unheld?.()).toEqual([IN_MENUS]);
   });
 
   it('a row of the ride that failed is not given and not counted: the holding names it, and it stands in the faults', async () => {

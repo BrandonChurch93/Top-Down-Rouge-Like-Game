@@ -142,6 +142,14 @@ export interface Kit {
    */
   unheld?(): readonly string[];
   /**
+   * A LAYING THAT IS NOT SHOWN (`unheld`; MEASURED in a played ride on the line before this, the computer's
+   * window: the count held the Title's two paintings at a ride's first picture, asked by no screen a player
+   * saw). A painter that lays a screen no picture shows says so here, `true` before it and `false` after:
+   * what is asked of the kit meanwhile is not counted. Layings aside may lie in each other; the kit counts
+   * again when the last has ended. Nothing else of the kit hears it: what `texture` gives is the same.
+   */
+  aside?(on: boolean): void;
+  /**
    * THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load: "(1) the kit in two
    * parts"; MEASURED by the sheets builder at 12:44 AM MT on the built site, the iPad's window: the kit's 220
    * pictures are 26,413,464 B before the Title, the Title's own about 15 files). A kit made `behind` (`kitOf`'s
