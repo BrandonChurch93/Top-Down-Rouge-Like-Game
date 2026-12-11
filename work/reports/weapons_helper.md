@@ -2,6 +2,54 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2832 (the lead's wh39 of Dec 11, 10:27 AM MT): the cause named, the case made and held
+
+Head: `agent/weapons_helper-o2832` at 909b5fbda4f6f6644a4a271004985e6739e537a7, ONE head over main
+567ee9a466656a93f6da0c69238ac5473a6f54e5. One new file: tests/sim/weapons/steel_pulse_fallen.test.ts
+(the weapons builder's YES for its place, 10:33 AM). No file of src/ moved. MANIFEST not moved.
+
+THE CAUSE (traced Dec 10; this record below, "THE STRAY CAPSULE OVER THE ENEMIES' BUILDER'S HEAD TRACED"):
+- MEASURED Dec 10 on the enemies' builder's 1b7666af, ride LA2.5, seed 20261202, tick 34,682: the Steel
+  line's pulse pushed body 2132 (a regular Light Pack Flanker); on the same tick the Fire line, which acts
+  after the Steel line in the same step (src/sim/weapons/mutation.ts, tickMutations l.633 to l.649, "in
+  the order of the lines"), took the rest of its health; the rules listed its capsule when every line was
+  through (showPulsed l.353); the enemies' cleanUp took the dead body off the list as the tick ended. A
+  witness that read the list at the tick's end alone called the capsule a stray.
+- NO FAULT, by the lead's rule of Dec 10, 2:46 PM: "the witness asks that each mark of a push belongs to a
+  body that stood in the list when the push was dealt, not at the ticks end". The cure was the witness's,
+  and it is on main: MEASURED today `git merge-base --is-ancestor 79b63ccc 567ee9a4` and `... 3938e4f0
+  567ee9a4`, exit 0 each; tests/sim/weapons/steel_pulse_loop.test.ts of main l.251 to l.261 names the
+  trace, l.514, l.587, l.626 count `fallen`. 1b7666af itself is NOT under main (exit 1).
+- STATED (floor reader 2, 8:10 AM): every ride of main's file logs "dead on the pulse's tick 0": on main
+  the widened clause holds nothing. Hence the made case.
+
+WHETHER A PLAYER MEETS IT (STATED, read from the code; no page driven): only with the Steel line at its
+last stage (the pulse comes when the knight is hurt) and another line killing a pushed body on that same
+tick. What shows is one tick's push mark for a body that dies on that tick. No rule of the plan is
+broken; not a fault of the first ten minutes.
+
+MY PICK (rule 24): the lead asked a failing test. There is no fault, so no test of the rule fails on main
+honestly. I hold the case by a MADE case, green on main, with a red control inside and a cut outside:
+- MEASURED `npx vitest run tests/sim/weapons/steel_pulse_fallen.test.ts`: Test Files 1 passed, Tests 4
+  passed (227 ms). Its line: "the scout's hit {step 31, amount 5.55}, the body left 2.775; tick 32, body 1;
+  hit by [mutation_fire], killed by mutation_fire; capsules 1, of a body in the list as the tick ends 0".
+- The four: the case is what is asked; the owner takes the dead body off the list and moves it no more;
+  THE CAPSULE IS LISTED ALL THE SAME (from the knight's place, as wide as the body, from = until = the
+  tick; none the tick after); RED CONTROL, the narrow reading counts 0 owned of 1: the stray of the row.
+- A CUT, MEASURED: showPulsed made to skip a gone body (`if (!end || e.gone) continue;`): Tests 2 failed,
+  2 passed (the third and the fourth). The file put back from /tmp; `git status` clean of src/.
+- MEASURED `npx tsc --noEmit -p .`: no line of output.
+- Two things found making it, both said in the file's header: (1) at the weapons' grid's quarter of the
+  view's width the Fire line's trail never reached the body in 400 steps (the Boar Raider is slower than
+  the knight): the body is put at `NEAR`, a quarter of that quarter; (2) the scout's first hit (step 22) is
+  the line's Burn (`kind: 'status'`): the statuses' beat comes before the lines, the body is dead before
+  the pulse and the pulse lays no push: no case; the second (step 31), the trail's own, is the case.
+- The whole `npm test`: NOT RUN.
+
+LEFT of the row: one run of steel_pulse_loop.test.ts over 1b7666af when the enemies' boxes land on main
+(its owner's or the floor's). The frame.ts part taken from the weapons builder at 10:33 AM: l.1443 to
+l.1652, in tests/sim/weapons/frame_status_clauses.test.ts (his l.951 to l.1418).
+
 ## LOT AD (the keeper's deal of 7:41 AM): TWELVE OLD ROWS READ AGAINST MAIN, EACH TEST RUN ALONE (7:59 AM, clock read)
 
 Rows read whole in work/OWED.md rev 296 (2ca91935b4d88c8e9efd45ccb8581b5293090de7). Main
