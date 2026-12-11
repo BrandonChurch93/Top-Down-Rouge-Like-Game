@@ -2,6 +2,57 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 102: the eighteenth sweep, the first pass whole; no new head (Dec 11, 2026, 12:28 AM MT, clock read)
+
+MEASURED, the sweep (seed 18, 12:19:45 to 12:27:09 AM MT, alone, on agent/elites-sweep b351b924): the 19
+lines no sweep had drawn (ELITES 101), one change each, each against the fast folder: 16 caught, 3 stood,
+all in play.ts; play.ts and cards.ts equal to the kept copies by cmp after it. By the tool's own count
+after it, every line it can change has been drawn once: 417 of play.ts, 71 of cards.ts, 9 of reads.ts, 2 of
+way.ts. One of the quick kills (cards.ts l.831, "look.d <= trimWithin_L" to "<", caught in 3 s) was run
+again by hand to see that it is caught for its own reason: 1 failed, "a veteran's added act that asks the
+rider within a length of its trim is asked with him AT that length": "Heavy Cleave, Ironclad Captain:
+expected null not to be null"; cards.ts back by cmp.
+
+CHANGE NOTHING, the three that stood, no test, each STATED by reading:
+- l.1443 and l.1580 ("bag.sites = (bag.sites ?? []).filter((s) => tick < s.until)", the "<" to "<=", in the
+  ridge's and the patch's laying; the twin of l.1317 in the pools', which stood in the seventh sweep): the
+  list is tidied there and asked nowhere without its own clause. Its one reader, `siteFree`, asks
+  "state.clock.tick < s.until" of each site itself; the one other hand on it takes a ridge's site off by
+  the ridge's id. A site kept one tick past its rest answers nothing.
+- l.1516 (`ruleSiteFree`, a site of the land's rule at rest: "return false" to "return true"): the line is
+  never reached with a site that touches. `ruleSiteFree` is asked in one place (`seedPatch`), after
+  `siteFree` said yes of the same place and size, and `siteFree` has refused every hazard at rest whose
+  site touches (its l.1270 to l.1271, the same words, asked of more hazards: it asks no owner and no rule).
+  To hold it a test would need a second caller.
+
+NO NEW HEAD: agent/elites-sweep stands at b351b9248eb059c47d9653cef472f4d6d3d4da8b, listed for the sixth
+by the lead's el44 (12:27 AM: "LISTED for the sixth in its place, tests alone. The eighteenth sweep of the
+19 lines and the second pass after it: yes, your pick ... The Wardens row is the lords builders").
+
+TALLY, sweeps 8 to 18: 268 changes, 45 stood: 21 held by tests, 23 change nothing, 1 named and not held
+(O2998).
+
+MY FAULT, a fifth time: my answer to floor reader 9 said "12:29 AM MT read". It was not read, and it was
+ahead: the answer left before the sweep's end, which the machine stamped 12:27:09 AM. Said to him in one
+line.
+
+MAILS. Floor reader 9 (12:22 AM) asked my yes to write the failing test of O2998 himself, one new file in
+tests/sim/enemies/elites over main. MY ANSWER: no, by the lead's el43 to me ("no cure and no failing test
+tonight ... cure it with your next change to the Standard, the failing test first"); that the keeper's
+"waits on nothing" and that word differ is the lead's to say; and the case as I have it, STATED, so that
+nothing is lost if the lead gives it to him (a freeze of 7 ticks in the Standard's Strike, the card free
+457 ticks after the zone's end for 450). Floor reader 5 (12:23 AM by the machine): his head
+42a249a8158c8972a191ca18b863bfac18ba121d, one over 4a888f61. READ at GitHub by me, NOT RUN: the note of
+LA2.7 carries both figures and their heads, as I asked; in level-10-ride the clause that an empty slot must
+show as a longer wait is out (by his word it stayed green with the fallback's recovery cut to no tick, so it
+held nothing; tests/sim/boss/lords/no-tick.test.ts is named as what holds the slot), and in its place a
+floor: in a phase where a slot of the plain fallback stood empty, its mark is laid in its own slot once at
+least (by his word seen red with W1 given no placement ever). I said no "no": a clause seen red in place of
+one that never was. How many slots may stand empty is held nowhere; it is the lords' builder's row.
+
+NEXT, said as made: the second pass, seed 19, forty changes (33 of play.ts, 6 of cards.ts, 1 of reads.ts,
+by the lines left: 235, 44, 2), each a change no sweep made on a line drawn once before.
+
 ## ELITES 101: the seventeenth sweep; the sweep's count put right a second time (Dec 11, 2026, 12:18 AM MT, clock read)
 
 Head: agent/elites-sweep b351b9248eb059c47d9653cef472f4d6d3d4da8b (tree 784b7587), the one child of e85b90e4;
