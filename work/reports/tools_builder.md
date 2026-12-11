@@ -1,5 +1,35 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE CLASH MEASURE AGAINST THE SEVENTH AS CUT (none), AND MY NEXT BY RULE 24: the hook of tests/tools/pre-push.test.ts carries a time limit of its own. Head agent/tools-pre-push-limit b2dacb2be0bef76fce26a1c7e6ccc18c9e52c889 over main c8fa7029. Dec 11, 2026, 3:50 PM to 4:10 PM MT.
+
+THE ORDER. The lead's tb217 (3:50 PM): "a53acf9e ... is named for the lot after the seventh ... Your clash measure: measure again against the seventh as cut, 6dd70212 on trial/t67-cut. O2789 closes on your run of 2:37 PM. Question 18 of the knights painter stands: you take his seven expected fails out once 17df4397 is on main. You are idle by my read: take your next by rule 24."
+
+### The clash measure: a53acf9e against 6dd702129349d2a79707525122b212b717a87168. MEASURED by the API, no fetch, no checkout
+
+The cut is 331 ahead of main c8fa7029, 0 behind, merge base c8fa7029 (compare). The three files my head changes have at the cut the same blob ids as on main (skips.list.ts 9e586324, skips.test.ts d050dcce, guards.list.ts 36d340a4), so the join takes mine whole; `git merge-file` of each: exit 0, 0 knots. STATED: the cut's list of skips is main's, so skips --check on the join reads the same 170 places. NOT RUN: any test on the join. Mailed 3:52 PM.
+
+Beside it: screens helper 2 asked (3:19 PM) my yes to his untie of tests/tools/skips.list.ts in his merge of main (main's notes kept, his three blocks kept, main's eight rows less the two it.fails his cures lift); YES given; if his head and a53acf9e knot at a join, the untie is mine.
+
+### The pick by rule 24, and why
+
+My unit has no open row that waits on me (OWED rev 303, read by the API at 6fb3f5b7: every row of mine is in a head the lead holds, or measured, or answered; O1962 names tools/view.mjs but is the giants' painter's by his own line). So I took the time-limit red my own whole run met at 3:05 PM (section below this one): every seat's quick check and every whole run rides that file.
+
+### The find. MEASURED on main c8fa7029 on my seat (4 cores)
+
+The last group of tests/tools/pre-push.test.ts starts the real script nine times beside each other in one beforeAll; each call rides `nice npx vitest run` over a small folder. One call alone: 3.0 to 3.5 s; nine at once: 10.9 s (scratch /tmp/g/q/pp-par.mjs, a probe). The file alone: 11.5 s, three runs (3:55 PM). The 47.76 s "alone" of 3:11 PM that I mailed at 3:18 PM and 3:52 PM was a slow run whose cause I do not know (the seat was resumed at about 3:13 PM); CORRECTED here and in the hand-in.
+
+Beside a whole list that is not niced the nine wait for the cores: in whole runs of tests/tools the file took 63.8 s (65 files, 1:34 PM), 95.4 s (3:13 PM), 115.4 s (4:05 PM, green, with the cure), and over 120,000 ms in the hook at 3:05 PM (red). The hook shared the tests' limit of 120,000 ms.
+
+A probe (STATED until a test holds it; /tmp/g/q/busy-run.sh): the file ridden beside loops that are not niced. 8 loops: exit 0, 86.9 s. 16 loops, main's file: exit 1, HookTimeoutError at 120,000 ms, 23 passed and 8 skipped (3:57:47 to 4:00:02 PM). 16 loops, with the cure: exit 0, 31 of 31, 197.4 s (4:00:57 to 4:04:28 PM).
+
+### The cure: b2dacb2b, one commit, one file (tests/tools/pre-push.test.ts, +21 -4), no file of tools/ or of src
+
+The beforeAll carries RIDES_LIMIT_MS, ten minutes; the tests keep 120,000 ms. PICK, marked in the file with the measures: longer than the longest whole run of tests/tools measured (438 s) and the file's own time together, since the nine cannot wait longer than the list beside them rides; the lead's rule names floors only. No red-first test: a time limit has no test to go red but the run itself; the red is the whole run of 3:05 PM and the probe above. To undo: set it to FILE_LIMIT_MS.
+
+MEASURED on b2dacb2b, alone, 4:05:12 to 4:10:06 PM: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/tools` exit 0, 47 files of 47, 915 passed, 7 expected fail, 171.64 s; `npm run build` exit 0, 35.55 s. The join: the cut's and the seventh's pre-push.test.ts are one blob (8f6b51ef), two changes far from mine; `git merge-file` exit 0.
+
+NOT RUN: the whole npm test, the gate, marks, pack makers, the whole page check, the played check, page-opens (no file of src), any test on a join.
+
 ## O1932: THE OWNERS' ANSWERS ARE IN THE TWO LISTS. Head agent/tools-o1932-owners a53acf9e9ecaaf9e0bf03770e0a3455f6f771d05 over main c8fa7029. Dec 11, 2026, 2:38 PM to 3:18 PM MT.
 
 THE ORDER. The keeper, 8:27 AM: "one LOW mail to each of the 25 owners with his rows by file, the answers written into the two lists' heads, red first". The lead's tb216 (2:36 PM): "the mails of O1932 go".
