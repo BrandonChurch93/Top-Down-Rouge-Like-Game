@@ -3,6 +3,15 @@
 
   python3 src/world/bodies/big/dev/fight-stills-sheet.py <stills' folder> <part folder> "<the body's name>" "<what the ride is, in words>"
         "<a line of what is seen>" "<row's words>=<cell>,<cell>,..." ... [close=<cell>,<cell>,...]
+        [name=<a word>] [cut=<left>,<right>,<up>,<down>] [laid=<run's folder>=<what was laid over the tree for that run, in words>] ...
+
+`name=`: a further sheet of one part: the record is fight-stills-sheet-<a word>.json (fight-stills-sheet.json
+where none is given), so that a second sheet of a body does not write over the first's record. `cut=`: the cells'
+cut round the body's feet in px of the window, where the sheet's own (150,250,240,65) hides what the row is of.
+`laid=`: a run whose
+stills were made with files of ANOTHER HEAD laid over the tree by single files and put back (the tree and `main` the
+sheet names are then not that run's whole truth): the words are written in the record with every cell of that run,
+and the row's own words must say it to the eye.
 
 <stills' folder> holds one folder a run of
     node src/world/bodies/big/dev/still.mjs --replay <ride> --fight <n> --moment <phase>:<card>:<share> --nth <k> --pack kept
@@ -22,7 +31,7 @@ a row a line of the call; BELOW the cells named by `close=` with each pixel twic
 
 PROVED before a sheet is written: every still is the facts' own (its sha256), is of the painter `item`, and no two
 cells of the sheet are one picture. Writes `Dusk Knight - Work In Progress - <what>, <main> - <W>x<H>.jpg` (JPEG,
-quality 92) and fight-stills-sheet.json into <part folder>/proof/ (for each cell its step, its still's sha256, its
+quality 92) and fight-stills-sheet.json (see `name=`) into <part folder>/proof/ (for each cell its step, its still's sha256, its
 cut, and `again`: the line that makes its still again from the ride). Reads no clock and no random number; no number
 of the game is typed.
 """
@@ -50,7 +59,13 @@ def main():
     if len(sys.argv) < 7:
         sys.exit(__doc__)
     stills, part, body_name, ride_words, seen = sys.argv[1:6]
-    specs = [a for a in sys.argv[6:] if not a.startswith('close=')]
+    global LEFT, RIGHT, UP, DOWN
+    specs = [a for a in sys.argv[6:] if not a.startswith(('close=', 'name=', 'laid=', 'cut='))]
+    for a in sys.argv[6:]:
+        if a.startswith('cut='):
+            LEFT, RIGHT, UP, DOWN = (int(n) for n in a[len('cut='):].split(','))
+    slug = next((a[len('name='):] for a in sys.argv[6:] if a.startswith('name=')), '')
+    laid = dict(a[len('laid='):].split('=', 1) for a in sys.argv[6:] if a.startswith('laid='))
     close = next((a[len('close='):].split(',') for a in sys.argv[6:] if a.startswith('close=')), [])
     facts_of, place = {}, {}
 
@@ -81,9 +96,13 @@ def main():
         x0, y0 = min(max(x0, 0), s['width'] - LEFT - RIGHT), min(max(y0, 0), s['height'] - UP - DOWN)
         cut = Image.open(path).convert('RGB').crop((x0, y0, x0 + LEFT + RIGHT, y0 + UP + DOWN))
         word = ' '.join(x for x in (s.get('phase') or 'no fight stands', s.get('attack') or '') if x)
+        # a still after the fight left the rules (still.mjs, --past-end): what the dead item its painter was handed said
+        handed = s.get('handed') if s.get('pastEnd') else None
+        if handed is not None:
+            word += f", the dead item says diedIn {handed['diedIn']}" if handed.get('diedIn') else ', the dead item says no diedIn'
         again = (f"node src/world/bodies/big/dev/still.mjs --replay {s['replay']} --fight {facts['fight']} --moment \"{':'.join(str(m) for m in facts['moment'])}\" --nth {facts['nth']} --pack kept"
-                 + (f" --after {after}" if after else ''))
-        return {'name': name, 'again': again, 'cut': cut, 'step': s['step'], 'tick': s['tick'], 'word': word, 'sha256': s['sha256'], 'box': [x0, y0, LEFT + RIGHT, UP + DOWN],
+                 + (f" --after {after}" if after else '') + (' --past-end on' if s.get('pastEnd') else ''))
+        return {'name': name, 'again': again, 'cut': cut, 'handed': handed, 'laid': laid.get(run), 'step': s['step'], 'tick': s['tick'], 'word': word, 'sha256': s['sha256'], 'box': [x0, y0, LEFT + RIGHT, UP + DOWN],
                 'window': s['window'], 'pxPerL': s['pxPerL'], 'replay': s['replay'], 'pack': facts['pack'], 'browser': facts['browser'], 'fight': facts['fight']}
 
     rows = []
@@ -166,8 +185,8 @@ def main():
               'madeWith': {p: sha(os.path.join(ROOT, p)) for p in changed if os.path.isfile(os.path.join(ROOT, p))},
               'notTheBuild': True, 'ride': ride_words, 'replay': one['replay'][0], 'replaySha256': sha(os.path.join(ROOT, one['replay'][0])), 'window': one['window'][0],
               'pxPerL': pxs, 'fight': int(one['fight'][0]), 'pack': one['pack'][0], 'browser': one['browser'][0], 'cutPx': {'left': LEFT, 'right': RIGHT, 'up': UP, 'down': DOWN},
-              'rows': [{'words': w, 'cells': [{k: c[k] for k in ('name', 'step', 'tick', 'word', 'pxPerL', 'sha256', 'box', 'again')} for c in r]} for w, r in rows], 'close': close, 'seen': seen}
-    with open(os.path.join(ROOT, proof, 'fight-stills-sheet.json'), 'w') as f:
+              'rows': [{'words': w, 'cells': [{k: c[k] for k in ('name', 'step', 'tick', 'word', 'pxPerL', 'sha256', 'box', 'again', 'handed', 'laid') if c[k] is not None} for c in r]} for w, r in rows], 'close': close, 'seen': seen}
+    with open(os.path.join(ROOT, proof, f"fight-stills-sheet{'-' + slug if slug else ''}.json"), 'w') as f:
         json.dump(record, f, indent=1)
         f.write('\n')
     print(f'fight stills sheet: {proof}/{name}  {size} B')

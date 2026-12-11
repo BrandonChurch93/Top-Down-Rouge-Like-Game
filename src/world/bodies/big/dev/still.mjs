@@ -97,6 +97,10 @@
 //                                      the scene's item alone (`item`: the game as it is) and by the rules (`rules`:
 //                                      the page hands the item the rules' aim and the Crank Wind's count, dev.ts,
 //                                      spinFromRules); the facts say the count handed and the fight's word at each
+//   --past-end on                   with --after: a tick after the fight has left the rules is drawn too (a boss that is
+//                                      not the level's last leaves the rules' fight at its kill), the game as it is alone
+//                                      (`item`), its place the last the fight said, the view the rules' own (dev.ts, where),
+//                                      and the dead item's own words as the scene handed them last (dev.ts, painted)
 // The page is served by the pinned Vite from the source, with the repo's own config and no build: nothing here
 // is in dist/. The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs
 // has it. Everything goes to out/work/giants/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
@@ -170,6 +174,8 @@ if (clipBox && !(clipBox.w > 0 && clipBox.h > 0 && clipBox.left >= 0 && clipBox.
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
 /** `--after 0,9,16`: the ticks after the moment's first at which a still is made, in place of the one moment's. */
 const AFTER = typeof a.after === 'string' ? a.after.split(',').map(Number) : null;
+/** `--past-end on`: with --after, a tick after the fight has left the rules is drawn too, the game as it is alone. */
+const PAST_END = a['past-end'] === 'on';
 if (AFTER && !AFTER.every((k, i) => Number.isInteger(k) && k >= 0 && (i === 0 || k > AFTER[i - 1]))) { console.error(`big still: --after takes ticks from 0 in rising order, not "${a.after}"`); process.exit(1); }
 /** `--keys whole` or `--keys 30`: no still; every step of the fight (or that many seconds of it) from its warning, with the key the body's code named. */
 const keysS = a.keys === 'whole' ? -1 : typeof a.keys === 'string' ? Number(a.keys) : 0;
@@ -410,10 +416,27 @@ try {
     const on = from0 + Math.floor(span * Number(M_SHARE ?? 0.5));
     if (AFTER) {
       // a still a tick asked, the game as it is (`item`) and the painter told by the rules (`rules`), the same step
-      let asked = 0;
+      let asked = 0, last = null;
       for (const k of AFTER) {
         const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${from0 + k}`));
+        if ((g === null || g.view === undefined) && PAST_END && last !== null) {
+          // `--past-end on`: no fight stands (a boss that is not the level's last leaves the rules' fight at its kill):
+          // the game as it is alone (`item`), at the rules' tick asked, the body's place the last the fight said
+          const w = await page.evaluate(([n, tick]) => {
+            for (let i = 0; i < n; i++) { const now = window.bigDev.where(); if (now === null) return null; if (now.tick >= tick) return { ...now, step: window.showcase.run().step }; window.showcase.advance(1); }
+            return null;
+          }, [info.steps, from0 + k]);
+          if (w === null) { failed = true; console.error(`big still: ${name}: the ride is over before the tick ${k} after the moment`); break; }
+          const shot = await page.evaluate(async () => { window.bigDev.says('item'); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; });
+          const out = `${OUT}/${TAG}-${name}-after${String(k).padStart(3, '0')}-item.png`;
+          const sha256 = save(out, shot.url);
+          facts.push({ file: out, window: name, width, height, replay: REPLAY, after: k, step: w.step, tick: w.tick, fight: FIGHT, phase: null, attack: null, until: null, body: last.body, view: w.view, pxPerL: Math.max(width / w.view.w, height / w.view.h), painter: 'item', pastEnd: true, lastOfFight: { tick: last.tick, phase: last.phase, attack: last.attack }, handed: shot.painted ? { id: shot.painted.id, now: shot.painted.now, deadAt: shot.painted.deadAt, diedIn: shot.painted.diedIn, stand: shot.painted.stand, flags: shot.painted.flags } : null, spin: null, key: null, word: null, speed: null, sha256 });
+          console.log(`big still: ${out}  ${width}x${height}  step ${w.step}, tick ${w.tick} (${w.tick - from0} after): no fight stands (the last it said: tick ${last.tick}, ${last.phase} ${last.attack}); painter item; the item its painter was handed last: ${shot.painted ? JSON.stringify({ now: shot.painted.now, deadAt: shot.painted.deadAt, diedIn: shot.painted.diedIn, stand: shot.painted.stand }) : 'none'}`);
+          asked += 1;
+          continue;
+        }
         if (g === null || g.view === undefined) { failed = true; console.error(`big still: ${name}: the fight is over before the tick ${k} after the moment`); break; }
+        last = g;
         const run = await page.evaluate(() => window.showcase.run());
         for (const mode of ['item', 'rules']) {
           const shot = await page.evaluate(async ([m]) => { window.bigDev.says(m); const url = await window.showcase.gamePng({ alpha: 1 }); return { url, painted: window.bigDev.painted() }; }, [mode]);

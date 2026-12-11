@@ -479,7 +479,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     const named: { frame: string; over?: { frame: string } | undefined; away?: boolean | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
     // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
     const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away) };
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away), deadAt: item.deadAt ?? null, diedIn: item.diedIn ?? null, stand: item.stand ? { ...item.stand } : null };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -497,7 +497,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1 } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1; /** the dead item's own words, as the scene said them: the tick it died, the word of its last state, how its part stood */ deadAt: number | null; diedIn: WorldItem['diedIn'] | null; stand: WorldItem['stand'] | null } | null = null;
 const painted = (): typeof last => last;
 
 /** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */
