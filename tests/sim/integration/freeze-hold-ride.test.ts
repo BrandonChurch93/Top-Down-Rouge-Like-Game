@@ -93,10 +93,12 @@
 //     not held has, after the move, every hazard of its own that was in its tell with the `liveAt` and
 //     the `endAt` it had;
 //   the watch moved nothing; and the bed's guards find no fault.
-// THREE CLAUSES STAND AS EXPECTED FAILURES, the failing test first (the lead's rulings ct65 and ct69 of
+// THREE CLAUSES STOOD AS EXPECTED FAILURES, the failing test first (the lead's rulings ct65 and ct69 of
 // Dec 10, 2026, 1:16 and 1:57 PM MT, on LR80; the keeper's rows not yet numbered; the cure is the
 // enemies', in src/sim/enemies/index.ts), each one test over all the rides, since a ride that met none
-// would pass; each has its row in tests/tools/skips.list.ts:
+// would pass; each has its row in tests/tools/skips.list.ts. TWO STAND SO STILL, (a) and the body of an
+// event. (b) IS TURNED TO A PLAIN CLAUSE (Dec 11, 2026, over the rider and field builder's cure of O2842,
+// agent/rider-held-strike, the code bf45b6c5: "a held body's strike waits"), its row taken out:
 //   (a) "the enemy-to-enemy separation moves no frozen body": a frozen body in no part of a card, with no
 //     push waiting on it, stands after the move where it stood (the clause above of a body in a part of
 //     its card, asked of the rest);
@@ -896,7 +898,7 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     expect(all((s) => s.crowd, STAGE.seen.crowd)).toBe('');
   });
 
-  it.fails(`${EXPECTED}, the strike of a card): (b) "a frozen body lands no strike": on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
+  it(`(b) "a frozen body lands no strike" (the lead's ruling ct65 of Dec 10, 2026, 1:16 PM MT, on LR80; cured by O2842, the rider and field builder's): on the four rides and on the stage no hit on the knight names a body that stands frozen on that step with an attack that is no touch`, () => {
     expect(all((s) => s.struck, STAGE.watch.struck)).toBe('');
   });
 
