@@ -2585,6 +2585,7 @@
     "menu.save.export_btn": "Export code",
     "menu.save.export_code": "EXPORT CODE",
     "menu.save.export_done": "Save code copied.",
+    "menu.save.export_none": "Nothing of this save can be read.",
     "menu.save.import_btn": "IMPORT",
     "menu.save.import_cleared": "Lands and levels cleared",
     "menu.save.import_gold": "Gold",
