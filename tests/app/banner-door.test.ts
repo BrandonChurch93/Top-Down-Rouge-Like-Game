@@ -30,6 +30,7 @@ import { SoundSession } from '../../src/sound/session';
 import type { Moves } from '../../src/sound/count';
 import type { Signal } from '../../src/sound/triggers';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
+import { LAND_REFUSED } from '../../src/ui/land-refused';
 import { OFFERS, press as pressNotice } from '../../src/ui/binders/save_notices';
 import type { Trouble } from '../../src/ui/binders/save_notices';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -52,6 +53,7 @@ const RESTART = 'run.pause.restart';
 const LEAVE = 'run.pause.leave';
 const LEAVE_END = 'run.pause.leave_end_btn';
 const CANCEL = 'run.pause.leave_cancel';
+const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
 const LOST_RESUME = 'run.ctrl.lost_resume';
 const MAIN = 'main_menu';
 const HUD = 'hud';
@@ -327,6 +329,82 @@ describe('a page whose storage refuses (GAME-PLAN-systems.md l.576; LEAD-RULINGS
     expect(on.core.banner()).toBeNull();
     expect(on.core.act(RETRY)).toBe('none');
     expect(on.core.screen().id).toBe(HAND);
+  }, TEST_MS);
+
+  it('the death moment is the ride\'s still: none while it counts, the banner on the results it opens', async () => {
+    const on = await fresh(WINDOWS[0]!);
+    await refuse(on);
+    riding(on);
+    const state = on.core.state()!;
+    state.rider.reviveLeft = 0;
+    state.rider.hp = 0;
+    while (on.core.state()!.run.end === null) on.core.step();
+    expect(on.core.ui().deathMomentLeft ?? 0).toBeGreaterThan(0);
+    expect(on.core.banner()).toBeNull();
+    expect(on.core.act(RETRY)).toBe('none');
+    while ((on.core.ui().deathMomentLeft ?? 0) > 0) on.core.step();
+    expect(on.core.banner()).toBe(STORAGE);
+  }, TEST_MS);
+
+  it('while Save and leave is on its way to the store the Leave screen is frozen (exact rules G6): the banner stands and its offer takes no press; it does once the store has answered', async () => {
+    const on = await fresh(WINDOWS[0]!);
+    riding(on);
+    paused(on.core);
+    await settled(on.a);
+    await refuse(on);
+    expect(on.core.act(LEAVE)).not.toBe('none');
+    on.core.step();
+    const leave = on.core.screen().id;
+    expect(on.core.act(SAVE_AND_LEAVE)).toBe('screen');
+    expect(on.core.banner()).toBe(STORAGE);
+    expect(on.core.act(RETRY), 'frozen').toBe('none');
+    await settled(on.a);
+    on.core.step();
+    expect(on.core.screen().id, 'the write failed: the Leave screen stands').toBe(leave);
+    expect(on.core.banner()).toBe(STORAGE);
+    expect(on.core.act(RETRY)).not.toBe('none');
+  }, TEST_MS);
+
+  it('the wait for a land and the plate of a land that did not load say none and take no offer; the screen the way back returns to says the banner', async () => {
+    const on = await fresh(WINDOWS[0]!);
+    await refuse(on);
+    const before = on.core.screen().id;
+    expect(on.core.banner()).toBe(STORAGE);
+    on.core.onLandAsk = () => {};
+    expect(on.core.act(RIDE)).not.toBe('none');
+    expect(on.core.asking()).toBe(true);
+    expect(on.core.banner()).toBeNull();
+    expect(on.core.act(RETRY)).toBe('none');
+    on.core.landAnswer(false);
+    expect(on.core.screen().id).toBe(LAND_REFUSED);
+    expect(on.core.banner()).toBeNull();
+    expect(on.core.act(RETRY)).toBe('none');
+    expect(on.core.act(BACK)).toBe('screen');
+    expect(on.core.screen().id).toBe(before);
+    expect(on.core.banner()).toBe(STORAGE);
+  }, TEST_MS);
+
+  it('the plate of a loop that threw says none and takes no offer, over a Pause that said it', async () => {
+    const thrown = await fresh(WINDOWS[0]!);
+    await refuse(thrown);
+    riding(thrown);
+    paused(thrown.core);
+    expect(thrown.core.banner()).toBe(STORAGE);
+    thrown.core.halt();
+    expect(thrown.core.halted()).toBe(true);
+    expect(thrown.core.banner()).toBeNull();
+    expect(thrown.core.act(RETRY)).toBe('none');
+  }, TEST_MS);
+
+  it('a stored ride played back says none and takes no offer, over a Pause that said it', async () => {
+    const played = await fresh(WINDOWS[0]!);
+    await refuse(played);
+    riding(played);
+    paused(played.core);
+    expect(played.core.banner()).toBe(STORAGE);
+    played.core.setPlayback(true);
+    expect(played.core.banner()).toBeNull();
+    expect(played.core.act(RETRY)).toBe('none');
   }, TEST_MS);
 
   it('Controller lost says none, over live play and over Pause: its one press clears it (exact rules I5), and Pause under it says the banner again', async () => {
