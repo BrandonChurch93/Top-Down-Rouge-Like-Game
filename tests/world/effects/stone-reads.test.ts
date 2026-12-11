@@ -38,17 +38,66 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
   const FOOT = R * STONES.share * STONE_TRACE.fromStone;
   const LONG = R * STONE_TRACE.bitOfHit;
   const GAP = R * STONE_TRACE.gapOfHit;
+  /** How long a laid length is, in L: the bolt stands upright in its frame, its foot on the frame's own anchor (layBolt), so its length is its drawn height times the anchor's share. */
+  const longOf = (p: Pic): number => p.sy * book(BOLT)!.ay;
   /** How far behind the stone the far end of the farthest length lies (the way is 0: behind is toward less x); 0 where no length is laid. */
-  const reach = (pics: Pic[], x: number): number => paint(pics).reduce((far, p) => Math.max(far, x - p.x + LONG), 0);
-  it('a stone long in flight whose way turned a step ago lays no length; each length comes when the stone has flown its whole reach and one step since the turn (it is drawn up to a step behind its place), and none sooner', () => {
+  const reach = (pics: Pic[], x: number): number => paint(pics).reduce((far, p) => Math.max(far, x - p.x + longOf(p)), 0);
+  /** Where length `bit` (from 1) begins behind the stone: the foot, and the lengths and gaps before it. */
+  const begins = (bit: number): number => FOOT + (bit - 1) * (LONG + GAP);
+  it('a stone long in flight whose way turned a step ago lays no length; each length BEGINS when the stone has flown one step and to that length\'s near end since the turn (it is drawn up to a step behind its place), and none sooner', () => {
     const whole = paint(fly()).length;
     expect(whole).toBe(STONE_TRACE.bits);
     expect(paint(fly({ arc: STEP }))).toEqual([]);
     for (let bits = 1; bits <= STONE_TRACE.bits; bits++) {
-      const needs = STEP + FOOT + bits * LONG + (bits - 1) * GAP;
+      const needs = STEP + begins(bits);
       expect(paint(fly({ arc: needs * 0.999 })).length, `just short of ${bits}`).toBe(bits - 1);
       expect(paint(fly({ arc: needs * 1.001 })).length, `just over ${bits}`).toBe(bits);
     }
+  });
+  // THE LENGTHS GROW IN (the keeper's row of this painter's own naming, his mail of Dec 10, 2026, 5:03 PM MT: "after a turn four ticks with no trace, then
+  // lengths pop in whole"; kit/FAULTS.md, flicker or pop). SEEN on the leaf of the corner (assets-src/fx-stone/proof, 0bf365ce): a length stood whole on the
+  // tick it first fitted and was not there the tick before. RED before the cure: between its near end and its far end a length was not laid at all.
+  it('NO LENGTH POPS IN WHOLE: from its near end on a length is laid as long as the ground flown gives it, its foot where the whole length\'s foot lies, its far end on that ground\'s end; whole, it is the length it was', () => {
+    const at = stone().x;
+    for (let bits = 1; bits <= STONE_TRACE.bits; bits++) {
+      let before = 0;
+      for (let k = 1; k <= 8; k++) {
+        const got = (LONG * k) / 8;
+        const laid = paint(fly({ arc: STEP + begins(bits) + got }));
+        expect(laid.length, `length ${bits}, ${k} eighths`).toBe(bits);
+        // the lengths are laid from the stone out: the last is the one that grows
+        const last = laid[laid.length - 1]!;
+        expect(at - last.x, `length ${bits}: its foot`).toBeCloseTo(begins(bits), 9);
+        expect(longOf(last), `length ${bits}, ${k} eighths: as long as the ground gives`).toBeCloseTo(got, 9);
+        expect(longOf(last)).toBeGreaterThan(before);
+        before = longOf(last);
+        // and every length before it is whole
+        for (const p of laid.slice(0, -1)) expect(longOf(p)).toBeCloseTo(LONG, 9);
+      }
+      // past its far end it grows no more
+      expect(longOf(paint(fly({ arc: STEP + begins(bits) + LONG * 1.2 }))[bits - 1]!)).toBeCloseTo(LONG, 9);
+    }
+  });
+  it('a length that grows is the bolt\'s own shape at its length, not a whole bolt cut nor a broad one squeezed: its breadth to its length as the whole length\'s, and its strength the whole one\'s', () => {
+    const whole = paint(fly())[0]!;
+    const half = paint(fly({ arc: STEP + FOOT + LONG / 2 }))[0]!;
+    expect(half.sx / half.sy).toBeCloseTo(whole.sx / whole.sy, 12);
+    expect(half.sy).toBeCloseTo(whole.sy / 2, 9);
+    expect([half.alpha, half.tint, half.rot]).toEqual([whole.alpha, whole.tint, whole.rot]);
+  });
+  it('the same at a stone\'s first ticks, with no corner: its trace grows with the ground it has flown since the scene first listed it', () => {
+    const laidAt = (ticks: number): Pic[] => paint(lay(line(), stone(), BORN + ticks));
+    let before = 0, grew = 0;
+    for (let ticks = 0; ticks <= 40; ticks++) {
+      const far = reach(laidAt(ticks), stone().x);
+      expect(far, `tick ${ticks}`).toBeLessThanOrEqual(ticks * STEP + 1e-9);
+      expect(far, `tick ${ticks}`).toBeGreaterThanOrEqual(before - 1e-9);
+      if (far > before + 1e-9) grew++;
+      before = far;
+    }
+    // more ticks on which it grows than it has lengths: no length came whole on one tick
+    expect(grew).toBeGreaterThan(STONE_TRACE.bits);
+    expect(laidAt(40).length).toBe(STONE_TRACE.bits);
   });
   it('whatever it has flown since the turn, no length reaches farther behind the stone than that', () => {
     const whole = FOOT + STONE_TRACE.bits * LONG + (STONE_TRACE.bits - 1) * GAP;
@@ -58,23 +107,29 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
       expect(far, `flown ${arc} L since the turn`).toBeLessThanOrEqual(Math.max(0, arc - STEP) + 1e-9);
     }
   });
-  it('the lengths that are laid are the same ones, at the same places and strengths, as with no word: the word takes the far ones off and moves none', () => {
+  it('the lengths that are laid whole are the same ones, at the same places and strengths, as with no word: the word takes the far ones off, shortens the last and moves none', () => {
     const whole = fly();
     const cut = fly({ arc: STEP + FOOT + 2 * LONG + GAP * 1.5 });
-    expect(paint(cut).length).toBe(2);
-    expect(cut.filter((p) => p.frame === BOLT)).toEqual(whole.filter((p) => p.frame === BOLT).filter((p) => stone().x - p.x + LONG <= FOOT + 2 * LONG + GAP * 1.5));
+    expect(paint(cut).length).toBe(3);
+    const wholeOnes = (pics: Pic[]): Pic[] => pics.filter((p) => p.frame === BOLT).filter((p) => stone().x - p.x + LONG <= FOOT + 2 * LONG + GAP * 1.5);
+    expect(wholeOnes(cut)).toEqual(wholeOnes(whole));
+    expect(paint(wholeOnes(cut)).length).toBe(2);
+    // the third: its foot where the whole third's foot lies, its length what is left of the ground
+    const third = paint(cut)[2]!, third0 = paint(whole)[2]!;
+    expect([third.x, third.y, third.rot, third.alpha]).toEqual([third0.x, third0.y, third0.rot, third0.alpha]);
+    expect(longOf(third)).toBeCloseTo(GAP * 0.5, 9);
     expect(body(cut)).toEqual(body(whole));
   });
   it('the step it is held back by is the step the scene tells (`size2`), not a number of this painter: a stone told twice the step is held twice as far', () => {
-    const one = FOOT + LONG;
-    expect(paint(fly({ arc: one + 2 * STEP * 0.999, size2: 2 * STEP })).length).toBe(0);
-    expect(paint(fly({ arc: one + 2 * STEP * 1.001, size2: 2 * STEP })).length).toBe(1);
+    expect(paint(fly({ arc: FOOT + 2 * STEP * 0.999, size2: 2 * STEP })).length).toBe(0);
+    expect(paint(fly({ arc: FOOT + 2 * STEP * 1.001, size2: 2 * STEP })).length).toBe(1);
   });
-  it('`arc` 0 (not told, or nought on the tick the stone stands on its turn, when `angle` is still the way it came by): the trace as before the word; and a stone listed two ticks lays none, however far the word says', () => {
+  it('`arc` 0 (not told, or nought on the tick the stone stands on its turn, when `angle` is still the way it came by): the trace as before the word; and a stone listed two ticks lays no more than it has flown in them, however far the word says', () => {
     expect(paint(fly({ arc: 0 })).length).toBe(STONE_TRACE.bits);
+    expect(paint(fly({ arc: 0 }))).toEqual(paint(fly({ arc: 99 })));
     expect(paint(lay(line(), stone({ arc: 99 }), BORN + 2))).toEqual(paint(lay(line(), stone(), BORN + 2)));
-    expect(FOOT + LONG).toBeGreaterThan(2 * STEP);
-    expect(paint(lay(line(), stone({ arc: 99 }), BORN + 2))).toEqual([]);
+    expect(reach(lay(line(), stone({ arc: 99 }), BORN + 2), stone().x)).toBeLessThanOrEqual(2 * STEP + 1e-9);
+    expect(paint(lay(line(), stone({ arc: 99 }), BORN)).length).toBe(0);
   });
 });
 /** PICK: "short" (sheet.py l.45): the whole trace reaches no farther behind the stone than the stone flies in this many of the rules' ticks, a fifth of a second. */
