@@ -117,8 +117,8 @@ const WIDTHS_AWAY = 3;
 /** How many ticks the test lets pass between its two stuns: a count of the test. */
 const BETWEEN = 3;
 
-/** The plain Breaker of the double's land in its ring: the first such fight of the land. */
-function breaker(): BossFixture {
+/** The plain Breaker of the double's land in its ring (or its stronger form): the first such fight of the land. */
+function breaker(strong = false): BossFixture {
   sw.earnedS = null;
   sw.stunS = null;
   sw.totalS = null;
@@ -126,7 +126,7 @@ function breaker(): BossFixture {
   sw.stunned = 0;
   sw.told = [];
   for (const lv of levels.find((l) => l.number === sw.land)!.levels) {
-    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm !== true);
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong);
     if (fight < 0) continue;
     const level: LevelId = `LA${sw.land}.${lv.level}`;
     const f = bossFixture({ level });
@@ -134,7 +134,7 @@ function breaker(): BossFixture {
     expect(own(f).kind).toBe('breaker');
     return f;
   }
-  throw new Error(`land ${sw.land} has no plain Breaker`);
+  throw new Error(`land ${sw.land} has no ${strong ? 'stronger' : 'plain'} Breaker`);
 }
 
 /** The seconds the double opens the Breaker for: the land's own opening, read by name. */
@@ -397,5 +397,59 @@ describe('stuns: a stun clears the Breaker\'s marks not yet live at any time, no
     tick(f);
     expect(sw.stunned).toBe(0);
     expect(told.phase, 'the told mark of its own').toBe('tell');
+  });
+
+  // THE SECOND DOOR OF A STUN (index.ts, nextPhase, 'strike'): a stun that waited out the first run of a Twin
+  // Charge begins on the tick after that run's last, and the second run is not told. It is the same stun:
+  // the Breaker's marks not yet live are cleared there too.
+  it('a stun that waited out the first run of a Twin Charge: on the tick after the run\'s last a told mark of its own is spent, a mark already striking finishes, a mark of another owner stands, and the second run is not told', () => {
+    const f = breaker(true);
+    const b = bossBody(f);
+    const ring = f.state.boss!.ring!;
+    // The scene of tests/sim/boss/charge-short-lane.test.ts: on the last tick of the rest before the Twin
+    // Charge the Breaker is put in the ring's west, clear of its wall, and the knight on the ring's middle,
+    // no prop between them: a first run that stops short of the wall.
+    until(f, () => own(f).phase === 'rest' && own(f).attack === 'quake' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest before the Twin Charge');
+    const west = { x: ring.x - ring.r + b.radius + f.data.number('boss_leading_edge_L'), y: ring.y };
+    b.pos = { ...west };
+    b.prev = { ...west };
+    f.state.field.solids = [];
+    rideTo(f, { x: ring.x, y: ring.y });
+    rideTo(f, { x: ring.x, y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('twin');
+    const seed = structuredClone(hazard(f));
+    const lasts = seed.endAt - seed.liveAt;
+    until(f, () => own(f).phase === 'strike' && own(f).attack === 'twin', 'the first run of the Twin Charge');
+    expect(own(f).run).toBe(0);
+    // The scene is a run that stops short of the ring's wall: no Wall Stun stands in the stun's place.
+    expect(own(f).toWall).toBe(false);
+    // The stun is armed in the run: a strike is not stunned, so it waits.
+    sw.stunS = openS(f);
+    while (f.state.clock.tick < own(f).until - 1) {
+      tick(f);
+      expect(own(f).phase, `tick ${f.state.clock.tick}`).toBe('strike');
+      expect(sw.stunned, `tick ${f.state.clock.tick}`).toBe(0);
+    }
+    const now = f.state.clock.tick;
+    const next = Math.max(...f.state.hazards.map((h) => h.id)) + 1;
+    const me = b.id;
+    // Three copies of the run's own lane, their ticks moved on from now: a told one of its own, one of its own
+    // that strikes already, and a told one of the enemies', made by no body. BETWEEN: a count of the test.
+    const told: Hazard = { ...structuredClone(seed), id: next, ownerId: me, phase: 'tell', liveAt: now + BETWEEN, endAt: now + BETWEEN + lasts };
+    const striking: Hazard = { ...structuredClone(seed), id: next + 1, ownerId: me, phase: 'live', liveAt: now, endAt: now + BETWEEN + lasts };
+    const other: Hazard = { ...structuredClone(seed), id: next + 2, owner: 'enemies', ownerId: NO_MAKER, phase: 'tell', liveAt: now + BETWEEN, endAt: now + BETWEEN + lasts };
+    f.state.hazards.push(told, striking, other);
+    const before = new Set(f.state.hazards.map((h) => h.id));
+    tick(f);
+    expect(sw.stunned).toBe(1);
+    expect(own(f).phase).toBe('earned');
+    expect(f.state.boss!.open).toBe(true);
+    // The second run is not told: no mark is laid on this tick.
+    expect(f.state.hazards.filter((h) => !before.has(h.id))).toEqual([]);
+    expect(told.phase, 'the told mark of its own').toBe('spent');
+    expect(striking.phase, 'the mark already striking').toBe('live');
+    expect(other.phase, 'the mark of another owner').toBe('tell');
   });
 });
