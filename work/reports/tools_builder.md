@@ -1,5 +1,18 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## O2834, THE CURE GREEN ON FOUR CELLS, MEASURED BY FLOOR READER 1 (his mail of 6:17 PM): 3e67f429004ecfbd92a83a0a77617e80926907bc on agent/tools-o2834. Dec 10, 2026, 6:17 PM MT
+
+I RAN NOTHING OF THIS (my disk: 1,609 MB free, no build): every figure here is floor reader 1's, MEASURED on his machine, one thing at a time; his four prints were read by me (each ends "the page threw nothing" PASS and the closing PASS; no FAIL and no LOST in any).
+
+THE HEAD: 3e67f429 = the app builder's tip 46b9d954 with floor reader 4's red 01924f43 merged (619bba44) and ONE line over it, `pressedOn(id);` in pressControl, src/app/game.ts l.2313 (the line lent to me by name).
+- npx tsc --noEmit -p . : exit 0, 16 s. npm run build: exit 0, 25 s (one build).
+- node tests/app/tool-door-press-page-check.mjs, each cell alone: phoneUpright Text 125 exit 0, 401 s (sections: the witness 4 presses, the door 4; land chips 14 and 14; 0 refused); wide Text 100 exit 0, 91 s (land chips 4 and 4); ipad Text 100 exit 0, 191 s (land chips 10 and 10); phoneSideways Text 150 exit 0, 359 s (sections 4 and 4; land chips 12 and 12).
+- THE RED AGAIN ALONE, after: on 01924f43 the cell phoneUpright Text 125: exit 1, 794 s, 4 PASS, 2 FAIL (sections 4 LOST, land chips 14 LOST). Not of the crowd; the same cell is green on the cure. The whole on 01924f43 before: exit 1, 5,879 s, 24 PASS, 16 FAIL, all 16 at the door, the mouse PASS on all 16.
+
+NOT RUN on the cure: eight cells (wide 125, 150; ipad 125, 150; phoneUpright 100, 150; phoneSideways 100, 125); the whole test list; the skips check; page-opens; any other page check. Floor reader 4's word (STATED, passed on): the whole (four windows, three sizes) is owed once before the line lands, by whoever gates that head.
+
+LEFT OPEN, the app builder's: the pointer's roads call the focus's press before core.act and pressControl called none till this line: whether a tool's press should leave the focus where a player's does in every case is his to say; anything that leaned on the old place of the press is his to name. I mend nothing else of src/app/game.ts.
+
 ## O2752, THE CURE FOR THE SCENE BUILDER (his lot of 5:56 PM, by the keeper's ask): bf21c2ed8a359e281612b6d5951b6975520c7ce1 on agent/tools-o2752. Dec 10, 2026, 5:56 to 6:03 PM MT
 
 THE HEAD: bf21c2ed8a359e281612b6d5951b6975520c7ce1, one commit over floor reader 6's red 52280c0747f1b1a62ab353a62211bc792056881b (one added test file over main caf5e0f3, read at GitHub before the fetch; fetched by its full sha, blobless, the lead told first: 1,617 MB free). Handed to the scene builder at 6:03 PM, who names it to the lead.
