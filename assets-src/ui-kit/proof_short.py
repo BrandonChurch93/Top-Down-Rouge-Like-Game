@@ -242,7 +242,12 @@ def main(argv):
         place = f'the place of this window where the most px differ by more than {SMALL} levels'
         if most and n:
             x, y, w, h = worst(d, 0)
-            place = 'the place of this window where the most px differ at all'
+            # ... and laid about the middle of what differs inside it: a plate's two ends are the very px they were, so
+            # the first place that holds its run may cut an end off (KIT 167, the small gold button).
+            ys, xs = np.nonzero(d[y:y + h, x:x + w])
+            x = int(min(max(0, x + (int(xs.min()) + int(xs.max()) + 1 - w) // 2), d.shape[1] - w))
+            y = int(min(max(0, y + (int(ys.min()) + int(ys.max()) + 1 - h) // 2), d.shape[0] - h))
+            place = 'the place of this window where the most px differ at all, laid about their middle'
         if middle and n:
             ys, xs = np.nonzero(d)
             x = int(min(max(0, (int(xs.min()) + int(xs.max()) + 1 - w) // 2), d.shape[1] - w))
