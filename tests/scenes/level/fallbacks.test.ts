@@ -86,7 +86,7 @@ const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly strin
  * round took no line of src; it has left this list for FALLBACKS of standins.ts (the keeper's row O2752, Dec 10,
  * 2026; tests/scenes/level/weapon-trace-fallback.test.ts holds it there).
  */
-const NOT_YET_SAID: readonly string[] = ['level.enemy.health'];
+const NOT_YET_SAID: readonly string[] = [];
 /** The rows the field's painters are named for (src/world/marks/index.ts, installField): they are named on the register itself. */
 const FIELD_ROWS: readonly WorldKind[] = ['number', 'health'];
 
