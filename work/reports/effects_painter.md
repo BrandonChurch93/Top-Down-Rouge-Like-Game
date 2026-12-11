@@ -1,5 +1,39 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 10:47 AM MT: the Muster head 3a11265e (row O2045) handed; five trials of the Greatsword's light over time; the disk slip; fx117 to fx120
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+This entry is the record only: no code rides with it on this branch.
+
+THE MUSTER HEAD: 3a11265e7657108c8ec3efd1575638324b19265c on agent/world-effects-muster-box (one commit over 3a9c4197; main 567ee9a4 under it). Handed 10:46 AM to the lead (fx120 rev 1) and to the boss roles builder.
+- Why: the boss roles builder's mail of 10:10 AM. On his head 822b148c the rules' rowOf (src/sim/boss/warlord.ts) lays each side of the Muster row as the contract's box by shapeBox(a, b, half). My dev copy and its check follow.
+- What moved: src/world/effects/dev/muster-row.ts (musterRow is his rowOf line for line: half, along, aisle, inner, widest, the side without floor, near = the larger of aisle and -widest, far = widest; musterBandCapsule), src/world/effects/dev/dev.ts (musterHere lays the box hazard and the band; rowBox in the facts), tests/world/effects/muster-dev-row.test.ts (6 clauses). src/world/effects/muster.ts is NOT moved: the scene builder's item muster.band keeps its words (his mail of 10:34 AM).
+- PICK (mine, inside my files): the band's capsule in the dev copy follows the scene builder's working of 10:34 AM (radius = the box's half width; first middle = that far out from the aisle's edge; second middle = the box's far end, or the first where the box is shorter than its width; the scene's fence cuts the far end to the wall's arc in the game). Reason: the dev page must draw what the game will draw, and the item is his. My own pick of 10:31 AM (second middle one radius short of the far end) is DROPPED.
+- MEASURED 10:42 to 10:45 AM on the head (main's rules): tsc 0; quick list 85 files, 84 passed / 1 failed / 0 skipped; tests 1,276 passed / 1 failed / 0 skipped, 5 expected failures; build 0. The red is muster-dev-row.test.ts, the clause that reads the rules' lines: red by design until 822b148c is under.
+- MEASURED 10:39 to 10:41 AM with src/sim/boss/warlord.ts of 822b148c laid in the tree and not committed (read by gh api, restored after): tsc 0; 85 files, 85 passed / 0 failed / 0 skipped; tests 1,277 passed, 5 expected failures.
+- MEASURED on the dev still, read back from the DRAWN picture (wide, share 0.62): the band begins 40 px before the box's first end (the painter's grown square end) and runs past its far end. No errors on the page.
+- src/data/MANIFEST.json not moved; no stored ride moves; ASSETS.md and originals not touched. It lands only together with 822b148c.
+
+FIVE TRIALS OF THE GREATSWORD'S LIGHT OVER TIME (a trial patch in the tree, never committed; the stretch and the tool as in the entry below; the bodies' hit flash not laid, `--calm enemy:noflash`; share at 60 CSS px, Flashing on). The records are out/work/guide-l5-all0/record-diag-t1..t5-noflash.json; they are committed with the cure's work.
+- as built, bodies' flash out: 1.859. The Greatsword's light not laid at all: 1.155.
+- t1, a constant light with an even fall over the scene's kept time: 1.859.
+- t2, the light only while the whole key shows: 1.65.
+- t3, a smooth rise: 1.815. t4, the whole crescent rising over the life: 1.815. t5, the same piece rising: 1.815.
+- WHAT THAT SAYS (STATED from the figures and from block traces by /tmp/gs/cure/trace.py): how STEEP the light is does not carry the count. The added light makes the ripples under it larger (the paint's keys, the bodies), so more blocks reach four flashes in the second. And the paint alone gives four flashes a second where the cuts overlap: in one second the cuts began at pictures 0, 23, 37 and 52 (a circle cut living 11 pictures, cuts of 125 degrees living 7 to 8, each kept 6 more, each preceded by its own tell of 6 pictures).
+- A MODEL, NOT A MEASURE (/tmp/gs/l5s3/sim.py): with the bodies' flash ON, every added light at 0.35 of itself or under gives 1.529 (the figure of no light at all). With the bodies' flash out: 0.35 gives 1.485, 0.25 gives 1.155.
+- MY PICK FOR THE CURE (inside my files; the lead's fx119 lets it stand as a working pick): the weapons' added light under Flashing on at about a third, with the paint raised so that a cut still reads as the player's own and as strong. Reason: it is the only one of my offers that the figures carry; the forms over time carry nothing. THE SHEET FIRST: nothing of it is built into the game before the lead has seen the sheet. What it CANNOT do alone: reach 0.8 while the bodies' hit flash stays (no light of mine at all leaves 1.529).
+
+THE DISK SLIP (mine): at about 10:35 AM free space read 1,564 MB, under my line of 1,600. Cause: a new `--out` folder of the still tool copies the pack (about 102 MB). I stopped and mailed the lead (fx118 rev 1, 10:39 AM). By his yes (fx119, 10:42 AM) I removed my own closed scratch, seven folders that no one else reads and a script makes anew: out/work/guide-l5-s3, guide-l5-s3-all, guide-l5-new-all, guide-l5-kept, guide-l5-kept-all, guide-l5-kept-late, muster-box. 1,564 to 2,671 MB; the df line went to the prober at 10:42 AM. THE RULE I TAKE FROM IT: never a new `--out` folder; a run goes into one that exists (out/work/guide-l5-all0).
+A CLOCK SLIP (mine): my second mail to the scene builder said 10:38 AM where the clock read about 10:36 AM. Nothing sent is rewritten.
+
+THE MAILS: boss roles builder 10:10 AM (rowOf moved); the lead's fx117, 10:27 AM (one head for the Muster files; the open questions in five lines; then the sixteen rows of the keeper's list rev 298, section 2.1, O400 first); mine to the scene builder 10:31 AM (which capsule does the band's item take from a box?); his of 10:34 AM (his working, above); mine of about 10:36 AM (his pick stands, mine dropped); fx118 rev 1 (mine), 10:39 AM; the lead's fx119, 10:42 AM; fx120 rev 1 (mine), 10:46 AM.
+MY FIVE QUESTIONS OF fx118 AND THE LEAD'S WORD (fx119): Q1 the disk: yes, removed as above. Q2 an order to the scene builder on the white of a hit body: NO order yet; he rules it after the status, Brandon's word on how the flash rule is measured is owed, and until then nothing of the bodies' flash moves. Q3 the bar stays, Q4 the light at about a third with the paint raised and the sheet first, Q5 the Bell's bolt (O2879) behind the cure and the sixteen rows: my picks stand as working picks.
+
+NEXT: the trials of strength and the cure's sheet; then the sixteen rows, O400 first; O2879 behind them. After the look sample: the glint's arms, the white star among white hit flashes. NOT DONE: the elite's W4.
+Takes: 0 new; 41 kept since Dec 3, 2026, 2:32 AM MT.
+
 ## Dec 11, 2026, 10:02 AM MT: the search of whose light carries the count on level 5, the computer (no cure yet; fx116 rev 1 mailed)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
