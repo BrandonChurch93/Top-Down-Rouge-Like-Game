@@ -1,3 +1,137 @@
+## Dec 11, 2026, 7:07 AM MT: THE STANDARD BREAKABLES AND THE THREE TACTICAL ITEMS ON THE SAME THREE RIDES AS THE FOOD (RULE 24, MY OWN PIECE); TESTS ALONE
+
+THE HEAD: branch `agent/rider-food-held`, this commit, over c328feb13af17552f647e7d9c17d9146409f6ba4 (the tests), over
+b96a1fff501bd5a8011684fff0c9d36e2123ce93 (the food, taken by the lead in rf68), on main
+caf5e0f39584da7758476ae93e2bed3e05424660 (the lead's compare of 5:27 AM MT: behind main; no new main is named
+to me, none fetched). TESTS ALONE: two files moved, tests/sim/field/food-held-ride.test.ts (15 tests more: 28)
+and its helper tests/sim/field/food-watch.ts; no file of src moved (MEASURED: `git diff --quiet b96a1fff..HEAD
+-- src`, exit 0); MANIFEST not moved; no stored ride moved; no ride of a whole level added.
+
+WHY: the lead's rf68 of 5:28 AM MT: "Nothing is built on it [the food's rule] before his word. Meanwhile your
+next piece by rule 24 inside your field; name it in one line." Named in rf71, 5:30 AM MT. MY PICK of the piece
+(rule 24 (1), (6)): the food's three rides already cost their four minutes; the standard breakable and the
+horn, the keg and the phial ride on them unread, and the food's finding (what he leaves behind fills a limit)
+has the same shape to ask of them before Brandon rules on the food. So: the same rides, one watch more.
+
+THE WATCH (food-watch.ts), what is new:
+- It records beside the food: every standard breakable due, laid (place, the gold word and the item of its
+  spawn) and broken (how, what it laid, where), every tactical mark rolled (kept or lost), every carrier's end,
+  every tactical item taken, the most of each kind "reserved+loose" at the end of any tick, and what stands,
+  lies and is carried at the last tick.
+- It reads the field's ROLLS THEMSELVES with no draw taken from the field: a stream of its own, of the same seed
+  and name as the field's `prop.drop` (src/core/rng.ts: a stream is its seed and its name), is led to the
+  field's count of draws after each call of cleanUp. From the draws of a call it reads, by the field's own
+  order (the marks of the bodies that came; then each standard breakable: place, gold, roll; then each food
+  breakable: place), what each mark and each roll landed on by the plan's own tables (tacticalCarrierShares,
+  tacticalItemChances of src/data). So a roll LOST at a full limit is seen, which the state alone never shows.
+  It throws where a call's draws are not the ones its reading knows (a breakable that waits for a place; a
+  mark with no draw of its kind; a carrier with no roll): on these three rides it never does.
+- It counts "reserved+loose" itself (the items that lie, the breakables that hold one, the marked carriers),
+  not by the field's own tacticalCount: the cut s10 (the loose not counted by the field) would else be blind.
+- MY PICK inside my file: the watch takes one more switch, `watched` (default true); false rides the field as
+  it is. Clause 11 rides both and holds the hash and the count of steps equal.
+
+WHAT IS HELD NOW ON THE REAL LOOP (a clause a test; plan lines in the file's head):
+11. The watch moves nothing: the same ride with it and without it, standing and moving, to the second food
+    opportunity, ends on the same hash after the same count of steps. (Two short rides twice, 26 s.)
+12. One standard breakable every `breakable_every_s` of the wave clock, laid on the tick the clock comes to its
+    time, first to the ride's last (22 on each ride: the whole 25 s in 560 s), none twice, none kept waiting.
+13. "does not consume the standard prop tick": on a tick of both (350 s) the kiter gets a food breakable AND a
+    standard one; the stander, whose food opportunity is skipped there, still gets the standard one.
+14. The standard breakable's place: all 66, whole outside the view, the centre `spawn_ring_margin_L` +
+    `prop_small_radius_L` past the edge or more, in no solid.
+15. Its gold is rolled at its spawn: a pouch where the draw is under `breakable_gold_pouch_chance`, else a coin.
+16. One categorical roll at its spawn: a roll that names an item under its limit is reserved in the breakable;
+    a roll of no item reserves none.
+17. A roll at a full limit loses only the new reservation: the breakable is laid with its own gold, no item.
+18. A tactical mark is reserved on its carrier at the spawn where its kind is under the limit and lost where
+    the limit is full; the carriers of a ride are exactly its kept marks.
+19. A carrier he kills lays its item; one that leaves with no kill lays none; each mark ends once or is still
+    carried at the end.
+20. "reserved+loose" of each kind is never over its limit at the end of any tick, and each kind comes to it.
+21. A breakable carries its original roll to its break: struck or touched it lays ONE gold object of the
+    breakable's line where its things come to lie, a pouch's gold or a coin's as rolled, and the item it holds
+    and no other.
+22. "No loot opportunity restarts on leaving view": a standard breakable he does not break stands where it was
+    laid to the ride's end, with the item it was laid with.
+23. WHAT THE RIDES SHOW, two tests (kiter, both seeds): a breakable that holds an item and that he rides away
+    from keeps one of its kind's two places to the level's end, and a later roll of that kind is lost that
+    would have been under the limit without it.
+24. WHAT THE RIDES SHOW, the stander: what he lets lie and what stands unbroken fill all three limits, no
+    carrier among them at the end, and after the ride's last reservation a roll of every kind is lost.
+
+WHAT A PLAYER SEES (one sheet). The shape is MEASURED by the tests; the counts and seconds below are STATED of a
+scout of the same rides (5:44 to 5:49 AM MT, not committed), no test holds a count:
+- Each of the horn, the keg and the phial has TWO places on the field (`horn_field_cap`, `keg_field_cap`,
+  `phial_field_cap` = 2 "reserved+loose"). A place is held by an item that lies, by a breakable that holds one
+  (he cannot see which breakable does), and by a marked regular that still lives.
+- A level of these rides rolls far more marks than breakable items: 16, 8 and 3 marks (one in 400 of some
+  thousands of regulars) against 1, 3 and 3 breakable rolls that named an item (of 22 breakables each).
+- THE KNIGHT WHO STANDS (seed 20261202): he kills his carriers and their items fall some L away; he takes one
+  only when it falls on him. By about 295 s the two horns, the two kegs and the two phial places are all held
+  (five items that lie and one breakable off the screen). From then to the end EVERY roll is lost: 10 of his
+  16 marks in all, 8 of them after the last one kept.
+- THE KNIGHT WHO KEEPS MOVING, seed 20261202: 3 of 11 rolls lost. The horn mark of about 681 s is lost to the
+  horn breakable laid at 100 s that he never broke and a carrier still alive; the phial mark of about 832 s to
+  the phial breakable of 150 s and a phial that lay; the keg roll of a late breakable to two kegs that lay.
+  One horn carrier lived 159 s unkilled and held a horn place all that time.
+  Seed 20261203: 1 of 6 lost, a horn roll, to the horn breakable of an earlier minute left behind and a horn that lay.
+- WEIGHT, my reading: FAR LIGHTER THAN THE FOOD. The food's limit of three is filled by breakables alone and
+  then nothing comes for minutes; here an item is lost only where he already has two of that kind waiting for
+  him on the field, and the plan says so in as many words (l.132: "A drop at cap loses only the new unearned
+  tactical reservation"). No fault of the build and no first-ten-minutes fault. The one thing a player cannot
+  help: a breakable that holds an item looks like any other and is laid off the screen; left behind it costs
+  him half of that kind's room for the level.
+- THE QUESTION THIS PUTS BESIDE THE FOOD'S (the lead's, for Brandon, not built): if a food breakable left
+  behind out of view gives its place back, does a standard breakable's tactical reservation do the same? MY
+  PICK: no change; the plan's "Reserve the slot from spawn to break" stands for the tactical items, where the
+  loss is one roll in a level and not the whole supply. Tried as throwaway cuts only (s12, s13 below).
+
+THE CUTS (throwaway, over src/sim/field/index.ts, each put back; 5:57:32 to 6:52:46 AM MT; list /tmp/o-box/sw/std.mjs, the
+tests of clauses 12 to 24 only): 16 cuts, 16 red, none green.
+- s1 a standard breakable falls a tick late: red 2 (12, 13).
+- s2 a tick of a food opportunity lays no standard breakable: red 3 (12, 13, 14).
+- s3 the breakable laid its radius past the edge, the margin dropped: red 1 (14).
+- s4 the pouch and the coin change places: red 2 (15, 17).
+- s5 a roll of an item reserves none: red 4 (16, both of 23, 24).
+- s5b the roll read against the shares one row late: red 4 (16, 17, 23, 24).
+- s6 a reservation is made at a full limit: red 6 (17, 18, 20, both of 23, 24).
+- s6b a roll at a full limit takes the breakable's gold with it: red 2 (15, 17).
+- s7 every mark carries the first item of the list: red 13 (the watch says it aloud: "a carrier with no roll").
+- s8 a carrier killed lays no item: red 4 (17, 19, 23, 24).
+- s9 a carrier that left keeps its reservation: red 1 (19).
+- s10 the loose items are not counted to the limit: red 5 (17, 18, 20, 23 of the second seed, 24).
+- s11 a broken pouch lays a coin's gold: red 1 (21). s11b its gold goes under the coin's line: red 1 (21).
+- s12 A CURE TRIED (a standard breakable two view widths behind him is taken off): red 3 (22, both of 23).
+- s13 A CURE TRIED (the breakables that hold an item are not counted to the limit): red 6 (17, 18, 20, both of
+  23, 24): the clauses that would turn with such a rule, red first, the day it is ruled.
+Every clause of 12 to 24 went red under one cut or more; src was clean after each set (the tool's own check).
+
+NOT MET ON THESE RIDES (said in the file, held elsewhere): a breakable BROKEN that held an item (no such break
+on the three rides; tests/sim/field/tactical.test.ts holds it on a stage); a breakable broken in the band of a
+ring with its gold read; a break with the field's gold objects at `gold_pickup_field_cap`; a breakable that
+waits for a place (the watch would throw). Clause 11 has no cut: it is a clause of the watch, not of src.
+
+PICKS: none new of the game. (The file's one PICK, the Roast Haunch at full health, stands as before.) Inside
+my test files, by rule 24 (1): the switch `watched`; the watch's own count of "reserved+loose"; a break in the
+band or at the gold limit is not read by clause 21.
+
+MEASURED (my machine, niced, alone, nothing beside any run):
+- The file alone, before the cuts, 5:51:47 to 5:55:43 AM MT: `npx vitest run
+  tests/sim/field/food-held-ride.test.ts`: 1 file; 28 passed, 0 failed, 0 skipped (233 s; it was 13 in 212 s).
+- The gate on c328feb13af17552f647e7d9c17d9146409f6ba4 (tree da6a94f3), 6:53:22 to 7:07:14 AM MT, disk 11,750
+  MB free before and 11,749 after: `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0;
+  `npx vitest run tests/sim/field tests/sim/rider tests/no-clock.test.ts tests/engine-math.test.ts
+  tests/tools/picks.test.ts tests/tools/picks-unnamed.test.ts tests/tools/skips.test.ts`: 143 files; 2,694
+  passed, 0 failed, 0 skipped, 1 expected fail (779.5 s); `node tools/skips.mjs --check` PASS (153 rows);
+  `node tools/picks.mjs --check` exit 1 (as on every branch: work/PICKS.md is the lead's); `npm run build` exit 0.
+- The 16 cuts above, 5:57:32 to 6:52:46 AM MT, each the tests of clauses 12 to 24 on the three rides.
+- This commit (the record alone) is not run.
+
+NOT RUN: the whole `npm test`; tests/lands, tests/sim/integration, the stored rides, the play proof (no file of
+src moved). UNKNOWN: how many tactical items each rider took off the ground (the watch records it; no clause
+and no scout figure of it).
+
 ## Dec 11, 2026, 5:15 AM MT: ROW O1940, THE FOOD ON THE REAL LOOP: WHAT THE CONTRACT'S FOOD-RIDE LEFT THIN OR NOT HELD, AND THE FINDING IT SHOWS (A KNIGHT WHO DOES NOT GO TO HIS FOOD GETS NO MORE); TESTS ALONE
 
 THE HEAD: branch `agent/rider-food-held`, this commit, over 16dbe0d87edfa8a6ec65e0be994467cab6c3178e (the tests),
