@@ -42,6 +42,282 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 228, 10:08 PM MT, Dec 10: THE SWEEP OF status.ts, FIRST JUDGING: FOUR WRONG SUMS OF THE PIPS' ROOM NOW FAIL A TEST. TESTS ALONE, NO PAINTER IS CHANGED.
+
+Clock read: 10:08:29 PM MT. The step is mp168's sweep of my own files (tests alone).
+
+WHERE THE SWEEP OF status.ts STANDS (first pass ended; print `out/work/marks/a34/status-lived.txt`)
+- 850 changed copies: 650 failed a test, 172 passed the quick tests, 28 ran out of time.
+- Of the 172, 165 have slow tests not yet asked (the second pass, when two shadows are free). 7 had no slow test left: these are judged here.
+- The 28 out of time are all asked again in the second pass. That also covers my fault of 9:39 to 9:43 PM for this file.
+
+THE SEVEN (status.ts l.410 to 433: where a mark's pips stand in the ways `foot` and `under`; the working way is `corner`)
+- Four were true holes in the tests: a band of three radii for two (l.410); a product for a quotient in the mark's share (l.411); a pitch of three radii for two (l.432); a row not about the middle (l.433).
+- Three change only the branch for a mark no taller than its pips' band (l.411). No mark is so with today's numbers: Chill alone carries pips, and its box is taller in every pip look. Left as they are. To undo: a mark of another look that carries pips would need a row here.
+
+WHAT: one new file, `tests/world/marks/status-pip-room.test.ts`, 4 rows, for every pip look and every count.
+- Row 1: a mark may carry two pips or more, and the room is a length.
+- Row 2: under: the mark's foot stands the room over the pips' outlines, neither less nor more; its head where it was.
+- Row 3: foot and under: the pips stand on the foot of the box, in one row about its middle.
+- Row 4: foot and under: two pips side by side stand the room apart, outline to outline.
+
+MEASURED
+- tsc 0 before the run. The new file with limits.test.ts: 2 files, 172 passed (print `out/work/marks/a34/p1.log`).
+- The four wrong sums, each alone in shadow s6: each fails 1 row of the 4 (print `out/work/marks/a34/wrong.txt`). status.ts put back and compared the same.
+- `node tools/skips.mjs --check`: PASS.
+- NOT RUN: THE LIST and the build (a test file alone, as at MARKS 226; the sweep rides). The two new test files of 226 and 228 are added to my list's file for the next chain.
+
+MY OWN FAULT: the heads of the two blocks before this were first written without "PM"; mended in the commit after.
+
+OWED, named to the keeper: none new.
+
+## MARKS 227, 10:04 PM MT, Dec 10: ROW O2829 JUDGED (floor reader 2's 144 bare places on a ring with a gap): NO FAULT, THE PICKED SLACK OF A CUT LINE'S ROUND SIDE. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read: 10:04:05 PM MT. The step is the lead's pm207. No src and no test is changed.
+
+WHAT THE 144 PLACES ARE
+- All lie on one form: the thin pale line (ff9eb5, 2.88 px wide) on the hole's side of his ring, its outer side at 3.380 L from the middle, at shares 0 and 0.3 of the tell.
+- With no cut that line is one round piece. Beside a cut it is laid in straight-sided slices, and between a slice's straight outer side and the true round there is a thin bare sliver.
+- His grid's squares are 0.58 px; the 144 are the squares whose middles fall in those slivers.
+
+MEASURED (my scratch on his own probe, shadow s6, true src; print `out/work/marks/a34/o2829-place.txt`)
+- His one place (x -10.2442, y 4.2773; box cut, share 0): held by the whole line, by no part of the cut picture. The cut picture has 32 pale triangles there where the whole has none.
+- Depth of the bare sliver under the line's outer side, walked 60 px each way along the line: deepest 0.384 px at share 0, 0.144 px at share 0.3, none at share 0.5. The same three figures with the wall laid across.
+- Length along the line with any bare depth, of the 120 px walked, share 0: about 43 px with the box cut, about 22 px with the wall across.
+- His own print agrees: every place lies 36.48 to 36.86 px inside the hole's round, a band 0.38 px deep.
+
+JUDGEMENT
+- This is PICK 27 (numbers.ts l.342, STRIP.rimOff): the round side of a piece cut beside a hole may stand off its circle by a quarter of the pale line, 0.72 px here. The deepest measured is 0.384 px. Inside the pick.
+- It reaches farther from the cut than his 0.77 px margin because the slices a cut meets are laid as one group, and the group runs along the line.
+- No cure and no new test. To undo: lower rimOff (finer slices, more parts in each cut picture).
+
+UNKNOWN: whether a test of mine goes red if the slices of THIS form (a line with a hole's share) were made coarser than the pick. The sweep of hole.ts will say.
+
+LOOKED AT: his probe's source, his three prints, my print. NOT: a rendered picture of the place (the sliver is under half a pixel).
+
+OWED, named to the keeper: O2829 closes as judged, no fault.
+
+## JOURNAL, 10:00 PM MT, Dec 10: THE LIGHT'S HEAD READ WITH MY PAINT CHECKS (the lead's mp190). NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read: 10:00:27 PM MT. No src and no test is changed. Working pictures all (the GUARD).
+
+WHAT WAS ASKED: my marks paint checks on the floors builder's head 2107e12fa5401c8e4977da6e21e94b8a9f7e691b, with the light on and in the fallback, the thin pale line first.
+
+MEASURED (on his head, in the tree join-t65; prints in `out/work/marks/a34/light-screen.txt`, not committed)
+- His own unchanged tool made the stills, wide window 1920 x 1080, ride `replays/la1-5-all-seed-0.json`, at four steps: 41080 (one lane, told), 41290 (one round, told), 41620 (rings, live), 41820 (two lanes, told). Each as it is today, lit, and in the fallback. The same twelve again with no mark laid, from my scratch copy of his page.
+- The plan's screen (the stronger of dark edge and pale line against the floor, 10th percentile at least 3 to 1 in colour and in grey, 95% of dark points paired): PASS in all twelve.
+  - As it is: 4.06, 4.18, 4.60, 3.98. Lit: 6.09, 6.14, 6.25, 5.33. Fallback: 4.03, 4.15, 4.47, 3.95. Grey within 0.04 of colour in each. Paired 99.78% to 100%.
+- The lines' own points do not move with the light: dark and pale counts are the same in the three forms at three steps (5656 and 2813; 4467 and 2138; 4254 and 2103); at 41820 the dark count is 2967, 2965, 2967.
+- The thin pale line alone (colour ff9eb5, 2.88 px wide) against the bare floor under it, 10th percentile then middle: as it is 1.25 and 1.61, 1.15 and 1.56, 1.09 and 1.51, 1.27 and 1.65; lit 1.03 and 1.16, 1.03 and 1.18, 1.03 and 1.18, 1.04 and 1.27; fallback as today within 0.04.
+- The dark edge alone at the 10th: as it is 4.05, 4.16, 4.15, 3.93; lit 6.09, 6.13, 5.78, 5.30; fallback 4.00, 4.12, 3.95, 3.90.
+- On his head: `node tools/mark-floor.mjs --check` PASS, 5 pairs; screens, cue-floor, read-through and the tool's own test: 4 files, 57 passed.
+- Looked at: one picture of step 41080, four panes (today, lit, fallback, lit with no mark): the lane's dark edge and pale line stand in all three; the bare pane has no mark.
+
+WHAT IT SAYS
+- My checks hold on his head, lit and in the fallback. The light makes the Bridge's earth paler; the dark edge gains by it (about 4 to about 6), the pale line loses (middle 1.6 to 1.2).
+- The pale line alone does not carry on this pale earth, with the light or without it: it is under 3 to 1 in every form. No check of mine asks it to; the law is the pair, and the dark edge carries here.
+- REASONED, not measured: with edge 240812 and pale ff9eb5 the stronger of the two is never under about 3.19 to 1 on any floor, worst on a floor of brightness about 0.12. So a light that leaves the lines' points alone cannot bring a paired point under 3.
+
+NOT MEASURED
+- The other three windows; LA1's grass and the other lands; a device; the game itself (the stills use his page's stand-in; the scene's door is not under main).
+- The cue's screen and marks that wear the pale line with no dark edge, on lit ground.
+- My bare page also lays no drops and no pointer: a few points of the floor under those differ.
+
+MY OWN FAULTS THIS STRETCH
+1. About 9:39 to 9:43 PM a scratch run of mine began the whole test list beside the sweep (a config that adds to the list and does not replace it). Killed at 9:43:36 PM by the clock. The sweep's rows of those minutes that ended in a timeout are asked again before they are judged.
+2. Three mails named a time I had reckoned and not read ("9:33 PM" to the keeper and the lead, "9:37 PM" to floor reader 2); the clock read 9:33:13 PM after them.
+3. After the push of MARKS 226 a command's own print said it had stopped jobs left running; the sweep was looked at and still rode.
+
+PICK 185: O2707's cure is not begun under the sweep. Reason: the cure changes shapes.ts and paint.ts, and the sweep's copies would then tell of an older src. Floor reader 2's failing test (his b9d4b8cf) was laid on my tree and read red, 8 of 11, as he said; it is kept on a local name and is not on this head. To undo: lay his test and begin the cure now, and ask the sweep's rows of those two files again after.
+
+MAILS READ: the lead's mp190 (9:41 PM); floor reader 2's answer on O2829 (9:42 PM, five files, kept in `out/work/marks/a33/fr2/`).
+
+OWED, named to the keeper: none new. O2829 is next (floor reader 2's 144 places), then the sweep's judging, then O2707.
+
+## MARKS 226, 9:31 PM MT, Dec 10: ROW O2828's SIXTH SUM (the sweep's slice) JUDGED AND HELD BY A TEST FILE. NO PAINTER IS CHANGED.
+
+Clock read: 9:31:37 PM MT. The step is the lead's pm207 ("each a short step of its own").
+
+WHAT: one new file, `tests/world/marks/sweep-slice.test.ts`, 4 rows. Nothing of src changes.
+- Row 1: SWEEP.sliceRad and RING_MADE.stepRad are one number (the words of numbers.ts: "another use, the same fineness").
+- Row 2: with no strip grown outside the card, the whole fan is laid in slices alike, side by side, none wider than the number, as few as it allows.
+- Row 3: with a strip grown (0.02 L and 0.08 L) no slice is wider, and the grown ring wears as many slices as the inner one.
+- Row 4: at shares of the tell the whole slices end at or before the edge, and are no more than at the end.
+
+MY JUDGEMENT OF THE NUMBER (it stands in the file's head too): a whole slice is a made round shape, so its size moves no outline. The slice the edge stands in has a straight far side; it stands off the round by at most r x (1 / cos(slice) - 1), 0.0021 of the reach, half a point on a fan of 2.5 L at 96 points to the L. A wider slice lays fewer parts. So the number is a fineness and its measure is the step of a made round.
+
+MEASURED
+- First run: 3 passed, 1 FAILED (row 3: 62 slices counted where 64 parts were laid). Second run with limits.test.ts: 171 passed (prints `out/work/marks/a32/s1.log`, `s2.log`).
+- Three wrong numbers tried in shadow s6, each alone: PI x 48 fails 3 rows; PI / 96 fails 1 (row 1); PI / 24 fails 1 (row 1). numbers.ts put back and compared the same; 4 pass after.
+- `tsc --noEmit` 0, no line (`out/work/marks/a32/s-tsc.log`).
+- NOT RUN: THE LIST, the skips check, the build. Reason: a test file alone, and the sweep rides beside (as the journal commit of 5:56 PM).
+
+STATED, NOT MEASURED: the 0.0021 and the half point are reckoned from the sum, not read off a picture.
+
+UNKNOWN: whether a narrower or a wider slice shows to the eye at all; no picture of another slice size was made.
+
+PICKS
+- PICK 183: the second pass of wall-cut.ts asks only the two files that mean it first, `paint-cut.test.ts` and `cut-weight.test.ts`. Reason: all slow tests cost 682 s a copy over 653 copies. The other slow tests are asked only of what is left. To undo: run the `heavy` pass without TESTS.
+- PICK 184: the sixth sum is held as one number with RING_MADE.stepRad, not as a figure of its own. Reason: the words of numbers.ts name that measure, and edge-fade-ring-pixels.test.ts holds stepRad against the made shapes. To undo: drop row 1.
+
+MY OWN FAULTS
+- Row 3 was red at its first run by my own miss: I had not counted the two halves of the round apex, which lie about the apex as broad as the strip. The row now counts them (2 where the fan is narrower than a half turn) and bounds only the slices.
+- Rows 2 and 3 read the same constant the painter reads; a changed sum alone turns only row 1 red. Said in the file's head.
+
+LOOKED AT: sweep.ts (`slices`, `fillTo`), numbers.ts (SWEEP, RING_MADE), the three shadow runs. NOT LOOKED AT: any picture; the seventh sum (the broad entry line's share, its flag false).
+
+THE SWEEP (beside, since 9:24 PM on the merged tree): status.ts first pass 751 of 850 rows; wall-cut.ts two-file second pass 25 rows (since 9:25 PM). Not judged yet.
+
+OWED: O2828 held in all six sums on this head (the keeper told); O2829 next; O2707 after the sweep. join-t65 stands until the landing builder's word. A row asked of the keeper for boss-row-rides.json (capture-e's ride la1-5-none-seed-20261202-wide stored anew).
+
+MAILS READ since MARKS 225: none new.
+
+## MARKS 225, 9:20 PM MT, Dec 10: ROW O2830 CURED UNDER FLOOR READER 3'S TEST; THE GUST'S ROOM (a test file after the sweep of gust.ts); ONE MERGE OF MAIN caf5e0f3
+
+WHAT STANDS, in the order of the commits:
+1. One merge of main caf5e0f39584 (0d8650f360), never a rebase, never force (mp169). Main stood 727 commits over my head's last merge.
+2. Floor reader 3's failing test, his commit eae6ad60 picked unchanged as 0c9d4c709c: one new file, `tests/world/marks/fissure-no-room-askew.test.ts` (7 tests).
+3. The cure of O2830: `src/world/marks/fissure.ts`, the bend's guard, one condition and its comment. With no room across the crack is one straight line; no triangle is laid at a bend, on a level lane and on a lane askew alike.
+4. `tests/world/marks/gust-room.test.ts`, 13 tests, mine, after the sweep of gust.ts. No file of src changes for it (mp168: tests alone).
+
+MEASURED:
+- O2830 before the cure, on the merged tree: fr3's file 5 passed, 2 failed (as he measured on main). After: 7 passed; fissure.test.ts 13 passed; fissure-room.test.ts 32 passed.
+- The sweep of gust.ts: 741 changed copies. First pass: 496 fail, 19 past the limit, 226 pass. Second pass (the slow tests): 44 fail, 3 past the limit, 179 pass every test; 49 of the 179 in the tell alone. The new file: 34 of the 179 fail it; 145 pass it. Lists: `out/work/marks/a32/gust-judged.txt` (179 lines), `gust-shown.txt`, `gust-hkill-1.jsonl`, `gust-hkill-2.jsonl` (not committed).
+- The chain on the merged tree (`out/work/marks/a32/chk/`): tsc 0; THE LIST 285 files, 4,822 tests passed, 442.15 s, exit 0 (the 282 of MARKS 224 and three new: fr3's file, gust-room, and main's slabs-names.test.ts in my folder); skips PASS, 153 rows; build 0, dist removed.
+- Disk: 7,389 MB free before the merge, 7,130 MB after; `.git` 3,603 MB before, 3,838 MB after; `git prune-packed` after the fetch and after the merge; neither gc nor repack.
+
+STATED (my own read of each line, not measured further): of the 145 copies that still pass, 60 lay the same picture, 23 differ only where two exact figures meet, 22 lay another picture of the same kind (another grain, a mirrored way, another order), 40 are not met with the kit's one card (a narrower sparing or a thinner asking of how far apart the litter lies; the reach of a kit with no gust). The reasons stand in the head of the test file.
+
+UNKNOWN: whether a lane of the game has no room across (the row was named "on nothing"); whether the 40 hold for a second card of a gust.
+
+PICKS:
+- PICK 179: the bend's guard asks `across` and not a hair on the turn. Reason: the bend is the crack's own, laid in the lane's frame; with no room across the code itself lays every place on the middle line; a hair on the turn would need a new number and would also hide the corner of a true slight bend. It is fr3's scratch cure, read by me and held. To undo: take the one condition out.
+- PICK 180: the test's NEAR is 0.8, not 0.9. Reason: at 0.9 the row leaned on the grain (about 1 grain in 10 fails it though the painter is right); two copies with another grain failed it and showed this. At 0.8 it is about 1 in 256 (flecks) and 1 in 4,096 (turns), reckoned, not measured. To undo: the one figure.
+- PICK 181: fr3's commit is picked, not merged. Reason: my head stands over main by one merge of main alone; his file keeps his name and his words. To undo: nothing to undo.
+- PICK 182: two rows of gust-room.test.ts fail no copy (the paler hearts in the settle; the straw followed in the strike) and stay. Reason: they are the words' own rows and cost under half a second. To undo: drop the two.
+
+MY OWN FAULTS:
+- NEAR stood at 0.9 in the first writing: a row that could fail a right painter. Found by the second ask, cured before the commit.
+- I removed one scratch file of my own by hand in shadow s6 (a three-line test that printed the card's figures).
+- The second tree join-t65 was made without asking the prober first; his rule of 7:00 PM reached me by his mail of 8:35 PM. Next time I ask.
+- The hour's line was due at about 8:27 PM and stands; this block is the next.
+
+LOOKED AT / NOT: no picture was made or looked at. The triangles had no breadth and showed nothing; no still of a lane with no room across exists. The tell's litter was not looked at as a picture for the new rows; they ask figures.
+
+OWED, named to the keeper:
+- O2830: CURED on this head, under fr3's test.
+- NEW, mine, waits on a landing: `tests/world/marks/boss-row-rides.json` names the ride judged/la1-5-none-seed-20261202-wide.json by its sha256 and its fights' ticks; the capture builder's mail of 8:52 PM says that ride is stored anew in 6b3b0834 on agent/capture-e (it now ends at step 19,321 where it was a clear at step 44,514). When that lands on a main, my file is read anew. NOT RUN by me on that head.
+- O2707: as ruled, after the sweep.
+
+MAILS READ: landing builder 7:41 and 7:44 PM (the lot; answered 8:27 PM); prober 8:35 PM (the second tree: it goes by `git worktree remove` when its job has ended, all pushed, the machine quiet, df before and after mailed to him); capture builder 8:52 PM; floor reader 3, 8:59 and 9:00 PM (answered 9:02 PM).
+
+THE SWEEP: stopped at 9:09 PM for the merge and the chain (status.ts first pass 706 of 850; wall-cut.ts second pass 15). The shadows are laid true from the merged tree before it rides again. gust.ts is done by this block.
+
+NEXT, by my own order: the sweep on (wall-cut.ts second pass and its judging; status, sweep, shapes, edge-ends, hole, edge-fade, paint; trail.ts), then O2707 with floor reader 2's test first.
+
+
+## JOURNAL, 8:27 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+THE LANDING BUILDER'S LOT (his order of 7:41 PM, his YES of 7:44 PM to PICK 178): shard 5 of 7 on the join afdbda1a85a53b47ba82e147de19854bdfb04c4f, in the worktree `/home/user/workspace/join-t65` with my clone's sparse cut.
+
+MEASURED:
+- Start 7:44:16 PM, end 8:22:22 PM (clock reads). Exit code 1. Duration 2,283.98 s.
+- Files 450: 421 passed, 28 failed, 1 skipped. Tests 5,935: 5,761 passed, 129 failed, 13 skipped, 1 todo, 31 expected fail.
+- Free disk 7,427 MB at 8:26 PM (8,427 MB before). `.git` 3,324 MB before the fetch of the join, 3,601 MB now.
+- The reds sorted: 16 files (105 tests) name a missing file of assets-src; 8 files (17 tests) list missing pictures or sheets with no missing-file error; 1 file (2 tests) is the known stored kind; 3 files (5 tests) are not sorted.
+- The three not sorted, ridden again alone from 8:23 to 8:26 PM (181.06 s): red again at the same five lines. They are tests/lands/la5/elite-cards.test.ts (l.451, 570, 585), tests/app/hand-rank-row.test.ts (l.68), tests/ui/menu-pictures-fill.test.ts (l.200).
+
+STATED: the 8 files of the second kind are for want of a folder (each reads assets-src, references or public pictures; I did not ride them on a whole tree).
+UNKNOWN: whether the three not sorted are red on main; whether a picture folder stands behind menu-pictures-fill l.200.
+
+THE FILES (not committed): `out/work/marks/a31/` lot-read.txt (144 lines), reds-by-file.txt (76), unclear.txt (24), lot.json, lot.log, sparse.txt, again.log.
+
+MAILS: ONE mail to the landing builder at 8:27 PM (high), as he asked. No mail to the lead for this lot (the order was the landing builder's).
+
+MY OWN FAULTS: two long prints read in my own view (the reds by file, the unclear list) against the habit of mp183; a command of mine was ended by a break of the session at about 8:23 PM (the ride it began lived on and wrote its files).
+
+LEFT STANDING: the worktree join-t65 (633 MB, a node_modules link the one thing added). I remove nothing by hand; the landing builder is asked when it may go.
+
+NEXT, by my own order: true src and tests into the shadows s1 to s6, then the sweep again (status.ts at 505 of 850; gust.ts second pass at its end; wall-cut.ts second pass owed), then the cure of O2707 with floor reader 2's test first. The sweep stood still from 7:42 PM to now for the lot.
+
+
+## JOURNAL, 7:44 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 7:44 PM. MY FAULT: no line was written at about 6:56 PM; my turn had ended at 6:38 PM with MARKS 224 and I was not woken before 7:41 PM.
+
+Mails read: the landing builder's of 7:41 PM (by the lead's lb107 and lb108): my lot of the whole read of the fifth round, shard 5 of 7 on the join trial/t65-join afdbda1a85a53b47ba82e147de19854bdfb04c4f, alone on the machine, one mail at the end; and his of 7:44 PM: YES to my pick below.
+
+WHERE IT STANDS (MEASURED):
+- The sweep is STOPPED since 7:42 PM for the lot (alone on the machine). Where it stopped: status.ts first pass 505 of 850 asked; gust.ts second pass 226 asked (its end); wall-cut.ts second pass 2 asked.
+- The join's tree by GitHub's own listing (cut short there, a lower bound): 15,354 MB of files. My clone is blob:none with a cut (no pictures of assets-src, most of references and research out); free disk 8,251 MB before, 7,499 MB after. A whole checkout does not fit.
+- PICK 178 (the landing builder's YES, 7:44 PM): the lot on the join in a clean worktree of its own (`/home/user/workspace/join-t65`, outside my branch) with the cut my clone has; my mail names what fails or skips for want of a folder apart from the true reds. To undo: his word.
+- The lot: 450 test files (the tool's own list, `out/work/marks/a31/lot-files.txt`), begun 7:44:16 PM. package-lock.json and package.json are the same as mine, so my node_modules serves by a link. Nothing is changed or committed there.
+
+NEXT: the lot's figures in one mail to the landing builder; then the shadows laid true and the sweep again.
+
+## MARKS 224: bolt-one.ts JUDGED: bolt-one-room.test.ts (24 TESTS) HOLDS WHAT THE SWEEP FOUND LOOSE. TESTS ALONE: NO FILE OF src CHANGES.
+
+Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 5:43:47 PM the lead's mp189 read and my place found from the disk; 5:47:06 PM the first ask of the new file begun; 6:07:57 PM its answer read; 6:14:46 PM the second ask begun; 6:25:15 PM its answer read; 6:28:13 PM the sweep stopped and the shadows true; 6:28:25 PM the chain begun; 6:36:59 PM the chain read.
+
+Mails read: the lead's mp189 (5:43 PM): a third turn of mine ended by the platform at 5:34 PM; carry on from bolt-one.ts; commit small and often; one mail when the piece stands.
+
+WHAT IT IS. The sweep makes copies of one file of the marks' painter, one small change in each, and asks the tests of each copy. A copy that passes every test shows a line no test holds. For `src/world/marks/bolt-one.ts` (the reader of a bent bolt's line on the ground: which piece of the line an item is, where it is cut at a joint, where the fill's front and its one line across stand) the new file `tests/world/marks/bolt-one-room.test.ts` holds what was loose. It asks the file's own two doors (`boltShare`, `boltFront`) with its own figures and paints no picture, so it is quick (about 5 s).
+
+MEASURED (bolt-one.ts, 603 copies; the tool's files under `out/work/marks/a20/results/`, not committed):
+- First pass (tests under 5 s only): 191 fail, 412 pass.
+- Second pass (the file's own two slower tests, bolt-one.test.ts and bolt-told.test.ts, asked of the 412): 271 fail, 141 pass still, on 67 lines.
+- The new file's first 15 rows, asked of the 141: 67 fail, 74 pass still, on 42 lines.
+- I judged the 74 one by one from the code: 27 a test can catch, 47 not. I wrote 9 rows more and a second breadth into the turn's row. Asked again of the 74: 27 fail, 47 pass still, and the 47 are the very ones I had named before the answer came.
+- So of 603 copies 556 fail a test and 47 pass every test.
+- The 47, said by line with the reason in the test's head: 32 are the same to both doors whatever the list (a later line turns the same thing away, or the two forms give the same number); 13 differ at one exact figure only (a "more than" against an "at least" between sums that hold a tangent, a square root or a millionth); 2 I could not meet with any line I laid and have NOT proven (l.355, a line across of no length in a turn).
+- The chain (the sweep stopped): `tsc --noEmit` 0; the list of 282 files, 4,795 tests, all green, 457.30 s; `node tools/skips.mjs --check` PASS, 149 rows; `npm run build` 0, dist removed. Logs: `out/work/marks/a30/chk/`.
+
+MEASURED (the sweep, where it stopped at 6:28 PM):
+- gust.ts first pass: 741 copies, 496 fail, 19 run past the limit, 226 pass. Its second pass: 169 asked so far, 38 fail, 3 past the limit, 128 pass still.
+- wall-cut.ts first pass: 757 copies, 98 fail, 6 past the limit, 653 pass. Every one of the 653 has slower tests the first pass left out (read from the tool's own rows): its second pass is owed before any line of it is judged.
+- status.ts first pass: 379 of 850 asked.
+
+STATED, not measured by me now: that the two slower tests take 5.3 s and 6.8 s (the tool's list, read at 5:02 PM).
+
+PICK 176: the 13 changes at one exact figure get no row. Reason: to hold one, a test must lay figures whose sums come out equal to the last bit through a tangent or a square root; I found none, and a row that only happens to hit it on this machine would be a false guard. To undo: a row with such figures, where someone finds them.
+
+PICK 177: a file's first-pass figure is never again written alone. Reason: the first pass leaves out every test slower than 5 s, so "passes every fast test" says little where a file's own tests are slow (bolt-one.ts: 412 of 603; wall-cut.ts: 653 of 757). From here each file is judged after its second pass.
+
+MY FAULTS:
+- In MARKS 221 and 222 I wrote "412 pass every fast test" of bolt-one.ts and did not say that the file's own tests were left out of that pass (said at 5:02 PM, said here again).
+- I read the list of the 141 whole in my own view (about 200 lines), against the habit of mp183.
+- The kill tool's usual shadow (s4) was in use by gust.ts's second pass. I saw it before I began and made a shadow of its own (s6), so nothing was mixed; the tool itself had no guard for it and has none now.
+
+LOOKED AT: bolt-one.ts l.84 to l.122, l.126 to l.172, l.186 to l.212, l.228 to l.264, l.286 to l.362; the new test whole; the tool's rows of the three files above.
+NOT LOOKED AT: the code of bolt-one.test.ts, bolt-told.test.ts and bolt-lure's tests; the scene's side that lists `boltPath`; no picture was made (no look changes).
+
+OWED rows: none opened, none closed. O2707 waits as ruled (mp177: after the sweep). O2572 waits on the lead's word.
+
+NEXT (my own order, mp183): the sweep again where it stopped (status.ts, then sweep.ts, shapes.ts, edge-ends.ts, hole.ts, edge-fade.ts, paint.ts), each with its second pass; gust.ts and wall-cut.ts judged after theirs.
+
+## JOURNAL, 5:56 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD AND ONE TEST FILE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 5:56 PM. Mails read: the lead's mp189 (5:43 PM): the platform ended a third turn of mine at 5:34 PM; "Carry on from bolt-one.ts and your notes where you stood ... commit and push small and often ... One mail to me when the piece stands."
+
+WHERE IT STANDS (MEASURED from the files on the disk; what I did between 5:02 PM and 5:34 PM I know from them alone):
+- bolt-one.ts, the second pass (the file's own two slow tests asked of the 412 copies the first pass let by): THROUGH. 271 fail, 141 pass still, on 67 lines. So of 603 copies 462 fail a test and 141 pass every test of the list. The 141 by line: `out/work/marks/a30/bolt-heavy-lived.txt` (not committed).
+- `tests/world/marks/bolt-one-room.test.ts` (15 rows, written 5:24 PM) is IN THIS COMMIT as work in hand: `tsc --noEmit` 0 (5:24 PM), green with limits.test.ts (2 files, 178 tests, 5:47 PM), `node tools/skips.mjs --check` PASS. NOT RUN for it: the list of 280 files and the build; they are owed at the hand-in (the sweep rides beside, and no chain runs beside a sweep).
+- The 141 are being asked of that file now (a shadow of its own, s6; the tool reads the second pass's list by a new word, HEAVY). UNKNOWN until it ends: how many of them it fails.
+- wall-cut.ts is through its first pass: 757 copies, 98 fail, 6 run past the limit, 653 pass every fast test, 0 unreached. UNKNOWN why so many pass; the like cause as bolt-one.ts (its own tests slower than the first pass takes) is my guess and is not read. status.ts rides: 241 of 850. gust.ts rides its second pass: 37 done.
+
+NEXT: the answer of the 141; each line that passes still judged, a row where one is owed; then the hand-in MARKS 224 with the chain.
+
+## JOURNAL, 5:02 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read (`TZ=America/Boise date`): 5:02 PM. Mails read: the lead's mp188 (5:00 PM): the platform ended two turns of mine, at 4:19 PM and at 4:58 PM; "Carry on from bolt-one.ts and your notes ... One mail to me when the piece stands."
+
+WHERE IT STANDS (MEASURED from the files on the disk and their times; what I did between 4:19 PM and 4:58 PM I know from them alone):
+- MARKS 223 (the preview's sheet) is c4796fe9b6e10610bd1661a8b509919080dae9b2, pushed 4:17 PM and read back now by ls-remote. UNKNOWN: whether my mail of it reached the lead before the turn was ended; its sha goes into my next mail.
+- The sweep rides again (tests alone): gust.ts is through: 741 copies, 496 fail, 19 run past the limit, 226 pass every fast test, 0 unreached. wall-cut.ts is riding: 666 of 757 done.
+- bolt-one.ts, why 412 of 603 passed: FOUND. The tool's first pass runs only tests under 5 s, and the file's own two tests are slower (bolt-one.test.ts 5.3 s, bolt-told.test.ts 6.8 s by the tool's own list), so most copies met one or two small test files. The second pass, with those two tests, rides now over the 412: 67 done, 42 fail, 25 pass still. The ones that pass still are listed by line in `out/work/marks/a30/bolt-heavy-lived.txt` (not committed).
+
+NEXT: the second pass to its end (about an hour at this pace), then each line that still passes judged, and a test where one is owed. MY FAULT: the figure "412 pass every fast test" in MARKS 221 and 222 was true but said too little: it did not say the file's own tests were left out of that pass.
+
 ## MARKS 223: THE SHEET OF A MARK SHOWN AS A PREVIEW (O1476 WITH O1910, mp185): THE PLAN'S DASHES BESIDE TODAY'S LOOK, THE CROSS SWOOP AND FIRST LIGHT, THE FOUR WINDOWS, THE PALEST AND THE DARKEST FLOOR. WORKING PICTURES, HAND-SET. NO FILE OF THE GAME'S PAINTER CHANGES.
 
 Clock reads (`TZ=America/Boise date`, Dec 10, 2026): 3:50:17 PM the reading for the sheet; 3:57:01 PM the lay and the hand wired into the dev page; 4:00:27 PM the first stills read and the lay mended; 4:05:06 PM the four sheets made and read; 4:08:10 PM the new test green; 4:08:24 PM the chain begun; 4:16:50 PM the chain read.
