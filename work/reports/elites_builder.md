@@ -2,6 +2,88 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 88: a fifth sweep (seed 5) of twenty-seven changes: 19 caught, 8 stood; five gaps now held and a sixth found beside them; three change nothing a ride reads (Dec 10, 2026, written 7:07 PM Mountain Time, clock read)
+
+The lead's el32 (2) and el35 (4) ("Then your fifth sweep again, whole"). Seeds 1 to 4 are ELITES 83 to 86.
+The lead's el36 is read: (a) YES to my reading of el24 (ELITES 87, pick 1; its undo is named there), (b) as
+el35 (2); e61d1bf1 is for the sixth round, after the enemies' head.
+
+HEAD: agent/elites-sweep 8c07ae4b975bfadbb3c49fbc478891fb7e701159 (7 over main caf5e0f3; one test file, no
+src): tests/sim/enemies/elites/sweep-edges.test.ts, 33 tests to 44.
+
+The sweep. The same tool (scratch), the lines of seeds 1 to 4 left out. The first try of seed 5 was stopped
+at 6:17 PM after 9 of 27 for two reds of other owners (ELITES 87); its rows are not counted. Run again whole:
+27 places (22 play.ts, 4 cards.ts, 1 reads.ts; the tool found no more fresh places in cards.ts and none in
+way.ts). MEASURED 6:39:00 to 6:52:07 PM on agent/elites-sweep 6753f1e6 (src = main caf5e0f3): 19 caught,
+8 stood, 0 ended by the limit; the tree clean after it and the two src files equal to their kept copies.
+
+The eight that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 462 clamped | the rim's x, `p.x + sx * r` to `-` | Mire Grasp, "ensuring `EscapeGap` sideways (2.1 L to another damage shape ...)" (l.218): the rim a damage shape is measured from. mire-rings.test.ts heads the rider down x, where the rim's x is the ring's own | red on both bearings (up y, the diagonal) |
+| 2 | play.ts 627 lay | `m.group > 0` to `>=` | a mark of NO group would bear the contract's number of a shared hit (H2), the first such mark's of its cast: the Warlock's three orbs are one cast, and the rider spends every live `once` hazard of one number on a landed hit | red: "an orb bears no number: expected 1 to be undefined" |
+| 3 | play.ts 728 tend | `tick >= h.endAt` to `>` | the hand spends a mark of its bag on its last tick. CHANGES NOTHING, STATED by reading: the module's move has spent every hazard of the owner 'enemies' on its `endAt` before any body thinks (src/sim/enemies/index.ts l.2314; the bed does the same), and `tend` drops a spent mark first; the line is reached on a mark laid on this very tick alone, one of no tell and no live time, and no card has one | green; its two facts held (below) |
+| 4 | play.ts 943 a rally's strike | `targets.length > 0` to `>=` | a Rally whose pack is gone by its strike would ask the module a link of no body and say the boon's strike (SOUND.md l.473, "the boon takes hold on the pack") | red: "no link is asked, not one of no body" |
+| 5 | play.ts 1274 siteFree | `tick < s.until` to `<=` | the last tick of a site's rest in the bag. CHANGES NOTHING ALONE, STATED by reading: each of the three callers drops the bag's sites whose rest is over on the same tick, a line before it asks (l.1317 pools, l.1443 ridge, l.1580 patch) | green; the two signs together: see below |
+| 6 | play.ts 1655 crossing | `a.k !== 'sweep' \|\| b.k !== 'sweep'` to `&&` | CAUGHT BY tsc, MEASURED: `tsc --noEmit` with the change says "play.ts(1657,17): error TS2339: Property 'ux' does not exist on type 'Motion'". The sweep runs vitest alone, which reads no types | no test owed |
+| 7 | play.ts 2105 the chain's end | `bag.until - card.chain!.rest` to `+` | a Twin-Blade Rush whose Finish is refused when the pivot is over: its standalone Recovery (l.376) is counted from the tick its strike ended (the PICK marked at that line). cards-window.test.ts held that the Finish is not laid and the card ends, not when | red: "the Recovery ends its own length after the strike did: expected 159 to be 129" |
+| 8 | cards.ts 862 Cross-Snap | `(l.ay - l.oy)` to `+` | "angled 30 degrees toward the rider's side" (l.92): the side is the sign of the cross of the first lane with the line from HIS BOOTS to the rider; every bed lays him on the ground's origin, where his own place adds nothing | red on the diagonal, the body off both axes: "side -1" |
+
+Five gaps, three that change nothing. MEASURED by prove.py on the finished file, 7:04:27 to 7:04:58 PM: rows
+1, 2, 4, 7, 8 red on their own change (42 passed and 2 failed; 43 and 1 four times), rows 3, 5, 6 green (44
+passed), all green on the head. Row 8 is not red on the bearing up y, where the first lane has no x part for
+the changed sign to meet; it is red on the diagonal. Row 6: tsc run once with the change between 6:52 and
+6:59 PM (not stamped), then the file put back and compared equal.
+
+ROWS 3 AND 5, MEASURED beside the reading. A probe (a throw written into each place, one run, put back and
+compared equal, committed nowhere), 6:59:57 to 7:00:38 PM, the folder's fast tests: 63 files, 2933 passed,
+0 failed, 1 skipped. So in no bed of the fast folder is l.728 reached with its tick on a mark's `endAt`, and
+`siteFree` is never asked with a site in the bag whose rest is over. The real loops and the soak were NOT RUN
+with the probe. Row 3's two facts are held at the foot of the fifth sweep's block: every hazard of every card
+of the 32, plain and veteran, bears the owner 'enemies', and every act tells for a tick at least (every mark
+does, at the foot of the first sweep). The module's half, that its move spends before any body thinks, is the
+enemies' builder's line and is read, not held by a test of mine.
+
+A SIXTH GAP, found beside row 5 and not by one sign. The last tick of a site's rest is said twice, so I
+changed the two signs together, for each caller (pair.py, 7:00:49 to 7:02:54 PM, the fast folder each time):
+l.1274 with l.1317 (pools) is caught by bile-belly-troll.test.ts; with l.1443 (ridge) by
+obsidian-scarab-guard.test.ts; with l.1580 (a patch) by NOTHING, 2933 passed. glyph-site-rest.test.ts and
+patches.test.ts hold that tick by the module's mark of the rest; the bag's own note beside it was read at its
+last tick by no test, and with both signs changed the Witch's own next glyph on the same crossing is refused
+a tick too long. Now held: a second cast whose glyph is due a tick before the rest is over lays none, one due
+ON the tick lays it. MEASURED, ended 7:04:21 PM: the pair red ("on the tick the rest is over: expected [] to
+deeply equal [ 301 ]"), each sign alone green (44 passed).
+
+The eleven tests, all in the one file, tests alone:
+- Mire Grasp's rim on a rider's bearing up y and on the diagonal (2 cases): a solid on one side with a damage
+  point a hair inside the width from the OTHER rim moves the second ring back; either alone, or both on one
+  side, move none.
+- the Cross-Snap's side from a body off both axes, on two bearings (2 cases), the rider on each side.
+- no orb of the Warlock's three bears a number of a shared hit; the control: the Witch's two crossed bolts
+  ("capped at one Hit total", l.143) bear one between them.
+- the Captain's Rally with its one walker gone in the tell: no link asked, no boon's strike said, no body and
+  no refresh kept, its own strike said still; the control with the walker beside him.
+- the Rush's Recovery after a Finish refused by the window (moved off the Champion by its own width, twice).
+- the Witch's next glyph at the last tick of the rest of her own glyph's site.
+- the foot: the owner of every hazard and the tell of every act.
+
+MEASURED on the tree of 8c07ae4b, 7:05:25 to 7:06:08 PM, niced, alone: tests/sim/enemies/elites without the
+real loops and the soak, with tests/engine-math.test.ts: 64 files, 2948 passed, 0 failed, 1 skipped. tsc
+--noEmit 0; node tools/skips.mjs --check 0; plan-values --check 0. The trailer check prints nothing.
+NOT RUN: the real loops, the soak, the whole npm test, the build, the page check.
+
+PICKS: none new in src (none moved). In the tests, read off the lines as they stand: a Rally of no body says
+no boon's strike (SOUND.md l.473 names the pack it takes hold on); the Rush's Recovery after a refused Finish
+is the PICK already marked at play.ts l.2100 (l.376), now held.
+
+FIVE SEEDS TOGETHER: 185 changes; 143 caught; 41 stood (13, 9, 7, 4, 8); 1 never ended (caught by its limit).
+Of the 41: 31 gaps held by tests alone; 10 that change nothing (1 caught by tsc, MEASURED; 4 with their facts
+held; 5 STATED by reading, two of them with the probe above beside them). One gap more by a pair of signs.
+
+NEXT, by my own word of el54 (seed 5 is the last unless it leaves three gaps or more; it left five): a sixth
+seed. The tool finds few fresh places in cards.ts now (4 of 16 asked), so a sixth is of play.ts mostly.
+
 ## ELITES 87: two reds of other owners' cuts cured, tests alone: the giants' death test reads the box on the joined heads; the Troll's stead on the real loop dropped to the bed (Dec 10, 2026, written 6:38 PM Mountain Time, clock read)
 
 1. THE LANDING BUILDER'S RED BETWEEN TWO HEADS OF MINE (his mail of 6:13 PM, his lb-98).
