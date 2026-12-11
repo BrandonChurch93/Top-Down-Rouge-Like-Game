@@ -77,8 +77,19 @@ export class FlickLegs {
   }
 
   tick(fight: BossFight | null, now: number, hand: { x: number; y: number } | null): void {
-    // RED: no leg is kept yet (the cure fills this in).
-    void fight; void now; void hand;
+    const told = flickTold(fight);
+    if (told === null || fight === null || hand === null || now >= told.release) {
+      this.leg = null;
+      return;
+    }
+    const first = told.release - this.legTicks();
+    if (now < first) {
+      this.leg = null;
+      return;
+    }
+    if (this.leg === null || this.leg.fight !== fight.fight || this.leg.release !== told.release) {
+      this.leg = { fight: fight.fight, release: told.release, first, x: hand.x, y: hand.y, x2: told.x, y2: told.y };
+    }
   }
 
   /** The leg to list at the rules' tick `now`, or null. */

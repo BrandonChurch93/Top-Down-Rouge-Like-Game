@@ -39,6 +39,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
 import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
+import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
 import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
@@ -1033,6 +1034,8 @@ export class SceneModel {
   private readonly moments = new BodyMoments();
   /** The Camp Looters' running bursts and the stray coins each has dropped (stray-coins.ts; kit/REQUESTS.md R162). */
   private readonly strayCoins = new StrayCoins();
+  /** The leg of the Knife Flick the Runner tells now (flick-leg.ts; kit/REQUESTS.md R161). */
+  private readonly flickLegs = new FlickLegs();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
   private readonly goneBarriers = new GoneBarriers();
@@ -1307,6 +1310,7 @@ export class SceneModel {
     this.fadeHeld = false;
     this.effects = [];
     this.strayCoins.reset();
+    this.flickLegs.reset();
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
@@ -1777,6 +1781,10 @@ export class SceneModel {
         fx.angle = way;
       });
     }
+    // THE LEG OF THE RUNNER'S KNIVES (flick-leg.ts; kit/REQUESTS.md R161): kept from the leg's first tick, with
+    // the hand at the body's place on that tick, to the tick before the release. Read on every telling: it
+    // is the rules' own clock, and a tick told again while the world stands changes nothing.
+    this.flickLegs.tick(state.boss, now, state.boss === null ? null : enemyById(state, state.boss.enemyId)?.pos ?? null);
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
@@ -5461,6 +5469,21 @@ export class SceneModel {
     // ring was first seen to the ring's middle, over every body, where its painter answers.
     // Its shadow is an item of its own, under the bodies (kegLobs, above the ground shapes).
     this.kegLobs(state, now, a, '');
+
+    // THE LEG OF THE RUNNER'S KNIVES (flick-leg.ts; kit/REQUESTS.md R161): one burst of the look `flick_leg`
+    // with the fight's number, from the hand (kept) to the root, its share by the rules' clock, where a
+    // painter answers for the look (NO STAND-IN).
+    // PICK (R161 names no place in the order): over every body, with the keg in the air, as a shot in
+    // flight lies over the bodies. To undo: move this block.
+    const leg = this.flickLegs.shown(now);
+    if (leg !== null && lookFor(FLICK_LEG_KIND, FLICK_LEG_LOOK, '') !== null) {
+      const it = this.item(FLICK_LEG_KIND, leg.fight, leg.x, leg.y, flickLegHalfWide());
+      it.x2 = leg.x2;
+      it.y2 = leg.y2;
+      it.look = FLICK_LEG_LOOK;
+      it.t = clamp01((now + a - leg.first) / this.flickLegs.legTicks());
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
+    }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
     // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
