@@ -1581,3 +1581,42 @@ levels were ridden two and three side by side.
   a0f0f8638099ffface14866d0fb6b0c139dba1e5 (`agent/land-8-o2860-cured`; the file's head words mended, Land 2
   named NOT MEASURED in them), which the lead named to the landing builder at 5:16 PM MT to lay in the place
   of ded58768. The red 4b94b8d5 lands nowhere. NOT RUN: anything else of ded58768, the whole `npm test`.
+- THE APP BUILDER'S LOT, THE CHEST'S SHOW AND THE REVEALS (his mail of 5:18 PM MT, Dec 10, by the lead's
+  ld8ah of 5:16 PM MT: "ask the app builder for a lot of his"): six rows, each first said by a measure on his
+  tip 46b9d95465b9755ff0abe3f645665d0babf10893 (`agent/screens-t64-slot`). Written Dec 10, 2026, 6:35 PM MT.
+  Every run alone on my machine. `src/data/MANIFEST.json` does not move.
+  FIVE DO NOT STAND ON THE TIP (no test and no cure written):
+  O1549, built. MEASURED at 5:19 PM MT: `tests/app/chest-show/` (player 119, schedule 66, wiring 18, words
+  12, war-line 2, choice-badge 2), `chest-show-paint` 8, `chest-show-shares` 5, `chest-calm-fade` 16, all
+  passed. MEASURED on the page, `tests/app/chest-show-check.mjs`: PASS, 9 of 9, in each of the four windows
+  (wide 5:21 to 5:28, ipad 5:28 to 5:38, phoneUpright 5:38 to 5:50, phoneSideways 5:50 to 5:59 PM MT), seed
+  1, the ride begun from the start of the stored ride `la1-1-all-seed-0`, kept alive, no steering, the first
+  card taken; the moments by the app's word: lands 48, lid 60, rise 90, lock 30 three times, peak 72 steps
+  (`chest_peak_three`). The page was built by Vite alone: `tools/build.mjs` fails at tsc in my thin clone
+  (105 lines, all under `tests/world/effects`; `assets-src` is not held: a clone's). NOT RUN:
+  `tests/app/chest-show/states-check.mjs`; no still looked at.
+  O1908, met. MEASURED: `tests/app/chest-ground.test.ts` 13 of 13; `tests/data/chest-show-ground.test.ts` 3
+  passed, 1 failed in my clone alone (`research/round7/compose/styles.json` is not held). NOT RUN: the sheet
+  program.
+  O512, built. MEASURED: `tests/app/reveal.test.ts` 8 of 8, `reveal-tap-anywhere.test.ts` 16 of 16,
+  `reveal-flag.test.ts` 7 of 7, `skip.test.ts` 3 of 3. Left by the row's words: the sounds (O1482), the
+  stand-in lights (the kit's).
+  O542, built. MEASURED: `tests/app/death-moment.test.ts` 6 of 6, `since-end.test.ts` 6 of 6.
+  O1745, cured. MEASURED: `tests/ui/choice-art-sideways.test.ts` 7 of 7; floor reader 10's cure 239360419f
+  is under the tip (`git merge-base --is-ancestor`). NOT RUN: a still of the choice on the sideways phone.
+  ONE STOOD, O2690 (a ride played back never shows WEAPON REVEALED on its results): test and cure,
+  c9024708165ce71ff299fad915dd9ef6539a611f (`agent/land-8-chest-show`, two commits over the tip). The red,
+  ef99b0a0de9f2269c7d75d0954b4e1056e384bdc: the new file `tests/app/playback-weapon-revealed.test.ts` alone,
+  2 failed and 2 passed of 4 (MEASURED at 6:32 PM MT). The cure, `src/app/core.ts`, `revealLoan` alone
+  (l.2359 to 2375): 4 of 4 (6:33 PM MT). A PICK, marked there with its undo (exact-rules l.71, E3; a ride's
+  file carries no word of the account it was ridden on): a ride played back is a first revealing run where
+  the page's account holds the weapon not yet revealed, and writes neither the save nor the account kept in
+  memory. MEASURED at 6:04 to 6:30 PM MT on that tree: `tests/app` whole, `tests/ui/hand-pictures-played`,
+  `words-made`, `ride-list`, `tests/doorways/picture-memory`, `level-row`, `tests/ui/binders/results*`: 229
+  files passed, 3,130 passed, 17 expected fail, 2 todo. tsc: exit 1, 105 lines, none outside
+  `tests/world/effects`. `tests/tools` (6:30 to 6:32 PM MT): 39 files passed, 2 failed (`parts-ground` l.46,
+  `parts-painted` l.95, both for `assets-src`: a clone's), 749 passed. WHAT IT MOVES: a still of the results
+  of a stored ride of a lending level, where a page holds the weapon not revealed; and the floors' builder's
+  expected fail of this row (d254202f on his line) passes under it. Both owners told in one line each at
+  6:33 PM MT. NOT RUN: the whole `npm test`, `tools/build.mjs` whole, a playback on the built page,
+  determinism, the replay of the stored rides (no file of `src/sim` is touched).
