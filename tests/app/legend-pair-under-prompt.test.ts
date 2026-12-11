@@ -39,9 +39,17 @@
 // the cap of Escape is the cap the Pause's pair of RESUME bears. A cure that leaves the pair out holds the
 // first rule and fails this one: the lead's word is that the legend reads it.
 // RED ON MAIN in (5): the word beside the cap is RESUME's.
+//
+// THE LARGER TEXT SIZES: each Text size the window's rule names beyond the first has files of its own for the
+// Pause and the three prompts (src/ui/layouts/<screen>/<moment>_computer_t<size>.json), so a cure laid in the
+// first size's files alone would leave a player who reads at a larger size with the old pair. Both rules are
+// asked again at each such size, with the setting Text size set as the Settings set it.
+//   (6)      each larger Text size, each window with its keyboard: the CONTROL on the Pause alone, and under
+//            each of the three prompts the first rule and the second.
+// RED ON MAIN in (6): as in (1)-(3) and (5), at each larger size.
 // NOT HELD HERE: the pairs whose word names no control (Enter CONFIRM); the controller-lost panel over the
-// Pause and over a prompt (rows O2974 and O3091); the caps of a controller; the larger Text sizes; a page that
-// reads only (row O3034); real keys, the built page, a browser.
+// Pause and over a prompt (rows O2974 and O3091); the caps of a controller; a page that reads only (row
+// O3034); real keys, the built page, a browser.
 // No number and no word of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
@@ -50,10 +58,12 @@ import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { capCode, keyIntent } from '../../src/app/inputs/keyboard';
 import { KEY_CAPS } from '../../src/ui/cap-lines';
+import { pctOf } from '../../src/ui/chest-extras';
 import { controlId, takesPress } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, layoutFile, makeCore, quietField, SEED, stepTo, WINDOW_NAMES, windowOf } from './helpers';
@@ -70,6 +80,10 @@ const RESUME = 'run.pause.resume';
 /** The Cancel the three prompts carry, by its control's name (src/ui/layouts/<prompt>/: the element CANCEL). */
 const CANCEL = 'run.pause.leave_cancel';
 const HALF = 2;
+/** The setting Text size, by its name in the store (src/app/store.ts `NAME.text`). */
+const TEXT_SIZE = 'text_size_pct';
+/** The Text sizes beyond the first, as the setting holds them (src/ui/window-rule.ts `textScales`; tests/app/helpers.ts `composed`). */
+const LARGER = textScales().slice([null].length).map((scale) => pctOf(scale));
 /** The prompts over the Pause, each by the presses that open it from the Pause (the controls' names). */
 const PROMPTS: Readonly<Record<string, readonly string[]>> = {
   restart_confirm: ['run.pause.restart'],
@@ -103,8 +117,8 @@ function controlsOf(file: LayoutFile): Set<string> {
   })(file.elements);
   return out;
 }
-/** The carried file of the screen showing, at the first Text size (no page here sets another). */
-const carried = (core: Core): LayoutFile => layoutFile(core.screen().id, core.screen().moment ?? core.screen().id, core.layout().family);
+/** The carried file of the screen showing, at the Text size the store holds (tests/app/helpers.ts `composed` takes the same). */
+const carried = (core: Core): LayoutFile => layoutFile(core.screen().id, core.screen().moment ?? core.screen().id, core.layout().family, textScales().find((scale) => pctOf(scale) === core.store.textSizePct()));
 const isText = (item: Item): item is Extract<Item, { kind: 'text' }> => item.kind === 'text';
 /** How often the page draws a line. */
 const drawn = (core: Core, text: string): number => composed(core).items.filter(isText).filter((item) => item.text === text).length;
@@ -138,15 +152,16 @@ function besideCap(core: Core, cap: string): string[] {
   });
 }
 /** The cap of Escape as the Pause's file carries it: the cap of its pair of RESUME. */
-function capOfResume(window: string): string {
-  const pair = pairsOf(carried(onPrompt(window, null))).find((p) => p.key === RESUME);
+function capOfResume(window: string, size?: number): string {
+  const pair = pairsOf(carried(onPrompt(window, null, size))).find((p) => p.key === RESUME);
   expect(pair, `${window}: the Pause carries a pair of RESUME`).toBeDefined();
   return pair!.cap.text!;
 }
 
-/** A core on the Pause of its first ride, a prompt opened over it where one is asked. */
-function onPrompt(window: string, prompt: string | null): Core {
+/** A core on the Pause of its first ride, a prompt opened over it where one is asked, at a larger Text size where one is asked. */
+function onPrompt(window: string, prompt: string | null, size?: number): Core {
   const core = makeCore(window, SEED, quietField);
+  if (size !== undefined) { core.store.setSetting(TEXT_SIZE, size); expect(core.store.textSizePct(), 'the Text size the store holds').toBe(size); }
   expect(core.act(RIDE)).not.toBe('none');
   stepTo(core, HUD);
   core.step();
@@ -173,13 +188,13 @@ function sendKey(core: Core, cap: string): void {
 }
 
 /** THE RULE on a window and a place: returns the pairs it was asked on. */
-function holdsRule(window: string, prompt: string | null): string[] {
-  const at = `${window}, ${prompt ?? 'the Pause alone'}`;
-  const pairs = drawnPairs(onPrompt(window, prompt));
+function holdsRule(window: string, prompt: string | null, size?: number): string[] {
+  const at = `${window}${size === undefined ? '' : `, Text size ${size}`}, ${prompt ?? 'the Pause alone'}`;
+  const pairs = drawnPairs(onPrompt(window, prompt, size));
   for (const pair of pairs) {
     const word = words(pair.key);
-    const pressed = onPrompt(window, prompt);
-    const keyed = onPrompt(window, prompt);
+    const pressed = onPrompt(window, prompt, size);
+    const keyed = onPrompt(window, prompt, size);
     const from = pressed.state()!.clock.tick;
     expect(keyed.state()!.clock.tick, 'the two cores stand alike').toBe(from);
     // (a) the control the pair names takes a press. Each part of the rule is asked whatever the other says (`soft`).
@@ -241,6 +256,29 @@ describe('row O3076, the second rule, the word (fr8r209): under a prompt over th
         const core = onPrompt(window, prompt);
         expect.soft(composed(core).controls.find((c) => c.id === CANCEL)?.enabled ?? false, `${window}, ${prompt}: the prompt's Cancel ("${words(CANCEL)}") is live`).toBe(true);
         expect.soft(besideCap(core, cap), `${window}, ${prompt}: the words the legend draws beside "${cap}"`).toEqual([words(CANCEL)]);
+      }, RIDES_LOOP_MS);
+    }
+  }
+});
+
+describe('row O3076, the larger Text sizes: both rules hold at each size the window\'s rule names beyond the first', () => {
+  it('CONTROL: the window\'s rule names Text sizes beyond the first', () => {
+    expect(LARGER.length).toBeGreaterThan(0);
+  });
+
+  for (const window of KEYED) for (const size of LARGER) {
+    it(`${window}, Text size ${size}, the Pause alone (CONTROL): the first rule is asked on the pair of RESUME, and the word read beside the cap of Escape is RESUME's`, () => {
+      expect(holdsRule(window, null, size)).toEqual([RESUME]);
+      expect(besideCap(onPrompt(window, null, size), capOfResume(window, size))).toEqual([words(RESUME)]);
+    }, RIDES_LOOP_MS);
+
+    for (const prompt of Object.keys(PROMPTS)) {
+      it(`${window}, Text size ${size}, ${prompt}: each pair drawn names a control that takes a press and its key does that press; the word beside the cap of Escape is the word of the prompt's Cancel`, () => {
+        holdsRule(window, prompt, size);
+        const cap = capOfResume(window, size);
+        const core = onPrompt(window, prompt, size);
+        expect.soft(composed(core).controls.find((c) => c.id === CANCEL)?.enabled ?? false, `${window}, Text size ${size}, ${prompt}: the prompt's Cancel ("${words(CANCEL)}") is live`).toBe(true);
+        expect.soft(besideCap(core, cap), `${window}, Text size ${size}, ${prompt}: the words the legend draws beside "${cap}"`).toEqual([words(CANCEL)]);
       }, RIDES_LOOP_MS);
     }
   }
