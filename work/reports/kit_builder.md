@@ -5,6 +5,47 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 154, THE SHAPE OF A TILE'S WELL WITH ITS SLANTED CORNERS: `well_mask` ON `well.art`, `well.art.chosen`, `well.art.locked`; A WORKING LOOK BY THE LEAD'S RULING, NOT APPROVED; NO PICTURE MOVED (written 11:56 PM MT by the clock, Dec 10, 2026); over KIT 153's de9dc247; THE MAIN IT HOLDS IS 57b00891
+
+ORDERED by the lead, 10:57 PM MT (kt66 (2)): "RULED ..., A WORKING PICK: B. ... YOURS: the row of the tiles well shape with its slanted corners (well.art, well.art.chosen, well.art.locked), failing test first, no picture moved; name the head to the second screens helper, whose lay it is ... A stays unbuilt."
+
+THE COMMITS, over de9dc247:
+- b1d14728a01081cf6ef10369e18e0137a81fa12d, THE RED: tests/world/kit/ui_kit.tile_wells.test.ts (5 tests, each with a named limit of 60,000 ms). MEASURED before the cure: 5 failed of 5, each for its own reason ("well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string'"). The output, written before the cure was made: `assets-src/ui-kit/red/KIT 154 the three tiles name no shape of their well, 5 failed of 5, before the cure.txt`.
+- 99beb1b59990baafc300bfd4ac1b6d4088d19b57, THE CURE: wells/make.py (THE THREE TILES), three masks and their rows of wells.json; rims/make.py (a tile has neither rim nor narrow shape, rims.json `none` says why); words in pipeline/art/ui_kit.mjs; two lines of tests/world/kit/ui_kit.wells.test.ts; lossless/ and BASE-TABLE.md made anew by their makers; RECIPE.md; proof_kit154.py and its sheet.
+- deb53896036465198331a49acdf37f1f404781b8, THE PACK, public/assets/ui alone: the three shapes, register.json (three lines), pack.json.
+
+THE PICK INSIDE THE ORDER (mine; RECIPE.md says it whole): the shape is the row's own `well` box less four STRAIGHT corners, each by the slant of the tile's own outline, set as far in as the record's measure reads floor. Not the measure's own edge: SEEN on my probe, that edge steps in and out by a px or two at well.art.locked's upper left, and its nearest px to the tile's outside was 8.49 px there against the 9 the red test asks (STATED, a probe); the straight shape stands 7.81, 11.0 and 10.63 px off on the three (STATED, the same probe) and the test of the bound passes (MEASURED). The red test was not touched after the red.
+
+THE FILES, each with its sha256:
+- public/assets/ui/kit/well.art.well.png, 2,256 B, e9df1aa0415ba0b9c10f48e104116a8388101c2c4d3f7bba99081139ac09dda1 (the same bytes as assets-src/ui-kit/wells/well.art.well.png)
+- public/assets/ui/kit/well.art.chosen.well.webp, 226 B, 8a3dc11d4a3cdc8a20b6620386fb9fdec39991e7a2bb563118fdabd8528b27ab (of assets-src/ui-kit/wells/well.art.chosen.well.png, 75497e1710e07ad5e68a2d6430f7973e213c13083847f2642ad8c759893c55ac)
+- public/assets/ui/kit/well.art.locked.well.webp, 228 B, 9c72c8501b051a411b676cc427677a7e4692e192175218b6162c0780615a166a (of assets-src/ui-kit/wells/well.art.locked.well.png, b81bef55ecec41fd26ecab9395362563aff1359e851f2ce6125ed3117799bcb7)
+- the sheet, 624,743 B, d6e6bc78519e8b773292d2001660be4765dcfafe07097fb6dbb29ed2b6021a78
+
+NO PICTURE MOVED (MEASURED by git: `git diff --name-status de9dc247 deb53896` names no picture of public/ but the three new shapes): well.art.png 686a369c..., well.art.chosen.webp bf0bab28..., well.art.locked.webp 31b4ce83... stand as they stood. register.json differs by three lines, the three `well_mask`. No file of src/ moved; src/ui/part-edges.json was made by its helper and came out as carried. src/data/MANIFEST.json does not move. A ride's hash: NOT MEASURED; READ: the painter asks a shape only for a child with `well: true` or an amount, and my scan of the carried layouts found none under the three tiles (STATED, my probe).
+
+MEASURED ALONE on exactly deb53896 (11:27:54 PM to 11:56:02 PM MT; nothing beside it on this seat, I only polled; a mail of the second screens helper came in and was left unanswered until the run ended):
+- npx tsc --noEmit: exit 0.
+- assets-src/ui-kit/join/checks.sh: 42 lines exit 0, one exit 1 (picture-memory --check, "picture-ledger: FAIL": the keeper's table, made anew at the join).
+- vitest of tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts: 71 files passed; 476 passed, 18 expected fail, 0 failed, 0 skipped; 1,048 s.
+- vitest of the eleven files of tests/ui that read `well_mask` (fill-whole-px, bar-well-kept, paint-ink, paint-well, paint-hold-ride, paint-rims, paint-window, paint-over, kit-two-parts, lay-units, paint-hold): 11 files, 153 passed, 0 failed.
+- vitest of tests/doorways and tests/ui/fit: 29 files, 25 passed, 4 failed; 240 passed, 4 failed. The four are the four of KIT 152's run, word for word but for two counts: one-window.test.ts l.214 "expected 391 to be 404" (was 401: three more pictures); picture-forecast.test.ts l.294 and picture-memory.test.ts l.47 "pipeline/PICTURE-MEMORY.tsv is current ..."; rights.test.ts l.22 "411 files ship: expected [ ...(3) ] to deeply equal []", the three files of bar.bestlord.track whose original has no row in ASSETS.md (KIT 152; no file of KIT 154 among them). The first three are the keeper's table, the fourth the lead's row (kt66 (4)).
+- npm run build: exit 0.
+- npm run marks: exit 1, its last line: "marks: FAIL  1238 pictures read of this tree (1202 named by a row of ASSETS.md, 36 with no row); ... 414 files under public/assets/, 0 pictures that ship from elsewhere, 414 traced to marked originals or to code; 1 fault; record: out/work/marks/marks.json". The one fault is KIT 152's bar.bestlord.track original with no row of ASSETS.md; KIT 154 adds none.
+NOT RUN: the whole npm test; tests/ui but the eleven files and fit; tests/app; tests/lands; any ride; a browser. The shape laid by the game's painter on a tile: NOT MEASURED, no binder lays it on this tree.
+
+THE SHEET (made by a script that proves the two states differ before it writes): `assets-src/ui-kit/proof/Dusk Knight - kit the shape of a tile's well with its slanted corners, a portrait shown to the well's box and inside the shape, the three tiles - 2060x1357.png`, by proof_kit154.py. SEEN by me: shown to the box the portrait lies over the rim at the corners; inside the shape it ends on the floor. MEASURED by the script:
+- well.art at 290 x 278 with portrait.knight: BOX and SHAPE differ in 1,285 px, 391 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+- well.art.chosen at 290 x 278 with portrait.mount_aurochs: BOX and SHAPE differ in 819 px, 312 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+- well.art.locked at 290 x 278 with portrait.mount_destrier: BOX and SHAPE differ in 937 px, 390 of them in the four corners shown close and the rest along the shape's edge where the scaled shape is neither whole nor clear, none where it is whole; SHAPE leaves the tile's own px wherever the shape is clear; 0 px of the shown picture on a px the tile paints by less than half
+
+THE COST, FOR THE LEAD'S CUT (my pick: built as ordered): each shape decodes to 1,218,240 B. `well.art`'s hold is `run`, so its shape is held in a ride: BASE-TABLE.md's base 133 files, 59,844,524 B to 134 files, 61,062,764 B (MEASURED by ui_kit.base_table.mjs). The other two hold `menus`.
+
+LANDS WITH: the keeper's pipeline/PICTURE-MEMORY.tsv made anew (three more pictures). Files outside my folders: this report alone.
+
+NOT DONE: A (unbuilt, as ruled); the lay (the second screens helper's and the composer's); shapes for `well.art.field*` and `well.art.chosen.lock` (not asked).
+
+
 ## KIT 153, THE HEAD PORTRAITS' STRAIGHT CUT ON THE LOADOUT'S TILES: ONE SHEET FOR BRANDON, A PROPOSAL; NO ROW OF THE KIT, NO PICTURE OF THE KIT AND NOTHING IN THE PACK CHANGED (written 10:49 PM MT by the clock, Dec 10, 2026); over KIT 152's 01f99268; THE MAIN IT HOLDS IS 57b00891
 
 WHY: the second screens helper's mail of 10:21 PM MT with a still of his head 257d68fc (not on main, not handed in to me): on the Loadout's Mount tiles each `portrait.<id>` "ends in a straight upright cut at the picture's left edge, some px inside the tile's well". SEEN on his still by me. A fault a player would meet on the Loadout once that head lands; told to the lead at 10:45 PM MT with my pick (a sheet first).
