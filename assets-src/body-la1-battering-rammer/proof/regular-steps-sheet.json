@@ -1,9 +1,9 @@
 {
  "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer, his Ram at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x2622.jpg",
- "bytes": 1915957,
- "sha256": "53c6bdd8b19914efd1a002d72e175deb22f4bc165377022a11a333d14a7edd4c",
+ "bytes": 1930595,
+ "sha256": "709c00c5973d0180dee3a6e541c4467b7bfccf943fe1854bbe6db652e0a325fa",
  "main": "main caf5e0f3",
- "tree": "440a7589aa849d4e7891c8e71aedb408d40767db",
+ "tree": "ca90b5ba40986051793d98fc792fa0d4c95d3096",
  "notTheBuild": true,
  "ride": "the sixth level of the first land, rider all, seed 20261202, the wide window, recorded by this seat on Dec 10",
  "replay": {
@@ -23,6 +23,7 @@
   "of": 68,
   "enemy": 1537,
   "form": "regular",
+  "tougher": true,
   "card": "Ram, Telegraphed Charger",
   "spans": "tell 24581 to 24634 (54), strike 24635 to 24671 (37), recover 24672 to 24715 (44)"
  },
@@ -272,5 +273,5 @@
    ]
   }
  ],
- "seen": "he walks in, stands and folds low through his three tell keys, the ram's head along the lane, the last held to the charge; in the strike he goes along the lane through his three strike keys in turn (the kick off, the stretch with a leg trailing, the brake), each held while he slides over the ground, no step of the legs between: the card's own three frames, no run clip stands in the plan; the first key holds longer than the other two (this play's strike is 37 steps, the painter's clip 33); then he skids with his arms out, hangs, comes up to his height and walks. No walk key shows from the tell's first step to the recovery's last."
+ "seen": "he walks in, stands and folds low through his three tell keys, the ram's head along the lane, the last held to the charge; in the strike he goes along the lane through his three strike keys in turn (the kick off, the stretch with a leg trailing, the brake), each held while he slides over the ground, no step of the legs between: the card's own three frames, no run clip stands in the plan; then he skids with his arms out, hangs, comes up to his height and walks. No walk key shows from the tell's first step to the recovery's last. THIS BODY CAME IN ITS TOUGHER FORM AND WEARS THE PLAIN LOOK: no picture of the tougher Battering Rammer stands. His strike is the tougher's 37 steps where the painter's clip is 33, and the first key holds the longer for it."
 }

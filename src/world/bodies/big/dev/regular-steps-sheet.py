@@ -3,7 +3,7 @@
 
   python3 src/world/bodies/big/dev/regular-steps-sheet.py <pictures' folder> <part folder> "<the body's name>"
         "<its card, in words>" "<what the ride is, in words>" "<a line of what is seen>"
-        [walk=<n>] [tell=<n>] [strike=<n>] [recover=<n>] [close=<state>:<n>] [cut=<left>,<right>,<up>,<down>] [row=<cells a row>]
+        [walk=<n>] [tell=<n>] [strike=<n>] [recover=<n>] [close=<state>:<n>] [cut=<left>,<right>,<up>,<down>] [row=<cells a row>] [name=<a word>]
 
 <pictures' folder> holds one run of
     node src/world/bodies/big/dev/regular-steps.mjs --replay <ride> --window <name> --look <id> --nth <k> --follow WxH:left:above ...
@@ -11,6 +11,8 @@ with its STEPS.json: a picture a step of ONE enemy through one play of its card,
 `walk=`, `tell=`, `strike=`, `recover=`: a cell every so many steps of that state (walk: the steps before the tell
 and after the recovery, where the rules say no state of a card); the sheet's own where none is given (6, 6, 2, 4).
 `close=strike:3`: that state again with each pixel twice (nearest), a cell every so many steps.
+`name=`: a further sheet of one part: the record is regular-steps-sheet-<a word>.json (regular-steps-sheet.json where
+none is given), so that a second sheet of a body does not write over the first's record.
 
 WHAT A PICTURE IS: the dev page of this folder (dev/index.html), the game's own scene, rules, camera, floor, knight
 and interface playing the ride again, every body by the painter the game gives it, out of a pack the page made of
@@ -19,7 +21,7 @@ ride and the word the RULES held of that enemy at that step (which key the paint
 
 PROVED before a sheet is written: every picture is STEPS.json's own (its sha256) and the ride's file is the one the
 pictures were made of (its sha256). Writes `Dusk Knight - Work In Progress - <what>, <main> - <W>x<H>.jpg` (JPEG,
-quality 92) and regular-steps-sheet.json into <part folder>/proof/. Reads no clock and no random number; no number
+quality 92) and regular-steps-sheet.json (see `name=`) into <part folder>/proof/. Reads no clock and no random number; no number
 of the game is typed.
 """
 import hashlib, json, os, subprocess, sys
@@ -56,7 +58,7 @@ def main():
     if len(sys.argv) < 7:
         sys.exit(__doc__)
     folder, part, body_name, card_words, ride_words, seen = sys.argv[1:7]
-    every, close, cut, per_row = dict(EVERY), None, None, 12
+    every, close, cut, per_row, slug = dict(EVERY), None, None, 12, ''
     for a in sys.argv[7:]:
         k, _, v = a.partition('=')
         if k in every:
@@ -67,6 +69,8 @@ def main():
             cut = [int(n) for n in v.split(',')]
         elif k == 'row':
             per_row = int(v)
+        elif k == 'name':
+            slug = v
         else:
             sys.exit(f'regular steps sheet: `{a}` is no word of this sheet')
     facts = json.load(open(os.path.join(ROOT, folder, 'STEPS.json')))
@@ -99,7 +103,7 @@ def main():
     win = facts['window']
     head = [
         'NOT THE BUILD. The dev page of src/world/bodies/big/dev: the game\'s own scene, rules, camera, floor, knight and interface play the ride again; every body is laid by the painter the game gives it, from the item the scene says each step, out of a pack the page made of assets-src. Nothing is laid over a cell. The marks of the ground and the status marks over him are the game\'s, not this sheet\'s.',
-        f"The ride: {ride_words} ({facts['replay']['file']}), played again equal by the rules before a picture. The window `{win['name']}`, {win['width']} by {win['height']} px. Enemy {facts['play']['enemy']} ({facts['play']['form']}), play {facts['play']['nth']} of the look's {facts['play']['of']} in the ride: {facts['play']['spans']} (steps of the ride; in brackets how many). Made from {main_words}, the tree {tree[:8]} with this commit's own dev files.",
+        f"The ride: {ride_words} ({facts['replay']['file']}), played again equal by the rules before a picture. The window `{win['name']}`, {win['width']} by {win['height']} px. Enemy {facts['play']['enemy']} ({facts['play']['form']}{', by the rules A BODY THAT CAME IN ITS TOUGHER FORM' if facts['play']['tougher'] else ', by the rules a plain body'}), play {facts['play']['nth']} of the look's {facts['play']['of']} in the ride: {facts['play']['spans']} (steps of the ride; in brackets how many). Made from {main_words}, the tree {tree[:8]} with this commit's own dev files.",
         f'SEEN (STATED): {seen}',
     ]
     head_lines = [(l, i) for i, t in enumerate(head) for l in wrap(probe, t, small, width - 2 * PAD)]
@@ -149,7 +153,7 @@ def main():
     record = {'sheet': name, 'bytes': size, 'sha256': sha(out), 'main': main_words, 'tree': tree, 'notTheBuild': True, 'ride': ride_words, 'replay': facts['replay'], 'window': win,
               'look': facts['look'], 'play': facts['play'], 'pack': facts['packs'], 'browser': facts['browser'], 'again': facts['again'], 'every': every, 'close': list(close) if close else None, 'cutPx': cut,
               'rows': [{'state': name, 'steps': of, 'every': n, 'cells': [{'step': f['step'], 'sha256': f['sha256']} for f in cells]} for name, cells, n, of in rows], 'seen': seen}
-    with open(os.path.join(ROOT, proof, 'regular-steps-sheet.json'), 'w') as f:
+    with open(os.path.join(ROOT, proof, f"regular-steps-sheet{'-' + slug if slug else ''}.json"), 'w') as f:
         json.dump(record, f, indent=1)
         f.write('\n')
     print(f'regular steps sheet: {proof}/{name}  {size} B')

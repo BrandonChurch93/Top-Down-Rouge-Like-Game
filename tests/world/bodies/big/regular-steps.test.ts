@@ -13,23 +13,25 @@ import { describe, expect, it } from 'vitest';
 
 /** The most bytes a picture of a mail holds (the lead's rule of the hand-in: each attached picture under it). */
 const MOST = 3_000_000;
-const RECORD = 'regular-steps-sheet.json';
+/** A record's name: `regular-steps-sheet.json`, or a further sheet's `regular-steps-sheet-<a word>.json` (the sheet's `name=`). */
+const RECORD = /^regular-steps-sheet(-[a-z0-9-]+)?\.json$/;
 interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string }[] }
 interface Rec {
   sheet: string; bytes: number; sha256: string; notTheBuild: boolean; again: string; look: string;
   replay: { file: string; sha256: string; steps: number; playedAgainEqual: boolean };
   window: { name: string; width: number; height: number };
-  play: { nth: number; of: number; enemy: number; form: string; card: string; spans: string };
+  play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string };
   rows: Row[];
 }
-const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof/${RECORD}`)).map((part) => ({ part, rec: JSON.parse(readFileSync(`assets-src/${part}/proof/${RECORD}`, 'utf8')) as Rec }));
+const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
 /** The play's spans as the tool says them: `tell 1 to 5 (5), strike 6 to 9 (4), recover 10 to 12 (3)`. */
 const spansOf = (words: string): { state: string; from: number; to: number; n: number }[] =>
   [...words.matchAll(/(tell|strike|recover) (\d+) to (\d+) \((\d+)\)/g)].map((m) => ({ state: m[1]!, from: Number(m[2]), to: Number(m[3]), n: Number(m[4]) }));
 
 describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BODIES', () => {
-  it('the regular Battering Rammer has one', () => {
+  it('the regular Battering Rammer has one, and no two records name one sheet', () => {
     expect(kept.map((k) => k.part)).toContain('body-la1-battering-rammer');
+    expect(new Set(kept.map((k) => `${k.part}/${k.rec.sheet}`)).size).toBe(kept.length);
   });
 
   it('each record names a sheet that stands beside it with its bytes and its sha256, small enough for a mail, and says it is not the build', () => {
@@ -53,6 +55,8 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
       for (const word of ['node src/world/bodies/big/dev/regular-steps.mjs ', `--replay ${rec.replay.file} `, `--window ${rec.window.name} `, `--look ${rec.look} `, `--nth ${rec.play.nth} `]) expect(rec.again, part).toContain(word);
       expect(existsSync('src/world/bodies/big/dev/regular-steps.mjs')).toBe(true);
       expect(rec.play.nth, part).toBeLessThan(rec.play.of);
+      // whether the body came in its tougher form is said, yes or no: the sheet shows which look the game gave it
+      expect(typeof rec.play.tougher, part).toBe('boolean');
     }
   });
 
