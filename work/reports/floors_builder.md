@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 12:26 PM MT: THE FIRST LOT OF SCRATCH HAS LEFT (the lead's fb60 (2): YES NOW); head 81deef9e taken for the seventh
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- READ: the lead's fb60 of 12:24 PM MT: (1) 81deef9e is taken for the seventh in place of 8e3984a0; he looked at O3094's leaf of the iPad and the two phones (with the wall painted, before and after one picture to his eye too); (2) the first lot leaves NOW by my own hand, by names alone; (3) FB55's point 7 (O3155) goes to the app builder, nothing of it mine; (4) until main moves, my rows that wait on nothing.
+- REMOVED 12:25 PM MT, by names alone, under `out/work/flash/` (never tracked: `git ls-files` 0 lines; no run alive): `guide-wide-bridge` 229 MB, `guide-wide-first-s0` 229, `guide-ipad` 86, `guide-upright` 65, `guide-sideways` 37 (646 by du). MEASURED: free disk 1,645 MB before, 2,287 after. Nothing committed and nothing else removed; the second lot stays. One line each to the prober and to the lead.
+- MY ROWS THAT WAIT ON NOTHING, read anew in the keeper's rev 300: O3094 (handed in; left of it Land 7 on the three other windows, where no ride of theirs is stored and the wall is a stand-in: MY PICK, not made, said in FB55), O2869 (cured on the head for the sixth; waits on its landing with the sheets builder's pack), O2858 (waits on the merge, on the effects painter's cure and, by fb59, on Brandon's answer on the flash measure). So by fb55 (3) the keeper is asked for a next lot (12:27 PM MT).
+- No file but this report moved; src/data/MANIFEST.json does not move. Free disk 2287 MB at 12:26 PM MT.
+
 ## Dec 11, 2026, 12:05 PM MT: FB55 TO THE LEAD (the head with O3094 on the iPad and the two phones asks to stand for the seventh; fb59 read)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
