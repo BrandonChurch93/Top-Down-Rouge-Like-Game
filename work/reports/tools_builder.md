@@ -1,5 +1,32 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## LOT 5 of 5 OF THE SIXTH'S WHOLE LIST on 79d1ef0f: exit 1, two red files; the programs page check PASS. Dec 11, 2026, 11:01 AM to 11:59 AM MT
+
+THE ORDER. The landing builder (11:01 AM): "GO. THE HEAD OF THE SIXTH: 79d1ef0f9a5d5a551e00204bd454525f25061975 (tree e7a5bf3e433cdf5dc6457183ab3870eb107ebb05), on the line trial/t66 … FIRST, alone: npm run build, then node tests/ui/programs-page-check.mjs … THEN the lot … Mend nothing."
+
+### Laid
+
+On K1's road: free 6,065 MB, the cut's md5 d44cde70…, gc.auto 0, maintenance.auto false; fetched by the full sha; `git diff-tree -r --no-renames` of my head against it: 1,048 paths, 767 kept by my cut with a target id, 752 ids lacking, fetched in ONE fetch (all 752 then "blob" by cat-file); checked out detached under the flag, exit 0; the tree read back e7a5bf3e; status clean; each of the lot's 445 files there. package.json and package-lock.json are main 567ee9a4's.
+
+### MEASURED, alone on the seat
+
+- `npm run build`: exit 0, 93 s (11:02:25 AM).
+- `node tests/ui/programs-page-check.mjs`: exit 0, 932 s (ended 11:19:30 AM); 10 lines "programs: PASS", 0 "programs: FAIL", 222 "programs: told"; "wide (computer, 240 by 135), 39332 steps of 39332, to the ride's end, 39336 pictures, 915 s: no program of the card is made inside the ride"; last line "programs: PASS". Mailed 11:19 AM.
+- THE LOT: `npx vitest run $(cat /tmp/g/q/t66.lot5.txt) --reporter=default --reporter=json --outputFile=/tmp/g/q/t66-lot5.json`, 11:19:46 to 11:53:46 AM, 2,039 s (the runner's Duration 2006.54 s): EXIT 1. Files: 2 failed, 442 passed, 1 skipped (tests/sim/boss/lords/live-shape.measure.test.ts) of 445. Tests: 2 failed, 7,874 passed, 2 expected fail, 45 skipped, 4 todo of 7,927.
+- RED 1: tests/scenes/level/barrier-end-word.test.ts, the test of l.89, the assertion of l.122: "sunk, early true: the row: expected { kind: 'solid', id: -1, … } to match object { brokenAt: 62, state: 'spent', … }".
+- RED 2: tests/sim/integration/keg-ride.test.ts l.542, an it.fails marked EXPECTED FAIL O2883: "Expect test to fail": the test under the mark passes on this head; the mark was not taken out with the cure.
+- Both again alone (the two files, 297 s, ended 11:59 AM): exit 1, 2 failed, 20 passed of 22, the same two.
+- No file failed for want of a folder of my cut. Free disk 5,786 MB before the lot, 5,716 MB after.
+- Mailed to the landing builder 11:59 AM with the json attached. Nothing mended. Logs: /tmp/g/q/t66-lot5.log, t66-lot5.json, t66-pc.log, t66-two.log.
+
+### NOT RUN
+
+Any other file of the sixth, the gate, the whole page check, marks, the pack makers. Whether RED 1 is a fault a player meets is UNKNOWN to me: I read the red's words, not the scene.
+
+### Where the clone stands
+
+Detached at 79d1ef0f (the sixth's trial head), clean; dist/ is its build. My heads stand as named: agent/tools-seventh e797da2c, agent/tools-o3009 386a5638.
+
 ## THE ONE HEAD FOR THE SEVENTH: e797da2c on agent/tools-seventh (the lead's tb214); O3009's yes; the lot called. Dec 11, 2026, 9:10 to 10:41 AM MT
 
 THE ORDERS. K1 (9:10 AM): "YES. NAME 386a5638… TO THE LANDING BUILDER AND THE LEAD as the head of the doors of O3009"; named to both 9:11 AM with its term (pr91). The lead's tb213 (9:21 AM): the seventh lays it; what neither of us ran on it the landing builder runs on the laid tree. The landing builder (9:53 AM): stand ready for LOT 5 of 5 of the sixth's whole list (445 files, /tmp/g/q/t66.lot5.txt) and, before it, node tests/ui/programs-page-check.mjs after npm run build; YES said 9:53 AM; its head not named yet at this writing. The lead's tb214 (10:27 AM): (2) which of 2f2c6e7c and b6649e9e rides and in which order, in one line; (3) the rows that wait on nothing, O3126 first, then O3119, O2895 as one commit, "No main laid under your line without the probers word. ONE head named to me."
