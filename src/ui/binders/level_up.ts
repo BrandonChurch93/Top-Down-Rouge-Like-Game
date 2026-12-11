@@ -1018,7 +1018,9 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // A PRESS ON THE WHOLE CHOICE TAKES IT (row O2804; research/round7/compose/look/level_up/RULES.md l.87, "a tap
   // on the open one takes it"): where the file lays the whole choice as a card is laid (the role of the hand's
   // cards: the iPad at the largest Text), it is pressed by the id of the row it says again, so the app takes
-  // the press as that row's. A pane of another role (the phones') takes no press and is given no id.
+  // the press as that row's. A pane of another role (the phones') is given no id here: its press is laid by
+  // src/ui/binders/hand-detail.ts `handPane`, by the id of the row it says again (the lead's cm202), so a
+  // finger on it takes the open choice, and it is no stop of the focus of its own.
   handPane(elements, laid, (pane, c, pad) => {
     bindCard(pane, c, state.meta.level.land, { ...formOf([pane], file, []), pad }, isLoan(state, c), tell(state, c));
     if (pane.role !== undefined && pane.role === cards[0]?.role) pane.control = `card:${laid.indexOf(c)}`;
