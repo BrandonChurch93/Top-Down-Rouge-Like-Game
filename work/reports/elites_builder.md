@@ -2,6 +2,59 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 85: a third sweep (seed 3) of forty changes: 33 caught, 7 stood, none unended; seven gaps now held, one of them a pick of the src marked (Dec 10, 2026, written 5:43 PM Mountain Time, clock read)
+
+The lead's el32 (2), on. Seeds 1 and 2 are ELITES 83 and 84.
+
+HEAD: agent/elites-sweep db398fdf6d9fde146c6ed053e00d7d5bd5e883a2 (over main caf5e0f3; one test file, no src):
+tests/sim/enemies/elites/sweep-edges.test.ts, 20 tests to 28 (seven new, the ridge's on two bearings).
+
+The sweep. The same tool (scratch), the lines of seeds 1 and 2 left out, the whole process group killed at a
+limit of 300 s (the cure of ELITES 84's fault). Seed 3 took 40 places (22 play.ts, 16 cards.ts, 2 reads.ts).
+MEASURED 5:19:42 to 5:37:12 PM on agent/elites-sweep 5804c8b1 (src = main caf5e0f3): 33 caught, 7 stood, 0
+ended by the limit; the tree clean and no worker left after it.
+
+The seven that stood (line numbers of main caf5e0f3):
+
+| # | place | change | what it is | now |
+|---|---|---|---|---|
+| 1 | play.ts 1109 inSight | `rider.pos.y - e.pos.y` to `+` | a card's sight (BUILD-31 7c; l.85, l.140) is the line from the body to the rider; every bed laid the body at the ground's origin, where its own y is 0 whatever its sign | red: "a wall on the line: expected true to be false" (body and rider off both axes; a wall beside the line still lets the card begin) |
+| 2 | play.ts 1441 seedRidge | a tip's x, `mid.x + hx` to `-` | the Sand Ridge "across the locked bearing" (ENEMIES-behaviours.md l.562); every bed locked on x, where the ridge's half across has no x | red on both new bearings: "across the bearing", "its whole length: expected 0.45 to be close to 1.5" |
+| 3 | play.ts 1923 band | `d < begin` to `<=` | the Blizzard Caller "retreats at Slow if rider closes inside 2.00 L" (l.331): AT that length she stands | red: "at the length itself: expected { x: 0.03, y: 0 } to deeply equal { x: 0, y: 0 }" |
+| 4 | cards.ts 539 unit | `d > 0 ?` to `>=` | a wand's tip ON the rider's ground centre: the bolt's bearing would be no number | red: "expected { x: NaN, y: NaN }" |
+| 5 | cards.ts 1285 X-Cleave Finish | `sign * radians(` to `/` | NO test read where the two cones point: "from 10 degrees to 75 degrees off his forward centreline on both sides" (l.384) | red: "its near edge off the centre line" |
+| 6 | cards.ts 1397 Fairy Ring Snare | a spot's y, `l.uy * ahead_L` to `/` | the Countess's spawn spots (l.472) were read on a bearing along x alone | red on a bearing off both axes |
+| 7 | cards.ts 1461 Cardinal Bastion March | `along > far` to `>=` | differs only for a rider level on two axes (a diagonal of the boots, within the width of both) | red: "expected { x: 0, y: 1 } to deeply equal { x: 1, y: 0 }"; A PICK, below |
+
+Seven gaps, none equal. Each MEASURED red on its own change and green on the head: six by prove.py, 5:40:37
+to 5:40:56 PM (27 passed and 1 failed each; row 2, 26 and 2); row 5 by its line (prove3.py: the tool's own
+copy of the line was cut short), between 5:40:56 and 5:41:38 PM (the clock not read at it), 27 passed, 1
+failed. The src put back after each; the tree showed the test file alone.
+
+PICK 1 (row 7), marked in the test: ENEMIES-elites.md l.507 says "within 0.85 L perpendicular distance of one
+of the four terrace cardinal axes" and names no axis for a rider who stands within the width of two. The src
+as it stands marches down the axis he is farther along and, level on two, the one that comes first going
+round from the ground's +x through +y. The test holds that (four corners: (+,+) to +x, (-,+) to +y, (-,-) to
+-x, (+,-) to +x), so that a change of it is seen. No line of src moved. To undo: `when` of the March in
+src/sim/enemies/elites/cards.ts and the test "a rider who stands on two of the Judicator's axes".
+
+One thing set right before the head: my first draft of the wand's test typed its lengths as ones and counted
+"more than two" bolts; the head takes the card's own `travel_L` by name and asks only that a bolt was read.
+
+THE THREE SWEEPS TOGETHER: 119 changes; 89 caught, 29 stood, 1 never ended (and is caught). Of the 29:
+twenty-three gaps, all held now by tests alone (one a pick of the src, marked); six equal (three facts held,
+three STATED by reading). What the gaps had in common, seed after seed: a bed that lays the body at the
+ground's origin and the rider on its x cannot see a wrong sign of a y or of a half across; and an edge of a
+"within" or an "inside" that no test stood on.
+
+MEASURED on db398fdf (run on the tree the commit holds, before the commit):
+- the folder's fast list and tests/engine-math.test.ts, 5:41:38 to 5:42:21 PM: 64 files, 2932 passed, 0
+  failed, 1 skipped.
+- tsc --noEmit exit 0; node tools/skips.mjs --check exit 0; node tools/plan-values.mjs --check exit 0.
+NOT RUN: the whole npm test, the build, the page check, any real-loop file, the soak.
+
+Free disk 7100 MB.
+
 ## ELITES 84: a second sweep (seed 2) of thirty-nine changes: 29 caught, 9 stood, 1 never ended; seven gaps now held; a body at an infinite place hangs the crowd's parting (Dec 10, 2026, written 5:18 PM Mountain Time, clock read)
 
 The lead's el32 (2), on: "a sweep of small changes over your own src against its fast tests: name each change no
