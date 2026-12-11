@@ -85,9 +85,11 @@ export interface NewSaveRide {
  * upgrades, not kept alive. `seen` is called after every step with the state as it stands and the step's
  * events; `worldTick` says whether the world's clock moved on it. The ride is left on the first step on
  * which the world's tick stands at TEN_MINUTES, or at the run's end where he fell before.
+ * `start` is START where it is not given. A file that gives another says so and why at its head: such a ride
+ * is the same rider on the same level and is NOT a new save's first ride.
  */
-export function rideTenMinutes(seed: number, seen: (state: State, events: readonly SimEvent[], worldTick: boolean) => void): NewSaveRide {
-  const sim = createSim(structuredClone(START), seed, CAP_ROW, buildModules());
+export function rideTenMinutes(seed: number, seen: (state: State, events: readonly SimEvent[], worldTick: boolean) => void, start: RunStart = START): NewSaveRide {
+  const sim = createSim(structuredClone(start), seed, CAP_ROW, buildModules());
   const state = sim.state;
   const score = readCardScore(modelText).value;
   const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
