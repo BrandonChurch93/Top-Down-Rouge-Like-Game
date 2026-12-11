@@ -1282,6 +1282,17 @@ function unlit(sink: WorldSink): WorldSink {
   }
   return out;
 }
+/** As `unlit`, the word handed being `off` (calmKinds, how `off`: what a kind's own painter does with that word while all else has the player's own). */
+const saidOffOf = new WeakMap<WorldSink, WorldSink>();
+function saidOff(sink: WorldSink): WorldSink {
+  let out = saidOffOf.get(sink);
+  if (!out) {
+    out = Object.create(sink) as WorldSink;
+    Object.defineProperty(out, 'flashing', { value: FLARE_DROPPED[1], enumerable: true });
+    saidOffOf.set(sink, out);
+  }
+  return out;
+}
 /**
  * For a trial alone (`dimShapes`; the cure of the flashes of level 5, the lead's fx115 of Dec 11, 2026, 7:27 AM MT, and fx119 of 10:42 AM MT: the weapons'
  * added light under Flashing on at about a third with the paint raised, THE SHEET FIRST, nothing built into the game before he has seen it): the weapons'
@@ -1328,12 +1339,13 @@ function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
 /**
  * For a measure alone (`calmKinds`; the lead's fx115 of Dec 11, 2026, 7:27 AM MT: "If a light that carries the count lies in a file that is not yours, name
  * its owner to me"): every thing of the KINDS named that the scene lists is painted by the game's own painter of it, handed a sink whose `flashing` reads
- * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or by nothing (how `mute`), or, a body, as if no
+ * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or `off` (how `off`: the same of that word; the
+ * search between reduced and off, the lead's (4) of Dec 11, 2026, 1:12 PM MT), or by nothing (how `mute`), or, a body, as if no
  * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
  * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
  */
 const kindsCalm = new Map<string, string>();
-const CALM_HOWS: readonly string[] = ['reduced', 'mute', 'noflash'];
+const CALM_HOWS: readonly string[] = ['reduced', 'off', 'mute', 'noflash'];
 const calmPainters = new WeakSet<WorldPainter>();
 /** The painters of the things listed for the picture last drawn, of the kinds to calm, wrapped where they are not yet: how many were wrapped now. */
 function calmListed(): number {
@@ -1347,7 +1359,8 @@ function calmListed(): number {
     if (!game || calmPainters.has(game)) continue;
     const calm: WorldPainter = how === 'mute' ? () => undefined
       : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
-        : sayingAs(game, (item, sink) => game(item, unlit(sink)));
+        : how === 'off' ? sayingAs(game, (item, sink) => game(item, saidOff(sink)))
+          : sayingAs(game, (item, sink) => game(item, unlit(sink)));
     calmPainters.add(calm);
     register(it.kind, it.look, it.form, calm);
     wrapped += 1;
@@ -3457,7 +3470,7 @@ const effectsDev = {
     dimWay.share = share; dimWay.raise = raise;
     installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
   },
-  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
   calmKinds(list: string[]): string[] {
     for (const word of list) {
       const [kind, how] = word.split(':');

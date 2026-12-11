@@ -2235,7 +2235,7 @@ try {
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
-      // --calm spark:reduced,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced`, by nothing, or (a
+      // --calm spark:reduced,spark:off,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
       // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
       const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
       const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];
