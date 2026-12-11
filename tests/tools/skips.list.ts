@@ -609,6 +609,10 @@
 // A SKIP; the rows were left out of that hand-in and found by the landing builder at his dry cut, 4:06 PM MT): 3
 // places new, the three tests of the cap in tests/capture/clip-encode (under a limit, far above it, as large as
 // it), each ridden wherever the encoder is found, as the six beside them.
+// ADDED (Dec 10, 2026, the capture's builder, with row O2013 over main caf5e0f3, by the rule above, TO ADD A SKIP): 1
+// place new, the one of tests/capture/not-judged.setup.ts: every case of a test file that reads a stored ride is
+// skipped with the words NOT JUDGED and its reason where a file of the data set is other bytes on disk than the
+// MANIFEST names (the lead's cap59; never on the MANIFEST's own data).
 //
 // TAKEN OUT (Dec 10, 2026, the boss roles builder as the team of Land 3, over the join of the fifth round,
 // afdbda1a with aab567c1, by R47, R53 and the lead's br175 and br182): the place of Land 3's D6 (tests/lands/la3/level.ts, the
@@ -643,6 +647,7 @@ export const KEPT = [
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'shows the pictures of before, picture for picture, where the limit lies far above it', owner: 'capture_replay_builder', lifts: 'none: a host with no encoder (ffmpeg, tools/views.mjs, encoderFound) cannot make a clip; it is ridden wherever the encoder is found' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'refuses by name a clip that is as large as its limit all the same, and leaves no file', owner: 'capture_replay_builder', lifts: 'none: a host with no encoder (ffmpeg, tools/views.mjs, encoderFound) cannot make a clip; it is ridden wherever the encoder is found' },
   { file: 'tests/capture/clip-held.test.ts', how: 'it.skipIf', name: 'holds as many pictures as the source gave before its end, the held ones with them, and plays as long', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/capture/not-judged.setup.ts', how: 'ctx.skip', name: 'ctx.skip(reason);', owner: 'capture_replay_builder', lifts: 'none: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\\\'s own data, which is every hand-in\\\'s' },
   { file: 'tests/capture/road-land2.test.ts', how: 'describe.runIf', name: 'a player\\\'s own save reaches a run\\\'s start in the land after the first by his own road', owner: 'lords_builder', lifts: 'none: the whole road of a land by the rider with what the gold buys, a measure of twenty and more whole rides; it rides only when asked, by ROAD_LAND2=ride (the head of the file says so); the door into the land after is ridden always by the same file' },
   { file: 'tests/lands/la4/sandkhan-outriders.test.ts', how: 'it.fails', name: 'EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', owner: 'sandbox_prober', lifts: 'O2379 of the mappers\' list (Land 4, D4)' },
   { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'kit_builder', lifts: 'O2051' },
