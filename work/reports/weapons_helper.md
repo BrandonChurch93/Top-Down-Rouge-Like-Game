@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## THE STEEL LINE'S PULSE (mutation.ts l.317 to l.359): EIGHTEEN CUTS, WHAT HOLDS EACH, AND A FINDING OF MINE WITHDRAWN (Dec 11, 11:46 AM, clock read)
+## THE STEEL LINE'S PULSE (mutation.ts l.317 to l.359): EIGHTEEN CUTS, WHAT HOLDS EACH, AND A FINDING OF MINE WITHDRAWN (Dec 11, 11:45 AM, clock read)
 
 THIS SECTION REPLACES the one written at 11:30 AM (record 44e53de6), which said a thing that is not so.
 
