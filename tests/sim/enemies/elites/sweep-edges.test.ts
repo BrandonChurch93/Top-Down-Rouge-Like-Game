@@ -41,10 +41,15 @@
 // cuts it, and the bag's list of landed groups at a next cast. Two of its five change nothing: the last tick
 // of a pool site's rest is said twice (the pair is caught by the Troll's own test), and one leans on a fact
 // of the cards held at its foot (no cast flies a shot of no group with a mark of its own still to be laid).
+// AN EIGHTH SWEEP (seed 8, Dec 10, 2026: twenty changes, four stood) is held from "the eighth sweep" down: the
+// Glacial Cleave's band on each of its live ticks, and a planted thing that left the field by another hand.
+// Two of its four change nothing, STATED by reading: `openTo` asks "!(len > 0)" and a length of nought is
+// open for nought either way; a shot is ended at its wall "open < m.len && head >= open" and on a live tick
+// the head is short of the shot's whole length, so an open line (open equal to the length) ends none.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
-import { addHazard } from '../../../../src/sim/contract/index';
+import { addHazard, enemyById } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
@@ -1428,5 +1433,63 @@ describe('the seventh sweep: what a line of the hand leans on', () => {
       }
     }
     expect(shots).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the eighth sweep: the Glacial Cleave\'s band on each live tick (ENEMIES-elites.md l.307, "a live 0.55 L thick crimson Shockwave ring band expands outward from 0.90 L to 3.00 L over 0.45 s")', () => {
+  it('its outer edge leaves the core on the first live tick, goes one even part of the way on each, and stands at the reach on the last; its inner edge is the thickness behind where the outer edge stood as the tick began', () => {
+    const heading = 'Glacial Cleave, Frost Giant Jarl';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      bed.rider(half(n('range_L')), 0);
+      start(bed, heading);
+      // The rider rides out of the whole wave once the card is locked: a `once` mark that lands is spent.
+      bed.rider(n('reach_L') + n('reach_L') + n('reach_L'), n('reach_L') + n('reach_L') + n('reach_L'));
+      const band = bed.hazards().find((h) => h.own['form'] === 'band')!;
+      expect(band, 'the card laid its band').toBeDefined();
+      const edges: { inner: number; outer: number }[] = [];
+      const bound = loopBound(bed, 'the band\'s last tick');
+      while (bed.hazards().includes(band) && band.phase !== 'spent') {
+        bound();
+        bed.step();
+        if (band.phase !== 'live') continue;
+        expect(band.shape.kind, 'a ring').toBe('ring');
+        if (band.shape.kind === 'ring') edges.push({ inner: band.shape.rInner, outer: band.shape.rOuter });
+      }
+      const ticks = bed.ctx.ticks(n('grow_s'));
+      const part = (n('reach_L') - n('core_L')) / ticks;
+      expect(edges.length, `${veteran ? 'veteran' : 'plain'}: a live tick for each tick of the wave`).toBe(ticks);
+      edges.forEach((edge, at) => {
+        expect(edge.outer, `outer edge, live tick ${at}`).toBeCloseTo(n('core_L') + part * (at + 1), NEAR);
+        expect(edge.inner, `inner edge, live tick ${at}`).toBeCloseTo(Math.max(0, n('core_L') + part * at - n('thick_L')), NEAR);
+      });
+      expect(edges[edges.length - 1]!.outer, 'the last live tick: at the reach').toBeCloseTo(n('reach_L'), NEAR);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the eighth sweep: a planted thing that left the field by another hand (contract 3A3, Host.escape; play.ts `partOf`, "The part this body\'s card planted, while it stands")', () => {
+  it('the Chime-Staff gone from the field in its tell: the hand takes it off no second time and leaves its word of a target as it was; the card runs to its end and the bag forgets it', () => {
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    bed.rider(half(n('range_L')), 0);
+    start(bed, heading);
+    const bag = bed.bag();
+    expect(bag.part, 'the card planted its staff').not.toBeNull();
+    const staff = enemyById(bed.state, bag.part!.id)!;
+    expect(staff, 'the staff stands on the field').toBeDefined();
+    expect([staff.gone, staff.targetable], 'in its tell it stands and is a target').toEqual([false, true]);
+    // Another hand's doing, not the card's: the body is gone and the hand was not told.
+    staff.gone = true;
+    const bound = loopBound(bed, 'the card\'s end');
+    while (bag.card >= 0) {
+      bound();
+      bed.step();
+    }
+    expect(bed.escaped.filter((x) => x.id === staff.id), 'the hand took it off the field').toEqual([]);
+    expect(staff.targetable, 'its word of a target, untouched').toBe(true);
+    expect(bag.part, 'the bag forgot it').toBeNull();
   }, LIMIT_MS);
 });
