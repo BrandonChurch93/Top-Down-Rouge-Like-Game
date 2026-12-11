@@ -95,12 +95,12 @@ def main():
 
     # the picture: the film's last step for each way, the view's middle, the flashing blocks framed
     page = Page(f'Dusk Knight, working: where the light adds a block that flashes{of} (the light and the grade, P6)')
+    pw, ph = min(PANEL_W, Wp), min(PANEL_H, Hp)
     page.text(f"A count of film-leaf.py's own kind, with where: {n} steps ({n / hz:.1f} s) of the stored ride {facts['ride']}, steps {steps[0]} to {steps[-1]}; the window {Wp}x{Hp}, drawn by "
               f"{facts['drawing']}. The whole window in blocks of {BLOCK} px; a flash is two moves of a tenth of relative luminance, one against the other; a block is framed where it flashes three "
-              f"times or more in any one second: BLUE where the game as it is (no light) does so too, RED where the light adds it. Each panel is {PANEL_W}x{PANEL_H} px of the game about the "
+              f"times or more in any one second: BLUE where the game as it is (no light) does so too, RED where the light adds it. Each panel is {pw}x{ph} px of the game about the "
               f"view's middle shown at {COL} px, the film's last step. The game as it is: {record['theGameAsItIs']['pxOfBlocksWithThreeOrMore']:,} px of such blocks. THE OFFERS are of this seat, in no "
               f"land's look: no setting of src/core/look/index.ts is moved by this leaf.")
-    pw, ph = min(PANEL_W, Wp), min(PANEL_H, Hp)
     px0, py0 = int(cx - pw / 2), int(cy - ph / 2)
     cells = []
     for w in ways:
