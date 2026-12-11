@@ -2220,6 +2220,11 @@ try {
     const word = typeof a.flashing === 'string' ? a.flashing : 'on';
     const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
     const every = a.guidecontrol ? Number(a.guidecontrol) : 0;
+    // --guidepics 108:124,138:146: the pictures of those places in the stretch (counted from 0, both ends in) are stored as PNGs too, as --guidecontrol
+    // stores every k-th: a strip of every step of a blow, for a sheet. Never the whole stretch (the disk).
+    const pics = typeof a.guidepics === 'string' ? a.guidepics.split(',').filter(Boolean).map((r) => r.split(':').map(Number)) : [];
+    if (pics.some((r) => r.length !== 2 || !(r[0] >= 0) || !(r[1] >= r[0]))) throw new Error('--guidepics wants ranges as first:last, counted from 0');
+    if (pics.reduce((sum, r) => sum + r[1] - r[0] + 1, 0) > 60) throw new Error('--guidepics: no more than 60 pictures of a run are stored (the disk)');
     const planWindows = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8')).windows;
     for (const name of names) {
       const scale = planWindows[name]?.deviceScale;
@@ -2237,6 +2242,11 @@ try {
       // --guidemute censer,greatsword: the weapons' shapes of those looks painted by nothing, paint and light (dev.ts, muteShapes): what a look carries of a count
       const guideMute = typeof a.guidemute === 'string' ? a.guidemute.split(',').filter(Boolean) : [];
       const mutedLooks = guideMute.length ? await w.page.evaluate(([l]) => window.effectsDev.muteShapes(l), [guideMute]) : [];
+      // --dim greatsword,pyre_nova or all, --dimshare <0 to 1>, --dimraise <0 to 1>: A TRIAL (dev.ts, dimShapes): those looks' added light laid at that share
+      // of itself and the paint under it raised by that much of what the light gave up. The game lays none of it. Name the run with --guideas.
+      const dim = typeof a.dim === 'string' ? a.dim.split(',').filter(Boolean) : [];
+      const dimmedAs = dim.length ? await w.page.evaluate(([l, s, r]) => window.effectsDev.dimShapes(l, s, r), [dim, Number(a.dimshare), a.dimraise !== undefined ? Number(a.dimraise) : 0]) : null;
+      if (dim.length && typeof a.guideas !== 'string') throw new Error('--dim wants --guideas: a trial is named by its run');
       // --guidekinds true: the facts say how many things of each kind and look the scene listed over the stretch (dev.ts, allListed)
       const tally = a.guidekinds === true || a.guidekinds === 'true' || a.guidekinds === 'shapes' ? {} : null;
       // --guideshare <0 to 1>: the share of the tick each picture is drawn at (scene.draw's second word: what moves is eased between its last place and this
@@ -2253,7 +2263,7 @@ try {
       for (let i = 0; i < n; i++) {
         const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
         if (got.end !== 'reached' || got.step !== s0 + i) { failed = true; console.error(`effects still: ${name}: step ${s0 + i} was not reached (${got.end}, step ${got.step}, tick ${got.tick})`); break; }
-        const withPng = every > 0 && i % every === 0;
+        const withPng = (every > 0 && i % every === 0) || pics.some((r) => i >= r[0] && i <= r[1]);
         const g = await w.page.evaluate(([b, p, sh]) => window.effectsDev.guideBlocks(sh, b, p), [blockPx, withPng, share]);
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
@@ -2270,7 +2280,7 @@ try {
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
