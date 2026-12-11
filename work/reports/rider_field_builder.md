@@ -1,3 +1,106 @@
+## Dec 11, 2026, 3:04 PM MT: ROW O1949 OVER THE FOOD'S RIDES: THE ONE JOINED HEAD (THE LEAD'S rf74 OF 2:14 PM), TWO CLAUSES TURNED TO THE RULING, THE RULING HELD ON THE REAL LOOP BY THREE CLAUSES; TESTS ALONE OVER THE JOIN
+
+THE HEAD: branch `agent/field-food-joined`, this commit, over 86b7b0349fef722bd0db03d24a6d34fcf7e2522a (the
+tests turned) over 0290189029a338a30325e3e5c9d2f879a7468a46 (the join: a merge of
+644cd952854ae3b3b19c5e2f574cd179d0ca91b9, row O1949's head on `agent/field-food-whole`, and
+c8ac5f1d2433c8db9171559706e17e33156abb6c, `agent/rider-food-held`: the gem word `flies` (R235, O3020), the cuts
+of O3062, the food on the real loop (O1940) and its two later parts). It stands on my seat's main caf5e0f3;
+nothing of main 567ee9a4 is merged or fetched. IT TAKES THE PLACE OF 644cd952 (the lead's rf74: "644cd952 is NOT
+laid as it stands; the ONE joined head with the two clauses turned takes its place when your mail names it").
+`src/data/MANIFEST.json` is not moved. No file of another owner is touched by my two commits (the merge brings
+the contract builder's two commits of the word `flies`, 457e72c5 and f2fe06b6, as they stood on the food's line).
+
+**WHY.** My hand-in of O1949 (rf80) named NOT RUN "the cure with the food-held line: both touch the field's
+food". Run at once after it, the join showed a red that a whole run of the lead's would have met.
+
+**THE JOIN, MEASURED (1:49:20 to 1:58:37 PM, alone, niced; `/tmp/o-box/jf/run1.log`).** `git merge --no-ff`:
+src/sim/field/index.ts and src/sim/contract/modules.ts joined by git's own hand, no knot; this record alone was
+closed by hand (its entries of the two lines laid by their stamps, newest on top; no word of an entry
+changed). tsc exit 0. The six files of the food and the gem word: 1 failed, 5 passed; 2 tests failed, 89 passed
+of 91. Both reds in tests/sim/field/food-held-ride.test.ts (2 failed, 34 passed of 36):
+- (10) l.260, "a Roast Haunch at full health ... is taken at the touch and heals none": expected
+  `[ { id: 1, ... } ]` to deeply equal `[]`. The clause held MY PICK of 4:18 AM (the lead's "your pick stands,
+  as built, held by a clause"); the lead's ruling of 8:00 AM (row O1949) is the other reading.
+- (29) seed 20261203, l.527, "the one who sees leaves standing what never reached his view":
+  `expect(sees.standing.length).toBeGreaterThan(0)`, expected 0 to be greater than 0. A witness of a ride the
+  ruling moves, not a clause of a rule.
+
+**WHAT THE RULING MOVES OF THE FOUR RIDES OF THE KNIGHT WHO TURNS TO HIS FOOD (a probe of mine, 1:59:51 to
+2:10:02 PM, the same four rides with the cure of O1949 and with it taken out of the joined field; STATED until a
+test holds a figure; the clauses below hold what they name).** Three rides are the same to the hash (the one who
+sees on seed 20261202, the one who knows on both). ONE MOVES: the one who sees, seed 20261203. Without the cure
+he came to 3 of his 4 breakables, ate 3 foods, one of them with nothing missing (a food spent for no health),
+and left 1 breakable standing; with the cure all 4 come into his view, he eats 4 and none whole, and he rode to
+food on 672 ticks where he had on 437. On no ride of the four does a food lie at the level's end, and no
+opportunity is skipped.
+
+**MY READINGS (rule 24 (1); no PICK mark is written, ONE GOES OUT: the mark of the old clause (10)).**
+1. THE SEEKER STAYS AS HE IS: he rides to the nearest food whatever his health (tests/sim/field/food-seeker.ts,
+   words alone added). Under the ruling that is the player who waits by his food and eats it on the first tick he
+   is hurt. Reason: it moves the least (three of the four rides keep their hash), and it is the reading that
+   shows the ruling at work on the loop. The other reading (he turns to food only when hurt) would move every
+   ride of clauses 25 to 29 and is one line of the seeker to try.
+2. CLAUSE (29) IS SPLIT, NOT WEAKENED IN WHAT IT HOLDS OF A RULE: seed by seed it keeps "the same count of
+   breakables laid for both", "eats fewer foods than the one who knows" and "no opportunity of his is skipped".
+   That he leaves a breakable standing which never reached his view was a witness on both seeds; it is true of
+   one seed now, and is held on the seeds that show it, at least one (32). Clause (28) holds on both seeds, as
+   before, that what stands at the end is exactly what never reached his view.
+3. THE WATCH's `waited` counts only a food that lay BEFORE the field's step and lies in his touch after it: a
+   food the step itself lays in his touch (a breakable he breaks by touch has its turn after the pickups) was
+   never weighed by that step.
+
+**THE CLAUSES (tests/sim/field/food-held-ride.test.ts, 39 now; no expected number typed).**
+- (10) anew: no knight of the seven rides eats a haunch with nothing missing: each food taken found him short
+  of his whole health and gave some back; the rides hold foods taken.
+- (30): a haunch that lay in his touch through a step of the field lies there under a knight with nothing
+  missing, on every such tick of the seven rides; the rides hold such ticks.
+- (31): "Drops stay until taken" (BALANCE-build.md l.118): a haunch he came to whole is the same haunch he eats
+  on a later tick, when he is hurt; the rides of the seeker hold one.
+- (29) per seed and (32), as reading 2.
+tests/sim/field/food-watch.ts: `waited` (id, tick, his health after the step) and the id of each food taken; the
+touch is the field's own reckoning (the square of the way against the square of `pickup_collect_radius_L`); the
+watch writes nothing, and clause (11) holds as before that a ride with it and without it ends on one hash.
+
+**MEASURED (Dec 11, MT; each run alone on my machine, niced).**
+- RED FIRST for the three new clauses: the turned file on the joined field with the cure of O1949 taken out
+  (the reverse of `git diff 0f3f5efc 6f30c7fa -- src/sim/field/index.ts`, laid by `patch -R`, restored and
+  proved equal by cmp): 2:13:37 to 2:23:08 PM, 3 failed, 36 passed of 39: (10) "expected 100 to be less than
+  100", (30) and (31) "expected 0 to be greater than 0".
+- ON THE JOINED FIELD: 2:23:08 to 2:32:05 PM, 39 of 39. tsc exit 0 (2:13 PM).
+- THE GATE g79 on 86b7b034 (tree ab6387e9463147b7de05e68d17c6e50652f65eb4), alone, 2:32:39 to 2:50:23 PM:
+  plan-values exit 0; tsc exit 0; vitest (tests/sim/field, tests/sim/rider, tests/sim/contract, no-clock,
+  engine-math and the tools' picks, picks-unnamed and skips) 281 files passed, 0 failed; 3,836 tests passed, 0
+  failed, 0 skipped, 1 expected fail (1,024 s); skips PASS (157 rows); `node tools/picks.mjs --check` exit 1, as
+  on every branch; `npm run build` exit 0. The tree clean after it.
+- THE STORED RIDES on 86b7b034 (`node tools/replay.mjs`), alone, 2:50:23 to 3:04:08 PM: 10 of 23
+  equal, exit 1. The 23 records of its json are equal, record for record (steps, tick, hash, end, checkpoints),
+  to those of the run on 6f30c7fa (the entry below): THE JOIN MOVES NO STORED RIDE beyond the six of row O1949
+  (all LA1.1) and the seven of the line under it (the boss's chest).
+
+**WHAT A PLAYER SEES.** Nothing more than row O1949's own sheet (the entry below): at full health he rides over
+a Roast Haunch and it stays, silent; hurt, he eats it. These two commits are tests alone over the join.
+
+**NOT RUN.** npm test whole (the lands, the world, the app, the ui, the packs, the page); tests/sim/integration
+and tests/scenes/level on the join (run whole on 6f30c7fa, the entry below; the join adds the gem word's line of
+the field and of the contract's modules); the bots; the play proof; anything over main 567ee9a4. No cut of the
+watch's own lines beyond the one above.
+**UNKNOWN.** Whether the food's rides of other seeds than the bed's two show a breakable left standing.
+
+**BESIDE THIS PIECE, since the entry below.**
+- THE HOUNDMASTER'S WITNESS (the entry below named main's present file UNKNOWN): the contract builder's mail of
+  1:50 PM, STATED: main 567ee9a4 holds my rider and field of 5e1723f0 byte for byte, and main's own text of
+  tests/sim/integration/houndmaster-withdrawal-ride.test.ts (c0c8e35b, pinned anew on the fifth's join), ridden
+  by him on main at 1:49 PM, is 20 of 20. The red I met is the older text 7d362955 of my line's base. Closed.
+- THE LEAD'S rf74 (2:14 PM): O1949 taken as handed in, a mover, for a round that stores rides anew, named when
+  the sixth is main; the joined head takes the place of 644cd952.
+- THE TOOLS' BUILDER'S ASK (2:38 PM, row O1932: three rows of tests/tools/skips.list.ts name me as owner).
+  Answered: the it.fails of tests/sim/rider/way-out-door.test.ts is mine (it lifts with the third limit of O447,
+  Brandon's); the two it.todo of tests/sim/integration/gates.test.ts l.128 and walls.test.ts l.158 are in the
+  contract builder's files and his to take out; what they waited on (the field's walls, its gatesNear) is mine
+  and, by my reading and no run, on main. A FAULT OF MINE IN THAT MAIL: its stamp (2:46 PM) was written before
+  the clock was read; read straight after, the clock said 2:46:08 PM.
+- A FAULT OF MINE IN rf80 AND ITS TWO SIDE MAILS: stamped 1:48 PM, written at 1:47 by the clock (said in rf81).
+
 ## Dec 11, 2026, 1:46 PM MT: ROW O1949, A MOVER: A KNIGHT WHO MISSES NOTHING LEAVES THE ROAST HAUNCH LYING (THE LEAD'S RULING OF 8:00 AM, THE KEEPER'S REV 298); THE FAILING TEST FIRST, THE CURE, THE STORED RIDES THAT MOVE
 
 THE HEAD: branch `agent/field-food-whole`, this commit, over 6f30c7fa0f727281f7b815c565c84e3be454770c (the cure;
