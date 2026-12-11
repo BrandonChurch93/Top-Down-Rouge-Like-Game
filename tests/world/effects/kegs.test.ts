@@ -431,6 +431,28 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
     expect(laid((s) => kegPainter('keg_lob', held, () => FACTS, true)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
   });
 
+  // THE CENSER HAULED BACK along the lane of Snag the Chain (Land 8) is listed by the scene as this painter's own item of the rolling keg (the scene builder's
+  // mail of Dec 10, 2026, 4:28 PM MT, his head 441f48b3): while the haul is TOLD the item lies at the lane's far end with `flown` 0, and the sink's `now` is
+  // then BEFORE the item's `stateSince`. Answered by this painter at 4:31 PM MT: nothing breaks, the roll reads no age. This clause holds the answer.
+  it('the roll reads no age: an item listed before its own `stateSince` (a haul that is told, `flown` 0) lays what it lays after it, the keg at the front point and nothing beside', () => {
+    const roll = kegPainter('keg_roll', held, () => FACTS);
+    const told = (o: Record<string, number>, now = 5): string => laid((s) => roll(item({ angle: 0.3, flown: 0, ...o }), s), now);
+    const plain = told({});
+    expect(plain).not.toBe('[[],[]]');
+    const ages: Record<string, number>[] = [{ stateSince: 40, until: 90 }, { stateSince: 5, until: 6 }, { stateSince: -3, until: 2 }, { stateSince: 40, until: 90, t: 0 }, { stateSince: 40, until: 90, t: 1 }, { since: 40 }];
+    for (const o of ages) {
+      expect(told(o), JSON.stringify(o)).toBe(plain);
+    }
+    // what the keg's small fire does by the sink's clock it does by the clock alone (the beat of its flame), the same before the item's own time and after it
+    for (const now of [0, 5, 6, 7, 40, 41]) expect(told({ stateSince: 40, until: 90 }, now), `now ${now}`).toBe(told({}, now));
+    // and it lies where the scene says: the front point, whatever the age
+    const at = kegRollAt(held, { id: 7, front: { x: 3, y: 2 }, way: 0.3, rolled: 0, laneWideL: FACTS.laneWideL })!;
+    const s = sinkOf(5);
+    roll(item({ angle: 0.3, flown: 0, stateSince: 40, until: 90 }), s.sink);
+    const keg = s.pics.find((p) => p.frame === at.name)!;
+    expect([keg.x, keg.y]).toEqual([at.x, at.y]);
+  });
+
   it('each look\'s painter is its own thing on the scene\'s item: the lob from x2, y2 at the paw\'s height, the blast at t of its life, the roll by its front point, its heading and the L flown', () => {
     // The keg in the air on the scene's item of no form: what kegLob lays less its shadow, which is an item of its own (the clause below).
     expect(laid((s) => kegPainter('keg_lob', held, () => FACTS)(item({ x2: -4, y2: 1, t: 0.4 }), s)))
