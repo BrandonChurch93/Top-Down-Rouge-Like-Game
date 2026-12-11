@@ -27,6 +27,14 @@
 //   (8) a path with a star names many files, a star standing for one folder's or file's name and no more
 //       (src/world/bodies/top.ts and sight.ts take one file of each body's folder under assets-src/ into the
 //       page): its name is one name of the files that fit, moved by a commit of one of them and by no other.
+// ADDED on the prober's reading of 24858f3f (Dec 11, 8:30 AM MT), red first as the rest:
+//   (9) where git cannot say what is uncommitted, the name does not pass as a clean tree's: `uncommitted` is
+//       still a list, holding the one word `NOT_READ` (no path), and the check says it in a line of its own,
+//       not red. His measure: an index git cannot read, `git status` exit 128, and treeNamed said [] where it
+//       had said ["src"] a moment before.
+//   (10) the reading of what is uncommitted searches no rename: in a cut clone, a file staged away whose blob
+//       the clone does not hold and a new file staged beside it stop a plain `git status` under the no-fetch
+//       word ("could not fetch ... from promisor remote"), as two seats met on a laid merge that morning.
 // No number of the game is typed here; the little trees below are made in the machine's own scratch folder.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -51,6 +59,7 @@ type Named = { name: string | null; of: Record<string, string | null>; uncommitt
 const pm = memory as unknown as {
   BUILT_FROM: readonly string[];
   PLAYED_ON: string;
+  NOT_READ: string;
   treeNamed: (root?: string) => Named;
   recordTreeSaid: (playedOn: Named | null, here: Named) => string[];
   readPlayedOn: (file?: string) => Named | null;
@@ -126,6 +135,16 @@ function tree() {
   put(root, REPORT, 'a report\n');
   commit(root, 'first');
   return root;
+}
+/** A cut clone of a little tree: no blob of the folders in it, a sparse checkout that never asked for them; and what it does not hold, each object by its name. */
+function cut() {
+  const origin = tree();
+  git(origin, 'config', 'uploadpack.allowFilter', 'true');
+  const clone = mkdtempSync(join(tmpdir(), 'record-cut-'));
+  scratch.push(clone);
+  gitMaking(clone, 'clone', '-q', '--filter=blob:none', '--sparse', pathToFileURL(origin).href, '.');
+  const missing = () => git(clone, 'rev-list', '--objects', '--missing=print', 'HEAD').split('\n').filter((line) => line.startsWith('?')).sort();
+  return { origin, clone, missing };
 }
 const made = (over: Partial<Named> = {}): Named => ({ name: 'a'.repeat(64), of: { src: '1'.repeat(40), public: '2'.repeat(40) }, uncommitted: [], ...over });
 const WINDOWS = () => ({ one: Object.fromEntries(pm.PAGE_STATES.map((state, i) => [state, i + 1])) });
@@ -250,13 +269,7 @@ describe('the name of the tree the page is built from', () => {
     expect(named.uncommitted).toEqual([]);
   });
   it('is read with no fetch in a cut clone that holds no blob of the folders, and names the tree as its origin does', () => {
-    const origin = tree();
-    git(origin, 'config', 'uploadpack.allowFilter', 'true');
-    const clone = mkdtempSync(join(tmpdir(), 'record-cut-'));
-    scratch.push(clone);
-    gitMaking(clone, 'clone', '-q', '--filter=blob:none', '--sparse', pathToFileURL(origin).href, '.');
-    // What the clone does not hold, each object by its name: the blobs of the folders, which a sparse checkout never asked for.
-    const missing = () => git(clone, 'rev-list', '--objects', '--missing=print', 'HEAD').split('\n').filter((line) => line.startsWith('?')).sort();
+    const { origin, clone, missing } = cut();
     const before = missing();
     expect(before.length).toBeGreaterThan(0);
     expect(existsSync(join(clone, fileOf('src')))).toBe(false);
@@ -264,6 +277,33 @@ describe('the name of the tree the page is built from', () => {
     expect(named).toEqual(pm.treeNamed(origin));
     expect(named.uncommitted).toEqual([]);
     expect(missing()).toEqual(before);
+  });
+  it('searches no rename for what is uncommitted: a file staged away that a cut clone does not hold, beside a new one, is said and fetched by nothing', () => {
+    const { clone, missing } = cut();
+    const before = missing();
+    const first = pm.treeNamed(clone);
+    // Staged away: a file of src the clone never laid and holds no blob of. Staged beside it: a new file of src.
+    git(clone, 'update-index', '--force-remove', fileOf('src'));
+    put(clone, 'src/new.txt', 'a new file, and no rename of the one staged away\n');
+    git(clone, 'add', '--sparse', 'src/new.txt');
+    const named = pm.treeNamed(clone);
+    expect(named.uncommitted).toEqual(['src']);
+    expect(named.name).toBe(first.name);
+    expect(missing()).toEqual(before);
+  });
+  it('does not pass as a clean tree where git cannot say what is uncommitted: the one word that is no path, in a list still', () => {
+    const root = tree();
+    const before = pm.treeNamed(root);
+    put(root, fileOf('src'), 'changed and not committed\n');
+    expect(pm.treeNamed(root).uncommitted).toEqual(['src']);
+    // An index git cannot read: `git status` says no, while the trees are read as before.
+    writeFileSync(join(root, '.git', 'index'), 'no index of git\n');
+    const after = pm.treeNamed(root);
+    expect(typeof pm.NOT_READ).toBe('string');
+    expect(after.uncommitted).toEqual([pm.NOT_READ]);
+    expect(built(pm.NOT_READ)).toBe(false);
+    expect(after.name).toBe(before.name);
+    expect(after.of).toEqual(before.of);
   });
 });
 
@@ -291,6 +331,10 @@ describe('the record\'s field', () => {
     writeFileSync(join(dir, 'named.json'), pm.pageRecordText(WINDOWS(), null, null, on));
     writeFileSync(join(dir, 'unnamed.json'), pm.pageRecordText(WINDOWS()));
     expect(pm.readPlayedOn(join(dir, 'named.json'))).toEqual(on);
+    // A tree whose changes git could not say: a list still, so read as the rest.
+    const unread = made({ uncommitted: [pm.NOT_READ] });
+    writeFileSync(join(dir, 'unread.json'), pm.pageRecordText(WINDOWS(), null, null, unread));
+    expect(pm.readPlayedOn(join(dir, 'unread.json'))).toEqual(unread);
     expect(pm.readPlayedOn(join(dir, 'unnamed.json'))).toBeNull();
     expect(pm.readPlayedOn(join(dir, 'none.json'))).toBeNull();
   });
@@ -329,6 +373,20 @@ describe('what the check says of the record\'s tree', () => {
     expect(said[0]).toContain('not committed');
     expect(said[0]).toContain('public');
   });
+  it('says a tree whose changes git could not say in a line of its own, and calls it neither clean nor changed under a path', () => {
+    const said = pm.recordTreeSaid(made(), made({ uncommitted: [pm.NOT_READ] }));
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain('not read');
+    expect(said[0]).toContain('this tree');
+    expect(said[0]).not.toContain(`under ${pm.NOT_READ}`);
+  });
+  it('says a record played on a tree whose changes git could not say, in a line of its own', () => {
+    const said = pm.recordTreeSaid(made({ uncommitted: [pm.NOT_READ] }), here);
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain('not read');
+    expect(said[0]).toContain(pm.PAGE_RECORD);
+    expect(said[0]).not.toContain(`under ${pm.NOT_READ}`);
+  });
   it('says a tree that cannot name itself, and calls no record of it another tree\'s', () => {
     const said = pm.recordTreeSaid(made(), { name: null, of: {}, uncommitted: [] });
     expect(said).toHaveLength(1);
@@ -347,7 +405,7 @@ describe('the ledger\'s check on this tree', () => {
     expect(counted).toEqual(expected.length === 0 ? [] : [`picture-ledger: ${expected.length} ${expected.length === 1 ? 'line' : 'lines'} said, not judged`]);
     // SAID, NOT RED (the lead's tb199 (2)): the last line and the exit are the faults' alone.
     const fails = lines.filter((line) => line.startsWith('picture-ledger: FAIL  '));
-    expect(fails.filter((line) => /another tree|names no tree|not committed/.test(line))).toEqual([]);
+    expect(fails.filter((line) => /another tree|names no tree|not committed|not read/.test(line))).toEqual([]);
     expect(lines.at(-1)).toBe(`picture-ledger: ${fails.length === 0 ? 'PASS' : 'FAIL'}`);
     expect(run.status).toBe(fails.length === 0 ? 0 : 1);
   });
