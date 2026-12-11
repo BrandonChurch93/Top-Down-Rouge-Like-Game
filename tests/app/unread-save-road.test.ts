@@ -25,9 +25,10 @@ import { RECOVERY_DEED, unreadOf } from '../../src/app/trouble';
 import { CANCEL, GO_ON, STEPS, deleteMoment, screens as DELETE_SCREENS } from '../../src/ui/binders/delete_save';
 import { GROUNDS, OFFERS, SAYS, TROUBLES, noticeMoment, press as pressNotice, screens as NOTICE_SCREENS } from '../../src/ui/binders/save_notices';
 import type { Trouble } from '../../src/ui/binders/save_notices';
+import { saveForm } from '../../src/ui/binders/g2/save-forms';
 import { STORAGE, momentOf as titleMoment } from '../../src/ui/binders/title';
 import { layoutMoments } from '../../src/ui/layouts';
-import { PLAIN_MOMENT, SCOPE_KEYS, STATUS_MOMENT, STATUS_SAYS } from '../../src/ui/save-status-row';
+import { PLAIN_MOMENT, SCOPE_KEYS, STATUS_SAYS } from '../../src/ui/save-status-row';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { SEED, WINDOW_NAMES, composed, handLimit, windowOf } from './helpers';
@@ -176,11 +177,16 @@ describe('PLAY WITHOUT SAVING goes to the Title, the banner of rule BN on every 
         expect(core.act(BACK)).toBe('none');
         expect(core.screen().id).toBe(TITLE);
         // The Settings' Save group says it too, where this window holds the form composed for the trouble.
-        expect(layoutMoments(core.layout().family), 'the window holds the Save group composed for the storage trouble').toContain(`${SETTINGS}/${STATUS_MOMENT[STORAGE]}`);
+        // THE SEAM OF THE JOIN (the app's builder, Dec 11, 2026, 12:14 PM MT; the lead's sa62 (b) and sa99 (3)): a
+        // profile that never rode keeps no ride, and the Save group shows the form composed for that way of the
+        // save, named by the helper's call (src/ui/binders/g2/save-forms.ts), not the form of a ride kept.
+        const held = layoutMoments(core.layout().family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+        const form = saveForm({ kept: false, trouble: STORAGE, copied: false }, held);
+        expect(form, 'the window holds the Save group composed for the storage trouble with no ride kept').not.toBeNull();
         expect(core.act(SETTINGS)).toBe('screen');
         expect(core.act(`menu.settings.${PLAIN_MOMENT}`), 'the Save group\'s tab').toBe('screen');
         expect(SETTINGS_TAB.test(`menu.settings.${PLAIN_MOMENT}`)).toBe(true);
-        expect(core.screen()).toEqual({ id: SETTINGS, moment: STATUS_MOMENT[STORAGE] });
+        expect(core.screen()).toEqual({ id: SETTINGS, moment: form });
         expect(says(core, STATUS_SAYS[STORAGE])).toBe(true);
         for (const key of SCOPE_KEYS) expect(says(core, key), `the group does not say "${words(key)}"`).toBe(false);
         expect(core.act(BACK)).toBe('screen');
