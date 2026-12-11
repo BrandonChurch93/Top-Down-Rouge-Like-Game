@@ -182,6 +182,19 @@ const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] =
 const ENTERS: readonly string[] = ['Enter', 'NumpadEnter'];
 /** The space bar, by its `code`: Confirm's second key (l.256, "`Enter` / `Space`") where no row holds it. */
 const SPACE = 'Space';
+/** The arrows, by their `code`, each with the way it moves the focus off a ride where no row holds it (l.281, l.291). */
+const ARROWS: Readonly<Record<string, { step: 1 | -1; across?: true }>> = {
+  ArrowRight: { step: 1, across: true }, ArrowLeft: { step: -1, across: true }, ArrowDown: { step: 1 }, ArrowUp: { step: -1 },
+};
+/**
+ * A screen's own use of a key off a ride that a row may hold (Space confirms, an arrow moves the focus): what
+ * the key says where no row of the ground holds it, and the mark a row's intent bears when pressed on it.
+ */
+function own(code: string): { plain: Intent; mark: Pick<Intent, 'confirms' | 'moves'> } | null {
+  if (code === SPACE) return { plain: { kind: 'confirm' }, mark: { confirms: true } };
+  const way = ARROWS[code];
+  return way === undefined ? null : { plain: { kind: 'focus', ...way }, mark: { moves: way } };
+}
 /**
  * THE KEYS HELD WITH ANOTHER, by their `code`, each side: Shift, Ctrl, Alt and the Cmd or Windows key (`OS` is
  * an older name of the last). Never the key of a slot (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (3)).
@@ -288,10 +301,24 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * was said as the Pause on every ground, so the taker (./intents) could not tell it from `P`, and took both
  * as Back on the screens of the menus. Off the ride Esc says Back; on the ride it is the row's, as it was.
  * To undo: the line of `Escape` back under the line of the row Pause, for every ground.
- * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter, Tab and
- * the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
- * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
- * the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * PICK (l.307, the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS read"): Enter and Tab
+ * stay theirs off the ride whatever row holds them; on a hand its own rows are asked before the tabs, on a
+ * page the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * AN ARROW THAT A ROW HOLDS PLAYS THAT ROW BEFORE THE FOCUS (floor reader 7's fault 43, the keeper's row O3135;
+ * the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT: "ONE RULE FOR EVERY KEY A SLOT MAY TAKE: a key that a
+ * row holds plays that row on the screens where that row is read, before the screens own use of that key, be
+ * it Confirm for Space or the focus for an arrow. Elsewhere the key does what it did. Tab and Shift+Tab always
+ * move the focus and Enter always confirms, so no player is shut out. The lenders pick of Dec 10 falls for the
+ * arrows and holds for Enter and Tab"). The arrows stayed the focus's off the ride whatever row held them: an
+ * arrow set on Reroll moved the focus on a hand and rerolled nothing. As with Space below, this file knows a
+ * ground, not a screen: off the ride an arrow says what the rows of the ground say for it (`rowIntent`, and
+ * Pause's row before them), MARKED `moves` with the way the arrow moves the focus (./intents), and the taker
+ * moves the focus that way on a screen that does not read the row (THE TAKER'S HALF, the app builder's:
+ * tests/app/arrow-row-or-focus.test.ts). Held by no row of the ground it is the plain focus, as ever. AN ARROW
+ * ON THE MOVE ROW OF ITS OWN WAY (each arrow, with nothing set) says the plain focus too: the stops of the
+ * World Map and the focus of every other page go the same way by it, and nothing is to tell apart. To undo:
+ * `ARROWS`, `own` and their lines out of `keyIntent`, the four lines of the arrows back after Tab's, the mark
+ * out of ./intents, and tests/app/arrow-on-a-row-plays-it.test.ts with them.
  * A ROW THAT HOLDS SPACE IS PLAYED BEFORE CONFIRM (the same correction fr7zc: "a working pick (floor reader
  * 4s, by l.308: a cap may not lie): a key that a row holds plays that row on the screens where that row is
  * read, before Confirm; elsewhere Space confirms as ever; Enter is the Confirm that stays everywhere"). This
@@ -327,20 +354,17 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
     return code === '' || code === 'Unidentified' || NOT_THE_PAGES.test(code) ? null : { kind: 'refused' };
   }
   if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
-  if (plays(ROW.pause, code, bindings)) return code === SPACE && ground !== 'ride' ? { kind: 'pause', confirms: true } : { kind: 'pause' };
+  const screens = ground === 'ride' ? null : own(code);
+  if (plays(ROW.pause, code, bindings)) return { kind: 'pause', ...screens?.mark };
   if (code === 'Escape') return { kind: 'back' };
   if (ground === 'ride') return null;
   if (ENTERS.includes(code)) return { kind: 'confirm' };
-  if (code === SPACE) {
-    const row = rowIntent(code, ground, bindings);
-    return row === null ? { kind: 'confirm' } : { ...row, confirms: true };
-  }
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
-  if (code === 'ArrowRight') return { kind: 'focus', step: 1, across: true };
-  if (code === 'ArrowLeft') return { kind: 'focus', step: -1, across: true };
-  if (code === 'ArrowDown') return { kind: 'focus', step: 1 };
-  if (code === 'ArrowUp') return { kind: 'focus', step: -1 };
-  return rowIntent(code, ground, bindings);
+  const row = rowIntent(code, ground, bindings);
+  if (screens === null) return row;
+  // A Move row of the arrow's own way moves the stops as the arrow moves the focus: the plain focus says both.
+  if (row === null || (row.kind === 'focus' && screens.plain.kind === 'focus' && row.step === screens.plain.step && (row.across === true) === (screens.plain.across === true))) return screens.plain;
+  return { ...row, ...screens.mark };
 }
 
 /**

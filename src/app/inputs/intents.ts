@@ -73,8 +73,13 @@ type Said =
  * 6:33 AM MT: "a key that a row holds plays that row on the screens where that row is read, before Confirm;
  * elsewhere Space confirms as ever"). On a screen that does not read the row the press is Confirm: that half
  * is the taker's (`takeIntent`; tests/app/space-row-or-confirm.test.ts).
+ * `moves`: the press was made on an arrow that a row holds, and the way that arrow moves the focus (l.281,
+ * l.291; floor reader 7's fault 43, O3135; the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT: "a key that a
+ * row holds plays that row on the screens where that row is read, before the screens own use of that key, be
+ * it Confirm for Space or the focus for an arrow. Elsewhere the key does what it did"). On a screen that does
+ * not read the row the press moves the focus that way: the taker's half (tests/app/arrow-row-or-focus.test.ts).
  */
-export type Intent = Said & { confirms?: true };
+export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: true } };
 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
