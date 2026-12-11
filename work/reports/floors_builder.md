@@ -2,6 +2,14 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:12 AM MT: two small things after the blocks below
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- `tests/world/floors/wear-parts-twice.test.ts` reads `viewOf` from the rules' door (src/sim/index) as my other tests do, not from the file behind it. MEASURED (7:12 AM MT): the file 3 passed of 3; `npx tsc --noEmit` exit 0; tests/sim/cards/outside-rides.test.ts as before (52 tests, 44 passed, the 8 of the cut tree failed; the walk's test of l.155 passes with the two new test files in the tree).
+- FOR fb51's CONDITION ("tests/world/floors/floor.test.ts is green in the trial or your head goes back out"), MEASURED here (7:10 AM MT, alone, niced): with the pack of Land 1 that stands in my tree, made anew with my paving in it by an earlier run of the packer and NEVER committed (public/assets/la1: la1-0.webp, la1-2.webp, pack.json), `npx vitest run tests/world/floors/floor.test.ts`: 1 file, 32 passed of 32. STATED of the sixth: the sheets builder's pack over the cut of the sixth is another run of the packer on another tree; the trial's run is the measure there.
+- No file of src; src/data/MANIFEST.json does not move; no ride stored. NOT RUN: the whole npm test, a build.
+
 ## Dec 11, 2026, 7:10 AM MT: THE OLDER RECORDS OF FLASHES ARE MARKED AS NOT THE METHOD'S, each in itself (the lead's fb51 on question 11)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

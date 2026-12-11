@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { join, relative } from 'node:path';
 import { promisify } from 'node:util';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { viewOf } from '../../../src/sim/contract/fixture';
+import { viewOf } from '../../../src/sim/index';
 
 const run = promisify(execFile);
 
