@@ -3,7 +3,7 @@
 //
 // WHY THIS FILE (Dec 11, 2026; the weapons builder's word of 11:50 AM MT, "take the next of them in that
 // order"): 63 hand-written changes of censer.ts, one at a time, were run against the weapon's own test, then
-// against the 17 other quick files of tests/sim/weapons that run its tick, then against the long files
+// against the 16 other quick files of tests/sim/weapons that run its tick, then against the long files
 // props_beyond_reach.test.ts, whole_run.test.ts and props_edges.test.ts, then against the two files outside
 // this folder that take the weapon in. Each case below holds a clause that every one of them left green.
 // What the file does not hold, and why, stands in work/reports/weapons_helper.md.
