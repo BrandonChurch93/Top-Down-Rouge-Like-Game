@@ -599,12 +599,19 @@ const PLACE = 'card:';
  *   that is held and opens wears the rim while it is open (the file is read anew at each laying, so it is held
  *   again when it closes). Easiest to undo: `rimTo`;
  * - THE PANE TAKES A PRESS: the two halves lay the whole choice as a row, so it is a control already, pressed
- *   as the place after the last row shown (src/ui/compose.ts `controlId`: "a card by its place"), which the
- *   core reads as the open choice. A pane by name has no role in its file and no finger reached it. PICK P5
+ *   by the id of the row it says again (src/ui/binders/level_up.ts, row O2804). A pane by name has no role in
+ *   its file and no finger reached it. PICK P5
  *   (no file says how a pane is pressed): the pane itself is left as the file lays it, no role given it (a
  *   role would draw its plate another way, and every reader that counts a hand's cards by their rows would
  *   count it); one thing is laid after it in the page's elements, in the pane's own place, with no part, no
- *   picture and no words, pressed as the same place: the id the whole choice has. It bears the pane's own
+ *   picture and no words, pressed as the whole choice is: by the id of the row that wears the pane's rim
+ *   (src/ui/compose.ts `controlId`: "a card by its place"). THE PANE IS NO STOP OF ITS OWN (the lead's cm202
+ *   of Dec 11, 2026, 12:06 AM MT: "a stop of the focus on which a Confirm does nothing may not stand. Either
+ *   the pane takes no stop for keys and controller, or a Confirm on it does what a finger does there"): until
+ *   then it was pressed as the place after the last row shown, a control of its own, and the focus of the keys
+ *   and a controller walked a stop past the hand's choices (MEASURED Dec 11, 12:23 AM MT: four stops for
+ *   three choices on the sideways phone at Text 125 and 150). One control with its row, it is one stop with
+ *   it, at the row (src/app/inputs/intents.ts `oneEach`); a finger presses either place. It bears the pane's own
  *   name, `PANE`: it is the pane under a finger, so every reader that leaves the pane out of the hand's count
  *   leaves it out, and a finger resting on it is a finger on the pane (src/app/core.ts `handRest`: no sheet
  *   over a pane). It is in a role that takes a press and is NOT the rows' (`PANE_PRESSED_AS`): the file gives
@@ -646,8 +653,8 @@ export function handPane(elements: LayoutElement[], cards: readonly (HandCard | 
   const at = rimOf(pane);
   const card = at < 0 ? undefined : cards[at];
   if (card === undefined) { pane.hidden = true; return null; }
-  // The pane takes a press (PICK P5): one clear thing over it, after it in the file, pressed as the place after the last row shown.
-  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE, role: PANE_PRESSED_AS, box: [...pane.box], control: `${PLACE}${rows.filter((row) => row.hidden !== true).length}` });
+  // The pane takes a press (PICK P5): one clear thing over it, after it in the file, pressed as the row it says again.
+  if (pane.box !== undefined) elements.splice(elements.indexOf(pane) + 1, 0, { name: PANE, role: PANE_PRESSED_AS, box: [...pane.box], control: `${PLACE}${at}` });
   const tops = kids(pane).filter((k) => k.box !== undefined).map((k) => k.box![Y]!);
   lay(pane, card, tops.length === 0 ? 0 : Math.max(0, Math.min(...tops)));
   pane.name = PANE;

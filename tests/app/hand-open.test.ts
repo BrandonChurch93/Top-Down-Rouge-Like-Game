@@ -122,7 +122,7 @@ function laid(core: Core, scale: number): { list: LayoutElement[]; pane: LayoutE
 const nameSaid = (card: LayoutElement | undefined): string | undefined => (card === undefined ? undefined : kids(card).find((k) => k.name.endsWith(NAME))?.text);
 /** A card's control by its id, as the page composes it (src/ui/compose.ts `controlId`: "a card by its place"). */
 const CARD_ID = /^card:\d+$/;
-/** The controls pressed as a card's place, in their order: the rows, then the pane where a finger reaches it. */
+/** The controls pressed as a card's place, in their order: the rows, and the pane where a finger reaches it. */
 const cardControls = (core: Core): Control[] => composed(core).controls.filter((c) => CARD_ID.test(c.id));
 /** The middle of a control's own place under a finger. */
 const middle = (c: Control): { x: number; y: number } => ({ x: c.hit.x + c.hit.width / 2, y: c.hit.y + c.hit.height / 2 });
@@ -171,8 +171,8 @@ function handOf(core: Core): readonly unknown[] {
   const overlay = core.state()!.run.overlay;
   return overlay !== null && overlay.kind === 'hand' ? overlay.cards : [];
 }
-/** The pane's control: the one pressed as the place after the hand's last card; undefined where a finger reaches none. */
-const paneControl = (core: Core): Control | undefined => cardControls(core)[handOf(core).length];
+/** The pane's control: the one of the pane's name, pressed as the row it says again; undefined where a finger reaches none. */
+const paneControl = (core: Core): Control | undefined => cardControls(core).find((c) => c.name === PANE);
 /** A line of a choice's body, by the composing's own names (`<name> stat <n>`, `<name> description`). */
 const BODY = / (stat \d+|description)$/;
 /** A file is one open where it lays a choice closed: a row of a card with no line of its body. */

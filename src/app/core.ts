@@ -1833,18 +1833,19 @@ export function createCore(options: CoreOptions): Core {
       }
       const card = HAND_CARD.exec(control);
       if (card) {
-        let position = Number(card[1]);
+        const position = Number(card[1]);
         // ONE OPEN (RULES.md l.87, ruling 10: "A tap on a closed choice opens it; a tap on the open one takes it
         // (in a pick step: picks it)"; the lead's cm194: for every form that is one open by the count, the
         // upright phone, the iPad's two halves and the sideways list and pane; his cm192: "the open one is the
         // whole choice at the right AND the row that wears its rim: a tap on either takes the choice it shows").
-        // The pane is the control after the last card (src/ui/binders/hand-detail.ts `handPane`). On every
-        // other form a card is taken as it was, and a place past the hand answers nothing.
-        const open = openNow(state);
-        if (open !== null && position >= overlay.cards.length) position = open;
-        // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
-        else if (tapped && open !== null && position !== open) { opens(position); return 'screen'; }
+        // The pane and the whole choice are pressed as the row they say again (src/ui/binders/hand-detail.ts
+        // `handPane`, src/ui/binders/level_up.ts; the lead's cm202: the pane is no stop of the focus of its
+        // own), so a press on either is a press on the open choice. On every other form a card is taken as it
+        // was. A place past the hand answers nothing.
         if (position >= overlay.cards.length) return 'none';
+        const open = openNow(state);
+        // A closed choice is opened by a finger's tap alone (`tapped`); acted bare, a card is taken as it was.
+        if (tapped && open !== null && position !== open) { opens(position); return 'screen'; }
         const mode = ui.handMode;
         if (mode === 'hold') { ui.handMode = 'pick'; return send({ type: 'hold', position }); }
         if (mode === 'banish') return send({ type: 'banish', position });
@@ -2411,7 +2412,7 @@ export function createCore(options: CoreOptions): Core {
   /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
     const card = HAND_CARD.exec(control.id);
-    return card !== null ? { card: paneAs(Number(card[1])) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
+    return card !== null ? { card: Number(card[1]) } : control.id.startsWith(HAND_TOOL) ? { tool: control.name } : null;
   }
   /**
    * THE OPEN CHOICE OF THE HAND (`RunFacts.handOpen`; RULES.md l.87, ruling 10: "The first choice is open when
@@ -2458,12 +2459,6 @@ export function createCore(options: CoreOptions): Core {
     const open = ui.handOpen ?? null;
     if (overlay === null || overlay.kind !== 'hand' || open === null || open >= overlay.cards.length) return null;
     return oneOpenAt(lay.family, store.textSizePct()) ? open : null;
-  }
-  /** A place past the hand's cards is the pane's (src/ui/binders/hand-detail.ts `handPane`): the open choice's. */
-  function paneAs(position: number): number {
-    const overlay = sim === null ? null : sim.state.run.overlay;
-    const open = ui.handOpen ?? null;
-    return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
