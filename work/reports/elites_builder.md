@@ -2,6 +2,48 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 95: the tenth sweep, three tests for two changes no fast test caught (Dec 10, 2026, 10:08 PM MT, clock read)
+
+HEAD 4b02adf790540c5d858e88030afd48d2066ce366 (agent/elites-sweep, tree 6af10778), one commit over fea304e1,
+one file, tests/sim/enemies/elites/sweep-edges.test.ts (+99). A LISTED HEAD MOVED AGAIN: fea304e1 was told to
+the lead at 9:53 PM (el65); 4b02adf7 is its one child, tests alone, no line of src.
+
+MEASURED
+- The tenth sweep, seed 10, 9:53:50 to 10:03:52 PM: 19 changes of src/sim/enemies/elites, one at a time
+  against the fast folder; 15 caught, 4 stood, all four in play.ts. src equal to the kept copies by cmp after
+  the sweep and after the two red runs.
+- The three new tests alone (-t "the tenth sweep"): 3 passed on the real src. Each change red for its own
+  reason: l.219 `<= r` to `< r`, 10:06:36 PM: "AT the reach it is linked: expected [ 2 ] to deeply equal
+  [ 4 ]". l.2350 `r.id !== h.id` to `===`, 10:06:39 PM: two red, "Crossed Hex-Wands, Elder Briar Witch:
+  expected [] to deeply equal [ 2 ]" and "held tick 0, mark 4: expected [ 'tell', 115, 154 ] to deeply equal
+  [ 'tell', 116, 155 ]".
+- Fast folder with tests/engine-math.test.ts on the head's bytes, 10:06:49 to 10:07:35 PM: 66 files, 3106
+  passed, 0 failed, 1 skipped (3103 on fea304e1: the three new). tsc --noEmit 0; tools/skips.mjs --check 0;
+  tools/plan-values.mjs --check 0. Trailer check from 988badfc prints nothing.
+
+WHAT THE FOUR WERE
+- l.219, `eligibleNear`: a body at exactly the reach. Held on the Solar Standard's zone, where the plan gives
+  the reading: "links break if a regular leaves 3.20 L" (l.275), and a body AT the reach has not left it. It
+  is linked as it comes and kept; a hair past the reach none is linked. NOT HELD for the four rallies that
+  are no zone ("inside 3.00 L", l.42; l.119; l.551): the same line of src serves them, and the plan's "inside"
+  gives the exact edge no word of its own.
+- l.2350, the bag's list when a wall ends a shot. With the change the bag kept the ended shot's record and
+  dropped every other mark of the cast; walls.test.ts did not see it, for a shot in flight is flown by the
+  hand's `tick`, not by its list. What the list is for showed under a hold: a veteran's second volley in its
+  tell (Crossed Hex-Wands; Crystal Hail Fan) was no longer held, but for the one mark the module's key
+  names. Held both ways: the list on the tick of the wall, for every shot card whose shot of a group a wall
+  ends, plain and veteran; and the hold, one tick a held tick for each mark of the second volley.
+- l.974, `z.hz >= 0` to `> 0`: changes nothing, STATED by reading (the contract's ids begin at one,
+  src/sim/contract/state.ts l.349). No test.
+- l.2324, `flock > 0` to `>= 0`: changes nothing, STATED by reading (fewer than nought fly in no flock). No
+  test.
+
+THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..10.tsv have them: eighth 20 changes, 4 stood; ninth
+19, 7 stood; tenth 19, 4 stood. Of those fifteen, ten are held by tests now, four change nothing, one is
+named and not held (a rider at nought from a ridge, ELITES 94).
+
+NOT RUN: the whole npm test; npm run build; any ride of the real loop; any head of another owner.
+
 ## ELITES 94: the ninth sweep, six tests for six changes no fast test caught, one named and not held (Dec 10, 2026, 9:53 PM MT, clock read)
 
 The lead's el40 (9:41 PM): e440828c is laid for the fifth; a578d977 stands in the sixth's list; "until then the
