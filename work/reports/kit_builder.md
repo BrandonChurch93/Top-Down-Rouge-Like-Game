@@ -5,6 +5,38 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 153, THE HEAD PORTRAITS' STRAIGHT CUT ON THE LOADOUT'S TILES: ONE SHEET FOR BRANDON, A PROPOSAL; NO ROW OF THE KIT, NO PICTURE OF THE KIT AND NOTHING IN THE PACK CHANGED (written 10:49 PM MT by the clock, Dec 10, 2026); over KIT 152's 01f99268; THE MAIN IT HOLDS IS 57b00891
+
+WHY: the second screens helper's mail of 10:21 PM MT with a still of his head 257d68fc (not on main, not handed in to me): on the Loadout's Mount tiles each `portrait.<id>` "ends in a straight upright cut at the picture's left edge, some px inside the tile's well". SEEN on his still by me. A fault a player would meet on the Loadout once that head lands; told to the lead at 10:45 PM MT with my pick (a sheet first).
+
+WHAT THE FAULT IS (READ, not measured in the game): portraits/make.py cuts a square of the body round the head; where the body goes on past the square the square's side is opaque (the share of opaque px on the left side of the ten: 0.67 to 1.00, my own probe of this evening, STATED). The carried file lays the picture's box INSIDE the tile's well (src/ui/layouts/loadout/focus_ride_out_computer.json: the tile 96.5 x 92.5, its picture 80.5 x 76.5 at 8, 8), so the square's side stands in the well with the well's brown beside it.
+
+THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit the head portraits on the Loadout's tiles, the straight cut of today and two ways to be rid of it, a proposal - 1586x3427.webp` (865,906 B, sha256 e559eb4861b2b6f2e2c40f4423217f0c8d38296b9cc92c1378af1ede975f1f57; WebP because the PNG passed 2 MB), by `assets-src/ui-kit/proof_portrait_edge.py` (new). The ten tiles of the carried file, three ways, and a close cut of the Destrier's left side:
+- TODAY: the portrait whole in the picture's box of the carried file.
+- A, THE KIT'S: the same box; the portrait's outer tenth fades to clear on its four sides. The tenth is portraits.json `outer`, the share the maker already keeps free of the head, so no px of a head is touched. It would be one rule of portraits/make.py; the painted px of ten working pictures move and the pack is made again.
+- B, THE BINDER'S OR THE COMPOSER'S: the portrait as it is, laid to cover the tile's well (the row's `well`), under the tile's rim. No picture moves.
+
+A FINDING OF THE FIRST TAKE OF THE SHEET (SEEN, thrown away, not committed): laid to the well's box alone, B's picture lies over the rim at the four corners, because the box is square and the tile's corners are cut aslant. B needs the picture cut to the well's SHAPE; the kit holds no such picture of a tile (the tracks have `well_mask`). On the sheet the shape is the sheet's own stand-in (the tile's outline drawn in by the well's bounds), said on the sheet. If B is ruled, the shape of the three tiles (well.art, well.art.chosen, well.art.locked) is a row of the kit to build, on the lead's word.
+
+MEASURED by the script before it wrote (it writes no sheet where a way is equal to TODAY), px of a tile that differ from TODAY:
+- knight: A differs from TODAY in 5,740 px, B in 28,694 px
+- mount_destrier: A differs from TODAY in 8,585 px, B in 54,682 px
+- mount_giant_boar: A differs from TODAY in 9,853 px, B in 50,527 px
+- mount_war_wolf: A differs from TODAY in 9,511 px, B in 45,419 px
+- mount_aurochs: A differs from TODAY in 8,217 px, B in 48,436 px
+- mount_sabre_cat: A differs from TODAY in 8,685 px, B in 45,311 px
+- mount_war_bear: A differs from TODAY in 5,332 px, B in 36,615 px
+- mount_wingless_drake: A differs from TODAY in 5,258 px, B in 33,866 px
+- mount_ninth: A differs from TODAY in 2,993 px, B in 22,728 px
+- mount_gryphon: A differs from TODAY in 10,873 px, B in 52,861 px
+
+LAID BY THE SHEET, NOT BY THE GAME'S PAINTER: the binder that lays the portraits is not on this tree. The tick and the padlocks are left out. NOT MEASURED: either way in the game; the other windows; the Stable and Buy Confirm (his next head names the portraits there).
+
+NOT RUN for this commit: no test, no tsc, no build (a script and a picture under assets-src/ui-kit/, the report; no code of the game, no test, no row, no pack). `node pipeline/art/ui_kit.mjs --check`: whole, 265 parts, 270 files (after the commit, see the hand-in).
+
+MY PICK: B where the tile is the kit's plate (the heads read larger and the tile reads as a frame), if the lead gives the shape's row to me and the lay to G2 or G3; A if no one's lay may move tonight, since A is the kit's alone. Nothing of either is built before Brandon's word.
+
+
 ## KIT 152, THE TRACK OF THE BEST LORD'S BAR (O2012): ONE ROW OF THE KIT, THE RECORD'S OWN PICTURE CARRIED, NOTHING GENERATED; BUILT ON MY PICK OF 9:47 PM MT, THE LEAD'S WORD NOT YET READ (written 10:44 PM MT by the clock, Dec 10, 2026); head c925eaa73c243529a58046f726e0889b5b0ba317 and its child with this block; THE MAIN IT HOLDS IS 57b00891
 
 WHAT IT HOLDS, a commit a line (over KIT 150's 973718c3):
