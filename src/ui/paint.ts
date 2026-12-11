@@ -127,6 +127,21 @@ export interface Kit {
    */
   late?(): readonly string[];
   /**
+   * THE ROWS ASKED FOR AND NOT HELD (the keeper's row O2001; the lead's order of Dec 11, 2026, 7:54 AM MT:
+   * "one count more beside late for a part of a row not held in a ride, a failing test first"): the address of
+   * every picture of the register's rows that a painter asked the kit for (`texture`) while a ride's holding
+   * stood, the word of a ride or of the time over one, and that this holding does not name (`heldIn`: the
+   * telling let it go), in their order, since the kit was made. The painter is given nothing for it, as before,
+   * and lays the part as its stand-in or as nothing: the counting changes no answer. The played check and any
+   * test that plays a ride read it as empty, as they read `late`.
+   * COUNTED: each address once a telling, however many times its screen is drawn. NOT COUNTED: a row the
+   * holding names (one that failed stands in `faults`; one on its way comes); a single picture (`late`); a row
+   * of another window or another land; an asking in the menus or before any telling; an asking while a telling
+   * is being carried out (the screen of the time before is drawn again without its rows then: "a part asked
+   * meanwhile is" its stand-in, `hold`). A kit that loads nothing of its own counts none.
+   */
+  unheld?(): readonly string[];
+  /**
    * THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load: "(1) the kit in two
    * parts"; MEASURED by the sheets builder at 12:44 AM MT on the built site, the iPad's window: the kit's 220
    * pictures are 26,413,464 B before the Title, the Title's own about 15 files). A kit made `behind` (`kitOf`'s
