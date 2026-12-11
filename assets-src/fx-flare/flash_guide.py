@@ -70,6 +70,13 @@ WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the to
   h. THE STRETCH. A whole ride is some 47,000 pictures; the measure takes STRETCH_STEPS steps in a row of it, those on which the rules
      reported the most events (src/world/effects/dev/dev.ts, busiest): chosen by the ride, by no eye. What lies outside is NOT MEASURED.
 
+  i. WHICH SECOND. BY THE PLACE the record says two one-second periods, which may not be one: the period with the most px of blocks over the
+     bar within ONE FIELD (the bar is held to it, `mark` draws it) and the period with the most over the WHOLE WINDOW. Each by its name.
+  j. WHAT TRAVELS UNDER THE VIEW. A block is a place of the screen, not of the world: detail of the floor travelling under a moving view
+     changes a block and is counted, as the guide counts whatever the screen shows (the floors builder, Dec 11, 2026, 3:01 AM, STATED by him:
+     on the computer 378 of 1,173 blocks marked with no light lay far from any weapon). The tool cannot tell a light's block from the
+     travel's; the same steps ridden with the light off and measured beside it do.
+
 HOW TO RUN IT
   A whole ride at one window, every step below in its order (assets-src/fx-flare/flash_guide_ride.sh):
     sh assets-src/fx-flare/flash_guide_ride.sh <wide|ipad|phoneUpright|phoneSideways> <the stored ride>
@@ -80,8 +87,10 @@ HOW TO RUN IT
     python3 assets-src/fx-flare/flash_guide.py control --folder out/work/guide --window wide --word on
     python3 assets-src/fx-flare/flash_guide.py measure --folder out/work/guide --window wide --words on,reduced,off [--record <file>]
   Any owner's own pictures (one PNG a step, the whole window at its own size, named so that they sort in the order of the steps):
-    python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run>
+    python3 assets-src/fx-flare/flash_guide.py reduce  --pictures <folder> --folder <out> --window wide --word <a name of the run> [--keep worst]
     python3 assets-src/fx-flare/flash_guide.py measure --folder <out> --window wide --words <name>[,<name>]
+    (--keep worst stores, beside the blocks, the first picture of the worst second, so that `mark` can draw once your own pictures are gone;
+     --keep 0,60,120 stores those pictures. Asked for by the floors builder, Dec 11, 2026, 3:01 AM.)
   Where it flashes, for an eye (the blocks over the bar in the worst second, outlined on a stored picture of that second):
     python3 assets-src/fx-flare/flash_guide.py mark --folder out/work/guide --window wide --word on --out <a PNG>
   The tool held to plots, fields and pictures made by hand:
@@ -117,6 +126,12 @@ STRETCH_STEPS = 180                      # h: the steps in a row measured of a r
 CONTROL_EVERY = 60                       # the control: every so many-th picture stored as a PNG too
 XYZ = ((0.4124, 0.3576, 0.1805), LUM, (0.0193, 0.1192, 0.9505))   # f: STATED, the sRGB matrix; its middle row is the guide's 5
 WINDOWS = {'wide': 'the computer', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
+WHICH_SECOND = ('TWO SECONDS, WHICH MAY NOT BE ONE: `thatWithinOneField_px`, `thatWithinOneField_cssPx2`, `shareOfTheSafeArea`, `thatSecondBeginsAtStep` and '
+                '`over` are of the one-second period with the most px of such blocks within ONE FIELD (the bar is held to that one); '
+                '`pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond` is of the period with the most over the WHOLE WINDOW. Each is said whole below.')
+TRAVEL = ('A block is a place of the SCREEN, not of the world: detail of the floor that travels under a moving view changes a block and is counted, '
+          'as the guide counts whatever the screen shows. The tool cannot say which block is a light\'s and which the travel\'s: a ride of the same '
+          'steps with the light off, measured beside it, does.')
 LINE = ('Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a '
         'copyright line before Brandon\'s word in writing.')
 
@@ -196,11 +211,33 @@ def reduce(a):
             b = blocks_of_picture(f, w['width'], w['height'], block)
             to.write(b.tobytes())
     rows, cols = w['height'] // block, w['width'] // block
-    (folder / f'guide-{a.word}-{a.window}.json').write_text(json.dumps({
-        'window': a.window, 'width': w['width'], 'height': w['height'], 'deviceScale': w['scale'], 'blockCss': BLOCK_CSS, 'blockPx': block, 'rows': rows,
-        'cols': cols, 'pictures': len(files), 'hz': hz(), 'steps': list(range(len(files))), 'from': 'stored pictures, read by the tool',
-        'first': files[0].name, 'last': files[-1].name}) + '\n')
-    print(f'flash guide: {out}: {len(files)} pictures, {rows} by {cols} blocks of {block} px', flush=True)
+    facts = {'window': a.window, 'width': w['width'], 'height': w['height'], 'deviceScale': w['scale'], 'blockCss': BLOCK_CSS, 'blockPx': block, 'rows': rows,
+             'cols': cols, 'pictures': len(files), 'hz': hz(), 'steps': list(range(len(files))), 'from': 'stored pictures, read by the tool',
+             'first': files[0].name, 'last': files[-1].name}
+    keep = getattr(a, 'keep', None)
+    if keep:
+        # --keep: pictures stored beside the blocks, so that `mark` has one to draw on once the owner's own pictures are gone
+        if keep == 'worst':
+            S = np.fromfile(out, np.float32).reshape(len(files), rows, cols, 4)
+            fw, fh = FIELD_CSS[0] * w['scale'], FIELD_CSS[1] * w['scale']
+            got = count(lum(S), hz(), block, fw, fh, round(fw * fh * QUARTER), w['scale'])
+            which = [got['thatSecond']] if got['over'][got['thatSecond']].any() else []
+            if not which:
+                print('flash guide: --keep worst: no block flashes more than the bar in any second: no picture is kept', flush=True)
+        else:
+            which = sorted({int(k) for k in keep.split(',')})
+            if which and not (0 <= which[0] and which[-1] < len(files)):
+                die(f'--keep {keep}: the pictures are 0 to {len(files) - 1}')
+        import shutil
+        (folder / 'guide-control').mkdir(exist_ok=True)
+        facts['control'] = []
+        for i in which:
+            to = folder / 'guide-control' / f'{a.word}-{a.window}-{i:05d}.png'
+            shutil.copyfile(files[i], to)
+            facts['control'].append({'i': i, 'file': str(to.relative_to(ROOT)) if to.is_relative_to(ROOT) else str(to), 'of': files[i].name})
+        facts['kept'] = keep
+    (folder / f'guide-{a.word}-{a.window}.json').write_text(json.dumps(facts) + '\n')
+    print(f'flash guide: {out}: {len(files)} pictures, {rows} by {cols} blocks of {block} px' + (f'; kept {[c["of"] for c in facts["control"]]}' if keep else ''), flush=True)
 
 
 def control(a):
@@ -307,6 +344,7 @@ def count(L, per_s, block, fw, fh, safe, scale):
         large_flashes = max(large_flashes, sum(1 for t in pairs if s <= t < s + per_s) // 2)
     return {'tr': tr, 'flashes': flashes, 'over': over, 'mostFlashes': int(flashes.max()), 'pxOverAnySecond': int(over.any(0).sum()) * block * block,
             'pxOverInOneSecond': int(px_all.max()), 'pxOverInOneSecondInOneField': in_field, 'thatSecond': at,
+            'thatSecondOverTheWindow': int(px_all.argmax()), 'pxOverInThatSecond': int(px_all[at]),
             'mostPxOfOneMomentInOneField': most_moment, 'largeTransitions': len(big), 'largeFlashesInASecond': large_flashes}
 
 
@@ -346,7 +384,8 @@ def count_red(S, per_s, block, fw, fh, scale):
         if got > in_field:
             in_field, at = got, int(s)
     return {'states': int(red.sum()), 'transitions': int(tr.sum()), 'mostFlashes': int(flashes.max()), 'pxOverInOneSecond': int(px_all.max()),
-            'pxOverInOneSecondInOneField': in_field, 'thatSecond': at}
+            'pxOverInOneSecondInOneField': in_field, 'thatSecond': at, 'thatSecondOverTheWindow': int(px_all.argmax()),
+            'pxOverInThatSecond': int(px_all[at])}
 
 
 def coarser(S, k):
@@ -369,6 +408,7 @@ def measure(a):
         'terms': {'changeOfRelativeLuminance': CHANGE, 'theDarkerStateBelow': DARKER_BELOW, 'flashesInASecondOver': OVER, 'fieldCssPx': FIELD_CSS,
                   'shareOfTheField': QUARTER, 'safeAreaCssPx2': round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 'saturatedRedShare': RED_SHARE, 'redDifferenceInTheUcsDiagramOver': RED_UCS,
                   'blockCssPx': BLOCK_CSS, 'stretchSteps': STRETCH_STEPS, 'stepsInASecond_byName_sim_step_hz': per_s},
+        'whatTravelsUnderTheView': TRAVEL,
         'window': a.window, 'main': a.main, 'head': a.head, 'words': {}}
     for word in a.words.split(','):
         facts, S, w = load(folder, word, a.window)
@@ -392,6 +432,11 @@ def measure(a):
                 'thatWithinOneField_cssPx2': round(got['pxOverInOneSecondInOneField'] / css),
                 'shareOfTheSafeArea': round(got['pxOverInOneSecondInOneField'] / safe, 3),
                 'thatSecondBeginsAtStep': facts['steps'][got['thatSecond']],
+                'whichSecond': WHICH_SECOND,
+                'theSecondWithTheMostInOneField': {'beginsAtStep': facts['steps'][got['thatSecond']], 'withinOneField_px': got['pxOverInOneSecondInOneField'],
+                                                   'overTheWholeWindow_px': got['pxOverInThatSecond']},
+                'theSecondWithTheMostOverTheWholeWindow': {'beginsAtStep': facts['steps'][got['thatSecondOverTheWindow']],
+                                                           'overTheWholeWindow_px': got['pxOverInOneSecond']},
                 'over': bool(got['pxOverInOneSecondInOneField'] > safe)},
             'byTheMoment': {
                 'mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField': got['mostPxOfOneMomentInOneField'],
@@ -403,6 +448,10 @@ def measure(a):
                     'redTransitions': rd['transitions'], 'mostRedFlashesOfABlockInAOneSecondPeriod': rd['mostFlashes'],
                     'pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond': rd['pxOverInOneSecond'],
                     'thatWithinOneField_px': rd['pxOverInOneSecondInOneField'],
+                    'theSecondWithTheMostInOneField': {'beginsAtStep': facts['steps'][rd['thatSecond']], 'withinOneField_px': rd['pxOverInOneSecondInOneField'],
+                                                       'overTheWholeWindow_px': rd['pxOverInThatSecond']},
+                    'theSecondWithTheMostOverTheWholeWindow': {'beginsAtStep': facts['steps'][rd['thatSecondOverTheWindow']],
+                                                               'overTheWholeWindow_px': rd['pxOverInOneSecond']},
                     'shareOfTheSafeArea': round(rd['pxOverInOneSecondInOneField'] / safe, 3),
                     'over': bool(rd['pxOverInOneSecondInOneField'] > safe)},
             'atCoarserBlocks': {},
@@ -446,7 +495,7 @@ def mark(a):
         die('no block flashes more than the bar in any second: nothing to mark')
     inside = [c for c in facts.get('control') or [] if s <= c['i'] < s + hz()]
     if not inside:
-        die(f'no stored picture lies in the worst second (pictures {s} to {s + hz() - 1})')
+        die(f'no stored picture lies in the worst second (pictures {s} to {s + hz() - 1}): of the page, --guidecontrol; of your own pictures, reduce --keep worst')
     c = inside[0]
     im = Image.open(ROOT / c['file']).convert('RGB')
     d = ImageDraw.Draw(im)
@@ -461,9 +510,12 @@ def mark(a):
     if out.exists():
         die(f'{out.name} stands: a picture is never written over')
     cut.save(out)
-    print(json.dumps({'picture': str(out), 'size': list(cut.size), 'bytes': out.stat().st_size, 'theSecondBeginsAtStep': facts['steps'][s],
-                      'thePictureIsOfStep': facts['steps'][c['i']], 'blocksMarked': int(m.sum()), 'pxMarked': int(m.sum()) * block * block,
-                      'cutFromTheWindowAt': list(box)}), flush=True)
+    said = {'picture': str(out), 'size': list(cut.size), 'bytes': out.stat().st_size, 'theSecondBeginsAtStep': facts['steps'][s],
+            'thatSecondIs': 'the one-second period with the most px of such blocks within one field; EVERY block of it over the bar is marked, over the whole window',
+            'thePictureIsOfStep': facts['steps'][c['i']], 'blocksMarked': int(m.sum()), 'pxMarked': int(m.sum()) * block * block,
+            'cutFromTheWindowAt': list(box)}
+    print(json.dumps(said), flush=True)
+    return said
 
 
 def selftest(a):
@@ -574,6 +626,7 @@ def main():
     ap.add_argument('--word')
     ap.add_argument('--words')
     ap.add_argument('--pictures')
+    ap.add_argument('--keep', help='reduce: `worst` (a picture of the worst second, for `mark`) or picture numbers from 0, with commas')
     ap.add_argument('--record')
     ap.add_argument('--out')
     ap.add_argument('--main')
