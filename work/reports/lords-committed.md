@@ -113,3 +113,115 @@ NONE OF THE TWELVE MOVES by the word or the rule. In this ride every tick of a t
 18 ticks of a strike in phase 2 had none, and no attempt fell on them; no quiet tick had one.
 This is the lord alone. A boss, a giant or a role in the same ride is not read by me.
 NOT PLAYED: the ride on the joined head of the word; the weapons' reader was not under any head I hold.
+
+## JOURNAL AND THE LOT 7 OF 7 OF THE FIFTH ROUND (Dec 10 8:20 PM MT)
+
+JOURNAL. A turn was ended at about 7:59 PM MT while the lot ran. The run went on and ended whole.
+The line is written here and not in lords_builder.md: a record commit there would move my listed head e1cd5e7b.
+
+THE LOT (MEASURED). For the landing builder: `nice npx vitest run --shard=7/7` on the join
+afdbda1a85a53b47ba82e147de19854bdfb04c4f, in my sparse cut (no assets-src, references, research, prompts),
+alone on the machine. Start 7:43:20 PM MT, end 8:17:36 PM MT, exit 1. Nothing changed, nothing committed.
+Files 450: 407 passed, 41 failed, 2 skipped. Tests 6323: 6202 passed, 67 failed, 51 skipped, 2 todo,
+1 expected fail.
+Reds not of a folder: 6 files, 19 tests (ride-list 6, the stored kind; boss-lane-chevron 8;
+prompt-over-dialog 2; hand-sheet-every-window 1; houndmaster-withdrawal-ride 1; la3/level-4-ride 1, an
+it.fails that now passes).
+Reds for want of assets-src: 35 files, 48 tests. One of them, tests/world/sheets/held l.83, is READ as that
+kind and not proven.
+Skipped 51: 28 of tests/ui/paint-title (its hook died for want of assets-src), 23 by their own switch.
+Mailed to the landing builder at 8:20 PM MT, one mail. NOT RUN: any other lot; no red a second time alone.
+
+EVERY RED OF THE LOT, a line a test or a dead file (file | line | first error line):
+
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/ui/ride-list.test.ts | l.192 | AssertionError: expected '5193a76820d3de4eff927e26b1342ac57d4bf…' to be 'd04f2961e7e40aa4a0978afd1472ee28d16ba…' // Object.is equality
+    tests/world/kit/ui_kit.land_badges.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/world/floors/sharp-dark-side.test.ts | l.45 | Error: ENOENT: no such file or directory, open 'assets-src/floor-la1/base.png'
+    tests/world/kit/ui_kit.lock.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/ui/paint-title.test.ts | file | 
+    tests/world/kit/ui_kit.status.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/world/bodies/rammer-line.test.ts | l.33 | Error: ENOENT: no such file or directory, open 'assets-src/body-la1-battering-rammer/part.json'
+    tests/world/bodies/rammer-line.test.ts | l.33 | Error: ENOENT: no such file or directory, open 'assets-src/body-la1-battering-rammer/part.json'
+    tests/world/bodies/rammer-line.test.ts | l.43 | Error: ENOENT: no such file or directory, scandir 'assets-src/body-la1-battering-rammer/keys'
+    tests/world/bodies/rammer-line.test.ts | l.33 | Error: ENOENT: no such file or directory, open 'assets-src/body-la1-battering-rammer/part.json'
+    tests/world/bodies/rammer-line.test.ts | l.33 | Error: ENOENT: no such file or directory, open 'assets-src/body-la1-battering-rammer/part.json'
+    tests/world/floors/rail.test.ts | l.183 | Error: ENOENT: no such file or directory, open 'assets-src/walls-la1/make.json'
+    tests/world/floors/rail.test.ts | l.237 | Error: ENOENT: no such file or directory, open 'assets-src/walls-la1/make.json'
+    tests/world/sheets/kit-base-when.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/BASE-TABLE.md'
+    tests/world/sheets/pictures.test.ts | file | ENOENT: no such file or directory, open 'assets-src/pictures/recipe.json'
+    tests/world/bodies/hold-end-scene.test.ts | file | ENOENT: no such file or directory, open 'assets-src/body-ice/pieces/index.json'
+    tests/world/bodies/hold-end.test.ts | file | ENOENT: no such file or directory, open 'assets-src/body-ice/pieces/index.json'
+    tests/world/rider/closer-cut.test.ts | l.13 | Error: ENOENT: no such file or directory, open 'assets-src/rider/part.json'
+    tests/world/rider/closer-cut.test.ts | l.13 | Error: ENOENT: no such file or directory, open 'assets-src/rider/part.json'
+    tests/world/rider/closer-cut.test.ts | l.13 | Error: ENOENT: no such file or directory, open 'assets-src/rider/part.json'
+    tests/world/rider/closer-cut.test.ts | l.13 | Error: ENOENT: no such file or directory, open 'assets-src/rider/proof/closer-built.json'
+    tests/world/effects/status.test.ts | file | assets-src/fx-bulwark/part.json: ENOENT: no such file or directory, open 'assets-src/fx-bulwark/part.json'
+    tests/world/sheets/repeat.test.ts | file | ENOENT: no such file or directory, scandir 'assets-src'
+    tests/sim/integration/houndmaster-withdrawal-ride.test.ts | l.278 | AssertionError: expected null to be 'Chain-Collar Lash, Houndmaster' // Object.is equality
+    tests/world/kit/ui_kit.ramp.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/world/kit/ui_kit.tall.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/world/marks/status-bar-moves.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-moves.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-moves.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/floors/props.test.ts | file | ENOENT: no such file or directory, open 'assets-src/props-la1/part.json'
+    tests/world/sheets/held.test.ts | l.83 | AssertionError: expected [ …(15) ] to deeply equal []
+    tests/world/sheets/stand.test.ts | file | ENOENT: no such file or directory, scandir 'assets-src'
+    tests/world/marks/status-pips.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pips.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pips.test.ts | l.52 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/bodies/tougher-states.test.ts | l.172 | AssertionError: assets-src/body-common/proof/tougher-states.json is not there: node src/world/bodies/dev/tougher-states.mjs --window <each>, then pyth
+    tests/world/bodies/tougher-states.test.ts | l.183 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.195 | TypeError: Cannot read properties of null (reading 'wrong')
+    tests/world/bodies/tougher-states.test.ts | l.168 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.168 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.168 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.168 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.168 | TypeError: Cannot read properties of null (reading 'windows')
+    tests/world/bodies/tougher-states.test.ts | l.306 | TypeError: Cannot read properties of null (reading 'sheets')
+    tests/data/passed-packs.test.ts | file | ENOENT: no such file or directory, scandir 'assets-src'
+    tests/world/kit/ui_kit.trim.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/lands/la3/level-4-ride.test.ts | l.- | Error: Expect test to fail
+    tests/world/effects/greatsword.test.ts | file | Cannot find module '../../../assets-src/fx-greatsword/part.json' imported from tests/world/effects/greatsword.test.ts
+    tests/world/bodies/big/died-in.test.ts | file | ENOENT: no such file or directory, open 'assets-src/body-la1-fox-plunder-rider/part.json'
+    tests/world/kit/ui_kit.hold.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/world/kit/ui_kit.treasure.test.ts | file | ENOENT: no such file or directory, open 'assets-src/ui-kit/kit.json'
+    tests/app/hand-sheet-every-window.test.ts | l.111 | AssertionError: card:3: the sheet is laid: expected 0 to be greater than 1
+    tests/ui/boss-lane-chevron.test.ts | l.109 | AssertionError: right: expected 'box' to be 'capsule' // Object.is equality
+    tests/ui/boss-lane-chevron.test.ts | l.148 | AssertionError: right: the told capsule lies across: expected NaN to be close to +0, received difference is NaN, but expected 5e-7
+    tests/ui/boss-lane-chevron.test.ts | l.109 | AssertionError: right: expected 'box' to be 'capsule' // Object.is equality
+    tests/ui/boss-lane-chevron.test.ts | l.148 | AssertionError: right: the told capsule lies across: expected NaN to be close to +0, received difference is NaN, but expected 5e-7
+    tests/ui/boss-lane-chevron.test.ts | l.109 | AssertionError: right: expected 'box' to be 'capsule' // Object.is equality
+    tests/ui/boss-lane-chevron.test.ts | l.148 | AssertionError: right: the told capsule lies across: expected NaN to be close to +0, received difference is NaN, but expected 5e-7
+    tests/ui/boss-lane-chevron.test.ts | l.109 | AssertionError: right: expected 'box' to be 'capsule' // Object.is equality
+    tests/ui/boss-lane-chevron.test.ts | l.148 | AssertionError: right: the told capsule lies across: expected NaN to be close to +0, received difference is NaN, but expected 5e-7
+    tests/world/bodies/tougher-more.test.ts | l.36 | AssertionError: assets-src/body-common/proof/tougher-more.json is not there: node src/world/bodies/dev/tougher-states.mjs --levels <n,n> --counts --ou
+    tests/world/bodies/tougher-more.test.ts | l.46 | TypeError: Cannot read properties of null (reading 'runs')
+    tests/world/bodies/tougher-more.test.ts | l.32 | TypeError: Cannot read properties of null (reading 'runs')
+    tests/world/bodies/tougher-more.test.ts | l.32 | TypeError: Cannot read properties of null (reading 'runs')
+    tests/world/bodies/tougher-more.test.ts | l.72 | TypeError: Cannot read properties of null (reading 'wrong')
+    tests/world/bodies/tougher-more.test.ts | l.32 | TypeError: Cannot read properties of null (reading 'runs')
+    tests/world/bodies/tougher-more.test.ts | l.32 | TypeError: Cannot read properties of null (reading 'runs')
+    tests/world/effects/pyre.test.ts | file | Cannot find module '../../../assets-src/fx-pyre/embers-ring.json' imported from tests/world/effects/pyre.test.ts
+    tests/world/bodies/ice-turn-proof.test.ts | file | ENOENT: no such file or directory, open 'assets-src/body-ice/proof/turn-measures.json'
+    tests/app/prompt-over-dialog.test.ts | l.61 | AssertionError: leave_prompt/leave_prompt_sideways_phone_t150.json: head words of a dialog between the two dims: expected 0 to be greater than 0
+    tests/app/prompt-over-dialog.test.ts | l.78 | AssertionError: phoneSideways at 150%, Leave over the Pause: under the prompt's shade, against the Pause before the press: expected [ 'rect 0,0,2556,1
+    tests/world/rider/sweep-at.test.ts | file | ENOENT: no such file or directory, open 'assets-src/mount-destrier/holy-three-rig-marks.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-pictures.test.ts | l.50 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/bodies/crowd-edge.test.ts | file | ENOENT: no such file or directory, open 'assets-src/body-common/proof/crowd-edge.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
+    tests/world/marks/status-bar-level.test.ts | l.77 | Error: ENOENT: no such file or directory, open 'assets-src/marks/status/pack.json'
