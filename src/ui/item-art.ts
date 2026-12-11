@@ -124,7 +124,8 @@ export interface ArtLaid { address: string; fit: PictureFit }
  * The single picture an element shows, with the fit its layout asks, or null where it shows none: whole in its
  * box (`contain`) every picture `artAddress` answers; filling its box (`cover`, the default where the element
  * says no fit: research/round7/compose/SCHEMA.md l.95) a picture of the menus alone (src/ui/menu-pictures.ts
- * `menuFilling`: the Land view's ground, the saved run's land, the Loadout's cut tiles). An item's picture that
+ * `menuFilling`: the Land view's ground, the saved run's land, the Loadout's cut tiles, and the ground of Mount
+ * won, its land's picture, O2591). An item's picture that
  * fills its box is told none, as before: NOT BUILT. `screen` is the `screen_id` of the element's file.
  */
 export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string }, screen?: string): ArtLaid | null {

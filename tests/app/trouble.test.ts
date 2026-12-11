@@ -16,9 +16,9 @@ import { bannerOf, GROUND_OF, NOTICE_DEED } from '../../src/app/trouble';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
 import { momentOf as mainMoment, READ_ONLY, SHUT_READ_ONLY, UNSAVED, viewOf as mainView } from '../../src/ui/binders/main_menu';
-import { GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
+import { CHANGED_OFFERS, GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
 import { HELD, momentOf as titleMoment, STORAGE } from '../../src/ui/binders/title';
-import { composed, SEED, WINDOW_NAMES, windowOf, toDefeat } from './helpers';
+import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { browser, shutDoor } from './stand-ins';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -37,12 +37,14 @@ describe('the table between the save and the banners', () => {
     for (const ground of Object.values(GROUND_OF)) expect(GROUNDS).toContain(ground);
   });
   it('the deeds the app answers are the ones the notices\' offers ask', () => {
-    const deedOf = (trouble: (typeof BANNERS)[number], ground: (typeof GROUNDS)[number], control: string): unknown => {
-      const step = pressNotice({ trouble, ground }, control);
+    const deedOf = (trouble: (typeof BANNERS)[number], ground: (typeof GROUNDS)[number], control: string, changed = false): unknown => {
+      const step = pressNotice(changed ? { trouble, ground, changed } : { trouble, ground }, control);
       return step !== null && step.kind === 'deed' ? step.deed.type : null;
     };
-    const asked = [...OFFERS.storage.map((c) => deedOf('storage', 'title', c)), ...OFFERS.other_tab.map((c) => deedOf('other_tab', 'main', c))];
-    expect([...asked].sort()).toEqual(Object.values(NOTICE_DEED).sort());
+    // Each banner's offers, and the storage banner's in its changed state (sb47; `CHANGED_OFFERS`): each deed once.
+    const asked = [...OFFERS.storage.map((c) => deedOf('storage', 'title', c)), ...OFFERS.other_tab.map((c) => deedOf('other_tab', 'main', c)), ...CHANGED_OFFERS.map((c) => deedOf('storage', 'title', c, true))];
+    expect(asked).not.toContain(null);
+    expect([...new Set(asked)].sort()).toEqual(Object.values(NOTICE_DEED).sort());
   });
 });
 
@@ -196,13 +198,18 @@ describe('a page beside the one that writes (H6)', () => {
     // The banner is gone from this page's Main, and the four open again.
     b.core.screen();
     expect((b.core.view() as { trouble?: string }).trouble).toBeUndefined();
-    // The old page: its ride goes on in memory if the player resumes it, and nothing of it reaches the profile.
+    // The old page: its ride stands on its Pause and rides no further, and nothing of it reaches the profile
+    // (H6, l.129: "resuming is disabled in other tabs"). RULED A FAULT (the lead, Dec 10, 2026, 2:39 PM MT,
+    // fault 1b): until then this clause resumed the old page's ride, rode it in memory to its Defeat and asked
+    // only that nothing of it was written. tests/app/old-tab-hand.test.ts and old-tab-told.test.ts hold the rest.
     const rides = b.saves.rides();
-    a.core.act('run.pause.resume');
-    a.core.step();
-    toDefeat(a.core);
-    expect(a.core.state()!.run.end?.route).toBe('death');
-    expect(a.core.act('run.result.retry')).toBe('none');
+    const tick = a.core.state()!.clock.tick;
+    expect(a.core.act('run.pause.resume')).toBe('none');
+    for (let n = 0; n < a.core.data.stepHz; n += 1) a.core.step();
+    expect(a.core.screen().id).toBe('pause');
+    expect(a.core.state()!.run.pause).not.toBeNull();
+    expect(a.core.state()!.run.end).toBeNull();
+    expect(a.core.state()!.clock.tick).toBe(tick);
     await settled(a.saves);
     await settled(b.saves);
     expect(b.saves.rides()).toBe(rides);

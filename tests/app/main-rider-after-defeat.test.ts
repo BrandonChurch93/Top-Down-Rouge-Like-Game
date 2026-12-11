@@ -7,7 +7,7 @@
 // itself. The ride is gone at once (src/app/core.ts `leaveRun`), no step of the rules lies between the press and
 // Main, and the file Main then stands on holds the rider's layer once, at its top; the page's own line (src/app/
 // game.ts: `withPaintings(laid, cut)` where no ride is on hand, `cut` the register's own word) lays that layer as
-// the kit's row in the layer's own box, and the composer draws that row once there. So no step of the rules and
+// the kit's row on his place of the painting (O1615), and the composer draws that row once there. So no step of the rules and
 // no line of the core keeps the rider off Main after a Defeat.
 // THE PAGE'S HALF, what is on the canvas frame by frame while the menus' pictures are made again, is no work of
 // the core: it is measured on the built page by tests/app/main-rider-check.mjs (the canvas keeps Defeat, with no
@@ -35,7 +35,7 @@ describe('Main after a Defeat holds its rider from the press on (row O2417)', ()
   });
   for (const window of WINDOWS) {
     for (const scale of textScales()) {
-      it(`${window} at Text size ${pctOf(scale)}: the press opens Main with no step between, and Main's file lays the rider once, in the layer's own box`, () => {
+      it(`${window} at Text size ${pctOf(scale)}: the press opens Main with no step between, and Main's file lays the rider once, on his place of the painting`, () => {
         const core = makeCore(window);
         core.setTextSize(pctOf(scale));
         expect(core.act(RIDE)).toBe('screen');
@@ -58,7 +58,10 @@ describe('Main after a Defeat holds its rider from the press on (row O2417)', ()
         const laid = withPaintings(file, cut);
         const riders = laid.elements.filter((el) => el.part === RIDER_ROW);
         expect(riders.length, 'the layer is laid as the kit\'s row').toBe(ONE);
-        expect(riders[NONE]!.box).toEqual(layers[NONE]!.box);
+        // His box is his place on the painting (O1615: pinned, src/app/title-art.ts), no longer the layer's own:
+        // held by tests/world/sheets/title-rider-stands.test.ts. Here: he is laid with a box, the layer's words kept.
+        expect(riders[NONE]).toEqual({ ...layers[NONE]!, box: riders[NONE]!.box, part: RIDER_ROW });
+        expect(riders[NONE]!.box?.length).toBe(layers[NONE]!.box?.length);
         // As drawn: the row once, and nothing of it where the page's line is left out.
         const drawn = composedOf(laid, laid.elements, { cut }).items.filter((item) => partOf(item) === RIDER_ROW);
         expect(drawn.length, 'the rider is drawn once').toBe(ONE);

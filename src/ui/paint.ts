@@ -36,7 +36,7 @@ import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTe
 import styles from '../data/ui/styles.json';
 import { artSprite } from './art-fill';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
+import { PAINTED_DEAD, parsePaint, washOf, type Art, type Beside, type Composed, type Depth, type Fade, type HeldOff, type Item, type Paint, type Radial, type SoftEnds, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
@@ -1228,7 +1228,9 @@ const CHANNELS = 4;
  * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
  * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
  * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
- * in; made of bytes, so it asks no canvas.
+ * in; made of bytes, so it asks no canvas. A ground that is held off an oval (compose.ts `Radial.hold`) lays
+ * nothing on a dot whose middle is inside the oval's clear radii, is whole at and past its whole radii, and
+ * comes in evenly between the two along the line from the oval's middle.
  */
 export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
   const bytes = new Uint8Array(side * side * CHANNELS);
@@ -1245,7 +1247,8 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
       if (t >= last.at) { from = last; to = last; }
       else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
       const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
-      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const kept = glow.hold === undefined ? 1 : keptBy(glow.hold, rect.x + ((col + 1 / 2) / side) * rect.width, rect.y + ((row + 1 / 2) / side) * rect.height);
+      const mix = (a: number, b: number): number => (a + (b - a) * share) * kept;
       const at = (row * side + col) * CHANNELS;
       bytes[at] = Math.round(mix(from.r, to.r));
       bytes[at + 1] = Math.round(mix(from.g, to.g));
@@ -1254,6 +1257,19 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
     }
   }
   return bytes;
+}
+
+/**
+ * The share of a held ground's strength a point keeps (compose.ts `HeldOff`): nothing inside the clear oval, all of
+ * it at and past the whole one, and between them the share of the way from the one to the other along the line
+ * from the middle (the point is `inner` clear radii and `outer` whole radii out, so the clear oval's edge lies
+ * 1 / inner of the way to the point and the whole one's 1 / outer).
+ */
+function keptBy(hold: HeldOff, x: number, y: number): number {
+  const inner = Math.hypot((x - hold.centre.x) / hold.clear.x, (y - hold.centre.y) / hold.clear.y);
+  if (inner <= 1) return 0;
+  const outer = Math.hypot((x - hold.centre.x) / hold.whole.x, (y - hold.centre.y) / hold.whole.y);
+  return outer >= 1 || outer >= inner ? 1 : (outer * (inner - 1)) / (inner - outer);
 }
 
 type Laid4 = { at: number; a: number; r: number; g: number; b: number };
@@ -1322,7 +1338,8 @@ function inBox(rect: Rect, ground: Radial | Wash): string {
   const DIGITS = 6;
   const near = (n: number): number => Number(n.toFixed(DIGITS));
   const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
-  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  const held = (hold: HeldOff | undefined) => (hold === undefined ? [] : [px(hold.centre), near(hold.clear.x / rect.width), near(hold.clear.y / rect.height), near(hold.whole.x / rect.width), near(hold.whole.y / rect.height)]);
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops, ...held(layer.hold)] : ['s', px(layer.from), px(layer.to), layer.stops]);
   return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
 }
 
