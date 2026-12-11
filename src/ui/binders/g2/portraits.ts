@@ -19,6 +19,22 @@ export function portraitOf(el: LayoutElement, register: KitRegister = COMMITTED)
   return register.parts[part] !== undefined ? part : null;
 }
 
+/** The first word of a body's row of the kit (pipeline/art/ui_kit.mjs, `picture.<id>`: the body whole). */
+export const BODY = 'picture.';
+
+/**
+ * The kit's body of the thing an element lays whole (a picture of the planning's cache with no cut), or null: a
+ * cut, a picture of another kind (an item's, a stage's of a mutation), or no such row of the register.
+ */
+export function bodyOf(el: LayoutElement, register: KitRegister = COMMITTED): string | null {
+  const loose = el as LayoutElement & { crop?: unknown };
+  if (el.picture === undefined || loose.crop !== undefined) return null;
+  const id = PICTURED.exec(el.picture)?.[1];
+  if (id === undefined) return null;
+  const part = `${BODY}${id}`;
+  return register.parts[part] !== undefined ? part : null;
+}
+
 /**
  * Give every place that cuts a head from a picture of the planning's cache the kit's portrait of the same thing,
  * where the register holds it; the count of the places so laid. The place keeps its box and its name; the cut's
