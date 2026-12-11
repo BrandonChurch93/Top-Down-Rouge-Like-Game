@@ -2,6 +2,24 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 11, 2026, 5:58 AM MT: the three hand-read lists mended over main 567ee9a4 (round T65): 119 lines pointed anew, 5 rows out, 1 row new. The data set does not move (`d04f2961e7e40aa4a0978afd1472ee28d16babdd415e2adb2b30d1a6ea17c6a2`).
+
+**Why.** The lead's pb65 (\"The upkeep over the next main stands as ordered\") and pb67 (5:50 AM MT). A row of a hand-read list is true of the day it was read; a round moves the lines the rows stand on. Head `agent/pipeline_builder-read-upkeep`, one commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, laid by the prober's road (main fetched by its sha, 2 MB; 206 blobs my tree lacked fetched by their ids in one fetch, 45 MB; the laying under GIT_NO_LAZY_FETCH=1).
+
+**MEASURED on main 567ee9a4 before the mend (the three readers' own words).**
+- `node pipeline/words-unread.mjs`: 101 readings that no longer stand, each on a moved line (src/ui/binders/codex_bestiary.ts 78, src/ui/card-lines.ts 19, src/ui/binders/land_view.ts 4); 1 key with no reading (`card.relic.quiver.extra_damage`); 0 readings of a key a file now names.
+- `node pipeline/data-unread.mjs`: 5 readings that no longer stand; 3 readings of an offer the game now takes (`views.composeDefaults`, `views.oneBarBosses`, `views.relicTagFills`); 0 offers with no reading.
+- `node pipeline/settings-unread.mjs`: 16 readings that no longer stand, each on a moved line; 2 readings of a name the list now places (`mark_preview_dash_L`, `mark_preview_gap_L`, now named by src/world/marks/dev/pack.ts); 0 names with no reading.
+
+**What was done.** One run of my script of Dec 10 (the same that made f3c8d66c66; it changes a line number only where the reader itself found the row's own words on another line, and takes out only the rows the reader says may go), then one row by hand.
+- pipeline/words-unread.read.tsv: 101 lines pointed anew; 1 row new, `card.relic.quiver.extra_damage`, kind shown, READ: it is a line of relic_quiver in views.json relicCardLines (since the row O2448, ec6980a6e5), read by the card's body at src/ui/card-lines.ts l.42 as its 13 fellows are; tests/ui/card-lines.test.ts names it.
+- pipeline/data-unread.read.tsv: 3 rows out, 2 lines pointed anew.
+- pipeline/settings-unread.read.tsv: 2 rows out, 16 lines pointed anew.
+
+**MEASURED after.** The three readers say 0 under every heading of the hand-read part (words 128 of 128 keys read, data 22 of 22, settings 143 of 143). pipeline/tests (the head's own text of soundtriggers.test.mjs): 331 of 331. `node pipeline/data.mjs --check`: src/data/ equals a fresh build, 99 files. NOT RUN: the game's tests (no file of the game or of its tests is changed; the three lists are read by no test: \"a list and no gate\").
+
+**The undo.** `git revert` of this one commit; the lists then say what they said before.
+
 ## Dec 10, 2026, 6:28 PM MT: the words of the plate of a page that threw with no ride: two marked picks (the keeper's row O1379 and his new row of the words). The data set moves.
 
 **Why.** STATED (the keeper, 5:51 PM; floor reader 8, 6:00 PM): floor reader 8 cures O1379 for the app's builder (a throw with no ride on hand leaves a dead page with no word) on agent/floor_reader_8-throws-doors 27debcd5; his plate has no head and no notice in the words' table, since the ride's plate's words ("stopped this ride") are not true there, so until the data writes them it shows the game's name and no notice (his marked PICK in src/app/fault-no-ride.ts). MEASURED by search on main caf5e0f3, 5:53 PM: no line of game-plan/ says what a player sees at a throw; kit/addenda/024 gives words for a throw in a ride alone and lists the throw outside a ride as UNKNOWN; work/manager/BUILD-57.md l.60 gives none. I wrote no word and asked the lead. RULED by the lead at 6:00 PM MT (pb49): "working words as marked picks until Brandons own. The head: THE GAME STOPPED. The notice: The game hit a fault and stopped. The action: as on the rides plate, BACK TO TITLE, the same key."
