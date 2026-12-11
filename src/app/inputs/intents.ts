@@ -30,7 +30,7 @@ import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
 import type { Core, Taken } from '../core';
 
-export type Intent =
+type Said =
   | { kind: 'confirm' }
   /**
    * `pauses`: the phone's Back (src/app/game.ts, the phone's doorway), which on the ride opens the Pause and
@@ -67,6 +67,14 @@ export type Intent =
    * it is the Pause's.
    */
   | { kind: 'settings'; pause?: boolean };
+/**
+ * `confirms`: the press was made on Space, Confirm's own second key (game-plan/GAME-PLAN-settings.md l.256,
+ * "`Enter` / `Space`"), which a row holds (./keyboard, `keyIntent`; the lead's correction fr7zc of Dec 11, 2026,
+ * 6:33 AM MT: "a key that a row holds plays that row on the screens where that row is read, before Confirm;
+ * elsewhere Space confirms as ever"). On a screen that does not read the row the press is Confirm: that half
+ * is the taker's (`takeIntent`; tests/app/space-row-or-confirm.test.ts).
+ */
+export type Intent = Said & { confirms?: true };
 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
