@@ -2,6 +2,49 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 119: the thirty-fourth sweep, the first of the fifth pass (Dec 11, 2026, 8:23 AM MT, clock read)
+
+Head: agent/elites-sweep 449c4183f2997f3e76017182a9b79aef1cc3e4b3 (tree 233f8cdd), the one child of 35c2ca82;
+tests alone, one file (sweep-edges.test.ts +76); no src. Pushed and read back. Free disk 6528 MB.
+
+THE TOOL MENDED FOR A FIFTH PASS (a scratch tool, committed nowhere; the copy before is kept beside it):
+PASS_ENDS takes 33. Its count on this branch before the sweep (COUNT=1, seed 34): play.ts 1,032 changes on
+417 lines, 149 changes left on 58 lines; cards.ts 174 on 71, 17 left on 6 lines; reads.ts 11 on 9 and way.ts
+2 on 2, none left. One change a line a seed.
+
+MEASURED, the sweep (seed 34, 7:59:57 to 8:17:31 AM MT, alone: no other run of mine beside it): 40 changes
+no sweep had made (34 of play.ts, all 6 lines of cards.ts), each against the fast folder; 37 caught, 3 stood;
+the files equal to the kept copies by cmp after it, no vitest left running.
+
+THE THREE, by /tmp/m3/red34.py (the changed line printed with its operator marked; src put back, by cmp):
+- HELD: play.ts l.1897, `leaves` ("dist(...) > leash.far", to ">="): a stride of the Sun-Priestess that would
+  end AT the tether's end is taken ("steps free within 2.50 L of the staff", ENEMIES-elites.md l.275: AT the
+  length she is within it, as every "within" of the folder is held). The test lays her at the place whose
+  sum with her own stride IS the tether's length (sought a hair either way, the loop bound). RED with the
+  change, 8:20:08 AM: "the stride is taken: she stands AT the tether's end: expected 2.47 to be 2.5".
+- HELD: cards.ts l.1029, the Belly Belch's "When" ("look.d <= n('near_L')", to "<"): the rider AT the
+  nearer ring is asked, a hair past it not (l.185; the fourth sweep held the wider ring's edge alone). RED
+  with the change, 8:20:10 AM: "fresh -1, AT the nearer ring: expected false to be true".
+- NOT HELD, BY THE LEAD'S RULING: cards.ts l.862, the Cross-Snap's side ("... > 0 ? 1 : -1", to ">="): it
+  differs for a knight exactly on the first lane's own line alone. The lead, Dec 9, 2026, 12:37 PM MT, as
+  ./cross-snap-on-line.test.ts bears it: "the SENTENCE changes, no code"; that file: "Which side a knight on
+  the line gets is NOT held: it waits on no rule, and the sentence gives either". Green with the change
+  against the whole fast folder, 8:20:12 AM (3242 passed, 1 skipped).
+
+MEASURED on 449c4183 (8:21:11 AM, 52.7 s): the fast folder with tests/engine-math.test.ts, 66 files, 3256
+passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands.
+
+THE TALLY, sweeps 8 to 34 (counted from the rows): 857 changes, 735 caught, 1 did not end, 121 stood: 56 held
+by a test, 60 change nothing, 5 named and not held. 1,113 rows in /tmp/m3/sweep (the cut file of seed 5
+among them). The fifth pass after seed 34: 40 changes, 3 stood; 24 lines of play.ts left for it.
+
+K1's reading of 8:02 AM (pr92): git var GIT_AUTHOR_IDENT and GIT_COMMITTER_IDENT both begin Brandon Church
+with the noreply address in this clone; no answer was owed. (The seat that had set them this morning is
+this one: said to him at 7:53 AM.)
+A SLIP OF MINE, 8:22 AM: one "git show" of this record's own file typed without GIT_NO_LAZY_FETCH=1, no run
+beside it; it read a blob the clone holds and fetched nothing (df the same before and after: 6,501 MB).
+
 ## ELITES 118: row O2796, the rest: the Giant Marble Acolyte killed inside the tell of his called files (Dec 11, 2026, 7:59 AM MT, clock read)
 
 Head: agent/elites-o2796-acolyte 53bac50e797a4501d332a13d5d2ef9a1b795a8f8 (tree a6761eaa), the one child of
