@@ -49,6 +49,15 @@ describe('the guards: the kept list', () => {
     expect(new Set(list.rows.map((r) => r.file)).size).toBe(list.rows.length);
   });
 
+  it('names an owner for every row of this tree: none is UNKNOWN (row O1932; the boot mark\'s owner answered Dec 10, 2026, 11:33 AM MT)', async () => {
+    const rows = (await guardsOf(ROOT)).rows;
+    expect(rows.filter((r) => r.owner === 'UNKNOWN').map((r) => r.file)).toEqual([]);
+    // The two files of the boot mark have one owner, by his own word.
+    const mark = rows.filter((r) => r.file.startsWith('tests/page/boot-mark'));
+    expect(mark.length).toBeGreaterThan(1);
+    expect(new Set(mark.map((r) => r.owner)).size).toBe(1);
+  });
+
   it('holds the four of round T54 the lead seeded it with', async () => {
     const files = (await guardsOf(ROOT)).rows.map((r) => r.file);
     for (const name of ['tests/sim/boss/lords/pikes-what.test.ts', 'tests/page/boot-mark.test.ts', 'tests/world/bodies/boss-flash.test.ts', 'tests/page/boot-mark-scripts.test.ts']) expect(files).toContain(name);
