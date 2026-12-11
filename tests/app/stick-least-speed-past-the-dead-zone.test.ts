@@ -53,9 +53,9 @@
 //   7. THE RIGHT STICK, green before and after: inside the dead zone it tells no side, past it the side of its
 //      lean. Its aim is a side and no speed (src/app/inputs/face.ts `faceOfStick`), so the rule's scaling
 //      changes nothing a player meets there and none is held.
-// PICK, marked, to turn when the data bears it: the controller's whole place, the outer saturation, is read
-// from the plan's own line (BALANCE-feel.md l.281); the lead's ruling says the pipeline builder lays it by
-// name, and no name of it stands in the data on this head. To turn: `OUTER` reads the data's name.
+// TURNED (floor reader 7's word of Dec 11, 2026, 12:24 PM MT, by the third screens' helper where the name
+// stands): the controller's whole place, the outer saturation (BALANCE-feel.md l.281), is read by the name the
+// pipeline builder laid in the data, `gamepad_outer_saturation`; `OUTER` reads it.
 // NOT HELD HERE: a player's own value of the Controller dead zone (fault 48, row O3151:
 // tests/app/controller-dead-zone-row-is-read.test.ts; the controller here leans on the data's start); the
 // right stick's scaling; the D-pad; the chase of the floating stick's middle; the page; a real stick.
@@ -63,14 +63,13 @@
 // data's, the ends and the step of a row are the plan's row's (src/ui/settings-rows.ts), the outer saturation
 // is the plan's line read, the grid is the contract's. What is typed: the quarters a stretch is judged at.
 import '../ui/fit/limit-loop';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { faceOfStick } from '../../src/app/inputs/face';
 import { PAD, PAD_AXES, PadReader } from '../../src/app/inputs/gamepad';
 import type { PadLike } from '../../src/app/inputs/gamepad';
 import { TouchStick, chaseRadii } from '../../src/app/inputs/touch';
 import type { ReadSetting } from '../../src/app/inputs/touch';
-import { settingNumber, settingWord } from '../../src/data/index';
+import { proseNumber, settingNumber, settingWord } from '../../src/data/index';
 import { STEER_GRID, makeFixture } from '../../src/sim/contract/index';
 import { rider, speedShareOfTilt } from '../../src/sim/rider/index';
 import { settingRow } from '../../src/ui/settings-rows';
@@ -103,16 +102,11 @@ function rangeRow(setting: string): RangeRow {
 }
 
 /**
- * PICK, marked (see the head): the controller's whole place, read from the plan's own line until the data
- * bears it by name (game-plan/BALANCE-feel.md l.281: "radial scaled dead zone `gamepad_deadzone = 0.15` (outer
+ * The controller's whole place, the outer saturation, by the name the data bears it under (the pipeline
+ * builder's 50316dcf; game-plan/BALANCE-feel.md l.281: "radial scaled dead zone `gamepad_deadzone = 0.15` (outer
  * saturation `0.92`) on both sticks").
  */
-const OUTER = (() => {
-  const line = readFileSync(new URL('../../game-plan/BALANCE-feel.md', import.meta.url), 'utf8').split('\n').find((l) => l.startsWith('- **Controller**') && l.includes(PAD_ZONE));
-  const found = /outer saturation `([\d.]+)`/.exec(line ?? '')?.[1];
-  if (found === undefined) throw new Error('the plan\'s line of the controller names no outer saturation');
-  return Number(found);
-})();
+const OUTER = proseNumber('gamepad_outer_saturation');
 
 /** The three places of a stick, in shares of its whole lean: the dead zone's edge, the plan's full place, the whole place. */
 interface Places { dead: number; full: number; whole: number }
