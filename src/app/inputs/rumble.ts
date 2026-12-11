@@ -55,9 +55,12 @@ export function rumbleKind(event: SimEvent): RumbleKind | null {
  *   `riderHitShakeL` (src/scenes/level/kinds.ts) has it: a Graze and a Hit the rider's amount
  *   (game-plan/BALANCE-feel.md l.177), a Heavy the low end and a Crushing the high end of a boss's slam
  *   (game-plan/SOUND.md l.259). tests/app/rumble.test.ts holds the two readers to one answer.
- * - WORKING PICK OF A ROW (no row of the plan names a shake of a chest or of an evolution, of the camera or of
- *   a controller): a chest opening and an evolution read the row of a plain hit on the knight. To undo: name
- *   another row in the two lines below, or, once the plan has rows of their own, those.
+ * PICK (game-plan/GAME-PLAN-settings.md l.53 asks a controller's shake at "chest opens and evolutions" and
+ * names no strength and no length; game-plan/BALANCE-feel.md l.177 names a shake of the camera for a light hit,
+ * a hit on the rider and a boss's slam, none for a chest or an evolution; ruled a working pick by the lead,
+ * Dec 10, 2026, 9:51 PM MT, "no row of their own is invented by the build"): a chest opening and an evolution
+ * read the row of a plain hit on the knight, `camera_shake_rider_hit_L`. To undo: name another row in the two
+ * lines below, or, once the plan has rows of their own, those.
  */
 export function rumbleRow(event: SimEvent): ProseValueName | null {
   switch (event.type) {
