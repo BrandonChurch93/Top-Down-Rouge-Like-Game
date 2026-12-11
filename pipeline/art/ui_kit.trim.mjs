@@ -196,7 +196,24 @@ export const HELD_OVER = ['kit/cap.trigger.wide.png', 'kit/pips.square.empty.web
  * icons); and scroll.track, a track with a well's mask, which the plan leaves as it leaves every such track.
  */
 export const HELD_FOR_MENUS = ['kit/plinth.webp', 'kit/button.danger.c.t1.webp'];
-export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER, ...HELD_FOR_MENUS];
+/**
+ * THREE MORE HELD OVER A RIDE, TRIMMED BY THE SAME PLAN (KIT 160; the keeper's row O3095, laid on the kit's builder
+ * Dec 11, 2026, 5:33 AM MT: a named owner keeps room under the line of the pictures' memory; named to the lead
+ * before it was begun, the same day, 7:07 AM MT). After KIT 159 the ledger's peak is Land 1's side again (MEASURED
+ * Dec 11, 2026, on 265245a0 by `node src/app/doorways/picture-memory.mjs --check`: 296.0 of 300 megabytes), and a
+ * picture held `over` counts whole in it. These three no window draws as large as they are cut (MEASURED the same
+ * day by this script's `--where`: the parchment panel's frame at most at 0.763 of its cut and its corner ornament
+ * at 0.501, both on the stores' upright phone; the tooltip's plate at 0.656, there too). The two frames are laid
+ * by the pt of their rows' `slice_pt` and the window's px a pt, whatever box a screen or a binder gives them, so
+ * their widest draw is the same on a page no carried layout holds (src/ui/binders/hand-detail.ts lays `tooltip`).
+ * NOT NAMED, MY PICK, each with its reason (what was not proposed stays not built): the six element marks (drawn
+ * at most at 0.629 on the Stable; Victory and Defeat wait for them, at a size no carried layout says);
+ * kit/tooltip.pointer.webp (its widest draw is not settled: HELD_OVER above); the boss's track and the health
+ * track (`MASKED`); kit/plate.boss_name.png, trimmed on Dec 5 and drawn smaller since (the rows of the kit's lay
+ * test that wait on a rule of the composer stand on it: the keeper's row O3097).
+ */
+export const HELD_OVER_MORE = ['kit/panel.parchment.frame.webp', 'kit/panel.parchment.ornament.png', 'kit/tooltip.webp'];
+export const BESIDE_THE_BASE = ['kit/badge.iron.png', ...HELD_OVER, ...HELD_FOR_MENUS, ...HELD_OVER_MORE];
 /**
  * THE PICTURES SHIPPED WITH A SHORT RUN (the megabytes of the base; the lead's ruling of Dec 6, 2026, 5:18 AM MT:
  * "yours by way (a), one picture a commit, red first, each after ONE sheet with the short cut beside the whole in

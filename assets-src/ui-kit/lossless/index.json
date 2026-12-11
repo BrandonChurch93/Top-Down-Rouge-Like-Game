@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12725659,
-  "bytes": 9066010,
+  "from_bytes": 12706298,
+  "bytes": 9050704,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -878,13 +878,13 @@
     "kit/panel.parchment.ornament.png": {
       "ships": "kit/panel.parchment.ornament.webp",
       "file": "lossless/kit/panel.parchment.ornament.webp",
-      "from_sha256": "4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e",
-      "from_bytes": 30047,
-      "sha256": "99279c1cccdf5bd8269f33032686546bc69260d9c3390d95f8cef2321fcfb333",
-      "bytes": 23242,
+      "from_sha256": "7ea6177d7321f0b6dcef276ec91dda829409038a98c5bdce63c89f84e31d1c15",
+      "from_bytes": 10686,
+      "sha256": "9ee71d95e04e2517475824d2f96dcf6f3355b595e6e7b4fd4126d6d929524bbf",
+      "bytes": 7936,
       "size": [
-        216,
-        162
+        109,
+        82
       ]
     },
     "kit/path.dash.travelled.png": {

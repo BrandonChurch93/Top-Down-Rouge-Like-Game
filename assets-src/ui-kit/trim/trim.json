@@ -2102,6 +2102,127 @@
       "file": "trim/panel.frame.webp",
       "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a"
     },
+    "kit/panel.parchment.frame.webp": {
+      "of": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
+      "of_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "from": [
+        721,
+        720
+      ],
+      "scale": 0.7633587786259541,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          24
+        ],
+        [
+          692,
+          533
+        ],
+        [
+          721,
+          556
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          33
+        ],
+        [
+          680,
+          522
+        ],
+        [
+          720,
+          553
+        ]
+      ],
+      "size": [
+        556,
+        553
+      ],
+      "rows": {
+        "panel.parchment.frame": {
+          "slice": {
+            "left": 24,
+            "top": 33,
+            "right": 23,
+            "bottom": 31
+          },
+          "band_px": [
+            24,
+            22,
+            23,
+            23
+          ],
+          "run": [
+            509,
+            489
+          ]
+        }
+      },
+      "file": "trim/panel.parchment.frame.webp",
+      "sha256": "ae5865a67dcd6f9b753077c28700610b1f18123956d03b0d910a947034c8400e"
+    },
+    "kit/panel.parchment.ornament.png": {
+      "of": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
+      "of_sha256": "4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e",
+      "from": [
+        216,
+        162
+      ],
+      "scale": 0.5014843087362171,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          216,
+          109
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          162,
+          82
+        ]
+      ],
+      "size": [
+        109,
+        82
+      ],
+      "rows": {
+        "panel.parchment.ornament": {}
+      },
+      "file": "trim/panel.parchment.ornament.png",
+      "sha256": "7ea6177d7321f0b6dcef276ec91dda829409038a98c5bdce63c89f84e31d1c15"
+    },
     "kit/pips.diamond.empty.png": {
       "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
       "of_sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
@@ -3184,6 +3305,83 @@
       },
       "file": "trim/toggle.track.on.png",
       "sha256": "7021301275783ac15a553a737620452c522e80853a6c70dadff481faa24fd930"
+    },
+    "kit/tooltip.webp": {
+      "of": "assets-src/ui-kit/original/tooltip.plate.webp",
+      "of_sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+      "from": [
+        759,
+        314
+      ],
+      "scale": 0.6564885496183206,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "settings/save_export_done_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          30
+        ],
+        [
+          714,
+          471
+        ],
+        [
+          759,
+          501
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          29
+        ],
+        [
+          268,
+          177
+        ],
+        [
+          314,
+          208
+        ]
+      ],
+      "size": [
+        501,
+        208
+      ],
+      "rows": {
+        "tooltip": {
+          "slice": {
+            "left": 30,
+            "top": 29,
+            "right": 30,
+            "bottom": 31
+          },
+          "band_px": [
+            30,
+            30,
+            30,
+            31
+          ],
+          "run": [
+            441,
+            148
+          ]
+        }
+      },
+      "file": "trim/tooltip.webp",
+      "sha256": "52a81ff631a9c65a2d09443a6d9d44b60320fb9c624ff44f24b543d16dd38aa2"
     },
     "kit/well.art.chosen.lock.png": {
       "of": "assets-src/ui-kit/lock/well.art.chosen.lock.png",

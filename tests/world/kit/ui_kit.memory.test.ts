@@ -12,7 +12,8 @@
 //
 // Held here, of each picture this file names:
 //   - the trim names it beside the base, by the file the plan reads;
-//   - its row says `trimmed`, its size is the plan's: no side under its widest draw, and less than a px a cut line over it;
+//   - its row says `trimmed`, its size is the plan's: no side under its widest draw, and each side under one px a
+//     stretch over the plan's one scale (the measure the game scales it by, made a whole px, rounded up);
 //   - the picture that ships has that size, and its original is untouched (the record's own sha256);
 //   - it is held as it was held (`over`): nothing of when it is loaded or let go moves;
 //   - together they are loaded at fewer bytes than as cut (the count is printed, not typed).
@@ -76,6 +77,13 @@ const plan = (JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows
 const taken = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { sha256?: string; original?: string; size?: [number, number] }> }).rows;
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
 
+/** The measure the plan scales a picture by, in px of the picture as cut, by the plan's own word for it. */
+const MEASURE: Record<string, (p: Plan) => number> = {
+  'the top slice of a frame': (p) => p.y[1]![0],
+  'the height of a plate': (p) => p.from[1],
+  'the longer side of a whole picture': (p) => Math.max(...p.from),
+};
+
 /** One list of pictures outside the base, held as `HOLD` says: every clause of the head, of each. */
 const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => {
   // (The suite's line stands by itself and ends as tests/world/kit/ui_kit.test.ts reads it: every suite of the kit names the one limit.)
@@ -86,7 +94,7 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
       for (const name of PARTS) expect(BESIDE_THE_BASE, name).toContain(made.register.parts[name]!.file);
     });
 
-    it('each row says it is trimmed, at the plan\'s size: no side under its widest draw and less than a px a cut line over it', () => {
+    it('each row says it is trimmed, at the plan\'s size: no side under its widest draw, and each side under one px a stretch over the plan\'s one scale', () => {
       for (const name of PARTS) {
         const row = made.register.parts[name]!;
         const p = plan[row.file];
@@ -94,12 +102,22 @@ const holds = (title: string, words: string, PARTS: string[], HOLD: string): voi
         expect(row.trimmed, `${name}: not trimmed`).toBeDefined();
         expect(p!.from, name).toEqual(cut.register.parts[name]!.size);
         expect(row.size, name).toEqual(p!.size);
-        // Each side: not under its widest draw, and less than a px a cut line over it (the plan rounds every stretch
-        // between two cut lines up to a whole px by itself, and gives a whole picture's shorter side the proportion of
-        // its longer side as rounded: so a side stands under one px a stretch, and one more, over its widest draw).
+        // THE ONE SCALE (KIT 160; until then this clause held every side under one px a cut line over its widest draw,
+        // which is the plan's rule of a whole picture and of a plate and not of a frame: the output of that red is
+        // kept in assets-src/ui-kit/red/). The plan makes the one measure the game scales the picture by a whole px,
+        // rounded up (pipeline/art/ui_kit.trim.mjs `planOf`: a frame's top slice, a plate's height, a whole
+        // picture's longer side, named in the plan's `by`), and scales every stretch between two cut lines by
+        // that measure made over that measure as cut, each rounded up to a whole px by itself. So: no side stands
+        // under its widest draw, and a side stands under one px a stretch over itself at that one scale.
+        const measureCut = MEASURE[p!.by]!(p!);
+        const measureMade = Math.ceil(measureCut * p!.scale - HAIR);
+        // (Where the plan writes the made measure down, it is that whole px: a frame's top slice, a plate's height.)
+        if (row.kind === 'frame') expect(p!.y[1], name).toEqual([measureCut, measureMade]);
+        if (row.kind === 'plate') expect(row.size[1], name).toBe(measureMade);
+        const one = measureMade / measureCut;
         for (const [side, was, lines] of [[row.size[0], p!.from[0], p!.x], [row.size[1], p!.from[1], p!.y]] as [number, number, [number, number][]][]) {
           expect(side, name).toBeGreaterThanOrEqual(was * p!.scale - HAIR);
-          expect(side - was * p!.scale, name).toBeLessThan(lines.length);
+          expect(side - was * one, name).toBeLessThan(lines.length - 1);
           expect(lines[lines.length - 1], name).toEqual([was, side]);
         }
       }

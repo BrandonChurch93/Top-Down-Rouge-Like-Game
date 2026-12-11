@@ -34,6 +34,10 @@ ROWS = [
     ('button.danger.c.t1: Delete save, the last step, Text 100', {'wide': 'delete_save/step2_wide', 'ipad': 'delete_save/step2_ipad', 'phoneUpright': None, 'phoneSideways': 'delete_save/step2_phoneSideways'}),
 ]
 NOT_DRAWN = {'phoneUpright': 'delete_save/step2_phoneUpright'}
+# What the sheet says of itself (KIT 160: proof_memory_over.py lays its own rows by this script and sets these).
+HEAD = 'Two pictures held for the menus: as cut (upper) and at their widest draw (lower). NOT JUDGED.'
+KIT = 'KIT 159'
+OUT = 'two pictures held for the menus as cut and at their widest draw, judged windows, not judged'
 CROP = (360, 110)  # px of the still shown in a cell
 STEP = 2           # px between two places tried for a cell
 TIMES = 2          # sheet px a px of the still
@@ -49,8 +53,8 @@ def main():
     H = PAD + 150 + len(ROWS) * (cell_h + 40) + PAD
     sheet = Image.new('RGB', (W, H), GROUND)
     d = ImageDraw.Draw(sheet)
-    d.text((PAD, PAD), 'Two pictures held for the menus: as cut (upper) and at their widest draw (lower). NOT JUDGED.', font=f_head, fill=INK)
-    d.text((PAD, PAD + 46), f'The kit\'s own trim, KIT 159. Upper: {sha_a}. Lower: {sha_b}. Each px of the still is {TIMES} by {TIMES} px here, none smoothed.', font=f_text, fill=INK)
+    d.text((PAD, PAD), HEAD, font=f_head, fill=INK)
+    d.text((PAD, PAD + 46), f'The kit\'s own trim, {KIT}. Upper: {sha_a}. Lower: {sha_b}. Each px of the still is {TIMES} by {TIMES} px here, none smoothed.', font=f_text, fill=INK)
     d.text((PAD, PAD + 78), 'Painted pixels move: under each pair, how many px of the whole still differ and the largest step of a channel (of 255).', font=f_text, fill=INK)
     for i, (_, label) in enumerate(WINDOWS):
         d.text((PAD + i * cell_w, PAD + 116), label, font=f_text, fill=GOLD)
@@ -93,7 +97,7 @@ def main():
         y += cell_h
         d.line((PAD, y - 22, W - PAD, y - 22), fill=RULE, width=1)
         y += 6
-    out = HERE / 'proof' / f'Dusk Knight - two pictures held for the menus as cut and at their widest draw, judged windows, not judged - {W}x{H}.png'
+    out = HERE / 'proof' / f'Dusk Knight - {OUT} - {W}x{H}.png'
     sheet.save(out, optimize=True)
     print(f'MEASURED: {laid} pairs of stills laid, every one differs; {total} px differ in all')
     print(out.relative_to(HERE.parents[1]), out.stat().st_size, 'B')
