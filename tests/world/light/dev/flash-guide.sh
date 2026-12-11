@@ -15,7 +15,11 @@ set -e
 W=$1; RIDE=$2; FROM=$3; NAME=$4
 GUIDE=${GUIDE:-assets-src/fx-flare/flash_guide.py}
 # THE_THREE=no: the three ways stand in the folder already, the offer alone is made
-for pair in $([ "$THE_THREE" = no ] || echo today:nolight plain:asitwas eased:rule28); do
+# PAIRS="today:nolight eased:rule28": those ways alone in the place of the three (a way and its word in the
+# record; the light before rule 28 is of yesterday and need not be drawn anew on every window)
+PAIRS=${PAIRS:-today:nolight plain:asitwas eased:rule28}
+WORDS=$(for pair in $PAIRS; do printf '%s,' "${pair##*:}"; done); WORDS=${WORDS%,}
+for pair in $([ "$THE_THREE" = no ] || echo $PAIRS); do
   way=${pair%%:*}; word=${pair##*:}
   rm -rf "out/work/light/png-$NAME"
   node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways "$way" --png --out "out/work/light/png-$NAME"
@@ -23,7 +27,7 @@ for pair in $([ "$THE_THREE" = no ] || echo today:nolight plain:asitwas eased:ru
   rm -rf "out/work/light/png-$NAME"
   df -Pm / | tail -1
 done
-[ "$THE_THREE" = no ] || python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words nolight,asitwas,rule28 --record "guide-$NAME/record-$W.json"
+[ "$THE_THREE" = no ] || python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "$WORDS" --record "guide-$NAME/record-$W.json"
 # AN OFFER BESIDE THEM (a look's lines laid over the land's own, light-film.mjs --offers; of this seat, in no
 # land's look): OFFER=<file.json> WORD=<its name in the record> adds one way more, in a record of its own
 # beside the first (record-<window>-and-<word>.json: the tool writes over no record).
@@ -35,5 +39,5 @@ if [ -n "$OFFER" ]; then
   node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" ${LEAD:+--lead "$LEAD"} --png --out "out/work/light/png-$NAME"
   python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$stem" --folder "guide-$NAME" --window "$W" --word "$WORD"
   rm -rf "out/work/light/png-$NAME"
-  python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "nolight,asitwas,rule28,$WORD" --record "guide-$NAME/record-$W-and-$WORD.json"
+  python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "$WORDS,$WORD" --record "guide-$NAME/record-$W-and-$WORD.json"
 fi
