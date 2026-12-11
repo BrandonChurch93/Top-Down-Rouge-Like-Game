@@ -109,15 +109,16 @@ describe('the Rune Stone\'s trace lies on no ground past the stone\'s last corne
   });
   it('the lengths that are laid whole are the same ones, at the same places and strengths, as with no word: the word takes the far ones off, shortens the last and moves none', () => {
     const whole = fly();
-    const cut = fly({ arc: STEP + FOOT + 2 * LONG + GAP * 1.5 });
+    // flown, less the step: the two first lengths whole and half of the third
+    const cut = fly({ arc: STEP + begins(3) + LONG / 2 });
     expect(paint(cut).length).toBe(3);
-    const wholeOnes = (pics: Pic[]): Pic[] => pics.filter((p) => p.frame === BOLT).filter((p) => stone().x - p.x + LONG <= FOOT + 2 * LONG + GAP * 1.5);
+    const wholeOnes = (pics: Pic[]): Pic[] => pics.filter((p) => p.frame === BOLT).filter((p) => stone().x - p.x < begins(3) - GAP / 2);
     expect(wholeOnes(cut)).toEqual(wholeOnes(whole));
     expect(paint(wholeOnes(cut)).length).toBe(2);
     // the third: its foot where the whole third's foot lies, its length what is left of the ground
     const third = paint(cut)[2]!, third0 = paint(whole)[2]!;
     expect([third.x, third.y, third.rot, third.alpha]).toEqual([third0.x, third0.y, third0.rot, third0.alpha]);
-    expect(longOf(third)).toBeCloseTo(GAP * 0.5, 9);
+    expect(longOf(third)).toBeCloseTo(LONG / 2, 9);
     expect(body(cut)).toEqual(body(whole));
   });
   it('the step it is held back by is the step the scene tells (`size2`), not a number of this painter: a stone told twice the step is held twice as far', () => {

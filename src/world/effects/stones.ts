@@ -195,7 +195,10 @@ function layBolt(sink: WorldSink, f: FrameFacts, x: number, y: number, way: numb
  * way a tick after a bounce). What is NOT cured by it: on the tick an edge SETS the stone on itself the rules
  * say nought (src/sim/weapons/rune_stones.ts) and the stone's last move is the set itself, so for that one
  * tick the whole trace lies against that move, on no way the stone flew; and the trace of the way before the corner is gone at once
- * (this painter is told no way but the last), and comes back length by length. Under `flashing` reduced and off no light is added: the paint of each
+ * (this painter is told no way but the last), and comes back growing. EACH LENGTH GROWS IN (Dec 10, 2026; kit/FAULTS.md, flicker or pop:
+ * a length stood whole on the tick it first fitted and was not there the tick before): from its near end on it is laid as long as the ground
+ * flown gives it, the bolt's own shape at that length (layBolt: its breadth with its length), its foot where the whole length's foot lies and
+ * its far end on that ground's end; whole, it is the length it was. Under `flashing` reduced and off no light is added: the paint of each
  * length alone, at its strength (GAME-PLAN-settings.md l.36; the lead's rulings of Dec 6, 2026, 6:44 and
  * 7:09 PM MT, "The rule covers every knight weapon that lays an added light"; flare.ts).
  */
@@ -210,11 +213,14 @@ function layTrace(item: WorldItem, sink: WorldSink, bolt: FrameFacts | null | un
   const long = STONE_TRACE.bitOfHit * item.size;
   let d = item.size * STONES.share * STONE_TRACE.fromStone;
   for (let j = 0; j < STONE_TRACE.bits; j++) {
-    if (d + long > flown) break;
+    // what the ground flown gives this length: none, a part of it (the length grows in), or the whole
+    const room = flown - d;
+    if (!(room > 0)) break;
+    const part = room < long ? room : long;
     const a = STONE_TRACE.fall[j]! * strength;
     // against the way: the foot toward the stone, the head behind it
-    layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.body, false);
-    if (flareLaid(sink)) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, long, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
+    layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.body, false);
+    if (flareLaid(sink)) layBolt(sink, bolt, item.x - cos * d, y - sin * d, item.angle + Math.PI, part, STONE_TRACE.thin, STONE_TRACE.tint, a * STONE_TRACE.glow, true);
     d += long + STONE_TRACE.gapOfHit * item.size;
   }
 }
