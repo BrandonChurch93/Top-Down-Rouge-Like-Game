@@ -62,7 +62,16 @@ export interface SoundDoor {
   /** A press or a touch: the first starts the sound, every one wakes it (game-plan/SOUND.md l.216, "No sound before the first tap"). */
   tap(): void;
   /**
-   * The page says its first picture stands (row O3078). NOT BUILT YET: nothing is made by it.
+   * THE PAGE SAYS ITS FIRST PICTURE STANDS (row O3078; the lead's row of Dec 11, 2026, 4:17 AM MT: "the press is
+   * drawn at once, before the heavy work of the page"). The audio context is made now, outside every press, and
+   * the first press makes none: it wakes the one made here. MEASURED on the built page that day (software
+   * drawing): of the 308 ms the first press of RIDE held the page before its own picture, 195 ms were the making
+   * of the context. NO SOUND BEFORE THE FIRST TAP stands (game-plan/SOUND.md l.216): the engine is not started
+   * by this, no volume is made and no voice is given; a context a browser lets run before a touch plays nothing.
+   * A browser that refuses a context here throws nothing at the page and is asked again at the first press, as
+   * before. Said again, and after the first press, it does nothing.
+   * PICK (the plan names no moment for the making; l.216 STATES only that the engine starts suspended until a
+   * touch): the page's first picture. To undo: the page's one call.
    */
   ahead(): void;
   /** The page went out of sight, or came back. */
@@ -86,7 +95,10 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
   };
   // No setting is read as the door is made: the page makes it before the core whose store it reads. The engine
   // stands on the plan's own volumes (src/sound/engine.ts, planLevels) until the first press reads the store's.
-  const engine = options.makeContext === null ? null : new SoundEngine(options.makeContext);
+  /** The context made ahead of the first press (`ahead`), until the engine takes it at that press; null where none was made. */
+  let made: ContextLike | null = null;
+  const make = options.makeContext;
+  const engine = make === null ? null : new SoundEngine(() => { const context = made ?? make(); made = null; return context; });
   let away = false;
   let muted = false;
   /**
@@ -109,7 +121,10 @@ export function createSoundDoor(options: SoundDoorOptions): SoundDoor {
       if (!engine.started) engine.setLevels(levels());
       engine.tap();
     },
-    ahead() { /* row O3078: not built yet */ },
+    ahead() {
+      if (make === null || engine === null || engine.started || made !== null) return;
+      try { made = make(); } catch { made = null; }
+    },
     hidden(is) { away = is; lay(); },
     covered(is) { if (is) engine?.cover(COVER.fullScreen); else engine?.uncover(COVER.fullScreen); },
     settingsMoved() { engine?.setLevels(levels()); lay(); },

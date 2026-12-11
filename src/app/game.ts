@@ -719,7 +719,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let landAsk = 0;
   /** The rest of the kit was cut short for a press that began a ride (`Kit.short`), and the asking has not been seen answered yet (`refresh`). */
   let cutShort = false;
+  /**
+   * THE ASKING A PRESS OWES, MADE AFTER THE PRESS'S OWN PICTURE (row O3078; the lead's row of Dec 11, 2026, 4:17 AM
+   * MT: "the press is drawn at once, before the heavy work of the page"). MEASURED that day on the built page
+   * (software drawing, the computer's window and the upright phone's): the asking held the press's own turn of
+   * the page 45 and 96 ms (the layouts looked up, the files asked of the net) before any picture could be drawn.
+   * So the press lays its mark and no more; the asking is made at the head of the first picture after one has
+   * been painted since the press (`loop`), when the mark is on the glass. `after`: the pictures painted as the
+   * press came. Null where none is owed.
+   * A DRIVEN PAGE has no loop (its pictures are its caller's): it asks in the press itself, as before.
+   * PICK (the row names no count): one picture. To undo: `asksLand` calls its `ask` at once.
+   */
+  let landOwed: { ask: () => void; after: number } | null = null;
+  /** The pictures the loop has painted: the page's own count, no number of the game. */
+  let painted = 0;
   const asksLand = (level: string, control: string | null = null): void => {
+    const start = core.wantedStart();
+    const list = start === null ? [] : startPictures(start);
+    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
+    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
+      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
+    // Each asking answers its own press alone (`landAsk`, THE WAY BACK OUT OF THE WAIT below): the press is
+    // counted here, in the press, so an answer to an asking before it is none to this one though this one's
+    // own asking is still owed.
+    const mine = ++landAsk;
+    const ask = (): void => {
     // With the land, the layouts the ride can show and the widths' table (O1392, point 1): the ride begins when
     // all of it stands, and where the layouts do not come it does not begin (src/app/forms.ts, PICK 3).
     const laidOut = forms.hold(core.layout().family, core.store.textSizePct(), true) ?? Promise.resolve(forms.state(core.layout().family, core.store.textSizePct()) === 'held');
@@ -732,13 +756,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // or on its way and fetches none again. The ride begins when they have come or failed, with its land: no
     // picture of the list is waited for after the land (a picture that failed is the kit's stand-in, as before,
     // and refuses no ride).
-    const start = core.wantedStart();
-    const list = start === null ? [] : startPictures(start);
     for (const address of list) kit.ask?.(address);
     const pictured = kit.asked?.() ?? Promise.resolve();
-    // The press is marked where its control is one of the marked and the screen it stood on is laid and holds it.
-    taken = control !== null && MARKED.includes(control) && laidNow !== null && !stale && takenView(laidNow.laid, control, 0) !== null
-      ? { mark: pressTaken(control), on: laidNow.laid, family: laidNow.family, level, list, kit: kit.tally?.().come ?? 0 } : null;
     // THE DOOR INTO A RIDE WAITS FOR THE REST OF THE KIT (the lead's order of Dec 6, 2026, 5:32 AM MT: "the door
     // into a ride waits until the menus' fetch is whole or is stopped, so that no menus' file is asked from a
     // ride's beginning on and no frame holds both; the loading bar tells the wait"; MEASURED by the trial of T51,
@@ -770,10 +789,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // or the back control returning to the Title with the load going on behind"): what was asked for here goes
     // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
     // its own press alone (`landAsk`).
-    const mine = ++landAsk;
     const asked = Promise.all([land, formed, pictured]).then(([stands, held]) => { if (mine === landAsk) core.landAnswer(stands && held); });
     pending.add(asked);
     void asked.finally(() => pending.delete(asked));
+    };
+    if (driven) ask(); else landOwed = { ask, after: painted };
   };
   if (dev.standIns !== true) core.onLandAsk = asksLand;
   // THE PLATE OF A SCREEN WHOSE FILES DID NOT COME, ITS TRY AGAIN (row O1494 (C); src/app/core.ts `formAnswer`):
@@ -939,7 +959,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (taken === null) return;
     const lay = core.layout();
     if (lay.family !== taken.family) { taken = null; return; }
-    const share = taken.mark.count(takenParts(taken));
+    // While the asking is still owed (`landOwed`, row O3078) nothing of the wait has been asked for yet: the bar
+    // stands where it stood, at none, and is counted from the asking on (it never goes backward: a share
+    // counted over the files of the screen before would hold it there).
+    const share = landOwed !== null ? taken.mark.share() : taken.mark.count(takenParts(taken));
     const key = JSON.stringify([TAKEN_KEY, taken.mark.control, lay, share]);
     if (key === composedKey) return;
     const view = takenView(taken.on, taken.mark.control, share);
@@ -2160,6 +2183,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
     const ran = underCatch({ tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+      // The page's first picture stands: the audio context is made now, outside every press (src/app/sound-door.ts `ahead`, row O3078).
+      if (painted > 0) soundDoor.ahead();
+      // The asking a press owes, once a picture has been painted since the press: its mark is on the glass (`landOwed`, row O3078).
+      if (landOwed !== null && painted > landOwed.after) { const owed = landOwed; landOwed = null; owed.ask(); }
       // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
       // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
       // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
@@ -2169,7 +2196,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
         idle: () => { clocked = false; pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
-        paint: (alpha) => { paint(alpha); world.pictured(); },
+        paint: (alpha) => { paint(alpha); painted += 1; world.pictured(); },
         wait: () => { if (stage) finish(stage); },
       });
     });
