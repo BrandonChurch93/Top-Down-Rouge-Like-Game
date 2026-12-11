@@ -599,9 +599,18 @@ function liesUnder(path) {
   const fits = new RegExp(`^${path.split(STAR).map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')}$`);
   return (file) => fits.test(file);
 }
+/**
+ * The one word `uncommitted` holds where git could not say what is uncommitted (`git status` said no: an index
+ * it cannot read, a lock, a clone that lacks an object the reading wants). No path, and a list still, so that
+ * every reader of the field reads it and none takes the tree for a clean one (the prober's measure of Dec 11,
+ * 2026, 8:30 AM MT: status exit 128, and the name said [] where it had said ["src"] a moment before).
+ * PICK, by his leave ("in the form you pick"; no line of the plan settles it): a word in the list, not a
+ * field beside it, since a reader that knows no new field would read an empty list as clean. Undone by one line.
+ */
+export const NOT_READ = '(not read: git status said no)';
 /** The record's field of the tree it was played on, and what the record says of it. */
 export const PLAYED_ON = 'played_on';
-const PLAYED_ON_WHAT = `The tree the page was built from when this record was written, by \`node tests/doorways/picture-memory-check.mjs --write\` alone: \`of\`, git's own name of each path the page is built from (${BUILT_FROM.join(', ')}) at the commit checked out, a path with a star by one name of the files that fit it; \`name\`, one name of them all; \`uncommitted\`, the paths of them that held changes not committed, which the name does not tell. The ledger's check says a record of another tree in a line of its own and does not judge it.`;
+const PLAYED_ON_WHAT = `The tree the page was built from when this record was written, by \`node tests/doorways/picture-memory-check.mjs --write\` alone: \`of\`, git's own name of each path the page is built from (${BUILT_FROM.join(', ')}) at the commit checked out, a path with a star by one name of the files that fit it; \`name\`, one name of them all; \`uncommitted\`, the paths of them that held changes not committed, which the name does not tell, or the one word \`${NOT_READ}\` where git could not say them. The ledger's check says a record of another tree in a line of its own and does not judge it.`;
 const SHORT = 12; // the letters of a name a line prints: a count of the line's own, no number of the game
 const GIT_SAYS_BYTES = 64 * 1024 * 1024; // the room for git's list of a folder's files: a size of this reading's own, no number of the game
 
@@ -617,7 +626,9 @@ function gitSays(root, words) {
  * each path of BUILT_FROM at HEAD (trees alone: no blob is read, so a cut, blobless clone names its tree with
  * no fetch), a path with a star by one name of the files that fit it (each file's path and git's name of it);
  * `name` one name of them all; `uncommitted` the paths that hold changes not committed, a file git has not
- * seen too. A folder that is no tree of git, or one with no commit, names nothing: `name` null.
+ * seen too, read with no search for a rename (under the no-fetch word that search stops at a blob a cut clone
+ * does not hold); where git cannot say them, the one word NOT_READ, never an empty list. A folder that is no
+ * tree of git, or one with no commit, names nothing: `name` null.
  */
 export function treeNamed(root = ROOT, paths = BUILT_FROM) {
   const rows = (said) => said.split('\n').filter((line) => line.length > 0).map((line) => { const [meta, path] = line.split('\t'); return [path, meta.split(' ')[2]]; });
@@ -631,9 +642,10 @@ export function treeNamed(root = ROOT, paths = BUILT_FROM) {
     if (fit.length > 0) ids.set(path, createHash('sha256').update(fit.map(([file, id]) => `${file}\t${id}\n`).join('')).digest('hex'));
   }
   const of = Object.fromEntries(paths.map((path) => [path, ids.get(path) ?? null]));
-  const changed = (gitSays(root, ['status', '--porcelain', '-z', '--untracked-files=all', '--', ...paths.map((path) => (path.includes(STAR) ? `:(glob)${path}` : path))]) ?? '').split('\0').filter((entry) => entry.length > 0)
-    .map((entry) => (/^[ MTADRCU?!]{2} /.test(entry) ? entry.slice(3) : entry));
-  const uncommitted = paths.filter((path) => changed.some(liesUnder(path)));
+  const status = gitSays(root, ['status', '--porcelain', '-z', '--no-renames', '--untracked-files=all', '--', ...paths.map((path) => (path.includes(STAR) ? `:(glob)${path}` : path))]);
+  const changed = (status ?? '').split('\0').filter((entry) => entry.length > 0).map((entry) => (/^[ MTADRCU?!]{2} /.test(entry) ? entry.slice(3) : entry));
+  // Git said no: what is uncommitted is NOT READ, and the tree is not said to be a clean one.
+  const uncommitted = status === null ? [NOT_READ] : paths.filter((path) => changed.some(liesUnder(path)));
   const name = createHash('sha256').update(paths.map((path) => `${path}\t${of[path] ?? '-'}\n`).join('')).digest('hex');
   return { name, of, uncommitted };
 }
@@ -660,8 +672,11 @@ export function recordTreeSaid(playedOn, here) {
     const differ = [...new Set([...Object.keys(playedOn.of), ...Object.keys(here.of)])].filter((path) => playedOn.of[path] !== here.of[path]);
     said.push(`${PAGE_RECORD} is a record of another tree: played on ${short(playedOn.name)}, this tree is ${short(here.name)}; they differ under ${differ.join(', ')}; the played check judges`);
   }
-  if (playedOn.uncommitted.length > 0) said.push(`${PAGE_RECORD} was played on a tree that held changes not committed under ${playedOn.uncommitted.join(', ')}: its name tells what was committed alone`);
-  if (here.uncommitted.length > 0) said.push(`this tree holds changes not committed under ${here.uncommitted.join(', ')}: it is not the tree its name tells, and the record is held to the name alone`);
+  const paths = (list) => list.filter((path) => path !== NOT_READ);
+  if (playedOn.uncommitted.includes(NOT_READ)) said.push(`${PAGE_RECORD} was played on a tree whose changes not committed were not read (git status said no there): its name tells what was committed alone, and it is not said to have been a clean tree`);
+  if (paths(playedOn.uncommitted).length > 0) said.push(`${PAGE_RECORD} was played on a tree that held changes not committed under ${paths(playedOn.uncommitted).join(', ')}: its name tells what was committed alone`);
+  if (here.uncommitted.includes(NOT_READ)) said.push(`whether this tree holds changes not committed was not read (git status said no here): the record is held to the name alone, and this tree is not said to be a clean one`);
+  if (paths(here.uncommitted).length > 0) said.push(`this tree holds changes not committed under ${paths(here.uncommitted).join(', ')}: it is not the tree its name tells, and the record is held to the name alone`);
   return said;
 }
 const HEAD_MANIFEST = 'manifest';
