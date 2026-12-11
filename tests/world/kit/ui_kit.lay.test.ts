@@ -58,6 +58,15 @@
 // of its flat; the rule read at Text 150), so that the row turns for the right reason the day the helper's cure is
 // in: lay_measure.mjs, `seated`, THE MEND. Until then it failed on the tree's painter for its own reason; it turned
 // with KIT 119 (CURED, below).
+// (y), KIT 135: the kit builder's find of Dec 10, 2026, 10:06 AM MT (on the two phones, in Settings' Sound, one row
+// of the track's dark floor under the fill of a full slider), the lead's yes of 10:13 AM MT ("YES to your red row on
+// the painted still as an expected fail over KIT 134") and his ruling of 10:16 AM MT (the cure is the app builder's
+// and leads the round after; "your red row ... turns when his cure lands"). ONE TEST, NOT TWO: the app builder's
+// tests/ui/fill-whole-px.test.ts holds the painter's rule on made-up boxes, this row what a player sees on the
+// painted still. Sixteen cells: the Master and the Effects volume, both at their full value, in the four windows,
+// at Text 100 and at the largest Text size (lay_measure.mjs, `floorShows`). NOT HELD by it: a slider or a bar that
+// is part filled (the bars of the HUD and the boss's, read by a probe and clean on KIT 134), and Text 125 (read by
+// lay_measure.mjs --from on stills of KIT 134: it holds in the eight cells there).
 //
 // A BROWSER STANDS BEHIND THIS FILE. Before its tests the stills tool (tests/world/kit/stills.mjs --source) draws
 // the rows' moments in the four windows at Text 100, with their words and without (--wordless), and the level
@@ -75,7 +84,7 @@
 // day every cell of the row holds: the rule has landed, and the row's letter goes into CURED (below), which makes
 // it a plain test. A rule that cures some cells and not all leaves it an expected fail: the test asks every cell.
 //
-// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v) and (w), which are asked at 150 (the measure reads them on stills drawn with --text:
+// NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v), (w) and (y), which are asked at 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
 import { spawn } from 'node:child_process';
@@ -144,6 +153,11 @@ const TODAY: Record<string, string> = {
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
   // (k): MEASURED Dec 8, 2026, 12:21 AM MT, on a child of agent/world-kit-boss-plate db650dbd, which holds main d84a114e.
   k: 'on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room\'s middle on the gold plate (the room x404.2..1044, to the rivet in the word\'s rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face\'s flat, x1070), the line under it 25.9 and 12.4; the ink\'s middle is that of the room to the plate\'s BOX\'s end, x1095, to 0.1 px; on the gold plate 8 px of the ink\'s box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat\'s end, the rule read at Text 150): on the third screens helper\'s stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room\'s middle at the most',
+  // (y): MEASURED Dec 10, 2026, 10:18 AM MT (Text 100) and between 10:23 and 10:28 AM MT (Text 150; the clock read before and after), on a child of KIT 134 d70f86ca
+  // (agent/world-kit-lands), which holds main 57b00891 and, by the app builder's line, the screens' commit 289d3673
+  // (`wholeBox`): the row's first red. On stills of main 57b00891 and of the app builder's cure 8599b26c every cell
+  // of Text 100 holds (10:22 AM MT).
+  y: 'on the two phones 1 row of the track\'s floor shows between the fill and the rim under it, on the Master slider and on the Effects slider alike, at Text 100 and at Text 150: in 431 of 431 columns on the upright phone (y1100 and y1700; y1139 and y1799 at Text 150) and in 360 of 360 on the phone held sideways (y605 and y956; y611 and y956), at 93 of 765 of light against the fill\'s 413.5; on the computer and on the iPad none',
 };
 
 // THE ROWS A RULE HAS CURED. When a rule of the composer lands and every cell of a row holds, the row's expected
@@ -178,7 +192,12 @@ const TODAY: Record<string, string> = {
 // Remap list on the phone held sideways now ends softly over its last row (seen on a still of
 // remap_keys/list_not_approved; the first head of his line that holds it was not looked for). On the join d20f0235
 // the row still failed as expected. The red that said so: assets-src/ui-kit/red/, KIT 133 ("Expect test to fail").
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r'];
+// (y), Dec 10, 2026, 12:44 PM MT (KIT 137, the join the lead names in his kt42 and kt47): cured by the app builder's
+// line, not by a commit of the kit's. His ONE sha 6a90f24b (agent/screens-t64-slot) holds his cure of the dark row,
+// 8599b26c (MEASURED by ancestry; that it is the cure is his word, STATED). On the join 61d5d533 of that sha with the
+// kit's 4c964ef4 the row's expected fail came out red, the rule holding in each of its 16 cells, at Text 100 and
+// 150. The red that said so: assets-src/ui-kit/red/, KIT 137 ("Expect test to fail", 1 failed of 44).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'y'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   const measured = new Map<string, Measured>();
@@ -202,7 +221,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
     // Two runs at a time: the moments with their words and without; then the level plate at one figure, both ways.
     await Promise.all([draw(['--out', join(DIR, 'words'), ...MOMENTS]), draw(['--wordless', '--out', join(DIR, 'bare'), ...MOMENTS])]);
     await Promise.all([draw(['--lay', lay, '--out', join(DIR, `words${LEVEL_ONE.variant}`), LEVEL_ONE.moment]), draw(['--wordless', '--lay', lay, '--out', join(DIR, `bare${LEVEL_ONE.variant}`), LEVEL_ONE.moment])]);
-    // The moments asked at the largest Text size as well (rows r, v and w), both ways.
+    // The moments asked at the largest Text size as well (rows r, v, w and y), both ways.
     await Promise.all([draw(['--text', AT_TEXT.text, '--out', join(DIR, `words${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])]), draw(['--wordless', '--text', AT_TEXT.text, '--out', join(DIR, `bare${AT_TEXT.variant}`), ...(TEXT_MOMENTS as string[])])]);
   }, DRAWS_MS);
 
