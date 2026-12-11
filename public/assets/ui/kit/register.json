@@ -6098,29 +6098,29 @@
     "panel.parchment.frame": {
       "file": "kit/panel.parchment.frame.webp",
       "size": [
-        721,
-        720
+        556,
+        553
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 721,
-        "h": 720
+        "w": 556,
+        "h": 553
       },
       "kind": "frame",
       "slice": {
-        "left": 30,
-        "top": 43,
-        "right": 29,
-        "bottom": 40
+        "left": 24,
+        "top": 33,
+        "right": 23,
+        "bottom": 31
       },
       "slice_pt": 10,
       "floor": "floor.parchment",
       "floor_inset_pt": 3.3,
       "inner_shadow_pt": 9.9,
       "run": [
-        662,
-        637
+        509,
+        489
       ],
       "status": "fault",
       "band_pt": [
@@ -6130,12 +6130,44 @@
         6.98
       ],
       "band_px": [
-        30,
-        29,
-        29,
-        30
+        24,
+        22,
+        23,
+        23
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          721,
+          720
+        ],
+        "of": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
+        "scale": 0.7633587786259541,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "buy_confirm/single_purchase_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 30,
+            "top": 43,
+            "right": 29,
+            "bottom": 40
+          },
+          "band_px": [
+            30,
+            29,
+            29,
+            30
+          ],
+          "run": [
+            662,
+            637
+          ]
+        },
+        "says": "made of 721 x 720 px at 556 x 553: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
       "asked_by": [
         "buy_confirm",
@@ -6147,17 +6179,32 @@
     "panel.parchment.ornament": {
       "file": "kit/panel.parchment.ornament.webp",
       "size": [
-        216,
-        162
+        109,
+        82
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 216,
-        "h": 162
+        "w": 109,
+        "h": 82
       },
       "kind": "piece",
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          216,
+          162
+        ],
+        "of": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
+        "scale": 0.5014843087362171,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "buy_confirm/single_purchase_upright_phone",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 216 x 162 px at 109 x 82: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
       "asked_by": [
         "buy_confirm",
@@ -9185,29 +9232,29 @@
     "tooltip": {
       "file": "kit/tooltip.webp",
       "size": [
-        759,
-        314
+        501,
+        208
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 759,
-        "h": 314
+        "w": 501,
+        "h": 208
       },
       "kind": "frame",
       "slice": {
-        "left": 45,
-        "top": 44,
-        "right": 45,
-        "bottom": 46
+        "left": 30,
+        "top": 29,
+        "right": 30,
+        "bottom": 31
       },
       "slice_pt": 8.8,
       "floor_inset_pt": 3.2,
       "floor_fill": "#16120d",
       "inner_shadow_pt": 7.2,
       "run": [
-        669,
-        224
+        441,
+        148
       ],
       "status": "not judged",
       "band_pt": [
@@ -9217,12 +9264,44 @@
         9.2
       ],
       "band_px": [
-        45,
-        45,
-        45,
-        46
+        30,
+        30,
+        30,
+        31
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          759,
+          314
+        ],
+        "of": "assets-src/ui-kit/original/tooltip.plate.webp",
+        "scale": 0.6564885496183206,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "settings/save_export_done_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 45,
+            "top": 44,
+            "right": 45,
+            "bottom": 46
+          },
+          "band_px": [
+            45,
+            45,
+            45,
+            46
+          ],
+          "run": [
+            669,
+            224
+          ]
+        },
+        "says": "made of 759 x 314 px at 501 x 208: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/tooltip.plate.webp",
       "asked_by": [
         "main_menu",

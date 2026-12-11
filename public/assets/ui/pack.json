@@ -1305,14 +1305,14 @@
     },
     {
       "file": "kit/panel.parchment.frame.webp",
-      "bytes": 55198,
-      "sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "bytes": 42192,
+      "sha256": "ae5865a67dcd6f9b753077c28700610b1f18123956d03b0d910a947034c8400e",
       "hold": "over"
     },
     {
       "file": "kit/panel.parchment.ornament.webp",
-      "bytes": 23242,
-      "sha256": "99279c1cccdf5bd8269f33032686546bc69260d9c3390d95f8cef2321fcfb333",
+      "bytes": 7936,
+      "sha256": "9ee71d95e04e2517475824d2f96dcf6f3355b595e6e7b4fd4126d6d929524bbf",
       "hold": "over"
     },
     {
@@ -1635,8 +1635,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 376391,
-      "sha256": "454f207d70a80bf095d6751d7033b89e2c74efeb599c5e4f1e6ac2e99163f270"
+      "bytes": 378974,
+      "sha256": "ea74b741034663bd39f0398714febf5379ed4a0a86734daf2469386e2732729e"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1802,8 +1802,8 @@
     },
     {
       "file": "kit/tooltip.webp",
-      "bytes": 111940,
-      "sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+      "bytes": 52378,
+      "sha256": "52a81ff631a9c65a2d09443a6d9d44b60320fb9c624ff44f24b543d16dd38aa2",
       "hold": "over"
     },
     {
@@ -3662,8 +3662,8 @@
       "sheet": 180,
       "x": 0,
       "y": 0,
-      "w": 721,
-      "h": 720,
+      "w": 556,
+      "h": 553,
       "from": [
         "assets-src/ui-kit/original/panel.parchment.frame.frame.webp"
       ]
@@ -3672,8 +3672,8 @@
       "sheet": 181,
       "x": 0,
       "y": 0,
-      "w": 216,
-      "h": 162,
+      "w": 109,
+      "h": 82,
       "from": [
         "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png"
       ]
@@ -4485,8 +4485,8 @@
       "sheet": 263,
       "x": 0,
       "y": 0,
-      "w": 759,
-      "h": 314,
+      "w": 501,
+      "h": 208,
       "from": [
         "assets-src/ui-kit/original/tooltip.plate.webp"
       ]
