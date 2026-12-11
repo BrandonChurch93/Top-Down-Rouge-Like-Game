@@ -3333,3 +3333,62 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - THE DEAD BODY'S `moveAngle` (the scene builder's ask of 7:23 PM MT under the lead's sc192, which I know by his word; additive, by rule 24 and ct77 on doors): `5034bedc` on `agent/contract-dead-way`, the failing test first (`tests/sim/contract/world-move-angle.test.ts`, 1 red of 4, then 4 of 4), one sentence at `moveAngle` of `src/contracts/world.ts`: on a dead body the item carries the word its living item said at the last tick the scene saw it alive, absent where that one said none. No word changed. Joined under this head by my pick (ct82), a merge with no knot.
 - GREEN on the join (MEASURED, dk-t47): `npx tsc --noEmit -p .` exit 0 (7:39:31 to 7:39:47 PM MT); `tests/sim/contract` whole (7:39:47 to 7:40:06 PM MT): 131 files, 948 passed, 1 failed, the known one of `revision1.test.ts` (O2720).
 - NOT RUN on this join: the ten files of the word (run on `a3fee2f4`, which this join leaves untouched but for the seam's sentence and its test), `tests/sim/integration` whole, the boss and the weapons folders whole, any scene test, the whole test list, the build.
+
+### The Keg's clause of the bodies it leaves, set right (`tests/sim/integration/keg-ride.test.ts`; Dec 10, 2026, 9:28 PM MT; the landing builder's ask by the lead's lb115)
+- THE RED: on the fifth round's join afdbda1a (read on aab567c1), l.542: "the stage: the step 19380, body 2083, regular, off the screen: its health was 41.076933333333336 and is 17.47693333333334".
+- MEASURED (scratch probe on aab567c1, not committed): in that call of collect the Keg killed 36 bodies; body 2083, a Sapper off the screen, was told one enemyHit, weapon null, source 'enemy', amount 23.599999999999998, from a point on the screen 1.5 from it: the Dead Fuse of a Sapper the Keg killed (ENEMIES-behaviours.md l.300-305). No hit of the Keg reached it.
+- A FAULT OF MY OWN DESIGN: the clause said "or loses health", wider than BALANCE-build.md l.124, and stood by the ride's luck (lesson (a) again).
+- THE TEST: no hit of the Keg, and no health lost beyond the hits told in that call that are not the Keg's; the count told, asked of nothing. 34050a77 on agent/contract-keg-fuse, one child of aab567c1, tests alone.
+- GREEN: the file alone on aab567c1, 9:28:51 to 9:33:09 PM MT: 18 passed, 1 expected fail (O2883) of 19; tsc 0.
+- NOT RUN: any other file on aab567c1; the bringer of the moved ride.
+
+### Rides for others, Dec 10, 2026, 8:07 to 9:36 PM MT (no file of mine; the rider and field builder's ask, the enemies builder's new head)
+- The ride for the rider and field builder on ba0ae407, 8:07:57 to 9:21:25 PM MT: 207 files (199 passed, 8 failed), 3,472 tests (3,414 passed, 9 failed, 37 skipped, 8 expected fail, 4 todo). Log /tmp/int/t133/ride1.clean.
+- The cut-in-ride on the enemies builder's b00cf515: 54 of 54, 9:35:07-9:35:52 PM MT
+
+### R181, the words of an end (`src/sim/contract/types.ts`, `modules.ts`, `events.ts`, `README.md`, `src/contracts/world.ts`; Dec 10, 2026, 9:51 PM MT; the lead's ruling ct84)
+- THE RULING: no caller of field.lower says shattered unless the plan's word is a break; words: default own ending picture ('lowered'), 'shattered', 'sunk', 'moved'. Agreed with the scene builder (his yes sent 9:47-9:51 PM MT; no `to`).
+- THE TEST: tests/sim/contract/barrier-words.test.ts (13), world-raised-solid.test.ts (7). Red first e8b1af78: 1 of 13, tsc 3 errors.
+- GREEN on caf69e98 + ba538c8d: tsc 0; contract folder 941 passed, 1 failed (known revision1); field barrier-words 12; stub-beside-real 134; tests/sound 26 files.
+- THIN: one red of the scene's own, tests/scenes/level/barrier-end-word.test.ts l.122 (walks BARRIER_ENDS), his to follow; scene lists unknown early word as 'shattered' until then.
+- NOT RUN: other folders, build; joins with cc779493 and 34050a77 clean by merge-tree only.
+- Pick: the head stands beside the ONE head (over caf69e98), as 5034bedc did, so every owner can take it. (rule 24). To undo: merge it under.
+- Pick: the names 'sunk' and 'moved' (the lead named the meanings, not the words). To undo: two words in BARRIER_ENDS.
+- A slip put right: README stamp typed 9:45 PM at 9:44:40; set to 9:51 PM before the commit.
+
+### The loop: Cancel of the End the run confirm goes back to Leave (`src/sim/loop/sim.ts`, `tests/sim/loop/gate.test.ts`; Dec 10, 2026, 10:08 PM MT; the lead's order ct87)
+- THE RULING: exact-rules l.169; floor reader 7's fault 21 (his red 21508a1c). As he read it.
+- THE TEST: gate.test.ts turned (15ecf960): red 2 of 27; his file 14 of 14 red.
+- GREEN: c8072801 on agent/contract-leave-back: tsc 0; tests/sim/loop 140 of 140; his file 14 of 14.
+- THIN: stored rides counted by inputs (23 rides, 207 prompts, none of leave/endRun/restart), not played.
+- NOT RUN: tests/app whole, build, join with cc779493.
+- Pick: a confirm of End the run goes back to Leave whatever asked it (l.169 names no other road). To undo: remember the stage the ask came from.
+
+### The body that loosed a shot, on its item: the word `by` (`src/contracts/world.ts`, `tests/sim/contract/world-shot-by.test.ts`; Dec 10, 2026, 10:19 PM MT; the lead's ct86 (2), the effects painter's fx88)
+- THE ASK: the effects painter (10:10 PM MT): "on kind `shot` the item says which missile it is"; his pick, `look` as the look of the body that loosed it.
+- READ: `look` is not free on a shot. The scene writes a hazard's row on it (`src/scenes/level/model.ts`, `it.look = hazardLook(shape, h.class)`; `table.ts`, case 'shot'), and `tests/world/effects/shots.test.ts` builds one with `capsule.Hit`. A shot's item says `card` today where its maker wrote one (ct44).
+- THE WORD: `by`, optional string beside `flown`, kind shot alone: the id of the data of the body `makerOf(hazard)` names (`Enemy.body`), the same on every tick of the flight, kept by the scene from the first tick it lists the missile; absent, never '', where the rules tell no shooter or the scene saw no such body. The scene builder's yes to the fill (10:26 PM MT): held in `shot-flights.ts`; absent where the first sight comes with the shooter gone.
+- THE TEST: red first `74f09573` (3 failed of 5; tsc 6 errors in the file alone), then `7558f2fc` on `agent/contract-shot-by` over `caf69e98`.
+- GREEN (MEASURED): the file 5 of 5; tsc 0; `tests/sim/contract` 942 passed, 1 failed of 943 (the known one of `revision1.test.ts`, O2720).
+- THIN: nothing fills the key and nothing reads it yet; the fill waits behind the scene's follower of R181. The 29 test files outside the folder that read the seam's text: 15 red in my thin tree with the key and without it, the same list both ways; the cause not asked.
+- NOT RUN: the scenes, the painters' whole lists, a build, a ride.
+
+### The seam's sentences for a shot follow the scene (`src/contracts/world.ts`, `tests/sim/contract/world-shot-look.test.ts`; Dec 10, 2026, 10:35 PM MT; the lead's ruling ct89)
+- THE FAULT, found on the way to `by` and mailed, not cured before the ruling: the list at `look` gave a shot the empty word and `form` named no shot, while the scene writes `capsule.<class>` and the hazard's phase.
+- THE RULING: ct89, a working pick of the lead: the sentence follows the scene; no line of the scene and no test of the painter moves. To undo: the sentence.
+- THE PLAN (READ): `game-plan/BALANCE-feel.md` l.198, "One look for every enemy missile that can hurt while it flies", names the drawn dress of a shot and no word of an item.
+- THE TEST: red first `7ea4ebb6` (2 failed of 3), then `955e988c` on `agent/contract-shot-by`; the test also holds that the word the sentence says is the scene's own row for each class (`hazardLook`).
+- GREEN (MEASURED): the file 3 of 3, `world-shot-by` 5 of 5; tsc 0; `tests/sim/contract` 945 passed, 1 failed of 946 (O2720); the 29 files outside: the same list of reds as before.
+- THIN: comment lines alone moved, so no stored ride can move; none was played.
+- NOT RUN: the scenes, the painters' whole lists, a build.
+
+### The Keg's Rot clause turned to a plain test at the rider's cure (`tests/sim/integration/keg-ride.test.ts`, `tests/tools/skips.list.ts`; Dec 10, 2026, 10:32 PM MT; the rider and field builder's hand-in of O2883, his mail of 10:15 PM MT)
+- THE CURE: his `ba0ae407`, handed in as `698ac0c3` on `agent/rider-keg-rot`. He rode my older file (`97aea4f8`) and met two more reds, the Dead Fuse and a Keg dropped by a Keg's kill; both readings are held by `34050a77` already.
+- THE TEST: `c1311c68` on `agent/contract-keg-turn`, one child of `34050a77`, tests alone: the mark `it.fails` is a plain test and its row is out of the kept list.
+- GREEN (MEASURED): a scratch merge of `34050a77` and `698ac0c3` (clean, not kept) with the turned file: 19 passed of 19 (10:26 to 10:30 PM MT). On `698ac0c3` alone with the file of `34050a77`: 17 passed, 2 failed: the mark ("Expect test to fail") and the open-body clause O2855, whose cure (`13317acb`) is not under that head. tsc 0; skips check PASS.
+- THIN: the head alone holds no cure and is red on the clause by design; it is laid with or after `698ac0c3`.
+- NOT RUN: any other file on the scratch merge; a build.
+
+### Owed to the next head over `ba538c8d` (noted Dec 10, 2026, 10:26 PM MT; the scene builder's mail)
+- The seam cites his yes to the end words "of 9:47 PM MT"; by his word that stamp was not read at the send, the true minute lies between 9:47 and 9:51 PM MT. To set right where my next head sits over `ba538c8d`.
+- His follower `c8a29dfe` (over his red `ceb0b321`, a child of `ba538c8d`) does not yet hold 'lowered' of my sentence: a row told 'lowered' still sinks with the state 'shattered' until the callers say their words (STATED by him).
