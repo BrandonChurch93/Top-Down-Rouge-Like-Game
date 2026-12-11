@@ -2,6 +2,24 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 167, THE LONG PLATES WITH A PLAIN RUN SHIP WITH A SHORT RUN OF 64 PX, CUT BY CODE FROM THE RECORD'S OWN PX (the keeper's row O3095, the room under the line of the pictures' memory; begun 3:51 PM MT by the clock, Dec 11, 2026); NOTHING GENERATED, NO TAKE, NO MODEL CALLED; EACH RIDES ONLY ON THE LEAD'S LOOK
+
+WHOSE WORD: named to the lead in one line at 3:29 PM MT before the work; his mail kt79 of 3:50 PM MT: "KIT 167 (O3095) AS YOU NAME IT: YES, by the bound of Dec 6 as it stands (one picture a commit, the failing test first, a sheet each, riding only where 0 px differ or I have looked). It is wanted". His ruling of Dec 6, 2026, 5:18 AM MT stands whole: "box.block and the iron strip stay whole".
+
+WHAT IS DONE. The painter stretches the run of a plate along every box it lays (src/ui/paint.ts), so no drawing of the game shows a run at its painted length; the memory a picture takes is its width times its height times four. `pipeline/art/ui_kit.trim.mjs`, `SHORT`, names a file and the px its run keeps; the plan (`trim/asked.json`) gives it its two caps as the trim lays them and that many px of run; `trim/make.py` makes the file from the record's own px. PICK (mine): 64 px, the figure of the card frames, a figure of the pipeline in px of a file.
+
+WHICH PLATES, BY MEASURE AND NOT BY NAME. `tests/world/kit/ui_kit.short.test.ts`, `PLAIN` and `PLAIN_DEV`: over the run of the WHOLE picture, row by row and channel by channel (colour weighed by alpha), the mean distance of a px from its row's own mean, of 255, is at most 1 (PICK, mine, a figure of the test). A plate whose run is grained (the disabled button, the iron button, the tracks, box.block, the iron strips) is not named, and the test refuses it if it is.
+
+WHAT ELSE MOVES WITH A PLATE. Where a plate has a measured face (`faces/faces.json`), the face is measured again on the short file (`faces/make.py`): its four px IN from the sides hold at any run; its box (`band`) is as wide as the short file's room. `tests/world/kit/ui_kit.faces.test.ts` holds a short plate a label plate by the picture it was whole. `faces/insets.json`, `BASE-TABLE.md`, `src/ui/part-edges.json` (by its helper) and the pack are made anew by their makers.
+
+THE SHEET OF EACH (`proof_short.py`, with `--stills`, `--cut` and `--middle` added for a long plate): the stills of the game's own page from the source with the pack before and after, in the four judged windows, every px compared BEFORE the sheet is written. NOT 0 PX DIFFER: a run stretched from 64 px is not the run stretched from its painted length, px for px. So by the bound no plate of this section rides before the lead has looked.
+
+| plate | whole | short | memory given back | the sheet's moment, the four windows: px that differ; by more than 8 levels; the largest of 255 | more moments counted (px that differ; more than 64 levels) |
+|---|---|---|---|---|---|
+| `kit/header.plate.png` | 1390 x 240 | 304 x 240, caps 120 and 120 px for px, sha256 `98a9039e98633fa9c3075d5322e80bf691b9f1226367ca6d67bd9633562f5953` | 1,042,560 B | chest/chest_burst: computer 22,495; 11; 19. iPad 46,050; 47; 21. Upright phone 60,172; 70; 23. Sideways phone 40,480; 35; 20. None by more than 24. On a word 5,121 px differ, 0 by more than 8. | nine: chest_summary_one 169,197; hand_standard 35,215; evolution_m3 203,074; fusion_m3 118,462; owned_equip 132,877; giant_boar 96,197; banish_carried 61,529; choice_one_evolution 164,427; teach_first_chest_summary 169,112; 0 by more than 64 in each |
+
+THE PEAK OF THE PICTURES' LEDGER (`node src/app/doorways/picture-memory.mjs --check`, on this line, which holds main 57b00891): 296.5 MB before the header's plate, 295.5 MB after.
+
 ## KIT 166, THE NOTE'S PLATE PAINTED AGAIN AT ITS WIDEST JUDGED DRAW WITH A SHORT RUN, ITS TAKE ON A FLAT GROUND OF ONE COLOUR AND CUT FREE BY CODE (the keeper's row O1401, the last long plate; the words of the call, written 2:32 PM MT by the clock, Dec 11, 2026, BEFORE the call); A WORKING PICTURE, NOT APPROVED
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

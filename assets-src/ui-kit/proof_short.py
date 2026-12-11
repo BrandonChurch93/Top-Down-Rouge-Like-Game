@@ -29,6 +29,19 @@ the whole file's over the short file's, and the count of the px of the cut that 
     ... --say "<words>"
 adds the words to the sheet's name after the part's, so that a second cut of one picture keeps a sheet of its own.
 
+    ... --stills <folder>
+reads the stills from that folder under the tree's root instead of out/work/short (KIT 167: a picture's stills keep
+a folder of their own). The sheet's foot then names it.
+
+    ... --cut <w> <h>
+sets how many px of a still a window's cut shows (CUT; KIT 167: a long plate is wider than a card's band, and its
+cut should show it whole where the window's width lets it).
+
+    ... --middle
+lays a window's cut about the middle of the box of the px that differ at all (the picture's own place on the still)
+instead of at the worst place: a plate is then seen whole, end to end, where the cut is as wide as it. The row says
+which of the two its cut is. Where no px of a window differs the cut is the worst place's, the still's first.
+
     python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
 prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
 left out, or whose part is a pip).
@@ -165,7 +178,17 @@ def band(part, moment, main_sha, window, x, y, w, h):
 
 
 def main(argv):
-    global SAY
+    global SAY, STILLS, CUT
+    middle = '--middle' in argv        # a window's cut about the middle of what differs (KIT 167)
+    argv = [a for a in argv if a != '--middle']
+    if '--stills' in argv:             # the stills' folder, under the tree's root (KIT 167)
+        i = argv.index('--stills')
+        STILLS = ROOT / argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    if '--cut' in argv:                # the px of a still a window's cut shows (KIT 167)
+        i = argv.index('--cut')
+        CUT = (int(argv[i + 1]), int(argv[i + 2]))
+        argv = argv[:i] + argv[i + 3:]
     if '--say' in argv:                # words added to the sheet's name after the part's (`--say "at 512"`): a second cut of one picture keeps a name of its own
         i = argv.index('--say')
         SAY = ' ' + argv[i + 1]
@@ -210,12 +233,18 @@ def main(argv):
         rule2 = 'O' + '; '.join(said[1:])[1:] + '.'
         print('MEASURED', f'{called}: {int(word.sum()):,} px of letters and {int(pic.sum()):,} px of boxes of pictures and pips were looked at')
         x, y, w, h = worst(d)
+        place = f'the place of this window where the most px differ by more than {SMALL} levels'
+        if middle and n:
+            ys, xs = np.nonzero(d)
+            x = int(min(max(0, (int(xs.min()) + int(xs.max()) + 1 - w) // 2), d.shape[1] - w))
+            y = int(min(max(0, (int(ys.min()) + int(ys.max()) + 1 - h) // 2), d.shape[0] - h))
+            place = f'laid about the middle of the box of the px that differ at all, ({int(xs.min())}, {int(ys.min())}) to ({int(xs.max())}, {int(ys.max())})'
         box = (x, y, x + w, y + h)
         diff = Image.fromarray(np.clip(d[y:y + h, x:x + w] * TIMES, 0, 255).astype(np.uint8)).convert('RGB')
         line = (f'{called}, {a.width} x {a.height}: {n:,} px of {d.size:,} differ ({100 * n / d.size:.2f} of a hundred); '
                 f'{int((d > SMALL).sum()):,} by more than {SMALL} levels, {int((d > LARGE).sum()):,} by more than {LARGE}; the largest {int(d.max())} of 255'
                 if n else f'{called}, {a.width} x {a.height}: NO px of {d.size:,} differs')
-        rows.append((line + '.', rule, rule2, f'The cut: {w} x {h} px of the still at ({x}, {y}), px for px: the place of this window where the most px differ by more than {SMALL} levels.', a.crop(box), b.crop(box), diff))
+        rows.append((line + '.', rule, rule2, f'The cut: {w} x {h} px of the still at ({x}, {y}), px for px: {place}.', a.crop(box), b.crop(box), diff))
         says.append((called, n, d.size, over, on['a word'], on['the box of a picture or a pip'], on.get('a picture\'s or a pip\'s own px')))
         print('MEASURED', line)
         print('MEASURED', called + ':', rule, rule2)
