@@ -42,6 +42,10 @@ lays a window's cut about the middle of the box of the px that differ at all (th
 instead of at the worst place: a plate is then seen whole, end to end, where the cut is as wide as it. The row says
 which of the two its cut is. Where no px of a window differs the cut is the worst place's, the still's first.
 
+    ... --most
+lays a window's cut at the place where the most px differ AT ALL (not by more than SMALL): for a picture drawn in
+several places of one window whose px differ by a few levels only, so that the cut holds the largest of them.
+
     python3 assets-src/ui-kit/proof_short.py --names <screen>/<moment>
 prints those names for --without (every element of the four carried layouts with a `picture`, the field's tiles
 left out, or whose part is a pip).
@@ -100,9 +104,9 @@ def font(size):
     return ImageFont.truetype(str(FONT), size)
 
 
-def worst(d):
-    """The place of the still where the most px differ by more than SMALL (the first such, from the top left)."""
-    over = (d > SMALL).astype(np.int64)
+def worst(d, level=SMALL):
+    """The place of the still where the most px differ by more than `level` (the first such, from the top left)."""
+    over = (d > level).astype(np.int64)
     s = np.zeros((over.shape[0] + 1, over.shape[1] + 1), dtype=np.int64)
     s[1:, 1:] = over.cumsum(0).cumsum(1)
     w, h = min(CUT[0], d.shape[1]), min(CUT[1], d.shape[0])
@@ -181,7 +185,8 @@ def band(part, moment, main_sha, window, x, y, w, h):
 def main(argv):
     global SAY, STILLS, CUT
     middle = '--middle' in argv        # a window's cut about the middle of what differs (KIT 167)
-    argv = [a for a in argv if a != '--middle']
+    most = '--most' in argv            # a window's cut where the most px differ at all (KIT 167)
+    argv = [a for a in argv if a not in ('--middle', '--most')]
     if '--stills' in argv:             # the stills' folder, under the tree's root (KIT 167)
         i = argv.index('--stills')
         STILLS = ROOT / argv[i + 1]
@@ -235,6 +240,9 @@ def main(argv):
         print('MEASURED', f'{called}: {int(word.sum()):,} px of letters and {int(pic.sum()):,} px of boxes of pictures and pips were looked at')
         x, y, w, h = worst(d)
         place = f'the place of this window where the most px differ by more than {SMALL} levels'
+        if most and n:
+            x, y, w, h = worst(d, 0)
+            place = 'the place of this window where the most px differ at all'
         if middle and n:
             ys, xs = np.nonzero(d)
             x = int(min(max(0, (int(xs.min()) + int(xs.max()) + 1 - w) // 2), d.shape[1] - w))
