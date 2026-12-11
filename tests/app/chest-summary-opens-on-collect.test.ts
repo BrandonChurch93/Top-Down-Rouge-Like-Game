@@ -28,8 +28,9 @@
 //      key, spends no Redraw and collects;
 //   4. A GUARD, green before and after: with the Redraw bought and bright, Tab reaches both `Redraw` and
 //      `COLLECT`, and the key of Reroll's row redraws (l.287).
-// NOT HELD HERE: the controller (the same Focus); the summary after a choice of an evolution or a fusion;
-// the summary of a chest of the most places and of one that pays gold; a built page.
+// HELD IN tests/app/chest-summary-collect-other-ways.test.ts: the controller; the summary after a choice of
+// an evolution or a fusion. NOT HELD: the summary of a chest of the most places and of one that pays gold;
+// a built page.
 // No number of the game is typed: the purchase is the single of the account's own list that gives the ride
 // the Redraw, the controls are the chest binder's own names of them, the key of Reroll is the keys' file's.
 // What is typed is the keyboard's own name of a key (W3C UI Events, KeyboardEvent.code).
