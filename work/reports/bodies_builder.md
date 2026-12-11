@@ -8,6 +8,18 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 11, 2026, 4:40 AM MT, ROW O3087, THE TOUGHER BATTERING RAMMER RULED BAKED (the lead's bod192 of 4:17 AM): MEASURED, NOT STANDING, no head. Working minutes 11216. Takes none.
+
+- ASKED of me: the name `body-la1-battering-rammer-tougher` into RULED of tests/world/bodies/baked.test.ts, and the part as a further picture, form regular, on the Rammer's line of src/world/bodies/index.ts (l.78).
+- MEASURED 4:18 to 4:28 AM, the name alone, one commit over main caf5e0f3 (5e198d1c, never pushed, thrown away): tsc 0; quick list 29 files, 394 passed; 4 scene files 17 passed; build 0; tests/world/bodies 117 files: 1 failed, 2,283 passed, 1 expected fail, 62 skipped. THE RED: tests/world/bodies/baked.test.ts l.256, the ledger names 16 parts, RULED 17. MY FAULT in the reading: I took l.212 ("only a folder that is here is asked") for the whole of it.
+- MEASURED 4:30 to 4:37 AM on the giants painter's 3b5ff22b99051d5ec57e9cc5b1d3868b2c8d2f4c (over main caf5e0f3), tests/world/bodies 128 files: as it stands 4 failed, 2,374 passed, 62 skipped (baked.test.ts the list; outline-judge.test.ts "baked after the judge's run" for enemy_la1_fox_plunder_rider.boss; big/fox.test.ts; big/packed.test.ts). With my two lines in a scratch, no pack: tsc 0; 23 failed in 10 files, 2,358 passed.
+- THE 10 FILES: baked (ledger), boss-flash, outline-judge, rammer-line, tougher-level (5), tougher-more (4), tougher-states (6), tougher (2), big/fox, big/packed.
+- PICK: the order is (a) the giants painter's head, (b) the sheets builder's pack over it (O3088), (c) mine LAST, ONE head over the pack's sha: the two lines, tests/world/bodies/rammer-line.test.ts, and seven records made anew (baked-ledger.json, outline-judge.json, tougher-level.json, tougher-states.json, tougher-more.json, tougher-measures.json with its sheet, boss-flash.json). REASON: baked.test.ts l.256 and tougher.test.ts l.76 hold my lines against the pack; the records are made per line of the bodies. Only (c) goes into a round.
+- COST, STATED from my tools' times: about 4 hours of the seat alone.
+- Said to the lead (bod193), the giants painter, the sheets builder and the keeper, 4:40 to 4:42 AM.
+- O2576, MEASURED for the keeper: tests/world/bodies/sight-glint.test.ts alone on main caf5e0f3, 4:38:27 to 4:38:37 AM: 7 of 7 passed.
+- DISK: 6,193 MB free.
+
 ## Dec 11, 2026, 3:42 AM MT, THE KEEPER'S THREE ROWS (his mail of 3:41 AM) AND THE PROBER'S K1. No head of mine, nothing run. Working minutes 11158. Takes none.
 
 - O2764: the giants painter's, lifted by him. READ on the join afdbda1a: tests/world/bodies/big/tops-every-part.test.ts l.31 holds the note of the mark gone; no expected fail left. Closes at the landing.
