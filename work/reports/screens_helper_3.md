@@ -2,6 +2,33 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 5:54 PM MT: PIECE 17: THE WEAPON ROWS OF THE PAUSE'S BUILD AT TEXT 125 STOOD 3 PX LOW IN A RIDE (floor reader 9's find under row O2487) (over piece 16, 211015decd6aa1bf28c1899acb0cc6e1492d01fe; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
+
+THE FIND (floor reader 9, his mail of 5:06 PM MT): `node tests/ui/words-middle-ride-check.mjs --window=wide --ride=replays/la1-1-death-revive.json --text=125` ends 1: the weapon rows of the Pause's build (plate.row) stand 3 px low on the computer (steps 195 and 5795) and 3.5 to 4 px on the iPad; Text 100 and 150 pass. A first-ten-minutes thing: a player who opens Pause in his first ride at Text 125 meets it.
+
+JUDGED: THE ROW, NOT THE JUDGE. The judge is right by its rule since row O2349 (my e7508cafc of Dec 9, the lead's yes): THE LINE OF A ROW IS THE LOWEST LINE OF ALL ITS WORDS, whichever word's ink ends lowest. The binder's step that sets a row's lines together (src/ui/binders/g2/row-lines.ts `layLines`, the second screens' helper's, his 3e5a84537 of Dec 9, earlier than O2349's cure) still stood the body on the line of the words whose INK ends lowest. At Text 125 alone the label "Damage dealt" comes into the row beside its larger figure: the label's g hangs lowest, its line lies higher than the figure's (3.06 units on the computer, 2.38 on the iPad, 1.70 on the two phones, by a probe in the function, not committed), so the group was stood half of that too low by the judge. The folder's reader (tests/ui/binders/g2-row-lines.ts) read by the same older rule, so the test said 0.90 px where the judge said 3.
+
+WHOSE FILES: both are the second screens' helper's; LENT to me for this one cure by his mail of 5:44 PM MT ("YES: you build it on your line, red first"), with two asks: all of tests/ui/binders run before the push and the rows it moves said; the full sha mailed to him.
+
+WHAT STANDS NOW:
+ - tests/ui/binders/g2-row-lines.ts (RED, 54eb469da): `rowsRead` and `platesRead` read the lowest baseline of all the words; THE LAST LINE of the head says the judge's rule. Read red: tests/ui/binders/pause-row-lines.test.ts THE LINES TOGETHER, 28 of 335 rows more than 2 px off (pause_build_computer_t125 2.40 px, pause_build_ipad_t125 3.44 px); the three other files that read by the reader green.
+ - src/ui/binders/g2/row-lines.ts (CURE, c213b2d22): `layLines` and `layCells` take the lowest baseline of all the bodies; the measure `RULE_PX`, read by nothing more, goes; THE LAST LINE of the head says so.
+
+WHAT IT MOVES (MEASURED by a probe in the two functions over the four test files that read by the reader; the probe is not committed): 72 calls, ALL `layLines` on the weapon rows of the Pause's build at Text 125, in the four families (18 computer, 18 iPad, 18 upright phone, 18 sideways phone). No call of `layCells` (the Pause's stat plate), no row of the Results' revealed weapons, none of the Outfitter's foot. No carried file moves; src/ui/layouts byte for byte.
+
+PICK J7 (the words rule of Dec 7 and the lead's yes on O2349): the binder follows the judge's reading of a row's line and the folder's reader with it; nothing of the judge moves, no tolerance is touched.
+
+MEASURED ON THE BUILT PAGE, by the judge (tests/ui/words-middle-ride-check.mjs, ride replays/la1-1-death-revive.json, Text 125), each run alone:
+ - BEFORE, the page of 35651a5d, computer to step 300: FAIL, "Greatsword / Evolves with Whetstone / Damage dealt / 0 / Rank 1" on plate.row stands 3 px low (floor reader 9's figure, made again by me).
+ - AFTER, the page of c213b2d22: computer, the whole ride (15,053 steps, 12 looks of 6 screens): PASS, 137 words judged on 19 kinds of container, 0 off; across 130 judged, 0 off. iPad, the whole ride (13 looks): PASS, 125 words judged on 17 kinds, 0 off; across 119, 0 off. The first row on the computer: 1 px low. Upright phone and sideways phone to step 300: PASS; the row -1 px and -0.5 px.
+ - NOT RUN on the page: Text 100 and Text 150 (no call of the two functions moves there, by the probe over the tests' cases); the two phones past step 300.
+
+THE SHEET (a working picture; no body on it): /tmp/b/p17/Dusk Knight - Pause build row at Text 125, before and after, computer, c213b2d2 over main 57b00891.jpg, made by /tmp/b/p17/sheet.py, which proves the two stills differ before it writes (18,349 px of the row's crop; the stills differ in the row's words alone, box 1055,405 to 1478,591). Looked at by me: the four lines stand 2 px higher in the right picture.
+
+NEXT, by my own order (the lead's yes of 5:52 PM MT): the screens app builder's lot sa68 (the cut, the chips, flip, the comment), one head; then O2885; then the find's cure (a section's head against its list), a piece of its own.
+
+MEASURES: under this line when the whole run has ended.
+
 ## Dec 10, 2026, 4:55 PM MT: PIECE 16: THE ARMOURY'S JUMP, SECOND PIECE: A SECTION'S HEAD AT THE LIST'S TOP (the screens app builder's yes of 3:07 PM MT) (over piece 15, 8ddb976e067e5b2d2b367f5628804295f2007859; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
 WHAT STOOD (piece 14, pick J1, and its own cost written there): a chip named its section's first tile and the page moved the list the least that showed the tile whole. From above, the section's first row stood at the list's FOOT with its head over it, one row of the section in sight; Weapons pressed after another chip left the list 7, 14, 21 px short of its top.
