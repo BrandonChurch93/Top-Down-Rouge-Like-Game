@@ -1,5 +1,55 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 141: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 4: THE FREEZE, THE WALK, THE WAY ROUND A SOLID
+
+WRITTEN 4:41 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
+over J 140's 2836df0b (the tests and this record). Never rebased, never forced. By the lead's bb57 and bb69.
+
+THE LOT: src/sim/boss/index.ts: frozen, holdClocks, paceOf, walk, wayRound, holdInRing. 51 changes laid, one
+rule line at a time in the working copy, the file put back after each. No source line is changed in this head.
+(My mail of 4:18 AM said 43 laid: a miscount of mine; 51 is the count of the sweep's own list.)
+
+MEASURED: 35 of 51 were red under 18 files of these rules. The 16 that stood green there stood green under
+a wider list too (41 files: 745 passed, 62 skipped, 2 todo, each of the 16).
+
+SEVEN OF THE 16 are each MEASURED RED under the new file tests/sim/boss/walk-lot4.test.ts (12 tests, green
+on the clean tree; each change turns 2 of the 12 red, the giant's and the Breaker's):
+
+- frozen: the entry is held by a Freeze. The PICK of frozen: the entry keeps its time.
+- holdClocks: an opening's end moves though the boss is shut. The contract: "the tick the opening ends".
+- wayRound: the feelers are not cut to the walk left. A solid behind the knight turned the boss aside.
+- wayRound: the farthest hit is taken. "The solid felt first."
+- wayRound: with the solid's middle on the way, the other side. "The side the boss entered by."
+- walk: it turns at the wall again and again. "Once for that solid": 12 turns for 1.
+- walk: it is not put back out of a solid. Its body lay 0.045 L inside the solid in the corner.
+
+SAID PLAINLY: every scene is laid by the test's hand on the boss's fixture, in a rest the test holds open so
+the walk alone is seen. The corner's solid is the test's own, longer than the ring is wide; the lock leaves
+none such across a ring in play. The tests hold the readings, not a ride.
+
+NINE STAND GREEN STILL, NOT HELD by a test, named as no fault today:
+
+- holdClocks, `from` not moved: no line reads `from` in a held phase, and every strike writes it anew.
+- paceOf, a giant of no name: kindOf names a fight a giant only where its name is built, so none is.
+- wayRound, a stop in the solid counted open: the sweep that follows meets the same solid, but for a shell
+  of the arithmetic's own width.
+- wayRound, three resets of the turned mark (the turn dropped; nothing felt; a new solid): each is covered
+  by the other two. Any one may go; not all three.
+- wayRound, no feeler rays, and the rays leaving the middle: the body's own sweep (the PICK) feels all a ray
+  of the rim feels, but for the same shell. The two rays of BALANCE-feel.md l.331 are built and add nothing.
+- wayRound, the tie where the solid's edge is square to the way: a tie of exact numbers; no scene of mine
+  lands on it.
+
+SEEN ON THE WAY, no fault in play: with a made solid from wall to wall and the boss on the open side, the
+kept turn is dropped where the wall pulls the body beyond the feelers' length, and the boss walks from wall
+to wall for as long as the rest is held (13 turns in the test's time). No solid of a locked ring lies so.
+
+THE ROW O3090 (the keeper's number, 4:31 AM MT; the lead's ruling bb69): the way-out check tries straight
+rides alone; a gap, owner me, A MOVER, after this lot, a failing test first on the roles' builder's scenes.
+
+ALSO RUN, green: steer, kept-turn, freeze, solids, engine-math, no-clock with the new file (7 files, 65
+passed); tsc clean; the skips list checks. NOT RUN: the whole list. No file of another hand is touched.
+
 ## J 140: NO MOVER, TESTS ALONE. A SWEEP OF MY OWN RULES, LOT 3: THE CLEARING, THE ENTRY, THE FIGHT'S FIRST TICK
 
 WRITTEN 3:46 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep1, one commit
