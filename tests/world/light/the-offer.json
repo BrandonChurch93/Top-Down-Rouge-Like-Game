@@ -1,6 +1,6 @@
 {
  "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
- "what": "What the floors' seat offers for the light, and what it was measured on. Read by tests/world/light/flash-offer.test.ts. A working look under the guard: in no land's look, not on main (the lead's fb44 and fb48). As it stands: NO LIGHT IS OFFERED. What stands is the game as it is on main, with no light pass at all. The plan's named fallback as this seat's code lays it (the coded shadows) is measured as a thing of its own under `plansFallback` (tests/world/light/flash-fallback.test.ts) and fails (b) too. The lights tried are kept below with what the records say of each.",
+ "what": "What the floors' seat offers for the light, and what it was measured on. Read by tests/world/light/flash-offer.test.ts. A working look under the guard: in no land's look, not on main (the lead's fb44 and fb48). As it stands: NO LIGHT IS OFFERED. What stands is the game as it is on main, with no light pass at all. Since Dec 11, 2026, 4:18 PM MT the stretches are main c8fa7029's own (`theRidesAreMains`). The lights tried are kept below with what the records say of each on those stretches. The plan's named fallback as this seat's code lays it (the coded shadows) is a thing of its own under `plansFallback` (tests/world/light/flash-fallback.test.ts): ridden on main's two stretches Dec 11, 2026, 4:31 to 4:49 PM MT, it fails (b) on level 5 and lays a blink at two places, so it is not offered either.",
  "land": "LA1",
  "bar": {
   "blockCssPx": 60,
@@ -11,7 +11,7 @@
   "word": "nolight",
   "look": null,
   "is": "NO LIGHT PASS AT ALL: the game as it stands on main, where neither the light map, nor the grade, nor a coded shadow of the light's is laid (the lead's fb48). CORRECTED Dec 11, 2026, 10:59 AM MT: until then this line called it 'THE PLAN'S NAMED FALLBACK'. It is not. kit/03-METHOD.md l.154 names 'no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself', and the light's code lays that with coded shadows the game on main has not: see `plansFallback`, where it is measured by the one method and fails (b). A PICK of the floors' seat by the lead's fb53 ('Your pick between f, h or a third stands by rule 24, with a failing test first that holds (b)'), in the place of offer h.",
-  "whyThisOne": "(b) of the lead's fb53 is held on EVERY stretch measured, and on the third stretch (level 5's crowd, steps 37876 to 38055 of this tree's ride) every light tried lays more px of flashing blocks in one field than the game has without it at the bar's block: the light as the look stands, offers f and h, and the two slower ones. Offer h, the pick until that stretch was ridden, holds (b) on the two older stretches and fails it on the crowd, where it also lays more transitions in three places than the game has there (the lead's fb54, term 2). No light measured holds (b) on all three, and the plan's fallback as laid does not either (`plansFallback`); what holds it is no light pass at all. The lights stay under `tried`, to be ridden anew on main's rides after the merge and again on the effects painter's cure.",
+  "whyThisOne": "ON MAIN c8fa7029's RIDES (MEASURED Dec 11, 2026, 3:22 to 4:18 PM MT; the lead's fb57: 'ride rule 28, f and h anew on his stretches and name the first that holds (b); else the fallback stays'): on the first level nothing flashes at the bar's block with any of the three or without them. On level 5's crowd (steps 37876 to 38055) the game without the light reads 40,560 CSS px2 of flashing blocks in one field in its worst second (1.859 of the guide's safe area). The light as the look stands (rule 28) reads 33,360 (1.529): by the area it holds (b), but it lays more transitions than the game has in 10 places, each a place that flashes with it and in no second without it, so it is not offered (the lead's fb54, term 2, as ruled in fb57: 'a light that lays more transitions than the game in a place is not offered'). Offer f reads 41,216 (1.889) and offer h 44,160 (2.023): each fails (b) by the area and lays one such place (row 10, column 11). No light of the three holds (b) and lays no blink; what does is no light pass at all. And (a) holds for none: the game alone is over the bar there, which is the effects painter's to cure first. The two slower lights (offers i and e) were tried on the older ride's crowd alone and are not ridden on main's (the lead's fb57: 'no fourth light is tried before his cure is named').",
   "whatALightMustDoToBeOffered": "Be named under `tried`, be measured on every stretch, fail (b) on none, lay more transitions than the game in no place counted: tests/world/light/flash-offer.test.ts holds the file to that before `light` may name it."
  },
  "tried": [
@@ -19,116 +19,92 @@
    "word": "rule28",
    "look": null,
    "is": "THE LIGHT AS THE LOOK STANDS: the land's own look, src/core/look/index.ts as rule 28 left it, no line moved (the lead's fb44). Ridden on every stretch beside the game without the light.",
-   "saidToTheLead": "the mail FB53 of this seat, Dec 11, 2026, that goes with this head",
+   "saidToTheLead": "the mail FB57 of this seat, Dec 11, 2026: on main's ride of level 5's crowd it lays more transitions than the game has in 10 places (before, on this tree's older rides: the mail FB53)",
    "lookLaid": "694409fcc86382aee8e411f02dce4883250597ec6dc6dffaaf41d57cb7f2c522",
    "standing": {
     "notMeasuredOn": [],
     "atTheBarsBlock": {
      "LA1.1 wide from step 11044": {
       "withoutCssPx2": 0,
-      "withTheLightCssPx2": 3600
-     },
-     "LA1.5 wide from step 25595": {
-      "withoutCssPx2": 32220,
-      "withTheLightCssPx2": 46620
+      "withTheLightCssPx2": 0
      },
      "LA1.5 wide from step 37876": {
-      "withoutCssPx2": 25856,
-      "withTheLightCssPx2": 26160
+      "withoutCssPx2": 40560,
+      "withTheLightCssPx2": 33360
      }
     },
-    "failsBOn": [
-     "LA1.1 wide from step 11044",
-     "LA1.5 wide from step 25595",
-     "LA1.5 wide from step 37876"
-    ],
-    "placesNotCountedOn": [
-     "LA1.1 wide from step 11044"
-    ],
+    "failsBOn": [],
+    "placesNotCountedOn": [],
     "blinksTheLightLays": [
      {
-      "stretch": "LA1.5 wide from step 25595",
-      "row": 11,
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 6,
+      "col": 11,
+      "transitionsWithout": 12,
+      "transitionsWithTheLight": 18
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 6,
+      "col": 13,
+      "transitionsWithout": 16,
+      "transitionsWithTheLight": 17
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 6,
       "col": 14,
+      "transitionsWithout": 15,
+      "transitionsWithTheLight": 16
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 6,
+      "col": 15,
+      "transitionsWithout": 17,
+      "transitionsWithTheLight": 19
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 9,
+      "col": 10,
       "transitionsWithout": 10,
+      "transitionsWithTheLight": 16
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 9,
+      "col": 12,
+      "transitionsWithout": 12,
+      "transitionsWithTheLight": 19
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 9,
+      "col": 20,
+      "transitionsWithout": 10,
+      "transitionsWithTheLight": 14
+     },
+     {
+      "stretch": "LA1.5 wide from step 37876",
+      "row": 10,
+      "col": 21,
+      "transitionsWithout": 8,
       "transitionsWithTheLight": 12
      },
      {
-      "stretch": "LA1.5 wide from step 25595",
+      "stretch": "LA1.5 wide from step 37876",
       "row": 11,
-      "col": 19,
-      "transitionsWithout": 6,
-      "transitionsWithTheLight": 10
-     },
-     {
-      "stretch": "LA1.5 wide from step 25595",
-      "row": 12,
-      "col": 19,
-      "transitionsWithout": 8,
-      "transitionsWithTheLight": 13
-     },
-     {
-      "stretch": "LA1.5 wide from step 25595",
-      "row": 13,
-      "col": 18,
+      "col": 17,
       "transitionsWithout": 16,
       "transitionsWithTheLight": 18
      },
      {
       "stretch": "LA1.5 wide from step 37876",
-      "row": 3,
-      "col": 16,
-      "transitionsWithout": 7,
-      "transitionsWithTheLight": 13
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 5,
-      "col": 16,
-      "transitionsWithout": 9,
-      "transitionsWithTheLight": 13
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 5,
+      "row": 12,
       "col": 17,
-      "transitionsWithout": 10,
-      "transitionsWithTheLight": 14
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 6,
-      "col": 19,
-      "transitionsWithout": 10,
-      "transitionsWithTheLight": 12
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 7,
-      "col": 16,
       "transitionsWithout": 14,
-      "transitionsWithTheLight": 18
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 10,
-      "col": 20,
-      "transitionsWithout": 10,
-      "transitionsWithTheLight": 11
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 12,
-      "col": 12,
-      "transitionsWithout": 8,
-      "transitionsWithTheLight": 14
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 12,
-      "col": 15,
-      "transitionsWithout": 18,
-      "transitionsWithTheLight": 20
+      "transitionsWithTheLight": 17
      }
     ]
    }
@@ -137,7 +113,7 @@
    "word": "uptopainting",
    "look": "tests/world/light/dev/film-way-f-the-light-up-to-the-painting.json",
    "is": "OFFER f, the light up to the painting: a field a little darker, the weapons' light lifting the ground back to the painting and no further.",
-   "saidToTheLead": "ruled on by the lead for its px (as tests/world/light/flash-offer.test.ts quotes him: 'offer f (3,600 px more) does not' meet (b)); its one place of more transitions (the crowd, row 3 col 16, found Dec 11, 2026, 9:55 AM MT) goes in the next mail of this seat to the lead, FB54",
+   "saidToTheLead": "the mail FB57 of this seat, Dec 11, 2026: on main's ride of level 5's crowd it fails (b) by 656 CSS px2 and lays one place of more transitions, row 10, column 11 (before, on this tree's older rides: ruled on by the lead for its px, as tests/world/light/flash-offer.test.ts quotes him, and the mail FB54)",
    "lookLaid": "7d658aabeecee0d13d26eccb9444d2d736f5e1ee1646a71691ff56e293cfe851",
    "standing": {
     "notMeasuredOn": [],
@@ -146,27 +122,22 @@
       "withoutCssPx2": 0,
       "withTheLightCssPx2": 0
      },
-     "LA1.5 wide from step 25595": {
-      "withoutCssPx2": 32220,
-      "withTheLightCssPx2": 35820
-     },
      "LA1.5 wide from step 37876": {
-      "withoutCssPx2": 25856,
-      "withTheLightCssPx2": 32400
+      "withoutCssPx2": 40560,
+      "withTheLightCssPx2": 41216
      }
     },
     "failsBOn": [
-     "LA1.5 wide from step 25595",
      "LA1.5 wide from step 37876"
     ],
     "placesNotCountedOn": [],
     "blinksTheLightLays": [
      {
       "stretch": "LA1.5 wide from step 37876",
-      "row": 3,
-      "col": 16,
-      "transitionsWithout": 7,
-      "transitionsWithTheLight": 10
+      "row": 10,
+      "col": 11,
+      "transitionsWithout": 12,
+      "transitionsWithTheLight": 14
      }
     ]
    }
@@ -176,8 +147,8 @@
    "look": "tests/world/light/dev/film-way-h-a-darker-field-and-the-light-up-to-the-painting.json",
    "placesNamed": true,
    "is": "OFFER h, a darker field and the light up to the painting (rule 28's times kept). The pick of this seat from the lead's fb54 (7:54 AM MT) until the crowd of level 5 was ridden (8:58 AM MT, the red head 661c3453).",
-   "whatTheSeriesShow": "STATED, read from the tool's reduced runs block by block (no test holds it): under the darker field the ground of a place swings with the weapons' light between the field alone and the painting. On this floor that swing is near the guide's change of relative luminance of itself; laid over a dip or a rise of the game's that is under the guide's change alone, it is over it. And what is drawn after the light is not dimmed with the ground (kit/03-METHOD.md l.152), so a rise of the game's that is just under the guide's change over the painting is just over it over the darker field. CORRECTED Dec 11, 2026, 10:59 AM MT: at row 3, column 16 of the crowd the coded shadows alone lay the three transitions (see `plansFallback`); what is said here of the light's swing was not the whole cause at that place.",
-   "saidToTheLead": "the mail FB53 of this seat, Dec 11, 2026, that goes with this head",
+   "whatTheSeriesShow": "STATED, read from the tool's reduced runs block by block (no test holds it), first on this tree's older rides and again on main's (Dec 11, 2026, 4:22 PM MT): under the darker field the ground of a place is a little darker than the painting's, and what is drawn after the light is not dimmed with it (kit/03-METHOD.md l.152). So a rise or a dip of the game's own that is just under the guide's change over the painting is just over it over the darker field, and now and then the other way. On main's crowd both new places are of that kind (`watched.newPlaces`): at row 10, column 11 a rise of 0.10 of relative luminance becomes one of 0.11 and a pair of transitions more; at row 12, column 17 two small dips cross the guide's change, one each way, and the count stays. On the older ride the ground also swung with the weapons' light between the field alone and the painting, and at its row 3, column 16 the coded shadows alone laid three transitions (CORRECTED Dec 11, 2026, 10:59 AM MT; see `plansFallback`).",
+   "saidToTheLead": "the mail FB57 of this seat, Dec 11, 2026: on main's ride of level 5's crowd it fails (b) by 3,600 CSS px2 and lays one place of more transitions, row 10, column 11 (before, on this tree's older rides: the mail FB53)",
    "lookLaid": "d227e4bfb426d1aa336bc6dff72aad7b07164ed043dfdb82f9f42439d5f01d8d",
    "standing": {
     "notMeasuredOn": [],
@@ -186,13 +157,9 @@
       "withoutCssPx2": 0,
       "withTheLightCssPx2": 0
      },
-     "LA1.5 wide from step 25595": {
-      "withoutCssPx2": 32220,
-      "withTheLightCssPx2": 31260
-     },
      "LA1.5 wide from step 37876": {
-      "withoutCssPx2": 25856,
-      "withTheLightCssPx2": 32400
+      "withoutCssPx2": 40560,
+      "withTheLightCssPx2": 44160
      }
     },
     "failsBOn": [
@@ -202,24 +169,10 @@
     "blinksTheLightLays": [
      {
       "stretch": "LA1.5 wide from step 37876",
-      "row": 3,
-      "col": 16,
-      "transitionsWithout": 7,
-      "transitionsWithTheLight": 10
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 5,
-      "col": 19,
-      "transitionsWithout": 9,
-      "transitionsWithTheLight": 12
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 7,
-      "col": 16,
-      "transitionsWithout": 14,
-      "transitionsWithTheLight": 18
+      "row": 10,
+      "col": 11,
+      "transitionsWithout": 12,
+      "transitionsWithTheLight": 14
      }
     ]
    }
@@ -229,40 +182,18 @@
    "look": "tests/world/light/dev/film-way-i-a-darker-field-and-a-slow-light-up-to-the-painting.json",
    "ridden": false,
    "leadSteps": 120,
-   "is": "OFFER i, offer h with a light that rises and falls slowly: tried on the crowd alone, to see whether the light's own fall was the cause. Worse than h there; laid by, not ridden anew.",
+   "is": "OFFER i, offer h with a light that rises and falls slowly: tried on the crowd alone, to see whether the light's own fall was the cause. Worse than h there; laid by, not ridden anew. NOT RIDDEN ON MAIN'S RIDES: its records are of this tree's older crowd alone (the lead's fb57: 'no fourth light is tried before his cure is named').",
    "saidToTheLead": "the mail FB53 of this seat, Dec 11, 2026, that goes with this head",
    "lookLaid": "6b8ad2350bbc022acc04e3b48d5f4da6ad4657fb8cd1f7c79c57b3c4ed934ef0",
    "standing": {
     "notMeasuredOn": [
      "LA1.1 wide from step 11044",
-     "LA1.5 wide from step 25595"
-    ],
-    "atTheBarsBlock": {
-     "LA1.5 wide from step 37876": {
-      "withoutCssPx2": 25856,
-      "withTheLightCssPx2": 37320
-     }
-    },
-    "failsBOn": [
      "LA1.5 wide from step 37876"
     ],
+    "atTheBarsBlock": {},
+    "failsBOn": [],
     "placesNotCountedOn": [],
-    "blinksTheLightLays": [
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 7,
-      "col": 16,
-      "transitionsWithout": 14,
-      "transitionsWithTheLight": 18
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 10,
-      "col": 19,
-      "transitionsWithout": 14,
-      "transitionsWithTheLight": 16
-     }
-    ]
+    "blinksTheLightLays": []
    }
   },
   {
@@ -270,91 +201,27 @@
    "look": "tests/world/light/dev/film-way-e-a-slow-glow-and-weaker.json",
    "ridden": false,
    "leadSteps": 120,
-   "is": "OFFER e, the painting's own field with a weaker light that rises and falls slowly: tried on the crowd alone, to see whether the darker field was the cause. Worse than the light as the look stands there; laid by, not ridden anew.",
+   "is": "OFFER e, the painting's own field with a weaker light that rises and falls slowly: tried on the crowd alone, to see whether the darker field was the cause. Worse than the light as the look stands there; laid by, not ridden anew. NOT RIDDEN ON MAIN'S RIDES: its records are of this tree's older crowd alone (the lead's fb57: 'no fourth light is tried before his cure is named').",
    "saidToTheLead": "the mail FB53 of this seat, Dec 11, 2026, that goes with this head",
    "lookLaid": "c851059ed8e5596d4e44d9ba3657d18052fa053ad1f386af89312003d795a2c3",
    "standing": {
     "notMeasuredOn": [
      "LA1.1 wide from step 11044",
-     "LA1.5 wide from step 25595"
-    ],
-    "atTheBarsBlock": {
-     "LA1.5 wide from step 37876": {
-      "withoutCssPx2": 25856,
-      "withTheLightCssPx2": 29456
-     }
-    },
-    "failsBOn": [
      "LA1.5 wide from step 37876"
     ],
+    "atTheBarsBlock": {},
+    "failsBOn": [],
     "placesNotCountedOn": [],
-    "blinksTheLightLays": [
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 3,
-      "col": 16,
-      "transitionsWithout": 7,
-      "transitionsWithTheLight": 10
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 5,
-      "col": 16,
-      "transitionsWithout": 9,
-      "transitionsWithTheLight": 11
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 5,
-      "col": 17,
-      "transitionsWithout": 10,
-      "transitionsWithTheLight": 12
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 6,
-      "col": 19,
-      "transitionsWithout": 10,
-      "transitionsWithTheLight": 12
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 7,
-      "col": 16,
-      "transitionsWithout": 14,
-      "transitionsWithTheLight": 16
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 10,
-      "col": 19,
-      "transitionsWithout": 14,
-      "transitionsWithTheLight": 16
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 12,
-      "col": 12,
-      "transitionsWithout": 8,
-      "transitionsWithTheLight": 14
-     },
-     {
-      "stretch": "LA1.5 wide from step 37876",
-      "row": 12,
-      "col": 15,
-      "transitionsWithout": 18,
-      "transitionsWithTheLight": 20
-     }
-    ]
+    "blinksTheLightLays": []
    }
   }
  ],
  "without": "nolight",
  "offered": false,
- "whyNotOffered": "No light holds (b) on every stretch (see `tried`), so the game as on main stands, with no light pass, and `offered` is false by the test. And fb53: 'Until (a) holds the light stays not offered': level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
- "theRidesAreOlderThanMains": "MEASURED Dec 11, 2026, 8:08 AM MT at the host, after the effects painter's mail of 8:06 AM MT: both stretches below were ridden on the stored rides as they stand in this seat's tree (117 commits over and 1,282 behind main 567ee9a466656a93f6da0c69238ac5473a6f54e5). On that main both files are OTHER rides, stored anew (their git blobs are named with each stretch). So what this file says of (b) holds on the rides named here by their bytes and is NOT MEASURED on main's rides: the page of this tree cannot ride them, its rules are older. The crowd of level 5 that reads over the bar with no light is in no stored ride of that main. To be ridden anew, with main's rules under this seat's page: the first level at steps 11044 to 11223 of main's ride, and level 5 at the stretch the effects painter names (his pick of 8:06 AM MT: steps 19084 to 19263 of main's ride).",
+ "whyNotOffered": "On main's rides no light of the three holds (b) and lays no blink on level 5's crowd (see `light.whyThisOne` and `tried`), so the game as on main stands, with no light pass, and `offered` is false by the test. And fb53: 'Until (a) holds the light stays not offered': level 5 reads 1.859 of the guide's safe area with no light at all against the bar's 0.8; that cure is the effects painter's and comes first. The three are ridden again when his cure lies under main (the lead's fb57).",
+ "theRidesAreMains": "MEASURED Dec 11, 2026, 3:22 to 4:18 PM MT: both stretches below are ridden on main c8fa7029d88c70e47457b27133c6221084672c38's own stored rides (each file's git blob is the one the method's owner named, read by git hash-object before the ride; `rideGitBlob` with each stretch), under a head whose src is that main's own (`git diff --quiet c8fa7029 HEAD -- src`, exit 0), with the tool at the rev under `riddenWith`, at the method's share of the tick. At blocks of 10 CSS px the game without the light reads 2.371 of the guide's safe area on the first level and 3.835 on level 5, and at the bar's block 0 and 1.859: the figures the method's owner states for the same stretches (`toRideOnMain`), so the two seats measure one thing (the lead's fb48). Until this ride the file held this tree's older rides (117 commits over and 1,282 behind main 567ee9a4 then) and a third stretch, level 5 from step 25595, that is no stretch of main's and is no longer held; its records stay in the proof folder as they were made.",
  "toRideOnMain": {
-  "what": "The stretches to ride anew now that main c8fa7029 (the sixth round on it) lies under this seat's head (the join 54762c5d of Dec 11, 2026, 2:43 PM MT), with tests/world/light/dev/ride-the-offer.mjs. Named by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). His figures are his own, STATED here; none is measured by this seat.",
+  "what": "The stretches named for main c8fa7029 (the sixth round on it) by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). RIDDEN Dec 11, 2026, 3:22 to 4:18 PM MT with tests/world/light/dev/ride-the-offer.mjs (`--main --write --stands`): they are the file's `stretches` now. His figures are his own, STATED here; this seat's records of the same stretches read the same for the game without the light (`theRidesAreMains`).",
   "main": "c8fa7029d88c70e47457b27133c6221084672c38",
   "stretches": [
    {
@@ -390,50 +257,26 @@
   {
    "level": "LA1.1",
    "ride": "judged/la1-1-none-seed-20261202-wide.json",
-   "rideSha256": "692119f4c7bdfef68226b7f8ba753c6e64681d20db04e0866d82c6257e4bda0c",
-   "rideGitBlob": "6ae0d7ada38dcd675479c3d6d200c4098d624cd8",
-   "rideOnMain567ee9a4": {
-    "gitBlob": "100c4fda1354bfdb36a2071f2a6344544a938a8e",
-    "said": "47,742 steps, cleared; on that main another ride of 47,754 steps by the effects painter (STATED), in which steps 11044 to 11223 stand and which he measured"
-   },
    "steps": [
     11044,
     11223
    ],
    "window": "wide",
-   "record": "flash-guide at the share 0, the effects painter's window of the first level on the computer, with two lights up to the painting.json"
-  },
-  {
-   "level": "LA1.5",
-   "ride": "judged/la1-5-none-seed-20261202-wide.json",
-   "rideSha256": "bc09adaf05140ab4f4542831f968c5b446bb456e7ffdf833b056098bc6d5806b",
-   "rideGitBlob": "1e01226db96a7307596a902637825f2605a536d1",
-   "rideOnMain567ee9a4": {
-    "gitBlob": "519c764c6a3355646e736592d9599109df9b2e40",
-    "said": "44,514 steps, cleared; on that main another ride of 19,321 steps in which the knight dies, by the effects painter (STATED): steps 25595 to 25774 are NOT in it"
-   },
-   "steps": [
-    25595,
-    25774
-   ],
-   "window": "wide",
-   "record": "flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json",
-   "places": "places of flashes at the share 0, the effects painter's window of level 5 on the computer.json"
+   "rideSha256": "953003d1dc7f4452a87cd45b5998b88c913f16b8a7bae4e6970bac5d172ccf8e",
+   "rideGitBlob": "be7fc95294067737ae372370ef5dd695e1f49f4d",
+   "record": "flash-guide of the offer, LA1.1 on the computer, steps 11044 to 11223.json",
+   "places": "places of flashes of the offer, LA1.1 on the computer, steps 11044 to 11223.json"
   },
   {
    "level": "LA1.5",
    "ride": "replays/la1-5-all-seed-0.json",
-   "rideSha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
-   "rideGitBlob": "08108d2c0c9aef5914d70584046305dbe9f7379c",
-   "rideOnMain567ee9a4": {
-    "gitBlob": "beb1a7133108fc1abb76f47487cb4ec7915643d9",
-    "said": "41,988 steps here, cleared; on that main another ride of 41,995 steps by the effects painter (STATED), whose steps 37876 to 38055 he names the crowd the cure is measured on. The same steps are ridden here on this tree's OLDER ride: a crowd of this tree, not his."
-   },
    "steps": [
     37876,
     38055
    ],
    "window": "wide",
+   "rideSha256": "8afe00259e283cc876a67b33eea86ce1265feebcf18146a7594f44faf6333f42",
+   "rideGitBlob": "785169a05dbcf0024f6437543e9f3e80fb4f1694",
    "record": "flash-guide of the offer, LA1.5 on the computer, steps 37876 to 38055.json",
    "places": "places of flashes of the offer, LA1.5 on the computer, steps 37876 to 38055.json"
   }
@@ -446,54 +289,43 @@
  "watched": {
   "what": "NO BAR (the lead's fb54, Dec 11, 2026, 7:54 AM MT): the count of flashing places block by block, by tests/world/light/dev/flash-places.py around the one tool's own functions. `counts`: stretch by stretch, the places without a light and with each light counted. `newPlaces`: of the light offered and of each tried light marked `placesNamed`, each place that flashes with that light and in no second without it, where it lies, with its blinks and its cause, so that the effects painter's cure of the game's own blinks can be read against it. A new place that holds more transitions with the light than without it is no watched figure: it is listed in that light's `standing.blinksTheLightLays` and goes to the lead (his term 2).",
   "counts": {
-   "LA1.1 wide from step 11044": "no record of places",
-   "LA1.5 wide from step 25595": {
-    "without": 18,
+   "LA1.1 wide from step 11044": {
+    "without": 0,
     "with": {
      "rule28": {
-      "places": 22,
-      "new": 5,
-      "gone": 1
+      "places": 0,
+      "new": 0,
+      "gone": 0
      },
      "uptopainting": {
-      "places": 18,
-      "new": 1,
-      "gone": 1
+      "places": 0,
+      "new": 0,
+      "gone": 0
      },
      "darkerfield": {
-      "places": 17,
-      "new": 1,
-      "gone": 2
+      "places": 0,
+      "new": 0,
+      "gone": 0
      }
     }
    },
    "LA1.5 wide from step 37876": {
-    "without": 26,
+    "without": 43,
     "with": {
      "rule28": {
-      "places": 26,
+      "places": 46,
       "new": 10,
-      "gone": 10
+      "gone": 7
      },
      "uptopainting": {
-      "places": 26,
+      "places": 40,
       "new": 1,
-      "gone": 1
+      "gone": 4
      },
      "darkerfield": {
-      "places": 28,
-      "new": 3,
-      "gone": 1
-     },
-     "slowdarker": {
-      "places": 27,
+      "places": 40,
       "new": 2,
-      "gone": 1
-     },
-     "slowweak": {
-      "places": 32,
-      "new": 9,
-      "gone": 3
+      "gone": 5
      }
     }
    }
@@ -503,262 +335,142 @@
     "light": "darkerfield",
     "level": "LA1.5",
     "window": "wide",
-    "stretchBeginsAtStep": 25595,
-    "row": 13,
-    "col": 18,
+    "stretchBeginsAtStep": 37876,
+    "row": 10,
+    "col": 11,
     "where": {
      "blockCssPx": 60,
      "cssPxOfItsCorner": [
+      660,
+      600
+     ],
+     "cssPxOfItsFarCorner": [
+      720,
+      660
+     ],
+     "ofTheWindow": "a place of the screen, from its top left"
+    },
+    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
+    "mostFlashesInASecond": {
+     "without": 3,
+     "with": 4
+    },
+    "transitionsAtPictures": {
+     "without": [
+      "+10",
+      "-19",
+      "+43",
+      "-50",
+      "+85",
+      "-89",
+      "+133",
+      "-138",
+      "+151",
+      "-157",
+      "+164",
+      "-166"
+     ],
+     "with": [
+      "+10",
+      "-19",
+      "+43",
+      "-49",
+      "+85",
+      "-89",
+      "+133",
+      "-138",
+      "+151",
+      "-158",
+      "+164",
+      "-166",
+      "+170",
+      "-173"
+     ]
+    },
+    "theBlinks": "The game's own, with the light and without it, six blinks (a rise and its fall each): pictures 10 to 19, 43 to 50, 85 to 89, 133 to 138, 151 to 157 and the burst at 164 to 166. With the light one pair more, after the burst: a rise at picture 170 and its fall at 173. Steps 37886 to 38049 of the ride hold them all (main c8fa7029's ride of level 5, the stretch the effects painter named).",
+    "cause": "THE DARKER GROUND UNDER WHAT IS NOT DIMMED (the lead's fb54, term 2), read from the reduced runs of the block on main's ride, Dec 11, 2026, 4:22 PM MT (STATED). The same events of the game's stand with the light and without it. The pair more is a rise that is just under the guide's change without the light and just over it with it: from picture 167 to 170 the block goes from 0.30 of relative luminance to 0.40 without the light and from 0.28 to 0.39 with it, and falls back by 173 (to 0.25 and to 0.23). What is drawn after the light keeps its value; the ground under it is a little darker; the change between them is a little larger. One second then holds 4 flashes where the game has 3. It is listed in this light's `standing.blinksTheLightLays` (14 transitions with it, 12 without). The same place is new under the light up to the painting alone (`uptopainting`, whose places are not named one by one)."
+   },
+   {
+    "light": "darkerfield",
+    "level": "LA1.5",
+    "window": "wide",
+    "stretchBeginsAtStep": 37876,
+    "row": 12,
+    "col": 17,
+    "where": {
+     "blockCssPx": 60,
+     "cssPxOfItsCorner": [
+      1020,
+      720
+     ],
+     "cssPxOfItsFarCorner": [
       1080,
       780
      ],
-     "cssPxOfItsFarCorner": [
-      1140,
-      840
-     ],
      "ofTheWindow": "a place of the screen, from its top left"
     },
-    "pictureIsStep": "picture 0 is step 25595 of the ride; a transition at picture p falls on step 25595 + p",
+    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
     "mostFlashesInASecond": {
      "without": 3,
      "with": 4
     },
     "transitionsAtPictures": {
      "without": [
-      "+16",
-      "-37",
-      "+40",
-      "-41",
-      "+71",
-      "-74",
-      "+78",
-      "-85",
-      "+100",
-      "-103",
-      "+130",
-      "-133",
-      "+158",
-      "-161",
-      "+164",
-      "-167"
-     ],
-     "with": [
-      "+34",
-      "-37",
-      "+40",
-      "-41",
-      "+71",
-      "-74",
-      "+78",
-      "-83",
-      "+100",
-      "-103",
-      "+130",
-      "-133",
-      "+158",
-      "-161",
-      "+164",
-      "-168"
-     ]
-    },
-    "theBlinks": "Four blinks of the game's own, with the light and without it (a rise and its fall each): the rise before picture 37 and the fall at 37; 40 and 41; 71 and 74; 78 and the fall after it. Steps 25611 to 25680 of the ride hold them all.",
-    "cause": "The same four blinks stand in the place with the light and without it (the same eight transitions between pictures 16 and 85, and 16 each over the stretch). Without the light the first rise is counted at picture 16 and the last fall at 85, so no one second holds more than 7 of them; under the darker field the first rise is counted at picture 34 (the small rise before it no longer makes the guide's change) and the last fall at 83, so one second holds all 8. The light lays no blink there; the edge of a second moved over the game's own."
-   },
-   {
-    "light": "darkerfield",
-    "level": "LA1.5",
-    "window": "wide",
-    "stretchBeginsAtStep": 37876,
-    "row": 3,
-    "col": 16,
-    "where": {
-     "blockCssPx": 60,
-     "cssPxOfItsCorner": [
-      960,
-      180
-     ],
-     "cssPxOfItsFarCorner": [
-      1020,
-      240
-     ],
-     "ofTheWindow": "a place of the screen, from its top left"
-    },
-    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
-    "transitionsAtPictures": {
-     "without": [
-      "+104",
-      "-110",
-      "+112",
-      "-115",
-      "+121",
-      "-135",
-      "+149"
-     ],
-     "with": [
-      "-45",
-      "+62",
-      "-100",
-      "+105",
-      "-110",
-      "+112",
-      "-115",
-      "+124",
-      "-138",
-      "+149"
-     ]
-    },
-    "theBlinks": "The game's own, with the light and without it: the burst at pictures 104 to 115 (two rises and two falls), the rise back at 121 to 124, the dark pass that ends the second at 135 to 138, lifted at 149. With the light three transitions more, before them: a fall at picture 45, a rise at 62, a fall at 100. Steps 37921 to 38025 of the ride hold them all.",
-    "cause": "A BLINK THE LIGHT HELPS LAY (the lead's fb54, term 2), read from the reduced runs of the block (STATED). Without the light the ground of the place stands near 0.28 of relative luminance and the game's dip at pictures 41 to 47 goes to 0.20: under the guide's change, no transition. Under the darker field the same ground swings with the weapons' light between 0.17 (the field alone) and 0.25 (lit up to the painting): the light is falling as the game's dip comes (0.25 at picture 38, 0.12 at 47), rises again by 62 to 72 (0.26) and falls by 100 (0.14). Each of the three is over the guide's change only as the light's swing and a change of the game's laid together; one second then holds 4 flashes where the game has 3. CORRECTED Dec 11, 2026, 10:59 AM MT: the plan's fallback as laid (no light map, the coded shadows alone; `plansFallback`) lays the same three transitions more at this place (pictures 44, 54 and 102): one large body's coded shadow takes the game's dip from 0.20 to 0.17 and over the guide's change with no light at all. So the light's swing is not the whole cause here; the coded shadows alone suffice.",
-    "mostFlashesInASecond": {
-     "without": 3,
-     "with": 4
-    }
-   },
-   {
-    "light": "darkerfield",
-    "level": "LA1.5",
-    "window": "wide",
-    "stretchBeginsAtStep": 37876,
-    "row": 5,
-    "col": 19,
-    "where": {
-     "blockCssPx": 60,
-     "cssPxOfItsCorner": [
-      1140,
-      300
-     ],
-     "cssPxOfItsFarCorner": [
-      1200,
-      360
-     ],
-     "ofTheWindow": "a place of the screen, from its top left"
-    },
-    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
-    "transitionsAtPictures": {
-     "without": [
-      "-7",
       "+19",
-      "-22",
-      "+36",
-      "-38",
-      "+39",
-      "-45",
-      "+97",
-      "-102"
-     ],
-     "with": [
-      "-10",
-      "+19",
-      "-22",
-      "+36",
-      "-38",
-      "+39",
-      "-45",
-      "+73",
-      "-78",
-      "+96",
-      "-101",
-      "+146"
-     ]
-    },
-    "theBlinks": "The game's own, with the light and without it: the dark pass at pictures 7 to 10, the burst at 19 to 22, the three at 36 to 45, the rise and fall at 96 to 102. With the light three transitions more: a rise at picture 73, a fall at 78, a rise at 146. Steps 37883 to 38022 of the ride hold them all.",
-    "cause": "A BLINK THE LIGHT HELPS LAY (the lead's fb54, term 2), read from the reduced runs of the block (STATED). Between pictures 50 and 83 the ground goes with the weapons' light from 0.21 of relative luminance to 0.32 and back to 0.19; without the light it goes from 0.26 to 0.34 and back to 0.29, under the guide's change both ways. By picture 146 it rises with the light from 0.20 to 0.27 where it lies flat near 0.29 without. The light's rise and fall over the darker field, laid over small changes of the game's, are over the guide's change; one second then holds 4 flashes where the game has 3.",
-    "mostFlashesInASecond": {
-     "without": 3,
-     "with": 4
-    }
-   },
-   {
-    "light": "darkerfield",
-    "level": "LA1.5",
-    "window": "wide",
-    "stretchBeginsAtStep": 37876,
-    "row": 7,
-    "col": 16,
-    "where": {
-     "blockCssPx": 60,
-     "cssPxOfItsCorner": [
-      960,
-      420
-     ],
-     "cssPxOfItsFarCorner": [
-      1020,
-      480
-     ],
-     "ofTheWindow": "a place of the screen, from its top left"
-    },
-    "pictureIsStep": "picture 0 is step 37876 of the ride; a transition at picture p falls on step 37876 + p",
-    "transitionsAtPictures": {
-     "without": [
-      "+2",
-      "-6",
-      "+50",
-      "-55",
-      "+56",
-      "-57",
-      "+87",
-      "-93",
-      "+102",
-      "-111",
-      "+124",
-      "-127",
-      "+152",
-      "-164"
-     ],
-     "with": [
-      "+2",
-      "-6",
-      "+19",
-      "-20",
-      "+50",
-      "-55",
-      "+56",
-      "-57",
-      "+87",
-      "-93",
-      "+102",
-      "-111",
-      "+124",
-      "-127",
+      "-26",
+      "+35",
+      "-47",
+      "+88",
+      "-92",
+      "+110",
+      "-112",
       "+138",
-      "-143",
-      "+152",
-      "-164"
+      "-145",
+      "+161",
+      "-165",
+      "+167",
+      "-170"
+     ],
+     "with": [
+      "+19",
+      "-26",
+      "+35",
+      "-47",
+      "+88",
+      "-92",
+      "+110",
+      "-112",
+      "+138",
+      "-142",
+      "+143",
+      "-144",
+      "+161",
+      "-169"
      ]
     },
-    "theBlinks": "The game's own, with the light and without it: seven bursts over the stretch (pictures 2 to 6, 50 to 57, 87 to 93, 102 to 111, 124 to 127, 152 to 164), the place the knight's own weapons strike most. With the light two pairs more: a rise at picture 19 and its fall at 20, a rise at 138 and its fall at 143.",
-    "cause": "THE DARKER GROUND UNDER WHAT IS NOT DIMMED (the lead's fb54, term 2), read from the reduced runs of the block (STATED). The same events of the game's stand with the light and without it; here the place is lit up to the painting nearly all the stretch. The two pairs more are rises that are just under the guide's change without the light and just over it with it: to picture 19 the block goes from 0.34 of relative luminance to 0.44 with the light and from 0.36 to 0.45 without; to picture 138 from 0.22 to 0.32 with and from 0.23 to 0.33 without, at the edge of the guide's change both ways. The effect is drawn after the light and keeps its value; the ground under it is a little darker; the change between them is a little larger.",
-    "mostFlashesInASecond": {
-     "without": 3,
-     "with": 4
-    }
+    "theBlinks": "The game's own, with the light and without it, seven blinks each way (14 transitions and 14): pictures 19 to 26, 35 to 47, 88 to 92, 110 to 112 and the bursts at 138 to 145 and 161 to 170. Without the light the burst at 138 is one rise and one fall (at 145) and the burst at 161 is two (a fall at 165, a rise at 167, a fall at 170); with the light the burst at 138 is two (a fall at 142, a rise at 143, a fall at 144) and the burst at 161 is one (its fall at 169). Steps 37895 to 38046 of the ride hold them all (main c8fa7029's ride of level 5).",
+    "cause": "NO BLINK MORE: THE SAME COUNT, TWO DIPS AT THE EDGE OF THE GUIDE'S CHANGE, read from the reduced runs of the block on main's ride, Dec 11, 2026, 4:22 PM MT (STATED). Inside the burst at pictures 138 to 145 the block dips from 0.58 of relative luminance (139) to 0.49 (142) without the light, just under the guide's change, and from 0.57 to 0.47 with it, just over: with the light the dip is counted as a fall and the rise to 0.73 at 143 as a rise. Inside the burst at 161 to 170 the dip to picture 165 is 0.58 to 0.47 without the light, just over, and 0.56 to 0.46 with it, just under: there the light takes a pair away. The transitions over the stretch are 14 both ways, so the place is not listed among the blinks the light lays; but with the light four of them fall between pictures 138 and 144, and one second holds 4 flashes where the game has 3. The darker ground moved two small dips of the game's own across the guide's change, one each way."
    }
   ]
  },
  "plansFallback": {
   "word": "fallback",
   "is": "THE PLAN'S NAMED FALLBACK AS THIS SEAT'S CODE LAYS IT (kit/03-METHOD.md l.154: 'Named fallback: no light map. A grade for each land and the coded shadows alone, the weapons' glow drawn on the effect itself'): src/world/light/index.ts with its map off (`setMap(false)`; the player's Graphics quality `low`; the dev page's way `fallback`). On Land 1 the grade is white, so what it lays over the game is THE CODED SHADOWS: a soft dark oval under every body. It is NOT the game as it stands on main, which has no coded shadow of the light's. The weapons' glow on the effect itself is the effects painter's and is not laid here.",
-  "whatTheRecordsSay": "MEASURED Dec 11, 2026, 10:32 to 10:55 AM MT by the one method, on this tree's rides (older than main's): it holds (b) on the first level (nothing flashes with or without it) and FAILS (b) on both stretches of level 5 at the bar's block; at three places it lays more transitions than the game has without it (the lead's fb54, term 2, as ruled in fb57: 'a light that lays more transitions than the game in a place is not offered'). So the fallback as laid is NOT OFFERED either: no coded shadow lands by it.",
-  "whatThePlacesShow": "STATED, read from the tool's reduced runs block by block and from four stills (the leaf `Dusk Knight - Working - the plan's fallback at its new places of flashes, the game as it is and with the coded shadows - 2424x2546.jpg`, its record fallback-places-leaf.json): at each place ONE large body's coded shadow lies in the block and takes its brightness down by 0.04 to 0.08 of relative luminance as the body walks; the game's own change there stays under the guide's change without the oval and passes it with it, or passes it at another picture. No light is laid. On the crowd the place is row 3, column 16, with the same three transitions more (near pictures 44, 54 and 102) that offers f and h lay there: the coded shadows alone suffice for them.",
-  "saidToTheLead": "the mail FB54 of this seat, Dec 11, 2026, that goes with this head",
+  "whatTheRecordsSay": "ON MAIN c8fa7029's RIDES, MEASURED Dec 11, 2026, 4:31 to 4:49 PM MT by the one method (tests/world/light/dev/ride-the-offer.mjs --fallback --write, on the lead's fb65; the first try broke off on level 5 when the browser's page crashed, and level 5 was drawn again from its beginning): on the first level it holds (b), nothing flashes at the bar's block with it or without it. On level 5's crowd (steps 37876 to 38055) it FAILS (b): 43,980 CSS px2 of flashing blocks in one field in the worst second, where the game without it reads 40,560 (2.015 and 1.859 of the guide's safe area); 45 flashing places for 43, two new and none gone, and at both new places it lays more transitions than the game has without it (row 7, column 10: 10 for 8; row 9, column 20: 13 for 10; the lead's fb54, term 2, as ruled in fb57: 'a light that lays more transitions than the game in a place is not offered'). So the fallback as laid is NOT OFFERED either: no coded shadow lands by it, and what stands is the game as it is on main, with nothing of the light or the shadows laid (the lead's fb59 and fb65 (2)). The older measure of 10:32 to 10:55 AM MT on this tree's older rides said the same of it (it failed (b) on both of the older stretches of level 5, at three places); its records of the stretch from step 25595, which is no stretch of main's, stay in the proof folder as they were made and are no longer named under `records`.",
+  "whatThePlacesShow": "STATED, read from the tool's reduced runs of the two blocks on main's ride, Dec 11, 2026, 4:51 PM MT (out/work/flash/series.py; no test holds it; no still was made of them): at both places the coded shadows of bodies that walk through the block take its brightness down by 0.02 to 0.06 of relative luminance, and a rise or a fall of the game's own that stays under the guide's change of 0.10 over the bare ground passes it over the darker one. Row 7, column 10: at pictures 113 to 130 the block is 0.03 to 0.06 darker with the shadows (0.16 for 0.22 at picture 130); the game's own swell to 0.27 at picture 120 is a rise of 0.09 without them and of 0.11 with them, one pair of transitions more (+120, -130). Row 9, column 20: shadows cross the block at pictures 13 to 16, 27 to 49, 54 to 71 and 83 to 98 (0.12 for 0.18 at picture 92); the game's own swells there (to 0.46 at picture 17, 0.34 at picture 53, 0.28 at picture 74) are read from a darker ground and count three transitions more (-14, +50, -57), and the rise the game has at picture 115 comes at picture 100. No light is laid. The leaf `Dusk Knight - Working - the plan's fallback at its new places of flashes, the game as it is and with the coded shadows - 2424x2546.jpg` (its record fallback-places-leaf.json) shows the places of the OLDER rides, where the cause was the same: one large body's coded shadow in the block.",
+  "saidToTheLead": "the mail FB58 of this seat, Dec 11, 2026, that goes with this head (the older measure: FB54)",
   "records": [
    {
-    "stretch": "LA1.5 wide from step 37876",
-    "rideSha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
-    "record": "flash-guide of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json",
-    "places": "places of flashes of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json"
-   },
-   {
-    "stretch": "LA1.5 wide from step 25595",
-    "rideSha256": "bc09adaf05140ab4f4542831f968c5b446bb456e7ffdf833b056098bc6d5806b",
-    "record": "flash-guide of the plan's fallback, LA1.5 on the computer, steps 25595 to 25774.json",
-    "places": "places of flashes of the plan's fallback, LA1.5 on the computer, steps 25595 to 25774.json"
-   },
-   {
     "stretch": "LA1.1 wide from step 11044",
-    "rideSha256": "692119f4c7bdfef68226b7f8ba753c6e64681d20db04e0866d82c6257e4bda0c",
+    "rideSha256": "953003d1dc7f4452a87cd45b5998b88c913f16b8a7bae4e6970bac5d172ccf8e",
     "record": "flash-guide of the plan's fallback, LA1.1 on the computer, steps 11044 to 11223.json",
     "places": "places of flashes of the plan's fallback, LA1.1 on the computer, steps 11044 to 11223.json"
+   },
+   {
+    "stretch": "LA1.5 wide from step 37876",
+    "rideSha256": "8afe00259e283cc876a67b33eea86ce1265feebcf18146a7594f44faf6333f42",
+    "record": "flash-guide of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json",
+    "places": "places of flashes of the plan's fallback, LA1.5 on the computer, steps 37876 to 38055.json"
    }
   ],
   "standing": {
@@ -768,41 +480,29 @@
      "withoutCssPx2": 0,
      "withTheLightCssPx2": 0
     },
-    "LA1.5 wide from step 25595": {
-     "withoutCssPx2": 32220,
-     "withTheLightCssPx2": 35820
-    },
     "LA1.5 wide from step 37876": {
-     "withoutCssPx2": 25856,
-     "withTheLightCssPx2": 26160
+     "withoutCssPx2": 40560,
+     "withTheLightCssPx2": 43980
     }
    },
    "failsBOn": [
-    "LA1.5 wide from step 25595",
     "LA1.5 wide from step 37876"
    ],
    "placesNotCountedOn": [],
    "blinksTheLightLays": [
     {
-     "stretch": "LA1.5 wide from step 25595",
-     "row": 11,
-     "col": 19,
-     "transitionsWithout": 6,
-     "transitionsWithTheLight": 8
-    },
-    {
-     "stretch": "LA1.5 wide from step 25595",
-     "row": 12,
-     "col": 14,
-     "transitionsWithout": 16,
-     "transitionsWithTheLight": 17
+     "stretch": "LA1.5 wide from step 37876",
+     "row": 7,
+     "col": 10,
+     "transitionsWithout": 8,
+     "transitionsWithTheLight": 10
     },
     {
      "stretch": "LA1.5 wide from step 37876",
-     "row": 3,
-     "col": 16,
-     "transitionsWithout": 7,
-     "transitionsWithTheLight": 10
+     "row": 9,
+     "col": 20,
+     "transitionsWithout": 10,
+     "transitionsWithTheLight": 13
     }
    ]
   },
