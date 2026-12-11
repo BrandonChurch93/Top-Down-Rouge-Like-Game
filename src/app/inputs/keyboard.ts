@@ -78,10 +78,40 @@ export function turnCaps(way: TurnWay, held: Keys | undefined, column: string): 
  * The keys whose cap bears a word that is no letter and no figure, by their `code` (W3C UI Events,
  * KeyboardEvent.code): the keyboard's own names, not the game's. The words are the caps' of the composed
  * Remap keys (src/ui/layouts/remap_keys; src/ui/binders/remap_keys.ts: "a key is the word its cap bears").
+ * EIGHT KEYS OF THE MAIN BLOCK THAT BEAR A MARK, beside `[` and `]` (floor reader 7's fault 39 of Dec 11,
+ * 2026: at "Press any key, or Esc to cancel", game-plan/GAME-PLAN-settings.md l.306, each of them was heard by
+ * no slot and no word said why). PICK (l.301 says the plan owns the list of the keys a slot may take and
+ * writes none; l.295 gives rows the marks `[` and `]`): each is its own mark, as on a US keyboard, where the
+ * two brackets' words are from; no composed cap bears them, and the binder shows a key of one mark on the
+ * square cap (src/ui/binders/remap_keys.ts `capFor`). THE MINUS IS NOT HERE: its mark is the word the
+ * composed empty cap bears, so a slot holding it would read as a slot holding nothing (measured Dec 11, 2026,
+ * 5:55 AM MT on the windows wide and ipad: the same word in the same colour, size and weight). The number
+ * pad, the keys held with another (Shift, Ctrl, Alt), the F keys and the rest are not here either: which of
+ * them a slot may take, and the minus, is the lead's to rule. To undo: the line of the eight out, and
+ * tests/app/remap-hears-a-mark-key.test.ts with it.
+ * RULED (the lead's fr7za of Dec 11, 2026, 6:20 AM MT, (3)): "Backspace, Delete, Home, End, Insert and the
+ * number pads figures and marks are OPEN to you as the owner of the file, each only with a cap word of its own
+ * (a figure of the number pad must not read as the figure of the top row)", the word to fit "the cap of the
+ * slot at Text 100, 125 and 150 in the four windows by the cap styles own table". THE TWENTY ARE HERE. PICK
+ * (the words): the five of the editing block bear the word a keyboard prints on them in full; a key of the
+ * number pad bears `Num`, a space and its figure or its mark, so `Num 4` is not `4` and `Num -` is neither
+ * the minus nor the empty cap. MEASURED Dec 11, 2026, 6:53 AM MT on the four windows at the three Text sizes
+ * (walk 115, the words handed to a slot as a key heard, the cap the binder lays judged by the lint's rule of
+ * fit): every one fits, with no character the table of widths lacks, and every one is narrower than
+ * `PageDown`, the widest word a composed cap bears; tests/app/remap-hears-the-open-keys.test.ts holds it.
+ * NEVER HERE, by the same ruling: the Enter of the number pad (it is Enter: `ENTERS`), Shift, Ctrl, Alt, the
+ * Cmd or Windows key, CapsLock and the F keys; the minus waits on the keeper's row O3116. To undo: the three
+ * lines of the twenty and `PAD_WORD` out, and that test with them.
  */
+/** The word a cap of the number pad bears before its figure or its mark. */
+const PAD_WORD = 'Num';
 const NAMED_KEYS: Readonly<Record<string, string>> = {
   '[': 'BracketLeft', ']': 'BracketRight', Esc: 'Escape', Enter: 'Enter', Space: 'Space', Tab: 'Tab', PageUp: 'PageUp', PageDown: 'PageDown',
   '\u2191': 'ArrowUp', '\u2193': 'ArrowDown', '\u2190': 'ArrowLeft', '\u2192': 'ArrowRight',
+  ',': 'Comma', '.': 'Period', '/': 'Slash', ';': 'Semicolon', "'": 'Quote', '\\': 'Backslash', '=': 'Equal', '`': 'Backquote',
+  Backspace: 'Backspace', Delete: 'Delete', Home: 'Home', End: 'End', Insert: 'Insert',
+  ...Object.fromEntries([...'0123456789'].map((figure) => [`${PAD_WORD} ${figure}`, `Numpad${figure}`])),
+  [`${PAD_WORD} +`]: 'NumpadAdd', [`${PAD_WORD} -`]: 'NumpadSubtract', [`${PAD_WORD} *`]: 'NumpadMultiply', [`${PAD_WORD} /`]: 'NumpadDivide', [`${PAD_WORD} .`]: 'NumpadDecimal',
 };
 /** The `code` of the key that bears a cap's word: a letter and a figure are their own keys; null for a word no key bears. */
 export function capCode(cap: string): string | null {
@@ -126,6 +156,41 @@ function rowCaps(action: string, held: Keys | undefined): string[] {
 /** True where a key, by its `code`, is one of a row's. */
 const plays = (action: string, code: string, bindings: Bindings | undefined): boolean => rowCaps(action, bindings?.keyboard).some((cap) => capCode(cap) === code);
 
+/**
+ * The Move rows as the ways of the focus over the stops of the World Map (game-plan/GAME-PLAN-settings.md
+ * l.292, "Arrows/`WASD` move stops"; floor reader 7's fault 41 of Dec 11, 2026): each row with the step its
+ * own arrow gives (`keyIntent`: Up and Left a step back, Down and Right a step on, Left and Right `across`).
+ * PICK (l.292 writes the four letters; the lender's word of Dec 10, 2026, 2:03 AM MT, "a remapped binding IS
+ * read"): the keys are the Move rows' as the app holds them, so a player who moved Move to other keys moves
+ * the stops with those. They are asked last on a page, after the turn, Open Settings and the tabs, so a key
+ * the player gave one of those rows too still plays that row; the table of the grounds below is as it was
+ * (the map and the view of a land hold no tab and no plinth). To undo: `MOVE_STOPS` and its lines in
+ * `keyIntent` out, the word `stops` and its line out of ./intents, and
+ * tests/app/map-stops-move-keys.test.ts with them.
+ */
+const MOVE_STOPS: readonly { action: string; step: 1 | -1; across: boolean }[] = [
+  { action: 'move_up', step: -1, across: false }, { action: 'move_down', step: 1, across: false },
+  { action: 'move_left', step: -1, across: true }, { action: 'move_right', step: 1, across: true },
+];
+/**
+ * THE ENTERS: the Enter of the main block and the Enter of the number pad, by their `code` (W3C UI Events).
+ * game-plan/GAME-PLAN-settings.md l.309, "`Enter` always confirms inside the Remap view", and the table of the
+ * screens (l.278 to l.297) name the key by the word its cap bears, and both keys bear it; the lead's ruling
+ * fr7za of Dec 11, 2026, 6:20 AM MT, (3), counts the two together: "Esc, Enter and the Enter of the number
+ * pad (fixed, l.309)". Floor reader 7's fault 42: the second was heard by nothing.
+ */
+const ENTERS: readonly string[] = ['Enter', 'NumpadEnter'];
+/**
+ * THE KEYS HELD WITH ANOTHER, by their `code`, each side: Shift, Ctrl, Alt and the Cmd or Windows key (`OS` is
+ * an older name of the last). Never the key of a slot (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (3)).
+ */
+const HELD_WITH = /^(Shift|Control|Alt|Meta|OS)(Left|Right)$/;
+/**
+ * THE BROWSER'S AND THE SYSTEM'S KEYS, by their `code` (W3C UI Events): the F keys ("which are the browsers",
+ * the same ruling, (3)), the key that takes a picture of the screen, and the keys of a browser, of sound and
+ * of power some keyboards bear. The Remap prompt gives them no intent, so the page prevents nothing of theirs.
+ */
+const NOT_THE_PAGES = /^(F[0-9]+|PrintScreen|Browser.+|Audio.+|Media.+|Launch.+|Power|Sleep|WakeUp|Eject)$/;
 /** Where the keys are read: live play steers; a hand, a chest and a menu take intents; a slot of Remap keys that listens takes the key itself. */
 export type KeyGround = 'ride' | 'hand' | 'page' | 'listen';
 type Played = Exclude<KeyGround, 'listen'>;
@@ -195,6 +260,19 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * neither of them a row of l.303): Space and Tab stay the Confirm and the focus there too, so no row is given
  * a key that every screen but the ride takes before it. A key whose cap this file knows no word of (`codeCap`)
  * is handed to no slot: the prompt stays.
+ * A KEY THE PROMPT DOES NOT TAKE IS NOT MET WITH SILENCE (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT,
+ * (4), on floor reader 7's fault 39, O3109: "the prompt stays open and answers at once in a manner a player
+ * sees ... YOUR HALF: your file hands the view a refusal of its own kind for such a key"): such a key gives
+ * the intent `refused` (./intents; the name has the app builder's yes of Dec 11, 2026, 6:42 AM MT), and what
+ * the view shows for it is the view's (O3117). Shift, Ctrl, Alt and the Cmd or Windows key pressed alone are
+ * refused too, and are asked BEFORE `held`: a page says of three of them that one is held at their own press.
+ * PICK, MARKED: THE BROWSER'S AND THE SYSTEM'S KEYS STAY WITH NO INTENT (`NOT_THE_PAGES`: the F keys, the
+ * picture of the screen, the keys of a browser, of sound and of power). The page prevents the default of every
+ * key that gives an intent (src/app/game.ts `onKeyDown`), so a refusal for F5 or F11 would take the key from
+ * the browser while the prompt stands. A key with no `code`, and another key under Ctrl, Cmd or Alt (`held`,
+ * fault 38), give none either. To undo the pick: `NOT_THE_PAGES` and its clause out. To undo the whole: the
+ * two lines of `refused` out, the kind out of ./intents, and
+ * tests/app/remap-refuses-a-key-not-taken.test.ts with them.
  *
  * ELSEWHERE: on the ride Pause's keys first; off it Esc first, which is Back whoever holds Pause (l.259; l.309,
  * it "backs out"), then Pause's keys; Confirm, the focus; then the rows of the ground.
@@ -209,20 +287,33 @@ export function keyTurn(code: string, bindings?: Bindings): 1 | -1 | 0 {
  * and the arrows stay theirs off the ride whatever row holds them (an arrow set on a row plays it on the ride
  * alone, where the Move rows and Pause are read); on a hand its own rows are asked before the tabs, on a page
  * the turn and Open Settings before them, so a key the player gave a row plays it where the row is read.
+ * A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (`held`; floor reader 7's fault 38 of Dec 11, 2026;
+ * game-plan/GAME-PLAN-exact-rules.md l.147, "A top-level browser Back command outside the app remains the
+ * browser's own action": Alt and the left arrow, Cmd and `[`): it gives no intent on any ground, so Ctrl and R
+ * on a hand spends no Reroll and the page that asks may leave the key to the browser. The plan's keys are bare
+ * keys (l.256 to l.295), and Shift is named with Tab alone (l.281): Shift is not one of the three.
+ * PICK (no line of the plan names the three): all three, on every ground, and the intent alone; the keys that
+ * steer (`KeySteer`) are not asked, so a hand that rests on Ctrl or Alt does not stop the mount. To undo: the
+ * word `held` and its line out, and tests/app/modifier-keys-are-the-browsers.test.ts with them.
+ * THE PAGE'S HALF IS THE PAGE'S (src/app/game.ts `onKeyDown`): it says `held` from the key's own event and
+ * prevents no default of a key that gave no intent and steers nothing.
  */
-export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings): Intent | null {
+export function keyIntent(code: string, ground: KeyGround, shift = false, bindings?: Bindings, held = false): Intent | null {
+  if (ground === 'listen' && HELD_WITH.test(code)) return { kind: 'refused' };
+  if (held) return null;
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
-    if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
+    if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
     if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
     const cap = codeCap(code);
-    return cap === null ? null : { kind: 'heard', key: cap };
+    if (cap !== null) return { kind: 'heard', key: cap };
+    return code === '' || code === 'Unidentified' || NOT_THE_PAGES.test(code) ? null : { kind: 'refused' };
   }
   if (code === 'Escape' && ground !== 'ride') return { kind: 'back' };
   if (plays(ROW.pause, code, bindings)) return { kind: 'pause' };
   if (code === 'Escape') return { kind: 'back' };
   if (ground === 'ride') return null;
-  if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
+  if (ENTERS.includes(code) || code === 'Space') return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
   if (code === 'ArrowRight') return { kind: 'focus', step: 1, across: true };
   if (code === 'ArrowLeft') return { kind: 'focus', step: -1, across: true };
@@ -246,6 +337,11 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   }
   if (plays(ROW.previousTab, code, bindings)) return { kind: 'tab', step: -1 };
   if (plays(ROW.nextTab, code, bindings)) return { kind: 'tab', step: 1 };
+  if (ground === 'page') {
+    // l.292: "Arrows/`WASD` move stops" on the World Map; which screen holds stops is the taker's (./intents).
+    const stop = MOVE_STOPS.find((way) => plays(way.action, code, bindings));
+    if (stop !== undefined) return stop.across ? { kind: 'focus', step: stop.step, across: true, stops: true } : { kind: 'focus', step: stop.step, stops: true };
+  }
   return null;
 }
 

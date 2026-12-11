@@ -68,6 +68,9 @@ import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import { reasonForm, reasonLeft } from './paused-reason';
+import { bannerForms, groupForms, tipForms } from './save-group';
+import { saveForm as formOfSave } from '../ui/binders/g2/save-forms';
+import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
@@ -97,7 +100,7 @@ import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import { leaveOffer } from './leave-banner';
 import type { Banner } from '../ui/binders/g2/trouble';
-import { SCOPE_MOMENT, STATUS_MOMENT } from '../ui/save-status-row';
+import { SCOPE_MOMENT } from '../ui/save-status-row';
 import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
@@ -269,7 +272,8 @@ export interface Core {
    * lost context ends with it.
    * THE DEAF MOMENT (src/app/deaf-moment.ts; the keeper's row O1365): `finger` is the place a finger landed at,
    * told by the page for a finger alone; a key, a button of the controller and the mouse tell none. False too
-   * for the first landing in the stick's zone after a Pause the player did not ask for has opened: dropped.
+   * for every landing in the stick's zone from the opening of a Pause the player did not ask for until the
+   * moment's length has passed after that Pause's first picture (`frame`): dropped.
    */
   pressed(finger?: { x: number; y: number }): boolean;
   /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
@@ -338,8 +342,10 @@ export interface Core {
    * A REASON'S TIP LEAVES (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "a tip never lies on a
    * control other than the one it speaks of"): the page asks it before a wheel, a drag or the bar moves a list
    * while a tip lies over the page (src/app/paused-reason.ts `tipOverPage`). Where the Settings show the form of a
-   * dead row's reason over a paused ride, the form is put away, the paused group stands, and the answer is true;
-   * false everywhere else, and nothing moves. Quiet: no sound, no press, no step of the ride.
+   * dead row's reason over a paused ride, the form is put away, the paused group stands, and the answer is true.
+   * Where they show, outside a paused ride, a form of the Save group with the tip "Save code copied." over
+   * Export (src/app/save-group.ts `tipForms`), the form of how the save stands is shown without the tip, and the
+   * answer is true. False everywhere else, and nothing moves. Quiet: no sound, no press, no step of the ride.
    */
   tipLeaves(): boolean;
   /**
@@ -594,7 +600,7 @@ const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
 /** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
 const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
-const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+const SETTINGS_SAVE = 'group_save';
 /** Where today's build keeps a save (src/ui/save-status-row.ts, SaveScope; `scopeNow`). */
 const BUILD_SCOPE: SaveScope = 'browser';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -1055,12 +1061,16 @@ export function createCore(options: CoreOptions): Core {
    */
   function sync(): void {
     // The Settings' Save group follows the save too (the lead's row sa62 (b)): one of its forms showing outside a
-    // paused run gives way to the form composed for how the save stands now. The "copied" form gives way to a
-    // trouble's alone: its line stays over a save that is kept.
+    // paused run gives way to the form composed for how the save stands now. A form with the "copied" tip stays
+    // while it is the one composed for the way the save stands, and gives way with its tip when that way changes.
+    // PICK (game-plan/GAME-PLAN-settings.md l.68, Export: "Generates and copies the portable account code", says
+    // the copy and not how long its line stands; l.67, the Save status follows the save): where the way the save
+    // stands changes with no press, the form with the tip gives way, tip and all, to the form of the new way.
+    // Today's rule, kept (tests/app/settings-save-moments.test.ts, its last cell).
     if (menu.id === SETTINGS && saves !== null && fixed === null && !aside) {
-      const now = settingsMoment(SETTINGS_SAVE), copied = `${SETTINGS_SAVE.slice(GROUP.length)}${EXPORT_DONE}`;
-      const forms: readonly string[] = [SETTINGS_SAVE, ...Object.values(SCOPE_MOMENT), ...Object.values(STATUS_MOMENT), ...(saveForm() === null ? [] : [copied])];
-      if (now !== null && menu.moment !== null && now !== menu.moment && forms.includes(menu.moment)) menu = at(SETTINGS, now);
+      const now = settingsMoment(SETTINGS_SAVE);
+      const forms: readonly string[] = [...groupForms(settingsHeld()), ...Object.values(SCOPE_MOMENT)];
+      if (now !== null && menu.moment !== null && now !== menu.moment && menu.moment !== saveForm(true) && forms.includes(menu.moment)) menu = at(SETTINGS, now);
     }
     if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
     if (carried(menuView) === troubleNow()) return;
@@ -1889,19 +1899,34 @@ export function createCore(options: CoreOptions): Core {
     calmFlashing();
   }
 
+  /** The moments of the Settings this window's family has a layout of. */
+  function settingsHeld(): string[] { return layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1)); }
   /**
-   * The form of the Save group composed for the save's trouble (the lead's row sa62 (b);
-   * game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or `Dusk Knight is open
-   * in another tab` read-only notice"). Null for the plain group: a save that is kept, and a page with no save.
-   * NOT OPENED (the app's builder's word, Dec 10, 2026, 1:57 PM MT): the form composed for a profile with no ride
-   * kept (`save_no_run`; game-plan/SCREENS-menus.md l.544: "`No saved run.` in Settings only"). The "copied" form
-   * holds no such line, so the rows under it would step up under a press of Export; it waits for a composed form
-   * that holds both.
+   * How the save stands for the Save group outside a paused run (the second screens' helper's `SaveStands`,
+   * src/ui/binders/g2/save-forms.ts): a ride kept on the profile or none (game-plan/SCREENS-menus.md l.544:
+   * "`No saved run.` in Settings only"), the trouble's banner, the code just copied or not.
+   * PICK (game-plan/SCREENS-menus.md l.544 says the line of no ride, and names no page for it but one that
+   * holds a profile; game-plan/GAME-PLAN-exact-rules.md l.131, H7: "Settings says what is available and can
+   * export the in-memory account snapshot"): a page with no save stands as the plain group does (the approved
+   * pictures hold it so), and so does a page that holds progress the store lacks: the plain group's own Export
+   * offers that progress, and the read-only form composes Export dimmed (the scaffold builder's row O2531).
+   * Today's behaviour, kept.
    */
-  function saveForm(): string | null {
+  function saveWay(copied: boolean): SaveStands {
+    if (saves === null || saves.temporaryExport() !== null) return { kept: true, copied };
     const trouble = troubleNow();
-    if (saves !== null && saves.temporaryExport() !== null) return null; // H7 (exact rules l.131): the plain group's own Export offers the progress the store lacks; the read-only form composes Export dimmed
-    return trouble === undefined ? null : STATUS_MOMENT[trouble];
+    return { kept: saves.hasRun(), ...(trouble === undefined ? {} : { trouble }), copied };
+  }
+  /**
+   * The form of the Save group composed for how the save stands (the lead's row sa62 (b); the keeper's rows
+   * O2799 and O2812; game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`, or
+   * `Dusk Knight is open in another tab` read-only notice"; l.68, Export), with the "copied" tip or without:
+   * the one the helper's call names among the moments this family holds. Null for the plain group, and where
+   * the family holds no form of the way.
+   */
+  function saveForm(copied = false): string | null {
+    const form = formOfSave(saveWay(copied), settingsHeld());
+    return form === SETTINGS_SAVE ? null : form;
   }
   /**
    * The form of the plain Save group composed for where a page that saves keeps its save (`save_browser_scope`;
@@ -1926,11 +1951,15 @@ export function createCore(options: CoreOptions): Core {
     const form = reasonForm(control, `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment, held);
     if (form !== null) menu = at(SETTINGS, form);
   }
-  /** `Core.tipLeaves`: the form of a dead row's reason is put away and the paused group stands; true where one was. */
+  /**
+   * `Core.tipLeaves`: the form of a tip is put away; true where one was. Over a paused ride the form of a dead
+   * row's reason, and the paused group stands; outside one a form with the tip of the code copied (the helper's
+   * forms: the tip lies outside the list in every one), and the form of how the save stands is shown without it.
+   */
   function tipLeaves(): boolean {
-    if (!aside || menu.id !== SETTINGS) return false;
-    const back = reasonLeft(`${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment);
-    if (back === null) return false;
+    if (menu.id !== SETTINGS || menu.moment === null) return false;
+    const back = aside ? reasonLeft(`${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, menu.moment) : tipForms(settingsHeld()).includes(menu.moment) ? settingsMoment(SETTINGS_SAVE) : null;
+    if (back === null || back === menu.moment) return false;
     menu = at(SETTINGS, back);
     return true;
   }
@@ -2382,12 +2411,12 @@ export function createCore(options: CoreOptions): Core {
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
-      // A banner's offer on the Save group composed for a trouble (Retry save, Export code; Take over) is the
+      // A banner's offer on a form of the Save group composed under a trouble (Retry save, Export code; Take over) is the
       // notices' reducer's and is asked of the save, as on the Title and on Main (the lead's row sa62 (b)). Only
       // an offer of the trouble that stands is answered here: every other control goes on to the refusals below.
       sync();
       const banner = aside ? undefined : troubleNow();
-      const offer = banner !== undefined && menu.moment === STATUS_MOMENT[banner] ? pressNotice({ trouble: banner, ground: 'settings' }, control) : null;
+      const offer = banner !== undefined && menu.moment !== null && bannerForms(banner, settingsHeld()).includes(menu.moment) ? pressNotice({ trouble: banner, ground: 'settings' }, control) : null;
       if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
@@ -3188,7 +3217,7 @@ export function createCore(options: CoreOptions): Core {
     contextBack() { gone = false; },
     pressed(finger) {
       if (gone) return false;
-      // The deaf moment's one landing is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
+      // A landing the deaf moment drops is dropped whole: nothing of the page is told of it (src/app/deaf-moment.ts).
       if (!deaf.hears(finger, win.height, sim !== null && sim.state.run.pause !== null)) return false;
       waits = false;
       return true;
@@ -3279,14 +3308,12 @@ export function createCore(options: CoreOptions): Core {
     },
     exported(made) {
       if (!made || menu.id !== SETTINGS || aside) return;
-      const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
-      const group = SETTINGS_SAVE.slice(GROUP.length);
-      // PICK (game-plan/GAME-PLAN-settings.md l.67: "`Progress cannot be saved` with `Retry save`"; no composed
-      // form holds both a banner and the "copied" line): under a trouble the group stays as composed for the
-      // trouble, and the line is not shown; Retry save does not leave a page that cannot save (the lead's row sa62 (b)).
-      if (saveForm() !== null) return;
-      // The line stands on the Save group as it is shown outside a run (the one form composed with it).
-      if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
+      // The line stands on the Save group as it is shown outside a run: the form composed with the tip for how
+      // the save stands (the second screens' helper's forms hold the line of no ride, a banner and the tip
+      // together, so no row steps under the press and Retry save does not leave a page that cannot save; the
+      // lead's row sa62 (b), the keeper's row O2812). Under the banner that dims Export no tip is composed.
+      const copied = saveForm(true);
+      if (copied !== null && copied !== menu.moment && menu.moment === settingsMoment(SETTINGS_SAVE)) menu = at(SETTINGS, copied);
     },
     setRideDevice(device) { deviceTold = device; },
     tipLeaves,
@@ -3304,6 +3331,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; stoodUnder = false; return 0; }
+      // The deaf moment is bound in time (the lead's sa90): this picture's time is told before its steps, so the
+      // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data.
+      deaf.pictured(frameS, data.number('card_input_delay_s'));
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the

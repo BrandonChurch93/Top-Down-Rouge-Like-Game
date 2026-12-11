@@ -23,7 +23,7 @@
 //   of Delete's and for the paused group.
 // NOT ASKED HERE, and NOT MEASURED by this file: that the page asks the two when a list is moved (src/app/game.ts;
 // tests/app/reason-tip-list-page-check.mjs asks it of the built page). The tip of "Save code copied." over Export
-// is of the same class and is not held here (the second screens' helper's forms).
+// is of the same class and rides the same door: tests/app/save-form-call.test.ts holds it.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';

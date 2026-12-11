@@ -10,13 +10,15 @@ import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf 
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
+import { screens as LAND_SCREENS } from '../../ui/binders/land_view';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { screens as REFUND_SCREENS } from '../../ui/binders/refund_confirm';
-import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
+import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
+import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
@@ -36,8 +38,12 @@ export type Intent =
    */
   | { kind: 'back'; pauses?: true }
   | { kind: 'pause' }
-  /** `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297). */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean }
+  /**
+   * `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297).
+   * `stops`: the press was a key of a Move row (./keyboard), which moves the stops of the World Map and of the
+   * view of a land and nothing else (l.292, "Arrows/`WASD` move stops"; `takeIntent`).
+   */
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
@@ -48,6 +54,13 @@ export type Intent =
    * `from`: the device it was pressed on; absent, the keyboard. The word alone does not say it: `X` is a key and a button.
    */
   | { kind: 'heard'; key: string; from?: Device }
+  /**
+   * A key pressed while a slot of Remap keys listens that no slot takes (./keyboard, `keyIntent`): the prompt
+   * stays open and answers it in a manner a player sees (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT,
+   * (4), "A KEY THE PROMPT DOES NOT TAKE IS NOT MET WITH SILENCE"; the keeper's rows O3109 and O3117). The
+   * kind is the keys' half; what the view shows for it is the view's. `takeIntent` takes nothing by it.
+   */
+  | { kind: 'refused' }
   /**
    * Open Settings (game-plan/GAME-PLAN-settings.md l.291, the Title and Main: "`G` opens Settings", "`Menu` opens
    * Settings"). `pause`: the button is Pause's too (the plan's own `Menu`, l.266): where no gear takes a press
@@ -291,6 +304,20 @@ export class Focus {
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
+    // A PICTURE THAT WAITS TELLS NO CONTROL, AND THE FOCUS STANDS (the keeper's rows O3079, O3099 and O3050;
+    // game-plan/GAME-PLAN-settings.md l.314, "focus starts on the active tab"; game-plan/SCREENS-menus.md
+    // l.587, "focus stays on the thing"; the lead's YES of Dec 3, 2026, 4:12 PM MT, in `peek`: "a new moment of
+    // the same screen keeps the control if it still takes a press"). While the pictures of a moment laid for
+    // the first time are on their way, and while a frame fades, the page asks with no control at all
+    // (src/app/game.ts `controlsNow`). Asked so, the focus stored none, and at the picture that came it landed
+    // as on a new screen: Enter on a tab of the Store, on a row of the Upgrades or on a locked seal threw the
+    // ring to the first stop, at the first visit alone (floor readers 3, 6, 8 and 9, Dec 11, 2026). Such a
+    // picture of the screen the focus stands on (its tabs with it, `shellOf`) answers none, as before (no ring
+    // is drawn over the picture that stays), and stores nothing: the picture that comes is read from where the
+    // focus stood. A picture with no control of ANOTHER screen is stored as before: the focus has left, and
+    // the screen come to again is new (tests/app/land-gate.test.ts, "with no view between"). A screen that
+    // holds controls and none that takes a press is read as before. To undo: this line out.
+    if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
     // What a prompt took the focus from (`left`): the control that held it, where the same screen still draws
     // it and it takes no press. Gone with its screen, and once the focus stands on it again.
@@ -547,6 +574,9 @@ const FORGE_PROMPTS: readonly string[] = [...new Set([newForge(), ...FORGE_SINGL
 /** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
 const OPENS_ON_CANCEL: readonly string[] = ['end_run_confirm', 'restart_confirm'];
 const PROMPT_CANCEL = 'run.pause.leave_cancel';
+/** The prompt of a controller gone in a ride and its one button (src/ui/flow.ts, `runScreen`; src/app/core.ts). */
+const CONTROLLER_LOST = 'controller_lost';
+const LOST_RESUME = 'run.ctrl.lost_resume';
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
@@ -595,6 +625,19 @@ function openTab(core: Core, screen: ScreenNow): string | undefined {
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
+  // UNDER CONTROLLER LOST ANY FRESH PRESS CLEARS THE PROMPT AND IS NOT PASSED ON (game-plan/SCREENS-run.md,
+  // Screen 24: "Keyboard: any fresh key press (`Enter`, `Space`, `Escape`) clears the interruption cleanly
+  // without leaking"; "Back (`Escape`, controller `B`, Back arrow, Android Back) clears the interruption
+  // cleanly and returns to the underlying screen without leaking a second Back action into Pause or menus";
+  // exact rules I4, game-plan/GAME-PLAN-exact-rules.md l.189: "The first fresh available Back input only
+  // clears this interruption; it is not forwarded"; I5, l.193: "Consume that action";
+  // tests/app/controller-lost-any-press-clears.test.ts). Only a Confirm on the RESUME in focus cleared it:
+  // Escape, the Pause's key, an arrow, Tab and the phone's Back did nothing, while the prompt's own words say
+  // "carry on with keys". Every word that comes here under the prompt is now the press of its RESUME (the
+  // core clears the prompt, flushes the steering and takes nothing else: src/app/core.ts, `controllerLost`).
+  // NOT HERE: a key that has no word off a ride (the Move keys) and a click or a tap outside RESUME never
+  // come to this taker; they are the page's (src/app/game.ts). To undo: this line out.
+  if (screen.id === CONTROLLER_LOST && has(LOST_RESUME)) return core.act(LOST_RESUME);
   switch (intent.kind) {
     case 'confirm': {
       const id = focus.on(screen, controls);
@@ -603,6 +646,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       return core.act(id);
     }
     case 'focus': {
+      // GAME-PLAN-settings.md l.292, the row "World Map (Realm and Land)": "Arrows/`WASD` move stops". A key of
+      // a Move row moves the focus on the map of the realm and on the view of a land, as the arrow of its way
+      // does, and on no other screen: no other row of the plan's table of the menus names those keys (l.291,
+      // the Title and Main: "Arrows/`Tab`"). Floor reader 7's fault 41 of Dec 11, 2026.
+      if (intent.stops === true && ![...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen.id)) return 'none';
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
       if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
@@ -699,6 +747,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // with that word of the page (the lead's ruling fr7w; the screens app builder's word of Dec 11, 2026,
       // 2:58 AM MT: "your pick of the wait and wait-back's pause are yours to settle in the same head").
       if (intent.kind === 'pause' && core.state() === null) return 'none';
+      // BACK ON THE DISCARD RUN CONFIRM CANCELS IT, AND THE PANEL STANDS (exact rules I4,
+      // game-plan/GAME-PLAN-exact-rules.md l.147: "On a menu press once to close the deepest open detail first";
+      // its table: "Discard run confirm | Resume panel of a run this build cannot read | Cancels and keeps the
+      // run where it was (LR390)"; tests/app/discard-prompt-back-cancels.test.ts). The confirm is a moment of
+      // the panel's own screen, and the panel's reducer answers Back with nothing while it is open, so Back
+      // went the way of the screen: the confirm and the panel closed together and the Loadout stood. The ride
+      // was kept either way.
+      // PICK: said here, as the Pause's prompts are above (`PROMPT_CANCEL`), and not in the panel's reducer
+      // (src/ui/binders/resume_panel.ts, the screens app builder's): the confirm draws no Back arrow, so every
+      // Back a player has comes by this line. To undo: this line out, and the import of the panel's CANCEL.
+      if (RESUME_SCREENS.includes(screen.id as (typeof RESUME_SCREENS)[number]) && (core.view() as ResumeView).discarding === true && has(DISCARD_CANCEL)) return core.act(DISCARD_CANCEL);
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
