@@ -57,13 +57,19 @@ describe('a stalled frame under a Pause that stands presses nothing', () => {
     expect(core.ui().selfPause ?? null).toBeNull();
   }, RIDES_LOOP_MS);
 
-  it('a stall in a field that runs pauses as built: the frame after the Pause ended, over the line, lays Pause again', () => {
+  // THE FRAME AFTER THE ONE THAT TOOK RESUME IS SPARED TOO (row O3066; the lead's ruling of Dec 11, 2026, 3:39 AM
+  // MT: "time spent under a Pause, under a screen over the ride or at an end is never told as a stall of the
+  // ride"; tests/app/stall-after-screen.test.ts rides it): this test asked a Pause of that frame until then.
+  // The frame after it began in a running field, and the plan's rule stands for it as written.
+  it('a stall in a field that runs pauses as built: the second frame after the Pause ended, over the line, lays Pause again', () => {
     const core = riding();
     core.act('pause');
     core.step();
     core.act('run.pause.resume');
     core.frame(stall());
     expect(core.state()!.run.pause).toBeNull();
+    core.frame(stall());
+    expect(core.state()!.run.pause, 'the frame whose time was spent under the Pause').toBeNull();
     const tick = core.state()!.clock.tick;
     core.frame(stall());
     expect(core.state()!.run.pause).not.toBeNull();

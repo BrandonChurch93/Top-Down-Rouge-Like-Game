@@ -693,6 +693,11 @@ export function createCore(options: CoreOptions): Core {
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
   let carry = 0;
+  /**
+   * The frame before began while a screen stood over the ride (`frame`): the time of the frame that follows it
+   * was spent under that screen and is no stall of the ride (row O3066).
+   */
+  let stoodUnder = false;
   /** The calls of `step` since the step that ended the run (`Core.sinceEnd`); null while no run of this loop has ended. */
   let sinceEnd: number | null = null;
   let oneSeed: number | null = null;
@@ -1042,6 +1047,7 @@ export function createCore(options: CoreOptions): Core {
     steerSent = { x: 0, y: 0 };
     faceSent = undefined;
     carry = 0;
+    stoodUnder = false;
     relay = null;
     skipOwed = false;
     chestShow = null;
@@ -3099,7 +3105,7 @@ export function createCore(options: CoreOptions): Core {
     frame(frameS) {
       if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
-      if (waits) { carry = 0; return 0; }
+      if (waits) { carry = 0; stoodUnder = false; return 0; }
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
@@ -3116,7 +3122,18 @@ export function createCore(options: CoreOptions): Core {
       // lets them go when that Pause ends. The app's alone: the rules are told `focusLost` as before, no more.
       const noPause = sim.state.run.pause === null;
       const stalledAt = sim.state.clock.tick;
-      const told = f.stalled && !standsUnder(sim.state) && !ui.controllerLost && focusLost();
+      // TIME UNDER A SCREEN IS NO STALL OF THE RIDE (row O3066; the lead's ruling of Dec 11, 2026, 3:39 AM MT:
+      // "time spent under a Pause, under a screen over the ride or at an end is never told as a stall of the
+      // ride. The 0.50 s of the plan stays; no number moves."). A frame's length is the time since the frame
+      // before it; where that one began under a screen (a Pause, a hand, a chest, a prompt, the lost
+      // controller's), this frame's time was spent while that screen stood and came down, and it is not told,
+      // though no screen stands now: on a seat that draws the Pause screen slower than the stall length the
+      // Resume was paused again one tick on (floor reader 10's row O3052). The frame after this one began in a
+      // running field and is measured as the plan writes it.
+      const under = standsUnder(sim.state) || ui.controllerLost === true;
+      const spared = under || stoodUnder;
+      stoodUnder = under;
+      const told = f.stalled && !spared && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
