@@ -1,5 +1,25 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE SIXTH IS MAIN (c8fa7029): O2789's two tests ridden on it, exit 0; the 23 LOW mails of O1932 sent. Dec 11, 2026, 2:36 PM to 2:39 PM MT. NO FILE OF THE REPO CHANGED.
+
+THE ORDER. The lead's tb216 (2:36 PM): "THE SIXTH IS MAIN: c8fa7029 at GitHub … the mails of O1932 go. … RULED on your pick: the row closes when the two tests of main that hold the cure are ridden by you alone on the new main and named with their exit; that is short, do it first. The sight beside it … goes to the keeper under O794 … no new row."
+
+### Laid
+
+Main c8fa7029d88c70e47457b27133c6221084672c38 (tree dbdc3342404d32b95f9a51e60cad63f92ad14fd1; parents 567ee9a4 and 0757eb0d), detached, on K1's road and under the no-fetch flag: free 5,767 MB before; fetched by the full sha; 1,034 paths apart from 567ee9a4, 762 kept by my cut with an id, 2 lacking, fetched in one fetch; checkout exit 0; clean; free 5,630 MB after.
+
+### O2789, MEASURED alone, 2:37:13 to 2:37:40 PM
+
+`npx vitest run tests/world/sheets/two-loads.test.ts tests/app/two-rides-one-land.test.ts`: exit 0; 2 files passed of 2; 5 tests passed of 5 (4 and 1); 0 failed, 0 skipped. Mailed to the lead 2:37 PM: the row is his to close.
+
+### O1932: the mails
+
+On c8fa7029 the two lists name 25 owners: 170 rows of tests/tools/skips.list.ts and 4 of tests/tools/guards.list.ts (MEASURED by my scratch /tmp/g/o1932/owners.mjs, which reads the two files as plain JavaScript); on 567ee9a4 it was 24 owners and 168 rows (weapons_helper's one row and one more came with the sixth). Not mailed: myself (4 rows) and the sheets' builder (2 guards; his yes of Dec 10, 11:33 AM, is in the list's head).
+
+Sent 2:38 PM, LOW, one mail each, his rows by file with the mark and the test's name, one line asked ("YES, all mine", or the numbers that are not his and whose): bodies_builder 14 (13 and a guard), boss_builder 16, boss_roles_builder 8, capture_replay_builder 11, cards_chests_builder 9, contract_builder 16, effects_painter 5, enemies_builder 5, floor_reader_6 2, floor_reader_9 1, kit_builder 17, knight_painter 3, lords_builder 10 (9 and a guard), marks_painter 5, rider_field_builder 3, sandbox_prober 1, scaffold_builder 3, scene_builder 6, screens_app_builder 13, screens_helper_2 9, screens_helper_3 7, weapons_builder 3, weapons_helper 1: 23 mails, 168 rows, each delivered.
+
+ANSWERS: listed here as they come; then into the two lists' heads, red first, one head named to the lead. I wait on no yes: a row not answered stays as read.
+
 ## O2789: THE ROAD OF THE TWO LOADS RIDDEN AGAIN IN A REAL BROWSER ON MAIN 567ee9a4, AFTER THE CURE 1b49b243: SEVEN RIDES OF SEVEN STAND PAINTED, NONE STOPPED (the lead's tb215). Dec 11, 2026, 2:14 PM to 2:30 PM MT. NO FILE OF THE REPO CHANGED.
 
 THE ORDER. The lead's tb215 (2:14 PM): "O2789: your ride in a real browser first: seven rides on mains built page when your seat is free (the cure 1b49b243 lies under main)." With it: b8e346a5 is taken for the seventh in e797da2c's place; O1934 is CLOSED on tests/tools/after-push.test.ts.
