@@ -77,7 +77,7 @@ import type { RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
-import { CLEAR, settlementOf } from './settle';
+import { CLEAR, settlementOf, withRecords } from './settle';
 import { press as pressNotice } from '../ui/binders/save_notices';
 import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
 import type { Banner } from '../ui/binders/g2/trouble';
@@ -1101,7 +1101,8 @@ export function createCore(options: CoreOptions): Core {
     const state = ended.state;
     ended.step([...(state.run.pause === null ? [{ type: PAUSED } as InputBody] : []), { type: 'prompt', prompt: 'endRun', answer: 'ask' }, { type: 'prompt', prompt: 'endRun', answer: 'confirm' }]);
     if (state.run.end === null) return null;
-    void saves.settle(settlementOf(state, state.run.end));
+    // The records of the ride abandoned, in the receipt's commit (l.115: "G4, G5 and G7 through the last good checkpoint"; OWED O2012).
+    void saves.settle(withRecords(settlementOf(state, state.run.end), state, state.run.end, data));
     return saves.account().receipts[read.runId]?.gold ?? null;
   }
   /**
@@ -2456,7 +2457,8 @@ export function createCore(options: CoreOptions): Core {
     }
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    const end = settlementOf(state, state.run.end);
+    // The level's Longest survived and the land's best lord fight are written with the receipt (./settle.ts `recordsOf`; OWED O2012).
+    const end = withRecords(settlementOf(state, state.run.end), state, state.run.end, data);
     settledRun = null;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
