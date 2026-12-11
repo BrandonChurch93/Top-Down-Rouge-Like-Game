@@ -5,6 +5,24 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2045: THE MUSTER LINE'S ROW LAID AS A BOX HAS ITS BAND (the boss roles builder's mail of Dec 11, 10:10 AM MT; the lead's sc69; written Friday Dec 11, 10:46 AM, 2026 MT)
+
+Line agent/scene-muster-box over agent/scene-death-fire 215a36f6 (over main 567ee9a4). RED d57c0399a9d0f234d8b991039602d443b3505eb3. CURE 0dc9c82bad3cec0e3cbed640376c8665646c381b.
+
+- THE FAULT (STATED by the boss roles builder, measured by him on his head 822b148c): rowOf lays each live side as the contract's box; musterRowOf gave null for it; no band.
+- RED, MEASURED: tests/scenes/level/muster-box.test.ts 6 failed, 1 passed (7); tsc 0.
+- CURE: src/scenes/level/muster-band.ts musterRowOf l.108, MusterRow l.91, musterRowSlot l.99, outOf l.133; src/scenes/level/model.ts l.6013, l.6049; src/scenes/level/dev/dev.ts loadMuster l.2100 (asBox); src/scenes/level/dev/muster-still.mjs --box.
+- MEASURED on 0dc9c82b: muster-box 7 of 7; with muster-band, muster-wall-cut, muster-march, seen-spent 5 files, 32 tests passed. The scenes' set with the readers, tests/world/effects/muster.test.ts and tests/sim/cards (limits, unread, outside-rides): 349 files passed, 2 skipped, 0 failed; 2468 tests passed, 2 expected fail, 17 skipped. tsc 0.
+- MEASURED with the blob ea6ef3b0 of src/sim/boss/warlord.ts (822b148c) laid in the working tree alone and taken out again: tsc 0; muster-march 1 of 1, muster-wall-cut 8 of 8; bands 40318; live sides with no floor 1532. That blob differs from this line's in rowOf alone (75 lines of the diff). Not committed.
+- MEASURED, the tool, window wide, packs entered: exit 0; 102667 px differ at a third of the march, 107111 at two thirds. The live-third still's sha256 begins 19c48b3b2b762e20. Working pictures, no look judged.
+- NOT RUN: the whole test list, the pipeline, the packer, paint; a ride over the whole head 822b148c; the other windows of the tool.
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none stored.
+- PICKS: (1) a box's second middle is its far end; reason: the far corner on the row's line nearest the ring's middle lies on the wall and hurts, the round end about the far end lies on the wall or beyond it and the fence cuts it; undo: laneOf's two middles. (2) the size is the box's half width on every tick; undo: the lesser of it and half the floor on the middle line. (3) a box with no length or no width is no row; undo: the two checks. (4) the plain band of a box says size2 and angle; undo: the three lines in musterBands. (5) the dev page lays a box only on asBox; undo: the default.
+- THE EFFECTS PAINTER (his mails of 10:31 and 10:38 AM): he asked for the old capsule worked from the box and the ring; answered 10:34 AM with picks 1 and 2; his word: the picks stand, src/world/effects/muster.ts stays as on main.
+- THE CENSER OF THE BURST'S TICK (the effects painter's mail of 9:29 AM; O2882, the entry of 7:57 AM below, pick 1): MEASURED by a probe made and removed, one bowl of the Bearer: last rolling tick 438, front x -3.720, angle 3.1416, flown 7.000; burst's tick 439, x -3.720, angle 0, flown 0; the haul told from tick 440 to 505 with the same x and angle; live at 506. STATED by him: his painter (src/world/effects/kegs.ts l.397, l.398) sets the body back half its drawn length against the angle, so the body's middle steps one drawn length along the lane on tick 439. PICK KEPT: the item of tick 439 stays as the haul's told item. Reason: the roll's front and the haul's front both stand on the far end, turned opposite ways, so one such step lies between the two whatever the scene lists; on tick 439 it falls with the burst (game-plan/boss-cards/LA8-dawnreach-terrace.md l.107), with the lane's own heading it would fall on tick 440, the haul's first told tick (l.112), one tick later and the same size. The drawn length is the painter's own figure and no word of the item. No cure, no head. Undo: last.heading the lane's own in tick().
+- WHAT A PLAYER SEES: on the boss roles builder's rules the Warlord's marching row shows its band again, from the aisle's edge to the wall, corners too; on main as it stands, nothing new.
+- Free at the writing: 2181 MB (read 10:34 AM).
+
 ## O1831 AND O593 (3): TWO DEV STILLS WITH THE PACKS (the keeper's lot of Dec 11, 8:38 AM MT; rule 24; written Friday Dec 11, 9:15 AM, 2026 MT)
 
 Line agent/scene-death-fire over agent/scene-dev-stills 7bee3e97 (over 9712c8aa, over main 567ee9a4). TEST e9369b950c4794befe11636d6e866515270f1c95. No rule of the game and no listing moved; no cure, so no red.
