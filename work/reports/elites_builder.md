@@ -2,6 +2,94 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 116: the thirty-second sweep; the two failing tests of el51, O3067 and O3108 (Dec 11, 2026, 7:29 AM MT, clock read)
+
+Heads, each pushed and read back by ls-remote:
+- agent/elites-sweep 43e945529183b3c121e7b1c7612b37a11a3b0957 (tree bd08d656), the one child of eb82ad33;
+  tests alone, two files (sweep-edges.test.ts +69, ridge-crest.test.ts +30, by git show --stat); no src.
+- agent/elites-o3067-red 1ad2c7517988a71f86e40da346cef324028ac989 (on e38b02a3, on eb82ad33): ONE new file,
+  tests/sim/enemies/elites/boss-warning-first-tick.test.ts (88 lines); RED, a plain failing test, no src.
+- agent/elites-o3108-red 14c8cf3648615feb7487a7a736f60e00bdb75997 (on eb82ad33): ONE new file,
+  tests/sim/enemies/elites/snare-echo-alone.test.ts (164 lines); RED, a plain failing test, no src.
+The two reds are no land heads: no it.fails and no row of skips.list.ts; the sweep's line stays green and holds
+neither file. Each was built without a checkout (a read-tree of eb82ad33 in an index of its own, write-tree
+--missing-ok, commit-tree) while sweep 32 ran, from a scratch folder out of the sweep's path, since removed.
+Free disk 6572 MB.
+
+THE RED OF O3067 (el51: "no hurt comes from an elite from that instant, the step of the withdrawal among them").
+The bed: each card of PLAYS whose play lands a hit on the knight, plain and veteran, played twice alike; the
+second time `state.due.bossWarning` is written (as the loop writes it at its step 3) before the step of the
+tick T the hit lands on. Asked: no hit of the elite lands on T, and no mark of his that hurts is left live
+once the knight has taken his hits. MEASURED red at its final path, the blob the pushed one (bd170dee),
+7:21:57 AM: "expected [ ...(16) ] to deeply equal []" (plain) and "expected [ ...(19) ] to deeply equal []"
+(veteran): 16 and 19 plays whose hit lands still (the first: "Heavy Cleave, Ironclad Captain, tick 58: 1
+hit"). WHAT IT CANNOT SEE, said in its header: it runs the hand's tick and think and the knight's takeHits;
+were the cure made in the loop's order of steps, nothing this bed runs would change, and floor reader 4's
+(edcfc723, tests/sim/boss/elites-t0-strike.test.ts, the real loop) holds the row. The lead's working pick (a
+shot in flight is removed with its mark) is asked by the same two lines: a shot's hit on T is a hit.
+MY PICK FOR THE CURE, not made (no file of src without the lead's line): on a tick where
+`state.due.bossWarning !== null` the hand ends its own marks at its `tick` (step 6), as its withdrawal does
+at step 14.
+
+THE RED OF O3108 (el51: "the ring holds back ITSELF ALONE, the disk plays on its own room (l.472); held back,
+she goes to her Recovery (l.476)"). The veteran Countess's Fairy Ring Snare. One control green: in the open
+the Snare lays a disk and then a ring round it, both pulse, the card ends. Five RED, each for its own reason,
+MEASURED 7:21:57 AM at the final path (blob ea63904b): at a view of 1, 0.83, 0.75 and 0.67 a window that
+shows the disk's paint whole and cuts the ring's ("the Snare begins: the disk is whole in the window:
+expected false to be true"), and a way out kept beside the disk and not beside the ring ("the Snare begins:
+the disk has its way out: expected false to be true"). So floor reader 5's reading of his red is MEASURED
+here on a bed: the hand holds back the WHOLE Snare where the ring alone lacks its room. My first run of the
+four window cases failed on a control of my own (the cut was compared with the ring's edge and not with its
+paint's); mended before the commit, the control then green and the red its own.
+MY PICK FOR THE CURE, not made: the echo's ring asks for itself when it is laid (as the Jarl's splinters do,
+`asks`), and is left out of the first asking of the window and of the way out.
+
+MEASURED, the sweep (seed 32, 7:01:49 to 7:21:33 AM MT; beside it only single runs of the two red files in the
+scratch folder): 40 changes no sweep had made (33 of play.ts, 7 of cards.ts), each against the fast folder; 36
+caught, 4 stood; the files equal to the kept copies by cmp after it, and no vitest left running.
+
+HELD, three changes, each red with its change by /tmp/m3/red32.py (the changed line printed with its
+operator marked), src put back by cmp:
+- play.ts l.220, `eligibleNear` (".sort((a, b) => hypot(a.pos.x - at.x, ...) - hypot(b.pos.x - at.x, ...)",
+  the "-" of b's x to "+"), red 7:26:33 AM: "the nearer one laid first: expected [ [ 3, 2 ] ] to deeply equal
+  [ [ 2, 3 ] ]". WHY NO TEST CAUGHT IT: every rally of the folder was played from the ground's origin, where
+  the two are one. Held in sweep-edges.test.ts: the Captain a step off the origin along x and along y, one
+  walker a step past him and one two steps back; the nearer is linked first whichever arrived first. The
+  three other terms of the line red with their own changes (7:26:35, 7:26:38, 7:26:40 AM).
+- play.ts l.2498, `partHit` ("bag.part.id !== part.id || !card", to "&&"), red 7:26:43 AM: "nothing of it
+  lands: expected 20 to be +0". With the change a hit handed with ANOTHER thing took the staff's health and
+  broke it. Held in sweep-edges.test.ts: a hit handed with a thing that is not the one this hand planted
+  lands nothing, the staff's health as the hand keeps it is whole and the tell goes on; the control beside it.
+  WHETHER the module ever hands a hand a thing that is not its own I did not read (UNKNOWN): the line is the
+  hand's own guard.
+- play.ts l.1494, `unrest` ("rest.own['rule'] === RIDGES && rest.own['of'] === h.id", to "||"), red 7:26:45
+  AM, both cards: "the other's rest alone is left: expected [] to deeply equal [ 4 ]". With the change a
+  ridge of the Scarab-Guard that crumbled ended the rest of EVERY ridge's site, the land's own among them:
+  a fault a player could meet in LA4 (a ridge raised on a footprint that should rest). Held in
+  ridge-crest.test.ts: the rest of another ridge's site, the module's mark, lies on through the crumble and
+  holds its footprint.
+
+CHANGES NOTHING, one, STATED by reading, green with its change (7:26:49 AM):
+- play.ts l.2346, `tick`, a shot that ends at its wall takes one from the flock of each other of its group
+  ("... && (o.own['flock'] as number) > 0", to ">="): a shot of no group bears a flock of nought, which then
+  goes below it. An elite's shot's flock is read on one line more ("flock > 0 && ...", l.2324) and nowhere
+  out of the folder (rg over src: the one other `own['flock']` is a weapon's own bag, the_wild_hunt.ts), so a
+  flock below nought reads as nought does. No fact held at the foot: it is a reading of two lines.
+
+MEASURED on 43e94552: the fast folder with tests/engine-math.test.ts, 66 files, 3253 passed, 0 failed, 1
+skipped (7:27:10 to about 7:27:58 AM); tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands; neither
+red beside the whole folder (each alone and the two together).
+
+THE TALLY, sweeps 8 to 32 (counted from the rows): 784 changes, 669 caught, 1 did not end, 114 stood: 54 held
+by a test, 57 change nothing, 3 named and not held. 1,040 rows in /tmp/m3/sweep. The fourth pass after seed
+32: 80 changes, 11 stood.
+
+THE KEEPER'S LINE of 7:18 AM, read: O502, O2796 and O2881 wait on nothing and are mine (OWED rev 296,
+2ca91935); read by the floor on main 567ee9a4 since: O2881 MET; O2796 PART (the Giant Marble Acolyte's death
+inside the rule's tell, held by the count alone; the head words of tests/sim/boss/giant-death-land-rules.test.ts
+l.27 to l.31 still say NOT BUILT); O502 with floor reader 3. NOT YET READ by me: the three rows themselves.
+
 ## ELITES 115: the thirty-first sweep, the first of a fourth pass; the lead's el51 (Dec 11, 2026, 7:01 AM MT, clock read)
 
 Head: agent/elites-sweep eb82ad33715cb0b14d5a37dd6b172d31db0c1e9d (tree 5651c4af), the one child of 65dd6a39;
