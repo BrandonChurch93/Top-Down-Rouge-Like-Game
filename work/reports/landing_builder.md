@@ -400,3 +400,9 @@ These notes stand on the line agent/landing-builder, not in the trial.
 - The check of the bound is new in this round (the prober's ea82b6ed, line 47 of the list; his figures over main: 218.0, 250.8, 215.0, 227.5 MB). My first comparison with T64 was not like for like (45 moments then, 303 now): taken back in lb-118.
 - MEASURED by the two records (the prober's and the one the failed check wrote): the page's own textures with the menus shown grew 52.2, 54.5, 68.7, 99.6 MB (wide, ipad, upright, sideways); 21 rows newly made (knight, land1, nine mount pictures, ten portraits). READ: the commits that begin to draw them lie under point 2 of the cut (the app builder's 85c3b0ec). The kit's seven land pictures are 0.55 MB each and never made: not the bringer.
 - The lead's lb133: no cap moved, the fifth waits on the bringer; floor reader 8 leads the bracket with five seats; the played check again only on the head the bracket names and on its cure.
+
+## 11:32 PM Thu Dec 10 (Mountain) - second try of the played check on 49237f27
+- MEASURED: try 2 exit 1, 120 PASS, 3 FAIL (same three lines as try 1). Bounds: wide 273.1, ipad 294.8 (try 1 296.9), upright 286.1, sideways 329.5 (same) MB of 290. Sideways repeats to the tenth; ipad within 2.1 MB, over both times.
+- Records kept: /tmp/lb/pm.t65.try1.json, pm.t65.try2.json. Clone clean at 49237f27 (unpushed).
+- lb133/lb134: nothing mended, nothing taken out; waiting on the lead's ONE ruling mail (app builder's cure 86463b36 laid on the fifth, or the smallest safe step). Related list for 86463b36 made: 193 test files read src/ui/paint.ts (28 on my seat).
+- lb-120 sent 11:32:33 PM, free 5,085 MB.
