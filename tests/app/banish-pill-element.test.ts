@@ -65,6 +65,13 @@ function cardsOf(elements: LayoutElement[]): LayoutElement[] {
   for (const el of elements) walk(el);
   return out;
 }
+/** The whole choices a bound file shows beside its list (src/ui/binders/hand-detail.ts `PANE`; rows O2768 and O2804). */
+function panesOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { if (el.name === PANE && el.hidden !== true) out.push(el); for (const k of kidsOf(el)) walk(k); };
+  for (const el of elements) walk(el);
+  return out;
+}
 /** The pills of an element a card shows: the names the composed files give them (tests/app/card-element.test.ts `headOf`). */
 const pillsOf = (card: LayoutElement): LayoutElement[] => kidsOf(card).filter((k) => / kind$/.test(k.name) && shown(k));
 
@@ -157,7 +164,9 @@ describe('the Banish confirm: the pill of a weapon\'s card says the element the 
           // AS COMPOSED: the element words drawn on the screen are this weapon's, once a card.
           const drawn = drawnOf(core, file).filter((text) => elementWords.has(text));
           const ownWord = drawn.filter((text) => text === said).length;
-          if (ownWord !== places) found.push(`${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand`);
+          // The whole choice beside the list (`PANE`) says its row's card again, its element with it where it shows a pill of one.
+          const again = panesOf(file.elements).filter((pane) => pillsOf(pane).length > 0).length;
+          if (ownWord !== places + again) found.push(`${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand${again > 0 ? ` and ${again} said again whole` : ''}`);
           if (drawn.length !== ownWord) found.push(`${where}: another element's word is drawn: ${[...new Set(drawn.filter((text) => text !== said))].join(', ')}`);
         }
 
