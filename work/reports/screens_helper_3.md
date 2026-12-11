@@ -2,6 +2,43 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 7:04 PM MT: PIECE 18: THE APP BUILDER'S LOT sa68, LISTS, CHIPS AND THE CUT (over piece 17, a6373480f8ef496571260a0b1c68de274d82a836; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
+
+THE LOT (the app builder's mail of 5:18 PM MT): rows O2662, O2663, O2679, O1740, O2183, O2184, O876, O539, O2854; one head; each row red first. I said the lot would stand over 211015de (piece 16); it stands over piece 17, which stands over 16: one line.
+
+WHAT WAS LEFT TO BUILD, AND IS BUILT HERE:
+ - O2679 (the computer's Bestiary row at Text size 125 rests with six whole chips and none cut). RED a72f8f488: tests/app/bestiary-cut-chip-owed.test.ts, floor reader 7's file byte for byte from his 88c429e0 (1 failed, 3 passed of 4). RED b01bad93e and CURE 337d3e51d: the least move that cuts a chip at all. THEN SEEN ON THE BUILT PAGE AND FOUND WANTING BY ME: five units of the seventh chip inside the window show a player NOTHING, the row's fade (38 units) lying over them; and the phone held sideways at Text size 125 shows four units as carried, nothing too. So RED 272364be2 and CURE 3ea300b08 by the record's own measure (research/round7/compose/KNOWN-ITEMS.md l.210: "rests with its last chip in view, cut by the fade through its word"): new src/ui/chips-rest.ts `restCut(row, file)`, called by the binders of the Bestiary and the Armoury after the view and before the pointed rule; tests/ui/chips-rest.test.ts, seven clauses.
+ - O2854 (the stale comment over TURNING_PARTS): 6c390f9b0, comments of src/ui/compose.ts alone (the head over the list, and the three lines where the list is read). No test can be red for a comment; what the comment says is held by tests/ui/turned-pieces.test.ts, turned-groups.test.ts, chest-marker.test.ts and icon-turn.test.ts (4 files, 143 passed after the change).
+
+WHAT STOOD ALREADY ON THIS LINE, test and cure, by other hands (laid in the app builder's line and merged under mine before; all read green in the whole run of piece 17 on 9650d079): nothing built for them here.
+ - O2662: tests/app/row-fade-follows-owed.test.ts (12), tests/ui/compose-fade.test.ts (4).
+ - O2663: tests/app/pressed-brought.test.ts (8), tests/app/chip-pressed-place.test.ts (1). WHAT MY PIECE 14 SERVES OF IT (the app builder's ask): `bringsTo` and `pressedAt` (pieces 14 and 16) bring the Armoury's section chip and its section's first tile into view when a chip is pressed; the Bestiary's lit land chip is brought by floor reader 8's lines. Not served by any piece: a lit chip following a list a finger has moved since (waits on the lead's word).
+ - O1740: tests/ui/list-fade.test.ts (8). SEEN by me on the built page of this head (upright phone, Text 100): the foot of the Stable's mutation list and of the Bestiary's grid ends soft, no letter cut hard.
+ - O2183: tests/ui/compose-cut-hair.test.ts (8). O2184: tests/ui/moved-cut-word.test.ts (8).
+ - O876: tests/ui/plate-cut-border.test.ts (4), plate-cut-foot.test.ts (4), compose-plate-cut.test.ts (4).
+ - O539: tests/ui/O539-held.test.ts (1), compose-icon.test.ts (5), paint-beside.test.ts (9). SEEN by me on the built page of this head (computer, stable/mutation_preview): the right turn arrow is the left one mirrored.
+
+PICKS (Rule 24 (1); named to the keeper):
+ - J8, WHAT "THROUGH ITS WORD" IS (LR247 (19), game-plan/LEAD-RULINGS.md l.334, names the cut chip and no measure; KNOWN-ITEMS l.210 names the word and no figure): the cut chip's word has begun where the row's fade begins or before it, and has not ended before the window's edge. Reason: under the fade a thing begun later than the fade is dimmer than whole everywhere, and on the built page four or five units of a plate show nothing; a chip whose plate alone is cut past its word (two units of border) reads as a whole chip.
+ - J9, THE MOVE (no line of the plan names one; src/ui/layouts stay byte for byte the carry's, so the binder lays it): every gap of the row by the same whole number of units, closer or wider, the least that gives J8; of two as small, the closer; a gap closes to no less than one unit and widens by no more than the least gap. Reason: the chips' plates and words are composed by rule (their padding is the kit's), the window and its fade are the file's; the gaps are the one thing of the row that is nobody's measure, and equal whole gaps lay no plate between two pixels.
+ - J10, WITH NO MEASURE (the table of widths not come: the app lays the screen again when it has): the row rests by LR247 (19)'s own words alone, a chip cut at all, by the least move. Reason: what stands until the table comes is nearest the file, and floor reader 7's test, whose core under Node has no table, holds the row's own words.
+ - J11, WHERE NO MOVE OF THE GAPS GIVES IT, THE ROW IS LEFT AS CARRIED. See NOT DONE.
+
+WHAT MOVES (bound, with the table of widths; the test's own count): 33 of 138 rows of chips that pan: the Bestiary on the computer at Text size 125 (gaps 11 to 18 units; 14 files) and at 150 (11 to 9; 14 files), and on the phone held sideways at 125 (8 to 16; 5 files). Text size 100 moves in no window. No file of src/ui/layouts, no MANIFEST, no ride.
+
+MY OWN EXPECTS MOVED (six, all mine): tests/ui/binders/codex_bestiary.test.ts (2), codex_bestiary_lands.test.ts (2), codex_bestiary_pairs.test.ts (1) and tests/ui/own-words.test.ts (1) held the Bestiary's binder to the carried row; they now take the row `rested` (tests/ui/binders/screens3_helpers.ts), which tests/ui/chips-rest.test.ts holds by itself.
+
+NOT DONE:
+ - Three rows stay as carried, no move of the gaps giving J8 (one or two gaps stand before the edge): the Bestiary on the upright phone at Text size 125 (17 units of the cut chip inside, its word not begun: a faint rim), the Armoury on the phone held sideways at 125 (11 units) and upright at 125 (2 units). Their cure is in the file's lay (the chips' padding or the row's lead-in), not the binder's: a row for the keeper, mine to take if the lead says the binder may move a plate's padding.
+ - src/ui/lists.ts, named in the lot, is a file of no head I hold (the lists' file is src/app/inputs/lists.ts, floor reader 8's second lot): untouched.
+ - paint.ts: no line touched (`flip` was read already).
+
+FILES OUTSIDE MY FOLDERS, AND BY WHOSE LEND: src/ui/compose.ts, comments alone, l.507 to l.520 and the three lines over `turnBy` (the app builder's, lent in the lot: "the whole file is yours to write in this round but the hand's and the lesson's lines"). tests/app/bestiary-cut-chip-owed.test.ts: floor reader 7's, laid byte for byte, not edited.
+
+THE SHEET (a working picture, made by /tmp/b/p18/sheet.py, which proves each pair of stills differs before it writes; looked at by me): "Dusk Knight - Bestiary land row at rest, before and after, piece 18 over main 57b00891.jpg".
+
+MEASURED: see the next commit (the whole run is made after this entry, alone).
+
 ## Dec 10, 2026, 5:54 PM MT: PIECE 17: THE WEAPON ROWS OF THE PAUSE'S BUILD AT TEXT 125 STOOD 3 PX LOW IN A RIDE (floor reader 9's find under row O2487) (over piece 16, 211015decd6aa1bf28c1899acb0cc6e1492d01fe; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it, no new merge)
 
 THE FIND (floor reader 9, his mail of 5:06 PM MT): `node tests/ui/words-middle-ride-check.mjs --window=wide --ride=replays/la1-1-death-revive.json --text=125` ends 1: the weapon rows of the Pause's build (plate.row) stand 3 px low on the computer (steps 195 and 5795) and 3.5 to 4 px on the iPad; Text 100 and 150 pass. A first-ten-minutes thing: a player who opens Pause in his first ride at Text 125 meets it.
