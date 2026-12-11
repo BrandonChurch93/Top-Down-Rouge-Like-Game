@@ -14,6 +14,7 @@ import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREE
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
 import { RESUME, screens as RESUME_SCREENS } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
+import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
 import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
 import { screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
@@ -123,7 +124,7 @@ export class Focus {
     // it, where its screen stands again straight after the screen it opened (`leaves`; a picture told before
     // this reading has set it by `sees` already).
     const opened = this.opened[this.opened.length - 1];
-    if (opened !== undefined && screen.id === opened.screen && this.stood === opened.into && live.some((c) => c.id === opened.id)) return opened.id;
+    if (opened !== undefined && screen.id === opened.screen && shellOf(this.stood) === shellOf(opened.into) && live.some((c) => c.id === opened.id)) return opened.id;
     const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
     // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
@@ -277,10 +278,12 @@ export class Focus {
     this.stood = screen.id;
     this.fresh = false;
     if (screen.id === from) return;
+    // A tab of the Codex takes the place of another (`SHELLS`): the Codex stands on, nothing was left.
+    if (shellOf(screen.id) === shellOf(from)) return;
     const at = opened.map((o) => o.screen).lastIndexOf(screen.id);
     if (at >= 0) {
       const last = opened[at]!;
-      if (at === opened.length - 1 && from === last.into) { this.id = last.id; this.screen = screen.id; }
+      if (at === opened.length - 1 && shellOf(from) === shellOf(last.into)) { this.id = last.id; this.screen = screen.id; }
       this.opened = opened.slice(0, at);
     } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
       && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
@@ -359,8 +362,20 @@ const RETURNS_TO_ROW: readonly string[] = [SETTINGS];
  * Resume panel's tiles come before its buttons, `ABANDON` was pressed, the confirm closed by Back or by
  * CANCEL, and the focus stood on the first weapon's tile. Both roads of the confirm are kept so, the one from
  * the Loadout's `RIDE OUT` as the one from the panel. To undo: `ABANDON_SCREENS` out of this list.
+ * THE STABLE AND THE CODEX TOO (the lead's ruling of Dec 4, (2), above; I4: "Stable | Main or calling preview |
+ * Returns to caller"; "Codex | Main menu | Returns to Main from the tab shell"; floor reader 7's fault 27; the
+ * screens app builder's yes of Dec 10, 2026, 11:26 PM MT). The pick of fault 19 kept both out as locked on
+ * the Main its test reached; on the Main of a player who has earned them they open, and Back from them left
+ * the focus on `LEVEL SELECT`. The Codex is three screens under one rail (`SHELLS`; game-plan/SCREENS-menus.md
+ * l.586: "Tabs are not a chain of screens to back through"): a tab that takes another's place leaves
+ * nothing, and Back from any of the three is Back from the Codex. To undo: the two lists out of this one,
+ * and `SHELLS` empty.
  */
-const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS];
+const RETURNS_TO_OPENER: readonly string[] = [SETTINGS, ...UPGRADES_SCREENS, ...STORE_SCREENS, ...PROMPTS, ...ABANDON_SCREENS, ...STABLE_SCREENS, ...Object.values(CODEX_TABS)];
+/** The screens that stand as one under a rail of tabs, each list one shell: the three of the Codex (src/ui/binders/codex_armoury.ts, `TABS`). */
+const SHELLS: readonly (readonly string[])[] = [Object.values(CODEX_TABS)];
+/** The shell a screen is of, by its first screen; a screen of no shell is its own. */
+const shellOf = (screen: string): string => SHELLS.find((shell) => shell.includes(screen))?.[0] ?? screen;
 /**
  * The screens that stand only a step of the rules after the press that asked for them: the Pause's prompts
  * (src/sim/loop/sim.ts, `pausePrompt`: the press is an input of the next step). The page paints by the display
