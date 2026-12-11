@@ -9,7 +9,7 @@ THE ORDER: the lead's ld180 (5:52 PM MT) and the contract builder's line (5:49 P
 THE LINE: over the contract builder's 04b2966ab328111673107f7d5c3228827aa2c739, two commits and this record.
 
 WHAT IT HOLDS
-- 88acd6e7 RED: NEW tests/sim/boss/lords/committed.test.ts, 18 tests. For the lord of each of the eight lands:
+- cd88cbab RED: NEW tests/sim/boss/lords/committed.test.ts, 18 tests. For the lord of each of the eight lands:
   one test asks the door on every tick from the entrance to the death; one holds that the door is read only
   and says nothing for another body. MEASURED on the red commit: 17 failed, 1 passed (the one holds what
   stands before and after: outside a lord's fight the lords' frame says nothing of its own).
