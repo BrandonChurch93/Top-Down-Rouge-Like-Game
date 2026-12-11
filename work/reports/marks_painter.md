@@ -42,6 +42,32 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 227, 10:04:05 MT, Dec 10: ROW O2829 JUDGED (floor reader 2's 144 bare places on a ring with a gap): NO FAULT, THE PICKED SLACK OF A CUT LINE'S ROUND SIDE. THE RECORD ALONE IN THIS COMMIT.
+
+Clock read: 10:04:05 PM MT. The step is the lead's pm207. No src and no test is changed.
+
+WHAT THE 144 PLACES ARE
+- All lie on one form: the thin pale line (ff9eb5, 2.88 px wide) on the hole's side of his ring, its outer side at 3.380 L from the middle, at shares 0 and 0.3 of the tell.
+- With no cut that line is one round piece. Beside a cut it is laid in straight-sided slices, and between a slice's straight outer side and the true round there is a thin bare sliver.
+- His grid's squares are 0.58 px; the 144 are the squares whose middles fall in those slivers.
+
+MEASURED (my scratch on his own probe, shadow s6, true src; print `out/work/marks/a34/o2829-place.txt`)
+- His one place (x -10.2442, y 4.2773; box cut, share 0): held by the whole line, by no part of the cut picture. The cut picture has 32 pale triangles there where the whole has none.
+- Depth of the bare sliver under the line's outer side, walked 60 px each way along the line: deepest 0.384 px at share 0, 0.144 px at share 0.3, none at share 0.5. The same three figures with the wall laid across.
+- Length along the line with any bare depth, of the 120 px walked, share 0: about 43 px with the box cut, about 22 px with the wall across.
+- His own print agrees: every place lies 36.48 to 36.86 px inside the hole's round, a band 0.38 px deep.
+
+JUDGEMENT
+- This is PICK 27 (numbers.ts l.342, STRIP.rimOff): the round side of a piece cut beside a hole may stand off its circle by a quarter of the pale line, 0.72 px here. The deepest measured is 0.384 px. Inside the pick.
+- It reaches farther from the cut than his 0.77 px margin because the slices a cut meets are laid as one group, and the group runs along the line.
+- No cure and no new test. To undo: lower rimOff (finer slices, more parts in each cut picture).
+
+UNKNOWN: whether a test of mine goes red if the slices of THIS form (a line with a hole's share) were made coarser than the pick. The sweep of hole.ts will say.
+
+LOOKED AT: his probe's source, his three prints, my print. NOT: a rendered picture of the place (the sliver is under half a pixel).
+
+OWED, named to the keeper: O2829 closes as judged, no fault.
+
 ## JOURNAL, 10:00:27 MT, Dec 10: THE LIGHT'S HEAD READ WITH MY PAINT CHECKS (the lead's mp190). NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
 
 Clock read: 10:00:27 PM MT. No src and no test is changed. Working pictures all (the GUARD).
