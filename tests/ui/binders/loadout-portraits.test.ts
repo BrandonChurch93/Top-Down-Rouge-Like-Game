@@ -1,7 +1,9 @@
 // Row O1502: the Loadout's rider's tile and every mount's tile hold no picture. The kit has cut a head portrait
 // for each (public/assets/ui/kit/register.json: a row `portrait.<id>` awaited by the Loadout, a working picture,
 // NOT APPROVED), and the carried layouts lay in those places a cut of a picture of the planning's cache that the
-// game does not hold. The binder's part: a place that lays such a cut names the kit's portrait of the same thing.
+// game does not hold. The binder's part (the lead's s2aq of Dec 10, 2026): such a place keeps its cut, which the
+// painter fills with the kit's portrait of the same thing (src/ui/menu-pictures.ts), and lies in its tile's well
+// where the tile is the kit's (tests/ui/binders/tile-portraits-in-well.test.ts holds how it is then laid).
 // Every expectation is read from the carried files and from the kit's register; nothing of the game is typed.
 import '../fit/limit-files';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -41,16 +43,24 @@ describe('the Loadout\'s head portraits (row O1502)', () => {
     }
   });
 
-  it('names the kit\'s portrait on every place of a cut, bound as the page binds it, and leaves no cut of a picture the game does not hold', () => {
+  it('leaves every cut its picture, its cut and its fit, bound as the page binds it, and says it lies in its tile\'s well exactly where that tile is the kit\'s with a shape (the lead\'s s2aq)', () => {
     for (const f of FILES) {
       const file = read(f);
-      const asked = new Map(cuts(file).map((el) => [el.name, portraitOf(el)]));
+      const tiles = new Map<string, string | undefined>();
+      const mark = (elements: readonly LayoutElement[], tile?: LayoutElement): void => {
+        for (const el of elements) { if (portraitOf(el) !== null) tiles.set(el.name, tile?.part); mark(el.children ?? [], el); }
+      };
+      mark(file.elements);
+      const asCarried = new Map(cuts(file).map((el) => [el.name, el]));
       const laid = boundOf(file);
-      for (const [name, part] of asked) {
+      for (const [name, was] of asCarried) {
         const el = [...each(laid)].find((e) => e.name === name);
         expect(el, `${f}: ${name}`).toBeDefined();
-        expect(el!.part, `${f}: ${name}`).toBe(part);
-        expect(el!.picture, `${f}: ${name}`).toBeUndefined();
+        const part = tiles.get(name);
+        const shaped = part !== undefined && COMMITTED.parts[part]?.well_mask !== undefined;
+        // The place as carried, and nothing more than the word that it lies in the well: no part of its own.
+        expect(el, `${f}: ${name}`).toEqual(shaped ? { ...was, well: true } : was);
+        expect(el!.part, `${f}: ${name}`).toBeUndefined();
       }
     }
   });

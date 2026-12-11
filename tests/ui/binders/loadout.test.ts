@@ -38,11 +38,11 @@ const between = (a: LayoutElement, b: LayoutElement): number[] => [a.box![0]! - 
 const STABLE = catalogue['Stable']!.order;
 const STORE = catalogue['Store and Outfitter / Weapons']!;
 
-/** A carried place as the binder leaves it: with the kit's head portrait where the page binds it (row O1502; ./g2/portraits.ts). */
-const worn = (el: LayoutElement, asBound: boolean): LayoutElement => {
-  const made = structuredClone(el);
+/** A carried tile's picture as the binder leaves it: laid for the kit's head portrait where the page binds it (rows O1502, s2aq; ./g2/portraits.ts). */
+const worn = (tile: LayoutElement, asBound: boolean): LayoutElement => {
+  const made = structuredClone(tile);
   if (asBound) wearPortraits([made]);
-  return made;
+  return kid(made, 'picture')!;
 };
 /** The mounts as they must stand with `mount` ridden, against the file as carried. */
 function expectMounts(elements: LayoutElement[], file: LayoutFile, mount: string, asBound = false): void {
@@ -57,7 +57,7 @@ function expectMounts(elements: LayoutElement[], file: LayoutFile, mount: string
     expect(look(tile)).toBe(look(is ? sampleChosen : sampleLocked));
     expect(kid(tile, 'padlock') === undefined).toBe(is);
     expect(kid(tile, 'gold rim') !== undefined).toBe(is && kid(sampleChosen, 'gold rim') !== undefined);
-    expect(kid(tile, 'picture')).toEqual(worn(kid(sample[i]!, 'picture')!, asBound));
+    expect(kid(tile, 'picture')).toEqual(worn(sample[i]!, asBound));
     expect(tile.box).toEqual(sample[i]!.box);
   });
   const chosen = tiles[STABLE.indexOf(mount)]!;

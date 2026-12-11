@@ -35,28 +35,39 @@ export function bodyOf(el: LayoutElement, register: KitRegister = COMMITTED): st
   return register.parts[part] !== undefined ? part : null;
 }
 
+/** Whether the kit gives a part's well a shape of its own (its row's `well_mask`: the art tiles with their slanted corners, kt66). */
+const shaped = (part: string | undefined, register: KitRegister): boolean => part !== undefined && register.parts[part]?.well_mask !== undefined;
+
 /**
- * Give every place that cuts a head from a picture of the planning's cache the kit's portrait of the same thing,
- * where the register holds it; the count of the places so laid. The place keeps its box and its name; the cut's
- * own words (the picture, how it fills, the box of the cut) go, since the portrait IS that cut made as a file of
- * its own, and the painter lays a piece whole and centred, as large as the box holds (../../kit-register.ts
- * `lay`). Where the register holds no such row nothing changes: the place stays the plate it was.
+ * Lay every place that cuts a head from a picture of the planning's cache so that the kit's portrait of the same
+ * thing COVERS it, where the register holds that portrait; the count of the places so laid (the lead's s2aq of
+ * Dec 10, 2026, 10:57 PM MT: "the portrait as it is, laid to cover the tiles well under its rim, no picture
+ * moved"). The place keeps its picture, its cut and its fit as carried: the painter is told the portrait's file
+ * for such a place and fills the place with it (../../menu-pictures.ts `menuFilling`, ../../art-fill.ts), the
+ * layout's own `crop` not applied since the portrait IS that cut made as a file of its own.
+ *  ON A TILE OF THE KIT WHOSE WELL HAS A SHAPE (`shaped`): the place is said to lie in its tile's well (`well`),
+ *  so the composer lays it over the whole room inside the tile's rims (../../compose.ts, ../../kit-register.ts
+ *  `wellOf`) and the painter cuts it to the well's shape, slanted corners and all (`wellShape`): no pixel of the
+ *  portrait outside the shape, none of the well's brown beside it.
+ *  ON A TILE DRAWN BY CODE (the low tiles of a window too narrow for the kit's tile): the place fills its own
+ *  box, as its layout lays it.
+ * Where the register holds no such row nothing changes: the place stays the plate it was.
+ * BEFORE (row O1502): the place named the portrait as a part, which the painter lays whole and centred, as large
+ * as the box holds: a square in a box that is not one, the well's brown beside it.
  * PICK (rule 24; the lead's ruling of Dec 5, 2026, 9:19 AM MT, as the kit's tool keeps it, pipeline/art/
  * ui_kit.mjs: "Cuts of approved pictures as working pictures"): the kit's own name for the place is read from
  * the place's own picture, so no list of riders or mounts is typed here. NOT APPROVED: the portraits are the
- * kit's working pictures.
+ * kit's working pictures, and the lay is a working look.
  */
-export function wearPortraits(elements: LayoutElement[], register: KitRegister = COMMITTED): number {
+export function wearPortraits(elements: LayoutElement[], register: KitRegister = COMMITTED, tile?: LayoutElement): number {
   let laid = [].length;
   for (const el of elements) {
     const part = portraitOf(el, register);
     if (part !== null) {
-      const loose = el as LayoutElement & { crop?: unknown; fit?: unknown; note?: unknown };
-      delete loose.picture; delete loose.crop; delete loose.fit; delete loose.note;
-      el.part = part;
+      if (shaped(tile?.part, register)) el.well = true;
       laid += [part].length;
     }
-    if (el.children !== undefined) laid += wearPortraits(el.children, register);
+    if (el.children !== undefined) laid += wearPortraits(el.children, register, el);
   }
   return laid;
 }
