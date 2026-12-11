@@ -519,6 +519,49 @@ def selftest(a):
     g = count_red(S, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], 1)
     if g['mostFlashes'] != 4 or g['transitions'] != 8 * 9 or g['pxOverInOneSecondInOneField'] != 9 * BLOCK_CSS * BLOCK_CSS:
         die(f'selftest: the red square: {g["mostFlashes"]} red flashes, {g["transitions"]} red transitions, {g["pxOverInOneSecondInOneField"]} px')
+    bad = []
+    # WHICH SECOND (the floors builder's note of Dec 11, 3:01 AM): a second with a small square whole in one field, and a later second with
+    # more blocks over the window in two groups too far apart for one field: the two "worst seconds" are not one second, and each is told
+    L = np.full((180, 30, 40), 0.3)
+    for k in range(4):
+        L[6 + 10 * k:9 + 10 * k, 10:13, 10:13] = 0.6
+        L[106 + 10 * k:109 + 10 * k, 5:8, 0:2] = 0.6
+        L[106 + 10 * k:109 + 10 * k, 5:8, 38:40] = 0.6
+    g = count(L, 60, BLOCK_CSS, FIELD_CSS[0], FIELD_CSS[1], round(FIELD_CSS[0] * FIELD_CSS[1] * QUARTER), 1)
+    one = BLOCK_CSS * BLOCK_CSS
+    told = (g['thatSecond'], g.get('thatSecondOverTheWindow'), g['pxOverInOneSecondInOneField'], g.get('pxOverInThatSecond'), g['pxOverInOneSecond'])
+    if not (0 <= told[0] <= 6 and told[1] is not None and 46 <= told[1] <= 106 and told[2:] == (9 * one, 9 * one, 12 * one)):
+        bad.append(f'which second: the second of the most in one field, the second of the most over the window, the px in one field, the px of '
+                   f'that second over the window, the most px over the window: {told}; wanted 0 to 6, 46 to 106, {9 * one}, {9 * one}, {12 * one}')
+    # REDUCE --keep worst, THEN MARK (his first note): an owner's own pictures, a square of nine blocks flashing four times in a second; the
+    # folder that `reduce` made holds a picture of the worst second, and `mark` draws on it with no page and no control of the page's
+    import tempfile
+    from PIL import Image
+    w = plan_window('wide')
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / 'in').mkdir()
+        for i in range(70):
+            im = Image.new('RGB', (w['width'], w['height']), (90, 90, 90))
+            if i >= 8 and (i - 8) % 10 < 3 and (i - 8) // 10 < 4:
+                im.paste((200, 200, 200), (100, 200, 100 + 3 * BLOCK_CSS * w['scale'], 200 + 3 * BLOCK_CSS * w['scale']))
+            im.save(tmp / 'in' / f'{i:05d}.png')
+        base = dict(folder=str(tmp / 'out'), window='wide', word='mine', pictures=str(tmp / 'in'))
+        reduce(argparse.Namespace(keep='worst', **base))
+        facts = json.loads((tmp / 'out' / 'guide-mine-wide.json').read_text())
+        kept = facts.get('control') or []
+        if len(kept) != 1 or not (0 <= kept[0]['i'] <= 8) or not Path(kept[0]['file']).is_file():
+            bad.append(f'reduce --keep worst: kept {kept}; wanted one picture of the worst second (its first, picture 0 to 8), standing as a file')
+        else:
+            said = mark(argparse.Namespace(out=str(tmp / 'marked.png'), **base))
+            if not said or said.get('blocksMarked') != 9 or not (tmp / 'marked.png').is_file():
+                bad.append(f'mark on a folder made by reduce --keep worst: {said}; wanted nine blocks marked on a picture written')
+        reduce(argparse.Namespace(keep='3,40', **dict(base, word='two')))
+        kept = json.loads((tmp / 'out' / 'guide-two-wide.json').read_text()).get('control') or []
+        if [c['i'] for c in kept] != [3, 40]:
+            bad.append(f'reduce --keep 3,40: kept {[c["i"] for c in kept]}')
+    if bad:
+        die('selftest: ' + ' | '.join(bad))
     print('flash guide: selftest: the hand-made plots, fields and pictures are counted as the guide\'s words give them', flush=True)
 
 
