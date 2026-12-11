@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four views of the first ruled form of the light (the lead's fb40 and fb41 of Dec 10, 2026): level one of the
+"""The four views of the first ruled form of the light (the lead's fb40, fb41 and fb42 of Dec 10, 2026): level one of the
 first land in each window, ONE state drawn three ways (the game as it is | the first ruled form | the named
 fallback), beside SC1, LA1 and FX7-1, the time of a picture under each; and, where a second folder of stills made
 with --look is given, the same state with the two picks of this seat that wait for the lead's word.
@@ -20,18 +20,18 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sheet import Page, fit, about, ms, COL, OUT, NAMES, REFS  # noqa: E402
 
-MODES = (('today', 'THE GAME AS IT IS (no light)'), ('light', 'THE FIRST RULED FORM: the light, the white grade, the coded shadows of the third way, the bodies near a weapon lit'),
+MODES = (('today', 'THE GAME AS IT IS (no light)'), ('light', 'THE FIRST RULED FORM: the light, the white grade, the coded shadows of the third way laid paler where bodies stand together, the bodies near a weapon lit'),
          ('fallback', 'THE NAMED FALLBACK (kit/03-METHOD.md l.154): no light map, the grade and the coded shadows alone'))
 
 
 def words(look):
     s = look['shadow']
     return (f"THE LOOK (src/core/look/index.ts, LA1; every figure a PICK): ambient {look['ambient']}, grade {look['grade']} (the lead's fb40, a); a live weapon's light: colour {look['weapon']['colour']}, "
-            f"reach {look['weapon']['reachL']} L, gain {look['weapon']['gain']}; a gem's: reach {look['gem']['reachL']} L, gain {look['gem']['gain']}; all lights together at most {look['most']}; "
+            f"reach {look['weapon']['reachL']} L, gain {look['weapon']['gain']}; " + (f"a gem's: reach {look['gem']['reachL']} L, gain {look['gem']['gain']}" if look['gem']['gain'] else "a gem gives no light on this land (fb42, b, a working pick)") + f"; all lights together at most {look['most']}; "
             f"of the light above white {look['glow']} laid back on the floor as glow under the plan's weapon_ground_alpha_max, and the same once more on the bodies near a weapon (fb40, a); "
             f"the coded shadow of the third way (fb41, A WORKING PICK, NOT APPROVED): a thrown oval, half length {s['longR']}, half width {s['wideR']} of the body's radius, its middle {s['offR']} away, "
             f"{s['ofContact']} of the plan's contact shadow; a pool at the foot, {s['pool']['wideR']} by {s['pool']['deepR']}, {s['pool']['ofContact']} of it"
-            + (f"; bodies together laid paler, reach {s['together']['reachR']}" if s.get('together') else '') + '.')
+            + (f"; bodies that stand together lay their shadows paler, reach {s['together']['reachR']} of the body's radius (the crowd's cure, fb42, a: YES, into the look of Land 1; rule 22 of the light's tests)" if s.get('together') else '') + '.')
 
 
 def centre(win, w, h):
