@@ -24,7 +24,7 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import type { BossOwn } from './index';
@@ -127,6 +127,21 @@ export function fromGap(from: Vec, gapMid: number, half: number, place: Vec): nu
   return off >= QUARTER ? away : away * sin(off);
 }
 
+/**
+ * The heads quarrel now, if a hold is whole and waits and the loop has had no quarrel: the opening the
+ * frame is answered with, once for the hold; null with none.
+ */
+function quarrels(ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null {
+  const own = quarrelOwn(fight);
+  if (!own.ready || own.quarrelled) return null;
+  own.ready = false;
+  own.quarrelled = true;
+  // "signature Two-Head Quarrel, the moment it starts (key poses 1 and 2), before the 1.8 s stagger"
+  // (the cue B566, game-plan/sound/cues.tsv).
+  sayMoment(ctx, boss, 'B566');
+  return { openS: ctx.data.number('ettin.quarrel_open_s') };
+}
+
 /** Two-Head Quarrel, for the frame of the Breaker. */
 export function twoHeadQuarrel(): BreakerSignature {
   const clear = (fight: BossFight): void => {
@@ -175,21 +190,27 @@ export function twoHeadQuarrel(): BreakerSignature {
           own.held = 0;
         }
       },
-      // PICK (l.29 "When the rider holds ... for 1.5 s straight, the two heads erupt" against l.31 "never
-      // shortens any tell" and l.30 "between tells"): a hold that is whole while the Ettin tells, strikes or
-      // stands open breaks nothing; the heads quarrel on the first tick the frame asks, a rest's or a closed
-      // recovery's, and that opening takes the rest's place as every earned one does. A rise again forgets a
-      // quarrel that waits. To undo: drop a hold that is whole on a tick the frame does not ask.
-      earned(_state, ctx, fight, boss) {
-        const own = quarrelOwn(fight);
-        if (!own.ready || own.quarrelled) return null;
-        own.ready = false;
-        own.quarrelled = true;
-        // "signature Two-Head Quarrel, the moment it starts (key poses 1 and 2), before the 1.8 s stagger"
-        // (the cue B566, game-plan/sound/cues.tsv).
-        sayMoment(ctx, boss, 'B566');
-        return { openS: ctx.data.number('ettin.quarrel_open_s') };
-      },
+      // WHEN THE HEADS QUARREL (l.29 "When the rider holds ... for 1.5 s straight, the two heads erupt"; l.31
+      // "never shortens any tell"; the lead's ruling bb26 of Dec 10, 2026, 4:10 AM MT, with the card open at
+      // l.29 to l.31: "(i) a hold that comes whole inside a tell or a strike waits for the end of that
+      // strike, no tell shortened; (ii) a hold that comes whole while the Ettin already stands open (an open
+      // recovery, a Wall Stun, an Opening) pays at the step that open state ends, its 1.8 s on top of it,
+      // and NOT at a later rest ... (iii) still at most once a loop"):
+      //  - on the first tick the Ettin rests or stands in a recovery that is not open (`earned`): the tick
+      //    a strike ends in a closed recovery, and the tick the Smash's open recovery ends in the rest;
+      //  - on the tick a Wall Stun ends, and on the tick the loop's Opening ends (`owing`): a stronger
+      //    Ettin's Wall Stun at the loop's last place runs into the Opening, and pays as that ends.
+      // Either way the opening is on top of the stand that ended, and the next tell starts as it ends.
+      // PICK (the ruling names the open stand the hold comes whole IN; a hold that came whole in the tell or
+      // the strike of a Charge that then ends at the wall is in neither of its two cases): it waits out the
+      // strike by (i) and then the Wall Stun as by (ii), and pays as the stun ends. To undo: begin the
+      // quarrel on the stun's first tick, laid over it, the times not added.
+      // PICK (l.29 "at most once per loop"; the frame turns the loop on the tick the Opening ends): the
+      // quarrel that begins as the Opening ends is the new loop's one, as it was while it waited for that
+      // loop's first rest. To undo: ask `owing` before `looped` (index.ts, nextPhase, 'opening').
+      // A rise again forgets a quarrel that waits.
+      earned: (_state, ctx, fight, boss) => quarrels(ctx, fight, boss),
+      owing: (_state, ctx, fight, boss) => quarrels(ctx, fight, boss),
       // "After Snowslide Stomp (B3) ... The rings show when the stomp lands, after its wave has passed" (l.28):
       // on the tick the Quake Stomp's strike is over.
       struck(state, ctx, fight, boss, now) {

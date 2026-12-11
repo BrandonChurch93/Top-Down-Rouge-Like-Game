@@ -1,0 +1,887 @@
+{
+ "screen": "Chest Evolve or Fuse choice, choice_many_scrolling",
+ "screen_id": "evolve_fuse_choice",
+ "shape": "sideways_phone",
+ "ref": "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI84-1_m2 - Clean - 1716x917.webp",
+ "proposals": [
+  "The mount cut-outs stand beside the line that names them, 24 pt, under the picture and the words, the card's whole width. Why: LR156 asks for the cut-out next to the named stage; Round 6 UI84 painted it this way and the last line then wraps less.",
+  "On the sideways phone the head on the rail keeps the family's seal over its word, with no plate (the Level up's rail carries its word bare). Why: the seal is what marks the chest's steps on every other shape, and the rail has the height at every Text size.",
+  "The helper under Not now takes up to 3 lines at 100% on the rail (the text file gives it 2 lines at 340 pt). Why: the rail is 158 pt wide (P2C-5), and the line keeps `small`.",
+  "The choices are shown one open: every choice keeps its picture, its kind and its name on the screen; the one in focus also shows what it uses, what it does, the mount cue and the line that closes or keeps a path. A tap on a closed choice opens it, a tap on the open one takes it; with a controller or keys, moving the focus opens and confirm takes. Why: two cards do not stand whole on sideways_phone at text size 1.25 by this screen's count after T1 (3)'s order, nothing may scroll (R27) and no word may be smaller; the Level up is ruled so in the same cells (third list 22 (f), fourth list 22 (c), (d)). It is a new rule of play on this screen: the lead's to rule."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      446.0,
+      61.5,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      449.0,
+      61.5,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      550.0,
+      128.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      553.0,
+      128.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "health bar",
+   "box": [
+    660.0,
+    117.5,
+    108.0,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      108.0,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.7900000000000001
+    }
+   ]
+  },
+  {
+   "name": "health",
+   "box": [
+    668.5,
+    117.5,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   }
+  },
+  {
+   "name": "head crest",
+   "box": [
+    635.0,
+    12.5,
+    158.0,
+    41.5
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "head crest sprig left",
+     "box": [
+      0.0,
+      23.0,
+      65.5,
+      18.0
+     ],
+     "part": "panel.crest",
+     "bleed": true
+    },
+    {
+     "name": "head crest sprig right",
+     "box": [
+      92.5,
+      23.0,
+      65.5,
+      18.0
+     ],
+     "part": "panel.crest",
+     "flip": "h",
+     "bleed": true
+    },
+    {
+     "name": "head crest seal",
+     "box": [
+      58.0,
+      0.0,
+      41.5,
+      41.5
+     ],
+     "part": "seal",
+     "bleed": true,
+     "children": [
+      {
+       "name": "head crest seal star",
+       "box": [
+        11.0,
+        10.5,
+        20.0,
+        21.0
+       ],
+       "part": "seal.star.wax",
+       "bleed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "head word",
+   "box": [
+    635.0,
+    59.0,
+    158.0,
+    50.5
+   ],
+   "style": "title",
+   "size": 24.0,
+   "scales": false,
+   "line_height": 1.05,
+   "lines": 2,
+   "text_key": "run.chest.choice_title_multi"
+  },
+  {
+   "name": "card Sunderlance",
+   "box": [
+    59.0,
+    12.0,
+    214.0,
+    74.0
+   ],
+   "role": "row",
+   "part": "card.frame.gold",
+   "state": "selected",
+   "children": [
+    {
+     "name": "new weapon art",
+     "box": [
+      8.0,
+      13.0,
+      48.0,
+      48.0
+     ],
+     "picture": "art/cache/evolved_sunderlance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "kind badge",
+     "box": [
+      64.0,
+      8.0,
+      103.0,
+      25.0
+     ],
+     "part": "badge",
+     "state": "gold",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "run.chest.choice_badge_evolve"
+    },
+    {
+     "name": "new weapon",
+     "box": [
+      64.0,
+      37.0,
+      142.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "align": "left",
+     "lines": 2,
+     "name_id": "evolved_sunderlance"
+    }
+   ]
+  },
+  {
+   "name": "card Unbroken Charge",
+   "box": [
+    59.0,
+    96.0,
+    214.0,
+    103.0
+   ],
+   "role": "row",
+   "part": "card.frame.gold",
+   "children": [
+    {
+     "name": "new weapon art",
+     "box": [
+      8.0,
+      27.5,
+      48.0,
+      48.0
+     ],
+     "picture": "art/cache/unbroken_charge.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "kind badge",
+     "box": [
+      64.0,
+      8.0,
+      80.0,
+      25.0
+     ],
+     "part": "badge",
+     "state": "gold",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "run.chest.choice_badge_fuse"
+    },
+    {
+     "name": "new weapon",
+     "box": [
+      64.0,
+      37.0,
+      142.0,
+      58.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "align": "left",
+     "lines": 2,
+     "name_id": "unbroken_charge"
+    }
+   ]
+  },
+  {
+   "name": "card Aegis of the Last Keep",
+   "box": [
+    59.0,
+    209.0,
+    214.0,
+    103.0
+   ],
+   "role": "row",
+   "part": "card.frame.gold",
+   "children": [
+    {
+     "name": "new weapon art",
+     "box": [
+      8.0,
+      27.5,
+      48.0,
+      48.0
+     ],
+     "picture": "art/cache/evolved_aegis_of_the_last_keep.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "kind badge",
+     "box": [
+      64.0,
+      8.0,
+      103.0,
+      25.0
+     ],
+     "part": "badge",
+     "state": "gold",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "run.chest.choice_badge_evolve"
+    },
+    {
+     "name": "new weapon",
+     "box": [
+      64.0,
+      37.0,
+      142.0,
+      58.0
+     ],
+     "style": "item_name",
+     "size": 24,
+     "scales": false,
+     "align": "left",
+     "lines": 2,
+     "name_id": "evolved_aegis_of_the_last_keep"
+    }
+   ]
+  },
+  {
+   "name": "card Sunderlance",
+   "box": [
+    283.0,
+    12.0,
+    342.0,
+    277.0
+   ],
+   "part": "card.frame.gold",
+   "state": "selected",
+   "children": [
+    {
+     "name": "what it uses",
+     "box": [
+      8.0,
+      8.0,
+      326.0,
+      42.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "lines": 3,
+     "text_key": "run.chest.choice_uses_evolve",
+     "vars": {
+      "weapon": "Knight's Lance",
+      "relic": "Gilded Spurs"
+     }
+    },
+    {
+     "name": "what it does",
+     "box": [
+      8.0,
+      54.0,
+      326.0,
+      72.0
+     ],
+     "style": "text",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 3,
+     "text_key": "card.evolved.evolved_sunderlance.desc"
+    },
+    {
+     "name": "mount cue cut-out 1",
+     "box": [
+      8.0,
+      142.0,
+      24.0,
+      18.5
+     ],
+     "picture": "art/cache/mutation_holy_radiant_glory.webp",
+     "fit": "contain",
+     "crop": [
+      109,
+      86,
+      410,
+      316
+     ]
+    },
+    {
+     "name": "mount cue",
+     "box": [
+      40.0,
+      130.0,
+      294.0,
+      42.0
+     ],
+     "style": "small_gold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "run.chest.choice_mount_one",
+     "vars": {
+      "stage": "Radiant Glory"
+     }
+    },
+    {
+     "name": "rule",
+     "box": [
+      73.0,
+      179.5,
+      195.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "what it closes or keeps",
+     "box": [
+      8.0,
+      188.0,
+      326.0,
+      42.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "lines": 3,
+     "text_key": "run.chest.choice_keeps_fusion",
+     "vars": {
+      "weapon": "Sunderlance"
+     }
+    }
+   ]
+  },
+  {
+   "name": "NOT NOW",
+   "box": [
+    640.5,
+    231.0,
+    147.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "text_key": "run.chest.not_now"
+  },
+  {
+   "name": "Not now helper",
+   "box": [
+    635.0,
+    285.0,
+    158.0,
+    84.0
+   ],
+   "style": "small_dim",
+   "size": 14,
+   "scales": true,
+   "lines": 4,
+   "text_key": "run.chest.not_now_helper"
+  }
+ ]
+}

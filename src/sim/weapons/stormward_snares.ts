@@ -30,7 +30,7 @@ interface Bolt extends JsonObject {
   /** The returns it has left to draw, and the amount of each (LR78). */
   back: number; each: number;
   /** Taken when it is called (BALANCE-build.md l.30): its damage and its strike circle. */
-  damage: number; radius: number;
+  damage: number; radius: number; gain: number;
   /** The tick it was called, and its own number for the scene (frame.ts, nameOf). */
   born: Tick; n: number;
 }
@@ -56,7 +56,7 @@ function call(f: Fire, s: Snare, bolts: Bolt[]): void {
     x: spot.x, y: spot.y, until: f.now + f.ctx.ticks(num('w_bell_hit_s')), taken: [], target: sprang ? sprang.id : -1, last: -1, amount: 0,
     // The Bell's jump gap is the Stormward bolts' too (l.102, "0.08 s for the Bell chain and Stormward bolts").
     jumps: row(f, 'jumps'), nextAt: f.now + f.ctx.ticks(proseNumber('bell_chain_jump_gap_s')), back: 0, each: 0,
-    damage: row(f, 'bolt_damage'), radius: sized(f, num('w_bell_strike_radius_L')), born: f.now, n: nameOf(f),
+    damage: row(f, 'bolt_damage'), radius: sized(f, num('w_bell_strike_radius_L')), gain: f.d.damageMult, born: f.now, n: nameOf(f),
   });
 }
 
@@ -70,7 +70,7 @@ function strike(f: Fire, b: Bolt): void {
     b.taken.push(e.id);
     // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's pick
     // of Dec 2, 2026, 10:47 PM MT; thunder_bell.ts).
-    const result = hit(f, e, b.damage, { from: null });
+    const result = hit(f, e, b.damage, { gain: b.gain, from: null });
     // The chain leaves from the bolt's target; with no target struck, from the first body the bolt struck.
     if (e.id === b.target || b.last < 0) {
       b.last = e.id;
@@ -112,7 +112,7 @@ function chain(f: Fire, b: Bolt): void {
     beat(f, 'jump', next.pos);
     b.taken.push(next.id);
     // For a guard the jump is a direct hit from the place it leaves, as the Doom Bell's jump (thunder_bell.ts).
-    const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), from });
+    const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), gain: b.gain, from });
     addShock(f, next);
     b.last = next.id;
     b.amount = result.amount;
@@ -161,3 +161,9 @@ export const stormwardSnares: WeaponDef = {
   id: 'stormward_snares', key: 'stormward', prefix: 'f', tick,
   reads: ['damageMult', 'attackRateMult', 'critChancePct', 'areaMult', 'durationMult'],
 };
+
+// NOTE to `gain` of a bolt (l.33, l.59, l.72, l.116; the keeper's row O2532;
+// tests/sim/weapons/launch_values_landed.test.ts, clause 1): the build's Damage is a part of the bolt's hit
+// and is taken with its damage and its circle when the bolt is called (BALANCE-build.md l.30), for its
+// strike and for each jump. The fusion has one row: its jump share, jump range and return share are read
+// where they are used.

@@ -1,3 +1,621 @@
+## Dec 10, 2026, 8:45 AM MT: ONE CLAUSE OF ROW O1940 (THE IDLE RULE): THE LEAD POINT OF A GLIDING KNIGHT IN A PACK FLANKER'S PURSUIT, HELD ON THE REAL LOOP BY A TEST; TESTS ALONE
+
+Branch `agent/rider-field-rows`, over bf30755968326fb657194ca86566e5e45454a7ae (O2452, listed by the lead 7:54 AM),
+main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The test: fdc17cec5c5ee47d163353d1d7a7ee2eee711501
+(tree bea79e8eaeb84ebd831130c583b18785a4732461). Paths since bf307559 (MEASURED, `git diff --cached --name-status`
+before the commit): A tests/sim/rider/flanker-glide-ride.test.ts (10 tests); this report. No rule moved, no file of
+src/ touched. WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+Read in the keeper's rev 243 and left: O823 (the lords' corners end with the box as what hurts: a rule's change in
+the lords' files, not tests alone); O969 (a line the enemies' builder owes the lead); O1041, O2333, O1520 (each its
+owner's own cure or run). O1940 is the contract's builder's; its journal names "the lead point of a gliding knight"
+not held, and the glide is my code. Asked of him direct; his YES, Dec 10, 7:58 AM MT: "one test file of your own
+under tests/sim/rider/, tests alone ... The arrival order and the Cut-in's lock stay mine. A red goes to me and to
+the enemies' builder before any cure." His bed is imported read-only; no file of his or of the enemies' is touched.
+A SLIP OF MINE: my asking line to him bears 7:50 AM, a stamp written without a clock read; the read time was 7:47 AM
+(said to the keeper at 7:47 AM).
+
+### The plan
+
+`game-plan/ENEMIES-behaviours.md` l.125: "Use the rider's velocity over `flanker_lead_time_s` 0.40 s, with lead
+capped at `flanker_lead_cap_L` 1.25 L. Approach that point from a `flanker_side_offset_L` 0.85 L on the side
+assigned at spawn". `game-plan/BALANCE-feel.md` l.262: "`rider_stop_s = 0.06 s` (`4` fixed ticks) to halt".
+kit/addenda/046, rule 4: "The cost: the glide of his stop after a roll, `rider_stop_s` at most, goes the kept way."
+So in the steps between his let-go and his rest the knight has a velocity, smaller each step, and the point a Pack
+Flanker cuts for lies ahead of him by that velocity over the lead time: not the point of his full ride, and not
+the knight himself.
+
+### The test (tests/sim/rider/flanker-glide-ride.test.ts), a clause a test, and what it MEASURED
+
+The bed's first level, seed the bed's first, a view of 1 by name, the knight kept alive: a scout stands until two
+Pack Flankers are on the screen (tick 3620 by the test's print); 24 lifts from that step, 8 ways by rolls of 0, 1 and
+rider_stop_s + 1 samples of a quarter turn; one twin. A step of the world is read where a Pack Flanker stood farther
+than flank_near_L from him. MEASURED by the test's own prints in the gate's run on fdc17cec, below (and before the commit, the same file
+alone: 10 passed, 72.01 s):
+- the glide is 3 steps (rider_stop_s less the step he stands on) in all 24 rides; the point lies 1.2, 0.8, 0.4 L
+  ahead of him in them, after 1.25 L (the cap) of his full ride;
+- 16 rides not kept: 96 steps of Pack Flankers in the glides, 86 straight for a side of the point of his velocity
+  of that step, 10 elsewhere; 8 rides kept: 48 steps, 48 straight, 0 elsewhere;
+- every body in clear pursuit (straight for a side of the point on his last step before any turn; 1 or 2 a ride) is
+  straight for the point at every step of the glide: 126 steps, 0 else. The 10 elsewhere are one Gargoyle Hound in
+  four rides, turned aside before the glide began: STATED by a probe not kept, a Boar Raider 0.40 L off it;
+- 0 steps of any glide head for a side of the point of his full ride, 0 for a side of the knight himself;
+- after a roll not kept the point lies along the way he rode (86 of 86), 0 along the roll's; after a kept turn along
+  the turn's (48 of 48), 0 along the ride's;
+- THE RED CONTROL, the twin: the real enemies' move handed a knight of no velocity (his own again after it): in the
+  glide 0 steps for the point and 6 for a side of himself (the hearing ride of the same way: 3 and 0); riding, 0 and
+  38 (35 and 0). So the clauses are held by the rule and not by the reading;
+- while he rides: 582 of 596 and 291 of 298 steps straight for the point, his full speed at the cap;
+- no Pack Flanker heads for both sides in a ride; the bed's guards find no fault in the 24 rides.
+
+### MY PICKS inside the piece (rule 24 (1)); none is a gap of the plan, no mark laid
+
+1. The first form of the l.125 clause ("in every glide more steps head for the point than elsewhere") was RED by
+   itself in one ride of 24, 3 to 3. NOT A FINDING OF THE RULE, by my reading: the 3 are a body stepping round
+   another, and it did so before the glide. I did not loosen it to a sum alone: the clause now names the bodies in
+   clear pursuit and holds EVERY step of theirs, with the sum over all rides beside it. No mail was sent of it (it
+   is the test's wording, not a clause of the plan red by itself).
+2. Bodies inside flank_near_L are not read: there the code heads for the knight himself, the enemies' builder's own
+   PICK (src/sim/enemies/index.ts, goal), not this clause.
+3. The red control is made on my side of the line (a twin of the modules in the test), because the reader is the
+   enemies' file and is not mine to turn, even for a trial.
+
+### THE GATE on fdc17cec, MEASURED, alone (nothing beside it on my machine), 8:07:44 to 8:43:43 AM MT
+
+Disk 12,584 MB free at its start and end. The bar GIT_NO_LAZY_FETCH=1 stood before the git calls alone, not in the
+shell (the prober's word of 8:03 AM).
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- vitest (tests/sim/rider, tests/sim/field, tests/sim/boss/lords/ipad-lord-camera.test.ts, tests/no-clock.test.ts,
+  tests/engine-math.test.ts, tests/tools/picks.test.ts, tests/tools/picks-unnamed.test.ts): 140 files, 2,642 passed,
+  0 failed, 0 skipped, 1 expected fail, exit 0, 798.00 s.
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 of 149.
+- `node tools/replay.mjs`: 23 of 23 equal at every checkpoint and at the end; the 23 end hashes equal those of the
+  run on c7d2c3b9 (by `cmp` of the two sorted lists).
+- `node tools/picks.mjs --check` (read-only): 3 marks not in the lead's file, the same 3 as at bf307559; none new.
+NOT RUN: the whole `npm test` (my folders and the six files named, not the whole list); the bots; the play proof;
+any page in a browser. UNKNOWN: a tougher Pack Flanker's lead time in a glide (none came in these rides); the cap
+inside a glide (never met: his first step of it is under the cap); a real thumb.
+
+### NOT HELD by this file, left on the row
+
+A Pack Flanker inside flank_near_L; a tougher Pack Flanker; "alternating members by arrival order" and the Cut-in's
+lock (the contract's builder's); lands 2 to 8; a real thumb, which no test can hold.
+
+### Also since the last entry
+
+- The lead's word of 7:54 AM: bf307559 is listed; my pick of O2452 stands. His question of the role bosses' helpers:
+  STATED by my read of `game-plan/ENEMIES-bosses.md` (every line with the word helper; l.101 to l.111 whole): no line
+  gives them the rule of ENEMIES-lords.md l.41; no row named, said to the keeper at 7:54 AM.
+- O2013, my part, said to the keeper at 7:47 AM: no test of mine plays a stored ride against its file (MEASURED by rg).
+
+## Dec 10, 2026, 7:42 AM MT: ROW O2452 OF THE KEEPER'S LIST (THE IDLE RULE): A LORD'S HELD HELPER AGAINST THE MOUNT: WEIGHED, LEFT AS BUILT BY MY PICK, HELD BY A TEST
+
+Branch `agent/rider-field-rows`, over 9f86f7b4b763490da99099ba95f6a913683e403e (RiderFieldSweep, taken by the lead
+6:46 AM), main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it as before. The order: the lead's 6:46 AM, "the
+next row of the list of the keeper ... that waits on nothing". The list read: rev 243 at c93e035e.
+Paths of mine since 9f86f7b4 (MEASURED, `git diff --cached --name-status` before the commit):
+M src/sim/rider/stand.ts (ten lines of a comment at `standOf`, no rule moved); A tests/sim/rider/lord-helper-stand.test.ts
+(11 tests); this report. Code and test: c7d2c3b9565387e54a2d06e070b49adbb7dd3b25.
+WHAT A PLAYER SEES: nothing new. src/data/MANIFEST.json NOT moved; no stored ride moved (MEASURED below).
+
+### How the row was chosen (rule 24 (6); the lead's idle rule)
+
+My own 13 rows wait each on another (Brandon, the lead, a land, an owner) or are closed by a pick. Of the other
+units: O1988 asked of the second boss' builder and taken back by me, it is held on main already
+(tests/sim/boss/warlord-guards-way-out.test.ts; his word by mail this morning: the stale todo goes out in his next head);
+O2653 offered and answered NO by him (cured on his line). O2452 stands under no owner, names my file
+(`src/sim/rider/stand.ts`, `standOf`), and its finder, the lords' builder, calls it the rider's: mine by rule 24 (1).
+
+### The row and the plan
+
+`game-plan/ENEMIES-lords.md` l.41: "Helpers: All are the land's base regulars ... Outside that window helpers never
+attack, deal contact damage or block the rider's escape." The finder (his mails of Dec 9, 6:11 and 6:59 PM MT):
+"standOf reads the body's form and health class and no helper's window, so a held helper slows or turns the mount as
+any regular of its class." True as read: the first two verbs are the lords' frame's (`Enemy.holdAttackUntil`,
+`Enemy.harmlessUntil`), the third is read by nothing.
+
+### MEASURED on the real loop (lordRide of tests/sim/boss/lords/union-ride.ts, one gate struck, to the call)
+
+- The lords who call helpers, by the data: lands 1, 2 and 7. Their helpers as the loop makes them: land 1 the
+  Battering Rammer, class Medium; land 2 the Dire Wolf, Light; land 7 the Gloam Hound, Light. Each steps out held
+  back and harmless (`harmlessAt` true), and `standOf` answers `small` for each. NO lord calls a Heavy: none is slid
+  round, so "turns the mount" does not come about on the data as it stands. HELD by the new test.
+- A knight ridden at a held helper: over it his step is his full speed times `rider_small_crowd_mult`, his heading
+  whole. STATED of the real loop (a throwaway probe, not kept: the lord's own marks and body bear on him there);
+  HELD on the bed with the loop's own body and the loop's own fight laid in.
+
+### THE PICK, with its reason
+
+PICK (`src/sim/rider/stand.ts` at `standOf`; l.41 names no measure of "block"): LEFT AS BUILT. A held helper stands
+against the mount as the regular it is. Reasons: (1) l.41 itself calls them "the land's base regulars"; (2) every
+helper of the data is a small body, and the plan's own word for a small body's friction is that it can "never pin
+the rider" (`game-plan/BALANCE-feel.md` l.249): a share of his speed is no block; (3) the way-out probe reads the
+same `standOf`, so a way out is counted at the speed he truly has (way-out.ts); (4) it is the reading easiest to
+undo: nothing moves. TO UNDO (the other reading: no friction either): `standOf` answers `none` for a body of form
+`helper` while `harmlessAt` holds it and the fight's body is a Lord's; one line.
+The same pick is named twice (the code, and the head of the test that holds it): 1 pick, 2 marks.
+
+### The test: tests/sim/rider/lord-helper-stand.test.ts (11 tests)
+
+One for the data (the callers are more than one); for each calling land three: the real loop (each helper the data's
+body, no more than the cap, held back, harmless, `small`); the bed, over ONE held helper (speed and its part along
+his line equal to full speed times the crowd share on every tick until he is through it, nothing across his line, the
+way ridden equal to the sum, full speed on the tick after); the bed, over his lord's whole CAP at once (the crowd
+rule's share, never under `rider_small_crowd_floor`, not turned). One control: the same circle with the class word
+Heavy is slid round. No number of the game is typed.
+MEASURED that it holds the pick: with the other reading laid in `standOf` for a trial (not committed), 10 of the
+11 are red. MEASURED beside it, the same trial, 7:00:10 to 7:05:11 AM: 13 files of other owners green under the
+other reading (tests/sim/boss/lords/ ride-la1-10, ride-la2-10, ride-la7-10, lord-ride-by-play, helpers-pace,
+helpers-removed, helper-told-cut, helper-child, over-loop, way-out; tests/lands/la2/level-10-ride,
+tests/lands/la7/queen-helpers, fights-ride): so to undo the pick costs none of these. The whole list under the
+other reading: NOT RUN.
+
+### The gate, MEASURED alone (nothing beside it on this machine), on c7d2c3b9, tree 3456f75c, 7:06:20 to 7:41:39 AM MT
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 135 files passed,
+  2,568 tests passed and 1 expected fail, 0 failed, 0 skipped, 764.40 s.
+- `npm run build`: exit 0. `node tools/skips.mjs --check`: PASS, 149 rows of 149.
+- `node tools/replay.mjs`: 23 of 23 equal, exit 0; every end hash equal to the run on 9f86f7b4 (compared by script).
+- Disk: 12,585 MB free at the start, 12,583 MB at the end.
+NOT RUN: the whole list of every owner (`npm test`); `npm run bots`; the play proof.
+
+### NOT DONE and UNKNOWN
+
+- UNKNOWN: whether Brandon means by "block" that a held helper takes no speed at all. If so, the undo above.
+- NOT WEIGHED: the helpers of the role bosses (`game-plan/ENEMIES-bosses.md`); the row names the lords' line alone.
+- The count of the picks' tool on this tree (`node tools/picks.mjs --check`, read only): 3 marks not in the lead's
+  file: src/sim/field/solids.ts l.655 (of 86085590), src/sim/rider/stand.ts l.63 and the test's l.13 (this piece).
+
+## Dec 10, 2026, 6:44 AM MT: THE SWEEP OF THE REST (batch X, the parts of my files no sweep had ridden), TESTS ALONE, ON MAIN 57b00891
+
+Branch `agent/rider-field-rows`, ONE head over 86085590550962257d7eba553d0691a3278d4cff (taken by the lead 4:53 AM
+for the round after the third), with main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it by ONE merge
+(62019dbe0eb39d1b2a6451d39a9011d8b7548ab8, the lead's order of 5:43 AM; `git merge --no-ff -X no-renames`; one
+conflict, in this report: this branch's entries kept whole, main's one empty line taken). The order: the lead's
+4:45 AM, "YOUR PICK YES: the mutation sweep, tests alone, of the parts of your own files no sweep has ridden yet".
+Paths of mine since 86085590 (MEASURED, `git diff --name-status 62019dbe..HEAD`): A tests/sim/rider/rest-clauses.test.ts;
+A tests/sim/rider/way-out-rest-clauses.test.ts; A tests/sim/field/rest-clauses.test.ts; M tests/sim/rider/inside.test.ts
+(one describe added at its end, no expect moved); this report. NO file of src/ moved by me: no rule, no picture,
+no stored ride can move; src/data/MANIFEST.json moved by the merge alone (main's own), not by me.
+WHAT A PLAYER SEES: nothing. NO CLAUSE WAS RED BY ITSELF: every new test is green on the code as built.
+
+### The batch
+
+WHAT IT RODE (chosen from the listing of what the earlier lists L, Q, U, Y and the sweeps of the schedules and of
+the end of a run had not changed, /tmp/o-box/sw/coverall.mjs): 105 exact changes, one at a time, each a change of
+one clause, in 49 functions: rider index.ts (wallRoom, heldInWalls, glideOf, placeOf, onLine, framed, restOffset,
+thumbOf, layHoof, atRest, letGo, remember, carriedStep, afterStep, holdInRing, ofMapEdge, solidsAbout,
+settleCamera, overlayInput, rise, rewardsClosed, hurt), stand.ts (onWideStilts, passed, standOf), way-out.ts
+(circleAbout, solidToBe, hurtsIn, solidNear, rideClear, lost, diskAt), field index.ts (mayCarry, loosePickups,
+pickupCap, breakProp, hitProp, agesOf, cleanUp, init), maps.ts (walledLevel, shapeOfLevel), solids.ts (longSize,
+bridgeCell, forgetSolids, handed, clearedOf), barriers.ts (under, barriersStep).
+
+MEASURED, the first pass, 4:53:02 to 5:42:24 AM MT, niced, one change at a time, src clean after each list
+(`git diff --quiet -- src`), on the tree of 86085590:
+- field (29 changes) against 40 field files, 561 tests: 23 red, 6 green. One red is a hang at the tool's limit
+  of 150 s (the bridge's cell without the bridge's width): a hang of the changed code, not of the code as built.
+- way-out (19) against 16 files, 279 tests: 13 red, 6 green.
+- rider index.ts and stand.ts (45) against 68 files, 1,239 tests: 32 red, 13 green.
+- the camera's and the zoom's (12) against 21 files, 755 tests: 5 red, 7 green.
+Sum: 73 red, 32 green.
+
+MEASURED, the second pass (the green ones against the files the first pass left out), 5:43:13 to 6:06:13 AM:
+- the camera's 7 against camera-warning-aim, camera-tray-windows, field-zoom-first-ring, field-zoom-first-tick,
+  field-zoom, field-zoom-ring-ride, start-safe and tests/sim/boss/lords/ipad-lord-camera.test.ts (414 tests): the
+  five of wallRoom and heldInWalls RED (camera-warning-aim.test.ts holds them); then against the rider's 68 and
+  the way out's 16 (1,250 tests): restOffset's RED (motion.test.ts: the fixture's window is a square).
+- the rider's 8 against shove-round-clauses, start-safe, way-out-door, way-out-door-rides and the camera's 21
+  (814 tests): all green.
+- the way out's 5 against way-out-door, way-out-door-rides, start-safe, shove-round-clauses (59 tests): all green.
+- the field's 5 against lands-ride and the rider's 68 (1,248 tests): all green.
+After both: 79 red, 26 green.
+
+### The 26, each read beside its line
+
+EIGHT CLAUSES NO TEST HELD: one test each, written, green as built, and seen RED on its own change (MEASURED on
+the merged tree, 6:08 AM, eight of eight red, src clean after):
+1. FOOD IS COUNTED BY ITS OWN LIMIT (game-plan/BALANCE-build.md l.122, l.132; loosePickups). Found: with every
+   loose pickup counted against every kind's limit, all green. tests/sim/field/rest-clauses.test.ts: with every
+   tactical item at its own limit on the ground, food is still laid, up to its own limit and no further.
+2. A BOX THAT WILL STAND COUNTS BY ITS WHOLE WIDTH (ENEMIES-behaviours.md l.39, l.561, l.562; the contract's
+   Hazard.effect 'solid' and its AnyShape; circleAbout). Found: a box read about its middle by its half length
+   alone, all green (the tests of a solid to be lay circles and capsules). tests/sim/rider/way-out-rest-clauses.test.ts
+   (3 tests: the bed; a wide box the pad clear of him: the disk's middle lies way_out_clear_L / 2 off its side;
+   the same box farther: his own place). STATED: no ridge of the data is a box today; the reading is held for the
+   first that is.
+3. THE RING'S WALL TAKES HIS SPEED INTO IT AND NO OTHER (ENEMIES-bosses.md l.84; holdInRing). Found: his speed
+   away from the wall taken off too, all green. tests/sim/rider/rest-clauses.test.ts: a ring that locks with him
+   outside it while he rides at its middle: he is put on the wall and his velocity is a ringless twin's.
+4., 5. THE REVIVE'S CHOICE ASKS A CHECKPOINT, BY FALL AND BY RISE AGAIN (GAME-PLAN-exact-rules.md l.121, H2;
+   overlayInput). Found: no `reviveChoice` asked on either answer, all green: the loop's tests of the two
+   checkpoints ride a stand-in rider. Four tests: the prompt asks `revivePrompt` once; Fall and Rise again each
+   ask `reviveChoice` once after it; an answer inside the guard asks none.
+6. THE HERALD IS RIDDEN UNDER BY THE WORD `wide` AND BY NOTHING LESS (ENEMIES-bosses.md l.128; onWideStilts).
+   Found: a record of the stilts with no word read as wide, all green. Two tests.
+7. IN THE SETTLING HIS PLACE BEFORE IS HIS PLACE, UP AND DOWN TOO (exact-rules F4; prev-at-rest.test.ts;
+   settleCamera). Found: prev laid across alone, all green: the settling's tests ride to the right only. One test,
+   a ride at a slant.
+8. A STEER AT THE BODY'S MIDDLE IS NO THUMB (kit/addenda/008, rule 2; BUILD-22, point 1; thumbOf). Found: the
+   part at the middle taken off across alone and left whole along the wall, all green: he came out, later, and no
+   test said when (a probe, STATED: at the ring's wall 17, 12, 9 ticks for 9, 7, 4). tests/sim/rider/inside.test.ts,
+   a new describe (7 tests: giant, boss, lord at the ring's wall and at a prop, the side down the wall shut, he one
+   to four hands up the wall: steering at its middle he is clear on the tick a knight who steers nothing is; and
+   the bed: his steer has a part along the wall beyond facing_flip_deadzone at every start).
+   PICK (RULE 24 (1)): added to inside.test.ts, my own file, and not a new file: it stands on that file's scene.
+
+THIRTEEN EQUAL (no state the rules reach differs; no test can tell them apart):
+- letGo, "a rest so many steps back": the head of his memory is never a rest (remember takes rests off the head).
+- letGo, "a side told on the step gone back to": the side told on a step is the side his picture shows at that
+  step's end (the told side rules his facing before remember writes it).
+- rewardsClosed, twice (`risen` never true; the revive safety's end not moved): the rise wrote both ends on the
+  same tick, and no world tick runs under an overlay. It leans on revive_safety_s (2.0) being no less than overlay_safety_s (0.4), as src/data/settings.json reads them (STATED).
+- passed, "any solid that names him passing": by the contract's type only a Barrier carries `passing`.
+- circleAbout, "a ring by its inner radius": no footprint of a solid is a ring.
+- diskAt, the early null and `most > 0`: the later checks give null for the same places.
+- clearedOf, a new record each asking: no rule moved. under, `<=`: equal by freePlace's own measure.
+- breakProp, the item laid unreserved: a reservation is made only under the cap. breakProp, the food laid at
+  the prop: freePlace brings it inside the ring anyway. init, seenEnemy 0: no body stands before field.init.
+TWO PRUNINGS (the answer is the same, the probe's cost is not): rideClear without the depth; lost at `>=`.
+ONE GUARD against a record no module writes: placeOf of a spot with x and no y.
+TWO NOT HELD AND NO TEST WRITTEN (NOT DONE):
+- thumbOf, "no thumb where the centres are one" (d === 0): one state of a hair's width; a probe with the body's
+  middle laid on his place at the ring's wall gave the same ride either way (STATED).
+- thumbOf, "the outward part of the thumb taken off too": in every bed with both ways free the shorter way is his
+  way and the change is masked. A probe (STATED) with the body's middle on his line along the wall and a prop down
+  it gave a different path (2.16 L against 2.01 L down the wall), clear either way; I found no bed that parts
+  the two by a clause of the plan, so no test stands. The comment's own word ("A part that points away from the
+  middle stays") is held by no test.
+
+### MEASURED on the final tree (the merge 62019dbe with the four test paths laid over it, uncommitted in the run and committed unchanged after it), alone, niced, 6:08:23 to 6:43:48 AM MT, nothing beside it on this machine
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 134 files
+  passed, 0 failed; 2,557 tests passed, 0 failed, 0 skipped, 1 expected fail (the one of before); 795.08 s.
+  Before this piece (rf37, on 3ff0d01b): 131 files, 2,538 passed and the same 1: three files and 19 tests more.
+- `npm run build`: exit 0 (dist/ 1,013 files, 153.43 MiB; not committed).
+- `node tools/skips.mjs --check`: PASS, 149 places, 149 rows (main's own count; none added by me).
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end: no stored ride moved.
+- The eight changes against the four test files on this tree, 6:08 AM: eight of eight red, src clean after.
+- Disk: 12,596 MB free at the run's end.
+
+NOT RUN: the whole `npm test` list beyond tests/sim/rider, tests/sim/field and the lord's iPad camera test (the
+other owners' files: a red there that a whole run would find is not excluded by me); `npm run bots`, the play
+proof (no order asks for them); the changes of batch X against the four field-zoom-level files (six minutes
+each) and field-zoom-ride (150 s) (they ride in the gate above, on the code as built).
+UNKNOWN: whether any ridge of another owner's card will be a box; whether the keeper counts the eight as rows.
+STILL UNSWEPT in my files after X: by the same listing (rough: it lays a change on the nearest name above it),
+the functions with no change yet: rider index.ts roundingAt, bothWays, tellBumps, promptGuard, heldByBounds,
+follow, classSetting; field index.ts pickupKind, tacticalKind, distSq and the module's thin calls (place,
+solidsWindow, solidsNear, freePlace, raise, lower, clearSolids, walls, bounds, gates, gatesNear); maps.ts mapShape;
+way-out.ts's thin doors (wayOut, wayOutFirstLook, closerParts, wayOutCounts); and thin still (one change to more
+than twelve lines): glideOf, knightRoom, blended, atRest, awayFromSegment, isSpent, courtyardEdges, shapeEnd, within.
+PICKS (RULE 24 (1)): the sweep itself (the kit builder's rows are all pictures, no loan whole; the lead's yes);
+the second pass's sets as named above; one test added in inside.test.ts; the merge with -X no-renames; the pack
+cure of the prober run at 4:47 AM (2,458 to 13,165 MB free; three stale worktree records pruned before it;
+.git/cure-lists removed at 5:44 AM on his word). No PICK mark is added to src or tests.
+
+## Dec 10, 2026, 4:40 AM MT: THE RING TABLE AS BUILT (O869, a loan of the scene's builder) AND THE LIMIT OF THE EASE FOR A HIT AND THE FALL (O1393's NOT DONE), TESTS ALONE
+
+Branch `agent/rider-field-rows`, ONE head over d4b3e6035f13b86d7efee003f5817a3239b41bd0 (taken by the lead 3:51 AM
+for the round after the third); main 817cc4b7e9933ebde92fd85ac76a8306f95982e7 under it as before (no new merge).
+Paths since d4b3e603 (MEASURED, `git diff --name-status d4b3e603..HEAD`): A tests/sim/rider/ring-table-as-built.test.ts;
+M tests/sim/rider/camera-foot-ease.test.ts; M tests/sim/rider/lord-ring-no-room.test.ts (a comment); this report.
+NO file of src/ moved: no rule, no picture, src/data/MANIFEST.json not moved, no stored ride can move.
+
+HOW THE LOAN CAME (the lead's order of 3:51 AM: no open row of mine on nothing, so a loan of the owner with the
+most rows on nothing in the keeper's list 2.1, rev 238). The enemies' builder (25): nothing whole to lend (his
+O2385 and O2384 cured and on main; the rest waits on the lead or is in his next head). The scene's builder (22),
+3:59 AM: "O869: YES to your part (zoom, fit by your ringFit). The MARKERS column is not the scene's ... The markers
+of that column are src/ui/edge-marker.ts"; "O781: NO, already cured and on main"; "No file lent"; O825, O1737,
+O1741, O1742 "are reads of rides and pictures". PICK (RULE 24 (1)): O869 whole, the markers too, read by the
+app's own exported rule with no file of the app touched; the four reads of rides and pictures NOT taken: a ride
+is run only where an order asks for one (the lead's standing rule) and a painted look is judged by none before
+the sample (GUARD).
+
+### O869: the plan's ring table as built, a line a row
+
+THE ASK (the manager's BUILD-36B, point 1 (f), by the keeper's row): "the ring table of l.141 to l.149 as built
+(zoom, fits or not, markers), a line a row". THE PLAN: game-plan/BALANCE-feel.md l.139 to l.149, nine rows; a row
+of two rings is two lines, so twelve.
+
+tests/sim/rider/ring-table-as-built.test.ts (39 tests, TEST_LIMIT_MS, no typed number). A line as built is the
+game's own: the judged window of config/showcase.json, the view the app hands the rules under that fight's bar
+(src/ui/hud-top.ts windowView: a boss's plain bar, a lord's captioned bar, a Runner's bar), the rule's zoom
+(ringFit) and a ride of the camera itself (the rider's module on a fixture at the data's own start: the warning,
+the lock, the ease, then across the ring each of eight ways and back). Held, a line three tests:
+- ZOOM: on every step after the ease the zoom shown is ringFit's to the bit; at the cap where the plan is at the
+  cap and on the two ruled lines; no less than the plan's where the plan fits under the cap; the plan's own cell to
+  two places on every line the plan does not fit.
+- FITS: the outer ring whole in the HUD-clear rectangle on every step, or not: equal to the plan's column on ten
+  lines; on the two RULED to part (work/CAMERA.md ruling 3, the boss's ring on the sideways phone, since held at
+  the cap by kit/addenda/019; ruling 6 with the lead's of Dec 5, 12:59 AM, a lord's ring on the iPad) the plan
+  says Yes, as built the need is past the cap, and under the plan's own share the same ring fits (held too).
+  The upright phone's "Floor fits (12.0 L)": the floor side to side, the outer ring not.
+- MARKERS: whether the boss's marker can come, by the app's own rule (src/ui/edge-marker.ts bossSafe and
+  pictureBox, R118: no part of his picture box inside the HUD-safe rectangle), asked of a body of the fight's
+  class (BALANCE-feel.md l.233 to l.242) on the floor against the ring's wall at eight places while the knight
+  rides: equal to the plan's column on ten lines, and on the two ruled lines the marker can come.
+The gates and the lanes of the plan's last column are NOT in the table: not the camera's, and the scene draws
+none (his line above); the lanes' chevrons are the app's (entryChevrons).
+
+THE TABLE (MEASURED: the print of the file's last test, `npx vitest run tests/sim/rider/ring-table-as-built.test.ts`,
+4:05 AM MT, 39 of 39 passed; the test holds the three columns as said above, the other figures are the print's):
+
+| Device, ring | Strip as composed (plan) | Needs | Cap | ZOOM as built (plan) | Clear view as built (L) | FITS as built (plan) | MARKERS as built (plan) | |
+|---|---|---|---|---|---|---|---|---|
+| Computer 16:9, Boss 6 L | 19.2% (plan 12%) | 1.174 | 1.25 | 1.232 (plan 1.08) | 29.58 x 13.44 | Yes (plan Yes) | No, 0 of 4320 steps (plan No) |  |
+| Computer 16:9, Lord 8 L | 24.7% (plan 12%) | 1.653 | 1.25 | 1.250 (plan 1.25, cap) | 30.00 x 12.70 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Computer 16:9, Runner 9 L | 24.1% (plan 12%) | 1.834 | 1.25 | 1.250 (plan 1.25, cap) | 30.00 x 12.81 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| iPad 4:3, Boss 6 L | 20.6% (plan 11%) | 1.034 | 1.25 | 1.085 (plan 1.00) | 22.56 x 13.44 | Yes (plan Yes) | No, 0 of 4320 steps (plan No) |  |
+| iPad 4:3, Lord 8 L | 26.9% (plan 11%) | 1.474 | 1.25 | 1.250 (plan 1.21) | 25.98 x 14.25 | No (plan Yes) | Yes, 5041 of 5280 steps (plan No) | RULED to part |
+| iPad 4:3, Runner 9 L | 26.3% (plan 11%) | 1.636 | 1.25 | 1.250 (plan 1.25, cap) | 25.98 x 14.36 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| Upright phone, Boss 6 L | 22.5% (plan 16%) | 1.047 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.55 | No (plan floor only) | Yes, 3395 of 4320 steps (plan Yes) |  |
+| Upright phone, Lord 8 L | 23.8% (plan 16%) | 1.374 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.19 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Upright phone, Runner 9 L | 23.5% (plan 16%) | 1.538 | 1.00 | 1.000 (plan 1.00) | 12.23 x 20.28 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+| Sideways phone, Boss 6 L | 24.0% (plan 14%) | 1.379 | 1.25 | 1.250 (plan 1.22) | 33.13 x 11.61 | No (plan Yes) | Yes, 1569 of 4320 steps (plan No) | RULED to part |
+| Sideways phone, Lord 8 L | 31.4% (plan 14%) | 2.004 | 1.25 | 1.250 (plan 1.25, cap) | 33.13 x 10.48 | No (plan No) | Yes, 5280 of 5280 steps (plan Yes) |  |
+| Sideways phone, Runner 9 L | 30.7% (plan 14%) | 2.218 | 1.25 | 1.250 (plan 1.25, cap) | 33.13 x 10.60 | No (plan No) | Yes, 5760 of 5760 steps (plan Yes) |  |
+
+So, in words: of the twelve lines ten stand as the plan's fit and markers say; two part, both ruled long ago;
+no line parts that is not ruled. Every zoom of a ring that fits is greater than the plan's cell, for the strip as
+composed is deeper than the plan's share and the knight's room is asked above a ring that fits (addendum 018).
+
+BEYOND THE PLAN'S ROWS (the same file, one test, printed): the boss's ring under the deeper bars a boss's fight
+may show. Held: in a window wider than tall it fits or is held at the cap (kit/addenda/019); none is held in a
+window taller than wide. The print:
+- Computer 16:9, the boss's ring under the dread bar; strip 23.6%; needs 1.240; cap 1.25; ZOOM 1.250; FITS Yes; held at the cap (addendum 019)
+- Computer 16:9, the boss's ring under the twin bar; strip 24.6%; needs 1.257; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+- iPad 4:3, the boss's ring under the dread bar; strip 24.4%; needs 1.086; cap 1.25; ZOOM 1.141; FITS Yes; not held
+- iPad 4:3, the boss's ring under the twin bar; strip 26.8%; needs 1.122; cap 1.25; ZOOM 1.178; FITS Yes; not held
+- Upright phone, the boss's ring under the dread bar; strip 24.8%; needs 1.047; cap 1.00; ZOOM 1.000; FITS No; not held
+- Upright phone, the boss's ring under the twin bar; strip 23.9%; needs 1.047; cap 1.00; ZOOM 1.000; FITS No; not held
+- Sideways phone, the boss's ring under the dread bar; strip 29.1%; needs 1.478; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+- Sideways phone, the boss's ring under the twin bar; strip 31.7%; needs 1.533; cap 1.25; ZOOM 1.250; FITS No; held at the cap (addendum 019)
+Nothing there is new: the wide window's miss under a bar with a row under it is the measure addendum 019 was
+written on (its l.12, my own of Dec 4).
+
+MUTATIONS of ringFit against the file (by hand, each put back by git checkout; MEASURED 4:05:33 to 4:05:54 AM):
+the zoom past the cap 31 red of 39; one cap for every window 5; no fit 15; no band 4; the strip not read 11.
+
+WHAT A PLAYER SEES: nothing new; no rule and no picture moved. The sheet is the table: on a computer and an iPad a
+boss's ring is whole on the screen and no marker comes; a lord's and a Runner's ring are never whole and the
+marker can come, on every window; on a phone no ring is whole (upright: the floor fits side to side).
+
+### O1393's NOT DONE: his paint after a hit and in the fall, at the top wall while the held edge eases
+
+tests/sim/rider/camera-foot-ease.test.ts, two tests more (43 in the file; 83e5baf10): the measure of clause (5)
+with the painted knight's reach after a hit and in the fall of the death moment (tests/sim/rider/knight-reach.ts),
+each taken at its greatest on EVERY step of the ease, as if the hit or the death came on that step. Held: both
+reach higher than he does as he rides; held at the top wall with no change there is room over each; every pair of
+kinds whose feet differ (56) at every start of the field's view (the data's own and each row of its list): clear
+of the new foot wherever the strip is told deeper by no more than that room; where it is deeper, over the line
+by no more than what is past the room, on fewer steps than the ease has; at the data's own start every such
+change is of a window taller than wide; after a hit none is a change the level itself tells.
+FIGURES (a print of the tests taken out before the commit; STATED, the tests hold the bounds, not these):
+- the reaches today: after a hit 1.5570 L (room 0.3030 L), in the fall 1.7163 L (room 0.1437 L). My record of
+  Dec 5 said 1.6198 and 1.6884: the painter and the pack have moved since; no figure is typed in the test.
+- AFTER A HIT, at the data's own start (0.75): one pair of 56, phoneUpright bar to dread, 0.1633 L over at the
+  most, on 35 steps. At 0.83 two pairs, at 1.00 four, all the upright phone's. None on LA1.3's own telling.
+- IN THE FALL, at the data's own start: seven pairs, all the upright phone's, the deepest bar to dread 0.3226 L.
+  ONE IS LA1.3's OWN TELLING: bar to runner, 0.0542 L over at the most, on 31 steps of the ease. At 1.00 the
+  iPad (0.0283 L) and the sideways phone (0.0275 L) show it too, under bars LA1.3 does not tell.
+WHAT THE FALL'S FIGURE MEANS (STATED, read in src/sim/rider/index.ts, the camera's way back: "a death ends the
+run in its own tick ... the view of a run that ended by death stands where that step 5 left it"): a death on one
+of those steps leaves the view where it stood, so the top of his fall's picture lies under the strip's new foot
+by that much through the death moment. For a player to meet it on LA1.3: an upright phone, held against the top
+wall, the next fight's bar told, and his death within the next half second; then at most 0.054 L of the top of
+his fall (some 7 px of 2,556 at the data's own start) is under the bar.
+PICK (RULE 24 (1), inside my piece): LEFT AS BUILT, as O1393 itself. Reason: the order's two limits (no step of
+the held camera greater than his fastest; he never under the strip) cannot both hold for a strip told deeper than
+the room; the room over the fall's paint is the smallest there is; the case needs a death in one half second at
+one wall on one window and shows a sliver of a picture that is already ending the run. To undo or cure: the
+app's (to show the deeper bar the ease's time after it is told), or the hold made deeper by the fall's reach
+(camera_wall_overscan_L is the plan's, l.175; not mine to move). NOT a fault of the first ten minutes by my
+reading (LA1.3 is the third level, and the case above); said to the lead in the hand-in, not at once.
+
+### SET RIGHT
+
+The entry below (3:35 AM) called the iPad's lord under the plan's share a finding. It is the parting RULED Dec 5
+(work/CAMERA.md ruling 6), on the keeper's row O869 and held by the lords' builder's test; the entry and the
+comment of tests/sim/rider/lord-ring-no-room.test.ts say so since 857cbdb8a, and the lead and the keeper were
+told at 3:57 AM (the offer of a row withdrawn).
+
+### MEASURED
+
+The gate on 3ff0d01b87168d5d003ff5603e5dc8d70f3aceb6 (tree 08abda2e4775201bdfcf85524aa6faad3ee22d6a; since it only
+this report moved), niced (nice -n 15), 4:06:10 to 4:40:08 AM MT, alone on my machine: beside it only reads of
+its own logs and the writing of this entry's draft outside the tree; no other run, no build, no test.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/boss/lords/ipad-lord-camera.test.ts`: 131 files, 131
+  passed, 0 failed, 0 skipped; 2,539 tests: 2,538 passed, 1 expected fail, 0 failed; 741.37 s; exit 0.
+- `npm run build`: exit 0 (dist 1,010 files, 152.40 MiB).
+- `node tools/skips.mjs --check`: PASS, 160 places, 160 rows; exit 0.
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end; exit 0. NO STORED RIDE
+  MOVED (and none could: no file of src/ moved).
+Before it, each alone: ring-table-as-built 39 of 39 (4:05 AM); camera-foot-ease 43 of 43; lord-ring-no-room 23 of
+23 (3:56 AM, after the comment).
+Free disk 2434 MB at 4:40 AM (2,445 at 3:57 AM).
+
+### NOT RUN, UNKNOWN, NOT DONE
+
+NOT RUN: the whole `npm test`: every folder of tests/ but tests/sim/rider, tests/sim/field and the one file of
+the lords named above (tests alone moved, all three in tests/sim/rider; the whole of tests/sim, bots and data
+was run on c44d30d0 under this line, 1:31 to 3:34 AM). No ride of the bots, no play proof (none ordered).
+UNKNOWN: whether a real ride ever puts a boss against the ring's wall at the eight places the MARKERS column
+asks of (the column says the marker CAN come, by the app's rule, not how often a fight shows it); the scene's
+builder's own counts of rides stand in his record (work/reports/scene_builder.md l.2185 to l.2196, STATED by
+him, not read by me).
+NOT DONE: the gates' and the lanes' markers of the plan's last column (not the camera's; the app's); the real
+loop's ride of LA1.3 with a death in the ease (the fall's figure is a bound taken step by step, not a death
+ridden); the four reads of rides and pictures the scene's builder named (O825, O1737, O1741, O1742: not taken,
+see the pick above).
+
+## Dec 10, 2026, 3:35 AM MT: FOUR ROWS, ONE HEAD (the lead's RF34 of 1:08 AM, Dec 10): O2267 CURED (freePlace goes round), O2374 AND O1393 HELD BY TESTS, O2511 STAYS
+
+Branch `agent/rider-field-rows`, cut at 5e94b57c49a3a467de952512efdf1466a9ad5e3c (taken for round C), with main
+817cc4b7e9933ebde92fd85ac76a8306f95982e7 (round B2 of T62) merged under it at c44d30d0ba983ac8ed6a9b4ab59e0fd947642b19
+(a merge, `-X no-renames`; one conflict, this report: the two histories joined newest on top, no line of either
+dropped, MEASURED by a walk of both parents' lines through the result). src/data/MANIFEST.json: not moved by me
+(it is main's, by the merge). Paths of mine since 5e94b57c: M src/sim/field/solids.ts; M
+tests/sim/field/free-place-raised.test.ts; M tests/sim/rider/camera-foot-ease.test.ts; A
+tests/sim/rider/lord-ring-no-room.test.ts; this report. Free disk 2453 MB (2,946 before the fetch of main by its
+full sha, 2,480 after the merge).
+
+### O2267, CURED: where a wall holds a thing back on the solid it was pushed out of, freePlace goes round
+
+THE PLAN: game-plan/BALANCE-feel.md l.326 and l.398 ("strictly inside the map walls"), BALANCE-build.md l.132
+("Breakables exist only while legal on playable floor"); ENEMIES-behaviours.md l.561, a Sand Ridge asks "at
+least one route around a tip" and names no width at a wall. My pick of Dec 9 was "no cure before land 4's first
+raised solid"; main 817cc4b7 holds tests/sim/enemies/sand-ridges.test.ts and elites/ridge-crest.test.ts, so its
+time has come (RULE 24 (6), my own pick).
+
+THE FAULT (red first, a66ba5642: 11 failed of 30 in tests/sim/field/free-place-raised.test.ts on 5e94b57c's
+rules): freePlace pushed a thing out of a solid the nearest way and then held it inside the walls; where the
+ground between a solid laid for a time and a wall is narrower than the thing, the two undid each other and the
+thing came back inside the walls and ON the solid.
+
+THE CURE (9074af95a, src/sim/field/solids.ts): the loop's passes are as before; where they run out with the
+thing still in a solid's pad, `wayRound` takes it from where the passes left it along a wall either way or
+straight off it (the four ways square to the walls, by freePlaceAlong, which goes on past every solid on its
+way) to the place nearest to where it lay that is free of every solid and whole inside the walls. A way that
+ends through a wall gives no place. Where none of the four gives one the thing stays as held: inside the walls,
+on the solid (as before the cure).
+
+A SECOND HOLE, FOUND BY A PROBE WHILE CURING, CURED IN THE SAME HEAD (red first 1fee5258f: 6 failed of 38; the
+cure aca5d6a42): the solids were read ONCE, about the place the thing lay. Two solids laid for a time nearer
+than two pads of the thing (centres 1.5 x (R + radius + clear) apart in the test): the thing pushed out of the
+near one toward the far one was given back in the far one's pad (radius 0, the knight's, an elite's; either
+raised first). Now the solids are read anew after each pass that moved the thing; where two pads leave no
+ground between them the thing goes round as above. The level's own solids stand prop_min_gap_L apart (l.324),
+so on a field with no solid laid for a time nothing is read that was not read before.
+
+THE ENEMIES BUILDER'S LAW ("a place whose centre is already past a bound is never given back unmoved by
+field.freePlace"): kept. heldIn stands first as before, and wayRound gives no place that heldIn would move.
+
+PICK (in code, at wayRound, with the plan's lines): the plan asks a thing on playable floor, off the solids and
+inside the walls, and does not say where it goes when the nearest way out of a solid is shut: the nearest of the
+four ways along the walls and off them. Reason: the walls are straight along x or y (./maps.ts), so a way square
+to them is the short way to open floor, and it is the least change (freePlaceAlong is the contract's own
+second door). To undo: give `held` back.
+
+THE TESTS (tests/sim/field/free-place-raised.test.ts, 38 tests, TEST_LIMIT_MS, no typed number):
+- per walled level of land 1 (3, 5, 6, 8, 9): at each wall along x, a thing of each radius (a gem's, a
+  breakable's, the knight's, an elite's) pushed out of the raised solid toward the wall is given back free of the
+  solid by the knight's way, whole inside the walls, no farther off than the solid's far side, and freePlace
+  leaves that place as it is;
+- per walled level, at EVERY wall of the level (the yard's four, the bridge's two): a thing that lay to one side
+  of the solid's middle goes along the wall to that side, against the wall still (the nearest of the ways);
+- a breakable that lies between the wall and a solid as it is raised is moved off the solid (field.raise);
+- each corner of a walled yard;
+- two raised solids on the open field, either raised first, four radii: free of both, no farther by the straight
+  line than the near one's other side, kept by a second call.
+  The red commit 1fee5258f measured that last bound by the sum of the two sides where the straight line was
+  meant; set right in the cure's commit and said there (6 of 8 still red without the cure, MEASURED).
+
+MUTATIONS (my probe /tmp/o-box/sw/mut.mjs, not committed; 13 changes of the cure, against free-place-raised,
+barriers and chest-under-raise, 54 tests; MEASURED 1:20:18 to 1:21:05 AM): RED 8: no way round (24), ways along
+y alone (11), ways along x alone (3), a place through a wall taken (21), the farthest (18), the ways from where
+it lay (5), nearest to the held place (1), the solids read once (6). THROUGH 5, left by my pick with the reason:
+- "a place on a solid taken" (the `on(to)` guard): freePlaceAlong reads the solids within one cell's side of
+  where it starts; a way longer than that could end in a pad. No bed of today's sizes reaches it; the guard stays.
+- "no early return where held is free": the same place either way (a way from a free place is the place).
+- "the passes not raised", "one pass fewer": wayRound takes up whatever the passes leave; the count of passes
+  chooses between two free places only where three pads chain. No rule of the plan names which.
+- "a tie to the last": two ways of the same length; first wins, by the order of SQUARE_WAYS. A tie needs the
+  thing on the solid's very middle, which pushOut treats as no offset.
+
+WHAT A PLAYER SEES: on a walled level (a Walled Courtyard, a Bridge), a pot, a gem, a coin, a pickup, a chest or
+a foe that a ridge or a ring is raised over beside a wall lies on the open floor beside the solid, against the
+wall, where the knight can ride to it; before, it could be left inside the solid, out of reach. No picture moves.
+
+### O2374, HELD BY A TEST: the knight's room is asked above no lord's ring in the judged windows
+
+My pick of Dec 9, 3:43 PM stands (NOTHING in knightRoom; the lead: yes). b5069f9ef adds
+tests/sim/rider/lord-ring-no-room.test.ts (23 tests) that holds what the pick stands on, so the probe's "20 of
+20" is MEASURED by a test: a ring of lord_arena_radius_L fits none of the four windows of config/showcase.json
+under its composed strip, under any of the five kinds of the boss's bar (need past the cap; zoom the cap; not
+held; with a data that asks no room every figure of ringFit is the same).
+SET RIGHT 3:56 AM MT, Dec 10 (the clock read; the line first said 4:00, a guess, mended 3:56 AM): what follows is NOT a new finding. It is the known and RULED parting of the iPad's
+lord from the plan's table (the lead, Dec 5, 12:59 AM MT, under work/CAMERA.md ruling 6: "THE CAMERA STANDS AS
+BUILT ... What parts from the plan is the table's row (the iPad: fits, no markers), for a lord's fight alone"),
+held on the real loop by the lords' builder's tests/sim/boss/lords/ipad-lord-camera.test.ts and carried on the
+keeper's row O869. I read that ruling after my mails rf35 and to the keeper, and told both so. No new row.
+FOUND IN WRITING IT (inside my piece, no cure): under the plan's own table of windows
+(BALANCE-feel.md l.55, its Top HUD share) a lord's ring DOES fit one window, the iPad 4:3 (need 1.2109 against
+the cap boss_camera_max_zoom_out; MEASURED by the first draft's red). The game never shows that view: the app
+sends the composed strip, which is the deeper in every judged window of that shape (held by the test). There
+the room asked would be the knight's own and no more. Should a composed strip come as shallow as the plan's,
+the test's first clause turns red and the question of a lord's picture opens again. PICK: nothing moves.
+
+### O1393, HELD BY A TEST: the limit of the held edge's ease
+
+My pick stands: left as built (heldFoot, 4a42802a, on main since T46); the cure, if one is wanted, is the app's
+(to show the deeper bar the ease's time after it is told). 83bfd09e2 adds clause (5) to
+tests/sim/rider/camera-foot-ease.test.ts (41 tests in the file), which turns the sum of Dec 5 into a measure:
+every window, every pair of kinds whose feet differ (56 pairs), at the data's own start of the field's view and
+at every row of its list (280 rides): the painted knight as he rides is clear of the new foot wherever the strip
+is told deeper by no more than the room over his paint (camera_wall_overscan_L and his body less his reach);
+where it is deeper he is over the line by no more than what is past that room, for less than the ease's time.
+MEASURED (a print of the test, taken out before the commit; the test holds the bounds, not these figures):
+- at the data's own start (0.75) and at 0.67: NO pair is over. The deepest, phoneUpright bar to dread, is
+  0.4665 L against a room of 0.4830 L: clear by 0.0167 L.
+- at a start of 0.83: phoneUpright bar to dread alone, 0.0331 L over, 13 ticks.
+- at a start of 1.00: phoneUpright bar to dread alone, 0.1388 L over, 27 ticks (the sum of Dec 5, to the digit).
+- no change that LA1.3 tells is such a one at any start.
+So what was "one pair of all" is, at the view the game starts in, none. It shows only on an upright phone, at a
+view closer than the data's own, held at a top wall as a dread bar is told after a plain one.
+NOT DONE, as before: his paint in a hit or a fall (reach 1.6198 and 1.6884) at the top wall in the ease's first
+ticks (a sum of Dec 5, STATED, not ridden); the real loop's ride of LA1.3 with the Ogre killed.
+
+### O2511, DECIDED, NO CHANGE
+
+`field.walls`, `field.gates` and `field.bounds` STAY (decided Dec 9, 11:27 PM; the lead: "Your pick on O2511
+stands"). Nothing built.
+
+### MEASURED
+
+The gate on c44d30d0ba983ac8ed6a9b4ab59e0fd947642b19 (tree 052c881b49043572cd050ca12243674bdf8e45c3; the merge;
+since it only this report moved), niced (nice -n 15), 1:31:01 to 3:34:38 AM MT. Beside it on my machine: reads
+of its own log, the writing of this entry's draft outside the tree, and at 1:32 AM one `git diff --stat` and
+two greps of a second each; no other run, no build, no test.
+- `node tools/plan-values.mjs --check`: exit 0.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim tests/bots tests/data` (wider than my folders, for freePlace is called by the
+  enemies, the bosses, the chests and the director): 1,252 files: 1,244 passed, 3 failed, 5 skipped; 24,031
+  tests: 23,871 passed, 7 failed, 1 expected fail, 137 skipped, 15 todo; 6,061.83 s; exit 1.
+  THE 7 REDS ARE MY CHECKOUT'S, NOT THE TREE'S (STATED, read from each message): tests/data/chest-show-ground
+  (1: ENOENT research/round7/compose/styles.json), tests/data/mutation-pictures (5: `git show
+  HEAD:research/round7/...` "bad object", and the originals under assets-src/mutations/original not in my
+  sparse checkout), tests/data/weapon-mark-colour-in-play (1: ENOENT assets-src/fx-bell/pieces/bolt.png). I do
+  not check out research/ (rule 1). None reads a rule. Every file of tests/sim and tests/bots: passed.
+- `npm run build`: exit 0 (dist 1,010 files, 152.40 MiB).
+- `node tools/skips.mjs --check`: PASS, 160 places, 160 rows; exit 0.
+- `node tools/replay.mjs`: PASS, 23 of 23 replays equal at every checkpoint and at the end; exit 0. NO STORED
+  RIDE MOVED by this head.
+Before the merge, on the line's own commits: free-place-raised 11 failed of 30 at a66ba5642 (red first), 30 of
+30 at 9074af95a; 6 failed of 38 at 1fee5258f, 38 of 38 at aca5d6a42; lord-ring-no-room 23 of 23; camera-foot-ease
+41 of 41.
+
+### NOT RUN, UNKNOWN
+
+NOT RUN: the whole `npm test` (tests/app, capture, doorways, lands, packs, page, scenes, sound, tools, ui, world:
+1,297 files by my count of the tree, MEASURED 3:35 AM by find); main's known red, tests/world/bodies/ice-phial.test.ts l.90 (the bodies
+builder's), is among them and not run by me. No ride of the bots, no play proof, no still.
+UNKNOWN: whether any foe of today's code raises a solid that near a wall or another raised solid in a real run
+(the 23 stored rides do not move, so none of them meets the cure's new path in a way that changes a place).
+UNKNOWN: O1393's hit and fall reaches at the top wall (a sum, not ridden).
+
+### PICKS
+
+1 new PICK in code: src/sim/field/solids.ts, at wayRound (the nearest of the four ways). Picks of the record,
+with their reasons above: O2267 cured now (land 4's ridge is on main); the second hole cured in the same head
+(same function, same cure's shape, red first); five mutations left through; O2374 nothing moves; O1393 left as
+built; O2511 stays.
+
 ## Dec 10, 2026, 12:12 AM MT: THE SWEEP OF THE SCHEDULES (the breakables, the food opportunity, the marks of the carriers)
 
 Branch `agent/rider-field-schedule-sweep`, over 5374278e045ff0063eace3418baa92dc3a23bc95 (the sweep of the end
