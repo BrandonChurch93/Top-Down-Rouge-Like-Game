@@ -18,12 +18,20 @@ GUIDE=${GUIDE:-assets-src/fx-flare/flash_guide.py}
 # PAIRS="today:nolight eased:rule28": those ways alone in the place of the three (a way and its word in the
 # record; the light before rule 28 is of yesterday and need not be drawn anew on every window)
 PAIRS=${PAIRS:-today:nolight plain:asitwas eased:rule28}
+# OVERLAY=<dir>: the src files of another's head laid over this tree for the drawing (light-film.mjs --overlay,
+# tests/world/floors/dev/overlay-fetch.sh): the effects painter's own painters under the floors' light, so that
+# his page and this one draw one picture where his head is not under this tree
+# PUBLIC=<dir>: the packed pictures of that folder in the place of public/ (light-film.mjs --public)
+# SHARE=<0 to 1>: the share of the tick each step is drawn at (light-film.mjs --share; his page draws at 0)
+OVER="${OVERLAY:+--overlay $OVERLAY} ${PUBLIC:+--public $PUBLIC} ${SHARE:+--share $SHARE}"
 WORDS=$(for pair in $PAIRS; do printf '%s,' "${pair##*:}"; done); WORDS=${WORDS%,}
 for pair in $([ "$THE_THREE" = no ] || echo $PAIRS); do
   way=${pair%%:*}; word=${pair##*:}
   rm -rf "out/work/light/png-$NAME"
-  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways "$way" --png --out "out/work/light/png-$NAME"
+  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways "$way" $OVER --png --out "out/work/light/png-$NAME"
   python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$way" --folder "guide-$NAME" --window "$W" --word "$word"
+  # the film's own facts kept beside the blocks (the share, the overlay, the pack it was drawn with)
+  cp "out/work/light/png-$NAME/FACTS.json" "$(dirname "$GUIDE")/../../guide-$NAME/FACTS-$word.json"
   rm -rf "out/work/light/png-$NAME"
   df -Pm / | tail -1
 done
@@ -36,8 +44,9 @@ done
 if [ -n "$OFFER" ]; then
   stem=$(basename "$OFFER" .json)
   rm -rf "out/work/light/png-$NAME"
-  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" ${LEAD:+--lead "$LEAD"} --png --out "out/work/light/png-$NAME"
+  node tests/world/light/dev/light-film.mjs --ride "$RIDE" --from "$FROM" --steps 180 --window "$W" --ways none --offers "$OFFER" ${LEAD:+--lead "$LEAD"} $OVER --png --out "out/work/light/png-$NAME"
   python3 "$GUIDE" reduce --pictures "out/work/light/png-$NAME/$stem" --folder "guide-$NAME" --window "$W" --word "$WORD"
+  cp "out/work/light/png-$NAME/FACTS.json" "$(dirname "$GUIDE")/../../guide-$NAME/FACTS-$WORD.json"
   rm -rf "out/work/light/png-$NAME"
   python3 "$GUIDE" measure --folder "guide-$NAME" --window "$W" --words "$WORDS,$WORD" --record "guide-$NAME/record-$W-and-$WORD.json"
 fi

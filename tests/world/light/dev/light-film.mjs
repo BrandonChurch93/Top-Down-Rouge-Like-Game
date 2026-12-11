@@ -44,11 +44,19 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/film';
 const QUALITY = 0.92;
 const PNG = Boolean(a.png);
 const PAGE = '/tests/world/light/dev/light.html';
+/** --share <0 to 1>: the share of the tick each step is drawn at (the scene eases what moves between two ticks by
+ *  it). A half as these films always were; the effects painter's page draws the one method's pictures at 0
+ *  (src/world/effects/dev/still.mjs, his mail of Dec 11, 2026, 5:50 AM MT), so a measure beside his is ridden at 0. */
+const SHARE = typeof a.share === 'string' ? Number(a.share) : 0.5;
+if (!(SHARE >= 0 && SHARE <= 1)) throw new Error(`--share ${a.share}: a share of the tick, 0 to 1`);
 
 /** --overlay <folder>: another's head's src/ served over this tree's (tests/world/floors/dev/overlay.mjs). */
 const OVERLAY = typeof a.overlay === 'string' ? a.overlay : undefined;
+/** --public <folder>: the packed pictures served from that folder in the place of public/ (another tree's pack
+ *  beside this one's: which of the two a figure is of is then said by the film's own facts). */
+const PUBLIC = typeof a.public === 'string' ? at(a.public) : undefined;
 const server = await createServer({
-  configFile: false, root: at('.'), logLevel: 'error',
+  configFile: false, root: at('.'), logLevel: 'error', ...(PUBLIC ? { publicDir: PUBLIC } : {}),
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
   optimizeDeps: { entries: ['tests/world/light/dev/light.html'] },
   cacheDir: at('out/work/light/.vite'),
@@ -58,7 +66,7 @@ await server.listen();
 const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const { width, height } = cfg.windows[name];
-const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, overlay: overlayFacts(OVERLAY), window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, ways: {} };
+const facts = { made: `node tests/world/light/dev/light-film.mjs ${process.argv.slice(2).join(' ')}`, browser: version, drawing, ride: a.ride, overlay: overlayFacts(OVERLAY), public: a.public ?? null, share: SHARE, window: name, width, height, from: FROM, steps: STEPS, lead: LEAD, ways: {} };
 try {
   for (const way of WAYS) {
     mkdirSync(at(`${OUT}/${way}`), { recursive: true });
@@ -94,11 +102,11 @@ try {
     for (let step = FROM - LEAD; step < FROM + STEPS; step++) {
       const held = await page.evaluate((t) => window.lightDev.rideTo(t, 0), step);
       if (held.end !== null) throw new Error(`the run had ended before step ${step}`);
-      const got = await page.evaluate(([m, q, png]) => {
-        if (!png) return window.lightDev.jpg(m, 0.5, q);
-        const g = window.lightDev.png(m, 0.5);
+      const got = await page.evaluate(([m, q, png, share]) => {
+        if (!png) return window.lightDev.jpg(m, share, q);
+        const g = window.lightDev.png(m, share);
         return { url: g.url, lights: g.facts.lights, tick: null };
-      }, [way === 'today' ? 'today' : 'light', QUALITY, PNG]);
+      }, [way === 'today' ? 'today' : 'light', QUALITY, PNG, SHARE]);
       if (step < FROM) continue;
       const file = `${way}/f-${String(step).padStart(6, '0')}.${PNG ? 'png' : 'jpg'}`;
       writeFileSync(at(`${OUT}/${file}`), Buffer.from(got.url.slice(got.url.indexOf(',') + 1), 'base64'));
