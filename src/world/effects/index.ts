@@ -36,6 +36,7 @@ import { KEGS, KEG_KIND, KEG_LOOKS, kegBlastLife, kegPainter } from './kegs';
 import { DEAD_FUSE_CARD, DEAD_FUSE_KIND, DEAD_FUSE_LOOKS, deadFuseLife, deadFusePainter } from './deadfuse';
 import type { DeadFuseFacts } from './deadfuse';
 import { STRAY_KIND, STRAY_LOOKS, coinDropTicks, coinLifeTicks, strayPainter } from './strays';
+import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, cutoffArrow } from './cutoff';
 import { GREAT_KIND, GREAT_LOOKS, greatBurstLife, greatPainter } from './great';
 import type { GreatFacts } from './great';
 import type { StrayFacts } from './strays';
@@ -44,7 +45,7 @@ import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
 import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
-import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { HATCHET_PART_SETTING, cinderHatchet, hatchetBurst } from './hatchets';
 import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
@@ -354,9 +355,10 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber(CENSER_MOST_SETTING)),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),
-    pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
+    pyre: (s, twice) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING), twice === true),
     stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness),
     hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
+    hatchetBurst: (s) => hatchetBurst(book, s, settingNumber(FIREBALL_PART_SETTING)),
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
     falcon: (s) => stormFalcon(book, s, {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
@@ -652,6 +654,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // tree before it no item carries them and the lines answer nothing. Named for the pack every land shares: the
   // coin is the code's own paint, the knife the shared pack's own (fx-knife) and, where a pack holds none, its quarrel.
   for (const look of STRAY_LOOKS) paint(PACK, STRAY_KIND, look, any, strayPainter(look, frameInfo, strayFacts) as WorldPainter);
+  // The Hart's pale arrow at the inside end of Bramble Cutoff (cutoff.ts; kit/REQUESTS.md R45; game-plan/boss-cards/LA2-blackwood-weald.md
+  // l.167: "The inside end shows a pale arrow and a dry snap"). The look is the scene's when it lists it (the scene builder's 784f7eb9,
+  // src/scenes/level/cutoff-arrow.ts: it is listed where a painter answers for the look): on a tree before it no item carries the look and
+  // the line answers nothing. Paint by code in the neutral cue's two colours: it needs no frame of any pack.
+  paint(PACK, CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, any, cutoffArrow() as WorldPainter);
   // The Great Barrel standing on its spot and its burst (great.ts; the lead's rulings of Dec 5, 2026, 4:07 PM MT).
   // The two looks are the scene's when it lists them (kit/REQUESTS.md): on a tree before it no item carries them
   // and the lines answer nothing. Named for the pack every land shares, as the kegs' lines are and for the same
@@ -685,7 +692,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
   const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };
