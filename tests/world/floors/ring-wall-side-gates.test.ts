@@ -17,15 +17,25 @@
 //      the front, and a frame is never turned), so UNTIL A TAKE OF ONE STANDS the side gate is the floors' coded
 //      flat gate (src/world/floors/ring-gate.ts, `ringGate`), barred or unbarred as the rules say, laid under the
 //      stakes. A WORKING STAND-IN, a pick of the floors, not a look.
+//   4. THE TOP AND BOTTOM CASE UNCHANGED, BYTE FOR BYTE (the lead's fb46 of 10:57 PM MT): every call of the sink
+//      for a ring by LR277 and for a ring without gates, standing, rising and breaking, is what the painter
+//      made before the side gates: one record, held by its sha256 and its count of bytes (AS_IT_WAS).
+//   5. WHERE IT IS MET TODAY: a Runner stands on a Bridge in no land this wall is painted for, so at the lock
+//      of a Bridge this painter is not asked; the ring there is the marks' band (src/world/marks/paint.ts,
+//      `arena`, which cuts the gap of an unbarred gate along the gate's own line, READ, not held here).
 // No size of the game is typed here. Not about the view: the sink's px a L is the wall's tests' own.
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { levels } from '../../../src/data/index';
 import { settingNumber } from '../../../src/data/settings';
 import { blankItem } from '../../../src/scenes/level/kinds';
-import { FLAG } from '../../../src/world/index';
+import { BRIDGE, shapeOfLevel } from '../../../src/sim/field/maps';
+import { ANY, FLAG, lookFor } from '../../../src/world/index';
+import { LANDS } from '../../../src/world/floors/index';
 import { RING_GATE, RING_WALL } from '../../../src/world/floors/look';
 import { ringGate } from '../../../src/world/floors/ring-gate';
-import { RING_WALL_KIND, paintRingWall } from '../../../src/world/floors/ring-wall';
+import { RING_WALL_KIND, paintRingWall, registerRingWall, unregisterRingWall } from '../../../src/world/floors/ring-wall';
 import { WALLS_PART } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { SUMS_MS } from './limits';
@@ -54,14 +64,37 @@ type Gate = { dir: number; open: boolean };
 /** The gates as the rules would write them for such a ring: left first; `open` the one that unbarred. */
 const sideGates = (open: 'left' | 'right' | null): Gate[] => [{ dir: HALF_TURN, open: open === 'left' }, { dir: 0, open: open === 'right' }];
 
-function laidFor(gates?: readonly Gate[]): Laid[] {
-  const item = { ...blankItem(), kind: RING_WALL_KIND, id: 1, x: RING.x, y: RING.y, size: RING.r, form: 'fight', t: 1, flags: FLAG.set };
+function laidFor(gates?: readonly Gate[], form = 'fight', t = 1, paint: typeof paintRingWall = paintRingWall): Laid[] {
+  const item = { ...blankItem(), kind: RING_WALL_KIND, id: 1, x: RING.x, y: RING.y, size: RING.r, form, t, flags: form === 'dead' ? 0 : FLAG.set };
   const laid: Laid[] = [];
   const pack = partPack();
   hold(pack as never);
-  try { paintRingWall(Object.freeze(gates === undefined ? item : { ...item, gates }) as unknown as WorldItem, sinkOf(laid)); } finally { drop(pack as never); }
+  try { paint(Object.freeze(gates === undefined ? item : { ...item, gates }) as unknown as WorldItem, sinkOf(laid)); } finally { drop(pack as never); }
   return laid;
 }
+
+/** The shares of the rise and of the break the record is taken at (the test's way: which pictures, no number of the game). */
+const SHARES = [0, 0.1, 0.25, 0.4, 0.5, 0.65, 0.8, 0.95, 1];
+/** A ring by LR277 and a ring without gates, in every state of its gates the rules can write. */
+const UP_DOWN: (readonly Gate[] | undefined)[] = [
+  undefined,
+  [{ dir: -HALF_TURN / 2, open: false }, { dir: HALF_TURN / 2, open: false }],
+  [{ dir: -HALF_TURN / 2, open: true }, { dir: HALF_TURN / 2, open: false }],
+  [{ dir: -HALF_TURN / 2, open: false }, { dir: HALF_TURN / 2, open: true }],
+];
+/** Every call the painter makes of the sink for those rings, standing, rising and breaking, in its order, as one line of text. */
+function recordOf(paint: typeof paintRingWall = paintRingWall): string {
+  const lines: string[] = [];
+  for (const gates of UP_DOWN) for (const form of ['fight', 'dead']) for (const t of SHARES) lines.push(JSON.stringify(laidFor(gates, form, t, paint)));
+  return lines.join('\n');
+}
+/**
+ * MEASURED on the painter AS IT WAS before the side gates (src/world/floors/ring-wall.ts of
+ * b302bcd959963391cb02e309cc30ab1a8caa6a24, laid beside the new one for one run and taken away again,
+ * Dec 10, 2026, 11:01 PM MT): the sha256 of `recordOf` of it, and the count of its bytes. In that run the two painters'
+ * records were the same text.
+ */
+const AS_IT_WAS = { sha256: '0a8f837aab6195427adaa84e41ddff180d13e563501b1090509d8ebdc34cafcd', bytes: 8777789 };
 
 /** The box of what is drawn of a laid picture, in L: left, top, right, bottom (the frame less its cut foot). */
 function boxOf(l: Laid): [number, number, number, number] {
@@ -96,6 +129,23 @@ describe('the wall of a boss\'s ring, land 1: gates at the ring\'s left and righ
       // and nothing else changed: what stands is the closed ring's less what stood in a way
       expect(now.map(key).sort(), `${open}: the rest of the wall`).toEqual(standing.filter((l) => !inWay(l, -1) && !inWay(l, 1)).map(key).sort());
     }
+  });
+
+  it('THE TOP AND BOTTOM CASE IS UNCHANGED, BYTE FOR BYTE (the lead\'s fb46): a ring by LR277 in every state of its gates, and a ring without gates, standing, rising and breaking, makes the calls of the sink the painter made before the side gates, each number as it was', { timeout: SUMS_MS }, () => {
+    const record = recordOf();
+    expect({ sha256: createHash('sha256').update(record).digest('hex'), bytes: Buffer.byteLength(record) }).toEqual(AS_IT_WAS);
+  });
+
+  it('WHERE IT IS MET TODAY, said so that no one waits on this painter for a thing it does not draw: every level that holds a Runner on a Bridge lies in a land this wall answers for no ring of (src/world/floors/index.ts, LANDS), so at a Bridge\'s lock the ring is the marks\' band and the scene\'s own, and this painter is not asked', { timeout: SUMS_MS }, () => {
+    const bridges: string[] = [];
+    for (const land of levels) for (const lv of land.levels) if (lv.fights.some((x) => x.role === 'Runner') && shapeOfLevel(lv.level) === BRIDGE) bridges.push(land.code ?? `land ${land.number}`);
+    expect(bridges.length).toBeGreaterThan(0);
+    expect(bridges.filter((code) => LANDS.includes(code)), 'the lands of a Runner\'s Bridge whose wall is painted').toEqual([]);
+    registerRingWall();
+    try {
+      for (const code of LANDS) expect(lookFor(RING_WALL_KIND, code, ANY), `the wall of ${code || 'a ground with no level'}`).toBe(paintRingWall);
+      for (const code of new Set(bridges)) expect(lookFor(RING_WALL_KIND, code, ANY), `the wall of ${code}`).toBeNull();
+    } finally { unregisterRingWall(); }
   });
 
   it('UNTIL A PICTURE OF A GATE SEEN SIDE ON STANDS, lays the floors\' coded flat gate at each side gate, barred or unbarred as the rules say, under every stake (a working stand-in)', { timeout: SUMS_MS }, () => {
