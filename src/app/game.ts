@@ -75,7 +75,7 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheeled } from './inputs/lists';
+import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -511,6 +511,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   /** The screen whose places were last stood for its opening (src/app/inputs/lists.ts `openedAt`): once a screen, as it comes. */
   let openedOn = '';
+  /**
+   * THE WHEEL'S REST AFTER A SCREEN OPENS (the keeper's row O3168; game-plan/GAME-PLAN-settings.md l.318; the
+   * rule whole in src/app/inputs/lists.ts `wheelReader`): the page tells the reader each screen that opens
+   * (`showScreen`) and each turn of the wheel (`onWheel`), and scrolls where the reader says so.
+   * PICK (l.318 says "a screen transition" and names no moment): a screen opens where its id changes; a new
+   * moment of the screen that stands (a tab, a step of a row) is no opening. PICK: the opening is stamped with
+   * the newest picture's stamp (`pictureAt`), and a turn with its event's own (the browser stamps both with one
+   * clock; a browser that stamps events with another errs to the safe side: stamps far ahead hold the wheel at
+   * an opening until it next rests, stamps far behind never hold it, as before this rule). PICK (no line names the driven page): a driven page keeps no rest; it has no loop and
+   * so no clock of pictures, and its caller turns the wheel by its own hand (tools/lib/game-page.mjs).
+   * To undo: `wheelRest` null.
+   */
+  const wheelRest = driven ? null : wheelReader(WHEEL_REST_S);
+  /** The screen the wheel's reader was last told of. */
+  let wheelOn = '';
   let scrollOf = '';
   /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
@@ -1491,6 +1506,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!stage) return;
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
+    if (wheelRest !== null && core.screen().id !== wheelOn) { wheelOn = core.screen().id; wheelRest.opened(pictureAt); }
     // A SCREEN'S BEGINNING, whichever device leads: a window that moves by its file's own word (the map of the
     // phones) is stood where the control picked in it is whole, once, as the screen is first composed (row O1566:
     // under a finger the map opened on its first land whatever land was picked). The keys' focus moves it after, to itself.
@@ -2121,8 +2137,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
   const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; });
   const onWheel = caught((e: WheelEvent): void => {
+    // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
+    const rested = wheelRest === null || wheelRest.turned(e.timeStamp);
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
+    if (!rested) { e.preventDefault(); return; }
     // A wheel that turns one way alone moves a window that pans sideways too; a window that moves both ways takes each turn its own way.
     for (const m of wheeled(composed!.scrolls, list, e.deltaX * core.window().deviceScale, e.deltaY * core.window().deviceScale)) scrollBy(m.list, m.by);
     e.preventDefault();

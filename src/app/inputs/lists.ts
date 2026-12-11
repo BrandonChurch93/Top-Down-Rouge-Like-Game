@@ -33,6 +33,46 @@ export function dragged(scrolls: readonly Scroll[], sc: Scroll, dx: number, dy: 
 }
 
 /**
+ * THE WHEEL'S REST AFTER A SCREEN OPENS, in seconds (the keeper's row O3168; game-plan/GAME-PLAN-settings.md
+ * l.318: "menu analog sticks and mouse wheels must return to neutral after a screen transition before
+ * scrolling"). PICK, the lead's working pick (fr7zy and sa101 (2) of Dec 11, 2026, 1:12 PM MT), the plan
+ * giving no number and no key of the data carrying one: "neutral is 0.15 s without a wheel event; a wheel
+ * that was at rest when the screen opened scrolls at once". To change it: this one word, or a key of the data
+ * read here once one is carried.
+ */
+export const WHEEL_REST_S = 0.15;
+const MS_IN_S = 1000;
+/** The reader of the wheel's rest (`wheelReader`). */
+export interface WheelReader {
+  /** A screen opened, at this stamp. */
+  opened(stamp: number): void;
+  /** The wheel turned, at this stamp: true where the turn may scroll. */
+  turned(stamp: number): boolean;
+}
+/**
+ * The wheel's rest, with its own memory (as src/app/inputs/gamepad.ts keeps the stick's, `stickWas`; floor
+ * reader 7's tests/app/wheel-rests-after-a-screen-opens.test.ts). The stamps are the page's own milliseconds
+ * (the browser's stamp of an event and of a picture). A wheel that turned less than the rest before a screen
+ * opened is held: no turn of it scrolls until a turn comes the rest or more after the turn before it, and a
+ * turn refused is a turn. A wheel at rest when the screen opened, and a wheel that has not turned yet,
+ * scroll at once. The page tells it the openings and the turns and keeps no rule of its own (src/app/game.ts
+ * `onWheel`).
+ */
+export function wheelReader(restS: number): WheelReader {
+  const rest = restS * MS_IN_S;
+  let last: number | null = null;
+  let held = false;
+  return {
+    opened: (stamp) => { held = last !== null && stamp - last < rest; },
+    turned: (stamp) => {
+      if (held && last !== null && stamp - last >= rest) held = false;
+      last = stamp;
+      return !held;
+    },
+  };
+}
+
+/**
  * What a wheel over a window moves, `dx` and `dy` in the canvas's pixels. A wheel that turns one way alone moves
  * a row that goes sideways alone too (a mouse has one wheel); a window that moves both ways takes each turn its own way.
  */
