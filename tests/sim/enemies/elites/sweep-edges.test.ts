@@ -487,9 +487,28 @@
 // a card with an act that hurts and an act that does not, and no card is one (STATED, my probe of the 32
 // both ways). The foot holds the other half of the fifty-third's word as a fact, green either way: every
 // card with a mark that hurts is bound.
+// THE FIFTY-SIXTH SWEEP (seed 56, the first of a third set of changes: a yes for a no, "Math.ceil(" for
+// "Math.floor(", a minus dropped, "return;", "continue;" or "break;" for ";", an "else" dropped, ".pop()" for
+// ".shift()", ".push(" for ".unshift(", "[0]" for "[1]", a whole statement dropped; 37 changes: 30 of play.ts,
+// 6 of cards.ts, 1 of way.ts; eight stood). Two are held at the foot.
+// `recover`, "forget(state, bag);" dropped after the snap of Heavy Cleave's Recovery: his list of whom he
+// linked stood on, and his next Recovery said a snap for a link another had laid on that body since.
+// cards.ts `snarlPack`, "ownLand: true" with "false": held by the card's own word and not by a ride, for no
+// ride tells them apart: every name the Snarl lists is a body of the Alpha's land or the child of one (a fact
+// at the foot, green either way).
+// Six change nothing, each STATED by reading and by the probe (the same 128 hashes with each as without).
+// `tend`, the halted rush, "continue;" with ";": the spent mark stays one tick more in the hand's list, and a
+// mark of no group writes no landing (a fact at the foot: no rush bears a group; my probe of 54 rushes cut at
+// a wall, each tick's cards, clocks, marks, hits, place and events: none differs but that list).
+// `groundZone`, "if (!card) return;" with ";": a zone bears the place of the card that laid it in its own
+// body's hand, so the card is there. `seedRidge`, "spine.push(tips[1]!)" with ".unshift(": the spine is asked
+// whole, and any refusal ends it, in whatever order. `keepBand`, "bag.back = false;" dropped for a body with
+// no band: nothing sets it to yes for such a body while `backOffToLeastRange` is off. The end of a Recovery,
+// "bag.lock = null;" dropped: every read of the lock is inside a card, and the next card locks anew.
+// way.ts `wayACodes`, ": -1" with ": 1": read only when the plan has no such table, and then it throws.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
-import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
+import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addHazard, enemyById } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
@@ -6094,5 +6113,95 @@ describe('the fifty-fifth sweep: what a card says of itself (cards.ts `build`), 
       }
     }
     expect(borne, 'cards that bear a trim').toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE FIFTY-SIXTH SWEEP (seed 56, the first of the third set).
+
+describe('the fifty-sixth sweep: the links a Recovery snapped are no links of his after it (ENEMIES-elites.md l.57, "active Shield-Wall Rally links snap immediately"; play.ts `recover`: the snap, the host\'s unlink, then `forget`)', () => {
+  // ./links-snap.test.ts holds the snap of one Cleave: said once, his own, only when a body he linked is still
+  // linked. Here the Cleave after it: the walker bears a link again, another's, and the Captain has laid none
+  // since. The snap asks whether a body is linked "whoever laid it" (src/sim/enemies/hand.ts `linked`), so the
+  // hand's own list of whom he linked is all that tells his links from another's: it is emptied with the snap.
+  it('the Captain\'s second Heavy Cleave, the walker he had linked now linked by another: his Recovery lets go as before and says no snap', () => {
+    const RALLY = 'Shield-Wall Rally, Ironclad Captain';
+    const CLEAVE = 'Heavy Cleave, Ironclad Captain';
+    const bed = makeEliteBed('Ironclad Captain');
+    const snaps = (): number => bed.ctx.events.filter((x) => x.type === 'enemyBeat' && x.id === bed.e.id && x.beat === 'linksSnap').length;
+    bed.rider(num(RALLY)('reach_L'), 0);
+    const walker = bed.regular(half(num(RALLY)('reach_L')), 0);
+    runOut(bed, start(bed, RALLY));
+    expect(bed.links.map((l) => l.targets), 'his Rally links the walker').toEqual([[walker.id]]);
+    bed.rider(half(num(CLEAVE)('range_L')), 0);
+    runOut(bed, start(bed, CLEAVE));
+    expect(bed.links[0]!.until, 'his link was live when the first Recovery began').toBeGreaterThan(bed.unlinks[0]!.tick);
+    expect([snaps(), bed.unlinks.length], 'the first Cleave: one snap, one letting go').toEqual([1, 1]);
+    // The module ends the link he laid at his unlink (src/sim/enemies/index.ts); the bed's host writes the call
+    // down and no more, so the walker's record is laid here by hand: another body's rally links the walker, to
+    // a tick no test reaches.
+    walker.ai['rallyUntil'] = NEVER;
+    runOut(bed, start(bed, CLEAVE));
+    expect(bed.unlinks.length, 'the second Recovery lets go as before').toBe(2);
+    expect(bed.links.length, 'he laid no link between the two').toBe(1);
+    expect(snaps(), 'no snap of a link that is not his').toBe(1);
+  }, LIMIT_MS);
+});
+
+describe('the fifty-sixth sweep: whom the Pack Snarl links (ENEMIES-elites.md l.119, "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)")', () => {
+  const heading = 'Pack Snarl, Alpha Dire Wolf';
+  /** The lands of the catalogue's bodies that bear a shown name, or whose roster lines name it as their child. */
+  const landsOf = (name: string): string[] => {
+    const lands: string[] = [];
+    for (const group of Object.values(catalogue)) {
+      for (const item of Object.values(group.items)) {
+        const shown = item?.['Shown name']?.raw;
+        const land = item?.['Land']?.raw;
+        if (!shown || !land) continue;
+        if (shown === name || rosterChild(shown)?.child === name) lands.push(land);
+      }
+    }
+    return lands;
+  };
+
+  it('the card asks for a regular of the Alpha\'s own land, beside the names it lists', () => {
+    // cards.ts `snarlPack`, "ownLand: true" with "false". No ride tells the two apart while the fact below
+    // holds; the card's own word of the line's "Weald regular" is held here.
+    const who = cardOf(makeEliteBed(eliteOf(heading)), heading).rally!.who;
+    expect(who.ownLand, 'of his own land').toBe(true);
+    expect(who.names === null ? 0 : who.names.length, 'and of the names of its brackets').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a fact of the data: every name the card lists is a body of the Alpha\'s own land, or the child of one', () => {
+    const own = landsOf(eliteOf(heading));
+    expect(own.length, 'the Alpha is a body of one land').toBe(1);
+    for (const name of cardOf(makeEliteBed(eliteOf(heading)), heading).rally!.who.names!) {
+      const lands = landsOf(name);
+      expect(lands.length, `${name}: bodies of the catalogue`).toBeGreaterThan(0);
+      for (const land of lands) expect(land, name).toBe(own[0]);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the fifty-sixth sweep: a rush cut short at a solid (ENEMIES-elites.md l.111, "Solid tree trunks or walls halt that lunge without extra wall damage")', () => {
+  it('a fact of the cards: the mark of a rush bears no group, in the plain hand and the veteran\'s', () => {
+    // play.ts `tend`, the halted rush: its mark is spent on that tick and is asked no more ("continue;" with
+    // ";"). Left in the hand's list for one tick, a spent mark would be read as one that went before its end,
+    // and its group as landed; a mark of no group lands none, so no ride tells the two apart while this holds.
+    /** `mark` of cards.ts: a mark that names no group is of group nought. */
+    const NO_GROUP = 0;
+    const bed = makeEliteBed('Ironclad Captain');
+    let rushes = 0;
+    for (const veteran of [false, true]) {
+      for (const card of eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran)) {
+        for (const act of card.acts) {
+          for (const m of act.marks) {
+            if (m.form !== 'rush') continue;
+            rushes += 1;
+            expect(m.group, `${card.heading}${veteran ? ', the veteran' : ''}: its rush`).toBe(NO_GROUP);
+          }
+        }
+      }
+    }
+    expect(rushes, 'the hand holds rushes').toBeGreaterThan(0);
   }, LIMIT_MS);
 });
