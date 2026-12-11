@@ -42,6 +42,37 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 233, 12:52 AM MT, Dec 11: ROW O2707 IS CURED IN THE TREE: A CONE WIDER THAN A HALF TURN, WITH A HOLE, ITS GAP NARROWER THAN THE PAINT. FLOOR READER 2's TEST FIRST, THEN THE CURE.
+
+Clock reads: 12:43:42 AM (the bench whole, no sweep job riding), 12:43:59 AM (the chain begun), 12:52:23 AM (ended) MT.
+
+WHAT CHANGED
+- Floor reader 2's test alone, as he wrote it (818183c621, picked): `tests/world/marks/cone-hole-shut.test.ts`. MEASURED at MARKS 231: 8 of its 11 rows red on the painter of before.
+- shapes.ts, hole.ts, paint.ts: where the paint shuts the gap of such a cone, the fill lies across the gap as far round as the shape stands under all its width, and the line goes about the hole as a drop of its own: the hole's rim, two round lines about the hole's corners, a pointed join on the gap's middle line.
+- edge-fade.ts: the fade of a line at a body's box reads several pointed joins, and joins of round lines (MARKS 232).
+- Tests of mine: `cone-gap.test.ts` (new, 55 rows, six laws), fill-join.test.ts, edge-fade.test.ts, edge-fade-cost.test.ts.
+
+FOUND BESIDE THE ROW, cured by the same change: a cone whose hole the paint shuts and whose strips do not meet was painted past its shape at the point. MEASURED on the painter of before (`out/work/marks/a35/cover1.txt`): gap 120 degrees, hole 0.42 L: 40 places, up to 0.022 L out; gap 170 degrees, hole 0.45 L: 1,175 places, up to 0.148 L out.
+
+MEASURED
+- The chain (`out/work/marks/a36/chk/`): tsc 0; THE LIST 290 files, 4,932 rows passed, none failed, 462 s; skips PASS; build 0, dist removed.
+- Hand-made wrong changes, each laid alone on the bench and the tests run: the cure's first 26 all fail (MARKS 229). Of 19 in the fade's new code 13 fail, 6 pass (`out/work/marks/a36/fadeA/hand3.txt`).
+- One ceiling of the cost test raised, 50 -> 56 parts (one body's box on the ring with its gap: 44 -> 52 MEASURED). PICK 189 of MARKS 232 stands: the fade's oracle asks every round piece, and judges a place on a piece by that piece.
+
+THE 6 THAT PASS (no test of mine fails on them; they wait for the sweep of edge-fade.ts, O2699, tests alone)
+- M3, M4: what a round line reaches past the band's end at a whole join, laid BY ITSELF where a fade ends exactly at the piece's end. The straight line's twin of it is code of before.
+- M9, M10: a join's strength as the lesser of its two ends; nothing where a box takes the join. Both are code of before, now once for every join.
+- M16, M17: the two refusals (a join that is not two ends of two pieces; a reach where no join is). No card I have meets them.
+
+NOT
+- A card whose pale line is not shape for shape with the band (MEASURED: gap 170 degrees, hole 0.45 L: band 9 shapes, pale line 8) keeps the steps of before at a body's box, not the fading box.
+- Earlier NOTs stand: a line broader than the rounds reach is laid narrower at the point; a brightening ends in a straight step; a hole of 2 px shows as a pale drop with a dot of 1 px.
+- No card of the game meets the row today (the lead's mp177), so no ride of the game shows it. The step sheets are of my own listing (MARKS 232, `out/work/marks/a36/sheet/`; the tell's: `out/work/marks/a35/steps-b.png`, `steps-c.png`, `steps-e.png`, `steps-c-zoom.png`).
+
+OWED: O2707 to the keeper as cured, with the fault found beside it. Next by my own order: the sweep's five files cut anew on this tree (O2699); wall-cut.ts's slow pass ended by itself (653 rows: 379 fail, 8 over time, 266 pass) and waits for its judging with status.ts and sweep.ts.
+
+Mails read: none new since the lead's of 10:39 PM (the rule of films and step sheets).
+
 ## MARKS 232, 12:09 AM MT, Dec 11: O2707's CURE ON THE BENCH: THE FADE OF A LINE AT A BODY'S BOX NOW HOLDS ON THE NEW OUTLINE. NOT YET IN THE TREE. THE RECORD ALONE IN THIS COMMIT.
 
 Clock reads: 11:29:58 PM, 11:39:38 PM, 11:46:31 PM, 11:55:09 PM, 11:58:46 PM (Dec 10), 12:00:51 AM, 12:06:27 AM, 12:09:00 AM (Dec 11) MT.
