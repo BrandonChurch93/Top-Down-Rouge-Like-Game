@@ -687,12 +687,12 @@
           "shows": "one weapon from its first level to its evolved form across a replay",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 0,
-          "lengthSeconds": 638.133,
+          "second": 608.15,
+          "lengthSeconds": 20,
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 11, 2026, 9:33 AM MT on the data set c21d8cf6681d by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from d04f2961e7e4 to c21d8cf6681d, the build moved from afdbda1a8 to aedceda662; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 11, 2026, 11:40 AM MT on the data set c21d8cf6681d by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (c21d8cf6681d), the build moved from aedceda662 to e6ff1f843f; views moved: clip: second 0 to 608.15, lengthSeconds 638.133 to 20. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
