@@ -6,7 +6,9 @@
 // mail carries; it says it is not the build; its ride was played again equal and the line that makes the pictures
 // again names the tool, the ride, the play and the window; the play holds a tell, a strike and a recovery of the
 // rules, one after another without a gap; and every row's cells are steps of that row's state, in order, a cell
-// every so many. No picture is opened and no number of the game is typed.
+// every so many. A play in which the rules show the body held in ice (Enemy.shown, `frozen`; the tool's
+// `shownFrozen`) says so cell by cell, and the regular Battering Rammer has such a sheet (the row left open on
+// Dec 11: "a frozen Rammer's look"). No picture is opened and no number of the game is typed.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -15,12 +17,12 @@ import { describe, expect, it } from 'vitest';
 const MOST = 3_000_000;
 /** A record's name: `regular-steps-sheet.json`, or a further sheet's `regular-steps-sheet-<a word>.json` (the sheet's `name=`). */
 const RECORD = /^regular-steps-sheet(-[a-z0-9-]+)?\.json$/;
-interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string }[] }
+interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string; shown?: string[] }[] }
 interface Rec {
   sheet: string; bytes: number; sha256: string; notTheBuild: boolean; again: string; look: string;
   replay: { file: string; sha256: string; steps: number; playedAgainEqual: boolean };
   window: { name: string; width: number; height: number };
-  play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string };
+  play: { nth: number; of: number; enemy: number; form: string; tougher: boolean; card: string; spans: string; shownFrozen?: number[] };
   rows: Row[];
 }
 const kept = readdirSync('assets-src').filter((p) => existsSync(`assets-src/${p}/proof`)).flatMap((p) => readdirSync(`assets-src/${p}/proof`).filter((f) => RECORD.test(f)).map((f) => ({ part: p, rec: JSON.parse(readFileSync(`assets-src/${p}/proof/${f}`, 'utf8')) as Rec })));
@@ -90,6 +92,23 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
         expect(row.cells[row.cells.length - 1]!.step, `${part} ${row.state}`).toBeLessThanOrEqual(span.to);
       }
       expect(rec.rows.map((r) => r.state).filter((s) => ['tell', 'strike', 'recover'].includes(s)), part).toEqual(['tell', 'strike', 'recover']);
+    }
+  });
+
+  it('a play the rules show frozen says so cell by cell: the steps are one run inside the play, a cell of such a step says `frozen` and no other cell of the card does, and the Rammer has such a sheet', () => {
+    const iced = kept.filter((k) => (k.rec.play.shownFrozen ?? []).length > 0);
+    expect(iced.map((k) => k.part)).toContain('body-la1-battering-rammer');
+    for (const { part, rec } of kept) {
+      const steps = rec.play.shownFrozen ?? [], spans = spansOf(rec.play.spans);
+      for (const [i, s] of steps.entries()) if (i > 0) expect(s - steps[i - 1]!, `${part} ${s}`).toBe(1);
+      if (steps.length > 0) {
+        expect(steps[0]!, part).toBeGreaterThanOrEqual(spans[0]!.from);
+        expect(steps[steps.length - 1]!, part).toBeLessThanOrEqual(spans[spans.length - 1]!.to);
+      }
+      const held = new Set(steps);
+      const cells = rec.rows.filter((r) => ['tell', 'strike', 'recover'].includes(r.state)).flatMap((r) => r.cells);
+      for (const c of cells) expect(`${part} ${c.step} ${(c.shown ?? []).includes('frozen')}`).toBe(`${part} ${c.step} ${held.has(c.step)}`);
+      if (steps.length > 0) expect(cells.filter((c) => held.has(c.step)).length, part).toBeGreaterThan(1);
     }
   });
 });

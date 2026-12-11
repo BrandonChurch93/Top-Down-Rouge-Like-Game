@@ -3,7 +3,8 @@
 // packs entered), a picture every so many steps, with what the rules say of that enemy at each.
 //   node src/world/bodies/big/dev/regular-steps.mjs --replay <ride file .json> --window wide --look enemy_la1_battering_rammer
 //                                   no picture: every play of a card by an enemy of that look in the ride, by the rules
-//                                   alone: its steps, whether its body came in its tougher form, where it stands in the window at its first and last step, and
+//                                   alone: its steps, whether its body came in its tougher form, where it stands in the window at its first and last step,
+//                                   at which of its steps the rules show the body held in ice (Enemy.shown, `frozen`), and
 //                                   whether the whole of it stands inside the window
 //   --nth 3                         the pictures of that play (its place in the list above, from 0)
 //   --every 2                       a picture every second step (1 where none is given)
@@ -74,7 +75,7 @@ try {
       if (Math.abs((v.w / v.h) / (WIN.width / WIN.height) - 1) > SHAPE_SLACK) { wrongShape = `step ${s}: the view is ${v.w} L by ${v.h} L, the window ${WIN.width} px by ${WIN.height} px`; break; }
       const pxL = WIN.width / v.w;
       if (!lives.has(e.id)) lives.set(e.id, []);
-      lives.get(e.id).push({ step: s, form: e.form ?? null, tougher: e.tougher === true, state: e.act?.state ?? null, card: e.act?.card ?? null, x: (e.pos.x - (v.x - v.w / 2)) * pxL, y: (e.pos.y - (v.y - v.h / 2)) * pxL });
+      lives.get(e.id).push({ step: s, form: e.form ?? null, tougher: e.tougher === true, state: e.act?.state ?? null, card: e.act?.card ?? null, shown: Array.isArray(e.shown) ? [...e.shown] : [], x: (e.pos.x - (v.x - v.w / 2)) * pxL, y: (e.pos.y - (v.y - v.h / 2)) * pxL });
     }
     if (wrongShape !== null) break;
   }
@@ -106,11 +107,15 @@ plays.sort((x, y) => x.steps[0].step - y.steps[0].step || x.id - y.id);
 const inside = (p) => p.x >= 0 && p.y >= 0 && p.x <= WIN.width && p.y <= WIN.height;
 const spans = (pl) => ORDER.map((w) => { const of = pl.steps.filter((p) => p.state === w); return of.length ? `${w} ${of[0].step} to ${of[of.length - 1].step} (${of.length})` : `${w} none`; }).join(', ');
 const R = Math.round;
+/** The steps of a play at which the rules show the body held in ice (src/sim/contract/types.ts, Enemy.shown, E14: `frozen`). */
+const iced = (pl) => pl.steps.filter((p) => p.shown.includes('frozen'));
+/** ... in words, where there is one: how many, the first and the last, and the states of the card they fall in. */
+const icedWords = (pl) => { const of = iced(pl); return of.length ? `; SHOWN FROZEN at ${of.length} of its steps, ${of[0].step} to ${of[of.length - 1].step} (${ORDER.filter((w) => of.some((p) => p.state === w)).join(', ')})` : ''; };
 /** The form in words: a regular that came in its tougher form says so (src/sim/contract/types.ts, Enemy.tougher). */
 const formOf = (pl) => `${pl.form}${pl.tougher ? ', TOUGHER' : ''}`;
 if (NTH === null) {
-  say(`${plays.length} plays of a card by the look, ${plays.filter((pl) => pl.tougher).length} of them by a body that came in its tougher form; the feet inside the window at every step of ${plays.filter((pl) => pl.steps.every(inside)).length}`);
-  plays.forEach((pl, n) => { const f = pl.steps[0], l = pl.steps[pl.steps.length - 1]; console.log(`  ${n}: enemy ${pl.id} (${formOf(pl)}) \`${pl.card}\`: ${spans(pl)}; from ${R(f.x)}, ${R(f.y)} to ${R(l.x)}, ${R(l.y)} px; ${pl.steps.every(inside) ? 'inside the window throughout' : `outside the window at ${pl.steps.filter((p) => !inside(p)).length} of its steps`}`); });
+  say(`${plays.length} plays of a card by the look, ${plays.filter((pl) => pl.tougher).length} of them by a body that came in its tougher form, ${plays.filter((pl) => iced(pl).length > 0).length} with a step at which the rules show the body frozen; the feet inside the window at every step of ${plays.filter((pl) => pl.steps.every(inside)).length}`);
+  plays.forEach((pl, n) => { const f = pl.steps[0], l = pl.steps[pl.steps.length - 1]; console.log(`  ${n}: enemy ${pl.id} (${formOf(pl)}) \`${pl.card}\`: ${spans(pl)}; from ${R(f.x)}, ${R(f.y)} to ${R(l.x)}, ${R(l.y)} px; ${pl.steps.every(inside) ? 'inside the window throughout' : `outside the window at ${pl.steps.filter((p) => !inside(p)).length} of its steps`}${icedWords(pl)}`); });
   process.exit(0);
 }
 const play = plays[NTH];
@@ -176,7 +181,7 @@ try {
     if (shot.step !== p.step) throw new Error(`the page stands at step ${shot.step} where the rules' step ${p.step} was asked`);
     const name = `${String(p.step).padStart(6, '0')}.png`, bytes = pngBytes(shot.url);
     writeFileSync(at(`${OUT}/${name}`), bytes);
-    frames.push({ file: name, sha256: createHash('sha256').update(bytes).digest('hex'), step: p.step, state: p.state, card: p.card, feet: [R(p.x - box.x0), R(p.y - box.y0)], box: [box.x0, box.y0, box.w, box.h] });
+    frames.push({ file: name, sha256: createHash('sha256').update(bytes).digest('hex'), step: p.step, state: p.state, card: p.card, shown: p.shown, feet: [R(p.x - box.x0), R(p.y - box.y0)], box: [box.x0, box.y0, box.w, box.h] });
   }
   if (errors.length) { failed = true; console.error(`regular steps: errors of the page: ${errors.join(' | ')}`); }
   if (outside.length) { failed = true; console.error(`regular steps: the page asked ${outside.length} addresses outside this machine`); }
@@ -184,7 +189,7 @@ try {
     what: 'A regular\'s card at play, step by step: the dev page\'s own pixels (the game playing the ride, served from the source: NOT THE BUILD), cut in the page; the state of each step is the rules\' word of that enemy.',
     again: `node src/world/bodies/big/dev/regular-steps.mjs --replay ${a.replay} --window ${a.window} --look ${a.look} --nth ${NTH} --every ${EVERY} --lead ${LEAD} --tail ${TAIL}${FOLLOW ? ` --follow ${a.follow}` : ` --margin ${MARGIN}`} --pack ${PACK_DIR} --out ${OUT}`,
     replay: { file: a.replay, sha256: createHash('sha256').update(text).digest('hex'), steps: replay.steps, playedAgainEqual: true },
-    window: { name: a.window, width: WIN.width, height: WIN.height }, look: a.look, play: { nth: NTH, of: plays.length, enemy: play.id, form: play.form, tougher: play.tougher, card: play.card, spans: spans(play) },
+    window: { name: a.window, width: WIN.width, height: WIN.height }, look: a.look, play: { nth: NTH, of: plays.length, enemy: play.id, form: play.form, tougher: play.tougher, card: play.card, spans: spans(play), shownFrozen: iced(play).map((p) => p.step) },
     every: EVERY, lead: LEAD, tail: TAIL, browser: version, drawing, packs: loaded.entered, frames,
   }, null, 1)}\n`);
   say(`${frames.length} pictures in ${OUT}, with STEPS.json; packs entered ${loaded.entered.join(', ')}; ${version}, ${drawing}`);
