@@ -973,6 +973,24 @@ export interface WorldItem {
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
   /**
+   * kind shot (the lead's ct86 of Dec 10, 2026, 10:04 PM MT; the effects' painter's ask fx88 and his word
+   * of 10:10 PM MT: "on kind `shot` the item says which missile it is"): the id of the data of the body
+   * that loosed the missile, the word that body's own item of the kind enemy says in `look`
+   * (`enemy_la1_brigand_crossbowman`; src/sim/contract/types.ts, Enemy.body). The body is the one the
+   * rules name: `makerOf(hazard)` (src/sim/contract/maker.ts), which is `Hazard.ownerId` wherever it names
+   * a body, whichever module owns the missile: an enemy's, an elite's, a boss's, a lord's, a helper's.
+   * The same word on every tick of the flight. The body may be gone from the state while its missile
+   * flies: the scene keeps the word from the tick it first lists the missile. Absent, never '': where
+   * `makerOf` reads null (the rules tell no shooter), where the scene has seen no body of that id (a state
+   * shown by hand), and on every other kind. By it a painter knows whose missile it lays. Two missiles of
+   * one body are told apart by `card` (see `state`, ON AN ITEM OF A HAZARD: the code its maker wrote on
+   * the hazard), where the maker wrote one. `look` and `form` on a shot stay what the scene wrote before
+   * the word. A painter that does not read it lays the missile as before the word. Written by the scene
+   * from the rev that fills it; before it no shot says one. A reader reads it and never writes it. To
+   * undo: the key and the clause.
+   */
+  readonly by?: string | undefined;
+  /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
    * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground
