@@ -267,8 +267,8 @@ function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): v
 function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
   const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
-  // The manager's ruling O10: Save and leave shows, dim, and leads nowhere in Phase 1.
-  for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
+  // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
+  if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;
 }
 const bindPaused: Binder = (elements, { state, screen, file, ui }) => {
   if (state === null) return;

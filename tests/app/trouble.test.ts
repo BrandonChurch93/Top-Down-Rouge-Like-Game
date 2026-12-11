@@ -111,13 +111,14 @@ describe('storage refused at a first launch (H7)', () => {
     expect(core.screen()).toEqual({ id: 'title', moment: titleMoment({ fresh: false, run: false, trouble: STORAGE }) });
     expect(live(core)).toEqual(expect.arrayContaining([...OFFERS.storage, 'menu.title.main_menu']));
     expect(core.act('menu.title.main_menu')).toBe('screen');
-    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), trouble: UNSAVED }) });
+    // The ride the profile left in the store shows saved (O1360; I1 l.141; H7 l.131): Main is the file of a saved ride under the banner.
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), run: true, trouble: UNSAVED }) });
     expect(live(core)).toEqual(expect.arrayContaining([...OFFERS.storage]));
     box.shut = false;
     expect(core.act('menu.save.retry')).toBe('screen');
     await settled(saves);
     expect(saves.status()).toBe('saved');
-    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment(mainView(emptyKept())) });
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), run: true }) });
   });
   it('a banner that comes while the Title shows is laid at the next look: a write that fails', async () => {
     const map = new Map<string, string>();
@@ -173,8 +174,8 @@ describe('a page beside the one that writes (H6)', () => {
     expect(live(b.core)).toEqual(expect.arrayContaining([...OFFERS.other_tab, 'menu.title.main_menu']));
     expect(b.core.act('menu.title.main_menu')).toBe('screen');
     expect((b.core.view() as { trouble?: string }).trouble).toBe(READ_ONLY);
-    // No ride is shown saved yet (Resume is not built): Main is the build's own read-only one, and its banner's offer is live.
-    expect(b.core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), trouble: READ_ONLY }) });
+    // The ride the store holds shows saved, its card shut (O1360; H6 l.129): Main is the planning's own read-only one, and its banner's offer is live.
+    expect(b.core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), run: true, trouble: READ_ONLY }) });
     expect(live(b.core)).toEqual(expect.arrayContaining([...OFFERS.other_tab]));
     for (const control of SHUT_READ_ONLY) expect(b.core.act(control), control).toBe('none');
     expect(b.core.screen().id).toBe('main_menu');

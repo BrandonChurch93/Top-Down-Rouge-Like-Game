@@ -1,9 +1,10 @@
 // The boss bar's binder: the boss's name, and its body's health of its maximum in the bar's fill; at the
 // level's clear the empty bar. Every expectation is read from the state or the data.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { levels, settingNumber } from '../../../src/data/index';
+import { buildData, levelId } from '../../../src/sim/contract/index';
 import { bind, phasesOf, screens } from '../../../src/ui/binders/boss_bar';
-import { fightsOf } from '../../../src/ui/binders/boss_warning';
+import { bossName, fightsOf } from '../../../src/ui/binders/boss_warning';
 import { STANDING_STAGES, bossStands, clockText, count, each, healthVars, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
@@ -83,23 +84,38 @@ describe('the binder of the boss bar', () => {
     }
   });
 
-  it('at the level\'s clear: the empty bar under the name of the level\'s last fight, and the words Level clear', () => {
-    const state = runState();
-    const fights = fightsOf(state);
-    const last = fights[fights.length - 1]!;
-    for (const boss of ['dead', 'none'] as const) {
-      if (boss === 'dead') { stand(state, fights.length - 1, state.rider.maxHp, state.rider.maxHp); state.boss!.stage = 'dead'; }
-      else state.boss = null;
-      state.run.phase = 'settling';
-      const now = runScreen(state, freshRunUi());
-      expect(now).toEqual({ id: 'boss_bar', moment: 'bar_level_clear' });
-      for (const family of FAMILIES) {
-        const file = layout(now.id, now.moment!, family);
-        const elements = structuredClone(file.elements);
-        bind(elements, { screen: now.id, state, ui: freshRunUi(), file });
-        expect(shown(elements, 'boss name')).toBe(last.card);
-        expect(named(elements, 'boss health bar fill')!.amount).toBe(0);
-        expect(shown(elements, 'Level clear')).toBe(words('run.boss.stage_clear'));
+  // THE LEAD'S RULING of Dec 10, 2026, 12:29 PM MT (the keeper's row O1992): "under a boss that is no lord, Level
+  // clear stands inside the strip in the place of the name line [...] a lords stays as its file says, in the
+  // caption row under the bar." Held here for the level the first ride opens and for the data's first level whose
+  // last fight is a lord's; every level and every window is held in tests/ui/clear-in-strip.test.ts.
+  it('at the level\'s clear: the empty bar; under a lord his name and the words Level clear under the bar, under every other boss Level clear in the name\'s place and no second one', () => {
+    const data = buildData();
+    const ids = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
+    const lordly = ids.find((id) => data.level(id).fights.some((fight) => fight.last && fight.row.lord === true));
+    expect(lordly).toBeDefined();
+    for (const level of [undefined, lordly]) {
+      const state = runState(level);
+      const fights = fightsOf(state);
+      const last = fights[fights.length - 1]!;
+      const lord = last.row.lord === true;
+      expect(lord).toBe(level !== undefined);
+      for (const boss of ['dead', 'none'] as const) {
+        if (boss === 'dead') { stand(state, fights.length - 1, state.rider.maxHp, state.rider.maxHp); state.boss!.stage = 'dead'; }
+        else state.boss = null;
+        state.run.phase = 'settling';
+        const now = runScreen(state, freshRunUi());
+        expect(now).toEqual({ id: 'boss_bar', moment: 'bar_level_clear' });
+        for (const family of FAMILIES) {
+          const file = layout(now.id, now.moment!, family);
+          const elements = structuredClone(file.elements);
+          bind(elements, { screen: now.id, state, ui: freshRunUi(), file });
+          expect(named(elements, 'boss health bar fill')!.amount).toBe(0);
+          expect(shown(elements, 'boss name'), `${family} ${boss}`).toBe(lord ? bossName(state, last) : words('run.boss.stage_clear'));
+          expect(named(elements, 'boss name')!.hidden === true).toBe(false);
+          expect(shown(elements, 'Level clear')).toBe(words('run.boss.stage_clear'));
+          expect(named(elements, 'Level clear')!.hidden === true, `${family} ${boss}`).toBe(!lord);
+          expect(named(elements, 'Level clear pill')!.hidden === true, `${family} ${boss}`).toBe(!lord);
+        }
       }
     }
   });

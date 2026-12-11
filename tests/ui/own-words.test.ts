@@ -11,6 +11,7 @@ import * as bestiary from '../../src/ui/binders/codex_bestiary';
 import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
 import { patience } from './fit/patience';
+import { ruled } from './binders/g3-rules';
 import { FAMILIES, WINDOWS, asCarried, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
 import owed from './binders/codex_owed.json';
 
@@ -336,7 +337,8 @@ describe('every entry of the Codex on the page of its kind', () => {
       bestiary.bind(byBinder, { screen: 'codex_bestiary', state: null, ui, file, view });
       bestiary.show(byShow, view, file);
       // O2068: the binder lays the title of a short header in the middle of its room first (src/ui/head-room.ts).
-      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(asCarried(byShow));
+      // Piece 7: and the kit's pointed rule after the view (src/ui/pointed-rule.ts), as `ruled` lays it.
+      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(ruled(asCarried(byShow)));
       expect(named(byBinder, 'lore')!.box![H]).toBe(needOf(named(byBinder, 'lore')!, file)!.height);
       const away = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) !== moment)!;
       bestiary.bind(elsewhere, { screen: 'codex_bestiary', state: null, ui, file, view: { ...view, opened: away } });
@@ -355,10 +357,12 @@ describe('every entry of the Codex on the page of its kind', () => {
       for (const id of armoury.entries().filter((entry) => armoury.armouryMoment(entry) === armoury.armouryMoment(sample))) {
         const view = { ...whole, chosen: id };
         const [byBinder, byShow] = [structuredClone(file.elements), structuredClone(file.elements)];
-        armoury.show(byShow, view, file);
+        // The road's view names no section: the binder lays it with the first section's chip lit (`atRest`; tests/ui/binders/codex_armoury_section_rest.test.ts)
+        // and with what each section's chip brings (`onRoad`; tests/ui/control-brings.test.ts).
+        armoury.onRoad(byShow, view, file);
         armoury.bind(byBinder, { screen: 'codex_armoury', state: null, ui, file, view });
         // O2068: the title of a short header in the middle of its room, as the binder lays it first.
-        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(asCarried(byShow));
+        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(ruled(asCarried(byShow)));
         seen += 1;
       }
     }
