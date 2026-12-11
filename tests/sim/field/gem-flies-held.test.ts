@@ -18,11 +18,19 @@
 //      and lands (game-plan/BALANCE-feel.md l.194: the pull "always overtakes a `4.8 L/s` max-speed knight so
 //      magnetized gems never orbit behind him").
 //
+// And one for the pick beside it (the same record, MY PICKS 2: the word is read at `place` alone):
+//
+//   5. where another hand has filled the ground past the cap and the clean-up lays the newest gem anew
+//      (step 15), a gem in flight laid anew there joins a gem that lies: no experience is lost
+//      (game-plan/BALANCE-build.md l.134), the gem joined does not fly, and the bag keeps no id of a gem
+//      that is gone. No hand of the game fills the ground past the cap, so no player meets it: the clause
+//      holds the pick where it stands, so that a change of it is seen.
+//
 // TESTS ALONE: no line of src moves. No number of the game is typed: every size and time is a setting or a
 // prose number of the plan, read by its name, and every count is the length of a list of this file.
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import { stepSeconds, takeId, ticksOf } from '../../../src/sim/contract/index';
 import { field, pullSpeed } from '../../../src/sim/field/index';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
@@ -161,5 +169,44 @@ describe('the lines of the gem word flies that no clause of gem-flies.test.ts ho
     expect(flown).toBeGreaterThan(AFTER);
     expect(f.xp).toEqual([{ amount: XP, source: 'gem' }]);
     expect(flying(f).flyGems).toEqual([]);
+  });
+
+  it('a gem in flight that the clean-up lays anew past the cap joins a gem that lies: no experience lost, nothing flies after it (BALANCE-build.md l.134)', () => {
+    const f = fieldFixture();
+    const cap = f.data.number('gem_merge_over');
+    // The ground is laid full to the cap, out of view: every gem with no word but the last, which flies.
+    for (let i = 1; i < cap; i++) field.place(f.state, f.ctx, { kind: 'gem', pos: unseen(f, i), xp: XP });
+    field.place(f.state, f.ctx, { kind: 'gem', pos: unseen(f, cap), xp: XP, flies: true });
+    expect(f.state.field.gems.length).toBe(cap);
+    const flier = f.state.field.gems[cap - 1]!;
+    expect(flying(f).flyGems).toEqual([flier.id]);
+    // Another hand puts one gem more into the list, before them all, with no call of the field: the ground
+    // is past the cap, and the newest of the list is the gem in flight.
+    const lone = { x: f.state.rider.pos.x - f.state.view.w, y: f.state.rider.pos.y };
+    f.state.field.gems.unshift({ ...f.state.field.gems[0]!, id: takeId(f.state, 'gem'), pos: lone });
+    expect(f.state.field.gems.length).toBeGreaterThan(cap);
+    const held = f.state.field.gems.length * XP;
+    const others = f.state.field.gems.filter((g) => g.id !== flier.id).map((g) => g.id);
+    field.cleanUp(f.state, f.ctx);
+    // The gem in flight is gone from the ground, the ground is at the cap, and its experience lies in one
+    // of the others: none is lost and none is credited.
+    expect(f.state.field.gems.map((g) => g.id)).toEqual(others);
+    expect(f.state.field.gems.length).toBe(cap);
+    expect(f.state.field.gems.reduce((sum, g) => sum + g.xp, 0)).toBe(held);
+    const joined = f.state.field.gems.filter((g) => g.xp === XP + XP);
+    expect(joined.length).toBe(1);
+    expect(f.xp).toEqual([]);
+    // No gem of the ground is in his reach, so nothing of it is pulled but by the word.
+    const reach = f.state.build.derived.pickupRadius;
+    for (const g of f.state.field.gems) expect(Math.hypot(g.pos.x - f.state.rider.pos.x, g.pos.y - f.state.rider.pos.y)).toBeGreaterThan(reach);
+    // From the next step 9 on the bag holds no gem: the one that flew is gone and the one it joined lies.
+    const lie = structuredClone(f.state.field.gems);
+    for (let i = 0; i < AFTER; i++) {
+      tick(f);
+      expect(flying(f).flyGems).toEqual([]);
+      expect(flying(f).flyGemAge).toEqual([]);
+    }
+    expect(f.state.field.gems).toEqual(lie);
+    expect(f.xp).toEqual([]);
   });
 });
