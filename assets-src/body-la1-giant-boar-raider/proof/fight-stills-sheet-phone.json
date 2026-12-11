@@ -1,9 +1,9 @@
 {
- "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider on the upright phone, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2976x2920.jpg",
- "bytes": 2622654,
- "sha256": "dd6c74f11a30a1aa42fe14edcc5a1cbc15df665530033af9c5f02e25f1bc2acc",
+ "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider on the upright phone, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 3464x2920.jpg",
+ "bytes": 2707056,
+ "sha256": "0fa17062ca1ce6eff4beef7a85bc578fccd08a9df027318e52e664d1b15be3f7",
  "main": "main caf5e0f3",
- "tree": "439e7ba129714fb1903ee2ffc7f08a8837bc5f3c",
+ "tree": "300dfdd15080688ce0e0c3e1984437dbab77b1b7",
  "dirty": false,
  "madeWith": {},
  "notTheBuild": true,
@@ -235,7 +235,7 @@
    ]
   },
   {
-   "words": "KILLED IN HIS OPENING: two ticks before, the tick after the blow (the kill's own step is under the Level up hand, left out), and on: his reel, his fall, the fade",
+   "words": "KILLED IN HIS OPENING: two ticks before; the blow, the field dimmed and the Level up hand open under him; the tick after the hands; his reel, his fall, the fade",
    "cells": [
     {
      "name": "death@110",
@@ -251,6 +251,29 @@
       410
      ],
      "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 0 --moment \"opening::0\" --nth 1 --pack kept --after 110 --windows phoneUpright"
+    },
+    {
+     "name": "death@112",
+     "step": 19732,
+     "tick": 19350,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 96.44169222903548,
+     "sha256": "1df6372695a499e3b0d7913f04e5b1a446a4e8522ef54b42412abaaf72bdf5be",
+     "box": [
+      453,
+      711,
+      480,
+      410
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 0 --moment \"opening::0\" --nth 1 --pack kept --after 112 --past-end on --windows phoneUpright",
+     "handed": {
+      "id": 1464,
+      "now": 19351,
+      "deadAt": 19350,
+      "diedIn": null,
+      "stand": null,
+      "flags": 33
+     }
     },
     {
      "name": "death@113",
@@ -374,5 +397,5 @@
   "strikeHook@3",
   "death@138"
  ],
- "seen": "No fault of the painted body on the phone. He comes in at the window's left edge, half outside it on the entry's first step, walks in, hooks, cries, stands open; killed in his opening he reels, kneels, falls and fades. The step of his kill is under the Level up hand (left out). In the approach's still the scene's item is darker than the rules' body, the pose the same: why is UNKNOWN."
+ "seen": "No fault of the painted body on the phone. He comes in at the window's left edge, half outside it on the entry's first step, walks in, hooks, cries, stands open; killed in his opening he reels, kneels, falls and fades. On the step of his kill the Level up hand opens under him and the field is dimmed. In the approach's still the scene's item is darker than the rules' body, the pose the same: why is UNKNOWN."
 }
