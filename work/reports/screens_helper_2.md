@@ -4,6 +4,141 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## THE HEAD PORTRAITS COVER THE TILE'S WELL (the lead's s2aq); FLOOR READER 1'S TWO REDS OF REV 278: (a) THE LOCK TIP BESIDE VIEW VICTORY, (d) THE LOADOUT'S FIGURE TURNED; O3005 AS A GUARD (4:27 AM MT, clock read)
+
+THE LOOKS ARE NOT APPROVED: no look is called finished; the lay of the portraits is a working look.
+One head over dbbc53375847944f51b64936774d28a34da8fc81 (listed by the lead, s2as), over main caf5e0f3 (read by
+`git ls-remote` at 4:27 AM MT Dec 11; no merge of main was needed). IT HOLDS THE KIT BUILDER'S
+b01bd1f92406c1ae5bdaa872060179e79e9d0d8e by one merge (the lead's YES of s2as), so it lands with that head or
+after it. src/data/MANIFEST.json NOT moved; no stored ride moved. MOVED: the layouts' MANIFEST and CARRY.json
+(84 carried files more: 72 of main_menu, 12 of loadout); the kit's made files (BASE-TABLE.md, ICONS-OWED.md,
+parts/SCREENS.md, pipeline/PICTURE-MEMORY.tsv, the pack's pack.json), each by its maker's own run, committed alone.
+ONE LINE OF ANOTHER OWNER'S FILE: src/ui/compose.ts, one condition, lent by G at 2:24 AM MT Dec 11.
+
+### MEASURED ON THIS HEAD'S TREE (Dec 11, 2026)
+- THE WHOLE LIST (the hand-in's list: tests/app WHOLE, tests/ui WHOLE, the kit's, the tools', the cards' and
+  chests' and the others it names), run once on the tree of 7b3a9b5a04 (this head less its four JOIN commits and this record): 726 files, 3 failed,
+  722 passed, 1 skipped; 8,270 tests, 4 failed, 8,230 passed, 27 expected fail, 7 skipped, 2 todo. THE FOUR REDS
+  ARE THE JOIN'S, each cured in this head (the section THE JOIN below); after the cures, on this head's tree, the
+  three red files with their neighbours (patience, prompt-over-dialog, g2-hand-names-made, tests/tools/parts,
+  parts-rule, parts-screens, pause-stalled): 13 files, 89 passed, 0 failed. NOT RUN AGAIN WHOLE after the four
+  JOIN commits: they move three test files and one made file (parts/PARTS.json, now main's own blob).
+- THE GATES on the same tree: tsc 0, plan-values --check 0, build 0, carry --check 0, panel_rules 0, frame-faces 0, the
+  kit's five checks 0, parts --check 0, parts-screens 0, skips --check 0, the kit's tests with parts-screens and
+  git-reads 69 files, 492 passed, 18 expected fail, 1 skipped. After the JOIN commits: tsc 0 and the makers' checks
+  (the kit's five, parts --check, parts-screens) 0 again, build 0.
+- FLOOR READER 6'S TWO PAGE CHECKS (main_menu and settings moved by the merges), on the built page: settings-save-status PASS, main-menu-land-line PASS (its 2 lines of
+  O2902 stand red with their row and are not counted), run on this head's tree after the JOIN commits.
+- A CLONE'S, not main's: tests/ui/carry.test.ts skips 3 clauses and three more files one clause each where research/ and
+  the planning's layouts are not checked out (the 7 skipped of the list); tests/data/mutation-pictures.test.ts is
+  not in the hand-in's list.
+- A FINDING FOR THE LEAD (MEASURED by the ledger's own maker, `node src/app/doorways/picture-memory.mjs`, a
+  maker outside my usual ones, run because the kit's merge knotted pipeline/PICTURE-MEMORY.tsv): the peak of
+  the pictures' memory is 297.5 MB of the 300 MB line on this tree (main caf5e0f3's ledger: 291.4 MB; the kit's
+  b01bd1f9 alone: 298.6 MB). PASS, with 2.5 MB of room.
+
+
+### THE JOIN: THREE REDS OF MAIN + MY LINE + THE KIT'S b01bd1f9, NONE OF s2aq, EACH CURED HERE
+The kit's head brought 356 commits of other lines under mine; the whole list on that tree was red in three files,
+each a test of one line meeting the work of another for the first time:
+- tests/ui/patience.test.ts (the tools builder's guard of the tests' limits, row O884): its kept list named 16
+  files that main had since cured (14 by my 62385046, 2 by G3), and my tests/ui/binders/g2-hand-names-made.test.ts
+  held 2 tests under the least. CURE: my file takes the least limit by name; his file is laid in the bytes of his
+  3a7a32f2 as the fifth's candidate 69dfa397 holds it (blob da0e2d78, his word of 4:14 AM MT: lay the bytes, merge
+  nothing of a trial's branch).
+- tests/app/prompt-over-dialog.test.ts (the app builder's, row O1720) against my pick (c)/(e) of the seal-clear
+  row (O2659): on the sideways phone at Text 150 the Leave prompt's own file lays the Pause less its head's word
+  and rule. CURE: his file in the bytes the candidate 69dfa397 holds (blob c544adc5; his YES of 4:17 AM MT lends
+  the expects): the word may be out only in a file whose row of the layouts' MANIFEST says `inPlaceOf`.
+- tests/tools/parts-rule.test.ts: my merge took the kit's side of the made file parts/PARTS.json, which lacked four
+  parts main holds built (the two fusions and their effects). CURE: the register's own tool with the command the
+  test names; the file is main's own blob again (7a3768c4). MY FAULT in the knot: a made file with states kept by
+  hand is not made whole by its maker's plain run. LESSON kept.
+PICK (rule 24): the candidate's bytes rather than a form of my own, in all three files. Reason: the fifth lands
+first; two forms of one cure would knot at the next merge of main.
+### s2aq: A HEAD PORTRAIT COVERS ITS TILE'S WELL AND IS CUT TO THE WELL'S SHAPE
+- WHAT IT WAS: the binder named the kit's portrait as a PART of the tile's picture place. The painter lays a
+  part whole and centred, as large as its box holds, and the place's box stands well inside the tile (8 units
+  in, where the kit's rim is under 2): a square picture with the well's brown round it.
+- RED first: tests/ui/binders/tile-portraits-in-well.test.ts (dcfde0fb: 2 failed, 1 passed). On every carried
+  file of the Loadout and the Buy prompt, bound by the page's binder and composed with the kit's wells told:
+  a portrait on a tile of the kit FILLS (`cover`) the rect `wellOf` gives (all the room inside the rims) and
+  its item names the tile's well, for which the register holds a shape (`wellShape`: the kit's `well_mask`,
+  slanted corners and all), which the painter cuts every such item to (src/ui/paint.ts `wellOver`, held by
+  tests/ui/paint-well.test.ts). Those are the two halves of the lead's test: no pixel outside the shape, no
+  brown beside the body. On a tile drawn by code it fills its own box. Every family meets a kit tile.
+  Mutation checks: the composer's condition taken out, red; the binder's lay taken out, red.
+- THE LAY (src/ui/binders/g2/portraits.ts `wearPortraits`): the place keeps its picture, its cut and its fit
+  as carried ("no picture moved"); the painter is told the portrait's file for such a place and fills it
+  (the app builder's src/ui/menu-pictures.ts `menuFilling`, the layout's `crop` not applied since the portrait
+  IS that cut). Under a tile of the kit whose row holds a `well_mask` the place is said to lie in the well
+  (`well: true`): the composer gives it the well's rect and tells the item its tile.
+- THE ONE CONDITION OF src/ui/compose.ts (G's; asked 2:20 AM, lent 2:24 AM MT Dec 11: "that one condition of
+  the item's well ... and no other line of the file"): an item that shows a picture of its own (art) is told
+  its well as a part's fill is. Before, only a part was. No carried file holds a picture with `well` and no
+  part (MEASURED by a walk of the 3,963 files of src/ui/layouts before the Loadout's twelve): nothing else moves.
+- MIRRORED: tests/ui/binders/loadout.test.ts (`worn`), loadout-portraits.test.ts, g2-bodies.test.ts.
+- PICK (rule 24) THE LOW TILES: on the iPad at Text 100 (and one moment of it at 150), on the sideways phone
+  at every Text size and on the upright phone at Text 125 (MEASURED by a walk of the carried files) the mounts'
+  tiles are drawn by code (their own note: a STAND-IN until the kit's tile is a nine-slice): no kit row, so no well
+  and no shape. There the portrait fills the box its layout gives it, inside the tile's own brown plate. Why:
+  the lead's rule is of the kit's well; the code tile's plate and cut corners are the composer's stand-in.
+  SEEN: on the iPad the box is far wider than the portrait, so the portrait is cut above and below (the
+  destrier's ears, the stag's body); before, it stood whole with broad brown at both sides. NOT DONE: a kit
+  tile, or a wider cut of the kit's, for those windows.
+- PICK (rule 24) THE STABLE: its tiles hold the mount's BODY WHOLE (a picture with no cut, laid `contain`;
+  the kit: "THE BODY IS OFFERED FOR THE STABLE ALONE"), a figure cut clear of any ground: the well's brown IS
+  its ground, not a border beside a picture with a ground of its own, and a whole body cannot cover a well
+  without being cut. They stay as they are; the test holds that each lies inside its tile's well (`wellOf`).
+  To show heads on the Stable's tiles instead is a change of what the tile shows: the lead's to say.
+- SEEN on stills of the built page (the sheet): the four windows, before and after, the Loadout and the Buy
+  prompt over it. On the kit's tiles the portrait fills the well to its slanted corners.
+
+### FLOOR READER 1'S RED (d): THE LOADOUT SHOWS ITS FIGURE TURNED
+- RED first: his tests/ui/binders/loadout-turn-shown.test.ts (90697b46, merged as written; 1 of 5 red).
+- COMPOSED (pipeline/compose/moments/loadout.py, mine by the lend of pipeline/compose): the moment
+  `ride_turned_not_approved`, the Loadout as `save_a` lays it with the library's placeholder TURNED in the
+  figure's own box, as moments/stable.py lays the mount's. 12 files; lay.py lint PASS; each differs from its
+  `save_a` file by that one element in the same box (MEASURED). Carried by `node src/ui/carry-layouts.mjs`
+  (CARRY.json `build.loadout`): 1488 layouts, 554 the build's own, --check 0.
+- THE CURE: src/ui/binders/g2/turn.ts `STANDS.loadout`; src/ui/binders/loadout.ts `show` lays it by
+  `standTurned` with the page's sibling, as the Stable's and the Outfitter's.
+- PICK (rule 24): the stand-in is the same placeholder the Store, the Outfitter and the Stable show for a
+  turned figure (no rider is painted turned: ART OWED). Why: one look for one owed thing on the four screens.
+  SEEN: it is the library's purple box over the plinth; a player meets it at the first press of an arrow.
+- NOT DONE: under a Buy prompt the Loadout's figure stands at its front (buy_confirm.ts has no sibling of
+  the Loadout at hand).
+
+### FLOOR READER 1'S RED (a): WITH A SHOW OWED ON MAIN, THE OPEN TIP OF A LOCKED DOOR DRAWS ITS LOCK LINE
+- RED first: his test at 6ba83a56 (merged as written; 2 of 7 red).
+- COMPOSED (pipeline/compose/moments/main_menu.py): six moments, `view_victory_tooltip{,_codex}_not_approved`
+  and the same under `cannot_save_` and `other_tab_`; 72 files; lay.py lint PASS; `--prove` 207 equal, 12 but
+  for the root, 0 differ. Five iPad files under a banner take the module's notice beside the column (the tip
+  met the painting's owed words). Carried (CARRY.json `build.main_menu`).
+- THE CURE: src/ui/binders/main_menu.ts `listed` names the moment of the tip beside VIEW VICTORY; no fallback
+  (all twelve windows hold the file). tests/ui/binders/main_menu.test.ts mirrored; TURNED 5064 to 5092.
+
+### O3005 (floor reader 3's 0631dce2): a guard, green here, merged as written.
+
+### THE MERGE OF THE KIT'S b01bd1f9 (273fd588)
+Ten knots. settings.ts: both kept (`layLinedWells(elements)`, then `clearTips(elements, ctx.file)`);
+settings.test.ts: `left` is `asLaid` then `clearTips`; abandon_confirm.ts: both kept;
+work/reports/weapons_helper.md: main's whole; six made files: his side, then made anew by the makers' own run
+(8cf4d174) and the pack alone (3e0c935a).
+
+### LENT AND SAID THIS STRETCH (Dec 11, 2026)
+- TO G (3:50 AM MT), row O3043: the lines of src/ui/binders/pause.ts that the key caps of `pause_key_caps` need,
+  no line of `bindPrompt`; his full sha must lie under my line before I next touch pause.ts.
+- TO THE SCAFFOLD BUILDER (3:40 AM MT), row O2618: the head that holds my a3f292e8 is dbbc5337. With `Kept.run`
+  told as the Resume panel's `UNREADABLE`, main_menu.ts bears it; title.ts, loadout.ts and refund_confirm.ts read
+  it through `hasRun` and would treat an unreadable ride as a ride saved (ABANDON AND RIDE? and the Refund's
+  saved-run line): I asked him to keep null there. STATED, no test of mine holds the three with the word.
+  PICK (rule 24): null until a row says what RIDE OUT does over a ride the build cannot read.
+- OWNER (with G, 3:50 AM MT; the keeper's rev 293): O3019 with O3033, O3042 and O2870 (b) are mine, whole.
+
+### NEXT: O3019 with O3033, O3042 and O2870 (b) (the room under the save's banner on the Pause, the Victory and
+the prompts), by the lead's order of s2as.
+
 ## THE BUY PROMPT WITH A SHORT WALLET (O2968), THE LOADOUT UNDER IT (O2969), THE NOTICE OVER EXPORT ON NO WORDS (O2999); FLOOR READER 6'S TWO PAGE CHECKS MARKED (1:48 AM Dec 11, 2026 MT, clock read)
 
 THE LOOKS ARE NOT APPROVED: no look is called finished.
