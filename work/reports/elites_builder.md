@@ -2,6 +2,22 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 123: the thirty-eighth sweep, an eighth pass: nothing stood, no new head (Dec 11, 2026, 9:36 AM MT, clock read)
+
+Head: agent/elites-sweep stays 88e3f93d2de17b4fa8c689016f4117582cef8021 (no file changed). Free disk 6492 MB.
+
+THE TOOL: the seventh pass ended with sweep 37; mended for an eighth (37 added to the list; the copy before
+is kept in scratch). Its count before the sweep: play.ts 45 changes left on 13 lines, cards.ts 3 on 3 lines.
+
+MEASURED, the sweep (seed 38, 9:26:47 to 9:35:24 AM MT, alone): 16 changes no sweep had made (13 of play.ts,
+3 of cards.ts), each against the fast folder; 16 caught, none stood; play.ts, cards.ts and reads.ts equal to
+the kept copies by cmp after it, no vitest left running. With it every change the tool can make of cards.ts,
+reads.ts and way.ts has been made (its count after: 0 left of each); of play.ts 32 are left on 9 lines.
+
+TALLY, sweeps 8 to 38: 951 changes, 824 caught, 1 did not end, 126 stood: 58 held, 63 change nothing, 5 named
+and not held; beside them 2 made by hand, held. 1,207 rows in the tool's files (the cut one of sweep 5 among
+them).
+
 ## ELITES 122: the thirty-seventh sweep, the first of a seventh pass (Dec 11, 2026, 9:26 AM MT, clock read)
 
 Head: agent/elites-sweep 88e3f93d2de17b4fa8c689016f4117582cef8021 (tree 5d819a3f), the one child of ee1734cd;
