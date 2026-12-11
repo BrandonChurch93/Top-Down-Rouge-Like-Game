@@ -378,7 +378,7 @@ describe('a lane with square ends, cleared behind what runs it', () => {
   });
 });
 
-describe('a box is ground and never a missile', () => {
+describe('a box is ground, and a missile only where it is the travelling front of a bolt line', () => {
   // The two lines of the lead's list that know a lane by its kind (INTEGRATION.md: the scene's isShot, and
   // the model's row of a shot): a missile is a disk swept from where it was to where it is, a capsule (the
   // manager's word of a swept shot's line, "as wide as the disk, round at both ends", the lead's mail of
@@ -401,12 +401,69 @@ describe('a box is ground and never a missile', () => {
     expect(rows.get(flown.id)!.map((r) => r.kind)).toEqual(['shot']);
   });
 
-  it('a bolt line whose flying shape were a box lists its ground and no shot', () => {
+  // TURNED on Dec 10, 2026 (the lead's ruling of 8:58 PM MT; the scene's builder's loan of 8:59 PM and 9:00 PM
+  // MT to the lords' builder). Before: "a bolt line whose flying shape were a box lists its ground and no
+  // shot". A lord's lane is the contract's box since the keeper's row O823, and a front of it that travels
+  // hurts as it runs (game-plan/ENEMIES-lords.md l.188 "Only its moving front hits", l.667 "only the moving
+  // head ... hurts"; game-plan/ENEMIES-animation.md l.92 "The leading body or object is the hurt shape, never
+  // the whole lane at once"). So of the kinds of GROUND_AND_SHOT a live `once` box that is NOT its whole told
+  // line is ground AND a shot, as a capsule is; one that IS its whole told line is ground alone, as a capsule is.
+  // THE SHOT OF A BOX (PICK, no line of the plan says where a front's shot lies): the capsule that lies in the
+  // box (laneOf), its head at that capsule's far end, the front; as wide as the box; its way the box's own.
+  it('a bolt line whose flying shape is a box that is not its whole told line lists its ground and a shot: the shot at the front of the capsule that lies in the box', () => {
     const b = bed();
     const tick = b.state.clock.tick;
-    const line: AnyShape = { kind: 'capsule', x0: b.x - U * 6, y0: b.y, x1: b.x + U * 6, y1: b.y, r: U };
-    const h = lay(b, shapeBox(b.x - U, b.y, b.x + U, b.y, U), { phase: 'live', once: true, mark: { kind: 'boltLine', shape: line, from: tick } });
-    expect(isShot(h)).toBe(false);
-    expect(rowsOf(b).get(h.id)!.map((r) => r.kind)).toEqual(['hazard']);
+    const line: AnyShape = shapeBox(b.x - U * 6, b.y, b.x + U * 6, b.y, U);
+    // Longer than wide, run toward +x: the capsule in it ends one half width short of its far flat end.
+    const long = lay(b, shapeBox(b.x - U * 3, b.y, b.x + U, b.y, U), { phase: 'live', once: true, mark: { kind: 'boltLine', shape: line, from: tick } });
+    // Not longer than wide, run toward -x: the capsule in it is its middle alone.
+    const short = lay(b, shapeBox(b.x + U * 4, b.y + U * 4, b.x + U * 2, b.y + U * 4, U), { phase: 'live', once: true, mark: { kind: 'boltLine', shape: shapeBox(b.x + U * 6, b.y + U * 4, b.x - U * 6, b.y + U * 4, U), from: tick } });
+    expect(isShot(long)).toBe(true);
+    expect(isShot(short)).toBe(true);
+    const rows = rowsOf(b);
+    expect(rows.get(long.id)!.map((r) => r.kind).sort()).toEqual(['hazard', 'shot']);
+    expect(rows.get(short.id)!.map((r) => r.kind).sort()).toEqual(['hazard', 'shot']);
+    const shotOf = (h: Hazard): DrawItem => rows.get(h.id)!.find((r) => r.kind === 'shot')!;
+    expect(shotOf(long)).toMatchObject({ size: U, form: 'live' });
+    expect(shotOf(long).x).toBeCloseTo(b.x, 12);
+    expect(shotOf(long).y).toBeCloseTo(b.y, 12);
+    expect(shotOf(long).angle).toBeCloseTo(0, 12);
+    expect(shotOf(short)).toMatchObject({ size: U, form: 'live' });
+    expect(shotOf(short).x).toBeCloseTo(b.x + U * 3, 12);
+    expect(shotOf(short).y).toBeCloseTo(b.y + U * 4, 12);
+    expect(Math.abs(shotOf(short).angle!)).toBeCloseTo(Math.PI, 12);
+    // Its flight, as a missile's (shot-flights.ts): its mouth is the first end of the capsule that lay in it
+    // at the first tick the scene saw it, and the way flown is the way from that mouth to the front.
+    expect(shotOf(long).from!.x).toBeCloseTo(b.x - U * 2, 12);
+    expect(shotOf(long).from!.y).toBeCloseTo(b.y, 12);
+    expect(shotOf(long).flown).toBeCloseTo(U * 2, 12);
+    expect(shotOf(short).from!.x).toBeCloseTo(b.x + U * 3, 12);
+    expect(shotOf(short).from!.y).toBeCloseTo(b.y + U * 4, 12);
+    expect(shotOf(short).flown).toBeCloseTo(0, 12);
+    // A tick on, the front has run three units along its line: the picture of the tick's first moment has the
+    // head where the front was, the picture of its last where the front is, and the way flown grows by the run.
+    b.state.clock.tick += 1;
+    long.shape = shapeBox(b.x, b.y, b.x + U * 4, b.y, U) as Shape;
+    b.model.tick(b.state, []);
+    const at = (alpha: number): DrawItem => copy(b.model.list(b.state, alpha)).find((r) => r.id === long.id && r.kind === 'shot')!;
+    expect(at(0).x).toBeCloseTo(b.x, 12);
+    expect(at(0).flown).toBeCloseTo(U * 2, 12);
+    expect(at(1).x).toBeCloseTo(b.x + U * 3, 12);
+    expect(at(1).y).toBeCloseTo(b.y, 12);
+    expect(at(1).flown).toBeCloseTo(U * 5, 12);
+    expect(at(1).from!.x).toBeCloseTo(b.x - U * 2, 12);
+    expect(at(1).x2).toBeCloseTo(b.x, 12);
+    expect(at(1).angle).toBeCloseTo(0, 12);
+  });
+
+  it('a bolt line whose box is its whole told line is ground alone, either end first; and a box with any other mark is no shot', () => {
+    const b = bed();
+    const tick = b.state.clock.tick;
+    const whole = lay(b, shapeBox(b.x - U * 6, b.y, b.x + U * 6, b.y, U), { phase: 'live', once: true, mark: { kind: 'boltLine', shape: shapeBox(b.x - U * 6, b.y, b.x + U * 6, b.y, U), from: tick } });
+    const turned = lay(b, shapeBox(b.x + U * 6, b.y + U * 4, b.x - U * 6, b.y + U * 4, U), { phase: 'live', once: true, mark: { kind: 'boltLine', shape: shapeBox(b.x - U * 6, b.y + U * 4, b.x + U * 6, b.y + U * 4, U), from: tick } });
+    const lane = lay(b, shapeBox(b.x - U, b.y + U * 8, b.x + U, b.y + U * 8, U), { phase: 'live', once: true, mark: { kind: 'lane', shape: shapeBox(b.x - U * 6, b.y + U * 8, b.x + U * 6, b.y + U * 8, U), from: tick } });
+    for (const h of [whole, turned, lane]) expect(isShot(h)).toBe(false);
+    const rows = rowsOf(b);
+    for (const h of [whole, turned, lane]) expect(rows.get(h.id)!.map((r) => r.kind)).toEqual(['hazard']);
   });
 });
