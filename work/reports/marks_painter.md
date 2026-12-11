@@ -42,6 +42,44 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 237, 4:07 AM MT, Dec 11: A FADING BOX WAS LAID A HAIR OVER THE WHOLE STRENGTH: FOUND BY A WALK, CURED (4 LINES OF src). THE STILL OF LAND 1'S UPPER GATE FOR THE LEAD (mp196).
+
+Clock reads: 3:26:04 AM, 3:36:51 AM (the sweep stopped, the shadows laid true), 3:48:20 AM (the scene's head fetched), 3:57:51 AM (the still mailed), 3:58:16 AM (the chain begun), 4:06:46 AM (ended, read after), 4:07 AM MT (this block).
+
+WHAT IS IN THIS COMMIT
+- `src/world/marks/edge-fade.ts`, `fadeOn`: the two strengths of a run are held to no more than 1 before a part is laid. Four lines.
+- `tests/world/marks/edge-fade.test.ts`: 4 rows more (one a join mark): a body walked in fine steps, 200 along each side from the join and 60 on each of eight ways from its middle, to 1.4 lengths of the fade. Of every part laid: a strength above nothing and never over 1.
+
+THE FAULT (mine; new, named to the keeper)
+- MEASURED before the cure: at 22 of 1,760 walked places a `fade` was laid at 1 + 3e-15 to 1 + 2e-14 (`out/work/marks/a39/over1.tsv`). The cause, READ: a ramp's end reckoned along a round side's steps, a rounding.
+- The four new rows: red before the cure (`a39/fine0.log`), green after (`a39/fine1.log`).
+- STATED, not measured: no pixel moves by it; a strength of 1 + 2e-14 is 255 of 255.
+
+PICK 194: the hair is cured in src and not let by in the test. Why: the contract's strength is a share of the whole; a named nearness in the test would hide the next one. It is a row of its own, not of the sweep (the sweep is tests alone). To undo: take the four lines out of `fadeOn`; the four rows go red.
+
+MEASURED, the chain: tsc 0; THE LIST 291 files, 4,955 rows passed, 472 s; skips PASS; build 0 (dist removed).
+
+THE SWEEP (O2699), edge-fade.ts's six hand-made wrong changes that pass every test (M3, M4, M9, M10, M16, M17)
+- A walk with the law's own oracle (`held`, `flatHeld`) at 48 places along the sides and 80 about the join of each of four marks: all six pass it still, 0 places fail (`a39/w3a.txt`, `w3b.txt`, `w3c.txt`). It costs 380 s for eight rows beside two more runs: NOT added to the tree.
+- NOT judged yet: whether the six lay the same parts as the true file. Next: the parts of the fine walk, true against each.
+
+THE STILL FOR THE LEAD (mp196), mailed 3:57 AM: `out/work/marks/a40/gate-sheet.png` (a working picture)
+- Land 1, level 3 (Walled Courtyard) by the rules; one circle of 2.85 L with the walls' clip at the upper gate's middle; my page of the cut over the scene's head 96a69227.
+- MEASURED: the fill ends on the bounds line (row 540), straight; 0 px of the circle above it, in strike and in tell. Between the fill and the iron's foot (row 508): the wall's stone sill, 29 px. Answer as asked: NO ground between.
+- MEASURED by a control with no clip: ground is seen between the bars (the fill shows there on 5,855 of 14,000 px) and over the wall's top. So the gate's picture does not cover its body; the clipped fill ends on the line by the boxes.
+- The scene's head: a plain copy in `out/work/marks/a20/s6`, its src equal to 96a69227 file by file (5,214 files by hash). No second git tree. Free disk 6,406 MB before the fetch, 6,405 after; 6,339 MB at 3:57 AM.
+- UNKNOWN: whether the see-through bars are to be a row. The lead's to say; no line sent to the keeper or the floors builder for it.
+
+MY FAULTS
+- Two prints too long: a broad search over tests, and a listing of my dev folder. Prints go to files.
+- The walk of the six ran about 25 minutes of the machine for rows that fail nothing; a count of parts first would have told more for less.
+
+MAILS READ: mp195 (3:39 AM: my head 6f451dd4 taken for the sixth; T51 follows the working pick), the scene builder's of 3:42 AM (I read his head right), mp196 (3:46 AM, the still: answered).
+
+LOOKED AT: the sheet whole and its lower half enlarged. NOT looked at: the scene's test of R128; the still on a phone window.
+
+OWED: O2699 goes on (shapes.ts at 1,129 rows when stopped). New to the keeper: the fade over the whole strength, cured in this commit, open until on main.
+
 ## MARKS 236, 3:15 AM MT, Dec 11: wall-cut.ts IS JUDGED (O2699): 68 MORE WRONG CHANGES FAIL A TEST NOW; 198 PASS STILL AND ARE NAMED BY KIND. TESTS ALONE; NO src.
 
 Clock reads: 2:54:50 AM, 3:03:12 AM, 3:05:21 AM (the sweep stopped, the shadows laid true), 3:05:35 AM (the chain begun), 3:14:17 AM (ended), 3:15:00 AM MT.

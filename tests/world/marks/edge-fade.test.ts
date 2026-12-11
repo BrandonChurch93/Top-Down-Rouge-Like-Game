@@ -648,6 +648,12 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
   // lines, each with a join: the outer one where its two straight sides meet, and one about its hole, where
   // the two round lines about the hole's corners meet. A wide cone whose hole the paint shuts lays one line,
   // whose join is of two round lines longer than the fade.
+  // The fine walk (below): its steps along a side, its steps on each of eight ways, how far out in lengths
+  // of the fade, and the turn of the eight ways off the mark's own (so that none runs along a side).
+  const FINE_SIDE = 200;
+  const FINE_WAYS = 60;
+  const FINE_OUT = 1.4;
+  const FINE_TURN = 0.2;
   const JOINS: readonly (readonly [string, WorldItem, number, 'bar' | 'arc'])[] = [
     ['a ring whose gap closes behind its middle, where its two straight sides meet', CLOSING, 1, 'bar'],
     ['a ring whose gap closes behind its middle, where the two round lines about its hole meet', CLOSING, 0, 'arc'],
@@ -800,6 +806,36 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       const box = boxAbout(best!.x, best!.y, half, half);
       const cut = edges(mark, LATER, rider(box));
       expect(on(cut, join).length, 'the join is laid, whole or at its one strength').toBe(4);
+    });
+
+    // A body walked in fine steps (MARKS 237): out along each side from the join and away from the join's
+    // middle on eight ways, to 1.4 lengths of the fade. Before the cure of that block a fading box was laid
+    // at 22 of these 1,760 places a hair OVER the whole strength (1 + 3e-15 to 1 + 2e-14: a ramp's end
+    // reckoned along a round side's steps). Of every part laid: a strength above nothing and never over the whole.
+    it(`${shape}: WALKED FINE along each side and away from the join's middle: no part is laid over the whole strength, none at nothing`, () => {
+      const { sides, mid } = joinOf(mark);
+      const boxes: LaidBox[] = [];
+      for (const side of sides) {
+        for (let i = 0; i < FINE_SIDE; i++) {
+          try { boxes.push(boxOnSide(mark, side, (LENGTH * FINE_OUT * (i + 0.5)) / FINE_SIDE)); } catch { break; }
+        }
+      }
+      expect(boxes.length, 'places along the sides').toBeGreaterThan(FINE_SIDE);
+      for (let a = 0; a < 8; a++) {
+        for (let i = 0; i < FINE_WAYS; i++) {
+          const d = (LENGTH * FINE_OUT * (i + 0.5)) / FINE_WAYS;
+          boxes.push(boxAbout(mid.x + Math.cos((a * Math.PI) / 4 + FINE_TURN) * d, mid.y + Math.sin((a * Math.PI) / 4 + FINE_TURN) * d, W.pale / 2, W.pale / 2));
+        }
+      }
+      let fades = 0;
+      for (const box of boxes) {
+        for (const q of edges(mark, LATER, rider(box))) {
+          expect(q.alpha, `a strength (${q.shape})`).toBeGreaterThan(0);
+          expect(q.alpha, `a strength (${q.shape})`).toBeLessThanOrEqual(1);
+          if (q.shape === 'fade') fades++;
+        }
+      }
+      expect(fades, 'fading boxes met on the walk').toBeGreaterThan(boxes.length);
     });
 
     it(`${shape}: the first tick of a strike and the attacks highlighted: the join at its one strength, the law held`, () => {

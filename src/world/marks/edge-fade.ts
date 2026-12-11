@@ -491,7 +491,11 @@ function boxOn(sink: WorldSink, shape: 'box' | 'fade', run: Run, t0: number, t1:
  * One run of a fade: the strength `s0` at its first end and `s1` at its last, even between. Through a sink
  * that cuts so near, flat steps; else one `fade`, over a flat box where its weaker end is not nothing.
  */
-function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, s0: number, s1: number, steps: number): void {
+function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, at0: number, at1: number, steps: number): void {
+  // A strength reckoned along a run may come a hair over the whole by rounding (1 + 2e-14 measured at a
+  // ramp's end on a round side's steps, MARKS 237): no part is laid over the whole strength.
+  const s0 = Math.min(1, at0);
+  const s1 = Math.min(1, at1);
   const lo = Math.min(s0, s1);
   const hi = Math.max(s0, s1);
   if (!(hi > SAME)) return;
