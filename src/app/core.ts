@@ -2356,13 +2356,23 @@ export function createCore(options: CoreOptions): Core {
    * PICK (E3 names no tick): "presented" is the step at whose end the hand with the loan's card is the open
    * overlay, which the screen shows in the picture of that step. A ride played back and a page that reads only
    * write nothing (exact-rules l.129, H6).
+   * A RIDE PLAYED BACK KEEPS THE WORD FOR ITS OWN RESULTS AND WRITES NOTHING (the keeper's row O2690, found by
+   * the capture's builder: the live ride ended on the results of a first reveal and its own file played back on
+   * the standard ones; tests/app/playback-weapon-revealed.test.ts). PICK (game-plan/GAME-PLAN-exact-rules.md
+   * l.71, E3, says whose results list the weapon, "The first revealing run's", and a ride's file carries no
+   * word of the account it was ridden on): a ride played back is a first revealing run where the live ride of
+   * the same file would be one on this page, which is where the page's account holds the weapon not yet
+   * revealed; on a page that holds it revealed its results are a later run's. Neither the save nor the account
+   * kept in memory is written by it, so a file played twice on one page shows the same results twice. To undo:
+   * take the line that begins `if (playback)` out, and put `playback ||` first in the guard above it again.
    */
   function revealLoan(state: State): void {
     const loan = state.meta.start.loan;
     const open = state.run.overlay;
-    if (playback || loan === null || open === null || open.kind !== 'hand' || !open.cards.some((card) => card.item === loan)) return;
+    if (loan === null || open === null || open.kind !== 'hand' || !open.cards.some((card) => card.item === loan)) return;
     const id = String(loan);
     if ((account().revealed ?? []).includes(id)) return;
+    if (playback) { ui.revealedNow = id; return; }
     if (saves === null) { kept = { ...kept, revealed: [...(kept.revealed ?? []), id], fresh: [...new Set([...(kept.fresh ?? []), id])] }; ui.revealedNow = id; return; }
     if (!ours || readsOnly()) return;
     // The first revealing run's results list the weapon (E3): the ride keeps which one (src/ui/flow.ts, RunUi.revealedNow).
