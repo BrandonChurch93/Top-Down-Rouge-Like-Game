@@ -59,11 +59,13 @@
  * (c) THE KNIGHT WHO STEERS AND IS CAUGHT (the fighter, the switch set, each seed): the elite came, the knight
  *   was within the card's range, a tell was begun, the strike came, and the elite hurt him at least once
  *   (by the card's attack or by his touch: which, is printed).
- * (d) THE TIME OF THE FIRST TELL, each ride with the switch: no later than one cooldown of the card after the
- *   first tick the two centres stood within the card's range. MEASURED, and no line of the plan: l.38 lets a
- *   body in range wait for a place, and names no length for the wait; a red here says the wait outgrew the
- *   card's own cooldown, which the enemies' builder then judges.
- * PRINTED and not held: the ticks from his coming to the first tell, the count of his strikes that landed
+ * (d) THE TIME OF THE FIRST TELL: NOT HELD, by the enemies' builder's judgment of Dec 10, 2026, 7:56 PM MT
+ *   ("no rule (ENEMIES-elites.md l.38 names no length of the wait for a place); a bound that a ride's luck
+ *   holds is the kind that reddened a whole-level test ... Strike that one expect, or keep the two ticks as a
+ *   print and not an expect"). The first tick in range and the first tell's tick are PRINTED. MEASURED on main
+ *   caf5e0f3 on Dec 10, 2026: the tell came 1, 34, 0 and 0 ticks after the range (the stander's two seeds,
+ *   the fighter's two), the card's cooldown being 126 ticks.
+ * PRINTED and not held: the first tick in range and the first tell's tick, the ticks from his coming to it, the count of his strikes that landed
  * against the count laid, his hits by attack.
  * No number of the game is typed: the body, the card and its times, the step rate and the level's length are
  * read from the data by name.
@@ -165,7 +167,7 @@ const RIDERS: readonly { who: 'stands' | 'fights'; rider: () => BedRider }[] = [
 
 describe(`O2916: the elite ${NAME} on the first Ride's level, the real loop, the level's own slot: the strike`, () => {
   for (const { who, rider } of RIDERS) for (const seed of BED_SEEDS) {
-    it(`(a)${who === 'fights' ? ' (c)' : ''} (d) the knight who ${who}, seed ${seed}, the switch set: no strike without its tell, the tell as long as the card writes, every hit of the card inside a hazard of his${who === 'fights' ? '; he is caught' : ''}; the first tell within one cooldown of the range`, { timeout: STRIKE_RIDE_LIMIT_MS }, () => {
+    it(`(a)${who === 'fights' ? ' (c)' : ''} the knight who ${who}, seed ${seed}, the switch set: no strike without its tell, the tell as long as the card writes, every hit of the card inside a hazard of his${who === 'fights' ? '; he is caught' : ''}`, { timeout: STRIKE_RIDE_LIMIT_MS }, () => {
       const run = ride(rider(), seed, startOf());
       expect(run.switched, 'the switch is set').toBe(true);
       expect(run.rows.length, 'an elite of the name came').toBeGreaterThan(0);
@@ -203,8 +205,6 @@ describe(`O2916: the elite ${NAME} on the first Ride's level, the real loop, the
       expect(first.tells.length, 'tells begun').toBeGreaterThan(0);
       expect(first.blows.filter((b) => b.live || b.landed).length, 'the strike came: hazards of his seen live or landed').toBeGreaterThan(0);
       if (who === 'fights') expect(first.hits.length, 'the knight who steers at him is caught: hits of the elite\'s on him').toBeGreaterThan(0);
-      // (d) the time of the first tell.
-      expect(first.tells[0]! - first.firstIn, 'the first tell: ticks after the first tick in range, no more than the card\'s cooldown').toBeLessThanOrEqual(ticks(first.card.cooldownS));
     });
   }
 
