@@ -1,12 +1,12 @@
 {
- "tree": "TREE: bffb58c32b55d5d41ed9ca1aff537ef36ea81edf, no uncommitted file of src/ or assets-src/",
- "marksTree": "bffb58c32b55d5d41ed9ca1aff537ef36ea81edf",
+ "tree": "TREE: 028686f9467c86e4ce0d04925f48a4f2f5630873, no uncommitted file of src/ or assets-src/",
+ "marksTree": "028686f9467c86e4ce0d04925f48a4f2f5630873",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "near": 8,
  "sources": {
   "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
-  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b",
+  "src/world/bodies/regular.ts": "5d312eed46b1d2f0ad830274fca15ab603b47a18c1abb6583970d4a4bf02e157",
   "assets-src/body-ice/pieces/index.json": "fecd422237251abbc26527c9bf1bc8271c5bf0a8d60ed8e6aebd28f37acbbf73",
   "assets-src/body-ice/part.json": "b8a1973ad93323deea5ecfcd535b6869394236e0a7142895051e39f51bc96de6"
  },
@@ -39,7 +39,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2016,
@@ -142,7 +142,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2016,
@@ -245,7 +245,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 46,
      "hidden": 34,
      "both": 736,
@@ -284,7 +284,7 @@
      "seenFree": 1591,
      "shown": 45,
      "hidden": 17,
-     "both": 545,
+     "both": 546,
      "heldOnly": 0,
      "holds": false,
      "markPx": 22830,
@@ -348,7 +348,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 1939,
@@ -451,7 +451,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2064,
@@ -554,7 +554,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 1969,
@@ -657,7 +657,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2020,
@@ -760,7 +760,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2044,
@@ -863,7 +863,7 @@
     },
     "LA5 phoneUpright tell": {
      "patches": 80,
-     "seenFree": 2110,
+     "seenFree": 2112,
      "shown": 80,
      "hidden": 0,
      "both": 2084,
@@ -965,7 +965,7 @@
  "washOnMark": 1.0,
  "twelve": {
   "pairs": 24,
-  "pairsLeastPx": 6708,
+  "pairsLeastPx": 6710,
   "overMark": [
    6,
    6,
@@ -988,5 +988,5 @@
    12
   ]
  },
- "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, no cluster, the body in the ice's colour (as built, row kept, fallback, every cluster), twelve held Boar Raiders half over a lane in its tell, wide and upright phone, main 817cc4b7 - 4338x2054.jpg"
+ "sheet": "Dusk Knight - Ice of a Freeze over a danger mark, no cluster, the body in the ice's colour (as built, row kept, fallback, every cluster), twelve held Boar Raiders half over a lane in its tell, wide and upright phone, main 567ee9a4 - 4338x2054.jpg"
 }

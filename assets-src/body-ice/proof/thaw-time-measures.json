@@ -1,5 +1,5 @@
 {
- "tree": "ce4f6f48b0a51884c1f16adb93301af0350c9fa5, no uncommitted file of src/ or assets-src/",
+ "tree": "028686f9467c86e4ce0d04925f48a4f2f5630873, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
@@ -21,10 +21,10 @@
      "heldInView": 0,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 1.088,
-     "median": 269.031,
-     "ninetyFifth": 326.289,
-     "worst": 344.476
+     "aCallIntoThePage": 0.997,
+     "median": 257.223,
+     "ninetyFifth": 334.589,
+     "worst": 345.864
     },
     "held": {
      "tick": 36273,
@@ -33,10 +33,10 @@
      "heldAll": 162,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 1.085,
-     "median": 285.972,
-     "ninetyFifth": 337.719,
-     "worst": 389.868
+     "aCallIntoThePage": 1.028,
+     "median": 272.992,
+     "ninetyFifth": 371.856,
+     "worst": 380.924
     },
     "thawFirst": {
      "tick": 36274,
@@ -44,10 +44,10 @@
      "heldInView": 0,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 1.19,
-     "median": 272.872,
-     "ninetyFifth": 312.53,
-     "worst": 359.504,
+     "aCallIntoThePage": 0.978,
+     "median": 259.443,
+     "ninetyFifth": 329.13,
+     "worst": 346.969,
      "stepsOn": 1,
      "thawedItems": 161,
      "thawPictures": 408,
@@ -59,10 +59,10 @@
      "heldInView": 0,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 0.955,
-     "median": 274.27,
-     "ninetyFifth": 336.134,
-     "worst": 376.569,
+     "aCallIntoThePage": 0.882,
+     "median": 261.895,
+     "ninetyFifth": 346.187,
+     "worst": 375.333,
      "stepsOn": 8
     },
     "thawAfter": {
@@ -71,10 +71,10 @@
      "heldInView": 0,
      "drawCalls": 11,
      "pictures": 60,
-     "aCallIntoThePage": 1.02,
-     "median": 295.797,
-     "ninetyFifth": 344.437,
-     "worst": 355.338,
+     "aCallIntoThePage": 0.905,
+     "median": 288.708,
+     "ninetyFifth": 336.561,
+     "worst": 339.422,
      "stepsOn": 16
     },
     "freeFirst": {
@@ -83,10 +83,10 @@
      "heldInView": 0,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 0.943,
-     "median": 272.164,
-     "ninetyFifth": 326.6,
-     "worst": 342.441
+     "aCallIntoThePage": 0.869,
+     "median": 259.303,
+     "ninetyFifth": 328.735,
+     "worst": 394.331
     },
     "thawFirstReduced": {
      "tick": 36274,
@@ -94,10 +94,10 @@
      "heldInView": 0,
      "drawCalls": 5,
      "pictures": 60,
-     "aCallIntoThePage": 0.917,
-     "median": 276.932,
-     "ninetyFifth": 333.445,
-     "worst": 364.222,
+     "aCallIntoThePage": 0.862,
+     "median": 266.569,
+     "ninetyFifth": 331.288,
+     "worst": 391.98,
      "thawedItems": 161,
      "thawPictures": 409,
      "thawShapes": 0
@@ -108,16 +108,16 @@
    "mostPicturesABody": 3,
    "pxPerL": 80,
    "thawOverHeld": {
-    "median": 0.954,
-    "ninetyFifth": 0.925
+    "median": 0.95,
+    "ninetyFifth": 0.885
    },
    "thawOverFree": {
-    "median": 1.014,
-    "ninetyFifth": 0.958
+    "median": 1.009,
+    "ninetyFifth": 0.984
    },
    "thawOverSameTick": {
-    "median": 1.003,
-    "ninetyFifth": 0.957
+    "median": 1.001,
+    "ninetyFifth": 1.001
    }
   },
   "ipad": {
@@ -133,35 +133,35 @@
      "tick": 43195,
      "inView": 137,
      "heldInView": 0,
-     "drawCalls": 11,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.797,
-     "median": 400.397,
-     "ninetyFifth": 455.068,
-     "worst": 481.999
+     "aCallIntoThePage": 0.789,
+     "median": 393.897,
+     "ninetyFifth": 457.348,
+     "worst": 484.055
     },
     "held": {
      "tick": 43195,
      "inView": 137,
      "heldInView": 137,
      "heldAll": 139,
-     "drawCalls": 11,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.833,
-     "median": 435.231,
-     "ninetyFifth": 480.644,
-     "worst": 534.442
+     "aCallIntoThePage": 0.841,
+     "median": 414.943,
+     "ninetyFifth": 470.466,
+     "worst": 529.336
     },
     "thawFirst": {
      "tick": 43196,
      "inView": 137,
      "heldInView": 0,
-     "drawCalls": 11,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.84,
-     "median": 412.782,
-     "ninetyFifth": 457.946,
-     "worst": 510.516,
+     "aCallIntoThePage": 0.889,
+     "median": 399.066,
+     "ninetyFifth": 459.561,
+     "worst": 501.255,
      "stepsOn": 1,
      "thawedItems": 138,
      "thawPictures": 337,
@@ -171,47 +171,47 @@
      "tick": 43203,
      "inView": 135,
      "heldInView": 0,
-     "drawCalls": 17,
+     "drawCalls": 25,
      "pictures": 60,
-     "aCallIntoThePage": 0.834,
-     "median": 432.339,
-     "ninetyFifth": 488.63,
-     "worst": 513.926,
+     "aCallIntoThePage": 0.893,
+     "median": 427.908,
+     "ninetyFifth": 483.177,
+     "worst": 520.495,
      "stepsOn": 8
     },
     "thawAfter": {
      "tick": 43211,
      "inView": 135,
      "heldInView": 0,
-     "drawCalls": 15,
+     "drawCalls": 17,
      "pictures": 60,
-     "aCallIntoThePage": 0.79,
-     "median": 416.468,
-     "ninetyFifth": 464.205,
-     "worst": 478.263,
+     "aCallIntoThePage": 0.795,
+     "median": 405.421,
+     "ninetyFifth": 492.059,
+     "worst": 593.916,
      "stepsOn": 16
     },
     "freeFirst": {
      "tick": 43196,
      "inView": 137,
      "heldInView": 0,
-     "drawCalls": 11,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.792,
-     "median": 408.927,
-     "ninetyFifth": 456.33,
-     "worst": 518.403
+     "aCallIntoThePage": 0.768,
+     "median": 391.701,
+     "ninetyFifth": 494.521,
+     "worst": 509.138
     },
     "thawFirstReduced": {
      "tick": 43196,
      "inView": 137,
      "heldInView": 0,
-     "drawCalls": 11,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.858,
-     "median": 422.905,
-     "ninetyFifth": 478.307,
-     "worst": 517.212,
+     "aCallIntoThePage": 0.795,
+     "median": 400.598,
+     "ninetyFifth": 480.041,
+     "worst": 499.872,
      "thawedItems": 138,
      "thawPictures": 338,
      "thawShapes": 0
@@ -222,16 +222,16 @@
    "mostPicturesABody": 3,
    "pxPerL": 98.53444594169613,
    "thawOverHeld": {
-    "median": 0.948,
-    "ninetyFifth": 0.953
+    "median": 0.962,
+    "ninetyFifth": 0.977
    },
    "thawOverFree": {
-    "median": 1.031,
-    "ninetyFifth": 1.006
+    "median": 1.013,
+    "ninetyFifth": 1.005
    },
    "thawOverSameTick": {
-    "median": 1.009,
-    "ninetyFifth": 1.004
+    "median": 1.019,
+    "ninetyFifth": 0.929
    }
   },
   "phoneUpright": {
@@ -249,10 +249,10 @@
      "heldInView": 0,
      "drawCalls": 9,
      "pictures": 60,
-     "aCallIntoThePage": 0.798,
-     "median": 380.835,
-     "ninetyFifth": 437.698,
-     "worst": 449.455
+     "aCallIntoThePage": 0.791,
+     "median": 360.976,
+     "ninetyFifth": 427.777,
+     "worst": 448.339
     },
     "held": {
      "tick": 15384,
@@ -261,10 +261,10 @@
      "heldAll": 147,
      "drawCalls": 9,
      "pictures": 60,
-     "aCallIntoThePage": 0.907,
-     "median": 397.139,
-     "ninetyFifth": 456.899,
-     "worst": 469.01
+     "aCallIntoThePage": 0.851,
+     "median": 381.981,
+     "ninetyFifth": 484.435,
+     "worst": 560.305
     },
     "thawFirst": {
      "tick": 15385,
@@ -272,10 +272,10 @@
      "heldInView": 0,
      "drawCalls": 9,
      "pictures": 60,
-     "aCallIntoThePage": 0.973,
-     "median": 396.843,
-     "ninetyFifth": 447.895,
-     "worst": 462.402,
+     "aCallIntoThePage": 0.832,
+     "median": 373.154,
+     "ninetyFifth": 466.09,
+     "worst": 494.845,
      "stepsOn": 1,
      "thawedItems": 142,
      "thawPictures": 359,
@@ -285,12 +285,12 @@
      "tick": 15392,
      "inView": 136,
      "heldInView": 0,
-     "drawCalls": 17,
+     "drawCalls": 21,
      "pictures": 60,
-     "aCallIntoThePage": 0.875,
-     "median": 396.389,
-     "ninetyFifth": 449.041,
-     "worst": 470.242,
+     "aCallIntoThePage": 0.772,
+     "median": 396.865,
+     "ninetyFifth": 448.761,
+     "worst": 529.12,
      "stepsOn": 8
     },
     "thawAfter": {
@@ -299,10 +299,10 @@
      "heldInView": 0,
      "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.814,
-     "median": 387.581,
-     "ninetyFifth": 443.268,
-     "worst": 449.198,
+     "aCallIntoThePage": 0.803,
+     "median": 369.775,
+     "ninetyFifth": 448.841,
+     "worst": 549.448,
      "stepsOn": 16
     },
     "freeFirst": {
@@ -311,10 +311,10 @@
      "heldInView": 0,
      "drawCalls": 9,
      "pictures": 60,
-     "aCallIntoThePage": 0.907,
-     "median": 373.742,
-     "ninetyFifth": 425.777,
-     "worst": 480.16
+     "aCallIntoThePage": 0.828,
+     "median": 361.136,
+     "ninetyFifth": 440.289,
+     "worst": 486.517
     },
     "thawFirstReduced": {
      "tick": 15385,
@@ -322,10 +322,10 @@
      "heldInView": 0,
      "drawCalls": 9,
      "pictures": 60,
-     "aCallIntoThePage": 0.763,
-     "median": 388.548,
-     "ninetyFifth": 442.457,
-     "worst": 492.822,
+     "aCallIntoThePage": 0.771,
+     "median": 374.384,
+     "ninetyFifth": 462.091,
+     "worst": 555.443,
      "thawedItems": 142,
      "thawPictures": 360,
      "thawShapes": 0
@@ -336,16 +336,16 @@
    "mostPicturesABody": 3,
    "pxPerL": 96.44169222903548,
    "thawOverHeld": {
-    "median": 0.999,
-    "ninetyFifth": 0.98
+    "median": 0.977,
+    "ninetyFifth": 0.962
    },
    "thawOverFree": {
-    "median": 1.042,
-    "ninetyFifth": 1.023
+    "median": 1.034,
+    "ninetyFifth": 1.09
    },
    "thawOverSameTick": {
-    "median": 1.062,
-    "ninetyFifth": 1.052
+    "median": 1.033,
+    "ninetyFifth": 1.059
    }
   },
   "phoneSideways": {
@@ -363,10 +363,10 @@
      "heldInView": 0,
      "drawCalls": 7,
      "pictures": 60,
-     "aCallIntoThePage": 0.815,
-     "median": 399.769,
-     "ninetyFifth": 435.252,
-     "worst": 459.71
+     "aCallIntoThePage": 0.755,
+     "median": 391.205,
+     "ninetyFifth": 467.627,
+     "worst": 476.483
     },
     "held": {
      "tick": 15975,
@@ -375,21 +375,21 @@
      "heldAll": 150,
      "drawCalls": 7,
      "pictures": 60,
-     "aCallIntoThePage": 0.827,
-     "median": 417.926,
-     "ninetyFifth": 470.801,
-     "worst": 506.52
+     "aCallIntoThePage": 0.813,
+     "median": 405.748,
+     "ninetyFifth": 476.896,
+     "worst": 586.814
     },
     "thawFirst": {
      "tick": 15976,
      "inView": 150,
      "heldInView": 0,
-     "drawCalls": 9,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.884,
-     "median": 400.415,
-     "ninetyFifth": 450.338,
-     "worst": 515.965,
+     "aCallIntoThePage": 0.807,
+     "median": 387.473,
+     "ninetyFifth": 461.955,
+     "worst": 510.137,
      "stepsOn": 1,
      "thawedItems": 150,
      "thawPictures": 375,
@@ -399,12 +399,12 @@
      "tick": 15983,
      "inView": 147,
      "heldInView": 0,
-     "drawCalls": 13,
+     "drawCalls": 21,
      "pictures": 60,
-     "aCallIntoThePage": 0.871,
-     "median": 422.584,
-     "ninetyFifth": 469.668,
-     "worst": 521.938,
+     "aCallIntoThePage": 0.792,
+     "median": 410.999,
+     "ninetyFifth": 476.545,
+     "worst": 595.981,
      "stepsOn": 8
     },
     "thawAfter": {
@@ -413,33 +413,33 @@
      "heldInView": 0,
      "drawCalls": 21,
      "pictures": 60,
-     "aCallIntoThePage": 0.816,
-     "median": 416.352,
-     "ninetyFifth": 463.437,
-     "worst": 487.375,
+     "aCallIntoThePage": 0.807,
+     "median": 406.311,
+     "ninetyFifth": 472.185,
+     "worst": 485.522,
      "stepsOn": 16
     },
     "freeFirst": {
      "tick": 15976,
      "inView": 150,
      "heldInView": 0,
-     "drawCalls": 9,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.748,
-     "median": 395.763,
-     "ninetyFifth": 451.236,
-     "worst": 472.562
+     "aCallIntoThePage": 0.707,
+     "median": 382.168,
+     "ninetyFifth": 451.146,
+     "worst": 476.833
     },
     "thawFirstReduced": {
      "tick": 15976,
      "inView": 150,
      "heldInView": 0,
-     "drawCalls": 9,
+     "drawCalls": 15,
      "pictures": 60,
-     "aCallIntoThePage": 0.848,
-     "median": 406.597,
-     "ninetyFifth": 456.761,
-     "worst": 471.519,
+     "aCallIntoThePage": 0.819,
+     "median": 397.894,
+     "ninetyFifth": 466.023,
+     "worst": 484.886,
      "thawedItems": 150,
      "thawPictures": 376,
      "thawShapes": 0
@@ -450,22 +450,22 @@
    "mostPicturesABody": 3,
    "pxPerL": 96.44169222903547,
    "thawOverHeld": {
-    "median": 0.958,
-    "ninetyFifth": 0.957
+    "median": 0.955,
+    "ninetyFifth": 0.969
    },
    "thawOverFree": {
-    "median": 1.002,
-    "ninetyFifth": 1.035
+    "median": 0.99,
+    "ninetyFifth": 0.988
    },
    "thawOverSameTick": {
-    "median": 1.012,
-    "ninetyFifth": 0.998
+    "median": 1.014,
+    "ninetyFifth": 1.024
    }
   }
  },
  "sources": {
-  "src/world/bodies/clip.ts": "0cc64e19f33e9047f000e66a3d387d73a2f39d1d4226b3f68060db8e1e8b76ba",
+  "src/world/bodies/clip.ts": "bad5f2857469da4ef36978582abb9417f9d8ba0d2256fb3e79e4236387cabadf",
   "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
-  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b"
+  "src/world/bodies/regular.ts": "5d312eed46b1d2f0ad830274fca15ab603b47a18c1abb6583970d4a4bf02e157"
  }
 }
