@@ -1,0 +1,302 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre's FALL, wide window, his Charge and his fall at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1724x3546.jpg",
+ "bytes": 1835321,
+ "sha256": "2b455f331c5d3c20c9c73389f3f8eab241a2df4d4392847cbb1f33a3e311786a",
+ "main": "main caf5e0f3",
+ "tree": "b9fd90fc68978ad4fb45ceb39c7a5a65713e9297",
+ "notTheBuild": true,
+ "ride": "the first level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-1-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-1-all-seed-0.json",
+  "sha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+  "steps": 39357,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_siege_breaker_ogre",
+ "play": {
+  "nth": 3,
+  "of": 4,
+  "enemy": 6145,
+  "form": "boss",
+  "tougher": false,
+  "card": "B1",
+  "spans": "tell 39081 to 39146 (66), strike 39147 to 39184 (38), recover 39185 to 39284 (100)",
+  "shownFrozen": [
+   39205,
+   39206,
+   39207,
+   39208,
+   39209,
+   39210,
+   39211,
+   39212,
+   39213,
+   39214,
+   39215,
+   39216,
+   39217,
+   39218,
+   39219,
+   39220,
+   39221,
+   39222,
+   39223,
+   39224,
+   39225,
+   39226,
+   39227
+  ],
+  "lastLivingStep": 39284,
+  "felledShown": [
+   "bleed",
+   "burn",
+   "chill",
+   "rot",
+   "slow"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-1-all-seed-0.json --window wide --look enemy_la1_siege_breaker_ogre --nth 3 --every 1 --lead 0 --tail 0 --after 73 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 6,
+  "tell": 22,
+  "strike": 19,
+  "recover": 20,
+  "gone": 8
+ },
+ "close": [
+  "gone",
+  4
+ ],
+ "cutPx": [
+  90,
+  90,
+  150,
+  40
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 66,
+   "every": 22,
+   "cells": [
+    {
+     "step": 39081,
+     "sha256": "3b5bfc4145f9064e5334098236c02a12240b569ce956ca0f34577d281e7abe22",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39103,
+     "sha256": "5f505870db39ab124f1f292b0c4a8f07df4007a2713bbfd55122ca8f1bdfdece",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39125,
+     "sha256": "b170393cfa362b45d97a483769de2f43bf8a78b679eb6200497d05629af4f2e5",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 38,
+   "every": 19,
+   "cells": [
+    {
+     "step": 39147,
+     "sha256": "06ae7c7cb5d349bfc1e5a71e27c8af52e19c4b446084939b694c1ce6275342a7",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39166,
+     "sha256": "3db3d333a6a06851f6ba18cf25d968a41b023154815f45649e474a7a48190472",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 100,
+   "every": 20,
+   "cells": [
+    {
+     "step": 39185,
+     "sha256": "7ead31bfed58c18a4f93ea0591629d2612ab1d4da78d06d5bb42f09edec25dd7",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39205,
+     "sha256": "9b729a5dddaf70755cbb5e5ae87fbf956100b0493ee7e96d584668337ae15855",
+     "shown": [
+      "bleed",
+      "burn",
+      "frozen",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39225,
+     "sha256": "6f5f46ccbf856d316531a7056f8882458dff0a154414e923ff512a0a42695a19",
+     "shown": [
+      "bleed",
+      "burn",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39245,
+     "sha256": "b7b1450ab90e5a5656a7436d074e3747990af771484eb57052af782b17e45eb6",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39265,
+     "sha256": "7e0c42464f73d568f9e8ddcb5acc1ab15daa36fbb702a8f4c8d79e20973944a9",
+     "shown": [
+      "bleed",
+      "burn",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 73,
+   "every": 8,
+   "cells": [
+    {
+     "step": 39285,
+     "sha256": "c075f4715e24415f472b9aa6c25a04b959686c4932a5d31f96c3ecdd39894113"
+    },
+    {
+     "step": 39293,
+     "sha256": "93d942a59f81c07af1712f1426f813ed077af14eb4afd8e390a64a506a30e572"
+    },
+    {
+     "step": 39301,
+     "sha256": "e72e5ef1a37e6adf832147f9b1663319a9cbd43b04d39f6c06b82d5c1f2e65f0"
+    },
+    {
+     "step": 39309,
+     "sha256": "47e1355fb39085a2f12ad86227caa88b28878d495c509d6a046de5a6380c0277"
+    },
+    {
+     "step": 39317,
+     "sha256": "51ce3fea4f9d639489db7e87c3490194f878b8afa4f36c4abeb541e53e3b7c94"
+    },
+    {
+     "step": 39325,
+     "sha256": "b1d108a117b12df5122d56a87dc8fa48342df7bd4ce19dd1e5e781098c6d1627"
+    },
+    {
+     "step": 39333,
+     "sha256": "b05ccdefb593c2339988ea352a031938c46f9a22b4e071c17b0b2482e19904bd"
+    },
+    {
+     "step": 39341,
+     "sha256": "e3d8fd8f00678e2dd1a3fd933c137fdf8c204e6a5d0470d2cb8c72b9cbbf4a46"
+    },
+    {
+     "step": 39349,
+     "sha256": "eafc4cb5ef5b34a5a01ea6a897226d432d4a5a8538e5c42777d6568320f2b53f"
+    },
+    {
+     "step": 39357,
+     "sha256": "f46d43619aaacd625e3d397fa2f2aef6dde41252fa6d57cccb5cdf5aa3d2eb3a"
+    }
+   ]
+  }
+ ],
+ "seen": "On these pictures at 100 and 200 percent, by the painter's eye: he is felled at the last step of his Charge's recovery (39284). 39285 and 39286 he stands WHITE, his club thrown up over his shoulder, a bright star at his feet; 39287 to 39291 the same pose in his colours; 39292 to 39306 he doubles over, the club behind his neck (the star is spent by about 39296); 39307 to 39321 he kneels over the club; from 39322 he lies on his side; a dark spray rises from him from 39337; he pales from about 39342 and is gone at 39348. The number of the killing blow lies across his head and chest from 39285 to about 39325. The wall of stakes and its banner pale after his death (the banner gone by about 39301, the wall by about 39330). A pouch lies beside him from about 39297; gems fly to the knight throughout. No screen of the game covers his fall; the ride's last step, 39357, shows the game's own screen in place of the field.",
+ "closeSteps": [
+  39285,
+  39289,
+  39293,
+  39297,
+  39301,
+  39305,
+  39309,
+  39313,
+  39317,
+  39321,
+  39325,
+  39329,
+  39333,
+  39337,
+  39341,
+  39345,
+  39349
+ ],
+ "goneSteps": [
+  39285,
+  39357
+ ],
+ "felledShown": [
+  "bleed",
+  "burn",
+  "chill",
+  "rot",
+  "slow"
+ ],
+ "strikeIs": "HIS CHARGE",
+ "heldBy": "The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/painter.ts): held, he stands in one key with no motion of the code's and no hit is read (src/world/bodies/big/big.ts); the keys under the ice are this body's."
+}

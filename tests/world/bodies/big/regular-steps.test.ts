@@ -232,6 +232,8 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     }
     // one kept sheet shows a fall large (a giant of the first land, felled in its walk after its last play)
     expect(felled.some((k) => k.rec.close?.[0] === 'gone')).toBe(true);
+    // and of the first land a giant, the named elite and the boss each keep their plain fall shown large (gp185: no look that moves stands on stills alone)
+    expect([...new Set(felled.filter((k) => k.rec.close?.[0] === 'gone' && k.part.startsWith('body-la1-')).map((k) => k.rec.play.form))].sort()).toEqual(['boss', 'giant', 'namedElite']);
     // every other record names no step after the play as `gone`
     for (const { part, rec } of kept.filter((k) => k.rec.goneSteps === undefined)) expect(rec.rows.some((r) => r.state === 'gone'), part).toBe(false);
     expect(felled.filter((k) => k.rec.felledShown!.includes('frozen')).map((k) => k.part)).toContain('body-la1-skull-banner-warchief');
