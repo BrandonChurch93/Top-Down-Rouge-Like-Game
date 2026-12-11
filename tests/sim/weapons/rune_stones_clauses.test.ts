@@ -2,7 +2,7 @@
 // l.749, the shared rules of a bounce l.96 to l.110; game-plan/SOUND.md l.312 to l.314).
 //
 // WHY THIS FILE (Dec 11, 2026; the weapons builder's yes for it by name, his mail of 11:50 AM MT): 143
-// hand-written changes of rune_stones.ts, one at a time, were run against the 18 quick files of tests/sim
+// hand-written changes of rune_stones.ts, one at a time, were run against the 19 quick files of tests/sim
 // that name the weapon (MEASURED: 106 turned a test red, 37 left all 1,212 green). Each case below holds a
 // clause that one of the 37 took away. What the file does not hold, and why, stands in
 // work/reports/weapons_helper.md.
