@@ -57,13 +57,17 @@ const RIDE_MS = 90000;
 /** In the page: a key handed to the window, read in the same task. */
 const pressIn = ([code, held, repeat]) => {
   const g = window.game;
-  const seen = () => { const on = g.screen(); const s = g.state(); return { screen: `${on.id}/${on.moment}`, riding: s !== null, paused: s === null ? null : s.run.pause !== null }; };
+  // The screen is told by its id and its moment; what must STAND is its id, the ride and the ride's Pause: the
+  // moment of a screen may follow the device used last (a key heard says the keys are in hand: the caps turn),
+  // which is no intent of the game.
+  const seen = () => { const on = g.screen(); const s = g.state(); return { screen: `${on.id}/${on.moment}`, id: on.id, riding: s !== null, paused: s === null ? null : s.run.pause !== null }; };
+  const kept = (at) => JSON.stringify([at.id, at.riding, at.paused]);
   const before = seen();
   const down = new KeyboardEvent('keydown', { code, key: code, bubbles: true, cancelable: true, repeat: repeat === true, ...(held === null ? {} : { [held]: true }) });
   window.dispatchEvent(down);
   const after = seen();
   window.dispatchEvent(new KeyboardEvent('keyup', { code, key: code, bubbles: true, cancelable: true, ...(held === null ? {} : { [held]: true }) }));
-  return { code, held, repeat: repeat === true, prevented: down.defaultPrevented, before, after, stands: JSON.stringify(before) === JSON.stringify(after) };
+  return { code, held, repeat: repeat === true, prevented: down.defaultPrevented, before, after, stands: kept(before) === kept(after) };
 };
 
 for (const [name, size] of windows) {
@@ -135,11 +139,17 @@ for (const [name, size] of windows) {
     const held = [];
     for (const three of THREE) held.push(await key(p, 'Escape', three));
     const taken = held.filter((r) => r.fault || r.prevented !== false || r.stands !== true || r.before.riding !== true);
-    say(p.windowHeld && riding && taken.length === 0,
-      `${name}, a ride: 4. with Ctrl, Cmd or Alt held Escape is not the game's: no default prevented, the screen and the ride's Pause stand (${held.length} keys; ${taken.length} taken): ${JSON.stringify({ windowHeld: p.windowHeld, riding, taken: taken.map(short) })}`);
+    // The rules take a Pause at their next step, not in the key's own task: the ride is let go on for the
+    // check's ticks and read again, so a Pause asked by one of the three would show.
+    const from = await p.run(() => window.game.state()?.clock.tick ?? null);
+    const rodeOn = typeof from === 'number' && await p.until(([from, ticks]) => { const s = window.game.state(); return s !== null && s.clock.tick >= from + ticks; }, RIDE_MS, [from, RIDDEN_TICKS]);
+    const unpaused = await p.run(() => { const s = window.game.state(); return s !== null && s.run.pause === null && s.run.end === null; });
+    say(p.windowHeld && riding && taken.length === 0 && rodeOn === true && unpaused === true,
+      `${name}, a ride: 4. with Ctrl, Cmd or Alt held Escape is not the game's: no default prevented, the screen and the ride's Pause stand, also ${RIDDEN_TICKS} ticks on (${held.length} keys; ${taken.length} taken): ${JSON.stringify({ windowHeld: p.windowHeld, riding, rodeOn, unpaused, taken: taken.map(short) })}`);
     const bare = await key(p, 'Escape');
-    say(bare.prevented === true && bare.before.riding === true && bare.stands === false && p.faults.length === 0,
-      `${name}, a ride: 5. bare Escape after them is the game's (prevented, and the ride's Pause turns); page faults ${p.faults.length}: ${JSON.stringify({ ...short(bare), paused: [bare.before?.paused, bare.after?.paused] })}`);
+    const turned = await p.until(() => { const s = window.game.state(); return s !== null && s.run.pause !== null; }, RIDE_MS);
+    say(bare.prevented === true && bare.before.riding === true && bare.before.paused === false && turned === true && p.faults.length === 0,
+      `${name}, a ride: 5. bare Escape after them is the game's (prevented, and the ride's Pause turns at the rules' next step); page faults ${p.faults.length}: ${JSON.stringify({ ...short(bare), paused: [bare.before?.paused, turned] })}`);
     await p.context.close();
   }
 }
