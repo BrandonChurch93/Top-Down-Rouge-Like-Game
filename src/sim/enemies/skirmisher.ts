@@ -432,8 +432,12 @@ export const skirmisher: Hand = {
   // pause and sending take them.
   walks: true,
 
-  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
-  planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
+  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
+  // for the strike after it (the manager's BUILD-34, point 2: "a push moves no regular through the tell and
+  // the strike of the moves l.36 names, the close strikes and the shots whose wind-up is the warning"; the
+  // keeper's row O708: the hand said the tell alone, and a push moved a Single Bolt's or an Acid Glob's body
+  // in its strike).
+  planted: (e: Enemy): boolean => keysOf(e).st === 'tell' || keysOf(e).st === 'strike',
 
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (ctx: Ctx, e: Enemy): string => isToad(ctx, e) ? ACID : headingOf(e),

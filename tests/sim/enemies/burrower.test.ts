@@ -1,7 +1,7 @@
 // The Burrower's hand (ENEMIES-behaviours.md l.460 to l.484): Erupt and Double Break. Every expected number
 // is a card's own measure by its name or a setting of the data.
 import { describe, expect, it } from 'vitest';
-import { CLOCKWISE } from '../../../src/sim/contract/index';
+import { CLOCKWISE, shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { burrower, digging, eruptCap, secondSite, underground } from '../../../src/sim/enemies/burrower';
 import type { Laid } from '../../../src/sim/enemies/frame';
@@ -30,11 +30,10 @@ function toTell(bed: HandBed, e: Enemy): Hazard {
   return bed.hazardsOf(e)[0]!;
 }
 
-/** The capsule that lies in a strip of a length and a width, from a seam along a bearing. */
+/** The rectangle of a strip of a length and a width, from a seam along a bearing: what hurts and what is told (the keeper's rows O778, O780). */
 function strip(heading: string, seam: Vec, dir: Vec, len: number, width: number): unknown {
-  const r = width / 2;
   const back = num(heading, 'seamBack_L');
-  return { kind: 'capsule', x0: seam.x + dir.x * (r - back), y0: seam.y + dir.y * (r - back), x1: seam.x + dir.x * (len - r - back), y1: seam.y + dir.y * (len - r - back), r };
+  return shapeBox(seam.x - dir.x * back, seam.y - dir.y * back, seam.x + dir.x * (len - back), seam.y + dir.y * (len - back), width / 2);
 }
 
 describe('Erupt, Burrower', () => {
@@ -361,9 +360,10 @@ describe('Double Break, elite Burrower', () => {
     expect(e.pos.x).toBeCloseTo(seam.x);
     expect(e.pos.y).toBeCloseTo(seam.y + off * num(DOUBLE, 'secondSite_L'));
     // The first bearing ran along x; a quarter with the clock of it runs along y by the sign of the clock.
-    const got = second.shape as { x0: number; y0: number; x1: number; y1: number; r: number };
+    const got = second.shape as { kind: string; x: number; y: number; hx: number; hy: number; w: number };
+    expect(got.kind).toBe('box');
     const want = strip(DOUBLE, e.pos, { x: 0, y: CLOCKWISE }, num(DOUBLE, 'secondStripLength_L'), num(DOUBLE, 'secondStripWidth_L')) as typeof got;
-    for (const key of ['x0', 'y0', 'x1', 'y1', 'r'] as const) expect(got[key], key).toBeCloseTo(want[key]);
+    for (const key of ['x', 'y', 'hx', 'hy', 'w'] as const) expect(got[key], key).toBeCloseTo(want[key]);
     const tellEnd2 = at2 + ctx.ticks(num(DOUBLE, 'secondTell_s'));
     expect([second.liveAt, second.endAt]).toEqual([tellEnd2, tellEnd2 + ctx.ticks(num(DOUBLE, 'strike_s'))]);
     // The rider on the second strip, ahead of the new seam: one hit of it.

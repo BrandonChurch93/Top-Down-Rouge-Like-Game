@@ -1,5 +1,614 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 4:09 AM MT (clock read 4:08:44). en54, third writing: THE JOIN'S REDS READ TO THEIR CAUSE; SEVEN MARKS OF MY SIXTH-ROUND CURES TURNED ON THE JOIN (R47, R53)
+
+THE HEAD GROWS BY TWO over 7f8cff43 (the section below tells rows 1 to 6):
+ 7. THE TURN OF SEVEN MARKS, three test files, no src: tests/sim/integration/shield-shove-ride.test.ts (the
+    mark of O2718 on each of its four rides, one place), tests/sim/integration/freeze-hold-ride.test.ts (three
+    places: (a) `separate`, (b) the strike of a card, the body of an event `holdGap`; the lead's ct65, ct69),
+    tests/tools/skips.list.ts (their four rows out, a TAKEN OUT line). WHY MINE: the cures are in my
+    sixth-round head b00cf515 (capOf's own count for the Shield Shove; separate, holdStrikes, holdGap); the
+    marks live on the contract builder's line, which b00cf515 never held; this head is the first that holds
+    both, and "the join never holds a mark beside its cure" (R53), "the owner of the cure takes mark and row
+    out" (R47); his own head comment says the word `fails` goes "in the head that carries it". NOT EMPTY
+    PASSES, read from the run's own print on 7f8cff43: the Freeze's stage laid 76 Freezes on 2,436 soft
+    bodies; at a laying 30 pairs stood closer than the separation keeps them, 85 bodies of an event stood in
+    no part of a card and 47 bodies stood in a strike with a live hazard; a regular or an elite moved 0, a
+    body of an event moved 0; hits of a strike that stood 0. No expect of his is moved; the titles say CURED.
+    PICK of mine (no plan line; R47 names no head for a cure that was handed before its mark was joined): the
+    turn rides this head and not b00cf515, which stands as handed. To undo: revert the one commit.
+    NOTE: the contract builder turned (b) on a side head of his own over the rider and field builder's
+    O2842 (agent/contract-freeze-b-turn e0bbae41); here (b) is turned by the same edit of the same line.
+ 8. this record's third writing.
+
+THE MEASURE ON 7f8cff43, ALONE, nothing beside it (2:32:06 to 4:00:17 AM MT, one foreground command, no other
+call of mine while it ran): plan 0; tsc 0; skips PASS; own tests at 0.75 (2:32:21 to 2:52:11): 300 files, 2
+failed; 6,918 passed, 2 failed, 1 expected fail, 1 skipped, 1 todo; fuse-ride at 0.75: 79 of 79; own tests at
+1.00 (2:53:57 to 3:13:23): 300 files, 1 failed; 6,916 passed, 1 failed, 1 expected fail, 2 skipped, 1 todo;
+fuse-ride at 1.00: 79 of 79; build 0; tests/sim/integration (3:15:26 to 3:59:59): 127 files, 9 failed; 2,015
+passed, 38 failed, 1 expected fail, 37 skipped, 4 todo; tests/sim/contract: 131 files, 1 failed; 948 passed,
+1 failed. The own reds are the two known ones of the stale stored rides, word for word as in the section
+below. The measure of the handed sha (this head, two over 7f8cff43) stands in the hand-in mail.
+
+THE JOIN'S 38 REDS ON 7f8cff43, EACH READ TO ITS CAUSE (rule iv). None is of the Sapper's cure.
+ - ram-ride 13 (all four rides: the tell's lane, the strike's front, the hits; and "the four rides together").
+   CAUSE, READ in the test (l.209, `laneOf`): it reads what hurts of a lane as a capsule (`s.kind ===
+   'capsule'`, else a spine of null and a radius of NaN), and on b00cf515 a lane hurts by its card's
+   rectangle, corner to corner (O778, 4a108afd, a ruled mover of the sixth round; the stand-in capsule is
+   gone). The file was written on main (e20c6c5e) and was not in my list of 13, which was of b00cf515 alone.
+   The contract builder's to turn: read the box. NOT a fault of the Ram: tests/sim/enemies holds the box.
+ - shield-shove-ride 4 and freeze-hold-ride 3: marks beside their cures. TURNED, row 7 above.
+ - freeze-hold-ride 1, "the rides are whole": "a Freeze laid by the Phial: expected 0 to be greater than 0".
+   A ride's luck: on this head the four seeded rides meet no Phial. The contract builder's (a count printed,
+   or the stage's own laying counted).
+ - push-table-ride 1 (the fighter, seed 20261203): "the step 11742, body 839, regular Brigand Crossbowman, in
+   none: a push of 0.7 L on a free line; the body moved 0 L along it". CAUSE, MEASURED by a scratch probe on
+   this head (the same ride behind a watch at enemies.move; not committed): the body stands ON the edge of a
+   round prop (solidGap exactly 0) and the push goes into it (its end lies 0.216 L inside the prop); the
+   contract's firstHit says null there ("at the mercy of the rounding", solids.ts) and the test calls the
+   line free; my clip gives the push nothing (src/sim/enemies/clip.ts, `endsIn`, 075d93d9, in b00cf515:
+   "pushed into it, it takes nothing"; held by tests/sim/enemies/clip-touch.test.ts). Without it the body
+   would be carried 0.7 L into the prop. NOT a fault of the game; the clause's "free line" needs the end of
+   the push outside every solid as well. The contract builder's to turn.
+ - keg-ride 1 (the stage, LA1.7): "the step 12780: 7 props stood before the touch and 6 after". CAUSE, READ
+   not probed (STATED): the watch counts the props before and after the whole of field.collect, and collect
+   itself breaks a prop the knight's body touches (src/sim/field/index.ts l.974 to l.983, breakProp); on
+   this head's ride he took a Keg and touched a breakable on one step. No hit of the Keg and nothing of the
+   enemies takes a prop. The contract builder's clause (as his own of the day before, the pickups by name).
+ - bulwark-block-ride 9 and tests/sim/contract/revision1 1: "red by design of this branch" in his own
+   journal (work/INTEGRATION.md, row O2720): the cure is the rider's builder's and is not under his head.
+ - stub-beside-real 2: the doors `rot` (weapons) and `committed` (boss) are named by the test and held by
+   heads that are not under this join. Not mine.
+ - run-clear 3 (seed 20261237 ends by a death) and stored-rides 1: the lead's, as the contract builder
+   wrote (ct95; the stored rides are made anew once at the laying together). The riders' builder's rb21
+   (2:35 AM MT) MEASURED that b00cf515 alone turns the gatherer's three seeds from a Clear to a death and
+   calls the seat narrow (3 of 60 seeds clear); which line of mine does it is NOT TRACED.
+
+THE THROWN-AWAY MEASURE OF 1:15 AM, its likely cause (STATED, not proven): the tool that runs my commands
+stops what a finished command left running in the background; the stage was a child of a call that had
+returned. Since then a measure runs in the foreground of one call and nothing else is called beside it.
+
+TAKEN NEXT, by the contract builder's mail of 2:34 AM MT (not begun): two faults of src/sim/enemies/crow.ts,
+`think`, against the contract's E15 (`since` is the first tick of a state and `until` the tick it ends): the
+tell writes `until` as the band's live tick while the strike begins at the launch, and the recovery is given
+no `until`. His marks are in tests/sim/integration/crow-sweep-ride.test.ts (O3046, O3047) on his line.
+
+## Dec 11, 2026, 12:53 AM MT (clock read 12:52:29). en54: THE SIEGE SAPPER'S TWO FAULTS CURED, A THIRD FOUND ON THE SAME CLAUSES AND CURED
+
+Branch agent/enemies-sapper, cut from my sixth-round head b00cf515 (agent/enemies-boxes, which stands unmoved).
+The sha and the MEASURE stand in the hand-in mail. src/data/MANIFEST.json NOT MOVED. NO RIDE STORED.
+
+THE HEAD, a row a line, oldest first:
+ 1. 39cd84e6 THE THREE CURES, my folders alone (src/sim/enemies/sapper.ts; four test files of tests/sim/enemies).
+    It is the head's first parent's line and can be taken without the contract builder's line.
+ 2. bf959490 MERGE of the contract builder's 15dce61a (agent/contract-fuse, 62 over main caf5e0f3, 48 files):
+    it brings his tests/sim/integration/fuse-ride.test.ts and his two rows of tests/tools/skips.list.ts, so
+    that mark and row go out in the sha of the cure (R47, R53). It brings ALL of his line with it: the
+    contract (src/sim/contract, src/contracts/world.ts), src/sim/boss, src/sim/weapons, their tests and
+    records. None of that is my work and none of it is changed by me. ONE CLASH, work/reports/boss_builder.md:
+    my head held the boss builder's J 131 on top (through his 392f0ad1) and the contract's line his J 129 and
+    J 128; both kept, J 131 above. No word of either side is changed.
+ 3. da1edde5 THE TURN (by the lead's lend, en54): fuse-ride.test.ts, the two `it.fails` are plain `it`, their
+    titles say CURED, the two constants are ONE_MIDDLE and FIRST_BLAST; skips.list.ts, his two rows out and a
+    TAKEN OUT line beside his ADDED. No expect of his is moved.
+ 4. 26949696 this record's first writing.
+ 5. 7c098d4d MERGE of the contract builder's bbc4c6cd (agent/contract-rides-b00cf, two over 15dce61a: e20c6c5e
+    the Ram's ride, bbc4c6cd eleven rides turned over my b00cf515). It came to me at 1:16 AM, after the turn
+    was made over 15dce61a. TWO CLASHES with the turn, both kept turned: skips.list.ts (his two rows stay
+    out; the keeper's numbers O2991, the push, and O2992, the first blast, stand in the TAKEN OUT line beside
+    his note) and the head comment of fuse-ride.test.ts (his new lines of the two faults say them cured and
+    name the two plain clauses). His file on the join: 79 of 79.
+ 6. this record's second writing (2:31 AM MT, clock read 2:31:33).
+
+A MEASURE THROWN AWAY, both times named. On 26949696 the own tests at a view of 1.00 were ended by a signal 21
+s in (1:15:30 AM to 1:15:51 AM; EXIT 143; the cause NOT FOUND: no command of mine names a kill; its vitest
+lived on with no parent). The stages that then ran beside it (the fuse at 1.00, the build, the start of the
+integration) are thrown away; all were run again alone from 1:20:07 AM. The push of 26949696 (12:54:00 to
+12:54:03 AM) fell on the last second of tsc, the skips check and the first two seconds of the own tests at
+0.75: said, not hidden. One stamp slip: my line to the sandbox prober reads 1:20 AM and was sent near 1:19.
+
+THE JOIN'S REDS on 26949696 (my head and the cure with 15dce61a, before bbc4c6cd), MEASURED alone 1:41:51 to
+2:27:16 AM: tests/sim/integration 126 files, 17 failed; 1,950 passed, 38 failed, 1 expected fail, 37 skipped,
+4 todo. tests/sim/contract 131 files, 1 failed; 948 passed, 1 failed (revision1, "a blocked hit takes no
+health ... and starts the clocks the hit it stopped would have started"). By file: bulwark-block-ride 9;
+shield-shove-ride 5 (four are marks of O2718 that fail to fail); freeze-hold-ride 4 (three are marks of ct65
+and ct69 that fail to fail, one "the rides are whole"); run-clear 3; flanker-miss-ride 2; hook-ride 2;
+houndmaster-withdrawal-ride 2; stub-beside-real 2 (weapons, boss); and 1 each of captain-cleave-ride,
+captain-rally-link-ride, chest-lift-ride, hounds-cleared-ride, keg-ride, push-table-ride, ring-pocket-ride,
+ring-walled-ride, stored-rides. Eleven of these files are turned in bbc4c6cd; what stays red on the final
+head stands in the hand-in mail and is named to the contract builder, whose folder it is. None of them
+rides a level with a Sapper but ring-walled-ride (LA1.3), so none is of this piece's cure by the roster;
+READ, not traced one by one.
+
+FAULT 1 (en54; ENEMIES-behaviours.md l.280, l.281, l.291). A push moved a regular Sapper in its fuse while its
+ring stayed. CURE: the hand says `planted` for a body in its tell (sapper.ts l.177), which the module reads as a
+push share of nought (index.ts, planted / shareOf / takePush). The elite was planted by its class already; its
+clause is held all the same. RED FIRST on b00cf515's src: tests/sim/enemies/sapper-rooted.test.ts 3 failed of
+5; with the cure 5 of 5. tests/sim/enemies/tell-planted.test.ts names the fuse beside the Ram.
+
+FAULT 2 (en54; l.303, l.304). A Sapper the knight felled on a step a blast had hit it without felling it waited
+a link's delay. CAUSE: `blastBodies` wrote the tick of the blast on every Sapper it hit, felled or not, and
+`died` read that tick as "a blast felled me". CURE (sapper.ts l.99 to l.102): the tick is written before the
+hit, since `died` is called from inside the hit when it is the lethal one, and taken back when the hit did
+not fell the body. RED FIRST: tests/sim/enemies/sapper-first-pop.test.ts 1 failed of 3; with the cure 3 of 3
+(the third clause holds that the link itself still waits the chain's delay).
+
+FAULT 3, FOUND BY ME, asked by no mail: the contract builder's clause of l.286 ("It cannot hurt the rider if
+killed before detonation") went red on my head's ride of LA1.3 (the rider who stands, seed 20261202, body 233
+at step 4437) once the two marks were cured. CAUSE: a link's pop goes off at the top of the move, before any
+body thinks; it felled a Sapper on the very step its own fuse ran out. The ring was live by its own clock from
+that step, `leave` spent only a ring still in its tell, so the ring hurt for the strike's time (steps 4437 to
+4444) with no body AND the body said a Dead Fuse: two blasts of one dead Sapper (l.302, "One blast per dead
+Sapper"). It is in main's code as well; his rides on main do not meet it. CURE (sapper.ts `leave`, l.321 to
+l.325): every unspent ring of the body is spent unless the body itself went off (its stage is 'strike').
+RED FIRST: tests/sim/enemies/sapper-felled-at-blast.test.ts 1 failed of 4; with the cure 4 of 4.
+PICK (sapper.ts l.315; ENEMIES-behaviours.md l.302 ranks "an already queued lethal player hit before a live
+detonation at an equal time" and names no rank for a blast's hit at that time; l.298 says of the elite that a
+lethal hit before release "replaces this entire rider threat"): a body a blast felled on that step is dead
+before its detonation, as one the player's hit felled is. Reason: the other reading gives one dead Sapper two
+blasts, which l.302 forbids. To undo: spend only a ring in its tell, as before.
+
+THE CONTRACT BUILDER'S FILE on these cures: with his marks on and Faults 1 and 2 cured, 76 passed, 3 failed
+(his two marks "expected to fail" and l.286); with the three cures and the marks out, 79 of 79.
+
+THE STORED RIDES THAT MOVE (the count the lead asked). All three are STATED: probes, held by no test.
+ a. The 23 stored files played as they lie (node tools/replay.mjs) on b00cf515 and on 39cd84e6: 0 of 23 equal
+    to their files on either (they are stale since f6d80445), and the 23 plays end on the same hash on both
+    heads. A stale ride is a blind ride, so this says little.
+ b. The six rides of replays/ recorded anew into a scratch folder (out/work/, not stored, not committed) on
+    b00cf515's src and on the cure's: the four of LA1.1 equal but for the build's word; la1-5-all-seed-0 the
+    same inputs and the same end with 6 of 146 checkpoints of another hash (from the 62nd); la7-5-all-seed-0
+    another ride from its 63rd checkpoint (clear at tick 45,347 with 3,693 kills before; clear at tick 46,710
+    with 2,669 kills after). 2 of 6 move.
+ c. THE COUNT: 13 of 23, every stored ride that is not of LA1.1 (la1-5 x7, la1-8 x4, la1-10 x1, la7-5 x1); the
+    10 of LA1.1 do not (4 of 4 recorded equal). 2 of the 13 are recorded and move; the 11 of judged/ are NOT
+    RECORDED and are counted as moving. If the cure rides the sixth round, before the ONE recording, it adds
+    no ride to make anew.
+ This is en48's scratch recording as well: on b00cf515's src the six end clear 41,625; death 15,263; clear
+ 38,252; death 16,171 after 1 rise; clear 40,990; clear 45,347.
+
+A BODY ON THE KNIGHT'S PLACE (the lead's "say in one line"): NO. By wh21 a body that walks or runs does not
+cross his centre, and a Sapper that may not arm has no leave to. STATED (a scratch probe, removed, held by no
+test of this head): on my head with the cure, the rider who stands on LA1.3, seeds 20261202 and 20261203,
+18,000 steps each: 186 and 183 Sappers left; 0 and 0 on his place; 0 and 0 inside his body's radius; the
+nearest living Sapper 0.456 L and 0.240 L. The contract builder's 14 and 20 were measured on main's rules,
+before the cure of wh21 that the sixth round carries.
+
+WHAT A PLAYER SEES. A Sapper whose fuse is lit stays where its ring is, whatever hits it: the ring, the bang
+and the bodies it throws share one middle. A Sapper he kills goes off at once, never a beat late because a
+neighbour's bang had touched it. A Sapper killed by a neighbour's bang on the instant its own fuse ran out
+leaves no ring that hurts with nobody in it: it pops once, as a link of the chain.
+
+CORRECTIONS of this record. (1) The section below says the boss roles' 41550241 holds the D6 marks of
+tests/lands/la3. His word (12:02 AM): the mark is turned in his 9ffe2ffd, which the fifth round 82a27c9b
+holds; b00cf515 stands on main, where the mark still stands, so tests/lands/la3 is red on it alone and green
+on a join over the fifth. UNKNOWN to him and to me: why the mark fails to fail on my head without his cure
+ea3ee94d. NOT TRACED. (2) Two mails of Dec 10 stamped 9:35 PM were sent near 9:34:45.
+
+READ, nothing owed. Floor reader 5 turned five lands files over my head, tests alone: 42a249a8 (one over
+4a888f61); three causes he did not turn are riders faring worse on my src (the kiter unlevelled after the
+first Ring of LA2.1; the kiter dead on LA5.2 at tick 14,815; a knight stood still by the crowd for a whole
+tell on LA7.6). The lords' builder read the Warden's five empty W1 slots on 57d8a05c: O824, nothing of my
+src. The pipeline builder turned his three in-play tests (66fcd1ee in 2ee91abe; 36ea49e3, 15 of 15 over
+b00cf515). The contract builder ran my list of 13 integration files on a join of his e20c6c5e and b00cf515:
+no fault of my head in the twelve he could judge; run-clear and stored-rides are the lead's.
+ANSWERED to the contract builder (R100, 12:36 AM): the regular Battering Rammer runs only in the strike of
+its Ram; the word is Enemy.act, state 'strike' with the card 'Ram, Telegraphed Charger'.
+
+PLACE 4a OF LA5, a paper proof, STATED (read, not measured): floor reader 5's 075d93d9 changes one thing of
+src, clip.ts `solidShare`, which gives 0 where the way ends in a solid and the share it gave before
+otherwise. It never raises a share, so no body goes further by it than before.
+
+OPEN, mine: the tougher tier under floor reader 5's 9fa3179e; plan.ts `shoveCap` a stand-in until the
+pipeline's c13dbf19 is on main; NOT TRACED: the contract's (2b), the weapons helper's 5.7e-14 of attackBeat,
+floor reader 10's found 1, the hook-ride's cause, the gatherer's death of run-clear.
+
+## Dec 10, 2026, 8:03 PM MT (clock read 8:03:02). After en47 to en51: f6d80445 struck; the ONE NEW HEAD over it
+
+Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (measured anew ALONE on the one
+sha, as en51 asks). src/data/MANIFEST.json NOT MOVED. NO RIDE STORED: all 23 stored rides move (0 of 23 equal
+on f6d80445; the src of the new head is f6d80445's and the one guard of O2886, which no ride meets) and are
+made anew ONCE by the capture and replay builder at the laying together of the sixth round (en48).
+
+WHY f6d80445 WAS STRUCK (en49, en50). tests/sim/rider/field-zoom-level-wide "a start of 1" (field-zoom-level.ts
+l.205): the ride of the bed's kiter on LA1.1 never ended inside the bed's cap. The cause is my own 7f986ea2
+(O2253, the sides of a pack by the order of its arrivals), found by floor reader 2's halving (parent 1bdf3402
+clears at step 68,643; 7f986ea2 does not). O2253 makes no body stronger: it moves which side each Flanker
+takes, so the ride is another ride. My reading ended at THE TEST, and the lead ruled so (en51): the
+whole-level rides of field-zoom-level ride the bed's gatherer, that bed alone; the rider and field builder owns
+the test and turned it (4f4265d6, rf55).
+
+THE NEW HEAD over f6d80445, a row a line, oldest first:
+ 1. e61d1bf1 (the elites' builder's, fast-forward): tests/sim/enemies/elites/second-card-real-loop.test.ts
+    alone; the Troll's stead on the real loop is said, not asked (the lead's el24). It cures the red l.213
+    of my own folders' measure on f6d80445.
+ 2. b2b06ee1 MERGE of the boss builder's 392f0ad1 (tests alone, over f6d80445, named to me by en48):
+    tests/sim/boss/wayout-real-reader.test.ts and land-rule-stored.test.ts, their seeds found anew; his
+    record work/reports/boss_builder.md rides the merge.
+ 3. d664489a MERGE of the rider and field builder's 4f4265d6 (two test commits over f6d80445):
+    5e04d4a1 tests/sim/rider/flanker-glide-ride.test.ts reads the way round the knight (O2802);
+    4f4265d6 tests/sim/rider/field-zoom-level.ts rides the gatherer (en51).
+ 4. 542e414e MERGE of the weapons helper's 03445df3: tests/sim/enemies/crowd-ends.test.ts alone, the failing
+    test of O2886.
+ 5. 8496bb80 O2886, THE CURE (src/sim/enemies/index.ts `separate`): a body whose place is no finite number
+    has no cell of the crowd's grid; the walk over the cells beside an infinite one never ended (an infinite
+    number plus one is itself), so one such body hung the tick for good. The guard throws an Error that
+    names the body's id, its body and its place before the grid is walked. RED FIRST on this worktree: the
+    helper's crowd-ends.test.ts 4 failed, 1 passed without the guard, 5 passed with it; my
+    tests/sim/enemies/crowd-ends-throw.test.ts (the words of the refusal; the NaN clause; its loop bounded
+    by a count of Map lookups) 4 failed, 1 passed without, 5 passed with.
+    PICK (BALANCE-feel.md l.248 names "enemy centres" and no body that stands nowhere): a throw, not the
+    body left out of the crowd. Reason: no call of the game lays a body with no place, so it is a broken
+    state; a throw tells it on the tick it is made, and the rides hold that nothing is thrown; left out, a
+    run would go on beside it unseen. A place that is NaN ended the tick silently before and is refused by
+    the same rule now. To undo: leave the body out of `bodies` in place of the throw.
+ 6. This record.
+
+FILES OUTSIDE MY FOLDERS in the head: none by my hand. tests/sim/enemies/elites/, tests/sim/boss/,
+tests/sim/rider/, work/reports/boss_builder.md came in by merges of their owners' own commits.
+
+WHAT A PLAYER SEES of this head beyond f6d80445: nothing, as far as the tests ride: the guard of O2886 throws
+only at a body with no finite place, and whether any ride of the lists throws it is the measure of the
+hand-in mail (a throw would be a red there, by name).
+
+THE PROBES OF THE FAULT. Every figure of this paragraph is a PROBE of mine and STATED (en51), held by no
+test; scratch copies of main's src (/tmp/wtp) and of f6d80445's (/tmp/wtq), probe files in /tmp/zz126/fz/.
+ - Seed 20261202, LA1.1 wide, view 1: main's kiter has 8 xp at tick 18,070, levels to 2 (110 ticks before
+   the first ring locks at 18,180) and takes Blight Curse; on my head it reaches the ring with 2 xp, has 6
+   in the ring and never 8, so it fights the first giant with the Greatsword alone.
+ - The six helpers that trail him are Boar Raider Swarmers at 2.40 L/s, 2 to 5 L behind: the same on main
+   (seed 20261205, ticks 19,050 to 19,500). They are not the cause.
+ - The gatherer on my head: level 7 by tick 23,880, the level ended before step 54,000.
+ - THE KITER AT THE BED'S CAP (72,000 steps), kept alive, seeds 20261202 to 20261213, MAIN against MINE:
+     main clears 4 of 12 (20261202 at 67,581; ..04 at 57,200; ..05 at 60,773; ..10 at 60,059), capped 8;
+     mine clears 3 of 12 (..04 at 55,230; ..05 at 52,297; ..10 at 58,412), capped 9.
+   Of the capped rides most never fell the first giant (main 6 of 8, mine 7 of 9): the knight ends at
+   level 1 to 4 with one to three weapons. So the kiter does not clear LA1.1 inside that cap on MAIN either
+   in two rides of three: the one seed of the test stood on a ride's luck, which is why the turn to the
+   gatherer is a rule and not a second lucky seed. tests/lands/la2/level.ts l.136 to l.141 already knows
+   a kiter may not clear.
+ - NAMED TO THE LEAD as a thing seen, not a fault of this head: a knight who reaches the first ring at
+   level 1 with the Greatsword alone seldom fells the first giant in these rides. Whether a player of the
+   first ten minutes meets that is the riders builder's measure and the lead's to weigh; I measured a bot.
+
+THE WHOLE RUN ON f6d80445 (Dec 10): stages plan, tsc, skips, own folders at both views, build, the rides
+tool, sim and boss were MEASURED ALONE (figures in the record below and in my mails of 6:12 PM and 7:12 PM).
+From 7:27 PM my probes ran BESIDE the run: the lands stage (6:59:58 to 7:32:08 PM; 86 files, 10 failed;
+1,555 passed, 23 failed, 1 expected fail; 1,927.18 s) was worked beside for its last 5 minutes and every
+stage after it wholly; the run was KILLED at 7:59:37 PM in the integration stage (40 of 116 files done) and
+is THROWN AWAY as a measure from the lands stage on. Its reds are hints, not measures; the whole run is made
+anew alone on the new sha.
+
+OTHERS' HEADS that hold tests of my rows, NOT in this head (their owners hand them):
+ - floor reader 5: 9fa3179e (O35 + O2004, tier-health.test.ts turned to en36; 12 red on main until the
+   tougher tier is built, which rides no list before the riders builder's measure and the lead's yes);
+   his one head of the tests/lands/la5 turns over my sha (en48): not handed yet.
+ - floor reader 3: 47d0fbc0 (O575's rest, tests/sim/enemies/toad-pool-place-book.test.ts).
+ - floor reader 10: d7432038 (O2916, tests/sim/enemies/elite-boar-strike.test.ts). His found 1 (an elite
+   Boar's strike seldom lands under the touch's safety; on my head his fighter was never struck): NOT TRACED.
+ - the boss roles' builder: 41550241 (warlord-la7-ride l.294 turned; and the D6 marks of tests/lands/la3).
+
+SLIPS of this stretch: stamps a minute ahead of the clock at 5:36, 6:13 and 6:56 PM (the clock is now read
+immediately before each stamp); a line of O969 (c) to the keeper at 5:59 PM written from memory, corrected
+6:02 PM; probes run beside a whole run (said to the lead at 7:42 PM; the run thrown away as above).
+
+NOT DONE, by name: the tougher tier (en35, en36); plan.ts `shoveCap` stand-in until the pipeline's c13dbf19
+is on main; O559's rest, siteFree, the Splitter's Small Child's form, O2333 (not ruled); the contract
+builder's (2b) trace and the weapons helper's 5.7e-14 of attackBeat (NOT TRACED); the lands places beyond
+floor reader 5's first reading (la2/level-1-kiter, level-7-kiter, level-10-ride, la5/giants-added-move,
+la7/huntsman-snap), which he reads to their cause after the landing builder's lot.
+
+## Dec 10, 2026, 5:29 PM MT (clock read 5:28:41). After en38 to en46: the ONE head of all my movers over main caf5e0f3
+
+Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (en46: tsc, build, the skips
+list and my own folders at both views, alone on the one sha; every other folder NOT RUN by name; the whole
+run follows on the same sha and only a difference is mailed). src/data/MANIFEST.json NOT MOVED. NO RIDE
+STORED. Every stored ride moves (0 of 23 equal on 1b7666af already); they are made anew ONCE at the round.
+
+THE HEAD, over 1b7666af (the record below), a row a line, oldest first:
+ 1. 075d93d9 THE CLIP of a push at a solid the body touches (clip.ts `endsIn`): a push the rounding let into
+    the solid takes nothing. tests/sim/enemies/clip-touch.test.ts.
+ 2. 43d11f83, 095fddb7 THE ROLES' TESTS turned on the roles' builder's yes by name (a lane's box read by
+    startOfShape; a pressed guard excused of the keep; keep test l.309). Keep 17 of 17. Tells with fell > 0
+    in the keep's rides: 2 of 8 in "plain form, seed 20261202, stands still", 0 of 8 in each of the other
+    seven. Pressed out beyond the keep: 1 of 27, 0 of 27, 0 of 29, 1 of 22.
+ 3. b9523522 + 1bdf3402 O2706 (en38): NO EVENT IS TOLD, LAID OR BORN UNTIL A BOSS'S DEATH IS OVER
+    (boss_death_hitstop_s + boss_death_fall_s; director/index.ts `Own.deathUntil`). The weapons' helper's red
+    test c7fad6b7 as it stands, tests/sim/director/no-event-over-boss-death.test.ts: 5 failed of 5, then 5
+    passed. PICK: the same hold after a Runner who got away (the plan times a death and names no time for
+    an escape). To undo: one line in `runEvents`.
+ 4. 7f986ea2 O2253 (en44): A PACK'S SIDES ALTERNATE BY THE ORDER OF ITS OWN ARRIVALS (index.ts `packSide`),
+    not by the parity of the id. tests/sim/enemies/flanker-sides.test.ts: 3 failed of 5, then 5. PICK: the
+    side opposite the youngest living body of the same body and form (the keeper's "a count" would need a bag
+    the contract does not give the enemies; this reads the same for a pack that arrives whole). To undo:
+    `packSide`.
+ 5. 542e2abd O1957 (en44): THE SUMMONER'S INNER SCREEN EDGE IS THE VIEW LESS THE TOP STRIP (summoner.ts
+    stepInView). tests/sim/enemies/summoner-strip.test.ts: 12 failed of 12, then 12.
+ 6. b030bdf7 THE FREEZE UNDER LR80, the cards and chests builder's 4dd79fda merged on my lend (en39 to en43),
+    and c48f011f my cure at the join: A STRIKE HELD WITH A FROZEN ELITE STANDS AS IT WAS CAUGHT (index.ts
+    holdStrikes: a tell with an age is held as a live one is). tests/sim/enemies/freeze-elite-strike.test.ts:
+    4 failed of 11 (the four named elites), then 11; freeze-crowd-strike 26 of 26.
+ 7. a564a8e8 THE RING'S OPEN LANE (en42, en43): MEASURED by a scratch probe (director bed, a ring due, seeds
+    1 to 3, the knight still and ridden seven ways): a body NEVER HELD was set as far as 1.19 L in one step.
+    holdGap is written anew: a body's depth in the lane is its distance to the lane's nearest edge (a side,
+    or its start at the knight); after the hold it stands no deeper than it stood (`laneDepth` of e.prev,
+    in the lane as it lies now) less the cap, enemy_sep_push_L_s a step; a body that stood out stands out.
+    tests/sim/enemies/ring-lane-cap.test.ts: 3 failed of 4, then 4. Turned with it: E's set-up clause of a
+    never-held body in freeze-crowd-strike.test.ts (my folder, by en42) and my events.test.ts gap clause
+    (per body, its depth against the tick before less the cap). PICK: the cap alone, not the cap and the
+    knight's own sideways travel: where he rides across the bearing faster than the cap (4 L/s against
+    3 L/s) bodies on the side he rides at stand a while inside the lane's edge and leave it at the cap. The
+    other reading (a body may be carried as far as the lane itself moved) keeps the lane empty and breaks
+    en43's "no farther in a step than the cap". To undo: `holdGap`.
+ 8. 84216865 + ff91ea32 THE PACK FLANKER GOES ROUND A KNIGHT WHO STANDS (wh21; l.26, l.125): index.ts
+    `roundKnight`, asked in `pursue` of a chase that heads past him to a place beside him. The weapons'
+    helper's test 2d1aade5 byte for byte: 16 failed of 33, then 32; the last is the walk OUT of him after a
+    Cut-in that the card carried into him (0.185 L past his centre), turned by its writer (ade2325d): 33.
+    PICK: the way keeps the two body circles apart (the body's radius and rider_body_radius_L), and no
+    farther than the goal itself stands from him. Why not the touch's distance (the body's radius and
+    rider_hurt_radius_L, where O969 ends a chase): a way at that distance would land a touch in passing.
+    Why the lane's recovery is not asked to carry the body off him: l.134 and l.141 have the body at its
+    "landed feet" (my lanes.test.ts holds it unmoved in its Recovery; built once, it reddened lanes, bile,
+    ridges and shards, and was taken out before any commit).
+    WHAT IT MOVED IN TESTS: an elite's pair set at the middle of its range walked to its half first; its
+    first cut then began 0.803 L from him, not 0.770, landed 0.697 L from him, and the follow-up was skipped
+    by l.141's range (0.70). Against a knight who stands a second cut follows only from 0.70 to 0.80 L (the
+    card's own arithmetic: range 0.70 to 1.60, travel 1.50). Eight clauses are set by the card now
+    (tests/sim/enemies/pair-start.ts, the helper's): sand-ridges, shatter-shards, lingering-bile (2) by him;
+    chevrons l.154 and land-frame l.209 by me (point 13); glamour.hounds by the rule's cap (HIS pick: on
+    LA7.3 the cap is 1, so one hound of two shows a copy). No expect moved in the seven.
+ 9. 9b595cec THE BURROWER PULLS CLEAR OF A KNIGHT IT BROKE OUT UNDER (O2807; l.462, l.470): hand.ts
+    `offKnight`, asked in burrower.ts's recovery. The helper's test 37221c09 byte for byte: 8 failed of 17,
+    then 17. PICK: straight off him, no farther a step than the separation's cap, until its circle is off
+    his body circle; a solid and a root stop it. To undo: the call.
+10. 57d8a05c THE ONE MERGE OF MAIN caf5e0f3. Knots: index.ts l.30/l.31 (both imports kept, as the data's
+    builder named it), tests/tools/skips.list.ts (main's three rows of O2597 out, my O559 row stands).
+11. b63dd250 the riders' field builder's 4da577a2 (heavy-hold.test.ts) merged at his word.
+12. 8ba6b534 the weapons' helper's 8d4decff merged (the six clauses; steel_pulse_loop.test.ts as the weapons'
+    builder has it; shove-ride.test.ts). His earlier 25e755ce knotted with main in steel_pulse_loop and was
+    not merged.
+13. The two clauses of point 8 (chevrons, land-frame), and c8225582 THE CUT-IN'S RIDE ASKS THE CARD'S BOX
+    (tests/sim/integration/cut-in-ride.test.ts l.133 clause and its header line, on the contract's builder's
+    yes of 5:09 PM MT, within his bounds): 4 failed of 54 before (the helper's measure), 54 of 54.
+
+PICKS NEW IN src/ OVER 1b7666af: 5 of mine (director/index.ts 1; hand.ts 1; index.ts 3: packSide, holdGap,
+roundKnight) and 3 of E's that came with 4dd79fda (index.ts). The Shove's stand-in `shoveCap` (plan.ts)
+STANDS: main caf5e0f3 holds no measure of the Shield Shove's cap yet (the data's c13dbf19 is not on main).
+
+KNOWN RED ON THE HEAD, word for word in the mail: the two ride replays (tests/sim/director/walls-ride.test.ts
+l.310, tests/sim/enemies/rally-under-strip-count.test.ts l.187) and the elites' builder's PIN of a seeded
+real-loop ride, tests/sim/enemies/elites/second-card-real-loop.test.ts l.213 ("then the pin has moved again,
+and it is set anew by a measure", its own header): his to set anew at the round, named to him.
+
+FOUND, NOT MINE, named to the owners:
+- A: the contract's judge (freeze-hold-ride.test.ts of a6fdba52, run untracked over c48f011f): 87 tests, 7
+  failed, 79 passed, 1 expected fail, 192.92 s; all 7 one cause: the boss body 1168, LA1.5 seed 20261202,
+  steps 12876 to 12882, frozen (stunUntil) and in none, begins the tell of Keg Lob and its hazard 150
+  appears. LR67 (BALANCE-build.md l.96): the boss's hand; the contract's builder traces it on my head.
+- O2842 (the Freeze is laid after the enemies move, so a standing strike is live for the rider's step of
+  that step): the loop's order (src/sim/loop/sim.ts l.374 to l.392) leaves the enemies no step after the
+  Freeze. NOT CURABLE in src/sim/enemies. My pick, asked of the riders' field builder at 5:06 PM MT:
+  takeHits (src/sim/rider/index.ts l.2361) passes over a live hazard of the enemies whose maker is held on
+  this tick in the strike of that attack. The other way is a door of the contract.
+- O2886 (the elites' builder, 5:18 PM MT): `separate` never ends where a body's place is infinite. No play
+  lays a body there; not in this head. NOT BUILT. My pick when it is taken: a guard that throws.
+- f10bf1a6 (floor reader 4): not merged; it stands 272 commits over main on the app builder's line and
+  touches no file of mine (the lead's yes, en46).
+
+NOT DONE: O559's rest; siteFree; the helper Splitter's Small Child's form; O2333; the tougher tier (after
+the riders' table); the lands' rows (la2 kiter l.64/l.70/l.65, la3 level-10-ride, la5 elite-cards and
+boss-cards-ride-1): their owners are not live, asked of the lead who turns them; the contract's (2b) (a
+Cut-in box 0.0059 L inside his hurt circle): NOT TRACED.
+
+SLIPS, said: two mails stamped 3:34 and 3:35 PM MT while the clock read 3:33:12 to 3:33:56; the merge of
+4dd79fda was committed without the trailer and amended at once, before any push. A pre-run of my own
+folders on b63dd250 (5:04 to 5:24 PM MT, alone) is quoted nowhere as a measure: it found the reds of point
+8 and the pin.
+
+## Dec 10, 2026, 11:17 AM MT (clock read 11:17:19). After en33 (2), the lead's el22 and en35: three rows joined to the head of ALL my movers: the Shield Shove's cap (O2718), an elite's card under its regular's cap, the second owed gold runner (O2014); the tougher tier's measure
+
+Branch agent/enemies-boxes still, over 4245a91a (the record below; its rows 1 to 4 stand as written). The sha
+and the WHOLE MEASURE stand in the hand-in mail. src/data/MANIFEST.json NOT MOVED. NO RIDE STORED. Every
+stored ride moves as before (23 of 23), made anew ONCE by the capture builder. No file of work/ but this.
+
+THE WHOLE RUN THROWN AWAY: begun 9:33:20 AM MT alone on 4245a91a, stopped by me 9:54:42 AM MT when en33 gave
+the head three more things; its finished stages were plan-values and tsc 0 and nothing of it is quoted.
+
+WHAT IS NEW, a row a line:
+
+5. O2718, THE SHIELD SHOVE'S CAP (en33, point 2; FOUND by the contract builder: two Shoves at once on LA1.2).
+   ENEMIES-behaviours.md l.167: "one active, with a second allowed from LA6 onward only on a different rider
+   approach angle". src/sim/enemies/index.ts `capOf`: the Shove's own count (1 under LA6, 2 from it);
+   `approachLets`, asked after postLets in the body's thought. src/sim/enemies/plan.ts `shoveCap`,
+   `SHOVE_CARD`; reads.ts ORDER_WORDS.
+   Failing test first: tests/sim/enemies/shove-cap.test.ts (3ea5b738: 14 failed of 18; 18 passed with
+   df65d0b9). lesson.test.ts l.193: the pair that shows two at once outside a beat is two Boar Raiders now
+   (two Ogre-Knights are one active by their card), the third body an Ogre-Knight.
+   PICK 1 (the data holds no measure of the Shove's cap: its "one" and "a second" are words of the card's
+   When): `shoveCap` reads the sentence by its form and throws where the form is gone. Asked of the pipeline
+   builder at 10:01 AM MT: three named measures (cap, capLater, capLaterFromLand). To undo: read the measures.
+   PICK 2 (l.167 names "a different rider approach angle" and no angle): two bearings are of different
+   approaches when they lie farther apart than the two fans' halves together (two Shield Shoves: 70 degrees).
+   Reason: turned onto one apex the two fans then share no direction, so no one approach of the knight runs
+   into both; it adds no number. To undo: the angle in `approachLets`.
+6. AN ELITE'S CARD UNDER ITS REGULAR'S CAP ("same cap": l.92 Raking Pair, l.141 Crossing Pair, l.179 Braced
+   Shove). Before, an elite of the three own behaviours had the land's WarningBudget alone. index.ts
+   `capCard`: an elite's card is counted under its regular's card; `capOf` reads that card's cap;
+   `approachLets` holds the Braced Shove with the Shield Shove.
+   Failing tests first: the weapons' helper's tests/sim/enemies/elite-same-cap.test.ts (42b5a05e, blob
+   49605ae2: 16 failed of 25 on this line, 11 on main; 25 passed with a80e5d77) and my
+   elite-one-count.test.ts (c09c3280: 3 failed of 3; 3 passed).
+   PICK (the three lines say "same cap" and not whether the elite's attack is counted with the regulars' or
+   beside them): ONE count. Reason: a cap of the behaviour's attacks in progress that an elite stood beside
+   would let more of them stand at once than the cap names. To undo: `capCard` returns the body's own card.
+   A named elite is not touched (a hand plays him).
+7. O2014, THE SECOND OWED GOLD RUNNER (the lead's el22 of 10:13 AM MT: "BALANCE.md l.328 ... BINDS for the
+   second owed runner"). src/sim/director/index.ts runEvents: `stepsLeft`, `goldOwed`, `runnerFirst` in the
+   place of `lastStep`: the runner is asked before the kinds on as many of the last steps as runners are owed.
+   Failing test first: the elites' builder's tests/sim/director/gold-two-owed.test.ts (e81ba363, blob
+   6fecdf74: 1 failed of 3; 3 passed with 20142d99); my gold-two-owed-hold.test.ts (f065dfc2: 3 failed of 4
+   with the kinds not held; 4 passed). gold-last-step.test.ts 4 passed, not turned.
+   PICK (the ruling names no way; l.500 "One live Plunderer in a level at a time" and `gold_runner_escape_s`
+   keep the first on the field past the gap, so on the last step the second may not come yet): where the
+   runner is asked first and waits on the one before him, no kind is told on that tick, and he comes on the
+   first tick the other is gone if the clear window has not opened. Never two on the field, never nearer
+   than the gap. Cost, said: on such a last step a kind that was due is not told and the level ends without
+   it. In the test's bed the second came 20.3 s after the first (printed, held as an order alone).
+   To undo: drop `held` in runEvents.
+8. O2704, a hold: the elites' builder's tests/sim/enemies/rule-carriers-lessons.test.ts (25fc8df9, blob
+   b3245855), 5 passed on this head. No src of it.
+
+9. tests/sim/director/lesson-late-tell.test.ts TURNED, read to its cause (517d00b7). It waited for a late
+   tell of the director's own run (tick 18,315 on LA4.5). With row 6 that run brings no Splitter's tell on
+   LA4.5 in the whole level (STATED, a probe of 11:13 AM MT: none on LA4.5, LA6.5, LA8.5 in 36,000 ticks;
+   tick 21,489 on LA5.5), so its hook ran to the level's end: 240,000 ms passed, alone 268.98 s. Now the
+   late tell is set by the test's hand on the first tick after the beat's end (one regular Splitter stood
+   within its card's reach of the knight; it tells on the next tick). The clause is as it was. 4 passed, 6.3 s.
+   Read as no fault of the game: in that bed the knight stands and kills nothing, 343 to 433 bodies ring
+   him, and before row 6 one Splitter of 49 told once in the level.
+
+A SCRATCH RUN THROWN AWAY, my slip: the own tests at 0.75 were started twice by me and ran side by side
+(10:25:51 and 10:25:59 to 10:56:07 AM MT, 1,807 s and 1,808 s for a run of about 1,010 s). Nothing of its
+times is quoted. Its reds, each read: the two ride-replaying tests and row 9's hook.
+
+PICKS in src/sim/enemies and src/sim/director without the folders and files that are not mine: 229 in 29
+files (225 before: rows 5, 6 and 7 add four).
+
+THE TOUGHER TIER (en35, en36), NOT IN THIS HEAD: measured first and mailed 10:18 AM MT: the level step of
+the data carries no 1.6 (hpGrowth equals the two steps' product on all 80 levels; level 5 to 6 is x1.0662 on
+every land; a probe, thrown away, no test holds it). RULED by en36: health by each behaviour's own line (up a
+class: l.88, l.137, l.212, l.250, l.287, l.373, l.421, l.447; kept: l.175, l.325, l.473, l.500; l.395 the
+caster alone as Raise), damage and experience by tier2_dmg and tier2_xp, the 1.6 nowhere. To be built on a
+line of its own cut from main, one setting undoing it, in no list before the rider's builder has measured
+levels 6 to 10 and the lead has said yes.
+
+LENDS of this stretch: the weapons' helper: src/sim/director/index.ts l.793 (the Stampede's lane in its tell,
+capsule to box) with a new test, and the capsule lines of tests/sim/director/events.test.ts, stampede-ring
+.test.ts, walls.test.ts; NOT sweep.test.ts. None of it is in this head.
+
+NEXT, by the lead's word: the tougher tier (its own line from main); then O2706 (en37: an event let go on
+the step of a boss's death; measure which it is first).
+
+NOT DONE: O559's rest, siteFree, the Cut-in's sides (O2253), the helper Splitter's Small Child, O2333's cure
+(none ruled). Named to the keeper, no row of mine: a Pack Flanker crosses the knight's body in pursuit
+(STATED, a probe); Crow Sweep 26 tells above the view's top; BILE_CARRIERS (la3.ts l.25) says two of its
+row's three lessons by its own word.
+
+## Dec 10, 2026, 9:32 AM MT (clock read 9:32:28). After en32 (Rule 24, 6): ONE head of ALL my movers: the boxes in the place of the last stand-in capsules (O778, O780), the planted strike (O708), the chase that ends at touch (O969); the helpers' tests taken in
+
+Branch agent/enemies-boxes, over my handed head 2861646944794e09520502308da5027dff080d3f (itself over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c by one merge, never rebased). The sha and the WHOLE MEASURE of it
+stand in the hand-in mail: this record is written before the head it names is measured.
+src/data/MANIFEST.json NOT MOVED. NO RIDE STORED. EVERY STORED RIDE MOVES (23 of 23: the boxes hurt at their
+corners, a planted strike takes no push, a chase stops at the touch): they are made anew ONCE, by the capture
+builder, at the laying together of a round with the other movers (the lead's en32). No file of work/ but this.
+
+THE FIGURES OF THE HEAD BEFORE (2861646944794e09520502308da5027dff080d3f, agent/enemies-toad-lesson, handed
+8:04 AM MT; the record of 5:12 AM owed them): MEASURED alone, 5:13:12 to 8:02:41 AM MT: tsc 0; own
+(tests/sim/enemies, tests/sim/director) 260 files, 6,543 passed at the view 0.75 and 6,540 at 1.00, 0 failed;
+build 0; the stored rides 23 of 23 equal; tests/lands 85 files, 1,572 passed, 5 expected fail; integration
+105 files, 1,196 passed; the ride tests 47 files, 1,074 passed; the marks 261 files, 4,138 passed; skips PASS.
+The lead's form check of it ended 8:25 AM MT and it IS LISTED for the round in hand (en32).
+
+WHAT THIS HEAD HOLDS, a row a line:
+
+1. O778, THE BOXES IN THE PLACE OF THE STAND-INS: every lane and strip of the regulars hurts by its card's
+   rectangle, corner to corner; what hurts, what is told and the hazard's mark are one rectangle.
+   src/sim/enemies/charger.ts l.77, l.105, l.138 (Ram, Turnback Ram); crow.ts l.111, l.188 (Crow Sweep);
+   index.ts `laneShape` (Cut-in, Crossing Pair; `laneMark` folded into it); splitter.ts `boxOf` l.125 (Shell
+   Snap, Elite Shell Snap); burrower.ts `stripBox` l.90, `stripsTouch` (Fissure). hand.ts: `laneStandIn` and
+   `LaneCapsule` are gone (to undo: git, 4a108afd).
+   Failing tests first: the helper's tests/sim/enemies/lane-boxes.test.ts (8967056a, 24 cases) and my
+   card-marks.test.ts (a96eb53a: 2 failed of 4 before efffb715). Tests of mine that held the capsule by name
+   read the rectangle now: charger, crow, burrower, burrower-walls, burrower-root, burrower-root-push, lanes,
+   splitter, land-calls (the Ram's three), director/sweep.
+   PICK (two strips of a Fissure are asked whether they touch; the contract has no test of box on box): the
+   separating-axis test of two rectangles, in burrower.ts `stripsTouch`. Reason: it is exact for two
+   rectangles and adds no number. Controls MEASURED: `stripsTouch` always false, and always true, each reds one
+   test of burrower.test.ts.
+   NOT TURNED, said as it is: src/sim/director/index.ts l.793, the Stampede's lane in its tell is a capsule
+   still (it never hurts: endAt is liveAt; its mark is the box already); at a wall it is drawn in by its
+   half width. Not a row of mine yet: named to the keeper.
+2. O780: src/sim/enemies/lands/shared.ts `disksOf` l.70 reads a box shorter than wide along its longer side;
+   the helper's tests/sim/enemies/box-readers-held.test.ts (28f3b4ba) holds every reader of a box, a case a
+   reader.
+3. O708, THE STRIKE'S HALF: src/sim/enemies/skirmisher.ts l.440, `planted` says the tell and the strike. A
+   push moves no Skirmisher or Toad in the strike of its shot. The failing test first is the weapons'
+   helper's tests/sim/enemies/strike-planted.test.ts (c10110e7: 2 failed of 2; 2 passed with 43165bc0).
+   MY READING, by Rule 24 (1): a fault, by BUILD-34 point 2 ("through the tell and the strike of the moves
+   l.36 names").
+4. O969, THE CHASE ENDS AT TOUCH (the lead's ruling of 8:47 AM MT, en32). src/sim/enemies/index.ts `touching`
+   and `pursue`: a body whose chase heads for the knight himself takes no stride while its circle is on his
+   hurt circle. No new setting. tests/sim/enemies/chase-touch.test.ts, 10 cases: 3 red without the cure.
+   PICK 1 (the ruling: "at touch ... the touch itself stays as l.27 has it"; my line of 8:05 AM had said the
+   sum of the two body radii): the knight's HURT circle (`rider_hurt_radius_L`), l.27's own. His body circle
+   is the larger of his two, so a body stopped at it would stand clear of the hurt circle and never touch
+   him. To undo: the radius asked in `touching`.
+   PICK 2 (l.125: a Pack Flanker heads "toward that side", not for the knight): it walks as it did. A way
+   round the knight was tried and taken out: with a prop beside him an elite hound stood still (its tells 6
+   to 2 in 1,500 ticks of a probe, STATED). To undo: `to === state.rider.pos` in pursue.
+   FIGURES, STATED (a probe of mine, every roster body of the eight lands, regular and elite, 1,500 ticks
+   beside a knight who stands; no test holds them): nearest centre in pursuit, before 0.000 L and after:
+   Swarmer 0.520 (elite 0.720), Heavy Shieldbearer 0.650 (elite 0.740); the tells each body began are the
+   same before and after for every body. On the real loop (elite-boar-reach.test.ts, printed, held as
+   counts only): the elite Boar Raider against the knight who stands, nearest 0.715 L on seed 20261202
+   (before: 0.000, inside his body circle 381 of 793 ticks).
+   Three cases of mine turned, each read to its cause first: tests/sim/enemies/pack.test.ts l.96 (the front
+   stood on the rider's own spot); cards.test.ts l.110 (before, the elite Boar chased the test's re-set
+   rider off the field and laid four marks in the watch; now it stands at touch, lays ten, and the tenth's
+   live tick, 1,223, lies past the watch's 1,200: a mark still in its tell at the watch's end is not read
+   for a live tick); land-frame.test.ts l.136 (the body that must walk stood inside the touch: it is set
+   down at the far end of its card's reach).
+5. THE HELPERS' TESTS, taken as handed, each sha named in its commit: O780 28f3b4ba (floor reader), O778
+   8967056a, O748 c054c2dc (helpers-budget.test.ts), O969 efc4c42f and O645 fa819034 (the elites' builder:
+   elite-boar-reach, elite-boar-la1), O559 185ddb8f (floor reader 9: glamour-reservation.test.ts, 7 passed
+   and ONE NEW EXPECTED FAIL to my name, "O559 OWED: through a Glamour step that a Freeze holds past
+   StartGap no other body of the card begins a tell", with its row in tests/tools/skips.list.ts), O708
+   c10110e7 (the weapons' helper), O35 f8fc8887 and O575 114e3df0 (floor reader 5: tier-health.test.ts,
+   toad-pool-place.test.ts, the two files alone), O1035 787a6756 (floor reader 7:
+   rally-under-strip-count.test.ts, the file alone).
+   O1035's FIGURE, MEASURED by floor reader 7 on main's tree (RALLY_STRIP_RIDES=all, 8:18:58 to 8:38:25 AM
+   MT, 24 passed of 24, 23 of 23 stored rides): every card tells 11,410, under the HUD 182; Shield-Wall Rally
+   tells 455, under 82 (wholly 61, partly 19, part 2); Rally tells 412, under 73; Crow Sweep tells 579, under
+   26, all 26 off the view above its top; Pin the Shadow 2, under 1. O559's figure, his floor reader 9's:
+   StartGap 15 ticks against a step of 14 keeps the clause without a Freeze; 0 of 41 steps broke it.
+
+KNOWN RED ON THIS HEAD, word for word, and nothing else: the tests that replay a stored ride (they are equal
+again when the rides are made anew). In my folders, two:
+- tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-death.json of LA1.1 plays
+  equal at every checkpoint and at its end";
+- tests/sim/enemies/rally-under-strip-count.test.ts, "judged/la1-5-none-seed-20261203-phone-sideways.json:
+  played from its file to its last checkpoint, equal to the file's; its tells are counted and printed".
+The others, outside my folders, are named in the hand-in mail from the whole measure.
+
+WHAT A PLAYER SEES:
+- A charging boar's lane, a crow flock's lane, a hound's cut, a burrower's crack and a pod's snap hurt
+  everywhere inside the rectangle that is drawn, its four corners too, and nowhere outside it.
+- A crossbowman or a toad that has begun its shot is not shoved aside by a blow before the shot leaves.
+- A boar, an ogre-knight or an elite that has caught a knight who stands stops against him and hurts him by
+  its touch; it stands in him no more. When he rides off it follows.
+
+PICKS OF THIS HEAD: 4 (burrower.ts `stripsTouch`; skirmisher.ts O708 by reading; index.ts `touching`;
+index.ts pursue, the Pack Flanker), and 2 in tests (chase-touch.test.ts). PICK count of my files: 225 in 29 files (223 before the chase).
+
+LENT, by my yes: O827's fourth clause (the SAFE of an optional slot; ruled by the lead 8:47 AM MT: "the
+plans own Keep a way out ... as built, asked when an optional slot is resolved; no new rule and no new
+number") to the weapons' helper, 9:00 AM MT: src/sim/director/plan-of-level.ts and index.ts where the slot
+is resolved, a new test under tests/sim/director/, minute-rows.test.ts l.133 alone. The three carrier lists
+of src/sim/enemies/lands/la2.ts, la3.ts, la6.ts to the data's builder, 8:50 AM MT, for the swap to the
+table's cells alone (over his data head agent/data-views-carriers by his word of 9:01 AM). He handed it to
+the lead 9:20 AM MT: agent/pipeline_builder-lent-carriers e86d4dfc3a44b8eff0fef062adc4ba671565e7cf (his
+measure, not mine; this head touches none of the three files, so the two join without a clash).
+
+NOT DONE: O559's rest (the reservation; the lead's word); O2014; O2333's cure; O2253's sides; the Small
+Child's form; O1035's cure (the figure alone is in); the Crow Sweep's 26 tells above the view's top, to read
+(`underHud` has no upper line); the Stampede's tell capsule (row 1); a way round the knight for a Pack
+Flanker (row 4); the fileBody swap of src/sim/director/file.ts l.31 to l.35 after the pipeline's 67f3bb8f
+lands, and the unread `_data` of fileGapL and fileMost after 3e4dfc09.
+
+SLIPS, owned: two stamps of this morning were written without a clock read (8:08 and 8:12 for about 8:05
+and 8:06 AM MT; said to the lead, noted by him in en32).
+
 ## Dec 10, 2026, 5:12 AM MT (clock read 5:12:44). en28: ONE head for the round after round C: the Toad's lesson (O33's last clause), O34 closes, Land 3's helpers clause; the record's order mended (en25)
 
 Branch agent/enemies-toad-lesson, over main 57b00891ece29f0883179de1aeb3f2093a1a3a6c (round C of T63, merged
