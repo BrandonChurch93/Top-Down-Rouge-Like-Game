@@ -323,7 +323,14 @@ describe('Pause and its prompts (exact-rules G6)', () => {
   }
   const prompt = (which: 'leave' | 'endRun' | 'restart', answer: 'ask' | 'confirm' | 'cancel'): InputBody[] => [{ type: 'prompt', prompt: which, answer }];
 
-  it.each(['endRun', 'restart'] as const)('"%s" ends the run only after its own confirm; Cancel goes back to Pause and ends nothing', (which) => {
+  // TURNED Dec 10, 2026, 10:08 PM MT (the lead's order ct87; floor reader 7's fault 21, his red 21508a1c,
+  // tests/app/end-run-cancel-returns-to-leave.test.ts): this clause held "Cancel goes back to Pause" for
+  // 'endRun' as for 'restart', against the plan. game-plan/GAME-PLAN-exact-rules.md l.169: "| End the run or
+  // Restart confirm | Leave or Pause respectively | Cancels without banking or restarting |"; l.103 (G6):
+  // "Leave asks `SAVE AND LEAVE`, `END THE RUN` or `CANCEL`".
+  const BACK_TO = { endRun: 'leave', restart: 'menu' } as const;
+
+  it.each(['endRun', 'restart'] as const)('"%s" ends the run only after its own confirm; Cancel goes back to Leave or Pause respectively (exact-rules l.169), makes no checkpoint and ends nothing', (which) => {
     const sim = paused();
     sim.step(prompt(which, 'confirm')); // no confirm without the ask
     expect(sim.state.run.end).toBeNull();
@@ -331,15 +338,36 @@ describe('Pause and its prompts (exact-rules G6)', () => {
     expect(sim.state.run.pause).toEqual({ stage: which });
     sim.step([{ type: 'resume' }]); // Resume is a row of Pause, not of the prompt
     expect(sim.state.run.pause).toEqual({ stage: which });
-    sim.step(prompt(which, 'cancel'));
-    expect(sim.state.run.pause).toEqual({ stage: 'menu' });
+    const back = sim.step(prompt(which, 'cancel'));
+    expect(sim.state.run.pause).toEqual({ stage: BACK_TO[which] });
     expect(sim.state.run.end).toBeNull();
+    // "Cancels without banking or restarting": the cancel writes nothing and the world stands.
+    expect(back.checkpoints).toEqual([]);
+    expect(back.worldTick).toBe(false);
     sim.step(prompt(which, 'ask'));
     const report = sim.step(prompt(which, 'confirm'));
     expect(sim.state.run.end?.route).toBe(which);
     expect(sim.state.run.phase).toBe('ended');
     expect(report.checkpoints.map((c) => c.why)).toEqual(['end']);
     expect(report.worldTick).toBe(false);
+  });
+
+  it('End the run asked from the Leave prompt and cancelled stands on the Leave prompt again (exact-rules l.169), whose own Cancel goes back to Pause; a Cancel of a prompt that is not the open one moves nothing', () => {
+    const sim = paused();
+    sim.step(prompt('leave', 'ask'));
+    sim.step(prompt('endRun', 'ask'));
+    expect(sim.state.run.pause).toEqual({ stage: 'endRun' });
+    sim.step(prompt('leave', 'cancel')); // the Leave prompt is not the open one
+    expect(sim.state.run.pause).toEqual({ stage: 'endRun' });
+    sim.step(prompt('endRun', 'cancel'));
+    expect(sim.state.run.pause).toEqual({ stage: 'leave' });
+    sim.step(prompt('endRun', 'cancel')); // the confirm is closed: its Cancel moves nothing
+    expect(sim.state.run.pause).toEqual({ stage: 'leave' });
+    sim.step(prompt('leave', 'cancel'));
+    expect(sim.state.run.pause).toEqual({ stage: 'menu' });
+    expect(sim.state.run.end).toBeNull();
+    sim.step([{ type: 'resume' }]);
+    expect(sim.state.run.pause).toBeNull();
   });
 
   it('Save and leave makes the paused checkpoint and ends nothing; End the run can be asked from the Leave prompt', () => {
