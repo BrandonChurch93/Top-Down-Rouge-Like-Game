@@ -6,13 +6,20 @@
 // Where the focus stood inside the old list, it goes to the open tabs plate too (l.317: the focus never rests
 // on a hidden thing). This is a working pick on l.314, which names the start and not the moment of the
 // change").
+// NARROWED by the lead's ruling fr7zy of Dec 11, 2026, 1:12 PM MT, (a), a working pick: "After a change of tab
+// the focus goes to the plate of the tab now open where it stood on a tabs plate or on a thing of the list
+// that left. Where it stood on a control that is still drawn and live after the change and is the same
+// control, it KEEPS the focus. Why: no line of the plan asks a player to lose the control he holds when he
+// looks at another tab. So part 3 of your test narrows: it asks the tabs plate only where the first control
+// under the rail left with its list; read from the composed file whether a control stays, and type none."
 //
 // WHAT A PLAYER MEETS WHERE THIS FILE FAILS. He plays by the keys or a controller. The Store opens with the
 // focus on `WEAPONS`, the tab open. He presses Next tab (`E`, `RB`): the Armour shows, and the ring still
 // stands on `WEAPONS`. He presses Confirm to act on what he sees and is sent back to the Weapons. The same on
 // the Settings, the Outfitter, the Codex and the Pause, at every step along the rail and back along it by
-// Previous tab (`Q`, `LB`). And where his focus stood on a control under the rail, Next tab leaves it on a
-// control of the new list (or of the screen), not on the plate of the tab that opened.
+// Previous tab (`Q`, `LB`). And where his focus stood on a thing of the list that left (a row of the
+// Settings, an item of the Store), Next tab leaves it on a thing of the new list, not on the plate of the tab
+// that opened.
 //
 // THE PLAN. game-plan/GAME-PLAN-settings.md l.314: "On tabbed screens (Settings, Store, Outfitter, Codex,
 // Pause), focus starts on the active tab or category rail, moves right/down into the content list or grid,
@@ -32,8 +39,10 @@
 //      after every change the focus stands on the tab now open;
 //   2. after each of those changes Confirm opens no other tab than the one shown (one press after each change,
 //      on a page of its own, so that a tab opened astray does not hide the next);
-//   3. the focus on the first control under the rail, Next tab at each step along the rail: the focus stands on
-//      the tab now open.
+//   3. the focus on the first control under the rail, Next tab at each step along the rail: where that control
+//      left with its list, the focus stands on the tab now open; where the composed file still bears it live
+//      after the change (the same control: its id), the focus stays on it. Which of the two is read from the
+//      composed file after the change; none is typed.
 // THE CONTROL, green before and after: every press of Next tab and Previous tab opens the tab beside the one
 // open (asked in each test before the focus is read), and the rail bears more than one tab.
 // NOT HELD HERE: the arrows and the D-pad of the Settings, which move the focus along the rail and open no
@@ -117,10 +126,12 @@ function page(window: string, device: Device, screen: Screen) {
   const confirm = (): void => press(KEY.confirm, 'confirm');
   const tabs = (): string[] => [...new Set(controls().filter((c) => c.role === TAB_ROLE && c.enabled).map((c) => c.id))];
   const open = (): string | undefined => controls().find((c) => c.role === TAB_ROLE && c.picked === true)?.id;
+  /** The composed file bears this control live (src/ui/compose.ts, `enabled`: not covered, not spent, not off). */
+  const bears = (id: string): boolean => controls().some((c) => c.id === id && c.enabled);
   /** The focus walked on, a stop a press, until it stands on a control that is no tab: the first under the rail. */
   const under = (): string | null => { for (let i = 0; i <= controls().length && tabs().includes(String(on())); i += 1) next(); return tabs().includes(String(on())) ? null : on(); };
   const to = (id: string): boolean => { for (let i = 0; i <= controls().length && on() !== id; i += 1) next(); return on() === id; };
-  return { at, on, nextTab, previousTab, confirm, tabs, open, to, under, where: () => `${core.screen().id}/${String(core.screen().moment)}` };
+  return { at, on, nextTab, previousTab, confirm, tabs, open, bears, to, under, where: () => `${core.screen().id}/${String(core.screen().moment)}` };
 }
 /** A page of a screen with the focus on its open tab and `presses` changes of tab taken: Next tab while a tab stands beside, then Previous tab. */
 function changed(window: string, device: Device, screen: Screen, presses: number) {
@@ -196,11 +207,12 @@ describe('OWED (O3165), the focus on the open tab: Confirm after a change of tab
   }
 });
 
-describe('OWED (O3165), the focus on a control under the rail: after Next tab it stands on the tab now open', () => {
+describe('OWED (O3165), the focus on a control under the rail: after Next tab it stands on the tab now open where that control left with its list, and stays on the control where it is still borne live (the ruling fr7zy, (a))', () => {
   for (const window of WINDOWS) for (const device of DEVICES) {
     it(`${window}, ${device}: along the rail of each tabbed screen`, () => {
       const astray: string[] = [];
       let changes = 0;
+      let left = 0;
       for (const screen of SCREENS) {
         const p = page(window, device, screen);
         const rail = p.tabs();
@@ -210,11 +222,15 @@ describe('OWED (O3165), the focus on a control under the rail: after Next tab it
           p.nextTab();
           expect(p.open(), `${p.at}: Next tab opened the tab beside`).toBe(rail[i]);
           changes += 1;
+          // The control he held is still borne live: it keeps the focus. It left with its list: the open tab's plate takes it.
+          const stays = p.bears(from!);
+          if (!stays) left += 1;
+          const owed = stays ? from! : rail[i]!;
           const now = p.on();
-          if (now !== rail[i]) astray.push(`${p.at}: Next tab from ${from!} opened ${rail[i]!} (${p.where()}): the focus stands on ${String(now)}`);
+          if (now !== owed) astray.push(`${p.at}: Next tab from ${from!} (${stays ? 'still borne live' : 'left with its list'}) opened ${rail[i]!} (${p.where()}): the focus stands on ${String(now)}, owed ${owed}`);
         }
       }
-      console.log(`tab-focus: ${window}, ${device}: focus under the rail: ${changes} changes of tab, ${astray.length} left the focus off the tab now open`);
+      console.log(`tab-focus: ${window}, ${device}: focus under the rail: ${changes} changes of tab, the control left with its list at ${left}; ${astray.length} left the focus where it is not owed`);
       expect(astray).toEqual([]);
     }, TEST_MS);
   }
