@@ -1,5 +1,32 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 130: A FILE OF LAND 8 IS READ BY ITS FILE IN THE GIANTS' MARKS TEST (THE LANDING BUILDER'S lb-98)
+
+WRITTEN 6:29 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this
+commit over f0b76724 (J 126). A test and this record alone: no line of the game is touched. NO MOVER.
+Never rebased, never forced.
+
+THE RED (the landing builder, 6:13 PM MT; measured again here on main caf5e0f3 + f0b76724, log
+/tmp/q18/gmf-red.log): tests/sim/boss/giant-marks-free.test.ts, clause 3, 2 red of 19: LA8.4, fight 0, seed
+20261202 (4 lines) and seed 20261203 (5 lines), each "enemy_la8_marble_acolyte ... stands 0.8 L (or 1.6 L)
+off the nearest told mark". On f0b76724 alone the file was 19 of 19.
+
+THE CAUSE: THE TEST'S, NOT THE GAME'S. Main holds since my head was cut the land's rule for the called of
+Land 8 (src/sim/enemies/formation.ts, `called`; the keeper's row O2391; the lead's bb15): the Giant Marble
+Acolyte's card says by name (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219) "the six arrive in files
+of up to three, 0.80 L apart", and the rule's owner's PICK sets the first of a file on its mark and the
+others behind it, outside the wall. My clause 3 read every helper against a told mark and so named the
+second and third of a file as off their marks. Every mark told was a free place in both rides (42 of 42).
+
+THE CURE (the test alone): the first body of a file (the one farthest along the file's bearing among those
+born with it) is held to a told mark as every helper is; each other body of the file is held to stand
+straight behind its first, against the bearing. How far apart is the rule's own and is not read.
+
+RAN: the file on main caf5e0f3 + f0b76724 with the cure: 19 of 19 (LA8.4: 2 helpers on marks and 4 behind
+them, seed 20261202; 6 and 5, seed 20261203; log /tmp/q18/gmf-green.log); tsc 0 there; the file on this
+head alone: 19 of 19 (no file is set there: 0 behind). NOT RAN: any other file; the stored rides (no line
+of the game moved).
+
 ## J 126: THE OUTRIDER FORK TELLS NO ENTRY MARK WHERE A GUARD CANNOT STAND (O2753 FOR LAND 4). NO MOVER
 
 WRITTEN 3:23 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-la4-marks, this

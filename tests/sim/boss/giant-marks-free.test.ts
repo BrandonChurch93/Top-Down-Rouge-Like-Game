@@ -27,15 +27,19 @@
 //      free place for the body of the regular it calls, by the field's own word; and every helper that steps
 //      in at such a call, farther from the knight than the clearance and its own body, stands on a point the
 //      call told.
+//      A body the land's rule sets in a file behind another born with it (Land 8, the Giant Marble Acolyte,
+//      whose card says by name that the called "arrive in files of up to three": see `firstOf`) is held to
+//      stand straight behind its file's first, and the first to a point told.
 // NOT HELD HERE: a helper the frame sends through the wall because the knight stood nearer its mark than the
-// clearance (src/sim/boss/index.ts, entryOf; tests/sim/boss/entry-call.test.ts); what a land's rule makes of
-// the born (landRuleCalled).
+// clearance (src/sim/boss/index.ts, entryOf; tests/sim/boss/entry-call.test.ts); what else a land's rule
+// makes of the born (landRuleCalled): how far apart a file stands, its march and its release.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { bossOwn } from '../../../src/sim/boss/index';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { Ctx, LevelId, State, Vec } from '../../../src/sim/contract/index';
+import type { Ctx, Enemy, LevelId, State, Vec } from '../../../src/sim/contract/index';
+import { FILE_KEY } from '../../../src/sim/enemies/formation';
 import { buildModules, createSim, makeFixture } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { bossFixture, enter, hookMeasure, own, planNumber, rideRound, tick, until } from './helpers';
@@ -67,6 +71,43 @@ const GIANTS: { level: LevelId; fight: number; land: number }[] = levels.flatMap
     lv.fights.flatMap((x, fight) => (x.giantOf?.[NONE] === CALLER ? [{ level: `LA${land.number}.${lv.level}` as LevelId, fight, land: land.number }] : [])),
   ),
 );
+
+/**
+ * A helper's file of the land's rule, as its bag holds it (src/sim/enemies/formation.ts, FILE_KEY: the file's
+ * number and its bearing); null for a helper in no file.
+ */
+function fileOf(e: Enemy): { id: number; x: number; y: number } | null {
+  const w = e.ai[FILE_KEY];
+  if (w === undefined || w === null || typeof w !== 'object' || Array.isArray(w)) return null;
+  const { id, x, y } = w;
+  return typeof id === 'number' && typeof x === 'number' && typeof y === 'number' ? { id, x, y } : null;
+}
+
+/**
+ * The first body of a helper's file among those born with it: the one farthest along the file's bearing. The
+ * helper itself where it is in no file, or is its file's first.
+ * WHY (game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, the Giant Marble Acolyte's Warcry Rally: "Called
+ * Acolytes: they carry the land rule as their regular does: the six arrive in files of up to three, 0.80 L
+ * apart"; formation.ts, `called`, the PICK of its owner on the keeper's row O2391: "the first of a file enters
+ * on its mark and the others leave theirs for their places behind it, outside the wall"): the land's card says
+ * by name that the others of a file do not stand on a mark. So the first of a file is held to a told mark as
+ * every helper is, and each other body of it is held to stand straight behind its first, against the bearing.
+ * How far behind is the rule's own measure and is not read here.
+ */
+function firstOf(e: Enemy, born: readonly Enemy[]): Enemy {
+  const w = fileOf(e);
+  if (w === null) return e;
+  const along = (b: Enemy): number => b.pos.x * w.x + b.pos.y * w.y;
+  return born.filter((b) => fileOf(b)?.id === w.id).reduce((a, b) => (along(b) > along(a) ? b : a), e);
+}
+
+/** Whether a body of a file stands straight behind the file's first, against the file's bearing. */
+function behind(e: Enemy, first: Enemy): boolean {
+  const w = fileOf(e)!;
+  const dx = first.pos.x - e.pos.x;
+  const dy = first.pos.y - e.pos.y;
+  return dx * w.x + dy * w.y > HAIR && Math.abs(dx * w.y - dy * w.x) < HAIR;
+}
 
 /** The body radius of a land's regular of a behaviour, by its health class (as src/sim/enemies/bodies.ts reads a body). */
 function radiusOf(land: number, behaviour: string): number {
@@ -201,6 +242,7 @@ describe('a giant\'s Warcry Rally tells no entry mark where a helper cannot stan
         let calls = NONE;
         let marks = NONE;
         let helpers = NONE;
+        let filed = NONE;
         let from = -ONE;
         let told: Vec[] = [];
         let liveAt = -ONE;
@@ -224,17 +266,27 @@ describe('a giant\'s Warcry Rally tells no entry mark where a helper cannot stan
               if (to !== undefined && (to.x !== m.x || to.y !== m.y)) wrong.push(`the call of tick ${from} tells a mark at (${m.x}, ${m.y}) that is no free place for a body of ${body} L: the field moves it ${far(to, m)} L`);
             }
           }
+          const born: Enemy[] = [];
           for (const e of state.enemies) {
             if (e.form !== 'helper' || known.has(e.id)) continue;
             known.add(e.id);
             // A helper of the call steps in on the tick its tell ends.
-            if (state.clock.tick !== liveAt) continue;
+            if (state.clock.tick === liveAt) born.push(e);
+          }
+          for (const e of born) {
+            // A body the land's rule set in a file behind its first (see `behind`) is read by its file.
+            const first = firstOf(e, born);
+            if (first !== e) {
+              filed += ONE;
+              if (!behind(e, first)) wrong.push(`${e.body} of tick ${state.clock.tick} carries the file of the body ${first.id} and does not stand straight behind it`);
+              continue;
+            }
             helpers += ONE;
             const off = Math.min(...told.map((m) => far(m, e.pos)));
             if (off > HAIR && far(e.pos, state.rider.pos) > clearance + e.radius) wrong.push(`${e.body} of tick ${state.clock.tick} stands ${off} L off the nearest told mark, ${far(e.pos, state.rider.pos)} L from the knight`);
           }
         }
-        console.log(`  ${where.level}, fight ${who}, seed ${seed}: ${calls} calls, ${marks} marks, ${helpers} helpers stepped in at them; ${wrong.length} wrong`);
+        console.log(`  ${where.level}, fight ${who}, seed ${seed}: ${calls} calls, ${marks} marks, ${helpers} helpers stepped in at them, ${filed} more set behind them in a file of the land's rule; ${wrong.length} wrong`);
         expect(calls, 'calls of the giant were told').toBeGreaterThan(NONE);
         expect(wrong).toEqual([]);
       });
