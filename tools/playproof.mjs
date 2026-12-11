@@ -57,6 +57,15 @@
 //                         start's Pause is gone on a real machine is UNKNOWN by this leg (the lead's ruling, Dec 3, 9:56 PM MT).
 //       --throttle RATE   with --frames alone: the legs under the browser's own CPU throttle (the page's thread RATE times slower)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
+//   --chest-choice last   with --live: the rider answers a chest's choice of more changes than one with the LAST change
+//                         on show, not the first (bots/policy.ts answers the first alone): a choice that is opened
+//                         and then taken is met by a ride of the proof (row O3074). Not with --gate. Each
+//                         route of the record says `chestChoices` { pressed, more, notFirst }: the choices the
+//                         rider's answer pressed, those with more cards than one, those not answered by the first.
+//                         Under this word a card the page's list cuts (given not enabled: under the list's foot)
+//                         is brought into view first, as a player does it (row O3119): with keys or a pad the
+//                         focus goes to it and one picture is drawn, so the page moves its list; with a finger
+//                         the list is dragged. `chestChoices.brought` counts those.
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
@@ -362,6 +371,162 @@ export function chestOwnPress(controls) {
   }
   return null;
 }
+
+/**
+ * What the proof's state-reading rider can be told to answer on a chest's choice (--chest-choice): `first`, the
+ * rider's own answer (bots/policy.ts `answerChest`: the first change on show, the one that stands open when the
+ * chest arrives), and `last`, the last change on show where more than one stands: a choice that is opened and
+ * then taken (game-plan/rulings/LR487.md l.213 (f): "A tap on a closed choice opens it; a tap on the open one
+ * takes it [...]; with a controller or keys, moving the focus opens and confirm takes").
+ * PICK (row O3074; game-plan/rulings/LR487.md l.213 names no choice a rider of the proof takes, and
+ * tests/capture/playproof-choice-rider.test.ts l.21 leaves it: "Which rider, by which seed or by which option of
+ * the proof, is the cure's pick"): the LAST on show, told by an option of the proof's own. It is another than
+ * the first on every chest of more changes than one, needs no seed and no number, and touches nothing of bots/,
+ * so no stored ride and no ride of the gate moves. To undo: drop the option, the second word here and the two
+ * lines of the rider's text that read it.
+ */
+export const CHEST_CHOICES = ['first', 'last'];
+
+/**
+ * The word of --chest-choice, or undefined where it is not given. It goes with --live, never with --gate (the
+ * gate rides the rider as it stands), and names one of CHEST_CHOICES.
+ * @param {{ [word: string]: unknown }} a the words of the command line
+ */
+export function chestChoiceOf(a) {
+  const word = a['chest-choice'];
+  if (word === undefined) return undefined;
+  if (a.gate !== undefined) throw new Error('--chest-choice does not go with --gate: the gate plays the built site by the state-reading rider, as it stands.');
+  if (!a.live) throw new Error('--chest-choice goes with --live.');
+  if (!CHEST_CHOICES.includes(String(word))) throw new Error(`--chest-choice takes one of ${CHEST_CHOICES.join(', ')}, not "${String(word)}".`);
+  return String(word);
+}
+
+/**
+ * One answer of the rider's laid into a ride's count of its chest's choices (playRoute; row O3074): `pressed`,
+ * the choices his own answer pressed; `more`, those that stood with more cards than one on show; `notFirst`,
+ * those that pressed another card than the first. Counts of the ride, no number of the game: a record whose
+ * `notFirst` is 0 has shown no choice answered otherwise than by the first, whatever word it was started with.
+ * An answer that is no chest's choice changes nothing.
+ * @param {{ pressed: number, more: number, notFirst: number }} count
+ * @param {{ type: string, prompt?: string, position?: number }} input the rider's answer
+ * @param {readonly { id: string }[]} controls the controls on show when it is pressed
+ */
+export function countChestChoice(count, input, controls) {
+  if (!(input.type === 'prompt' && input.prompt === 'chestChoice')) return count;
+  count.pressed += 1;
+  if (controls.filter((c) => SEAM.controls.isCard(c.id)).length > 1) count.more += 1;
+  if (input.position > 0) count.notFirst += 1;
+  return count;
+}
+
+/**
+ * What the proof says when the rider gives the same answer step after step and the page stays as it stands
+ * (playRoute, LIVE_STALL). Two cases, told apart (row O3074; MEASURED on main 567ee9a4, Dec 11, 2026, 6:37 AM
+ * MT: a chest of three changes on the moment choice_many_scrolling, the page's list giving the third card as
+ * not enabled): `waited` null, the proof pressed the answer's control each time and the page did not take it;
+ * `waited` given, the page's list held no enabled control for the answer, so the proof, which presses nothing
+ * the page says takes no press, pressed nothing at all. The second is no word on what the page takes.
+ * @param {{ inputs: object[], screen: { id: string, moment?: string }, again: number, step?: number, waited: { id: string | null, controls: { id: string, enabled: boolean }[] } | null }} o
+ */
+export function stallWords({ inputs, screen, again, step, waited }) {
+  if (waited === null) return `The page does not take the rider's ${JSON.stringify(inputs)} on the screen ${screen.id} (pressed ${again} times, step ${step}).`;
+  const there = waited.controls.find((c) => c.id === waited.id);
+  const list = waited.controls.map((c) => `${c.id}${c.enabled ? '' : ' not enabled'}`).join(', ') || 'none';
+  return `The page gives no control that takes a press for the rider's ${JSON.stringify(inputs)} on the screen ${screen.id}/${screen.moment}: ${waited.id} ${there ? 'not enabled' : 'not there'} in its list (${list}). The proof presses no control the page gives as not enabled, so nothing was pressed for it in ${again} steps (step ${step}).`;
+}
+
+/**
+ * The list of the page that cuts a control (row O3119): of `lists` (the page's door window.game.lists(): each
+ * list's box in the canvas's pixels, how far it can move, `over`, and has, `at`, and its way, `axis`), the one
+ * in whose row the control stands, past whose foot or above whose head the control's middle lies, and which can
+ * still move that way. Null where none is: the control is then not enabled for another reason than its list,
+ * and the proof brings nothing.
+ * MEASURED on main 567ee9a4's built page, Dec 11, 2026, 7:16 AM MT (seed 5 of LA1.1, phone upright, keys,
+ * --chest-choice last): the list "ready changes" (y 646.5, height 1423.5, over 1266, at 0) and the third card
+ * of a chest of three at y 2490, given not enabled (src/app/game.ts, the door `controls`: a control its list
+ * cuts is given so).
+ * @param {{ x: number, y: number, width: number, height: number }} control
+ * @param {readonly { name: string, x: number, y: number, width: number, height: number, over: number, at: number, axis?: 'x' | 'y' }[]} lists
+ */
+export function cutByList(control, lists) {
+  for (const list of lists) {
+    const [way, long, row, wide] = list.axis === 'x' ? ['x', 'width', 'y', 'height'] : ['y', 'height', 'x', 'width'];
+    const beside = control[row] + control[wide] / 2;
+    if (beside < list[row] || beside >= list[row] + list[wide]) continue;
+    const middle = control[way] + control[long] / 2;
+    if (middle >= list[way] + list[long] ? list.at < list.over : middle < list[way] && list.at > 0) return list;
+  }
+  return null;
+}
+
+/**
+ * How far a list is to move to show a control it cuts, in the list's own pixels, positive down the list (or
+ * along the row): the control's middle to the middle of the list's box, and no further than the list has left
+ * either way.
+ * PICK (row O3119; no plan line says where in its list a card stands when a player has brought it): the
+ * middle of the box, so the card stands off the list's soft ends. The page's own road for the keys' focus
+ * shows the control whole and no more (src/app/inputs/lists.ts `placesFor`); on the page measured both come to
+ * the list's end. To undo: this one line.
+ */
+export function bringBy(control, list) {
+  const [way, long] = list.axis === 'x' ? ['x', 'width'] : ['y', 'height'];
+  const want = control[way] + control[long] / 2 - (list[way] + list[long] / 2);
+  return Math.max(-list.at, Math.min(list.over - list.at, want));
+}
+
+/**
+ * PICK (properties of the proof, no number of the game): a finger that drags a list lands and lifts in the
+ * middle half of the list's box (a quarter of its length in from each end), so it stays inside the list and off
+ * its ends; and one drag is sent as so many moves, so the page meets a finger that moves and no jump.
+ */
+const DRAG_REACH = { from: 1 / 4, to: 3 / 4 };
+const DRAG_MOVES = 8;
+
+/**
+ * The roads of a finger that drags a list `by` of its pixels (bringBy): each from a point of the list's box to
+ * another, in the canvas's pixels, against the way the list is to move (the window follows the finger:
+ * src/app/inputs/lists.ts `dragged`), no road longer than the middle half of the box, as many as the way needs.
+ * @returns {{ from: { x: number, y: number }, to: { x: number, y: number } }[]}
+ */
+export function fingerRoads(list, by) {
+  const [way, long, row, wide] = list.axis === 'x' ? ['x', 'width', 'y', 'height'] : ['y', 'height', 'x', 'width'];
+  const beside = list[row] + list[wide] / 2;
+  const [head, foot] = [list[way] + list[long] * DRAG_REACH.from, list[way] + list[long] * DRAG_REACH.to];
+  const roads = [];
+  for (let left = Math.abs(by); left > 0; ) {
+    const go = Math.min(left, foot - head);
+    const [from, to] = by > 0 ? [foot, foot - go] : [head, head + go];
+    roads.push({ from: { [row]: beside, [way]: from }, to: { [row]: beside, [way]: to } });
+    left -= go;
+  }
+  return roads;
+}
+
+/**
+ * The control of the rider's answer that the proof brings into view before it presses it (row O3119): a card
+ * that is there and given as not enabled, and only under the word --chest-choice of another answer than the
+ * first. Null otherwise.
+ * PICK (the lead's word on row O3074, Dec 11, 2026, 6:48 AM MT: "no stored ride moves by it, which was my one
+ * term"): the bringing rides with that word alone, so a ride of the gate, whose rider answers the first card,
+ * is played to the letter as before. To undo: drop the first condition.
+ * @param {{ chestChoice?: string } | null} live
+ * @param {string | null} id the control of the rider's answer
+ * @param {readonly { id: string, enabled: boolean }[]} controls
+ */
+export function cutCardOf(live, id, controls) {
+  if (live === null || live.chestChoice === undefined || live.chestChoice === CHEST_CHOICES[0]) return null;
+  if (id === null || !SEAM.controls.isCard(id)) return null;
+  const control = controls.find((c) => c.id === id);
+  return control === undefined || control.enabled ? null : control;
+}
+
+/**
+ * What the proof starts its state-reading rider with (playRoute): the facts of buildLiveRider, the run's seed,
+ * and what he answers on a chest's choice (CHEST_CHOICES; the first where --chest-choice is not given).
+ * @param {{ facts: object, chestChoice?: string }} live
+ * @param {number | null} seed
+ */
+export const riderStartOf = (live, seed) => ({ ...live.facts, seed, chestChoice: live.chestChoice ?? CHEST_CHOICES[0] });
 
 /** The inputs of an open reward (a hand, a chest, a prompt): what a rider answers with, and what a press on a wrong control sends. */
 export const ANSWER_KINDS = ['pick', 'reroll', 'banish', 'hold', 'skip', 'confirm', 'cancel', 'prompt'];
@@ -859,7 +1024,7 @@ export function fingerDevice(opened, grid, stick) {
   return driver('touch', opened, grid, stick);
 }
 
-function driver(input, { page, cdp }, grid, stick, settle = null) {
+export function driver(input, { page, cdp }, grid, stick, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -877,11 +1042,18 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
   let used = false;
   const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
   const readFocus = () => call(page, 'focus');
-  /** Goes to a control one move at a time, with the controls of each moment, and confirms on it. */
-  const walk = async (what, control, controls, screen, look, next, confirm) => {
+  /**
+   * Goes to a control one move at a time, with the controls of each moment, and confirms on it.
+   * `cut` (row O3119, bring below): the control is one its list cuts, which the page gives as not enabled and
+   * its focus goes to all the same; it is followed as one that takes a press, `confirm` is then the picture
+   * that lets the page move its list, and a focus that does not come to it is said by false and not thrown.
+   */
+  const walk = async (what, control, controls, screen, look, next, confirm, cut = false) => {
     if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+    const seen = (all) => (cut ? all.map((c) => (c.id === control.id ? { ...c, enabled: true } : c)) : all);
     for (let moved = 0; ; moved++) {
-      const now = moved === 0 || !look ? { screen, controls } : await look();
+      const read0 = moved === 0 || !look ? { screen, controls } : await look();
+      const now = { screen: read0.screen, controls: seen(read0.controls) };
       if (!now.controls.some((c) => c.id === control.id && c.enabled)) return false;
       const reckoned = focus.on(now.screen, now.controls);
       // The page's focus, read: null where no key and no button was used yet (a press then takes the first
@@ -897,6 +1069,7 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
       // The page's own focus did not come to the control in a round of moves and one more: said with the screen
       // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
+      if (moved > now.controls.length && cut) return false;
       if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}: on the screen ${now.screen.id}/${now.screen.moment} the focus stands on ${read ?? reckoned[0]} after ${moved} moves${read !== null ? ' (the page\'s own focus, read)' : ''}.`);
       await next();
       focus.move(now.screen, now.controls, 1);
@@ -913,6 +1086,10 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
       async press(control, controls, screen, look) {
         if (SEAM.controls.isCard(control.id) && screen.id === SEAM.screens.hand) { await tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id))); return true; }
         return walk('keyboard', control, controls, screen, look, () => tap(SEAM.keys.next), () => tap(SEAM.keys.confirm));
+      },
+      // A card its list cuts (row O3119): the focus goes to it, and one picture lets the page move its list to it.
+      bring(control, controls, screen, look, { show }) {
+        return walk('keyboard', control, controls, screen, look, () => tap(SEAM.keys.next), show, true);
       },
       async steer(x, y) {
         const want = keysOf(x, y);
@@ -949,6 +1126,21 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
         await touch('touchStart', [at]);
         await touch('touchEnd', []);
         return true;
+      },
+      // A card its list cuts (row O3119): the finger drags the list by its roads (fingerRoads), one picture is
+      // drawn, and the page's own word says whether its list moved.
+      async bring(control, controls, screen, look, { list, by, show, lists }) {
+        await lift();
+        for (const road of fingerRoads(list, by)) {
+          const from = await pagePoint(page, road.from.x, road.from.y);
+          const to = await pagePoint(page, road.to.x, road.to.y);
+          await touch('touchStart', [from]);
+          for (let i = 1; i <= DRAG_MOVES; i++) await touch('touchMove', [{ x: from.x + ((to.x - from.x) * i) / DRAG_MOVES, y: from.y + ((to.y - from.y) * i) / DRAG_MOVES }]);
+          await touch('touchEnd', []);
+        }
+        await show();
+        const now = (await lists()).find((l) => l.name === list.name);
+        return now !== undefined && now.at !== list.at;
       },
       async steer(x, y) {
         if (x === 0 && y === 0) return lift();
@@ -989,6 +1181,10 @@ function driver(input, { page, cdp }, grid, stick, settle = null) {
     connect: () => page.evaluate(() => window.__proofPad.connect()),
     press(control, controls, screen, look) {
       return walk('controller', control, controls, screen, look, () => button(SEAM.pad.next), () => button(SEAM.pad.confirm));
+    },
+    // A card its list cuts (row O3119): as the keys.
+    bring(control, controls, screen, look, { show }) {
+      return walk('controller', control, controls, screen, look, () => button(SEAM.pad.next), show, true);
     },
     async steer(x, y) {
       await page.evaluate((values) => window.__proofPad.axes(values), axesOf(x, y, grid));
@@ -1111,6 +1307,9 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   let next = 0;
   let picked = 0;
   let collected = 0;
+  // The chest's choices the rider's own answer pressed (row O3074, countChestChoice), and `brought`: how often
+  // the proof brought a card its list cut into view before the answer could be pressed (row O3119).
+  const chestChoices = { pressed: 0, more: 0, notFirst: 0, brought: 0 };
   let aim = { x: 0, y: 0 };
   let steered = false;
   let minute = clock.minute;
@@ -1130,6 +1329,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       if (!SEAM.screens.results.includes(screen.id)) await keep(`${routeName}-minute${String(minute).padStart(2, '0')}`);
     }
   };
+  /** The lists of the screen laid, by the page's own door (src/app/game.ts `lists`); none on a page without it. */
+  const listsNow = () => page.evaluate(() => (typeof window.game?.lists === 'function' ? window.game.lists() : []));
   const pressHere = async (id) => {
     const controls = await controlsNow(screen);
     const control = needControl(controls, id, `the screen ${screen.id}`);
@@ -1142,7 +1343,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   let textChanged = false;
   if (live) {
     await page.addScriptTag({ path: live.script });
-    await page.evaluate((o) => window.__proofRider.start(o), { ...live.facts, seed: tape.seed });
+    await page.evaluate((o) => window.__proofRider.start(o), riderStartOf(live, tape.seed));
     let same = 0;
     asked = [];
     let again = 0;
@@ -1181,6 +1382,8 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       if (r.inputs.length === 0) continue;
       await meet(screen, clock);
       const stoodAt = `${clock.step}`;
+      // The control an answer of this round waited on with nothing pressed (stallWords), or null.
+      let waited = null;
       for (const input of r.inputs) {
         if (input.type === 'steer') { aim = { x: input.x, y: input.y }; asked.push({ step: clock.step, x: aim.x, y: aim.y }); await device.steer(aim.x, aim.y); continue; }
         const controls = await controlsNow(screen);
@@ -1202,11 +1405,20 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
             control = chestOwnPress(controls);
             own = false;
             if (input.prompt === 'chestCollect') collected -= 1;
-            if (control === null) continue;
+            if (control === null) {
+              // A card its list cuts is brought into view as a player brings it (row O3119, cutCardOf): the
+              // proof's own doing and no answer of the rider's, who gives his answer again after it.
+              const cut = typeof device.bring === 'function' ? cutCardOf(live, id, controls) : null;
+              const list = cut === null ? null : cutByList(cut, await listsNow());
+              if (list !== null && (await device.bring(cut, controls, screen, look, { list, by: bringBy(cut, list), show: () => picture(() => call(page, 'renderGame')), lists: listsNow })) !== false) { chestChoices.brought += 1; continue; }
+              waited = { id, controls: controls.map((c) => ({ id: c.id, enabled: c.enabled })) };
+              continue;
+            }
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
           if (own && answer !== null) answers.push(answer);
+          if (own) countChestChoice(chestChoices, input, controls);
           await device.press(control, controls, screen, look);
         }
         // A finger that pressed left the stick: the heading he holds is given again once the ride shows
@@ -1219,7 +1431,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
       const said = `${screen.id}/${JSON.stringify(r.inputs.filter((i) => i.type !== 'steer'))}`;
       again = said === lastSaid && r.inputs.some((i) => i.type !== 'steer') ? again + 1 : 0;
       lastSaid = said;
-      if (again > LIVE_STALL) throw new Error(`The page does not take the rider's ${JSON.stringify(r.inputs)} on the screen ${screen.id} (pressed ${again} times, step ${clock?.step}).`);
+      if (again > LIVE_STALL) throw new Error(stallWords({ inputs: r.inputs, screen, again, step: clock?.step, waited }));
       same = `${clock?.step}` === stoodAt ? same + 1 : 0;
       if (same > LIVE_CHUNK) throw new Error(`The page takes no step on the screen ${screen.id} after the rider's ${JSON.stringify(r.inputs)}.`);
     }
@@ -1307,7 +1519,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
   const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length, list: viewInputs.slice(0, 4).map((i) => ({ ...i })) };
   return {
     route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view, options,
-    picked, collected, steers, answers: taken, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+    picked, collected, chestChoices, steers, answers: taken, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
 
@@ -1381,9 +1593,11 @@ export function liveRiderEntry(up) {
 import { buildData } from '${up}/src/sim/index';
 const data = buildData();
 let mind = null;
+// --chest-choice last (tools/playproof.mjs, CHEST_CHOICES): the last change on show is answered, not the rider's first.
+let last = false;
 const key = (show) => { const s = show.screen(); const c = show.clock(); return c === null ? 'none' : [s.id, s.moment, c.minute, c.handNo, c.overlay, c.paused, c.ended].join('/'); };
 window.__proofRider = {
-  start(o) { mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
+  start(o) { last = o.chestChoice === ${JSON.stringify(CHEST_CHOICES[1])}; mind = makeMind({ ...RIDES_WITH, data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
   // Steps until the rider has something to send, or the screen, the open reward or the minute changes.
   ride(max) {
     const show = window.showcase;
@@ -1397,7 +1611,11 @@ window.__proofRider = {
       if (inputs.length) {
         // A chest's choice is pressed by its place among the choices on show.
         const overlay = state.run.overlay;
-        inputs = inputs.map((i) => (i.type === 'prompt' && i.prompt === 'chestChoice' && overlay && overlay.kind === 'chest' ? { ...i, position: i.choice === null ? -1 : overlay.choices.findIndex((c) => JSON.stringify(c) === JSON.stringify(i.choice)) } : i));
+        inputs = inputs.map((i) => {
+          if (!(i.type === 'prompt' && i.prompt === 'chestChoice' && overlay && overlay.kind === 'chest')) return i;
+          const choice = last && i.choice !== null && overlay.choices.length > 1 ? overlay.choices[overlay.choices.length - 1] : i.choice;
+          return { ...i, choice, position: choice === null ? -1 : overlay.choices.findIndex((c) => JSON.stringify(c) === JSON.stringify(choice)) };
+        });
         break;
       }
       show.advanceUntil(1);
@@ -1887,12 +2105,13 @@ export const WORDS = {
   fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
   level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
   levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
-  'text-change': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
+  'text-change': 'value', 'chest-choice': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
 };
 
 /** The command. @param {{ _?: string[], [word: string]: unknown }} [a] the words of the command line (tools/lib.mjs, args) */
 export async function main(a = args()) {
   knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
+  const chestChoice = chestChoiceOf(a);
   if (a.lands !== undefined) return lands(a);
   if (a['side-by-side'] !== undefined) return sideBySide(a);
   const fake = Boolean(a.fake);
@@ -1935,6 +2154,10 @@ export async function main(a = args()) {
     // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
     if (a.seed !== undefined) tape.seed = Number(a.seed);
     const live = a.live ? await buildLiveRider(rules, tape.level) : null;
+    if (chestChoice !== undefined && live) {
+      live.chestChoice = chestChoice;
+      if (chestChoice !== CHEST_CHOICES[0]) console.log(`playproof: CHEST CHOICE ${chestChoice}: on a chest's choice of more changes than one the rider answers the last change on show, not his own first (bots/policy.ts, answerChest); the proof presses its card`);
+    }
     if (a['text-change'] !== undefined) {
       if (!live) throw new Error('--text-change goes with --live.');
       live.textChange = Number(a['text-change']);
@@ -2127,7 +2350,7 @@ export async function main(a = args()) {
         console.log(line);
       }
     }
-    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
+    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned, ...(chestChoice !== undefined && chestChoice !== CHEST_CHOICES[0] ? { chestChoice } : {}) }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
     console.log(`playproof: ${failed ? (stoppedAt !== null || results.some((r) => r.pastTime) ? 'NOT GREEN' : 'FAIL') : stoppedAt !== null ? 'NOT GREEN' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
     if (gate !== null) {
       // The record the gate reads (npm run gate -- --phase N, the line PLAY). The site's sum is taken before
