@@ -42,11 +42,14 @@
 //   3. the focus on the first control under the rail, Next tab at each step along the rail: where that control
 //      left with its list, the focus stands on the tab now open; where the composed file still bears it live
 //      after the change (the same control: its id), the focus stays on it. Which of the two is read from the
-//      composed file after the change; none is typed.
+//      composed file after the change; none is typed. The change is Next tab while a tab stands beside the one
+//      open after the walk under the rail, Previous tab from the last (the walk itself opens groups on the
+//      Settings once the row O3167 is cured).
 // THE CONTROL, green before and after: every press of Next tab and Previous tab opens the tab beside the one
 // open (asked in each test before the focus is read), and the rail bears more than one tab.
 // NOT HELD HERE: the arrows and the D-pad of the Settings, which move the focus along the rail and open no
-// group today, so no change of tab is theirs (l.297 "Arrows/`Q`/`E` switch category" is asked of the lead);
+// group today (l.297 "Arrows/`Q`/`E` switch category": the row O3167, its own red,
+// tests/app/settings-rail-arrows-open-the-group.test.ts on the head agent/floor_reader_7-settingsrail);
 // tests/app/tab-switch-keeps-focus-near.test.ts and tests/app/codex-tab-keeps-focus.test.ts (fault 32), which
 // take "the tab it opened or a control of that list" and are turned in the cure's commit (the same ruling);
 // the ring drawn; a built page.
@@ -219,15 +222,20 @@ describe('OWED (O3165), the focus on a control under the rail: after Next tab it
         for (let i = 1; i < rail.length; i += 1) {
           const from = p.under();
           expect(from, `${p.at}: the focus comes to a control under the rail`).not.toBeNull();
-          p.nextTab();
-          expect(p.open(), `${p.at}: Next tab opened the tab beside`).toBe(rail[i]);
+          // The tab open is read after the walk under the rail and the change goes to a tab that stands beside
+          // it: Next tab, or Previous tab from the last. (On the Settings the walk itself opens groups once the
+          // row O3167 is cured: the arrows open the group the focus passes.)
+          const stood = rail.indexOf(p.open()!);
+          const beside = stood < rail.length - 1 ? stood + 1 : stood - 1;
+          if (beside > stood) p.nextTab(); else p.previousTab();
+          expect(p.open(), `${p.at}: the change of tab opened the tab beside`).toBe(rail[beside]);
           changes += 1;
           // The control he held is still borne live: it keeps the focus. It left with its list: the open tab's plate takes it.
           const stays = p.bears(from!);
           if (!stays) left += 1;
-          const owed = stays ? from! : rail[i]!;
+          const owed = stays ? from! : rail[beside]!;
           const now = p.on();
-          if (now !== owed) astray.push(`${p.at}: Next tab from ${from!} (${stays ? 'still borne live' : 'left with its list'}) opened ${rail[i]!} (${p.where()}): the focus stands on ${String(now)}, owed ${owed}`);
+          if (now !== owed) astray.push(`${p.at}: ${beside > stood ? 'Next' : 'Previous'} tab from ${from!} (${stays ? 'still borne live' : 'left with its list'}) opened ${rail[beside]!} (${p.where()}): the focus stands on ${String(now)}, owed ${owed}`);
         }
       }
       console.log(`tab-focus: ${window}, ${device}: focus under the rail: ${changes} changes of tab, the control left with its list at ${left}; ${astray.length} left the focus where it is not owed`);
