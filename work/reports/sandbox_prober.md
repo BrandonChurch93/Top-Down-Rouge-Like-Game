@@ -2,6 +2,202 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 10, 2026, 11:22 PM (clock read) MT: THE FIFTH HELD BY THE PLAYED CHECK OF PICTURE MEMORY: MY READING OF THE LANDING BUILDER'S PRINT (THE BOUND IS RIGHT, THE WEIGHT IS THE PAGE'S OWN TEXTURES OF THE CUT LISTS), THE PROBES WHOLE; THE CUT SINCE 8:39 PM (SIX SEATS MORE), THREE FINDINGS, MY SLIPS
+
+How to read this entry: MEASURED is what I ran or read on my own seat tonight; STATED is a seat's own figure from its mail; READ is read in a file or a print and not ridden; ESTIMATE, UNKNOWN, NOT RUN, NOT DONE as they say. The part of the evening between 8:39 PM and 11:03 PM is written from my notes of it, not from the mails themselves, which I no longer hold word for word: where a figure of that part is not one I can look at again tonight it is marked FROM MY NOTES.
+
+### The rulings read since the entry of 8:39 PM (the lead's; quoted where I hold the words)
+- pr57 (8:51 PM): "The rule of the cut is restated from now: a new list may newly draw files only where the draw is meant, counted and named by folder to you first, every blob of it already stands in the seats store (0 missing, no fetch), and the seat stands over 1,600 MB free after it. A draw nobody meant is still a stop." My go names the head the counts were read on. The giants painter's ten files go on my list of files not true in a cut tree. The sheets builder's two lines for my played check: not now, my pick, a row after both have landed. My rule for any seat with a blob it cannot fetch stands (the one command once without the no-fetch flag, meant, df before and after).
+- sa76 (9:21 PM): "Your git rule stands as you wrote it: a merge --ff-only under the no-fetch flag takes --no-stat, and a stop after the word Fast-forward is no fault."
+- sa77 (9:41 PM), sa78 (9:51 PM): the lead's own seat; its tree /tmp/v/t48 removed by my lines, 1,161 -> 3,168 MB free (STATED). "The fresh clone beside the old one in a quiet hour: YES as a row, built and measured on your seat first; not tonight."
+- sa79 (10:39 PM): yes to a cut on the scaffold builder's seat. OVERTURNED by sa80 after I found that no other seat I had named holds the originals whole.
+- sa80 (10:57 PM): "The scaffold builder takes NO cut; his seat stays the one that holds the originals whole; he rides single files, and no whole run with the lay test rides there under 2,400 MB. His 314 MB of evidence pictures stay." After the fifth is on main I read the landing builder's seat and say in one mail which ONE seat can be kept whole for whole runs at the least cost, with its figures. The file-over-folder finding stays in my record "as a check for every fitted list".
+- sa81 (11:06 PM): the fifth is held by my check; "no change of the check, the cap or the tripwire"; three questions, one mail to the landing builder and the lead. Answered 11:17 PM (below).
+- sa82 (11:20 PM): the answer serves; the bracket measured at 11:18 PM that the app builder's line, merged at point 2, brings it (56.6 to 156.2 MB sideways, 61.8 to 116.3 iPad: the lead's figures); my quick proof runs on floor reader 8's seat; the probes that read the peak files go into this record with their paths.
+
+### THE FIFTH HELD: what I was asked and what I read (no ride made on my seat)
+The landing builder's mail of 11:04 PM (his measures, STATED): on the laid head 49237f27f4a9d1d201853a314111d40a71d5d074 (82a27c9bf61b195c8541768756e095b4bdfadf82 on trial/t65-cures plus three commits of tests) `node tests/doorways/picture-memory-check.mjs --write`, alone, 10:29 to 11:02 PM, exit 1, 120 PASS and 3 FAIL: the bound 296.9 MB on the ipad and 329.5 MB on the sideways phone against the tripwire of 290; and on the sideways phone the page holds 286.9 MB with the menus shown and the land then loaded, over the ledger's 273.9 MB.
+
+What I had to read it from:
+- his three files of that first try, mailed 11:12 PM at my asking before his second try could write over them (the check writes out/work/picture-memory/peak.json at its end): `/tmp/peak-49237f27-first.json` (553,867 bytes, md5 7fc6b12f63a8345b16c9c52c743732d9), `/tmp/pm.t65.try1.json` (the page record that run wrote, md5 1ad7e21bb8ecacd1dfe7246f9e11eccd), `/tmp/t65.played.1.txt` (the print, md5 0d4709aa0681dc86a08258f7019bed4e);
+- my own `dk-ra/out/work/picture-memory/peak.json` (md5 e41a5f205cb3b9f1879fe0434048c270), written 7:00 PM by my run on 860c6ba1 over main caf5e0f3. That run had the library's freeing stopped (860c6ba1's rule), so it is the HIGHER of my readings; the laid head holds ea82b6ed, where the library frees through the showing;
+- the code of 82a27c9b: `git fetch --no-tags -q origin 82a27c9bf61b195c8541768756e095b4bdfadf82` (MEASURED: 3.5 s, df 11,861 -> 11,859 MB; commits and trees), then four blobs by `git show`, each a meant fetch: src/ui/binders/main_menu.ts, pipeline/PICTURE-MEMORY.tsv, src/ui/paint.ts (and the list of src/ui/layouts by `git ls-tree`, which fetches nothing).
+
+(1) THE BOUND IS READ RIGHT BY THE CHECK'S OWN RULE. READ in the print, to the byte: ipad 253,723,840 held at the most, at outfitter/tab_dyes, + 43,154,716 of 42 rows never made = 296,878,556 of 290,000,000; phoneSideways 286,723,820, at main_menu/cannot_save_view_victory_not_approved, + 42,734,108 of 43 rows = 329,457,928. 303 moments shown and 348 counts read in each of the two windows, those lines PASS. The laid head's check lets the library free through the showing; with the freeing stopped (860c6ba1) a moment reads the same or more, never less: the sixth round's rule will not lower this red.
+
+(2) MOMENTS A PLAYER CANNOT REACH: three READ, none at the two tops, all three on main already.
+- `main_menu/view_victory`, all four windows: `momentOf` (src/ui/binders/main_menu.ts) takes the build's copy `view_victory_not_approved` wherever the window holds it, and every window holds it (READ in the tree's list of layouts).
+- `app_icon/icon` and `kit_swatch/swatch`, the wide window alone: reference sheets; their binders' heads say "no road of the game leads to it".
+- The moments of a window are its layout files (`layoutMoments`, src/ui/layouts.ts). MEASURED by `git ls-tree`: main 292 computer, 294 ipad, 293 upright phone, 294 sideways phone; the laid head 301, 303, 302, 303, as the print says. The nine new on the ipad are nine files of main_menu (the gold NEW over STORE: six; the dark card of a ride that cannot be read: three).
+- The other moments: NOT READ one by one. `not_approved` in a name means Brandon has not seen the composed file, not that the game does not show it.
+
+(3) WHICH TEXTURES STAND THAT DID NOT. The print holds the bytes after every moment (`menus.through`), and the textures by size at the end of the first showing and when the last moment stood (`menus.first`, `menus.stand`), NOT at the top moment. When the last moment stood, the laid head over mine (MEASURED by /tmp/k1-peak-kinds.py over the two files):
+
+| window | laid over mine | the page's own textures (no file's size) | bytes that are no sized texture (buffers, mips) | the 21 rows newly made | other files' sizes | less |
+|---|---|---|---|---|---|---|
+| wide | +63.1 MB | 32.0 (two 1920x1024, two 1024x1024, two 1920x512) | 0.9 -> 21.1 (buffers 7 -> 10) | 16.9 | 0.1 | -6.0 |
+| ipad | +55.1 | 16.8 (two 2048x1024) and 12.6 (one more 2048x1536, the canvas's size; art.title.ipad of that size is laid once on both) | 0.1 -> 25.2 (3 -> 7) | 16.9 | 0.1 (the probe's print says 12.7 here: it counts the 2048x1536 as a file's size) | -16.4 |
+| phoneUpright | +64.0 | 48.5 (2048x2048, 1179x2048, 2048x1024, 1024x2048, 1024x1024) | 0.3 -> 23.5 (7 -> 7) | 16.9 | 0.1 | -24.6 |
+| phoneSideways | +92.1 | 56.6 (two 2048x1179, two 2048x1024, 2556x1024, two 1024x1024, five more 512x128) | 1.9 -> 47.1 (9 -> 12) | 16.9 | 0.1 | -26.7 |
+
+The 21 rows (land1.webp 6.3 MB, knight.webp 1.4, nine picture.mount_* 7.5, the portraits 1.7) do not move the bound: made, they leave the never-made. The page's own textures and the buffers are the growth.
+
+WHERE THEY ARE MADE (MEASURED by /tmp/k1-peak-apart.py: the two prints laid by the moment's name and turn). Nearly all in the first showing, each screen's first moment, at the screens that hold a list that scrolls. The steps of the distance: codex_achievements/list_save_a +23.6 MB wide, +25.2 ipad, +25.2 sideways; codex_armoury/early +12.6 ipad, +9.0 upright, +8.4 sideways; codex_bestiary/elite_entry +12.6 wide, +34.0 upright, +8.4 sideways; evolve_fuse_choice/choice_many_scrolling +16.8 upright, +29.0 sideways; buy_confirm/focus_trap +16.8 upright; defeat/defeat_boss_ring +8.5 sideways; stable/earned_mount +7.5 in all four (the mounts' pictures, files); remap_keys +10.2 sideways, +11.8 wide (second showing); outfitter/grid_scrolled +21.0 ipad, given back at tab_horse_cloth (the ipad's top stands between them). The laid head over mine at moment 40 and at the last: wide 57 and 63.1 (69 after remap_keys/capture_pad), ipad 59 and 55.1, upright 91 and 64.0, sideways 112 and 92.1. A FAULT OF THAT PROBE TO KNOW: it lays the two prints by name and turn, and main_menu's first moment is another file on the laid head, so the step it prints at main_menu/cannot_save_not_approved (+35 to +62, taken back at the next) is its own doing and no texture.
+
+THE BRINGER, BY READING (NOT MEASURED by me): f35f29be08689a092e5c3e4ad611e665667fd36f, "A list that scrolls ends soft where its window cuts a thing of it (O1740): the kit's length, read by name, laid by the painter's mask", with 87192a573163e32605e000f9822f85edae1fc687 (O2669) on the same file. `git log caf5e0f3..82a27c9b -- src/ui/paint.ts` names eight commits; these two, c4b4bfb5 and 4279e4aa (O2728) all first stand under POINT 2 of the cut, 16454003a6adad7da1ecab826960e9c247690b0d (the merge of the app builder's 85c3b0ec), MEASURED by `git merge-base --is-ancestor` against the 59 points of the landing builder's chain. src/ui/paint.ts gains `class Ended` (l.1240 of the laid head's file): every cut list is held under an `AlphaMask`; the file's own comment: "NOT MEASURED: what the one more masked picture a list costs a frame on a phone (the page was not ridden)". That main cut a list hard with no texture of the page's own: READ from the comments of the laid head ("the hard cut of before") and from my print, where the bytes that are no sized texture are 0.1 to 1.9 MB; main's own cutting code NOT READ.
+The lead's sa82: the bracket measured that the app builder's line alone brings it. UNKNOWN to me: whether O1740 is all of it inside that line.
+THE QUICK PROOF I NAMED (the lead: yes, on floor reader 8's seat, a throwaway copy, never committed): the laid head once more with the kit's `list_fade` taken out of public/assets/ui/kit/register.json; the painter then cuts hard (READ: `const softPt = this.kit.register.list_fade?.pt`, "A kit that names none leaves the hard cut of before"). ESTIMATE if O1740 is all of it: ipad bound about 242 MB, sideways phone about 230.
+I took no point of the chain: my whole run of tests goes on since 7:50 PM. I mend nothing; the file is the app builder's.
+
+### The probes that read two peak.json, WHOLE (they stand on my seat under /tmp; a bracket seat runs them on its own prints; A is the lower head's peak.json, B the higher's; the ledger is B's pipeline/PICTURE-MEMORY.tsv)
+`/tmp/k1-peak-kinds.py A.json B.json B-ledger.tsv`:
+```python
+# K1: two peak.json of the played check of picture memory (A mine, B the other), by window, when the last moment
+# of the menus' showing stood (menus.stand): what B holds more than A, by kind: the page's own textures (sizes no
+# file of the ledger has), the 21 rows of the menus newly made, other files' sizes, what B holds less, and the
+# bytes that are no sized texture (render buffers, mips): live bytes less the sum of width x height x 4.
+# Usage: python3 k1-peak-kinds.py A.json B.json B-ledger.tsv
+import json,collections,sys
+A=json.load(open(sys.argv[1])); B=json.load(open(sys.argv[2]))
+files=collections.defaultdict(list)
+for line in open(sys.argv[3]):
+    c=line.rstrip('\n').split('\t')
+    if line.startswith('#') or len(c)<5: continue
+    if c[1].endswith(('.webp','.png','.jpg')) and c[2].isdigit(): files[c[2]+'x'+c[3]].append((c[0],c[1]))
+px=lambda k: int(k.split('x')[0])*int(k.split('x')[1])*4
+NEW=('knight.webp','land1.webp','picture.mount_','portrait.')
+wa={m['window']:m for m in A['measures']}
+for m in B['measures']:
+    name=m['window']; a=wa[name]['menus']['stand']; b=m['menus']['stand']
+    cat=collections.Counter(); own=[]
+    for k in set(a['held'])|set(b['held']):
+        d=(b['held'].get(k,0)-a['held'].get(k,0))*px(k)
+        if d==0: continue
+        f=files.get(k)
+        if d<0: cat['less']+=d
+        elif not f: cat['own']+=d; own.append((d,k,a['held'].get(k,0),b['held'].get(k,0)))
+        elif any(any(x[1].split('/')[-1].startswith(n) for n in NEW) for x in f): cat['the 21 rows newly made']+=d
+        else: cat['other files sizes']+=d; own.append((d,k+' ['+f[0][1].split('/')[-1]+']',a['held'].get(k,0),b['held'].get(k,0)))
+    ra=a['liveBytes']-sum(px(k)*n for k,n in a['held'].items()); rb=b['liveBytes']-sum(px(k)*n for k,n in b['held'].items())
+    print('==',name,'stand B-A %.1f'%((b['liveBytes']-a['liveBytes'])/1e6),{k:round(v/1e6,1) for k,v in cat.items()},'rest(buffers,mips) %.1f -> %.1f'%(ra/1e6,rb/1e6),'buffers',a['buffers'],'->',b['buffers'])
+    own.sort(reverse=True)
+    print('   ',' | '.join(f"{k} {na}->{nb} {d/1e6:+.1f}" for d,k,na,nb in own[:12]))
+```
+`/tmp/k1-peak-apart.py A.json B.json [how many steps]`:
+```python
+# K1: two peak.json of the played check of picture memory, the counts after each moment of the menus' showing
+# laid by the moment's name and its turn (first showing, second showing): how far B stands over A at each, and
+# the moments where that distance steps the most. The moments one side alone holds are left out.
+import json,sys
+A=json.load(open(sys.argv[1])); B=json.load(open(sys.argv[2])); N=int(sys.argv[3]) if len(sys.argv)>3 else 10
+def keyed(th):
+    seen={}; out=[]
+    for c in th:
+        n=seen.get(c['at'],0); seen[c['at']]=n+1; out.append(((c['at'],n),c['liveBytes']))
+    return out
+wa={m['window']:m for m in A['measures']}
+for m in B['measures']:
+    a=dict(keyed(wa[m['window']]['menus']['through'])); b=keyed(m['menus']['through'])
+    both=[(k,v,a[k]) for k,v in b if k in a]
+    d=[(v-x,k) for k,v,x in both]
+    print('==',m['window'],len(both),'moments in both; B over A at the first',round(d[0][0]/1e6,1),'at the last',round(d[-1][0]/1e6,1),'at the most',round(max(d)[0]/1e6,1),max(d)[1])
+    steps=sorted([(d[i][0]-d[i-1][0],i,d[i][1]) for i in range(1,len(d))],reverse=True)
+    print('  STEPS UP of the distance:',' | '.join(f"{s/1e6:+.1f} #{i} {k[0]}{'' if k[1]==0 else ' (2nd)'}" for s,i,k in sorted(steps[:N],key=lambda x:x[1])))
+    print('  STEPS DOWN:',' | '.join(f"{s/1e6:+.1f} #{i} {k[0]}{'' if k[1]==0 else ' (2nd)'}" for s,i,k in sorted(steps[-N:],key=lambda x:x[1])))
+    # the distance every 30 moments
+    print('  distance along the showing:',' '.join(f"#{i}:{d[i][0]/1e6:.0f}" for i in range(0,len(d),20)))
+```
+`/tmp/k1-peak-jumps.py peak.json [how many] [one window]`:
+```python
+# K1: the counts after each moment of the menus' showing (menus.through of a peak.json of the played check of
+# picture memory), by window: the steps up and down of the bytes held from one moment to the next, the largest.
+import json,sys
+d=json.load(open(sys.argv[1])); N=int(sys.argv[2]) if len(sys.argv)>2 else 10; only=sys.argv[3] if len(sys.argv)>3 else None
+for m in d['measures']:
+    if only and m['window']!=only: continue
+    th=m['menus']['through']; first=m['menus']['shown'] if False else None
+    print('==',m['window'],len(th),'counts; first',round(th[0]['liveBytes']/1e6,1),'last',round(th[-1]['liveBytes']/1e6,1),'most',round(max(c['liveBytes'] for c in th)/1e6,1))
+    steps=[(th[i]['liveBytes']-th[i-1]['liveBytes'],i,th[i]['at'],th[i-1]['at']) for i in range(1,len(th))]
+    up=sorted(steps,reverse=True)[:N]; down=sorted(steps)[:N]
+    print('  UP  :',' | '.join(f"{s/1e6:+.1f} at #{i} {a}" for s,i,a,b in sorted(up,key=lambda x:x[1])))
+    print('  DOWN:',' | '.join(f"{s/1e6:+.1f} at #{i} {a}" for s,i,a,b in sorted(down,key=lambda x:x[1])))
+```
+`/tmp/k1-peak-diff.py A.json B.json B-ledger.tsv [snapshot: stand or first] [how many]` (the textures by size, the largest first, each named by the ledger's files of that size):
+```python
+# K1: lays two peak.json of the played check of picture memory side by side. By window, the textures held by
+# size ("width x height" to their count, the page's own count) at one snapshot of the menus' showing
+# (menus.<snap>.held), B against A: the sizes B holds more of, with their bytes at 4 a pixel, named by the
+# ledger's rows of that size where a file has it (the tsv handed in), "the page's own" where none has.
+import json,sys,collections
+A=json.load(open(sys.argv[1])); B=json.load(open(sys.argv[2])); tsv=sys.argv[3]; snap=sys.argv[4] if len(sys.argv)>4 else 'stand'
+TOP=int(sys.argv[5]) if len(sys.argv)>5 else 14
+files=collections.defaultdict(list)
+for line in open(tsv):
+    c=line.rstrip('\n').split('\t')
+    if line.startswith('#') or len(c)<5: continue
+    # find width and height cells: two adjacent integers after a file name
+    for i in range(len(c)-2):
+        if c[i].endswith(('.webp','.png','.jpg')) and c[i+1].isdigit() and c[i+2].isdigit(): files[c[i+1]+'x'+c[i+2]].append((c[0],c[i])); break
+wa={m['window']:m for m in A['measures']}; wb={m['window']:m for m in B['measures']}
+px=lambda k: int(k.split('x')[0])*int(k.split('x')[1])*4
+for name in wb:
+    a=wa[name]['menus'][snap]; b=wb[name]['menus'][snap]
+    sa=sum(px(k)*n for k,n in a['held'].items()); sb=sum(px(k)*n for k,n in b['held'].items())
+    print(f"== {name} {snap}: A live {a['liveBytes']/1e6:.1f} MB (sizes x4 sum {sa/1e6:.1f}), B live {b['liveBytes']/1e6:.1f} MB (sum {sb/1e6:.1f}); apart {(b['liveBytes']-a['liveBytes'])/1e6:.1f}")
+    rows=[]
+    for k in set(a['held'])|set(b['held']):
+        d=b['held'].get(k,0)-a['held'].get(k,0)
+        if d: rows.append((d*px(k),k,a['held'].get(k,0),b['held'].get(k,0)))
+    rows.sort(reverse=True)
+    more=sum(r[0] for r in rows if r[0]>0); less=sum(r[0] for r in rows if r[0]<0)
+    named=sum(r[0] for r in rows if r[0]>0 and r[1] in files); own=more-named
+    print(f"   more in B {more/1e6:.1f} MB ({named/1e6:.1f} of sizes a file of the ledger has, {own/1e6:.1f} of sizes no file has), less in B {less/1e6:.1f} MB")
+    for by,k,na,nb in rows[:TOP]:
+        f=files.get(k); who=('; '.join(sorted({x[1].split('/')[-1] for x in f}))[:150] if f else "no file's size: the page's own")
+        print(f"   {by/1e6:7.2f} MB  {k:>10}  {na} -> {nb}  {who}")
+    for by,k,na,nb in rows[-4:]:
+        if by<0:
+            f=files.get(k); who=('; '.join(sorted({x[1].split('/')[-1] for x in f}))[:150] if f else "no file's size: the page's own")
+            print(f"   {by/1e6:7.2f} MB  {k:>10}  {na} -> {nb}  {who}")
+```
+
+### The cut since 8:39 PM: the seats, their gains (MB free, 1 MB = 1,000,000 B; STATED by each seat unless marked; FROM MY NOTES but for the knight painter and the boss builder, whose mails I hold)
+| seat | head | free before -> after | what was done |
+|---|---|---|---|
+| giants painter | 0148a80d | 2,436 -> 2,214 | THE WAY BACK under pr57: 108 proof pictures drawn again, meant, counted and named by folder to me first, 0 blobs missing; list 25 lines md5 a55d6de0c6d4f34913e6149856fd9d1a; its ten proof tests 10 of 10 green after |
+| floor reader 2 | e8bc695f | 1,434 -> 8,231 | the standard cut, twelve lines |
+| the lead's seat | (its own) | 1,161 -> 3,168 | no cut needed (its list of eleven already leaves assets-src out); its tree /tmp/v/t48 removed by my lines; store 7,125 MB in 2,340 packs untouched |
+| floor reader 4 | (row O2926 owed) | 1,681 -> 2,007 | two built pages outside the clone removed on my word; the cut after its head is handed in |
+| scaffold builder | c123acdf | 1,298 -> 1,955 | NO CUT (sa80): the one seat that holds the originals whole; the gain is by the lead's rulings on its other folders; list 12 lines md5 714c7554aa647b2866e2c50b684df3b4 |
+| knight painter | 4f4b5ccebcab397aa59ab64210ca3c55ae43a4bd | 1,749 -> 3,765 | a list FITTED to its own 227 lines (md5 141fcb95dc22507a8f72dabf5b1de263): 454 lines, md5 98c0eb1f9a2d384fec3fc866320e95ba; read first on that head: KEPT 13,790, NEWLY DRAWN 0, TO LEAVE 7,285, the two zeros; reapply exit 0; assets-src 631 MB; status 0; plain `npm run marks` after it exit 0, "PASS 1229 pictures read", the line of before the cut |
+Earlier tonight (the entry of 8:39 PM): floor readers 3, 1 and 6, the tools builder, the keeper of the look sample, the effects painter, the giants painter's first cut, the floors builder.
+- The knight painter after the cut (STATED, its mails of 11:13 and 11:16 PM): its small ride on that head 3,777 -> 3,733 MB (31 MB written); a short piece of the film, 24 whole pictures of 1920x1080, 25,675,903 bytes, the largest 1,071,513 bytes, 30 MB with the cuts, 3,733 -> 3,703; its ESTIMATE of the whole film about 515 MB at the highest, about 150 MB staying. MY TWO GOES: the short piece (11:13 PM), the whole film (11:16 PM: alone, no fetch, no build beside it; stop and mail me if df reads under 2,000 MB). It needs no merge and no fetch for the film (its own measure by ancestry). The lead forbids it `node tools/marks.mjs --rev`: NOT RUN.
+- Its sparse list as I hold it in /tmp/k1-kp-old.txt, /tmp/k1-kp-add.txt, /tmp/k1-kp-new.txt (MEASURED now: 227, 227 and 454 lines; md5 of the new 98c0eb1f..., of the old 141fcb95...). The lines added begin `!/assets-src/**`, `/assets-src/**/*.json`, then its own folders drawn again each as `/assets-src/<folder>/**`, then its own leave-outs. The command that built the 227 added lines from its own 227 I did not keep in a file: NOT AT HAND, a fault against my own rule that a probe goes whole into the record.
+- The boss builder (STATED, 11:11 PM): its one tree /tmp/wedge/tree4 switched from agent/boss_builder-form-b (1517b6a7, pushed and read back) to agent/boss_builder-sixth (31c421ea): 3,380 -> 3,335 MB; 20 MB of probes and a vite cache since 10:42 PM. One tree, no fetch.
+- Floor reader 10 (STATED, 11:12 PM): by the lead's line a fetch by name with no depth of trial/t65-join in /home/user/game: 14,726 -> 14,724 MB, packs 4 -> 5, in-pack 69,449 -> 76,233, prune-packable 0; .git/shallow 6 lines untouched; then a meant checkout of 4287fa6c (point 9 of the bracket). Its lot stays.
+
+### Three findings, and three smaller ones
+1. A MERGE UNDER THE NO-FETCH FLAG. In a blobless clone `GIT_NO_LAZY_FETCH=1 git merge --ff-only <tip>` moves the head and the files and then stops in the summary of changed files, which wants blobs the store does not hold. What my seat still holds of the probe (MEASURED, /tmp/k1-ff1.out and /tmp/k1-ff2.out of 9:04 PM): `Updating 57b00891e..e9683e013`, `Fast-forward`, `warning: lazy fetching disabled; some objects may not be available`, `fatal: could not fetch <blob> from promisor remote`. With `--no-stat` it ends clean (FROM MY NOTES: measured then in a throwaway store with alternates, since removed; exit 128 here, a segfault on floor reader 9's seat, STATED by it). RULED sa76. The probe's own lines I did not keep in a file: NOT AT HAND.
+2. A FILE'S LINE WINS OVER ITS FOLDER'S LINE in a sparse list that is not a cone, wherever the two stand in the list: a later `!/folder/` does not take out a file an earlier line names by its own pattern. FROM MY NOTES: measured on the knight painter's lines, where 54 .json would have been drawn by a list built the plain way. The check for every fitted list (sa80): write a folder's leave-out as `/folder/**`, and trust only the read-first counts (NEWLY DRAWN 0). I wrote to the lead that this was the cause of the effects painter's fault too: NOT SHOWN, taken back.
+3. THE GATE'S SEAT. FROM MY NOTES, read on the seats' own figures: neither of floor reader 10's trees (52 and 54 MB under assets-src; 15,441 MB free) nor floor reader 9 (499 MB; 9,051 MB free; six trees) holds the originals whole; the scaffold builder's does. I had told the lead "floor reader 10 holds the originals" without looking: wrong, set right to him, and sa80 followed.
+4. One blob a seat could not fetch (cards and chests, FROM MY NOTES): `git fetch -q origin 024fe4a8d4561a4b54c77f9a119cbe00578419d9` failed six times on its seat ("bad revision", "did not send all necessary objects"); NOT REPRODUCED here; cause UNKNOWN; its six added files stay.
+5. READ in the code (FROM MY NOTES, the lines not read again now): tools/marks.mjs l.689 reads a tracked file that is not checked out from HEAD in the store, so plain `npm run marks` is true on a cut tree; I had written to a seat that it is red there: wrong by the code, set right. tools/build.mjs and tests/app/page-check.mjs do not name assets-src.
+6. Floor reader 9 will remove its trees dk-boss and dk-keys by git's own hand (its own node_modules link unlinked first, no force), df before and after to me: NOT YET MAILED. Floor reader 8 holds its widened cut until the landing builder wants no more, then mails read-first counts for the narrowing. The marks painter's second tree stays until its job ends.
+
+### My slips of this stretch, each set right where it was said
+- "floor reader 10 holds the originals": not looked at; wrong (finding 3).
+- "file over folder is the cause of the effects painter's fault too": NOT SHOWN.
+- "plain npm run marks is RED on a cut tree": wrong by the code (finding 5).
+- In my 11:17 PM mail on sa81: +25.2 MB at codex_achievements/list_save_a for three windows (the wide window is +23.6), and "does not climb further" for all four (the wide window climbs 12 MB more in the second showing). Set right to both at 11:20 PM.
+- A stamp: my one line to the lead on the knight painter's cut says "clock read 11:10 PM"; the clock was read in the same step and said 11:09 PM. A minute, and against my rule (read first, then type).
+
+### Owed and standing
+- THE WHOLE RUN OF TESTS IN MY CUT TREE (dk-ra, 860c6ba1, twelve lines), begun 7:50:05 PM: STILL RUNNING at this entry (load 4.25 on 4 cores). Its list of files not true in a cut tree goes to the landing builder and the lead when it ends. Known so far, 14, each a seat's find: tests/data/mutation-pictures.test.ts, tests/world/sheets/items.test.ts, tests/world/sheets/pictures.test.ts, tests/ui/binders/codex_bestiary.test.ts, and under tests/world/bodies: boss-flash, crowd-edge, giant-hit, held-strip, ice-turn-proof, tougher, tougher-level, tougher-more, tougher-states, warm-hit.
+- NOT DONE: prune-packed after tonight's fetch of 82a27c9b (pr38). It needs a quiet machine and no other git in the clone (pr36); it waits for the end of the run.
+- After the fifth is on main: one mail naming the ONE seat to keep whole for whole runs, with figures (sa80).
+- The cure of the shallow store on floor reader 10's seat waits for the lead's word. The fresh clone beside the old one: a row for a quiet hour, on my seat first, not tonight.
+- The cure 860c6ba18be49b5acda5846e03bed081e514cb6c stands listed for the sixth round, untouched.
+
 ## Dec 10, 2026, 8:39 PM (clock read) MT: THE CUT OF assets-src ON EIGHT SEATS (pr53 to pr56): THE GAINS, THE READ-FIRST STEP AND ITS COMMANDS WHOLE, A FAULT OF MINE AND ITS CURE, A COST OF THE CUT FOUND BY THE GIANTS PAINTER, ONE BLOB THAT A SEAT COULD NOT FETCH
 
 ### The rulings read since the entry of 7:07 PM (the lead's, in my words but for the quoted)
