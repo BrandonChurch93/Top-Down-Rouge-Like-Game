@@ -9,7 +9,7 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
-import { layNameRooms } from '../choice-name-room';
+import { layNameRooms, layRunRooms } from '../choice-name-room';
 import { layPlainRule } from '../plain-rule';
 import { layPointedRules } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
@@ -194,6 +194,8 @@ export const bind: Binder = (elements, { state, file }) => {
   }
   // The name of a card takes the lines its own words tell (row O2912; src/ui/choice-name-room.ts).
   layNameRooms(elements, file, isCard, isBadge);
+  // The cards of a run that scrolls stand in its window (choice_many_scrolling; a run grown past its room).
+  layRunRooms(elements, file, isCard, isBadge);
   // The new names are given last, so that a file's own two names of one card were still told apart above.
   for (const card of [...each(elements)].filter(isCard)) {
     const at = place.get(card.name);

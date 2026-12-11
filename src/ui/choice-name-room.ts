@@ -93,7 +93,7 @@ function pushed(card: LayoutElement, name: Boxed, by: number): { moves: { part: 
 }
 
 /** Give the name of every card of `elements` the room of its own lines; what was given room, for a test. */
-export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, isCard: (el: LayoutElement) => boolean, isBadge: (el: LayoutElement) => boolean): Roomed[] {
+export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, isCard: (el: LayoutElement) => boolean, isBadge: (el: LayoutElement) => boolean, reach?: number): Roomed[] {
   const cards = elements.filter((el): el is Boxed => isCard(el) && el.hidden !== true && boxed(el));
   const named = cards.map((card) => { const name = nameOf(card, isBadge); return { card, name, need: name === null ? { lines: 0, by: 0 } : needOf(name, file) }; });
   if (named.every((p) => p.need.by <= HAIR)) return [];
@@ -115,7 +115,7 @@ export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, '
   const others = elements.filter((el): el is Boxed => !isCard(el) && el.hidden !== true && boxed(el));
   const under = others.filter((el) => el.box[Y]! >= low - HAIR && cards.some((card) => meet(card, el))).map((el) => el.box[Y]!);
   const ground = others.filter((el) => cards.every((card) => el.box[X]! <= card.box[X]! + HAIR && el.box[Y]! <= card.box[Y]! + HAIR && el.box[X]! + el.box[W]! >= card.box[X]! + card.box[W]! - HAIR && foot(el) >= foot(card) - HAIR)).map(foot);
-  const floor = Math.min(Infinity, ...under, ...ground);
+  const floor = reach ?? Math.min(Infinity, ...under, ...ground);
   if (moves.some((m) => foot(m.card) + m.down + m.grows > floor + HAIR)) return [];
   const out: Roomed[] = [];
   for (const m of moves) {
@@ -136,5 +136,37 @@ export function layNameRooms(elements: LayoutElement[], file: Pick<LayoutFile, '
     if (m.need.by > HAIR) m.name.lines = Math.max(m.name.lines ?? 1, m.need.lines);
     out.push({ card: m.card.name, lines: m.need.lines, by: m.by });
   }
+  return out;
+}
+
+/**
+ * The same for the cards that stand in a window of their own (the run that scrolls: the carried files of
+ * `choice_many_scrolling`, and a run grown past its room, src/ui/binders/g2/card-run.ts), which `layNameRooms`
+ * of the screen's own list does not meet.
+ * PICK (game-plan/LEAD-RULINGS.md LR360: "the cards scroll along their own run (down where they are stacked,
+ * across where they stand side by side)", and no height of a card):
+ * - DOWN A STACK the run has no foot: a card grows by what it lacks, the cards under it come down, and the
+ *   window's length (`content_h`, where the file tells it) grows by as much, so the scroll still ends at the
+ *   last card's foot;
+ * - ACROSS A ROW the cards may reach no lower than the file lays them (the room the file leaves over the cards
+ *   is left under them): a name finds its room inside its card, or the look stays the file's.
+ */
+export function layRunRooms(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, isCard: (el: LayoutElement) => boolean, isBadge: (el: LayoutElement) => boolean): Roomed[] {
+  const out: Roomed[] = [];
+  const walk = (list: LayoutElement[]): void => {
+    for (const run of list) {
+      if (isCard(run)) continue;
+      const held = kids(run);
+      walk(held);
+      const cards = held.filter((el): el is Boxed => isCard(el) && el.hidden !== true && boxed(el));
+      if (cards.length === 0 || !boxed(run)) continue;
+      const feet = (): number => Math.max(...cards.map(foot));
+      const was = feet();
+      const stacked = run.clip !== 'x';
+      out.push(...layNameRooms(held, file, isCard, isBadge, stacked ? Infinity : run.box[H]! - Math.min(...cards.map((card) => card.box[Y]!))));
+      if (stacked && run.content_h !== undefined) run.content_h += feet() - was;
+    }
+  };
+  walk(elements);
   return out;
 }
