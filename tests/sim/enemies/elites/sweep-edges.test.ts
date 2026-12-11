@@ -14,11 +14,15 @@
 // nothing: `spentBefore` asks the bag for a landed group "m.ends > 0 &&" and the bag is given a key of a group
 // above 0 alone (`tend`, "rec.g > 0"; the stopped shot's, "g > 0"), STATED by reading; `bodyOf` takes an item
 // with a shown name AND a land, and every body of a land's bestiary bears both (held at the foot).
+// A THIRD SWEEP (seed 3, Dec 10, 2026: forty changes, seven stood) is held from "the third sweep" down: the
+// sight from a body off the ground's origin, a Sand Ridge across a bearing off x, the Blizzard Caller AT the
+// length she backs off inside, a wand's tip on the rider, the two blades of the X-Cleave Finish, the Countess's
+// spawn spots off x, and the Judicator's axis for a rider who stands on two.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
 import { addHazard } from '../../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyHit, Vec } from '../../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
 import { half, loopBound, makeEliteBed, NEVER, runOut, start } from './bed';
@@ -31,6 +35,14 @@ const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') 
 const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
 /** The next number above `d`: as near past an edge as a place can lie. */
 const justPast = (d: number): number => d * (1 + Number.EPSILON);
+/** A number just under `d`: as near inside an edge as a place can lie. */
+const justInside = (d: number): number => d * (1 - Number.EPSILON);
+/** An angle in radians, of degrees: the circle's own measure, no number of the game. */
+const radians = (deg: number): number => (deg * Math.PI) / 180;
+/** An angle brought to the half turn either side of 0. */
+const wrapped = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
+/** How near two lengths made by different sums must lie: decimal places of expect's toBeCloseTo, no number of the game. */
+const NEAR = 9;
 const cardOf = (bed: EliteBed, heading: string): Card => {
   const card = bed.cards.find((c) => c.heading === heading);
   if (!card) throw new Error(`The hand holds no ${heading}`);
@@ -434,5 +446,208 @@ describe('the second sweep: what a line of the hand leans on', () => {
       }
     }
     expect(bodies).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+// THE THIRD SWEEP (seed 3).
+
+describe('the third sweep: a place made of a body, a bearing or a rider off the ground\'s x', () => {
+  it('a card\'s sight is the line from the body WHERE HE STANDS to the rider: a wall on it cuts it, a wall beside it does not (BUILD-31, 7c; ENEMIES-elites.md l.85, l.140)', () => {
+    // ./sight.test.ts lays the body at the ground's origin and the rider on its x, where the body's own y
+    // is 0 whatever its sign. Here both stand off both axes, the rider level with the body.
+    const probe = makeEliteBed('Houndmaster');
+    const size = probe.data.number('rider_hurt_radius_L');
+    const sights = eliteCards((t) => probe.ctx.ticks(t), probe.data.stepHz).filter((c) => c.sight);
+    expect(sights.length, 'cards whose When names a sight').toBeGreaterThan(0);
+    for (const card of sights) {
+      const n = num(card.heading);
+      const d = half((eliteHas(card.heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L'));
+      const o = off(size);
+      const wall = (x: number, y: number): Solid => ({ id: 0, class: 'wall', shape: { kind: 'circle', x, y, r: size } });
+      const begins = (solids: Solid[]): boolean => {
+        const bed = makeEliteBed(card.elite);
+        bed.e.pos = { ...o };
+        bed.e.prev = { ...o };
+        bed.rider(o.x + d, o.y);
+        bed.state.field.solids = solids;
+        delete bed.state.field.barriers;
+        const at = bed.cards.findIndex((c) => c.heading === card.heading);
+        bed.bag().cds = bed.bag().cds.map((_, i) => (i === at ? 0 : NEVER));
+        bed.step();
+        return bed.bag().card === at;
+      };
+      expect(begins([]), `${card.heading}: nothing between the two`).toBe(true);
+      expect(begins([wall(o.x + half(d), o.y)]), `${card.heading}: a wall on the line`).toBe(false);
+      // As far to the side of the line as the body stands from the ground's x: clear of it by more than its size.
+      expect(o.y).toBeGreaterThan(size);
+      expect(begins([wall(o.x + half(d), o.y + o.y)]), `${card.heading}: a wall beside the line`).toBe(true);
+    }
+  }, LIMIT_MS);
+
+  it.each([
+    ['up the ground\'s y', { x: 0, y: 1 }],
+    ['on the diagonal', { x: Math.SQRT1_2, y: Math.SQRT1_2 }],
+  ] as [string, Vec][])('the Sand Ridge of the Horn-Toss Fissure lies ACROSS the locked bearing, its middle ahead of the strip\'s tip, the rider %s (ENEMIES-behaviours.md l.562)', (_name, way) => {
+    const heading = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const d = half((eliteHas(heading, 'rangeFrom_L') ? n('rangeFrom_L') : 0) + n('range_L'));
+    bed.rider(way.x * d, way.y * d);
+    const at = start(bed, heading);
+    const ridge = bed.cards[at]!.ridge;
+    expect(ridge, 'the card leaves a ridge').not.toBeNull();
+    expect(ridge!.tip, 'from the far tip of its strip').not.toBeNull();
+    const lock = { ...bed.bag().lock! };
+    expect(Math.abs(lock.uy), 'the bearing leaves the ground\'s x').toBeGreaterThan(half(1));
+    const seen = new Map<number, Hazard['shape']>();
+    const note = (): void => {
+      for (const h of bed.hazards()) if (h.own['form'] === 'ridge' && !seen.has(h.id)) seen.set(h.id, h.shape);
+    };
+    note();
+    runOut(bed, at, note);
+    expect(seen.size, 'one ridge').toBe(1);
+    const shape = [...seen.values()][0]!;
+    expect(shape.kind).toBe('capsule');
+    if (shape.kind !== 'capsule') return;
+    const ax = shape.x1 - shape.x0;
+    const ay = shape.y1 - shape.y0;
+    // "A 1.50 L ridge across the locked bearing, 0.45 L thick along it": its spine with its round ends is its length.
+    expect(ax * lock.ux + ay * lock.uy, 'across the bearing').toBeCloseTo(0, NEAR);
+    expect(Math.hypot(ax, ay) + shape.r + shape.r, 'its whole length').toBeCloseTo(ridge!.long, NEAR);
+    expect(shape.r + shape.r, 'its depth').toBeCloseTo(ridge!.deep, NEAR);
+    const ahead = ridge!.tip! + ridge!.ahead + shape.r;
+    expect(half(shape.x0 + shape.x1), 'its middle, x').toBeCloseTo(lock.ox + lock.ux * ahead, NEAR);
+    expect(half(shape.y0 + shape.y1), 'its middle, y').toBeCloseTo(lock.oy + lock.uy * ahead, NEAR);
+  }, LIMIT_MS);
+
+  it('the Countess\'s spawn spots lie ahead of her ON HER BEARING and to each side of that place, on a bearing off the x axis (l.472)', () => {
+    const heading = 'Fairy Ring Snare, Armillary Countess';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const summon = cardOf(bed, heading).summon;
+    expect(summon, 'the card holds a summon').not.toBeNull();
+    const o = off(n('ahead_L'));
+    const lock = lockOf(o, { x: o.x + n('ahead_L'), y: o.y + n('ahead_L') + n('ahead_L') });
+    const spots = summon!.spots(lock);
+    const centre = { x: o.x + lock.ux * n('ahead_L'), y: o.y + lock.uy * n('ahead_L') };
+    expect(spots[0]!.x).toBeCloseTo(centre.x, NEAR);
+    expect(spots[0]!.y).toBeCloseTo(centre.y, NEAR);
+    const sides = spots.slice(1).map((p) => ({ x: p.x - centre.x, y: p.y - centre.y }));
+    expect(sides.length, 'one to each side').toBe(2);
+    for (const side of sides) {
+      expect(side.x * lock.ux + side.y * lock.uy, 'across her bearing').toBeCloseTo(0, NEAR);
+      expect(Math.hypot(side.x, side.y), 'where a spawn circle touches the disk\'s rim from inside').toBeCloseTo(n('reach_L') - n('mark_L'), NEAR);
+    }
+    expect(sides[0]!.x + sides[1]!.x, 'the two on opposite sides').toBeCloseTo(0, NEAR);
+    expect(sides[0]!.y + sides[1]!.y).toBeCloseTo(0, NEAR);
+  }, LIMIT_MS);
+});
+
+describe('the third sweep: the two blades of the X-Cleave Finish (ENEMIES-elites.md l.384)', () => {
+  it('each cone runs "from 10 degrees to 75 degrees off his forward centreline", one to each side, whatever his bearing', () => {
+    const heading = 'X-Cleave Finish, Dread Champion';
+    const n = num(heading);
+    for (const veteran of [false, true]) {
+      const bed = makeEliteBed(eliteOf(heading), false, veteran);
+      const blades = cardOf(bed, heading).acts[0]!.marks.filter((m) => m.form === 'cone');
+      expect(blades.length, 'two blades').toBe(2);
+      const o = off(n('reach_L'));
+      for (const lock of [lockOf({ x: 0, y: 0 }, { x: 1, y: 0 }), lockOf(o, { x: o.x - n('reach_L'), y: o.y + n('reach_L') + n('reach_L') })]) {
+        const bearing = Math.atan2(lock.uy, lock.ux);
+        const sides: number[] = [];
+        for (const blade of blades) {
+          const shape = blade.make(lock).shape;
+          expect(shape.kind).toBe('sector');
+          if (shape.kind !== 'sector') continue;
+          const from = wrapped(shape.dir - bearing);
+          sides.push(Math.sign(from));
+          expect(Math.abs(from) - shape.halfAngle, 'its near edge off the centre line').toBeCloseTo(radians(n('near_deg')), NEAR);
+          expect(Math.abs(from) + shape.halfAngle, 'its far edge off the centre line').toBeCloseTo(radians(n('far_deg')), NEAR);
+          expect(shape.rOuter).toBe(n('reach_L'));
+          expect({ x: shape.x, y: shape.y }, 'from his boots').toEqual({ x: lock.ox, y: lock.oy });
+        }
+        expect(sides.sort(), 'one to each side').toEqual([-1, 1]);
+      }
+    }
+  }, LIMIT_MS);
+});
+
+describe('the third sweep: edges', () => {
+  it('the Blizzard Caller "retreats at Slow if rider closes inside 2.00 L" (l.331): AT that length she stands, a hair inside it she steps away', () => {
+    const name = 'Blizzard Caller';
+    const band = eliteBand(name);
+    expect(band, `${name} holds a band`).not.toBeNull();
+    // The one band whose backing off begins nearer than its near edge: at the edge itself the others stand in their band.
+    expect(band!.retreat).toBeLessThan(band!.from);
+    const stood = (d: number): EliteBed => {
+      const bed = makeEliteBed(name);
+      bed.rider(-d, 0);
+      bed.bag().cds = bed.bag().cds.map(() => NEVER);
+      bed.step();
+      expect(bed.bag().card).toBe(-1);
+      expect(bed.says).toBe('busy');
+      return bed;
+    };
+    expect(stood(band!.retreat).e.pos, 'at the length itself').toEqual({ x: 0, y: 0 });
+    expect(stood(justInside(band!.retreat)).e.pos.x, 'a hair inside it').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a wand whose tip lies ON the rider\'s ground centre fires down her own bearing: the bolt has a bearing still (l.140, l.147)', () => {
+    // "Locks both ... Bolt lines through the rider's ground centre": from a tip that stands on that centre
+    // no line to it has a bearing, and the card's falls back on the one she locked.
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading), false, true);
+    const o = off(n('travel_L'));
+    const lock = lockOf(o, { x: o.x + n('travel_L'), y: o.y + n('travel_L') + n('travel_L') });
+    let bolts = 0;
+    for (const act of cardOf(bed, heading).acts) {
+      for (const m of act.marks) {
+        if (m.form !== 'shot') continue;
+        const first = m.make(lock).motion;
+        expect(first.k).toBe('sweep');
+        if (first.k !== 'sweep') continue;
+        // The tip is the bolt's own start, whatever the rider's place.
+        const onTip = m.make({ ...lock, ax: first.x, ay: first.y });
+        expect(onTip.motion.k).toBe('sweep');
+        if (onTip.motion.k !== 'sweep') continue;
+        expect({ x: onTip.motion.x, y: onTip.motion.y }).toEqual({ x: first.x, y: first.y });
+        expect({ x: onTip.motion.ux, y: onTip.motion.uy }).toEqual({ x: lock.ux, y: lock.uy });
+        bolts += 1;
+      }
+    }
+    expect(bolts, 'the wands of the card and of a veteran\'s second volley').toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a rider who stands on two of the Judicator\'s axes at once is marched at down one, the same each time (l.507)', () => {
+    // PICK OF THE SRC, marked here (l.507 names "one of the four terrace cardinal axes" and none for a rider
+    // within the width of two, which he is only on a diagonal of the boots, between the least range and the
+    // axis's width times the root of two): the axis he is farther down; level on two, the one that comes
+    // first going round from the ground's +x through +y. To undo: `when` of the March, ./cards.ts.
+    const heading = 'Cardinal Bastion March, Judicator of the Gate';
+    const n = num(heading);
+    const bed = makeEliteBed(eliteOf(heading));
+    const card = cardOf(bed, heading);
+    const t = n('axis_L');
+    const d = Math.hypot(t, t);
+    expect(d, 'the corner of two axes\' widths lies in the card\'s range').toBeGreaterThanOrEqual(n('rangeFrom_L'));
+    const o = off(n('range_L'));
+    const corners: [Vec, Vec][] = [
+      [{ x: 1, y: 1 }, { x: 1, y: 0 }],
+      [{ x: -1, y: 1 }, { x: 0, y: 1 }],
+      [{ x: -1, y: -1 }, { x: -1, y: 0 }],
+      [{ x: 1, y: -1 }, { x: 1, y: 0 }],
+    ];
+    for (const [corner, axis] of corners) {
+      // The lock is laid by hand: the rider's place is the body's plus the same length each way, to the bit.
+      const lock: Lock = { ...lockOf({ x: 0, y: 0 }, corner), ox: o.x, oy: o.y, ax: o.x + corner.x * t, ay: o.y + corner.y * t };
+      const rx = lock.ax - lock.ox;
+      const ry = lock.ay - lock.oy;
+      expect(Math.abs(rx), 'level on the two').toBe(Math.abs(ry));
+      expect(Math.abs(rx), 'within the width of both').toBeLessThanOrEqual(t);
+      const march = card.when(lookOf(bed, d, lock));
+      expect(march, `the rider at the corner (${corner.x}, ${corner.y})`).not.toBeNull();
+      expect({ x: march!.ux, y: march!.uy }).toEqual(axis);
+    }
   }, LIMIT_MS);
 });
