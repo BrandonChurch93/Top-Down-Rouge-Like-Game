@@ -1064,8 +1064,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // form of this window's family and Text size, last of all that is laid. Until that form has come the screen
     // is not laid, as with a sibling's file.
     const troubled = plated ? null : core.banner();
+    const changedState = troubled !== null && core.saveChanged();
     const bannerForm = (id: string, from: string): LayoutFile | null => { const held = borrow(id, from, pct); if (held === null) owed = true; return held; };
-    if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm) ?? laid;
+    if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm, changedState) ?? laid;
     if (owed) { stale = true; return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
@@ -1164,7 +1165,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
-        rest = underSaveBanner(rest, troubled, bannerForm) ?? rest;
+        rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
         composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
         // The key of no screen: the screen that comes is composed as any other.
         composedKey = `${key}${AT_REST}`;

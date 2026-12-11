@@ -94,3 +94,22 @@ test('unlocks: the reader stops by name', () => {
   // a table that is not made
   fails((a) => { delete a.tables.mounts; }, /the table mounts is not made/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('unlocks: the count of each kind is told; a row of the where file with no kind or no pattern, an id in two tables and starters of two words each stop the reader by their own name', () => {
+  const byKind = {};
+  for (const id of view.order) byKind[view.locks[id].kind] = (byKind[view.locks[id].kind] ?? 0) + 1;
+  assert.deepEqual(run().counts.byKind, byKind);
+  const rows = whereText.split('\n').filter((l) => l !== '');
+  const [kind, pattern] = rows[1].split('\t');
+  fails((a) => { a.where = [rows[0], `${kind}\t`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs a kind and a pattern/);
+  fails((a) => { a.where = [rows[0], `\t${pattern}`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs a kind and a pattern/);
+  // a row of the store with no word after its pattern, laid among the mounts under its own id
+  const plain = view.order.find((id) => view.locks[id].table === 'store' && !view.locks[id].starter && view.locks[id].land === null && view.locks[id].achievement === null)
+    ?? view.order.find((id) => view.locks[id].table === 'store' && !view.locks[id].starter);
+  assert.ok(plain);
+  fails((a) => { a.tables.mounts.order.push(plain); a.tables.mounts.rows[plain] = a.tables.store.rows[plain]; }, /the id stands in two tables/);
+  const starters = view.order.filter((id) => view.locks[id].starter);
+  assert.ok(starters.length > 1, 'two starters');
+  fails((a) => { const c = a.tables.store.rows[starters[1]].cells[view.cell]; c.raw = c.raw.replace(new RegExp(`${view.starterWord}$`), 'otherword'); }, /the starters bear 2 words/);
+});
