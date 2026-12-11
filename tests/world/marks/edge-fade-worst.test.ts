@@ -109,7 +109,9 @@ const ALONG: Record<string, { square: number; faded: number }> = {
   cap_event_computer: { square: 62, faded: 114 },
 };
 const OVER: Record<string, { square: number; faded: number }> = {
-  cap_phone: { square: 1020, faded: 360 },
+  // 364: 360 until Dec 11, 2026 (edge-ends.ts seeks the place where another box becomes the nearest beside a
+  // covered place too, and a third such place between two asked ones: four bends more are found here).
+  cap_phone: { square: 1020, faded: 364 },
   cap_ipad: { square: 104, faded: 360 },
   cap_event_phone: { square: 104, faded: 360 },
   cap_computer: { square: 128, faded: 352 },
@@ -119,7 +121,8 @@ const OVER: Record<string, { square: number; faded: number }> = {
 // The dearest count of bodies along the outer outline by its faded parts, of every count from one to the
 // largest cap; and the crowd that was the dearest by the steps of before, which the lead's ruling of
 // Dec 7, 2026, 5:20 AM MT was made on ("24 along the rim").
-const DEAREST = { n: 40, square: 1130, faded: 341 } as const;
+// 342: 341 until Dec 11, 2026 (the same cure of edge-ends.ts: one bend more is found).
+const DEAREST = { n: 40, square: 1130, faded: 342 } as const;
 const RULED_ON = { n: 24, square: 1030, faded: 314 } as const;
 // THE WORK OF THE LAYING, IN TIME (MEASURED on a page of the day, Dec 7, 2026, software card: with the
 // largest cap of a window over the band the faded laying took 57 ms a picture where the square one took 9:

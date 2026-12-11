@@ -42,6 +42,16 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 249, 4:09 PM MT, Dec 11: THE CURE OF edge-ends.ts (ROWS 19 AND 21 OF THE SWEEP), ON THE LEAD'S WORD (mp204). ONE HEAD ON `agent/world-marks-kinks`, OVER f69c9817. NO PICTURE TEST MOVES, NO STORED RIDE; TWO COUNTS OF PARTS OF MY OWN COST TEST MOVE.
+
+THE RED FIRST: 9b24d4d0, three tests in `tests/world/marks/edge-ends-many.test.ts` that failed on f69c9817's src (MEASURED 3:52 PM: 3 failed, 72 passed): a gap narrower than an eighth of the length between two covered stretches; a bend 0.008 L past a covered place; four boxes with three changes of the nearest within 0.021 L, in 40 settings a hair apart.
+
+THE CURE (`src/world/marks/edge-ends.ts`, rampsOf alone): (1) a covered place names no box, so the place a hair off it on the open side is asked in its stead (`beside`); (2) the place asked for a change is the first found past it, so the next round seeks on from the newcomer (`found(..., past)`). No figure of numbers.ts, no other file of src.
+
+MEASURED after it: the 12 test files that reach edge-ends.ts by the sweep's map, with edge-ends-many and effects/muster: 566 passed, 2 failed, both counts held by `tests/world/marks/edge-fade-worst.test.ts` (the Quake Stomp's tell): `cap_phone` over the band 360 faded parts to 364; the dearest crowd along the outline (40 bodies) 341 to 342. Every other count of that file the same; its three time guards green (with the sweep of hole.ts running beside). The two figures are set to the new counts in this head. Then: edge-ends-many 75, edge-ends 24, edge-fade-worst 11 green; `tsc --noEmit` exit 0, 0 lines. The picture tests edge-fade-pixels, edge-fade-ring-pixels and scenes/level/mark-edges-painted passed UNCHANGED.
+
+STATED, not measured: no stored ride moves (edge-ends.ts is read by edge-fade.ts, that by paint.ts; nothing of the rules reads them). NOT RUN: the whole list, the build, any page; no still made: the change is a piece of line 0.03 L long at a strength of 0.06 at the most. NOT ASKED AGAIN: the changed copies of the sweep (their numbers name places of the file as it stood).
+
 ## MARKS 248, 12:06 PM MT, Dec 11: edge-ends-many.test.ts IS COMMITTED AND PUSHED, 52 ROWS (TESTS ALONE). OF THE 375, 310 STILL PASS. THE SWEEP GOES ON ROW BY ROW, EACH ROW WRITTEN HERE AS IT IS MADE.
 
 Clock reads: 12:04:25 PM (the file run), 12:05:03 PM (before the commit), 12:06:38 PM (this block).
