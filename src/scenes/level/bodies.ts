@@ -329,6 +329,12 @@ interface Memo {
   card: string;
   aim: number;
   /**
+   * The way it moved on the ground at the tick it was last seen alive, as its living item says it (model.ts,
+   * the living bodies: DrawItem.moveAngle, the angle of Enemy.vel); undefined where it stood. Kept for its
+   * death alone.
+   */
+  went: number | undefined;
+  /**
    * On a part alone (PART_FORM): how its maker said it stands at the tick it was last seen alive (Enemy.stand,
    * a copy; undefined with no word), and the body that holds it (Enemy.parent, and the fight's body where it
    * names none; undefined where neither is known).
@@ -459,6 +465,13 @@ export interface DeadBody {
   didUntil: number | undefined;
   didCard: string | undefined;
   didAim: number;
+  /**
+   * THE WAY IT MOVED ON ITS LAST STEP ALIVE, on EVERY dead body (the lead's sc192 of Dec 10, 2026, 7:20 PM
+   * MT, asked by the giants' painter): the `moveAngle` its living item said at the last tick the scene saw
+   * it alive, undefined where that item said none (it stood) and on a body the scene never saw alive, so
+   * that a body that leaned by its way holds that lean through the freeze of its death.
+   */
+  didWay: number | undefined;
   /** On a part that died with its boss alone (partFell): how it stood at the last tick the scene saw it alive (Enemy.stand); undefined with no word. */
   stand: PartStand | undefined;
 }
@@ -590,7 +603,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, stand: undefined, holder: undefined };
+      m = { seen: tick, facing: 0, turnedAt: tick, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', tougher: false, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: undefined, poseSince: tick, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -626,6 +639,7 @@ export class BodyMoments {
       didUntil: m ? m.didUntil : undefined,
       didCard: m ? m.didCard : undefined,
       didAim: m ? m.aim : 0,
+      didWay: m ? m.went : undefined,
       stand: undefined,
     };
     this.dead.push(dead);
@@ -673,7 +687,7 @@ export class BodyMoments {
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
         radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
-        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, stand: m.stand,
+        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, didWay: m.went, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
@@ -695,7 +709,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, stand: undefined, holder: undefined };
+        m = { seen: now, facing: 0, turnedAt: now, windSince: undefined, hitAt: undefined, flinchAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, tougher: e.tougher === true, frozen: false, frozenSince: undefined, thawAt: undefined, thawX: 0, thawY: 0, heldSince: undefined, air: false, open: false, didIn: undefined, didSince: undefined, didUntil: undefined, didCard: undefined, pose: poseWord(e.pose), poseSince: now, card: '', aim: 0, went: undefined, stand: undefined, holder: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -739,6 +753,8 @@ export class BodyMoments {
       }
       m.card = e.act !== undefined ? e.act.card : '';
       m.aim = e.act !== undefined && (e.act.dir.x !== 0 || e.act.dir.y !== 0) ? Math.atan2(e.act.dir.y, e.act.dir.x) : 0;
+      // The way it moves in this step, as its living item says it (model.ts: the same velocity), kept for its death.
+      m.went = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
       // laid anew after a thaw has its own first tick.
       // THE THAW (kit/REQUESTS.md R211): it begins on the first tick the word of the ice is gone from a body

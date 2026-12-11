@@ -151,8 +151,9 @@ export interface DrawItem {
   /**
    * kind enemy: the way the body moves on the ground in this step (O2633, the giants painter's ask; the
    * lead's ruling of Dec 10, 2026, 2:14 PM MT), in radians as `angle` is: nought to the right, a quarter turn
-   * down the screen, not mirrored by `facing`. `undefined` while it stands, on a dead body and on every other
-   * kind. Read from the step `facing` is reckoned from (bodies.ts, `moves`: Enemy.vel), so it stands on a
+   * down the screen, not mirrored by `facing`. `undefined` while it stands and on every other kind. ON A DEAD
+   * BODY (the lead's sc192 of Dec 10, 2026, 7:20 PM MT): the word its living item said at the last tick the
+   * scene saw it alive, `undefined` where that item said none. Read from the step `facing` is reckoned from (bodies.ts, `moves`: Enemy.vel), so it stands on a
    * step an act carries the body as on one it walks, and it is not the way it is told to face.
    * PICK (the name; the contract's word is not written yet): `moveAngle`. To undo: rename it here, in
    * model.ts and in tests/scenes/level/move-way.test.ts (WORD).
