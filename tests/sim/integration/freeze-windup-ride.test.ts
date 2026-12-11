@@ -76,8 +76,10 @@
 //   the watch moved nothing: the twin's end is the end of the same ride on the plain modules; and the
 //     bed's guards find no fault on the twin.
 // NO GUARD AND NO HASH are asked of a stage: its hand writes the state.
-// RED AS WRITTEN (the failing test first): the door is filled by no fight and read by no weapon on this
-// head; the clauses of the door, of the hold and of the slow are red until the four sides stand under it.
+// RED AS WRITTEN (the failing test first, `fbda9b16`, and the entry's on `fe24ea47`): the door was filled
+// by no fight and read by no weapon; the clauses of the door, of the hold, of the slow, of stage B's tell
+// and of the entry were red. GREEN AT THE JOIN of the four sides (Dec 10, 2026, 6:54 PM MT): the roles'
+// `2f2cbadb`, the lords' `205b80a2`, the weapons' `0fb756f0`, the boss builder's `d684ee6d`.
 import { describe, expect, it } from 'vitest';
 import { ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
 import type { Ctx, InputBody, LevelId, Modules, RunStart, State } from '../../../src/sim/index';
