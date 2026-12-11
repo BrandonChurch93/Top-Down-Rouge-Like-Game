@@ -40,7 +40,7 @@ WHAT THE FIVE WERE
   three rings (0.4, 1.6, 2.8 ahead, stepped by ClearancePad) no ring lands exactly on its floor; the two
   readings part only there. No test: it would hold a sum's last bit.
 - l.621, `m.cls === null && m.neutral` to `||` in `lay`: changes nothing with the cards as they are, STATED
-  by the same probe: of the 32 cards, plain and veteran, every mark that never hurts names its look and no
+  by the same probe: of every card the hand builds, plain and veteran, every mark that never hurts names its look and no
   mark that hurts names one. No test.
 - l.2237 (fourteenth), `cards.length > 0` to `>= 0` in `show`: changes nothing, STATED by reading, as l.2238
   of the twelfth: the hand is asked of a body only where it holds it by its cards (../hands.ts, handOf).
@@ -58,8 +58,9 @@ lead's line. The Recovery's side is held as it should be by the test above.
 
 THE SWEEPS SO FAR, as the rows of /tmp/m3/sweep/res-8..15.tsv have them: 173 changes, 28 stood: fifteen held
 by tests, twelve change nothing, one named and not held (a rider at nought from a ridge, ELITES 94). Of
-play.ts's 417 lines that bear an operator the sweep changes, 75 are drawn by no sweep yet (STATED, the
-sweep's own count).
+play.ts's 417 lines that bear an operator the sweep changes, 77 are drawn by no sweep yet (the sweep's own
+count, read after this record's first commit, which said 75 by my own sum: a figure written before it was
+read, put right here).
 
 NOT RUN: the whole npm test; npm run build; any ride of the real loop; any la5 file; any head of another
 owner.
