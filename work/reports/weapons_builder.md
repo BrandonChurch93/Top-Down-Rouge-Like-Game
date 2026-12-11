@@ -1,3 +1,50 @@
+## THE CLAUSES OF src/sim/weapons/unbroken_charge.ts (BALANCE-weapons.md l.1097 to l.1102, l.193, l.125, l.133, l.79; BALANCE-build.md l.35, l.36; SOUND.md l.277 to l.279, l.346) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb72)
+
+Written at 00:04:58 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 5a8b7a88b60f20df970c6f2404421a656a38ec3e (the measured tree), on agent/weapons-charge-clauses. Under it 14a9ce38531f2bc9928019a987f5e8d94a1179a9 (handed in wb71). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today is NOT laid under it (the lead's disk warning).
+- 5a8b7a88: tests/sim/weapons/unbroken_charge_clauses.test.ts, new, 37 tests.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/uc/mut.py, on 14a9ce38): 160 hand-made changes of unbroken_charge.ts l.23 to l.159, one at a time, unbroken_charge.ts put back after each.
+- Against 35 light files (the files of tests/sim/weapons that name the weapon or ride every weapon, tests/world/effects/unbroken.test.ts, tests/data/lance-couch-in-play.test.ts; 22:10:24 to 23:09:23): 110 red, 50 green.
+- The 50 against 8 files beyond (greatsword_props, tests/sim/contract/world-beat-shapes, tests/scenes/level/lance-band-ground, tests/world/effects/flare-flashing, whole_run, since_turn_keep, hits_before, foe_at_wall; clean: 8 files, 109 passed; 23:10:10 to 23:25:41): 0 red, 50 green.
+- The 50 green by cut and line of unbroken_charge.ts: 1, 2, 3 (l.24); 15 (l.39); 21 (l.43); 27 (l.47); 29 (l.49); 34 (l.65); 37, 39 (l.68); 44 (l.73); 47 (l.77); 49, 50 (l.78); 51 (l.79); 56 (l.80); 58 (l.81); 60 (l.82); 68 (l.93); 71 (l.95); 77 (l.98); 79, 80, 82 (l.99); 83, 84, 85, 86 (l.100); 89, 90 (l.101); 91 (l.103); 97 (l.107); 103 (l.108); 105 (l.110); 110 (l.116); 118, 122 (l.129); 126, 127 (l.132); 129, 131, 132 (l.135); 133, 134 (l.136); 144 (l.142); 146 (l.144); 148, 149 (l.154); 155 (l.156); 158 (l.158).
+- NOT PROBED: the 50 against made_7e_grid.test.ts (341 s a run; it reads `f_unbroken_wave_push_L`, l.433, l.434), made_7d_share_zero.test.ts, tests/world/effects/open.test.ts, reach.test.ts and every other heavy or outside file, so a cut called green here may be red there. UNKNOWN.
+
+THE BITE (MEASURED, /tmp/reads/uc/e.out, 23:29:51 to 23:32:01, the 50 cuts against unbroken_charge_clauses.test.ts alone as committed, unbroken_charge.ts put back after each, status after: the one new file): 44 red, 6 green. (A first bite, c.out, 23:26:47 to 23:28:57: 43 red, 7 green; cut 86 of l.100 was green, a prop midway on the lane's line was added to the test of l.100, cut 86 red after, d.out.) After it the file clean and alone: 37 of 37 at 0.75 and 37 of 37 with the one line 1.00 laid and put back.
+
+WHAT unbroken_charge_clauses.test.ts HOLDS (by the plan's file and line; the words stand in the plan):
+- The premise (6 tests of the data against the test's own counts: under 3 builds the period is not under `w_lance_anim_s` or `w_lance_couched_end_s`, the couch fills inside one period, a wave ends before the next attack; the lengths' order by more than the test's nudge under 2 builds; the rate laid by hand; the turns).
+- SOUND.md l.277 to l.279, l.346, 3 tests: the place of `fire`, `land`, `couched`, `couchedThrust`, `block` is the knight's place of the beat's own tick, the knight laid off his start and riding (unbroken_charge.ts l.39, l.43, l.116, l.158).
+- BALANCE-weapons.md l.1099, l.1101, l.125 and BALANCE-build.md l.36, 13 tests: the wind-up's shape and the lane from the knight's place, the hit's `from` (l.81, l.99); the jab's lane's end and sides under 2 builds, with the round end of frame.ts inCapsule (l.79, l.80, l.99); 1 + `w_lance_jab_pierce` bodies of 1 more, the nearer first, over 3 jabs (l.99, l.101, l.103); the couched thrust's wind-up and window by `w_lance_couched_hit_from_s` and `_hit_to_s` (l.77, l.91, l.98); the armed shape along 2 ways that are not the bed's, under 2 builds (l.65, l.68); the far share's limit under 2 builds (l.95); a body at the limit itself takes the whole (l.107); the lane's props (l.100).
+- BALANCE-weapons.md l.193, 2 tests: a jab does not start the couch clock again (l.47); the couch a couched thrust starts takes the heading of that tick (l.49).
+- BALANCE-weapons.md l.1100, 5 tests: the block at the couch's last tick but one and at its tick, under 2 builds (l.154); the next block at `f_unbroken_block_every_s` less one tick and at it, under 2 builds (l.155, l.156, l.150); a turn past `w_lance_couch_turn_deg` starts the shield's clock again (l.24).
+- BALANCE-weapons.md l.1099, l.1100, l.133 and BALANCE-build.md l.36, 6 tests: the wave's two circles round the riding knight's place of each tick, their lives and radius, under 2 builds (l.117, l.129, l.135); a body inside and a body past the radius, the area hit's `from`, the push of `f_unbroken_wave_push_L` along the line from the knight, under 2 builds (l.132, l.138, l.141, l.142); the hold of BALANCE-build.md l.36 with the window laid by hand (l.129, l.132); the wave's props (l.136).
+- BALANCE-weapons.md l.79 with a rate laid by hand, 2 tests: the jab's and the couched thrust's scaled wind-up, window and hit tick (l.77, l.78, l.82, l.93, l.98).
+
+MEASURED, the whole measure ALONE on my machine (/tmp/reads/px/run3.sh on 5a8b7a88, status empty at the start and at the end; beside it nothing ran; I read one mail of the weapons helper and sent it one answer during the folder's run, and read the run's own end mark):
+- 179 files (the 178 of the measure of 79fccea7 and the one new) at `field_zoom_start` 0.75: 179 of 179, 7,123 passed, 4 expected fail, exit 0, 260.44 s (23:32:31 to 23:36:54).
+- The same 179 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 179 of 179, 7,120 passed, 4 expected fail, exit 0, 262.82 s (23:36:54 to 23:41:19).
+- `npx tsc --noEmit` exit 0 (23:41:19 to 23:41:34); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (23:41:35 to 23:42:01).
+- `npx vitest run tests/sim/weapons` at 0.75: 149 of 149 files, 6,216 passed, 1 skipped, exit 0, 1,296.98 s (23:42:02 to 00:03:41). Free disk after: 1,815 MB; at this writing 1815 MB.
+
+NOT RUN: `npm test` whole (the lists stand for it: 179 files, not every file of tests/); the folder at 1.00; the page check; bots; any stored ride; anything on the main of today; the 6 green cuts against any file but the new one and the 43; the 50 against the heavy files named above.
+
+PICKS (named to the keeper):
+- AA1: the far share's limit is `f_unbroken_far_past_L` times the build's Area (unbroken_charge.ts l.94, l.95, that file's own PICK), held as built under 2 builds. BALANCE-weapons.md l.1101 gives the length and names no Area. What a player sees: with Area the whole couched hit reaches farther. Easiest to undo: one test (2 builds).
+- AA2: a body whose centre is at the limit itself takes the whole couched hit (unbroken_charge.ts l.107, `>`), held as built. BALANCE-weapons.md l.1101 says "past". One test.
+- AA3: the wave's wind-up and hit span are the Bulwark's, counted from the tick of the attack's first hit, and not scaled under BALANCE-weapons.md l.79 (unbroken_charge.ts l.112, l.117, l.131, that file's own PICK), held as built at the data's rates. At the rate laid by hand a later attack's call writes `waveAt` anew before the earlier wave's span ends: NOT HELD, no build of the data reaches it (held by the premise's test under 3 builds), no test.
+- AA4: the shield's clock (unbroken_charge.ts l.17 to l.27, that file's own PICK at l.18, l.19) starts again at a turn past `w_lance_couch_turn_deg`, and neither it nor `f_unbroken_block_every_s` is shortened by Attack speed (l.150, that file's own PICK), held as built under 2 builds.
+- AA5: a prop in the lane or the wave is given to the field on each tick of the window (unbroken_charge.ts l.100, l.136), held as built on a field that keeps the prop. STATED by reading src/sim/field/index.ts l.1075 to l.1086: the game's own field breaks it at the first call. The plan has no line.
+- AA6: the 2 tests of BALANCE-weapons.md l.79 stand on a rate laid on the bed by hand; the test of the hold of BALANCE-build.md l.36 on a window laid by hand (on the bed the hold is over the radius under the most Area); the test of l.107 on the knight laid on the nought of both axes by hand.
+- AA7: 6 cuts have no test, each the same outcome on the data (STATED, by reading): 2, 3 (l.24: `ride < 0` with a couch running is only on the tick the couch began, when `couchFrom` is `f.now`); 44 (l.73: `startAt` is set on the first tick, l.41, before l.72 reads it); 103 (l.108: `w_lance_jab_pierce` is over 0 on the data); 105, 146 (l.110, l.144: `ownList` gives the stored list itself, frame.ts l.1648, laid at l.45 and l.118).
+
+READ, NOT BUILT (STATED): the weapons helper's line of 11:57 PM MT on spiked_flail.ts l.43 to l.50: `+ turn` turned to `- turn` changes nothing at one ball or two; no row of the data has three. A line no data reaches; nothing built, no test.
+
+FAULTS OF THE GAME FOUND: none. No cure was owed.
+
+NEXT (rule 24 (6), my own pick): the clauses of src/sim/weapons/comet_flail.ts by the same probe, tests alone (the rulings l.39 NO CURE and O2175 stand), then frostfire_maelstrom.ts.
+
 ## THE CLAUSES OF src/sim/weapons/thunder_bell.ts (BALANCE-weapons.md l.654 to l.697, l.135, l.68, l.71, l.79, l.100 to l.105) HELD BY NO TEST SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's yes in wb69)
 
 Written at 21:54:38 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
