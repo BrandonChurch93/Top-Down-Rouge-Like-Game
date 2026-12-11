@@ -16,7 +16,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { CHEST_CHOICES, WORDS, chestChoiceOf, liveRiderEntry, riderDir, riderStartOf } from '../../tools/playproof.mjs';
+import { CHEST_CHOICES, SEAM, WORDS, chestChoiceOf, countChestChoice, liveRiderEntry, riderDir, riderStartOf } from '../../tools/playproof.mjs';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -128,4 +128,35 @@ describe('the proof\'s rider on a chest\'s choice, by his own text', () => {
     r.start({ chestChoice: LAST_WORD });
     expect(r.ride(THREE.length).inputs).toEqual([collect]);
   }, READS_MS);
+});
+
+describe('a ride\'s count of its chest\'s choices (each route of the record: chestChoices)', () => {
+  /** The controls of a chest's choice with so many cards on show, and its Not now. */
+  const shown = (cards: number): { id: string }[] => [...Array.from({ length: cards }, (_, at) => ({ id: SEAM.controls.card(at) as string })), { id: SEAM.controls.notNow as string }];
+  const none = (): { pressed: number; more: number; notFirst: number } => ({ pressed: [].length, more: [].length, notFirst: [].length });
+  const choice = (position: number): { type: string; prompt: string; position: number } => ({ type: 'prompt', prompt: 'chestChoice', position });
+  const FIRST = [].length;
+
+  it('counts a choice of one card as pressed, and neither as one of more cards nor as not the first', () => {
+    const one = shown([FIRST].length);
+    expect(countChestChoice(none(), choice(FIRST), one)).toEqual({ ...none(), pressed: one.length - [SEAM.controls.notNow].length });
+  });
+  it('counts a choice of more cards answered by the first as one of more, and by the last as not the first too', () => {
+    const two = shown([FIRST, FIRST].length);
+    const cards = two.filter((c) => SEAM.controls.isCard(c.id)).length;
+    const count = none();
+    countChestChoice(count, choice(FIRST), two);
+    expect(count).toEqual({ pressed: 1, more: 1, notFirst: none().notFirst });
+    countChestChoice(count, choice(cards - 1), two);
+    expect(count).toEqual({ pressed: 2, more: 2, notFirst: 1 });
+  });
+  it('counts no answer that is no chest\'s choice, and a Not now as pressed and not as another card', () => {
+    const two = shown([FIRST, FIRST].length);
+    const count = none();
+    countChestChoice(count, { type: 'pick', position: 1 }, two);
+    countChestChoice(count, { type: 'prompt', prompt: 'chestCollect' }, two);
+    expect(count).toEqual(none());
+    countChestChoice(count, choice(-1), two);
+    expect(count).toEqual({ pressed: 1, more: 1, notFirst: none().notFirst });
+  });
 });
