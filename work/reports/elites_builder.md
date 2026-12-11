@@ -2,6 +2,62 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 111: the twenty-seventh sweep (Dec 11, 2026, 5:16 AM MT, clock read)
+
+Head: agent/elites-sweep e624cc3a344abbc377578721d73df03dcd822096 (tree f7e4589d), the one child of d4fed2c3;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+47 by git show --stat); no src.
+Free disk 6690 MB.
+
+MEASURED, the sweep (seed 27, 4:42:40 to 5:06:14 AM MT, alone): 40 changes no sweep had made (34 of play.ts,
+6 of cards.ts), each against the fast folder; 36 caught, 1 DID NOT END (the tool's limit of 300 s, counted
+caught), 3 stood; the files equal to the kept copies by cmp after it.
+
+HELD, one change, 1 test under "the twenty-seventh sweep", red with its change by /tmp/m3/red27.py (the
+changed line printed with its operator marked), src put back by cmp:
+- l.1239, `clearLane` ("host.way(e, lock.ux * act.rush, lock.uy * act.rush) >= 1", the second "*" to "/"),
+  red 5:14:32 AM: "Triple Briar Lunge, Alpha Dire Wolf: the first way asked is the lane's". The frame's word
+  (src/sim/enemies/frame.ts, Host.way): "The share of the way (dx, dy) the body could go ... a card asks it
+  of a lane before it commits"; ENEMIES-elites.md l.108. WHY NO TEST CAUGHT IT: my bed's wall stands square
+  to one axis and its `way` reads dx alone (./bed.ts l.347), so the other part of the lane was asked of
+  nothing in the fast folder; the real module reads both and its files are not in the fast folder. With the
+  change a rush on any lane off the x axis asked the way of a lane that is not its own. Held: for a rider on
+  the bearing half way between the axes, on the tick a card whose first act is a rush begins, the first way
+  asked of the host is the rush's whole length along the locked lane, both parts. Five cards, plain and
+  veteran (the Wolf's Lunge, the Troll's Stampede, the Scarab-Guard's Charge, the Champion's Rush, the
+  Huntsman's Vault: a list read in a scratch run, STATED; the test asks only that some are asked).
+
+CHANGE NOTHING, two, STATED by reading; the probe's hash (1,614 plays, /tmp/m3/probe27) the same with each
+as without (29968968c454e525), and the same with l.1239 too, as read (the bed's `way`):
+- l.372, `openTo` ("solids.length === 0 || !(len > 0)", to "&&"): with no solid the contract's firstHit
+  meets nothing and the length comes back whole; with a length of nought the answer is nought times a share
+  (firstHit takes a share only where "t >= 0"). No caller hands a length under nought. No test.
+- l.1150, the box round a sector ("cx * ux + cy * uy >= within", to ">"): an axis that lies on the sector's
+  own edge adds the edge's outer end, which the two lines above have added already. No test.
+
+DID NOT END, one: ./cards.ts l.522, `turn` ("x: ux * c - uy * s", the first "*" to "/"): a quarter turn then
+gives a part of about 1.6e16. Run file by file under it (50 s each, four at a time, MEASURED 5:07 to 5:11
+AM): 33 files green, 26 red, 7 did not end (act, bands, children-gait, children-loop, module, sixteen-loop,
+summon-cap). READ, NOT SAMPLED: the one `while` of my src, play.ts l.471 (a ring's place stepped back by the
+card's step until it fits), does not end for a length so great that the step is lost in it; no card's
+length is such. Which loop spun in each file I did not sample. MY SLIP in that run: `timeout` killed the
+parents and left 28 vitest processes spinning; I found them by ps after the run and killed them (pkill)
+before anything else ran; nothing was measured beside them but the run that made them.
+
+MEASURED on e624cc3a: the fast folder with tests/engine-math.test.ts (5:14:51 to 5:15:40 AM), 66 files, 3227
+passed, 0 failed, 1 skipped; tsc --noEmit 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs
+--check 0. NOT RUN: the whole npm test, the build, the real-loop and soak files, any ride.
+
+THE TALLY, sweeps 8 to 27: 610 changes, 90 stood: 40 held, 48 change nothing, 2 named and not held. All 27
+sweeps: 866 rows run (counted). The tool's count after this sweep, read on the sweep's branch: left for the
+next seed, 202 changes on 78 lines of play.ts and 31 on 16 of cards.ts. The third pass so far: 80 changes,
+7 stood, 1 did not end.
+
+SENT, el80 to the lead (4:42 AM): d4fed2c3; two questions with my picks (the held body's place a tick late:
+LEAVE tonight; O3067: the hand ends its own marks at step 6 on a tick a warning is due, no src before his
+line). No answer yet when this was written.
+
+NEXT: the twenty-eighth sweep (seed 28), begun after this record.
+
 ## ELITES 110: the twenty-sixth sweep, a third pass's first; a held body's place a tick late; O3067 answered (Dec 11, 2026, 4:42 AM MT, clock read)
 
 Head: agent/elites-sweep d4fed2c3643a045a5075ceb9788359c475b8fb76 (tree 2fb3ed30), the one child of d477c301;
