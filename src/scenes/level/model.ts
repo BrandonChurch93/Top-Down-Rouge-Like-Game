@@ -147,6 +147,8 @@ interface Effect {
   py?: number;
   /** The id its item carries where that is not the mark's own count: a keg's blast and the Great Barrel's burst carry their ring's (kegs.ts). */
   itemId?: number;
+  /** A spark: the struck body was in the air on the hit's tick (kinds.ts, DrawItem.aloft; R160). */
+  aloft?: true;
   /**
    * A number: how far from its own place the stack laid it at its birth, in L (stackNumbers; 0, 0 at its own
    * place), fixed for its life: "no number moves after it is born". `fresh`: born (or born again, number())
@@ -1969,6 +1971,11 @@ export class SceneModel {
           if (struck) {
             spark.form = struck.form;
             spark.overR = struck.radius;
+            // R160 (src/contracts/world.ts, WorldItem.aloft): the body's own pose in the state the hit comes
+            // with, stamped here as its form and its radius are, so the spark says it for its whole life.
+            // PICK: a body the state no longer holds says none, as it says no form and no radius. To undo:
+            // read the scene's own memory of the body (bodies.ts, BodyMoments).
+            if (struck.pose === POSE_ALOFT) spark.aloft = true;
           }
         }
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
@@ -6101,6 +6108,7 @@ export class SceneModel {
     // A number: how far it starts over its body. A spark: the radius of the body it struck (onEvent, enemyHit).
     // The ring of a stone's bounce: whether its `angle` tells a way (kinds.ts, WAY_TOLD), and the bounce's tick.
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : fx.kind === 'spark' ? fx.overR : fx.wayTold === undefined ? 0 : fx.wayTold ? WAY_TOLD : WAY_NOT_TOLD;
+    if (fx.kind === 'spark' && fx.aloft === true) it.aloft = true;
     if (fx.since !== undefined) it.stateSince = fx.since;
     it.form = fx.form;
     it.angle = fx.angle;
