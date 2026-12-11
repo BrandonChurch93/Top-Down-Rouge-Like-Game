@@ -1,5 +1,41 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 54: THE FIVE TABLE FILES OF src/sound BY HAND: 271 CHANGES, 138 LIVED, ALL DIE ON ONE NEW FILE OF TESTS OR ON A TEST OF MAIN; NO FAULT FOUND (Dec 11, 2026; written 10:53 AM MT, the clock read)
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
+
+THE PICK (the lead's cm209; taken by his cm212 of 9:46 AM MT): the five files SOUND 52 and 53 left unswept (cuts.ts, elite.ts, ends.ts, index.ts, triggers.ts), in which the tool of SOUND 52 finds no change of its kinds. ITS REASON: they are the tables every other file of the sound reads; a wrong word in one is a wrong sound, and no sweep had asked what holds each line.
+
+THE HEAD: 4f58e5de30a2a5834c2ee4d00a5e03cc172bcc76 on agent/core_math_builder-sound-told-from, ONE commit over main 567ee9a466656a93f6da0c69238ac5473a6f54e5, ONE new file, tests/sound/told-from.test.ts, 6 tests (MEASURED: git diff --name-only --no-renames against main names that one file; the committed blob a327bc4c equals the file measured, by hash; the trailer check over main: 0 lines with an empty field; author and committer Brandon's name and noreply address; main read by ls-remote after the push: unmoved). No file of src, no data, no MANIFEST, no stored ride. Catching tests, green on main: no fault was found, so there is no failing test.
+
+MEASURED at 10:50 AM MT on /tmp/wt2, main and this file alone (by hash against main's tree over src, tests, bots, tools and game-plan/model: 9,188 files alike, none lacking, none unlike; beyond main this file and two compiled caches of python, __pycache__, left by earlier runs, no source): `NO_COLOR=1 nice -n 15 npx vitest run tests/sound/told-from.test.ts`, exit 0, 6 passed of 6; `nice -n 15 npx tsc --noEmit`, exit 0; `node tools/skips.mjs --check`, exit 0 (the file adds no mark).
+NOT RUN: the whole npm test, npm run build.
+
+THE CHANGES (a generator of my own for these five files, /tmp/snd/t5/gen-hand.mjs, one change at a time on the copy tree /tmp/wt7, the file put back after each; the five files the same by hash before and after, MEASURED):
+- triggers.ts 247: the event a trigger names swapped for another event's (70); the event dropped, `starts(` for `rules(E` (70); a trigger of the rules made the app's (77); one of the app's made the rules' (27); the words ANY and KEY_JOIN (2); a source more in TRIGGER_SOURCES (1).
+- cuts.ts 4, ends.ts 3, elite.ts 3: the table emptied, the reader's guard turned, the list emptied, the rate made 1, the set of sources left with its doubles.
+- index.ts 14: each line of the door dropped.
+ASKED FIRST of a quick list of 21 files, 10:02 to 10:42 AM MT (tests/app/sound-door, tests/app/sound-signals, and of tests/sound: ticks, matriarch, links, buzz, ends, pairing, budget, engine, elite, session, callers, glamour, plan-budget, contract3, cuts, moved, ramp, and the two files of my heads SOUND 52 and 53 that main does not hold yet, small-changes and pairing-anew; the list green before, 268 passed): cuts 4 DIE of 4; elite 3 of 3; index 14 of 14; ends 2 of 3; triggers 110 of 247. LIVING: 138.
+- 136 of triggers.ts: 67 of the 70 swapped events and 69 of the 70 dropped events. Asked of the new file alone, 10:42 to 10:49 AM MT: 136 DIE of 136.
+- 1 of ends.ts (the doubles left in endSourcesOf): DIES on the new file.
+- 1 of triggers.ts (a fourth source in TRIGGER_SOURCES): lives on the new file; DIES on tests/sound/count.test.ts l.128 (the map's row O217), asked alone with -t at 10:50 AM MT. A test of main holds it; the quick list did not hold count.test.ts.
+So: 271 changes, none living.
+
+WHAT NO TEST OF THE QUICK LIST HELD: the word `event` of the table (TriggerFacts: "The event of today's contract it is told from"). MEASURED by rg: in src it is read by src/sound/budget.ts l.169 alone (eventsOf), which tells from it the hurt sound and a hit row (game-plan/SOUND.md l.166, l.170; the PICK of budget.ts at factsOf). tests/sound/count.test.ts l.77, l.78 hold that the word is some event name of the contract; tests/sound/budget.test.ts l.134 holds that every hit row has a line of enemyHit, not that every cue with such a line is a hit row. So a wrong word at any of the six triggers of enemyHit took its cues out of the hit rows, and with them out of the cap "of the same hit row at once", and the quick list stayed green (six changes of l.36 to l.41 lived, and the six that drop the word). NOT A FAULT ON MAIN: the new file is green on main, so the table's words are right today. STATED, not run: the whole rides (tests/sound/acts, arms, deaf, hunt, owed, and the runs of count) were not asked of the 136; by rg they name neither the engine, nor the budget, nor factsOf.
+THE WORD `key` of the table is read by nothing in src (MEASURED by rg): it is written for the reader, and no change of it was made.
+
+WHAT THE FILE HOLDS, over made events of tests/sound/events.ts (every line of the rules of the pairing and of the ends, and five made sequences of the test's own for what is told over more than one event), the names of what sent each trigger kept:
+- every trigger of the rules is sent by a made event or by the start, and no trigger of the app or of the scene is (75 triggers of the rules, MEASURED);
+- a trigger that names an event is sent by events of that name and by nothing else;
+- a trigger that names none is sent by the start, or by events of more than one name (MEASURED today: weaponCarried by the start, enemyHit, evolved and fused; lastUp.body by enemyBeat and enemyKilled; weaponLaidDown by evolved and fused; runBegins and runBegins.land by the start);
+- the budget's hit rows are the cues a line of which a hit on an enemy alone sends, music apart, and its hurt sounds the cues a line of which a hit on the knight alone sends: held to the senders, not to the table's word;
+- the sources of the ends of a loop are named each once and are the sources of its lines, with the control that some loop has two ends of one source.
+
+PICKS: none of the plan. ONE READING, said: "a hit alone" in the fourth test follows the code as it stands (weaponCarried is sent by a hit among other things and names no event, so its cue is no hit row): it is budget.ts's own PICK at l.166, not a new one.
+THE TREES, as they stand: /tmp/wt2 is main and tests/sound/told-from.test.ts (pairing-anew.test.ts moved to /tmp/snd/t5/aside-pairing-anew.test.ts); /tmp/wt7 is main with pairing-anew, small-changes, told-from of tests/sound and tests/tools/load-ts-twice.test.ts. Free disk before 2,132 MB, after 2116 MB (MEASURED, df).
+BESIDE THIS PIECE: at 10:02 AM MT I gave floor reader 5 my yes to narrow the control of tests/lands/la7/queen-helpers.test.ts (a gem laid and taken up in one step read as no pay: his row O3149), tests alone; his head is 7ec1a75e1046b5e52b46fc297f9a9727cf35f930 on agent/floor_reader_5-lands, not measured by me. He names one thing left to me there: the helpers' clause counts xpGained of the whole step, a false red at worst.
+SWEPT NOW, once each: the sixteen .ts files of src/sound (MEASURED by the list of the folder against the lists of SOUND 52: these five were the ones lacking). The tables made from the data (the .json files) are held by their makers' tests and were not changed by hand.
+
 ## SOUND 53: THE PAIRING LOADED ANEW OVER A FILE AND A VIEW OF THE TEST'S OWN: THE TWELVE CHANGES SOUND 52 DID NOT REACH DIE; NO FAULT FOUND (Dec 11, 2026; written 9:40 AM MT, the clock read)
 
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN.
