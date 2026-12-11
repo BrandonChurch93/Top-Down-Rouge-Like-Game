@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## Dec 11, 2026, 4:12 AM MT: fx105 handed in; the merge of main reckoned at GitHub with no fetch (one path moved by both sides); my disk asked of the prober and the lead; what my list holds that does not wait: nothing
+## Dec 11, 2026, 4:11 AM MT: fx105 handed in; the merge of main reckoned at GitHub with no fetch (one path moved by both sides); my disk asked of the prober and the lead; what my list holds that does not wait: nothing
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
@@ -16,7 +16,7 @@ A working look under the guard: no painted look is called finished or judged bef
   - ASKED of the prober at 4:02 AM, with my pick: leave to remove out/work/r192 (1,277 MB), r45 (146), r45b (43), flashes (140), flashes_phone (133), trail (277), 2,016 MB in all, their sheets and records committed and handed in; guide, guide-l5, guide-hit and r45c kept. STATED by the prober (4:03 AM): "THE LEAVE IS NOT MINE TO GIVE ... I have asked him now, with your list and your pick, and you remove nothing until his word comes"; "No fetch of main before the lead has ruled or your free space reads over what the merge needs and 1,600 MB." Nothing is removed. No still job is started meanwhile.
 - WHAT MY LIST HOLDS THAT DOES NOT WAIT (rule 24 (6); the keeper's rev 291 read at agent/phase2-map by the API, my unit's 103 rows and section 2.1's ten): NOTHING. MEASURED by reading the ten: O400, O690, O2234, O2950 are built on my head or on main and stay open for a landing or a look; O401's scorch is no shape of the rules; O2164 is under the lead; O2857 (the censer's chain) is built on my side (haulchain.ts) and waits on the scene's listing reaching main; O2879 (the Bell's bolt gone in one tick) wants a film at speed, a still job; O2983 and O3022 are answered by fx100 and fx105. The looks named for after the look sample stay there (the lead's words).
 - PICK (my own, inside my piece): the three windows left of fx105 (Reduce Motion on at the iPad and the two phones) are NOT ridden now. Reason: all three read under the bar with the shake ON (0.342, 0.009, 0.234), so the ride could not change the finding; and a ride's stills would take my disk under the floor before the merge. They stay NOT DONE on my list.
-- WORKING MINUTES: 11,470 at 4:12 AM. TAKES: 41 since Dec 3, 2026, 2:32 AM MT; 0 new.
+- WORKING MINUTES: 11,469 at 4:11 AM. TAKES: 41 since Dec 3, 2026, 2:32 AM MT; 0 new.
 
 ## Dec 11, 2026, 4:01 AM MT: the flash tool answers the floors builder's notes and chooses its stretch by a hit on the knight; MEASURED in the four windows on the stored rides: ON THE COMPUTER THE COUNT IS OVER THE WEB GUIDE'S BAR WITH THE SHAKE OFF AND EVERY LIGHT OFF (the game's ordinary motion); nothing of the game built
 
