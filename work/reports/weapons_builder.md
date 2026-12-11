@@ -1,3 +1,45 @@
+## O2900: THE LINES OF src/sim/weapons/longbow.ts HELD BY NO TEST OF tests/sim/weapons, EACH HELD NOW (a test file alone; my pick by rule 24 (6), the lead's yes of wb65)
+
+Written at 17:51:51 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The keeper's row: O2900 of his rev 266 (STATED by his mail of 5:47 PM).
+
+- THE SHA MEASURED: d3dec11fd450530b430ed8ed945afb1f0c877846, one commit over 65c6ae319a13b1f676415cb0bb37cf85109ee457; main 57b00891ece29f0883179de1aeb3f2093a1a3a6c under it. Main caf5e0f39584da7758476ae93e2bed3e05424660 is NOT laid under (the lead's wb63).
+- ONE FILE: tests/sim/weapons/longbow_each_line.test.ts (new, 290 lines, 36 tests). No line of src/ is changed.
+
+THE PROBE (STATED: a probe of my own, /tmp/reads/lb/mut.py, 14:34 to 17:10 MT with a break at cut 53; no test holds its figures): 94 changes of longbow.ts l.34 to l.131 made by hand, one at a time, against 21 light files of the folder that name the weapon, then 118 files of the folder, then 15 files (the ones outside the folder that name the weapon, and the heavy ones of the folder; tests/sim/weapons/steel_pulse_loop.test.ts left out, it rides about 15 minutes). 87 red, 7 green. Of the 87, 5 were red only by files outside tests/sim/weapons: cuts 29, 30 (l.62) and 33 (l.63) by tests/data/anim-scale-all-weapons.test.ts; cut 45 (l.88) by tests/sim/enemies/land-rules-ride.test.ts; cut 46 (l.89) by tests/sim/enemies/sand-ridges-shot.test.ts.
+
+THE 7 GREEN CUTS, each by its line:
+- cut 39, l.73, `- 1` out (the Quiver's pairs of the shot before dropped at the next shot's start): A GAP. Held now, 6 tests (BALANCE-build.md l.24, `quiver_extra_same_target_cap`).
+- cut 54, l.100, `until: f.now` to `f.now + 1`: A GAP. Held now, 6 tests (src/sim/contract/types.ts l.531).
+- cut 31, l.63, `startAt >= 0 && ` out: the same outcome as the line uncut (`loosed` is false only after `cycle` of frame.ts l.167 wrote `startAt`). No test can tell them apart.
+- cut 37, l.70, `f.now` to `f.now + 1`: the same outcome (`cycle` asks next on the tick after).
+- cut 38, l.73, the filter out: the same outcomes (the list grows by the pairs of old shots; l.107 reads only the arrow's own shot).
+- cut 72, l.112, `a.big > 0 && ` out: the same outcome (`1 + a.big` is 1 where `a.big` is 0).
+- cut 80, l.120, `if (a.chill > 0)` out: see PICK X3.
+
+WHAT THE FILE HOLDS, per row of `checkRows('longbow')` (6 rows):
+- l.73: with the most Attack speed a build holds (most_build.ts) and `relic_quiver` at `rank_cap`, a still body of `enemy_lord_hurt_radius_L` the arrows are inside on the tick the next shot starts takes `w_longbow_count` + `quiver_extra_same_target_cap` hits of the first shot's arrows. 6 tests. And the premise of the line's reach, 6 tests: draw + flight is over one period and at most two, so the pairs of two shots are all l.73 need keep. If the data moves so that three shots fly at once, that premise goes red and names the line.
+- l.100: on every tick of its flight an arrow says the tick it left as `from`, the tick it is listed on as `until`, phase `live`; every arrow of the shot is listed on more ticks than one. 6 tests.
+- l.85 to l.90: a round barrier with `stopsShots` on a way off both axes; the arrow's last listed end is the barrier's near edge less the arrow's radius in x and in y, and its last tick is the tick its path reaches that place. 6 tests.
+- l.62, l.63: under a rate laid by hand the period is `cooldown_min_s`; the arrows of 3 shots each leave ticks(`w_longbow_windup_s` x period / `w_longbow_anim_s`) after their shot's start, the shots a period apart. 6 tests, and 6 of the premise (no build of the data brings the period under `w_longbow_anim_s`).
+
+THE BITE (MEASURED, 17:19 MT, `python3 /tmp/reads/lb/bite.py tests/sim/weapons/longbow_each_line.test.ts c ...`, the file alone against 16 cuts, the tree put back after each): 13 red, 3 green. Red: cuts 29, 30, 33 (6 failed of 36 each), 34 (l.63 `>=` to `>`, 18 failed), 39, 40 (l.73, 6 failed each), 43 (l.85), 44 (l.87), 45 (l.88), 46 (l.89), 53 (l.100 `from: a.born` to `f.now`), 54 (l.100) (6 failed each), 55 (l.100 `, flight: true` out, 18 failed). Green: cuts 31, 37, 38 (the same outcomes, above).
+
+PICKS (mine by rule 24 (1); each the reading easiest to undo):
+- X1 (tests/sim/weapons/longbow_each_line.test.ts, header (D); BALANCE-weapons.md l.79): l.62 and l.63 are measured under `attackRateMult` laid by hand past every build, because no build of the data brings the period of longbow.ts under `w_longbow_anim_s` (held as a premise, 6 tests). The same pick as tests/sim/weapons/pyre_nova_anim_scale.test.ts. To undo: delete the 12 tests of (D).
+- X2 (the same file, `BIG`): the body of l.73's test is `enemy_lord_hurt_radius_L` alone. With `enemy_boss_hurt_radius_L` the Evolved row's arrows are through the body before the next shot starts (MEASURED at the writing of the test: 7.4825 L against 7.5 L, 1 failed of 42), so that size shows nothing of l.73 on that row. The premises stand in the test itself. To undo: one name.
+- X3 (longbow.ts l.120, cut 80): NO TEST. With the guard out, `addChill` of frame.ts l.1221 is called with 0 stacks on the Evolved row (`w_longbow_chill_stacks_evolved` is 0) and notes `chill` under `longbow` for that body and tick (frame.ts l.986 to l.992), then `freeze` follows on l.121. The note is told (frame.ts l.1633) only if the body holds Chill at the tick's end and did not before: that asks a second weapon to lay Chill on the same body on the same tick, on a body the Freeze did not take. Then `statusLaid` would name `longbow` in place of that weapon. A bed of two weapons timed to one tick on a body under the Freeze's immunity is not built. To undo: build it. Listed under NOT DONE.
+
+MEASURED on d3dec11f, the whole measure ALONE on my machine (nothing beside it; two mails sent and four read in that time, no command run but the wait on the run's end), /tmp/reads/px/run3.sh, the tree clean before and after:
+- 175 files (the 174 of the last measure and the new one) at `field_zoom_start` 0.75 as the data stands: 175 of 175 files, 6,891 passed, 4 expected fail, exit 0, 274.37 s (17:20:00 to 17:24:36).
+- The same 175 with the ONE line 1.00 laid over src/data/settings.json l.2812, committed nowhere and put back: 175 of 175, 6,888 passed, 4 expected fail, exit 0, 257.69 s (17:24:37 to 17:28:57).
+- `npx tsc --noEmit`: exit 0 (17:28:57 to 17:29:13). `node tools/plan-values.mjs --check`: exit 0. `npm run build`: exit 0 (17:29:13 to 17:29:40), dist/ 1,013 files.
+- `npx vitest run tests/sim/weapons` at 0.75: 145 of 145 files, 5,984 passed, 1 skipped, exit 0, 1,270.11 s (17:29:40 to 17:50:52).
+- Free disk after: 1,890 MB.
+
+NOT RUN on this head: `npm test` whole (the whole vitest list), the folder at 1.00, the page check, `npm run bots`, any ride of the stored list. NOT DONE: PICK X3's bed. No fault of the plan or the data found by this piece.
+
+WHAT A PLAYER SEES: nothing new. No line of the rules is changed; four behaviours of longbow.ts that stood on no test of this folder now stand on one each.
+
 ## O2606: THE WITNESS OF tests/sim/weapons/steel_pulse_loop.test.ts SEES A BODY DEAD ON THE PULSE'S OWN TICK (a test file alone; the helper's change laid into my form)
 
 Written at 16:34:54 MT, Dec 10, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. STORED RIDES: NONE MOVES by this head (no file of src/). The order: the lead's wh25 (a) to the helper ("the witness is too narrow and that is O2606: with the weapons builders yes for his file the witness asks that each mark of a push belongs to a body that stood in the list when the push was dealt, not at the ticks end"), my yes with four bounds (2:53 PM, 2:57 PM), the lead's wb60 as sent again in wb63 ("lay the helpers change into your form ... by hand, ONE commit over 3b9b0b71, the file alone, run it alone at 0.75 and at 1.00, and have the helper run it over 1b7666af on his disk").
