@@ -2,6 +2,17 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 7:07 AM MT: A DEV TOOL OF THE FLOORS BESIDE ANOTHER VITE IN MIDDLEWARE MODE (the tools builder's lead of 7:03 AM MT, the cause of row O3107); the lead's fb52
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE LEAD'S fb52 (7:06 AM MT): cce3a1e53b8ebde85d9c110027510cc9dc49e967 takes the place of b22490fc for the sixth and is named to the landing builder; the working pick on the flash measure comes in his next round; the light stays not offered. THE HEAD OF THIS BLOCK IS NOT FOR THE SIXTH: cce3a1e5 stays the one named; what is here rides at my next hand-in.
+- THE LEAD (the tools builder, STATED by him, read at main and not run): tests/world/floors/dev/wear-parts.mjs opens its own Vite in middleware mode without `ws: false`, so beside another such Vite it writes "WebSocket server error: Port ... is already in use" on stderr.
+- MEASURED, RED FIRST (7:05 AM MT, alone, niced): a new test alone, `tests/world/floors/wear-parts-twice.test.ts`: the tool alone; the tool beside a holder (a process of Node that opens a Vite in middleware mode that keeps the socket and holds it until told; at once by the test's own hand); two runs of the tool at once. 3 tests, 1 passed, 2 failed, both with that line on stderr (the exit code was 0 and the file written: the tool worked, its stderr was not clean). Red commit `8d1c8674983203b8b24121b6776ef6a12612d90b` (local until the cure; it differs from the file as run by one assertion taken out before the commit, on the HOLDER's own stderr, which another seat's Vite could make untrue in a whole run; the committed red file was not run again before the cure).
+- THE CURE: `ws: false` beside `hmr: false` in the tool's one createServer, and three lines of comment. MEASURED (7:06 AM MT): the file 3 passed of 3; `npx tsc --noEmit` exit 0 (7:06 AM MT).
+- THE OTHER TOOLS OF MY FOLDERS, READ and not run twice: wear-parts.mjs is the only one in middleware mode. The stills' and films' tools (tests/world/floors/dev/*-still.mjs, floor-time.mjs, source-site.mjs; tests/world/light/dev/light-still.mjs, light-film.mjs, wall-marks.mjs) open a listening Vite on a port the machine picks, with `hmr: false`; whether such a one takes the fixed socket's port too is UNKNOWN here (not measured; two of them at once is against the machine's rule for heavy jobs beside a film anyway).
+- No file of src; src/data/MANIFEST.json does not move; no ride stored. NOT RUN: the whole npm test, a build (the cut tree). Free disk 2651 MB.
+
 ## Dec 11, 2026, 7:04 AM MT: THE ROW OF THE LIGHT'S DEV PAGE IN THE LIST OF RIDES OUTSIDE THE PLAYERS' WAY (the cards' builder's lend of 7:01 AM MT)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
