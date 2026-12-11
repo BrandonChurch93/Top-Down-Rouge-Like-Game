@@ -586,3 +586,31 @@ changed, with `--looks=/tmp/o2487/looks-new-only.json` (76, 76, 77 and 53 looks 
   without were not composed alike". The words of those two looks are NOT READ at any Text size. Why the road composes
   that look differently from one drawing to the next: UNKNOWN, not looked into; not judged by me.
 - NOT RUN: these looks on any other build than `319048f1`; main's page.
+
+### 12. Addendum, 11:50 PM: why one look was not read in each of the twelve runs (the keeper's row O2984), MEASURED on main `caf5e0f3`
+
+The keeper's word of 11:32 PM (STATED): "Find whose it is: the check's composing or the page's. If the page's, a
+failing test alone (a new file under tests, no file of src) and its sha to me". IT IS THE PAGE'S.
+
+- A chest's peak opened as the road shows it (`window.game.openLive`) and drawn ONCE (`await window.game.draw()`)
+  leaves the screen before it on the page. On the computer, `chest/chest_peak_one` after `abandon_confirm/abandon`:
+  225 items composed, the items of the screen before ("DUSK KNIGHT", "RESUME"), against 113 after a second draw;
+  2,070,480 of 2,073,600 pixels of the picture differ between the two draws. No word was held back in this
+  measure, so the check's hold on the words has no part in it. The same on `319048f1` and on main.
+- In that one draw the page waits twice in a row on one thing each (counted in the page: `Promise.all` called with
+  one promise, twice); a look that holds waits once. `src/app/game.ts` l.2003 on main (l.2000 on `319048f1`), in
+  `draw`: `for (let i = 0; i <= pending.size + 1; i++) { refresh(); if (pending.size === 0) break; await
+  Promise.all([...pending]); }`. The bound is read when the wait has just emptied `pending`, so after a second wait
+  in a row the screen is not laid again. In a scratch of that one line (a fixed count of turns), never committed and
+  put back, the new check below is green on the computer, 13 of 13; on main's page built again it is red again.
+- It hangs on what the page opened before: after the fixed moment of the same name, or after `chest/chest_lands` as
+  the road shows it, the peak waits once and holds; after `chest_burst`, `chest_lock_in`, `chest_open` or
+  `chest_overflow` it does not. So the first peak the list opened live was unread in each run and the next was read.
+- THE FAILING TEST, tests alone: `tests/app/draw-stands-check.mjs`, head
+  `f3a918810e695c1ac13135177ad4d33adf0c9154` on `agent/floor_reader_9-o2984`, over main `caf5e0f3`. Each look of the
+  chest in a page of its own, drawn once and once more; exit 1 on main (11:41 to 11:45 PM, software drawing): in
+  each of the four windows 10 of 13 looks hold and three do not, `chest_peak_five`, `chest_peak_one`,
+  `chest_peak_three`. With `--one-page` (the looks one after another in one page) all 13 hold: the order hides it.
+- UNKNOWN: which two things the page waits for. NOT RUN: the looks of the other screens; a real card; Text 125 and
+  150. NOT MEASURED: which stills, sheets or checks take one draw of such a look and so read the screen before it.
+  Whose row it is, is the keeper's to say; the cure is its owner's.
