@@ -30,8 +30,8 @@
 // (`planCaps`, `fixedPlaces`), Pause's from the rows' own (`ownKeys`, `ownButtons`); the presses are said
 // by the page's own readers (`keyIntent`, `PadReader.read`) on the ground the page gives a screen with no
 // ride.
-// NOT HELD HERE: the wait for a land (tests/app/wait-back.test.ts takes the Pause's word as the way back
-// there, and the cure leaves it so); the Settings opened from the Pause of a ride, the Pause itself and its prompts, a hand, a
+// NOT HELD HERE: the wait for a land (tests/app/wait-back.test.ts holds it since the phone's Back says its
+// own word, tests/app/phone-back-word.test.ts); the Settings opened from the Pause of a ride, the Pause itself and its prompts, a hand, a
 // chest, the Victory and the Defeat (screens of a ride or after one); a key or a button the player set on
 // the row Pause (Remap keys); the Stable, the Codex, the Outfitter and the prompts over the menus; a page.
 import '../ui/fit/limit-loop';

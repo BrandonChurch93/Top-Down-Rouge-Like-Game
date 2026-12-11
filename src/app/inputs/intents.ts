@@ -29,7 +29,11 @@ import type { Core, Taken } from '../core';
 
 export type Intent =
   | { kind: 'confirm' }
-  | { kind: 'back' }
+  /**
+   * `pauses`: the phone's Back (src/app/game.ts, the phone's doorway), which on the ride opens the Pause and
+   * off it is Back (`takeIntent`).
+   */
+  | { kind: 'back'; pauses?: true }
   | { kind: 'pause' }
   /** `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297). */
   | { kind: 'focus'; step: 1 | -1; across?: boolean }
@@ -636,7 +640,17 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'pause':
     case 'back':
       // Esc or P, Menu or B: Pause from live play; resume from Pause; cancel from its prompts; nothing on a hand or a chest (LR28).
-      if (LIVE.includes(screen.id)) return intent.kind === 'pause' && has('pause') ? core.act('pause') : 'none';
+      // THE PHONE'S BACK SAYS BACK OFF A RIDE AND PAUSE IN ONE (the lead's ruling fr7w of Dec 11, 2026, 2:53 AM
+      // MT: "the phones Back says Back off a ride and Pause in one; exact rules I4,
+      // game-plan/GAME-PLAN-exact-rules.md l.147 ... with a test under Node"; the table under I4: "Run HUD | Live
+      // ride | Opens Pause and saves"; the screens app builder's word of Dec 11, 2026, 2:58 AM MT, who lent the
+      // one line of src/app/game.ts; tests/app/phone-back-word.test.ts). The page said the Pause's word for the
+      // phone's Back on every screen, and since the keeper's row O3027 (below) that word is nothing on the
+      // screens outside a ride: the phone's Back would have closed no menu. The page now says Back with
+      // `pauses`, and the word is chosen here, where a test under Node reaches it: on the ride it is the
+      // Pause's, everywhere else Back's own. To undo: `pauses` out here and of `Intent`, and the page's line
+      // back to the Pause's word.
+      if (LIVE.includes(screen.id)) return (intent.kind === 'pause' || intent.pauses === true) && has('pause') ? core.act('pause') : 'none';
       if (screen.id === 'pause') return core.act('run.pause.resume');
       if (PROMPTS.includes(screen.id)) return core.act(PROMPT_CANCEL);
       // THE PAUSE'S KEY AND BUTTON ARE NO BACK ON THE SCREENS OUTSIDE A RIDE (the lead's ruling fr7u of Dec 11,
@@ -649,11 +663,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // PICK: "outside a ride" is read as no ride held (`core.state()`): the Settings opened from a Pause, the
       // view of a stopped ride (tests/app/ride-fault.test.ts) and the screens after a ride take the Pause's word
       // as they did. To undo: this line out.
-      // PICK: not in the wait for a land (`core.asking()`), where a test of main takes the Pause's word as the
-      // way back (tests/app/wait-back.test.ts, "Escape, the controller's B and the phone's Back take that
-      // route", written when Esc was said as the Pause); the rule is kept to the screens it is about (the
-      // screens app builder's word). To undo: `!core.asking()` out, and that test's `pause` with it.
-      if (intent.kind === 'pause' && core.state() === null && !core.asking()) return 'none';
+      // The wait for a land is such a screen too (no ride is held yet): the pick that kept the Pause's word as
+      // a way back there, while the page said it for the phone's Back (tests/app/wait-back.test.ts), went out
+      // with that word of the page (the lead's ruling fr7w; the screens app builder's word of Dec 11, 2026,
+      // 2:58 AM MT: "your pick of the wait and wait-back's pause are yours to settle in the same head").
+      if (intent.kind === 'pause' && core.state() === null) return 'none';
       // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
       return core.act(BACK);
     default: return 'none';
