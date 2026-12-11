@@ -47,8 +47,11 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * `build`) hold 11 more (the tip's pointer where it stands turned); the planning's twelve files of the Land view
  * after an Abandon (row O2012; `level_after_abandon` in `screens`) hold 226 more and the build's own 24 of a
  * level's records (`land_view` in `build`) 452 more (the dashes of the land's way, as the others of the screen).
+ * Counted anew by G2 on Dec 10, 2026 with one carry, none with children: the build's own twelve files of the
+ * Settings' paused Save group with Export's tip (floor reader 3's finding; `save_from_pause_export_done`)
+ * hold 36 more (the turned pieces of the group, as its twins without the tip hold them, and the tip's pointer).
  */
-const TURNED = 5028;
+const TURNED = 5064;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

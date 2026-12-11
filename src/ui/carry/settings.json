@@ -8,6 +8,7 @@
    "group_controls_computer_not_approved",
    "group_controls_touch_remap_not_approved",
    "save_cannot_save_export_done_not_approved",
+   "save_from_pause_export_done_not_approved",
    "save_no_run_cannot_save_export_done_not_approved",
    "save_no_run_cannot_save_not_approved",
    "save_no_run_export_done_not_approved",
@@ -854,6 +855,66 @@
   "save_from_pause_computer_t150.json": {
    "sha256": "3f5ef53b3c437ed31ebbe627e3e23937801a636cb389fba8fe9f6ff558885224",
    "bytes": 29300
+  },
+  "save_from_pause_export_done_not_approved_computer.json": {
+   "sha256": "767ce377e706e728768d6365487e18fa53e2c141b5d1a739dc4b6c6b5e1feab5",
+   "bytes": 29899,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_computer_t125.json": {
+   "sha256": "38cb0756f858e2df84de163c209df2b6760940a5df360861753362bdd971c87a",
+   "bytes": 29898,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_computer_t150.json": {
+   "sha256": "e464b3ec10124e34dd0af681a037b97d75d915348dc366df0f0dc510673dd2a3",
+   "bytes": 29898,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_ipad.json": {
+   "sha256": "e7c9005c1d2bacb34b7f1fb5da79421e9513bfecfc566a403c746c40f27b459d",
+   "bytes": 28298,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_ipad_t125.json": {
+   "sha256": "b4d3a91b9e094e23a486b1848d53dd8e867d97c660b034846586be6703a42db2",
+   "bytes": 28298,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_ipad_t150.json": {
+   "sha256": "e529e9eacc773f8c0ca9bec0f8e755d13ebc52312f326591cda5fe5248788288",
+   "bytes": 28298,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_sideways_phone.json": {
+   "sha256": "2967c8c6b49f3cc267ba0bb8b41627042e8373d56ae3e5704fabb9c008598ad1",
+   "bytes": 17957,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_sideways_phone_t125.json": {
+   "sha256": "6495fc88c6b451bdcf9e14e4f8d4b22f9876d324852311624313eaebecd41004",
+   "bytes": 17959,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_sideways_phone_t150.json": {
+   "sha256": "d8af95eda300a53fe9591fb62a103e6d109eeb06ea0416da4808d1b2feff7be2",
+   "bytes": 17958,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_upright_phone.json": {
+   "sha256": "f7cb92ff7c0b81940a847e957865fd373bae61f7cd3850a9e19b56a0752dc864",
+   "bytes": 26779,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_upright_phone_t125.json": {
+   "sha256": "150eaf3ca1f5cbb2b92b831958338bc9241eff2d225162217e8be23f4edf447a",
+   "bytes": 26782,
+   "notApproved": true
+  },
+  "save_from_pause_export_done_not_approved_upright_phone_t150.json": {
+   "sha256": "e14386cc7cabe6a569d288a8ee8447851b84982e108898fa96afc06d9e2169f0",
+   "bytes": 26781,
+   "notApproved": true
   },
   "save_from_pause_ipad.json": {
    "sha256": "13670ebaf8a020bece7ed663f169f75c5091066534eaa8b29ba6bec1cfe9575e",
