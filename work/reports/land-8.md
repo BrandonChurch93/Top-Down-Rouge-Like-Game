@@ -1857,7 +1857,7 @@ over main `caf5e0f39584da7758476ae93e2bed3e05424660`, one file `tests/lands/la8/
 
 ### A sweep of the rules of the cards and the chests (agent E, Dec 10, 2026, 11:35 PM MT)
 
-Ordered by the lead (cch183, 10:07 PM MT): change one rule line at a time in a scratch copy, see whether
+Ordered by the lead (cch183, 10:08 PM MT): change one rule line at a time in a scratch copy, see whether
 a test goes red, and write tests for the changes that stood.
 
 - WHAT WAS RIDDEN (MEASURED, alone, 10:13 to 10:50 and 10:58 to 11:19 PM MT): 581 one-line changes of
@@ -1893,15 +1893,18 @@ a test goes red, and write tests for the changes that stood.
   total once either way (425, 426); 1 that is a named value of its own (446, CHEST_PLACE_RADIUS); 2
   copies in `chests/told.ts` (576, 578).
 - THE TESTS: `tests/sim/cards/stood.test.ts` (19 tests) and `tests/sim/chests/stood.test.ts` (11
-  tests), one commit of tests alone over `aab567c1`:
-  `9b75f29ff72087efae7308653d0ff0d50fdc4d60` (branch `agent/land-8-sweep-cards-chests`). No rule file,
-  no stored ride and no file of the data moves; `src/data/MANIFEST.json` does not move.
-- MEASURED: on the scratch copy, alone, 11:29 to 11:32 PM MT, the 87 ridden again against the two files:
-  the 36 red, the other 51 green; the nine rule files of the scratch copy then read byte for byte as
-  before (sha256). One line of the chests' file changed after that ride (a typed zero of a place on
-  the ground became the file's own NONE, the same value). In the clone on `9b75f29f`'s tree, alone,
-  11:33:38 to 11:33:42 PM MT: the two files and `tests/sim/cards/limits.test.ts`, 3 files, 86 of 86
-  (19, 11, 56). `npx tsc --noEmit` exit 1 with 112 lines, every one under `tests/world/effects/`, none
-  of these two files.
+  tests), tests alone, two commits over `aab567c1`: the head is
+  `e91c329d56d0ee54666d38f88314ab92540ed8be` (branch `agent/land-8-sweep-cards-chests`, tree
+  `3bcadc5c50efc714ccaeda00de4d8b8450d14eb3`). Its first commit `9b75f29f` holds the tests; its second
+  moves no test's body: five lines quoted in the tests' names were the rule files' comments and not
+  the plan's words, and now carry exact-rules C2, C3, C4, C5, D1 and D9 as written. Only the two files
+  differ from `aab567c1`. No rule file, no stored ride and no file of the data moves;
+  `src/data/MANIFEST.json` does not move.
+- MEASURED: on the scratch copy, alone, 11:37:25 to 11:40:41 PM MT, the 87 ridden again against the
+  two files as the head holds them (byte for byte): the 36 red, the other 51 green; the nine rule files
+  of the scratch copy then read byte for byte as before (sha256). In the clone on the head's tree,
+  alone, 11:40:49 to 11:40:53 PM MT: the two files and `tests/sim/cards/limits.test.ts`, 3 files, 86
+  of 86 (19, 11, 56). `npx tsc --noEmit` exit 1 with 112 lines, every one under
+  `tests/world/effects/`, none of these two files.
 - NOT RUN: the whole `npm test`; a build; the two files on the trial head `82a27c9b` or on main; the
   sweep on any folder but these two; changes of more than one line.
