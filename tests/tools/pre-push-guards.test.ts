@@ -99,7 +99,7 @@ describe('the guards: a run of their own', () => {
   it('is one line of the runner over the files of the list, said as a builder would type it', () => {
     expect(commandOf('the guards', '/tmp/r.json', G)).toEqual({
       program: 'nice',
-      args: ['npx', 'vitest', 'run', ...G, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json'],
+      args: ['npx', 'vitest', 'run', ...G, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', `--reporter=${join(ROOT, PRE_PUSH.asMarked.reporter)}`],
       words: `nice npx vitest run ${G.join(' ')}`,
     });
   });
