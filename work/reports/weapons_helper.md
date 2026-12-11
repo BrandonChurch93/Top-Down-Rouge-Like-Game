@@ -2,6 +2,93 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## LOT Y (the keeper's deal of 7:32 AM, the lead's pm267 (a)): TWELVE ROWS THAT WAIT ON THE LEAD'S RULING, EACH WITH THE PLAN'S LINE AND A PROPOSED RULING (7:38 AM, clock read)
+
+Rows read whole in work/OWED.md rev 296 (2ca91935b4d88c8e9efd45ccb8581b5293090de7, by the API). The plan and the
+files read on main 567ee9a466656a93f6da0c69238ac5473a6f54e5, laid detached under GIT_NO_LAZY_FETCH=1 (2,181 MB
+free with it laid). No build, no page driven. Six test files run ALONE where a proposed ruling hangs on them.
+Every ruling below is PROPOSED by me; none is the lead's; no row is closed by me.
+
+1. O2256 (the place of an elite on an upright edge). PLAN: game-plan/ENEMIES-elites.md l.18 ("Each elite enters
+   from an unblocked camera edge"; "it re-enters at the nearest clear camera edge alive"); ENEMIES-bosses.md l.71
+   ("through the screen edge nearest where it left ... the next clear edge going clockwise"); BALANCE-feel.md
+   l.400. An edge is named and no place on it (READ those three lines). AS BUILT, two marked PICKS: a first
+   arrival takes the same share of the way along the edge (src/sim/director/index.ts l.478 `pastTop`); a return
+   takes the nearest place, an upright edge's held to the view's top line (l.502 `eliteReturnPlace`;
+   src/sim/enemies/index.ts l.1570 `eliteBack`). MEASURED: tests/sim/director/elite-top.test.ts 16 passed (16).
+   PROPOSED: both picks stand as built; the row closes as a listed pick. PLAYER: no change.
+2. O2257 (the Chime Caller's planted part). PLAN: ENEMIES-elites.md l.538 to l.547 (l.545 "4 / 1 / 3 planted
+   Chime-Staff prop keys"). ON MAIN: the scene's side, src/scenes/level/kinds.ts l.907 `PART_PLANTERS`, held by
+   tests/scenes/level/forms-narrow.test.ts l.219: MEASURED 8 passed (8); the data's half,
+   tests/data/elite-planters.test.ts: 2 passed (2); kinds.ts still types the name, so the scene's builder's
+   swap for `views.elitePlanters` is not on main (READ). PROPOSED: the painter's side is the bodies' builder's
+   and is already his open row O1022 ("nothing of it is made"); this row closes into it. PLAYER: no change.
+3. O2293 (four files not touched by the road of the real death). PLAN: none, they are probers and a check.
+   THE FACT IS GONE ON MAIN: tests/world/sheets/bitmaps-check.mjs was moved by its owner four times since the
+   row (MEASURED, `git log -- <path>` from main: 6efd99e6 "the bitmaps' check walks End the run to the Main
+   menu, no Defeat between", 655fc352, 754a20a0, bda4512e); its Defeat is the closed row O2414 (rev 264), the
+   three doorway scripts the closed row O2367 (rev 235). PROPOSED: close, nothing to order. The script NOT RUN
+   (it wants a built site). PLAYER: no change.
+4. O2361 (two of Land 3's roster in no wave; the same in Land 5; kin: the open row O828, the Burrower in lands
+   2 to 5). PLAN: ENEMIES-behaviours.md l.645 ("Within a slot, try alternatives left-to-right, preferring roles
+   not scheduled in the previous active block; if none qualifies, retry in written order"), the rows l.652 to
+   l.668 (l.658 and l.661 "Telegraphed Charger or Flier or Burrower"; l.660 "Splitter or Summoner or War
+   Banner"); against ENEMIES-rosters.md l.260 ("breaking Swamp Hag buffs") and l.484 ("crossing Ice Burrower
+   fissures"). The finding follows from l.645 by reading; the teams' counts are their probes', STATED.
+   PROPOSED, FOR BRANDON, RECOMMEND YES: one sentence added to l.645: a taught role of the land's roster that
+   has had no slot yet in this level takes the first slot whose alternatives name it. The balance tables are
+   ridden anew after it. The other choice: leave l.645 and strike the two roster lines. PLAYER: YES.
+5. O2366 (a word on a weapon's shape for which of its shapes it is). PLAN: BALANCE-weapons.md l.1115 ("Each
+   cooldown sends an ice ring, then a fire ring"). ALL THREE PARTS ARE ON MAIN, MEASURED alone:
+   tests/sim/contract/shape-what.test.ts 15 passed (15); the Maelstrom's `ice` and `fire`,
+   src/sim/weapons/frostfire_maelstrom.ts l.61, tests/sim/weapons/frostfire_maelstrom_anim_scale.test.ts l.187:
+   9 passed (9); the scene's carrying, src/scenes/level/model.ts l.6687, tests/scenes/level/shape-what.test.ts
+   l.98: 3 passed (3). PROPOSED: close as met. PLAYER: no change.
+6. O2380 (the rider `all` clears Land 7 in 35 rides of 50). PLAN: BALANCE.md l.45 to l.47 (All upgrades: "95%
+   or more"). MEASURED: the table tests/lands/la7/rides/LA7-rider-all.md l.3 names data 0147251e and build
+   988badfc; main's src/data/MANIFEST.json dataSetHash is d04f2961. PROPOSED: no tune now; the measure is ridden
+   anew with O2501 and judged then; a tune of Land 7 goes to Brandon at the play review only if it still reads
+   under the band. PLAYER: not now (a tune would).
+7. O2381 (no Gloam Hound steps through a copy in the team's rides). PLAN: boss-cards/LA7-gloaming-glade.md
+   l.271 ("ignoring a copy costs the rider without a single unfair hit"); ENEMIES-behaviours.md l.600 (Rider
+   answer). PROPOSED: no rule moves; one line for Brandon's play review (a bot's weapons pop the copies; whether
+   a player's do is his to see). PLAYER: no change now.
+8. O2446 (a mark held one tick into its pulse by a Freeze). PLAN: ENEMIES-elites.md l.20 ("Freeze lasts 0.50x
+   ... and pauses the elite, all its clocks, and its marks in place until thaw while shots already loosed fly
+   on"): whether it hurts through the hold is not said. AS BUILT, READ, not run: the hold keeps a pulse already
+   live as `live` (src/sim/enemies/elites/play.ts l.2285 to l.2296; a mark set live on the very tick the hold
+   began alone waits as a tell) and the rider's hit reads `live` with no word of the hold
+   (src/sim/rider/index.ts l.2445): so it hurts all the hold long. PROPOSED: a pulse caught live waits as a
+   mark and hurts no one until the thaw, then runs what was left of it: one rule with the builder's own l.2294,
+   and a Freeze never lengthens a danger; the elites' builder, a failing test first. PLAYER: YES, small, in the
+   rider's favour: to Brandon, RECOMMEND YES.
+9. O2453 (the Last Gate's Charge lane says `lane`). PLAN: ENEMIES-lords.md l.97 ("Charge lane, 1.45 s. Two
+   chevrons accelerate through the fill."). THE FACT STANDS ON MAIN: src/sim/boss/lords/vane.ts holds no
+   `chevrons` (READ, rg); tests/sim/boss/lords/lane-marks.test.ts l.59 `RULED_CHEVRONS` names the Antler Rush
+   alone (NOT RUN). PROPOSED: by the lead's own rule on O2260 ("a lane whose own card words chevrons") the Last
+   Gate says `chevrons`; the lords' builder, a failing test first (the heading added to that list). PLAYER: the
+   lane's tell is drawn as the plan words it; no change of the plan, nothing for Brandon.
+10. O2471 (the turn after a lunge does not save the knight each time). PLAN: ENEMIES-bosses.md l.643 ("turn hard
+   after each lunge; a straight line away loses to three lunges") against l.641 ("lane 2 shows at 0.45 s ...
+   lane 3 shows at 0.9 s", "lunge 1 runs 0.9 to 1.2 s", "crouches for 0.15 s"). PROPOSED: the build stands:
+   l.641 is the rule and gives every lane its whole 0.9 s of tell; l.643 is advice, and the measured knight
+   used the crouch's 0.15 s alone; the plan's l.643 may be worded "turn off each lane as it shows". PLAYER: no
+   change (a wording of the plan alone).
+11. O2501 (the 23 tables of Land 7's rides name an old data set). PLAN: none; the lead's pm165 "all stored
+   rides and tables are stored anew after B2 is main". THE FACT STANDS ON MAIN, MEASURED: 13 of the 23 files of
+   tests/lands/la7/rides name data 0147251e (the ten `-met` files name none), main's is d04f2961; the tables
+   of lands 2 to 6 and 8 name 0147251e too (rg). PROPOSED: B2 is main three landings since: the renewal is
+   ordered now of each land's team, or the tables are left as a record of Dec 9, each saying so in its first
+   line. PLAYER: no change.
+12. O2506 (the rider who has bought nothing clears LA1.5 in 6 rides of 10 on the join of B2). PLAN:
+   SCREENS-run.md l.408 (the found-weapon loan, "for example `Pyre Nova` on Land 1 level 5"); BALANCE.md l.47
+   (No upgrades, levels 5 to 9: "Land 1: 30 to 70%"). MEASURED by reading main's judged/: the six stored rides
+   la1-5-none-* all start with `loan: pyre_nova` and end 1 clear, 5 deaths. PROPOSED: no fault: the loan is
+   the plan's and 6 of 10 lies inside the plan's own band; close. PLAYER: no change.
+
+NOT RUN: the whole npm test, a build, any page; tests/sim/boss/lords/lane-marks.test.ts; every probe the rows
+name (each its finder's, STATED). To Brandon by these proposals: O2361 (with O828) and O2446.
+
 ## LOT O (the keeper's deal of 6:52 AM): FIVE ROWS THAT WAITED ON THE FIFTH'S LANDING, READ ON MAIN 567ee9a466656a93f6da0c69238ac5473a6f54e5 (6:55 AM, clock read)
 
 Rows read whole in work/OWED.md rev 295 (77cb4ebd). Main laid detached under GIT_NO_LAZY_FETCH=1, 2,198 MB free
