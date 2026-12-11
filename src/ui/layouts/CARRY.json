@@ -167,6 +167,12 @@
       "hand_short_one_item_heal_gold_keys_not_approved",
       "hand_short_one_item_heal_gold_pad_not_approved"
     ],
+    "loadout": [
+      "save_a_keys_not_approved",
+      "save_a_pad_not_approved",
+      "focus_ride_out_keys_not_approved",
+      "focus_ride_out_pad_not_approved"
+    ],
     "banish_confirm": [
       "banish_carried_not_approved",
       "banish_new_not_approved"

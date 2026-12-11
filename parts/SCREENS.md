@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 4677 carried files, 198561 pieces listed, 198561 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 5980 carried files, 246698 pieces listed, 246698 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,15 +38,15 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | import_save | 72 | 2205 of 2205 | 0 | 0 | every listed piece painted | - |
 | delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |
 | save_notices | 84 | 1786 of 1786 | 0 | 0 | every listed piece painted | - |
-| world_map | 78 | 3092 of 3092 | 0 | 0 | every listed piece painted | - |
+| world_map | 216 | 8552 of 8552 | 0 | 0 | every listed piece painted | - |
 | land_view | 60 | 3832 of 3832 | 0 | 0 | every listed piece painted | - |
-| loadout | 24 | 878 of 878 | 0 | 0 | every listed piece painted | - |
-| outfitter | 120 | 3768 of 3768 | 0 | 0 | every listed piece painted | - |
-| store | 362 | 9823 of 9823 | 0 | 0 | every listed piece painted | - |
+| loadout | 72 | 2658 of 2658 | 0 | 0 | every listed piece painted | - |
+| outfitter | 330 | 10919 of 10919 | 0 | 0 | every listed piece painted | - |
+| store | 996 | 28359 of 28359 | 0 | 0 | every listed piece painted | - |
 | buy_confirm | 132 | 6276 of 6276 | 0 | 0 | every listed piece painted | - |
 | refund_confirm | 24 | 1535 of 1535 | 0 | 0 | every listed piece painted | - |
 | upgrades | 144 | 7659 of 7659 | 0 | 0 | every listed piece painted | - |
-| stable | 156 | 8987 of 8987 | 0 | 0 | every listed piece painted | - |
+| stable | 429 | 24197 of 24197 | 0 | 0 | every listed piece painted | - |
 | codex_armoury | 66 | 3263 of 3263 | 0 | 0 | every listed piece painted | - |
 | codex_bestiary | 140 | 4369 of 4369 | 0 | 0 | every listed piece painted | - |
 | codex_achievements | 42 | 1561 of 1561 | 0 | 0 | every listed piece painted | - |
