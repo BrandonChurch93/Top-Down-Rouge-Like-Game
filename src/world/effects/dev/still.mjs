@@ -2125,6 +2125,9 @@ try {
     const lays = a.keys.split(',').map((x) => { const [t, w] = x.split(':'); const [what, own] = w.split('@'); return { tick: Number(t), what, after: own ? own.split('+').map(Number).sort((p, q) => p - q) : null }; }).sort((x, y) => x.tick - y.tick);
     const after = (typeof a.after === 'string' ? a.after : '2,5').split(',').map(Number).sort((x, y) => x - y);
     const bare = a.bare === true || a.bare === 'true';
+    // --keeplooks fireball,comet_flail: the shapes of those looks too are written beside each still as the scene lists them (shapesListed: the look, the size in L, the
+    // place in the picture's own px): a strip of a weapon the RIDE ITSELF fires (--starter), with nothing laid by the page (--bare and any key word), reads its circle from them
+    const keepLooks = typeof a.keeplooks === 'string' ? a.keeplooks.split(',') : [];
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -2156,7 +2159,7 @@ try {
           const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}.png`;
           const bytes = pngBytes(shot.url);
           writeFileSync(at(file), bytes);
-          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_')), bodies: shot.bodies });
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies });
           console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
         }
       }
