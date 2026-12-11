@@ -1,3 +1,70 @@
+## THE CLAUSES OF src/sim/weapons/frame.ts l.95 to l.911 HELD BY NO TEST OF tests/sim SEEN, EACH HELD NOW; shapes.ts PROBED, NOTHING OWED (one test file, no file of src; my pick by rule 24 (6))
+
+Written at 10:20:04 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
+
+- THE HEAD: this commit, over 572d0f4767a4512917ceb1d973ecb57d15c36afb (the measured tree), on agent/weapons-frame-clauses. Under it edb05a64c91af2b426de1fbaaee2315b65e28394 (handed in wb78). It stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c; the main of today, 567ee9a466656a93f6da0c69238ac5473a6f54e5, is NOT laid under it (no merge asked of this seat while its disk is short, wb76).
+- Three commits of one file: cacbced524d21b6f8416307257ccccce57f21707 (frame.ts l.95 to l.255, 13 tests), 0be72aba053a33fb9dea9c2ffee8f272295be11a (l.266 to l.597, 22 tests), 572d0f47 (l.633 to l.911, 18 tests). tests/sim/weapons/frame_clauses.test.ts, new, 53 tests, 952 lines. frame.ts is not touched. The file's time limit is a named number of its own (`FILE_MS`, 120,000 ms); every bed is laid at view 1 by name (`BED_VIEW`, through weaponFixture and fixtureOn); every loop has a bound. No number of the game is typed.
+- THE ROW: none of the keeper's list. Out of rows (the keeper's 7:18 AM note: of my seven rows O2175 and O2725 "wait on NOTHING and are yours"; O2725 was read MET on main 567ee9a4 by floor reader 2, O2175 is with floor reader 3; O2809, O2900, O2910, O2970, O3031 are handed or held). My own pick: frame.ts and shapes.ts, the two files every weapon stands on.
+
+THE PROBE (STATED: a builder's own probe, /tmp/reads/fr/mut2.py with cuts.py, cuts2.py, cuts3.py, on edb05a64 and then on the commits above): hand-made changes of frame.ts, one at a time, frame.ts put back after each, each against 58 files of tests/sim/weapons and, where those stood green, 96 files more of tests/.
+- Part 1, l.97 to l.254: 68 cuts, 05:54:16 to 06:44:12: 38 red, 30 green.
+- Part 2, l.266 to l.596: 127 cuts, 06:51:10 to 08:12:59: 89 red, 38 green.
+- Part 3, l.634 to l.911: 125 cuts, 08:18:35 to 09:41:33: 81 red, 44 green.
+- Sum: 320 cuts, 208 red, 112 green.
+- shapes.ts (05:26 to 05:45): 11 cuts of l.7, l.17, l.18, l.19: 11 red, 0 green. Nothing owed, no test written.
+- NOT PROBED: frame.ts l.951 to l.1652 (the statuses, the push, the status row: 319 cuts are written, cuts4.py and cuts5.py, and not run); any cut against the test files outside my two lists. A cut called green here may be red there. UNKNOWN.
+
+THE BITE (STATED, the same probe): the 112 green cuts run again against the new file alone.
+- Part 1 (06:48:50 to 06:50:14): 20 red, 10 green. Part 2 (08:16:06 to 08:18:02): 27 red, 11 green. Part 3 (09:45:32 to 09:47:41): 41 red, 3 green.
+- Sum: 88 red, 24 green. The 24 are PICK AE8 below.
+
+WHAT THE FILE HOLDS, by line of frame.ts (the test's own title names the line):
+- l.97, l.104 (num, nums throw with the setting's name, for every setting of the data of the other kind); l.123 (AE1); l.132; l.138, l.143.
+- l.151 (game-plan/BALANCE-build.md l.35, `cooldown_min_s`), l.172, l.178, l.167.
+- l.238, l.245, l.248 to l.254 (wallStop: a face, a corner, two faces one after the other), l.239/l.251/l.254 (AE2).
+- l.279, l.280, l.290 (a beat's `last` and its place).
+- l.365, l.381, l.386, l.389, l.388 to l.390 (AE3).
+- l.411 (`aim_view_margin_L`, each of the four edges), l.420 (game-plan/GAME-PLAN-systems.md l.99; AE4), l.471, l.473, l.479, l.500.
+- l.520, l.530, l.531, l.539 to l.543.
+- l.556, l.569, l.577, l.583 (game-plan/BALANCE-weapons.md l.83, a body's hurt radius).
+- l.595, l.596.
+- l.635; l.706 to l.723; l.715; l.740; l.753 (AE5); l.789; l.807 to l.824 (AE6); l.808 (AE7); l.906.
+- l.849 to l.892 (game-plan/BALANCE-build.md l.198, l.171), with ledgers of the test's own through `openBooks`: what each ledger is asked with, what is written to each, a clip of the event's own room, of the Shock's gain, of the Rot's gain, a weapon's Rot at or over a line's, l.877, l.885, l.886 to l.892.
+
+PICKS (rule 24; each as built, no line of code moved; named to the keeper):
+- PICK AE1 (frame.ts l.123): a rank over the rows reads the last rank's number, a rank under them the first's. No build carries such a rank (`rank_cap`); held AS BUILT, laid by hand. To undo: one test.
+- PICK AE2 (frame.ts l.239, l.251, l.254): a stretch that begins past one face and flies on outward ends where it began. frame.ts l.231 says "none does today"; held AS BUILT, laid by hand. To undo: one test.
+- PICK AE3 (frame.ts l.388 to l.390): the build's own bag holds the shape ids only while a shape stands. Held AS BUILT. To undo: one test.
+- PICK AE4 (frame.ts l.420): held with the ages laid by hand (the older foe given the higher id), since the helper's bodies come in id order. To undo: one test.
+- PICK AE5 (frame.ts l.753): held by hand with a body of form 'elite', owner 'boss', named in the fight's list: no boss's frame makes one. To undo: one test.
+- PICK AE6 (frame.ts l.807 to l.824, `plain`): no file of src says `plain` to `hit` (rg, 0 lines in src/sim/weapons; the one `plain: true` of src/sim/boss/bombardier-la6.ts l.358 is that file's own return). Held AS BUILT, by hand: no crit at a crit chance of 100, no Smite, no Shock taken, no Rot, the damage counted, the kill noted. To undo: one test, or the option and its two branches.
+- PICK AE7 (frame.ts l.808): held with the draw laid by hand (a stream of the test's own that draws 0). To undo: one test.
+- PICK AE8: 24 cuts held by no test, each the same outcome on every state the game makes or the same but for the last bit of a float (STATED, by reading):
+  - l.115 `!== 'base'` made `=== 'evolved'`: differs only for a slot of form 'fusion' (src/sim/contract/types.ts l.483), and the data holds no setting `f_..._evolved` for one to find.
+  - l.159 `<` made `<=`: at the equal, `period / endS` is 1. l.239 `>` made `>=`: begun on the face, `(at - from) / (to - from)` is 0 as well. l.541 `>` made `>=`: l.542 brings it back. l.581 `<=` made `<`: the edge test of l.583 to l.584 holds it.
+  - l.170 `f.own['nextAt'] = next` cut: the own bag alone, read by no line.
+  - l.209, l.455, l.594: the guard of an empty list; the code under it gives the same for none.
+  - l.248 `<=` made `<`; l.251, l.254 the face itself against the sum (2 cuts); l.251, l.254 the clamp where the other face is not passed (2 cuts): the last bit, or no state reaches it.
+  - l.459, l.494 floor made ceil: `aim_reach_densest_L` over `aim_densest_grid_L` is whole in the data.
+  - l.473 the tie by id: foes come in id order.
+  - l.578 (4 cuts): the angle test of l.581 and the edge test of l.583 to l.584 give the same.
+  - l.753 `e.id !== undefined` cut: `includes(undefined)` is false.
+  - l.875 `clipped || !marked` made `clipped`: with no mark `whole` and `under` are one product.
+  - l.887 `if (marked)` made true: `under * took` is `result.dealt` but for the last bit.
+
+FAULTS FOUND (none of the plan, none of the data; no player meets either):
+- frame.ts l.231 against l.251: the comment says a stretch that begins past a face "ends where it stands"; a stretch begun past BOTH faces of a corner ends at {its x, the y face} (STATED, by reading l.248 to l.254; no test written, no state of the game makes one). A comment to set right, mine, with the next cure of the file.
+- frame.ts l.608, l.807, l.818: the option `plain` has no caller (PICK AE6). Dead code, left as it stands.
+
+MEASURED on 572d0f47 (tree clean before and after; free 1,683 MB after). THE RUN WAS ALONE: beside it I wrote this text under /tmp and read files of the clone with sed and rg; no test, no build, no git write, no other process of mine.
+- 184 files (the 183 of wb78 and the new file) at 0.75, 09:48:29 to 09:52:54: 184 files passed, 7,310 tests passed and 4 expected fail (7,314); with the ONE line 1.00 laid at l.2812 of src/data/settings.json and put back, 09:52:54 to 09:57:09: 184 files passed, 7,307 passed and 4 expected fail (7,311). The new file: 53 of 53 at both.
+- npx tsc --noEmit exit 0; node tools/plan-values.mjs --check exit 0; npm run build exit 0 (09:57:23 to 09:57:50).
+- npx vitest run tests/sim/weapons, 09:57:51 to 10:19:32: 153 files passed, 6,377 tests passed, 1 skipped (6,378).
+NOT RUN: the whole npm test (the whole vitest list: tests/data/mutation-pictures.test.ts fails 5 of 15 in a thin clone, the prober's word), the folder at 1.00, npm run bots, node tools/replay.mjs, the play proof, the page. Not run on today's main 567ee9a4.
+WHAT A PLAYER SEES: nothing new. No rule and no look moves; the head holds tests.
+OTHER MAIL OF THE STRETCH: floor reader 10 asked at 7:56 AM whether a head of mine cures O3031; answered at 07:58: commit 9b41e2e57a7a2d70c01e2ca340cd6368696122fa, in the line of 72c1c4c8 (wb77), no edit by him. The prober's 7:43 AM ruling (no commit at GitHub itself): I made none; author and committer read from git config before each commit.
+NEXT, my pick: frame.ts l.951 to l.1652 (cuts4.py, 216 cuts; cuts5.py, 103 cuts), the same way, into the same test file.
+
 ## THE CLAUSES OF src/sim/weapons/mutation.ts (BALANCE-build.md l.138 to l.200) HELD BY NO TEST OF tests/sim SEEN, EACH HELD NOW (one test file, no file of src; my pick by rule 24 (6), the lead's wb74 and wb76)
 
 Written at 05:24:12 MT, Dec 11, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No file of src is changed, so no stored ride moves (STATED: tests alone).
