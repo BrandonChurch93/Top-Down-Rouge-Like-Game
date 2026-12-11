@@ -5,6 +5,49 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2882: THE BEARER'S CENSER RIDDEN BY THE REAL RULES, AND THE TICK OF ITS BURST (rule 24; written Friday Dec 11, 2026, 7:57 AM MT)
+
+Stands on agent/scene-dead 0d63c079c604f3f3f441dcb69354a67ce9eef3c4 (main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under it). Line: agent/scene-haul-ride.
+
+WHY THIS ROW: the keeper's LOT P (his mail of 7:16 AM MT, Dec 11; OWED rev 296 at 2ca91935b4d88c8e9efd45ccb8581b5293090de7). O2882 was left with "a ride of the real rules", waiting on Land 8's builder's f6ac300dbbda9c3092c9112135fbb4a942895dea. MEASURED by ancestry: f6ac300d is under main 567ee9a4. PICK (rule 24 (6)): I take the ride. Undo: drop the line.
+
+RED 5b85e235df27682d4e4385fd8b0000a92f3c4bea: tests/scenes/level/haul-censer-ride.test.ts (describe l.119; the ride l.120; the control l.193; rideOf l.81).
+CURE 826cd47230815fc4ac3c65aa4927330ab4c35534: src/scenes/level/model.ts censerRolled l.615, reset l.1405, kept in tick() l.1873 to l.1881, listed l.4730 to l.4732 through putRoll l.4704.
+
+FAULT, MEASURED (probe of the Bearer's own role, three loops): the censer that rolled is listed to tick 438; the haul's censer and its chain from tick 440; on tick 439, the tick of the burst, the lane's hazard is spent and the haul is not yet laid, and NO censer was listed. The same at ticks 1313 and 2163: 3 of 3 loops, 1 tick each. src/scenes/level/kegs.ts l.95 names a censer gone and back a fault.
+
+MEASURED:
+- RED: haul-censer-ride.test.ts 1 failed, 1 passed of 2 (tick 439: listed 0 times where 1 is asked); tsc 0.
+- CURE: haul-censer-ride.test.ts 2 of 2; with haul-censer.test.ts and haul-chain.test.ts 12 of 12; tsc 0.
+- tests/scenes, tests/world/effects (strays, strays-order, steel, kegs, haulchain) and the 49 readers of the scene model, tests/sim/boss/bombardier-la8.test.ts among them: 342 files passed, 2 skipped, 0 failed; 2322 tests passed, 2 expected fail, 17 skipped.
+NOT RUN: the whole test list, the pipeline, the packer, paint, a still, the built page (the narrowed seat).
+MANIFEST: src/data/MANIFEST.json does not move. Stored rides: none moves, none stored. Pictures: none. Contract: not touched. kegs.ts: not touched.
+
+PICKS, each with its undo:
+1. The ride is the role's frame of tests/sim/boss/role-helpers.ts (the Bearer's own role, one scene model told every tick), not a stored ride: no stored ride reaches the Bearer. Undo: the same asks over a stored ride when one reaches him.
+2. On the tick of the burst the censer lies at the lane's far end, turned toward him, not hauled, as the haul's own item lies while told: nothing moves when the haul is laid a tick later. Undo: censerRolled.tick never set (model.ts l.1873 to l.1881).
+3. One tick only, while his body stands and no haul of his is told. Undo: the same.
+4. Under the number it rolled by: the haul's number is not yet given on that tick.
+5. The Smoke-Chain Bearer alone, by the Bestiary's id (kegs.ts l.195): another Bombardier's keg bursts and is gone, as before (the control, l.193).
+6. No chain on that tick: the chain stays with the haul's own hazard (O2857).
+
+WHAT A PLAYER SEES: at the burst at the end of the Bearer's lane the censer no longer blinks out for one tick before it lies there on its chain; it lies at the lane's end through the burst and is hauled back from there. The look of the censer is the effects painter's and Land 8's, not judged here (the look sample's guard).
+
+LOT P, THE NINE ROWS READ ON MAIN 567ee9a4 (laid detached by the prober's road, 13 of 13 blobs held, no fetch; each file alone, niced, exit 0; mailed to the keeper 7:26 AM MT):
+- O869 PART: tests/sim/rider/ring-table-as-built.test.ts 39 of 39, lord-ring-no-room.test.ts 23 of 23, tests/sim/boss/lords/ipad-lord-camera.test.ts 7 of 7; coming-corner.test.ts 4 of 4, coming-line.test.ts 4 of 4, coming-rests.test.ts 8 of 8. Left: the gates' and lanes' markers of game-plan/BALANCE-feel.md l.141 to l.149 in the table, the app's; nothing of src/scenes.
+- O919 PART: map-walls.test.ts 9 of 9, wall-bounds.test.ts 2 of 2, wall-clip.test.ts 24 of 24. Left: the walls' trial proof, not mine.
+- O1264 MET: sliver-ride.test.ts l.75, 1 of 1; src/scenes/level/give-way.ts l.49.
+- O1265 NONE: no test of main; run down with 126a42291794e5dabc76a65df7eb9bff3b27f634, no fault.
+- O1266 NONE: no test of main; does not show (STATED, not rerun).
+- O2290 MET: cue-and-got-away.test.ts l.50, 1 of 1; a pick, nothing built.
+- O2577 PART: standing-under-clock.test.ts l.127, 4 of 4. Left: the app's call of setCovered, 0 lines in src/app and src/ui.
+- O2872 MET: coming-laid-far.test.ts l.59, 5 of 5.
+- O2882 PART at the reading; this entry is what was left.
+- Beside: O2599 dead-angle.test.ts 16 of 16; O2716 warm-stencil.test.ts 4 of 4.
+- O2859: its one line more, 0dfc515cfb098a8d39b3441238e846e10d9d150c, is NOT under main 567ee9a4; it stands under agent/scene-dead 0d63c079.
+
+NAMED, NOT CURED HERE (the knight painter's mail of 7:28 AM MT, STATED by him): src/scenes/level/dev/fox-trail-still.mjs (1) a line's name with a slash ends in ENOENT at l.109; (2) --window phoneUpright, seed 1: exit 1, 0 places in 6000 steps. A dev tool's; next piece.
+
 ## MAIN 567ee9a4 (THE FIFTH) MERGED UNDER agent/scene-dead (the lead's sc215, sc218; written Friday Dec 11, 2026, 5:44 AM MT)
 
 MERGE 3bcad7c61ab963e4cf369703484cfcfef6ef077c: ONE merge of main 567ee9a466656a93f6da0c69238ac5473a6f54e5 under 530db9a9ee92e91b0ddfba204cc60892c94d81d7 (R164). No knot: git merged src/scenes/level/model.ts alone; no file mended by hand.
