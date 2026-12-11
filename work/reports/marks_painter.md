@@ -42,6 +42,36 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## MARKS 241, 5:36 AM MT, Dec 11: A TEST FILE AFTER THE QUICK PASS OF shapes.ts: 24 ROWS, 32 OF THE 39 LEFT-OVERS FAIL THEM, 7 LAY THE SAME NUMBERS. NO src CHANGED.
+
+Clock reads: 5:27:01 AM (the measure ended), 5:27:41 AM (the chain started), 5:36:11 AM (the chain ended), 5:36:20 AM (the sweep started again), 5:36 AM MT (this block).
+
+WHAT IS IN THIS COMMIT: `tests/world/marks/shapes-room.test.ts` (new, 24 rows), this record. No src. (O2699, the sweep, tests alone.)
+
+THE ROWS, each a form on the ground asked place by place on a grid of 0.013 L against the form's own geometry
+- The line of a square-ended lane not grown, or drawn in by 0.1 L: three rectangles (level; askew with its reach said; shorter than wide), a line 0.06 L wide and one wider than the way to the middle: 12 rows. A line on every place of the rectangle no deeper in than the line is wide, on no other; no part of no breadth.
+- The line of a wedge not grown: a pie of 70 degrees, a band of 120, a band of 240; lines 0.06 and 0.2 L wide: 6 rows. Away from the wedge's corners by two widths.
+- The fill of a cone whose two strips do not meet in its gap, about each side's far end at the rim: three cones: once on every place of the grown shape, none outside: 3 rows and a guard.
+- `gapTurn`: at the turn it gives, the place on the circle is as far from the side as the growth (5 cards, 5 growths, every circle 0.0173 L apart); on a circle the shape only touches the turn is a number (over 20,000 asked): 2 rows.
+
+MEASURED
+- On the true file: 24 of 24 pass (`out/work/marks/a41/room1.log`).
+- Against the 39 wrong changes that no test reached to fail (`a41/shapes-final-lived.tsv`): 32 fail these rows, 7 pass (`a41/kill39.log`, `a20/results/shapes.ts.kill.jsonl`).
+- The 7, STATED by my read of each, not measured further: four put `/ side` for `* side` where the side is 1 or -1 (the same number); two put `>` for `>=` and `<` for `<=` where the cosine is 1 or -1 (the arc cosine gives 0 and a half turn there itself); one puts `<=` for `<` at a place the line before has already answered (unless a hole is wider than its reach: no such card).
+- The chain, 5:27:41 to 5:36:11 AM, the sweep stopped and the shadows laid true first: tsc 0; THE LIST 292 files (291 and this one), 4,980 rows passed, 473 s; skips PASS; build 0, dist removed (`out/work/marks/a36/chk/`).
+
+PICK 195: the rows of a wedge's line not grown do not ask the wedge's corners (two widths about each). Reason: the two side lines end square there, so an end stands out past the rim and, at a pie's point, past the other side; whether that is a fault is a question of its own and a test of mine must not settle it by leaving it out silently: it is said in the file's head. NOT MEASURED how far it stands out; by my reckoning under 0.001 L past the rim and under one width at a point. The game asks a line not grown of a round and of a round-ended lane only (paint.ts l.2267, sweep.ts l.538, READ); whether the pale edge is ever asked not grown hangs on two settings I did not read. To undo: take CORNER out of the row and judge what fails.
+
+PICK 196: the figure 4,096 stands in the test as a copy of shapes.ts's own words (the steps of a share), named so in the file's head; the places within half a step of a wedge's line's border are not asked. To undo: ask shapes.ts to hand the figure out.
+
+LOOKED AT: the first failing places of my first try (`a41/room0.log`), the 7 by their text. NOT: a picture (no look is changed; no still made).
+
+THE SWEEP: started again 5:36:20 AM: the slow pass of shapes.ts (431 wait on it), then edge-ends.ts (305 of 1,351 tried before the stop), hole.ts, edge-fade.ts, paint.ts.
+
+MAIL READ: the sandbox prober, 5:37 AM by its word (low, no answer owed): on a seat without blobs main is never laid by a plain checkout; a new main 567ee9a4 stands; a merge of main under my head stays on his word first. Nothing of it done by me in this block.
+
+OWED, named to the keeper: O2699 goes on. After the slow pass: rows for what is left of shapes.ts, then the judging.
+
 ## MARKS 240, 5:23 AM MT, Dec 11: A JOURNAL LINE. shapes.ts: THE QUICK PASS IS DONE; A TEST FILE FOR 39 OF ITS LEFT-OVERS IS WRITTEN, NOT YET IN A COMMIT.
 
 Clock reads: 4:54:13 AM, 4:57:04 AM, 5:14:49 AM (the quick pass of shapes.ts ended), 5:23:07 AM, 5:23 AM MT (this block).
