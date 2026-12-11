@@ -9,7 +9,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { atan2 } from '../../core/math';
-import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -55,7 +55,7 @@ import { hasEntryChevron, hiddenMarker, hiddenReachL, hiddenShareLeast } from '.
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { aimAngle, angleOfWay } from './aim';
 import { markUnder } from './mark-under';
-import { wallCut } from './wall-clip';
+import { wallCut, wallShadow } from './wall-clip';
 import { BARRIER_FOOT_FORM, BARRIER_PASSING, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from './wall-foot';
 import { crankSpinOf } from './crank-wind';
 import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
@@ -274,6 +274,18 @@ function wallBody(id: number): WallBody {
 }
 /** A box of a mark's paint cut, as the scene fills one (kinds.ts, DrawItem.paintCut, `boxes`). */
 type PaintBox = { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number };
+/** A mark's paint cut as the scene fills one with the walls' shadow (kinds.ts, DrawItem.paintCut). */
+type ShadowCut = { ring: { x: number; y: number; r: number } | undefined; boxes: PaintBox[]; wedges: CutPiece[] };
+/**
+ * The walls' shadow of one clipped mark (SceneModel.shadowOf; kit/REQUESTS.md R128): where and at which
+ * walls it was worked (`rev`: SceneModel.clipRev), whether no wall reaches the grown mark (`none`), its
+ * wedges, the boxes of the walls that reach it (`made`: every box ever made for it, used again), and the
+ * three words its items carry: the first listing's, the first's inside a locked ring's fence, the line's.
+ */
+interface Shadow {
+  rev: number; x: number; y: number; reach: number; none: boolean;
+  made: PaintBox[]; cut: ShadowCut; fenced: ShadowCut; line: ShadowCut;
+}
 
 /** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
 const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
@@ -597,6 +609,10 @@ export class SceneModel {
   private clipWallsNow: readonly Solid[] = [];
   private clipTick = -1;
   private clipSolids: readonly Solid[] | undefined = undefined;
+  /** How many times the walls of the clip were read anew (clipsFor): a shadow worked at another count is worked again. */
+  private clipRev = 0;
+  /** Each clipped mark's shadow by the hazard's id (shadowOf): kept while the mark is listed, its lists used again. */
+  private readonly shadows = new Map<number, Shadow>();
   private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
   /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
@@ -1364,6 +1380,7 @@ export class SceneModel {
     this.kegRolls.clear();
     this.patchFades.reset();
     this.clips.clear();
+    this.shadows.clear();
     this.clipTick = -1;
     this.clipSolids = undefined;
     this.shapesSeen.clear();
@@ -3167,6 +3184,9 @@ export class SceneModel {
       this.clipSolids = state.field.solids;
       this.clipWallsNow = clipWalls(state);
       this.clips.clear();
+      // A shadow no mark asked for since the walls were last read is of a mark that is gone.
+      for (const [id, kept] of this.shadows) if (kept.rev !== this.clipRev) this.shadows.delete(id);
+      this.clipRev++;
     }
   }
 
@@ -3557,7 +3577,7 @@ export class SceneModel {
     // The locked ring's fence stands on it as on the first (hazard), beside the boxes where both cut.
     if (walled && this.lineWallCut) {
       const walls = this.lineCutOf(first);
-      if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : this.fencedOf(walls);
+      if (walls !== undefined) it.paintCut = first.paintCut === undefined ? walls : first.paintCut.wedges !== undefined ? this.shadowLine(first, walls) : this.fencedOf(walls);
     }
     return it;
   }
@@ -3576,9 +3596,9 @@ export class SceneModel {
    * a lane's with square ends (its `x`, `y` lies on its middle line, half its spine from its middle) the way
    * to its farther corners and the outset. Every wall the ground has whose body that circle reaches or
    * touches, shown in the picture or not.
-   * NOT SAID (the rest of that word, kit/REQUESTS.md R95, its own row): the walls' shadow, a wall that
-   * stands among the solids of a field with no legal ground, and the boxes on the first listing. The ring
-   * wall's face is said on both listings (hazard, fenceOf).
+   * NOT SAID here: a wall that stands among the solids of a field with no legal ground, on a mark without
+   * the walls' clip. The walls' shadow and the boxes of the clip's walls, on both listings of a mark with
+   * the clip: shadowOf (R128). The ring wall's face is said on both listings (hazard, fenceOf).
    */
   private lineCutOf(first: DrawItem): DrawItem['paintCut'] {
     const reach = this.grownReach(first, hazardLookParts(first.look).shape === 'capsule');
@@ -6210,9 +6230,12 @@ export class SceneModel {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
     // The walls' clip of a round mark, a ring or a sector (clipOf): what is left of it, where a wall cuts it.
+    // And of its PAINT (shadowOf; R128): the walls' shadow of the grown mark and the boxes of those walls.
+    let shadow: Shadow | undefined;
     if (!shot && h.clip === 'walls') {
       if (s.kind === 'circle' || s.kind === 'ring') it.cut = this.clipOf(h, s.x, s.y, it.size, 0, Math.PI);
       else if (s.kind === 'sector') it.cut = this.clipOf(h, s.x, s.y, it.size, s.dir, s.halfAngle);
+      if (s.kind === 'circle' || s.kind === 'ring' || s.kind === 'sector') shadow = this.shadowOf(h, s.x, s.y, it.size + this.markOutset);
     }
     // The hole of a shape that has one (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81): the rules' box as it
     // stands, said as a box is said (footprint.ts, laneOf), beside the whole's or the footprint's own places.
@@ -6347,9 +6370,10 @@ export class SceneModel {
     // PICK (the order says "a mark" and names no owner and no kind; src/contracts/world.ts gives the word to
     // "kinds hazard and warning"): every mark this lists on the ground, a boss's, an enemy's and the field's,
     // a danger and a notice alike. To undo: an owner or a kind asked here.
+    if (shadow !== undefined) it.paintCut = shadow.cut;
     if (!shot && this.fenceStands) {
       const f = this.fence;
-      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = this.fenceCut;
+      if (Math.hypot(it.x - f.x, it.y - f.y) + this.grownReach(it, shape === 'capsule') > f.r) it.paintCut = shadow !== undefined ? shadow.fenced : this.fenceCut;
     }
     return it;
   }
@@ -6566,6 +6590,81 @@ export class SceneModel {
       this.clips.set(h.id, kept);
     }
     return kept.cut ?? undefined;
+  }
+
+  /**
+   * THE WALLS' SHADOW OF A CLIPPED MARK'S PAINT (kit/REQUESTS.md R128; src/contracts/world.ts,
+   * WorldItem.paintCut, `wedges` and `boxes`; the marks' painter's figures of Dec 11, 2026, 2:23 AM MT): for
+   * a round mark, a ring or a sector whose hazard carries the walls' clip, about its own place `x`, `y` out
+   * to `reach` (its size and the paint's outset): the few wedges of wall-clip.ts, wallShadow, and the box of
+   * every wall of the clip whose body stands nearer than `reach` (the contract's capsule, as `hole` says
+   * one). Undefined where no wall stands that near (the grown mark is whole), and where the printed middle
+   * is not the middle the rules cut from (clipOf: nothing is cut there).
+   * PICK (the lead's word of Dec 6, 2026, 12:04 AM MT put the MAP's walls on the line alone, "so no pixel
+   * of any paint moves"; the contract's `boxes` asks every solid of the clip on a mark, and the marks'
+   * painter's measure is that wedges alone end the fill in a stair inside the wall's body): on a mark with
+   * the walls' clip, and on no other, the first listing carries these boxes beside the wedges. To undo:
+   * leave `boxes` empty in `cut` and `fenced` and keep them on `line`.
+   */
+  private shadowOf(h: Hazard, x: number, y: number, reach: number): Shadow | undefined {
+    if (this.clipWallsNow.length === 0) return undefined;
+    const centre = clipCentre(wholeOf(h.shape));
+    if (centre === null || centre.x !== x || centre.y !== y) return undefined;
+    let kept = this.shadows.get(h.id);
+    if (kept === undefined) {
+      const boxes: PaintBox[] = [];
+      const wedges: CutPiece[] = [];
+      kept = {
+        rev: -1, x: 0, y: 0, reach: 0, none: true, made: [],
+        cut: { ring: undefined, boxes, wedges }, fenced: { ring: this.fence, boxes, wedges }, line: { ring: undefined, boxes: [], wedges },
+      };
+      this.shadows.set(h.id, kept);
+    }
+    if (kept.rev !== this.clipRev || kept.x !== x || kept.y !== y || kept.reach !== reach) {
+      const boxes = kept.cut.boxes;
+      boxes.length = 0;
+      kept.none = wallShadow(x, y, reach, this.clipWallsNow, kept.cut.wedges) === null;
+      if (!kept.none) {
+        for (let i = 0; i < this.clipWallsNow.length; i++) {
+          const w = this.clipWallsNow[i]!.shape;
+          if (!(solidGap(w, x, y) < reach)) continue;
+          const box = kept.made[boxes.length] ?? (kept.made[boxes.length] = { x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0 });
+          const hx = w.kind === 'capsule' ? w.hx : 0;
+          const hy = w.kind === 'capsule' ? w.hy : 0;
+          const half = Math.hypot(hx, hy);
+          box.x = w.x - hx;
+          box.y = w.y - hy;
+          box.x2 = w.x + hx;
+          box.y2 = w.y + hy;
+          box.size = w.r;
+          box.size2 = half + w.r;
+          box.angle = half > 0 ? Math.atan2(hy, hx) : 0;
+          boxes.push(box);
+        }
+      }
+      kept.x = x;
+      kept.y = y;
+      kept.reach = reach;
+    }
+    kept.rev = this.clipRev;
+    return kept.none ? undefined : kept;
+  }
+
+  /**
+   * The cut of the LINE of a mark that carries the walls' shadow, where a map's walls cut the line too
+   * (lineOf; src/contracts/world.ts, WorldItem.line: "Every box of the first stands on the second too"):
+   * the first's wedges and ring, its boxes and after them the map's walls'.
+   */
+  private shadowLine(first: DrawItem, walls: NonNullable<DrawItem['paintCut']>): DrawItem['paintCut'] {
+    const kept = this.shadows.get(first.id);
+    const mine = first.paintCut;
+    if (kept === undefined || mine === undefined) return mine;
+    const line = kept.line;
+    line.ring = mine === kept.fenced ? kept.fenced.ring : undefined;
+    line.boxes.length = 0;
+    for (const box of kept.cut.boxes) line.boxes.push(box);
+    if (walls.boxes) for (const box of walls.boxes) line.boxes.push(box);
+    return line;
   }
 
   /**

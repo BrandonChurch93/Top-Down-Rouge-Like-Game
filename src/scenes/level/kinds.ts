@@ -406,8 +406,11 @@ export interface DrawItem {
    * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
    * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
    * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
-   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
-   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * ON BOTH LISTINGS: `ring`, a locked ring's fence that the grown mark passes (model.ts, fenceOf); and on a
+   * round mark, a ring or a sector whose hazard carries the walls' clip (kit/REQUESTS.md R128; model.ts,
+   * shadowOf): `wedges`, the walls' shadow of the grown mark in few wedges (wall-clip.ts, wallShadow), with
+   * the box of every wall of the clip that reaches the grown mark; the line carries the map's walls after them.
+   * Undefined: where none of these cuts, and on every other kind.
    * The object and its list are the model's own, used again at the next picture: read, never kept.
    */
   paintCut: WorldItem['paintCut'];
