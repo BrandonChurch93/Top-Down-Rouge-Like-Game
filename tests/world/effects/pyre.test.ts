@@ -162,12 +162,31 @@ describe('the ring listed twice: the far half under the knight, the near half ov
   const whole = (it: Partial<WorldItem>, now = 500): Laid[] => { const s = sink(now); pyreRing(book, () => ({ blood: true, brightness: 1 }), trailBandL(), settingNumber(FIREBALL_PART_SETTING))(item(it), s.sink); return s.laid; };
   const key = (l: Laid): string => JSON.stringify([l.frame, l.x, l.y, l.sx, l.sy, l.rot, l.tint, l.alpha, l.ax, l.ay, l.add]);
 
-  it('the item without the word lays the chords whose seam stands up the screen from the middle (the far half) and none of the others; the item with the word the chords at the middle\'s height and down the screen (the near half) and none of the others', () => {
+  // How far a chord's seam reaches up the screen from its own middle: half its length, by the turn it is laid at (the picture's length runs along the ring).
+  const upOf = (c: Laid): number => (Math.abs(c.sx) / 2) * Math.abs(Math.sin(c.rot));
+  const paint = (laid: Laid[]): Laid[] => chords(laid).filter((l) => !l.add);
+  const light = (laid: Laid[]): Laid[] => chords(laid).filter((l) => l.add);
+  const place = (l: Laid): string => JSON.stringify([l.x, l.y, l.rot]);
+
+  // THE PICK REVISED BY THE FIRST PICTURES OF THE TWO HALVES IN THE GAME (Dec 11, 2026; assets-src/fx-pyre/proof, pyre-twice-measures.json): a chord whose
+  // seam's MIDDLE stood at or under the middle's row went whole to the near half, and at the two sides of the ring it reached up over that row by half its
+  // length (MEASURED 26 px at the most on the computer) and lay over the legs of a body that stands BEHIND the row, while the chord beside it lay under the
+  // same body. So: the near half is the chords whose WHOLE seam lies at or under the row; a chord that straddles the row stays under the bodies, as before.
+  it('the item with the word lays the chords whose WHOLE seam lies at or down the screen from the ring\'s middle (the near half) and none of the others; the item without the word the others (the far half and the chords that straddle the middle\'s row at the two sides); a chord\'s light goes with its paint', () => {
+    let near = 0, far = 0, straddle = 0;
     for (const last of LASTS) for (const into of steps()) {
       const it0 = ringAt(last, into);
-      for (const c of chords(layOne(it0, false))) expect(c.y, `${last} L, step ${into}: a far chord`).toBeLessThan(AT.y);
-      for (const c of chords(layOne(it0, true))) expect(c.y, `${last} L, step ${into}: a near chord`).toBeGreaterThanOrEqual(AT.y);
+      const under = layOne(it0, false), over = layOne(it0, true);
+      for (const c of paint(over)) { near++; expect(c.y - upOf(c), `${last} L, step ${into}: a near chord reaches up the screen over the middle's row`).toBeGreaterThanOrEqual(AT.y - 1e-9); }
+      for (const c of paint(under)) { far++; if (c.y >= AT.y) straddle++; expect(c.y - upOf(c), `${last} L, step ${into}: a chord wholly under the row is laid under the bodies`).toBeLessThan(AT.y - 1e-9); }
+      for (const [what, half] of [['under', under], ['over', over]] as const) {
+        const places = new Set(paint(half).map(place));
+        for (const l of light(half)) expect(places.has(place(l)), `${last} L, step ${into}: a light ${what} the bodies without its paint`).toBe(true);
+      }
     }
+    expect(near).toBeGreaterThan(0);
+    expect(far).toBeGreaterThan(near);
+    expect(straddle, 'the cases hold chords that straddle the row').toBeGreaterThan(0);
   });
 
   it('the two halves are the whole ring: every picture the ring lays when it is laid whole is laid by one of the two items, none by both and none lost', () => {
@@ -179,7 +198,7 @@ describe('the ring listed twice: the far half under the knight, the near half ov
     }
   });
 
-  it('once the chords are born each half holds half of every count (the counts are even and go once round)', () => {
+  it('once the chords are born each half holds chords on every step, and the near half never more than the far (the chords that straddle the row are the far half\'s)', () => {
     let seen = 0;
     for (const last of LASTS) for (const into of steps()) {
       const it0 = ringAt(last, into);
@@ -188,7 +207,7 @@ describe('the ring listed twice: the far half under the knight, the near half ov
       seen++;
       expect(far.length, `${last} L, step ${into}`).toBeGreaterThan(0);
       expect(near.length, `${last} L, step ${into}`).toBeGreaterThan(0);
-      expect(Math.abs(far.length - near.length), `${last} L, step ${into}: a chord at the middle\'s height goes to the near half, and with it its light`).toBeLessThanOrEqual(2 * 2 * PYRE.counts.length);
+      expect(near.length, `${last} L, step ${into}`).toBeLessThanOrEqual(far.length);
     }
     expect(seen).toBeGreaterThan(0);
   });
