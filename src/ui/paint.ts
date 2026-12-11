@@ -380,7 +380,7 @@ export interface Words { textures: number; bytes: number }
  * screen was shown the page held the lettering of all of them (MEASURED by the prober, the iPad: 52.9 MB in
  * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
  * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
- * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
+ * weigh more than `IDLE_WORDS_BYTES` (`spillWords`; the other users' idle textures by `spillOthers`). A word's texture is made by the library in the frame the
  * word is first drawn; none is made ahead but those of a screen the caller has laid ahead (`ScreenPainter.ahead`),
  * which lie in no pool: they are counted with the words held, and are let go on the caller's word alone.
  * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
@@ -421,6 +421,48 @@ export function spillWords(most: number): Words {
     POOL._dropTextures(gone, true);
   }
   return idle;
+}
+
+/** A texture the library has not drawn through yet, or has unloaded from the card: its own mark (`TextureSource._gcLastUsed`). */
+const NEVER_DRAWN = -1;
+/**
+ * The picture a texture was last drawn through, READ in pixi.js 8.23.0: the library stamps a texture's source at
+ * each binding with its renderer's stamp of the picture being drawn (GlTextureSystem.bindSource and getGlSource,
+ * GpuTextureSystem), one stamp a picture, each later than the last. Read here for the ORDER alone: which idle
+ * textures the latest picture was drawn through and which an earlier one.
+ */
+const drawnAt = (texture: Texture): number => (texture.source as unknown as { _gcLastUsed?: number })._gcLastUsed ?? NEVER_DRAWN;
+
+/**
+ * THE OTHER USERS' IDLE TEXTURES (a filter's, a soft mask's; the mappers' row "the idle filter textures spilled",
+ * floor reader 8's failing test, tests/ui/paint-idle-others.test.ts). A part in a state of the styles is drawn
+ * through textures of the library's pool (`inState`: a glow's colour and blur, a state's colour matrix; an icon's
+ * ink), each the part's box in the window's pixels with each side rounded up to a power of two; the pool keeps
+ * them when the picture is drawn, for the next. The menus are one holding, so every such part ever shown there
+ * left its textures in the pool until a ride began (MEASURED by floor reader 8 on the fifth round's page: 44.6 to
+ * 94.6 MB in 26 to 33 textures after every moment was shown once).
+ * Here: where they weigh more than `most` bytes together, those the latest picture was NOT drawn through are let
+ * go; those it was drawn through stay, so a screen that changes every picture (a list that scrolls, a count that
+ * runs) keeps its own and makes none anew. Gives what was let go.
+ */
+export function spillOthers(most: number): Words {
+  const idle = idleLists().flat().filter((texture) => !isWords(texture));
+  const bytes = idle.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+  if (bytes <= most || POOL._dropTextures === undefined) return { textures: 0, bytes: 0 };
+  const latest = idle.reduce((at, texture) => Math.max(at, drawnAt(texture)), NEVER_DRAWN);
+  const stale = (texture: Texture): boolean => !isWords(texture) && (drawnAt(texture) === NEVER_DRAWN || drawnAt(texture) < latest);
+  const out: Words = { textures: 0, bytes: 0 };
+  for (const list of idleLists()) {
+    const gone = list.filter(stale);
+    if (gone.length === 0) continue;
+    const stay = list.filter((texture) => !stale(texture));
+    list.length = 0;
+    list.push(...stay);
+    out.textures += gone.length;
+    out.bytes += gone.reduce((sum, texture) => sum + pixelBytes(texture), 0);
+    POOL._dropTextures(gone, true);
+  }
+  return out;
 }
 
 /** Lets every idle texture of the library's pool go, a word's and a filter's: at a turn of the holding, when what is drawn changes whole. */
@@ -1736,13 +1778,19 @@ export class ScreenPainter {
   /**
    * The idle textures after a screen was laid: the first new screen after a turn of the holding lets every one
    * go (the words of the screen that stood at the turn lie idle only now); any other lets the words' go once
-   * they weigh more than the cap.
+   * they weigh more than the cap, and a new screen the other users' by the same cap (`spillOthers`: those the
+   * latest picture was not drawn through).
+   * PICK: the others are held to the words' own cap, `IDLE_WORDS_BYTES`, the one figure this file holds for idle
+   * textures (the plan gives the filters no share of its line, game-plan/STORES.md l.175). UNDO: a figure of
+   * their own in the call below.
    */
   private spill(laid: string): void {
     const turn = this.kit.turn?.() ?? this.turn;
     const fresh = laid !== this.laid;
     this.laid = laid;
-    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
+    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); return; }
+    spillWords(IDLE_WORDS_BYTES);
+    if (fresh) spillOthers(IDLE_WORDS_BYTES);
   }
 
   /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
