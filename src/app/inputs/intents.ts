@@ -30,7 +30,7 @@ import { settingRows } from '../../ui/settings-rows';
 import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
 import type { Core, Taken } from '../core';
 
-export type Intent =
+type Said =
   | { kind: 'confirm' }
   /**
    * `pauses`: the phone's Back (src/app/game.ts, the phone's doorway), which on the ride opens the Pause and
@@ -67,6 +67,19 @@ export type Intent =
    * it is the Pause's.
    */
   | { kind: 'settings'; pause?: boolean };
+/**
+ * `confirms`: the press was made on Space, Confirm's own second key (game-plan/GAME-PLAN-settings.md l.256,
+ * "`Enter` / `Space`"), which a row holds (./keyboard, `keyIntent`; the lead's correction fr7zc of Dec 11, 2026,
+ * 6:33 AM MT: "a key that a row holds plays that row on the screens where that row is read, before Confirm;
+ * elsewhere Space confirms as ever"). On a screen that does not read the row the press is Confirm: that half
+ * is the taker's (`takeIntent`; tests/app/space-row-or-confirm.test.ts).
+ * `moves`: the press was made on an arrow that a row holds, and the way that arrow moves the focus (l.281,
+ * l.291; floor reader 7's fault 43, O3135; the lead's ruling fr7zf of Dec 11, 2026, 7:33 AM MT: "a key that a
+ * row holds plays that row on the screens where that row is read, before the screens own use of that key, be
+ * it Confirm for Space or the focus for an arrow. Elsewhere the key does what it did"). On a screen that does
+ * not read the row the press moves the focus that way: the taker's half (tests/app/arrow-row-or-focus.test.ts).
+ */
+export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: true } };
 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
@@ -300,6 +313,20 @@ export class Focus {
     // for it. To undo: these two lines out.
     const land = MAP_SCREENS.some((id) => id === screen.id) ? live.find((c) => c.picked === true && c.aside !== true) : undefined;
     if (land !== undefined) return land.id;
+    // THE CHEST'S SUMMARY OPENS ON `COLLECT` (game-plan/GAME-PLAN-settings.md l.316: "reward screens default
+    // focus to card 1 (Level-up) or `COLLECT` (Chest)"; game-plan/GAME-PLAN-exact-rules.md D7, of Skip: "It
+    // never picks a transformation, redraws, or collects"; floor reader 7's fault 45 of Dec 11, 2026; the
+    // screens app builder's yes of that day, 8:59 AM MT, and the lead's, fr7zk, 9:12 AM MT). The
+    // carried files of the summary with a Redraw name `Redraw` first, drawn to the left of `COLLECT`: by the
+    // pick above, once the reveal's Skip was gone the focus fell on a bright `Redraw`, and the Confirm that
+    // skipped the reveal, pressed once more, spent the ride's Redraw and changed the prizes shown
+    // (tests/app/chest-summary-opens-on-collect.test.ts; after an evolution, after a fusion and by the
+    // controller's button alike, tests/app/chest-summary-collect-other-ways.test.ts). A rule of the Focus,
+    // not the composed order: on the chest the focus first lands on `COLLECT` where it takes a press. The
+    // reveal bears no `COLLECT` and keeps its Skip by the pick above; a focus the player moved to `Redraw`
+    // is kept as ever (`kept`). To undo: these two lines out.
+    const collect = screen.id === 'chest' ? live.find((c) => c.id === 'run.chest.collect') : undefined;
+    if (collect !== undefined) return collect.id;
     return (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
