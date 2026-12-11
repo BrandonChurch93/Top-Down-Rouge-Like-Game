@@ -151,10 +151,14 @@ named for the ride": `expect(watcher.before?.card).toBe(cut)`: expected null to 
 So the rider of 5ec7cfdb ("a hit the shield turns is a landed hit of 0") moves that seeded ride: the warning no
 more meets the Houndmaster in a lash. The clause is the file's own witness of what the ride met (its header: "the
 one red was the first clause below, which says what the ride met"); the clauses of the rule are green (19).
-MY MISS, named: the hand-in of 5e1723f0 (the entry of Dec 10, 5:26 PM, NOT RUN) said the Houndmaster's rides "have
-not met the chest and the Bulwark on my machine" and promised a run g45 after it; no entry of this record holds
-what g45 found. UNKNOWN whether main's present file (c0c8e35b) is red under 5ec7cfdb: not run.
-Mailed to the contract builder and the lead with this hand-in. I turn nothing of his file.
+SET RIGHT at 1:47 PM MT, after the hand-in's mails: THIS RED WAS KNOWN AND NAMED. The run g45 of Dec 10 (5:27:42 to
+7:08:21 PM) found it, and my record on the line `agent/rider-held-strike` (de0e8469, the entry of Dec 10,
+10:14 PM, the table of the reds) holds it: "houndmaster-withdrawal-ride.test.ts l.278 ... the ride moved by
+d7fd4526 | contract_builder: he pins it once on the sixth's join". That entry is not on this line (the report's
+history forked with my lines), and I wrote "no record of mine holds its result" in three mails without reading
+the other line: a false word of mine, taken back in a mail to each. What is new today is only the measure by
+swapped files (the rider, not the field, moves it; not O1949).
+UNKNOWN whether main's present file (c0c8e35b) is red under 5ec7cfdb: not run. I turn nothing of his file.
 
 ### BESIDE THIS PIECE, SINCE THE ENTRY BELOW (each in a line; the mails hold the rest)
 
