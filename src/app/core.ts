@@ -7,7 +7,7 @@ import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
-import type { CapRowName, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import type { CapRowName, EndRoute, HandCard, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { firstChestCollectLaid, redrawDim, spareGold } from '../ui/binders/chest';
 import { showData } from './chest-show/data';
 import { asked as showAsked, begin as showBegin, moved as showMoved, skipped as showSkipped } from './chest-show/player';
@@ -73,6 +73,10 @@ import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
+import type { FirstBuy } from '../ui/binders/results';
+import { FOUND_TAB, ITEMS as STORE_ITEMS, stateOf as stockState, viewOf as storeOf } from '../ui/binders/store';
+import type { Lock, TileState } from '../ui/binders/store';
+import { KINDS as UPGRADE_KINDS, pays as forgePays, priceOf as forgePrice, viewOf as forgeOf } from '../ui/binders/upgrades';
 import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
@@ -501,6 +505,13 @@ export const PAUSE_SETTINGS = 'run.pause.settings';
 const DELETE_ALL = 'delete_all';
 /** The least rides a returning profile has begun: one. A count, no number of the game. */
 const ONE_RIDE = 1;
+/** The rules' word for the route of a death (src/sim/contract/types.ts, EndRoute), as a receipt keeps it. */
+const DEATH: EndRoute = 'death';
+/** The Store's words for a thing gold buys from the start and for a tile that shows its price (src/ui/binders/store.ts, Lock, TileState). */
+const FOR_SALE: Lock['kind'] = 'none';
+const PRICED: TileState = 'priced';
+/** The beginning the id of every kind of upgrade has in the data (`up_<kind>`): the Defeat's binder names a kind by what follows it (src/ui/binders/results.ts, `KIND_NAME`, `FirstBuy`: "the last part of `menu.upgrades.up_<kind>`"). */
+const KIND_ID = 'up_';
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
 /** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
@@ -609,6 +620,8 @@ export function createCore(options: CoreOptions): Core {
   let toldAt: { mark: number; run: SavedRun | typeof UNREADABLE | null } | null = null;
   /** The run last settled by this page: the id of its receipt, where the save wrote one. The Victory showing is its. */
   let settledRun: string | null = null;
+  /** The facts of the ride that run was (`ui` as it stood at its end): a later ride's are another's, and are told nothing of it (`firstBuy`). */
+  let settledUi: RunUiFacts | null = null;
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
@@ -1130,6 +1143,31 @@ export function createCore(options: CoreOptions): Core {
   // (`Saves.canResume`); the screens ask by three deeds and by Save and leave.
   /** Save and leave may be pressed: the ride on hand is the profile's and this page writes it (l.129, H6). */
   const leaveSaves = (): boolean => saves !== null && ours && sim !== null && !readsOnly();
+  /**
+   * WHAT THE FIRST DEFEAT'S GOLD CAN BUY (work/OWED.md O2964; game-plan/LEAD-RULINGS.md LR58; game-plan/
+   * GAME-PLAN-exact-rules.md l.143, I2: "On a first defeat, highlight an actual upgrade rank or starter the
+   * wallet can buy, if any, using current costs, not a sample number"). The fact the Defeat's binder shows its
+   * line by (src/ui/binders/results.ts, `FirstBuy`, `firstBuyName`: which level, which time of the wave clock
+   * and which name are the binder's), told of the save as it stands at the asking; null where it is not told.
+   * Told of the ride this page settled, once the save has written its receipt: the save's first defeat is this
+   * ride's receipt where it is of a death and the save holds no other receipt of one; the wallet is the save's after that
+   * receipt, as the Defeat's own pill shows it. What it covers, in the order the binder asks: the kinds of
+   * upgrade whose next rank the wallet pays, as Upgrades lists them, then the starters gold buys that it pays,
+   * as the Store lists them (the lead's word of Dec 6, 2026, 12:56 PM MT: "the one the shop lists first among
+   * those covered").
+   * Not told: on a page with no save (nothing there holds whether a defeat came before), on a ride that is not
+   * the profile's or is played back (it is never settled), and before the save has answered.
+   */
+  function firstBuy(): FirstBuy | null {
+    if (saves === null || sim === null || settledRun === null || settledUi !== ui || sim.state.run.end?.route !== DEATH) return null;
+    const own = saves.account();
+    const mine = own.receipts[settledRun];
+    const firstDefeat = mine !== undefined && mine.route === DEATH && !Object.values(own.receipts).some((receipt) => receipt.route === DEATH && receipt.run_id !== mine.run_id);
+    const forge = forgeOf(own), stock = storeOf(own);
+    const kinds = UPGRADE_KINDS.filter((kind) => kind.id.startsWith(KIND_ID) && forgePays(forge, forgePrice(forge, kind.id))).map((kind) => kind.id.slice(KIND_ID.length));
+    const starters = STORE_ITEMS.filter((item) => item.tab === FOUND_TAB && item.lock.kind === FOR_SALE && stockState(stock, item) === PRICED && forgePays(forge, item.price)).map((item) => item.id);
+    return { firstDefeat, covers: [...kinds, ...starters] };
+  }
   /**
    * SAVE AND LEAVE (l.103, G6: "writes the current paused checkpoint and opens Main without banking or ending
    * anything"). PICK (the same line: "If that write fails, stay frozen on the Leave screen ... and a route
@@ -2620,6 +2658,7 @@ export function createCore(options: CoreOptions): Core {
     // The level's Longest survived and the land's best lord fight are written with the receipt (./settle.ts `recordsOf`; OWED O2012).
     const end = withRecords(settlementOf(state, state.run.end), state, state.run.end, data);
     settledRun = null;
+    settledUi = ui;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
     void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
@@ -2961,8 +3000,11 @@ export function createCore(options: CoreOptions): Core {
     ui: () => {
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
-      const facts = ui as RunUiFacts & { leaveSaves?: boolean };
+      const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy };
       if (leaveSaves()) facts.leaveSaves = true; else delete facts.leaveSaves;
+      // What the first defeat's gold can buy (`firstBuy`): told as the save stands at the asking, and no key where it is not.
+      const buys = firstBuy();
+      if (buys !== null) facts.firstBuy = buys; else delete facts.firstBuy;
       return ui;
     },
     fading,
