@@ -14,7 +14,8 @@
 // (src/app/inputs/intents.ts `takeIntent`, `tab`) finds the tab that is open by the NAME of the moment shown:
 // the group's own name, or one that opens with it. The Save group is shown under other names where the save
 // asks another form (src/app/core.ts `settingsMoment`: the form over a paused run, the forms of a save in
-// trouble), no tab is found open, and the press is nobody's.
+// trouble), no tab is found open, and the press is nobody's. Over the app builder's 5f53a17f a save kept in the
+// browser shows the group under another name too (`save_browser_scope`): the fault was every player's there.
 //
 // WHAT IS HELD HERE, under Node, with no page, on each window of the showcase, for each way the save stands
 // that the save's own tests make (tests/app/settings-save-status.test.ts) and over a paused run: Next tab from
