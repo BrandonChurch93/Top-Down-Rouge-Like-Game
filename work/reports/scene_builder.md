@@ -4,6 +4,23 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## THE WORD `by` ON A SHOT: WHOSE MISSILE IT IS (the lead's sc201 of 10:39 PM MT, his ct86; written Dec 10, 2026, 10:59 PM MT)
+
+A branch of its own, agent/scene-shot-by, 2 over the contract builder's 7558f2fc4fb9c83127f4506b52581ec8c6077838 (which stands over caf69e98, over main caf5e0f39584da7758476ae93e2bed3e05424660). Not on agent/scene-dead.
+RED bda5004a0abdb31cf0d124cc9982f5caa859bed0; CURE 95f49686d61c2972f474f5975d2114d98d05dad4.
+
+- THE ROW. src/contracts/world.ts, WorldItem.by, at 7558f2fc: on kind shot "the id of the data of the body that loosed the missile, the word that body's own item of the kind enemy says in `look`".
+- THE FAULT. The scene wrote none. MEASURED on the RED: tests/scenes/level/shot-by.test.ts, 4 failed of 4 (l.78, l.94, l.113, l.129).
+- THE CURE. src/scenes/level/shot-by.ts (new: the word read once, on the first tick the scene sees the missile, and kept to the end of its flight); src/scenes/level/bodies.ts l.532 (`bodyOf`); src/scenes/level/kinds.ts l.474 (the key); src/scenes/level/model.ts l.966, l.1621 (ticked before the bodies' own memory), l.5619 (written on the item).
+- PICK 1: a shooter the state holds no more on the missile's first tick is still named where the scene saw him alive at the tick before. Reason: the contract says "where the scene has seen no body of that id" and names no length of the scene's memory; a body that looses and falls in one tick is so named. To undo: drop the second reading in shot-by.ts, `tick`.
+- PICK 2: the word is decided once, also where it is none. Reason: the contract's "The same word on every tick of the flight". To undo: read again while it is undefined.
+- AT THE JOIN with the lords builder's c2196f60b096b99b22cf7375ba00a5bc72243b89: his new branch of `hazard` for a box that is a shot lists an item of the kind shot too and does not say `by`; the memory holds it already (it reads `isShot`). One line of mine there after both land.
+- MEASURED on the CURE, in a narrowed seat (no assets-src): tests/scenes/level whole and the 38 files outside it that name SceneModel, shot-by or shot-flights and do not name assets-src: 290 files passed, 1 failed, 2 skipped; 1670 tests passed, 1 failed, 4 expected fail, 17 skipped. The one: tests/world/floors/block-shadow.test.ts, "ENOENT ... assets-src/walls-la1/part.json": the seat's, not the tree's. tests/scenes/level/shot-by.test.ts: 4 passed of 4. `npx tsc --noEmit -p .` in that seat: on the RED 105 lines in 24 files, each of which reads assets-src; on the CURE 105 lines; none in src/scenes or tests/scenes on either. Not run on the parent.
+- NOT RUN: the 5 files that name assets-src (tests/world/bodies/big/death-in-opening.test.ts, tests/world/bodies/hold-end-scene.test.ts, tests/world/bodies/thaw-scene.test.ts, tests/world/floors/rail.test.ts, tests/world/floors/walls.test.ts); the whole test list, the pipeline, the packer, paint; a build; a ride; a still.
+- MANIFEST not moved. No ride stored. No file of src/sim is touched, so no ride moves by the rules; no judge of a stored ride was run. No picture written.
+- WHAT A PLAYER SEES: nothing yet. A painter that reads `by` can lay each missile as its shooter's; one that does not lays it as before.
+
+
 ## R195 WITH R197: THE DEAD FUSE'S POP IS LISTED, THE SMOKE UNDER THE HEALTH MARKS (the lead's sc199 of 9:41 PM MT; written Dec 10, 2026, 10:27 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c over dbf75343d54eb573f803ec4248bcc16a8beb89ea; main reads caf5e0f39584da7758476ae93e2bed3e05424660, not merged.
