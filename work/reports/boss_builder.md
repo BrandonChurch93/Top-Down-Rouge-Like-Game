@@ -1,5 +1,76 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 134: A MOVER. O2935: NO ENTRY MARK OF THE CALL TO ARMS UNDER THE WARLORD OR HIS STANDARD'S FOOT, AND NO GUARD BORN INSIDE HIM
+
+WRITTEN 9:55 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, five commits
+over J 133's a672ab73 (red fca45a1f, cure 85222ae1, red af15a8b9, cure a70dcbfa, this record). For the SIXTH
+round. Never rebased, never forced. By the lead's bb52, bb53 (8:58 PM: "a fault, not the card. YES to your
+pick as a working pick with its undo") and bb55 (9:21 PM). The row: O2935 (the keeper).
+
+THE FAULT, MEASURED BEFORE THE CURE (the first plain Warchief, LA1.6 fight 2, and the first stronger, LA1.9
+fight 2; 8 starting numbers each, 72 calls): the role laid its four marks evenly round the wall from the
+rider's bearing alone. In 13 calls a mark lay nearer the Warchief's feet than the card's 2 L, under him and
+his planted standard, and in 5 of the 16 rides a guard was born inside his body (6 guards).
+
+TWO CAUSES, TWO CURES.
+- CURE 1, in src/sim/boss/warlord.ts, A FILE OF ANOTHER HAND, lent by the boss roles builder (8:59 PM:
+  `entryMarks` "and its one call in startCall, nothing else of the file"). `entryMarks` takes the places to
+  keep clear (`keep`, his feet and the standard's foot, passed by `startCall`); the four marks stay even
+  and are turned together round the wall by the least turn that clears each kept place by `kit.call.clearL`;
+  of two turns as small, the side the bearing grows to; a mark nearer the rider than that length is left out
+  as before. With no turn that clears, no turn is made and the mark is left out. HIS TERMS HELD: every mark
+  at least `clearL` from the rider; a mark off a place a guard can stand is left out; the land's own marks
+  (seams.marksOf) are not turned; the PICK line with l.490 stands in the comment. THE UNDO: `keep` is not
+  passed (its default is none) and the old laying stands.
+  NOT TOUCHED, his to say: the second caller of `entryMarks` in the seam `helpers` (it lays the marks where
+  no call has laid them yet, with no kept place: the old laying); the doc comment of `startCall`.
+- CURE 2, in my own src/sim/boss/index.ts, found by the measure of cure 1 (named to the lead 9:28 PM): where
+  the knight is within the helpers' clearance of a mark when the tell ends, `entryOf` moves that guard to a
+  point of the wall at the clearance from him, and of the two such points it took the nearer to the mark
+  though it lay in the Warchief. A WORKING PICK OF MINE (Rule 24; l.108 names no rule for a point the boss
+  stands on): a point at which the helper's body would overlap the boss's is not taken; the other is; with
+  neither free the helper is not called. A helper that stays on its mark is not asked. THE UNDO: `off` of
+  `entryOf` is not read (the comment says so). It holds for every boss whose helpers the frame places
+  (`helperOn`: the roles' `frame.helper` and the giants' call).
+
+THE LEAD'S QUESTION (bb53: "whether the turn also ends the guard born inside his body in all 16 rides"): THE
+TURN ALONE DID NOT. After cure 1: no mark near him in any call, no call short of four marks, and 2 guards
+born inside him in 2 of the 16 rides (LA1.6 fight 2 at 20261205; LA1.9 fight 2 at 20261204). After both
+cures, MEASURED 9:43 to 9:46 PM on the same 16 rides: 93 calls, 0 with a mark nearer him or the foot than
+the length, 0 with fewer than four marks, 183 guards born, 0 inside his body.
+
+THE TEST, mine, new: tests/sim/boss/call-marks-clear.test.ts, 10 clauses. Red first twice: 6 of 8 red over
+a672ab73 (fca45a1f); then, the ride's clause widened to two starting numbers of each form, 2 of 10 red over
+cure 1 (af15a8b9). 10 of 10 over this head. No number of the game is typed in it.
+
+RUNS ON THIS HEAD (niced, one at a time).
+- 36 files, 9:44 to 9:53 PM, 537 s: the roles builder's 16 (warlord-entry-marks, -marks-free, -marks-where,
+  -muster-figures, -guard-at, -place, warlord.test.ts, -la2 to -la7, -la2-lane-box, -la4-marks-free,
+  -la7-ride), my own of the helpers' entry (giant-call-seam, giant-marks-free, giant.test.ts,
+  bombardier-calls, holed-helpers, beat-helpers-marks, entry-call, warlord-guards-keep, -turns, -way-out,
+  warlord-muster-mark, -muster-row, warlord-stored-rides, land-rule-stored) and four of other hands that
+  read the entry (tests/lands/la8/helper-files-ride, tests/lands/la8/called-marks-ride,
+  tests/lands/la7/giant-rings, tests/sim/enemies/formation.giant-call, tests/sim/enemies/told-blows):
+  651 passed, 3 skipped, 1 todo, 2 FAILED. THE 2 ARE NOT THIS CURE'S: the two EXPECTED FAIL D8 rows of
+  tests/lands/la8/called-marks-ride.test.ts say "Expect test to fail", and say the same with the two cures
+  taken out (measured 9:54 PM). D8 was cured by J 122; the rows are the Land 8 builder's to turn.
+- `tests/sim/boss/roles-ring-elsewhere` of the roles builder's list is not a file of this head: not run.
+- tsc --noEmit: 0.
+
+THE STORED RIDES: NOT MADE ANEW BY MY HAND, AND NONE COULD BE PLAYED. `node tools/replay.mjs` on this head,
+9:54 PM: all 23 of replays/ and judged/ are REFUSED by name before a step is played, for the data set (made
+on 5193a76820d3; this head and its base hold d04f2961e7e4). So no ride can be shown equal or moved by this
+cure here, and all 23 are owed anew on the round's join whatever this head does. MY PICK, with its undo: I
+record none on this head (a ride made here is made again on the join, and two heads that each record the
+same files do not merge); say so and I record them here.
+- MAY MOVE by cure 1 (a Warlord's fight stands in the level, read from the data): the four judged rides of
+  LA1.8 (fight 0, the plain form) and judged/la1-10-all-seed-20261203-ipad.json (fight 0, the stronger).
+- MAY MOVE by cure 2 alone (a boss whose helpers the frame places, no Warlord): the rides of LA1.1, LA1.5
+  and LA7.5, only where a helper moved off its mark would have been born in the boss. NOT MEASURED.
+
+FILES OF ANOTHER HAND IN THIS HEAD: src/sim/boss/warlord.ts (the boss roles builder's; `entryMarks` and its
+one call in `startCall`, by his yes of 8:59 PM). No test of another hand is changed.
+
 ## J 133: TESTS ALONE, NO MOVER. THE FAILING TEST OF O2941: THE MUSTER LINE SHOWS NO ENTRY CHEVRON WHERE ITS MARK BEGINS OFF THE SCREEN
 
 WRITTEN 9:20 PM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sixth, this commit
