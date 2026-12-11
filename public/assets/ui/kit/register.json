@@ -2085,6 +2085,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.bumper.cap.webp",
       "asked_by": [
+        "pause",
         "buy_confirm",
         "controller_lost",
         "outfitter",
@@ -2125,6 +2126,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "pause",
         "banish_confirm",
         "buy_confirm",
         "controller_lost",
