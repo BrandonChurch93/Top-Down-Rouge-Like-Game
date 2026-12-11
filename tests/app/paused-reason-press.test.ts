@@ -15,18 +15,21 @@
 // WHAT IS ASKED, of the core as a test presses it (`core.act`), in each window at each Text size:
 // - a window whose family carries the forms composed with the reason of a press: before a press the reason is
 //   not drawn; a press on each dead row is not taken ('none'), the row stays dim, and the reason is then said
-//   once, in the part the plan names (a `tooltip` for Import; a line of the list for Delete); the ride is held and
-//   Export still takes its press;
+//   once, in the part the plan names (a `tooltip` for Import; a line of the list for Delete, read with the list
+//   where the page's own word brings it after a press: src/app/inputs/lists.ts `pressedAt`, the pressed row whole
+//   in its list; a line of words that is not whole in its list is not drawn); the ride is held and Export stands
+//   as it stood;
 // - every other window: the reason stands before the press, once, and a press on a dead row moves nothing.
 // NOT ASKED HERE, and NOT MEASURED by this file: that a finger on the PAGE reaches this door (src/app/game.ts
-// hands the core no press on a dimmed control), the focus's half of the plan's line, where the list stands after
-// Delete's form opens, and when the reason leaves (no plan line read says it).
+// hands the core no press on a dimmed control), the focus's half of the plan's line, and when the reason leaves
+// (no plan line read says it).
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { PAUSE_SETTINGS, SETTINGS, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { pressedAt } from '../../src/app/inputs/lists';
 import { NOT_IN_RUN } from '../../src/app/roads';
 import { pctOf } from '../../src/ui/chest-extras';
 import { layoutMoments } from '../../src/ui/layouts';
@@ -65,7 +68,9 @@ function pausedSave(window: string, size: number): Core {
   expect(composed(core).controls.some((c) => c.id === EXPORT), 'the group that holds Export').toBe(true);
   return core;
 }
-const said = (core: Core): number => composed(core).items.filter((item) => item.kind === 'text' && item.text === REASON).length;
+const said = (core: Core, places?: Record<string, number>): number => composed(core, places).items.filter((item) => item.kind === 'text' && item.text === REASON).length;
+/** Where the page stands the lists after a press on a control: the control whole in its list (src/app/game.ts `showScreen`). */
+const broughtTo = (core: Core, id: string): Record<string, number> => pressedAt(id, composed(core).controls, {}) ?? {};
 const dim = (core: Core): string[] => composed(core).controls.filter((c) => NOT_IN_RUN.includes(c.id) && !c.enabled).map((c) => c.id).sort();
 /** Every part of a carried file, the nested ones too. */
 type Part = { name: string; part?: string; text_key?: string; children?: Part[] };
@@ -92,6 +97,7 @@ describe('a press on a dead row of the paused Save group shows its reason where 
       // The forms composed of the paused group beyond itself: those of a press on a dead row (the sideways phone's).
       const carried = held.filter((form) => form.startsWith(`${SETTINGS}/${paused}_`));
       expect(dim(core)).toEqual([...NOT_IN_RUN].sort());
+      const exportStood = composed(core).controls.filter((c) => c.id === EXPORT).map((c) => c.enabled);
       if (carried.length === 0) {
         // The reason is drawn in the group itself: a press on a dead row moves nothing.
         expect(said(core), 'the reason stands in the paused group').toBe(1);
@@ -113,14 +119,14 @@ describe('a press on a dead row of the paused Save group shows its reason where 
       // Delete: its reason on a row of the list; the tip over Import is gone.
       expect(core.act(DELETE)).toBe('none');
       expect(dim(core)).toEqual([...NOT_IN_RUN].sort());
-      expect(said(core), 'a press on the dead Delete says why, once').toBe(1);
       expect(reasonParts(core, scale).map((el) => el.part ?? null)).toEqual([null]);
+      expect(said(core, broughtTo(core, DELETE)), 'a press on the dead Delete says why, once, with the row brought whole into its list').toBe(1);
       // A second press on the same row leaves the reason standing.
       expect(core.act(DELETE)).toBe('none');
-      expect(said(core)).toBe(1);
-      // The ride is held, and Export, which is a run's too, still takes its press.
+      expect(said(core, broughtTo(core, DELETE))).toBe(1);
+      // The ride is held, and Export stands as it stood before the presses.
       expect(core.state(), 'the ride is held under the Settings').not.toBeNull();
-      expect(composed(core).controls.filter((c) => c.id === EXPORT).map((c) => c.enabled)).toEqual([true]);
+      expect(composed(core).controls.filter((c) => c.id === EXPORT).map((c) => c.enabled)).toEqual(exportStood);
       console.log(`paused-reason-press: ${window}, Text ${size}: ${paused} -> ${core.screen().moment}`);
     }, TEST_MS);
   }
