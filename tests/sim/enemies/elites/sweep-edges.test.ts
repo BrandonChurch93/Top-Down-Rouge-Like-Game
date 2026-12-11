@@ -67,6 +67,13 @@
 // he leaves at a warning. The third changes nothing, STATED by reading: `show` reads "bag && bag.card >= 0",
 // the bag is there for every body the hand holds (it holds a body by its cards), and a bag whose card is
 // none names no card of the list either way.
+// A THIRTEENTH, A FOURTEENTH AND A FIFTEENTH SWEEP (seeds 13 to 15, Dec 10, 2026: 77 changes, seven stood) are
+// held from "the fifteenth sweep" down: the tick a cooldown is over, read the same by the card that waits on
+// it; and a freeze in a Strike or in a Recovery, in the counts that are made from a Strike's first tick. Four
+// of the seven change nothing, STATED by reading (the marks that wait asked of an empty list; a crossing of
+// two bolts on a wand's own tip; `show` asked of a body with no card, twice), and two change nothing with the
+// cards as they are, STATED by a probe that is no test: a ring of the Mire Grasp stepped back never lands
+// exactly on its floor, and every mark that never hurts names its look while no mark that hurts names one.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures } from '../../../../src/data/index';
@@ -1917,5 +1924,114 @@ describe('the twelfth sweep: an elite who leaves at a warning takes what is his,
     elites.leave(bed.state, bed.ctx, bed.e);
     expect(his.phase, 'his own pool').toBe('spent');
     expect(other.phase, 'the pool of another').toBe(stood.other);
+  }, LIMIT_MS);
+});
+
+describe('the fifteenth sweep: the tick a cooldown is over (ENEMIES-elites.md l.119, "while Triple Briar Lunge is on cooldown")', () => {
+  const NAME = 'Alpha Dire Wolf';
+  const snarlOf = (bed: EliteBed): number => bed.cards.findIndex((c) => c.form === 'rally');
+  /** A Wolf with a regular in his rally's range, the Lunge's cooldown over on the tick `over` ticks after the next step's. */
+  const scene = (riderAt: (n: (key: string) => number) => Vec, over: number): { bed: EliteBed; snarl: number; lunge: number } => {
+    const bed = makeEliteBed(NAME);
+    const snarl = snarlOf(bed);
+    const lunge = bed.cards.findIndex((_, at) => at !== snarl);
+    expect(snarl, 'his rally').toBeGreaterThanOrEqual(0);
+    expect(lunge, 'his other card').toBeGreaterThanOrEqual(0);
+    const at = riderAt(num(bed.cards[lunge]!.heading));
+    bed.rider(at.x, at.y);
+    bed.regular(half(eliteNumber(bed.cards[snarl]!.heading, 'range_L')), 0);
+    // The step's tick is the one after the clock's now; the cooldown is over on the tick the bag names.
+    bed.bag().cds[lunge] = bed.state.clock.tick + 1 + over;
+    bed.step();
+    return { bed, snarl, lunge };
+  };
+  /** The rider beyond every card's range: no card that names him begins. */
+  const away = (): Vec => ({ x: NEVER / 4, y: 0 });
+
+  it('a tick before the Lunge\'s cooldown is over the Snarl begins; on the tick it is over the Snarl does not', () => {
+    const before = scene(away, 1);
+    expect(before.bed.bag().card, 'the cooldown runs one tick more: the Snarl').toBe(before.snarl);
+    const on = scene(away, 0);
+    expect(on.bed.bag().card, 'the cooldown is over on this tick: no card').toBe(-1);
+  }, LIMIT_MS);
+
+  it('on that same tick the Lunge is ready: with the rider in its range it begins, so the two cards read one tick the same way', () => {
+    const inRange = (n: (key: string) => number): Vec => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 });
+    const on = scene(inRange, 0);
+    expect(on.bed.bag().card, 'the Lunge, on the tick its cooldown is over').toBe(on.lunge);
+    const before = scene(inRange, 1);
+    expect(before.bed.bag().card, 'a tick before: the Lunge waits, and the Snarl is played while it does').toBe(before.snarl);
+  }, LIMIT_MS);
+});
+
+describe('the fifteenth sweep: a freeze and the counts made from a Strike\'s first tick (ENEMIES-elites.md l.20, "Freeze ... pauses the elite, all its clocks")', () => {
+  it('Tri-Orb Barrage: "Orb 2 tell ... starts 0.45 s after Orb 1 launch" (l.405): frozen in the first orb\'s Strike, each later orb\'s tell begins the freeze\'s length later', () => {
+    const heading = 'Tri-Orb Barrage, Brimstone Warlock';
+    const n = num(heading);
+    /** The ticks on which the card went on to its next act, the body held `held` ticks in its first Strike. */
+    const begins = (held: number): number[] => {
+      const bed = makeEliteBed(eliteOf(heading));
+      bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+      start(bed, heading);
+      const seen: number[] = [];
+      let frozen = held === 0;
+      const bound = loopBound(bed, 'the card\'s end');
+      while (bed.bag().card >= 0) {
+        bound();
+        if (!frozen && bed.bag().act === 0 && bed.bag().st === 'strike') {
+          frozen = true;
+          bed.e.stunUntil = bed.state.clock.tick + 1 + held;
+          bed.step(held);
+        }
+        const act = bed.bag().act;
+        bed.step();
+        if (bed.bag().card >= 0 && bed.bag().act !== act) seen.push(bed.state.clock.tick);
+      }
+      expect(frozen, 'the first Strike was seen').toBe(true);
+      return seen;
+    };
+    const probe = makeEliteBed(eliteOf(heading));
+    const held = probe.ctx.ticks(n('strike_s'));
+    expect(held).toBeGreaterThan(0);
+    const plain = begins(0);
+    expect(plain.length, 'the two orbs after the first').toBe(cardOf(probe, heading).acts.length - 1);
+    // The plain card's own count: the second orb's tell begins gap_s after the first's launch.
+    expect(plain[1]! - plain[0]!, 'from one orb\'s tell to the next: its tell and the gap after its launch').toBe(probe.ctx.ticks(n('tell2_s')) + probe.ctx.ticks(n('gap_s')));
+    expect(begins(held)).toEqual(plain.map((t) => t + held));
+  }, LIMIT_MS);
+
+  it('Solar Standard: "`Cooldown` 7.50 s after zone expires" (l.272): frozen in her Recovery, the zone ends when it would have and the cooldown is counted from that end', () => {
+    const heading = 'Solar Standard, Sun-Priestess';
+    const n = num(heading);
+    /** The tick the zone ends on and the tick the card is free again, the body held `held` ticks in its Recovery. */
+    const played = (held: number): { zone: number; free: number } => {
+      const bed = makeEliteBed(eliteOf(heading));
+      bed.rider(n('reach_L'), 0);
+      bed.regular(half(n('reach_L')), 0);
+      start(bed, heading);
+      const card = bed.bag().card;
+      let zone = NEVER;
+      let frozen = held === 0;
+      const bound = loopBound(bed, 'the card\'s end');
+      while (bed.bag().card >= 0) {
+        bound();
+        zone = bed.bag().zone?.until ?? zone;
+        if (!frozen && bed.bag().st === 'recover') {
+          frozen = true;
+          bed.e.stunUntil = bed.state.clock.tick + 1 + held;
+          bed.step(held);
+        }
+        bed.step();
+      }
+      expect(frozen, 'the Recovery was seen').toBe(true);
+      return { zone, free: bed.bag().cds[card]! };
+    };
+    const probe = makeEliteBed(eliteOf(heading));
+    const held = probe.ctx.ticks(n('recovery_s'));
+    expect(held).toBeGreaterThan(0);
+    const plain = played(0);
+    expect(plain.free - plain.zone, 'unfrozen: the cooldown from the zone\'s end').toBe(probe.ctx.ticks(n('cooldown_s')));
+    // The zone is the staff's and runs on while she is held (the hand's pick at `tendZone`): its end does not move.
+    expect(played(held)).toEqual(plain);
   }, LIMIT_MS);
 });
