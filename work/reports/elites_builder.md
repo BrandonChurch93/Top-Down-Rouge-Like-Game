@@ -2,6 +2,44 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 103: the nineteenth sweep, the first of the second pass (Dec 11, 2026, 12:52 AM MT, clock read)
+
+Head: agent/elites-sweep 8efa8f9d65309da569db53a1a5629bea73d7de67 (tree 8fb7932a), the one child of b351b924;
+tests alone, one file, tests/sim/enemies/elites/sweep-edges.test.ts (+48 by git show --stat); no src.
+
+MEASURED, the sweep (seed 19, 12:29:39 to 12:48:54 AM MT, alone): 40 changes no sweep had made, on lines
+drawn once before (34 of play.ts, 5 of cards.ts, 1 of reads.ts), each against the fast folder; 37 caught, 3
+stood, all in play.ts; play.ts, cards.ts and reads.ts equal to the kept copies by cmp after it.
+
+HELD, one change, 1 test under "the nineteenth sweep", red with its change, src put back by cmp:
+- l.2136, the y of a rush's pace ("(bag.lock.uy * step * went) / dt", the second "*" to "/"), red 12:50:35
+  AM: "move 3, y: expected 8.727717984931104 to be close to 2.181929496232775". The contract's `Enemy.vel`,
+  "what it moved this tick, over the tick": the seventh sweep's rush runs down the ground's x, where the
+  pace has no y to bear (the x of the same line stood there and is held there). The Acid Stampede on the
+  diagonal, cut half way through a tick by a solid: on each tick he moves his pace is what he moved, on
+  both axes, the cut tick too.
+
+CHANGE NOTHING, two, no test:
+- l.1291 (`seedPools`, the wake's spots: "d < len" to "<="), STATED by reading: a spot asked AT the rush's
+  own length is the stop itself, to the bit ("stop.x - lock.ux * (len - d)" with nought), which is in the
+  order already, beside it; the first of the two is asked and the second is refused on its site by the
+  first's pool (`siteFree`, own.stays), or both are refused alike.
+- l.1111 (`inSight`: "if (!(d > 0)) return true" to "return false"; its ">" stood in the sixteenth), STATED
+  by a probe that is no test and is committed nowhere: of the six cards that ask a sightline (Chain-Collar
+  Lash, Crossed Hex-Wands, Sunburst Split-Orb, Crystal Hail Fan, Tri-Orb Barrage, Armillary Ring-Volley),
+  plain and veteran, none begins with the rider on the body's own middle, the src as it is; the change
+  could only keep a card from beginning.
+
+MEASURED on 8efa8f9d (12:50 to 12:52 AM): the fast folder with tests/engine-math.test.ts, 66 files, 3163
+passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs --check 0.
+NOT RUN: the whole npm test, npm run build, the real-loop and soak files, a ride.
+
+TALLY, sweeps 8 to 19: 308 changes, 48 stood: 22 held by tests, 25 change nothing, 1 named and not held
+(O2998).
+
+LEFT for the second pass, by the tool's count at 12:52 AM (read): 509 changes on 190 lines of play.ts, 90
+on 31 of cards.ts, 1 on 1 of reads.ts, none of way.ts. NEXT, said as made: seed 20, forty (34, 5, 1).
+
 ## ELITES 102: the eighteenth sweep, the first pass whole; no new head (Dec 11, 2026, 12:28 AM MT, clock read)
 
 MEASURED, the sweep (seed 18, 12:19:45 to 12:27:09 AM MT, alone, on agent/elites-sweep b351b924): the 19
