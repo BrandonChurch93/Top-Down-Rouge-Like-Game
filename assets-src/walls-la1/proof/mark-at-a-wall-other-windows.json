@@ -1,5 +1,5 @@
 {
- "made": "python3 tests/world/floors/dev/boxes-windows-leaf.py out/work/floors/o3094 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --mark ipad:la1-5-none-seed-20261203-ipad:7450:800,900,700,525:The Crow Sweep's lane (my reading's mark 48, a box without the walls' clip) where it ends at the Bridge's lower wall. --mark phoneSideways:la1-5-none-seed-20261203-phone-sideways:6410:750,650,700,525:The Raking Pair's sector (my reading's mark 31, without the walls' clip) at the Bridge's lower wall. --mark phoneUpright:la1-5-none-seed-20261202-phone-upright:28560:100,2031,700,525:The Crow Sweep's lane (my reading's mark 434, a box without the walls' clip) that lies along the Bridge's lower wall. --seen tests/world/floors/dev/boxes-windows-seen.txt",
+ "made": "python3 tests/world/floors/dev/boxes-windows-leaf.py out/work/floors/o3094 --before 530db9a9ee92e91b0ddfba204cc60892c94d81d7 --after 4268e5595a430f329ecde623787ad4f6815aec0f --mark ipad:la1-5-none-seed-20261203-ipad:7450:800,900,700,525:The Crow Sweep's lane (my reading's mark 48, a box without the walls' clip) where it ends at the Bridge's lower wall. --mark phoneSideways:la1-5-none-seed-20261203-phone-sideways:6410:750,650,700,525:The Raking Pair's sector (my reading's mark 31, without the walls' clip) at the Bridge's lower wall. --mark phoneUpright:la1-5-none-seed-20261202-phone-upright:28560:100,2031,700,525:The Crow Sweep's lane (my reading's mark 434, a box without the walls' clip) that lies along the Bridge's lower wall. --made out/work/floors/o3094/made-windows-before,out/work/floors/o3094/made-windows-after --made-cut ipad:380,100,1100,825 --made-cut phoneSideways:350,0,1100,825 --made-cut phoneUpright:0,420,1100,825 --seen tests/world/floors/dev/boxes-windows-seen.txt",
  "row": "O3094 (the still of O3080), the other three windows",
  "before": "530db9a9ee92e91b0ddfba204cc60892c94d81d7",
  "after": "4268e5595a430f329ecde623787ad4f6815aec0f",
@@ -131,13 +131,117 @@
  ],
  "pages": [
   {
-   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure, on the iPad and the two phones - 2424x1946.jpg",
-   "bytes": 1738112,
-   "quality": 90,
+   "file": "Dusk Knight - Working - a mark at a wall of the map, before and after the cure, on the iPad and the two phones - 2424x3671.jpg",
+   "bytes": 2747081,
+   "quality": 86,
    "size": [
     2424,
-    1946
+    3671
    ]
   }
- ]
+ ],
+ "madeMarks": {
+  "made": {
+   "before": "node tests/world/floors/dev/boxes-still.mjs --windows ipad,phoneSideways,phoneUpright --in 5.6,2.2 --near 0.3 --seconds 40 --seed 20261202 --share 0.6 --class Hit",
+   "after": "node tests/world/floors/dev/boxes-still.mjs --windows ipad,phoneSideways,phoneUpright --in 5.6,2.2 --near 0.3 --seconds 40 --seed 20261202 --share 0.6 --class Hit"
+  },
+  "folders": {
+   "before": "out/work/floors/o3094/made-windows-before",
+   "after": "out/work/floors/o3094/made-windows-after"
+  },
+  "thisTree": "5f18877ddd3f14b7f44bdaa79ddf70dc82555e5b",
+  "ring": {
+   "besideL": -2.3,
+   "insideL": 0.7,
+   "rL": 1.5
+  },
+  "lane": {
+   "fromBesideL": 1.2,
+   "toBesideL": 3,
+   "fromInsideL": 2.6,
+   "toOutsideL": 1.6,
+   "halfWideL": 0.45
+  },
+  "level": "LA1.3",
+  "windows": [
+   {
+    "window": "ipad",
+    "tick": 300,
+    "cut": [
+     380,
+     100,
+     1100,
+     825
+    ],
+    "withTheWall": {
+     "pixels": 22250,
+     "rows": [
+      309,
+      861
+     ],
+     "of": 3145728
+    },
+    "withNoWall": {
+     "pixels": 110467,
+     "rows": [
+      309,
+      861
+     ],
+     "of": 3145728
+    }
+   },
+   {
+    "window": "phoneSideways",
+    "tick": 318,
+    "cut": [
+     350,
+     0,
+     1100,
+     825
+    ],
+    "withTheWall": {
+     "pixels": 21241,
+     "rows": [
+      89,
+      682
+     ],
+     "of": 3013524
+    },
+    "withNoWall": {
+     "pixels": 105445,
+     "rows": [
+      89,
+      682
+     ],
+     "of": 3013524
+    }
+   },
+   {
+    "window": "phoneUpright",
+    "tick": 299,
+    "cut": [
+     0,
+     420,
+     1100,
+     825
+    ],
+    "withTheWall": {
+     "pixels": 20831,
+     "rows": [
+      566,
+      1108
+     ],
+     "of": 3013524
+    },
+    "withNoWall": {
+     "pixels": 105537,
+     "rows": [
+      566,
+      1108
+     ],
+     "of": 3013524
+    }
+   }
+  ]
+ }
 }

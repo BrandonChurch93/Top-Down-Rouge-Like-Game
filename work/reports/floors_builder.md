@@ -2,6 +2,28 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 11, 2026, 11:40 AM MT: O3094, THE MADE MARKS ON THE IPAD AND THE TWO PHONES TOO (the second leaf made anew with them: 2424x3671 in the place of 2424x1946)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the block of 11:35 AM MT left "a made lane with the walls' clip on these windows" not done. A WORKING picture; no file of src, no test, no setting moved; src/data/MANIFEST.json does not move; no ride stored.
+- DRAWN 11:37 to 11:38 AM MT, niced, one at a time: `boxes-still.mjs --windows ipad,phoneSideways,phoneUpright --places courtyard-upper --overlay <folder> --out out/work/floors/o3094/made-windows-<before|after>` for the scene builder's two heads (LA1.3, the Walled Courtyard's upper wall, a run ridden by the page's rider in each window's own view, seed 20261202; ticks 300, 318 and 299; the marks are made by my page, not the game's).
+- MEASURED by the leaf's tool, pixels that differ between the two heads over the whole window (STATED until a test holds them): the iPad: in the tree's own order 22,250 of 3,145,728 (rows 309 to 861), with no wall painted 110,467; the sideways phone: 21,241 of 3,013,524 (rows 89 to 682) and 105,445; the upright phone: 20,831 (rows 566 to 1108) and 105,537.
+- WHAT I SEE, not a ruling (the leaf carries it; looked at whole in two halves and at its foot): as on the wide window. The round mark without the clip is alike at both heads with the wall painted. The made lane with the clip: BEFORE its far end shows whole past the wall's top; AFTER its fill is gone from the wall's face to a straight line past it and its far end is still painted beyond that line, alone outside the map. A lane with the clip that runs out over a wall is on no stored ride (the scene builder's word): a made mark only.
+- THE LEAF: `assets-src/walls-la1/proof/Dusk Knight - Working - a mark at a wall of the map, before and after the cure, on the iPad and the two phones - 2424x3671.jpg` (the one of 2424x1946 at 5f18877d is replaced by it), its record `mark-at-a-wall-other-windows.json` (now with `madeMarks`); the tool `tests/world/floors/dev/boxes-windows-leaf.py` takes `--made` and `--made-cut`.
+- RAN: the leaf's tool (Python) alone. NOT RUN: any test, tsc (no .ts file moved since 11:02 AM MT), the whole npm test, a build. NOT DONE of the row: Land 7 on these windows (no ride of theirs; a stand-in wall).
+- Free disk 1,685 MB at 11:38 AM MT, 1,670 at 11:40: the made stills took 126 MB under out/, and my looks at the leaves (enlarged cuts as PNGs under /tmp, on the same disk) about 15 more; none removed by hand (K1's rule). I DRAW NOTHING MORE into out/ until my first lot under out/work/flash has left by the lead's fb58 (2): the line for whole builds and whole test lists is 1,600 MB.
+
+## Dec 11, 2026, 11:36 AM MT: the px of the fallback's stills that are BRIGHTER than the game's, left UNKNOWN in the block of 11:03 AM MT, counted
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED 11:36 AM MT on the four stills of the fallback's leaf (a probe of mine in Python over the PNGs, kept in no file; STATED until a test holds it), the whole wide window, the fallback against the game as it is: step 37922: 74,864 px differ, 165 of them brighter in some channel, by 7 levels of 255 at the most; step 25642: 124,907 / 46 / 5; step 25665: 118,786 / 147 / 6; step 25769: 123,119 / 272 / 8. Every other px that differs is darker in every channel that moves.
+- SO: the coded shadows darken, as meant; what is brighter is under the eye (at most 8 levels of 255 in at most 272 px of 2,073,600). Its cause stays UNKNOWN to me (my guess, not read: the rounding of a see-through effect laid over a darker ground). The coloured specks in the leaf's third column are darker px whose channels move unalike, made 6 times stronger there.
+- Also MEASURED 11:36 AM MT: `ride-the-offer.mjs --fallback --dry` reads the three stretches, exit 0; `--main --fallback` stops by its own line ("after a join with main, --main --write first"): the order after the merge is `--main --write`, then `--fallback --write`.
+- A STAMP SET RIGHT: my three low lines of this hour (to the landing builder, the scene builder and the keeper: head 5f18877d, O3094's second leaf) carry "11:37 AM MT"; the clock read 11:36 when they went. A minute ahead, typed without a fresh read: my fault.
+- No file but this report moved. Free disk 1,810 MB at 11:36 AM MT.
+
 ## Dec 11, 2026, 11:35 AM MT: O3094, THE STILL ON THE IPAD AND THE TWO PHONES (what the first leaf left not done): a second leaf, each window on its own stored ride at Land 1's painted wall
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
