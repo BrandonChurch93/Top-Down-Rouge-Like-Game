@@ -6656,6 +6656,13 @@ function winds(e: Enemy, now: number): number {
 }
 
 /**
+ * What a flown circle says in `arc` where its shape says no `sinceTurn`: not told (shapeInto, below).
+ * PICK (the contract says "below 0" and names no value): -1. A reader asks whether `arc` is below 0, never
+ * what it is. To undo: another value below 0 here; tests/scenes/level/rune-stones.test.ts asks for below 0 alone.
+ */
+const ARC_NOT_TOLD = -1;
+
+/**
  * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
  * WorldItem.shape, says which field carries what). The item's kind, id, `t`, `facing` and `endAt` are the caller's.
  */
@@ -6680,10 +6687,15 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
       it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.r;
       // A FLOWN CIRCLE SAYS HOW FAR IT HAS FLOWN SINCE ITS TURN (T55; src/contracts/world.ts, at `shape`: "on a
       // flown circle `arc` how far it has flown since its way last turned, in L, to its place on this tick
-      // (WeaponShape.sinceTurn ..., handed on as the rules say it) ...; `arc` 0: not told or nought, as on a
-      // circle of no flight"): the rules' own word, the same at every picture of the tick; 0 where the shape
-      // says none, and on a circle of no flight.
-      if (sh.flight === true && sh.sinceTurn !== undefined) it.arc = sh.sinceTurn;
+      // (WeaponShape.sinceTurn ..., handed on as the rules say it)"): the rules' own word, the same at every
+      // picture of the tick. NOT TOLD IS BELOW 0 (kit/REQUESTS.md R229, the lead's sc194 of Dec 10, 2026,
+      // 8:51 PM MT; the contract's sentence at the contract builder's 82078d3f: "`arc` 0 on a flown circle:
+      // nought, the tick of a turn or of the release, and no trace is laid behind it on that tick. `arc` below
+      // 0 on a flown circle: not told (its shape says no `sinceTurn`), and the trace is then drawn as before
+      // the word; a circle of no flight carries 0 in `arc`, as before the word"): a flown circle whose shape
+      // says none says ARC_NOT_TOLD, so 0 is said at a turn alone. A circle of no flight keeps 0.
+      // To undo: the second half of this line (0 where the shape says none).
+      if (sh.flight === true) it.arc = sh.sinceTurn !== undefined ? sh.sinceTurn : ARC_NOT_TOLD;
       break;
     case 'capsule':
       it.x = s.x0; it.y = s.y0; it.x2 = s.x1; it.y2 = s.y1; it.size = s.r;
