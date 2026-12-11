@@ -42,6 +42,17 @@
 // raises breaks the first, whatever the body's size and whether or not Rot is on it. The stage's hand
 // lays for an opening only where the open body's health stands above the plain hit, so that a raise can
 // show: the stage meets the clause by its build.
+// THE ROT STAGE (the keeper's row O2883 by his mail of Dec 10, 2026, 5:07 PM MT; the lead's ruling ct76 on
+// l.124, "Rot can amplify up to the same listed HP cap": Rot's raise on a Keg's hit is OWED, held at the
+// class cap, and the game does not give it today; the cure is the rider and field builder's): a fourth
+// ride, the level on the bed's first seed to its whole length, whose knight starts with the Blight Curse
+// (game-plan/BALANCE-weapons.md, weapon 17: "Rot from rank 1, renewed by each strike"), so that bodies
+// show Rot by the stage's build and not by the cards a fighter happened to take. Its hand lays a Keg at
+// the knight's feet when none lies loose, the stage's while has run, and a body stands on the screen on
+// which the raise could show: of the four classes, to be aimed at, Rot shown on it (`Enemy.shown`), its
+// fight not open, its share of health under the cap of its class, its health above the plain hit. That
+// such a body takes more than the plain hit is an EXPECTED FAILURE (O2883) with its row; a plain test
+// beside it asks that the Rot stage met such a hit. The Rot stage is asked every other clause too.
 // THE WATCH: the field's `collect` is called through a watch that writes nothing: before the call it
 // reads every living body (its form, its class of health, its health, whether it may be aimed at,
 // whether its circle reaches `state.view`), the knight's health, the props and the Kegs on the field;
@@ -150,8 +161,10 @@ interface Seen {
   openMet: number; openRoom: number; last: number;
   /** Hits on a body of the four classes that showed Rot, its fight not open, and of them those above the plain hit: told, asked of no clause. */
   rotMet: number; rotAbove: number;
+  /** Hits on a body on which Rot's raise could show: Rot shown, its fight not open, its share of health under the cap, its health above the plain hit. */
+  rotRoom: number;
   /** The clauses' finds, each a line. */
-  kills: string[]; hits: string[]; size: string[]; openSize: string[]; openTook: string[]; sent: string[]; plain: string[]; left: string[]; friend: string[]; terrain: string[]; taken: string[]; lies: string[]; cap: string[];
+  kills: string[]; hits: string[]; size: string[]; openSize: string[]; openTook: string[]; rotPlain: string[]; sent: string[]; plain: string[]; left: string[]; friend: string[]; terrain: string[]; taken: string[]; lies: string[]; cap: string[];
 }
 function bump(map: Map<string, number>, key: string): void {
   map.set(key, (map.get(key) ?? NONE) + ONCE);
@@ -162,8 +175,8 @@ function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
     touches: [], bodies: new Map(), ordinary: NONE, large: new Map(), plainHit: NONE, above: NONE, under: NONE, died: NONE,
-    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE,
-    kills: [], hits: [], size: [], openSize: [], openTook: [], sent: [], plain: [], left: [], friend: [], terrain: [], taken: [], lies: [], cap: [],
+    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
+    kills: [], hits: [], size: [], openSize: [], openTook: [], rotPlain: [], sent: [], plain: [], left: [], friend: [], terrain: [], taken: [], lies: [], cap: [],
   };
   /** The loose Kegs after the last call; the Keg's hits the field sent within the call that runs, by the body's id. */
   let lay = new Map<number, string>();
@@ -264,6 +277,11 @@ function watched(): { modules: Modules; seen: Seen } {
               if (b.rot && !b.open) {
                 seen.rotMet += ONCE;
                 if (blow.amount > plain) seen.rotAbove += ONCE;
+                if (b.maxHp * shareOf(cls) < capOf(cls) && b.hp > plain) {
+                  // "Rot can amplify up to the same listed HP cap": the raise is owed where it can show.
+                  seen.rotRoom += ONCE;
+                  if (!(blow.amount > plain)) seen.rotPlain.push(`${who}, Rot shown on it, its fight not open, its greatest health ${b.maxHp}, its health ${b.hp}: a hit of ${blow.amount}; the plain hit is ${plain}, the cap ${capOf(cls)}`);
+                }
               }
               if (b.open) seen.openMet += ONCE;
               if (blow.crit || blow.smite === true || blow.shockSpent === true) seen.hits.push(`${who}: a hit of the Keg with ${blow.crit ? 'a crit' : blow.smite === true ? 'a Smite' : 'a spent Shock'}`);
@@ -335,6 +353,44 @@ function staged(): { modules: Modules; seen: Seen; hand: Hand } {
   return { modules, seen: watch.seen, hand };
 }
 
+/** The plan's weapon that lays Rot "from rank 1, renewed by each strike" (BALANCE-weapons.md, weapon 17, the Blight Curse): the Rot stage's starter, a name of the data. */
+const ROT_STARTER = 'blight_curse';
+/** True for a body on which Rot's raise of a Keg's hit could show: on the screen, to be aimed at, of the four classes, Rot shown, its fight not open, its share of health under the cap of its class, its health above the plain hit. */
+function rotBody(state: State, e: Enemy): boolean {
+  const cls = largeOf(e.form, e.hpClass);
+  if (e.gone || !e.targetable || !onScreen(state, e) || cls === null || e.form === 'part' || openBody(state, e) || !(e.shown ?? []).includes('rot')) return false;
+  const raw = e.maxHp * shareOf(cls);
+  return raw < capOf(cls) && e.hp > raw;
+}
+/**
+ * The Rot stage: the watch, and the test's hand that puts a Keg at the knight's feet by the contract's door
+ * just before the field's `collect`, when no Keg lies loose, the stage's while has run since its last, and
+ * a body stands on the screen on which Rot's raise could show (`rotBody`). `openings` stays nought.
+ */
+function rotStaged(): { modules: Modules; seen: Seen; hand: Hand } {
+  const watch = watched();
+  const base = watch.modules;
+  const hand: Hand = { lays: NONE, refused: NONE, openings: NONE };
+  let next = NONE;
+  const modules: Modules = {
+    ...base,
+    field: {
+      ...base.field,
+      collect(state: State, ctx: Ctx): void {
+        const tick = state.clock.tick;
+        if (state.run.phase === 'live' && state.rider.hp > NONE && looseKegs(state).length === NONE && tick >= next && state.enemies.some((e) => rotBody(state, e))) {
+          hand.lays += ONCE;
+          base.field.place(state, ctx, { kind: 'pickup', pos: { x: state.rider.pos.x, y: state.rider.pos.y }, pickup: PICKUP.keg, amount: NONE });
+          if (looseKegs(state).length === NONE) hand.refused += ONCE;
+          else next = tick + WHILE;
+        }
+        base.field.collect(state, ctx);
+      },
+    },
+  };
+  return { modules, seen: watch.seen, hand };
+}
+
 /** The bed's start with a level in its place, no save's first run, a view of 1 by name, the knight kept alive. */
 function startOn(level: LevelId): RunStart {
   return { ...start, level, firstRun: false, keptAlive: true, fieldZoomStart: ZOOM_NONE };
@@ -370,14 +426,25 @@ const STAGE = (() => {
   const run = bedRun(`a Keg laid by the test's hand on ${level}, the seeker, seed ${seed}`, seed, rider, { start: startOn(level), capSteps: stageOf(level), modules: stage.modules });
   return { level, seed, seen: stage.seen, hand: stage.hand, run, sought: rider.sought };
 })();
+/** The Rot stage: the level on the bed's first seed, the seeker with the Blight Curse for his starter, its whole length, the hand laying where Rot's raise could show. */
+const ROT_STAGE = (() => {
+  const level = LEVELS[NONE]!;
+  const seed = BED_SEEDS[NONE]!;
+  const stage = rotStaged();
+  const rider = new KegSeeker();
+  const begin: RunStart = { ...startOn(level), loadout: { ...start.loadout, starter: ROT_STARTER } };
+  const run = bedRun(`a Keg laid where Rot stands, on ${level}, the seeker with ${ROT_STARTER}, seed ${seed}`, seed, rider, { start: begin, capSteps: stageOf(level), modules: stage.modules });
+  return { level, seed, seen: stage.seen, hand: stage.hand, run, sought: rider.sought };
+})();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}, where Rot's raise could show ${s.rotRoom}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
 }
 /** The finds of a clause, of the rides and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
   ...RIDES.flatMap((ride) => of(ride.seen).slice(NONE, SAID).map((line) => `${ride.level}, seed ${ride.seed}: ${line}`)),
   ...of(STAGE.seen).slice(NONE, SAID).map((line) => `the stage: ${line}`),
+  ...of(ROT_STAGE.seen).slice(NONE, SAID).map((line) => `the Rot stage: ${line}`),
 ].join('\n');
 
 describe('the Powder Keg on the real loop: its touch kills the ordinary bodies on the screen and sends the four classes one capped hit', () => {
@@ -433,6 +500,20 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
   it.fails(`EXPECTED FAIL O2855 (found by this file Dec 10, 2026, 4:17 PM MT; the keeper's row by his mail of 4:31 PM MT; ruled a fault by the lead's ct74 of 4:40 PM MT, the cure the boss builder's): l.124, "No crit, opening, Shock or Smite ... up to the same listed HP cap": the body of a fight that stands open takes of a hit of the Keg no more than the field sent; and on such a body no hit is above the cap of its class`, () => {
     expect(finds((s) => s.openTook)).toBe('');
     expect(finds((s) => s.openSize)).toBe('');
+  });
+
+  it('the Rot stage is whole: it ran, its knight started with the weapon that lays Rot, and the hand laid', () => {
+    console.log(lineOf(`the Rot stage on ${ROT_STAGE.level}, seed ${ROT_STAGE.seed}, the starter ${ROT_STARTER}: the hand asked ${ROT_STAGE.hand.lays}, the field put none down for ${ROT_STAGE.hand.refused}`, ROT_STAGE.run.steps, ROT_STAGE.sought, ROT_STAGE.seen));
+    expect(ROT_STAGE.run.steps).toBeGreaterThan(NONE);
+    expect(ROT_STAGE.hand.lays).toBeGreaterThan(ROT_STAGE.hand.refused);
+  });
+
+  it('the Rot stage met, by its build, a hit of the Keg on a body of the four classes on which Rot\'s raise could show', () => {
+    expect(ROT_STAGE.seen.rotRoom).toBeGreaterThan(NONE);
+  });
+
+  it.fails(`EXPECTED FAIL O2883 (the keeper's row by his mail of Dec 10, 2026, 5:07 PM MT; the lead's ruling ct76 of 5:07 PM MT; the cure the rider and field builder's): l.124, "Rot can amplify up to the same listed HP cap": a body of the four classes that shows Rot, its fight not open, its share of health under the cap of its class and its health above the plain hit, takes of a hit of the Keg more than the plain one`, () => {
+    expect(finds((s) => s.rotPlain)).toBe('');
   });
 
   it('l.124, "Send one pickup hit of `min(current_max_HP x share, HP cap)` ... Rot can amplify up to the same listed HP cap": the field sends a body of the four classes one hit a Keg, at least the plain one and at most the cap of its class', () => {
