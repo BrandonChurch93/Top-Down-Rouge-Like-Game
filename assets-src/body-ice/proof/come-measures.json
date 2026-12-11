@@ -1,0 +1,604 @@
+{
+ "tree": "7fee4c8ea019b58d4211c210604183249237b93e, no uncommitted file of src/ or assets-src/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "page": "Vite's dev server, not the built site",
+ "sources": {
+  "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
+  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b",
+  "src/world/bodies/clip.ts": "0cc64e19f33e9047f000e66a3d387d73a2f39d1d4226b3f68060db8e1e8b76ba"
+ },
+ "middleShare": 0.45,
+ "seenOf255": 15,
+ "notHad": {},
+ "cases": {
+  "wide": {
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "ride": "judged/la1-5-none-seed-20261202-wide.json",
+   "seed": 20261202,
+   "touch": {
+    "step": 36155,
+    "tick": 35259,
+    "until": 35379
+   },
+   "pxPerL": 80,
+   "coming": {
+    "id": 3442,
+    "heldNeighbours": 15,
+    "fit": 71,
+    "radiusL": 0.24,
+    "look": "enemy_la1_gargoyle_hound",
+    "form": "regular",
+    "part": "body-la1-gargoyle-hound",
+    "baked": true,
+    "shownFrozenFrom": 1,
+    "ticks": [
+     {
+      "k": -2,
+      "tick": 35257,
+      "rules": "free, living",
+      "blueLessRed": -52.18,
+      "differFromBefore": null,
+      "middlePx": 3600
+     },
+     {
+      "k": -1,
+      "tick": 35258,
+      "rules": "free, living",
+      "blueLessRed": -51.25,
+      "differFromBefore": 2319,
+      "middlePx": 3600
+     },
+     {
+      "k": 0,
+      "tick": 35259,
+      "rules": "held, living",
+      "blueLessRed": 7.91,
+      "differFromBefore": 3294,
+      "middlePx": 3600
+     },
+     {
+      "k": 1,
+      "tick": 35260,
+      "rules": "held, living",
+      "blueLessRed": 0.64,
+      "differFromBefore": 2749,
+      "middlePx": 3600
+     },
+     {
+      "k": 2,
+      "tick": 35261,
+      "rules": "held, living",
+      "blueLessRed": 0.93,
+      "differFromBefore": 736,
+      "middlePx": 3600
+     },
+     {
+      "k": 3,
+      "tick": 35262,
+      "rules": "held, living",
+      "blueLessRed": 0.93,
+      "differFromBefore": 1993,
+      "middlePx": 3600
+     },
+     {
+      "k": 4,
+      "tick": 35263,
+      "rules": "held, living",
+      "blueLessRed": 1.15,
+      "differFromBefore": 654,
+      "middlePx": 3600
+     },
+     {
+      "k": 5,
+      "tick": 35264,
+      "rules": "held, living",
+      "blueLessRed": 1.18,
+      "differFromBefore": 790,
+      "middlePx": 3600
+     },
+     {
+      "k": 6,
+      "tick": 35265,
+      "rules": "held, living",
+      "blueLessRed": 1.14,
+      "differFromBefore": 1603,
+      "middlePx": 3600
+     },
+     {
+      "k": 8,
+      "tick": 35267,
+      "rules": "held, living",
+      "blueLessRed": 1.18,
+      "differFromBefore": 48,
+      "middlePx": 3600
+     },
+     {
+      "k": 12,
+      "tick": 35271,
+      "rules": "held, living",
+      "blueLessRed": 0.54,
+      "differFromBefore": 3061,
+      "middlePx": 3600
+     }
+    ],
+    "firstTick": 3294,
+    "blueLessRed": {
+     "free": -51.25,
+     "firstHeldTick": 7.91,
+     "lastOfTheStrip": 0.54
+    }
+   },
+   "dying": {
+    "id": 3569,
+    "tick": 35273,
+    "intoTheHold": 14,
+    "livingNeighbours": 0,
+    "fit": 14,
+    "radiusL": 0.2,
+    "look": "enemy_la1_boar_raider",
+    "form": "regular",
+    "part": "body-la1-boar-raider",
+    "baked": true,
+    "ticks": [
+     {
+      "k": -1,
+      "tick": 35272,
+      "rules": "held, living",
+      "blueLessRed": -37.37,
+      "differFromBefore": null,
+      "middlePx": 2500
+     },
+     {
+      "k": 0,
+      "tick": 35273,
+      "rules": "gone from the rules",
+      "blueLessRed": -73.79,
+      "differFromBefore": 2289,
+      "middlePx": 2500
+     },
+     {
+      "k": 1,
+      "tick": 35274,
+      "rules": "gone from the rules",
+      "blueLessRed": -85.78,
+      "differFromBefore": 1298,
+      "middlePx": 2500
+     },
+     {
+      "k": 2,
+      "tick": 35275,
+      "rules": "gone from the rules",
+      "blueLessRed": -96.55,
+      "differFromBefore": 2220,
+      "middlePx": 2500
+     },
+     {
+      "k": 3,
+      "tick": 35276,
+      "rules": "gone from the rules",
+      "blueLessRed": -114.86,
+      "differFromBefore": 2346,
+      "middlePx": 2500
+     },
+     {
+      "k": 4,
+      "tick": 35277,
+      "rules": "gone from the rules",
+      "blueLessRed": -82.63,
+      "differFromBefore": 2189,
+      "middlePx": 2500
+     },
+     {
+      "k": 5,
+      "tick": 35278,
+      "rules": "gone from the rules",
+      "blueLessRed": -64.17,
+      "differFromBefore": 2254,
+      "middlePx": 2500
+     },
+     {
+      "k": 6,
+      "tick": 35279,
+      "rules": "gone from the rules",
+      "blueLessRed": -51.93,
+      "differFromBefore": 2225,
+      "middlePx": 2500
+     },
+     {
+      "k": 7,
+      "tick": 35280,
+      "rules": "gone from the rules",
+      "blueLessRed": -48.11,
+      "differFromBefore": 2218,
+      "middlePx": 2500
+     },
+     {
+      "k": 8,
+      "tick": 35281,
+      "rules": "gone from the rules",
+      "blueLessRed": -46.45,
+      "differFromBefore": 2153,
+      "middlePx": 2500
+     },
+     {
+      "k": 9,
+      "tick": 35282,
+      "rules": "gone from the rules",
+      "blueLessRed": -30.41,
+      "differFromBefore": 2249,
+      "middlePx": 2500
+     },
+     {
+      "k": 10,
+      "tick": 35283,
+      "rules": "gone from the rules",
+      "blueLessRed": -36.14,
+      "differFromBefore": 1575,
+      "middlePx": 2500
+     },
+     {
+      "k": 12,
+      "tick": 35285,
+      "rules": "gone from the rules",
+      "blueLessRed": -36.24,
+      "differFromBefore": 2108,
+      "middlePx": 2500
+     },
+     {
+      "k": 15,
+      "tick": 35288,
+      "rules": "gone from the rules",
+      "blueLessRed": -34.35,
+      "differFromBefore": 1836,
+      "middlePx": 2500
+     },
+     {
+      "k": 20,
+      "tick": 35293,
+      "rules": "gone from the rules",
+      "blueLessRed": -34.93,
+      "differFromBefore": 2109,
+      "middlePx": 2500
+     },
+     {
+      "k": 30,
+      "tick": 35303,
+      "rules": "gone from the rules",
+      "blueLessRed": -122.94,
+      "differFromBefore": 2500,
+      "middlePx": 2500
+     },
+     {
+      "k": 45,
+      "tick": 35318,
+      "rules": "gone from the rules",
+      "blueLessRed": -159.37,
+      "differFromBefore": 2492,
+      "middlePx": 2500
+     },
+     {
+      "k": 60,
+      "tick": 35333,
+      "rules": "gone from the rules",
+      "blueLessRed": -90.32,
+      "differFromBefore": 2409,
+      "middlePx": 2500
+     },
+     {
+      "k": 90,
+      "tick": 35363,
+      "rules": "gone from the rules",
+      "blueLessRed": -91.1,
+      "differFromBefore": 1959,
+      "middlePx": 2500
+     }
+    ],
+    "blueLessRed": {
+     "heldLiving": -37.37,
+     "firstTickOfTheDeath": -73.79,
+     "lastOfTheStrip": -91.1
+    },
+    "firstTick": 2289
+   }
+  },
+  "phoneUpright": {
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "ride": "judged/la1-5-none-seed-20261202-phone-upright.json",
+   "seed": 20261202,
+   "touch": {
+    "step": 29488,
+    "tick": 28562,
+    "until": 28682
+   },
+   "pxPerL": 96.4417,
+   "coming": {
+    "id": 2633,
+    "heldNeighbours": 21,
+    "fit": 76,
+    "radiusL": 0.24,
+    "look": "enemy_la1_battering_rammer",
+    "form": "regular",
+    "part": "body-la1-battering-rammer",
+    "baked": true,
+    "shownFrozenFrom": 1,
+    "ticks": [
+     {
+      "k": -2,
+      "tick": 28560,
+      "rules": "free, living",
+      "blueLessRed": -53.33,
+      "differFromBefore": null,
+      "middlePx": 5329
+     },
+     {
+      "k": -1,
+      "tick": 28561,
+      "rules": "free, living",
+      "blueLessRed": -52.35,
+      "differFromBefore": 4140,
+      "middlePx": 5329
+     },
+     {
+      "k": 0,
+      "tick": 28562,
+      "rules": "held, living",
+      "blueLessRed": -14.89,
+      "differFromBefore": 4759,
+      "middlePx": 5329
+     },
+     {
+      "k": 1,
+      "tick": 28563,
+      "rules": "held, living",
+      "blueLessRed": -13.67,
+      "differFromBefore": 4074,
+      "middlePx": 5329
+     },
+     {
+      "k": 2,
+      "tick": 28564,
+      "rules": "held, living",
+      "blueLessRed": -16.23,
+      "differFromBefore": 4197,
+      "middlePx": 5329
+     },
+     {
+      "k": 3,
+      "tick": 28565,
+      "rules": "held, living",
+      "blueLessRed": -16.45,
+      "differFromBefore": 2028,
+      "middlePx": 5329
+     },
+     {
+      "k": 4,
+      "tick": 28566,
+      "rules": "held, living",
+      "blueLessRed": -17.27,
+      "differFromBefore": 2450,
+      "middlePx": 5329
+     },
+     {
+      "k": 5,
+      "tick": 28567,
+      "rules": "held, living",
+      "blueLessRed": -15.94,
+      "differFromBefore": 2644,
+      "middlePx": 5329
+     },
+     {
+      "k": 6,
+      "tick": 28568,
+      "rules": "held, living",
+      "blueLessRed": -15.81,
+      "differFromBefore": 1096,
+      "middlePx": 5329
+     },
+     {
+      "k": 8,
+      "tick": 28570,
+      "rules": "held, living",
+      "blueLessRed": -16.44,
+      "differFromBefore": 1573,
+      "middlePx": 5329
+     },
+     {
+      "k": 12,
+      "tick": 28574,
+      "rules": "held, living",
+      "blueLessRed": -3.23,
+      "differFromBefore": 4938,
+      "middlePx": 5329
+     }
+    ],
+    "firstTick": 4759,
+    "blueLessRed": {
+     "free": -52.35,
+     "firstHeldTick": -14.89,
+     "lastOfTheStrip": -3.23
+    }
+   },
+   "dying": {
+    "id": 2708,
+    "tick": 28582,
+    "intoTheHold": 20,
+    "livingNeighbours": 0,
+    "fit": 6,
+    "radiusL": 0.2,
+    "look": "enemy_la1_boar_raider",
+    "form": "regular",
+    "part": "body-la1-boar-raider",
+    "baked": true,
+    "ticks": [
+     {
+      "k": -1,
+      "tick": 28581,
+      "rules": "held, living",
+      "blueLessRed": -68.75,
+      "differFromBefore": null,
+      "middlePx": 3721
+     },
+     {
+      "k": 0,
+      "tick": 28582,
+      "rules": "gone from the rules",
+      "blueLessRed": -110.42,
+      "differFromBefore": 3562,
+      "middlePx": 3721
+     },
+     {
+      "k": 1,
+      "tick": 28583,
+      "rules": "gone from the rules",
+      "blueLessRed": -109.39,
+      "differFromBefore": 2477,
+      "middlePx": 3721
+     },
+     {
+      "k": 2,
+      "tick": 28584,
+      "rules": "gone from the rules",
+      "blueLessRed": -90.19,
+      "differFromBefore": 2631,
+      "middlePx": 3721
+     },
+     {
+      "k": 3,
+      "tick": 28585,
+      "rules": "gone from the rules",
+      "blueLessRed": -96.08,
+      "differFromBefore": 3365,
+      "middlePx": 3721
+     },
+     {
+      "k": 4,
+      "tick": 28586,
+      "rules": "gone from the rules",
+      "blueLessRed": -92.84,
+      "differFromBefore": 2327,
+      "middlePx": 3721
+     },
+     {
+      "k": 5,
+      "tick": 28587,
+      "rules": "gone from the rules",
+      "blueLessRed": -89.0,
+      "differFromBefore": 1915,
+      "middlePx": 3721
+     },
+     {
+      "k": 6,
+      "tick": 28588,
+      "rules": "gone from the rules",
+      "blueLessRed": -86.23,
+      "differFromBefore": 2289,
+      "middlePx": 3721
+     },
+     {
+      "k": 7,
+      "tick": 28589,
+      "rules": "gone from the rules",
+      "blueLessRed": -82.14,
+      "differFromBefore": 1243,
+      "middlePx": 3721
+     },
+     {
+      "k": 8,
+      "tick": 28590,
+      "rules": "gone from the rules",
+      "blueLessRed": -76.96,
+      "differFromBefore": 1889,
+      "middlePx": 3721
+     },
+     {
+      "k": 9,
+      "tick": 28591,
+      "rules": "gone from the rules",
+      "blueLessRed": -68.67,
+      "differFromBefore": 2921,
+      "middlePx": 3721
+     },
+     {
+      "k": 10,
+      "tick": 28592,
+      "rules": "gone from the rules",
+      "blueLessRed": -68.59,
+      "differFromBefore": 1351,
+      "middlePx": 3721
+     },
+     {
+      "k": 12,
+      "tick": 28594,
+      "rules": "gone from the rules",
+      "blueLessRed": -71.5,
+      "differFromBefore": 2016,
+      "middlePx": 3721
+     },
+     {
+      "k": 15,
+      "tick": 28597,
+      "rules": "gone from the rules",
+      "blueLessRed": -73.87,
+      "differFromBefore": 1306,
+      "middlePx": 3721
+     },
+     {
+      "k": 20,
+      "tick": 28602,
+      "rules": "gone from the rules",
+      "blueLessRed": -126.09,
+      "differFromBefore": 3547,
+      "middlePx": 3721
+     },
+     {
+      "k": 30,
+      "tick": 28612,
+      "rules": "gone from the rules",
+      "blueLessRed": -73.96,
+      "differFromBefore": 2851,
+      "middlePx": 3721
+     },
+     {
+      "k": 45,
+      "tick": 28627,
+      "rules": "gone from the rules",
+      "blueLessRed": -83.28,
+      "differFromBefore": 3086,
+      "middlePx": 3721
+     },
+     {
+      "k": 60,
+      "tick": 28642,
+      "rules": "gone from the rules",
+      "blueLessRed": -91.55,
+      "differFromBefore": 3099,
+      "middlePx": 3721
+     },
+     {
+      "k": 90,
+      "tick": 28672,
+      "rules": "gone from the rules",
+      "blueLessRed": -94.21,
+      "differFromBefore": 2802,
+      "middlePx": 3721
+     }
+    ],
+    "blueLessRed": {
+     "heldLiving": -68.75,
+     "firstTickOfTheDeath": -110.42,
+     "lastOfTheStrip": -94.21
+    },
+    "firstTick": 3562
+   }
+  }
+ },
+ "sheets": {
+  "wide": "Dusk Knight - Ice of a Freeze on a stored ride of the real level, the ice coming and a death in it, tick by tick, wide at 100 and 200 percent, main 57b00891 - 2716x2299.jpg",
+  "phoneUpright": "Dusk Knight - Ice of a Freeze on a stored ride of the real level, the ice coming and a death in it, tick by tick, upright phone at 100 and 200 percent, main 57b00891 - 3276x2694.jpg"
+ }
+}

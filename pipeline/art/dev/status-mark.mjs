@@ -15,7 +15,9 @@
 // here but the names of the two folders, the pack and the word of the closer cut.
 //
 // Each file is checked by the sha256 his list says BEFORE it is copied: a cut that moved beside its list is
-// refused by name and nothing is written. The same bytes on every run; no clock is read.
+// refused by name and nothing is written. A list that is no JSON, no { }, or whose frame or sheet is not of
+// the shape read here is refused by the list's path and the fault, never by a parser's word alone
+// (tests/world/sheets/status-mark-words.test.ts). The same bytes on every run; no clock is read.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, posix, resolve } from 'node:path';
@@ -49,25 +51,30 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
  */
 export function plan(root = ROOT) {
   const listText = readFileSync(join(root, STATUS_MARK.list), 'utf8');
-  const list = JSON.parse(listText);
   const from = dirname(STATUS_MARK.list);
   const part = basename(STATUS_MARK.part);
   const say = (m) => { throw new Error(`${STATUS_MARK.list}: ${m}`); };
+  const own = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+  let list;
+  try { list = JSON.parse(listText); } catch (e) { say(`is not JSON (${e.message})`); }
+  if (!own(list)) say('holds no list (a { } with its "frames")');
   if (!(list.pxPerL > 0)) say('no "pxPerL"');
   const files = new Map();
   const frames = [];
   for (const [name, f] of Object.entries(list.frames ?? {})) {
     const [of, look, ...more] = name.split('/');
     if (of !== part || !look || more.length) say(`the frame ${name} is not one of the part ${part}`);
+    if (!own(f)) say(`the frame ${name} is no { } of its own`);
     const sheet = list.sheets?.[f.sheet];
-    if (!sheet) say(`the frame ${name} names no sheet`);
+    if (!own(sheet)) say(`the frame ${name} names no sheet`);
+    if (typeof sheet.file !== 'string' || !sheet.file) say(`the frame ${name} names a sheet of no file`);
     // a cut file is one mark, whole: the part's frame is the file
     if (f.x !== 0 || f.y !== 0 || f.w !== sheet.width || f.h !== sheet.height) say(`the frame ${name} is not the whole of ${sheet.file}`);
     const cut = readFileSync(join(root, from, sheet.file));
     if (sha256(cut) !== sheet.sha256) say(`${from}/${sheet.file} is not the file the list names (sha256 ${sha256(cut)}, listed ${sheet.sha256})`);
     files.set(`${look}.png`, cut);
     const made = [];
-    for (const sum of f.from ?? []) {
+    for (const sum of Array.isArray(f.from) ? f.from : []) {
       const path = list.originals?.[sum];
       if (typeof path !== 'string') say(`the frame ${name} is cut from ${sum}, which the list's "originals" does not name`);
       const bytes = readFileSync(join(root, path));

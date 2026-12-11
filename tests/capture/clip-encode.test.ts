@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { tooLarge } from '../../tools/keep.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { pngSize, sha256 } from '../../tools/lib/game-page.mjs';

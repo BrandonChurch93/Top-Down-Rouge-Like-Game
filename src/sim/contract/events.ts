@@ -306,7 +306,7 @@ export type SimEventBody =
    * T49 (the lead's yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask of 8:41 AM MT, "the end's own word";
    * the field's builder's words of 11:14 AM MT): a raised barrier was taken off, sent by the field in that
    * tick, once for each: `id` the barrier's, `how` a word of BARRIER_ENDS ('spent' at its `until`; by
-   * field.lower 'lowered', or 'shattered' where its owner says so), `pos` the middle of its shape (it is off the list when the word is read), `what` its
+   * field.lower 'lowered', or its owner's word, 'shattered', 'sunk' or 'moved' (R181: types.ts, BARRIER_ENDS; on 'moved' nothing ended)), `pos` the middle of its shape (it is off the list when the word is read), `what` its
    * word where it had one. Made by barrierEnd of state.ts.
    * PICK (types.ts, Field.barriers: a barrier that is taken off is dropped from the list; the scene's ask
    * names "an event with the barrier's id and how it went, or the barrier kept in the list with the tick
