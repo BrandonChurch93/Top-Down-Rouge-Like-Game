@@ -2,6 +2,65 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE RUNE STONES (rune_stones.ts), CLAUSE BY CLAUSE: 144 CUTS, WHAT HOLDS EACH (Dec 11, 12:57 PM, clock read)
+
+My pick under rule 24, the lead's wh40 (11:57 AM) and the weapons builder's yes by name (11:50 AM).
+
+- THE HEAD: `agent/weapons_helper-rune-clauses` at 80052f96e8d33ea738b8cc8d4961173a93e5761b, TWO commits (d8a797e3 the file; 80052f96 one word of its head comment, 18 to 19) over 19ddda2be2c96e4809d19762aa16f36d57922531 (the head the lead took for the seventh). It adds ONE file, tests/sim/weapons/rune_stones_clauses.test.ts (536 lines, 36 tests). No file of src, no file of another hand, MANIFEST not moved.
+- MEASURED on that tree: `npx vitest run tests/sim/weapons/rune_stones_clauses.test.ts` -> 1 file, 36 of 36 passed; `npx tsc --noEmit -p .` -> no output.
+- NOT RUN: the whole npm test; the whole build.
+- THE FIRST PASS, MEASURED: 143 hand-written cuts of src/sim/weapons/rune_stones.ts (numbers 0 to 142), one at a time, each against the 19 quick files of tests/sim that name the weapon (1,212 tests as they stand): 106 RED, 37 GREEN. Command: `SRC=src/sim/weapons/rune_stones.ts CUTS=cutsr.py python3 /tmp/fs/probes.py <the 18 files> r1` (the tool cuts the file, runs vitest with --bail=1 and a limit of 300 s a cut, and lays the file back; `cmp` against the kept copy read the same after every ride).
+- THE SECOND PASS, MEASURED: the 37 GREEN and one cut written after (143, l.132) against my file alone: 33 RED, 5 GREEN. The table below.
+- THE LISTS. All 22 files of tests/sim that name the weapon (`rg -l` for its name): baseline MEASURED 1,329 tests green, 113 s. Left out of the first pass, for their length: tests/sim/weapons/rune_stones.real.test.ts, tests/sim/integration/forward-lift-ride.test.ts, tests/sim/weapons/props_edges.test.ts. Of those, props_edges was run against cut 64 alone (RED).
+- NOT MEASURED, said plainly (the lesson of my withdrawn finding): whether one of the long files left out already holds one of the 32 clauses my file now holds. STATED (read, not run): rune_stones.real.test.ts asks no throw, the damage within an order of size of the check row, and an equal replay (its l.18 to l.36); forward-lift-ride.test.ts asks the way of a stone at its throw and names "a stone's way after its first bounce" as not held (its l.35). A ride of the 32 against those two is started after this record; its outcome is written here when it ends.
+- A THING SEEN IN THE FIRST PASS, worth a line: under cut 64 (strikeProps taken away) the quick files stayed green with 1,210 tests in place of 1,212: a file's list of cases SHRANK instead of going red. STATED: tests/sim/weapons/props_edges.test.ts l.132 lists the weapon's shape by a predicate; the long file went red, so the clause is held; but a list that shrinks silently is a hole of its kind. Not mine to mend (the builder's folder); one line to him.
+- PICKS: none new. Every case reads a made state (a stone the weapon itself threw, then laid by hand at a place and a way; a made build for l.362; a body with its health spent and not yet off the field for l.44). No number of the game is typed: all read from the data, the slot, or what the weapon said.
+- A FAULT OF MINE ON THE WAY, no harm left: at 12:50 PM I built this record's commit by a side index and typed `git write-tree` without GIT_NO_LAZY_FETCH=1; in a blob:none clone it asked the promisor for every blob the tree names and my seat lacks, and filled my disk (MEASURED 1 MB free). It died and left one dead temp pack of 2,200,301,568 B; no ref moved, tree and index untouched. By K1's rule I stopped and mailed K1; on K1's yes (12:56 PM) that one file was removed (MEASURED 2,099 MB free after, garbage 0, status 0 lines). The road that fetches nothing, K1's: every call under the flag and `git write-tree --missing-ok`.
+- A PREDICTION OF MINE THAT WAS WRONG: I had read cut 2 (l.45, `s.back < 0` to `s.back <= 0`) as changing nothing; MEASURED RED by my file. No fault of the code.
+
+| cut | line | the change | against my file | what holds it |
+|---|---|---|---|---|
+| 0 | l.44 | `e !== undefined && !e.gone && e.hp > 0 -> e !== undefined && !e.gone` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 25 passed (36), --bail=1) |
+| 2 | l.45 | `s.back < 0 -> s.back <= 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 28 passed (36), --bail=1) |
+| 3 | l.50 | `Math.min(count, fan.length) - 1 -> count - 1` | GREEN | NOT HELD, no test written: STATED (read) the count of a row is never over the fan's list as the data stands, so the cut changes nothing a test can reach without a typed number. |
+| 7 | l.72 | `own > 1 ? i * gap - h : 0 -> i * gap - h` | GREEN | NOT HELD, no test written: STATED (read) the fan's first angle is 0 in the data, so a lone stone's offset is 0 either way. |
+| 13 | l.88 | `stones.filter(flies).length -> stones.length` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 3 passed (36), --bail=1) |
+| 16 | l.91 | `stones.findIndex(flies) -> 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 4 passed (36), --bail=1) |
+| 21 | l.99 | `row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds() -> row(f, 'speed_L_s') * stepSeconds()` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed (36), --bail=1) |
+| 28 | l.105 | `tx: at.x, ty: at.y -> tx: 0, ty: 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 1 passed (36), --bail=1) |
+| 30 | l.128 | `place > hi && way > 0 -> place >= hi && way > 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 5 passed (36), --bail=1) |
+| 31 | l.130 | `place: Math.max(lo, back) -> place: back` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 8 passed (36), --bail=1) |
+| 32 | l.130 | `from <= hi && back >= lo ? (place - hi) / way : 0 -> (place - hi) / way` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 7 passed (36), --bail=1) |
+| 33 | l.130 | `from <= hi && back >= lo -> back >= lo` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 7 passed (36), --bail=1) |
+| 34 | l.130 | `from <= hi && back >= lo -> from <= hi` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 8 passed (36), --bail=1) |
+| 36 | l.134 | `place: Math.min(hi, back) -> place: back` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 12 passed (36), --bail=1) |
+| 37 | l.134 | `from >= lo && back <= hi ? (place - lo) / way : 0 -> (place - lo) / way` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 11 passed (36), --bail=1) |
+| 38 | l.134 | `from >= lo && back <= hi -> back <= hi` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 11 passed (36), --bail=1) |
+| 39 | l.134 | `from >= lo && back <= hi -> from >= lo` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 12 passed (36), --bail=1) |
+| 56 | l.206 | `delete s[EDGE]; -> void 0;` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 31 passed (36), --bail=1) |
+| 57 | l.207 | `met !== null && met.t === AT_ONCE && turned && s.dx * met.nx + s.dy *  -> met !== null && turned && s.dx * met.nx + s.dy * m` | GREEN | NOT HELD, no test written: STATED (read) a leg that meets a barrier later than at once comes at it against its outward direction, so the product is never over 0 there. |
+| 58 | l.207 | `met !== null && met.t === AT_ONCE && turned && s.dx * met.nx + s.dy *  -> met !== null && met.t === AT_ONCE && turned` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 30 passed (36), --bail=1) |
+| 59 | l.207 | `s.dx * met.nx + s.dy * met.ny > 0 -> s.dx * met.nx + s.dy * met.ny >= 0` | GREEN | NOT HELD. A test was written and taken out again: MEASURED, a stone laid to fly exactly along the near edge (wall with no turn of its spine, mate level with the stone to the last digit) is NOT ended by the code as it stands; src/sim/contract/solids.ts, firstHit's own words: "A path that runs exactly along an edge is at the mercy of the rounding". So "a leg ... along it ends at once" (the pick at rune_stones.ts l.196) is not a thing a test can hold. |
+| 63 | l.211 | `s.y = stop.y; -> void 0;` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 29 passed (36), --bail=1) |
+| 64 | l.215 | `strikeProps(f, reaches); -> void 0;` | GREEN | HELD ELSEWHERE: MEASURED RED by tests/sim/weapons/props_edges.test.ts (1 failed of 105), a long file left out of the first pass. No test of mine. |
+| 66 | l.219 | `.sort(byNearThenOld(from)) -> ` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 21 passed (36), --bail=1) |
+| 69 | l.222 | `q[0] === s.shot && q[1] === e.id -> q[1] === e.id` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 27 passed (36), --bail=1) |
+| 70 | l.222 | `q[0] === s.shot && q[1] === e.id -> q[0] === s.shot` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 26 passed (36), --bail=1) |
+| 80 | l.235 | `nearest(foes(f.state), e.pos, -> nearest(foes(f.state), s,` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 22 passed (36), --bail=1) |
+| 84 | l.247 | `if (dx !== s.dx \|\| dy !== s.dy) { -> if (true) {` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 23 passed (36), --bail=1) |
+| 90 | l.262 | `if (!standing(e)) return false; -> void 0;` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 24 passed (36), --bail=1) |
+| 117 | l.331 | `x.way !== s.dx \|\| y.way !== s.dy -> x.way !== s.dx` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 13 passed (36), --bail=1) |
+| 121 | l.348 | `Math.min(x.since, y.since) -> x.since` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 14 passed (36), --bail=1) |
+| 129 | l.362 | `num('w_runestones_windup_s') * scale -> num('w_runestones_windup_s')` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 2 passed (36), --bail=1) |
+| 132 | l.368 | `.filter((q) => alive.includes(q[0])) -> ` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 28 passed (36), --bail=1) |
+| 133 | l.376 | `if (flies(s)) show( -> if (true) show(` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 32 passed (36), --bail=1) |
+| 134 | l.376 | `from: s.born, until: s.until - 1 -> from: s.born, until: s.until` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 33 passed (36), --bail=1) |
+| 140 | l.382 | `kept.length === 0 && i === ended.length - 1 -> i === ended.length - 1` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 34 passed (36), --bail=1) |
+| 141 | l.382 | `kept.length === 0 && i === ended.length - 1 -> kept.length === 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 35 passed (36), --bail=1) |
+| 143 | l.132 | `place < lo && way < 0 -> place <= lo && way < 0` | RED | tests/sim/weapons/rune_stones_clauses.test.ts (MEASURED RED: 1 failed / 9 passed (36), --bail=1) |
+
+The change is cut at 100 characters by the tool's print; the whole of each stands in /tmp/fs/cutsr.py on my seat (not committed: a tool, not a proof).
+
 ## THE STEEL LINE'S PULSE (mutation.ts l.317 to l.359): EIGHTEEN CUTS, WHAT HOLDS EACH, AND A FINDING OF MINE WITHDRAWN (Dec 11, 11:45 AM, clock read)
 
 THIS SECTION REPLACES the one written at 11:30 AM (record 44e53de6), which said a thing that is not so.
