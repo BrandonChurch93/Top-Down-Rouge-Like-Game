@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## THE SWEEP OF THE WEAPONS' OWN RULES (wh29): 80 SMALL CHANGES, 53 CAUGHT, 27 STOOD, 27 HELD, ONE HEAD b3f193d8 OVER MAIN caf5e0f3; AND O2886's FAILING TEST 03445df3 (Dec 10, 2026, 6:17 PM MT)
+## THE SWEEP OF THE WEAPONS' OWN RULES (wh29): 80 SMALL CHANGES, 53 CAUGHT, 27 STOOD, 27 HELD, ONE HEAD b3f193d8 OVER MAIN caf5e0f3; AND O2886's FAILING TEST 03445df3 (Dec 10, 2026, 6:16 PM MT)
 
 Asked by the lead (wh29, 5:28 PM): "Take a sample of 40 small changes, by a seed you name, of each of the two
 largest files of the weapons rules; ride each change against the fast weapon tests alone; a change that stands
