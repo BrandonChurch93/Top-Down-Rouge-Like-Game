@@ -17,19 +17,33 @@
 // lines; the rider rides the same way about the ring in both. On every tick of the test's own stretch the
 // role is in the same phase of the same attack, its body is where it is in the first fight, moved as the
 // ring is, and so is every mark it tells and every entry mark it asks a helper on.
+//
+// The fifth head (br182 of Dec 10, 2026, 7:00 PM MT: "YES to a fifth head: the 21 ring sums and the rest
+// lines, tests alone"): the sums of the roles that this fight, moved, did not ride, each one a place
+// brought inside the wall of the ring. Each is asked here on a ring laid elsewhere:
+//   - the Marksman circling in its rest at the wall, the rider across the ring from it (marksman.ts, `act`:
+//     "A stride to a side, held inside the wall"; ENEMIES-bosses.md l.84, "it stays inside");
+//   - a stand a signature asks at a place beyond the wall (beat.ts, `standAt`: "brought inside the ring's
+//     wall by the body's own radius");
+//   - a land's entry marks of a Call to Arms that lie beyond the wall (warlord.ts, WarlordSeams.marksOf:
+//     "A mark outside the ring wall is brought to it").
+// The footing's own sums are held in tests/sim/boss/footing-ring-elsewhere.test.ts, the side a toppled
+// standard falls to in tests/sim/boss/warlord-standard-wall.test.ts.
 // No number of the game is typed here: the test's own seconds and lengths are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCardNumber } from '../../../src/data/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import type { BeatsOwn } from '../../../src/sim/boss/beat';
 import { ownOf } from '../../../src/sim/boss/role';
-import type { Frame, LoopOwn, Role, RoleName } from '../../../src/sim/boss/role';
+import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
 import { bombardier } from '../../../src/sim/boss/bombardier';
 import { marksman } from '../../../src/sim/boss/marksman';
+import type { MarksmanSeams } from '../../../src/sim/boss/marksman';
 import { runner } from '../../../src/sim/boss/runner';
 import { skylord } from '../../../src/sim/boss/skylord';
-import { warlord } from '../../../src/sim/boss/warlord';
-import { at, rideTo, roleFixture, tick } from './role-helpers';
+import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import type { WarlordSeams } from '../../../src/sim/boss/warlord';
+import { at, fightOf, NEAR, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /**
@@ -155,5 +169,101 @@ describe.each(CASES)('the $name (stronger form: $strong) with its ring laid else
     expect(attacks.size).toBeGreaterThan(ONE);
     expect(here.state.nextId).toEqual(there.state.nextId);
     expect(bag(here).loop).toBeGreaterThanOrEqual(c.name === 'Runner' ? NONE : ONE);
+  });
+});
+
+/**
+ * The fifth head's own stand-ins, no number of the game: where the rider keeps across the ring (a share of
+ * its radius beyond its middle); how far beyond the middle a place is asked (a share of the ring's radius,
+ * beyond its wall) and at what turn, off the world's lines; a stand's open seconds; the marks a land gives
+ * and the seconds their trails run.
+ */
+const W = { across: 7 / 8, beyond: 3 / 2, turn: 1 / 13, openS: 1, marks: 5, trailS: 1 / 2 };
+
+const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
+const sign = <S>(role: RoleName, seams: S): Signature<S> => ({ land: fightOf(role, false).land, role, name: 'a test', key: 'test', seams });
+/** Is a place the place where the line from the ring's middle to `asked` meets a circle of radius `r` about that middle, to the test's places. */
+function onLineAt(ring: Vec, asked: Vec, r: number, place: Vec): boolean {
+  const out = far(asked, ring);
+  const near = Math.pow(TEN, -PLACES);
+  return Math.abs(place.x - (ring.x + ((asked.x - ring.x) / out) * r)) < near && Math.abs(place.y - (ring.y + ((asked.y - ring.y) / out) * r)) < near;
+}
+
+describe.each([false, true])('the Marksman (stronger form: %s) circling at the wall of a ring laid elsewhere than about the world\'s middle (marksman.ts, act; ENEMIES-bosses.md l.84)', (strong) => {
+  it('plays the same fight, moved, the rider across the ring from it: its strides to a side are held inside the wall where the wall is', () => {
+    const c: Case = { name: 'Marksman', strong, make: marksman as (frame: Frame) => Role };
+    const here = scene(c, null);
+    const there = scene(c, T.off);
+    const ring = here.fight.ring!;
+    const ticks = Math.round(T.seconds * here.data.stepHz);
+    let atWall = NONE;
+    for (let n = NONE; n < ticks; n++) {
+      // The rider keeps across the ring's middle from where the Marksman stands: the same place in both fights, moved.
+      const out = far(here.body.pos, ring);
+      const rider = out > NONE
+        ? { x: ring.x - ((here.body.pos.x - ring.x) / out) * ring.r * W.across, y: ring.y - ((here.body.pos.y - ring.y) / out) * ring.r * W.across }
+        : at(ring, W.turn, ring.r * W.across);
+      rideTo(here, rider);
+      rideTo(there, { x: rider.x + T.off.x, y: rider.y + T.off.y });
+      const was = { ...here.body.pos };
+      tick(here);
+      tick(there);
+      const differ = differs(seen(here), seen(there), T.off);
+      if (differ !== null) expect.fail(`tick ${here.state.clock.tick}: ${differ}`);
+      // A stride of its rest that ends on the wall's line, drawn in by its body.
+      if (bag(here).phase === 'rest' && far(was, here.body.pos) > NONE && far(here.body.pos, ring) >= ring.r - here.body.radius - NEAR) atWall += ONE;
+    }
+    // The stretch asks what the sum is for: strides of its rest along the wall.
+    expect(atWall).toBeGreaterThan(NONE);
+    console.info(`READING the Marksman (stronger form: ${strong}), the rider across the ring: ${atWall} strides of its rest that end on the wall's line of ${ticks} ticks`);
+  });
+});
+
+describe('a stand a signature asks beyond the wall of a ring laid elsewhere than about the world\'s middle (beat.ts, standAt)', () => {
+  it('the Marksman comes to stand where the wall lets its body: on the line from the ring\'s middle to the place asked, its own radius inside the wall, and there it stands open', () => {
+    let asked: Vec | null = null;
+    const seams: MarksmanSeams = {
+      before(_state, _ctx, fight) {
+        if (asked !== null) return null;
+        asked = at(fight.ring!, W.turn, fight.ring!.r * W.beyond);
+        return { at: asked, openS: W.openS };
+      },
+    };
+    const f = scene({ name: 'Marksman', strong: false, make: (frame) => marksman(frame, [sign('Marksman', seams)]) }, T.off);
+    const ring = f.fight.ring!;
+    until(f, () => bag(f).inter?.part === 'come', 'it sets out for the stand\'s place');
+    expect(asked).not.toBeNull();
+    const to = bag(f).inter!.to!;
+    expect(onLineAt(ring, asked!, ring.r - f.body.radius, to), `the place asked (${asked!.x}, ${asked!.y}), the stand's (${to.x}, ${to.y})`).toBe(true);
+    until(f, () => bag(f).inter?.part === 'stand', 'it stands');
+    expect(far(f.body.pos, to)).toBeLessThan(NEAR);
+    expect(far(f.body.pos, ring)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+    expect(f.fight.open).toBe(true);
+  });
+});
+
+describe('a land\'s entry marks of a Call to Arms beyond the wall of a ring laid elsewhere than about the world\'s middle (warlord.ts, WarlordSeams.marksOf)', () => {
+  it('each mark beyond the wall is brought to it: it lies on the wall, on the line from the ring\'s middle to the place the land gave; a mark inside the wall stays', () => {
+    const given: Vec[] = [];
+    const seams: WarlordSeams = {
+      marksOf(_state, _ctx, fight) {
+        const ring = fight.ring!;
+        given.length = NONE;
+        for (let k = NONE; k < W.marks; k++) given.push(at(ring, W.turn + (k * TWICE * Math.PI) / W.marks, ring.r * (k === NONE ? W.across : W.beyond)));
+        return { marks: given.map((m) => ({ ...m })), neutral: [], trailS: W.trailS };
+      },
+    };
+    const f = scene({ name: 'Warlord', strong: false, make: (frame) => warlord(frame, [sign('Warlord', seams)]) }, T.off);
+    const ring = f.fight.ring!;
+    const own = warlordOwn(f.fight);
+    until(f, () => own.phase === 'tell' && own.attack === 'call', 'the Call to Arms');
+    expect(given.length).toBe(W.marks);
+    expect(own.marks.length).toBe(W.marks);
+    given.forEach((m, k) => {
+      const mark = own.marks[k]!;
+      const inside = far(m, ring) <= ring.r;
+      expect(inside, `mark ${k}: the stage`).toBe(k === NONE);
+      expect(onLineAt(ring, m, inside ? far(m, ring) : ring.r, mark), `mark ${k}: given (${m.x}, ${m.y}), kept (${mark.x}, ${mark.y})`).toBe(true);
+    });
   });
 });

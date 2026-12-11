@@ -101,6 +101,73 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: THE FIFTH HEAD OF THE SWEEP, THE 21 RING SUMS AND THE REST LINES; ONE NEW FILE AND THREE GROWN, NO SRC CHANGED (the lead's br182 of 7:00 PM MT, Dec 10, 2026: "YES to a fifth head: the 21 ring sums and the rest lines, tests alone, after the D6 commit"; written 8:13 PM MT, Dec 10, 2026)
+
+ONE head over 18fecbc03bddafec3b5ad616e32e6080c29061f7: tests alone and this record. No file of `src/` is
+changed, so no stored ride can move by it and none was replayed. The DATA SET did not move. NO FAULT OF THE
+GAME WAS FOUND: every new test is green on the tree as it stands. PICKS: none.
+
+**What was left by the fourth head** (the entry below): 21 sums of the form `- ring.x`, `- ring.y` that
+its file `roles-ring-elsewhere.test.ts` did not reach ("each is a hold at the ring's wall or a search of
+the ground with solids on it"), and the lines that end an opening where something else begins (each
+role's `if (fight.open) setOpen(state, ctx, fight, false, tick);`), of which the fourth head held one
+kind, a beat told in an opening.
+
+**The method** is the sweeps' before, by the same probes, never committed: the sum's minus made a plus
+(or the line dropped) in the source, the named tests run, red read, the source put back (`git status`
+shows no file of `src/` changed). Each new test was run green on the clean tree first.
+
+**THE 21 RING SUMS: 21 of 21 are held now** (MEASURED, each change RED, 7:27 to 7:44 PM MT; the proofs
+ran one after another, the tests' writing beside them, so their seconds are not figures):
+
+| Sums | Where | Held by | What the test asks |
+| --- | --- | --- | --- |
+| role.ts l.704, l.705 | `freeSpot`, the place brought inside the wall | `footing-ring-elsewhere.test.ts` (new), test 1 of each ground | of every place of a lattice that reaches beyond the ring's wall, the nearest free place and the goal of a ride to it, with and without the place the body comes from, are the same places on a ring laid elsewhere, moved |
+| role.ts l.856 (both), l.858 (both) | `roundSolids`, a stride among props | the same file, test 2 of each ground | from every free place of the lattice a stride to eight sides, a body's own radius long, is the same stride, moved |
+| role.ts l.1126 (both) | `fleeStep`, the flight held to the ground | the same file, test 3 of each ground | every stride of the Runner's flight before a rider who chases it, each asked from the same place, moved |
+| role.ts l.1230, l.1231 | `reachOf`, `outTo`: a long block | the same file, the long block, at two turns | the same answers, moved, with a long block (a capsule) across the ring, turned two ways: one turn reaches each of the two sums |
+| runner.ts l.337, l.338 | `runnerGateBlind` | the same file, the Runner's gates | where it leaves by a gate and whether the gate is shut, of gates all round a ring with props; a gate is blind where a prop stands in the reach of its whole body beyond the band and not a hair beyond that reach or beside its way: the same of every gate, here and moved |
+| marksman.ts l.1121 (both) | `act`, a stride to a side held inside the wall | `roles-ring-elsewhere.test.ts`, the Marksman circling at the wall, both forms | the same fight, moved, the rider kept across the ring from it, so that it circles along the wall: every tick the same, moved; the test counts the strides of its rest that end on the wall's line and asks that there are some (READ: 480 such strides of 3,600 ticks in the plain form, 576 in the stronger) |
+| beat.ts l.626 (both) | `standAt` | the same file, a stand asked beyond the wall | a signature asks a stand at a place beyond the wall of a ring laid elsewhere: the Marksman's stand is on the line from the ring's middle to that place, its own radius inside the wall; it comes there and stands open |
+| warlord.ts l.701 (both) | `marksOf`, a land's mark brought to the wall | the same file, a land's entry marks | a signature gives the marks of a Call to Arms, all but one beyond the wall of a ring laid elsewhere: each of those lies on the wall on the line from the ring's middle to the place given; the one inside stays |
+| warlord.ts l.1545 | `fallSide`, the floor to the wall | `warlord-standard-wall.test.ts`, a new describe, on the ring as the fixture lays it and laid elsewhere | the standard on the ring's level line, the floor to the near wall a little longer than the lying pole, the rider aside of its line on the other side: it falls away from him, to the wall, and lies there whole; both forms, both walls |
+| warlord.ts l.1823 (both) | `keepPlace`, a guard's keep place held inside the wall | `warlord-guards-keep.test.ts`, as it stands (a ride of the real loop, not of the sweep's fast list) | no new test: the two changes are RED on it as it lies (4 tests each), where the ring locks where the rider is |
+
+Of the footing's file, STATED from its writing: the lattice and the props are skewed off each other's
+lines, because a body that stands on a prop's own line is pushed to one side or the other by the last
+bit of a sum, and a ring laid elsewhere flips that bit: a tie, not a fault. A flight ridden apart on the
+two rings grows that last bit stride by stride (the flight turns on it at a wall), so each stride is
+asked from the same place, moved, and not from where the other ring's flight has come to.
+
+**THE REST LINES: 7 of 7 are held now** (MEASURED, each line dropped, RED on `roles-waits.test.ts`):
+bombardier.ts l.1663, marksman.ts l.1229, skylord.ts l.1725, runner.ts l.1578, warlord.ts l.2193 (a Rise
+again while it stands open: lead ruling LR34; ENEMIES-bosses.md l.196); runner.ts l.1165 (its escape
+clock runs out while it stands open: l.542, l.550, "No opening while it is running for the gate");
+warlord.ts l.1442 (its standard topples while it stands open: LA1-borderland-keep.md l.149). Each test
+asks that `fight.open` is false and `fight.openUntil` is that tick, then and on the tick after.
+
+**The tests** (`tests/sim/boss/`; MEASURED on this tree before this record was added, alone, 8:12 PM
+MT: `tsc --noEmit` exit 0; 18 files, 437 passed, 0 failed, 0 skipped (the fourth head's 15 files
+with the new file, `warlord-standard-wall` and `warlord-guards-keep`); `node tools/skips.mjs --check` exit
+0; 23 tests are new; each file names a time limit of its own; none types a number of the
+game):
+
+| File | Tests (new) | Its time limit |
+| --- | --- | --- |
+| `footing-ring-elsewhere.test.ts` (new) | 10 (10) | 120,000 ms |
+| `roles-ring-elsewhere.test.ts` | 14 (4) | 120,000 ms |
+| `roles-waits.test.ts` | 36 (7) | 120,000 ms |
+| `warlord-standard-wall.test.ts` | 9 (2) | 60,000 ms |
+
+**NOT RUN**: the whole `npm test` (the lead's T51) and the build; the bots; the other files of
+`tests/sim/boss`; no stored ride was replayed. The sums and lines of the other
+owners' files were not swept.
+
+**AFTER THE D6 COMMIT**, as the order has it: the turn of D6 is 9ffe2ffd228fa3bc8cfcad83e2a2b97d27867999
+(tests alone, one child of aab567c1 over the join of the fifth round afdbda1a, handed in at 8:12 PM MT;
+its record is r9 of work/reports/land-3.md on that line). This head touches no file of it and lies on its
+own line over 18fecbc0.
+
 ## J2: THE FOURTH HEAD OF THE SWEEP, SEED 2 OF THE BOMBARDIER, THE MARKSMAN AND THE SKYLORD; ONE NEW FILE AND FOUR GROWN, NO SRC CHANGED (the lead's br180 of 5:52 PM MT, Dec 10, 2026: "QUESTION 1: YES, a fourth head, the other three roles, until the contract builders word or a row of the keeper outranks it"; written 6:41 PM MT, Dec 10, 2026)
 
 ONE head over 96c85f3c0acd1f5857472af28b631e1d7a9da976: tests alone and this record. No file of `src/` is
