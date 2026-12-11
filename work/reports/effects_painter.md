@@ -1,5 +1,50 @@
 # effects_painter: report (newest on top)
 
+## Dec 10, 2026, 11:38 PM MT: the burst's films at true speed and at a quarter (the lead's fx94), made and proven by a script; three strips of eight ticks; fx95 taken up next
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+- Mails sent at 10:42 PM: fx93 to the lead (head 4acc9380); picks 6 to 9 to the keeper. An ask to the scene builder at 10:36 PM (the burst's circle listed longer, keptAfter).
+- STATED by the lead (fx94, 10:57 PM): 4acc9380 is READ, 4 over b1aa3842, 11 files, both faults held by a failing test first; NOT LISTED until its film at true speed is with him: "a few seconds, the computer window, the burst alone and in a real fight, then the same at a quarter speed. Say first what a film costs your seat in megabytes". YES to my pick of the burst's longer life as a working look, bounded: the scene builder says first whether a stored ride moves, it stands behind his three things in hand, the row of kit/REQUESTS.md is the lead's; "Build nothing on it before." The Fireball's blast and the enemy shots: after the shot's word, a line to him before any take.
+- STATED by the contract builder (10:59 PM): the contract holds the longer listing today (endAt and keptUntil, world.ts l.597 to 602), no new key, no number for the painter; one sentence at world.ts l.540 to 543 is his to write when the row is ruled; no stored ride moves by the rules' side. STATED by the scene builder (11:06 PM): NO stored ride moves, NO cap of the scene is met; one line at model.ts l.692 and a test of his; he builds nothing before the lead's row. I HAVE BUILT NOTHING ON IT: my painter counts the burst's life from the listing as it did.
+- STATED by the keeper (11:00 PM): O2950 is the burst, O2951 my three things that wait on other owners (rev 279). STATED by the scene builder (11:34 PM): R162 is built on his branch agent/scene-dead (8326dd53): the scene lists kind burst, look coin_stray; tests/world/effects/strays-order.test.ts l.82 stays an expected fail there because its bed names no painter. MINE WHEN IT IS ON MAIN: name my painter in the bed, take `it.fails` off. Not built now: nobody builds on a branch the lead has not named.
+- STATED by the lead (fx95, 11:11 PM): the Bridge's flashes (the floors' builder's FB40) are mine to read and measure after the film: the plan's line, the count in a second and the area at On, Reduced and Off on a real ride of a Bridge level, the cure and its owner; one mail to the keeper and him; nothing built before. The floors' builder gave his method at 11:22 PM (his head b72f8067, his file tests/world/light/dev/film-leaf.py l.80 to 92). The keeper (11:32 PM) keeps it as O2983 and offered floor reader 3 a failing test; I said NO to a second measure at 11:34 PM (to the reader and the keeper), with my pick that the test waits for the bound, since my read so far finds no count in a second in game-plan.
+
+### What was built (no file the game loads)
+
+- cd42c301: src/world/effects/dev/dev.ts `burstsRide`, `flashHere` for the two sizes of the burst; still.mjs `--burstscan`, `--burstfilm`, `--lays`, `--fight`, `--bare`, `--part`. 30a6145d: a burst of `burstsRide` stands in the picture of its own tick (my own check found it a tick late: six ticks drawn, not seven; cured before any film was made).
+- assets-src/fx-hatchet/burst_film.py, stages `part`, `film`, `strip`, `record`. `part` stops unless src/ is the commit and the pictures are younger than it, and PROVES against a bare twin of the same ticks: a picture with no circle listed is EQUAL pixel for pixel to its twin, a picture with one differs, no pixel differs farther than 1.5 radii from a listed circle, each circle is listed for the scene's own time of a kept shape plus its tick (SHAPE_KEPT_S read by name), the middle of the paint's box on the tick laid lies within 2 px of the circle's middle (0 wanted). `film` fits a film under 3,000,000 B in two passes and reads it back. `strip` cuts eight ticks at the window's own pixels from the part without loss and proves no two tiles equal.
+- Game code is as at 4acc9380: src/world/effects/dev/ and assets-src/fx-hatchet/ alone moved since.
+
+### MEASURED (commit 30a6145d, the computer window 1920x1080, seed 20261202; assets-src/fx-hatchet/proof/hatchet-burst-film-30a6145d.measures.json)
+
+- ALONE: ticks 1255 to 1334, 80 pictures; 14 differ from the twin, 66 are equal pixel for pixel, 0 stray px; 2 bursts (tick 1270 with no Area, tick 1310 at the cap of Area), each listed 7 ticks; the paint's middle off the circle's by (-0.66, +0.26) and (+0.84, -1.11) px (0 wanted); the farthest paint at 0.946 of the circle's radius.
+- IN A REAL FIGHT: the first ride of level 1 with the bodies let in from tick 600, ticks 2700 to 2879, 180 pictures; 32 differ, 148 are equal pixel for pixel, 0 stray px; 7 bursts (ticks 2742 twice, 2802 twice, 2850, 2858, 2862), all whole in the view, each listed 7 ticks; 5 read alone, their middles within 0.75 px (0 wanted); the farthest paint at 0.947 of the radius; 7 to 13 bodies listed.
+- THE FILMS (not committed; with the mail): alone at both sizes, true speed three times then a quarter, 10.83 s, 650 pictures, 2,854,080 B; the fight at true speed, 3.0 s, 180 pictures, 2,739,590 B; the fight at a quarter, 12.0 s, 720 pictures, 2,894,809 B. All 60 pictures a second, 1920x1080, read back whole. THE FILMS ARE SOFT: their pixels about a burst stand 11.67, 8.88 and 10.60 of 255 off the pictures' own (mean; worst 14.05). The three strips are cut from the pictures without loss for that reason.
+- THE STRIPS (committed, assets-src/fx-hatchet/proof/, each 1772x764, eight ticks in a row): the fight ticks 2741 to 2748 (2,694,634 B), alone at the cap of Area ticks 1309 to 1316 (2,510,408 B), alone with no Area ticks 1269 to 1276 (2,449,122 B). MEASURED by the script: no two tiles of a strip are equal pixel for pixel; the first tile of each holds no listed circle, the seven after it hold one.
+- THE DISK: whole pictures are 5.15 MB each; at its most the scratch held about 2,500 MB; the lowest free space I read was 2,291 MB (floor 1,600); 4,226 MB free at 11:37 PM with 745 MB of scratch still held (out/work/burstfilm, removed after the mail). No room asked of the prober.
+
+### WHAT THE FILMS ARE NOT
+
+- A stand-in on the dev page. No ride of the page carries the evolved form (src/sim/weapons/index.ts l.43), so the page shows the scene the rules' one-tick circle where each of the ride's own hatchets ended that had hit a body (cinder_hatchets.ts l.75, l.79, l.148). The volley is the base row's of the first rank (three hatchets a second), not the evolved row's six. The burst of the film hurts nobody; the twins prove the ride is one.
+- I cannot play a film. What follows is read from pictures cut from the films and from the strips, a step at a time. HOW IT READS AT SPEED IS UNKNOWN to me.
+
+### What a fresh eye would fault (kit/FAULTS.md), no number given
+
+- Flicker or pop: the whole burst lives 7 ticks; on its first tick it is a small ball, on its second it is at full size. At true speed that is a flash; the ring's ride out, which the quarter shows on ticks 4 to 6, is over in a twentieth of a second. The longer life waits on the lead's row.
+- One thing reads as another: two bursts lit on one tick are one picture twice at one turn, so they read as a stamp.
+- Parts pass through each other: the burst is drawn over the knight where the body died at his lance (the fight, tick 2743 to 2745; alone at the cap of Area it covers his cloak). The order over and under the knight is the scene builder's.
+- Flat material: the flame throws no light on the ground or the bodies about it; its edge against the grass is hard on ticks 2 and 3.
+- Blurry where it should be sharp: the films only (their own softness, above), not the game's picture.
+
+### Picks (named to the keeper)
+
+- 10. The fight's stand-in mirrors the rule on the ride's own hatchets and writes nothing into a state (dev.ts `burstsRide`); reason: the evolved form is on no ride of the page, and a made-up place would not be a real fight.
+- 11. The fight is the first ride of level 1 with the bodies let in from tick 600, ticks 2700 to 2879: by the scan of ticks 600 to 3761 the three seconds with the most bursts whole in the view (the plain ride gave 11 bursts in a minute).
+- 12. The part alone is the leaf's two lays (no Area at tick 1270, the cap of Area at tick 1310), so film and leaf show one thing.
+- 13. The whole window at its own size, no word on the picture, half a second of black between two showings, three films each under 3,000,000 B rather than one softer film; strips at the window's own pixels beside them.
+
 ## Dec 10, 2026, 10:40 PM MT: the burst's end made soft and a ring that rides out to its circle (the lead's fx92), by a painter of the burst's own; the shot's word `by` answered by the contract builder; an ask to the scene builder
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
