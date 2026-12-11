@@ -615,6 +615,127 @@
   2,
   2
  ],
+ "liveShapesWhereTheyChange": [
+  {
+   "step": 30000,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30021,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30026,
+   "shapes": [
+    "greatsword live sector",
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30030,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30035,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30037,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30046,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30072,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30081,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30088,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30097,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30104,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30113,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30123,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30132,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30139,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30148,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30174,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  }
+ ],
  "swingsOfTheSword": [
   {
    "step": 30021,
@@ -727,12 +848,12 @@
  "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula.",
  "pages": [
   {
-   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the iPad - 2424x4098.jpg",
-   "bytes": 2650516,
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the iPad - 2424x4119.jpg",
+   "bytes": 2669542,
    "quality": 86,
    "size": [
     2424,
-    4098
+    4119
    ]
   }
  ],
