@@ -185,7 +185,7 @@ describe('the step before a push: the tests it leaves to the step after a push',
   // after a push: YES if the whole npm test still rides it".
   const LEFT = 'tests/tools/build-same.test.ts';
 
-  it('leaves the one test that bundles the site twice, and the whole run of the tests still rides it', () => {
+  it('leaves the one file of the tests that bundle the site, and the whole run of the tests still rides it', () => {
     expect(PRE_PUSH.left.map((row: { file: string }) => row.file)).toEqual([LEFT]);
     for (const row of PRE_PUSH.left as { file: string; reads: string; why: string }[]) {
       expect(existsSync(join(ROOT, row.file)), row.file).toBe(true);
