@@ -9,6 +9,7 @@ import { proseNumber } from '../../data/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
+import { PERCENT } from '../weapons/frame';
 import { toolTold } from './told';
 import { xpNeed } from './xp';
 
@@ -27,6 +28,24 @@ export const SKIP_SOURCE = 'skip';
  * the plan's own word, by the data's view of it.
  */
 export const SKIP_FLOOR_XP = proseNumber('skip_credit_least_xp');
+
+/**
+ * The parts of one XP in which the run's experience is summed (OWED O2181; the lead's order of Dec 11, 2026,
+ * 2:14 PM MT: "the sum made without drift, in whole small parts of an XP"). Summed as the machine's own
+ * fraction, a credit of the Experience gain left a hair in the sum, and a level whose need was met exactly
+ * came one gem late (found by the contract's builder).
+ * PICK (the plan names no part: game-plan/GAME-PLAN-exact-rules.md l.41, C5, names "the smallest XP unit" for
+ * Skip alone, and that is one whole XP by LR234, game-plan/LEAD-RULINGS.md l.321): a hundredth of a hundredth
+ * of an XP. Every credit the data makes is a whole count of XP (xp_fodder to xp_elite; the needs of the
+ * curve) times multipliers that are whole in hundredths, at the most two of them: the fight's payout in
+ * level-ups (boss_payout_levels, last_boss_payout_levels, lord_payout_levels, runner.escape_payout_levels)
+ * and the Experience gain (up_xp a rank and the percent of relic_scholars_crown, under xp_mult_cap). So each
+ * is whole in these parts, and a need met exactly is met (tests/sim/cards/xp-parts.test.ts holds the data to
+ * it). A credit that is not whole in them (the gems of a Runner's ring share its worth by their count) is
+ * summed to the nearest part. Skip's credit is whole XP and untouched; the event tells the credit as it was.
+ * To undo: the sum as it was, `xp.current += credit` and `xp.current -= cost`.
+ */
+export const XP_PARTS = PERCENT * PERCENT;
 
 function hand(state: State): HandOverlay | null {
   const overlay = state.run.overlay;
@@ -84,12 +103,15 @@ function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
   // The Experience gain upgrade and Scholar's Crown apply to every source but Skip (BALANCE.md l.370; exact-rules C5).
   const credit = source === SKIP_SOURCE ? amount : amount * state.build.derived.xpMult;
   const xp = state.xp;
-  xp.current += credit;
+  // Summed in whole parts of an XP (XP_PARTS): whole numbers, so no fraction of the machine stays in the sum.
+  let parts = Math.round((xp.current + credit) * XP_PARTS);
+  xp.current = parts / XP_PARTS;
   ctx.emit({ type: 'xpGained', amount: credit, source });
   // Exact-rules F4: after Clear the level still advances, but no hand is queued and pending ones are discarded.
-  while (xp.current >= xpNeed(xp.level)) {
+  while (parts >= xpNeed(xp.level) * XP_PARTS) {
     const cost = xpNeed(xp.level);
-    xp.current -= cost;
+    parts -= cost * XP_PARTS;
+    xp.current = parts / XP_PARTS;
     xp.level += 1;
     // PICK (exact-rules A4, B1: a queued hand "stores its level and the XP cost paid"): the level stored is the run level reached.
     if (!afterClear) xp.handQueue.push({ level: xp.level, cost });
