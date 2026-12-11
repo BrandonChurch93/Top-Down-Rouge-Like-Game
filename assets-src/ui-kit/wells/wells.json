@@ -12,6 +12,31 @@
     "lift": 30
   },
   "rows": {
+    "bar.bestlord.track": {
+      "file": "wells/bar.bestlord.track.well.png",
+      "sha256": "7c74bb24adcdbbd4cbcc14b2467a7d8d541c5807d368f39acf6b07982d1cdaba",
+      "size": [
+        2076,
+        95
+      ],
+      "of": "original/redraw/bar.bestlord.track.track.png",
+      "of_sha256": "54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069",
+      "record_well": [
+        26,
+        16,
+        25,
+        17
+      ],
+      "well": [
+        26,
+        16,
+        25,
+        17
+      ],
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0
+    },
     "bar.boss.dread": {
       "file": "wells/bar.boss.dread.well.png",
       "sha256": "cc15102526c51141e5e68caedb20eb2dd1b4eb9c9ef66f76ad399198f9b07068",

@@ -2,6 +2,39 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 152, THE TRACK OF THE BEST LORD'S BAR ON THE LAND VIEW (O2012): THE RECORD'S OWN ROW AND PICTURE CARRIED, NOT JUDGED (written 10:13 PM MT by the clock, Dec 10, 2026); nothing generated, no take, no model called, nothing repainted
+
+WHO ASKED. The second screens helper, by mail of Dec 10, 2026, 8:38 PM MT and in his record: his binder lays the best lord's bar of the Land view on `bar.boss.track` as a stand-in, because "the planning's module names `bar.bestlord.track` (pointed steel ends, kit entry 3.27) and the build's register holds no row of that name". Asked of the lead with my pick at 9:47 PM MT (one row of the kit, from the kept redraw, no new take); built on the pick, as the rule of a question with a pick says.
+
+WHAT THE RECORD HOLDS (`research/round7/compose/parts/parts.json`, row `bar.bestlord.track`, "not judged"): a plate, 2076 x 95, caps [66, 51], run 1959, `clear_from` [32, 31], well [26, 16, 25, 17]; its picture `references/kit/parts/redraw/bar.bestlord.track.track.png`, sha256 `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069`. The record's row holds no `way` and no `grain_from`, where the boss's track holds both: carried as it stands. The record's layout that names it: `research/round7/compose/layouts/land_view/lord_level_best_bar_computer.json` ("best lord fight bar", a box of 553 by 30, with `bar.fill.red` in its well at 0.34), blob `4d7902be334e7ba760efa372ba0e418db2625509`.
+
+HOW. One line of `AWAITED` in `pipeline/art/ui_kit.mjs`, as the seven of the boss's bar were taken (KIT 23); then the kit's own makers, each by its rule, no name typed in any of them:
+
+| step | what it made | sha256 |
+| --- | --- | --- |
+| `node pipeline/art/ui_kit.mjs --take` | `original/redraw/bar.bestlord.track.track.png`, 2076 x 95, a byte copy of the record's; the row of kit.json and `awaited` | `54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069` |
+| `python3 assets-src/ui-kit/wells/make.py` | `wells/bar.bestlord.track.well.png`, 2076 x 95: well [26, 16, 25, 17], as the record's; dropped 0, closed 0, cut 0 | `7c74bb24adcdbbd4cbcc14b2467a7d8d541c5807d368f39acf6b07982d1cdaba` |
+| `python3 assets-src/ui-kit/narrow/make.py` | `narrow/bar.bestlord.track.track.png`, 2048 x 95: narrowed by 28 px, the run alone squeezed (1959 to 1931), the two ends px for px | `3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e` |
+| the same | `narrow/bar.bestlord.track.well.png`, the mask cut by the same 28 px | `83d09f271c194cd44fce7eae8dacf86b529df054289f76de9d0286ea1012bd22` |
+| `python3 assets-src/ui-kit/rims/make.py` | `rims/bar.bestlord.track.rim.png`, 2048 x 95 (room 9, under 1) | `e1a43fac0d2bb91e50a826db1a555903f3c409ef4d5361bbc74c47f3e83015b4` |
+| the same | `rims/bar.bestlord.track.well.under.png`, 119 x 95 (the two ends and a middle of 2 columns) | `479a0ed51bdc9aeabac99493018aad1369d6e592d8e426448e57b3b3bf1b456e` |
+| `node pipeline/art/ui_kit.lossless.mjs` | the three as lossless WebP: `lossless/kit/bar.bestlord.track.webp` (93,184 B of 129,493), `.rim.webp` (48,970 B of 70,060), `.well.under.webp` (124 B of 431) | `108ed1c71fa7ed68c8a3e8ade0428ae5c3cfdfe24e50cb0b1db06c7123a8fef0`, `3c87fcf93c67400a7381df8831f0c359acded27b1ec64721000c41ed2361205a`, `229abcd21691d02c254d65ad14f4e5b46d3c5563f9cb99fc8fee0ff0e53d0a38` |
+
+No content credentials in any of them: the record's picture is a PNG with no `caBX` chunk (MEASURED), and the others are made of it by Pillow and by the kit's script.
+
+THE ROW OF THE REGISTER (`public/assets/ui/kit/register.json`): `bar.bestlord.track`, a plate, `kit/bar.bestlord.track.webp`, 2048 x 95, caps [66, 51], run 1931, well [26, 16, 25, 17], `narrowed` by 28 of 2076, `rim` and `well_under` with `under` 1, status "not judged", `asked_by` none, `awaited_by` land_view, hold `menus`. The second screens helper reads `caps`, `well`, `rim`, `well_under` and `under` by name, as for the boss's track.
+
+MEASURED after `node pipeline/art/ui_kit.mjs`: "ui kit: 265 parts on 265 pictures, 7 by code, 0 lacking, 270 files, 29629829 bytes" (before: 264 parts, 267 files; one part and three files more, 142,278 B). `src/ui/part-edges.json` by its helper: 243 parts, one row more. `BASE-TABLE.md` and `owed/ICONS-OWED.md` by their makers: one line each.
+
+NOT TAKEN, NOT BUILT: the diamond mark at each third of the bar. The record's layout lays `bar.boss.notch` there with the note "STAND-IN (K): bar.bestlord, the diamond mark at a third of the bar; it is not loaded"; no row of the record holds that mark, so a carry has nothing to carry.
+
+NOT MINE, RED UNTIL ITS KEEPER MAKES IT ANEW: `pipeline/PICTURE-MEMORY.tsv` ("picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again"): three pictures more under public/.
+
+THE SHEET, by `python3 assets-src/ui-kit/proof_bestlord.py "<the head, in words>"`: `proof/Dusk Knight - kit the track of the best lord's bar carried from the record, whole, as it ships, its two ends, and at the Land view's box under the boss's track that stands in today - 2148x1360.png` (626,113 B, sha256 `d7d3a1731dbaae8c2c6e0813893a2ddf9354a63c515ea15bfc9ae806fa553c45`; drawn by Pillow, no content credentials). The two bars of its last part are LAID BY THE SHEET from the kit's own files, NOT BY THE GAME'S PAINTER: no carried layout names the part on this tree. The script PROVES before it writes: the boss's track and the best lord's, each with the red fill at 0.34 of its well at 1659 x 90, differ in 130,627 px; each differs from itself with no fill (30,588 and 30,991 px).
+
+NOT APPROVED: Brandon has not seen it. The row is "not judged", as the boss's track is.
+
+
 ## KIT 146, THE WORLD MAP'S ROAD (O1425): ONE TAKE, A WORKING PICTURE, NOT APPROVED (the words written 6:52 PM MT by the clock, Dec 10, 2026, BEFORE the call)
 
 The keeper's row O1425 again (the lead, Dec 5, 2026, 3:56 AM MT: "the map's paintings (the realm painting with its road, the fog layer, the lord flags and the pole, the crown's ground) are the kit's builder's"); kt59 of Dec 10, 6:35 PM MT: "Next as you say". Of the row: the look was KIT 48, the grounds KIT 140, the flags KIT 142, the fog layer KIT 143, the crown's ground KIT 145; THIS is the road, the last of the row.

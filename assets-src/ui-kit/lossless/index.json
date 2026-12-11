@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 12521187,
-  "bytes": 8923278,
+  "from_bytes": 12721171,
+  "bytes": 9065556,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -57,6 +57,42 @@
       "size": [
         79,
         72
+      ]
+    },
+    "kit/bar.bestlord.track.png": {
+      "ships": "kit/bar.bestlord.track.webp",
+      "file": "lossless/kit/bar.bestlord.track.webp",
+      "from_sha256": "3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e",
+      "from_bytes": 129493,
+      "sha256": "108ed1c71fa7ed68c8a3e8ade0428ae5c3cfdfe24e50cb0b1db06c7123a8fef0",
+      "bytes": 93184,
+      "size": [
+        2048,
+        95
+      ]
+    },
+    "kit/bar.bestlord.track.rim.png": {
+      "ships": "kit/bar.bestlord.track.rim.webp",
+      "file": "lossless/kit/bar.bestlord.track.rim.webp",
+      "from_sha256": "e1a43fac0d2bb91e50a826db1a555903f3c409ef4d5361bbc74c47f3e83015b4",
+      "from_bytes": 70060,
+      "sha256": "3c87fcf93c67400a7381df8831f0c359acded27b1ec64721000c41ed2361205a",
+      "bytes": 48970,
+      "size": [
+        2048,
+        95
+      ]
+    },
+    "kit/bar.bestlord.track.well.under.png": {
+      "ships": "kit/bar.bestlord.track.well.under.webp",
+      "file": "lossless/kit/bar.bestlord.track.well.under.webp",
+      "from_sha256": "479a0ed51bdc9aeabac99493018aad1369d6e592d8e426448e57b3b3bf1b456e",
+      "from_bytes": 431,
+      "sha256": "229abcd21691d02c254d65ad14f4e5b46d3c5563f9cb99fc8fee0ff0e53d0a38",
+      "bytes": 124,
+      "size": [
+        119,
+        95
       ]
     },
     "kit/base.knight.png": {

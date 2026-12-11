@@ -1,6 +1,35 @@
 {
   "note": "Written by `python3 assets-src/ui-kit/rims/make.py`; never by hand. For every track the kit ships with the shape of its well: `rim` (the track with its well cut clear, laid over the fill in the track's place, inside the shape as the fill is, as far along the run as the fill lies) and `shape` (where the two may show: the well grown by `under` px in the two ends, one column all along between them, kept `middle` columns wide). `room` is how far it could be grown under the whole rim. `under` is how far the painter may grow a fill's box toward the well's walls, in the track's px. `of` and `mask` are the shipped track and the shipped shape of its well the two were made of. `none` names the tracks that get neither, and why.",
   "rows": {
+    "bar.bestlord.track": {
+      "of": "kit/bar.bestlord.track.png",
+      "of_sha256": "3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e",
+      "mask": "kit/bar.bestlord.track.well.png",
+      "mask_sha256": "83d09f271c194cd44fce7eae8dacf86b529df054289f76de9d0286ea1012bd22",
+      "size": [
+        2048,
+        95
+      ],
+      "room": 9,
+      "under": 1,
+      "middle": 2,
+      "rim": {
+        "file": "rims/bar.bestlord.track.rim.png",
+        "sha256": "e1a43fac0d2bb91e50a826db1a555903f3c409ef4d5361bbc74c47f3e83015b4",
+        "size": [
+          2048,
+          95
+        ]
+      },
+      "shape": {
+        "file": "rims/bar.bestlord.track.well.under.png",
+        "sha256": "479a0ed51bdc9aeabac99493018aad1369d6e592d8e426448e57b3b3bf1b456e",
+        "size": [
+          119,
+          95
+        ]
+      }
+    },
     "bar.boss.track": {
       "of": "kit/bar.boss.track.png",
       "of_sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",
