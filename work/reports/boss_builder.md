@@ -1,5 +1,144 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 142: A MOVER. THE KEEPER'S ROW O3090: THE WAY-OUT CHECK FINDS A RIDE BENT ROUND A SOLID
+
+WRITTEN 6:19 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3090, this report's
+commit over a1c456ac67 (a merge of the core math builder's red 7a5ce6ed, a test alone) over main caf5e0f3.
+Never rebased, never forced. A MOVER by the lead's ruling of 4:24 AM (bb69): "The cure moves which attack
+plays, so it is a mover: it goes with a round of movers".
+
+### WHY THIS PIECE
+
+The lead's ruling (bb69, 4:24 AM): "A path is any path, so a check that tries straight rides alone is narrower
+than the plan where only a bent ride reaches the place ... RULED: it is a gap." The plan: ENEMIES-bosses.md
+l.144, "by a path clear of the ring wall, map walls, solid blocks and every mark live then". The roles
+builder's scenes showed it: a Long solid across the knight's way out of the giant's Warcry, and the cry is
+not told though a ride round the solid's end gets him out in the tell.
+
+### WHAT A PLAYER SEES
+
+A boss whose attack was held back because a prop stood between the knight and the safe ground now tells it,
+where riding round the prop still gets the knight out in time. Before, the boss fell to another attack there
+(the giant: the Hook in place of the Warcry). Where a straight ride already got him out, nothing changes.
+
+### THE CAUSE
+
+placeOf tried rides steered straight at a place. A solid in the way slides such a ride by the part of the
+stride that lies along its edge (the contract's moveRound) and the rest is lost; steered at a place straight
+behind the solid he stands still. A knight steered along the edge loses nothing.
+
+### THE CURE (one file of mine: src/sim/boss/index.ts, in placeOf, after every ride it tried before has failed)
+
+THE BENT RIDE. For each solid of the check's list within his reach and each side of it, he is steered tick by
+tick along the line from him that touches the solid grown by his body (new `pastSolid`: the line of the round
+end that no end of the solid reaches over; square roots alone, the core's hypot, no angle). Each stride is
+the field's own: moveRound over every solid, the ring's wall holding him, a hold where he is stopped, as in
+ridesTo. After each stride the straight way is tried from where he is with the reach he has left: to the
+nearest place of the floor's edge and of each mark's edge from there, then to the places of the old list.
+With no shape read by its ticks the way is taken by its length and a clear line for his body. By time (the
+shapes of other bodies), the strides round the solid are read again tick by tick and then the straight ride
+from the turn, its ticks counted after the ticks to the turn (`ridesTo` takes a new last word, `first`).
+The way kept says where he turns: `WayOut.turn = { at, ticks }`, written ONLY for a bent way. Every way found
+before is found as it was, bit for bit: the bent ride is tried last.
+
+### MY PICKS (rule 24: working picks, each with its undo)
+
+1. One solid a ride, one side a ride. A way that must bend round two solids in turn is not found: the strict
+   side (the check never says yes where the game's own movement does not bring him clear). The core math
+   builder's red asks a yes "steered at one place or two in turn"; it is green with this. Undo: `return null`
+   where THE BENT RIDE begins.
+2. Every solid of the check's list is tried, the boss's own body and a raised solid among them, not props
+   alone. Undo: try `state.field.solids` alone.
+3. The turn is kept in the way (`WayOut.turn`), for a picture or a bot to read; nothing reads it yet. Undo:
+   drop the field in `wayFound`.
+4. The places tried from each stride are the nearest of each edge and the old list, not every place of the
+   edges. Strict side again. No undo needed: it only says no.
+
+### THE TESTS
+
+- THE FAILING TEST FIRST is the core math builder's, by the lead's pm259: tests/sim/boss/wayout-by-a-path.test.ts
+  (7a5ce6ed, joined by merge a1c456ac, not changed by me). On main: 2 failed, 1 passed of 3 (his measure, and mine). With the cure: 3 passed.
+- Mine, new: tests/sim/boss/wayout-bent-ride.test.ts, 8 tests. On main: 6 failed, 2 passed (the two that
+  pass are the scene's own checks). With the cure: 8 passed. It asks FRAME.wayOut on a ladder of tells, a tick
+  a rung, of a knight in a round mark with a small, a medium or the Long prop in his straight way, turned and
+  moved both ways, leaning on him and apart, at two depths (two deeper ones for one clause):
+  the promise (a yes no later than the test's own steered ride and a few ticks, and yes on the rungs past it);
+  the strict side (every way kept with a turn is ridden again by the test's own ride, written in angles: the
+  place counts, the ride stands at the turn, the line from the turn is clear, all in reach); the two sides (a
+  scene and its mirror answered alike); by time, three clauses (a far blow changes nothing; a blow over the
+  turn: no way turns there; a blow on the straight ride that ends as he reaches the turn: the same way);
+  and the giant's own lock (the Long solid across, both sides: the Warcry is told).
+- The roles builder's two files of ea01980d (giant-sweep-sight-lines, giant-sweep-way-out), read as probes and
+  moved out again, not joined: 5 passed with the cure; of his 93 scenes with a way round the prop alone the
+  cry is told in 93 (on main, by his count, not told in 28).
+
+### TESTS OF MINE THAT MOVED, AND WHAT I DID
+
+Both of the first two were green on main and red with the cure alone (the boss folder, first run: 2 failed).
+
+1. tests/sim/boss/solids.test.ts, "the Quake's gap is not told onto a place a solid hides". The file's own
+   search reads straight lines alone, so it said "no way" of a gap the Ogre now keeps by a ride round the
+   medium prop. The clause now takes a gap the test's search refuses only where the way kept has a turn in it
+   (and only with a solid on the floor), and asks that such a gap was seen. So it is red on main too now.
+2. tests/sim/boss/cracked-step-plates-can-do.test.ts, LA6.10, fight 1, seed 20261202 (the real loop). MEASURED,
+   tick by tick against main: the fight is the same to the Quake of loop 1 (tick 1148). The knight leans on
+   the Behemoth and on a Long prop; on main the Quake's gap turned to a place a straight ride reaches; with
+   the cure it keeps the card's gap, behind the prop, by a ride round the prop's end (30 ticks to the turn).
+   The test's knight reads no prop: steered straight at the gap he stood held and was hit, and the fight went
+   on to a Column Crush where he stood held dead on the Behemoth's body (a way main's own slid ride found).
+   The fault was the test knight's, not the check's. THE KNIGHT'S NEW WAY (tests/sim/boss/can-do-ride.ts,
+   mine): where three strides of his own way in a row each move him less than half a stride, he rides the
+   way the check kept for the rest of that mark: straight at its place, and round the turn's solid by the
+   tests' own steering where it has a turn. A knight never held rides as before. With it the file is green,
+   21 passed; 7 of its 20 rides used the check's way, 17 to 33 steps each, every one a straight way.
+   New helper, mine: tests/sim/boss/bent-ride.ts (the tests' steering round a solid, in angles).
+   TRACED: that ride's reading now says 1 hit of the burning cracks (none before). It fell on tick 3929, in
+   a Charge's tell, on his own way; the check's way was ridden on ticks 540 to 564 alone. Printed, not held.
+3. tests/sim/boss/venom-spray-can-do.test.ts, LA4.6, fight 2, seed 20261202, "the knight who rides into the
+   wedge straight away". Green with the cure alone; red with the knight's new way (the boss folder, second
+   run: 1 failed). The clause asked "no Wrench" of every Drop, also of a Drop he found no such wedge for and
+   rode by the helper's way; the new way left him by the flank in one, and the card gives the Wrench there.
+   The clause now asks: a wedge found keeps him farther from the flank than the card's distance, and every
+   Drop where he was not within that distance as the lines fired has no Wrench and the short recovery.
+
+### MEASURED
+
+- Stored rides: 23 of 23 play the same with the cure, tick for tick (probe /tmp/q18/o3090/measure-cure1.json,
+  1,092 s). So the stored rides do not move; the mover is in what a fight may tell where a prop stands so.
+- Wrong on purpose, 15 changes of the cure, my file run on each. RED, 10: the reach left not taken off; the
+  clear line from the turn not asked; one side alone (each); the nearest places not sifted; the old places
+  not sifted; the first end taken for the line; the stride not the field's; the ticks from the turn counted
+  from none; and the strides round the solid read by time nowhere.
+  NOT HELD, 5, each named: the strides round the solid read by time as he rides, and read again before the
+  straight ride (each alone stands green, the one covers the other; both gone is red); the stand at the place
+  to the strike (the place's own rule, the later blows grown as marks, is the stricter: no scene tells them
+  apart); the hold where a solid and the wall stop him, and with it the wall's clamp (no scene of mine is
+  near the wall); six strides more to the ride's bound (the reach left governs; the bound only ends the loop).
+- tsc clean; `node tools/skips.mjs --check` PASS (153 rows, none new).
+- The boss folder and tests/core, 354 files, with the cure and the knight's new way: 1 failed (the Venom
+  Spray clause above), 348 passed, 5 skipped; 6,125 tests passed. After it the Venom Spray clause was
+  changed and that file and the Cracked Step Plates file run again: 42 passed. The folder was not run a third time.
+- NOT RUN: the whole `npm test` (the rule). Real-loop tests of other folders may move as these did.
+
+### NOT HELD, NAMED
+
+- No ride of the real loop rode a bent way: in the Cracked Step Plates file the knight rode the check's way
+  on 175 steps, 0 of them round a turn. The other four "can do" files do not print it. So that a real rider
+  gets clear by a bent way in the tell is held on the check's own arithmetic and the field's step
+  (moveRound) alone, and the knight's steering round a turn in can-do-ride.ts is ridden by no fight I read.
+- The five of "wrong on purpose" above.
+
+### FILES OF OTHER HANDS
+
+None changed. The core math builder's test is joined by merge, as he wrote it. The roles builder's files were
+read as probes alone.
+
+### OWED BY THIS PIECE
+
+- The roles builder's clause (c) may be turned to "the cry is told" once this is on main (his offer; told 5:59 AM).
+- A scene near the ring's wall for the bent ride's hold and clamp (NOT HELD above).
+- A fight of the real loop where a real rider rides a bent way (NOT HELD above).
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit

@@ -193,7 +193,16 @@ describe('Venom Spray\'s "can do" on the real loop (breaker-la4.ts; LA4-scorched
     console.log(say(r));
     expect(r.ended).toBe(endedBy(LOOPS_ASKED));
     expect(r.drops.filter((d) => d.laid).length).toBeGreaterThan(0);
+    const within = data.number('scorpion.spray_flank_within_L');
     for (const d of r.drops) {
+      // The wedge straight away from the Scorpion keeps him farther from the flank than the card's distance.
+      if (d.wedge >= 0 && d.laid && !Number.isNaN(d.fromFlank)) expect(d.fromFlank).toBeGreaterThan(within);
+      // A Drop he found no such wedge for is ridden by the way of can-do-ride.ts, wherever that leaves him:
+      // where it left him within the card's distance of the flank as the lines fired, the card gives the
+      // Wrench (l.43) and this clause asks nothing; it is printed. (Until Dec 11, 2026 the clause asked "no
+      // Wrench" of those Drops too, and held by the luck of the rides: the knight's new way of can-do-ride.ts
+      // moved LA4.6, fight 2, seed 20261202 to a Drop where he stood by the flank.)
+      if (d.laid && d.fromFlank <= within) continue;
       expect(d.wrench).toBe(false);
       expect(d.recovery).toBeLessThan(openTicks);
     }

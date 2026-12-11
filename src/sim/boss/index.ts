@@ -1142,6 +1142,11 @@ export type WayOut = {
   clear: { at: { x: number; y: number }; ticks: number } | null;
   /** The centre of the clear disk that counts and is in reach. */
   place: { x: number; y: number };
+  /**
+   * Only where no straight ride reaches a place and a ride bent round a solid does (placeOf, O3090): where his
+   * straight ride to the place starts, after so many ticks ridden round the solid. Left out everywhere else.
+   */
+  turn?: { at: { x: number; y: number }; ticks: number };
 };
 
 function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): WayOut | null {
@@ -1168,8 +1173,8 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   const blows = blowsOf(state, ctx, fight, tellS);
   // With no shape read by its ticks (blowsOf) that can hurt in this tell the check is the one it was, to the last place.
   if (blows.length === 0) {
-    const place = placeOf(state, ctx, fight, kit, boss, rider, reach, mark, raised, null);
-    return place === null ? null : { clear, place };
+    const found = placeOf(state, ctx, fight, kit, boss, rider, reach, mark, raised, null);
+    return found === null ? null : wayFound(clear, found);
   }
   // THE SHAPES OF OTHER BODIES, BY TIME (blowsOf). The ticks of his way: the way out of the boss's body where
   // he lay over it, then the ticks he waits where he stands, then his ride, then his stand at its end.
@@ -1246,8 +1251,8 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
         return struck(at, tick, inIt);
       };
     };
-    const place = placeOf(state, ctx, fight, kit, boss, rider, left, whole, raised, { out, strike: now + ctx.ticks(tellS), ride, struck: (at, tick) => struck(at, tick, NO_BLOWS) });
-    if (place !== null) return { clear, place };
+    const found = placeOf(state, ctx, fight, kit, boss, rider, left, whole, raised, { out, strike: now + ctx.ticks(tellS), ride, struck: (at, tick) => struck(at, tick, NO_BLOWS) });
+    if (found !== null) return wayFound(clear, found);
   }
   return null;
 }
@@ -1404,12 +1409,20 @@ function blowsOf(state: State, ctx: Ctx, fight: BossFight, tellS: number): Blow[
   return out;
 }
 
+/** What placeOf found: the place, and the turn of a ride bent round a solid where no straight ride reached one (null else). */
+type Found = { place: Vec; turn: { at: Vec; ticks: number } | null };
+
+/** The way kept of a place found: the turn is written only where the ride was bent, so every other way is as it was. */
+function wayFound(clear: WayOut['clear'], found: Found): WayOut {
+  return found.turn === null ? { clear, place: found.place } : { clear, place: found.place, turn: found.turn };
+}
+
 /**
  * The place that counts and is in reach, or null (the check of wayOutOf from the place his ride starts at).
  * `timed` is null where no shape is read by its ticks (blowsOf): the check as it was. Else no tick of his way to
  * the place, nor of his stand there to the strike, may be struck (wayOutOf).
  */
-function placeOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, boss: Enemy | undefined, rider: Vec, reach: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[], timed: Timed | null): Vec | null {
+function placeOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, boss: Enemy | undefined, rider: Vec, reach: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[], timed: Timed | null): Found | null {
   const body = ctx.data.number('rider_body_radius_L');
   const ring = fight.ring!;
   const fromSolid = kit.wayOutClearL / 2;
@@ -1458,12 +1471,110 @@ function placeOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, boss: Enemy
     if (Math.sqrt(dx * dx + dy * dy) - fromSolid > reach) continue;
     // The straight way there, for his body less the arithmetic's own width: a line of sight itself is clear.
     if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) {
-      if (ridden === undefined || ridesTo(NO_SOLIDS_IN_WAY, ring, rider, p, body, fromSolid, stride, Math.ceil(reach / stride), ridden(), stands)) return { x: p.x, y: p.y };
+      if (ridden === undefined || ridesTo(NO_SOLIDS_IN_WAY, ring, rider, p, body, fromSolid, stride, Math.ceil(reach / stride), ridden(), stands)) return { place: { x: p.x, y: p.y }, turn: null };
       continue;
     }
-    if (ridesTo(solids, ring, rider, p, body, fromSolid, stride, Math.floor(reach / stride), ridden?.(), stands)) return { x: p.x, y: p.y };
+    if (ridesTo(solids, ring, rider, p, body, fromSolid, stride, Math.floor(reach / stride), ridden?.(), stands)) return { place: { x: p.x, y: p.y }, turn: null };
+  }
+  // THE BENT RIDE (the keeper's row O3090; the lead's ruling of Dec 11, 2026, 4:24 AM MT: "A path is any path,
+  // so a check that tries straight rides alone is narrower than the plan where only a bent ride reaches the
+  // place"; ENEMIES-bosses.md l.144 "by a path clear of the ring wall, map walls, solid blocks and every mark
+  // live then"). Tried only where every ride above failed, so a way found above is found as it was, bit for bit.
+  // The rides above are steered straight at a place: a solid in the way slides him by the part of his stride
+  // along its edge alone (moveRound), and he loses the rest. A knight steered along the edge loses none.
+  // PICK (rule 3, the check "never counts him clear sooner than the game's own movement brings him clear"):
+  // for each solid in his reach and each side of it, he is steered tick by tick along the line from him that
+  // touches the solid grown by his body (pastSolid): the solid's line of sight while he is apart from it, its
+  // edge once he leans on it. Each stride is the field's own (moveRound over every solid, the ring's wall
+  // holding him, as in ridesTo), so the ride is one the game gives. After each stride the straight way is
+  // tried from where he is, with the reach he has left: to the places of the list above and to the nearest
+  // place of the floor's edge and of each edge of the mark from there. One solid a ride, one side a ride: a
+  // way that must bend round two solids in turn is not found, the strict side. To undo: return null here.
+  const strides = Math.floor(reach / stride);
+  const most = ring.r - body;
+  let open: Vec[] | null = null;
+  for (const solid of solids) {
+    if (solidGap(solid.shape, rider.x, rider.y, body) > reach) continue;
+    for (const side of SIDES) {
+      const along = ridden?.();
+      const path: Vec[] = [];
+      let x = rider.x;
+      let y = rider.y;
+      for (let i = 1; i <= strides; i++) {
+        const way = pastSolid(solid.shape, x, y, body, side);
+        if (way === null) break;
+        const next = moveRound(solids, x, y, body, way.x * stride, way.y * stride);
+        const out = hypot(next.x - ring.x, next.y - ring.y);
+        if (out > most && out > 0) {
+          next.x = ring.x + ((next.x - ring.x) / out) * most;
+          next.y = ring.y + ((next.y - ring.y) / out) * most;
+        }
+        // Held, as in ridesTo: by a solid's face or in the corner of a solid and the wall.
+        if (!placeFree(solids, next.x, next.y, body, -EDGE)) break;
+        const mx = next.x - x;
+        const my = next.y - y;
+        if (mx * mx + my * my <= EDGE * EDGE) break;
+        x = next.x;
+        y = next.y;
+        if (along !== undefined && !along(x, y, i)) break;
+        const from = { x, y };
+        path.push(from);
+        const left = reach - i * stride;
+        open ??= places.filter((p) => counts(p) && within(floor, p) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE));
+        const near: Vec[] = nearestOn(floor, from);
+        for (const edge of edges) near.push(...nearestOnEdge(edge, from));
+        const tried = near.filter((p) => counts(p) && within(floor, p) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE));
+        for (const p of tried.concat(open)) {
+          const dx = p.x - x;
+          const dy = p.y - y;
+          if (Math.sqrt(dx * dx + dy * dy) - fromSolid > left) continue;
+          if (firstHit(solids, x, y, p.x, p.y, body - EDGE) !== null) continue;
+          const found: Found = { place: { x: p.x, y: p.y }, turn: { at: from, ticks: i } };
+          if (ridden === undefined) return found;
+          // By time: one ride, its ticks in turn (Timed.ride), so the strides round the solid are read again
+          // before the straight ride from the turn is.
+          const whole = ridden();
+          let clear = true;
+          for (let k = 0; k < path.length && clear; k++) clear = whole(path[k]!.x, path[k]!.y, k + 1);
+          if (clear && ridesTo(NO_SOLIDS_IN_WAY, ring, from, p, body, fromSolid, stride, Math.ceil(reach / stride), whole, stands, i)) return found;
+        }
+      }
+    }
   }
   return null;
+}
+/** The two sides a solid is passed by (placeOf, the bent ride). */
+const SIDES: readonly (1 | -1)[] = [1, -1];
+
+/**
+ * The way a body is steered to pass a solid by a side: along the line from it that touches the solid grown
+ * by its radius, the whole solid kept on the one side of the line (sightLines gives both lines of each round
+ * end; this is the one of that side that no end of the solid reaches over). A body that leans on the solid
+ * is steered along its edge. Null where it stands on the middle of a round end.
+ */
+function pastSolid(shape: SolidShape, x: number, y: number, radius: number, side: 1 | -1): Vec | null {
+  const ends = endsOf(shape);
+  let best: Vec | null = null;
+  let least = Infinity;
+  for (const c of ends) {
+    const dx = c.x - x;
+    const dy = c.y - y;
+    const d = hypot(dx, dy);
+    if (!(d > 0)) continue;
+    const off = Math.min(1, (c.r + radius) / d);
+    const on = Math.sqrt(Math.max(0, 1 - off * off));
+    const ux = dx / d;
+    const uy = dy / d;
+    const e = { x: ux * on - side * uy * off, y: uy * on + side * ux * off };
+    // How far the solid's ends reach over the line: none of them does over the line that passes the whole solid.
+    let over = -Infinity;
+    for (const o of ends) over = Math.max(over, side * (e.x * (o.y - y) - e.y * (o.x - x)) + o.r + radius);
+    if (over < least) {
+      least = over;
+      best = e;
+    }
+  }
+  return best;
 }
 /** The straight way with no solid in it, stepped a tick a stride (placeOf). */
 const NO_SOLIDS_IN_WAY: readonly Solid[] = Object.freeze([]);
@@ -1471,13 +1582,14 @@ const NO_SOLIDS_IN_WAY: readonly Solid[] = Object.freeze([]);
 /**
  * True when a knight steered straight at a place gets his pivot within `near` of it in so many ticks, a solid
  * in his way sliding him along its edge as it does on the field (the contract's moveRound, by his body's
- * radius) and the ring's wall holding him.
+ * radius) and the ring's wall holding him. `first`: the ticks he has ridden before he sets out from `from` (the
+ * bent ride of placeOf); they count in `ticks` and in what `ridden` and `stands` are asked.
  */
-function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number, ridden?: (x: number, y: number, i: number) => boolean, stands?: (x: number, y: number, i: number) => boolean): boolean {
+function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, body: number, near: number, stride: number, ticks: number, ridden?: (x: number, y: number, i: number) => boolean, stands?: (x: number, y: number, i: number) => boolean, first = 0): boolean {
   let x = from.x;
   let y = from.y;
   const most = ring.r - body;
-  for (let i = 0; ; i++) {
+  for (let i = first; ; i++) {
     const dx = to.x - x;
     const dy = to.y - y;
     const d = Math.sqrt(dx * dx + dy * dy);

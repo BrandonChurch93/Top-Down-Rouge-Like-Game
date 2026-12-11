@@ -181,7 +181,7 @@ function ride(where: Where, seed: number, kind: Kind): Reading {
 
 function say(r: Reading): string {
   const crushes = r.crushes.map((c) => `loop ${c.loop}, ${c.plates} cooled${c.plates > 0 ? `, ${c.away.toFixed(2)} L off the nearest` : ''}${c.over ? ', the ring over a plate' : ''}${c.flashed ? ', a flash' : ''}${c.broke ? ', shattered' : ''}, recovery ${c.recovery} ticks (${c.open} open), hits ${c.hits}`).join('; ') || 'none';
-  return `READING Cracked Step Plates' "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight ${r.kind}: ${r.steps} steps, ended by ${r.ended}; Column Crushes ${r.crushes.length}: ${crushes}; told ${listOf(r.told)}; hits ${listOf(r.hits)}; ${r.burns} of the burning cracks, ${r.cold} with no crack burning; ${r.dodged} steps out of a mark`;
+  return `READING Cracked Step Plates' "can do", ${r.where.level} fight ${r.where.fight}${r.where.stronger ? ' (stronger form)' : ''}, seed ${r.seed}, the knight ${r.kind}: ${r.steps} steps, ended by ${r.ended}; Column Crushes ${r.crushes.length}: ${crushes}; told ${listOf(r.told)}; hits ${listOf(r.hits)}; ${r.burns} of the burning cracks, ${r.cold} with no crack burning; ${r.dodged} steps out of a mark, ${r.byCheck} of them by the check's own way, ${r.bent} round a turn`;
 }
 
 describe('Cracked Step Plates\' "can do" on the real loop (breaker-la6.ts; LA6-ashen-citadel.md l.28 to l.31)', () => {

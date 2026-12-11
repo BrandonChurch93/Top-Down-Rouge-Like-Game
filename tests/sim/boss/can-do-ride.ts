@@ -12,6 +12,14 @@
 // stands where he is. He reads a mark as a player does: a lane is its card's rectangle; a Quake is left by
 // its gap alone (ENEMIES-bosses.md l.280 "the gap is the way out", l.284 "ride round the Ogre to the gap"),
 // never by a hole of its band; no place in the Breaker's body or beyond the ring's wall is a way out.
+// THE CHECK'S OWN WAY (the keeper's row O3090, Dec 11, 2026). His sixteen ways read no prop: steered at a
+// place straight behind a prop, or dead on the Breaker's body, he stands held, and a tell whose way out
+// the check found round a solid hits him (measured: LA6.10, fight 1, seed 20261202, a Quake's gap behind the
+// Long prop he leaned on, and a Column Crush with the Breaker's body in his straight way). So where three
+// strides of his own way in a row each moved him less than half a stride, he rides the way the check kept
+// at the lock for the rest of that mark (BossOwn.way): straight at its place, a solid sliding him as the check's own ride is
+// slid; and where the way has a turn, round its solid by the tests' own steering (bent-ride.ts) until the
+// line to the place is clear. A knight never held rides as before, step for step.
 //
 // No number of the game is typed: the body and the lengths are read by name.
 import { levels } from '../../../src/data/index';
@@ -22,6 +30,7 @@ import { STEER_GRID, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { BossFight, Ctx, Enemy, Hazard, InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { EveryTickRider, data, start } from '../integration/bed';
+import { headingPast, lineClear, solidOfTurn } from './bent-ride';
 import { inside } from './helpers';
 
 /** The ways round the knight a place is tried in: sixteen, evenly. A limit of the tests. */
@@ -29,6 +38,8 @@ const WAYS = 16;
 export const ROUND: readonly Vec[] = Array.from({ length: WAYS }, (_, n) => ({ x: Math.cos((n * 2 * Math.PI) / WAYS), y: Math.sin((n * 2 * Math.PI) / WAYS) }));
 /** How far a way out of a mark is looked for, in lengths of the knight's body: a limit of the tests. */
 const REACH = 60;
+/** The strides of his own way in a row that move him less than half a stride before he is counted held: a limit of the tests. */
+const HELD = 3;
 
 export interface Where { level: LevelId; fight: number; stronger: boolean }
 
@@ -103,6 +114,10 @@ export interface Ridden {
   told: Map<string, number>;
   /** The steps he rode out of a mark he stood in by the way of this file. */
   dodged: number;
+  /** Of those, the steps he rode the way the check kept, his own way held by a solid. */
+  byCheck: number;
+  /** Of those again, the steps of a way with a turn in it, the turn's solid found. */
+  bent: number;
   /** The hits the knight took in the fight, by the kit card of the mark that hit him ('no card': a body, a helper). */
   hits: Map<string, number>;
 }
@@ -125,10 +140,17 @@ export function rideFight(where: Where, seed: number, loops: number, each: (step
   state.clock.wave = ticksOf(row.fights[where.fight]!.atS) - 1;
   const rider = new EveryTickRider(seed);
   const body = data.number('rider_body_radius_L');
-  const out: Ridden = { where, seed, steps: 0, ended: 'the guard', told: new Map(), dodged: 0, hits: new Map() };
+  const out: Ridden = { where, seed, steps: 0, ended: 'the guard', told: new Map(), dodged: 0, byCheck: 0, bent: 0, hits: new Map() };
   /** The kit card of each attack of the boss's whose mark was seen, by the attack's name. */
   const cardOf = new Map<string, string>();
   let steer: InputBody[] | null = null;
+  const stride = data.number('knight_ride_speed_L_s') / data.stepHz;
+  /** Where he stood as the last stride of his own way was steered, null where none was; and the strides of it in a row that held him. */
+  let dodgedFrom: Vec | null = null;
+  let held = 0;
+  /** True while he rides the way the check kept; the solid and the side of its turn, null where it has none. */
+  let byCheck = false;
+  let round: ReturnType<typeof solidOfTurn> = null;
   // The guard of the ride: half as long as the level's waves last, a length of the data.
   const cap = ticksOf(row.lengthS) / 2;
   for (let steps = 0; state.run.end === null && out.steps < cap && steps < 4 * cap; steps++) {
@@ -195,10 +217,33 @@ export function rideFight(where: Where, seed: number, loops: number, each: (step
     }
     if (asked !== null) {
       steer = asked;
+      dodgedFrom = null;
+      held = 0;
+      byCheck = false;
       continue;
     }
     if (marks.length === 0 || clear(p)) {
       steer = STAND;
+      dodgedFrom = null;
+      held = 0;
+      byCheck = false;
+      continue;
+    }
+    // THE CHECK'S OWN WAY: held on his own way, he rides the way the check kept.
+    const way = frame.way;
+    held = dodgedFrom !== null && Math.hypot(p.x - dodgedFrom.x, p.y - dodgedFrom.y) < stride / 2 ? held + 1 : 0;
+    if (!byCheck && way !== null && held >= HELD) {
+      byCheck = true;
+      round = way.turn === undefined ? null : solidOfTurn(state, boss, p, body, stride, way.turn);
+    }
+    if (byCheck && way !== null) {
+      out.dodged += 1;
+      out.byCheck += 1;
+      if (round !== null) out.bent += 1;
+      if (round !== null && !lineClear(round.shape, p, way.place, body)) {
+        const heading = headingPast(round.shape, p, body, round.side);
+        steer = steerTo(Math.cos(heading), Math.sin(heading));
+      } else steer = steerTo(way.place.x - p.x, way.place.y - p.y);
       continue;
     }
     let best: Vec | null = null;
@@ -211,6 +256,7 @@ export function rideFight(where: Where, seed: number, loops: number, each: (step
       }
     }
     out.dodged += 1;
+    dodgedFrom = best === null ? null : { ...p };
     steer = best === null ? STAND : steerTo(best.x, best.y);
   }
   return out;

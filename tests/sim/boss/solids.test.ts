@@ -259,7 +259,7 @@ describe('the way-out check counts a solid prop as a solid (BALANCE-feel.md l.32
       return a <= halfGap && away(p, centre) * Math.sin(halfGap - a) >= fromDamage;
     };
     const snap = structuredClone(f.state);
-    const said = { stayed: 0, turned: 0, charged: 0, bySolid: 0 };
+    const said = { stayed: 0, turned: 0, charged: 0, bySolid: 0, bent: 0 };
     // The rider on a line from the Ogre at the ring's middle; the second loop's gap starts a quarter turn to his left.
     for (const out of [planNumber('breaker.quake.gap_from_L') / 2, planNumber('breaker.quake.gap_from_L'), ring.r / 2]) {
       const riderAt = at(centre, 0, out);
@@ -288,9 +288,15 @@ describe('the way-out check counts a solid prop as a solid (BALANCE-feel.md l.32
         const s = hazard(f).shape as { kind: 'sector'; dir: number };
         const k = Math.round((offset - turn(s.dir + Math.PI - 0)) / step);
         expect(turn(s.dir + Math.PI)).toBeCloseTo(Math.max(0, offset - k * step));
-        // The gap it locked has a way out by the search, and no gap of a smaller turn had one.
-        expect(ways[k], `rider ${out}, solids ${JSON.stringify(solids)}: ${ways}`).not.toBe(false);
-        expect(firstSure).toBeGreaterThanOrEqual(0);
+        // The gap it locked has a way out by the search, and no gap of a smaller turn had one. Or the way
+        // kept at the lock is a bent one: a ride round a solid, which this file's search of straight lines
+        // does not read (the keeper's row O3090, the lead's ruling of Dec 11, 2026, 4:24 AM MT, "A path is any
+        // path"; wayout-bent-ride.test.ts rides every such way again). Only a solid bends a way.
+        if (ways[k] === false) {
+          expect(own(f).way?.turn, `rider ${out}, solids ${JSON.stringify(solids)}: ${ways}`).toBeDefined();
+          expect(solids.length).toBeGreaterThan(0);
+          said.bent += 1;
+        } else expect(firstSure).toBeGreaterThanOrEqual(0);
         for (let j = 0; j < k; j++) expect(ways[j], `rider ${out}, gap ${j} of ${ways}`).not.toBe(true);
         if (k === 0) said.stayed += 1;
         else said.turned += 1;
@@ -303,6 +309,8 @@ describe('the way-out check counts a solid prop as a solid (BALANCE-feel.md l.32
     expect(said.stayed).toBeGreaterThan(0);
     expect(said.turned + said.charged).toBeGreaterThan(0);
     expect(said.bySolid).toBeGreaterThan(0);
+    // A gap kept by a bent way was seen.
+    expect(said.bent).toBeGreaterThan(0);
   }, SEARCH_LIMIT_MS);
 
   it('a knight who leans on a solid that stands by the ring wall has a way out along the wall: the Charge is told at him', () => {
