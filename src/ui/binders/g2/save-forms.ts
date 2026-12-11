@@ -12,12 +12,22 @@
 // not: a form the planning lays later under its own name takes its place with no line changed here.
 // Under a banner that dims Export no tip is laid (the planning's module lays none; the press is not taken),
 // so the form with the code copied is there the form without.
+// OVER A PAUSED RIDE (floor reader 3's failing test of Dec 10, 2026, tests/app/export-tip-over-pause.test.ts; the
+// lead's s2ap): the planning composed the paused group (`save_from_pause`: Import and Delete dim) and no form
+// of it with Export's tip, so a press of Export over Pause copied and said nothing. The build composed that
+// form too; `paused` names it.
 // Not a binder: the forms are bound by ../settings.ts as every file of the screen. The call that opens a form
 // is the app's (src/app/core.ts), not this file's. Pure: no canvas, no state.
 import type { Banner } from './trouble';
 
-/** How the save stands on a page, outside a paused run: a ride kept or none, a trouble's banner or none, the code just copied or not. */
-export interface SaveStands { kept: boolean; trouble?: Banner; copied: boolean }
+/**
+ * How the save stands on a page: a ride kept or none, a trouble's banner or none, the code just copied or not;
+ * `paused`: the Settings stand over a paused ride (game-plan/GAME-PLAN-settings.md l.68: Export is "Allowed
+ * from Title, Main and Pause"; rulings/LR508.md (h): "From Pause Import and Delete are dim"). Over a paused
+ * ride the ride is the one being ridden, so `kept` says nothing there, and the planning composed the paused
+ * group under no banner (`save_from_pause`): the paused form is named by `paused` and `copied` alone.
+ */
+export interface SaveStands { kept: boolean; trouble?: Banner; copied: boolean; paused?: boolean }
 
 /** The plain group: a ride kept, no trouble, nothing copied. */
 export const PLAIN = 'group_save';
@@ -26,6 +36,8 @@ const NO_RIDE = '_no_run';
 /** The name's part of a trouble's banner. */
 const UNDER: Readonly<Record<Banner, string>> = { storage: '_cannot_save', other_tab: '_read_only' };
 const COPIED = '_export_done';
+/** The name's part of the group opened from Pause (the planning's `save_from_pause`). */
+const PAUSED = '_from_pause';
 /** The banners under which Export is dimmed, so nothing is copied and no tip is laid. */
 const DIMS_EXPORT: readonly Banner[] = ['other_tab'];
 /** The end of a moment the build composed itself (pipeline/compose/README.md; ../remap_keys.ts BUILT, held equal by the test). */
@@ -36,6 +48,8 @@ export const tipStands = (stands: SaveStands): boolean => stands.copied && !(sta
 
 /** The form's name by the planning's naming: the line of no ride, then the trouble, then the tip. */
 export function saveFormName(stands: SaveStands): string {
+  // Over a paused ride (floor reader 3's finding, Dec 10, 2026: Export copied there and said nothing): the paused group, and with the code copied its form with the tip.
+  if (stands.paused === true) return `${HEAD}${PAUSED}${stands.copied ? COPIED : ''}`;
   const name = `${HEAD}${stands.kept ? '' : NO_RIDE}${stands.trouble === undefined ? '' : UNDER[stands.trouble]}${tipStands(stands) ? COPIED : ''}`;
   return name === HEAD ? PLAIN : name;
 }

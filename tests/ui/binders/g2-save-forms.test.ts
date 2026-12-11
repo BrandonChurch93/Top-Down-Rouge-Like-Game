@@ -43,8 +43,15 @@ const SHOWN = 12;
 const FILES = carried(SCREEN);
 const TROUBLES = [undefined, ...BANNERS] as const;
 /** Every way the save stands. */
-const WAYS: SaveStands[] = [true, false].flatMap((kept) => TROUBLES.flatMap((trouble) => [false, true].map((copied) => ({ kept, ...(trouble === undefined ? {} : { trouble }), copied }))));
-const told = (way: SaveStands): string => `${way.kept ? 'a ride kept' : 'no ride kept'}, ${way.trouble ?? 'no trouble'}${way.copied ? ', the code copied' : ''}`;
+/**
+ * Every way the save stands: outside a run, each of a ride kept or none under each trouble or none, the code
+ * copied or not; and OVER A PAUSED RIDE (floor reader 3's failing test of Dec 10, 2026,
+ * tests/app/export-tip-over-pause.test.ts: Export copied there and said nothing), the code copied or not.
+ */
+const OUTSIDE: SaveStands[] = [true, false].flatMap((kept) => TROUBLES.flatMap((trouble) => [false, true].map((copied) => ({ kept, ...(trouble === undefined ? {} : { trouble }), copied }))));
+const PAUSED: SaveStands[] = [false, true].map((copied) => ({ kept: true, copied, paused: true }));
+const WAYS: SaveStands[] = [...OUTSIDE, ...PAUSED];
+const told = (way: SaveStands): string => `${way.paused === true ? 'over a paused ride' : `${way.kept ? 'a ride kept' : 'no ride kept'}, ${way.trouble ?? 'no trouble'}`}${way.copied ? ', the code copied' : ''}`;
 const WINDOWS = FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ family, size })));
 const heldIn = (family: string, size: string): string[] => FILES.filter((c) => c.family === family && c.size === size).map((c) => c.moment);
 const fileOf = (moment: string | null, family: string, size: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === family && c.size === size)?.file ?? null;
@@ -88,7 +95,7 @@ describe('the Save group of the Settings has a composed form for every way the s
       for (const way of WAYS) if (saveForm(way, held) === null) none.push(`${family}${size}: ${told(way)} (${saveFormName(way)})`);
     }
     expect(none.slice(0, SHOWN), `${none.length} ways with no form`).toEqual([]);
-    const shown = (way: SaveStands): string => JSON.stringify([way.kept, way.trouble ?? null, tipStands(way)]);
+    const shown = (way: SaveStands): string => JSON.stringify([way.kept, way.trouble ?? null, tipStands(way), way.paused === true]);
     expect(new Set(WAYS.map(saveFormName)).size).toBe(new Set(WAYS.map(shown)).size);
     expect(saveFormName(alone({}))).toBe(PLAIN);
   }, G2_READS_FILES_MS);
@@ -105,7 +112,7 @@ describe('the Save group of the Settings has a composed form for every way the s
         const form = fileOf(saveForm(way, held), family, size);
         if (form === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
         // The single things of this way, each as the planning composed it alone.
-        const singles: SaveStands[] = [...(way.kept ? [] : [alone({ kept: false })]), ...(way.trouble === undefined ? [] : [alone({ trouble: way.trouble })]), ...(tipStands(way) ? [alone({ copied: true })] : [])];
+        const singles: SaveStands[] = [...(way.kept ? [] : [alone({ kept: false })]), ...(way.trouble === undefined ? [] : [alone({ trouble: way.trouble })]), ...(way.paused === true ? [alone({ paused: true })] : []), ...(tipStands(way) ? [alone({ copied: true })] : [])];
         const want = new Set(base);
         for (const single of singles) {
           const its = keysOf(fileOf(saveForm(single, held), family, size)!);
@@ -168,6 +175,24 @@ describe('the Save group of the Settings has a composed form for every way the s
     }
     expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
     expect(seen).toBe(WINDOWS.length * WAYS.filter(tipStands).length);
+  }, G2_READS_FILES_MS);
+
+  it('OVER A PAUSED RIDE THE FORM WITH THE TIP IS THE PAUSED GROUP\'S OWN: as the page binds them, every control takes a press in the one exactly where it does in the other, Export in both, and some control is dead in both', () => {
+    const faults: string[] = [];
+    let seen = NONE;
+    for (const { family, size } of WINDOWS) {
+      const held = heldIn(family, size);
+      const [before, after] = PAUSED.map((way) => carriedOf(saveForm(way, held), family, size));
+      if (before === null || before === undefined || after === null || after === undefined) { faults.push(`${family}${size}: no form of the paused group, or none with the tip`); continue; }
+      const controls = (of: Carried): Map<string, boolean> => new Map(composedOf(of.file, boundOf(bind, SCREEN, of, viewOf({}))).controls.map((c) => [c.id, c.enabled]));
+      const [was, now] = [controls(before), controls(after)];
+      if (JSON.stringify([...was].sort()) !== JSON.stringify([...now].sort())) faults.push(`${family}${size}: the controls differ: ${JSON.stringify([...was].filter(([id, on]) => now.get(id) !== on))}`);
+      if (now.get(EXPORT) !== true) faults.push(`${family}${size}: Export takes no press in the form with the tip`);
+      if (![...now.values()].includes(false)) faults.push(`${family}${size}: no control is dead in the form with the tip`);
+      seen += 1;
+    }
+    expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
+    expect(seen).toBe(WINDOWS.length);
   }, G2_READS_FILES_MS);
 
   it('A FORM THE BUILD COMPOSED IS NAMED SO: its moment ends as the build\'s moments end, and the carry\'s list names every file of it not approved', () => {
