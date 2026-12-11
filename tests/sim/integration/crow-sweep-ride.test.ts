@@ -188,20 +188,32 @@ function endsOf(v: View, d: Pair): { near: number; far: number } {
   const half = (Math.abs(d[NONE]) * v.w + Math.abs(d[ONCE]) * v.h) / TWO;
   return { near: along(v.at, d) - half, far: along(v.at, d) + half };
 }
-/** A band as a step saw it: what hurts (a spine and its radius, or none where it is no capsule) and its mark's word, four corners (none where the mark is no box) and first step; and the view as the enemies began to move on that step. */
-interface Band { tick: number; hz: number; cls: string; phase: string; raw: number | undefined; liveAt: number; endAt: number; spine: readonly [Pair, Pair] | null; r: number; mark: string | undefined; corners: readonly Pair[] | null; from: number | undefined; view: View }
+/** The four corners of a box, in their order round it (src/sim/contract/types.ts, BoxShape: the middle plus and minus the half length, plus and minus the unit normal times the half width). */
+function ring(b: { x: number; y: number; hx: number; hy: number; w: number }): Pair[] {
+  const long = hypot(b.hx, b.hy);
+  const [nx, ny] = long > NONE ? [(-b.hy / long) * b.w, (b.hx / long) * b.w] : [NONE, NONE];
+  return [[b.x + b.hx + nx, b.y + b.hy + ny], [b.x + b.hx - nx, b.y + b.hy - ny], [b.x - b.hx - nx, b.y - b.hy - ny], [b.x - b.hx + nx, b.y - b.hy + ny]];
+}
+/** True where a point lies in a box of four corners in their order: on one side of every edge, or on an edge. A box of no ground holds no point. */
+function inside(p: Pair, box: readonly Pair[]): boolean {
+  const sides = box.map((a, i) => { const b = box[(i + ONCE) % box.length]!; return (b[NONE] - a[NONE]) * (p[ONCE] - a[ONCE]) - (b[ONCE] - a[ONCE]) * (p[NONE] - a[NONE]); });
+  return sides.some((v) => v !== NONE) && (sides.every((v) => v >= NONE) || sides.every((v) => v <= NONE));
+}
+/** How far a stretch a to b lies from a box of four corners in their order: none where it touches or lies in it. A point is a stretch of one end. */
+function fromBox(a: Pair, b: Pair, box: readonly Pair[]): number {
+  if (inside(a, box) || inside(b, box)) return NONE;
+  return Math.min(...box.map((c, i) => between(a, b, c, box[(i + ONCE) % box.length]!)));
+}
+
+/** A band as a step saw it: what hurts (the four corners of its box in their order, or none where it is no box: a band hurts by its card's rectangle, src/sim/enemies/crow.ts, the keeper's row O778) and its mark's word, four corners (none where the mark is no box) and first step; and the view as the enemies began to move on that step. */
+interface Band { tick: number; hz: number; cls: string; phase: string; raw: number | undefined; liveAt: number; endAt: number; hurt: readonly Pair[] | null; mark: string | undefined; corners: readonly Pair[] | null; from: number | undefined; view: View }
 function bandOf(h: Hazard, tick: number, view: View): Band {
   const s = h.shape;
   const m = h.mark?.shape;
-  let corners: Pair[] | null = null;
-  if (m !== undefined && m.kind === 'box') {
-    const long = hypot(m.hx, m.hy);
-    const [nx, ny] = long > NONE ? [(-m.hy / long) * m.w, (m.hx / long) * m.w] : [NONE, NONE];
-    corners = [[m.x + m.hx + nx, m.y + m.hy + ny], [m.x + m.hx - nx, m.y + m.hy - ny], [m.x - m.hx + nx, m.y - m.hy + ny], [m.x - m.hx - nx, m.y - m.hy - ny]];
-  }
+  const corners = m !== undefined && m.kind === 'box' ? ring(m) : null;
   return {
     tick, hz: h.id, cls: h.class, phase: h.phase, raw: h.raw, liveAt: h.liveAt, endAt: h.endAt,
-    spine: s.kind === 'capsule' ? [[s.x0, s.y0], [s.x1, s.y1]] : null, r: s.kind === 'capsule' ? s.r : Number.NaN, mark: h.mark?.kind, corners, from: h.mark?.from, view,
+    hurt: s.kind === 'box' ? ring(s) : null, mark: h.mark?.kind, corners, from: h.mark?.from, view,
   };
 }
 /** One step of a crow: the tick, the act's state, two ticks and bearing, its place and radius, the stun it stood under, whether a push waited on it as the enemies moved. */
@@ -341,13 +353,13 @@ function watched(): { modules: Modules; seen: Seen } {
         }
         // The knight within his reach of a live band, his safety run out, takes that hit or another on this step.
         for (const l of bands) {
-          if (l.phase !== 'live' || l.spine === null || fromStretch(him, l.spine[NONE], l.spine[ONCE]) > l.r + REACH - ROOM) continue;
+          if (l.phase !== 'live' || l.hurt === null || fromBox(him, him, l.hurt) > REACH - ROOM) continue;
           if (tick < safe) seen.safe += ONCE;
           else if (hits.some((e) => e.type === 'riderHit' && e.attack === SWEEP_NAME)) seen.landed += ONCE;
           else if (hits.length > NONE) seen.other += ONCE;
           // (A carried weapon's shield turns one to nothing and says its beat `block`: src/sim/weapons/index.ts, block.)
           else if (told.some((e) => e.type === 'weaponFired' && e.beat === 'block')) seen.blocked += ONCE;
-          else seen.unhit.push(`the step ${tick}: the knight stands ${fromStretch(him, l.spine[NONE], l.spine[ONCE])} from the spine of the live band ${l.hz}, whose radius is ${l.r}; his reach is ${REACH}, his safety ran to ${safe}, and no hit is told on this step`);
+          else seen.unhit.push(`the step ${tick}: the knight stands ${fromBox(him, him, l.hurt)} from what hurts of the live band ${l.hz}; his reach is ${REACH}, his safety ran to ${safe}, and no hit is told on this step`);
         }
       },
     },
@@ -388,9 +400,9 @@ function reachOf(b: Band, d: Pair): { rear: number; front: number; left: number;
 }
 /** The lane of a sweep: its band's mark on the band's first step, along the heading. */
 const laneOf = (s: Sweep): ReturnType<typeof reachOf> => (s.band[NONE] === undefined ? null : reachOf(s.band[NONE], headingOf(s)));
-/** True where what hurts of a band lies in a reach: both ends of its spine, drawn in by its radius. */
+/** True where what hurts of a band lies in a reach: each of its four corners. */
 function within(b: Band, d: Pair, box: { rear: number; front: number; left: number; right: number }): boolean {
-  return b.spine !== null && b.spine.every((p) => along(p, d) >= box.rear + b.r - ROOM && along(p, d) <= box.front - b.r + ROOM && across(p, d) >= box.left + b.r - ROOM && across(p, d) <= box.right - b.r + ROOM);
+  return b.hurt !== null && b.hurt.every((p) => along(p, d) >= box.rear - ROOM && along(p, d) <= box.front + ROOM && across(p, d) >= box.left - ROOM && across(p, d) <= box.right + ROOM);
 }
 /** A sweep whose band ran its live time out: seen live on the step before the one it names as its last. */
 const FAIL_TELL = 'EXPECTED FAIL (mailed to the lead and to the enemies\' builder; the row is the keeper\'s to write; the cure is the enemies\' builder\'s, in src/sim/enemies/crow.ts, `think`): the contract\'s E15 of a body\'s act, "`until` the tick it ends": on the four rides the strike of a crow begins on the step its tell named as its end';
@@ -506,7 +518,7 @@ describe.each(RIDES)(`the Crow Sweep of ${ID} beside a knight who $how, seed $se
         const who = `the sweep formed on ${s.key}, its band on the step ${b.tick}, ${b.phase}`;
         const box = reachOf(b, d);
         if (b.cls !== CLASS || b.raw === undefined || Math.abs(b.raw - raw) > ROOM) return [`${who}: of class ${b.cls} and damage ${b.raw}; the card's are ${CLASS} and ${raw}`];
-        if (box === null || !within(b, d, box)) return [`${who}: ${box === null ? 'its mark is no box' : `what hurts (a spine ${b.spine?.map((p) => p.join(', ')).join(' to ') ?? 'none'}, radius ${b.r}) does not lie in its mark, ${box.rear} to ${box.front} along the heading and ${box.left} to ${box.right} to its sides`}`];
+        if (box === null || !within(b, d, box)) return [`${who}: ${box === null ? 'its mark is no box' : `what hurts (${b.hurt === null ? 'no box' : `the corners ${b.hurt.map((p) => p.join(', ')).join(' | ')}`}) does not lie in its mark, ${box.rear} to ${box.front} along the heading and ${box.left} to ${box.right} to its sides`}`];
         if (b.phase !== 'live') continue;
         const front = lane.rear + Math.min((b.tick - b.liveAt + ONCE) * SHARE, lane.front - lane.rear);
         const rear = Math.max(front - DEPTH, lane.rear);
@@ -521,9 +533,9 @@ describe.each(RIDES)(`the Crow Sweep of ${ID} beside a knight who $how, seed $se
     none(seen.hurts.flatMap((h) => {
       const who = `the step ${h.tick}: a hit of the sweep`;
       if (h.cls !== CLASS || Math.abs(h.raw - raw) > ROOM) return [`${who} of class ${h.cls} and damage ${h.raw}; the card's are ${CLASS} and ${raw}`];
-      if (h.band === undefined || h.band.spine === null || h.band.phase !== 'live') return [`${who}, whose band before the hits was ${h.band === undefined ? 'none' : h.band.phase}`];
-      const gap = between(h.was, h.him, h.band.spine[NONE], h.band.spine[ONCE]);
-      return gap > h.band.r + REACH + ROOM ? [`${who}: the knight's way of the step (${h.was.join(', ')} to ${h.him.join(', ')}) lies ${gap} from the spine of what hurts, whose radius is ${h.band.r}; his reach is ${REACH}`] : [];
+      if (h.band === undefined || h.band.hurt === null || h.band.phase !== 'live') return [`${who}, whose band before the hits was ${h.band === undefined ? 'none' : h.band.phase}`];
+      const gap = fromBox(h.was, h.him, h.band.hurt);
+      return gap > REACH + ROOM ? [`${who}: the knight's way of the step (${h.was.join(', ')} to ${h.him.join(', ')}) lies ${gap} from what hurts; his reach is ${REACH}`] : [];
     }), 'a hit of the sweep that is not the card\'s');
     none(seen.hurts.filter((h, i) => seen.hurts.findIndex((o) => o.band?.hz === h.band?.hz) !== i).map((h) => `the step ${h.tick}: a second hit of the band ${h.band?.hz}`), 'a second hit of one sweep');
   });

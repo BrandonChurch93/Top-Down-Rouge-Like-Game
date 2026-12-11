@@ -125,6 +125,14 @@
 // the three are plain clauses, and their rows are out of tests/tools/skips.list.ts. MEASURED on
 // that join before the turn: each reported "Expect test to fail"; the stage met 30 pairs closer than the
 // separation keeps them, 85 bodies of an event and 47 bodies in a strike with a live hazard at its layings.
+// THE PHIAL'S OWN FREEZE (turned Dec 11, 2026, on the enemies' builder's reading of the join with his
+// agent/enemies-sapper, a fault of my own design set right a second time: "the rides are whole" asked
+// the four rides for a Freeze laid by the Phial, the rides met one by their luck, and under another
+// seat's cures they met none). A count is asked of a stage built to meet it: the Phial's Freeze is asked
+// of THE STAGE below, where the test's hand lays it at every step the field holds what a clause needs,
+// and its length (l.125) is asked there too, in a clause of its own; what the four rides met of it is
+// told. NOT HELD by that: that the FIELD hands the weapons `phial_freeze_s` at a Phial's touch (the hand
+// hands it here; the field's own tests are its builder's), unless a ride meets a Phial.
 // THE STAGE (added Dec 10, 2026, 1:36 PM MT, a fault of my own design set right: the four rides met (a)
 // on one ride alone, by one Phial, and under another seat's cure that ride changed and met none, so the
 // expected failure passed with the fault uncured). A fifth ride, the first level on the bed's first seed,
@@ -730,6 +738,13 @@ function met(take: (form: string, part: string) => boolean): number {
   return count;
 }
 const sum = (of: (seen: Seen) => number): number => RIDES.reduce((total, ride) => total + of(ride.seen), NONE);
+/** The Freezes some watches saw laid that a reading of "the form, who laid it" takes. */
+function laidOn(seens: readonly Seen[], take: (form: string, kind: string) => boolean): number {
+  return seens.reduce((total, seen) => total + [...seen.lays].reduce((n, [key, count]) => {
+    const [form, , kind] = key.split(/ by | \(|\) /);
+    return take(form ?? '', kind ?? '') ? n + count : n;
+  }, NONE), NONE);
+}
 
 describe('a Freeze on the real loop: the body, its clocks and its marks stand, and resume at the thaw', () => {
   it('the roster and the table of the first land name the two levels, and the data has a cap of the separation above nothing', () => {
@@ -763,11 +778,10 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     expect(sum((s) => s.markMoves), 'a mark in its tell on a frozen body').toBeGreaterThan(NONE);
     expect(sum((s) => s.thaws), 'a thaw of a body caught in a part of its card').toBeGreaterThan(NONE);
     expect(sum((s) => s.strikeBeats), 'a beat strike sent in the moves').toBeGreaterThan(NONE);
-    const laid = (take: (form: string, kind: string) => boolean): number => RIDES.reduce((total, ride) => total + [...ride.seen.lays].reduce((n, [key, count]) => {
-      const [form, , kind] = key.split(/ by | \(|\) /);
-      return take(form ?? '', kind ?? '') ? n + count : n;
-    }, NONE), NONE);
-    for (const kind of ['a weapon', 'a mutation', 'the Phial']) expect(laid((_, k) => k === kind), `a Freeze laid by ${kind}`).toBeGreaterThan(NONE);
+    const laid = (take: (form: string, kind: string) => boolean): number => laidOn(RIDES.map((ride) => ride.seen), take);
+    for (const kind of ['a weapon', 'a mutation']) expect(laid((_, k) => k === kind), `a Freeze laid by ${kind}`).toBeGreaterThan(NONE);
+    // The Phial's is the stage's to meet (the head of this file, THE PHIAL'S OWN FREEZE): what the rides met of it is told, asked of nothing.
+    console.log(`a Freeze laid by the Phial on the four rides: ${laid((_, k) => k === 'the Phial')}; on the stage, by the test's hand: ${laidOn([STAGE.watch], (_, k) => k === 'the Phial')}`);
     expect(laid((form, kind) => !SHARED.includes(form) && kind === 'a weapon'), 'a weapon\'s Freeze at its whole length').toBeGreaterThan(NONE);
     expect(laid((form, kind) => SHARED.includes(form) && kind === 'a weapon'), 'a weapon\'s Freeze at the share').toBeGreaterThan(NONE);
     expect(sum((s) => s.again), 'a Freeze laid again on a body after its last').toBeGreaterThan(NONE);
@@ -886,6 +900,11 @@ describe('a Freeze on the real loop: the body, its clocks and its marks stand, a
     expect(watch.standing + watch.heldBack + watch.unshown, 'a live hazard that stood with its held body').toBeGreaterThan(NONE);
     expect(watch.resumesStrike, 'a thaw of a strike that stood with its body').toBeGreaterThan(NONE);
     expect(seen.eventThaws, 'a thaw of a body of an event the stage froze').toBeGreaterThan(NONE);
+    expect(laidOn([watch], (_, kind) => kind === 'the Phial'), 'a Freeze the watch saw laid by the Phial on the stage').toBeGreaterThan(NONE);
+  });
+
+  it('l.125 on the stage: a Freeze the test\'s hand lays as the Phial\'s (phial_freeze_s handed to the weapons, as the field hands it) stands for that length in whole steps, times boss_freeze_resistance on an elite, a giant or a boss; and a weapon\'s and a mutation\'s there for theirs', () => {
+    expect(STAGE.watch.length.slice(NONE, SAID).join('\n')).toBe('');
   });
 
   it('on the stage the strike stands with its body, as on the rides: the clauses of a mark in its tell, of a live hazard, of its thaw and of the beats find nothing', () => {

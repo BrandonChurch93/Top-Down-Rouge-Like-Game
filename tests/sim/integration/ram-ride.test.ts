@@ -193,20 +193,32 @@ function between(a: Pair, b: Pair, c: Pair, d: Pair): number {
   return Math.min(fromStretch(a, c, d), fromStretch(b, c, d), fromStretch(c, a, b), fromStretch(d, a, b));
 }
 
-/** A lane of the card as a step saw it: what hurts (a spine and its radius, or none where it is no capsule) and its mark's four corners (none where the mark is no box). */
-interface Lane { hz: number; owner: number; card: string | undefined; cls: string; phase: string; raw: number | undefined; liveAt: number; endAt: number; spine: readonly [Pair, Pair] | null; r: number; mark: string | undefined; corners: readonly Pair[] | null }
+/** The four corners of a box, in their order round it (src/sim/contract/types.ts, BoxShape: the middle plus and minus the half length, plus and minus the unit normal times the half width). */
+function ring(b: { x: number; y: number; hx: number; hy: number; w: number }): Pair[] {
+  const long = hypot(b.hx, b.hy);
+  const [nx, ny] = long > NONE ? [(-b.hy / long) * b.w, (b.hx / long) * b.w] : [NONE, NONE];
+  return [[b.x + b.hx + nx, b.y + b.hy + ny], [b.x + b.hx - nx, b.y + b.hy - ny], [b.x - b.hx - nx, b.y - b.hy - ny], [b.x - b.hx + nx, b.y - b.hy + ny]];
+}
+/** True where a point lies in a box of four corners in their order: on one side of every edge, or on an edge. A box of no ground holds no point. */
+function inside(p: Pair, box: readonly Pair[]): boolean {
+  const sides = box.map((a, i) => { const b = box[(i + ONCE) % box.length]!; return (b[NONE] - a[NONE]) * (p[ONCE] - a[ONCE]) - (b[ONCE] - a[ONCE]) * (p[NONE] - a[NONE]); });
+  return sides.some((v) => v !== NONE) && (sides.every((v) => v >= NONE) || sides.every((v) => v <= NONE));
+}
+/** How far a stretch a to b lies from a box of four corners in their order: none where it touches or lies in it. A point is a stretch of one end. */
+function fromBox(a: Pair, b: Pair, box: readonly Pair[]): number {
+  if (inside(a, box) || inside(b, box)) return NONE;
+  return Math.min(...box.map((c, i) => between(a, b, c, box[(i + ONCE) % box.length]!)));
+}
+
+/** A lane of the card as a step saw it: what hurts (the four corners of its box in their order, or none where it is no box: a lane hurts by its card's rectangle, src/sim/enemies/charger.ts, laneOf and advance, the keeper's row O778) and its mark's four corners (none where the mark is no box). */
+interface Lane { hz: number; owner: number; card: string | undefined; cls: string; phase: string; raw: number | undefined; liveAt: number; endAt: number; hurt: readonly Pair[] | null; mark: string | undefined; corners: readonly Pair[] | null }
 function laneOf(h: Hazard): Lane {
   const s = h.shape;
   const m = h.mark?.shape;
-  let corners: Pair[] | null = null;
-  if (m !== undefined && m.kind === 'box') {
-    const long = hypot(m.hx, m.hy);
-    const [nx, ny] = long > NONE ? [(-m.hy / long) * m.w, (m.hx / long) * m.w] : [NONE, NONE];
-    corners = [[m.x + m.hx + nx, m.y + m.hy + ny], [m.x + m.hx - nx, m.y + m.hy - ny], [m.x - m.hx + nx, m.y - m.hy + ny], [m.x - m.hx - nx, m.y - m.hy - ny]];
-  }
+  const corners = m !== undefined && m.kind === 'box' ? ring(m) : null;
   return {
     hz: h.id, owner: h.ownerId, card: h.card, cls: h.class, phase: h.phase, raw: h.raw, liveAt: h.liveAt, endAt: h.endAt,
-    spine: s.kind === 'capsule' ? [[s.x0, s.y0], [s.x1, s.y1]] : null, r: s.kind === 'capsule' ? s.r : Number.NaN, mark: h.mark?.kind, corners,
+    hurt: s.kind === 'box' ? ring(s) : null, mark: h.mark?.kind, corners,
   };
 }
 /** One step of a charge: the tick, the act's state and two ticks, the body's place and bearing, the stun it stood under, whether a push waited on it as the enemies moved, its lanes of the card. */
@@ -335,7 +347,7 @@ function watched(): { modules: Modules; seen: Seen } {
         }
         // The knight within his reach of a live lane, his safety run out, takes that hit or another on this step.
         for (const l of lanes) {
-          if (l.phase !== 'live' || l.spine === null || fromStretch(him, l.spine[NONE], l.spine[ONCE]) > l.r + REACH - ROOM) continue;
+          if (l.phase !== 'live' || l.hurt === null || fromBox(him, him, l.hurt) > REACH - ROOM) continue;
           if (tick < safe) seen.safe += ONCE;
           else if (hits.some((e) => e.type === 'riderHit' && e.attack === RAM_NAME && e.from === l.owner)) seen.landed += ONCE;
           else if (hits.length > NONE) seen.other += ONCE;
@@ -344,7 +356,7 @@ function watched(): { modules: Modules; seen: Seen } {
             seen.blocked += ONCE;
             seen.shield.push(`the step ${tick}, by ${sent.slice(from).flatMap((e) => (e.type === 'weaponFired' && e.beat === 'block' ? [e.weapon] : [])).join(' and ')}`);
           }
-          else seen.unhit.push(`the step ${tick}: the knight stands ${fromStretch(him, l.spine[NONE], l.spine[ONCE])} from the spine of the live lane ${l.hz} of the body ${l.owner}, whose radius is ${l.r}; his reach is ${REACH}, his safety ran to ${safe}, and no hit is told on this step (told in the taking: ${sent.slice(from).map((e) => (e.type === 'weaponFired' ? `${e.weapon} ${e.beat}` : e.type)).join(', ') || 'nothing'}; the model's way ${state.meta.start.modelWay === true ? 'on' : 'off'})`);
+          else seen.unhit.push(`the step ${tick}: the knight stands ${fromBox(him, him, l.hurt)} from what hurts of the live lane ${l.hz} of the body ${l.owner}; his reach is ${REACH}, his safety ran to ${safe}, and no hit is told on this step (told in the taking: ${sent.slice(from).map((e) => (e.type === 'weaponFired' ? `${e.weapon} ${e.beat}` : e.type)).join(', ') || 'nothing'}; the model's way ${state.meta.start.modelWay === true ? 'on' : 'off'})`);
         }
       },
     },
@@ -390,9 +402,9 @@ function reachOf(c: Charge, l: Lane): { rear: number; front: number; side: numbe
   const s = l.corners.map((p) => Math.abs(across(p, origin(c), bearing(c))));
   return { rear: Math.min(...a), front: Math.max(...a), side: Math.max(...s) };
 }
-/** True where what hurts of a lane lies in its mark: both ends of its spine, drawn in by its radius. */
+/** True where what hurts of a lane lies in its mark: each of its four corners. */
 function within(c: Charge, l: Lane, box: { rear: number; front: number; side: number }): boolean {
-  return l.spine !== null && l.spine.every((p) => along(p, origin(c), bearing(c)) >= box.rear + l.r - ROOM && along(p, origin(c), bearing(c)) <= box.front - l.r + ROOM && Math.abs(across(p, origin(c), bearing(c))) <= box.side - l.r + ROOM);
+  return l.hurt !== null && l.hurt.every((p) => along(p, origin(c), bearing(c)) >= box.rear - ROOM && along(p, origin(c), bearing(c)) <= box.front + ROOM && Math.abs(across(p, origin(c), bearing(c))) <= box.side + ROOM);
 }
 
 describe('the plan\'s words of the Ram', () => {
@@ -484,7 +496,7 @@ describe.each(RIDES)(`the Ram of ${ID} beside a knight who $how, seed $seed`, ({
       if (l.liveAt !== r.until || l.endAt - l.liveAt !== STRIKE) return [`${who}: its lane is live from ${l.liveAt} to ${l.endAt}; the tell ends on ${r.until} and the strike has ${STRIKE} steps`];
       const box = reachOf(c, l);
       if (box === null || Math.abs(box.rear) > ROOM || Math.abs(box.front - LEN) > ROOM || Math.abs(box.side - HALF) > ROOM) return [`${who}: its mark reaches from ${box?.rear} to ${box?.front} along and ${box?.side} to a side; the lane is ${LEN} by ${WIDTH}`];
-      return within(c, l, box) ? [] : [`${who}: what hurts (a spine ${l.spine?.map((p) => p.join(', ')).join(' to ')}, radius ${l.r}) lies beyond its mark`];
+      return within(c, l, box) ? [] : [`${who}: what hurts (${l.hurt === null ? 'no box' : `the corners ${l.hurt.map((p) => p.join(', ')).join(' | ')}`}) lies beyond its mark`];
     })), 'a step of a tell whose lane is not the card\'s');
   });
 
@@ -528,7 +540,7 @@ describe.each(RIDES)(`the Ram of ${ID} beside a knight who $how, seed $seed`, ({
       if (l.phase !== 'live' || l.mark !== 'lane' || box === null) return [`${who}: its lane says phase ${l.phase}, mark ${l.mark}${box === null ? ', no box' : ''}`];
       if (Math.abs(box.front - front) > ROOM || Math.abs(box.side - HALF) > ROOM) return [`${who}: its mark's leading edge is ${box.front} along and it reaches ${box.side} to a side; the body stands ${front} along and the lane is ${WIDTH} wide`];
       if (box.rear < -ROOM || box.rear > Math.max(front - DEPTH, NONE) + ROOM || box.rear < Math.max(front - DEPTH - SHARE, NONE) - ROOM) return [`${who}: its mark's rear edge is ${box.rear} along; the front is ${front}, the depth ${DEPTH} and a step's share ${SHARE}`];
-      return within(c, l, box) ? [] : [`${who}: what hurts (a spine ${l.spine?.map((p) => p.join(', ')).join(' to ')}, radius ${l.r}) lies beyond its mark`];
+      return within(c, l, box) ? [] : [`${who}: what hurts (${l.hurt === null ? 'no box' : `the corners ${l.hurt.map((p) => p.join(', ')).join(' | ')}`}) lies beyond its mark`];
     })), 'a step of a strike whose front is not the card\'s');
   });
 
@@ -540,9 +552,9 @@ describe.each(RIDES)(`the Ram of ${ID} beside a knight who $how, seed $seed`, ({
       const row = c?.rows.find((r) => r.tick === h.tick);
       if (c === undefined || row === undefined || row.state !== 'strike') return [`${who}, which is ${row === undefined ? 'in no charge' : `in its ${row.state}`} on that step`];
       if (h.cls !== CLASS || Math.abs(h.raw - raw) > ROOM) return [`${who} of class ${h.cls} and damage ${h.raw}; the card's are ${CLASS} and ${raw}`];
-      if (h.lane === undefined || h.lane.spine === null || h.lane.phase !== 'live') return [`${who}, whose lane before the hits was ${h.lane === undefined ? 'none' : h.lane.phase}`];
-      const gap = between(h.was, h.him, h.lane.spine[NONE], h.lane.spine[ONCE]);
-      return gap > h.lane.r + REACH + ROOM ? [`${who}: the knight's way of the step (${h.was.join(', ')} to ${h.him.join(', ')}) lies ${gap} from the spine of what hurts, whose radius is ${h.lane.r}; his reach is ${REACH}`] : [];
+      if (h.lane === undefined || h.lane.hurt === null || h.lane.phase !== 'live') return [`${who}, whose lane before the hits was ${h.lane === undefined ? 'none' : h.lane.phase}`];
+      const gap = fromBox(h.was, h.him, h.lane.hurt);
+      return gap > REACH + ROOM ? [`${who}: the knight's way of the step (${h.was.join(', ')} to ${h.him.join(', ')}) lies ${gap} from what hurts; his reach is ${REACH}`] : [];
     }), 'a hit of the Ram that is not the card\'s');
     none(seen.hurts.filter((h, i) => seen.hurts.findIndex((o) => o.from === h.from && chargeAt(o.from, o.tick) === chargeAt(h.from, h.tick)) !== i).map((h) => `the step ${h.tick}: a second hit of one charge of the body ${h.from}`), 'a second hit of one charge');
   });

@@ -42,7 +42,7 @@
 //     reader of the solids (`firstHit` over `solidsOf`, the solids that stop this body by the contract's
 //     words) finds a solid entered at a share of it carries its body along that line no farther than the
 //     share and a step of its own;
-//   l.112, the same: a push on whose line the reader finds no solid, on a body in no tell and no strike,
+//   l.112, the same: a push on whose line the reader finds no solid and whose end lies in none, on a body in no tell and no strike,
 //     with no ring locked, carries its body along its line by its whole length, less a step of its own;
 //   the watch moved nothing; and the bed's guards find no fault.
 // A STEP OF ITS OWN is the watch's bound, no figure of the rule: a body walks and is parted from its
@@ -51,6 +51,16 @@
 // on a free line a body lay a little farther off the push alone than the longest step with no push, so
 // the single longest step is too tight a bound, and the first writing of this file counted such pushes
 // "short" that were not (the figures: work/INTEGRATION.md).
+// A LINE THAT BEGINS ON AN EDGE is no free line (turned Dec 11, 2026, on the enemies' builder's reading of
+// the join with his agent/enemies-sapper: this file read such a line as free and asked the body its whole
+// push). A move lays a body on a solid's edge to within the rounding, on either side of it, and the
+// contract's reader finds no entry on a path that begins a rounding inside the edge and goes on into the
+// solid (src/sim/contract/solids.ts, firstHit: "at the mercy of the rounding"). So where the reader finds
+// no solid on the line, the push's END is asked by the contract's own measure (`liesInSolid`, the body's
+// circle at the end of the whole push): an end that lies in a solid makes the line one that ENTERS a
+// solid, at the share none, and its body is asked to go no farther along it than a step of its own
+// (the enemies' pick and its cure, src/sim/enemies/clip.ts, `solidShare` and `endsIn`: "pushed into it,
+// it takes nothing"). Counted apart in the telling.
 // A SOLID LEFT is asked of nothing: a body that stands against a solid and is pushed off it (the reader
 // says share 0 and a normal along the push) is the enemies' own pick (src/sim/enemies/clip.ts); counted.
 // NOT HELD HERE: the clip at the wall of a locked ring (no ring locks in these halves) and at a guard's
@@ -65,7 +75,7 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { catalogue, proseNumber, rosters } from '../../../src/data/index';
-import { GATE_PASSER, ZOOM_NONE, buildModules, firstHit, fliersSolids, levelId, solidsOf, stopsGround, ticksOf } from '../../../src/sim/index';
+import { GATE_PASSER, ZOOM_NONE, buildModules, firstHit, fliersSolids, levelId, liesInSolid, solidsOf, stopsGround, ticksOf } from '../../../src/sim/index';
 import type { Enemy, Modules, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, StandRider, bedRun, data, start } from './bed';
 import type { BedRider, BedRun } from './bed';
@@ -127,10 +137,10 @@ interface Waited {
   along: number; way: Way; ring: boolean;
 }
 /**
- * The line of a push by the contract's reader: `free`, no solid on it; `entered`, a solid met at the share
- * `t` of it, the push going into the solid; `left`, the body stands against a solid and the push goes off it.
+ * The line of a push by the contract's reader: `free`, no solid on it and the end of the push in none; `entered`, a solid met at the share
+ * `t` of it, the push going into the solid (`edge`: begun on its edge, the reader finding no entry and the end of the push lying in it); `left`, the body stands against a solid and the push goes off it.
  */
-interface Way { is: 'free' | 'entered' | 'left'; t: number }
+interface Way { is: 'free' | 'entered' | 'left'; t: number; edge?: boolean }
 /** The solids that stop a body, by the contract's words (src/sim/contract/solids.ts): a flier's, a gate passer's, or all. */
 function solidsFor(state: State, e: Enemy): ReturnType<typeof solidsOf> {
   const all = solidsOf(state);
@@ -138,8 +148,10 @@ function solidsFor(state: State, e: Enemy): ReturnType<typeof solidsOf> {
   return e.passesGates === true ? all.filter((solid) => stopsGround(solid, GATE_PASSER)) : all;
 }
 function wayOf(state: State, e: Enemy, push: Waiting): Way {
-  const hit = firstHit(solidsFor(state, e), e.pos.x, e.pos.y, e.pos.x + push.x, e.pos.y + push.y, e.radius);
-  if (hit === null) return { is: 'free', t: ONCE };
+  const solids = solidsFor(state, e);
+  const hit = firstHit(solids, e.pos.x, e.pos.y, e.pos.x + push.x, e.pos.y + push.y, e.radius);
+  // A line that begins on an edge (the head of this file): the reader finds no entry, and the end of the whole push lies in a solid.
+  if (hit === null) return solids.some((solid) => liesInSolid(solid.shape, e.pos.x + push.x, e.pos.y + push.y, e.radius)) ? { is: 'entered', t: NONE, edge: true } : { is: 'free', t: ONCE };
   const out = hit.nx * push.x + hit.ny * push.y;
   if (hit.t > NONE || out < NONE) return { is: 'entered', t: hit.t };
   return { is: out > NONE ? 'left' : 'entered', t: hit.t };
@@ -304,7 +316,7 @@ describe(`the push table on ${ID}: a body is pushed by its class's share, in one
       console.log(`  he ${how}, seed ${seed}: ${run.steps} steps; ${watch.asks.length} askings: `
         + Object.entries(ROWS).map(([name, is]) => `${name} ${watch.asks.filter(is).length}`).join(', ')
         + `; a regular in a tell or a strike answered nothing ${cardedAsks.filter((a) => a.share === NONE).length}, its class's share ${cardedAsks.filter((a) => a.share !== NONE).length}`
-        + `; ${watch.waited.length} pushes waited at a move, of lengths ${lengths.join(' ')} L; on a line that enters a solid ${watch.waited.filter(enters).length}, that leaves one ${watch.waited.filter(leaves).length}, on a free line ${watch.waited.filter(open).length}`
+        + `; ${watch.waited.length} pushes waited at a move, of lengths ${lengths.join(' ')} L; on a line that enters a solid ${watch.waited.filter(enters).length} (of them begun on its edge, the end of the push in it: ${watch.waited.filter((w) => w.way.edge === true).length}), that leaves one ${watch.waited.filter(leaves).length}, on a free line ${watch.waited.filter(open).length}`
         + `; the farthest a body on a free line lay off its push alone: ${Math.max(NONE, ...watch.waited.filter(open).map((w) => w.rest)).toFixed(TWO + TWO)} L; the nearest any came to its bound, a step of its own: ${Math.min(...watch.waited.filter(open).map((w) => ownStep(watch, w.kind) - w.rest)).toFixed(TWO + TWO)} L`
         + `; the enemies' push called on ${watch.door.size} steps`);
       expect(run.steps, `he ${how}, seed ${seed}`).toBe(WATCH);

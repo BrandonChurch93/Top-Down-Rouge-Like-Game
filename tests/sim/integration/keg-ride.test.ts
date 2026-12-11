@@ -65,6 +65,15 @@
 // after it the loop's events of the call and the same again; and it reads, on their way, the hits the field
 // sends `enemies.damage` within the call (the body's id and the amount), writing nothing. A TOUCH is a call that sent a
 // `pickupCollected` of the Keg's kind.
+// A PROP THAT FALLS IN THE CALL OF A TOUCH BY ANOTHER LAW (turned Dec 11, 2026, on the enemies' builder's
+// reading of the join with his agent/enemies-sapper, the stage on LA1.7, step 12780: this file counted the
+// props before and after the call, and one fell there that the Keg did not take). In the same call of
+// `collect` the field breaks a prop by two laws of its own (src/sim/field/index.ts): one the knight's body
+// circle touches (`collect`, its PICK; `rider_body_radius_L`), and one whose circle reaches the band of a
+// locked ring (`clearBand`, `boss_arena_band_L`, the lead's ruling of Dec 6, 2026, 12:53 AM MT); and a
+// weapon's hit may ask the field for one within the call (`hitProp`, read on its way by the watch). So
+// "no damage to terrain" is asked BY NAME: a prop that stood before the touch under none of the three and
+// is gone after it is the Keg's. The three are counted in the telling, asked of nothing here.
 // One clause a test: see the tests' own names.
 // NOT HELD HERE: a giant open from behind (its opening is its module's own bag, not read here); a part (the field's pick of its pair; tests/sim/field/keg-part.test.ts,
 // keg-staff.test.ts, keg-standard.test.ts); that a hit above the plain one is Rot's; what a phase gate
@@ -75,6 +84,7 @@
 // the bed's, every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
+import { proseNumber } from '../../../src/data/index';
 import { PICKUP, tacticalCount } from '../../../src/sim/field/index';
 import { STEER_GRID, ZOOM_NONE, buildModules, levelId, ticksOf } from '../../../src/sim/index';
 import type { Ctx, Enemy, EnemyHit, EnemyHitResult, InputBody, LevelId, Modules, RunStart, SimEvent, State } from '../../../src/sim/index';
@@ -97,6 +107,10 @@ const PAIRS = data.numbers('keg_large_hit_by_class');
 const shareOf = (cls: string): number => PAIRS[LARGE.indexOf(cls) * TWO]!;
 const capOf = (cls: string): number => PAIRS[LARGE.indexOf(cls) * TWO + ONCE]!;
 const CAP = data.number('keg_field_cap');
+/** The knight's body, by which the field breaks a prop he touches (src/sim/field/index.ts, `collect`, its PICK). */
+const BODY = data.number('rider_body_radius_L');
+/** The band of a locked ring's wall, in which the field breaks a prop (src/sim/field/index.ts, `clearBand`, the lead's ruling of Dec 6, 2026, 12:53 AM MT). */
+const BAND = proseNumber('boss_arena_band_L');
 /** The stage's while between two Kegs of its hand: a length the data names, the stage's own choice. */
 const WHILE = ticksOf(data.number('food_carrier_fallback_s'));
 
@@ -165,6 +179,8 @@ interface Seen {
   off: number; offGone: number; warded: number; parts: number; twice: number; most: number;
   /** Kegs that were not on the field before a call of `collect` and lie loose after it (a drop of that call: a carrier the call killed, a prop the knight's touch broke), and the steps of the touches whose call left one. */
   born: number; bornAt: number[];
+  /** Props gone in the call of a touch by a law that is not the Keg's: one the knight's own body touched before it; one in the band of a locked ring before it; one a weapon's hit asked the field for within the call (`hitProp`). */
+  broke: number; banded: number; struck: number;
   /** Hits of the Keg on the body of a fight that stood open at the touch, and of them those on a body whose health stood above what the field sent; hits that took the last of a body's health, less than the plain hit. */
   openMet: number; openRoom: number; last: number;
   /** Hits on a body of the four classes that showed Rot, its fight not open, and of them those above the plain hit: told, asked of no clause. */
@@ -183,12 +199,14 @@ function watched(): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
     touches: [], bodies: new Map(), ordinary: NONE, large: new Map(), plainHit: NONE, above: NONE, under: NONE, died: NONE,
-    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, born: NONE, bornAt: [], openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
+    off: NONE, offGone: NONE, warded: NONE, parts: NONE, twice: NONE, most: NONE, born: NONE, bornAt: [], broke: NONE, banded: NONE, struck: NONE, openMet: NONE, openRoom: NONE, last: NONE, rotMet: NONE, rotAbove: NONE, rotRoom: NONE,
     kills: [], hits: [], size: [], openSize: [], openTook: [], rotPlain: [], sent: [], plain: [], left: [], friend: [], terrain: [], taken: [], lies: [], cap: [],
   };
   /** The loose Kegs after the last call; the Keg's hits the field sent within the call that runs, by the body's id. */
   let lay = new Map<number, string>();
   let sends: Map<number, number[]> | null = null;
+  /** The props a weapon's hit asked the field to break within the call that runs. */
+  let struck: Set<number> | null = null;
   const modules: Modules = {
     ...real,
     enemies: {
@@ -200,6 +218,11 @@ function watched(): { modules: Modules; seen: Seen } {
     },
     field: {
       ...real.field,
+      hitProp(...args: Parameters<NonNullable<Modules['field']['hitProp']>>): boolean {
+        const [, , prop] = args;
+        struck?.add(prop);
+        return real.field.hitProp?.(...args) ?? false;
+      },
       collect(state: State, ctx: Ctx): void {
         // The loop's list of the step's events, read and not written; with none to read no touch is seen.
         const sent = (ctx as Ctx & { events?: readonly SimEvent[] }).events ?? [];
@@ -207,7 +230,16 @@ function watched(): { modules: Modules; seen: Seen } {
         const tick = state.clock.tick;
         const before = state.enemies.filter((e) => !e.gone).map((e) => ({ id: e.id, form: e.form, hpClass: e.hpClass, hp: e.hp, maxHp: e.maxHp, aimed: e.targetable, on: onScreen(state, e), open: openBody(state, e), rot: (e.shown ?? []).includes('rot') }));
         const knight = state.rider.hp;
-        const props = state.field.props.length;
+        // The props that stand, and of each whether one of the field's own two laws breaks it in this call, by the
+        // field's own sums (src/sim/field/index.ts): the knight's body circle touches it (`collect`, its PICK: "a
+        // prop breaks when the rider's body circle touches it"), or its circle reaches the band of a locked ring
+        // (`clearBand`, called first in `collect`). Neither the knight nor a ring moves within the call.
+        const ring = state.boss?.ring;
+        const props = state.field.props.map((p) => {
+          const [dx, dy, r] = [p.pos.x - state.rider.pos.x, p.pos.y - state.rider.pos.y, BODY + p.radius];
+          const off = ring && ring.locked ? Math.sqrt((p.pos.x - ring.x) * (p.pos.x - ring.x) + (p.pos.y - ring.y) * (p.pos.y - ring.y)) : null;
+          return { id: p.id, touched: dx * dx + dy * dy <= r * r, banded: off !== null && ring != null && off + p.radius > ring.r && off - p.radius < ring.r + BAND };
+        });
         const loose = looseKegs(state);
         // A Keg that lay loose after the last call lies where it lay.
         for (const p of loose) {
@@ -220,9 +252,12 @@ function watched(): { modules: Modules; seen: Seen } {
         if (all > CAP) seen.cap.push(`the step ${tick}: the field holds ${all} Kegs, reserved and loose; the cap is ${CAP}`);
 
         sends = new Map();
+        struck = new Set();
         real.field.collect(state, ctx);
         const sentTo = sends;
+        const hitIn = struck;
         sends = null;
+        struck = null;
 
         const news = sent.slice(from);
         const told = news.filter((event) => event.type === 'pickupCollected' && event.kind === PICKUP.keg).length;
@@ -242,7 +277,13 @@ function watched(): { modules: Modules; seen: Seen } {
         if (born.length > NONE) seen.bornAt.push(tick);
         if (went.length !== told) seen.taken.push(`the step ${tick}: the touch told ${told} of the Keg; of the ${loose.length} that lay loose before it ${went.length} are gone after it (new in the call: ${born.length})`);
         if (state.rider.hp < knight) seen.friend.push(`the step ${tick}: the knight's health was ${knight} before the touch and is ${state.rider.hp} after`);
-        if (state.field.props.length < props) seen.terrain.push(`the step ${tick}: ${props} props stood before the touch and ${state.field.props.length} after`);
+        // "No damage to terrain": a prop gone in the call fell by one of the field's two laws or by a weapon's hit told through `hitProp`, each counted; any other is the Keg's.
+        const fell = props.filter((p) => !state.field.props.some((q) => q.id === p.id));
+        seen.banded += fell.filter((p) => p.banded).length;
+        seen.broke += fell.filter((p) => !p.banded && p.touched).length;
+        seen.struck += fell.filter((p) => !p.banded && !p.touched && hitIn.has(p.id)).length;
+        const bare = fell.filter((p) => !p.banded && !p.touched && !hitIn.has(p.id));
+        if (bare.length > NONE) seen.terrain.push(`the step ${tick}: the props ${bare.map((p) => p.id).join(', ')} stood before the touch, out of the reach of the knight's own body and of the band of a locked ring, no weapon's hit asked the field for them within the call, and they are gone after it (${props.length} stood before it, ${state.field.props.length} after)`);
         for (const b of before) {
           const e = state.enemies.find((x) => x.id === b.id);
           const gone = e === undefined || e.gone;
@@ -452,7 +493,7 @@ const ROT_STAGE = (() => {
 })();
 /** A ride's line of what it met. */
 function lineOf(name: string, steps: number, sought: number, s: Seen): string {
-  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}; Kegs new in a call ${s.born}, at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}, where Rot's raise could show ${s.rotRoom}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
+  return `${name}: ${steps} steps, ${sought} askings steered at a Keg; touches ${s.touches.length} (of more than one Keg ${s.twice}; Kegs new in a call ${s.born}, props gone in the call of a touch: by the knight's own body ${s.broke}, in the band of a locked ring ${s.banded}, by a weapon's hit ${s.struck}; Kegs new at a touch on the steps ${s.bornAt.slice(NONE, SAID).join(', ') || 'none'}), the first on the steps ${s.touches.slice(NONE, SAID).join(', ') || 'none'}; ordinary bodies on the screen at a touch ${s.ordinary}; of the four classes ${[...s.large].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'} (hits of the plain size ${s.plainHit}, above it ${s.above}, under it ${s.under}, the last of a body's health ${s.last}; on the body of an open fight ${s.openMet}, of them with health above what was sent ${s.openRoom}; on a body that showed Rot, its fight not open ${s.rotMet}, above the plain hit ${s.rotAbove}, where Rot's raise could show ${s.rotRoom}; gone in the step ${s.died}); off the screen ${s.off} (gone in the step ${s.offGone}); on it and not to be aimed at ${s.warded}; parts ${s.parts}; the most Kegs on the field ${s.most}; the bodies at the touches: ${[...s.bodies].sort().map(([k, v]) => `${k} x${v}`).join('; ') || 'none'}`;
 }
 /** The finds of a clause, of the rides and of the stage. */
 const finds = (of: (seen: Seen) => string[]): string => [
@@ -542,7 +583,7 @@ describe('the Powder Keg on the real loop: its touch kills the ordinary bodies o
     expect(finds((s) => s.left)).toBe('');
   });
 
-  it('l.124, "no damage to terrain or friendly units": a touch lowers the knight\'s health by nothing and takes no prop from the field', () => {
+  it('l.124, "no damage to terrain or friendly units": a touch lowers the knight\'s health by nothing and takes no prop from the field: one that falls in its call falls by the field\'s own law of the knight\'s body or of a locked ring\'s band, or by a weapon\'s hit', () => {
     expect(finds((s) => s.friend)).toBe('');
     expect(finds((s) => s.terrain)).toBe('');
   });
