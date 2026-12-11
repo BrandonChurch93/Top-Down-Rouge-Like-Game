@@ -42,6 +42,31 @@ l.125, first cell: `assets-src/fx-status/original/st1_marks_bare.png` (the tool'
 l.126, first cell: `assets-src/fx-status/original/st2_marks_badge.png` (the tool's file, untouched; sha256 `68b53e611fb1e2e9a5288e6ae1489f3d49cb358912663e5930e515e08400bfd6`): the status marks' reference ST2, the same shapes on a round badge. The four-pointed star of its fourth badge is CUT from it by `src/world/marks/dev/status-cut.mjs`, which checks this sha256 before it cuts and stops if it differs, into `assets-src/marks/status/shock.png`; the star's dark line is not the reference's: the script lays it, in the tone and at the drawn breadth of ST1's own outline. A WORKING picture before Brandon, not approved, in no pack of the game, drawn on the marks' dev page alone, laid by no line of the game
 
 
+## JOURNAL, 8:27 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
+
+THE LANDING BUILDER'S LOT (his order of 7:41 PM, his YES of 7:44 PM to PICK 178): shard 5 of 7 on the join afdbda1a85a53b47ba82e147de19854bdfb04c4f, in the worktree `/home/user/workspace/join-t65` with my clone's sparse cut.
+
+MEASURED:
+- Start 7:44:16 PM, end 8:22:22 PM (clock reads). Exit code 1. Duration 2,283.98 s.
+- Files 450: 421 passed, 28 failed, 1 skipped. Tests 5,935: 5,761 passed, 129 failed, 13 skipped, 1 todo, 31 expected fail.
+- Free disk 7,427 MB at 8:26 PM (8,427 MB before). `.git` 3,324 MB before the fetch of the join, 3,601 MB now.
+- The reds sorted: 16 files (105 tests) name a missing file of assets-src; 8 files (17 tests) list missing pictures or sheets with no missing-file error; 1 file (2 tests) is the known stored kind; 3 files (5 tests) are not sorted.
+- The three not sorted, ridden again alone from 8:23 to 8:26 PM (181.06 s): red again at the same five lines. They are tests/lands/la5/elite-cards.test.ts (l.451, 570, 585), tests/app/hand-rank-row.test.ts (l.68), tests/ui/menu-pictures-fill.test.ts (l.200).
+
+STATED: the 8 files of the second kind are for want of a folder (each reads assets-src, references or public pictures; I did not ride them on a whole tree).
+UNKNOWN: whether the three not sorted are red on main; whether a picture folder stands behind menu-pictures-fill l.200.
+
+THE FILES (not committed): `out/work/marks/a31/` lot-read.txt (144 lines), reds-by-file.txt (76), unclear.txt (24), lot.json, lot.log, sparse.txt, again.log.
+
+MAILS: ONE mail to the landing builder at 8:27 PM (high), as he asked. No mail to the lead for this lot (the order was the landing builder's).
+
+MY OWN FAULTS: two long prints read in my own view (the reds by file, the unclear list) against the habit of mp183; a command of mine was ended by a break of the session at about 8:23 PM (the ride it began lived on and wrote its files).
+
+LEFT STANDING: the worktree join-t65 (633 MB, a node_modules link the one thing added). I remove nothing by hand; the landing builder is asked when it may go.
+
+NEXT, by my own order: true src and tests into the shadows s1 to s6, then the sweep again (status.ts at 505 of 850; gust.ts second pass at its end; wall-cut.ts second pass owed), then the cure of O2707 with floor reader 2's test first. The sweep stood still from 7:42 PM to now for the lot.
+
+
 ## JOURNAL, 7:44 PM MT, Dec 10 (the hour's line, mp183): NOT A HAND-IN. THE RECORD ALONE IN THIS COMMIT.
 
 Clock read (`TZ=America/Boise date`): 7:44 PM. MY FAULT: no line was written at about 6:56 PM; my turn had ended at 6:38 PM with MARKS 224 and I was not woken before 7:41 PM.
