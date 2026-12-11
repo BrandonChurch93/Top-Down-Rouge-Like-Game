@@ -423,6 +423,48 @@ function layRing(elements: LayoutElement[], ring: Ring, file: Pick<LayoutFile, '
   holder.box = [holder.box[X]!, holder.box[Y]!, holder.box[W]!, foot];
 }
 
+/** The box of Damage by weapon, by the composed files' own name of it. */
+const DAMAGE_BOX = /^damage box /;
+
+/**
+ * The box of Damage by weapon behind its rows in ONE list that scrolls (the room under the save's banner: the
+ * composer's one list of the two boxes, pipeline/compose/banner_room.py): what the file keeps between the foot
+ * of its rows and the box's foot. The file's rows are a sample of dashes, as many as the list may show; the
+ * run's rows are fewer or more and as high as their words ask (`layRing`), and their holder is as high as they.
+ * The answer is called when the list is laid (`listsAtRest`), with whether the sum went out of the list and
+ * the damage's things stand alone in it, one under another (`sumOutside`, THE SUM BESIDE THE LIST):
+ *   there the box ends that far under the last row shown: it holds every row and stands empty under none;
+ *   where the list stays as composed, the gold's box beside the damage's, the box is no lower than the file
+ *   lays it (the two boxes end on one line) and taller where the rows shown pass it;
+ *   where the rows went into a window of their own, the box on the page behind it (THE TWO BOXES), nothing.
+ * Met on the built page: the iPad, a defeat inside a ring under the storage's banner, Text 125 and 150, the
+ * box's foot across a row and the mount's row under it.
+ * PICK (row O3042; no line says how high a box in a list that scrolls stands; game-plan/SCREENS-run.md l.868
+ * names the list "Damage by weapon ... with per-weapon total damage and DPS"): the box is as high as its rows
+ * where it stands alone in the list's width, since a list that scrolls has no foot of the page for the box to
+ * reach, and an empty box under the last row would be scrolled to for nothing. Undo: this function and its
+ * calls. A file that lays no box of the damage in one list with its rows (every calm file) is not met: null.
+ */
+function boxBehindRows(elements: LayoutElement[]): ((alone: boolean) => void) | null {
+  for (const pane of panesOf(elements)) {
+    const box = kids(pane).find((k) => DAMAGE_BOX.test(k.name));
+    const holder = kids(pane).find((k) => kids(k).some(isRow));
+    if (box?.box === undefined || holder?.box === undefined) continue;
+    const under = footOf(box) - footOf(holder);
+    return (alone) => {
+      const shown = kids(holder).filter((row) => isRow(row) && row.hidden !== true && row.box !== undefined);
+      // The list as it stands now: one that still holds both (THE TWO BOXES takes the list apart).
+      const still = panesOf(elements).includes(pane) && kids(pane).includes(box) && kids(pane).includes(holder);
+      if (!still || shown.length === 0 || box.box === undefined || holder.box === undefined) return;
+      const foot = Math.max(...shown.map(footOf));
+      const high = holder.box[Y]! + foot + under - box.box[Y]!;
+      if (alone) holder.box = [holder.box[X]!, holder.box[Y]!, holder.box[W]!, foot];
+      box.box = [box.box[X]!, box.box[Y]!, box.box[W]!, alone ? high : Math.max(high, box.box[H]!)];
+    };
+  }
+  return null;
+}
+
 /** The parts of the two boxes under the stats, by the composed files' own names of them: the gold's box, strip, lines and total; the damage's box and head. */
 const BOX_PARTS = [/^gold box /, /^strip GOLD$/, /^gold lines$/, /^total gold: /, /^damage box /, /^head Damage by weapon$/];
 
@@ -875,7 +917,7 @@ function fadeAtFoot(home: LayoutElement[], pane: LayoutElement, file: Pick<Layou
  * them and do not scroll, as at the smaller sizes. NOT BUILT: a file where they leave no room for the sum (the
  * sideways phone, the largest Text size, a weapon revealed) stays as composed.
  */
-function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
+function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): true | undefined {
   const pane = elements.find((el) => isWindow(el) && el.box !== undefined && kids(el).some((k) => SUM_BLOCK.test(k.name)));
   if (pane?.box === undefined) return;
   const list = kids(pane).filter((k) => k.box !== undefined);
@@ -942,6 +984,9 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
     const linesPane: LayoutElement = { name: LINES_WINDOW, clip: 'y', box: [px + lines.box![X]!, top + lines.box![Y]!, Math.min(rightOf(box) - lines.box![X]!, lines.box![W]! + barOf(file) + barOf(file)), footOf(whole[whole.length - 1]!)], children: [lines] };
     const rowsPane: LayoutElement = { name: ROWS_WINDOW, clip: 'y', box: [px + rows.box![X]!, top + rows.box![Y]!, pane.box[W]! - rows.box![X]!, room - rows.box![Y]!], children: [rows] };
     box.box = [box.box![X]!, box.box![Y]!, box.box![W]!, room - box.box![Y]!];
+    // The damage's box, where the file lays one behind its rows (the one list under the save's banner, as high
+    // as its sample's rows): to the same foot, the two boxes on one line.
+    for (const k of right) if (DAMAGE_BOX.test(k.name)) k.box = [k.box![X]!, k.box![Y]!, k.box![W]!, room - k.box![Y]!];
     lines.box = [0, 0, lines.box![W]!, lines.box![H]!];
     rows.box = [0, 0, rows.box![W]!, rows.box![H]!];
     for (const k of [box, strip, ...right.filter((k) => k !== rows)]) onPage(k);
@@ -998,6 +1043,8 @@ function sumOutside(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 
   home.splice(home.indexOf(pane), 0, ...across, box, sum);
   // Words that gave way and now ask another line: the row grows, what stands under it moves down.
   if (gave.length > 0) growOwnWords(elements, file, (el) => gave.includes(el));
+  // The sum went out of the list: the damage's things stand alone in it (`boxBehindRows`).
+  return true;
 }
 
 /**
@@ -1061,8 +1108,10 @@ function linesToTheSum(home: LayoutElement[], pane: LayoutElement): void {
 const ofTheDamage = (pane: LayoutElement, shorter: ReadonlySet<LayoutElement>): boolean => pane.name === ROWS_WINDOW && (shorter.has(pane) || kids(pane).some((k) => shorter.has(k)));
 
 /** The lists of the results where they scroll: the sum outside them (`sumOutside`), whole rows at rest in every window (`restWhole`), the fade of a cut edge (`fadeAtFoot`). */
-function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set()): void {
-  sumOutside(elements, file, shorter);
+function listsAtRest(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, shorter: ReadonlySet<LayoutElement> = new Set(), holdRows: ((alone: boolean) => void) | null = null): void {
+  // The damage's box in one list with its rows holds them (`boxBehindRows`), before the list's rest is laid by it.
+  const alone = sumOutside(elements, file, shorter) === true;
+  holdRows?.(alone);
   // The two lines of a weapon revealed, together, in the middle of their row: after the words have their lines
   // (the sum beside the list narrows them) and before a window rests on whole things, which reads where they stand.
   for (const row of revealedRows(elements)) layLines(row, kids(row), file, 0, topIn(elements, row) ?? 0);
@@ -1254,6 +1303,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
   // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
   const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
+  // The damage's box behind them in one list that scrolls: what the file keeps under its rows (`boxBehindRows`).
+  const holdRows = boxBehindRows(elements);
   // The form of a file whose rows hold a picture and a damage a second is its own, as the file has it.
   const own = rowForm({ elements });
   // A file whose rows hold no picture and no damage a second (a defeat inside a ring) stands at the widths of its form (boxesOfTheForm).
@@ -1333,8 +1384,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi, file: P
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
-  // The lists where they scroll: the sum outside them, whole rows at rest, the fade of a cut edge.
-  listsAtRest(elements, file, shorter);
+  // The lists where they scroll: the sum outside them, the damage's box about its rows, whole rows at rest, the fade of a cut edge.
+  listsAtRest(elements, file, shorter, holdRows);
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
