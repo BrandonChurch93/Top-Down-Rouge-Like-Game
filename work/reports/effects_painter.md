@@ -1,5 +1,61 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 12:41 PM MT: THE SHEET BEFORE THE CURE of the flashes of level 5 (the lead's fx115, fx119): the offer does not reach the bar; the curve; two cures of my dev words
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+NOTHING OF THE OFFER IS BUILT INTO THE GAME. Heads on agent/world-effects-looks: bb7abd2d36644937959afe85f6cdead93d81ebb0 (the dev words, the sheet's script) and b956fc2eabb5f70ecfe110fc651fa4ea691a3b7f (the script's rows for the reading, the faults); this entry and the sheet ride in the commit after.
+
+THE SHEET (one, for the lead and for Brandon with the look sample): assets-src/fx-flare/proof/Dusk Knight - Working - The weapons added light at 0.33 of itself with the paint raised, as built beside the offer, Land 1 level 5 steps 37876 to 38055, the computer at true size, nothing built, b956fc2e - main 567ee9a4 - 3126x2356.jpg (2,087,561 B; a jpg, since the png is over the cap of 3,000,000 B). Made by assets-src/fx-flare/flash_cure_sheet.py, which proves before it writes: every run is of the same steps of the same ride; each run is the run it is said to be (read from its facts); every pair of stills set side by side is NOT equal pixel for pixel, and the px that differ, the mean and the px blown to white are measured on the stills themselves; every figure is counted by the tool's own functions. Its figures: flash-guide-b956fc2e-main-567ee9a4-la1-5-all-seed-0-wide-cure-sheet.record.json beside it.
+
+THE STRETCH: replays/la1-5-all-seed-0.json, the computer 1920x1080, steps 37876 to 38055, the tool assets-src/fx-flare/flash_guide.py as at 72872316. Share = the px over in the worst second in one field of 341 by 256 CSS px over 21,824. The bar: 0.8 at 60 CSS px with Flashing on (fx115 (b)); 10, 20, 30 watched.
+
+THE OFFER (the lead's working pick of fx119: "the weapons added light under Flashing on at about a third with the paint raised"): a trial word of the dev page, dimShapes(looks, share, raise), still.mjs --dim all --dimshare 0.33 --dimraise 1. The game's own painters of the weapons' and mutations' shapes are handed a sink that lays every ADDED picture at the share, and raises the paint laid just before it (the same frame, the same place) by raise x (1 - share) x the light's strength, held at 1. No painter's file is touched.
+
+THE FIGURES, MEASURED (the share at blocks of 10 / 20 / 30 / 60 CSS px; the last column the general flashes in one second, by the moment, the guide's letter: no more than 3):
+
+| the run | 10 | 20 | 30 | 60 | by the moment |
+|---|---|---|---|---|---|
+| AS BUILT, Flashing on | 3.814 | 3.057 | 2.386 | 1.971 | 1 |
+| AS BUILT, Flashing reduced | 3.693 | 2.442 | 1.735 | 0.825 | 1 |
+| AS BUILT, Flashing off | 3.633 | 2.312 | 1.694 | 0.66 | 1 |
+| THE OFFER, Flashing on | 3.834 | 2.994 | 2.293 | 1.573 | 1 |
+| THE OFFER, Flashing reduced | 3.693 | 2.442 | 1.735 | 0.825 | 1 |
+| THE OFFER, Flashing off | 3.633 | 2.312 | 1.694 | 0.66 | 1 |
+| reading: the light at 0.15, the paint raised | 3.83 | 2.979 | 2.334 | 1.529 | 1 |
+| reading: no added light laid at all | 3.749 | 2.717 | 2.045 | 1.529 | 1 |
+| reading, no white of a hit body: as built | 3.754 | 2.861 | 2.146 | 1.859 | 1 |
+| reading, no white of a hit body: the offer | 3.763 | 2.81 | 1.985 | 1.485 | 1 |
+| reading, no white of a hit body: the light at 0.15, the paint raised | 3.77 | 2.777 | 1.902 | 1.485 | 1 |
+| reading, no white of a hit body: the light at 0.15, the paint NOT raised | 3.71 | 2.596 | 1.918 | 1.155 | 1 |
+| reading, no white of a hit body: no added light laid at all | 3.711 | 2.497 | 1.839 | 0.825 | 1 |
+
+WHAT THEY SAY:
+- The offer takes the bar's blocks from 1.971 to 1.573 with Flashing on: NOT the cure. By the moment (fx115 (a)) every run reads 1: the letter of the guide is kept.
+- The offer under reduced and off EQUALS the build block for block in every picture (MEASURED, cmp of the stored blocks and again by the sheet's script): (d) of fx115 is not moved by it.
+- With the white of a hit body laid as today, NO share of the weapons' light goes under 1.529 at 60 (the light at 0.15 with the paint raised: 1.529; no added light at all: 1.529). The white of a hit body is the scene's and the bodies' and is held with the lead (fx119 Q2; his fx120 of 11:57 AM: held until Brandon answers on the flash measure).
+- With the white of a hit body NOT laid, the count follows the light step for step: as built 1.859, the offer 1.485, the light at 0.15 with the paint NOT raised 1.155, no light 0.825. Raising the paint takes the gain back below the offer (0.15 raised: 1.485): the paint then swings as bright as the light did.
+- With both gone the stretch reads 0.825, block for block what the build reads under Flashing reduced: over 0.8 too. Off reads 0.66. What lies between reduced and off I have not searched (UNKNOWN; mine to search: the rings' light and the death's flash read the word).
+- A CROSS-CHECK of the two dev words: dimShapes at share 0, raise 0 EQUALS unlightShapes all, block for block, every picture (with the bodies' hit flash not laid): MEASURED. And the run of the bodies' hit flash not laid made after the cures equals the run made before them, block for block.
+
+MY PICK (rule 24; on the sheet): build the offer as it stands, share 0.33, the paint raised whole. Reason: it is the better picture of the cut (the blown heart of the Greatsword's cut gives its streaks back: px blown to white in the strip's cut-outs 7,505 to 3,121 at the step of the most), the weapon reads as strong, and while the white of a hit body is laid it stands within 0.05 of the least any share can reach. Once the white of a hit body is ruled the share is picked anew from the curve; the paint may then be raised only so far as it does not take the gain back. BUILT ONLY AFTER THE LEAD HAS SEEN THE SHEET (fx119), a failing test first, as a head of its own.
+
+WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number): assets-src/fx-flare/faults/flash-cure.txt, on the sheet word for word. In short: the offer does not do what it was made for (flicker or pop: the cut comes whole in one step and goes as fast in both rows); as built the cut's heart is a blank white (blurry where it should be sharp); in the offer the Pyre Nova's ring and the trail's fire lose a little glow (flat or plastic material); in both the pale cut over the Censer's pale smoke (one thing reads as another).
+
+TWO CURES OF MY DEV WORDS, both found because the offer under reduced did NOT equal the build at first:
+1. ONE COPY A SINK, KEPT (11:21 AM). `unlit(sink)` and `dimmed(sink)` made a new copy of the sink for every item; the fire trail caps a picture's stamps as one BY THE SINK it is handed (mutations.ts, passOf), so a trial laid the trail uncapped.
+2. A TRIAL'S PAINTER SAYS WHAT THE GAME'S SAYS (11:27 AM; `sayingAs`): the wrappers of unlightShapes, dimShapes and calmKinds dropped the words a painter carries for the scene (dimInMark, wholeOverFoes) and left a form's own painter unwrapped. A wrapped Censer said no word, and the scene held its smoke to another cap round the knight in every picture.
+WHAT THAT MAKES OF MY EARLIER FIGURES at 60 (made with --unlit, --calm or --dim before the cures, some in records already committed, which are not rewritten): made anew after the cures and UNCHANGED at 60: no added light 1.529; no light and no white of a hit body 0.825; no white of a hit body 1.859 (equal block for block). CHANGED: the offer with Flashing on 1.559 before, 1.573 after; its figures at 10 and 20 moved a little (3.85 / 2.987 before, 3.834 / 2.994 after). NOT MADE ANEW, so they stand as figures of the trail uncapped and the Censer's smoke at the other cap: the search look by look (no light of the Greatsword 1.155, of the Pyre Nova 1.65, of the fire 1.859, of the rest 1.529), the offer with the paint not raised (1.529 on, 1.485 without the white of a hit body). NOT TOUCHED by either cure: the five trials of the Greatsword's light over time (1.65 to 1.859): they used neither --unlit nor --dim, and the run of the bodies' hit flash not laid reads the same before and after.
+
+MEASURED, the tree of bb7abd2d: tsc 0; tests/world/effects with the quick list and tests/tools/parts: 85 files, 1,276 passed / 0 failed / 0 skipped, 5 expected failures; build 0. b956fc2e and this commit add a script, a text, a sheet and records only. src/data/MANIFEST.json not moved; no stored ride moves; takes 0 new, 41 kept.
+
+SLIPS, said: (1) the first run of the sheet's script was started with a stray `&`; I took it for stopped and started a second beside it, and the two python jobs ran together for some minutes (no still job, no tsc, no packer beside them): against ONE JOB AT A TIME. The first wrote a sheet named for bb7abd2d (2,950,411 B), never mailed, never committed; I removed it when the script gained the rows for the reading. (2) A time typed into a comment of dev.ts before the clock was read; put right from the clock before any commit.
+
+MAILS IN: the scene builder, 10:47 AM (his Muster head b3c4ac56; the Censer: his tick 439 stays, nothing asked of me); the floors builder, 11:05 AM (with my tool on his tree the light's coded shadows lay one new flashing place on these very steps, row 3 col 16; not on main, so not in what I cure); the lead's fx120 of 11:57 AM (Q2 of fx118 held until Brandon answers). OUT: the keeper, 11:21 AM (the sixteen rows, one line a row).
+
+NEXT: the mail of this sheet to the lead; after his look the build of the pick as a head of its own; then O400 (the weapons' pieces at the other three windows), O2879 (the Bell's bolt).
+
 ## Dec 11, 2026, 10:47 AM MT: the Muster head 3a11265e (row O2045) handed; five trials of the Greatsword's light over time; the disk slip; fx117 to fx120
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
