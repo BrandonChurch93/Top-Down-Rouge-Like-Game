@@ -395,11 +395,123 @@ export function tallKinds<F extends { screen_id: string; elements: LayoutElement
 /** What `boxedPlates` asks about the word a plate carries: its letters, how large they are drawn in the window's own pixels, and their weight. */
 export interface BoxedWord { said: string; sizePx: number; weight: number }
 
+/** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`): by screen (the carried file's `screen_id`), the parts. */
+const BOXED = (tailPlates as unknown as { boxed: Record<string, string[]> }).boxed;
+/** How near the place where a row changes a plate's top is tried, in parts of a pixel: at the place and this far to each side of it. */
+const ROW_TURN_PX = 1 / 64;
+
 /**
- * A PLATE LAID BY ITS WORD'S BOX (src/ui/tail-plates.json `boxed`). NOT BUILT YET: the file is given back as it is.
+ * WHETHER THE LINE RULE HOLDS ON A PLATE SO HIGH, WHEREVER IN A PIXEL ITS TOP STANDS: the rule of every plate as `capsOnPlates` lays it
+ * (the capitals in the middle of the plate; a word with a tail lifted until 2 rows of the lit flat face stay clear under the room of the
+ * face's deepest tail at its size, no further than `TAIL_LIFT_MOST_PX` and no further than keeps the middle of its capitals within as much
+ * of the middle of its plate or of its lit face) leaves `TAIL_CLEAR_PX` rows clear under that room, and as many over the capitals when the
+ * word is lifted as far as it may be (like plates share the highest line). `high`, `caps`, `tail`: in the window's pixels; `flat`: the lit
+ * flat face in the picture's own rows from its top and its foot, and the picture's height. The rows are counted as there: `litRows`,
+ * `tailRow`, the baseline on a whole pixel. A plate's top stands on any part of a pixel (a window of any size, a card laid on a half
+ * unit), and the rows change with it at three places: where the face's first row, its last row and the baseline turn. Each is tried, with
+ * each side of it, and the whole and the half pixel.
  */
-export function boxedPlates<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, _wordOf: (plate: LayoutElement) => BoxedWord | null, _unitPx: number): F {
-  return file;
+function lineKeeps(flat: [number, number], pictureHigh: number, high: number, caps: number, tail: number): boolean {
+  const [topIn, footIn] = [(flat[0] * high) / pictureHigh, (flat[1] * high) / pictureHigh];
+  const at = (part: number): boolean => {
+    const face = { top: part + topIn, foot: part + high - footIn };
+    const lit = litRows(face);
+    const mid = part + high / HALF;
+    const base = Math.round(mid + caps / HALF);
+    const body = base - (Math.round(caps) + 1) / HALF;
+    const most = Math.min(TAIL_LIFT_MOST_PX, Math.max(0, Math.floor(TAIL_LIFT_MOST_PX + Math.max(body - mid, body - (face.top + face.foot) / HALF) + FILL_HAIR_PX)));
+    const need = Math.max(0, tailRow(base, tail) + TAIL_CLEAR_PX - lit.last);
+    return need <= most && base - Math.round(caps) - most - lit.first >= TAIL_CLEAR_PX;
+  };
+  const turns = [topIn, high - footIn - FACE_ROW_SHARE, (high + caps + 1) / HALF].map((row) => Math.ceil(row) - row);
+  return [0, 1 / HALF, ...turns.flatMap((turn) => [turn - ROW_TURN_PX, turn, turn + ROW_TURN_PX])].every((part) => at(part - Math.floor(part)));
+}
+
+/**
+ * A PLATE LAID BY ITS WORD'S BOX (src/ui/tail-plates.json `boxed`; the lead's order of Dec 6, 2026, 12:03 PM MT on the pale pill of a Level Up
+ * card: "the pill's box by your rule, as his (x); no new picture"; the keeper's row O3097: rows (v) and (x) of the kit's lay test "wait on a
+ * rule of the composer and no new picture"). THE BOX SAYS HOW TALL THE PLATE IS MADE, NOT WHERE THE LINE STANDS IN IT (his ruling of Dec 6,
+ * 2026, 2:20 PM MT, on the plates that grew about their middle in the window's pixels and lay on their neighbours; "the plates come back in
+ * the round after, with a test that no boxed or tall plate takes rows from the thing under it").
+ * WHICH: a part of the file, at any depth, that the table names on the file's screen and that carries a word of small letters on one line
+ * (`wordOf`: its letters, its size in the window's pixels, its weight; null where it carries none). A word of capitals or figures alone
+ * hangs no tail and is held by its middle: its plate is left.
+ * HOW HIGH: the least half units of the layout higher at which the line rule keeps its clear rows (`lineKeeps`: whichever letters the word
+ * holds, by the face's deepest tail at its size, so that like plates are as high as each other and no plate changes with its word; wherever
+ * in a pixel the plate stands). `unitPx`: the window's pixels a unit of the file. A plate that would have to be made more than twice as high
+ * is left as it is.
+ * WHERE THE ROWS COME FROM. No piece is made smaller and none is laid on another: only empty room between pieces is taken.
+ *  ABOUT ITS OWN MIDDLE where both sides have the room (so many whole units higher, half to each side): the plate keeps the middle row the file
+ *    gave it, beside what stands in its row (the name beside the pill on the upright phone) and in the column it heads or ends (the name, the
+ *    pill, the rank and its pips of a card on the computer and the iPad stand, as one column, by the middle of the card's picture).
+ *  A SIDE: the pieces of the plate's own list that stand over it (under it) and meet it across. Where the room between the plate and the
+ *    nearest of them holds the half, that room is made smaller and nothing moves. Else that piece goes up with the plate's top (down with
+ *    its foot), and every piece after it that it would then meet or come nearer, as one block, as far as THE FIRST EMPTY ROOM THAT HOLDS THE
+ *    HALF: between two pieces, or, after the last, to the edge of the piece that holds the list. That room alone is made smaller.
+ *  ONE SIDE HAS NO SUCH ROOM (a name of two lines whose box begins at the card's badges): the plate grows to the other side alone, by the
+ *    least half units, where that side has the room for all of it: downward first, else upward. Neither: it is left as the file lays it.
+ * Its width, its place across and everything else of the file are as they were. A file of another screen, and one that lays no such part,
+ * is given back as it is. Held by tests/ui/boxed-plates.test.ts.
+ */
+export function boxedPlates<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, wordOf: (plate: LayoutElement) => BoxedWord | null, unitPx: number): F {
+  const parts = BOXED[file.screen_id];
+  if (parts === undefined || !(unitPx > 0)) return file;
+  /** How many half units higher the plate is laid: the least, or the least even count (`whole`: whole units, a half unit to each side at least); null where it is left. */
+  const moreOf = (part: string, high: number, word: BoxedWord, whole: boolean): number | null => {
+    const edge = EDGES[part];
+    const [caps, tail] = [capsOf(word.sizePx, word.weight), deepTail(word.sizePx, word.weight)];
+    if (edge?.flat === undefined || caps === null || tail === null) return null;
+    for (let more = 0; more <= high * HALF; more += whole ? HALF : 1) if (lineKeeps(edge.flat, edge.size[1], (high + more / HALF) * unitPx, caps, tail)) return more;
+    return null;
+  };
+  const laid = (els: LayoutElement[], high: number | null): LayoutElement[] => {
+    let all: LayoutElement[] | null = null;
+    els.forEach((el, at) => {
+      const children = el.children === undefined ? undefined : laid(el.children, boxOf(el)?.[3] ?? null);
+      if (children !== el.children) (all ??= els.slice())[at] = { ...el, children: children! };
+    });
+    els.forEach((plate, at) => {
+      if (plate.part === undefined || !parts.includes(plate.part) || (plate.lines ?? 1) !== 1) return;
+      const word = boxOf(plate) === null ? null : wordOf(plate);
+      if (word === null || !canTail(word.said)) return;
+      const now = all ?? els;
+      const [x, y, w, h] = boxOf(now[at]!)!;
+      const column = now.map((el, k) => ({ k, own: k === at ? null : boxOf(el) })).filter((p): p is { k: number; own: Box } => p.own !== null && p.own[0] < x + w - FILL_HAIR_PX && p.own[0] + p.own[2] > x + FILL_HAIR_PX);
+      /** The pieces a side moves when the plate's edge goes `by` that way, nearest first; null where the side has no room that holds it. */
+      const side = (down: boolean, by: number): number[] | null => {
+        if (by <= 0) return [];
+        const pieces = column.map((p) => ({ k: p.k, near: down ? p.own[1] - (y + h) : y - (p.own[1] + p.own[3]), far: down ? p.own[1] + p.own[3] - (y + h) : y - p.own[1] }))
+          .filter((p) => p.near >= -FILL_HAIR_PX).sort((a, b) => a.near - b.near);
+        const moved: number[] = [];
+        let edge = 0;
+        for (const piece of pieces) {
+          if (piece.near - edge >= by - FILL_HAIR_PX) return moved;
+          moved.push(piece.k);
+          edge = Math.max(edge, piece.far);
+        }
+        // After the last piece: the room to the edge of the piece that holds the list; a list of the file's top row has no such edge, and a side with no piece on it is free.
+        const room = high === null ? (pieces.length === 0 ? Infinity : 0) : (down ? high - (y + h) : y) - edge;
+        return room >= by - FILL_HAIR_PX ? moved : null;
+      };
+      const even = moreOf(plate.part, h, word, true);
+      const least = moreOf(plate.part, h, word, false);
+      if (least === null || least === 0) return;
+      // About its middle, a half to each side; else downward alone, else upward alone, by the least; else left.
+      const ways: { up: number; down: number }[] = [...(even === null ? [] : [{ up: even / HALF / HALF, down: even / HALF / HALF }]), { up: 0, down: least / HALF }, { up: least / HALF, down: 0 }];
+      for (const { up, down } of ways) {
+        const [over, under] = [side(false, up), side(true, down)];
+        if (over === null || under === null) continue;
+        const next = (all ??= els.slice());
+        next[at] = { ...next[at]!, box: [x, y - up, w, h + up + down] };
+        for (const k of over) { const own = boxOf(next[k]!)!; next[k] = { ...next[k]!, box: [own[0], own[1] - up, own[2], own[3]] }; }
+        for (const k of under) { const own = boxOf(next[k]!)!; next[k] = { ...next[k]!, box: [own[0], own[1] + down, own[2], own[3]] }; }
+        return;
+      }
+    });
+    return all ?? els;
+  };
+  const elements = laid(file.elements, null);
+  return elements === file.elements ? file : { ...file, elements };
 }
 
 /** A boxed control of the strip: the part its files name for the Pause box, and any of its family. */
@@ -1319,7 +1431,6 @@ const LINE_FRAMES = new Set((tailPlates as unknown as { lines: string[] }).lines
 const SHADE_PLATES = new Set((tailPlates as unknown as { shade: string[] }).shade);
 /** The plates whose lit face fades to its foot (src/ui/tail-plates.json `fades`: the chest's tall ribbon): a clear row of such a face is a row wholly on it (`litRows`). */
 const FADE_PLATES = new Set((tailPlates as unknown as { fades: string[] }).fades);
-/** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`), each as its screen and its part. */
 /** THE BUTTONS ON WHICH TWO WORDS STAND ONE OVER THE OTHER AS ONE BLOCK (src/ui/tail-plates.json `stacks`; held by tests/ui/stacked-words.test.ts). */
 const STACK_PLATES = new Set((tailPlates as unknown as { stacks: { parts: string[] } }).stacks.parts);
 /** The pieces whose words are left as the file lays them (src/ui/tail-plates.json `stacks.left`: the boss warning's banner, its name and its kind word laid by the warning's own rule). */
@@ -1336,7 +1447,6 @@ const STACK_LEFT = new Set((tailPlates as unknown as { stacks: { left?: string[]
 const STACK_FIGURES = (tailPlates as unknown as { stacks: { figures?: Record<string, string> } }).stacks.figures ?? {};
 /** From how many rows high a block is not lifted for its tail (the lead's ruling THE WORD HOLDS: "Where that line would stand 3.0 or more high, the plate is too short for its letters: list it [...] and leave the line"). */
 export const TOO_HIGH_ROWS = 3;
-const BOXED_PLATES = new Set(Object.entries((tailPlates as unknown as { boxed: Record<string, string[]> }).boxed).flatMap(([screen, parts]) => parts.map((part) => `${screen} ${part}`)));
 /** A letter or a figure: what a word must hold to have a capital's height to stand by. */
 const LETTER = /[\p{L}\p{N}]/u;
 
@@ -1348,17 +1458,6 @@ const LETTER = /[\p{L}\p{N}]/u;
 export function ascentOf(sizePx: number, weight: number): number | null {
   const ascent = FACES[String(weight)]?.ascent;
   return ascent === undefined ? null : ascent * sizePx;
-}
-
-/**
- * The rows a word of letters takes over its baseline as a reader counts them on a still: every row its highest
- * stem inks, and the row over that which a letter greys where its line stands between two rows (the computer's
- * "Level clear" under a boss's bar on the child of f957cb44: ink from y226 for a stem of 22.9 px on a line at
- * y250; the kit's row (x) counts 24 rows there). Null as `ascentOf`.
- */
-export function stemRows(sizePx: number, weight: number): number | null {
-  const ascent = ascentOf(sizePx, weight);
-  return ascent === null ? null : Math.ceil(ascent - FILL_HAIR_PX) + 1;
 }
 
 /** How far the deepest tail of a word's letters reaches under the baseline at a size and weight, in px; null where the word holds no letter with a tail or the table has no such weight. */
@@ -1944,43 +2043,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // On the face's middle row and not on the box's: a part whose word `tallPlates` laid there, with the pieces beside it.
     if (Math.abs(midOf(plate.rect).y - midOf(item.rect).y) > (item.unit ?? 1) / HALF) mark.faced = true;
     marks.push(mark);
-    // A PLATE LAID BY ITS WORD'S BOX (`BOXED_PLATES`; the lead's orders of Dec 6, 2026, 12:03 PM MT: "the pill's box by your rule, as his (x); no new picture", and on the chest's
-    // tall ribbon "the name's line laid in the taller face ... so that the capital has its clear rows over and a tail its room under"). The box of a word of letters is the height of
-    // its highest stem (`stemRows`: a small letter with a stem stands higher than a capital) and, under it, the room of the face's deepest tail at its size, whichever letters it holds (so no word hops when it changes, and like plates share one line). The rows
-    // are counted as a reader counts them on the still (the kit's row (w) on this head: the tall ribbon's last row 581 for a foot at 582.5 on the computer, 842 for 843.4 on the iPad,
-    // 614 for 615.7 on the sideways phone; a tail's room of 11 rows for 10.5 px): the face's last row is the last one WHOLLY on the face, and a tail takes every row it inks.
-    if (plate.kind !== 'text' && plate.piece !== undefined && BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`) && canTail(item.text)) {
-      mark.boxed = true;
-      const deep = deepTail(size, item.weight);
-      const stem = stemRows(size, item.weight);
-      const rowsOf = (): { first: number; last: number } | null => {
-        const face = kit.face(plate);
-        return face === null ? null : { first: litRows(face).first, last: Math.floor(face.foot + FILL_HAIR_PX) - 1 };
-      };
-      let lit = rowsOf();
-      if (deep !== null && stem !== null && lit !== null) {
-        const tail = Math.ceil(deep - FILL_HAIR_PX);
-        const ask = stem + tail + HALF * TAIL_CLEAR_PX;
-        // A PLATE TOO LOW FOR THE BOX GROWS ABOUT ITS OWN MIDDLE, a row over and a row under at a time, until its face holds the box and 2 clear rows over and under it; nothing else is moved.
-        const runOf = (): number | null => { const ends = kit.ends(plate); return ends === null ? null : ends.right - ends.left; };
-        const run = runOf();
-        for (let more = 0; lit.last - lit.first + 1 < ask && more < ask; more += 1) {
-          plate.rect = { ...plate.rect, y: plate.rect.y - 1, height: plate.rect.height + HALF };
-          lit = rowsOf()!;
-        }
-        // ITS FACE'S RUN ACROSS STAYS WHAT IT WAS: the ends of a plate grow with its height, so the plate grows as much wider, half to each side, raised to a whole pixel pair.
-        const less = run === null ? 0 : run - (runOf() ?? run);
-        if (less > FILL_HAIR_PX) { const wider = Math.ceil(less / HALF - FILL_HAIR_PX); plate.rect = { ...plate.rect, x: plate.rect.x - wider, width: plate.rect.width + HALF * wider }; }
-        // THE BOX IN THE MIDDLE OF THE FACE: as many rows over the stems as under the tail's room; an odd row is the tail's.
-        const over = base - stem - lit.first;
-        const below = lit.last - tailRow(base, tail);
-        of.lift = Math.max(of.lift, Math.ceil((over - below) / HALF));
-        return;
-      }
-    }
+    // A PLATE LAID BY ITS WORD'S BOX (src/ui/tail-plates.json `boxed`) was made as high as its letters ask on the file (`boxedPlates`): here its word stands by the rule of every plate,
+    // ON ITS OWN PLATE'S LINE: a word of small letters on it keeps the line a word with a tail would stand on, whichever letters it holds, and takes no line from a like plate elsewhere on
+    // the screen (the sheet a resting finger lays over a card bears such a pill again, a part of a pixel off the card's: what was drawn under it stands, tests/app/hand-sheet-every-window.test.ts).
+    const boxed = plate.kind !== 'text' && plate.piece !== undefined && BOXED[kit.screen]?.includes(plate.piece.part) === true && canTail(item.text);
+    if (boxed) mark.boxed = true;
     // A WORD WITH NO TAIL IS HELD BY ITS MIDDLE ALONE (the lead's ruling of 9:11 AM MT): it stands by (i), and is lifted only with its row.
     // ... but for a word of small letters on A PLATE WHOSE WORD CHANGES IN PLACE (his bound (2) of 10:11 AM MT): it keeps the line a word with a tail would stand on, so that no word hops when it changes.
-    if (tailOf(item.text, size, item.weight) === null && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TURNING_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
+    if (tailOf(item.text, size, item.weight) === null && !boxed && !(canTail(item.text) && plate.kind !== 'text' && plate.piece !== undefined && TURNING_PLATES.has(`${kit.screen} ${plate.piece.part}`))) return;
     // THE PLATE'S LINE OF A TAIL: by the face's deepest tail at this size, whichever tail the word holds.
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
@@ -2013,7 +2083,6 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // LIKE PLATES OF ONE SCREEN SHARE ONE LINE, IN A COLUMN AS IN A ROW (the seventh reader's row 382 of Dec 6, 2026, 12:30 PM MT: "Relics moved 5 px down (T7 B9) while Weapons keeps T2 B14: two like
   // plates of one screen on two lines"; the lead's word of 12:32 PM MT: "row 382 by my ruling of 12:06 PM (Relics on the line of Weapons)"). Like plates: of one part of the kit, as high as each
   // other, their words' boxes of one height as far under the plate's top, the letters of one drawn size and weight, turned alike (an upright plate and a tilted one are not like). They take the highest line any of them stands on, and their rows with them.
-  // A plate laid by its word's box has its own line and is left.
   // THE LIFT FOR A TAIL IS CAPPED (`TAIL_LIFT_MOST_PX`): a row is lifted no further, whichever clause asked it; a tail that then keeps fewer clear rows is a row of the kit's.
   for (const row of rows.values()) row.lift = Math.min(row.lift, TAIL_LIFT_MOST_PX);
   // ... and no further than keeps the middle of its capitals within as much of the middle of its plate (a word whose plate stands on a part of a pixel is half a row off before any lift).
@@ -2038,6 +2107,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     /** By kind of like plates, by row: how far under its plate's top the highest baseline of the row's like plates stands, before any lift. */
     const tops = new Map<string, Map<(typeof marks)[number]['row'], number>>();
     for (const m of marks) {
+      // A plate laid by its word's box has its own line and is left.
       if (m.boxed === true) continue;
       const of = tops.get(likeOf(m)) ?? new Map<(typeof marks)[number]['row'], number>();
       tops.set(likeOf(m), of);
@@ -2235,7 +2305,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const on = stands[items.indexOf(word)] ?? -1;
     if (on < 0 || (count.get(on) ?? 0) !== 1) continue;
     const plate = items[on]!;
-    if (plate.kind === 'text' || plate.piece === undefined || !isPlate(plate) || BOXED_PLATES.has(`${kit.screen} ${plate.piece.part}`)) continue;
+    if (plate.kind === 'text' || plate.piece === undefined || !isPlate(plate)) continue;
     const caps = capsOf(word.sizePx, word.weight);
     const tail = tailOf(word.text, word.sizePx, word.weight) === null ? null : deepTail(word.sizePx, word.weight);
     const face = kit.face(plate);

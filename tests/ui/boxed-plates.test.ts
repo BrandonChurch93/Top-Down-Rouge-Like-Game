@@ -154,6 +154,13 @@ describe.skipIf(Object.keys(BOXED).length === 0)('a plate laid by its word\'s bo
     expect(told(words.filter((w) => w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
   }, BOXED_MS);
 
+  // ITS OWN PLATE'S LINE: a word of small letters on such a plate stands on the line a word with a tail would, whichever letters it holds, so that the words of like plates read level and
+  // none takes its line from what else stands on the screen (the sheet a resting finger lays over a card: tests/app/hand-sheet-every-window.test.ts, "what was drawn stands").
+  it('a word with no tail on such a plate stands on the line of one with a tail: 2 rows stay clear under where the deepest tail of its size would reach', () => {
+    console.log(`boxed-plates: least under where a tail would reach, of the ${words.filter((w) => !w.tail).length} words with none: ${Math.min(...words.filter((w) => !w.tail).map((w) => w.under))}`);
+    expect(told(words.filter((w) => !w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
+  }, BOXED_MS);
+
   it('the box says how tall the plate is made, not where the line stands in it: no word on such a plate is lifted further than the cap of every plate', () => {
     expect(told(words.filter((w) => w.lift > TAIL_LIFT_MOST_PX), (w) => `lifted ${w.lift}`)).toEqual([]);
   }, BOXED_MS);

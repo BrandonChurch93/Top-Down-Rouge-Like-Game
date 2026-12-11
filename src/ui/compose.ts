@@ -1387,7 +1387,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
   // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
-  const tall = tallPlates(tallKinds(slotsClear(headTitles(carried)), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  // BEFORE ANYTHING ELSE a plate laid by its word's box is made as high as its letters ask, on the file, and takes no row from a piece over it or under it
+  // (the lead's order of Dec 6, 2026, 12:03 PM MT and his ruling of 2:20 PM MT; the keeper's row O3097; `boxedIn`, src/ui/strip-words.ts `boxedPlates`).
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(boxedIn(carried, lay, options))), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
