@@ -152,6 +152,16 @@ try {
       if (errors.length) fail(`${name}: the page said: ${errors.join(' | ')}`);
       await context.close();
     }
+    // THE SAME TICK WITH NO THAW, on a page of its own that never saw the stand-in: what that tick's picture is
+    // without the ice breaking (the tick moves other things than the thaw; MEASURED Dec 10, 2026, the sideways phone:
+    // 9 draw calls on the thaw's tick beside 7 of the held pack a tick before)
+    {
+      const { context, page, errors } = await open(false);
+      const now = await page.evaluate((n) => { window.bodiesDev.replayTo(n); return window.bodiesDev.heldNow(); }, c.step + 1);
+      await measure(page, 'freeFirst', { tick: now.tick, inView: now.inView, heldInView: now.held.filter((h) => h.inView).length });
+      if (errors.length) fail(`${name}: the page said: ${errors.join(' | ')}`);
+      await context.close();
+    }
     // THE COUNT of the thaw's first tick, on a page of its own (the counting painter wraps the game's own from its
     // first asking, so no time is taken on that page after it); and the same tick under Reduce Motion, timed first
     for (const [state, reduce] of [['thawFirstCounted', false], ['thawFirstReduced', true]]) {
@@ -171,6 +181,7 @@ try {
     if (s.thawFirst && s.held && s.free) {
       w.thawOverHeld = { median: round(s.thawFirst.median / s.held.median), ninetyFifth: round(s.thawFirst.ninetyFifth / s.held.ninetyFifth) };
       w.thawOverFree = { median: round(s.thawFirst.median / s.free.median), ninetyFifth: round(s.thawFirst.ninetyFifth / s.free.ninetyFifth) };
+      if (s.freeFirst) w.thawOverSameTick = { median: round(s.thawFirst.median / s.freeFirst.median), ninetyFifth: round(s.thawFirst.ninetyFifth / s.freeFirst.ninetyFifth) };
       console.log(`bodies thaw time: ${name}: the thaw's tick over the held pack ${w.thawOverHeld.median} / ${w.thawOverHeld.ninetyFifth} (median / 95th); over the free pack ${w.thawOverFree.median} / ${w.thawOverFree.ninetyFifth}`);
     }
     // after each case, so that a case that stops loses no other's facts
