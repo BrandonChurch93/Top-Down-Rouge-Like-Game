@@ -291,6 +291,23 @@
 // along ONE axis alone (`seedPatch`, "free.x !== gap.x || free.y !== gap.y" with "&&"; l.111, "1.16 L to a
 // solid"). Every bed above answers a taken gap with a place moved on both axes; the seventeenth sweep held
 // the like for the Grasp's rings (`clamped`), not for a snag.
+// THE THIRTY-SEVENTH SWEEP (seed 37, the first of a seventh pass: 20 changes no sweep had made, 17 of play.ts
+// and 3 of cards.ts; two stood). Both change nothing. A rally's order of bodies tied in distance and in
+// arrival, "|| a.id - b.id" with "+" (`eligibleNear`): the list of bodies "stays in id order" (the contract's
+// word at addEnemy, ../../../../src/sim/contract/state.ts), and a comparer that answers "after" both ways for
+// a tie leaves the tie as the list had it under this engine's sort; the language promises that of no such
+// comparer, so the fact it leans on is held at the foot ("the thirty-seventh sweep"): the tied are linked in
+// the order of their ids. MEASURED by hand: that case is green with the change and red with the two ids
+// turned round ("b.id - a.id"). And what a living elite takes with him at a warning, "h.own['stays'] !==
+// true || h.phase === 'spent'" with "&&" (`leave`): the change differs for a thing of his that stays and is
+// spent already (its crest, were one still written on it, lowered there and not at the hand's next step),
+// and for a mark of his that neither stays nor is in the bag, which is the zone's ring alone, spent by
+// `forget` in the same call. STATED by reading and by a probe that is no test: every card of the 32, plain
+// and veteran, with the field's real barriers, withdrawn alive at a warning on every tick of the card and on
+// every fifth after it while a thing of it lay (9,181 withdrawals; 997 things that stay taken, 110 crests
+// lowered, 160 zones met), every hazard, the count of crests lowered and the barriers the same with the
+// change as without, and not the same with "h.own['stays'] === true". The probe met no thing that stays
+// already spent: the clean-up had dropped each before a step could show it.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -4121,6 +4138,29 @@ describe('the thirty-sixth sweep: the way round a snag where the field moves the
     for (const [name, moved] of ways) {
       expect(ride(bothSides, moved).length, `a solid on both sides, the gap moved ${name}`).toBe(0);
       for (const side of [1, -1]) expect(ride(solid(side), moved).length, `a solid on side ${side} alone, the gap moved ${name}`).toBe(1);
+    }
+  }, LIMIT_MS);
+});
+
+describe('the thirty-seventh sweep: what a line of the hand leans on', () => {
+  it('walkers tied in distance and in arrival are linked in the order of their ids, wherever round the Captain each stands (ENEMIES-elites.md l.42, "ties by arrival"; the contract\'s addEnemy: "The list stays in id order")', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const step = half(half(n('reach_L')));
+    // Four places a step from the Captain along the ground's axes: each exactly as far as the others.
+    const round: Vec[] = [{ x: step, y: 0 }, { x: 0, y: step }, { x: -step, y: 0 }, { x: 0, y: -step }];
+    for (const places of [round, [...round].reverse()]) {
+      const bed = makeEliteBed(eliteOf(heading));
+      bed.rider(n('reach_L'), 0);
+      const laid = places.map((p) => bed.regular(p.x, p.y));
+      expect(new Set(laid.map((o) => Math.hypot(o.pos.x - bed.e.pos.x, o.pos.y - bed.e.pos.y))).size, 'one distance').toBe(1);
+      expect(new Set(laid.map((o) => o.spawnTick)).size, 'one tick of arrival').toBe(1);
+      expect(laid.length, 'fewer than the rally takes').toBeLessThanOrEqual(cardOf(bed, heading).rally!.targets);
+      const ids = laid.map((o) => o.id);
+      expect([...ids].sort((a, b) => a - b), 'made in the order of their ids').toEqual(ids);
+      const at = start(bed, heading);
+      runOut(bed, at);
+      expect(bed.links.map((l) => l.targets)).toEqual([ids]);
     }
   }, LIMIT_MS);
 });
