@@ -8719,14 +8719,14 @@
     "slot.hud.final": {
       "file": "kit/slot.hud.final.png",
       "size": [
-        144,
-        144
+        349,
+        349
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 144,
-        "h": 144
+        "w": 349,
+        "h": 349
       },
       "kind": "piece",
       "fixed": true,
@@ -8737,14 +8737,14 @@
           440
         ],
         "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
-        "scale": 0.32727272727272727,
+        "scale": 0.7931818181818182,
         "widest": {
           "window": "3840 x 2160",
-          "layout": "fusion/fusion_m4_computer",
+          "layout": "pause/pause_key_caps_computer_t150",
           "how": "composed"
         },
         "before": {},
-        "says": "made of 440 x 440 px at 144 x 144: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 440 x 440 px at 349 x 349: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",

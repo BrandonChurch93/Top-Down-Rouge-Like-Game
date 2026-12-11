@@ -1635,8 +1635,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 378974,
-      "sha256": "ea74b741034663bd39f0398714febf5379ed4a0a86734daf2469386e2732729e"
+      "bytes": 378982,
+      "sha256": "c5c4658bc787e4767a0ae64377e6c794bedadaf9616e6464a6a57a2e770b74d0"
     },
     {
       "file": "kit/ribbon.card.png",
@@ -1730,8 +1730,8 @@
     },
     {
       "file": "kit/slot.hud.final.png",
-      "bytes": 21911,
-      "sha256": "b77cf7612661103153bdfe530ae78a58f743ddc96a5d9085c4cf37aecfbcbdb7",
+      "bytes": 125055,
+      "sha256": "25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be",
       "hold": "run"
     },
     {
@@ -4365,8 +4365,8 @@
       "sheet": 251,
       "x": 0,
       "y": 0,
-      "w": 144,
-      "h": 144,
+      "w": 349,
+      "h": 349,
       "from": [
         "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png"
       ]
