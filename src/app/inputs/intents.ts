@@ -548,6 +548,9 @@ const FORGE_PROMPTS: readonly string[] = [...new Set([newForge(), ...FORGE_SINGL
 /** The confirms that open with the focus on CANCEL (`Focus.peek`), and the CANCEL of the Pause's prompts. */
 const OPENS_ON_CANCEL: readonly string[] = ['end_run_confirm', 'restart_confirm'];
 const PROMPT_CANCEL = 'run.pause.leave_cancel';
+/** The prompt of a controller gone in a ride and its one button (src/ui/flow.ts, `runScreen`; src/app/core.ts). */
+const CONTROLLER_LOST = 'controller_lost';
+const LOST_RESUME = 'run.ctrl.lost_resume';
 
 /** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
 const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
@@ -596,6 +599,19 @@ function openTab(core: Core, screen: ScreenNow): string | undefined {
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
   const screen = core.screen();
   const has = (id: string): boolean => controls.some((c) => c.id === id && c.enabled);
+  // UNDER CONTROLLER LOST ANY FRESH PRESS CLEARS THE PROMPT AND IS NOT PASSED ON (game-plan/SCREENS-run.md,
+  // Screen 24: "Keyboard: any fresh key press (`Enter`, `Space`, `Escape`) clears the interruption cleanly
+  // without leaking"; "Back (`Escape`, controller `B`, Back arrow, Android Back) clears the interruption
+  // cleanly and returns to the underlying screen without leaking a second Back action into Pause or menus";
+  // exact rules I4, game-plan/GAME-PLAN-exact-rules.md l.189: "The first fresh available Back input only
+  // clears this interruption; it is not forwarded"; I5, l.193: "Consume that action";
+  // tests/app/controller-lost-any-press-clears.test.ts). Only a Confirm on the RESUME in focus cleared it:
+  // Escape, the Pause's key, an arrow, Tab and the phone's Back did nothing, while the prompt's own words say
+  // "carry on with keys". Every word that comes here under the prompt is now the press of its RESUME (the
+  // core clears the prompt, flushes the steering and takes nothing else: src/app/core.ts, `controllerLost`).
+  // NOT HERE: a key that has no word off a ride (the Move keys) and a click or a tap outside RESUME never
+  // come to this taker; they are the page's (src/app/game.ts). To undo: this line out.
+  if (screen.id === CONTROLLER_LOST && has(LOST_RESUME)) return core.act(LOST_RESUME);
   switch (intent.kind) {
     case 'confirm': {
       const id = focus.on(screen, controls);
