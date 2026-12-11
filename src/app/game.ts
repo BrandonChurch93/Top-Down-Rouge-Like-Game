@@ -2260,7 +2260,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // is handed to the save ("from the throw on the page writes no record of the ride").
     stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => { let paused: ReturnType<typeof core.away> = null; guarded(() => { paused = core.away(); }); return paused; }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
-    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'pause' }); }); }, background: () => { guarded(toBackground); } }, doors);
+    stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift) => { const i = keyIntent(code, ground(), shift, core.bindings()); return i !== null && i.kind === 'turn' ? i.step : 0; } });
