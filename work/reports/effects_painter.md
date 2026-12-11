@@ -1,5 +1,29 @@
 # effects_painter: report (newest on top)
 
+## Dec 11, 2026, 3:26 PM MT: THE CURE 1a66f287 MEASURED ON THE NEW MAIN c8fa7029, on a local trial join that is pushed nowhere: Flashing on at 60 px reads 1.617 (1.859 without it)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+WHY (my PICK, the lead's rule 24 (1): a measure inside my own piece): the cure's figures of fx123 are of 567ee9a4, and the sixth itself moved Flashing on at 60 from 1.971 to 1.859. The landing builder and the floors builder meet the cure on the new main, so its figure there is owed before the seventh, not after.
+
+HOW: a LOCAL branch `trial-cure-on-c8fa` cut from this line's head 42efb3af (main c8fa7029 under it by fe11f695), the cure's head 1a66f287 merged on it (`git -c merge.renames=false merge --no-ff --no-stat -q -F <message>`, under the flag; no conflict, no file moved by hand): local commit 97c65634bf4ceb63287824308c08cffa9419c6d1, parents 42efb3af and 1a66f287. IT IS PUSHED NOWHERE and nothing is built on it; the handed head 1a66f287 is untouched and holds no main. One guide run on it (`/tmp/gs/st/one.sh replays/la1-5-all-seed-0.json 37876 l5all cure-on`; the computer 1920x1080, Flashing on, the ride of blob 785169a0, steps 37876 to 38055), then back on this line: head 42efb3af, the tree clean but for `dist`.
+
+MEASURED, level 5 on the computer, Flashing on, at 10 / 20 / 30 / 60 CSS px:
+- new main WITHOUT the cure (fe11f695): 3.835 / 3.039 / 2.386 / 1.859
+- new main WITH the cure (the trial join 97c65634): 3.828 / 3.143 / 2.252 / 1.617; the most flashes in one block 7
+- for the eye, the old main 567ee9a4: without 3.814 / 3.057 / 2.386 / 1.971; with the cure 3.834 / 2.994 / 2.293 / 1.573
+
+WHAT IT SAYS, plainly:
+- At 60 the cure takes 0.242 on the new main (1.859 to 1.617); on the old main it took 0.398 (1.971 to 1.573). The two ends are 0.044 apart (1.573, 1.617): the sixth took a part of what the cure takes, cause UNKNOWN (not searched).
+- 1.617 is still twice the lead's aim of 0.8 and over the guide's own bar of 1. The cure is an offer, as fx123 said, not the end of the row.
+- At 20 px the figure with the cure reads HIGHER than without (3.143 against 3.039). 10, 20 and 30 are watched figures and no bar (fx115 (c)); it is written here so that no one meets it unsaid.
+- NOT MEASURED on the trial join: reduced, off, Reduce Motion, level 1, the other three windows, tsc, the tests, the build. The join is a measure of one figure and no hand-in.
+
+DISK: 1,968 MB free at 3:26 PM (the run's field about 60 MB, kept under out/work/stretch-l5all).
+
+NEXT: the mail fx125 to the lead (the search of (4) and the merge, one mail), then O2703 on this merged tree.
+
 ## Dec 11, 2026, 3:14 PM MT: MAIN c8fa7029 (the sixth) LAID UNDER MY LOOKS LINE, one merge, measured anew; the flash stretch of level 5 found anew on the ride stored anew: the same moment
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
