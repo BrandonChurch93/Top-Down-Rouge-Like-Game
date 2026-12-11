@@ -9,11 +9,12 @@
 // "Recheck the safe route at that lock" (l.266) is the way out asked for the ring where the glob stopped
 // (poolsFollow); "A boss boundary cancels both" (l.269) is the warning's clearing (shotsCleared). "A regular
 // reveal teaches one pool before mixing it with other announced attacks" (l.272) is held of this hand's own
-// attacks alone: in a lesson the cap is one and a pool holds that place to its last live tick (heldByPools);
-// no rule of this hand holds another role's attack back. The other two carriers of the
+// attacks: in a lesson the cap is one and a pool holds that place to its last live tick (heldByPools); and
+// of every other role's: while the Toad's beat teaches a pool no other body takes a counted place
+// (teachesPool, asked by the module's takePlace; row O33). The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, firstHit, solidsOf, stopsShot } from '../contract/index';
+import { addHazard, firstHit, lessonOf, solidsOf, stopsShot } from '../contract/index';
 import type { AnyShape, Ctx, DataId, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
@@ -63,6 +64,29 @@ function heldByPools(state: State): number {
     if (!by || keysOf(by).st === 'move') n += 1;
   }
   return n;
+}
+
+/**
+ * True while the Toad's reveal teaches a pool (l.272, "A regular reveal teaches one pool before mixing it
+ * with other announced attacks"): the lesson's beat of the Toad's role runs, and either a pool of this hand
+ * is in play, reserved, warned or live (isPool: from the Toad's tell through the pool's last live tick,
+ * its Toad standing or fallen), or the role's first tell was not yet seen and a Toad of the waves stands
+ * on the field. While it is true the module gives no counted place to a body that is not of the beat
+ * (index.ts, takePlace): no other announced attack begins; a card under way goes on.
+ * PICK (ENEMIES-behaviours.md l.272 names neither the reveal's length nor which pool is the one): the
+ * reveal is the first lesson beat of the role, as the cap of l.242 reads it (skirmisherCap), and every
+ * pool of that beat is taught so, one at a time by the beat's cap of one; between two pools the others
+ * begin. To undo: this function returns false.
+ * PICK (l.272, "before mixing it"): before the role's first tell the others wait for a Toad that stands
+ * on the field, so that no card begun a moment earlier runs over the first pool; with no Toad on the
+ * field, or once a first tell laid no pool (l.265, "a glob with a harmless splash instead"), nobody waits.
+ * To undo: drop the second half of the return.
+ */
+export function teachesPool(state: State, ctx: Ctx): boolean {
+  const lesson = lessonOf(state);
+  if (lesson === null || lesson.role !== ROLE) return false;
+  if (state.hazards.some(isPool)) return true;
+  return !lesson.told && state.enemies.some((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && tierOf(o) !== 'elite' && isToad(ctx, o));
 }
 
 /**

@@ -3,6 +3,7 @@
 // lays of two layers. Every number here is read by name from the data, from the kit or from the part.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PART as SPRAY_PART } from '../../../../src/world/effects/steel';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { runnerKit } from '../../../../src/sim/boss/runner';
 import { buildData } from '../../../../src/sim/contract/data';
@@ -130,9 +131,12 @@ describe('two layers at the run', () => {
     for (let now = 0; now < 2 * loop; now++) {
       const p = pose(run, now);
       expect(p.over).toEqual({ frame: saddles.ride[Number(p.frame.slice(p.frame.lastIndexOf('-') + 1)) <= keys.move! * HALF ? 0 : 1], dy: saddles.down[p.frame] });
-      // the keys hold the trunk's rise and fall: the code adds no bob; he leans where he goes
+      // the keys hold the trunk's rise and fall: the code adds no bob; he leans by the way he goes, and a
+      // moment that says no way rides upright (O2633; lean-way.test.ts holds the lean way by way)
       expect(p.squash).toBe(0);
-      expect(p.tilt).toBeGreaterThan(0);
+      expect(p.tilt).toBe(0);
+      expect(pose({ ...run, way: Math.PI * HALF }, now).tilt).toBeGreaterThan(0);
+      expect(pose({ ...run, way: -Math.PI * HALF }, now).tilt).toBeLessThan(0);
       expect(p.alpha).toBe(1);
     }
   });
@@ -307,8 +311,10 @@ describe('the Fox Plunder-Rider\'s painter', () => {
     for (const [word, card, ticks, isOpen] of states()) for (let now = T0; now < T0 + ticks; now++) for (const hitAt of [undefined, T0]) {
       const it = item({ state: word, stateSince: T0, until: T0 + ticks, card, flags: FLAG.flash | (isOpen ? FLAG.open : 0), hitAt });
       const p = pose(at({ state: word, stateSince: T0, until: T0 + ticks, card, open: isOpen, hitAt }), now);
-      // one key: the shadow, the key, its edge, its shape; two layers: the rider, his edge and his shape more
-      expect(lay(it, now), `${word} ${card} at ${now}`).toBe(p.over ? 7 : 4);
+      // one key: the shadow, the key, its edge, its shape; two layers: the rider, his edge and his shape more;
+      // and for each loose coin the key hangs (./fox-coins.test.ts): the coin, its edge, its shape
+      const coins = saddles.coins?.at[p.over?.frame ?? p.frame]?.length ?? 0;
+      expect(lay(it, now), `${word} ${card} at ${now}`).toBe((p.over ? 7 : 4) + 3 * coins);
       if (word === 'gored' || word === 'shied' || word === 'spilled') { waiting.add(p.frame); if (p.over) waiting.add(p.over.frame); }
     }
     // every state above is ridden (the item's speed the run's): no key of the flinch is asked in it, hit or not
@@ -318,9 +324,15 @@ describe('the Fox Plunder-Rider\'s painter', () => {
       expect(lay(item({ state: word, stateSince: T0, until: T0 + times.rest, hitAt: T0, speed: 0 }), now), `${word} stood at ${now}`).toBe(4);
     }
     expect([...asked].filter((name) => name.startsWith(`${P}/flinch-`)).sort()).toEqual(named('flinch').map((k) => `${P}/${k}`));
+    // alive he asks only for frames his part holds
+    for (const name of asked) expect(held.has(name), name).toBe(true);
     for (let now = 0; now < times.deathHitstop + times.deathFall; now++) expect(lay(item({ deadAt: 0 }), now)).toBeGreaterThanOrEqual(4);
     expect(lay(item({ deadAt: 0 }), times.deathHitstop + times.deathFall)).toBe(0);
-    for (const name of asked) expect(held.has(name), name).toBe(true);
+    // dead, beside his own: the pieces of the spray his death ends in, which are the effects' part's and are asked
+    // of the book by the effects' own painter (./death-spray.test.ts; this book holds none, so none is laid here)
+    const beside = [...asked].filter((name) => !held.has(name));
+    expect(beside.length).toBeGreaterThan(0);
+    for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
     expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual(NOT_LAID);
     for (const k of WAIT) expect(waiting.has(k), k).toBe(true);
@@ -339,11 +351,15 @@ describe('the Fox Plunder-Rider\'s painter', () => {
 
   it('hangs the rider on the boar\'s feet, moved by the saddle down the picture, mirrored with the facing', () => {
     const book: FrameBook = (name) => (held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null);
-    const paint = bigPainter(body, book);
+    // the two layers alone: the loose coins behind them are held by fox-coins.test.ts
+    const paint = bigPainter({ ...body, behind: undefined }, book);
+    // he rides down the screen, so that the ride leans and the saddle is moved by a lean that is not nought (O2633)
+    const way = Math.PI * HALF * HALF;
     for (const facing of [1, -1]) for (let now = 0; now < loop; now++) {
       const calls: { name: string; x: number; y: number; w: number; rot: number }[] = [];
-      paint(item({ state: 'run', facing, flags: 0 }), { now, add: () => undefined, picture: (name: string, x: number, y: number, w: number, _h: number, rot: number) => { calls.push({ name, x, y, w, rot }); } } as unknown as WorldSink);
-      const p = pose(at({ state: 'run' }), now);
+      paint(item({ state: 'run', facing, flags: 0, moveAngle: way }), { now, add: () => undefined, picture: (name: string, x: number, y: number, w: number, _h: number, rot: number) => { calls.push({ name, x, y, w, rot }); } } as unknown as WorldSink);
+      const p = pose(at({ state: 'run', way }), now);
+      expect(p.tilt).toBeGreaterThan(0);
       expect(calls.map((c) => c.name)).toEqual([SHADOW_FRAME, `${P}/${p.frame}`, `${P}/edge-${p.frame}`, `${P}/${p.over!.frame}`, `${P}/edge-${p.over!.frame}`]);
       const [, under, , over, rim] = calls;
       expect(over!.x).toBeCloseTo(3 - p.over!.dy * Math.sin(p.tilt) * facing, 12);

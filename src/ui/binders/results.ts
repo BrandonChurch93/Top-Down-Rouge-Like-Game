@@ -624,10 +624,10 @@ function givesOf(row: LayoutElement): number {
  * share (`tallerRow`). A thing that is no row keeps its height and takes its share as room: UNDER it (the window's
  * start: "a line of words grows by the room under it"), or, with `over`, OVER it (the window's end: the room
  * stands over the line, none under the last). What is no thing (a rule, a head's line) goes down as the thing it
- * stands in, or the next under it.
+ * stands in, or the next under it. `lead`: room over the first thing, every thing that much lower (`sharedRooms`).
  */
-function growThings(pane: LayoutElement, things: readonly Thing[], grows: readonly number[], over = false): void {
-  const before = things.map((_, i) => grows.slice(0, i).reduce((sum, g) => sum + g, 0));
+function growThings(pane: LayoutElement, things: readonly Thing[], grows: readonly number[], over = false, lead = 0): void {
+  const before = things.map((_, i) => grows.slice(0, i).reduce((sum, g) => sum + g, lead));
   const shifts = things.map((t, i) => before[i]! + (over && !isRow(t.el) ? grows[i]! : 0));
   const after = things.map((_, i) => before[i]! + grows[i]!);
   const was = things.map((t) => ({ top: t.top, foot: t.foot }));
@@ -692,6 +692,49 @@ function closer(things: readonly Thing[], cut: number, room: number): number[] |
 }
 
 /**
+ * TWO LINES OF GOLD IN SIGHT DO NOT STAND A LINE APART (row O1822 of the list of what is owed, mine by the lead's
+ * rule 24 of Dec 9, 2026, 1:08 PM MT; my fault of Dec 6 on my own sheets: "two lines of gold a line apart"; held
+ * by floor reader 2's tests/ui/binders/results-gold-apart.test.ts and by tests/ui/binders/results-near-fold.test.ts).
+ * Where the foot hides a line that cannot stand whole, the room left goes under the things in sight alike
+ * (`grows`, LR494 (2)(h)); with two lines in sight the one room between them takes half of it, and on the iPad
+ * at the larger Text sizes that is a line's height: the list reads as a line missing.
+ * PICK (rule 24; no line rules how far two lines of words may stand apart, so the lead may turn it): where
+ * `grows` would set two lines of gold further apart than HALF THE UPPER LINE, the room left is shared anew,
+ * alike among the room over the first thing and the room under each thing in sight; a room between two lines of
+ * gold takes of it up to half the upper line and no more (one the file lays wider keeps what it has), and what
+ * those leave the others share alike. With lines alone in sight they stand in the middle of their window, the
+ * same room over the first and under the last. In halves of a unit, the odd halves from the top down, what is
+ * less than a half to the room over the first. Null where `grows` sets no two lines so far apart: it stands.
+ */
+function sharedRooms(things: readonly Thing[], cut: number, slack: number, grows: readonly number[]): { lead: number; grows: number[] } | null {
+  /** The most the room under thing `i` may grow: to half the upper line between two lines of gold, any amount elsewhere. */
+  const most = (i: number): number => {
+    if (i >= cut - 1 || !isLine(things[i]!.el) || !isLine(things[i + 1]!.el)) return Infinity;
+    const half = Math.floor(((things[i]!.foot - things[i]!.top) / HALF) * HALF) / HALF;
+    return Math.max(0, half - (things[i + 1]!.top - things[i]!.foot));
+  };
+  if (!grows.some((g, i) => i < cut && g > most(i) + HAIR)) return null;
+  // The rooms: the first over the first thing, then one under each thing in sight.
+  const caps = [Infinity, ...things.slice(0, cut).map((_, i) => most(i))];
+  const rooms = caps.map(() => 0);
+  const full = new Set<number>();
+  for (;;) {
+    const open = caps.map((_, j) => j).filter((j) => !full.has(j));
+    const left = slack - [...full].reduce((sum, j) => sum + rooms[j]!, 0);
+    const alike = Math.floor((left / open.length) * HALF) / HALF;
+    const over = open.filter((j) => caps[j]! < alike - HAIR);
+    if (over.length === 0) {
+      const odd = Math.floor((left - alike * open.length) * HALF);
+      open.forEach((j, n) => { rooms[j] = alike + (n < odd ? 1 / HALF : 0); });
+      rooms[0] = rooms[0]! + left - alike * open.length - odd / HALF;
+      break;
+    }
+    for (const j of over) { rooms[j] = caps[j]!; full.add(j); }
+  }
+  return { lead: rooms[0]!, grows: things.map((_, i) => (i < cut ? rooms[i + 1]! : 0)) };
+}
+
+/**
  * A window that scrolls at rest (the lead's row (2) of Dec 6, 2026, 8:51 AM MT: "NO ROW CUT THROUGH ITS WORDS at
  * rest ... rule: what scrolls rests on whole rows at its start and its end").
  * At its start: where the window's foot cuts a row, the rows over it grow alike till the window's foot is the
@@ -726,7 +769,10 @@ function restWhole(pane: LayoutElement, apart = false, endToo = false): void {
       const slack = room - things[cut - 1]!.foot;
       const alike = Math.floor((slack / cut) * HALF) / HALF;
       const odd = Math.round((slack - alike * cut) * HALF);
-      growThings(pane, things, things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0)));
+      const grows = things.map((_, i) => (i < cut ? alike + (i < odd ? 1 / HALF : 0) : 0));
+      const shared = sharedRooms(things, cut, slack, grows);
+      if (shared === null) growThings(pane, things, grows);
+      else growThings(pane, things, shared.grows, false, shared.lead);
     }
   }
   const laid = thingsOf(pane, apart);

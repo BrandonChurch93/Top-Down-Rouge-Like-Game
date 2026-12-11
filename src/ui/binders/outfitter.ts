@@ -17,6 +17,7 @@ import { layLines, topIn } from './g2/row-lines';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { pointed } from './g2/pointed';
 
 export const screens = ['outfitter'] as const;
 
@@ -304,7 +305,8 @@ const laid: Binder = (elements, ctx) => {
   if (given !== undefined) show(elements, given, sibling, ctx.file); else if (tab !== undefined) show(elements, newSaveView(tab), sibling, ctx.file);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
-export const bind: Binder = walleted(laid);
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(walleted(laid));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
