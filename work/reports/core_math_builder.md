@@ -89,7 +89,8 @@ built once at load and take no table of a test's own.
 - 6:21 AM MT: the first whole ride of the four slow files on /tmp/wt2 lost one worker to SIGTERM in
   tests/sound/owed.test.ts. Cause UNKNOWN (not memory, by my reading at the time). Stopped, count.ts put back
   by hash, the ride run again: 158 passed of 158. The tool was then made to call a run that ends nonzero with
-  no failed test AGAIN and not DEAD (run2.mjs). MEASURED over every list of the sweep at 7:50 AM MT: every DEAD
+  no failed test AGAIN and not DEAD (run2.mjs). MEASURED over every list of the sweep between 7:48 and 7:49 AM MT (the clock read before and after; the first
+  writing of this line typed 7:50, which was not read): every DEAD
   row names a count of failed tests, and AGAIN stands in none.
 - 6:21 AM MT: my first quick list held tests/app/sound-lines.test.ts (100 s a run); stopped, pairing.ts put back
   by hash, begun again with 19 files.
