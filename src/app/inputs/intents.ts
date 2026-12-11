@@ -129,7 +129,15 @@ export class Focus {
     // this reading has set it by `sees` already).
     const opened = this.opened[this.opened.length - 1];
     if (opened !== undefined && screen.id === opened.screen && shellOf(this.stood) === shellOf(opened.into) && live.some((c) => c.id === opened.id)) return opened.id;
-    const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // THE TABS OF THE CODEX ARE ONE SCREEN TO THE FOCUS (game-plan/SCREENS-menus.md l.586: "its tabs are siblings
+    // ... Tabs are not a chain of screens to back through"; GAME-PLAN-settings.md l.314; floor reader 7's fault
+    // 32, tests/app/codex-tab-keeps-focus.test.ts): its three lists are three screens under one rail (`SHELLS`),
+    // so a tab that opened was read as a new screen and the focus took the first tab, `ARMOURY`, whichever list
+    // was open and whichever tab was pressed. Read as one, the tab pressed keeps the focus (the rule of Dec 3)
+    // and a control that left with its list hands it to the list shown (the tabs' block below). To undo: `same`
+    // back to `screen.id === this.screen` in both lines.
+    const same = shellOf(screen.id) === shellOf(this.screen);
+    const kept = same && this.id !== null && live.some((c) => c.id === this.id);
     // THE FOCUS RETURNS WHERE A PROMPT TOOK IT FROM (game-plan/GAME-PLAN-settings.md l.316, of a prompt of the
     // Settings: "Confirm follows the prompt and Back returns to the focused row"; floor reader 7's fault 10, the
     // lead's sa73 (2) of Dec 10, 2026): the capture prompt of Remap keys dims the slot that opened it and the
@@ -142,7 +150,7 @@ export class Focus {
     // file. To undo: this line out.
     const left = this.left;
     if (!kept && left !== null && left.screen === screen.id && live.some((c) => c.id === left.id)) return left.id;
-    if (!kept && screen.id === this.screen && this.id !== null) {
+    if (!kept && same && this.id !== null) {
       // PICK (game-plan/GAME-PLAN-settings.md l.314 to l.317 name no place for a focus whose control went dim by
       // its own press; the lead's word of Dec 10, 2026, 7:21 PM MT, "the focus stays on the other arrow of the
       // same setting ... the rule of Dec 3 for the World Map stays where a row holds no other live control"): a
