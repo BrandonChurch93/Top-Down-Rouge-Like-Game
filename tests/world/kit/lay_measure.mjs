@@ -353,7 +353,9 @@ const tailRoom = (word) => (dir, cell, text) => {
  * What a plate must hold is the lead's rule of 6:41 AM MT, ONE PLATE, ONE LINE: "(iii) a word with no tail stands on
  * the same line as a word with one", with 2 clear rows of the lit flat face under the tail and, by 7:21 AM MT, over
  * the capital as well. So a word with no tail is given the ROOM of a tail: the greatest share a tail takes of its
- * line's capital among the cells of the row, at the same Text size (`tails`: measured on the stills, never typed).
+ * line's capital among the cells of the row in the cell's own window, at the same Text size (`tails`: measured on
+ * the stills, never typed; KIT 158: the deepest tail of the cell's own window, held on made stills by
+ * tests/world/kit/ui_kit.lay_share.test.ts).
  * The capital is the first line's (`linesOf`), the tail the last line's. The face is read on the wordless still
  * under the word's own columns, about the middle row of the ink, as row (r) reads it; and its last row by the
  * lead's bound of 8:08 AM MT ("the last row whose light is within 4 levels of the face's light beside the word's
@@ -397,11 +399,15 @@ export const plateHolds = (word, cellsOf, byMiddle = false) => {
     if (own.length === 0) throw new Error(`${cell.moment} ${cell.window}: no line of "${word(cell)}" stands in its box of the layout`);
     return { r, ink, lines: own };
   };
-  /** The greatest share a tail takes of its capital among the row's cells at the Text size of `text`. */
-  const tails = (dir, text) => {
-    const key = `${dir}|${text}`;
+  /** The greatest share a tail takes of its capital among the row's cells OF THE CELL'S OWN WINDOW at the Text size
+   * of `text` (KIT 158): the letters of a window are drawn at that window's size, and the stills of a cell's own
+   * window lie in the folder whenever the cell is measured (GROUPS, below), so the figure is one whatever else lies
+   * there and whichever window is measured first. Until KIT 158 it was read among the cells of every window whose
+   * stills lay in the folder and the first figure was kept: since KIT 144 that was the computer's, for all four. */
+  const tails = (dir, cell, text) => {
+    const key = `${dir}|${text}|${cell.window}`;
     if (!shares.has(key)) {
-      shares.set(key, Math.max(0, ...cellsOf().filter((c) => (c.text ?? '') === text).map((c) => {
+      shares.set(key, Math.max(0, ...cellsOf().filter((c) => (c.text ?? '') === text && c.window === cell.window).map((c) => {
         try { const last = lines(dir, c, text).lines.at(-1); return last.tail / last.capital; } catch { return 0; }
       })));
     }
@@ -438,7 +444,7 @@ export const plateHolds = (word, cellsOf, byMiddle = false) => {
         return { off: Math.min(over - TAIL_CLEAR, below - TAIL_CLEAR, MIDDLE_APART - apart), least: true, short, by: 'middle', over, under: below, says: `${runs.length} line${runs.length === 1 ? '' : 's'}; the capital from y${first.cap}, the letters stand on y${last.base}, no tail (${last.tail} row${last.tail === 1 ? '' : 's'} of a round foot): held by its middle; the lit flat face y${top}..${foot} (${foot - top + 1} rows): ${over < 0 ? `${-over} rows of the capital over the face's top` : `${over} rows clear over the capital`}, ${below < 0 ? `${-below} rows of the letters under the face's foot` : `${below} clear under the letters`}, ${apart} apart; ${TAIL_CLEAR} are asked of each and the middle within ${WITHIN_PX} px, no more than ${MIDDLE_APART} apart: ${verdict}` };
       }
     }
-    const room = byMiddle ? Math.max(last.tail, ...mates) : Math.max(last.tail, Math.round(tails(dir, text) * last.capital));
+    const room = byMiddle ? Math.max(last.tail, ...mates) : Math.max(last.tail, Math.round(tails(dir, cell, text) * last.capital));
     const under = foot - (last.base + room);
     const short = 2 * TAIL_CLEAR - (over + under);
     const verdict = short > 0 ? `the face is ${short} row${short === 1 ? '' : 's'} too low for its word` : Math.min(over, under) < TAIL_CLEAR ? 'the face is high enough and the word stands off its line' : 'the plate holds its word';
@@ -567,7 +573,7 @@ const BOSS_NAMES = ['bar_level_clear', 'bar_runner_escaping', 'bar_giant', 'bar_
 /** The words on the pills under a boss's bar: three moments, the four windows (on the upright phone the layout
  * draws them on the plain dark pill, in the three other windows on the section's pill). None of the four words
  * hangs a tail, so each is given a tail's room, and the tail's share of its capital is measured on the chest's
- * names beside them (the row's `cellsOf`), never typed. Like the boss's name, the pills are one at every Text size. */
+ * names of the same window (the row's `cellsOf`; KIT 158), never typed. Like the boss's name, the pills are one at every Text size. */
 const BOSS_PILLS = [['bar_level_clear', 'Level clear'], ['bar_twin', 'One health for both'], ['bar_lord_guarded', 'Guarded'], ['bar_lord_guarded', 'phase tag']].flatMap(([moment, name]) => four(`boss_bar/${moment}`, { name }));
 const PALE_PILLS = ['Knight\'s Lance kind', 'Greatsword kind'].flatMap((name) => fourAtBoth('level_up/hand_standard', { name }));
 /** The chest's name plates that stand upright on the still: the one card of the one-item chest and the middle card
@@ -783,13 +789,13 @@ export const ROWS = [
     cells: [['list_not_approved', 'Move Left slot 1'], ['after_reset_not_approved', 'Move Left slot 1'], ['swap_not_approved', 'Hold slot 1']].map(([moment, cut]) => ({ moment: `remap_keys/${moment}`, window: 'phoneSideways', list: 'action list', cut })), measure: softEnd },
   { row: 'r', what: 'the gate clock\'s word "Escaping" within its strip\'s lit flat face (the lead\'s row of 6:41 AM)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under the tail, at Text 100 and ${AT_TEXT.text}`,
     cells: [...four(escaping), ...four(escaping, { variant: AT_TEXT.variant, text: AT_TEXT.text })], measure: tailRoom(() => 'Escaping') },
-  { row: 'u', what: 'the boss\'s name plate high enough for its name (the lead\'s rows of 8:38 AM; the readers\' tables)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, in the five moments and the four windows`,
+  { row: 'u', what: 'the boss\'s name plate high enough for its name (the lead\'s rows of 8:38 AM; the readers\' tables)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room (the deepest tail of the cell's own window), in the five moments and the four windows`,
     cells: BOSS_NAMES, measure: plateHolds(() => 'boss name', () => BOSS_NAMES) },
-  { row: 'v', what: 'the pale pill on a Level Up card high enough for its word (the lead\'s row of 8:40 AM; the sixth reader\'s C21)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, at Text 100 and ${AT_TEXT.text}`,
+  { row: 'v', what: 'the pale pill on a Level Up card high enough for its word (the lead\'s row of 8:40 AM; the sixth reader\'s C21)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room (the deepest tail of the cell's own window), at Text 100 and ${AT_TEXT.text}`,
     cells: PALE_PILLS, measure: plateHolds((cell) => cell.name, () => PALE_PILLS) },
   { row: 'w', what: 'the chest\'s name plate high enough for its name (the lead\'s row of 8:40 AM; the sixth reader\'s C30 and P30)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room; a name with no tail by its middle, the capitals' middle within ${WITHIN_PX} px of the face's (the rows clear over and under no more than ${MIDDLE_APART} apart); at Text 100 and ${AT_TEXT.text}`,
     cells: CHEST_NAMES, measure: plateHolds((cell) => cell.name, () => CHEST_NAMES, true) },
-  { row: 'x', what: 'the pill under a boss\'s bar high enough for its word (the lead\'s row of 10:42 AM; the seventh reader\'s row 3)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room, in the three moments and the four windows`,
+  { row: 'x', what: 'the pill under a boss\'s bar high enough for its word (the lead\'s row of 10:42 AM; the seventh reader\'s row 3)', rule: `${TAIL_CLEAR} rows of the lit flat face clear over the capital and as many under a tail's room (the deepest tail of the cell's own window), in the three moments and the four windows`,
     cells: BOSS_PILLS, measure: plateHolds((cell) => cell.name, () => [...BOSS_PILLS, ...CHEST_NAMES]) },
   { row: 'g', what: 'the TREASURE plate\'s seal and the experience bar (the phone held sideways)', rule: 'the seal\'s wax clear of a painted experience bar',
     cells: [{ moment: 'chest/chest_summary_one', window: 'phoneSideways', seal: 'title banner crest seal', bar: 'experience bar' }], measure: clear },
