@@ -1,5 +1,108 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 11, 2026, 12:53 AM MT (clock read 12:52:29). en54: THE SIEGE SAPPER'S TWO FAULTS CURED, A THIRD FOUND ON THE SAME CLAUSES AND CURED
+
+Branch agent/enemies-sapper, cut from my sixth-round head b00cf515 (agent/enemies-boxes, which stands unmoved).
+The sha and the MEASURE stand in the hand-in mail. src/data/MANIFEST.json NOT MOVED. NO RIDE STORED.
+
+THE HEAD, a row a line, oldest first:
+ 1. 39cd84e6 THE THREE CURES, my folders alone (src/sim/enemies/sapper.ts; four test files of tests/sim/enemies).
+    It is the head's first parent's line and can be taken without the contract builder's line.
+ 2. bf959490 MERGE of the contract builder's 15dce61a (agent/contract-fuse, 62 over main caf5e0f3, 48 files):
+    it brings his tests/sim/integration/fuse-ride.test.ts and his two rows of tests/tools/skips.list.ts, so
+    that mark and row go out in the sha of the cure (R47, R53). It brings ALL of his line with it: the
+    contract (src/sim/contract, src/contracts/world.ts), src/sim/boss, src/sim/weapons, their tests and
+    records. None of that is my work and none of it is changed by me. ONE CLASH, work/reports/boss_builder.md:
+    my head held the boss builder's J 131 on top (through his 392f0ad1) and the contract's line his J 129 and
+    J 128; both kept, J 131 above. No word of either side is changed.
+ 3. da1edde5 THE TURN (by the lead's lend, en54): fuse-ride.test.ts, the two `it.fails` are plain `it`, their
+    titles say CURED, the two constants are ONE_MIDDLE and FIRST_BLAST; skips.list.ts, his two rows out and a
+    TAKEN OUT line beside his ADDED. No expect of his is moved.
+ 4. this record.
+
+FAULT 1 (en54; ENEMIES-behaviours.md l.280, l.281, l.291). A push moved a regular Sapper in its fuse while its
+ring stayed. CURE: the hand says `planted` for a body in its tell (sapper.ts l.177), which the module reads as a
+push share of nought (index.ts, planted / shareOf / takePush). The elite was planted by its class already; its
+clause is held all the same. RED FIRST on b00cf515's src: tests/sim/enemies/sapper-rooted.test.ts 3 failed of
+5; with the cure 5 of 5. tests/sim/enemies/tell-planted.test.ts names the fuse beside the Ram.
+
+FAULT 2 (en54; l.303, l.304). A Sapper the knight felled on a step a blast had hit it without felling it waited
+a link's delay. CAUSE: `blastBodies` wrote the tick of the blast on every Sapper it hit, felled or not, and
+`died` read that tick as "a blast felled me". CURE (sapper.ts l.99 to l.102): the tick is written before the
+hit, since `died` is called from inside the hit when it is the lethal one, and taken back when the hit did
+not fell the body. RED FIRST: tests/sim/enemies/sapper-first-pop.test.ts 1 failed of 3; with the cure 3 of 3
+(the third clause holds that the link itself still waits the chain's delay).
+
+FAULT 3, FOUND BY ME, asked by no mail: the contract builder's clause of l.286 ("It cannot hurt the rider if
+killed before detonation") went red on my head's ride of LA1.3 (the rider who stands, seed 20261202, body 233
+at step 4437) once the two marks were cured. CAUSE: a link's pop goes off at the top of the move, before any
+body thinks; it felled a Sapper on the very step its own fuse ran out. The ring was live by its own clock from
+that step, `leave` spent only a ring still in its tell, so the ring hurt for the strike's time (steps 4437 to
+4444) with no body AND the body said a Dead Fuse: two blasts of one dead Sapper (l.302, "One blast per dead
+Sapper"). It is in main's code as well; his rides on main do not meet it. CURE (sapper.ts `leave`, l.321 to
+l.325): every unspent ring of the body is spent unless the body itself went off (its stage is 'strike').
+RED FIRST: tests/sim/enemies/sapper-felled-at-blast.test.ts 1 failed of 4; with the cure 4 of 4.
+PICK (sapper.ts l.315; ENEMIES-behaviours.md l.302 ranks "an already queued lethal player hit before a live
+detonation at an equal time" and names no rank for a blast's hit at that time; l.298 says of the elite that a
+lethal hit before release "replaces this entire rider threat"): a body a blast felled on that step is dead
+before its detonation, as one the player's hit felled is. Reason: the other reading gives one dead Sapper two
+blasts, which l.302 forbids. To undo: spend only a ring in its tell, as before.
+
+THE CONTRACT BUILDER'S FILE on these cures: with his marks on and Faults 1 and 2 cured, 76 passed, 3 failed
+(his two marks "expected to fail" and l.286); with the three cures and the marks out, 79 of 79.
+
+THE STORED RIDES THAT MOVE (the count the lead asked). All three are STATED: probes, held by no test.
+ a. The 23 stored files played as they lie (node tools/replay.mjs) on b00cf515 and on 39cd84e6: 0 of 23 equal
+    to their files on either (they are stale since f6d80445), and the 23 plays end on the same hash on both
+    heads. A stale ride is a blind ride, so this says little.
+ b. The six rides of replays/ recorded anew into a scratch folder (out/work/, not stored, not committed) on
+    b00cf515's src and on the cure's: the four of LA1.1 equal but for the build's word; la1-5-all-seed-0 the
+    same inputs and the same end with 6 of 146 checkpoints of another hash (from the 62nd); la7-5-all-seed-0
+    another ride from its 63rd checkpoint (clear at tick 45,347 with 3,693 kills before; clear at tick 46,710
+    with 2,669 kills after). 2 of 6 move.
+ c. THE COUNT: 13 of 23, every stored ride that is not of LA1.1 (la1-5 x7, la1-8 x4, la1-10 x1, la7-5 x1); the
+    10 of LA1.1 do not (4 of 4 recorded equal). 2 of the 13 are recorded and move; the 11 of judged/ are NOT
+    RECORDED and are counted as moving. If the cure rides the sixth round, before the ONE recording, it adds
+    no ride to make anew.
+ This is en48's scratch recording as well: on b00cf515's src the six end clear 41,625; death 15,263; clear
+ 38,252; death 16,171 after 1 rise; clear 40,990; clear 45,347.
+
+A BODY ON THE KNIGHT'S PLACE (the lead's "say in one line"): NO. By wh21 a body that walks or runs does not
+cross his centre, and a Sapper that may not arm has no leave to. STATED (a scratch probe, removed, held by no
+test of this head): on my head with the cure, the rider who stands on LA1.3, seeds 20261202 and 20261203,
+18,000 steps each: 186 and 183 Sappers left; 0 and 0 on his place; 0 and 0 inside his body's radius; the
+nearest living Sapper 0.456 L and 0.240 L. The contract builder's 14 and 20 were measured on main's rules,
+before the cure of wh21 that the sixth round carries.
+
+WHAT A PLAYER SEES. A Sapper whose fuse is lit stays where its ring is, whatever hits it: the ring, the bang
+and the bodies it throws share one middle. A Sapper he kills goes off at once, never a beat late because a
+neighbour's bang had touched it. A Sapper killed by a neighbour's bang on the instant its own fuse ran out
+leaves no ring that hurts with nobody in it: it pops once, as a link of the chain.
+
+CORRECTIONS of this record. (1) The section below says the boss roles' 41550241 holds the D6 marks of
+tests/lands/la3. His word (12:02 AM): the mark is turned in his 9ffe2ffd, which the fifth round 82a27c9b
+holds; b00cf515 stands on main, where the mark still stands, so tests/lands/la3 is red on it alone and green
+on a join over the fifth. UNKNOWN to him and to me: why the mark fails to fail on my head without his cure
+ea3ee94d. NOT TRACED. (2) Two mails of Dec 10 stamped 9:35 PM were sent near 9:34:45.
+
+READ, nothing owed. Floor reader 5 turned five lands files over my head, tests alone: 42a249a8 (one over
+4a888f61); three causes he did not turn are riders faring worse on my src (the kiter unlevelled after the
+first Ring of LA2.1; the kiter dead on LA5.2 at tick 14,815; a knight stood still by the crowd for a whole
+tell on LA7.6). The lords' builder read the Warden's five empty W1 slots on 57d8a05c: O824, nothing of my
+src. The pipeline builder turned his three in-play tests (66fcd1ee in 2ee91abe; 36ea49e3, 15 of 15 over
+b00cf515). The contract builder ran my list of 13 integration files on a join of his e20c6c5e and b00cf515:
+no fault of my head in the twelve he could judge; run-clear and stored-rides are the lead's.
+ANSWERED to the contract builder (R100, 12:36 AM): the regular Battering Rammer runs only in the strike of
+its Ram; the word is Enemy.act, state 'strike' with the card 'Ram, Telegraphed Charger'.
+
+PLACE 4a OF LA5, a paper proof, STATED (read, not measured): floor reader 5's 075d93d9 changes one thing of
+src, clip.ts `solidShare`, which gives 0 where the way ends in a solid and the share it gave before
+otherwise. It never raises a share, so no body goes further by it than before.
+
+OPEN, mine: the tougher tier under floor reader 5's 9fa3179e; plan.ts `shoveCap` a stand-in until the
+pipeline's c13dbf19 is on main; NOT TRACED: the contract's (2b), the weapons helper's 5.7e-14 of attackBeat,
+floor reader 10's found 1, the hook-ride's cause, the gatherer's death of run-clear.
+
 ## Dec 10, 2026, 8:03 PM MT (clock read 8:03:02). After en47 to en51: f6d80445 struck; the ONE NEW HEAD over it
 
 Branch agent/enemies-boxes. The sha and the MEASURE stand in the hand-in mail (measured anew ALONE on the one
