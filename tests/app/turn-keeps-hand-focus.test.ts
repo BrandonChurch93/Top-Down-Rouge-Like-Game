@@ -25,6 +25,9 @@
 //   - the focus that stood on a control of the hand stands on it again, and the fact of the focus the core
 //     is told from it (`ui().handFocus`) says the same as before the turn;
 //   - the Settings opened from that Pause and closed again change nothing of it.
+//   - a hand kept so and never stood on again (the ride left from that Pause) is forgotten once a ride goes
+//     on: a new hand that stands straight after a Pause has the focus on its first card (the Focus alone,
+//     told screens and controls made here; a guard of the cure, green without it).
 // The cells whose focus is on the first card hold today (the focus falls there anyway).
 // NOT HELD HERE: a controller's focus (one `Focus` for the keys and the controller: src/app/game.ts), the
 // mouse's (the control under the pointer). A finger has no focus.
@@ -39,7 +42,8 @@ import { PAUSE_SETTINGS, SETTINGS, createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus, listens, takeIntent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
-import { RIDES_LOOP_MS } from '../ui/fit/patience';
+import { LIVE_SCREENS } from '../../src/ui/flow';
+import { READS_FILES_MS, RIDES_LOOP_MS } from '../ui/fit/patience';
 import { SEED, composed, handLimit, stepTo, windowOf } from './helpers';
 import { PAUSE, WINDOWS } from './pause-page';
 
@@ -154,5 +158,25 @@ describe('the keys\' focus on an open hand stands after a turn of the window and
     const after = page.stands();
     expect(after.screen, `${at}: the same screen and moment stand after Resume`).toEqual(before.screen);
     expect(after.focus, `${at}: the focus stands on the control it stood on`).toBe(before.focus);
+  });
+
+  it('a hand left from the Pause of a turn is forgotten: the next hand, straight after a Pause, has the focus on its first card', { timeout: READS_FILES_MS }, () => {
+    const focus = new Focus();
+    const cards = ['card:0', 'card:1', 'card:2'].map((id) => ({ id, enabled: true }));
+    const hand = { id: HAND, moment: 'hand_standard' }, pause = { id: PAUSE, moment: 'pause_build' };
+    const rows = [{ id: PAUSE_SETTINGS, enabled: true }];
+    expect(focus.on(hand, cards)).toBe(cards[0]!.id);
+    expect(focus.move(hand, cards, -1)).toBe(true);
+    expect(focus.on(hand, cards), 'the focus is walked to the last card').toBe(cards.at(-1)!.id);
+    // The turn's Pause; the ride is left from it; another ride goes on, is paused by the player, and a hand opens as it resumes.
+    focus.on(pause, rows);
+    focus.on({ id: 'main_menu', moment: 'main' }, rows);
+    focus.on({ id: LIVE_SCREENS[0]!, moment: 'ride' }, []);
+    focus.on(pause, rows);
+    expect(focus.on(hand, cards), 'a new hand: its first card').toBe(cards[0]!.id);
+    // And the hand of the turn itself, straight after its Pause: the card the focus stood on.
+    focus.move(hand, cards, -1);
+    focus.on(pause, rows);
+    expect(focus.on(hand, cards), 'the same hand after the turn\'s Pause: the card it stood on').toBe(cards.at(-1)!.id);
   });
 });

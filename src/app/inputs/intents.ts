@@ -285,7 +285,23 @@ export class Focus {
     } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
       && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
       this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
+    } else if (screen.id === PAUSE && HAND.includes(from) && this.screen === from && this.id !== null) {
+      // THE FOCUS ON AN OPEN HAND STANDS THROUGH THE PAUSE OF A TURN OF THE WINDOW (game-plan/rulings/LR515.md
+      // (h), l.21: "the game's own Pause shows in the new layout and the player resumes ... nothing lost on an
+      // open hand or prompt: an open page is laid again in the new family at the same moment and focus"; the
+      // keeper's row O2949, floor reader 3's find; the screens app builder's yes of Dec 10, 2026, 10:45 PM
+      // MT). No press opens that Pause: it stands over the hand, or over the asking of its Banish, and the
+      // hand that stood again after Resume was a new screen to the focus, which fell on its first control.
+      // The control the focus stood on is kept as an opener is, with the Pause as the screen it led to, and
+      // has the focus back when its screen stands again straight after the Pause, where it still takes a
+      // press; the Settings opened from that Pause and closed onto it change nothing (the pile above).
+      // PICK: kept to the hand's two screens (`HAND`), the row's own; a chest or another page of the ride
+      // open under such a Pause is not read here. To undo: this branch and the line under it out.
+      this.opened = [...opened, { screen: from, id: this.id, into: screen.id }];
     }
+    // A hand kept so and never stood on again (the ride left from that Pause) is dropped once a ride goes on:
+    // the next hand is a new one.
+    if (LIVE.includes(screen.id) && this.opened.some((o) => HAND.includes(o.screen))) this.opened = this.opened.filter((o) => !HAND.includes(o.screen));
   }
   /**
    * The screen that stands, told at every picture whichever device leads (the keys' own readings tell it too).
