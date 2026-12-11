@@ -10,6 +10,7 @@ import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf 
 import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
+import { screens as LAND_SCREENS } from '../../ui/binders/land_view';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
 import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
@@ -37,8 +38,12 @@ export type Intent =
    */
   | { kind: 'back'; pauses?: true }
   | { kind: 'pause' }
-  /** `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297). */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean }
+  /**
+   * `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297).
+   * `stops`: the press was a key of a Move row (./keyboard), which moves the stops of the World Map and of the
+   * view of a land and nothing else (l.292, "Arrows/`WASD` move stops"; `takeIntent`).
+   */
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
@@ -620,6 +625,11 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       return core.act(id);
     }
     case 'focus': {
+      // GAME-PLAN-settings.md l.292, the row "World Map (Realm and Land)": "Arrows/`WASD` move stops". A key of
+      // a Move row moves the focus on the map of the realm and on the view of a land, as the arrow of its way
+      // does, and on no other screen: no other row of the plan's table of the menus names those keys (l.291,
+      // the Title and Main: "Arrows/`Tab`"). Floor reader 7's fault 41 of Dec 11, 2026.
+      if (intent.stops === true && ![...MAP_SCREENS, ...LAND_SCREENS].some((id) => id === screen.id)) return 'none';
       // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
       const on = intent.across === true ? focus.peek(screen, controls) : null;
       if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
