@@ -268,21 +268,37 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(led.baked.tree).toMatch(/^[0-9a-f]{40}$/);
   });
 
-  it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes where it is cut at the record\'s size', () => {
+  it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes the record\'s of one lay where it is cut at the record\'s size', () => {
     const packFile = resolve('public/assets/la1/pack.json');
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
     // the pack is the sheets builder's, committed by him over a sha of this painter: a tree may hold it of either side
     const pack = JSON.parse(readFileSync(packFile, 'utf8')) as { parts: Record<string, { sizeL: number; pxPerL: number; edge?: string }>; frames: Record<string, unknown>; groups: Record<string, { memoryBytes: number }> };
     let held = 0;
+    const lays = new Set<string>();
     for (const [name, part] of Object.entries(led.parts)) {
       const said = pack.parts[name];
       if (said === undefined) continue;
       const side = said.edge === 'baked' ? part.baked : part.two;
       const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
       expect(`${name} ${names.length} frames, ${names.filter((n) => n.includes('/edge-')).length} edge`).toBe(`${name} ${side.frames} frames, ${side.edgeFrames} edge`);
-      if (said.sizeL === part.sizeL && said.pxPerL === part.pxPerL) expect(`${name} ${pack.groups[name]!.memoryBytes}`).toBe(`${name} ${side.bytes}`);
+      // THE BYTES ARE THE RECORD'S OF ONE LAY OF THE PACK. The record is made anew over the sheets' builder's head
+      // whose pack is laid anew (the lead's bod168 of Dec 10, 2026, 4:53 AM MT; baked-proof.py, `ledger baked --of`),
+      // and the side it held until then stays in it as `<side>Before`: until that head lands, this painter's own tree
+      // holds the pack of the lay before. A part's sheets hold the bytes of the record or of the record before, and
+      // every part of one pack is of the same lay (below): a pack of neither is the fault.
+      if (said.sizeL === part.sizeL && said.pxPerL === part.pxPerL) {
+        const sideName = said.edge === 'baked' ? 'baked' : 'two';
+        const before = (part as unknown as Record<string, Side | undefined>)[`${sideName}Before`];
+        const bytes = pack.groups[name]!.memoryBytes;
+        const lay = bytes === side.bytes ? (before === undefined || before.bytes === bytes ? 'either' : 'now') : before !== undefined && bytes === before.bytes ? 'before' : 'neither';
+        expect(`${name} ${bytes}: ${lay}`, `the record says ${side.bytes}${before ? `, before ${before.bytes}` : ''}`).not.toBe(`${name} ${bytes}: neither`);
+        // a side the record holds no `Before` of was not moved by the new lay or was not measured on it: it tells no lay
+        if (before !== undefined && lay !== 'either') lays.add(lay);
+      }
       held++;
     }
     expect(held).toBeGreaterThan(0);
+    // ONE PACK, ONE LAY: no pack holds some parts of the record and some of the record before
+    expect([...lays].sort().join(' and ')).not.toBe('before and now');
   });
 });

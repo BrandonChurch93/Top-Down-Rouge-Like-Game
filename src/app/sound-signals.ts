@@ -18,8 +18,10 @@ import { DEED, INTO, OPENS } from '../ui/binders/g2/deeds';
 import { BANNERS } from '../ui/binders/g2/trouble';
 import { TURN } from '../ui/binders/g2/turn';
 import { MOUNTS, WON, screens as MOUNT_WON } from '../ui/binders/mount_won';
+import { screens as PAUSE } from '../ui/binders/pause';
 import { RESET } from '../ui/binders/remap_keys';
 import { screens as RESULTS } from '../ui/binders/results';
+import { screens as SETTINGS } from '../ui/binders/settings';
 import { STEPPER_ENDS, controlId, takesPress } from '../ui/compose';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import type { Deed } from '../ui/road';
@@ -62,14 +64,22 @@ export interface AppNames { back: string; destructive: readonly string[] }
 
 /**
  * The key of each screen the sound names one for, by the screen's folder (src/ui/layouts/). The Land view is
- * the map's (game-plan/SOUND.md l.1695, S028: "Plays on the World Map and the Land view"). A screen with no key
- * here sends its own id, which only the sound's line of any screen fits.
+ * the map's (game-plan/SOUND.md l.1695, S028: "Plays on the World Map and the Land view"); the Codex's three
+ * screens are one key (l.2319 writes the Codex as one thing: "Codex (UI7-1; UI15-1; UI15-2; UI15-3)"), so a
+ * turn from one of them to another sends no screen. A screen with no key here sends its own id, which only the
+ * sound's line of any screen fits.
  */
 export const SCREEN_KEYS: Readonly<Record<string, string>> = {
   title: 'title',
   main_menu: 'main',
+  settings: 'settings',
+  loadout: 'loadout',
+  outfitter: 'outfitter',
   upgrades: 'upgrades',
   stable: 'stable',
+  codex_armoury: 'codex',
+  codex_bestiary: 'codex',
+  codex_achievements: 'codex',
   victory: 'victory',
   defeat: 'defeat',
   world_map: 'map',
@@ -116,7 +126,6 @@ export const SENT_BY_THE_CORE: readonly string[] = linesFrom('app')
  * of the sound is sent here, sent by the core, or named here.
  */
 export const NOT_SENT_YET: Readonly<Record<string, string>> = {
-  [lineName(sig('app.mountWon', MOUNTS.find((mount) => !WON.includes(mount)) ?? ''))]: 'The mount of the start is won from no lord (src/ui/binders/mount_won.ts, WON): no reveal of it is ever shown.',
   [lineName(sig('app.purchase', 'pack'))]: 'A pack is bought on the pack pages of a store build (src/app/doorways/pack-pages.ts): their builder\'s to send where the store answers yes.',
   [lineName(sig('app.newMark'))]: 'No screen tells the core that a NEW badge or an opened door stands for the first time.',
   [lineName(sig('app.bestiaryReveal'))]: 'The first true kill of a body is the save\'s to know (the Bestiary\'s entries); nothing tells the core of it in a ride.',
@@ -229,6 +238,8 @@ export function createAppSounds(send: (signal: Signal) => void, names: AppNames)
   let key: string | null = null;
   let at: Stands | null = null;
   const under = new Map<string, string>();
+  /** True while the Settings stand over a paused run. */
+  let overRun = false;
   /** The land whose fog was told, the banner that was told, and what of a change's show was told. */
   let lifting: unknown = null;
   let banner: string | null = null;
@@ -249,9 +260,19 @@ export function createAppSounds(send: (signal: Signal) => void, names: AppNames)
         send(sig('app.panelOpens'));
       }
     } else {
-      const next = SCREEN_KEYS[now.id] ?? now.id;
-      if (next !== key) send(sig('app.screen', next));
-      key = next;
+      // PICK (game-plan/SOUND.md l.2319 names "Settings" for the menus' music S027 and says no word of a run;
+      // src/app/core.ts, PAUSE_SETTINGS: "The Settings over the paused run: nothing is their way back but Pause
+      // itself", and the core says there that a panel opens): the Settings opened from a screen of the pause are
+      // over the run as a panel is over its screen: they send no screen, so the run's music and beds go on and
+      // the menus' music does not start inside a run. A panel that shut over them leaves them as they were.
+      // To undo: drop `overRun`, and the Settings send their key wherever they stand.
+      if (!SETTINGS.some((id) => id === now.id)) overRun = false;
+      else if (opened && !(was !== null && under.get(was.id) === now.id)) overRun = was !== null && PAUSE.some((id) => id === was.id);
+      if (!overRun) {
+        const next = SCREEN_KEYS[now.id] ?? now.id;
+        if (next !== key) send(sig('app.screen', next));
+        key = next;
+      }
     }
     // The mount's reveal: the mount's own voice and the stinger (the sound's two lines of `app.mountWon`).
     const mount = field(view, 'mount');

@@ -659,3 +659,51 @@ describe('BUILD-23: at a straight wall no steer keeps him over a solid body', ()
     }
   });
 });
+
+// The sweep of Dec 10, 2026 (thumbOf of src/sim/rider/index.ts): "His thumb for a shove's side ... is the
+// steer as his own step keeps it over the body: less the part that points at the body's middle"
+// (kit/addenda/008-a-boss-over-the-knight.md, rule 2: "Where his own steer has a part along the wall, the
+// shove goes his way"; the manager's mail BUILD-22, point 1). A steer straight at the middle has no part
+// left, so it is no thumb: the shove goes as it goes for a knight who steers nothing. Found: with the part
+// at the middle taken off across alone and left whole along the wall, every test was green: he came out,
+// later, and no test said when.
+describe('BUILD-22, point 1: a steer at the body\'s middle is no thumb (addendum 008, rule 2)', () => {
+  /** How far up the wall from the line he starts: one hand to four. */
+  const UP: readonly number[] = [1, TWO, TWO + 1, TWO + TWO];
+  /** The tick on which he is first clear: with the side down the wall shut by a prop, he up the wall from the line. */
+  function outOn(wall: Wall, over: Partial<Enemy>, hands: number, atMiddle: boolean): number {
+    const sc = scene(wall, over, [shut(1)]);
+    stand(sc.f, sc.wall.x, sc.wall.y - hands * HAND);
+    for (let i = 1; i <= chordOf(sc.e) + chordOf(sc.e); i++) {
+      if (atMiddle) steerAtMiddle(sc.f, sc.e);
+      tick(sc.f);
+      expect(sc.room(), `tick ${i}`).toBeGreaterThanOrEqual(-SMALL);
+      if (clear(sc.f, sc.e)) return i;
+    }
+    return -1;
+  }
+
+  for (const wall of [WALLS[0], WALLS[WALLS.length - 1]!]) {
+    for (const kind of SOLID_BODIES) {
+      it(`${kind.name} at ${wall}, the side down the wall shut, he up the wall from the line: steering at its middle he is clear on the tick a knight who steers nothing is`, () => {
+        if (!SOLID_INSIDE || !SHOVE_GOES_ROUND) return;
+        for (const hands of UP) {
+          const still = outOn(wall, kind.over, hands, false);
+          expect(still, `${hands} hands`).toBeGreaterThan(0);
+          expect(still, `${hands} hands`).toBeLessThanOrEqual(chordOf(scene(wall, kind.over).e));
+          expect(outOn(wall, kind.over, hands, true), `${hands} hands`).toBe(still);
+        }
+      });
+    }
+  }
+
+  it('the bed: at every start his steer at the middle has a part along the wall beyond facing_flip_deadzone, so a thumb read whole would be a thumb', () => {
+    for (const kind of SOLID_BODIES) {
+      for (const hands of UP) {
+        const sc = scene(WALLS[0], kind.over, [shut(1)]);
+        stand(sc.f, sc.wall.x, sc.wall.y - hands * HAND);
+        expect((hands * HAND) / apart(sc.f, sc.e)).toBeGreaterThan(settingNumber('facing_flip_deadzone'));
+      }
+    }
+  });
+});

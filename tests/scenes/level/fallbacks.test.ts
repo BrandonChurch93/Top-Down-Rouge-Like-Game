@@ -77,8 +77,16 @@ const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly strin
  * mark is the field's with the digits, and its owner has not asked). When its owner asks, it leaves this list
  * for the fallbacks, as the shots did (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of
  * src/world/effects/index.ts names a painter for every shot of every look).
+ *
+ * The weapons' trace (level.weapon.trace) is the second, from the join 932aadc73663e2912df2035289db7c95cc6d1c49
+ * on (the landing builder's lb66 of Dec 10, 2026, 11:24 AM MT): the effects' painter's line there names a painter
+ * for the two fusions that waited on a look (stormward_snares, frostfire_maelstrom; on main 57b00891
+ * src/world/effects/index.ts, WAITS_ON_A_LOOK), so every case of the id has a painter where the shared pack
+ * stands. MEASURED on main: those two cases alone stay open; at the join: none. It is held here because that
+ * round takes no line of src; it leaves this list for FALLBACKS of standins.ts in the scene's next head over
+ * the main that holds the join.
  */
-const NOT_YET_SAID: readonly string[] = ['level.enemy.health'];
+const NOT_YET_SAID: readonly string[] = ['level.enemy.health', 'level.weapon.trace'];
 /** The rows the field's painters are named for (src/world/marks/index.ts, installField): they are named on the register itself. */
 const FIELD_ROWS: readonly WorldKind[] = ['number', 'health'];
 
@@ -175,7 +183,7 @@ describe('the stand-ins the look sample found laid by a painter', () => {
     for (const id of NO_PACK) expect(FALLBACKS, id).toContain(id);
   }, TEST_MS);
 
-  it('every painter that asks no land\'s pack named as the game names it: the ids that leave the list of every land are the fallbacks and the one line not yet said, and no other', () => {
+  it('every painter that asks no land\'s pack named as the game names it: the ids that leave the list of every land are the fallbacks and the lines not yet said, and no other', () => {
     const before = listed();
     // RED CONTROL: no painter named (a page with no pack): every fallback is on the list of any land.
     for (const id of FALLBACKS) expect(before[0]!.has(id), id).toBe(true);
