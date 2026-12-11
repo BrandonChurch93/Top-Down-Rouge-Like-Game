@@ -354,33 +354,37 @@
  "whyNotOffered": "No light holds (b) on every stretch (see `tried`), so the game as on main stands, with no light pass, and `offered` is false by the test. And fb53: 'Until (a) holds the light stays not offered': level 5 reads over the bar with no light at all; that cure is the effects painter's and comes first.",
  "theRidesAreOlderThanMains": "MEASURED Dec 11, 2026, 8:08 AM MT at the host, after the effects painter's mail of 8:06 AM MT: both stretches below were ridden on the stored rides as they stand in this seat's tree (117 commits over and 1,282 behind main 567ee9a466656a93f6da0c69238ac5473a6f54e5). On that main both files are OTHER rides, stored anew (their git blobs are named with each stretch). So what this file says of (b) holds on the rides named here by their bytes and is NOT MEASURED on main's rides: the page of this tree cannot ride them, its rules are older. The crowd of level 5 that reads over the bar with no light is in no stored ride of that main. To be ridden anew, with main's rules under this seat's page: the first level at steps 11044 to 11223 of main's ride, and level 5 at the stretch the effects painter names (his pick of 8:06 AM MT: steps 19084 to 19263 of main's ride).",
  "toRideOnMain": {
-  "what": "The stretches to ride anew once main is under this seat's head (the lead's word for the merge is asked, FB51), with tests/world/light/dev/ride-the-offer.mjs. Named by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). His figures are his own, STATED here; none is measured by this seat.",
-  "main": "567ee9a466656a93f6da0c69238ac5473a6f54e5",
+  "what": "The stretches to ride anew now that main c8fa7029 (the sixth round on it) lies under this seat's head (the join 54762c5d of Dec 11, 2026, 2:43 PM MT), with tests/world/light/dev/ride-the-offer.mjs. Named by the effects painter, the owner of the one method, so that the two seats measure one stretch (the lead's fb48). His figures are his own, STATED here; none is measured by this seat.",
+  "main": "c8fa7029d88c70e47457b27133c6221084672c38",
   "stretches": [
    {
     "level": "LA1.1",
     "ride": "judged/la1-1-none-seed-20261202-wide.json",
-    "gitBlobOnThatMain": "100c4fda1354bfdb36a2071f2a6344544a938a8e",
+    "gitBlobOnThatMain": "be7fc95294067737ae372370ef5dd695e1f49f4d",
     "steps": [
      11044,
      11223
     ],
     "window": "wide",
-    "by": "the effects painter's mails of Dec 11, 2026, 8:06 and 8:34 AM MT: 'Level 1 stands'"
+    "by": "the effects painter's mail of Dec 11, 2026, 3:21 PM MT, STRETCH 2 OF 2 FOR MAIN c8fa7029: 'Found anew by the tool's own finder, by the ONE event riderHit as before (2 hits of the ride's 21 fall in it): the same first step as on 567ee9a4'; 47,754 steps; his tree fe11f6956db29f1875cc2e6850a9ac09462cbee6, the game without his cure, the tool unchanged, share 0",
+    "hisFigures": "STATED, his, at blocks of 10 / 20 / 30 / 60 CSS px: on 2.371 / 0.524 / 0.165 / 0; reduced 2.371 / 0.524 / 0.124 / 0; off 2.371 / 0.524 / 0.082 / 0",
+    "inThisSeatsTree": "MEASURED Dec 11, 2026, 3:19 PM MT by git hash-object: this tree's file of that name is that blob, 47,754 steps"
    },
    {
     "level": "LA1.5",
     "ride": "replays/la1-5-all-seed-0.json",
-    "gitBlobOnThatMain": "beb1a7133108fc1abb76f47487cb4ec7915643d9",
+    "gitBlobOnThatMain": "785169a05dbcf0024f6437543e9f3e80fb4f1694",
     "steps": [
      37876,
      38055
     ],
     "window": "wide",
-    "by": "the effects painter's mail of Dec 11, 2026, 8:34 AM MT, a correction of his 8:06 AM (steps 19084 to 19263 of the judged ride): 'its busiest 180 by every event; the rider all, seed 0, 41,995 steps, cleared ... This is the crowd the cure is measured on'",
-    "inThisSeatsTree": "MEASURED Dec 11, 2026, 8:33 AM MT: this tree's file of that name is ANOTHER ride (git blob 08108d2c0c9aef5914d70584046305dbe9f7379c, 41,988 steps): the stretch cannot be ridden here before the merge"
+    "by": "the effects painter's mail of Dec 11, 2026, 3:15 PM MT, STRETCH 1 OF 2 FOR MAIN c8fa7029: 'Found anew by the tool's own finder (the busiest 180 steps by every event: 673 events of 58,257): the same step and the same ticks as on 567ee9a4, so the moment stands'; 41,995 steps; his tree fe11f6956db29f1875cc2e6850a9ac09462cbee6, the game without his cure, the tool unchanged, share 0",
+    "inThisSeatsTree": "MEASURED Dec 11, 2026, 3:19 PM MT by git hash-object: this tree's file of that name is that blob, 41,995 steps",
+    "hisFigures": "STATED, his, at blocks of 10 / 20 / 30 / 60 CSS px: on 3.835 / 3.039 / 2.386 / 1.859; reduced 3.693 / 2.382 / 1.611 / 0.825; off 3.638 / 2.275 / 1.611 / 0.66"
    }
-  ]
+  ],
+  "mainBefore": "567ee9a466656a93f6da0c69238ac5473a6f54e5: the sixth round stored both rides anew, so the stretches named for that main were asked of the method's owner anew (his mail of Dec 11, 2026, 2:50 PM MT: 'ride nothing on my word' until he names them)"
  },
  "stretches": [
   {
