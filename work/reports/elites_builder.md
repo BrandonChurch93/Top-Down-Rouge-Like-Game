@@ -24,8 +24,8 @@ HELD, three changes, 35 tests under "the seventeenth sweep"; each red with its c
   which the War Banner's own record says is linked still, is laid no link by the pulse of the Harmonic
   Cadence and bears no tick of it. A state written by hand; no ride reaches it that I know.
 - l.2280, `hold`, a cooldown under a hold ("c > tick ? c + 1 : c", the "+" to "-"), red 12:15:02 AM, 33
-  tests: "expected 274 to be 634" and 31 like it, one a card, and "Heavy Cleave: the Captain held between
-  cards begins his next Cleave the hold's length later". ENEMIES-elites.md l.20, "Freeze ... pauses the
+  tests: 32 of them one a card ("expected 274 to be 634" and 31 like it), and "Heavy Cleave: the Captain
+  held between cards begins his next Cleave the hold's length later". ENEMIES-elites.md l.20, "Freeze ... pauses the
   elite, all its clocks": no test of the folder held a cooldown that runs under a freeze BETWEEN cards.
   Each of the 32 cards played out, the body held for half of what is left of that card's cooldown: the
   tick it is free again is that much later; a count that is over is not moved.
@@ -47,7 +47,8 @@ MEASURED on b351b924 (12:15 to 12:16 AM): the fast folder with tests/engine-math
 passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; node tools/plan-values.mjs --check 0.
 NOT RUN: the whole npm test, npm run build, the real-loop and soak files, a ride.
 
-PUT RIGHT, a second fault of my sweep's tool, found 12:20 AM by counting the lines by their NUMBER: ELITES
+PUT RIGHT, a second fault of my sweep's tool, found between 12:16 and 12:18 AM (two readings of the clock)
+by counting the lines by their NUMBER: ELITES
 100 says the seventeenth sweep draws the last lines no sweep had drawn. It did not. The tool knew a line by
 its TEXT: a line whose text is another line's was counted drawn with its twin. Nineteen lines were never
 drawn: play.ts l.92, 1191, 1233, 1270, 1423, 1443, 1516, 1580, 1949, 2032, 2272, and cards.ts l.831, 897,
@@ -55,11 +56,15 @@ drawn: play.ts l.92, 1191, 1233, 1270, 1423, 1443, 1516, 1580, 1949, 2032, 2272,
 whose lines of cards.ts and reads.ts stand three higher since, is read at the nearest line of its text).
 Every "36" and "38" of mine before this was short by these nineteen.
 
+MY FAULT, a fourth time tonight, put right 12:19 AM MT (clock read): this record as first pushed (c6711c2b)
+said "found 12:20 AM" and "at 12:21 AM" when the clock read 12:18 AM at its writing: two times typed, not
+read. Both are now bounded by readings.
+
 THE MOVES FROM HERE, said as made: (1) an EIGHTEENTH sweep (seed 18) of exactly those nineteen lines, one
 change each; with it every line of the four files that the tool can change (417 of play.ts, 71 of cards.ts,
 9 of reads.ts, 2 of way.ts) has been drawn once. (2) A SECOND PASS from seed 19: a line is drawn again and
 the change made on it is one no sweep made (the same place of the line, the same thing changed). Counted by
-the tool at 12:21 AM: 624 changes not yet made on 235 lines of play.ts, 108 on 44 of cards.ts, 2 on 2 of
+the tool before 12:18 AM: 624 changes not yet made on 235 lines of play.ts, 108 on 44 of cards.ts, 2 on 2 of
 reads.ts, none of way.ts; forty a sweep, one line a change.
 
 TALLY, sweeps 8 to 17, by the tool's own rows: 249 changes, 42 stood: 21 held by tests, 20 change nothing
