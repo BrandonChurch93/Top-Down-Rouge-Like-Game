@@ -74,8 +74,9 @@ its gem and its gold where the plan says and nothing else does; a gem or a coin 
 there when he comes back, on a crowded field too (at 400 gems the new experience joins a gem that lies, and
 not one point of it is lost); the number that rises on his bar and in his purse is the number of the thing he
 picked up; at the Clear all that lay is his, once; at a fall what he left is not. A knight who rides at the
-bodies and never turns for his gems leaves the field full: at the Clear of the kept rides 4,089 and 6,079
-experience lay and were paid at once (STATED, the first run's faults of 9:36 AM).
+bodies and never turns for his gems leaves the field full: both kept rides held the ground at its 400 gems
+and joined new experience into gems that lay on 2,625 and 2,203 ticks (STATED, the probe's dump). How much lay
+at their Clear and was paid at once is UNKNOWN: the first run's log, which named it, was written over.
 
 ### MEASURED
 
