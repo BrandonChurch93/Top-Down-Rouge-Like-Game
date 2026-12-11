@@ -129,7 +129,7 @@ export function spyOn(modules: Modules): Spy {
 /** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
 const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.'));
 /** Those the contract words for every live tick, whatever is due: the steps with one call of a module and no condition. */
-const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'cards.openHand', 'boss.warning'].includes(c));
+const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'boss.falling', 'cards.openHand', 'boss.warning'].includes(c));
 /** The steps skipped once the level is cleared in step 8. */
 const AFTER_CLEAR: string[] = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
 /**
@@ -143,7 +143,7 @@ const AT_A_VIEW = 'field.solidsWindow';
 /** What the gate may call (steps 0 and 1, what opens after a closed overlay, and the solids' window at a view). */
 const GATE: string[] = [
   ...STEPS.filter((s) => s.n < 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.')),
-  'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun', AT_A_VIEW,
+  'chests.open', 'boss.falling', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun', AT_A_VIEW,
 ];
 
 function inOrder(calls: string[], order: string[]): boolean {

@@ -247,6 +247,7 @@ export const stubBoss: BossModule = {
   },
   damage: () => ({ dealt: 0, killed: false }),
   rest: nothing,
+  falling: () => false,
 };
 
 export const stubCards: CardsModule = {
