@@ -44,7 +44,7 @@ import { shotPainter } from './shots';
 import { pyreRing } from './pyre';
 import { EAGLE_BOLT_SETTING, FALCON_PART_SETTING, stormFalcon } from './falcons';
 import { GLAIVE_PART_SETTING, glaiveStepL, rimeGlaive } from './glaive';
-import { HATCHET_PART_SETTING, cinderHatchet } from './hatchets';
+import { HATCHET_PART_SETTING, cinderHatchet, hatchetBurst } from './hatchets';
 import { CHAIN_KIND, CHAIN_LOOK, haulChain } from './haulchain';
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
@@ -357,6 +357,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     pyre: (s) => pyreRing(book, s, trailBandL(), settingNumber(FIREBALL_PART_SETTING)),
     stone: () => runeStone(book, settingNumber(STONE_PART_SETTING), ticksOf(1), planShadow, (sink) => effects(sink).brightness),
     hatchet: () => cinderHatchet(book, settingNumber(HATCHET_PART_SETTING), ticksOf(1), settingNumber('w_hatchets_speed_L_s') / ticksOf(1)),
+    hatchetBurst: (s) => hatchetBurst(book, s, settingNumber(FIREBALL_PART_SETTING)),
     glaive: () => rimeGlaive(book, settingNumber(GLAIVE_PART_SETTING), ticksOf(1), glaiveStepL()),
     falcon: (s) => stormFalcon(book, s, {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),

@@ -6,16 +6,18 @@
 // scene lists it on for its own short time with `endAt` and `keptUntil` (src/contracts/world.ts at `shape`).
 // Until this file the line of the weapon laid NOTHING on that circle and, since a painter answers the look, the
 // scene's stand-in line was gone with it: a hit and its sound with nothing to see.
-// What the line lays now (hatchets.ts, the fit `hatchetsOf` of weapons.ts): THE FIREBALL'S OWN BLAST AND EMBERS,
-// which the common pack holds already and holds for this weapon (held-by.json, `fx-fireball`), at the burst's
-// own radius, from the tick the circle was laid to the last tick the scene lists it. No take, no frame more.
+// What the line lays now (hatchets.ts, hatchetBurst; the fit `hatchetsOf` of weapons.ts): THE FIREBALL'S OWN TWO
+// PICTURES, its blast and its ring of embers, which the common pack holds already and holds for this weapon
+// (held-by.json, `fx-fireball`), on the burst's own circle, from the tick the circle was laid to the last tick
+// the scene lists it. No take, no frame more. Until the lead's fx92 the Fireball's own painter laid them, by the
+// Fireball's own shares; since then a painter of the burst's own does, with a soft end and a ring that rides out.
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import heldBy from '../../../src/world/effects/held-by.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE } from '../../../src/world/effects/hatchets';
+import { HATCHET_BURST, HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
 import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { FIREBALL_PART, FIREBALL_PART_SETTING } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
@@ -105,8 +107,31 @@ function reach(laid: Pic[]): number {
   }
   return far;
 }
-/** The radius the Fireball's blast is laid at for a burst of that radius: so much smaller that its frames' paint ends at the picked share of the burst's circle. */
-const inside = (size = R): number => (size * HATCHET_BURST_ENDS_AT) / HATCHET_BURST_PAINT_REACH;
+/**
+ * HOW MUCH PAINT IS LAID on a tick, in L squared: every laid picture's own alpha summed over its frame as the packer
+ * makes it, times the opacity it is laid at, over the ground it is laid on (a body and its glow each counted).
+ */
+function weight(laid: Pic[]): number {
+  let all = 0;
+  for (const p of laid) {
+    const f = FRAMES.get(p.frame)!;
+    let sum = 0;
+    for (let k = 3; k < f.data.length; k += 4) sum += f.data[k]! / 255;
+    all += (sum / (f.wPx * f.hPx)) * p.alpha * p.sx * p.sy;
+  }
+  return all;
+}
+/** The lives the end is read over, in kept ticks: the scene's short time as this file stands it in, and a longer one (a test's own counts; any do). */
+const LIVES = [KEPT, 3 * KEPT - 1];
+/** PICKS of fx92's cure, shares of the burst's strongest tick: what may be left on the last tick listed, and the most that may go between one tick and the next. */
+const END_LEFT = 0.1;
+const END_STEP = 0.3;
+/** The ring's own picture. */
+const RING = `${FIREBALL_PART}/embers`;
+/** The burst as its own painter lays it on a circle of that radius at that share of its life, at the whole brightness. */
+const own = (t: number, size = R): Pic[] => { const s = sink(LAID); hatchetBurst(book, () => ({ blood: true, brightness: 1 }), settingNumber(FIREBALL_PART_SETTING))({ ...circle(0), size, t }, s.sink); return s.pics; };
+/** The flame's own picture; the ring's is RING. */
+const FLAME = `${FIREBALL_PART}/blast`;
 /** The share of the burst's life at `age`: from the tick it was laid over every tick the scene lists it, both ends counted. */
 const share = (age: number): number => age / (KEPT + 1);
 
@@ -119,11 +144,15 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect((heldBy as Record<string, unknown>)[FIREBALL_PART]).toContain(HATCHET_LOOK);
   });
 
-  it('ON THE TICK THE RULES LAY THE CIRCLE the burst is laid at its middle: the Fireball\'s blast as its own painter lays it at the first share of its life, on a circle so much smaller that its paint ends on the burst\'s, and no shape of the code', () => {
+  it('ON THE TICK THE RULES LAY THE CIRCLE the burst is laid at its middle: its flame at the first share of its size, so much smaller than the Fireball lays it that its farthest paint, whole, ends at the picked share of the burst\'s circle; and no shape of the scene\'s stand-in', () => {
     const got = lay(0);
     expect(got.length).toBeGreaterThan(0);
-    expect(got).toEqual(fireball(0, inside()));
-    expect(got.some((p) => p.frame === `${FIREBALL_PART}/blast`)).toBe(true);
+    expect(got).toEqual(own(0));
+    const flame = got.filter((p) => p.frame === FLAME);
+    expect(flame.length).toBeGreaterThan(0);
+    const f = FRAMES.get(FLAME)!;
+    const whole = (R * HATCHET_BURST_ENDS_AT) / (HATCHET_BURST_PAINT_REACH * settingNumber(FIREBALL_PART_SETTING));
+    for (const p of flame) { expect(p.sx).toBeCloseTo(f.wL * whole * HATCHET_BURST.from, 9); expect(p.sy).toBeCloseTo(f.hL * whole * HATCHET_BURST.from, 9); }
     for (const p of got) { expect(p.x).toBe(AT.x); expect(p.y).toBe(AT.y); }
     const s = sink(LAID); line()(circle(0), s.sink);
     expect(s.shapes).toBe(0);
@@ -132,14 +161,14 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
   it('IT LIVES AS LONG AS THE SCENE LISTS IT: on each kept tick the share of its life is the ticks since it was laid over the ticks from there to `keptUntil`, both ends counted; so no time is typed here and it never stands whole on its last tick', () => {
     for (let age = 1; age <= KEPT; age++) {
       const got = lay(age);
-      expect(got, `age ${age}`).toEqual(fireball(share(age), inside()));
+      expect(got, `age ${age}`).toEqual(own(share(age)));
       expect(got.length, `age ${age}`).toBeGreaterThan(0);
     }
-    // the blast itself thins toward the end: on the last listed tick it is fainter than on the first
-    const blastAlpha = (pics: Pic[]): number => Math.max(...pics.filter((p) => p.frame === `${FIREBALL_PART}/blast`).map((p) => p.alpha));
-    expect(blastAlpha(lay(KEPT))).toBeLessThan(blastAlpha(lay(0)));
+    // the flame itself thins toward the end: on the last listed tick it is fainter than on the first
+    const flameAlpha = (pics: Pic[]): number => Math.max(...pics.filter((p) => p.frame === FLAME).map((p) => p.alpha));
+    expect(flameAlpha(lay(KEPT))).toBeLessThan(flameAlpha(lay(0)));
     // a scene that keeps it longer shows it longer: the same age is then an earlier share
-    expect(lay(3, { keptUntil: LAID + 2 * KEPT })).toEqual(fireball(3 / (2 * KEPT + 1), inside()));
+    expect(lay(3, { keptUntil: LAID + 2 * KEPT })).toEqual(own(3 / (2 * KEPT + 1)));
   });
 
   it('after the last tick the scene lists it, and before the tick it was laid, nothing is laid', () => {
@@ -152,7 +181,7 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
   it('Area grows it: a circle twice as wide lays every picture twice as large on the same middle', () => {
     const one = lay(2), two = lay(2, { size: 2 * R });
     expect(two.length).toBe(one.length);
-    expect(two).toEqual(fireball(share(2), inside(2 * R)));
+    expect(two).toEqual(own(share(2), 2 * R));
     two.forEach((p, i) => { expect(p.sx).toBeCloseTo(2 * one[i]!.sx, 9); expect(p.sy).toBeCloseTo(2 * one[i]!.sy, 9); expect(p.x).toBe(one[i]!.x); expect(p.y).toBe(one[i]!.y); });
   });
 
@@ -180,13 +209,15 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     }
   });
 
-  it('THE FIREBALL\'S OWN BLAST IS NOT MOVED, and its reach is the picture\'s fact the burst is sized by: on its own circle its paint reaches HATCHET_BURST_PAINT_REACH times the radius at the most over its life, the same share on any circle', () => {
-    const own = settingNumber(FIREBALL_PART_SETTING);
+  it('THE FIREBALL\'S OWN BLAST IS NOT MOVED, and its reach is the picture\'s fact the burst is sized by: on its own circle its paint reaches HATCHET_BURST_PAINT_REACH times the radius at the most over its life, the same share on any circle; its ring of embers, laid whole on that circle, HATCHET_BURST_RING_REACH times', () => {
+    const fireR = settingNumber(FIREBALL_PART_SETTING);
     const over = (size: number): number => Math.max(...Array.from({ length: LIFE_STEPS + 1 }, (_, k) => reach(fireball(k / LIFE_STEPS, size)))) / size;
-    expect(over(own)).toBeCloseTo(HATCHET_BURST_PAINT_REACH, 2);
-    expect(over(R)).toBeCloseTo(over(own), 9);
+    expect(over(fireR)).toBeCloseTo(HATCHET_BURST_PAINT_REACH, 2);
+    expect(over(R)).toBeCloseTo(over(fireR), 9);
     // ruled apart (fx90): the Fireball's blast itself reaches past a tenth of its circle, and stays as it is
-    expect(over(own)).toBeGreaterThan(1 + TENTH);
+    expect(over(fireR)).toBeGreaterThan(1 + TENTH);
+    const ring = FRAMES.get(RING)!;
+    expect(reach([{ frame: RING, x: 0, y: 0, sx: ring.wL, sy: ring.hL, rot: 0, tint: 0xffffff, alpha: 1, ax: ring.ax, ay: ring.ay, add: false }]) / fireR).toBeCloseTo(HATCHET_BURST_RING_REACH, 2);
   });
 
   it('NEVER DRAWN LARGER THAN ITS FILE: at the cap of Area, in the sharpest window, no picture of the burst is wider or taller than the pack\'s own frame of it, on any tick of its life', () => {
@@ -209,5 +240,42 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect(s.pics.some((p) => p.frame === HATCHET_TONGUE)).toBe(true);
     expect(s.pics.some((p) => HATCHET_BURST_FRAMES.includes(p.frame))).toBe(false);
     expect(DIM_IN_MARK).not.toContain(HATCHET_LOOK);
+  });
+
+  // THE LEAD'S WORD OF DEC 10, 2026, 10:17 PM MT (fx92), on the sheet of the cured reach: "OF YOUR OWN LIST OF FAULTS the first
+  // to cure is the end that is gone in one step; then that with no Area it reads as the spark of a hit."
+  it('ITS END IS NOT GONE IN ONE STEP: from its strongest tick the paint laid falls on every tick, by no more than END_STEP of its strongest between one tick and the next, the step from the last tick listed to nothing among them; and on that last tick no more than END_LEFT of its strongest is left', () => {
+    for (const kept of LIVES) {
+      const w = Array.from({ length: kept + 1 }, (_, age) => weight(lay(age, { keptUntil: LAID + kept })));
+      const most = Math.max(...w), from = w.indexOf(most);
+      expect(most, `kept ${kept}`).toBeGreaterThan(0);
+      const falls = w.slice(from).map((v, i, a) => v - (a[i + 1] ?? 0));
+      for (const [i, fall] of falls.entries()) {
+        expect(fall, `kept ${kept}, tick ${from + i} to the next`).toBeGreaterThan(0);
+        expect(fall / most, `kept ${kept}, tick ${from + i} to the next`).toBeLessThanOrEqual(END_STEP);
+      }
+      expect(w[kept]! / most, `kept ${kept}, the last tick listed`).toBeLessThanOrEqual(END_LEFT);
+    }
+  });
+
+  it('A RING OF FLAME RIDES OUT TO THE CIRCLE, which no spark of a hit does: the ring is laid on every tick of its life, over the flame, wider on each than on the one before, on its first tick no more than half its last size, and on its last tick its own farthest paint lies within a tenth inside the circle the rules hurt in', () => {
+    for (const kept of LIVES) {
+      const rings = Array.from({ length: kept + 1 }, (_, age) => lay(age, { keptUntil: LAID + kept }).filter((p) => p.frame === RING));
+      for (let age = 0; age <= kept; age++) {
+        expect(rings[age]!.length, `kept ${kept}, age ${age}`).toBeGreaterThan(0);
+        if (age > 0) expect(rings[age]![0]!.sx, `kept ${kept}, age ${age}`).toBeGreaterThan(rings[age - 1]![0]!.sx);
+      }
+      // over the flame, never under it: its thin strands are seen to ride (the first stills of the burst's own painter, 3753915a, laid it under and it was not seen)
+      for (let age = 0; age <= kept; age++) {
+        const frames = lay(age, { keptUntil: LAID + kept }).map((p) => p.frame);
+        if (frames.includes(FLAME)) expect(frames.indexOf(RING), `kept ${kept}, age ${age}`).toBeGreaterThan(frames.lastIndexOf(FLAME));
+      }
+      const first = rings[0]![0]!, last = rings[kept]![0]!;
+      expect(first.sx / last.sx, `kept ${kept}`).toBeLessThanOrEqual(0.5);
+      // read at the ring's whole strength: where its picture ends, not how faint its last tick is
+      const far = reach([{ ...last, alpha: 1 }]) / R;
+      expect(far, `kept ${kept}`).toBeLessThanOrEqual(1);
+      expect(far, `kept ${kept}`).toBeGreaterThanOrEqual(1 - TENTH);
+    }
   });
 });

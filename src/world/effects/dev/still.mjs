@@ -2092,6 +2092,64 @@ try {
       await w.context.close();
     }
   }
+  // WILDFIRE VOLLEY'S BURST, A FILM'S PICTURES (the lead's fx94, Dec 10, 2026; dev.ts, burstsRide and flashHere): one ride a window, one picture a tick of the rules.
+  //   --burstscan 600,3600        a SEARCH, no picture: the ride with `burstsRide` on, and <out>/burstscan-<window>.json says every burst it laid and how many a second
+  //   --burstfilm 1255:80 --lays 15:hatchetBurst,55:hatchetBurstWide   80 pictures from tick 1255; on the 15th and the 55th the page's stand-in of that key (as --keys)
+  //   --burstfilm 2400:180 --fight 1     180 pictures from tick 2400 with `burstsRide` on from that tick (the share of the evolved row's radius: 1, no Area)
+  //   --bare: the same ride and pictures with NOTHING laid, for the film's script to prove the pictures against. --part <word> names the folder.
+  // <out>/burstfilm-<part>-<window>[-bare]/NNNN.png and <out>/burstfilm-<part>-<window>[-bare].json; no film is made here and none is committed.
+  if (typeof a.burstscan === 'string') {
+    const [from, to] = a.burstscan.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.burstsRide(1));
+      const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [to]);
+      const said = await w.page.evaluate(() => window.effectsDev.burstsRide(null));
+      writeFileSync(at(`${OUT}/burstscan-${name}.json`), JSON.stringify({ window: name, seed, from, to, end: got.end, tick: got.tick, missed: said.missed, laid: said.laid }, null, 1) + '\n');
+      console.log(`effects still: ${name}: ${said.laid.length} bursts from ${from} to ${got.tick} (${got.end}), ${said.laid.filter((l) => l.inView).length} whole in the view, ${said.missed} hits not followed`);
+      await w.context.close();
+    }
+  }
+  if (typeof a.burstfilm === 'string') {
+    const [t0, n] = a.burstfilm.split(':').map(Number);
+    const lays = typeof a.lays === 'string' ? a.lays.split(',').map((x) => { const [i, what] = x.split(':'); return { i: Number(i), what }; }) : [];
+    const fight = typeof a.fight === 'string' ? Number(a.fight) : null;
+    const bare = a.bare === true || a.bare === 'true';
+    const part = typeof a.part === 'string' ? a.part : fight !== null ? 'fight' : 'alone';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const dir = `${OUT}/burstfilm-${part}-${name}${bare ? '-bare' : ''}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const pictures = [];
+      let laid = [];
+      for (let i = 0; i < n; i++) {
+        // the ride goes to the tick BEFORE with nothing on, then the following is turned on: the bursts are of the film's own ticks
+        if (i === 0) {
+          await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [t0 - 1]);
+          if (fight !== null && !bare) await w.page.evaluate(([f]) => window.effectsDev.burstsRide(f), [fight]);
+        }
+        const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [t0 + i]);
+        if (got.end !== 'reached' || got.tick !== t0 + i) { failed = true; console.error(`effects still: ${name}: tick ${t0 + i} was not reached (${got.end}, ${got.tick})`); break; }
+        const lay = lays.find((l) => l.i === i);
+        // a lay is a second showing of its tick; the bare twin is shown its tick a second time too, with nothing laid (as --keys: the scene's shake)
+        if (lay) laid.push({ i, tick: t0 + i, what: lay.what, laid: await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [bare ? [] : [lay.what]]) });
+        const shot = await w.page.evaluate(([look]) => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), circles: window.effectsDev.shapesListed().filter((x) => x.look === look && x.shape === 'circle'), bodies: window.effectsDev.bodies().length }; }, ['cinder_hatchets']);
+        const file = `${dir}/${String(i).padStart(4, '0')}.png`;
+        const bytes = pngBytes(shot.url);
+        writeFileSync(at(file), bytes);
+        pictures.push({ i, tick: got.tick, file, sha256: createHash('sha256').update(bytes).digest('hex'), rider: shot.rider, circles: shot.circles, bodies: shot.bodies });
+      }
+      const rode = fight !== null && !bare ? await w.page.evaluate(() => window.effectsDev.burstsRide(null)) : null;
+      writeFileSync(at(`${OUT}/burstfilm-${part}-${name}${bare ? '-bare' : ''}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, seed, part, from: t0, pictures: n, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, bare, by: bare ? 'nothing laid' : fight !== null ? 'the dev page: the rules\' circle of one tick where each of the ride\'s own hatchets ended that had hit a body (dev.ts, burstsRide); the base row\'s volley of the first rank, not the evolved row\'s; the burst hurts nobody' : 'the dev page: the rules\' circle of one tick at the nearest living body (dev.ts, flashHere); nobody is hurt', lays: laid, fight: rode ? { area: fight, missed: rode.missed, laid: rode.laid } : null, stills: pictures }, null, 1) + '\n');
+      console.log(`effects still: ${dir}: ${pictures.length} pictures from tick ${t0}`);
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // --film 2400:frost3+pulse:240: A FEW SECONDS OF THE BUILT GAME AT ITS OWN SPEED with the built keys (BUILD-55 point 5), one picture a tick from the tick
   // named for as many ticks as named, as <out>/film-<window>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
   // The page shows the scene the frost line's breath of the stage named on the first tick and again every period of that stage (the data's, its first number,

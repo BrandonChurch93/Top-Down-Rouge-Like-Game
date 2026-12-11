@@ -1293,6 +1293,23 @@ function reRing(): void {
  */
 type RotMode = 'off' | 'ground' | 'whole' | 'under';
 let rotMode: RotMode = 'off';
+/**
+ * WILDFIRE VOLLEY'S BURST IN A REAL FIGHT, A FILM'S STAND-IN (`burstsRide`; the lead's fx94, Dec 10, 2026). No ride of the page carries the evolved form (a ride begins at
+ * the first rank of the base form: src/sim/weapons/index.ts l.43). While it is on, the page follows the ride's own hatchets in the state (the weapon's `own.hatchets`,
+ * read, never written) and, on the step one of them ENDS that has hit a body, shows the scene, in a copy of the list of shapes, the rules' circle of one tick where the
+ * body it hit last stood, as the evolved row's rule lays it (src/sim/weapons/cinder_hatchets.ts l.75, l.79, l.148), its radius the evolved row's by name times `area`.
+ * So the bursts fall when and where the rule would burst THESE hatchets: the base row's volley, not the evolved row's wider and quicker one. A hatchet thrown and ended
+ * on one step is not followed (`missed` counts the hits of such hatchets). The scene keeps and lists the circle by its own code; the burst hurts nobody.
+ */
+let burstRide: { area: number } | null = null;
+let burstCount = 0;
+const burstsLaid: { tick: number; x: number; y: number; r: number; hatchet: number; onItsLastHit: boolean; inView: boolean }[] = [];
+let burstMissed = 0;
+type HatchetNow = { n: number; x: number; y: number; dx: number; dy: number; left: number; step: number; radius: number; hits: number; taken: number[]; lastX: number; lastY: number };
+function hatchetsNow(st: State): HatchetNow[] {
+  const slot = (st.build.weapons as unknown as { item: string; own: Record<string, unknown> }[]).find((w) => w.item === HATCHET_LOOK);
+  return ((slot?.own['hatchets'] as HatchetNow[] | undefined) ?? []).map((h) => ({ n: h.n, x: h.x, y: h.y, dx: h.dx, dy: h.dy, left: h.left, step: h.step, radius: h.radius, hits: h.hits, taken: [...h.taken], lastX: h.lastX, lastY: h.lastY }));
+}
 const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
 /** 'under': the rot's burst items the scene listed in the picture before (kept), those laid under this picture's bodies (used), whether they are laid yet, and how many of them were not this picture's own. */
 let rotKept: WorldItem[] = [];
@@ -1350,6 +1367,11 @@ const effectsDev = {
   width, height,
   /** See `RotMode`. Answers the mode that stands. */
   rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
+  /** `burstsRide` (see above): on at that share of the evolved row's radius (1: no Area), or off with null. Says what it laid so far and the hits it could not follow. */
+  burstsRide(area: number | null): { on: boolean; laid: typeof burstsLaid; missed: number } {
+    burstRide = area === null ? null : { area };
+    return { on: burstRide !== null, laid: [...burstsLaid], missed: burstMissed };
+  },
   /**
    * The deaths the page stood the rot in for whose burst the scene still shows at this tick (src/scenes/level/kinds.ts, deathBurstTicks: the rot itself is laid for the death's share of it, index.ts, deathClipShare), each with its place
    * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
@@ -1497,6 +1519,7 @@ const effectsDev = {
       const formOf = new Map<number, string>();
       const wasOf = new Map<number, { body: string; r: number }>();
       for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
+      const hatchetsWere = burstRide ? hatchetsNow(sim.state) : [];
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
       watchKegs(sim.state);
@@ -1554,11 +1577,45 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
+      // Wildfire Volley's bursts of this step (`burstsRide`): each followed hatchet that is gone and had hit a body, where the body of its last hit stood
+      const bursts: { x: number; y: number; r: number }[] = [];
+      if (burstRide) {
+        const are = hatchetsNow(sim.state);
+        const live = new Set(are.map((h) => h.n));
+        const hits = report.events.filter((e): e is Extract<typeof e, { type: 'enemyHit' }> => e.type === 'enemyHit' && e.weapon === HATCHET_LOOK && e.kind !== 'status');
+        const r = settingNumber(HATCHET_BURST_SETTING) * burstRide.area;
+        // the hits of this step by the hatchets that fly on are theirs (what each took anew); what is left is the hits of the hatchets that ended on it
+        const left = hits.map((e) => ({ e, used: false }));
+        for (const h of are) {
+          const before = hatchetsWere.find((w) => w.n === h.n)?.taken ?? [];
+          for (const id of h.taken.filter((t) => !before.includes(t))) { const mine = left.find((l) => !l.used && l.e.id === id); if (mine) mine.used = true; }
+        }
+        for (const h of hatchetsWere) {
+          if (live.has(h.n)) continue;
+          // an ended hatchet's hits of the step, as the rule takes them (cinder_hatchets.ts l.129 to l.142): the bodies not yet taken that stood in the stretch it flew,
+          // the nearest to where it was first, as many as it had hits left; a wall or a barrier may have ended the stretch sooner, so its whole step is the widest reading
+          const go = Math.min(h.step, h.left);
+          const near = (p: { x: number; y: number }): number => { const t = Math.max(0, Math.min(go, (p.x - h.x) * h.dx + (p.y - h.y) * h.dy)); return Math.hypot(p.x - (h.x + h.dx * t), p.y - (h.y + h.dy * t)); };
+          const mine = left.filter((l) => !l.used && !h.taken.includes(l.e.id) && near(l.e.pos) <= h.radius + (wasOf.get(l.e.id)?.r ?? 0))
+            .sort((p, q) => Math.hypot(p.e.pos.x - h.x, p.e.pos.y - h.y) - Math.hypot(q.e.pos.x - h.x, q.e.pos.y - h.y)).slice(0, h.hits);
+          for (const m of mine) m.used = true;
+          const last = mine.length ? mine[mine.length - 1]!.e.pos : h.taken.length ? { x: h.lastX, y: h.lastY } : null;
+          if (!last) continue;
+          bursts.push({ x: last.x, y: last.y, r });
+          const v = sim.state.view;
+          burstsLaid.push({ tick: sim.state.clock.tick, x: last.x, y: last.y, r, hatchet: h.n, onItsLastHit: mine.length > 0, inView: Math.abs(last.x - v.x) <= v.w / 2 - r && Math.abs(last.y - v.y) <= v.h / 2 - r });
+        }
+        // the hits no followed hatchet owns: those of hatchets thrown and ended on one step
+        burstMissed += left.filter((l) => !l.used).length;
+      }
       // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
       const now = sim.state.clock.tick;
       const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
-      const shown = spreads.length
-        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+      const burstShapes = bursts.map((p) => ({ id: Number.MAX_SAFE_INTEGER - 20000 - burstCount++, slot: 0, weapon: HATCHET_LOOK, form: 'evolved', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: p.r } }));
+      // the picture of this tick is drawn from the state anew (`shownState0`): the bursts stand in it for their one tick as a stand-in of `flashHere` does
+      if (burstShapes.length) stood = { tick: now, shapes: [...(sim.state.shapes ?? []), ...burstShapes] };
+      const shown = spreads.length || burstShapes.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
       scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
