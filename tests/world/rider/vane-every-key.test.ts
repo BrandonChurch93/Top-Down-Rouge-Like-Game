@@ -115,6 +115,11 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect(recordOf('phoneUpright').riderDrawn).toBe(false);
   });
 
+  it('every window\'s sheets are of rides that did not draw the page\'s rider: no sheet of the name shows a plain figure that is no picture of the game', () => {
+    // RED FIRST (MEASURED Dec 10, 2026, 9:32 PM MT on the wide window's record of head eeb01874): it said nothing of the rider, which reads as drawn.
+    for (const w of WINDOWS) expect(recordOf(w.window).riderDrawn, w.window).toBe(false);
+  });
+
   it('the riding script asks the next tick short of a whole tick and fails where the page rides more than one tick at an asking', () => {
     const half = Number(one(/^const HALF = ([\d.]+);/m, rides));
     expect(half).toBeGreaterThan(0);
