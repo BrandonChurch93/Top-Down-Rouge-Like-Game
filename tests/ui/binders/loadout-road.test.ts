@@ -141,7 +141,7 @@ describe('the road of the Loadout', () => {
     expect(press(view, tileControl('starter', BOUGHT))).toEqual({ kind: 'deed', view: { ...view, starter: BOUGHT }, deed: { type: DEED.equipStarter, starter: BOUGHT }, then: 'stay' });
     expect(press(view, tileControl('starter', FIRST.starter))).toEqual({ kind: 'stay', view });
     const step = press({ ...view, starters: [FIRST.starter] }, tileControl('starter', BOUGHT));
-    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT } });
+    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT, loadout: { ...view, starters: [FIRST.starter] } } });
     // The prompt takes what the Loadout hands it: the thing is the one bought, at its price.
     const prompt = buy.viewOf({ ...emptyKept(), gold: view.gold }, (step as { with: buy.BuyView }).with);
     expect(buy.momentOf(prompt)).toBe('starter_weapon');

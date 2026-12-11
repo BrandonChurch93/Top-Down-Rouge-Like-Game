@@ -255,7 +255,7 @@ export function press(view: LoadoutView, control: string): Step<LoadoutView> | n
     const unfocused = { ...view, focus: null };
     if (starter === view.starter) return { kind: 'stay', view: unfocused };
     if (view.starters.includes(starter)) return { kind: 'deed', view: { ...unfocused, starter }, deed: { type: DEED.equipStarter, starter }, then: 'stay' };
-    return { kind: 'open', view: unfocused, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: starter } };
+    return { kind: 'open', view: unfocused, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: starter, loadout: unfocused } };
   }
   const mount = MOUNTS.find((m) => control === tileControl('mount', m.id))?.id;
   if (mount !== undefined) {
