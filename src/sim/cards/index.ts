@@ -6,6 +6,7 @@
 // (exact-rules H3). The place a landed Hold took is written once, at the hand's opening, in
 // HandOverlay.landedAt (the contract's revision 1).
 import { proseNumber } from '../../data/index';
+import { optionNumber } from '../contract/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, isRankTarget, itemCard, legalPicks, place, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
@@ -33,9 +34,17 @@ function hand(state: State): HandOverlay | null {
   return overlay !== null && overlay.kind === 'hand' ? overlay : null;
 }
 
-/** Each new hand, reroll and refill starts the guard anew (exact-rules B5; card_input_delay_s). */
+/**
+ * Each new hand, reroll and refill starts the guard anew (exact-rules B5). Its length is THE PLAYER'S: the
+ * Settings' row Card input delay (game-plan/GAME-PLAN-settings.md l.58), read through the contract's one
+ * reader, which gives the data's `card_input_delay_s` where he gave none (fault 46, row O3146: this line
+ * read the data's number, so the row moved nothing).
+ * PICK (game-plan/GAME-PLAN-settings.md l.18, "Every setting takes effect immediately without restarting a
+ * run", names no step): the number is read as it stands when a guard opens; a guard that already stands
+ * keeps the tick it was given, and the next hand, reroll or refill reads the new number.
+ */
 function guard(state: State, ctx: Ctx): number {
-  return state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s'));
+  return state.run.gateTick + ctx.ticks(optionNumber(state, ctx.data, 'cardInputDelayS'));
 }
 
 /** Exact-rules C3: a reserve that is no longer a legal pick is released and its charge comes back. */
