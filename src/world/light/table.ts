@@ -123,7 +123,8 @@ export interface LightFacts {
   /**
    * The most cells a table of a view of this size holds each way, wherever the view's middle lies (the count
    * itself steps by one as the view moves over a cell's edge). The pictures the table is laid from are sized
-   * by it, so that a picture's size follows from its own view alone.
+   * by it, so that a picture's size follows from its own view alone. The view is taken shaken by the plan's
+   * most (`camera_shake_max_L`), whatever this picture's shake: a shake makes no picture anew.
    */
   readonly mostCols: number;
   readonly mostRows: number;
@@ -279,8 +280,11 @@ export function createLightTable(lookOf: (level: string) => LandLook | null = la
     const cols = Math.ceil((v.x + v.w / 2 + v.shakeL - x0) / cell) + 2;
     const rows = Math.ceil((v.y + v.h / 2 + v.shakeL - y0) / cell) + 2;
     // ceil(b) - floor(a) is at most ceil(b - a) + 1: one more than the first and the two cells of the edges make four
-    const mostCols = Math.max(cols, Math.ceil((v.w + 2 * v.shakeL) / cell) + 4);
-    const mostRows = Math.max(rows, Math.ceil((v.h + 2 * v.shakeL) / cell) + 4);
+    // for the plan's most shake (by its name), not for this picture's: a shake that comes and goes is then laid
+    // into the pictures that were there, and none is made anew while the screen shakes
+    const shake = Math.max(v.shakeL, settingNumber('camera_shake_max_L'));
+    const mostCols = Math.max(cols, Math.ceil((v.w + 2 * shake) / cell) + 4);
+    const mostRows = Math.max(rows, Math.ceil((v.h + 2 * shake) / cell) + 4);
     const n = cols * rows;
     if (bytes.length !== n * 4) { bytes = new Uint8Array(n * 4); glow = new Uint8Array(n * 4); sum = new Float32Array(n * 3); }
     sum.fill(0);
