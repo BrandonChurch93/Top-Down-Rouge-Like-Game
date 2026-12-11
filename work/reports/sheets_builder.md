@@ -12,6 +12,100 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a tree whose packs are of its sources.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## sh38, sh39, sh40: A SWEEP OF MY OWN RULES (levels.ts, pack.ts), WHAT THE LEDGER COUNTS, AND ONE PAGE WITH THE TEXTURES AND THE BITMAPS AT THE SAME MOMENTS ON THE iPad, Dec 10, 2026, 11:28 PM MT (clock read; minute 11,435)
+
+Commits over a7b79f16: b456bac2 (the sweep's test of levels.ts), 6d85aee3 (a test's time limit) and the one that holds this block (the sweep's test of pack.ts), tests alone, no source changed, no stored ride moved, MANIFEST and public/assets/ not touched.
+
+THE SWEEP (the lead's sh38, 10:08 PM MT: "in a scratch copy change one rule line at a time, see whether a test goes red, and write tests for the changes that stood; tests alone, one head over your own").
+- HOW: a scratch copy in /dev/shm (src, tests, pipeline, tools copied from a7b79f16; the clone is never changed by it). One change a run (an operator turned, a bound moved by one, a word of a pair swapped, a simple line gone), the tests that import the file run, the change taken back. The tool is a scratch of mine outside the tree (/tmp/sc/sw/sweep.py, recheck.py): its figures are STATED by the rule of a builder's own probe; the tests it led to are MEASURED.
+- `src/world/sheets/levels.ts`: 177 changes; 142 turned a test red; 35 stood against the 10 files of tests/world/sheets that import it, and all 35 still stood against 10 files more (border, door, keep, loader, shared-groups, side, unpacked; tests/world/rider/bodies-tougher; tests/scenes/level/level-list; tests/world/bodies/sample-cases).
+- NEW `tests/world/sheets/levels-rules.test.ts`, 25 clauses on made packs and a made table of the plan: MEASURED 25 passed; each of the 35 laid again against it alone: 27 RED, 8 stand.
+- THE 8 LEFT, each read: l.88 (`>= 0` to `> 0` and to `>= 1`: column 0 of the plan's table is its Land column and is never a body's); l.227 twice and l.231 (`||` to `&&`: the other side of each pair cannot be reached with the first false); l.241 (the late groups are taken out of the list on the next line either way): no answer of an exported function moves, REASONED, no test can hold them. l.45 twice (`dot < 0` to `<= 0`, to `< 1`): `levelOf('.1')` answers a level with an empty code today where the changed line answers null; no caller hands such a word and `needsOf` is null for it either way. AN UNRULED CORNER, named here, not cured (tests alone) and not pinned (a test would rule it).
+- `src/world/sheets/pack.ts`: 62 changes; 57 turned a test red; 5 stood against 21 quick files of tests/world/sheets (l.141 `rows[0]` to `rows[1]`; l.168 `some` to `every`; l.192 twice; l.244 `< 0` to `< 1`). Laid again against baked.test.ts, check-words.test.ts and three files of the bodies and the marks: the two of l.192 RED (baked.test.ts holds them; it was left out of the first list for its time), 3 still stood. NEW `tests/world/sheets/pack-rules.test.ts`, 3 clauses on made packs: MEASURED 3 passed; the 3 laid again against it alone: 3 RED, none stands.
+- NOT SWEPT YET: words.ts, load.ts, src/app/boot-mark.ts, src/world/index.ts, pipeline/art/*.mjs.
+
+A TEST's TIME LIMIT CURED (6d85aee3; found by floor reader 2's mail of 11:07 PM MT on the dry copy of the sixth, ec944f9b).
+- His two reds: `tests/world/sheets/pack-command.test.ts` l.312 and `tests/world/sheets/status-mark-words.test.ts` l.347. On my head (b456bac2), MEASURED: status-mark-words passed whole (the two files together: 50 passed, 1 failed, the one being pack-command's clause); his seat holds no PNG of assets-src (STATED by him), and that clause reads the marks' cut: his seat's.
+- pack-command's clause "the game's own folder: the three lines ..." was RED on my head twice, once beside the other file (94.19 s) and once ALONE (86.47 s; 19 passed, 1 failed), with an empty answer of the command: the 30 s guard of a typed command stopped `pack --check`. The command by hand answered its three lines in 38.6 s and 37.6 s, exit 1 (the 39 faults of assets-src/fx-trail that wait on the ONE pack); a profile put 31.6 s of 38.8 s in the reading of assets-src's files for their hashes (2,525 MB in 10,360 files; read whole by Node in 47.5 s here: the disk, not in its cache). At 9:29 PM MT the same file was green in 42.95 s: a warmer cache. So my note of 9:25 PM that called the first red "a time limit" was right in kind and wrong in weight: alone it is red too on a cold disk.
+- CURE, the test alone: `--check` on the game's own folder writes nothing (the clause holds the folders' stamps), so it rides under a limit of its own (CHECK_LIMIT_MS, a limit of the machine's time; the clause's own is twice that); the guard stands for every other word. MEASURED after: the file alone, 20 passed, 100.76 s. PICK (no line of the plan or the kit rules a test's patience; the lead's rule of Dec 4, 1:22 AM MT asks "at least 60,000 ms for a test that reads a pack").
+
+WHAT THE LEDGER COUNTS (the lead's sh39, 10:39 PM MT; answered 10:41 PM MT).
+- It counts every picture file under public/ ONCE, as a texture on the card: the sheets and the kit's (249 files of public/assets/ui in the sum at a7b79f16: 126 in the base, 82 in the menus, 41 marked over). It holds no row for a bitmap alive beside its texture, and the played check counts the card's textures alone.
+- A CORRECTION OF MY ANSWER: I wrote "the sheets hold no second copy". That is so IN THE PLAYED GAME ALONE. On the driven drive the page never tells the door a sheet is on the card (src/app/game.ts l.1919 `!driven`; src/app/world.ts l.347 to l.350, the lead's order of Dec 7, 2:29 AM MT: "in the played game alone (the driven drive is never told)"), so there every sheet keeps its bitmap. The played check of picture memory rides the driven drive. MEASURED below.
+
+ONE PAGE, BOTH COUNTS, THE iPad (the lead's sh40, 10:57 PM MT, (4): "ONE PAGE with both counts at the same moments, the iPad, the played checks ride"). Tree: b456bac2 (a7b79f16's sources and pack), built anew at 11:05 PM MT; Chromium 156.0.8078.48.
+- (A) THE PLAYED CHECK's OWN PAGES AND HEAVY RIDE (a driven page), by a probe outside the tree made out of tests/doorways/picture-memory-check.mjs itself by asserted changes of its text (/tmp/sc/pm/make.py to both.mjs): the iPad's window alone; under the page, beside TALLY_SCRIPT, the count by kind (pipeline/art/dev/page-kinds.mjs) and the bitmaps' count (MADE_SCRIPT and SENT_SCRIPT of tests/world/sheets/bitmaps-check.mjs: every ImageBitmap sent to the card, alive and not closed; "page" the kit's, "worker" the sheets'); each count of the heavy ride taken after the browser's own collecting (three rounds); it stops after the heavy ride. MEASURED ONCE, by that probe; no test holds it. The check's own lines up to there: all PASS. Level LA1.1 (its land 10 files, 64,139,920 B); 35 counts in 7,442 steps, the end Defeat; the ride's last count 60,336 ms after the showing before it (the library's idle time is 60,000 ms: by the last count 10 textures, 1,343,488 B, were given back old; at the highest count none). TRUE TO THE CHECK: its highest beside the land is chest/chest_open, 127,093,772 B (the record's row says 127.3 MB there).
+| moment (screen/moment @step) | textures on the card, MB | the kit's bitmaps alive, n / MB | the sheets' bitmaps alive, n / MB | all three, MB | without the sheets' bitmaps, MB |
+|---|---|---|---|---|---|
+| first page: the Title (not collected first) | 27.9 | 9 / 20.0 | 0 / 0.0 | 47.9 | 47.9 |
+| first page: in the run (not collected first) | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| first page: the run left (not collected first) | 108.0 | 128 / 76.5 | 19 / 23.6 | 208.1 | 184.5 |
+| first page: the next ride (not collected first) | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| second page: every moment shown (not collected first) | 148.8 | 182 / 121.0 | 0 / 0.0 | 269.8 | 269.8 |
+| second page: shown again (not collected first) | 187.0 | 212 / 139.1 | 0 / 0.0 | 326.1 | 326.1 |
+| second page: the screens over a ride shown (not collected first) | 194.3 | 212 / 139.1 | 0 / 0.0 | 333.5 | 333.5 |
+| second page: the short showing (not collected first) | 179.7 | 212 / 139.1 | 0 / 0.0 | 318.9 | 318.9 |
+| second page: the ride begun (not collected first) | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| second page: in the ride (not collected first) | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| second page: the ride at its lowest (not collected first) | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| second page: the screens shown after the ride (not collected first) | 186.5 | 215 / 135.1 | 19 / 23.6 | 345.2 | 321.6 |
+| heavy ride: teach_captions/teach_ride @0 | 181.8 | 168 / 84.6 | 29 / 87.8 | 354.1 | 266.3 |
+| heavy ride: level_up/hand_standard @600 | 184.0 | 168 / 84.6 | 29 / 87.8 | 356.3 | 268.6 |
+| heavy ride: hud/hud_wave @1260 | 185.0 | 168 / 84.6 | 29 / 87.8 | 357.4 | 269.6 |
+| heavy ride: level_up/hand_standard @1320 | 186.9 | 168 / 84.6 | 29 / 87.8 | 359.2 | 271.5 |
+| heavy ride: level_up/hand_standard @1380 | 186.9 | 168 / 84.6 | 29 / 87.8 | 359.2 | 271.5 |
+| heavy ride: hud/hud_wave @1980 | 186.9 | 168 / 84.6 | 29 / 87.8 | 359.2 | 271.5 |
+| heavy ride: level_up/hand_standard @2460 | 187.4 | 168 / 84.6 | 29 / 87.8 | 359.7 | 271.9 |
+| heavy ride: hud/hud_wave @2640 | 187.5 | 168 / 84.6 | 29 / 87.8 | 359.8 | 272.1 |
+| heavy ride: hud/hud_wave @3240 | 187.5 | 168 / 84.6 | 29 / 87.8 | 359.8 | 272.1 |
+| heavy ride: hud/hud_wave @3840 | 187.5 | 168 / 84.6 | 29 / 87.8 | 359.8 | 272.1 |
+| heavy ride: level_up/hand_standard @4020 | 187.8 | 168 / 84.6 | 29 / 87.8 | 360.1 | 272.4 |
+| heavy ride: hud/hud_wave @4500 | 187.9 | 168 / 84.6 | 29 / 87.8 | 360.2 | 272.5 |
+| heavy ride: level_up/hand_standard @4800 | 188.0 | 168 / 84.6 | 29 / 87.8 | 360.3 | 272.6 |
+| heavy ride: hud/hud_wave @5160 | 188.0 | 168 / 84.6 | 29 / 87.8 | 360.3 | 272.6 |
+| heavy ride: level_up/hand_standard @5700 | 188.0 | 168 / 84.6 | 29 / 87.8 | 360.3 | 272.6 |
+| heavy ride: level_up/hand_standard @5760 | 188.0 | 168 / 84.6 | 29 / 87.8 | 360.3 | 272.6 |
+| heavy ride: hud/hud_wave @5880 | 188.1 | 168 / 84.6 | 29 / 87.8 | 360.4 | 272.6 |
+| heavy ride: hud/hud_wave @6480 | 188.1 | 168 / 84.6 | 29 / 87.8 | 360.4 | 272.6 |
+| heavy ride: level_up/hand_standard @6720 | 188.1 | 168 / 84.6 | 29 / 87.8 | 360.4 | 272.6 |
+| heavy ride: level_up/hand_standard @6780 | 188.1 | 168 / 84.6 | 29 / 87.8 | 360.4 | 272.6 |
+| heavy ride: chest/chest_open @7200 | 191.2 | 168 / 84.6 | 29 / 87.8 | 363.6 | 275.8 |
+| heavy ride: chest/chest_summary_one @7260 | 191.2 | 168 / 84.6 | 29 / 87.8 | 363.6 | 275.8 |
+| heavy ride: hud/hud_wave @7320 | 181.5 | 168 / 84.6 | 29 / 87.8 | 353.8 | 266.0 |
+| heavy ride: pause/pause_build @7321 | 187.5 | 168 / 84.6 | 29 / 87.8 | 359.8 | 272.1 |
+| heavy ride: settings/group_sound @7321 | 184.7 | 168 / 84.6 | 29 / 87.8 | 357.0 | 269.2 |
+| heavy ride: settings/group_sound @7321 | 184.7 | 168 / 84.6 | 29 / 87.8 | 357.0 | 269.2 |
+| heavy ride: settings/group_display @7321 | 186.0 | 168 / 84.6 | 29 / 87.8 | 358.3 | 270.5 |
+| heavy ride: settings/group_danger @7321 | 186.1 | 168 / 84.6 | 29 / 87.8 | 358.4 | 270.6 |
+| heavy ride: settings/group_controls_touch @7321 | 187.8 | 168 / 84.6 | 29 / 87.8 | 360.1 | 272.3 |
+| heavy ride: settings/group_gameplay @7321 | 187.8 | 168 / 84.6 | 29 / 87.8 | 360.1 | 272.3 |
+| heavy ride: settings/save_from_pause @7321 | 190.2 | 168 / 84.6 | 29 / 87.8 | 362.5 | 274.7 |
+| heavy ride: pause/pause_build @7321 | 185.6 | 168 / 84.6 | 29 / 87.8 | 358.0 | 270.2 |
+| heavy ride: hud/hud_wave @7322 | 181.0 | 168 / 84.6 | 29 / 87.8 | 353.3 | 265.5 |
+| heavy ride: hud/hud_wave @7382 | 178.8 | 168 / 84.6 | 29 / 87.8 | 351.1 | 263.4 |
+| heavy ride: defeat/defeat_standard @7442 | 181.0 | 172 / 85.3 | 29 / 87.8 | 354.1 | 266.3 |
+- (B) THE PLAYED GAME (not driven), the committed check `node tests/world/sheets/bitmaps-check.mjs windows=ipad`, MEASURED, all lines PASS: the Title: the card 19,286,760 B, the kit's 9 bitmaps 15,746,720 B, the sheets' 0; a land laid: 179,183,240 B, 168 / 84,561,852 B, 0; in the ride (Pause): 181,345,928 B, 168 / 84,561,852 B, 0; back at the Main menu: 101,352,784 B, 135 / 74,029,336 B, 0. The same check's driven page: a land laid 181,763,720 B, 168 / 84,561,852 B, the sheets' 29 / 87,760,576 B; Defeat 182,150,372 B, 172 / 85,329,436 B, 29 / 87,760,576 B ("said, not judged").
+- WHAT IT SAYS. On the played check's ride the worst moment is chest/chest_open: 191.2 MB of textures, 84.6 MB of the kit's bitmaps (168), 87.8 MB of the sheets' (29: the land's 10 and the common's 19): 363.6 MB. The sheets' 87.8 MB stand on the driven page alone; without them 275.8 MB. With every moment of the menus shown (the check's showing; a player who walks every screen): 194.3 MB of textures and 139.1 MB of the kit's 212 bitmaps, 333.5 MB (not collected first; a kit's bitmap is held by its texture).
+- REASONED, NOT RIDDEN: the heaviest land. The ledger's played row is 251.8 MB of textures on the iPad (127.3 beside the land and LA1.10's 124.5); with the kit's 84.6 MB of a ride: 336.4 MB in the played game; on a driven page the sheets' bitmaps of that land more.
+- NOT RUN: any window but the iPad; LA1.10 or another land ridden; main caf5e0f3 (floor reader 8's figures are that tree's: after the menus 213 bitmaps, 136,550,552 B; in the ride 169, 84,801,612 B); a phone; the probe a second time.
+- MY PICK FOR THE SHEETS: nothing changes. The driven drive keeps its bitmaps by the ruling of Dec 7; whether the played check should count them is the prober's and the lead's.
+
+MAILS NOTED. Floor reader 8, 11:04 PM MT: his two scripts (kit.mjs, idle.mjs), the count in them is bitmaps-check.mjs's own. Floor reader 2, 11:07 PM MT (above). Giants painter, 11:30 PM MT by his clock (no answer owed): on 3edffe09 three reds of tests/world/bodies wait on pack la1 holding the Fox's two new frames (body-la1-fox-plunder-rider/coin-1 and edge-coin-1), and the outline's judge is owed a run after the pack: they ride with the ONE pack, on the lead's word.
+
+NOTES KEPT SINCE THE LAST BLOCK (each written when it happened).
+- MAIL, G2 (his stamp 11:30 PM MT Dec 10, rule 12): head 23e3b37a6825a0a4dc4014623052ea9cf4d87c74 (handed, not on main): src/ui/carry/settings.json gains one moment, save_from_pause_export_done_not_approved (12 files under src/ui/layouts/settings/; 35 moments, 356 layouts); none that stood changed. NOT RUN by me.
+- pack-command.test.ts RUN ALONE on a7b79f16 (ended before the clock read of 9:29 PM MT Dec 10): 1 file, 20 passed, 42.95 s. The red of the first run was a time's.
+- MY PICK said to the lead and the app builder with row 2 (9:27 PM): if room is wanted, spill a filter's idle textures too when a new screen is laid (src/ui/paint.ts beside spillWords; the app builder's file), before any half size: no look moves.
+- The push of a7b79f16 took 144 MB of disk (size-pack 7,894,766 to 8,042,091 KB, packs 1,560 to 1,561); said to the lead.
+- The trail before the pack, READ (not measured): src/world/effects/mutations.ts l.253-256 `endFrames` gives null where one of the new frames (soft-a, soft-b, soft-ab, mend-a, mend-b) is in no book, and l.475 then draws the old `trail` frame; `turnFrames` l.257-262 likewise. So the page draws the trail as before, no throw, until the pack holds the 19.
+- THE DRY OF SIX STANDS FOR bcd4149b's TRAIL (MEASURED by cmp; clock read after it: 9:29 PM MT Dec 10): assets-src/fx-trail at a7b79f16 (part.json and all 25 files of pieces/) is byte for byte what the dry of six laid in from /tmp/sc/el/fx2 (the effects painter's ee8354f3). So the dry's peak by sum 296,577,895 B (iPad played 252.5 MB of 290) is the figure for the ONE pack with his listed head too; /tmp/sc/pack-one.sh's two cp lines of fx-trail are then a no-op once his head is under the main.
+- MAIL, the effects painter (his stamp 9:37 PM MT Dec 10): assets-src/fx-horn/shatter_laid.mjs l.20 cured on his head 1bc5c293fd7168ae28c8639d75200d9824f26fc5 (agent/world-effects-looks; 59ee899a red, 5eaf2651 green; his test tests/world/effects/sheet-tools.test.ts), NOT yet named for a round. NOT RUN by me.
+- MAIL, G2 (his stamp 9:38 PM MT Dec 10, rule 12): his head 257d68fc926c79d051c7fb78a2f0f1ebf744a8db (agent/screens-2-chest-show, handed, not on main) carries 180 new layout files, none changed (main_menu 144, land_view 36). When it lands on the main I merge: measure tests/page/boot-mark*.test.ts and the menus' counts anew. NOT RUN by me.
+- MAIL, the lead's sh37 (9:41 PM MT Dec 10, his stamp): YES, a7b79f16 stands in the place of 3ed6ee0f in the sixth round's list; the effects painter's 1bc5c293 stands there in the place of af579521 (which stood for bcd4149b). THE ONE PACK: pictures alone, on his word after the round under test lands; ADDED: it then rides INSIDE the sixth round, before that round lands, so main never holds held.test.ts and passed.test.ts red nor the 39 faults of fx-trail. NO half size of the filter textures without the kit builder's judgment of the look. The spilling of idle filter textures is a row for the app builder, written by the keeper (pm227). TO CHECK AT THE WORD: the pack is then made over the tree the lead names (the sixth's cut or my head over it), and the fx-trail under it is 1bc5c293's: cmp its assets-src/fx-trail against the dry of six's before trusting the dry's figure.
+- MAIL, floor reader 8 (his stamp 10:00 PM MT Dec 10): he takes the keeper's new row "the idle filter textures spilled" (O2955 if the order holds; the app builder's) and asked what spills, the measure and the file and line. ANSWERED 9:59 PM MT (clock read, minute 11,346): the lines of src/ui/paint.ts, the iPad figures of row 2 (STATED), the committed tool page-kinds.mjs on a7b79f16, and that tests/ui/paint-words.test.ts l.74 and l.128 hold today's doing as right, so a cure moves them.
+- MAIL, the lead's sh38 (10:08 PM MT): the seat read idle; no row free, so a sweep of my own folders' rules in a scratch copy, tests alone, one head over my own. MAIL, the lead's sh39 (10:39 PM MT): does the record of picture memory count the kit's bitmaps? ANSWERED 10:41 PM MT (clock read, minute 11,388): it counts the kit's pictures once as textures (249 files of public/assets/ui in the sum), no bitmap; the sheets' bitmaps are closed by my loader; the sum of two hands' measures 367.5 to 388.4 MB played on the iPad (251.8 + floor reader 8's 115.7 to 136.6), 431.8 MB by the ledger's sum of worst cases; not one page measured by me.
+
+
 ## sh36: buildPart REFUSES A TARGET THAT IS NO NUMBER (my head over the effects painter's bcd4149b), AND THE FIVE LARGEST TEXTURES OF FILTERS AND MASKS ON THE iPad, Dec 10, 2026, 9:25 PM MT (clock read; minute 11,312)
 
 The lead's sh36 (8:51 PM MT): 3ed6ee0f stands in the place of 1eea3057 in the sixth round's list; the ONE pack still waits on his word after that round lands; two rows meanwhile, in this order.
