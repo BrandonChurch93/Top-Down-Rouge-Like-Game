@@ -42,7 +42,7 @@
 //
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { bossCards, cardOverride } from '../../data/index';
+import { cardOverride, proseNumber } from '../../data/index';
 import { RIDER_PASSING, firstHit, leftOf, rightOf, solidCapsule, solidGap, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, SolidShape, State } from '../contract/index';
 import { sayMoment } from './beats';
@@ -123,8 +123,9 @@ const NORTH = leftOf(0);
  */
 const COMPASS: readonly number[] = [NORTH, rightOf(NORTH), rightOf(rightOf(NORTH)), rightOf(rightOf(rightOf(NORTH)))];
 
-/** The count words of the plan's cards, in order from one, as far as the compass has points: words, no number of the game. */
-const COUNT_WORDS = ['one', 'two', 'three', 'four'];
+/** The data's names of the count of the Titan's gaps and of the width of each, in degrees (src/data/views.ts, the prose; pipeline/views.where.tsv): names. */
+const QUAKE_GAP_COUNT = 'titan.quake_gaps';
+const QUAKE_GAP_DEG = 'titan.quake_gap_deg';
 
 /** The width a body's Quake leaves its gaps, in radians, by the body's id of the Bestiary; null for a body whose card sets no gap set. Read once a body. */
 const widths = new Map<string, number | null>();
@@ -134,26 +135,21 @@ const widths = new Map<string, number | null>();
  * four, 40 degrees each, on the compass points (replaces the one turning gap)"): a gap on each compass point
  * from its feet, each as wide as the card says; null for a body whose card sets none (the kit's one turning
  * gap).
- * The count is the data's word of the cell (src/data/views.ts, cardOverride: "four"), and must be the
- * compass's own count of points: a card that asks another count is a fault and throws, at the first Quake.
- * PICK (the rules of the work, rule 4: "ask the lead ... and go on with a stand-in on your side"; the
- * lead's bb16 of Dec 9, 2026, 6:26 PM MT: "you type no 40: mail the pipeline builder the line
- * (src/data/boss-cards.json l.5480)"): the data holds the width in no view today, the count's word alone,
- * so the width is read off the raw words of the same cell in the data's table of the card (bossCards),
- * the number before "degrees each". To undo: read the pipeline's own name of the width from src/data/ here,
- * the day it stands in a main, and drop the reading of the raw words.
+ * Whether a body's card sets the gap set is the data's cell of the card (src/data/views.ts, cardOverride).
+ * The count and the width are the data's two names of that cell's words (`titan.quake_gaps`,
+ * `titan.quake_gap_deg`, read from the plan's line by the pipeline; tests/data/titan-quake-gaps.test.ts),
+ * asked by name: no word of the card is read here by a pattern (the keeper's row O2480; the pick of
+ * Dec 9, 2026 undone as it said, the names standing in main). The count must be the compass's own count of
+ * points: a card that asks another count is a fault and throws, at the first Quake.
  */
 function quakeGaps(body: string): BreakerGaps | null {
   if (!widths.has(body)) {
     const cell = cardOverride(body, QUAKE_CARD, QUAKE_GAPS);
     if (cell === null) widths.set(body, null);
     else {
-      if (COUNT_WORDS.indexOf(String(cell.value.value)) + 1 !== COMPASS.length) throw new Error(`${cell.shown}'s card sets ${QUAKE_GAPS} = ${cell.value.raw}, and the gaps lie on the ${COMPASS.length} compass points`);
-      const card = (bossCards[cell.land] ?? []).find((c) => c.name === cell.shown);
-      const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Attack']?.raw === cell.attack);
-      const said = row?.['Overrides']?.raw.match(/(\d+(?:\.\d+)?) degrees each/);
-      if (!said) throw new Error(`${cell.shown}'s card names no width of the gaps of its ${cell.attack}`);
-      widths.set(body, rad(Number(said[1])));
+      const count = proseNumber(QUAKE_GAP_COUNT);
+      if (count !== COMPASS.length) throw new Error(`${cell.shown}'s card sets ${QUAKE_GAPS} = ${cell.value.raw} (${QUAKE_GAP_COUNT} = ${count}), and the gaps lie on the ${COMPASS.length} compass points`);
+      widths.set(body, rad(proseNumber(QUAKE_GAP_DEG)));
     }
   }
   const width = widths.get(body) ?? null;

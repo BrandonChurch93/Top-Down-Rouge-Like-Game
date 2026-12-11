@@ -2,13 +2,423 @@
 
 Words: MEASURED = I ran it; STATED = I read it; UNKNOWN = neither. Hours are Mountain Time, read from the clock.
 
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 3: `src/sim/boss/skylord-la8.ts` AND `src/sim/boss/marksman-la8.ts`
+
+Written Dec 10, 2026, 7:48 AM MT (clock read). No line of a source file is changed in this piece: each mutant was
+written into the file by a script outside the clone, the file's own test file run, and the source set back by
+`git checkout --` before the next (MEASURED at the end of each sweep: `git status` names the two test files
+and no source file). Every sweep and every run below ran alone on the machine, nothing beside it. The mutants
+are made as in piece 2: one change of one line each.
+
+### `src/sim/boss/skylord-la8.ts`: 48 mutants, 44 killed, 4 live
+
+- THE FIRST SWEEP (MEASURED, 7:32:10 to 7:34:45 AM MT) against `tests/sim/boss/skylord-la8.test.ts` as it
+  stood (35 tests): 40 killed, 8 lived, all eight in `overHead` (l.102 and l.103).
+- WHAT THE 8 SHOWED (a hole of the tests, no fault found in the rule): every scene's ring stands on the
+  floor's origin, so a reach reckoned from the origin and one reckoned from the ring's middle were one place.
+- THE TESTS WRITTEN (two, appended to that file; no old test changed; 37 tests now): the reach's place with
+  the ring off the floor's origin (its own radius inside the wall, on the line from the middle to the head);
+  the place given is never a negative nought.
+- THE 8 RUN AGAIN (MEASURED, 7:41:22 to 7:41:47 AM MT): 4 more killed.
+- THE 4 LEFT, each with its reason (line numbers read at this head):
+  - l.102 `out > most` made `>=`: at the bound itself both branches give the head's own place, to rounding.
+  - l.102 `out > 0` made `>=`: the same program (`out > most` and `most` is no less than nought in every
+    scene; a ring smaller than the body is in no data).
+  - l.102 `* most + 0` made `- 0`, twice (x and y): differs by a negative nought on the wall's branch alone,
+    and no scene I could build without a hand-set number puts one there.
+
+### `src/sim/boss/marksman-la8.ts`: 108 mutants, 96 killed, 12 live
+
+- THE FIRST SWEEP (MEASURED, 7:34:45 to 7:40:15 AM MT) against `tests/sim/boss/marksman-la8.test.ts` as it
+  stood (24 tests): 86 killed, 22 lived.
+- WHAT THE 22 SHOWED (holes of the tests, no fault found in the rule): the ring on the floor's origin again;
+  the tolerance asked well inside and well outside, never on its bound; the first Bearing Shot's free line
+  and the `locked` guards never asked apart; the halo's word asked only while the sidestep runs.
+- THE TESTS WRITTEN (five and one helper, appended to that file; no old test changed; 29 tests now): the
+  ring off the origin (the halo's click and a sidestep at the wall, which now asks the place AT the body's
+  radius inside the wall, not merely within it); the tolerance's bound itself counts; the first Bearing Shot
+  is given its line though no bearing is within the tolerance, the next is not; the `locked` guards (a Bolt
+  Wall's line, no line, and the control); the halo turns once the phase is no beat of the signature's.
+- THE 22 RUN AGAIN on the tests as committed (MEASURED, 7:46:33 to 7:47:40 AM MT): 10 killed, 12 live. (An
+  earlier run of the 22, 7:44:00 to 7:45:06 AM MT, killed 6; the wall's assertion was then tightened and
+  four more fell.)
+- THE 12 LEFT, each with its reason (line numbers read at this head):
+  - l.101 `own.tries > 0` made `>=`: differs only for a shot owed with no try made, and no beat of the fight
+    stands there.
+  - l.107, two (`deg > 0` made `>=`; `&&` made `||`): differ only for a step of nought or less, and no data
+    holds one. NOT HELD by a test: a guard against a row the pack does not carry.
+  - l.143 two, l.145 two, l.205 two (`+ 0` made `- 0`): a negative nought alone.
+  - l.199 `way > reach` made `>=` and l.202 `out > most` made `>=`: on the bound itself both give one place,
+    to rounding.
+  - l.202 `out > 0` made `>=`: the same program (`out > most`, and `most` is `Math.max(0, ...)`).
+
+### What was run at the end, and what was not
+
+- MEASURED alone, 7:45:49 to 7:46:25 AM MT: `npx tsc --noEmit` 105 lines, none outside `tests/world/effects`
+  (as on main); the two boss test files with the scanners (`tests/no-clock`, `tests/engine-math`,
+  `tests/tools/picks`, `tests/tools/picks-unnamed`, `tests/data/picks`, `tests/tools/skips`): 8 files, 149
+  tests passed.
+- NOT RUN: the whole `npm test`; a build; any stored ride; any other file of `tests/sim/boss/`.
+- `src/data/MANIFEST.json` does not move; no stored ride moves; no source file moves. Free disk
+  5053 MB.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE. PIECE 2: THE REST OF `src/sim/enemies/formation.ts` (l.84 to l.765: the measures, the aims, the giants' lanes, the file's march, its cue and its end)
+
+Written Dec 10, 2026, 7:29 AM MT (clock read). No line of a source file is changed in this piece: each mutant
+was written into `src/sim/enemies/formation.ts` by a script outside the clone, the tests run, and the file set
+back by `git checkout --` before the next (MEASURED at the end of each sweep: `git status` names no source
+file). Every sweep ran alone on the machine, nothing beside it.
+
+- THE MUTANTS: 316, made by a script, one change of one line each: a comparison moved by its edge or turned,
+  `&&` and `||` swapped, a sign turned, `*` made `/`, `+=` made `-=`, a `continue` or a `return` taken out.
+- THE FIRST PASS (MEASURED, 6:07:49 to 6:37:14 AM MT), against the five quick files of the rule
+  (`formation.test`, `formation.giant-call`, `formation.called`, `formation.giant.loop`, `formation.giant`,
+  all under `tests/sim/enemies/`): 236 killed, 80 lived.
+- THE SECOND PASS, the 80 against nine wider files (`tests/sim/enemies/formation.share`, `land-calls`,
+  `land-frame`, `land-rule-measures-by-name`, `tell-planted`; `tests/lands/la8/helper-files-ride`;
+  `tests/sim/boss/bombardier-la8-files`, `land-rule-real`; `tests/sim/director/file-budget`; MEASURED, 6:41:44
+  to 7:04:00 AM MT in two runs): 3 more killed, 77 live. NOT RUN in it: `tests/sim/boss/land-rule-stored.test.ts`
+  (66 s a mutant) and the rest of the suite.
+- WHAT THE 77 SHOWED (a hole of the tests, no fault found in the rule): the old scenes march every file WEST
+  with the knight on the floor's origin, and ask nearly every aim down the floor's x. A line wrong only on
+  the floor's y, only with the knight elsewhere, or only on a bound itself stood under them.
+- THE TESTS WRITTEN (two new files, no old test changed):
+  - `tests/sim/enemies/formation.edges.test.ts`, 12 tests, the file's march: the four bearings with the knight
+    off the origin; the release by length wherever the two stand, and the release length itself; a gone body;
+    the lower number of two new files in both list orders; a bearing that is an axis in one half only; a
+    called file under its cue; the end of a spent bracket and its guards; a blocked body's speed down x and
+    down y; level with the knight is past; a word that lacks a part (or is nothing) is no word; a file
+    numbered nought.
+  - `tests/sim/enemies/formation.aims.test.ts`, 14 tests, the aims: a giant's Ram counted on each of the four
+    axes and a lane back down the line or across it not counted; a second lane along the first for a Lancer
+    and for a giant on each axis; the giant denied with the card's count of lanes standing; a solid just
+    before the knight on x and on y, for the Lancer and the giant; the bounds themselves (the Cantor's and
+    the Lancer's sideways bound, the giant's sideways bound and far end, the PICK of the Lancer's walk); a
+    body's own shot in the air, and another's.
+- THE LAST PASS, the 75 of the 77 that are mine against the two new files (MEASURED, 7:24:28 to 7:28:08 AM
+  MT): 48 killed, 27 live.
+- SO: 287 of 316 killed; 29 live. Why each lives (STATED: my reading of the line, none run further):
+  - 2 are not mine to hold: l.118 and l.136 (`n < 0` made `n <= 0` in `fileMost` and `parallelLancers`), the
+    two reads the land rules' builder swaps by name (O1882, O2597). Left to him.
+  - 9 are the same program on the floor's axes (every axis has a 0 part, or CLOCKWISE is 1 or -1): l.234
+    `-`>`+`, l.340 `-`>`+`, l.343 `*`>`/`, l.417 `-`>`+`, l.458 `-`>`+`; l.343 `>=`>`>` and l.344 `<`>`<=`
+    (a tie of side and turn needs an axis and its opposite both legal: never); l.412 `>`>`>=` (differs only
+    for a Cantor standing on the knight); l.420 `>=`>`>` (at the near bound itself the walk's share cannot
+    pass the sideways bound).
+  - 2 are the same program by today's data: l.462 `along >= from` and `along > 0`, because
+    `giant_ram_from_L` is 0 (STATED: `src/data/views.json`, "overridden", pipeline/README.md l.97, addendum
+    010). If that number moves, the near end wants a test.
+  - 4 move only a bound of the machine's grain or a lane of no length: l.235 `<=`>`<`, `>=`>`>`, `*`>`/`;
+    l.253 the third `||` (an array that carries `id`, `x`, `y` of its own).
+  - 4 change the bag's word only, and no behaviour reads the change: l.454 (`lane` set where it was unset,
+    left where it was set, the axis given up either way), l.495 both (a gone giant and a body that is no
+    giant are looked at; what is written is read of neither), l.497 `||`>`&&` (a note with no axis is looked
+    at; its axis is given up already).
+  - 2 are the same program in the module's order: l.497 `<=`>`<` (the rule's tick runs before any aim is
+    asked on a tick, so no note is of that tick there); l.619 (`return` on no file: the loop below turns on
+    nothing and nothing stands after it, l.689 read).
+  - 3 need the world's tick 0: l.451 and l.516 (a giant's axis given on tick 0), l.673 (a body first in view
+    on tick 0).
+  - 2 are a tie of two bodies of one file level on its bearing: l.654, l.655 (the file's first and last).
+  - 1 is NOT HELD and I did not pin it: l.318, the owner's guard of `lanesInPlay` (`o.id === but ||` made
+    `&&`): it differs only for a body in a pattern that is neither the enemies' nor a giant. UNKNOWN whether
+    any hand of the game makes one; `formationInPlay`'s same guard is held.
+
+MEASURED after the tests were written, each alone: `npx tsc --noEmit` 7:28:15 to 7:28:37 AM MT, exit 1, 105
+lines, 0 outside `tests/world/effects` (as on main); the eight formation files with the scanners
+(`tests/no-clock`, `tests/engine-math`, `tests/tools/picks`, `tests/tools/picks-unnamed`, `tests/data/picks`,
+`tests/tools/skips`) 7:28:44 to 7:29:02 AM MT, exit 0, 14 files, 238 passed. NOT RUN: the whole `npm test`,
+the whole of `tests/sim/enemies/`, any ride, any build. `src/data/MANIFEST.json` does not move; no stored
+ride moves; no file outside `tests/sim/enemies/formation.*` and this report is touched. Free disk 5,061 MB.
+
+PICKS of this piece: none of the game. Two of the clock, each marked PICK in its file: the limit of a test
+of each new file (`EDGE_LIMIT_MS`, `AIMS_LIMIT_MS`: 240,000 ms, the least the lead's rule names).
+
+LENT at 7:24 AM MT to the data agent (his ask of 7:23, the keeper's row O2615): `fileOfCard()` of
+`src/sim/boss/bombardier-la8.ts` (its two reads by name, its comment, the import, COUNT_WORDS), on one head
+of his; I write no line of that file until his sha is in.
+
+## THE MUTATION SWEEP OF MY OWN FILES, TESTS ALONE (the lead's ld8x of 5:43 AM MT, Dec 10, 2026). PIECE 1: `called` AND `wayThrough` OF `src/sim/enemies/formation.ts`
+
+Written Dec 10, 2026, 6:06 AM MT (clock read). No line of a source file is changed in this piece: each mutant
+was written into `src/sim/enemies/formation.ts` by a script outside the clone, the tests run, and the file set
+back by `git checkout --` before the next (MEASURED at the end of each sweep: `git status` names no source file).
+
+- THE MUTANTS: 36, written by hand, one change each: 2 of `wayThrough` (l.773), 34 of `called` (l.817): each
+  guard taken out, each comparison turned or moved by its edge, each sign turned, each number of the data
+  moved by one, each `break` taken out or made a `continue`, each line that sets a place or a word taken out.
+- THE FIRST SWEEP (MEASURED, 5:53:28 to 6:00:00 AM MT, alone), against the three files that hold the call
+  (`tests/sim/enemies/formation.giant-call.test.ts`, `tests/sim/enemies/land-rule-door.test.ts`,
+  `tests/lands/la8/helper-files-ride.test.ts`, 22 tests): 21 killed, 15 lived.
+- THE TESTS WRITTEN FOR THOSE THAT LIVED (`tests/sim/enemies/formation.giant-call.test.ts`, 7 new, 14 in the
+  file): the tie of two axes (the first of GRID_AXES); a body gone, the boss's own, or in a file already is
+  passed over; a caller that is no giant of a fight; a march that leads no nearer the knight, abreast of him
+  and past him (pick 3); a place exactly the clearance away is taken ("at least", ENEMIES-bosses.md l.108)
+  and no place is a negative zero; a place the field denies ends the file and the helper left over heads the
+  next on its own mark (pick 4); each body holds a word of its own.
+- THE SECOND SWEEP, the 15 that lived, against the file with its new tests (MEASURED, 6:03:41 to 6:04:23 AM
+  MT, alone): 13 killed, 2 live. Both are the same program as the source, said why:
+  - "the first body holds the word object itself, not a copy": every other body of the file holds a copy, so
+    no two bodies share one object either way (the new test of the words holds that).
+  - "the guard of an empty list taken out": the loop below it does not turn on an empty list.
+- So: 34 of 36 killed, 2 that are no other program.
+
+MEASURED after the tests were written, each alone: `npx tsc --noEmit` 6:04:34 to 6:05:16 AM MT, exit 1, 105
+lines, 0 outside `tests/world/effects/` (assets-src absent); the nine files (`tests/no-clock.test.ts`,
+`tests/engine-math.test.ts`, `tests/tools/picks.test.ts`, `tests/tools/picks-unnamed.test.ts`,
+`tests/data/picks.test.ts`, the three of the call, `tests/tools/skips.test.ts`) 6:05:24 to 6:05:42 AM MT, exit
+0, 112 passed. NOT RUN: the whole `npm test`, `tests/sim/enemies/` whole at this head (one test file alone
+moved since ec20193c, where it was green).
+
+What the sweep found that is no fault: none of the 15 that lived showed a wrong answer of the rule; each was
+an edge no test held.
+
+## AFTER THE HAND-IN OF D6: MAIN LAID UNDER, THE RULINGS, THE STILL OF PICK (2) (the lead's ld8x of 5:43 AM MT, Dec 10, 2026)
+
+Written Dec 10, 2026, 5:51 AM MT (clock read). The hand-in c81dc9d0b0f9a9387246fa188a00b38fbbe5ba7b stays as
+named (LISTED by the lead in the place of 65fe2caf, STATED by ld8x). My next head stands over main
+57b00891ece29f0883179de1aeb3f2093a1a3a6c by ONE merge of main: ec20193c53cee6e895099580f480b3e87d0580a6
+(pushed 5:44 AM MT; no rebase, no force; `tests/tools/skips.list.ts` merged by git itself, no clash in
+`src/sim/enemies/formation.ts`).
+
+### MEASURED at ec20193c, each run alone on the machine (nothing beside it)
+
+| What | Hours (MT) | Exit | Result |
+| --- | --- | --- | --- |
+| `npx tsc --noEmit` | 5:31:22 to 5:31:44 AM | 1 | 105 lines, all in `tests/world/effects/` (assets-src is not in my clone); 0 outside it |
+| `tests/lands/la8/helper-files-ride.test.ts` (D6) | 5:31:44 to 5:31:58 AM | 0 | 6 passed |
+| the group of 19 files (the 14 of the hand-in, `land-rule-measures-by-name`, `no-clock`, `engine-math`, `picks`, `picks-unnamed`) | 5:31:59 to 5:33:09 AM | 0 | 253 passed, 3 expected fail (O2597, not mine), 3 skipped |
+| `tests/lands/la8/` whole | 5:33:09 to 5:36:14 AM | 0 | 8 files, 99 passed |
+| `tests/sim/enemies/` whole | 5:36:20 to 5:43:39 AM | 0 | 213 files, 5,944 passed, 3 expected fail, 1 skipped, 1 todo |
+| `node tools/skips.mjs --check` | after the run above (hour not noted) | 0 | 148 rows |
+
+`git diff --name-only 57b00891 HEAD` names the same ten files as the hand-in. `src/data/MANIFEST.json` does not
+move. No stored ride moves. NOT RUN: the whole `npm test`, `npm run build` whole (its tsc step stops on the 105
+lines above), the sweep.
+
+### The red of the join is settled, and is not mine (STATED by the enemies' builder, 5:30 and 5:46 AM MT)
+
+`tests/sim/enemies/land-rule-measures-by-name.test.ts` (row O1882): both swaps by name (`fileMost` and
+`parallelLancers` of `formation.ts`, `lessonCap` of `glamour.ts`) with their three expected fails (O2597) are
+the land rules' builder's (agent/land-rules-grace); his cure 5897cf22 lies in main 57b00891 and holds the
+file green with its marks (MEASURED above: 3 expected fail). I write neither half.
+
+### The rulings of ld8x on the five picks
+
+Picks (1), (3), (4), (5) stand. Pick (2) is a WORKING pick: the lead rules whether a dashed grey mark is drawn
+where no Acolyte then enters, after one still.
+
+### The still of pick (2): a working picture, nothing of the look judged (the guard)
+
+- THE RIDE (MEASURED, 5:45:53 to 5:47:53 AM MT, alone): level LA8.4 (the land's first level with the Giant
+  Marble Acolyte), seed 0 (the riders' first seed, FIRST_SEED of `tests/lands/la8/ride.ts`), the test rider
+  `kept-alive` with the start's `keptAlive` true, the window wide (the first of `config/showcase.json`), the
+  cap row computer, on the tree ec20193c. It ended by the route clear after 44,038 steps, 4,166 kills. Its
+  replay is NOT committed (`out/work/e-still/la8-giant.json`, a folder git leaves out; sha256 cf2ef8cd1965):
+  no stored ride moves. The scratch test that rode it is removed.
+- THE GIANT'S FIRST CALL in that ride: world tick 13232, six born. By the rule's own words read back in the
+  ride: one file of three (the bodies 851, 852, 853, bearing up the screen from the lowest mark, 0.80 L
+  apart), two files of one, and the body 854 dead on its mark in the tick of its birth (the knight's swing
+  lay there).
+- THE STILL: `npm run view -- --replay out/work/e-still/la8-giant.json --tick 13233 --clock world --window
+  wide`, 1920 by 1080, sha256 4012c31c3a39, the view's own word "PASS 1 of 1". HOW dist/ WAS MADE, said
+  plainly: `npm run view` builds by `tools/build.mjs`, whose tsc step stops here on the 105 lines of
+  `tests/world/effects/`; I ran the build's own Vite step alone (`node node_modules/vite/bin/vite.js build`
+  with no NODE_ENV, exit 0, 5:48:52 to 5:49:16 AM MT) and copied `replays/*.json` as the build does; no file
+  of tools/ was touched.
+- WHAT IT SHOWS (MEASURED by eye on the PNG): six dashed marks on the ring wall. A body stands on the mark at
+  the upper right, at the lower right and at the lowest; a hit number stands on the top mark (the body 854
+  dying). The two marks at the left hold NO body: they are the marks of the bodies 852 and 853 (by the order born round
+  the ring; I did not read their two birth words back), which stand
+  behind 851 outside the wall, and in this window BELOW THE LOWER EDGE OF THE SCREEN (their places y 27.11
+  and 27.91; the window's lower edge at y 26.72). So a player sees two marks that nothing enters by, and two
+  Acolytes that walk in from beyond the screen's edge behind the one on the lowest mark.
+
+## D6 CURED: THE FILES A GIANT CALLS (the keeper's row O2391; the lead's order ld8w of 4:45 AM MT, Dec 10, 2026; the door lent by the enemies' builder at 4:56 AM MT)
+
+Written Dec 10, 2026, 5:26 AM MT (clock read). Branch `agent/land-8-door`: the trial join 01ed7086 with my land
+head 65fe2caf laid over it by one merge (PICK of mine, no line of an order: a new line, so that `agent/land-8`
+stands untouched at the sha the lead's list holds).
+
+The plan: `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.219, the Giant Marble Acolyte's Warcry Rally:
+"Called Acolytes: they carry the land rule as their regular does: the six arrive in files of up to three,
+0.80 L apart; in a file they cannot attack"; l.220; `game-plan/ENEMIES-behaviours.md` l.517.
+
+### What was built, each with its failing test first
+
+- THE DOOR'S FIFTH WORD (the enemies' builder's three places, lent by name; nothing else of his files):
+  `LandRule.called` (`src/sim/enemies/frame.ts` l.393), `rulesCalled` (`src/sim/enemies/rules.ts` l.61) and
+  `landRuleCalled` (`src/sim/enemies/index.ts` l.2764), which hands the giant's body and those born on to the
+  list of rules with the host. No state is kept in the door. Red first: bcef3d6d
+  (`tests/sim/enemies/land-rule-door.test.ts`, 3 failed of 9: "landRuleCalled is not a function"); green: 61339d8b.
+- THE RULE'S ANSWER (`src/sim/enemies/formation.ts`, `called`, l.817; `wayThrough`, l.773): on the rule's land,
+  for the Giant Marble Acolyte alone, in a fight with a ring, the helpers of the Acolyte's body among those
+  born are sorted in the order born into files of up to the card's count; the first of a file stays where the
+  boss put it, each next one is set the card's spacing behind it against the bearing; all of a file get the
+  file's word, written by the rule. From the next move they are files a fight called, as the Bearer's (taken
+  under the rule's cap, cued, marched, let go). The count and the spacing are read by the data's names
+  (`landRuleAttackNumber`, `fileMost`, `fileGap_L`); the clearance by `boss_helper_clearance_L`. Nothing of the
+  director's is read or written. Red first: 4449dbcb (`tests/sim/enemies/formation.giant-call.test.ts`, new,
+  6 failed of 7); green: bc86ca83.
+- D6's MARK AND ROW GONE IN THE SHA OF THE CURE (R47): `tests/lands/la8/helper-files-ride.test.ts`, the
+  expected fail is a plain test; its row is out of `tests/tools/skips.list.ts`. No expected fail of Land 8
+  stands now (MEASURED: no `fails` mark under `tests/lands/la8/`, no row of that folder in the list; D7's went
+  out with its cure at 26e86115).
+
+### The picks of this piece (each marked PICK in `src/sim/enemies/formation.ts` with the plan's file and line)
+
+1. The bearing of a called file is the floor's axis that leads in through the ring wall where its first body
+   stands, ties by the first of GRID_AXES (the card names no bearing; the Bearer's reading, so that the two
+   fights lay their files alike). To undo: `wayThrough`.
+2. The first of a file enters on its mark; the others LEAVE THEIR MARKS for their places behind it, outside
+   the wall (l.219 names six entry marks and files of three 0.80 L apart: six marks evenly round the wall hold
+   no such file). The word `enemySpawned` of each keeps the place of its mark. To undo: the lines that set
+   `pos` and `prev`. THIS ONE IS SEEN BY A PLAYER: a dashed grey mark is shown where no Acolyte then enters.
+3. A helper heads a file only where its march leads toward the knight; else it stays a plain helper on its
+   mark. To undo: the test of `toward`.
+4. No helper is set nearer the knight than the helpers' clearance, nor where the field gives its body no free
+   place: the file ends before such a place and the helper left over is tried as the first of the next file.
+5. The file's number is the machine's greatest whole number less the id of the file's first body, as the
+   Bearer's: never a number the director counts, never another file's.
+
+NOT CHANGED, and said: `fileMost()` and `parallelLancers()` of `formation.ts` still read the card's sentence by a
+pattern; only the new code reads the data's names (see the red of the join, below).
+
+### MEASURED (Dec 10, 2026; each run alone on my machine, nothing beside it; free disk 5,120 MB at 5:26 AM)
+
+- `npx vitest run tests/lands/la8/helper-files-ride.test.ts` (D6's file, alone): 5:08:40 to 5:08:53 AM, exit 0,
+  1 file, 6 passed.
+- `npx vitest run tests/lands/la8/`: 5:11:30 to 5:14:38 AM, exit 0, 8 files, 99 passed, no expected fail among them.
+- The door, the rule, the seam and the lists (`tests/sim/enemies/land-rule-door.test.ts`,
+  `tests/sim/enemies/formation*`, `tests/sim/contract/land-rule-called.test.ts`,
+  `tests/sim/boss/giant-call-seam.test.ts`, `land-rule-real.test.ts`, `land-rule-stored.test.ts`,
+  `bombardier-la8-files.test.ts`, `tests/tools/skips.test.ts`, `tests/sim/director/file-budget.test.ts`):
+  5:10:07 to 5:11:23 AM, exit 0, 14 files, 185 passed, 3 skipped (the stored test's own `skipIf`s, not mine).
+- `npx vitest run tests/sim/enemies/` (the whole folder, since the door stands in its `index.ts`): 5:15:21 to
+  5:23:53 AM, EXIT 1: 213 files, 212 passed, 1 failed; 5,941 tests passed, 2 failed, 1 skipped, 1 todo. THE ONE
+  RED FILE IS THE JOIN'S OWN, NOT THIS HEAD'S: `tests/sim/enemies/land-rule-measures-by-name.test.ts` (row O1882),
+  its two tests of the Fae Glamour and of the Geometric Formation: the data's view now names more measures than
+  the test lists (`lessonCap`; `fileGap_L`, `fileMost`, `parallelLancers`). MEASURED with the join's own four files
+  of `src/sim/enemies/` set back in the tree (then restored): the same file alone, exit 1, the same 2 failed, 1
+  passed, the same two messages.
+- `tests/no-clock.test.ts`, `tests/engine-math.test.ts`, `tests/tools/picks.test.ts`, `picks-unnamed.test.ts`,
+  `skips.test.ts`: 5:25:41 to 5:25:57 AM, exit 0, 5 files, 78 passed. `node tools/skips.mjs --check`: exit 0, 146 rows.
+- `npx tsc --noEmit`: exit 1, 105 lines, every one in `tests/world/effects/` (24 files; the first name modules of
+  `assets-src`, which my clone leaves out); none in `src/`, `tests/sim/`, `tests/lands/` or `tests/tools/`.
+- `git diff --name-status 01ed7086 HEAD`: ten files: the four of `src/sim/enemies/`, the three test files and the
+  skips list named above, and the two of 65fe2caf. `src/data/MANIFEST.json` DOES NOT MOVE. No stored ride moves: none is
+  among the ten, and no stored ride of LA8 stands in `replays/`, `judged/` or `tests/lands/la4/rides/` (by listing).
+
+NOT RUN: the whole `npm test`; a build; `tests/sim/boss/` whole (four of its files were, named above); the bots'
+rides of LA8; any look. UNKNOWN: how the files a giant calls look on the page (the guard: nothing painted is judged).
+
 ## THE CHEST'S STATES ON THE BUILT PAGE (the keeper's row O1865; the lead's order of 10:32 PM MT, Dec 9, 2026)
 
 Written Dec 9, 2026, 11:32 PM MT. The order: "the proof on the built page for a chest of five, the choice with
 Not now, Redraw unused, used and dimmed, and a war chest, as checks that hold the states. Its stills are
 working pictures alone, nothing called finished (the guard)."
 
-THE GUARD: no still of this piece is finished or judged. They are working pictures of the wide window.
+THE GUARD: no still of this piece is finished or judged. They are working pictures (of the wide window on Dec 9;
+of all four windows since Dec 10, below).
+
+### THE OTHER THREE WINDOWS: the five states held in each (row O1865's open part; the lead's order LD8P of 1:08 AM MT, Dec 10, 2026, my own pick of the next)
+
+Written Dec 10, 2026, 3:13 AM MT (clock read). THE GUARD: every still of this piece is a working picture; none
+is finished or judged, and I say nothing of how any window looks.
+
+What was built, all in `tests/app/chest-show/states-check.mjs`:
+
+- `--window=NAME`: one run rides one window of `config/showcase.json` (wide when none is named).
+- THE START IS THE WINDOW'S OWN in two things. Until now every ride was handed the stored start whole, so the
+  computer's play view and cap row in any window. MEASURED (1:35 to 1:42 AM MT, two rides of LA1.3 seed 4, each
+  named alone, with a line printed at each reward and chest, the lines since taken out): begun so in the upright phone, the ride
+  was the wide window's own to the third chest (tick 13,933) and another from there, because the page tells
+  the rules its own window by the input `view` at the first change of the boss's bar (`src/ui/hud-top.ts`,
+  `barOwedNow`; `src/app/core.ts`, `viewNow`): 24 by 13.5 became 12.225 by 26.503. No fault of the page: the
+  view is an input and a stored ride holds it. But a ride so begun is neither window's. Now the check reads
+  the view and the cap row the page itself lays for a ride a screen begins in that window (the tool's door
+  `rideAt` at the same level, then `meta.start.view` and `meta.capRow.name` off the state) and hands those
+  with the stored start. No number of them is typed.
+- THE RIDER MEETS A RUNNER ON ITS ROUND. MEASURED (2:33 to 2:41 AM MT, the iPad's window, LA1.3 seed 4, the
+  Runner's health read every 120 ticks, lines since taken out): riding straight at the Runner the knight
+  follows it round 6 to 9 L behind and takes 791 of its 3,656 health by tick 28,560; riding to the first point
+  of a round inside the Runner's own that it can reach as soon as the Runner, it stands near 5.5 L and takes
+  3,318 by the same tick. Tried and thrown away: taking the first weapon card instead of the first card
+  (2:20 to 2:32 AM MT, the iPad, seeds 4 to 9: the Runner got away in all six, as before it).
+- A first seed for each window (the wide one's where none is written).
+
+What each ride was handed (none HAND-SET; a kept-alive knight's ride, no player's): the start of
+`replays/la1-1-all-seed-0.json` with the level and seed below, `keptAlive: true`, `firstRun: false`,
+`purchases.chestRedraw: true`, and the window's own view and cap row, as the check printed them:
+
+| window | size | play view (L) | top strip LA1.7, LA1.3 | cap row | boss ride | war ride |
+|---|---|---|---|---|---|---|
+| wide | 1920 by 1080 | 24 by 13.5 | 3.18125, 2.59375 | computer | LA1.7 seed 4 | LA1.3 seed 4 |
+| ipad | 2048 by 1536 | 20.785 by 15.588 | 3.806, 3.207 | ipad | LA1.7 seed 4 | LA1.3 seed 6 |
+| phoneUpright | 1179 by 2556 | 12.225 by 26.503 | 6.579, 5.957 | phone | LA1.7 seed 4 | LA1.3 seed 6 |
+| phoneSideways | 2556 by 1179 | 26.503 by 12.225 | 3.562, 2.940 | phone | LA1.7 seed 4 | LA1.3 seed 4 |
+
+The stored start's view is 24 by 13.5 with a top strip of 2.59375, so the wide window's boss ride moved too
+(its strip is LA1.7's first bar's): its second chest opens at step 12,219, not 12,220. The page is `dist/` as
+built by hand at 1:11 AM MT from the tree of 1e6cfba5; no file of `src`, `public` or `config` moved since.
+
+MEASURED, each whole check alone (nothing beside it on this machine), each exit 0 and `chest-states: PASS`
+with FIVE, CHOICE, UNUSED, USED and WAR met and held and "the page threw nothing":
+
+| window | from, to (AM MT, Dec 10) | the chest of five and the choice | the war chest |
+|---|---|---|---|
+| phoneSideways | 2:54:46 to 2:59:55 | LA1.7 seed 4, chest 3, step 14,928, 2 ready | LA1.3 seed 4, chest 6, 3 places, step 30,091 |
+| wide | 3:00:02 to 3:03:55 | LA1.7 seed 4, chest 3, step 14,906, 2 ready | LA1.3 seed 4, chest 6, 3 places, step 29,783 |
+| phoneUpright | 3:04:12 to 3:07:38 | LA1.7 seed 4, chest 3, step 14,946, 2 ready | LA1.3 seed 6, chest 5, 5 places, step 29,406 |
+| ipad | 3:07:44 to 3:11:18 | LA1.7 seed 4, chest 3, step 14,980, 2 ready | LA1.3 seed 6, chest 5, 5 places, step 28,984 |
+
+Those four runs were of the file as it stands in ccf1034e; the head differs from it in that file by comment
+lines alone (MEASURED: `git diff`, no changed line that is not a comment). Every war chest showed the war
+chest's line once ("War chest: +390"), the two of five places too.
+
+MEASURED on the head's tree, alone: `npx vitest run tests/app/chest-show/ tests/tools/skips.test.ts`, 3:14:09
+to 3:14:36 AM MT, 7 files, 233 passed, none failed, no expected fail; `node tools/skips.mjs --check`, exit 0.
+NOT RUN on this head: `tests/lands/la8/` (no file it reads moved since 1e6cfba5, where it was green), tsc,
+the whole `npm test`, the first check of the show (`tests/app/chest-show-check.mjs`, not mine). No MANIFEST
+and no stored ride moves: the head changes one check and this record.
+
+Runs thrown away or red on the way, said so no figure of them is taken for the head's:
+- 1:22:18 to 1:34:47 AM MT, the upright phone, PASS, but begun with the computer's view (the ride that showed
+  the view moving). Not the head's.
+- 1:48:13 to 2:00:42 AM MT, the upright phone with its own view, the rider as before: FAIL, WAR not met in 6
+  rides (seeds 4 to 9, the Runner got away in each); 2:08:22 to 2:19:42 AM MT, the iPad, the same FAIL. In
+  both the other four states held. The cause was my rider, not the page: the cure is the meeting above.
+- With the rider as before, the Runner of LA1.3 was caught in 3 rides of 23 that I made on the page: the
+  wide window, seeds 1 to 4 (Dec 9), caught at 4; the upright phone begun with the computer's view, seeds 4
+  to 8, caught at 8; with its own view, seeds 4 to 11, caught at 11; the iPad, seeds 4 to 9, none. I did not
+  measure whether a window makes a Runner harder to catch: my rides are too few and my rider is no player.
+
+What this changes in the lines below, written on Dec 9:
+- "The other three windows" is no longer a thing the check does not hold.
+- "A war chest of five places: no ride tried met one" is no longer so: the upright phone's and the iPad's war
+  rides each met one (seed 6). The wide window's is still a war chest of three.
+- "What each ride was handed": the view is now the window's own, as above.
+- Still NOT held: how anything looks; a war chest of the stronger Runner; a chest of five that is no boss's;
+  the amount of any line of gold; the Text sizes, Reduce Motion and Quick Chests on the page; a player's ride.
+
+A thing seen in the stills and not judged (it is the chests' rule, mine, and I read it as the plan's): a war
+chest of five gave four ranks of one item at once (Iron Bulwark, rank 1 to 2, 2 to 3, 3 to 4, 4 to 5) and
+paid the fifth place in gold.
+
+Picks of this piece:
+- PICK: a window's ride takes the window's own view and cap row, not the stored ride's. No plan line names
+  which start proves a chest's states in a window. Easiest to undo: hand `ride.start.view` and `ride.capRow`
+  again (two words of the check).
+- PICK: the rider meets a Runner inside its round by twice the Runner's body (`hurtRadius`, read off the
+  state): the check's own craft, no number of the game. Easiest to undo: the one line that calls `meet`.
+- PICK: the first seeds are a pair for a window, found by riding. They are the check's own patience.
+
+FOR THE NOTES OF LAND 8, STATED by the lead (ld8r, 1:39 AM MT, set right by ld8s, 1:48 AM MT; the riders'
+builder's third measure of row O623, his record at 6c1de1b4): a test rider who seeks the door breaks 726 of
+746 squares by riding, median 1.58 s from forming to breaking, 2 of 726 after the 5.0 s the door takes to
+turn; the control (3 of 316 squares broken) was ridden by the probe's own two riders, not by riders of the
+plan, and no rider of the plan was ridden in either measure; harm is not measured, the seeker dodges nothing.
+No change is ordered. I measured none of it. It is to be weighed when the land is balanced.
 
 ### CP1 AND CP2 CURED: both marks out, one head over the cure (the lead's orders LD8P and LD8Q of 1:08 and 1:12 AM MT, Dec 10, 2026)
 
@@ -267,9 +677,44 @@ Judicator of LA8.10 comes in its minute 4, whose mix is Swarmer 45, Heavy Shield
 Pack Flanker 25, no Heavy. So the refusal is the rule's own: the way out is asked "at the rider's actual
 speed after any crowd yield" (ENEMIES-behaviours.md l.39) and a Heavy the knight's circle overlaps slows him
 on a bearing that rides into it (BALANCE-feel.md l.250, read by `src/sim/rider/way-out.ts`, paceAt), and l.525
-gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. NOT MEASURED: the one
-ride with no levels (LA8.10, seed 20261202) where the Cross itself is refused after its first; Levels 6 to 8
-by this line. The two tests stay asked of the greater part of the rides (the lead's yes, ld8k).
+gives the Star-Turn only where "safe route holds". No rule is held, so no failing test. The two tests stay
+asked of the greater part of the rides (the lead's yes, ld8k).
+
+O2455, THE TWO MEASURES THE KEEPER HELD IT OPEN FOR: MEASURED Dec 10, 2026, 3:18 to 3:22 AM MT, no difference;
+written Dec 10, 2026, 3:24 AM MT. What the rides were handed: the test's hand, not a replay and not a rider of the plan: `rideElite`
+with the rider who keeps by him, NO levels, the two bed seeds 20261202 and 20261203, the Judicator's own slot
+of each level (slot 3 on LA8.6 to LA8.9, slot 1 on LA8.10, read off the levels by the probe). Read by a print
+line in the elites' builder's `src/sim/enemies/elites/play.ts`, every 60 ticks while the Judicator holds no
+card: the Cross's cooldown, its When, lane, sight and full, and the rider's own `wayOut` asked five ways (as
+the field stands; with the Judicator alone on it; with the hazards set aside; with both; with the bodies of
+health class Heavy other than him set aside), and the count of bodies within 2 L of the knight. The line and
+the scratch probe are taken out again (`git checkout -- ` of his file, `git status --short` empty after). Two
+runs, each ALONE on this machine (nothing beside either): 3:18:06 to 3:18:26 AM (one ride) and 3:19:24 to
+3:22:10 AM (nine rides, one process).
+(1) THE RIDE WITH NO LEVELS, LA8.10, seed 20261202: the March, then ONE Cross (its tell at tick 229), no
+Star-Turn, and no card after it to the last reading (tick 3540). 50 readings, he may start in all 50. In 44
+the Cross is ready (cooldown over, When, lane, sight and full all held) and the way out is refused as the
+field stands; in every one of the 44 it is open with the Judicator alone and open with the Heavies other than
+him set aside, and still shut with the hazards alone set aside. Of the other 6: 3 the same picture with the
+cooldown still running, 2 (cooldown running) shut with the Judicator alone too, 1 before the When holds (tick 60).
+Within 2 L of the knight over the 49 readings where the When holds: 12 to 29 bodies of class Heavy, 33 to 55
+bodies in all. The second seed, 20261203, the same: two Crosses (ticks 215 and 2352) and one Star-Turn in 53
+readings; ready and refused in 43, of which 42 open with the Heavies other than him set aside (the one other
+opens only with bodies and hazards both set aside), 9 the same picture with the cooldown running, 1 before
+the When holds; 12 to 35 Heavies and 29 to 54 bodies in all within 2 L. So the cause is the one of the measure with 30 levels:
+the crowd of Heavy Shieldbearers of LA8.10's minutes 4 and 5 round a knight who stands by the Judicator, and
+the refusal is the rule's own ("Keep a way out", ENEMIES-behaviours.md l.39). No rule is held; no failing test.
+(2) LEVELS 6 TO 8 BY THIS LINE (and Level 9 beside them), both seeds, eight rides, 214 readings: NO body of
+class Heavy within 2 L of the knight at any reading (44 to 75 bodies in all where the When holds). The Cross
+is given 6 or 7 times a ride (its tells 386 to 525 ticks apart) and the Star-Turn 2 to 5 times. The Cross
+stood ready at 10 readings: the way out open at 4, refused at 6, and all 6 refused with the Judicator alone
+on the field too, 5 of them open once the hazards standing are set aside (the sixth once both are): the
+ground, not the crowd's bodies. UNKNOWN: whose hazards those are
+(the line counted up to 4 standing in a reading, it did not name their makers). No difference on Levels 6 to 9.
+FOR THE BALANCING OF THE LAND, NOT A ROW AND NOT A CHANGE: under
+this one hand, a knight with no levels who keeps by the Judicator of LA8.10 meets one or two Crosses in a
+ride where the same hand on Levels 6 to 9 meets six or seven. It is the test's rider, who does not clear the
+crowd; no rider of the plan and no replay was ridden, so nothing here says what a player meets.
 
 O1974, THE TWO STALE COMMENTS OF `warlord-la3.ts` AND `warlord-la4.ts`: ALREADY MENDED, on main. MEASURED:
 4361f1bedf57e2d84ddbc612b647fc9c9a879a32 ("Warlord LA3 and LA4: the guards' walk and pause wait no more")
