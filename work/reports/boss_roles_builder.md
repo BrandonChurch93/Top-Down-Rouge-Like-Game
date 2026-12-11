@@ -101,6 +101,141 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O2975 LOT 3, THE STRONGER FORM OF A LAND'S BOSS RIDDEN ON THE REAL LOOP; A FAULT OF LAND 7 UNDER EXPECTED FAIL D7 (the lead's br186 of 10:39 PM MT, Dec 10, and br188 of 12:06 AM MT, Dec 11, 2026; written 12:50 AM MT, Dec 11, clock read)
+
+ONE commit over ae0d3409e8cb15c13d814bf5c295cfefae1d03b0: one new test,
+`tests/sim/boss/stronger-form-lands-ride.test.ts`, one row and its note in `tests/tools/skips.list.ts`,
+and this record. Tests alone: no line of `src/` is changed. Nothing moved: no stored ride, no data.
+PICKS: 1 (the name D7 of the expected fail, the next free number on this tree; R47). O2975 is at its end
+with this lot.
+
+MEASURED on the tree of the head after this one (this lot and the piece above it together), ALONE on my
+machine (no run beside it by a reading of the processes before, and nothing done while it ran),
+12:47:00 to 12:49:40 AM MT, Dec 11, 2026: `tsc --noEmit` 0; vitest 24 files (the twenty-two of the head
+before and the two new ones): 511 passed, 0 failed, 0 skipped, 0 todo, the two expected fails (D7, D8)
+counted among the passed by vitest's own tally; `node tools/skips.mjs --check` exit 0. The new file: 17
+tests (16 passed, 1 expected fail), 95 s. NOT RUN: the whole `npm test`, `npm run build`, any file of
+`tests/` outside those twenty-four. Free disk: 3,556 MB.
+
+### 0. The lines and what stood before
+
+By the count of 1f66ba32, the Stronger form lines of ten cards of my five roles were cited by no test:
+`game-plan/boss-cards/LA1-borderland-keep.md` l.180 (Runner); `LA4-scorched-wastes.md` l.75 (Marksman),
+l.133 (Skylord), l.162 (Warlord), l.191 (Runner); `LA7-gloaming-glade.md` l.170 (Warlord), l.201
+(Runner); `LA8-dawnreach-terrace.md` l.89 (Marksman), l.118 (Bombardier), l.206 (Runner). The seven of
+the Breaker's went to its owner in one line (about 11:57 PM MT, Dec 10); he holds them in
+`tests/sim/boss/breaker-stronger-cards.test.ts` on 7e2840891ddc04c98f28939af0e965f4c8beaefc (STATED by
+him, 12:02 AM MT; on a fixture). Read against each land's tests first: the place of the added attack in
+a role's loop is held on a fixture under the kit's names (`bombardier.test.ts`, `marksman.test.ts`,
+`skylord.test.ts`, `warlord.test.ts`, `runner.test.ts`), and the stronger Runner's chest in the whole
+game on the home land alone (`tests/data/caught-runner-in-play.test.ts`). No test read a land's own
+line and rode that land's stronger boss beside its plain one.
+
+### 1. The test
+
+Every fight of those ten (a land and a role) that the data lays, 36 of them, 16 stronger, in both forms:
+the real loop with every real module, from one tick before the fight's mark, the knight's health filled
+on every tick. A Marksman, a Skylord, a Warlord, a Bombardier: two seeds of the bed, the bed's kiter and
+the bed's knight who keeps away, three loops. A Runner plays a card only where its When holds, and the
+kiter seldom draws one: three seeds (the bed's two and 11, the file's own) and three knights who ride at
+it (at its body; at where it will be in 20 and in 100 ticks at its pace of the tick before), to its
+escape. 204 rides. THE CATCH: the stronger Runner's fight again, 36 rides, with the Runner's health held
+at its last point (an instrument of the test, said in its header), the knight then riding onto the chest.
+
+The line is READ OUT OF THE CARD: the code of the added attack, and the attacks it is slotted by ("after
+X"; "between X and the second Y"; "after the second X's perch before the opening"). A land's name of an
+attack is turned to its kit card by the card's own table and to the name the game tells by the data's
+kit cards (the game tells an attack under its kit's name: Sledge Tail-Whip is told Cart Fishtail).
+
+- WHICH LEVELS ("levels as the bosses file's table sets"): `BossFight.stronger` is said in exactly the
+  fights the data's levels mark so.
+- ADDED: the stronger form tells the added attack at one place of its loop alone; the plain form never
+  tells it; the stronger form tells attacks at one place more than the plain form.
+- SLOTTED: X is told at the place before; for "between", Y at the place after and at an earlier place;
+  for the Skylord's line, X at two places, the later the place before, no attack told at a later place,
+  and what the boss says next after the added attack is its opening.
+- THE CHEST: the line's number is the data's `runner.dread_chest`; a stronger Runner caught drops the
+  war chest on the step of its death, and opened it holds that many places.
+
+ONE LINE IS CUT SHORT, said by name in the test (`CUT_SHORT`): LA4 l.191. The knights who ride at the
+Gold-Thief collapse its pit in every loop of its stronger form, and "if collapsed, goes to opening and
+restarts loop" (LA4 l.192), so these rides see no attack of it past the added one; the check holds that
+its Signature is told at the added attack's place alone and that nothing is told past it.
+
+The print of the measured run: 36 fights of 10 lines (16 stronger), 204 rides and 36 catches; the added
+attack told in, of the stronger rides: LA1 Runner Cart Fishtail 9/9, LA4 Marksman Bolt Wall 8/8, LA4
+Skylord Cross Swoop 8/8, LA4 Warlord Muster Line 8/8, LA4 Runner Cart Fishtail 9/9, LA7 Warlord Muster
+Line 8/8, LA7 Runner Cart Fishtail 9/9, LA8 Marksman Bolt Wall 8/8, LA8 Bombardier Great Barrel 8/8, LA8
+Runner Cart Fishtail 5/9; stronger Runners caught: 9/9 in each of the four lands; the most tells of a
+Runner's Signature in one loop: LA1 0, LA4 1, LA7 1, LA8 10 (the Rails' glint, "before each junction",
+LA8 l.198: no fault); Land 7's shadow stretched in 29 of 29 rides, twice in a loop in 2.
+
+### 2. A FAULT OF THE GAME: Land 7, the stronger Horse-Thief's shadow stretches twice in one loop
+
+`LA7-gloaming-glade.md` l.193 "once each loop, in the rest after Pin Flick", l.194 "One stretch a loop".
+Where the stronger Horse-Thief's added attack has no way out, the role plays its plain attack in that
+place (ENEMIES-bosses.md l.144; `plainInstead`, `runner.ts`), which is a second Pin Flick in the loop;
+`src/sim/boss/runner-la7.ts` (the scaffold builder's) owes a stretch to every Pin Flick under way (`if
+(role.attack === 'flick') own.owed = role.step;`), and the shadow stretches a second time, in the rest
+at the added attack's place. Seen on LA7.7 fight 1: seed 28 with a lead of 120 ticks, and seed 40 with a
+lead of 60 (a flick told at place 2, two tells of Pin the Shadow in that loop). Found by a count over
+160 rides of that one fight (the seeds 1 to 40, four leads: 2 of 160); none of the 27 rides of the lot
+shows it. A player meets it in Land 7's seventh level alone, and seldom: not a fault of the first ten
+minutes. CORRECTED: my working note of the first probe named seed 11 with a lead of 100; that ride does
+not show it when ridden again (STATED), and no test stands on it.
+
+By R47: `it.fails`, EXPECTED FAIL D7, on those two rides, with its row in `tests/tools/skips.list.ts`
+(owner `scaffold_builder`) in this sha; one check alone stands under the mark, and that the rides ran
+and the shadow stretched in them is the plain test's beside it. The role is not changed: the plain
+attack in the place of an attack with no way out is the kit's. One line to the owner, the keeper and
+the lead. The owner of the cure takes the mark and the row out in the sha of the cure.
+
+### 3. The probes (STATED: each a change of `src/` in my tree, the new file run, the tree put back from a kept copy; `git status` clean of `src/` after)
+
+| Change | Red |
+| --- | --- |
+| Marksman, the Bolt Wall before the Tracking Burst | LA4 l.75, LA8 l.89 ("Tracking Burst before Bolt Wall") |
+| Marksman, the Bolt Wall last | the same two ("Fan Volley after Bolt Wall") |
+| Skylord, the Cross Swoop before the Rookery Call | LA4 l.133 ("an earlier Swoop") |
+| Warlord, the Muster Line before the Rallying Roar | LA4 l.162, LA7 l.170 |
+| Bombardier, the Great Barrel before the Powder Ring | LA8 l.118 |
+| Runner, the Cart Fishtail before the Knife Flick | the four Runners' lines |
+| Runner, the stronger loop without the Cart Fishtail | the four Runners' lines and THE WEIGHT |
+| Runner, the plain loop given the Cart Fishtail | LA1 l.180, LA7 l.201, LA8 l.206; NOT LA4 l.191: no plain ride of it told the cart at that place; why is UNKNOWN to me (not read) |
+| `stronger` said of the plain fights and not of the stronger (`index.ts`) | all ten |
+| the fight's bag told stronger where the data says plain, and plain where stronger | all ten |
+| the war chest of a stronger Runner one place fewer (`src/sim/chests/index.ts`, the chests' builder's; a probe alone) | the four chest tests (the game itself throws: no chest of that many places) |
+| `runner-la7.ts`, a stretch owed by the flick of the Pin Flick's own place alone (a probe alone, not the owner's cure) | EXPECTED FAIL D7 alone: "Expect test to fail" |
+
+Twelve changes, twelve red in the clause meant, the eighth in three of its four lines. The two changes of the Runner's order also turn D7 red
+("Expect test to fail"): its two rides no longer come to the place.
+
+### 4. NOT HELD HERE
+
+- The look of a stronger form (every "Look change", "to be drawn"; the hung coffer; the second halo) and
+  "using the poses in the table above": the painter's and the scene's.
+- The word Dread before its name (ENEMIES-bosses.md l.96): the bar's.
+- "levels as the bosses file's table sets" beyond the data's own mark of a fight: the data's tests hold
+  the table against the levels.
+- LA4 l.191 past the added attack (cut short, as said above); and that its plain form never tells the
+  added attack is held by the rides but was not reddened by the probe that gave the plain loop the cart.
+
+### 5. Beside the lot
+
+- THE LINE THE LEAD ASKED (br188), on "they do not use the rails" (LA8 l.204), held nowhere: a ride would
+  have to show a helper of the Chariot's fight, on a tick of it, with its whole body off every rail (farther
+  than its own radius from the outer circle, from the inner circle and from each of the four spokes, the
+  rails' measures read by name); one such tick shows it is not bound to the rails. That it takes no branch
+  at a junction and is slowed by no curve has no word a ride can read: a helper has no bag of the rails.
+- The enemies' builder's mail of 12:00 AM MT (the mark D6 fails no more in three files of
+  `tests/lands/la3` on his b00cf515): answered 12:02 AM MT to him and the lead: turned already in
+  9ffe2ffd228fa3bc8cfcad83e2a2b97d27867999, which the fifth holds; no new head. The lead's br188: stands.
+- The lead's br188: ae0d3409 listed for the sixth; the facing of LA2 l.124 a row of the scene's (turned by
+  br189: the piece above).
+- The scene builder's R161 (11:35 PM MT, Dec 10: the scene reads five names of the Runner's bag): YES,
+  11:41 PM MT, with three guards.
+
+
 ## J2: O2975 LOT 2, THE HELPERS OF A LAND'S BOSS RIDDEN ON THE REAL LOOP (the lead's br186 of 10:39 PM MT and br187 of 11:11 PM MT, Dec 10, 2026; written 11:56 PM MT, clock read)
 
 ONE commit over 9c6192b7867bbdb8d2f5f61a43c654c79fd33515: one new test,
