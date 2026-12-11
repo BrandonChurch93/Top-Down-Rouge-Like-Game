@@ -165,6 +165,17 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /**
+   * Whether this core opens on the result its save kept (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
+   * l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"): `true`,
+   * the first screen of a page whose save holds an ended ride is that ride's Defeat or Victory, with the ended
+   * state on hand (`openResult`).
+   * OFF WHERE ABSENT (the screens app builder's word of Dec 11, 2026, 12:39 AM MT): the page that gives the word
+   * must itself be told of the run on hand (`onRun` is set after the making, src/app/game.ts), and that side is
+   * the page's own. A core without the word hands the save no ended ride, opens as before, and lets go one that
+   * another page kept, so the store holds what a launch of before left it.
+   */
+  resultLeftOpen?: boolean;
   /** The count of the sitting's sound, where the page brings its own (src/app/sound-door.ts, HeardSession: the one its engine hears). Absent: one that counts and is not heard. */
   sounds?: SoundSession;
   /** The role of a control among those the page drew last, by the id it is pressed by (src/app/sound-signals.ts, roleAmong). Absent: read off the carried file, where it is held. */
@@ -1239,6 +1250,42 @@ export function createCore(options: CoreOptions): Core {
     held.push(viewInput(), { type: 'steer', x: 0, y: 0 }, { type: 'face' });
   }
   /**
+   * THE RESULT LEFT OPEN (the keeper's row O2973; l.141, I1: "If a result was left open with no active ride,
+   * reopening returns to the saved result or unresolved presentation as in H5"; l.127, H5: "reopen the committed
+   * result ... without replaying the payout"; game-plan/SCREENS-menus.md l.575: "Application launch with an
+   * unresolved result follows that saved result instead"). At the page's making: the ended state the save
+   * kept (`Saves.result`) is the state on hand, wrapped by the rules' own door as a ride taken up is, and the
+   * result stands as the flow reads it of that state (src/ui/flow.ts `runScreen`): the Defeat with no death
+   * moment before it, or the Victory. It is no ride: none is begun or counted, the rules take no step of an
+   * ended state (`stepRules`), nothing is settled again (`ours` stays false), and the run of its receipt is the
+   * one the result's own doors read (`settledRun`). A page that reads only or cannot save is given none by the
+   * save and opens as before; so does a page with no save, and a core not given the word (CoreOptions.resultLeftOpen).
+   * NOT DONE, said to their owners: the page is told of no run (`onRun` is the page's and is not yet set at the
+   * making, src/app/game.ts); the sounds are told of none; what the ride showed of the page's own (the weapon
+   * revealed in it, RunFacts.revealedNow) is not kept, so the result's moment is the one of the state alone.
+   */
+  function openResult(): void {
+    if (saves === null || readsOnly()) return;
+    const kept = saves.result();
+    if (kept === null) return;
+    // A core not given the word opens as before, and the ride kept goes as a settled record went (CoreOptions.resultLeftOpen).
+    if (options.resultLeftOpen !== true) { void saves.leaveResult(); return; }
+    let ended: Sim;
+    try { ended = resumeSim(kept.state, modules(), { data }); } catch { return; }
+    const { start, capRow } = ended.state.meta;
+    sim = ended;
+    takenUp = true;
+    ours = false;
+    last = { start: structuredClone(start), capRow: capRow.name };
+    ui = runUi();
+    bar = { told: barKindAhead(data.level(start.level).fights, ended.state.boss === null ? null : ended.state.boss.fight, ended.state.fightsDone), owedSince: null };
+    // The scene's count and the result's first picture, as the step that ended the ride lays them (`stepRules`).
+    sinceEnd = 0;
+    settledRun = kept.runId;
+    settledUi = ui;
+    riseStep(ended.state);
+  }
+  /**
    * The saved ride is ended and paid (l.115: "Abandon | Death share only ... | Main menu with receipt, or a
    * fresh ride if explicitly confirmed as Abandon-and-ride"; l.127, H5: one receipt). PICK (l.103, G6: "saved
    * Abandon uses gold in the saved checkpoint", and no line names how the end is reckoned): the rules end it
@@ -1368,6 +1415,9 @@ export function createCore(options: CoreOptions): Core {
     stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
+    // A result left is no result left open (O2973; l.141, I1): the save lets the ended ride go. A page that reads
+    // only is refused there and leaves all the same.
+    if (options.resultLeftOpen === true && sim !== null && sim.state.run.end !== null && saves !== null) void saves.leaveResult();
     sim = null;
     endPacksRun();
     aside = false;
@@ -2697,7 +2747,14 @@ export function createCore(options: CoreOptions): Core {
     settledRun = null;
     settledUi = ui;
     // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
-    void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
+    // THE ENDED RIDE GOES TO THE SAVE WITH ITS RECEIPT (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
+    // l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"; l.127,
+    // H5): the state of the ride on hand, which the save keeps until the result is left (`leaveRun`, or a ride
+    // begun). An end that leaves no result standing (End the run, a Restart: `afterEnd`, in this same step) lets
+    // it go before the save's pass is written, so the store never holds it; a saved ride abandoned (`settleKept`)
+    // hands none, and so does a core not given the word (CoreOptions.resultLeftOpen): its ride's record goes with
+    // the settlement, as before.
+    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
   function afterEnd(route: string, banked: number): void {
@@ -3075,5 +3132,7 @@ export function createCore(options: CoreOptions): Core {
   });
   const walk = core.act;
   core.act = (control, along) => watch.press(control, () => walk(control, along));
+  // The first screen of a page whose save holds a result left open is that result (O2973; `openResult`).
+  openResult();
   return core;
 }
