@@ -19,6 +19,16 @@
 // NOT HELD HERE: that no window draws one larger than it is cut: `node pipeline/art/ui_kit.trim.mjs --check` holds
 // that of every trimmed picture (tests/world/kit/ui_kit.trim.test.ts).
 // No number of the game is typed: every size is read on the plan, the register and the pictures.
+//
+// KIT 159, THE SAME OF TWO PICTURES HELD FOR THE MENUS (row O1954; named to the lead before it was begun, Dec 11, 2026,
+// 5:30 AM MT). With the pictures held over a ride cut down, the ledger's peak is the menus' side: on the head
+// bb6e0308 its own tool read 297.8 of 300 megabytes with the menus, over the lead's line of 297 (the keeper's row
+// O1954: "the round after does not land over 297"). The trim read the pictures of the base and those it names beside
+// it, and never one held `menus`. Two of those are cut far larger than any window draws them, by the trim's own
+// measure (`node pipeline/art/ui_kit.trim.mjs --where plinth button.danger.c.t1`, Dec 11, 2026): the Loadout's
+// plinth and the wide red button of the last step of deleting a save. They are held here as the five above are,
+// but for the hold, which is `menus` and stays so. NOT IN IT, said in the report: the other pictures of the menus
+// the measure finds drawn smaller than cut; I named these two to the lead and no more.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,9 +39,12 @@ import { ASKED, BESIDE_THE_BASE } from '../../../pipeline/art/ui_kit.trim.mjs';
 /** The limit of a test of this file, in ms of the runner's clock: each reads the built kit and its pictures. */
 const READS_MS = 60_000;
 /** The pictures of the cure, by the part that names each (the lead's list but for tooltip.pointer, left out: see the script). */
-const PARTS = ['cap.trigger.wide', 'pips.square.empty', 'pips.square.filled', 'cap.small', 'flourish.rule'];
+const OVER_PARTS = ['cap.trigger.wide', 'pips.square.empty', 'pips.square.filled', 'cap.small', 'flourish.rule'];
 /** The hold of each, before and after. */
-const HOLD = 'over';
+const OVER = 'over';
+/** KIT 159: the two pictures held for the menus, by the part that names each, and their hold, before and after. */
+const MENUS_PARTS = ['plinth', 'button.danger.c.t1'];
+const MENUS = 'menus';
 /** What a product of two numbers may be off by in the last place: no px. */
 const HAIR = 1e-9;
 /** The bytes of a decoded pixel. */
@@ -51,7 +64,8 @@ const plan = (JSON.parse(readFileSync(join(ROOT, SRC, ASKED), 'utf8')) as { rows
 const taken = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { sha256?: string; original?: string; size?: [number, number] }> }).rows;
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
 
-describe('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', { timeout: READS_MS }, () => {
+/** One list of pictures outside the base, held as `HOLD` says: every clause of the head, of each. */
+const holds = (title: string, words: string, PARTS: string[], HOLD: string): void => describe(title, { timeout: READS_MS }, () => {
   it('builds with no fault, and the trim names each beside the base by the file its plan reads', () => {
     expect(made.faults).toEqual([]);
     expect(shipped.faults).toEqual([]);
@@ -91,7 +105,10 @@ describe('the pictures held over a ride that the page draws far smaller than the
   it('together they are loaded at fewer bytes than as cut', () => {
     const bytes = (m: Made): number => [...new Set(PARTS.map((n) => m.register.parts[n]!.file))].reduce((s, f) => { const [w, h] = sizeOf(m.files.get(f)!, f); return s + w * h * CHANNELS; }, 0);
     const [before, after] = [bytes(cut), bytes(shipped)];
-    console.log(`ui kit memory: ${PARTS.length} pictures held over a ride, ${before} bytes loaded as cut, ${after} at their widest draw, ${before - after} fewer`);
+    console.log(`ui kit memory: ${PARTS.length} pictures ${words}, ${before} bytes loaded as cut, ${after} at their widest draw, ${before - after} fewer`);
     expect(after).toBeLessThan(before);
   });
 });
+
+holds('the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132)', 'held over a ride', OVER_PARTS, OVER);
+holds('two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159)', 'held for the menus', MENUS_PARTS, MENUS);
