@@ -160,6 +160,13 @@
 // "len > 0 ? (s.hx / len) * s.w : s.w" with ">=" (its twin of the line above stood in the twentieth; this
 // probe laid a wall at the body's feet and met boxes of no length, the same with the change as without; a
 // window's edge within such a box's width of it is NOT PROBED).
+// A TWENTY-FOURTH SWEEP (seed 24, Dec 11, 2026: the second pass, forty changes; two stood) is held from "the
+// twenty-fourth sweep" down: a card's next cast waits on a mark of its own cast that is not yet laid, and
+// the body's other card does not (`inPlay`, "bag.later.some((l) => l.card === at)" with "!=="). No card of
+// the 32, plain or veteran, leaves a mark waiting once it is over (held there too), so the clause is asked
+// of a mark put back by hand. One changes nothing, STATED by reading and by a probe that is no test: the
+// groups that are forgotten, "if (bag.landed.length > 0) bag.landed = bag.landed.filter(" with ">=" (a list
+// of none, sifted, is a list of none).
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
@@ -3042,5 +3049,88 @@ describe('the twenty-third sweep: what a line of the hand leans on', () => {
     expect(printed).toBeGreaterThan(0);
     expect(walled).toBeGreaterThan(0);
     expect(between).toBeGreaterThan(0);
+  }, LIMIT_MS);
+});
+
+describe('the twenty-fourth sweep: a mark of a cast that is not yet laid (ENEMIES-elites.md l.144, "Wait for both bolts to leave play before next cast"; l.287; l.342; play.ts `inPlay`, the PICK there: "the next cast of that card; the body\'s other card is not held by it")', () => {
+  /** A mark a card of this trim lays late, as the ride of the card met it first: its place in the cards and its lock. */
+  interface Late { play: (typeof PLAYS)[number]; veteran: boolean; kept: EliteBed extends { bag(): { later: (infer L)[] } } ? L : never }
+
+  /** A bed of the play, the rider where its "When" has him. */
+  const bedOf = (play: (typeof PLAYS)[number], veteran: boolean): EliteBed => {
+    const n = num(play.heading);
+    const bed = makeEliteBed(eliteOf(play.heading), false, veteran);
+    const spot = play.rider(n);
+    bed.rider(spot.x, spot.y);
+    play.setup?.(bed, n);
+    return bed;
+  };
+
+  /** Every card of the 32, in both trims, that lays a mark later than the tick it begins an act on. */
+  const lates = (): Late[] => {
+    const out: Late[] = [];
+    for (const veteran of [false, true]) {
+      for (const play of PLAYS) {
+        const bed = bedOf(play, veteran);
+        const at = start(bed, play.heading);
+        bed.bag().cds = bed.bag().cds.map(() => NEVER);
+        let kept: Late['kept'] | undefined;
+        const note = (): void => {
+          const bag = bed.bag();
+          if (bag.card >= 0) {
+            kept ??= bag.later.find((l) => l.card === at);
+            return;
+          }
+          expect(bag.later, `${play.heading}${veteran ? ', veteran' : ''}, tick ${bed.state.clock.tick}: no mark waits once its card is over`).toEqual([]);
+        };
+        note();
+        runOut(bed, at, note);
+        bed.step(1 + 1, note);
+        if (kept) out.push({ play, veteran, kept: { ...kept, lock: { ...kept.lock } } });
+      }
+    }
+    return out;
+  };
+
+  it('no card of the 32, plain or veteran, leaves a mark waiting to be laid once it is over; some lay one late while they run', () => {
+    expect(lates().length).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('a card does not begin again while a mark of its own cast waits to be laid, and begins on the tick none does', () => {
+    const all = lates();
+    expect(all.length).toBeGreaterThan(0);
+    for (const { play, veteran, kept } of all) {
+      const bed = bedOf(play, veteran);
+      const at = bed.cards.findIndex((c) => c.heading === play.heading);
+      expect(kept.card, `${play.heading}: the mark is this card's`).toBe(at);
+      const bag = bed.bag();
+      bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+      bag.later = [{ ...kept, at: NEVER, cast: bag.cast }];
+      // As long as the card's own cooldown, which is over: the "When" holds on each of these ticks.
+      bed.step(bed.cards[at]!.cooldown, () => {
+        expect(bed.bag().card, `${play.heading}${veteran ? ', veteran' : ''}, tick ${bed.state.clock.tick}: no cast while its mark waits`).toBe(-1);
+      });
+      bed.bag().later = [];
+      bed.step();
+      expect(bed.bag().card, `${play.heading}${veteran ? ', veteran' : ''}: the cast begins once none waits`).toBe(at);
+    }
+  }, LIMIT_MS);
+
+  it('the body\'s other card is not held by it: it begins on its own "When" while the mark waits', () => {
+    const all = lates();
+    let seen = 0;
+    for (const { play, veteran, kept } of all) {
+      for (const other of PLAYS) {
+        if (other.heading === play.heading || eliteOf(other.heading) !== eliteOf(play.heading)) continue;
+        const bed = bedOf(other, veteran);
+        expect(bed.cards[kept.card]?.heading, `${play.heading}: the mark is the first card's`).toBe(play.heading);
+        const bag = bed.bag();
+        bag.later = [{ ...kept, at: NEVER, cast: bag.cast }];
+        const at = start(bed, other.heading);
+        expect(at, `${other.heading} is the other card`).not.toBe(kept.card);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   }, LIMIT_MS);
 });
