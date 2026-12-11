@@ -274,6 +274,8 @@ describe('the step before a push: the script itself, on a folder of one small te
     expect(lines.at(-1)).toMatch(PASSED);
     expect(lines.some((l) => /^(the data set: the head says [0-9a-f]{12} |THE DATA SET MOVED: )/.test(l)), green.out).toBe(true);
     expect(lines).toContain(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
+    // Row O2899: a call that names its folders asks nothing of the remote, and says so.
+    expect(lines).toContain(`a ride of the folders named: the trailers are not read (node tools/pre-push.mjs ${PRE_PUSH.trailers} reads them alone)`);
   });
 
   it('ends with exit code 1 on a red and names it by file and test', () => {
