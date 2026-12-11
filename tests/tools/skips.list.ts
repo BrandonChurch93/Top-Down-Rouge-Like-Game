@@ -367,6 +367,13 @@
 // O2764): src/world/bodies/big/tops.json stands on older frames in two values no player sees. The cure, the file
 // as its tool writes it, leads the round after and takes the mark and the row out.
 //
+// ADDED (Dec 10, 2026, the bosses' builder, on agent/boss_builder-keg-open over main caf5e0f3, by the lead's
+// ruling bb47 of 4:40 PM MT): 1 place new, an `it.fails` of tests/sim/boss/keg-open.test.ts, EXPECTED FAIL O2855
+// (the lord): the Powder Keg's hit on an open lord takes the opening's bonus, over the listed cap
+// (BALANCE-build.md l.124, "No crit, opening, Shock or Smite"). The same fault on a boss, a giant and a part
+// that shares the bar is cured in that head (src/sim/boss/index.ts); the lord's line is the lords' builder's
+// (src/sim/boss/lords/frame.ts, damageLord), who takes the mark and the row out in the sha of the cure.
+//
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
 export const KEPT = [
@@ -391,6 +398,7 @@ export const KEPT = [
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
+  { file: 'tests/sim/boss/keg-open.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2855 (the lord, lords/frame.ts, the lords builder): the open lord takes the plain hit of the Keg, min(most health x share, cap), where the hit of a weapon of the same amount takes open_bonus_lord', owner: 'lords_builder', lifts: 'the cure of src/sim/boss/lords/frame.ts, damageLord: no opening bonus on a hit whose weapon is the Keg (the lead\'s ruling bb47; named to the lords\' builder Dec 10, 2026, 4:47 PM MT)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'describe.skipIf', name: 'MEASURE: a made ride of every level whose giant carries its land\\\'s rule at the door, and what the door was asked and answered', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by LAND_RULE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'it.skipIf', name: '${s.name}, which starts in a level with such a giant, played anew: nothing of the watch is broken, and where the giant\'s fight stood the door was asked in it', owner: 'boss_builder', lifts: 'none: a stored ride of another data set than the tree\\\'s is skipped by name until the capture builder records it anew (tests/sim/boss/word-watch.ts, ofThisDataSet)' },
   { file: 'tests/sim/boss/lands-moments.test.ts', how: 'it.todo', name: 'the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\\\'s tick stands in the signature\\\'s file and the plan names no time of a key of that stand', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
