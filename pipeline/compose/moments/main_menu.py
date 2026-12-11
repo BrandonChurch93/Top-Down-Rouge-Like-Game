@@ -29,6 +29,29 @@ Laid Dec 10, 2026 (row O2618; RULE 24, my pick inside the lent composer): the pl
 view `unread`, the dark card of N15 and LR390) under each of the two banners, two moments. The planning lays the
 dark card under no banner, so a ride the build cannot read had no file of Main under one, and the gold card of
 the file's own ride stood for it. Each is the module's own view and rule BN's banner: no code of the module is changed.
+
+Laid Dec 10, 2026 (row O2838; RULE 24, my pick inside the lent composer): the lock tip of a locked door BESIDE THE
+RESUME CARD, twelve moments (`*_tooltip*_not_approved` of CARD_TIPS): the gold card of a ride kept and the dark
+card of a ride the build cannot read, each under no banner and under each of the two, the tooltip of Stable and
+of Codex. The planning lays a lock only on the early menu (its VIEWS: `locked` on `early` alone), so a Main that
+holds a ride had no file with a lock line, and a press on a locked door there showed nothing, against
+game-plan/SCREENS-menus.md l.576 ("Selecting a locked entry opens the `tooltip` part with its lock line") and
+exact rules I3 (l.145), neither of which excepts a Main that holds a ride: a new save that leaves its first ride
+midway stands so. The views here are the module's own `saved` and `unread`, told `locked` as its `early` is,
+handed to it for the build and taken back: no code of the module is changed. The tooltip is laid by the module's
+own lock_tip() and its notice of P2C-147 (g), told the NEW badge as the views of NEW_VIEW are.
+WHERE THE MODULE'S OWN PLACE LIES ON SOMETHING (build() below, `_settle`). The module's notice of P2C-147 (g)
+stands over the stack, and a stack that begins with a card reaches the game's name: MEASURED on the first lay, 65
+of the 144 files laid the notice on the word DUSK KNIGHT (tests/ui/binders/main_menu.test.ts, the lock notice's
+case: "what it laps is art"; the lead's ruling of Dec 4, 2026 on O469). PICKS (rule 24), each only where the
+module's own place lies on a word, a control or a banner:
+ - computer and iPad: the notice stands BESIDE the column, level with the doors' row, the page's gap clear of it:
+   beside the row its door stands in, on the painting, where the early menu's tooltip stands under its door; on
+   the row's middle, or from the row's top where the middle lies on the words that mark the painting as owed;
+ - upright phone (no room beside the column): the Resume card gives its next step, as the module lets it give
+   before the column scrolls (P2C-153 (b): first its build slots, then its picture; its lines stay), so that the
+   notice has the room over the stack the module asks for. Four files, the storage banner at the two larger texts.
+A file whose notice finds no clean place by these stops the lay.
 """
 
 
@@ -71,6 +94,14 @@ def more(mod):
                    'and `view_victory` lay it, and the room the module keeps over the doors\' row for it. LR430 (2): the badge '
                    'stands "on Main\'s entry to that screen"; SCREENS-menus.md l.113: "gold `NEW` over Store". Nothing else differs.'}
           for under, what, entry, state, twin in NEW_ON],
+        *[{'id': f'{head}_tooltip{end}{MARK}',
+           'entry': f'{entry}, the locked {door.capitalize()} selected (SCREENS-menus.md l.576; exact rules I3; row O2838)',
+           'state': {'view': view, **state, 'tip': door},
+           'note': f'NOT APPROVED. PROPOSAL moment (not in the list): `{twin}` with its Stable and Codex locked, as a save that '
+                   f'has earned neither holds them, and the lock tooltip of {door.capitalize()} open, as `{tw}` lays it on the early '
+                   'menu. The tooltip covers no control and no NEW badge; where both sides of the door would cover one, the '
+                   'notice of P2C-147 (g).'}
+          for head, view, entry, state, twin in CARD_TIPS for door, end, tw in TIPS],
         {'id': 'view_victory_not_approved',
          'entry': 'Save B after the first lord clear, the reveal not yet seen (the planning\'s `view_victory`, its seal named by the kit\'s row)',
          'state': {'view': 'victory'},
@@ -126,6 +157,33 @@ NEW_ON = (
 )
 
 
+# A Main that holds a ride with its two earned doors locked: the module's views `saved` and `unread`, told `locked`
+# as its `early` is (its own key, read at `doors()`). Handed to the module in build().
+LOCKED = ('stable', 'codex')
+SAVED_LOCKED, UNREAD_LOCKED = 'saved_locked', 'unread_locked'
+# The views handed to the module for this build alone: (the module's view it is laid from, what it is told beside)
+HANDED = {NEW_VIEW: ('early', dict(new=True)), SAVED_LOCKED: ('saved', dict(locked=LOCKED)), UNREAD_LOCKED: ('unread', dict(locked=LOCKED))}
+OTHER_TAB = {'banner': 'other_tab', 'read_only': True, 'read_only_line': 'menu.save.other_tab'}
+# (the head of the id, the view, the entry, the state beside the view, the twin that lays it with no lock and no tip)
+CARD_TIPS = (
+    ('saved', SAVED_LOCKED, 'Save A, a run saved', {}, 'saved'),
+    ('cannot_save_saved', SAVED_LOCKED, 'Save A, a run saved, then storage refuses a write', {'banner': 'cannot_save'}, 'cannot_save_saved_not_approved'),
+    ('second_tab', SAVED_LOCKED, 'Save A, the game open in another tab', OTHER_TAB, 'second_tab'),
+    ('saved_unreadable', UNREAD_LOCKED, 'Save A, a saved run this build cannot read', {}, 'saved_unreadable'),
+    ('cannot_save_unreadable', UNREAD_LOCKED, 'Save A, a saved run this build cannot read, then storage refuses a write', {'banner': 'cannot_save'},
+     'cannot_save_unreadable_not_approved'),
+    ('other_tab_unreadable', UNREAD_LOCKED, 'Save A, a saved run this build cannot read, the game open in another tab', OTHER_TAB,
+     'other_tab_unreadable_not_approved'),
+)
+
+
+# What a lock tooltip may lie on: the painting and the rider's layer, by the names the module gives them (screens/_title_parts.py).
+ART = ('PLACEHOLDER', 'rider layer')
+DOOR, NOTICE = 'door ', 'lock notice'        # the names the module gives a door of the row and its notice of P2C-147 (g)
+COLUMN = ('LEVEL SELECT', 'UPGRADES')        # the buttons of the column, by the names the module gives them
+CARD_GIVES = (1, 2)                          # the steps the Resume card gives (screens/_title_parts.py, card_plan: P2C-153 (b))
+
+
 def _plate(mod, tip):
     """The plate of a tooltip, as the module's lock_tip() reads it: the first child's box, in the page."""
     c = tip['children'][0]['box']; return mod.Box(tip.b.x + c[0], tip.b.y + c[1], c[2], c[3])
@@ -136,19 +194,71 @@ def _laps(a, b):
     return min(a.x1, b.x1) > max(a.x, b.x) + 0.01 and min(a.y1, b.y1) > max(a.y, b.y) + 0.01
 
 
+def _box(e):
+    b = e['box']; return (b[0], b[1], b[0] + b[2], b[1] + b[3])
+
+
+def _holds(e, keys):
+    return e.get('text_key') in keys or any(_holds(k, keys) for k in e.get('children', []))
+
+
+def _tip_of(mod, lay):
+    """The lock tooltip or notice of a laid page (the one element that holds a lock line), and what it may not lie
+    on: every other thing of the page but the painting and the rider's layer, which are art."""
+    keys = set(mod.LOCK.values())
+    tips = [e for e in lay['elements'] if _holds(e, keys)]
+    if len(tips) != 1: raise mod.LayoutError(f'{len(tips)} lock lines on a page that asks for one')
+    rest = [e for e in lay['elements'] if e is not tips[0] and not str(e.get('name', '')).startswith(ART)]
+    # The words that mark a painting as owed are read on the page until it is painted: they stand on the painting, which begins at the page's corner.
+    rest += [k for e in lay['elements'] if str(e.get('name', '')).startswith(ART) for k in e.get('children', []) if 'text' in k or 'text_key' in k]
+    return tips[0], rest
+
+
+def _lies_on(mod, lay):
+    """The names of what the lock tooltip of a laid page lies on (boxes on the page, a hundredth's grace as _laps)."""
+    tip, rest = _tip_of(mod, lay); a = _box(tip)
+    return [str(e.get('name')) for e in rest
+            if min(a[2], _box(e)[2]) > max(a[0], _box(e)[0]) + 0.01 and min(a[3], _box(e)[3]) > max(a[1], _box(e)[1]) + 0.01]
+
+
 def build(mod, S, m):
+    """_build; then, for a lock tip beside the Resume card whose place by the module lies on a word, a control or a
+    banner, the place of the PICKS in the head of this file (`_settle`). Every other moment is _build's, untouched."""
+    lay = _build(mod, S, m)
+    if m['state']['view'] not in (SAVED_LOCKED, UNREAD_LOCKED) or not m['state'].get('tip') or not _lies_on(mod, lay): return lay
+    if S.is_upright:                       # the card gives its next step, then the one after
+        real = mod.P.card_plan
+        for least in CARD_GIVES:
+            mod.P.card_plan = lambda S_, width, save, give=0, least=least: real(S_, width, save, max(give, least))
+            try: lay = _build(mod, S, m)
+            finally: mod.P.card_plan = real
+            if not _lies_on(mod, lay): return lay
+    else:                                  # beside the column, level with the doors' row
+        tip, _ = _tip_of(mod, lay)
+        doors = [_box(e) for e in lay['elements'] if str(e.get('name', '')).startswith(DOOR)]
+        column = doors + [_box(e) for e in lay['elements'] if e.get('name') in COLUMN]
+        if doors and tip.get('name', '').startswith(NOTICE):
+            top, foot = min(d[1] for d in doors), max(d[3] for d in doors)
+            for y in (mod.r05((top + foot) / 2 - tip['box'][3] / 2), top):       # on the row's middle; else from the row's top
+                tip['box'] = [max(c[2] for c in column) + S.gap, y, tip['box'][2], tip['box'][3]]
+                if tip['box'][0] + tip['box'][2] <= S.box.x1 + 0.01 and not _lies_on(mod, lay): return lay
+    raise mod.LayoutError(f"{m['id']}: the lock tooltip lies on {', '.join(_lies_on(mod, lay))} and no place of the picks is clean")
+
+
+def _build(mod, S, m):
     """mod.build; where the page is read-only, LEVEL SELECT is laid by the module's own level_select with its iron
     face (no planning moment lays the gold face disabled, and the composer's own measure tells it a MISS), and View
     victory by the library's own button in rule DR's state: the module hands that button no state.
-    The view of NEW_VIEW: the module's lock tooltip is told the NEW badge with the controls it may not cover (the
+    A view of HANDED (the module's own view, told one thing more, for this build alone): the module's lock tooltip is told the NEW badge with the controls it may not cover (the
     module lays no tooltip beside a NEW, so its lock_tip() knows the column's pressed rows alone, and on the
     sideways phone the tooltip over Stable lay on the badge: MEASURED by tests/ui/binders/main_menu.test.ts, the
     lock notice's case). Where the module's own tooltip lies on no badge it stands as the module lays it. PICK
     (rule 24) where it lies on one: the tooltip is asked for in the page's room beside the badge, S.gap clear of
     it, so that it stays by its door; where the library holds none there, the module's own answer follows: the
     other side, else the notice of P2C-147 (g)."""
-    if m['state']['view'] == NEW_VIEW and NEW_VIEW not in mod.VIEWS:      # the module's own `early`, told `new`, for this build alone
-        mod.VIEWS[NEW_VIEW] = dict(mod.VIEWS['early'], new=True)
+    view = m['state']['view']
+    if view in HANDED and view not in mod.VIEWS:      # the module's own view, told one thing more, for this build alone
+        mod.VIEWS[view] = dict(mod.VIEWS[HANDED[view][0]], **HANDED[view][1])
         docks, lock_tip = mod.docks, mod.lock_tip; badge = []
 
         def docks_(*a, **k):
@@ -166,9 +276,9 @@ def build(mod, S, m):
                 if tip is not None: return tip
             return lock_tip(S_, door, words, lap, over=kept, page=pg)
         mod.docks, mod.lock_tip = docks_, lock_tip_
-        try: return build(mod, S, m)
+        try: return _build(mod, S, m)
         finally:
-            del mod.VIEWS[NEW_VIEW]; mod.docks, mod.lock_tip = docks, lock_tip
+            del mod.VIEWS[view]; mod.docks, mod.lock_tip = docks, lock_tip
     if not m['state'].get('read_only'): return mod.build(S, m)
     real = mod.level_select; lib = mod.w; button = lib.button
 
