@@ -4,6 +4,31 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R233 CURED, R141 THE STANDARD'S BAR, R174 HELD (sc199, sc203, sc205; written Dec 11, 2026, 12:37 AM MT)
+
+Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over f03a5bb32f88ba7e2bbf9030b8d22734ae36610a, on agent/scene-dead.
+R174 TEST b8258616f3e69fa24040c74d5b7f0fa46cbd939c; R141 RED e235dfe7ea004b3cb3a6fdf87411ec07d5bd654a, CURE 704740de791809358ba139d98f05f1567a8d39a3; R233 RED 092222454e43576a7fadf951a9c328014718e23f, CURE 87f41d260757959860d8e85ce34ab89553df4e11.
+
+- R233, THE ROW. kit/REQUESTS.md R233 at 6d8867d2 (the lead's sc203 and sc205): the circle of the Wildfire Volley's burst is kept a burst's own time.
+- R233, THE CURE. src/scenes/level/model.ts l.6675 at 87f41d26, isLineFlash, the one line keptAfter asks; the look's name VOLLEY_LOOK at l.6680. The rules lay the circle at src/sim/weapons/cinder_hatchets.ts l.79, the one circle that weapon lists.
+- R233, MEASURED. tests/scenes/level/volley-burst-kept.test.ts 3 of 3 (red 1 failed of 3). The 74 test files naming cinder_hatchets, keptUntil, SHAPE_KEPT_S, isMutationLine or LIFE_S: 74 passed, 764 tests passed, 3 expected fail. No test turned.
+- R141, THE ROW. kit/REQUESTS.md l.157 at e2894e45: a health item is listed for the standard. The card: game-plan/boss-cards/LA1-borderland-keep.md l.148, l.149.
+- R141, THE FAULT. The standard is a part (form part); FORMS_WITH_HEALTH (src/scenes/level/kinds.ts l.1152) holds no part, so no health item was listed.
+- R141, THE CURE. src/scenes/level/standard-bar.ts at 704740de: BARRED_PARTS l.27, isStandingStandard l.30, hasBar l.37; src/scenes/level/model.ts l.43 and l.5016. Names read: src/sim/boss/role.ts partName, src/sim/boss/warlord.ts l.83 STANDARD. The scene writes nothing there.
+- R141, PICK 1. The bar is the standing standard's: listed while the part is a target, not while it lies. Reason: l.148 "the planted standard is a target", l.149 "stands again with a full bar". To undo: drop `e.targetable` in isStandingStandard; the lying standard then keeps its bar with FLAG.untargetable.
+- R141, PICK 2. No other part has a bar (the ask's own words). To undo: name the part in BARRED_PARTS.
+- R141, PICK 3. The bar stands where a body's bar stands (healthLift of its look, form and radius) and holds still: no picture says where the skull is. To undo: when the standard's painter says its skull, lay the bar under it at model.ts l.5016 on.
+- R141, PICK 4. The item says the form part; by it a painter tells the target bar from a body's bar. To undo: nothing to undo, the form is the body's own.
+- R141, PICK 5. A hit's number over the standard starts as over a body with no bar (numberLift reads the form alone). Not moved. To undo: hand numberLift the body.
+- R141, MEASURED. tests/scenes/level/standard-bar.test.ts 4 of 4 (red 3 failed, 1 passed of 4).
+- R174, THE ROW. kit/REQUESTS.md l.190 at e2894e45: the scene hands the crossing's row with the herd's side first.
+- R174, HELD AS BUILT. The rules lay the stampede's lane from the herd's end (src/sim/director/index.ts l.793) and the scene hands a lane's ends in the rules' order (src/scenes/level/model.ts l.6152 to l.6154 at b8258616). No line of src moved.
+- R174, THE GUARD. tests/scenes/level/crossing-herd-side.test.ts 1 of 1, four seeds, more than one way of the lane. PROVEN SHARP: with the two ends turned about at those lines (tried and put back) it fails, 1 of 1.
+- MEASURED AT 87f41d26. tests/scenes and the outside readers of the scene: 317 files passed, 2 skipped, 0 failed; 2041 tests passed, 2 expected fail, 17 skipped. tsc 0.
+- NOT RUN. The whole test list, a build, any picture (a narrowed seat).
+- MANIFEST, rides, pictures. None moves.
+- WHAT A PLAYER SEES. The Wildfire Volley's burst stays on the ground as long as a line's burst does. The Warchief's planted standard wears a small health bar that falls as it is struck, goes when it topples and comes back full when it stands again. The stampede's warning is unchanged.
+
 ## R161, THE LEG OF THE RUNNER'S KNIVES (sc199; written Dec 10, 2026, 11:53 PM MT)
 
 Stands on main 57b00891ece29f0883179de1aeb3f2093a1a3a6c, over 8326dd533545dbb7164037acbe4e52f3f7c8950d, on agent/scene-dead.
