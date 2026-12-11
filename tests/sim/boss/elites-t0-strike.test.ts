@@ -24,11 +24,13 @@
  * hurt by it: the boss has the timestamp. Which step of the loop gives way is the owner's.
  *
  * HOW IT IS SAID HERE. A made state on the real modules, the bed's every-tick rider and the bed's seeds. The
- * level is read from the data: in the last land, the first level on which the land's first named elite stands
- * in the slot that is due last before a fight that is not the level's last. Three things are written, and
- * nothing else: the wave clock, once, so that the slot falls due on the next step; on the tick before the
- * strike, the knight's place (into the mark, where no body stands near) with his two safety clocks let go, so
- * that no older hit turns this one away; and, in the world with the warning, the wave clock once more, so that
+ * levels are read from the data, in the last land: for a boss's warning, the first level on which the land's
+ * first named elite stands in the slot that is due last before a fight that is not the level's last; for a
+ * lord's warning (l.19: "a boss or lord"), the level a lord fights on, the first slot that brings that elite,
+ * and the lord's fight. Three things are written, and nothing else: the wave clock, once, so that the slot
+ * falls due on the next step; on the tick before the strike, the knight's place (into the mark, where no body
+ * stands near), his health made whole and his two safety clocks let go, so that no older hit turns this one
+ * away and the strike does not fell him; and, in the world with the warning, the wave clock once more, so that
  * it comes to the fight's time on the strike's tick by the loop's own schedule (nothing of `due` is written).
  * The world without the warning is ridden first, the same to the tick: there the strike must land, or the made
  * state holds nothing and the file says so with an error and not with a failed expectation.
@@ -55,31 +57,45 @@ vi.setConfig({ testTimeout: REAL_LOOP_MS });
 const GRID = 160;
 
 interface Where {
+  /** Whose warning it is, for the test's name. */
+  whose: 'a boss' | 'a lord';
   start: RunStart;
   /** The slot of the elite and the fight it is due last before. */
   slot: number;
   fight: number;
 }
 
-/** In the last land: the first level on which the land's first named elite is due last before a middle fight. */
-function where(): Where {
+/**
+ * In the last land: the first level on which the land's first named elite is due last before a middle fight,
+ * and the level a lord fights on with the first slot that brings that elite.
+ */
+function where(): Where[] {
   const land = levels[levels.length - 1]!;
   const code = land.code;
   if (code === undefined) throw new Error(`the last land of the data, ${land.name}, has no code`);
   const named = eliteSlotBodies(code, land.levels[0]!.level).find((b) => b.named);
   if (named === undefined) throw new Error(`the first level of ${code} names no elite`);
+  let boss: Where | undefined;
+  let lord: Where | undefined;
   for (const l of land.levels) {
     const id = levelId({ land: land.number, level: l.level });
     const level = data.level(id);
     const bodies = eliteSlotBodies(code, l.level);
     for (let fight = 0; fight < level.fights.length; fight++) {
-      if (level.fights[fight]!.last) continue;
+      if (level.fights[fight]!.row.lord === true) {
+        const slot = bodies.findIndex((b) => b.name === named.name);
+        if (lord === undefined && slot >= 0) lord = { whose: 'a lord', start: newSaveStart(id, start.loadout, start.view), slot, fight };
+        continue;
+      }
+      if (level.fights[fight]!.last || boss !== undefined) continue;
       const before = level.eliteTimesS.map((s, slot) => ({ s, slot })).filter((e) => e.s < level.fights[fight]!.atS);
       const last = before[before.length - 1];
-      if (last !== undefined && bodies[last.slot]?.name === named.name) return { start: newSaveStart(id, start.loadout, start.view), slot: last.slot, fight };
+      if (last !== undefined && bodies[last.slot]?.name === named.name) boss = { whose: 'a boss', start: newSaveStart(id, start.loadout, start.view), slot: last.slot, fight };
     }
   }
-  throw new Error(`no level of ${code} has ${named.name} due last before a middle fight`);
+  if (boss === undefined) throw new Error(`no level of ${code} has ${named.name} due last before a middle fight`);
+  if (lord === undefined) throw new Error(`no level of ${code} that a lord fights on brings ${named.name}`);
+  return [boss, lord];
 }
 
 interface World {
@@ -110,14 +126,17 @@ function world(at: Where, seed: number, warning: boolean): World {
   const second = sim.ctx.ticks(1);
   for (let i = 0; i < second; i++) step();
   state.clock.wave = slotAt - 1;
-  // To the elite, and on to the first mark of his own that hurts, in its tell; the fight's own time is the cap.
+  // To the elite, and on to the first mark of his own that hurts, in its tell; the cap is the time to the next
+  // mark of the level's clock after his slot (an elite's or a fight's), a test's patience.
   let id = -1;
   let mark: Hazard | undefined;
-  for (let i = 0; i < fightAt - slotAt - 1 && mark === undefined && state.run.end === null; i++) {
+  const marks = [...level.eliteTimesS, ...level.fights.map((f) => f.atS)].map((s) => sim.ctx.ticks(s)).filter((t) => t > slotAt);
+  const patience = Math.min(...marks) - slotAt - 1;
+  for (let i = 0; i < patience && mark === undefined && state.run.end === null; i++) {
     for (const e of step()) if (e.type === 'eliteArrived' && id < 0) id = e.id;
     mark = state.hazards.find((h) => h.ownerId === id && h.phase === 'tell' && hurts(h));
   }
-  if (mark === undefined) throw new Error(`seed ${seed}: the elite laid no mark that hurts before the fight was due (tick ${state.clock.tick}, end ${JSON.stringify(state.run.end)})`);
+  if (mark === undefined) throw new Error(`seed ${seed}: the elite laid no mark that hurts before the next mark of the level's clock (tick ${state.clock.tick}, end ${JSON.stringify(state.run.end)})`);
   while (state.clock.tick < mark.liveAt - 1 && state.run.end === null && state.run.overlay === null) step();
   if (state.clock.tick !== mark.liveAt - 1 || state.run.end !== null || state.run.overlay !== null || !state.hazards.includes(mark) || mark.phase !== 'tell') {
     throw new Error(`seed ${seed}: the ride did not come to the tick before the strike of ${mark.attack} with the mark in its tell and no screen open (tick ${state.clock.tick}, strike ${mark.liveAt})`);
@@ -143,6 +162,7 @@ function world(at: Where, seed: number, warning: boolean): World {
   state.rider.pos.y = place.y;
   state.rider.prev.x = place.x;
   state.rider.prev.y = place.y;
+  state.rider.hp = state.rider.maxHp;
   state.rider.safetyUntil = state.clock.tick;
   state.rider.contactUntil = state.clock.tick;
   // The warning: the wave clock comes to the fight's time on the strike's tick.
@@ -162,10 +182,9 @@ function world(at: Where, seed: number, warning: boolean): World {
   };
 }
 
-describe('an elite\'s strike whose first tick is the first tick of a boss warning', () => {
-  const at = where();
-  for (const seed of BED_SEEDS) {
-    it(`seed ${seed}: the knight who stands in the mark is hurt by it with no warning, and is not hurt by it on the tick the warning starts and the elite withdraws`, () => {
+describe('an elite\'s strike whose first tick is the first tick of a warning', () => {
+  for (const at of where()) for (const seed of BED_SEEDS) {
+    it(`${at.whose}'s warning, seed ${seed}: the knight who stands in the mark is hurt by it with no warning, and is not hurt by it on the tick the warning starts and the elite withdraws`, () => {
       // Without the warning: the strike lands. The made state holds.
       const plain = world(at, seed, false);
       const landed = plain.hits.filter((e) => e.type === 'riderHit' && e.from === plain.elite && e.attack === plain.attack);
