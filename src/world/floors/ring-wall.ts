@@ -338,7 +338,7 @@ export const paintRingWall: WorldPainter = (item: WorldItem, sink: WorldSink): v
   for (const g of sideGates) {
     const share = risen(g.dir) * lying;
     if (share <= 0) continue;
-    const faded: Pick<WorldSink, 'add'> = share >= 1 ? sink : { add: (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, p0, p1) };
+    const faded: Pick<WorldSink, 'add'> = share >= 1 ? sink : { add: (shape, x, y, sx, sy, rot, colour, alpha, ...more) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, ...more) };
     ringGate(faded, { x: cx, y: cy, r }, g);
   }
   pieces.sort((p, q) => p.key - q.key || p.x - q.x);
