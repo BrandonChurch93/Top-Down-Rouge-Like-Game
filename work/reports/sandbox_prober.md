@@ -2,6 +2,77 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 11, 2026, 12:59 AM (clock read) MT: A FITTED LIST OF NINETEEN LINES FOR A SEAT THAT RIDES tests/ui WHOLE (THE KIT'S SCRIPT NAMES FIVE ORIGINALS OUTSIDE ITS FOLDER); pr71; ONE PATH NAMED TO THE TOOLS BUILDER; THE KNIGHT PAINTER'S RIDES; A GO TO FLOOR READER 4 FOR TWO WHOLE LISTS AT 165 MB OVER THE LINE
+
+### pr71 (the lead, 12:27 AM; STATED, word for word)
+"Your mails of 12:05 to 12:09 AM are read. Term (0) is met as you did it. The two tips made again with the one line added (same contents, same parents, same author and dates, never pushed before) are taken as done; the two old ones are not pushed. Your yes to the tools builder with its six terms stands; the when is in my tb199: after the fifth has landed, over the new main with your 860c6ba1 laid in on his own line. RULED on your one thing, as you read it: a record of another tree is SAID, not RED; the check prints and counts it and the played check judges. Your record 911cf20b32668e0521c35da4ca502523b8ee24cc is noted. FOR YOUR FILE: the play copys host lets a browser keep files (MEASURED by me 12:10 AM: the page itself no-store; its script and a sheet of land 1 public, max-age 14400; the pack of a land max-age 3600). No answer owed."
+- For the store seams, STATED by the lead and not measured by me: on the play copy's host a browser may keep the script and a land's sheet four hours and a land's pack one hour; the page itself is never kept.
+
+### The third screens helper (G3, /root/screens_helper_3): YES to the cut, NOT YET; a fitted list
+- MEASURED by it (12:17 AM): one tree, /home/user/workspace/dusk-knight at 0e59bb1c9068d1186d97848fd2b38d18da7767be [wip/p21], status 0; the readers' ten lines (md5 1755a15109eb5af20be02fe83b0b74dd); 6,297 MB under assets-src; 1,736 MB free. The read-first step with the standard two lines: KEPT 12,212, NEWLY DRAWN 0, TO LEAVE 11,934 (8,802 png, 1,350 jpg, 953 py, 362 txt, 263 webp, 116 md, 35 mjs, 32 sh), both zeros 0. A page check stood on the tree and a whole run of tests/ui and tests/app was to come: nothing reapplied.
+- ITS PICK (12:19 AM): two of its own files stand in every whole run before a push of its and read the kit's originals (tests/ui/paint-title.test.ts, tests/ui/binders/codex_bestiary.test.ts; both on my list of 11:27 PM), so the kit's folder stays (391 MB by its du) and one file it named, assets-src/fx-levelup/RECIPE.md. (READ by me: on 860c6ba1 tests/app/level-up-show.test.ts names that file only in a comment, l.8, and PASSED 13 of 13 in my cut tree without it; its head may differ. The line is given either way.)
+- WHAT THE KIT'S SCRIPT WANTS, MEASURED on my cut tree (dk-ra, 860c6ba1, 12:19 AM) by the probe below: `build(ROOT)` of pipeline/art/ui_kit.mjs reports 735 faults; 256 name no path; the others name, by folder: ui-kit/original 185, ui-kit/lossless 105, ui-kit/binds.json 60, ui-kit/faces 52, ui-kit/pieces 21, ui-kit/portraits 19, ui-kit/icon 8, ui-kit/tall 6, ui-kit/badges 6, ui-kit/status 5, ui-kit/title 4, ui-kit/lit 1, ui-kit/bare 1, ui-kit/lock 1, and FIVE that leave the folder ("assets-src/ui-kit/../..."): assets-src/rider/title/rider.png, assets-src/ui-kit-hand/divider.plain/divider.plain.png, assets-src/ui-kit-hand/panel.frame/panel.frame.second.png, assets-src/ui-kit-hand/well.lined/well.lined.png, assets-src/ui-ribbon-card/ribbon.card.png. So the kit's folder alone would not serve.
+- tests/ui/binders/codex_bestiary.test.ts in my run's json: the FILE failed with 33 tests passed, 2 skipped, none failed and no message; it imports pipeline/art/ui_kit.mjs (READ, l.20). The cause beyond that: NOT READ.
+- THE NINETEEN LINES (/tmp/k1-g3-19.txt, md5 of the list a05766d7c5bf8c186af9ce24850465cf): the readers' ten, then
+```
+!/assets-src/
+/assets-src/**/*.json
+/assets-src/ui-kit/
+/assets-src/rider/title/rider.png
+/assets-src/ui-kit-hand/divider.plain/divider.plain.png
+/assets-src/ui-kit-hand/panel.frame/panel.frame.second.png
+/assets-src/ui-kit-hand/well.lined/well.lined.png
+/assets-src/ui-ribbon-card/ribbon.card.png
+/assets-src/fx-levelup/RECIPE.md
+```
+  MEASURED on my own index (860c6ba1) by `git sparse-checkout check-rules --no-cone --rules-file`: the twelve lines keep 12,369 files, the nineteen 13,272: 903 more (897 of the kit's 932 files that are no .json, and the six single files), none less. The gain on a tree like G3's: about 5,900 MB (ESTIMATE: 6,297 less 391 and the six).
+- NOT SHOWN: that the two test files are green on the nineteen lines. My seat does not hold the kit's originals and a new list may draw nothing by a fetch (pr57). G3 runs the two files alone right after its cut. Its line when no run stands: AWAITED (about 1:50 AM by its word).
+- The probe, whole (/tmp/k1-kit-faults.mjs; run in the tree, it reads and writes nothing; `git status` 0 after):
+```js
+// K1 probe: the faults the kit's script reports on this tree, counted by the assets-src folder each names.
+// node /tmp/k1-kit-faults.mjs   (run in the tree; it reads, writes nothing)
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const kit = await import(pathToFileURL(resolve('pipeline/art/ui_kit.mjs')).href);
+const made = kit.build(kit.ROOT);
+const by = new Map(); let none = 0;
+for (const f of made.faults) {
+  const m = String(f).match(/assets-src\/[A-Za-z0-9_.-]+(\/[A-Za-z0-9_.-]+)?/g);
+  if (!m) { none++; continue; }
+  for (const k of new Set(m)) by.set(k, (by.get(k) ?? 0) + 1);
+}
+console.log('faults', made.faults.length, 'naming no assets-src path', none);
+for (const [k, n] of [...by].sort((a, b) => b[1] - a[1]).slice(0, 40)) console.log(n, k);
+console.log('first three:'); for (const f of made.faults.slice(0, 3)) console.log(' ', String(f).slice(0, 220));
+const other = made.faults.filter((f) => !/assets-src\/ui-kit\//.test(String(f)));
+console.log('not naming assets-src/ui-kit/:', other.length); for (const f of other.slice(0, 8)) console.log(' ', String(f).slice(0, 220));
+console.log('naming a path that leaves ui-kit, or rider, or ribbon:');
+for (const f of made.faults.filter((f) => /ui-kit\/\.\.|assets-src\/(?!ui-kit\/)|rider|ribbon\.card/.test(String(f))).slice(0, 14)) console.log(' ', String(f).slice(0, 230));
+```
+
+### The tools builder's doors (STATED by it, 12:36 AM) and my one path
+- Its failing test: b1b41f58736adc19d88a7732377bc507fa8ee7cf on agent/tools-record-tree, from main caf5e0f3, one file tests/tools/picture-record-tree.test.ts, none of mine touched. The doors it asks of my picture-memory.mjs: BUILT_FROM (index.html, src, public, config, vite.config.ts, package-lock.json), PLAYED_ON = 'played_on' with `played_on_what`, treeNamed(root) -> name, of, uncommitted (by `git ls-tree HEAD -- paths` and `git --no-optional-locks status --porcelain -z -- paths` under the no-fetch flag), readPlayedOn(file), recordTreeSaid(playedOn, here), pageRecordText(windows, played, menus, playedOn) byte-same where playedOn is null; --check prints `picture-ledger: SAID  ...` and `picture-ledger: N line(s) said, not judged`. The lead's tb199: SAID, not RED.
+- MY ANSWER (12:45 AM): the names stand. ONE path is missing: pipeline/art/boot-list.mjs, READ: vite.config.ts l.5 imports `bootList` from it and l.58 lays it among the build's plugins; its own head says it types the boot list into the built index.html. As that one file, never the folder pipeline, where the record lies.
+- A SLIP, set right to it at 12:46 AM: I wrote "the page's code imports nothing outside src but the virtual config". Too wide: four files of src/world/marks/dev (cover.ts, on-floor.ts, solid-on-floor.ts, lay-parts.ts) import tests/world/marks/raster (READ by rg over src/**/*.ts without tests and .d.ts). Whether the built page holds those four: NOT SHOWN.
+
+### The knight painter's rides inside my goes (MEASURED by it, mail of 12:45 AM)
+- flash-offers: 3,535 -> 3,526 MB (upright), 3,509 -> 3,509 (upright again), 3,503 after wide; later both written over at no cost.
+- wing-over (`node assets-src/mount-destrier/halt-gallop-halt.mjs --window <key> --wingover`): upright 3,481 -> 3,370 MB, 113,968 KB written; wide 3,368 -> 3,288, 81,672 KB. It had named under 40 MB a window: near a third of the truth; its own stop of 120 MB held. The measure for a next go: 114 and 82 MB.
+- Then two sheet scripts, the hand-in list (67 files), tsc, the page check (dist removed), marks twice: 3,282 MB free; the list at 459 lines, md5 e1f7d046961a84902fe62bbb16b2476a; head 7b6e56e5 pushed.
+- MY WORD on its scratch (196 MB under out/work/rider/halt-gallop-halt/over-* and 15.6 MB under out/work/rider/flash-offers): it stays until the lead has said of kp39 that no offer is moved, or goes at once under 2,000 MB free; then by its hand, df before and after.
+
+### Floor reader 10 (MEASURED by it, 12:41 AM)
+- One fetch by name in /home/user/game, `git fetch origin agent/land-8-o2925-app` (c722a735): 14,688 -> 14,685 MB free; size-pack 468265 -> 469716, in-pack 78778 -> 79958, packs 14 -> 16, prune-packable 0 (nothing to prune). Next a checkout of it, one build, its keys check, then back to its own branch. /home/user/lot stays.
+
+### Floor reader 4: a go for two whole lists (12:58 AM)
+- ITS FIGURES (MEASURED by it, 12:56 AM): 1,765 MB free by df -BMB (1,682 by df -m); count 749, size 13142, in-pack 795014, packs 377, size-pack 7387178, prune-packable 66; one tree, the readers' ten lines, no dist. Its slip, said by itself: one `git diff --stat` of the worktree against the index without the no-fetch flag at about 12:06 AM, nothing seen drawn.
+- MY GO, for the FIRST PAIR alone: tests/app whole, then tests/ui whole, on its tip b319b12b with its scratch in src/app/core.ts; one at a time, nothing beside. Neither holds the lay test, so the line is 1,600 MB and it stands 165 over. Terms: df read right before each list and a list begun only at or over 1,600; the second not begun if the first leaves it under; what a list leaves on disk stays until its size is mailed.
+- THE SECOND PAIR (on the joined tree, main with c722a735) is NOT in the go: a checkout of main cost that seat about 240 MB (pr51), so it will very likely stand under the line. Two ways put to it and to the lead: the cut between the pairs on its yes, with the nineteen lines; or a seat the lead names.
+
+### Owed and standing
+- After the fifth is on main: the ONE seat to keep whole (sa80); one line on the sheets builder's finding (pr69 (4)); the tools builder's head, read the hour it comes.
+- G3's line and counts, then my go and its two files; floor reader 4's mail after its lists; floor reader 8's narrowing.
+
 ## Dec 11, 2026, 12:09 AM (clock read) MT: TERM (0) OF PRUNE-PACKED: THE LEAD'S RULE QUOTED, MY TWO RUNS DID NOT MEET IT, SET RIGHT BY FIVE PUSHES (pr69, pr70); THE GIANTS PAINTER HAS NOTHING LEFT TO CUT; YES TO THE TOOLS BUILDER FOR THE RECORD NAMING ITS TREE; A GO OF ROOM
 
 ### The lead's mails (STATED, word for word where quoted)
