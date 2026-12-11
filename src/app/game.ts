@@ -13,7 +13,7 @@ import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar, takesPress } from '../ui/compose';
+import { CODE_MARKS, SLIDER_FILL, SLIDER_TRACK, compose, onBar } from '../ui/compose';
 import { KEY_CAPS } from '../ui/cap-lines';
 import { HAND_STANDARD, LIVE_SCREENS, formMoment } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
@@ -56,7 +56,8 @@ import { LiftChoice } from './lift-choice';
 import { listBoxes } from './list-boxes';
 import type { ListBox } from './list-boxes';
 import { frameClock, onePicture } from './frame-clock';
-import { aheadFile, createHandAhead } from './hand-ahead';
+import { createHandAhead } from './hand-ahead';
+import { handAheadFile, LESSONS } from './hand-ahead-dress';
 import { restNow } from './rest-word';
 import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
@@ -90,7 +91,7 @@ import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
 import { crossFade } from '../ui/cross-fade';
 import { CHEST_SHOW_SEATS, chestShowLayers, chestShowPaint, chestShowShares, chestShowShown, coinPictures } from './chest-show-paint';
 import type { ChestShowLayers } from './chest-show-paint';
-import { HAND_DEPTHS, RANK_WORDS } from '../ui/hand-moment';
+import { HAND_DEPTHS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -1427,7 +1428,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (file === null) return;
     // Without its sample numbers (src/app/hand-ahead.ts `aheadFile`): a word that hangs on a number is made when the hand opens, with the hand's own;
     // a control's own word and a card's rank words stay.
-    const ahead = compose(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    // What the hand lays that no sample of its file holds is laid with it (src/app/hand-ahead-dress.ts): the lessons' file of
+    // the hand the account still owes, where the page holds it (a ride's own forms, src/app/forms.ts `rideForms`).
+    const lessons = (moment: string): LayoutFile | null => (hasLayout(LESSONS, moment, lay.family, pct) ? forms.get(LESSONS, moment, lay.family, pct) : null);
+    const ahead = compose(handAheadFile(file, core.ui(), lessons), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);
