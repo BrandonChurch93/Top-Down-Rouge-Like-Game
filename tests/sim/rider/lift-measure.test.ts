@@ -20,7 +20,8 @@
 // PadReader) into the rider's own step; the rules are laid in this file as sums over the same steer samples:
 //  - BEFORE T: the way of the last sample not at rest;
 //  - W, the working rule of my mail of 8:50 PM: the way is taken only from a tilt past facing_flip_deadzone;
-//  - S, laid beside it because W cures nothing (clauses 2 and 3 below): where he lets go, the way kept is the
+//  - S, laid beside it because W cures no lift but one whose last tilt lies under facing_flip_deadzone (clauses
+//    2 and 3 below): where he lets go, the way kept is the
 //    way he had rider_stop_s before his last sample;
 //  - T, S with a tap kept: where he stood at rest rider_stop_s before his last sample, the way is the last
 //    sample's (the rule BUILT);
@@ -94,11 +95,17 @@ const ROLL_MM = [0.5, 1, 2, 3, 4];
 const ROLL_TICKS = [1, 2, 3, 4, 6];
 /**
  * How far the thumb leans from the stick's middle as he rides, in radii: between the stick's dead zone and
- * facing_flip_deadzone (the one band W can cut), a slow walk, twice and more of it, the full gallop, and a far
- * drag (the chase's distance).
+ * facing_flip_deadzone, a third past it, twice it, the half, the full gallop, and a far drag (the chase's
+ * distance). The stick makes the tilt of the lean (src/app/inputs/stick-tilt.ts, the lead's ruling of Dec 11,
+ * 2026, 11:57 AM MT, row O3153: nothing at the dead zone's edge, steer_full_tilt at that share of the radius),
+ * so the band W can cut is every lean whose tilt is not past facing_flip_deadzone: clause (3) reads it on the
+ * tilt told, not on the lean.
  */
 const LEANS = [(TOUCH_DEAD + FLIP) * HALF, FLIP + FLIP / (TWO + 1), FLIP * TWO, HALF, FULL_TILT, chaseRadii()];
-/** A controller's stick: the tilts he rides at. */
+/**
+ * A controller's stick: how far he leans it as he rides, in shares of its swing. The reader makes the tilt of
+ * the lean by the same rule (the print's word "at a tilt of" names the lean of the stick).
+ */
 const PAD_TILTS = [FLIP * TWO, FLIP * TWO * TWO, 1];
 /** The ticks its spring takes to the middle. */
 const RETURN_TICKS = [1, 2, 3];
@@ -395,15 +402,42 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
     }
   });
 
-  it('(2) W, laid on what stood BEFORE T, changes a lift of a controller only on the edge of its dead zone: the stick tells nothing under gamepad_deadzone, which is no less than facing_flip_deadzone', () => {
-    expect(PAD_DEAD).toBeGreaterThanOrEqual(FLIP);
-    // The one lift W can change: a last sample on gamepad_deadzone itself, which the grid's rounding may set a step under it.
+  // TURNED Dec 11, 2026 to the ruled tilt of a stick (floor reader 7's fault 49, row O3153; the lead's ruling
+  // of 11:57 AM MT; the third screens helper's src/app/inputs/stick-tilt.ts, `stickSteer`, read
+  // by PadReader.read). BALANCE-feel.md l.281: "radial scaled dead zone `gamepad_deadzone`"; l.261 and l.513:
+  // the least speed is ridden "just outside the dead zone", the whole at steer_full_tilt. The clause held the
+  // reader that cut the dead zone and scaled nothing ("the stick tells nothing under gamepad_deadzone"): a tilt
+  // under it is now told, of a lean just past it. The rule's own lines are held by the reader's tests
+  // (tests/app); here what this measure stands on: nothing inside, something past the edge, and up to the
+  // plan's full place never more than the lean.
+  it('(2) W, laid on what stood BEFORE T, changes a lift of a controller only where the last sample\'s tilt is not past facing_flip_deadzone; the stick tells nothing of a lean inside gamepad_deadzone and makes the tilt from nothing at its edge, so a swing just past it is told as a tilt under it, and W cuts it', () => {
+    const lastTilt = (m: Measured): number => tiltOf(m.lift.samples[m.last]!);
+    const changed = pad.filter((m) => apart(m.ruled['W']!, m.before) > 0);
+    const inBand = pad.filter((m) => !(lastTilt(m) > FLIP));
+    expect(changed.every((m) => inBand.includes(m))).toBe(true);
+    for (const m of pad) if (lastTilt(m) > FLIP) expect(m.ruled['W'], m.lift.said).toEqual(m.before);
+    // Nothing inside the dead zone; a step of the grid past it, something; and up to steer_full_tilt of the
+    // swing no more than the lean itself, the grid's rounding up of its two parts aside.
     const step = 1 / STEER_GRID;
     for (const m of pad) {
-      const tilt = tiltOf(m.lift.samples[m.last]!);
-      expect(tilt, m.lift.said).toBeGreaterThanOrEqual(PAD_DEAD - step);
-      if (tilt > FLIP) expect(m.ruled['W'], m.lift.said).toEqual(m.before);
-      else expect(tilt, m.lift.said).toBeLessThanOrEqual(PAD_DEAD);
+      m.lift.where.forEach((p, i) => {
+        const lean = hypot(p.x, p.y);
+        const tilt = tiltOf(m.lift.samples[i]!);
+        if (lean < PAD_DEAD) expect(tilt, m.lift.said).toBe(0);
+        if (lean >= PAD_DEAD + step) expect(tilt, m.lift.said).toBeGreaterThan(0);
+        if (lean <= FULL_TILT) expect(tilt, m.lift.said).toBeLessThanOrEqual(lean + step * TWO);
+      });
+    }
+    // Scaled, not cut: the least swing past the dead zone among the scripts is told, as a tilt under
+    // gamepad_deadzone; it is in the band W cuts, and W changes every such lift.
+    const least = Math.min(...OVERSHOOTS.filter((over) => over > PAD_DEAD));
+    const just = pad.filter((m) => m.lift.row.startsWith(`past the middle ${least.toFixed(TWO)}`));
+    expect(just.length).toBeGreaterThan(0);
+    for (const m of just) {
+      expect(lastTilt(m), m.lift.said).toBeGreaterThan(0);
+      expect(lastTilt(m), m.lift.said).toBeLessThan(PAD_DEAD);
+      expect(inBand, m.lift.said).toContain(m);
+      expect(changed, m.lift.said).toContain(m);
     }
   });
 
@@ -411,7 +445,8 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
     const changed = touch.filter((m) => apart(m.ruled['W']!, m.before) > 0);
     const inBand = touch.filter((m) => !(tiltOf(m.lift.samples[m.last]!) > FLIP));
     expect(changed.every((m) => inBand.includes(m))).toBe(true);
-    // And such lifts are among the scripts: the thumb that leans between the two dead zones.
+    // And such lifts are among the scripts: the thumb whose last lean the stick tells as a tilt not past
+    // facing_flip_deadzone.
     expect(inBand.length).toBeGreaterThan(0);
   });
 
@@ -433,14 +468,21 @@ describe('the lift, measured: what a thumb\'s last ticks leave as the way his fo
     // They are every lift whose script swings past the dead zone, and no other.
     expect(swung.map((m) => m.lift.said)).toEqual(pad.filter((m) => OVERSHOOTS.some((over) => over > PAD_DEAD && m.lift.row.startsWith(`past the middle ${over.toFixed(TWO)}`))).map((m) => m.lift.said));
     expect(swung.length).toBeGreaterThan(0);
-    // Back to the grid's own rounding of the swing: a step of the grid across the least swing told.
-    const hair = degOf(atan2(1, PAD_DEAD * STEER_GRID)) * TWO;
-    for (const m of swung) expect(apart(m.before, m.lift.held), m.lift.said).toBeGreaterThanOrEqual(HALF_TURN_DEG - hair);
+    // Back to the grid's own rounding of the swing: a step of the grid across the swing as it is told, for
+    // each of its two parts, each lift's own (TURNED Dec 11, 2026 with clause 2: the tilt of a swing just past
+    // the dead zone is made from nothing at the edge and rounded up to the grid, BALANCE-feel.md l.281 and the
+    // ruling of row O3153, so the grid's rounding of its way is each swing's and no more one number for all).
+    const hair = (m: Measured): number => degOf(atan2(1, tiltOf(m.lift.samples[m.last]!) * STEER_GRID)) * TWO;
+    for (const m of swung) expect(apart(m.before, m.lift.held), m.lift.said).toBeGreaterThanOrEqual(HALF_TURN_DEG - hair(m));
     const cured = swung.filter((m) => loose(m) <= STOP);
     expect(cured.length).toBeGreaterThan(0);
     for (const m of cured) expect(m.kept, m.lift.said).toEqual(m.lift.held);
-    // And one that stays inside it tells nothing: he stands as the stick's way back left him.
-    for (const m of pad.filter((x) => !swung.includes(x))) expect(tiltOf(m.lift.samples[m.last]!), m.lift.said).toBeGreaterThanOrEqual(PAD_DEAD - 1 / STEER_GRID);
+    // And one that stays inside it tells nothing: he stands as the stick's way back left him, his last
+    // sample one of a lean not inside the dead zone (TURNED with clause 2: read on the lean, not the tilt).
+    for (const m of pad.filter((x) => !swung.includes(x))) {
+      const p = m.lift.where[m.last]!;
+      expect(hypot(p.x, p.y), m.lift.said).toBeGreaterThanOrEqual(PAD_DEAD);
+    }
   });
 
   it('(6) WHAT THEY COST: a turn he means that is no longer than the look back is lost: a tap under S, a flick out of a ride under S, T and T+; AS BUILT, T\'s cost', () => {
