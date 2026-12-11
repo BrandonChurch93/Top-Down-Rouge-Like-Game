@@ -470,6 +470,12 @@
 // Two of " ?? " to " || " where the left side is a number that is nought either way or a thing: "group:
 // m.group ?? 0", "rally: c.rally ?? null". The Caller's rays, "Math.round(n('span_deg') / n('step_deg'))" with
 // "Math.floor(": the span is a whole number of its steps, held at the foot as a fact.
+// THE FIFTY-FOURTH SWEEP (seed 54, a new pass of the second set over the five lines that still had a change
+// no sweep had made; 5 changes: 1 of play.ts, 4 of cards.ts; three stood, all " ?? " to " || " of cards.ts
+// `build`). No test of it: two change nothing, the left side a number that is nought either way or a thing
+// ("ends: m.ends ?? 0", "ridge: c.ridge ?? null"). One is NAMED AND NOT HELD: "whole: c.whole ?? ..." with
+// "||" parts only for a card that says `whole: false` over a mark that hurts (the undo the note at `whole`
+// offers); no card names `whole`, and `build` takes no card from a test.
 // Every length and time is the card's own, read by its key.
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber } from '../../../../src/data/index';
