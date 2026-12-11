@@ -10,6 +10,7 @@ import type { BindContext } from '../../../src/ui/bind';
 import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
 import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
+import { DEVICE_PARTS, deviceMoment } from '../../../src/ui/device-caps';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { layLinedWells } from '../../../src/ui/lined-well';
@@ -155,6 +156,13 @@ const NOT_DEFAULT: Record<string, string[]> = {
   text_size_125: ['text_size_pct'],
   text_size_150: ['text_size_pct'],
 };
+/**
+ * The moments the data's builder lays for a device beside the moments named above (src/ui/device-caps.ts
+ * `deviceMoment`), wherever one is carried: each says the very rows of its moment, asked exactly as its moment is.
+ * By G3 on G2's yes (Dec 11, 2026, 1:51 PM MT).
+ */
+const DEVICE_TWINS = Object.keys(NOT_DEFAULT).flatMap((moment) => (Object.keys(DEVICE_PARTS) as (keyof typeof DEVICE_PARTS)[]).map((by) => [deviceMoment(moment, by), moment] as const)).filter(([twin]) => FILES.some((c) => c.moment === twin));
+for (const [twin, moment] of DEVICE_TWINS) NOT_DEFAULT[twin] = NOT_DEFAULT[moment]!;
 
 describe('the binder of the Settings\' rows', () => {
   it('is found by its file; every row of every composed file is the binder\'s showing of the values read off it', () => {
@@ -187,6 +195,8 @@ describe('the binder of the Settings\' rows', () => {
   });
 
   it('bound with the data\'s defaults, a file says what it was composed to say, but for the rows named', () => {
+    // The devices' moments of the moments named are held: the list of them is not empty, so none passes unasked.
+    expect(DEVICE_TWINS.length).toBeGreaterThan([].length);
     const differing: Record<string, Set<string>> = {};
     const cut = (elements: LayoutElement[], settings: string[]): LayoutElement[] => { for (const r of rowsOn(elements)) if (settings.includes(r.setting)) { delete r.row.children; delete r.row.state; } return elements; };
     for (const c of FILES) {
