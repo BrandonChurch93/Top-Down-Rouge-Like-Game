@@ -427,3 +427,14 @@ Next lot: late.ts and by-name.ts.
   - Free disk 5279 MB.
 
 - Dec 11, 2026, 5:02 AM MT. JOURNAL. The lead took lot 5 (ld183, 4:17 AM MT) and said yes to lot 6. Lot 6 (seam.ts): 54 lines to change one at a time; 43 run so far, 5 stood so far, 11 NOT RUN yet; no test written yet. One change hung a test of the folder for twenty minutes before I stopped it by hand; the sweep now stops a run after seven minutes by itself. This line is written with no checkout, because the sweep holds the tree. Free disk 5247 MB.
+
+- Dec 11, 2026, 5:23 AM MT. LOT 6 OF THE SWEEP (src/sim/boss/lords/seam.ts), on agent/lords-sweep-seam, b1b480de8a489cfe2cf2c08e34eb03cd6db3e29d, one commit over 532340b5. The one file tests/sim/boss/lords/seam-edges.test.ts, 5 tests. Tests alone; no line of src.
+  - MEASURED: 54 lines changed one at a time in a scratch copy; 47 went red in the folder; 7 stood. All 7 go red under the new file (each change laid again, the new file run alone, the source compared the same after).
+  - What stood, in the file's words: the pose of a lord who waits; a fight of another hand left as it stands by the shower; a fight of another hand owing no event and having no view (two); the notches on the health he came with; the card under way in the view; the land in the view.
+  - MEASURED: one change (the stage written while the warning still runs) made tests/sim/boss/lords/contract3.test.ts run on with no end, beside three reds in prop-gone-at-death.test.ts; I stopped it by hand after twenty minutes. Counted red. A test of that file has a loop that the machine's limit cannot end; it is the folder's own and is named here as a thing to mend, NOT DONE.
+  - PICK: the pose of a wait is held as the same word as the pose of a rest, with the step set by hand. Reason: the wait comes only where a follow-up finds no way out beside a live mark; the word shown is the seam's own table and is read there.
+  - PICK: a fight of another hand is the lord's own fight with a bag that is not a lord's. Reason: the seam tells a lord's fight by its bag alone; no other fight of the folder's fixture exists.
+  - MEASURED on b1b480de: tests/sim/boss/lords, 114 files, 113 passed, 1 skipped; 1947 tests passed, 19 skipped, 0 failed. tsc 112 lines, all under tests/world/effects, as the base. node tools/skips.mjs --check exit 0.
+  - MEASURED at GitHub: main stands at 567ee9a466656a93f6da0c69238ac5473a6f54e5; this head is 10 commits ahead of it and 49 behind. Main is NOT merged into this head. Next step: merge main, run the folder's rule on the merged head, then lot 7 over it.
+  - NOT RUN: the whole npm test, the build, the capture folder. NOT PLAYED: no stored ride. No src moved.
+  - Free disk 5250 MB.
