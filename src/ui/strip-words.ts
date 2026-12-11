@@ -392,13 +392,31 @@ export function tallKinds<F extends { screen_id: string; elements: LayoutElement
   return elements === file.elements ? file : { ...file, elements };
 }
 
-/** What `boxedPlates` asks about the word a plate carries: its letters, how large they are drawn in the window's own pixels, and their weight. */
-export interface BoxedWord { said: string; sizePx: number; weight: number }
+/** What `boxedPlates` asks about the word a plate carries: its letters, how large they are drawn in the window's own pixels, their weight, and how wide its line is drawn there (null where its face's widths are not told). */
+export interface BoxedWord { said: string; sizePx: number; weight: number; widePx: number | null }
 
 /** THE PLATES LAID BY THEIR WORD'S BOX (src/ui/tail-plates.json `boxed`): by screen (the carried file's `screen_id`), the parts. */
 const BOXED = (tailPlates as unknown as { boxed: Record<string, string[]> }).boxed;
 /** How near the place where a row changes a plate's top is tried, in parts of a pixel: at the place and this far to each side of it. */
 const ROW_TURN_PX = 1 / 64;
+
+/**
+ * HOW FAR IN FROM A SIDE OF ITS PICTURE THE LIT FLAT FACE OF A PART BEGINS AT ITS NARROWEST ROW, the first or the last row of its flat, in
+ * the picture's own pixels (src/ui/part-edges.json): the face's end at that row (`face_rows`: the runs of rows that the row reaches; a run
+ * that tells no cut tells the middle's end) and the shade its rim throws inside it (`flat_ends` less `face`). A face cut at its corners
+ * (the pale pill's) is so much narrower there than in its middle. Null where the table tells no flat face of the part.
+ */
+function cornerOf(part: string, side: 0 | 1): number | null {
+  const edge = EDGES[part];
+  if (edge?.face === undefined || edge.flat === undefined) return null;
+  const [face, bands, flat] = [edge.face, edge.face_rows, edge.flat];
+  const plain = side === 0 ? face[0] : face[2];
+  const shade = (edge.flat_ends?.[side] ?? plain) - plain;
+  if (bands === undefined) return plain + shade;
+  const run = (edge.size[1] - face[1] - face[3]) / bands.length;
+  const at = (row: number): number => Math.max(plain, ...bands.filter((_, k) => face[1] + (k + 1) * run > row && face[1] + k * run < row + 1).map((band) => band[side]));
+  return Math.max(at(flat[0]), at(edge.size[1] - flat[1] - 1)) + shade;
+}
 
 /**
  * WHETHER THE LINE RULE HOLDS ON A PLATE SO HIGH, WHEREVER IN A PIXEL ITS TOP STANDS: the rule of every plate as `capsOnPlates` lays it
@@ -407,7 +425,8 @@ const ROW_TURN_PX = 1 / 64;
  * of the middle of its plate or of its lit face) leaves `TAIL_CLEAR_PX` rows clear under that room, and as many over the capitals when the
  * word is lifted as far as it may be (like plates share the highest line). `high`, `caps`, `tail`: in the window's pixels; `flat`: the lit
  * flat face in the picture's own rows from its top and its foot, and the picture's height. The rows are counted as there: `litRows`,
- * `tailRow`, the baseline on a whole pixel. A plate's top stands on any part of a pixel (a window of any size, a card laid on a half
+ * `tailRow`, the baseline on a whole pixel; and A CLEAR ROW IS A WHOLE ROW of the face (as on a face that fades: under the flat of the pale
+ * pill stands a darker row, so a row that is part the face's is no row of it; MEASURED by the kit's row (v) on the iPad's Level Up). A plate's top stands on any part of a pixel (a window of any size, a card laid on a half
  * unit), and the rows change with it at three places: where the face's first row, its last row and the baseline turn. Each is tried, with
  * each side of it, and the whole and the half pixel.
  */
@@ -415,7 +434,7 @@ function lineKeeps(flat: [number, number], pictureHigh: number, high: number, ca
   const [topIn, footIn] = [(flat[0] * high) / pictureHigh, (flat[1] * high) / pictureHigh];
   const at = (part: number): boolean => {
     const face = { top: part + topIn, foot: part + high - footIn };
-    const lit = litRows(face);
+    const lit = litRows(face, true);
     const mid = part + high / HALF;
     const base = Math.round(mid + caps / HALF);
     const body = base - (Math.round(caps) + 1) / HALF;
@@ -423,7 +442,7 @@ function lineKeeps(flat: [number, number], pictureHigh: number, high: number, ca
     const need = Math.max(0, tailRow(base, tail) + TAIL_CLEAR_PX - lit.last);
     return need <= most && base - Math.round(caps) - most - lit.first >= TAIL_CLEAR_PX;
   };
-  const turns = [topIn, high - footIn - FACE_ROW_SHARE, (high + caps + 1) / HALF].map((row) => Math.ceil(row) - row);
+  const turns = [topIn, high - footIn, (high + caps + 1) / HALF].map((row) => Math.ceil(row) - row);
   return [0, 1 / HALF, ...turns.flatMap((turn) => [turn - ROW_TURN_PX, turn, turn + ROW_TURN_PX])].every((part) => at(part - Math.floor(part)));
 }
 
@@ -448,10 +467,22 @@ function lineKeeps(flat: [number, number], pictureHigh: number, high: number, ca
  *    nearest of them holds the half, that room is made smaller and nothing moves. Else that piece goes up with the plate's top (down with
  *    its foot), and every piece after it that it would then meet or come nearer, as one block, as far as THE FIRST EMPTY ROOM THAT HOLDS THE
  *    HALF: between two pieces, or, after the last, to the edge of the piece that holds the list. That room alone is made smaller.
+ *    WHAT IS PUSHED PUSHES ON what stands in its own columns, though it stand beside the plate's (a line as wide as the card that goes down
+ *    with a pill's foot takes the picture under it along; FOUND on the computer's lesson of the first hand at Text 125).
  *  ONE SIDE HAS NO SUCH ROOM (a name of two lines whose box begins at the card's badges): the plate grows to the other side alone, by the
  *    least half units, where that side has the room for all of it: downward first, else upward. Neither: it is left as the file lays it.
- * Its width, its place across and everything else of the file are as they were. A file of another screen, and one that lays no such part,
- * is given back as it is. Held by tests/ui/boxed-plates.test.ts.
+ * AND ACROSS: A PLATE MADE HIGHER IS MADE WIDER WITH IT, ABOUT ITS MIDDLE, until its word's line stands between the ends of its lit flat face
+ * at the first and the last row of that flat (`cornerOf`: a face cut at its corners is narrower there, and the corners grow with the plate's
+ * height; MEASURED by the kit's row (v) on the computer's Level Up at Text 150, where the corners stood in the letters' columns from the
+ * fifth row over the face's foot): by half units, as much at each side, and it takes no more of the empty room at a side than it leaves there
+ * (the room to the nearest piece of its list in its rows, or to the edge of the piece that holds the list, whichever side has less: a pill
+ * beside a long name on a card's row stays clear of the name and of the card's frame; LOOKED AT on the iPad's Level Up at Text 150, where
+ * a pill that took all the room stood against the frame). No piece moves across.
+ * PICKS (no line of the plan lays a plate about its word; the lead's order and rulings above, and his "a clear row is a whole row of the
+ * still" of Dec 6, 2026, 6:44 PM MT): a clear row of such a plate is a whole row of its face; a plate is made wider only where it was made
+ * higher, about its middle, and by no more of the room at a side than it leaves.
+ * Everything else of the file is as it was. A file of another screen, and one that lays no such part, is given back as it is. Held by
+ * tests/ui/boxed-plates.test.ts.
  */
 export function boxedPlates<F extends { screen_id: string; elements: LayoutElement[] }>(file: F, wordOf: (plate: LayoutElement) => BoxedWord | null, unitPx: number): F {
   const parts = BOXED[file.screen_id];
@@ -464,33 +495,46 @@ export function boxedPlates<F extends { screen_id: string; elements: LayoutEleme
     for (let more = 0; more <= high * HALF; more += whole ? HALF : 1) if (lineKeeps(edge.flat, edge.size[1], (high + more / HALF) * unitPx, caps, tail)) return more;
     return null;
   };
-  const laid = (els: LayoutElement[], high: number | null): LayoutElement[] => {
+  const laid = (els: LayoutElement[], holder: Box | null): LayoutElement[] => {
+    const high = holder === null ? null : holder[3];
     let all: LayoutElement[] | null = null;
     els.forEach((el, at) => {
-      const children = el.children === undefined ? undefined : laid(el.children, boxOf(el)?.[3] ?? null);
+      const children = el.children === undefined ? undefined : laid(el.children, boxOf(el));
       if (children !== el.children) (all ??= els.slice())[at] = { ...el, children: children! };
     });
+    /** The plates of this list that were made higher, each with its word. */
+    const higher: { at: number; word: BoxedWord }[] = [];
     els.forEach((plate, at) => {
       if (plate.part === undefined || !parts.includes(plate.part) || (plate.lines ?? 1) !== 1) return;
       const word = boxOf(plate) === null ? null : wordOf(plate);
       if (word === null || !canTail(word.said)) return;
       const now = all ?? els;
       const [x, y, w, h] = boxOf(now[at]!)!;
-      const column = now.map((el, k) => ({ k, own: k === at ? null : boxOf(el) })).filter((p): p is { k: number; own: Box } => p.own !== null && p.own[0] < x + w - FILL_HAIR_PX && p.own[0] + p.own[2] > x + FILL_HAIR_PX);
-      /** The pieces a side moves when the plate's edge goes `by` that way, nearest first; null where the side has no room that holds it. */
+      const others = now.map((el, k) => ({ k, own: k === at ? null : boxOf(el) })).filter((p): p is { k: number; own: Box } => p.own !== null);
+      /**
+       * The pieces a side moves when the plate's edge goes `by` that way, nearest first; null where the side has no room that holds it. A piece
+       * moves that stands in the columns of the plate, or of a piece that moves, nearer than `by` to it: what is pushed pushes on what
+       * stands in its own columns (a line as wide as the card under a pill, and the picture under that line).
+       */
       const side = (down: boolean, by: number): number[] | null => {
         if (by <= 0) return [];
-        const pieces = column.map((p) => ({ k: p.k, near: down ? p.own[1] - (y + h) : y - (p.own[1] + p.own[3]), far: down ? p.own[1] + p.own[3] - (y + h) : y - p.own[1] }))
+        const pieces = others.map((p) => ({ k: p.k, x0: p.own[0], x1: p.own[0] + p.own[2], near: down ? p.own[1] - (y + h) : y - (p.own[1] + p.own[3]), far: down ? p.own[1] + p.own[3] - (y + h) : y - p.own[1] }))
           .filter((p) => p.near >= -FILL_HAIR_PX).sort((a, b) => a.near - b.near);
+        const pushers = [{ x0: x, x1: x + w, far: 0 }];
         const moved: number[] = [];
-        let edge = 0;
+        let stop = Infinity;
         for (const piece of pieces) {
-          if (piece.near - edge >= by - FILL_HAIR_PX) return moved;
+          const edges = pushers.filter((q) => piece.x0 < q.x1 - FILL_HAIR_PX && piece.x1 > q.x0 + FILL_HAIR_PX).map((q) => q.far);
+          if (edges.length === 0) continue;
+          if (piece.near - Math.max(...edges) >= by - FILL_HAIR_PX) { stop = Math.min(stop, piece.near); continue; }
           moved.push(piece.k);
-          edge = Math.max(edge, piece.far);
+          pushers.push({ x0: piece.x0, x1: piece.x1, far: piece.far });
         }
-        // After the last piece: the room to the edge of the piece that holds the list; a list of the file's top row has no such edge, and a side with no piece on it is free.
-        const room = high === null ? (pieces.length === 0 ? Infinity : 0) : (down ? high - (y + h) : y) - edge;
+        const edge = Math.max(...pushers.map((q) => q.far));
+        // A piece that stays, beyond all that moves, holds the side.
+        if (stop !== Infinity && stop - edge >= by - FILL_HAIR_PX) return moved;
+        // Else the room to the edge of the piece that holds the list; a list of the file's top row has no such edge, and a side with no piece on it is free.
+        const room = high === null ? (moved.length === 0 ? Infinity : 0) : (down ? high - (y + h) : y) - edge;
         return room >= by - FILL_HAIR_PX ? moved : null;
       };
       const even = moreOf(plate.part, h, word, true);
@@ -502,12 +546,27 @@ export function boxedPlates<F extends { screen_id: string; elements: LayoutEleme
         const [over, under] = [side(false, up), side(true, down)];
         if (over === null || under === null) continue;
         const next = (all ??= els.slice());
-        next[at] = { ...next[at]!, box: [x, y - up, w, h + up + down] };
         for (const k of over) { const own = boxOf(next[k]!)!; next[k] = { ...next[k]!, box: [own[0], own[1] - up, own[2], own[3]] }; }
         for (const k of under) { const own = boxOf(next[k]!)!; next[k] = { ...next[k]!, box: [own[0], own[1] + down, own[2], own[3]] }; }
+        next[at] = { ...next[at]!, box: [x, y - up, w, h + up + down] };
+        higher.push({ at, word });
         return;
       }
     });
+    // ACROSS, when every plate of the list has its height and every piece its place: what the word's line lacks between the face's corners at the plate's new height,
+    // a half unit at a time at each side, and no more of the room at a side than it leaves there.
+    for (const { at, word } of higher) {
+      const next = all!;
+      const [x, y, w, h] = boxOf(next[at]!)!;
+      const part = next[at]!.part!;
+      const corners = [cornerOf(part, 0), cornerOf(part, 1)];
+      const lacks = word.widePx === null || corners[0] === null || corners[1] === null ? 0 : (word.widePx / unitPx - w) / HALF + (Math.max(corners[0], corners[1]) * h) / EDGES[part]!.size[1];
+      const rooms = next.map((el, k) => (k === at ? null : boxOf(el))).filter((own): own is Box => own !== null && own[1] < y + h - FILL_HAIR_PX && own[1] + own[3] > y + FILL_HAIR_PX)
+        .map((own) => (own[0] + own[2] <= x + FILL_HAIR_PX ? x - own[0] - own[2] : own[0] >= x + w - FILL_HAIR_PX ? own[0] - x - w : 0));
+      const room = Math.min(x, holder === null ? Infinity : holder[2] - x - w, ...rooms);
+      const wider = Math.max(0, Math.min(Math.ceil(lacks * HALF - FILL_HAIR_PX), Math.floor(room + FILL_HAIR_PX))) / HALF;
+      if (wider > 0) next[at] = { ...next[at]!, box: [x - wider, y, w + wider + wider, h] };
+    }
     return all ?? els;
   };
   const elements = laid(file.elements, null);
@@ -2055,7 +2114,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     const tail = deepTail(size, item.weight);
     const face = tail === null ? null : kit.face(plate);
     if (tail === null || face === null) return;
-    const fades = plate.kind !== 'text' && plate.piece !== undefined && FADE_PLATES.has(plate.piece.part);
+    // A clear row of a face that fades to its foot, and of a plate laid by its word's box, is a whole row (`lineKeeps`).
+    const fades = boxed || (plate.kind !== 'text' && plate.piece !== undefined && FADE_PLATES.has(plate.piece.part));
     const lit = litRows(face, fades);
     // (ii) So many rows short of 2 clear under a tail: the line is the highest that leaves exactly 2, and no higher.
     // A TAIL MAY STAND ON THE BOTTOM SHADE of the plates so named (`SHADE_PLATES`; the lead's ruling of 10:06 AM MT on the chest's name strips: "so long as

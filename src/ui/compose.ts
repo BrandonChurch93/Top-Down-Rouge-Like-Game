@@ -1362,12 +1362,14 @@ export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as 
 
 /**
  * A FILE WITH ITS BOXED PLATES LAID (src/ui/strip-words.ts `boxedPlates`; src/ui/tail-plates.json `boxed`), as `compose` lays it in a window before anything else:
- * the word of a plate is the file's own (its key's words in the game's text, its size at the file's Text size in the window's pixels, its style's weight).
+ * the word of a plate is the file's own (its key's words in the game's text, its size at the file's Text size in the window's pixels, its style's weight, its line's width by the widths' table).
  */
 export function boxedIn<F extends LayoutFile>(carried: F, lay: WindowLayout, options: Pick<ComposeOptions, 'words' | 'nameOf'>): F {
   return boxedPlates(carried, (el) => {
     const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
-    return said === null || el.size === undefined ? null : { said, sizePx: sizeAt(el, carried) * lay.pxPerUnit, weight: textPaint(el.style).weight };
+    if (said === null || el.size === undefined) return null;
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return { said, sizePx: sizeAt(el, carried) * lay.pxPerUnit, weight: textPaint(el.style).weight, widePx: measure === null ? null : measure(said, sizeAt(el, carried)) * lay.pxPerUnit };
   }, lay.pxPerUnit);
 }
 

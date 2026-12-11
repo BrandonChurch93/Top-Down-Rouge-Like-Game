@@ -113,7 +113,9 @@ function judge(file: string, parts: readonly string[], before: readonly LayoutEl
   });
   // What moved went with a grown plate's edge: a piece that stood over it up by as much as its top, one that stood under it down by as much as its foot.
   for (const piece of moved) {
-    const with_ = grown.some((p) => across(piece.was, p.was) && ((piece.by < 0 && footOf(piece.was) <= p.was[1] + SAME && Math.abs(piece.by + p.up) <= SAME) || (piece.by > 0 && piece.was[1] >= footOf(p.was) - SAME && Math.abs(piece.by - p.down) <= SAME)));
+    // ... or with a piece that went with it: what is pushed pushes on what stands in its own columns.
+    const pushed = (p: { was: Box }): boolean => across(piece.was, p.was) || moved.some((other) => other !== piece && Math.abs(other.by - piece.by) <= SAME && across(piece.was, other.was) && across(other.was, p.was) && (piece.by < 0 ? footOf(piece.was) <= other.was[1] + SAME : piece.was[1] >= footOf(other.was) - SAME));
+    const with_ = grown.some((p) => pushed(p) && ((piece.by < 0 && footOf(piece.was) <= p.was[1] + SAME && Math.abs(piece.by + p.up) <= SAME) || (piece.by > 0 && piece.was[1] >= footOf(p.was) - SAME && Math.abs(piece.by - p.down) <= SAME)));
     if (!with_) faults.push(`${file}: ${piece.name} moved ${piece.by} with no boxed plate's edge`);
   }
   // No piece is laid on another: two pieces of a list that stood clear of each other, one over the other, still do; two that lay on each other lie no deeper.
@@ -203,11 +205,12 @@ describe.skipIf(Object.keys(BOXED).length === 0)('a plate laid by its word\'s bo
     expect(told(words.filter((w) => !w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
   }, BOXED_MS);
 
-  // ACROSS. A plate takes what room it has, a half unit at a time and as much at each side; one with less room than its letters ask keeps none (the pill beside a name on a phone).
-  it('the lit flat face stands whole over the letters: the word of such a plate stands between the face\'s ends at the first and the last row of its flat, or its plate has taken all the room across there is', () => {
+  // ACROSS. A plate takes of the room it has a half unit at a time and as much at each side, and no more at a side than it leaves there: one that could take a half unit more and still leave as much has room left.
+  it('the lit flat face stands whole over the letters: the word of such a plate stands between the face\'s ends at the first and the last row of its flat, or its plate has taken of the room across all that it may, as much as it leaves', () => {
     const tight = words.filter((w) => w.beside !== null && w.beside < 0);
     const wider = plates.filter((p) => p.wider > SAME);
-    const left = tight.filter((w) => plates.some((p) => p.file === w.file && p.text === w.text && p.room >= 1 / HALF - SAME));
+    // The word's own plate where a file lays two of one word: every plate of that word in the file has the room.
+    const left = tight.filter((w) => plates.filter((p) => p.file === w.file && p.text === w.text).every((p) => p.room - p.wider / HALF >= 1 - SAME));
     console.log(`boxed-plates: ${wider.length} plates made wider, by ${Math.max(0, ...wider.map((p) => p.wider))} units at most; ${tight.length} words whose letters stand in a corner's columns, by ${Math.max(0, ...tight.map((w) => -w.beside!)).toFixed(1)} px at most; ${left.length} of them on a plate with room across left`);
     expect(words.filter((w) => w.beside === null).map((w) => `${w.file} ${w.text}`)).toEqual([]);
     expect(wider.length).toBeGreaterThan(0);
