@@ -4,6 +4,33 @@ Every claim is MEASURED (run by F: the command and the number), STATED (read, no
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
+## R45, THE HART'S PALE ARROW (kit/REQUESTS.md l.61; written Dec 11, 2026, 1:55 AM MT)
+
+- MEASURED: RED 0550b8c2c41bca0b5f566be9535c8a1d26427b2a, tests/scenes/level/cutoff-arrow.test.ts 1 of 5; the CURE over it, 5 of 5. tsc 0.
+- MEASURED after the cure: tests/scenes, three files of tests/world/effects and 42 outside readers of SceneModel: 327 files passed, 2 skipped, 3 failed; 2182 tests passed, 11 failed, 2 expected fail, 17 skipped. The 3 red files are the join's with the fifth, the same as at 1b9dfa0c (the entry below).
+- FILES: src/scenes/level/cutoff-arrow.ts (new: CUTOFF_SNAP l.39, CUTOFF_NAMES l.41, cutoffTold l.51, cutoffArrowSize l.67, CutoffArrows l.72); src/scenes/level/model.ts l.1322, l.1800, l.2397, l.5515.
+- STATED by the boss roles' builder, 1:39 AM MT: yes to read end, gap, until by name under BRAMBLE_CUTOFF_KEY (src/sim/boss/runner-la2.ts l.60) and to begin at bossBeat B643; the three are never cleared; gap can be null on a legal link; a tell cut after the snap is UNKNOWN to him.
+- STATED by the effects' painter, 1:43 AM MT: the look cutoff_arrow is his, a burst in src/world/effects/strays.ts; he holds the row after R192, a working look under the guard of sc44.
+- A PLAYER SEES, today: nothing new; no painter answers for the look yet (lookFor). With his row: a pale arrow from the wall's inside end to the gap, from the snap to the wall's last tick.
+- PICK 1: no gap, no arrow (cutoff-arrow.ts l.23). Reason: an arrow needs a place to point at. Undo: list it with x2, y2 the end's own.
+- PICK 2: from the snap to the wall's last tick (l.26). Reason: the card names the beat it shows on and none it goes on; the rest of the tell is too short to read a way out by. Undo: end it at the name from.
+- PICK 3: it ends early with its fight, with the Hart's body, or where until is told anew (l.29). UNKNOWN: a tell cut after the snap.
+- PICK 4: size is the radius of the wall's disc, the card's number of R1 (l.67). Reason: the painter can begin the arrow at the disc's rim. Undo: drop the size.
+- PICK 5: listed with the flick's leg, over every body (model.ts l.5515). Reason: the lines of a tell are read over the bodies here, and the knight rides to the gap. Undo: move the block.
+- NOT RUN: the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
+## R192, THE PYRE NOVA'S RING LISTED TWICE (kit/REQUESTS.md l.208; on agent/scene-pyre-over, not on this line; written Dec 11, 2026, 1:55 AM MT)
+
+- MEASURED: RED 7b86350aa5ad8a3416ae041a64b43626190abf9b, tests/scenes/level/pyre-ring-over.test.ts 0 of 3; CURE 5606db2d8c70d715be5ad53c53f71db285c5ab1c, 3 of 3. Two over the contract builder's 88cec70575a9bf4ee7c50d18a04582297dc766f0 (the word over on kind shape).
+- MEASURED there, a worktree with no assets-src: tests/scenes 254 files passed, 1 failed (hunt-mark-ground.test.ts, 2 tests), turned and passed after; 42 outside readers and 3 effects files: 36 passed, 2 skipped, 7 failed, all 16 errors a missing file of assets-src. tsc 105 lines, the seat's count, none in scenes.
+- TESTS TURNED, 2, each in its count of shapes and its find of the ring: tests/scenes/level/pyre-ring-ground.test.ts, tests/scenes/level/hunt-mark-ground.test.ts.
+- PICK 1: the Nova's ring alone; the Maelstrom's rings and the Wild Hunt's mark stay once. Reason: R192 names the one. Undo: a row of SHAPES_OVER_TOO.
+- PICK 2: a list of its own beside SHAPES_UNDER_THE_MARKS. Undo: fold the two.
+- PICK 3: the second listing in every picture that holds the first, live and kept, among the shapes over the bodies in the rules' own order.
+- PICK 4: this entry is written here and not on that branch. Reason: to tie no knot in this file at the join.
+- STATED by the effects' painter, 1:34 AM MT: he builds his half (far half on the first, near half on the one with over) on his own chain; the two land together.
+- NOT RUN: tests/world/effects/pyre.test.ts, the whole test list, a build, any picture. MANIFEST, stored rides, pictures: none moved.
+
 ## THE MERGE OF 95f49686 UNDER agent/scene-dead (sc206; written Dec 11, 2026, 1:15 AM MT)
 
 - MEASURED: the merge is 1b9dfa0cb2ce172ad34cb99e8072de26b3dec85a, parents fa2ff3042b24a733378fcf172525bb1673e8600f and 95f49686d61c2972f474f5975d2114d98d05dad4; one merge, no rebase. It stands over main caf5e0f39584da7758476ae93e2bed3e05424660, none behind.

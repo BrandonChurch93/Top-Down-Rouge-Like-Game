@@ -40,6 +40,7 @@ import type { PropSignal } from './prop-sounds';
 import { BARRIER_FALLING, SkylordBlocks, droppedBlock, fallingBlock } from './skylord-blocks';
 import { DEAD_FUSE_KIND, DEAD_FUSE_LOOK, DEAD_FUSE_SMOKE, deadFuseLifeTicks, isDeadFuseLook, isDeadFusePop } from './dead-fuse';
 import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from './stray-coins';
+import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
 import { hasBar } from './standard-bar';
 import { BEAT_STRIKE, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
@@ -1038,6 +1039,8 @@ export class SceneModel {
   private readonly strayCoins = new StrayCoins();
   /** The leg of the Knife Flick the Runner tells now (flick-leg.ts; kit/REQUESTS.md R161). */
   private readonly flickLegs = new FlickLegs();
+  /** The Hart's pale arrow of the link that stands (cutoff-arrow.ts; kit/REQUESTS.md R45). */
+  private readonly cutoffArrows = new CutoffArrows();
   private readonly props = new PropSounds();
   private readonly brokenProps = new BrokenProps();
   private readonly goneBarriers = new GoneBarriers();
@@ -1316,6 +1319,7 @@ export class SceneModel {
     this.effects = [];
     this.strayCoins.reset();
     this.flickLegs.reset();
+    this.cutoffArrows.reset();
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
@@ -1791,6 +1795,9 @@ export class SceneModel {
     // the hand at the body's place on that tick, to the tick before the release. Read on every telling: it
     // is the rules' own clock, and a tick told again while the world stands changes nothing.
     this.flickLegs.tick(state.boss, now, state.boss === null ? null : enemyById(state, state.boss.enemyId)?.pos ?? null);
+    // THE HART'S PALE ARROW (cutoff-arrow.ts; kit/REQUESTS.md R45): begun by the Hart's own word (onEvent,
+    // bossBeat), it ends here with its fight, with the Hart's body or with a wall told anew.
+    this.cutoffArrows.tick(state.boss, now, state.boss !== null && enemyById(state, state.boss.enemyId) !== undefined);
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
@@ -2385,6 +2392,12 @@ export class SceneModel {
         else this.chestRing(e.tick, e.pos.x, e.pos.y);
         break;
       case 'bossBeat': {
+        // The Hart's snap on the last beat of a linked tell (cutoff-arrow.ts; kit/REQUESTS.md R45): the
+        // arrow's first tick, said by the fight's own body.
+        if (e.moment === CUTOFF_SNAP) {
+          if (state.boss !== null && e.id === state.boss.enemyId) this.cutoffArrows.heard(state.boss, state.clock.tick);
+          break;
+        }
         // The Ogre's shuffle step (kinds.ts, RING_SHUFFLE_DUST: the effects' painter's row of Dec 7, 2026,
         // 7:10 AM MT): one puff where the step fell, for the life of the step's cue. Its place, its size and
         // its bearing are the state's own of this tick and are never moved after; its sign is reckoned from
@@ -5490,6 +5503,22 @@ export class SceneModel {
       it.y2 = leg.y2;
       it.look = FLICK_LEG_LOOK;
       it.t = clamp01((now + a - leg.first) / this.flickLegs.legTicks());
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
+    }
+
+    // THE HART'S PALE ARROW (cutoff-arrow.ts; kit/REQUESTS.md R45): one burst of the look `cutoff_arrow` with
+    // the fight's number, from the wall's inside end to the gap, its share by the rules' clock, where a
+    // painter answers for the look (NO STAND-IN).
+    // PICK (R45 names no place in the order): with the leg, over every body. The lines of a tell are read
+    // over the bodies in this game (the edges of a danger mark, above), and the knight rides to the gap the
+    // arrow points at. To undo: move this block.
+    const arrow = this.cutoffArrows.shown(now);
+    if (arrow !== null && lookFor(CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, '') !== null) {
+      const it = this.item(CUTOFF_ARROW_KIND, arrow.fight, arrow.x, arrow.y, cutoffArrowSize());
+      it.x2 = arrow.x2;
+      it.y2 = arrow.y2;
+      it.look = CUTOFF_ARROW_LOOK;
+      it.t = clamp01((now + a - arrow.first) / (arrow.until - arrow.first));
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
 
