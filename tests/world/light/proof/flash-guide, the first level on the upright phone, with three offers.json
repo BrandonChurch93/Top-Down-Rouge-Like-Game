@@ -242,6 +242,78 @@
     "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 178
    }
   },
+  "slower": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 6,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 124200,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 59400,
+    "thatWithinOneField_px": 58500,
+    "thatWithinOneField_cssPx2": 6500,
+    "shareOfTheSafeArea": 0.298,
+    "thatSecondBeginsAtStep": 2,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 90900,
+    "thatInCssPx2": 10100,
+    "shareOfTheSafeArea": 0.463,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 123,
+    "mostPxOfSaturatedRedOnOnePicture": 37089,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 25200,
+     "withinOneField_px": 25200,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.59",
+    "theWholeAreaOfTheWorstSecond_mm2": 181.6,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 178
+   }
+  },
   "weaker": {
    "replay": null,
    "rideAs": null,
@@ -267,6 +339,78 @@
    "mostFlashesOfABlockInAOneSecondPeriod": 6,
    "byThePlace": {
     "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 94500,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 49500,
+    "thatWithinOneField_px": 48600,
+    "thatWithinOneField_cssPx2": 5400,
+    "shareOfTheSafeArea": 0.247,
+    "thatSecondBeginsAtStep": 0,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 90000,
+    "thatInCssPx2": 10000,
+    "shareOfTheSafeArea": 0.458,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 170,
+    "mostPxOfSaturatedRedOnOnePicture": 38446,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 25200,
+     "withinOneField_px": 25200,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.59",
+    "theWholeAreaOfTheWorstSecond_mm2": 151.3,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 163
+   }
+  },
+  "both": {
+   "replay": null,
+   "rideAs": null,
+   "flashing": null,
+   "sceneReduce": null,
+   "pictures": 180,
+   "steps": [
+    0,
+    179
+   ],
+   "ticks": null,
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 6,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 93600,
     "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 49500,
     "thatWithinOneField_px": 48600,
     "thatWithinOneField_cssPx2": 5400,
