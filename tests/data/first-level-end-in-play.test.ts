@@ -329,11 +329,26 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(hands.length).toBeGreaterThan(early);
     expect(hands.map((h) => h.e.handNo)).toEqual(hands.map((_, i) => i + 1));
     // A level earned in live play opens its hand on its own tick (a hand stops the world's clock); the levels
-    // of the Clear open none (exact rules F4, l.85).
+    // of the Clear open none (exact rules F4, l.85). But one earned in the fall of a middle boss opens its hand
+    // on the tick the fall ends (the keeper's row O3029; the lead's ruling of Dec 11, 2026, 1:06 AM MT: "No hand
+    // opens during the ... steps of his death; a level earned in them ... opens its hand on the step the fall
+    // ends"). The fall: from the tick of a `bossKilled` that is not `last`, for the ticks of
+    // boss_death_hitstop_s and boss_death_fall_s together (game-plan/ENEMIES-bosses.md l.223). The kill's own
+    // tick is inside it; the tick it ends is outside, and a level earned on that tick opens its hand there as
+    // any other.
     const clear = of(events, 'bossKilled').find((k) => k.e.last)!.e.tick;
     const earned = of(events, 'levelEarned');
     const live = earned.filter((l) => l.e.tick < clear);
-    expect(hands.map((h) => h.e.tick)).toEqual(live.map((l) => l.e.tick));
+    const fall = ticksOf(settingNumber('boss_death_hitstop_s') + settingNumber('boss_death_fall_s'));
+    const falls = of(events, 'bossKilled').filter((k) => !k.e.last).map((k) => k.e.tick);
+    const opensOn = (tick: number): number => {
+      const killed = falls.find((k) => tick >= k && tick < k + fall);
+      return killed === undefined ? tick : killed + fall;
+    };
+    expect(hands.map((h) => h.e.tick)).toEqual(live.map((l) => opensOn(l.e.tick)));
+    // Neither arm is empty on this ride: a level of it is earned in a fall, and one outside every fall.
+    expect(live.filter((l) => opensOn(l.e.tick) !== l.e.tick).length).toBeGreaterThan(0);
+    expect(live.filter((l) => opensOn(l.e.tick) === l.e.tick).length).toBeGreaterThan(0);
     // Each hand is closed once, by a pick or a skip, before the next one opens.
     const order = events.filter((s) => s.e.type === 'handOpened' || s.e.type === 'handPicked' || s.e.type === 'handSkipped').map((s) => s.e.type === 'handOpened');
     expect(order.every((opened, i) => opened === (i % 2 === 0))).toBe(true);
@@ -485,12 +500,15 @@ describe('the first level comes to its end where the data says, in play', () => 
   });
 
   it('lays for each body he kills a gem of its own setting, and makes or loses no experience on the ground', () => {
-    const { gems } = ride();
+    const { gems, events } = ride();
     // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
     const tally = askGems(gems);
     expect(tally.exact).toBeGreaterThan(0);
     expect(tally.settlingSteps).toBeGreaterThan(0);
     expect(tally.settled).toBeCloseTo(0, 6);
+    // Every death of a boss that is not the level's last is asked its shower of gems (row O2979), and there is one.
+    expect(tally.showers.length).toBe(of(events, 'bossKilled').filter((k) => !k.e.last).length);
+    expect(tally.showers.length).toBeGreaterThan(0);
     console.log(`first level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
   }, RUNS_THE_LOOP_MS);
 

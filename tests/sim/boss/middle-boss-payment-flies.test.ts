@@ -28,8 +28,10 @@
 // flies and whether the fall is over before a gem lands is NOT held: the plan gives no time for it (UNKNOWN).
 // The last boss of a level is not judged (exact-rules F4: no hand is queued from Clear on).
 // PICK: the one ride the row names and no other stored ride (a whole ride a file; the others add minutes and
-// no other clause). To undo: this file and its two rows of tests/tools/skips.list.ts.
+// no other clause). To undo: this file and its row of tests/tools/skips.list.ts.
 // THE CURE is the boss builder's (src/sim/boss/index.ts) and A MOVER: every stored ride with a killed boss.
+// CURED on agent/boss_builder-o2979 (Dec 11, 2026): the `it.fails` below was turned into a plain `it` by the
+// bosses' builder with the cure, and its row left tests/tools/skips.list.ts; the group's skipIf row stays.
 // No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import type { ReplayFile, SimEvent } from '../../../src/sim/contract/index';
@@ -102,7 +104,7 @@ describe.skipIf(ride === undefined || !ofThisDataSet(ride.file))(`row O2979 on $
     expect(kills().filter((k) => !k.last).length).toBeGreaterThan(0);
   }, WHOLE_RIDE_MS);
 
-  it.fails('OWED (row O2979): on the step a middle boss is killed nothing of the fight\'s payment is credited (it is paid as a shower of gems that fly to him, BALANCE.md l.369; experience is applied when collected, exact-rules B1) and no hand opens over his fall', () => {
+  it('row O2979, cured (the bosses\' builder\'s `die`, SHOWER_FLIES): on the step a middle boss is killed nothing of the fight\'s payment is credited (it is paid as a shower of gems that fly to him, BALANCE.md l.369; experience is applied when collected, exact-rules B1) and no hand opens over his fall', () => {
     expect(kills().filter((k) => !k.last).flatMap(faultsOf)).toEqual([]);
   }, WHOLE_RIDE_MS);
 });

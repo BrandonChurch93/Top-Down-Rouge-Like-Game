@@ -1,5 +1,59 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 138: ROWS O2979 AND O3029: A MIDDLE BOSS'S PAYMENT FLIES AS A SHOWER, AND HIS FALL IS SEEN WHOLE
+
+WRITTEN 2:40 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o2979, this
+report's commit, over main caf5e0f3 with five heads joined, in four merges: floor reader 8's red 5a10abc4
+(O2979), the contract's `flies` 457e72c5, the field's reading of it 20a96e3e, the contract's `falling` with the
+loop's line 4f5f7e2a, floor reader 8's red bb606d69 (O3029). Never rebased, never forced. A MOVER.
+
+WHAT IS BUILT (src/sim/boss/index.ts):
+- O2979 (the lead's bb62): on the tick a middle boss is killed nothing of the payment is credited. Its worth,
+  fixed on that tick, is laid as gems with the contract's word `flies`; the field credits each on arrival.
+- O3029 (the lead's bb64, bb66): `falling(state, ctx)`, true from the kill's tick for the ticks of
+  boss_death_hitstop_s and boss_death_fall_s together (68 today), false on the tick the fall ends. The loop
+  asks it ahead of a chest and of a hand. It reads and writes nothing. Not for the last boss, a lord, a
+  Runner that got away.
+- One line of the lords' builder, with his yes of 2:07 AM: src/sim/boss/lords/index.ts hands `falling` on.
+
+MY PICKS (rule 24), each with its undo:
+1. The shower lies as a Runner's ring gems do: `runner.escape_gem_count` gems on the circle of the fight's
+   ring wall, evenly spaced, each the same share. Undo: one gem of the whole worth at the body's place.
+2. The last boss is credited at once, as before (the level clears on that tick; exact-rules F4). Undo:
+   `fight.last` out of the test in `die`.
+Switches: SHOWER_FLIES (false: credited at once on the kill's tick), FALL_HOLDS_HANDS (false: `falling`
+never holds).
+
+MEASURED, each of the 23 stored rides played anew (a probe, moved out to /tmp/q18 after its run):
+- 15 move, 8 do not (no middle boss killed). With O3030's hash (a7b42134, its own head) 20 of 23 move.
+- The hand opens on the step kill + 68 in 14 of the 15: replays la1-1-all-seed-0 19566, la1-1-none-seed-0
+  21626, la7-5-all-seed-0 17174; judged la1-1-none 20261202 ipad 26737, phone-sideways 26711, phone-upright
+  26424, wide 26438; 20261203 phone-upright 19396, wide 20018; la1-10-all 20261203 ipad 19976; la1-5-none
+  20261202 phone-upright 17448, wide 17018; 20261203 ipad 15038; 20261206 phone-upright 16785.
+- The Powder-Badger of replays/la1-5-all-seed-0 (kill on step 15428, tick 15088): the chest touched in the
+  fall opens on step 15496 (kill + 68, tick 15156). The file's prompts no longer fit it, so the ride stands
+  under the chest to its end. With the prompts given late (21 steps after each ask, as the file's bot): the
+  chest closes on step 15559 and the first hand opens on that step, the second on 15580, both on tick 15156;
+  play goes on at step 15601.
+- After the first moved checkpoint a stored ride's inputs fit the play no longer: the rides are to be
+  recorded anew in the mover's round.
+
+NOT KNOWN / NOT HELD: at an end that is no Clear a shower still in the air is not credited (the field's
+word, R235). A share laid when the ground is at gem_merge_over joins the nearest large gem, which then flies
+with all it held (the same). The notes of rides under tests/lands/*/rides were written before the rows.
+
+FILES OF OTHER HANDS CHANGED, each with its owner's yes: tests/data/gems-asked.ts, one expect each in
+tests/data/first-level-end-in-play.test.ts and three-fight-level-in-play.test.ts, and l.332 on of the first
+(the pipeline's); tests/sim/weapons/unseen_ticks.test.ts l.294 and `paid` (the weapons'); tests/sim/boss/
+middle-boss-payment-flies.test.ts and middle-boss-fall-no-hand.test.ts with three rows out of
+tests/tools/skips.list.ts (floor reader 8's); src/sim/boss/lords/index.ts, one line (the lords').
+
+RUN, niced, one at a time: tests/sim/boss whole, 349 files passed, 5 skipped, 6076 tests passed, 131
+skipped, 9 todo; tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts, 104 files
+passed, 1 skipped, 1597 tests passed, 19 skipped (the lords' rule); tests/data's two files (18 and 10),
+unseen_ticks (6), tests/sim/loop, tests/sim/contract, tests/tools, stub-beside-real, the field's gem-flies:
+187 files, 2006 passed, 1 skipped; tsc 0; the skips check passes. NOT RUN: the whole test list.
+
 ## J 120: LAND 3, THE KEEPER'S ROW O2624: THE LIP OF THE BELLSIDE SINKHOLE IS SOUGHT ALONG THE BELL-ARM HALF OF THE RIM, NOT AT ONE PLACE
 
 WRITTEN 6:16 AM, Dec 10, 2026 MT (the clock read by `date`). THE HEAD: agent/boss-39, this report's commit
