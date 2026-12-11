@@ -19,6 +19,7 @@ import { layPointedRules } from '../pointed-rule';
 import { laySaveStatus } from '../save-status-row';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
+import { bindDeviceCaps, capHolders } from '../device-caps';
 
 export const screens = ['settings'] as const;
 
@@ -221,6 +222,8 @@ const bindRows: Binder = (elements, ctx) => {
  * THE LINED WELL (the look sample's line settings 172; src/ui/lined-well.ts): every well by code of the tree is the kit's row, in its own box.
  */
 export const bind: Binder = (elements, ctx) => {
+  // THE LEGEND'S CAPS ARE THE DEVICE'S USED LAST (floor reader 7's fault 47, row O3150; src/ui/device-caps.ts): the keys' as the plain list lays them, a controller's as the list under its focus does.
+  bindDeviceCaps(capHolders(elements), ctx, { keys: SHAKE.plain, pad: SHAKE.under[0] });
   bindRows(elements, ctx);
   laySaveStatus(elements, viewIn<SettingsView>(ctx)?.save, ctx);
   layPointedRules(elements);
