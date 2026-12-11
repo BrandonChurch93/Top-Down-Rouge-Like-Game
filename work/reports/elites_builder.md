@@ -2,6 +2,79 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 126: the forty-seventh sweep, the second of the second set: 14 of 40 stood, 7 held, 1 did not end (Dec 11, 2026, 11:20 AM MT, clock read)
+
+Head: agent/elites-sweep 45c8fccdc51ea090bac4c305ee896fd2a80db1d6 (tree 2c0e9f0d, parent 2072ca3d; one file,
+tests/sim/enemies/elites/sweep-edges.test.ts, +336; no file of src). Pushed and read back at GitHub.
+Free disk 6448 MB.
+
+MEASURED on that head (11:18 to 11:19 AM): the fast folder with tests/engine-math.test.ts (real-loop and soak
+files left out) 66 files, 3288 passed, 0 failed, 1 skipped; tsc --noEmit exit 0; node tools/skips.mjs --check
+exit 0; node tools/plan-values.mjs --check exit 0. NOT RUN: the real-loop and soak files, the whole npm test,
+the build, tests/lands.
+
+THE SWEEP. Seed 47, 10:36:42 to 11:05:29 AM, alone: 40 changes of the second set (30 of play.ts, 8 of
+cards.ts, 1 of reads.ts, 1 of way.ts), 25 caught, 1 did not end, 14 stood. By operator: "/" to "*" 9 of 10
+caught; "+=" to "-=" 3 of 4 and the one that did not end; a " - 1" dropped 1 of 1; ".some(" to ".every(" 2
+of 2; "Math.abs(" dropped 1 of 1; a "!" dropped after "&&" 2 of 2, after "(" 1 of 1, after "=>" 1 of 1;
+"= false" to "= true" 3 of 3; "= true" to "= false" 1 of 1; "? 1 : -1" turned round 1 of 1; "continue;" to
+"break;" 0 of 7; "break;" to "continue;" 0 of 1; " ?? " to " || " 0 of 5. The four files equal to the kept
+copies by cmp after it, no vitest left running.
+DID NOT END: play.ts l.1291, the pools' places along a rush, "d += pool.spot" with "-=": a loop with no end;
+the tool's clock cut it at 306 s (the sandbox answered nothing for some minutes while it ran). Counted as
+caught by no test and as no survivor, as the twenty-seventh sweep's.
+
+HELD, seven, each red with its change and green without (MEASURED 11:16 AM, the changed line printed with
+its operator marked before the run):
+- play.ts l.725, `tend`, the "continue;" of a mark spent with its landed group, with "break;": "each mark of
+  the landed group: expected [ 'spent', 'live' ] to deeply equal [ 'spent', 'spent' ]". A state written by
+  hand (the key of the veteran Witch's first pair put among the bag's landed groups while her second pair is
+  told): no ride of my folder brings the hand to a standing mark of a landed group with another mark behind
+  it (a probe that is no test: the branch is reached in none of the 128 plays).
+- play.ts l.1729, `packRidges`, "if (packed === undefined) continue;" with "break;": "the ridge's crest is
+  asked on its tick: expected +0 to be 1". A mark of another body in the list before the ridge.
+- play.ts l.1748, `packRidges`, the crumble's "continue;" with "break;": "both crests are asked on the tick:
+  expected 1 to be 2". Two ridges due on one tick (the second written by hand, a copy of the card's own),
+  the first refused by the field.
+- play.ts l.2201, `think`, "if (said === 'wait') break;" with "continue;": "tick 1: no card begins: expected
+  1 to be -1". The Huntsman nearer the rider than his Spear-Vault reaches from, the Orbit ready in its
+  stead, a double of the land rule that says wait.
+- play.ts l.2326, `tick`, the flock's "continue;" with "break;": "the whole flock: expected [ 'spent',
+  'spent', 'live', ...(2) ] to deeply equal [ 'spent', 'spent', 'spent', ...(2) ]". The Blizzard Caller
+  held, one shard spent by another hand. With the caster free `tend` ends the rest on the same tick (read,
+  not measured), so the change shows under a hold alone.
+- play.ts l.2362, `tick`, the "continue;" of a shot a wall ended, with "break;": "held tick 39, shard 2: its
+  shape". A wall on the far end of the first shard's line alone, the caster held, against a twin bed with no
+  wall.
+- cards.ts l.535, "FORWARD_LEFT = -PI / 4" with "*": the third site of the Kennel Call and of the Drift
+  Summon lay nought to the left's side. The test holds the hand's reading of "forward-left" (l.74, l.349: no
+  angle is named): as far ahead as to the left. That reading is no marked PICK in cards.ts (the PICK there
+  is of the sign of left); named here, no file of src touched.
+
+CHANGE NOTHING, seven. Each STATED by reading and by a probe that is no test (the 64 plays twice, with the
+bed's rider and with the real one that takes a hit, each card played out and 600 ticks on with both cards
+free; a hash of every hazard, the bag's lists, the links, the places, the hits and the events' count each
+tick: the same 128 hashes with each of these seven as without; six of the seven held gave the same 128
+too, so the probe is no proof by itself; the seventh, cards.ts l.535, moved 16):
+- " ?? " to " || ", four where the left side is a list, a thing or a word of yes or no: play.ts l.1078
+  `snap` ("cut ?? ..."), l.1580 ("bag.sites ?? []"); cards.ts l.689 ("c.snaps ?? false"); reads.ts l.33 (a
+  card's view or none).
+- play.ts l.629 `lay`, "... ?? h.id" with "||": no mark bears the number 0 for itself or its group (the
+  contract's count begins at 1, src/sim/contract/state.ts). HELD AS A FACT at the foot.
+- play.ts l.736 `tend`, the "continue;" of a halted rush's body mark, with "break;": a rush's body mark is
+  the last of the bag on every tick it stands. HELD AS A FACT (each card played out alone; the probe's 600
+  ticks more with both cards free found none behind it either).
+- play.ts l.2173 `think`, "if (after !== null && ...) continue;" with "break;": a card that comes after
+  another is the last of its hand. HELD AS A FACT.
+
+No fault of the game read in this sweep.
+
+TALLY, sweeps 8 to 47 (ELITES 125's figures and this sweep's): 1,063 changes, 903 caught, 2 did not end, 158
+stood: 69 held, 83 change nothing, 6 named and not held; beside them 2 made by hand, held. 1,319 rows.
+
+THE TOOL'S COUNT at seed 48, read on agent/elites-sweep: left of the second set, play.ts 137 changes on 108
+lines, cards.ts 45 on 23, reads.ts 4 on 3, way.ts 0.
+
 ## ELITES 125: the forty-sixth sweep, the first of the second set: 18 of 40 stood, 4 held; a correction of el93 (Dec 11, 2026, 10:36 AM MT, clock read)
 
 Head: agent/elites-sweep 2072ca3dbea70fc3f0bb57fff490c0dc9f0e2118 (tree 2a9b8788, parent 88e3f93d; one file,
