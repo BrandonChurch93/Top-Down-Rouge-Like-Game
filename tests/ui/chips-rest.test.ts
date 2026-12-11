@@ -17,7 +17,12 @@
 //   5. a made-up row whose words have no measure rests with a chip cut by the edge, by the least move, and no more;
 //   6. in every carried file of the Codex's two screens, bound by the screen's binder: a row of chips that pans
 //      rests with a chip cut through its word, or no move of its gaps gives it and it stands as carried;
-//   7. and in every one of them a chip is cut by the window's far edge.
+//   7. and in every one of them a chip is cut by the window's far edge;
+//   8. (row O2928) a made-up row that no move of its gaps brings to rest so is DRAWN CLOSER: every gap, and the room
+//      of every plate at each side of its word, by one whole number of units, the least that gives it; a gap of no
+//      less than one unit, a plate's room beside its word no less than half of what the file lays;
+//   9. in every carried file, bound: a row drawn closer is drawn so (every gap by the same whole units, every plate
+//      narrower by twice as much, within those two bounds), and every other row keeps its plates' widths.
 // The rows of 1 to 5 are made of the first carried row that pans: its window, its fade, its chips' widths and its
 // gap; no number of the game is typed.
 import './fit/limit-files';
@@ -70,6 +75,20 @@ function moved(row: LayoutElement, by: number): LayoutElement {
 function moves(row: LayoutElement): number[] {
   const least = Math.floor(Math.min(...gapsOf(row)));
   return Array.from({ length: least + least }, (_, i) => i + ONE - least);
+}
+
+/** The room a chip's plate has at each side of its word. */
+const roomOf = (chip: LayoutElement, file: Told): number => (chip.box![W]! - wordWidth(chip, file)!) / (ONE + ONE);
+/** A copy of the row drawn closer by `by`: every gap closer by it, every plate narrower by it at each side of its word. */
+function closer(row: LayoutElement, by: number): LayoutElement {
+  const copy = structuredClone(row);
+  chipsOf(copy).forEach((c, i) => { c.box = c.box!.map((n, at) => (at === X ? n - (ONE + ONE + ONE) * by * i : at === W ? n - (ONE + ONE) * by : n)); });
+  return copy;
+}
+/** The whole units a row may be drawn closer by: a gap of no less than one unit, a plate's room beside its word no less than half the file's. */
+function closings(row: LayoutElement, file: Told): number[] {
+  const most = Math.min(Math.floor(Math.min(...gapsOf(row))) - ONE, Math.floor(Math.min(...chipsOf(row).map((c) => roomOf(c, file))) / (ONE + ONE) + HAIR));
+  return Array.from({ length: Math.max(most, NONE) }, (_, i) => i + ONE);
 }
 
 /** The first carried row that pans, as its file lays it, with its file. */
@@ -185,5 +204,56 @@ describe('a row of chips that pans rests with a chip cut by the fade through its
       }
     }
     expect(wrong).toEqual([]);
+  }, CHIPS_REST_MS);
+
+  it('8. a row that no move of its gaps brings to rest so is drawn closer: every gap and the room of every plate at each side of its word by one whole number of units, the least that gives it', () => {
+    // The window ends one unit before a chip begins: the first such chip of the carried row for which no move of the gaps does it and a closing does.
+    const { row: carried, file: told } = carriedRow();
+    const at = chipsOf(carried).findIndex((_, k) => {
+      if (k === NONE) return false;
+      const made = rowEndingAt((r) => chipsOf(r)[k]!.box![X]! - ONE).row;
+      return moves(made).every((d) => through(moved(made, d), told).length === NONE) && closings(made, told).some((u) => through(closer(made, u), told).length === ONE);
+    });
+    expect(at, 'the carried row has a chip so placed').toBeGreaterThan(NONE);
+    const { row, file } = rowEndingAt((r) => chipsOf(r)[at]!.box![X]! - ONE);
+    const was = structuredClone(row);
+    const by = restCut(row, file);
+    expect(by, 'the gaps closed').toBeLessThan(NONE);
+    expect(Number.isInteger(by), 'by a whole number of units').toBe(true);
+    expect(closings(was, file), 'no further than a gap and a plate may go').toContain(-by);
+    expect(row, 'every gap closer by it, every plate narrower by it at each side of its word, the first chip where it stood').toEqual({ ...closer(was, -by), content_w: row.content_w });
+    expect(row.content_w, 'the row\'s width less what the gaps and the plates gave').toBeCloseTo(was.content_w! + by * (chipsOf(was).length - ONE) + (ONE + ONE) * by * chipsOf(was).length);
+    expect(through(row, file).length, 'one chip is cut through its word').toBe(ONE);
+    expect(closings(was, file).filter((u) => u < -by && through(closer(was, u), file).length > NONE), 'no smaller closing does it').toEqual([]);
+    // With no measure of a word nothing tells a plate's room: the row is left to its gaps alone (clause 5).
+    const bare = rowEndingAt((r) => chipsOf(r)[at]!.box![X]! - ONE);
+    for (const chip of chipsOf(bare.row)) delete chip.style;
+    restCut(bare.row, bare.file);
+    expect(chipsOf(bare.row).map((c) => c.box![W]), 'with no measure every plate as wide as before').toEqual(chipsOf(was).map((c) => c.box![W]));
+  }, CHIPS_REST_MS);
+
+  it('9. in every carried file of the Codex\'s two screens, bound: a row drawn closer has every gap closer by one whole number of units and every plate narrower by twice as much, a gap of no less than one unit and a plate\'s room beside its word no less than half the file\'s; every other row keeps its plates\' widths', () => {
+    const wrong: string[] = [];
+    const drawn = new Set<string>();
+    for (const [screen, bind] of SCREENS) {
+      for (const f of everyFile(screen)) {
+        const carried = [...each(f.file.elements)].filter(pans);
+        for (const el of each(boundBy(bind, screen, f.file))) {
+          if (!pans(el)) continue;
+          const as = carried.find((c) => c.name === el.name)!;
+          const narrower = chipsOf(as).map((c, i) => c.box![W]! - chipsOf(el)[i]!.box![W]!);
+          if (narrower.every((n) => n === NONE)) continue;
+          const by = narrower[NONE]! / (ONE + ONE);
+          const where = `${screen} ${f.moment} ${f.family}${f.size} "${el.name}"`;
+          drawn.add(`${screen} ${f.family}${f.size} by ${by}`);
+          if (!closings(as, f.file).includes(by)) wrong.push(`${where}: drawn closer by ${by}, which is none of ${closings(as, f.file).join(', ') || 'none'}`);
+          else if (JSON.stringify(chipsOf(el).map((c) => c.box)) !== JSON.stringify(chipsOf(closer(as, by)).map((c) => c.box))) wrong.push(`${where}: its chips do not stand as the row drawn closer by ${by}`);
+          if (moves(as).some((d) => through(moved(as, d), f.file).length > NONE)) wrong.push(`${where}: drawn closer where a move of its gaps alone gives it`);
+        }
+      }
+    }
+    console.log(`chips-rest: rows drawn closer, bound: ${[...drawn].sort().join(', ') || 'none'}`);
+    expect(wrong).toEqual([]);
+    expect(drawn.size, 'some row of the carried files is drawn closer (the three of row O2928)').toBeGreaterThan(NONE);
   }, CHIPS_REST_MS);
 });
