@@ -35,10 +35,20 @@ import '../ui/fit/limit-loop';
 // the app do, with no finger) is taken as it always was, on every form. On the page no other road reaches a
 // closed choice: keys, a controller, a number key and the mouse tell their focus first, and the focus opens.
 //
+// THE CHOICE A PLAYER OPENED IS KEPT (the lead's cm198 (2)(b) of Dec 10, 2026, 10:57 PM MT, on
+// game-plan/rulings/LR515.md l.21, (h): "nothing lost on an open hand or prompt: an open page is laid again in
+// the new family at the same moment and focus"; ruled: "The choice a player opened is kept through a turn, a
+// Pause, a Resume and back; it is not laid anew as the first"), held in the third block below in the form of
+// floor reader 4's tests/app/closed-choice-turn.test.ts for the chest. For a change of the Text size under a
+// hand the plan gives no line (read: game-plan/rulings/LR515.md, LR512.md, LR508.md): by cm198 "the same
+// holds, as a working pick", marked PICK in src/app/core.ts `handOpens`.
+//
 // NOT HELD HERE: the upright phone's open form as drawn, the built page in a browser, and the page's own keys.
 // Nothing of the game is typed: the windows, the Text sizes, the files and the hand are the game's own.
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
+import { windowRestS } from '../../src/app/open';
+import { stepHz } from '../../src/sim/index';
 import type { InputEvent } from '../../src/sim/contract/index';
 import { kids } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
@@ -48,7 +58,7 @@ import { layoutsOf } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
-import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand, windowOf } from './helpers';
+import { WINDOW_NAMES, composed, handLimit, layoutFile, makeCore, toHand, windowOf } from './helpers';
 
 type Control = Composed['controls'][number];
 /** The screens whose files lay a hand (src/ui/binders/level_up.ts, `screens`). */
@@ -469,5 +479,165 @@ describe('a closed choice is opened by a finger\'s tap alone: a card acted bare 
       landAndLift(core, cardControls(core)[last]!, said(shape));
       expect(JSON.stringify([core.ui(), core.state(), core.screen()]), said(shape)).toBe(before);
     }
+  });
+});
+
+describe('the choice a player opened is kept: through a turn of the window with its Pause and Resume and back, through the player\'s own Pause, and through a change of the Text size (LR515 (h))', () => {
+  /** The screen that stands over a turn, the control that goes on, and the player's own Pause (src/app/core.ts). */
+  const PAUSED = 'pause';
+  const RESUME = 'run.pause.resume';
+  const PAUSE = 'pause';
+  /** The steps of the rest after a window is turned in a ride (LR515 (h)), and one over. */
+  const rest = (): number => Math.round(windowRestS() * stepHz()) + [stepHz].length;
+  /** The window turned and rested, Pause seen, Resume pressed, the hand's screen standing again. */
+  function turn(core: Core, to: string, where: string): void {
+    const screen = core.screen().id;
+    core.setWindow(windowOf(to));
+    for (let n = 0; n < rest(); n++) core.step();
+    expect(core.screen().id, `${where}: Pause stands over the turn`).toBe(PAUSED);
+    expect(core.act(RESUME), `${where}: Resume is taken`).not.toBe('none');
+    core.step();
+    expect(core.screen().id, `${where}: the hand's screen stands again`).toBe(screen);
+  }
+  /** The picture's items and controls, as words. */
+  const picture = (core: Core): { items: string; controls: string } => { const p = composed(core); return { items: JSON.stringify(p.items), controls: JSON.stringify(p.controls) }; };
+  /** True where the file of the hand on the screen is one open. */
+  const oneOpenNow = (core: Core, scale: number): boolean => { const elements = carriedOf(core, scale).elements; return besideOf(elements) !== undefined || laysClosed(elements); };
+  /** A core at a one open shape with its last choice opened by a tap; the place opened and the hand's cards as words. */
+  function opened(shape: Shape, where: string): { core: Core; place: number; cards: string } {
+    const core = open(shape.window, shape.scale);
+    const place = handOf(core).length - [core].length;
+    const sent = tap(core, cardControls(core)[place]!, where);
+    expect(sent, `${where}: the tap that opens sends nothing`).toEqual([]);
+    expect(openAt(core, shape.scale), `${where}: the choice tapped is open before anything moves`).toBe(place);
+    return { core, place, cards: JSON.stringify(handOf(core)) };
+  }
+  /** What is found wrong of the open choice where the form on the screen is one open: the app's word, and where a pane is laid the rim and the pane's card. */
+  function wrongOpen(core: Core, scale: number, place: number): string[] {
+    const found: string[] = [];
+    if (saidOpen(core) !== place) found.push(`the app says ${saidOpen(core)} open`);
+    if (!hasPane(core, scale)) return found;
+    const now = laid(core, scale);
+    if (now.rim !== place) found.push(`the rim is on row ${now.rim}`);
+    if (nameSaid(now.pane) === undefined || nameSaid(now.pane) !== nameSaid(now.list[place])) found.push(`the pane says ${nameSaid(now.pane)}, the row ${nameSaid(now.list[place])}`);
+    return found;
+  }
+  const picked = (sent: InputEvent[], at: number): boolean => sent.length === [at].length && sent[0]!.type === 'pick' && (sent[0] as { position: number }).position === at;
+
+  it('a turn of the window: the choice opened stays the open one in a window that is one open too, a window of whole cards shows what a ride that opened nothing shows there, nothing is sent, and turned back the choice is open again and one tap takes it', () => {
+    const found: string[] = [];
+    let oneOpen = 0;
+    let whole = 0;
+    for (const shape of forms().open) for (const to of windows().filter((name) => name !== shape.window)) {
+      const where = `${said(shape)}, turned to ${to}`;
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+
+      turn(core, to, where);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      if (oneOpenNow(core, shape.scale)) {
+        for (const wrong of wrongOpen(core, shape.scale, place)) found.push(`${where}: ${wrong}`);
+        oneOpen += 1;
+      } else {
+        if (saidOpen(core) !== null) found.push(`${where}: where every card is whole the app says ${saidOpen(core)} open`);
+        // The same road with nothing opened: the first hand at the first window, turned the same way.
+        const bare = open(shape.window, shape.scale);
+        turn(bare, to, `${where}, nothing opened`);
+        const now = picture(core);
+        const fresh = picture(bare);
+        if (now.items !== fresh.items) found.push(`${where}: the picture's items are not those of a ride that opened nothing`);
+        if (now.controls !== fresh.controls) found.push(`${where}: the picture's controls are not those of a ride that opened nothing`);
+        whole += 1;
+      }
+
+      turn(core, shape.window, `${where} and back`);
+      expect(JSON.stringify(handOf(core)), `${where} and back: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where} and back: the ride was sent nothing`).toBe(before);
+      const back = wrongOpen(core, shape.scale, place);
+      for (const wrong of back) found.push(`${where} and back: ${wrong}`);
+      if (back.length > 0) continue;
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where} and back: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(oneOpen, 'turns into a window that is one open').toBeGreaterThan(0);
+    expect(whole, 'turns into a window of whole cards').toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('a choice is said open at once, before the page steps: by the tap that opens it and by the focus told on it; and with the hand taken and gone the app says none open', () => {
+    for (const shape of forms().open) {
+      const where = said(shape);
+      const core = open(shape.window, shape.scale);
+      const last = handOf(core).length - [core].length;
+      const row = cardControls(core)[last]!;
+      expect(core.handRest({ id: row.id, name: row.name }), where).toBe(true);
+      expect(core.handLift(), where).toBe('tap');
+      expect(core.act(row.id), where).toBe('screen');
+      expect(saidOpen(core), `${where}: after the tap, no step`).toBe(last);
+      const focused = open(shape.window, shape.scale);
+      focused.handFocus({ id: row.id, name: row.name });
+      expect(saidOpen(focused), `${where}: after the focus, no step`).toBe(last);
+      // The open choice taken: the hand goes, and with no cards laid nothing is open.
+      expect(picked(tap(core, cardControls(core)[last]!, where), last), `${where}: the open choice is taken`).toBe(true);
+      for (let n = 0; n < handLimit() && (handOf(core).length > 0 || (core.ui().handMoment ?? null) !== null); n++) core.step();
+      expect([handOf(core).length, core.ui().handMoment ?? null], `${where}: the hand is gone`).toEqual([[].length, null]);
+      expect(saidOpen(core), `${where}: with no hand laid`).toBe(null);
+    }
+  });
+
+  it('the player\'s own Pause and Resume under a hand: the choice opened is the open one after it, nothing is sent, and one tap takes it', () => {
+    const found: string[] = [];
+    for (const shape of forms().open) {
+      const where = said(shape);
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+      const screen = core.screen().id;
+      expect(core.act(PAUSE), `${where}: Pause is taken`).not.toBe('none');
+      core.step();
+      expect(core.screen().id, `${where}: Pause stands`).toBe(PAUSED);
+      expect(core.act(RESUME), `${where}: Resume is taken`).not.toBe('none');
+      core.step();
+      expect(core.screen().id, `${where}: the hand's screen stands again`).toBe(screen);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      const wrong = wrongOpen(core, shape.scale, place);
+      for (const line of wrong) found.push(`${where}, after Pause and Resume: ${line}`);
+      if (wrong.length > 0) continue;
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where}, after Pause and Resume: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('a change of the Text size under a hand (a working pick, the plan gives no line): after the page\'s step the choice opened is the open one where the new size is one open, and the app says none open where it is whole; nothing is sent; changed back, the choice is open again and one tap takes it', () => {
+    const found: string[] = [];
+    let oneOpen = 0;
+    let whole = 0;
+    for (const shape of forms().open) for (const scale of textScales().filter((other) => other !== shape.scale)) {
+      const where = `${said(shape)}, the Text size changed to ${pctOf(scale)}`;
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+
+      core.setTextSize(pctOf(scale));
+      core.step();
+      const open = oneOpenNow(core, scale);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      if (open) { for (const wrong of wrongOpen(core, scale, place)) found.push(`${where}: ${wrong}`); oneOpen += 1; }
+      else { if (saidOpen(core) !== null) found.push(`${where}: where every card is whole the app says ${saidOpen(core)} open`); whole += 1; }
+
+      core.setTextSize(pctOf(shape.scale));
+      core.step();
+      expect(taken(core).length, `${where} and back: the ride was sent nothing`).toBe(before);
+      const back = wrongOpen(core, shape.scale, place);
+      for (const wrong of back) found.push(`${where} and back: ${wrong}`);
+      if (back.length > 0) continue;
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where} and back: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(oneOpen, 'changes to a Text size that is one open').toBeGreaterThan(0);
+    expect(whole, 'changes to a Text size of whole cards').toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
   });
 });
