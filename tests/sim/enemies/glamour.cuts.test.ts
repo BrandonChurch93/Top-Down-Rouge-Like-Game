@@ -4,13 +4,15 @@
 // run, the file put back; nothing of src committed; six heavier files that ride the rule were not run
 // through, so a test of theirs may hold a line too). Each test here says the line of the plan it holds and the line
 // of the module whose cut it turns red. No fault of the module was found: the tests hold what is.
+// The last group (Dec 11, 2026, 1:04 to 1:11 AM MT) is of the Giant Gloam Hound, stood off the floor's axes.
 // Every number is read from the data: the card's measures, the settings, the bodies' own cards. A share
 // (a half, nine parts in ten) is the test's own and no number of the game.
 import { describe, expect, it, vi } from 'vitest';
-import { CLOCKWISE, addHazard } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { proseNumber } from '../../../src/data/index';
+import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
+import type { Ctx, DataId, Enemy, Hazard, LaidShape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
-import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, copyOf, copyOffset, formed, glamour, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_GIANTS, GLAMOUR_RULE, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { VIEW_OF_ONE, makeBed } from './driver';
@@ -506,5 +508,160 @@ describe('Fae Glamour: "If moving direction is zero, use the last facing" (l.594
     ruleTick(bed);
     expect(copies(bed, e)).toHaveLength(1);
     expect(gap(at(copies(bed, e)[0]!), e.pos)).toBeCloseTo(copyOffset(e), 9);
+  });
+});
+
+describe('Fae Glamour on the Giant Gloam Hound, off the floor\'s axes (ENEMIES-bosses.md l.612; glamour.ts, GLAMOUR_GIANTS)', () => {
+  // The older tests of the giant (glamour.giant.test.ts) stand it on the knight's own row, where a line of
+  // the rule that was wrong on one axis answered the same, and read a copy's end by its phase alone.
+  const [GIANT] = GLAMOUR_GIANTS as [string];
+  const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear);
+  const stepTicks = (bed: Bed): number => Math.max(1, bed.ctx.ticks(glamourMeasures().step));
+  /** The far end of the Giant Cut-in's range, by the data's name of it (addendum 010: at giant size it has no near end). */
+  const reach = (): number => proseNumber('giant_cut_in_to_L');
+
+  /** The data id of the giant's body by its shown name, as the boss finds it (the catalogue's row). */
+  function giantId(bed: Bed): DataId {
+    for (const group of Object.values(bed.data.tables.catalogue)) {
+      for (const id of group.order) if (group.items[id]!['Land']?.raw === LAND && group.items[id]!['Shown name']?.raw === GIANT) return id as DataId;
+    }
+    throw new Error(`no body "${GIANT}" of ${LAND}`);
+  }
+
+  /** The giant as the boss makes it (src/sim/boss/index.ts, the body of a fight), `off` from the knight, with `hp` of health. */
+  function giant(bed: Bed, off: Vec, hp = bed.state.view.w): Enemy {
+    const rider = bed.state.rider.pos;
+    const pos = { x: rider.x + off.x, y: rider.y + off.y };
+    return addEnemy(bed.state, {
+      body: giantId(bed), role: 'Pack Flanker', hpClass: 'Boss', form: 'giant', owner: 'boss', pos, prev: { ...pos }, vel: { x: 0, y: 0 },
+      radius: bed.data.number('enemy_giant_body_radius_L'), hurtRadius: bed.data.number('enemy_giant_hurt_radius_L'), hp, maxHp: bed.state.view.w,
+      spawnTick: bed.state.clock.tick, onScreenTick: bed.state.clock.tick, targetable: true, contact: false, contactClass: 'Hit',
+      slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+    });
+  }
+
+  /** `n` ticks of the bed with the giant standing where it is (the boss keeps its `prev`). */
+  function stand(bed: Bed, e: Enemy, n: number): void {
+    for (let i = 0; i < n; i++) {
+      e.prev = { ...e.pos };
+      bed.step(1);
+    }
+  }
+
+  const standing = (bed: Bed, e: Enemy): Hazard | undefined => copies(bed, e).find((h) => h.phase !== 'spent');
+  /** A place off both axes of the floor from the knight: a share of the view on x, the half of that on y. */
+  const aslant = (bed: Bed, share: number): Vec => ({ x: bed.state.view.w * share, y: (bed.state.view.w * share) / 2 });
+
+  it.each<Vec>([{ x: 1, y: 1 }, { x: -1, y: 1 }, { x: -1, y: -1 }, { x: 1, y: -1 }])('from the quarter %o: a giant that stands and is told no facing is shown its copy at the very point of one told to face the knight (l.594, "If moving direction is zero, use the last facing")', (q) => {
+    // glamour.ts l.474 and l.475, `beside`: the bearing to the knight on each axis. The older test asks
+    // that the copy stand square beside the line, which either side of it does.
+    const off = (bed: Bed): Vec => ({ x: aslant(bed, 1 / 6).x * q.x, y: aslant(bed, 1 / 6).y * q.y });
+    const untold = bedAt();
+    const a = giant(untold, off(untold));
+    expect(a.facing).toBeUndefined();
+    stand(untold, a, graceTicks(untold));
+    const told = bedAt();
+    const b = giant(told, off(told));
+    const len = gap(b.pos, told.state.rider.pos);
+    b.facing = { x: (told.state.rider.pos.x - b.pos.x) / len, y: (told.state.rider.pos.y - b.pos.y) / len };
+    stand(told, b, graceTicks(told));
+    expect(a.id).toBe(b.id);
+    const mine = standing(untold, a);
+    const theirs = standing(told, b);
+    expect(mine).toBeDefined();
+    expect(theirs).toBeDefined();
+    expect(at(mine!).x).toBeCloseTo(at(theirs!).x, 9);
+    expect(at(mine!).y).toBeCloseTo(at(theirs!).y, 9);
+    expect(gap(at(mine!), a.pos)).toBeCloseTo(copyOffset(a), 9);
+  });
+
+  it('a giant with no health left drops its copy as an end and no pop: no word for the sound is sent (l.598, "source death"; l.597, the pop is a touch\'s or a landed hit\'s)', () => {
+    // glamour.ts l.534, `look`: the giant's death is read before the loss of health is read as a hit.
+    const bed = bedAt();
+    const e = giant(bed, aslant(bed, 1 / 6));
+    stand(bed, e, graceTicks(bed) + appearTicks(bed) + 1);
+    const copy = standing(bed, e);
+    expect(copy).toBeDefined();
+    bed.events.length = 0;
+    e.hp = 0;
+    stand(bed, e, 1);
+    expect(copy!.phase).toBe('spent');
+    expect(copy!.own['out']).toBe('end');
+    expect(pops(bed)).toHaveLength(0);
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('a giant that stands in the list with no health left is shown no copy at all (l.598; "a giant is its fight\'s to end, and may stand in the list with no health left")', () => {
+    // glamour.ts l.593, `tick`: `e.hp <= 0`. With the bound moved a copy was laid and dropped a tick later.
+    const bed = bedAt();
+    const e = giant(bed, aslant(bed, 1 / 6), 0);
+    expect(e.hp).toBe(0);
+    // Asked on every tick: a copy laid and dropped a tick later leaves the list as it goes.
+    for (let i = 0; i < graceTicks(bed) + appearTicks(bed) + 1; i++) {
+      stand(bed, e, 1);
+      expect(copies(bed, e), `the tick ${bed.state.clock.tick}`).toHaveLength(0);
+      expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+    }
+    // Its one chance is not spent: the rule never showed it a copy.
+    expect(glamourStage(e)).toBe('none');
+  });
+
+  it('a giant is shown no copy where the module answers no seam, and is shown it on the same tick where it does ("A giant is offered a copy only where the module answers the seam")', () => {
+    // glamour.ts l.593, `!seam`. The module answers the seam now, so the older test of this line
+    // (glamour.giant.test.ts, "no copy shows where the module answers no seam") returns before it asks.
+    const bed = bedAt();
+    const e = giant(bed, aslant(bed, 1 / 6));
+    stand(bed, e, graceTicks(bed) - 1);
+    expect(copies(bed, e)).toHaveLength(0);
+    expect(bed.ctx.modules.enemies.landRuleStart).toBeDefined();
+    const mod = { ...bed.ctx.modules.enemies };
+    delete mod.landRuleStart;
+    // The bed's own context but for its list of modules: every other word of it is the bed's.
+    const seamless = Object.create(bed.ctx) as Ctx;
+    Object.defineProperty(seamless, 'modules', { value: { ...bed.ctx.modules, enemies: mod } });
+    expect(seamless.modules.enemies.landRuleStart).toBeUndefined();
+    expect(seamless.ticks(glamourMeasures().appear)).toBe(appearTicks(bed));
+    e.prev = { ...e.pos };
+    bed.state.clock.tick += 1;
+    glamour.tick!(bed.state, seamless, hostOf(bed.state, seamless));
+    expect(copies(bed, e)).toHaveLength(0);
+    glamour.tick!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx));
+    expect(copies(bed, e)).toHaveLength(1);
+  });
+
+  it('the giant\'s step walks the straight way to the copy\'s locked point off both axes, the same share of it on each tick of `GlamourStep` (l.596, "Do not teleport")', () => {
+    // glamour.ts l.766, `stride`: the giant's feet on each axis. The older test of the walk stands the
+    // giant on the knight's row, where the copy is square off it and the walk has no travel on x.
+    const bed = bedAt();
+    const far = reach() / 2;
+    const e = giant(bed, { x: far * Math.SQRT1_2, y: far * Math.SQRT1_2 });
+    stand(bed, e, graceTicks(bed) + appearTicks(bed) + 1);
+    const copy = standing(bed, e);
+    expect(copy).toBeDefined();
+    expect(formed(bed.state, copy!)).toBe(true);
+    const point = at(copy!);
+    const feet = { ...e.pos };
+    expect(Math.abs(point.x - feet.x)).toBeGreaterThan(e.radius / 100);
+    expect(Math.abs(point.y - feet.y)).toBeGreaterThan(e.radius / 100);
+    /** The card's own When from where the body stands, as the boss hands it: the knight in its range, and the lane it would lay. */
+    const ready = (): readonly LaidShape[] | null => {
+      const rider = bed.state.rider.pos;
+      const d = gap(e.pos, rider);
+      if (d > reach() || d === 0) return null;
+      const tick = bed.state.clock.tick;
+      return [{ shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: rider.x, y1: rider.y, r: e.radius }, from: tick + 1, to: tick + 2 }];
+    };
+    expect(gap(point, bed.state.rider.pos)).toBeLessThan(reach());
+    const mod = bed.ctx.modules.enemies;
+    expect(mod.landRuleStart!(bed.state, bed.ctx, e, ready)).toBe('step');
+    expect(e.pos).toEqual(feet);
+    const n = stepTicks(bed);
+    for (let i = 1; i <= n; i++) {
+      stand(bed, e, 1);
+      expect(mod.landRuleCarry!(bed.state, bed.ctx, e), `the tick ${i} of ${n}`).toBe(i < n);
+      expect(e.pos.x, `x on the tick ${i}`).toBeCloseTo(feet.x + ((point.x - feet.x) * i) / n, 9);
+      expect(e.pos.y, `y on the tick ${i}`).toBeCloseTo(feet.y + ((point.y - feet.y) * i) / n, 9);
+    }
+    expect(copy!.own['out']).toBe('used');
   });
 });
