@@ -958,13 +958,13 @@
     "banner.save": {
       "file": "kit/banner.save.png",
       "size": [
-        1337,
+        124,
         285
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1337,
+        "w": 124,
         "h": 285
       },
       "kind": "plate",
@@ -972,7 +972,7 @@
         30,
         30
       ],
-      "run": 1277,
+      "run": 64,
       "clear_from": [
         14,
         14
@@ -982,6 +982,32 @@
         14,
         14
       ],
+      "trimmed": {
+        "from": [
+          1337,
+          285
+        ],
+        "of": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
+        "scale": 1.4742199008972812,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "main_menu/cannot_save_not_approved_upright_phone_t150",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            30,
+            30
+          ],
+          "run": 1277,
+          "clear_from": [
+            14,
+            14
+          ]
+        },
+        "says": "made of 1337 x 285 px at 124 x 285: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
         "main_menu",
