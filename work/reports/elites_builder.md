@@ -2,6 +2,52 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 120: the thirty-fifth sweep, the end of the fifth pass (Dec 11, 2026, 8:44 AM MT, clock read)
+
+Head: agent/elites-sweep 4095de35bea55ff9f3cee49b15c16ab73ff22814 (tree 1c84334b), the one child of 449c4183;
+tests alone, two files (cards-window.test.ts +103, sweep-edges.test.ts +11, a note); no src. Pushed and read
+back. Free disk 6517 MB.
+
+MEASURED, the sweep (seed 35, 8:23:55 to 8:35:49 AM MT, alone): the 24 lines of play.ts the fifth pass had
+left, 24 changes no sweep had made, each against the fast folder; 22 caught, 2 stood; play.ts equal to the
+kept copy by cmp after it, no vitest left running.
+
+THE TWO:
+- HELD: play.ts l.1231, `shown`, the HUD's parts ("b.x0 - paint < p.x + p.w", to "<="): a part to the paint's
+  LEFT whose right edge lies ON the paint's side hides nothing (the hand's PICK, `inFull`: "a box that only
+  touches one being clear"). The twenty-eighth sweep held the part to the right alone.
+  BESIDE IT, MADE BY HAND AND NOT BY THE TOOL (the tool had not yet drawn them): the same line's two readings
+  up and down the screen, "b.y1 + paint > p.y" to ">=" and "b.y0 - paint < p.y + p.h" to "<=". MEASURED
+  8:39:09 and 8:39:59 AM against the whole fast folder: each green with its change (3246 passed, 1 skipped):
+  no test caught either, for every part the cases lay is the window's whole height. HELD NOW, the three in
+  cards-window.test.ts (`strip`): a strip along the window's left, top or bottom whose edge toward the paint
+  lies ON the paint's own side, to the last bit (the edge is read back through the contract's hudOverGround
+  and must BE the line): the card begins; a hair of the float over the paint, it does not. At each of the
+  four views, one card a view at the least. A first form of the left strip made no touch the float kept
+  whole at 0.75 (the test's own count of cards was 0 there and it failed for that, as it is written to):
+  the strip is now some hairs wide so the window's side lies near the line.
+  THE REDS, by /tmp/m3/red35.py, 8:41:56 to 8:42:06 AM, each on its own side alone at all four views:
+  "<=" of the left: 4 failed, "Belly Belch, Bile-Belly Troll: a strip that only touches the paint hides none
+  of it: expected false to be true"; ">=" of p.y: the four of 'below' (Crossed Hex-Wands); "<=" of p.y + p.h:
+  the four of 'above' (Crossed Hex-Wands). 16 of the 20 passed each time.
+- CHANGES NOTHING: play.ts l.1663, `crossing` ("t > (b.open ?? b.len)", to ">="): a crossing AT the end of
+  the SECOND wand's line; the twentieth sweep stated the first wand's by reading (l.138, l.139, l.147: the
+  locked point at most 4.80 L from her, the wand at most 0.95 L aside, the ray 5.20 L). STATED here by a
+  probe that is no test as well (a scratch file, removed): the Witch's Crossed Hex-Wands plain and veteran,
+  16 bearings and 6 shares of its range, 190 plays begun (2 did not begin), every hazard of 24,320 ticks:
+  the same with the change as without (one hash of 29,546,816 characters), and NOT the same with the
+  line's reach halved (the probe sees a crossing refused). 8:38 AM.
+
+MEASURED on 4095de35 (8:42:24 AM, 49.8 s): the fast folder with tests/engine-math.test.ts, 66 files, 3268
+passed, 0 failed, 1 skipped; tsc 0; node tools/skips.mjs --check 0; plan-values --check 0.
+NOT RUN: the real-loop and soak tests of the folder, the whole npm test, npm run build, tests/lands.
+
+THE TALLY, sweeps 8 to 35 (counted from the rows): 881 changes, 757 caught, 1 did not end, 123 stood: 57 held
+by a test, 61 change nothing, 5 named and not held; and 2 made by hand beside the 35th, both held. 1,137
+rows in /tmp/m3/sweep. THE FIFTH PASS (seeds 34 and 35): 64 changes, 5 stood: 3 held, 1 nothing, 1 not held
+by the lead's ruling. Every line of play.ts (417) and cards.ts (71) that bears a change has been drawn five
+times, or as often as it bears changes.
+
 ## ELITES 119: the thirty-fourth sweep, the first of the fifth pass (Dec 11, 2026, 8:23 AM MT, clock read)
 
 Head: agent/elites-sweep 449c4183f2997f3e76017182a9b79aef1cc3e4b3 (tree 233f8cdd), the one child of 35c2ca82;
