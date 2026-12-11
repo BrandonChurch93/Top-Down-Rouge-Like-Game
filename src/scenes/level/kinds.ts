@@ -62,6 +62,15 @@ export function litColour(colour: number, light: number): number {
   return (r << 16) | (g << 8) | b;
 }
 
+/** One colour and another together, channel by channel, each held at full, as an added laying over a flat one gives: nought changes nothing. */
+export function litPlus(colour: number, more: number): number {
+  if (more === 0) return colour;
+  const r = Math.min(255, ((colour >>> 16) & 255) + ((more >>> 16) & 255));
+  const g = Math.min(255, ((colour >>> 8) & 255) + ((more >>> 8) & 255));
+  const b = Math.min(255, (colour & 255) + (more & 255));
+  return (r << 16) | (g << 8) | b;
+}
+
 /** Yes or no facts of a thing, as bits of `flags`. */
 export const FLAG = {
   /** A body hit a moment ago. */
