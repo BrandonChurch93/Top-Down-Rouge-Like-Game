@@ -531,7 +531,15 @@ export const LAID_BY_CODE = {
   // menu-pictures.ts `rowAddress`). The screens are those whose carried files lay the place; they are screens of the menus, so the
   // pictures are held with the menus. Drawn by the page from the rev that brings them: no row of NOT_DRAWN_YET. The codes are the
   // data's lands less the one the menus' pack holds; tests/world/kit/ui_kit.lands.test.ts holds this list and the screens to both.
-  ...Object.fromEntries(['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'].map((code) => [`picture.${code}`, { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices'], what: 'part', by: 'src/ui/binders/resume_panel.ts showLand, the saved run\'s land on the Resume card and on the panel of the saved run; src/ui/menu-pictures.ts rowAddress' }])),
+  // THE SEVEN WAIT OUTSIDE THE PACK (the lead's rulings of Dec 10, 2026, 9:10 PM and 9:21 PM MT, kt63 and kt64): the page reads a
+  // row of this register for the ground of Mount won as well (src/ui/menu-pictures.ts `rowAddress`, `WON_GROUND`), whose box is
+  // the whole window, and would lay the card's small picture there, on a screen that does not hold it (tests/ui/
+  // menu-pictures-fill.test.ts, "a row of the kit is told on no screen but those its row says await it"). Until the page's rule
+  // answers a row of the kit only where the row is awaited, NO ROW NAMES THEM HERE, so the register and the pack hold none of
+  // them and the card of a run saved past the first land stays its plate, as before KIT 134. Their binds, their takes and their
+  // copies stay in the kit's folder as made (assets-src/ui-kit/lands/, held by its --check and by the test). THEY COME BACK BY
+  // ONE LINE HERE, a row for each code of the folder's record laid by `src/ui/binders/resume_panel.ts showLand` on the screens
+  // whose carried files lay the saved run's land, and by this script run once.
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names

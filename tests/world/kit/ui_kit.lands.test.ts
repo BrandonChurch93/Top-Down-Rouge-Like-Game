@@ -29,21 +29,32 @@
 // NOT HELD HERE: a look. The copy is reduced and lossy (assets-src/ui-kit/lands/make.py); nobody has judged it in
 // its place. And the painting at the size the Land view, the World Map and Mount won name: it is no row of the
 // kit and waits on a hold by screen; no code names a land's own picture on the Land view yet.
+//
+// THE SEVEN WAIT OUTSIDE THE PACK (the lead's rulings of Dec 10, 2026, 9:10 PM and 9:21 PM MT, kt63 and kt64). On the
+// join of the fifth round the page read a row of the kit's register for the ground of Mount won as well (src/ui/
+// menu-pictures.ts `rowAddress`, `WON_GROUND`): the card's picture of 494 px across over a box that is the whole
+// window, on a screen the row does not name (tests/ui/menu-pictures-fill.test.ts: "a row of the kit is told on no
+// screen but those its row says await it", RED there). Until the page answers a row of the kit only where the row
+// is awaited, the pictures stay in the kit's folder and no row, no file and no byte of them is in the pack; the
+// card of a run saved past the first land stays its plate, as before KIT 134.
+// HELD HERE WHILE THEY WAIT: every land of the data has its picture in the menus' pack or made in the kit's folder,
+// and none of the folder's is in the kit's pack by any name; each copy is still the approved key picture of its
+// land whole at the largest draw of its place (so the day the rule lands they ship as they lie); no screen waits
+// for one and no code is said to lay one; the page answers the place of a run saved on such a land with the row's
+// name and NO address. The four lines that held them shipped are turned, not dropped: each says what it held.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LAID_BY_CODE, LAYOUTS, ROOT, SRC, build, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
-import { groupOf } from '../../../src/app/doorways/picture-memory.mjs';
 import { levels } from '../../../src/data/index';
 import { pictureOf } from '../../../src/ui/binders/resume_panel';
-import { addressOf } from '../../../src/ui/kit-register';
 import type { KitRegister } from '../../../src/ui/kit-register';
 import { menuPicture, readSheets } from '../../../src/ui/menu-pictures';
 import { referenceSize } from '../../../src/ui/window-rule';
 import type { Family } from '../../../src/ui/window-rule';
 
-type Row = { file: string; size: [number, number]; kind: string; status?: string; hold?: string; bound?: string; take?: string; take_from?: string; take_sha256?: string; awaited_by?: string[]; asked_by?: string[]; copy_of?: string };
+type Row = { file: string; size: [number, number]; kind: string; status?: string; hold?: string; sha256?: string; bound?: string; take?: string; take_from?: string; take_sha256?: string; awaited_by?: string[]; asked_by?: string[]; copy_of?: string };
 type Element = { name?: string; picture?: string; crop?: number[]; box?: number[]; children?: Element[] };
 type Land = { take: string; take_from: string; take_sha256: string; take_size: [number, number]; size: [number, number]; bytes: number; sha256: string };
 
@@ -56,9 +67,8 @@ const RECORD = 'lands.json';
 const SCRIPT = 'make.py';
 /** The head of a row's name for a picture laid whole (src/ui/menu-pictures.ts `WHOLE_ROW`). */
 const WHOLE = 'picture.';
-/** The kind of each, the hold of the menus' pictures, and the word of a copy nobody has judged in its place. */
+/** The kind of each, and the word of a copy nobody has judged in its place. */
 const KIND = 'piece';
-const HOLD = 'menus';
 const STATUS = 'not approved';
 const SHIPS_AS = '.webp';
 /** The approved pictures' folder and its list of hashes. */
@@ -67,8 +77,6 @@ const MANIFEST = 'references/approved/MANIFEST.sha256';
 /** The menus' pack, and the folder the site is built from. */
 const MENUS_PACK = 'public/assets/pictures/pack.json';
 const SITE = 'public';
-/** The folder of the kit's pack under the site, as the ledger of picture memory reads a picture's path (from `public/`). */
-const PACK_AT = 'assets/ui/';
 /**
  * The place of the saved run's land, by the names the carried files give it (src/ui/binders/resume_panel.ts
  * `LAND_PICTURE`: "/^((?:tile )?(?:saved run|Resume card) picture, )([^ ]+)(.*)$/"; src/ui/menu-pictures.ts `CARD`
@@ -124,36 +132,41 @@ function copySize([w, h]: [number, number]): [number, number] {
 }
 
 describe('the paintings of the lands the menus\' pack does not hold (O2616)', { timeout: READS_MS }, () => {
-  it('holds a picture of every land of the data in one pack and in one alone: the menus\' pack or the kit', () => {
+  it('holds a picture of every land of the data in the menus\' pack or made in the kit\'s folder, in one alone; and while the seven wait, none of the folder\'s is in the kit\'s pack', () => {
     expect(made.faults).toEqual([]);
     expect(codes.length).toBeGreaterThan(0);
     expect(owed.length).toBeGreaterThan(0);
     expect(owed.length).toBeLessThan(codes.length);
     for (const code of codes) {
       const name = `${WHOLE}${code}`;
-      expect(sheets.some((s) => s.name === name) !== (parts[name] !== undefined), `${name}: in the menus' pack ${sheets.some((s) => s.name === name)}, in the kit ${parts[name] !== undefined}`).toBe(true);
+      // In the menus' pack, or made in the kit's folder and bound there: one of the two and never both.
+      const folded = binds[name]?.piece === `${DIR}/${name}${SHIPS_AS}` && existsSync(join(dir, `${name}${SHIPS_AS}`));
+      expect(sheets.some((s) => s.name === name) !== folded, `${name}: in the menus' pack ${sheets.some((s) => s.name === name)}, in the kit's folder ${folded}`).toBe(true);
+    }
+    // WHILE THEY WAIT: the kit's pack holds no row of one and no file with the bytes of one, under any name.
+    const shipped = new Set([...made.files.values()].map((bytes) => sha(bytes)));
+    for (const code of owed) {
+      const name = `${WHOLE}${code}`;
+      expect(parts[name], `${name}: a row of the register while the seven wait`).toBeUndefined();
+      expect(shipped.has(sha(readFileSync(join(dir, `${name}${SHIPS_AS}`)))), `${name}: its bytes lie in the kit's pack while the seven wait`).toBe(false);
     }
   });
 
-  it('ships each as the approved key picture of its land whole, as large as the largest draw of its place and no larger: a piece held with the menus, from a byte copy of the approved picture held to that folder\'s list of hashes', () => {
+  it('keeps each made as the approved key picture of its land whole, as large as the largest draw of its place and no larger: a piece of the kit\'s record, from a byte copy of the approved picture held to that folder\'s list of hashes', () => {
     const approved = new Map(readFileSync(join(ROOT, MANIFEST), 'utf8').split('\n').filter((l) => l.trim() !== '').map((l) => { const at = l.indexOf(' '); return [l.slice(at).trim().replace(/^\*/, ''), l.slice(0, at)] as [string, string]; }));
     const lands = existsSync(join(dir, RECORD)) ? said() : {};
     for (const code of owed) {
       const name = `${WHOLE}${code}`;
-      const row = parts[name];
+      // The row of the kit's record (kit.json), which the register is made of on the day a row names it again.
+      const row = record[name];
       expect(row, name).toBeDefined();
       expect(row!.kind, name).toBe(KIND);
       expect(row!.status, name).toBe(STATUS);
-      expect(row!.hold, name).toBe(HOLD);
-      expect(row!.file.endsWith(SHIPS_AS), name).toBe(true);
       expect(typeof row!.bound, name).toBe('string');
       expect(row!.copy_of, name).toBeUndefined();
-      // Its file's path names no land: the ledger of picture memory counts a picture with the land its path names
-      // (src/app/doorways/picture-memory.mjs `groupOf`), and a picture of the menus is "never counted beside one".
-      expect(groupOf(`${PACK_AT}${row!.file}`, codes, HOLD), `${name}: ${row!.file}`).toBe(HOLD);
       // The take: a file of the kit, the approved picture of this land byte for byte.
       const kept = record[name]!;
-      expect(row!.take, name).toBe(kept.take);
+      expect(binds[name]!.take, name).toBe(kept.take);
       expect(kept.take_from, name).toBe(`${APPROVED}${basename(kept.take!)}`);
       expect(basename(kept.take!), name).toContain(` ${code} `);
       const take = readFileSync(join(ROOT, SRC, kept.take!));
@@ -163,7 +176,7 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
       const piece = `${DIR}/${name}${SHIPS_AS}`;
       expect(binds[name]!.piece, name).toBe(piece);
       const copy = readFileSync(join(ROOT, SRC, piece));
-      expect(sha(made.files.get(row!.file)!), name).toBe(sha(copy));
+      expect(row!.sha256, name).toBe(sha(copy));
       const own = sizeOf(take, kept.take) as [number, number];
       expect(row!.size, name).toEqual(copySize(own));
       expect(sizeOf(copy, piece), name).toEqual(row!.size);
@@ -179,16 +192,16 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
     }
   });
 
-  it('is waited for by the screens whose carried files lay the saved run\'s land, no more and no fewer', () => {
+  it('while the seven wait, no screen waits for one and no code is said to lay one; the screens whose carried files lay the saved run\'s land are known for the day they come back', () => {
     expect(waiting.length).toBeGreaterThan(0);
     for (const code of owed) {
       const name = `${WHOLE}${code}`;
-      expect([...(laid[name]?.screens ?? [])].sort(), name).toEqual(waiting);
-      expect([...(parts[name]?.awaited_by ?? parts[name]?.asked_by ?? [])].sort(), name).toEqual(waiting);
+      expect(laid[name], `${name}: named in LAID_BY_CODE while the seven wait`).toBeUndefined();
+      expect(parts[name]?.awaited_by ?? parts[name]?.asked_by, name).toBeUndefined();
     }
   });
 
-  it('is answered by the page at every place of the saved run\'s land in every carried file, once the binder has named the land: the file of the row, a file of the site', () => {
+  it('while the seven wait, the page answers every place of the saved run\'s land in every carried file, once the binder has named the land, with the row\'s name and no address: the place stays its plate', () => {
     const committed = JSON.parse(readFileSync(join(ROOT, SITE, 'assets/ui/kit/register.json'), 'utf8')) as KitRegister;
     expect(places.length).toBeGreaterThan(0);
     let told = 0;
@@ -200,9 +213,7 @@ describe('the paintings of the lands the menus\' pack does not hold (O2616)', { 
         const shown = { name: `${m[1]}${code}${m[3]}`, picture: pictureOf(e.picture!, code) };
         const answer = menuPicture(shown, committed, sheets, screen);
         expect(answer?.row, `${screen}/${file}: ${shown.name}`).toBe(name);
-        expect(answer?.address ?? null, `${screen}/${file}: ${shown.name}: no pack holds the row, the place stays its plate`).not.toBeNull();
-        expect(answer!.address, `${screen}/${file}: ${shown.name}`).toBe(addressOf(parts[name]!.file));
-        expect(existsSync(join(ROOT, SITE, answer!.address!)), `${screen}/${file}: ${answer!.address}`).toBe(true);
+        expect(answer?.address ?? null, `${screen}/${file}: ${shown.name}: an address while the seven wait`).toBeNull();
         told += 1;
       }
     }

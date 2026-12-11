@@ -604,6 +604,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(b.take, name).toMatch(Object.hasOwn(OF_A_HAND, name) ? /^\.\.\/[a-z-]+\/original\// : PICKED.includes(name) ? /^original\/picked\// : MIRRORED.includes(name) || RESTYLED.includes(name) || TALLER.includes(name) || BARE.includes(name) || LIT.includes(name) || LOCK.includes(name) || BADGES.includes(name) || OF_THE_RECORD.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
+      // KIT 151 (the lead's rulings of Dec 10, 2026, 9:10 PM and 9:21 PM MT): the seven lands wait outside the pack, bound and
+      // made in their folder, until the page answers a row of the kit only where the row is awaited (ui_kit.lands.test.ts holds
+      // that no row and no byte of one is in the pack). Such a one is traced to its take above and has nothing in the pack to
+      // trace; no other bound name may lack its row.
+      if (register.parts[name] === undefined) { expect(LANDS, `${name}: bound, and the register holds no row of it`).toContain(name); continue; }
       const row = register.parts[name]!;
       expect(Buffer.from(asCut(row)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
       expect(row.from, name).toBe(take);
