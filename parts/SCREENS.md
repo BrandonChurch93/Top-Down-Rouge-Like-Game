@@ -4,7 +4,7 @@ BUILT here means "every listed piece is a painted piece of the pack": every item
 
 THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
 
-Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3843 carried files, 154613 pieces listed, 154613 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
+Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts); never edited by hand. 47 screens, 3879 carried files, 156886 pieces listed, 156886 laid painted; 0 drawn by code by rows of the register not judged final (by_code), 0 that no row of the register draws.
 
 | Screen | Carried files | Pieces laid painted over pieces listed | Drawn by a by-code row not judged final | No row draws it | By the rule | Not painted, the most first (piece: times) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Made by tests/tools/parts-screens.test.ts (PARTS_SCREENS_WRITE=1 npx vitest run 
 | delete_save | 24 | 660 of 660 | 0 | 0 | every listed piece painted | - |
 | save_notices | 84 | 1786 of 1786 | 0 | 0 | every listed piece painted | - |
 | world_map | 78 | 3092 of 3092 | 0 | 0 | every listed piece painted | - |
-| land_view | 60 | 3832 of 3832 | 0 | 0 | every listed piece painted | - |
+| land_view | 96 | 6105 of 6105 | 0 | 0 | every listed piece painted | - |
 | loadout | 24 | 878 of 878 | 0 | 0 | every listed piece painted | - |
 | outfitter | 120 | 3768 of 3768 | 0 | 0 | every listed piece painted | - |
 | store | 362 | 9823 of 9823 | 0 | 0 | every listed piece painted | - |
