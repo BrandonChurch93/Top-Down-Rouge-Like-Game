@@ -136,7 +136,7 @@ describe('the measure of a host', () => {
     const record = await measureHost(hostAddress, PATHS, { at: 'now' });
     expect(record.files).toEqual(RECORD().files);
     expect(record.unread).toEqual([]);
-    expect(record.measured).toEqual({ of: hostAddress, at: 'now' });
+    expect(record.measured).toEqual({ at: 'now' });
     expect([...asked].sort()).toEqual(['HEAD /', 'HEAD /assets/bare.txt', 'HEAD /assets/land/sheet.webp', 'HEAD /assets/script.js']);
   });
   it('names a file the host does not have as not read, and gives it no row', async () => {
@@ -148,6 +148,16 @@ describe('the measure of a host', () => {
     const record = await measureHost('http://127.0.0.1:1/', [PAGE], { ask: () => Promise.reject(new Error('no answer')) });
     expect(record.files).toEqual({});
     expect(record.unread).toEqual([`${PAGE}: no answer`]);
+  });
+  // The lead's tb200 (12:51 AM MT, Dec 11, 2026): the host's address "is never written into a mail or the repo",
+  // and the record is a file handed on. So the record names no host: not in `measured`, not in a reason.
+  it('writes the host\'s address nowhere in the record, not in a reason either', async () => {
+    const held = await measureHost(hostAddress, [...PATHS, 'assets/gone.js'], { at: 'now' });
+    expect(JSON.stringify(held)).not.toContain(new URL(hostAddress).host);
+    const said = (where: string) => Promise.reject(new Error(`could not reach ${where} (${new URL(where).host}, ${new URL(where).hostname})`));
+    const record = await measureHost('http://127.0.0.1:1/', [PAGE, 'assets/script.js'], { ask: said as unknown as typeof fetch });
+    expect(record.unread).toEqual([`${PAGE}: could not reach the host (the host, the host)`, 'assets/script.js: could not reach the host (the host, the host)']);
+    expect(JSON.stringify(record)).not.toContain('127.0.0.1');
   });
   it('is sent again by serveDist: measured there, the record is the same', async () => {
     const ofHost = await measureHost(hostAddress, PATHS);
@@ -209,7 +219,9 @@ describe('node tools/host-sends.mjs', () => {
     expect(child.stderr).toBe('');
     expect(child.status).toBe(0);
     expect(readSends(out).files).toEqual(RECORD().files);
-    expect(readSends(out).measured?.of).toBe(hostAddress);
+    expect(readSends(out).measured).toEqual({ at: expect.any(String) });
+    expect(readFileSync(out, 'utf8')).not.toContain(new URL(hostAddress).host);
+    expect(child.stdout).not.toContain(new URL(hostAddress).host);
     expect(child.stdout).toContain(`${SENDS_ENV}=${out}`);
     expect(child.stdout.trim().split('\n').at(-1)).toBe(`host-sends: WRITTEN: ${PATHS.length} files read, 0 not read`);
   });
@@ -221,9 +233,17 @@ describe('node tools/host-sends.mjs', () => {
     expect(child.stdout).toContain('node tools/host-sends.mjs <address>');
     expect(child.stdout).toContain(SENDS_ENV);
   });
-  it('is named in the help of serveDist\'s own file', () => {
+  it('refuses a word that is no address without saying the word again', () => {
+    const out = join(dist, '..', `${dist.split('/').at(-1)}-no-address.json`);
+    const child = spawnSync(process.execPath, ['tools/host-sends.mjs', 'a-host-typed-without-its-scheme', `--dist=${dist}`, `--out=${out}`], { cwd: ROOT, encoding: 'utf8' });
+    expect(child.status).toBe(2);
+    expect(existsSync(out)).toBe(false);
+    expect(child.stdout + child.stderr).not.toContain('a-host-typed-without-its-scheme');
+  });
+  it('is named in the help of serveDist\'s own file, with what is not carried', () => {
     const text = readFileSync(join(ROOT, 'tools/browser.mjs'), 'utf8');
     expect(text).toContain(SENDS_ENV);
     expect(text).toContain('tools/host-sends.mjs');
+    expect(text).toContain('NOT CARRIED: the host\'s packing');
   });
 });
